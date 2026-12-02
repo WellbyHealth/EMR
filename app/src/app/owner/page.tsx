@@ -180,7 +180,7 @@ export default function Owner() {
         </div>
       </div>
 
-      <div className="card pad0 tw">
+      <div className="card pad0 tw" tabIndex={0} role="region" aria-label="Providers">
         <div className="ch" style={{ padding: "16px 18px 4px" }}><h2>Providers, {range} days</h2></div>
         <table className="t">
           <thead><tr><th>Provider</th><th className="right">Visits</th><th className="right">Revenue</th><th className="right">Per visit</th><th style={{ width: "34%" }} /></tr></thead>

@@ -160,7 +160,7 @@ export default function Onboarding() {
                   <button className="btn sm" onClick={() => setCsv(SAMPLE_CSV)}>Use a sample file</button>
                 </div>
                 {parsed.rows.length > 0 && (
-                  <div className="card pad0 tw">
+                  <div className="card pad0 tw" tabIndex={0} role="region" aria-label="Imported records">
                     <div className="small" style={{ padding: "10px 14px" }}>{parsed.rows.length} records found. Columns matched: {Object.entries(parsed.mapped).map(([k, v]) => `${v} → ${k}`).join(", ")}</div>
                     <table className="t"><thead><tr><th>Name</th><th>Phone</th><th>Email</th><th>Date of birth</th></tr></thead>
                       <tbody>{parsed.rows.slice(0, 5).map((r, i) => <tr key={i}><td>{r.name}</td><td>{r.phone}</td><td>{r.email}</td><td>{r.dob}</td></tr>)}</tbody></table>

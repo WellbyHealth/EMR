@@ -19,6 +19,18 @@ DOT = {"ehr": ("var(--mint2)", "var(--teal)", "EH"), "rcm": ("var(--peri2)", "#4
 SITE = os.environ.get("SITE_URL", "https://ariya-website-three.vercel.app").rstrip("/")
 TODAY = "2026-12-02"
 PAGES = []  # (path, lastmod, priority) for sitemap.xml
+# Sitemap dates: each page keeps the date its content last changed, tracked by a hash of its body.
+LASTMOD_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "lastmod.json")
+try: LASTMOD = json.load(open(LASTMOD_FILE))
+except (OSError, ValueError): LASTMOD = {}
+def content_date(path, body, floor):
+    import hashlib
+    h = hashlib.sha1(body.encode()).hexdigest()[:16]
+    old = LASTMOD.get(path)
+    if old and old[0] == h: return max(old[1], floor)
+    d = max(datetime.date.today().isoformat(), floor) if old else floor
+    LASTMOD[path] = [h, d]
+    return d
 CAT_SEO = {
     "ehr": ("AI EHR with ambient AI scribe", "An AI-native EHR with a built-in ambient scribe, specialty templates, e-prescribing, labs and orders, all on one patient record with billing and messaging."),
     "rcm": ("Medical billing and revenue cycle software", "Revenue cycle management built into the EHR: eligibility, AI coding, claim scrubbing, denial management, patient payments and text-to-pay."),
@@ -173,7 +185,7 @@ def page(path, title, body, desc=SUBHEAD, ld=None, crumbs=None, image=None, og_t
 <meta property="og:type" content="{og_type}"><meta property="og:site_name" content="{BRAND}"><meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta property="og:url" content="{url}"><meta property="og:image" content="{E(image)}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/png"><meta property="og:image:alt" content="{E(headline)}"><meta name="twitter:image:alt" content="{E(headline)}"><meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{E(title)}"><meta name="twitter:description" content="{E(desc)}"><meta name="twitter:image" content="{E(image)}">
 <meta name="theme-color" content="#F6F8FC"><link rel="alternate" type="application/rss+xml" title="{BRAND} blog" href="/blog/rss.xml">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preconnect" href="https://media.flora.ai" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preconnect" href="https://media.flora.ai">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/site.css?v={V('site.css')}"><link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><meta name="apple-mobile-web-app-title" content="{BRAND}"><meta name="application-name" content="{BRAND}"><meta name="format-detection" content="telephone=no">{ldtags}</head><body>
 <a class="skip" href="#content">Skip to content</a>{header()}<main id="content">{body}</main>{footer()}<script src="/assets/site.js?v={V('site.js')}" defer></script><script src="/assets/chat.js?v={V('chat.js')}" defer></script></body></html>'''
@@ -182,8 +194,9 @@ def page(path, title, body, desc=SUBHEAD, ld=None, crumbs=None, image=None, og_t
     os.makedirs(os.path.dirname(fp), exist_ok=True)
     if APP_DEMO_URL:  # demo CTAs link straight into the real app
         doc = doc.replace('href="/try"', f'href="{E(APP_DEMO_URL)}"')
+        doc = doc.replace('<a class="signin" href="/trial">', f'<a class="signin" href="{E(APP_DEMO_URL)}">')
     open(fp, "w").write(doc)
-    if not noindex: PAGES.append((path, lastmod, priority))
+    if not noindex: PAGES.append((path, content_date(path, body, lastmod), priority))
 
 # ------------------------------------------------------------------ blocks
 def offers():
@@ -367,7 +380,7 @@ def demo_page():
 <div class="field"><label>Pick a time (your local time)</label><div class="slots" id="slots"></div></div>
 <p id="book-msg" class="small" role="alert" style="color:var(--bad)" hidden></p>
 <button class="btn btn-cta" type="submit" style="width:100%">Book my walkthrough</button>
-<label class="small muted" style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="b-callback" name="callback" style="width:20px;height:20px"> Call me back instead</label>
+<label class="small muted" style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="b-callback" name="callback" style="width:24px;height:24px"> Call me back instead</label>
 </form>
 <div id="book-ok" class="ok-msg stack" hidden><h3>Request received</h3><p>We've received your request for <b data-when></b>. We'll email <b data-who></b> to confirm the time.</p><p>In the meantime, <a href="/try">try the interactive demo</a>.</p></div>
 </div></div></section>
@@ -435,7 +448,7 @@ def legal(path, title):
     body = f'''<section class="band"><div class="wrap" style="max-width:780px"><h1 style="font-size:44px">{title}</h1><p class="lead" style="margin-top:18px">This page is a placeholder for the preview site. The final {title.lower()} will be published before launch.</p><p style="margin-top:18px">{BRAND} collects only the business contact details you submit in our forms, to respond to your request. We do not collect patient data on this website.</p></div></section>'''
     page(path, f"{title} | {BRAND}", body, f"{BRAND} {title.lower()}.", noindex=True)
 
-APP_DEMO_URL = os.environ.get("APP_DEMO_URL", "https://ariya-app-ariapractice.vercel.app/").strip()  # public demo deployment of the real app, once approved
+APP_DEMO_URL = os.environ.get("APP_DEMO_URL", "https://ariya-app.vercel.app/").strip()  # public demo deployment of the real app, once approved
 
 def try_page():
     if APP_DEMO_URL:  # old /try links hand off to the live demo app
@@ -550,6 +563,7 @@ def main():
     for p in POSTS: blog_post(p)
     open(os.path.join(OUT, "assets", "chat-kb.json"), "w").write(json.dumps(more.chat_kb(BRAND, CATEGORIES, SPECIALTIES, POSTS), separators=(",", ":")))
     not_found(); seo_files(); icons()
+    json.dump(LASTMOD, open(LASTMOD_FILE, "w"), indent=0, sort_keys=True)
     print("built", OUT, len(PAGES), "indexable pages")
 
 if __name__ == "__main__":

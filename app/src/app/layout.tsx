@@ -3,8 +3,13 @@ import "./globals.css";
 import { StoreProvider } from "@/lib/store";
 import { Shell } from "@/components/Shell";
 
-// Absolute URLs for share previews: the branch's Vercel URL on previews, localhost in development.
-const host = process.env.VERCEL_BRANCH_URL || process.env.VERCEL_URL;
+// Absolute URLs for share previews. Production uses its public address (ariya-app.vercel.app): the
+// per-deployment and branch addresses sit behind Vercel's login, so iMessage, WhatsApp and Slack can't
+// fetch preview images from them. Previews use the branch address, development uses localhost.
+const host =
+  (process.env.VERCEL_ENV === "production" && process.env.VERCEL_PROJECT_PRODUCTION_URL) ||
+  process.env.VERCEL_BRANCH_URL ||
+  process.env.VERCEL_URL;
 const DESCRIPTION = "Charting with an AI scribe, scheduling, inbox, billing, payments and growth in one app. Prototype running on sample data.";
 
 export const metadata: Metadata = {

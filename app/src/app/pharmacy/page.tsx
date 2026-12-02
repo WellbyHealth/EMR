@@ -46,7 +46,7 @@ export default function Pharmacy() {
             <Kpi label="Refill requests" value="3" delta="From inbox and voice agent" />
             <Kpi label="Avg time to send" value="38s" delta="With safety checks" up />
           </div>
-          <div className="card pad0 tw">
+          <div className="card pad0 tw" tabIndex={0} role="region" aria-label="Prescriptions">
             <table className="t">
               <thead><tr><th>{cfg.kind === "vet" ? "Pet" : "Patient"}</th><th>Medication</th><th>Sig</th><th>Qty / refills</th><th>Pharmacy</th><th>Status</th><th /></tr></thead>
               <tbody>
@@ -73,7 +73,7 @@ export default function Pharmacy() {
             <Kpi label="Low stock" value={String(data.products.filter((p) => p.stock < 10).length)} delta="Auto-reorder suggested in Finance" />
           </div>
           <div className="split">
-            <div className="card pad0 tw">
+            <div className="card pad0 tw" tabIndex={0} role="region" aria-label="Orders">
               <div className="ch" style={{ padding: "16px 18px 4px" }}><h2>Orders</h2></div>
               <table className="t">
                 <thead><tr><th>Order</th><th>For</th><th>Items</th><th>Status</th><th className="right">Total</th><th /></tr></thead>

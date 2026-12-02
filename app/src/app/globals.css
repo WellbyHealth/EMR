@@ -321,7 +321,7 @@ table.t { width: 100%; border-collapse: collapse }
 .pv-back { margin-left: auto; color: #fff; font-weight: 600 }
 .phone { width: 100%; max-width: 430px; background: var(--paper); margin-top: 22px; border-radius: 34px; box-shadow: 0 30px 80px -30px rgba(28,35,64,.45), 0 0 0 10px #fff; min-height: 760px; display: flex; flex-direction: column; position: relative; overflow: hidden }
 .ph-head { display: flex; justify-content: space-between; align-items: center; padding: 22px 20px 10px }
-.ph-head h2 { font-size: 24px }
+.ph-head h1, .ph-head h2 { font-size: 24px }
 .ph-body { flex: 1; padding: 8px 16px 96px; overflow-y: auto }
 .pcard { display: block; width: 100%; background: var(--white); border: 1px solid var(--line); border-radius: 20px; padding: 16px; font: inherit; color: inherit }
 .pcard.dark { background: var(--night); color: var(--on-night); border-color: var(--night) }

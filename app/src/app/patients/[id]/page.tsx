@@ -178,7 +178,7 @@ export default function PatientPage({ params }: { params: Promise<{ id: string }
       {tab === "billing" && (
         <div className="stack s16">
           {claims.length > 0 && (
-            <div className="card pad0 tw">
+            <div className="card pad0 tw" tabIndex={0} role="region" aria-label="Claims">
               <div className="ch" style={{ padding: "16px 18px 0" }}><h2>Claims</h2></div>
               <table className="t">
                 <thead><tr><th>Claim</th><th>DOS</th><th>Payer</th><th>Codes</th><th>Status</th><th className="right">Billed</th><th className="right">Paid</th></tr></thead>
@@ -189,7 +189,7 @@ export default function PatientPage({ params }: { params: Promise<{ id: string }
               </table>
             </div>
           )}
-          <div className="card pad0 tw">
+          <div className="card pad0 tw" tabIndex={0} role="region" aria-label="Payments">
             <div className="ch" style={{ padding: "16px 18px 0" }}><h2>Payments</h2></div>
             <table className="t">
               <thead><tr><th>Date</th><th>For</th><th>Method</th><th className="right">Amount</th></tr></thead>

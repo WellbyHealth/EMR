@@ -200,7 +200,7 @@ function Payments() {
         <button className={tab === "members" ? "on" : ""} onClick={() => setTab("members")}>{data.kind === "vet" ? "Wellness plans" : "Memberships"} ({members.length})</button>
         <button className={tab === "balances" ? "on" : ""} onClick={() => setTab("balances")}>Balances ({owed.length})</button>
       </div>
-      <div className="card pad0 tw">
+      <div className="card pad0 tw" tabIndex={0} role="region" aria-label="Patient accounts">
         <table className="t">
           {tab === "payments" && (<>
             <thead><tr><th>Date</th><th>Who</th><th>For</th><th>Method</th><th className="right">Amount</th></tr></thead>

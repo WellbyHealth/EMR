@@ -100,7 +100,7 @@ export default function Portal() {
         <header className="ph-head">
           <div>
             <div className="tiny muted">{data.practice}</div>
-            <h2>{tab === "home" ? `Hi, ${first}` : tab === "book" ? "Book a visit" : tab === "messages" ? "Messages" : "Payments"}</h2>
+            <h1>{tab === "home" ? `Hi, ${first}` : tab === "book" ? "Book a visit" : tab === "messages" ? "Messages" : "Payments"}</h1>
           </div>
           <span className="av" aria-hidden>{first[0]}</span>
         </header>
@@ -199,12 +199,12 @@ function Book({ patient, onDone }: { patient: Patient; onDone: () => void }) {
 
   return (
     <div className="stack s16">
-      <div className="field">
+      <label className="field">
         <span>What do you need?</span>
         <select className="in" value={type} onChange={(e) => { setType(e.target.value); setSlotId(null); }}>
           {data.visitTypes.map((v) => <option key={v.name} value={v.name}>{v.name} · {v.minutes} min{data.kind !== "insurance" ? ` · ${money(v.price)}` : ""}</option>)}
         </select>
-      </div>
+      </label>
       {byDay.length === 0 && <div className="empty">No openings in the next 10 days. Message us and we&apos;ll find a time.</div>}
       {byDay.map(([day, ss]) => (
         <div key={day}>

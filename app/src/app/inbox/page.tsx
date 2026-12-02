@@ -140,7 +140,7 @@ export default function Inbox() {
     <div className={`inbox ${th ? "has-sel" : ""}`}>
       <div className="col list-col">
         <div style={{ padding: "16px 16px 10px" }}>
-          <div className="row sb"><h2>Inbox</h2><span className="muted small">{counts.open} open</span></div>
+          <div className="row sb"><h1 style={{ fontSize: 20 }}>Inbox</h1><span className="muted small">{counts.open} open</span></div>
           <p className="tiny muted" style={{ margin: "4px 0 10px" }}>Texts, email, calls, voicemail, portal, and web chat in one place.</p>
           <div className="seg">
             {([["open", "Open"], ["unread", `Unread ${counts.unread}`], ["high", `Urgent ${counts.high}`], ["mine", "Front desk"], ["done", "Done"]] as [Filter, string][]).map(([k, l]) => (
