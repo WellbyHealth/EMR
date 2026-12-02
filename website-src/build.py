@@ -277,7 +277,7 @@ def category(c):
     body = f'''
 <section class="phead"><div class="wrap"><div><div class="crumbs"><a href="/">Home</a> / Platform</div><h1 style="font-size:clamp(38px,5vw,60px)">{E(c["name"])}</h1><p class="kicker" style="font-size:22px;color:var(--teal2);margin-top:14px">{E(c["short"])}</p><p class="lead">{E(c["lead"])}</p>
 <div class="btn-row"><a class="btn btn-cta" href="/demo">Book a demo</a><a class="btn btn-ghost" href="/try">Try the demo</a></div></div>
-<div>{ui.SCREENS[c["screen"]]()}</div></div></section>
+<div class="stage t-{c["slug"]}"><img class="stage-art" src="{img("clay-" + c["slug"], 720)}" alt="" decoding="async" width="720" height="540">{ui.SCREENS[c["screen"]]()}</div></div></section>
 <section class="band"><div class="wrap"><div class="feat"><div class="stack"><h2>The problem</h2><p class="lead">{E(c["problem"])}</p><p class="lead">In {BRAND}, {E(c["name"].lower() if c["slug"]!="ehr" else "the EHR")} shares one patient record with everything else, so nothing is re-keyed and nothing falls through the cracks.</p></div>
 <div>{player([(s, cap) for s, cap in zip(shots, ["See it in action", "Connected to the patient timeline", "Ask ARIYA about it"])], c["name"] + " walkthrough")}</div></div></div></section>
 <section class="band cream"><div class="wrap"><h2>What's included</h2><div class="pains" style="margin-top:32px">{feats}</div></div></section>

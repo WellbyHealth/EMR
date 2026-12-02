@@ -626,3 +626,10 @@ body{background:var(--paper)}
 .clay-bento .bx .mini .ui{border-color:transparent}
 .t-ehr{--t:var(--t-ehr)}.t-rcm{--t:var(--t-rcm)}.t-crm{--t:var(--t-crm)}.t-dispensing{--t:var(--t-dispensing)}.t-ops-finance{--t:var(--t-ops-finance)}.t-ai-assistant{--t:var(--t-ai-assistant)}
 @media(prefers-reduced-motion:reduce){.btn:hover,.clay-bento .bx:hover{transform:none}}
+
+/* page heads: sky-to-cream wash; module pages put the product on a tinted stage with its clay object */
+.phead{background:linear-gradient(180deg,var(--sky) 0%,#f7f1ea 55%,var(--paper) 100%);margin-top:calc(-84px - env(safe-area-inset-top));padding-top:calc(84px + clamp(40px,5vw,80px) + env(safe-area-inset-top))}
+.stage{position:relative;background:var(--t,#f3efe8);border-radius:32px;padding:clamp(56px,9vw,120px) clamp(16px,2.4vw,28px) clamp(16px,2.4vw,28px)}
+.stage .stage-art{position:absolute;top:clamp(-40px,-3vw,-18px);right:clamp(8px,2vw,24px);width:clamp(140px,16vw,220px);height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:22px;box-shadow:var(--soft);transform:rotate(3deg)}
+.stage .ui{position:relative;box-shadow:var(--soft-lg);border-color:transparent}
+@media(max-width:860px){.stage{margin-top:28px}}
