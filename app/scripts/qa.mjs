@@ -6,7 +6,7 @@
 //
 // Uses the Playwright that is installed globally (NODE_PATH=$(npm root -g)) or locally.
 import { createRequire } from "node:module";
-import { mkdirSync } from "node:fs";
+import { mkdirSync, readFileSync } from "node:fs";
 
 const require = createRequire(import.meta.url);
 const { chromium } = require("playwright");
@@ -25,6 +25,17 @@ const SIZES = {
   desktop: { viewport: { width: 1440, height: 900 } },
 };
 const ROUTES = ["/", "/patients", "@patient", "@visit", "/inbox", "/schedule", "/rcm", "/crm", "/pharmacy", "/finance", "/owner", "/settings", "/portal", "/onboarding"];
+
+// Accessibility scan (axe-core, WCAG 2.2 AA, serious and critical findings) at phone and desktop size, when axe-core is installed.
+let AXE = null;
+try { AXE = readFileSync(require.resolve("axe-core/axe.min.js"), "utf8"); } catch { console.log("axe-core not installed: skipping the accessibility scan"); }
+async function axeScan(page) {
+  await page.addScriptTag({ content: AXE });
+  return page.evaluate(async () => {
+    const r = await window.axe.run({ runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"] } });
+    return r.violations.filter((v) => v.impact === "serious" || v.impact === "critical").map((v) => `${v.id} ×${v.nodes.length} (${v.nodes[0].target.join(" ")})`);
+  });
+}
 
 const problems = [];
 const note = (where, what) => { problems.push(`${where}: ${what}`); console.log(`  ✗ ${what}`); };
@@ -82,6 +93,7 @@ for (const spec of SPECIALTIES) {
       if (a.unlabeled.length) note(where, `controls without an accessible name: ${a.unlabeled.join(" | ")}`);
       if (opts.hasTouch && a.small.length) note(where, `tap targets under 24px: ${a.small.join(", ")}`);
       if (errors.length) note(where, `errors: ${errors.slice(0, 3).join(" | ")}`);
+      if (AXE && (size === "phone" || size === "desktop")) { const ax = await axeScan(page); if (ax.length) note(where, `accessibility: ${ax.join(" | ")}`); }
       if (SHOTS) await page.screenshot({ path: `${SHOTS}/${spec}-${size}-${route.replace(/[/?=&]/g, "_") || "today"}.png` });
     }
     await ctx.close();

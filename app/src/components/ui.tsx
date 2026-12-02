@@ -8,7 +8,7 @@ import type { ApptStatus, Channel } from "@/lib/types";
 
 export const STATUS_PILL: Record<ApptStatus, string> = { scheduled: "", "checked-in": "peri", "in-room": "warn", done: "ok", "no-show": "bad", cancelled: "bad" };
 
-const AV_COLORS = [["#eef0ff", "#473ab7"], ["#fde7f1", "#a64c88"], ["#e3efec", "#0b413b"], ["#fbf0dc", "#b7700e"], ["#efe8dc", "#261703"]];
+const AV_COLORS = [["#eef0ff", "#473ab7"], ["#fde7f1", "#8f3d76"], ["#e3efec", "#0b413b"], ["#fbf0dc", "#8a5208"], ["#efe8dc", "#261703"]];
 
 export function Avatar({ name, size }: { name: string; size?: "lg" }) {
   const h = [...name].reduce((s, c) => s + c.charCodeAt(0), 0) % AV_COLORS.length;

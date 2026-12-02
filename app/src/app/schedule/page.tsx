@@ -74,8 +74,8 @@ export default function Schedule() {
                   <button key={s.id} className="open" style={{ top: (mins(s.start) - START) * PX + 2, height: s.minutes * PX - 4 }} onClick={() => setBook({ patientId: data.patients[0].id, slot: s })}>+ Open {time(s.start)}</button>
                 ))}
                 {appts.filter((a) => a.providerId === p.id).map((a) => (
-                  <button key={a.id} className="slot" style={{ top: (mins(a.start) - START) * PX + 1, height: a.minutes * PX - 2, borderColor: p.color, background: a.status === "done" ? "var(--paper)" : a.status === "no-show" ? "var(--bad2)" : "var(--cream)", opacity: a.status === "done" ? 0.7 : 1, textAlign: "left", border: 0, borderLeft: `3px solid ${p.color}` }} onClick={() => setSel(a)}>
-                    <div className="b">{pt(a.patientId).name}</div>
+                  <button key={a.id} className="slot" style={{ top: (mins(a.start) - START) * PX + 1, height: a.minutes * PX - 2, borderColor: p.color, background: a.status === "done" ? "var(--paper)" : a.status === "no-show" ? "var(--bad2)" : "var(--cream)", textAlign: "left", border: 0, borderLeft: `3px solid ${p.color}` }} onClick={() => setSel(a)}>
+                    <div className="b">{a.status === "done" && <span aria-label="Done">✓ </span>}{pt(a.patientId).name}</div>
                     <div className="muted">{time(a.start)} · {a.type}{a.source !== "Front desk" ? ` · ${a.source.includes("Partner") ? "🤖 Partner AI" : a.source.startsWith("ARIYA") ? "✦ " + a.source.replace("ARIYA ", "") : a.source}` : ""}</div>
                   </button>
                 ))}

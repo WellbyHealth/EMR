@@ -70,7 +70,7 @@ export default function Finance() {
       </div>
 
       {tab === "bills" && (
-        <div className="card pad0 tw">
+        <div className="card pad0 tw" tabIndex={0} role="region" aria-label="Bills">
           <table className="t">
             <thead><tr><th>Vendor</th><th>Category</th><th>Due</th><th>Match</th><th>Status</th><th className="right">Amount</th><th /></tr></thead>
             <tbody>
@@ -95,7 +95,7 @@ export default function Finance() {
       )}
 
       {tab === "spend" && (
-        <div className="card pad0 tw">
+        <div className="card pad0 tw" tabIndex={0} role="region" aria-label="Card spend">
           <table className="t">
             <thead><tr><th>Date</th><th>Merchant</th><th>Category</th><th>Card</th><th>Receipt</th><th className="right">Amount</th></tr></thead>
             <tbody>

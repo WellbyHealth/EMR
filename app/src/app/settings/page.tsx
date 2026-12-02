@@ -43,7 +43,7 @@ export default function Settings() {
           ? <span className="row"><button className="btn" onClick={() => setConfirmReset(false)}>Keep my changes</button><button className="btn cta" onClick={() => { reset(); setConfirmReset(false); toast("Sample data reset"); }}>Yes, reset</button></span>
           : <button className="btn" onClick={() => setConfirmReset(true)}>Reset sample data</button>}
       </div>
-      <div className="card pad0 tw">
+      <div className="card pad0 tw" tabIndex={0} role="region" aria-label="Integrations">
         <table className="t">
           <thead><tr><th>Area</th><th>In this prototype</th><th>Production version</th><th>Needs from you</th></tr></thead>
           <tbody>{ROWS.map((r) => <tr key={r.area}><td className="b">{r.area}</td><td className="small">{r.now}</td><td className="small">{r.live}</td><td className="small">{r.needs}</td></tr>)}</tbody>

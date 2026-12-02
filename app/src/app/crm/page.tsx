@@ -42,7 +42,7 @@ export default function Crm() {
       </div>
 
       <div className="split">
-        <div className="card pad0 tw">
+        <div className="card pad0 tw" tabIndex={0} role="region" aria-label="Campaigns">
           <div className="ch" style={{ padding: "16px 18px 4px" }}><h2>Campaigns</h2></div>
           <table className="t">
             <thead><tr><th>Campaign</th><th>Channels</th><th>Audience</th><th>Status</th><th className="right">Booked</th><th className="right">Revenue</th></tr></thead>

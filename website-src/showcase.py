@@ -4,7 +4,8 @@ from brand import icon_svg
 
 def _table(cols, rows, hi=0):
     th = "".join(f"<th>{c}</th>" for c in cols)
-    tr = "".join(f'<tr{" class=hi" if i == hi else ""}>' + "".join(f"<td>{c}</td>" for c in r) + "</tr>" for i, r in enumerate(rows))
+    # the last two rows fade out as decoration, so they are hidden from screen readers and contrast checks
+    tr = "".join(f'<tr{" class=hi" if i == hi else ""}{" aria-hidden=true" if i >= len(rows) - 2 else ""}>' + "".join(f"<td>{c}</td>" for c in r) + "</tr>" for i, r in enumerate(rows))
     return f'<table class="uc-tbl" role="presentation"><thead><tr>{th}</tr></thead><tbody>{tr}</tbody></table>'
 
 def _pill(t, c="g"):

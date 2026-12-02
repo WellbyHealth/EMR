@@ -12,6 +12,12 @@
 <form class="chat-f"><input name="q" autocomplete="off" placeholder="Ask about features, pricing, switching…" aria-label="Your question"><button type="submit">Send</button></form>
 <div class="chat-note">Please don't share patient information here.</div>`;
   document.body.append(fab, box);
+  // On phones the round button would sit on top of the page's first call-to-action buttons, so it tucks away while they are on screen.
+  const firstCta = document.querySelector('main .btn-row');
+  if (firstCta && 'IntersectionObserver' in window) {
+    const phone = matchMedia('(max-width: 600px)');
+    new IntersectionObserver(([e]) => fab.classList.toggle('tuck', phone.matches && e.isIntersecting)).observe(firstCta);
+  }
   const log = box.querySelector('.chat-log'), quick = box.querySelector('.chat-q'), form = box.querySelector('.chat-f'), input = form.q;
   const add = (who, html) => { const d = document.createElement('div'); d.className = 'cm ' + who; d.innerHTML = html; log.append(d); log.scrollTop = log.scrollHeight; return d; };
   const links = l => l && l.length ? `<div class="links">${l.map(([t, u]) => `<a href="${esc(u)}">${esc(t)}</a>`).join('')}</div>` : '';

@@ -34,7 +34,7 @@ export default function Patients() {
           <button key={k} className={f === k ? "on" : ""} onClick={() => setF(k as typeof f)}>{k === "balance" ? "Has balance" : k[0].toUpperCase() + k.slice(1)}</button>
         ))}
       </div>
-      <div className="card pad0 tw">
+      <div className="card pad0 tw" tabIndex={0} role="region" aria-label="Patient list">
         <table className="t pt-t">
           <thead>
             <tr>
