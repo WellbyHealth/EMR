@@ -43,7 +43,7 @@
   const toast = m => { let t = app.querySelector('.toast'); t.textContent = m; t.classList.add('on'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('on'), 2600); };
   const money = n => '$' + n.toLocaleString(undefined, { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 });
   const shell = () => {
-    app.innerHTML = `<nav class="side" aria-label="Demo app">${'<div class="logo"><i></i>ARIYA</div>'}${NAV.map(([k, l, c]) => `<button type="button" data-v="${k}" aria-current="${k === view}">${esc(l)}${c ? `<span class="ct">${c}</span>` : ''}</button>`).join('')}<div class="pr">${esc(P.practice)}<br>Sample data</div></nav><div class="main" id="main"></div><div class="toast" role="status"></div>`;
+    app.innerHTML = `<nav class="side" aria-label="Demo app"><div class="logo" style="display:flex;align-items:center;gap:8px"><svg viewBox="0 0 64 64" width="22" height="22" aria-hidden="true"><path fill="#fff" fill-rule="evenodd" d="M32 3 L63 31 L54 31 L60 61 L42 61 L42 51 A10 10 0 0 0 22 51 L22 61 L4 61 L10 31 L1 31 Z M32 17 L37.5 31 L26.5 31 Z"/></svg>ARIYA</div>${NAV.map(([k, l, c]) => `<button type="button" data-v="${k}" aria-current="${k === view}">${esc(l)}${c ? `<span class="ct">${c}</span>` : ''}</button>`).join('')}<div class="pr">${esc(P.practice)}<br>Sample data</div></nav><div class="main" id="main"></div><div class="toast" role="status"></div>`;
     app.querySelector('.side').addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (b) go(b.dataset.v); });
     render();
   };

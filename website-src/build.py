@@ -4,6 +4,7 @@ Usage: python3 build.py OUT_DIR
 import html, json, os, re, shutil, sys, datetime
 from content import BRAND, HEADLINE, KICKER, SUBHEAD, OFFERS, CATEGORIES, SPECIALTIES, GROUPS
 import ui
+from brand import mark_svg, paste_mark, mark_mask, FAVICON_SVG
 from blog import POSTS
 import more
 
@@ -67,7 +68,7 @@ def header():
         pc += f'<a class="pcat" href="/platform/{c["slug"]}"><b>{dot(c["slug"])}{E(c["name"])}</b><span>{E(c["short"])}</span><em>{E(feats)}</em></a>'
     plat = f'''<div class="mega mega-plat" id="m-plat"><div class="wrap">{pc}<div class="mega-foot"><span class="muted small">Everything under one roof: one login, one patient timeline, one bill.</span><span class="btn-row"><a class="arrow" href="/replace-your-stack">What it replaces</a><a class="arrow" href="/roi">ROI calculator</a><a class="arrow" href="/try">Try the interactive demo</a></span></div></div></div>'''
     return f'''<header class="hdr"><div class="wrap">
-<a class="logo" href="/" aria-label="{BRAND} home">{BRAND}</a>
+<a class="logo" href="/" aria-label="{BRAND} home">{mark_svg()}<span>{BRAND}</span></a>
 <nav class="nav" aria-label="Main">
 <button type="button" data-mega="m-plat" aria-expanded="false" aria-controls="m-plat">Platform</button>
 <button type="button" data-mega="m-spec" aria-expanded="false" aria-controls="m-spec">Specialties</button>
@@ -82,7 +83,7 @@ def footer():
     top = ["primary-care", "functional-medicine", "dermatology", "med-spa", "behavioral-health", "veterinary"]
     sp = "".join(f'<li><a href="/specialties/{s}">{E(next(x["name"] for x in SPECIALTIES if x["slug"] == s))}</a></li>' for s in top)
     return f'''<footer class="ftr"><div class="wrap">
-<div class="stack"><a class="logo" href="/">{BRAND}</a><p style="font-size:20px;color:#d8d1c8;max-width:20ch">The AI-native operating system for medical practices.</p></div>
+<div class="stack"><a class="logo" href="/" aria-label="{BRAND} home">{mark_svg()}<span>{BRAND}</span></a><p style="font-size:20px;color:#d8d1c8;max-width:20ch">The AI-native operating system for medical practices.</p></div>
 <div><h2 class="fh">Platform</h2><ul>{plat}</ul></div>
 <div><h2 class="fh">Specialties</h2><ul>{sp}<li><a href="/specialties">All specialties</a></li></ul></div>
 <div><h2 class="fh">Get started</h2><ul><li><a href="/demo">Book a demo</a></li><li><a href="/trial">14-day free trial</a></li><li><a href="/try">Interactive demo</a></li><li><a href="/switch">Free data migration</a></li><li><a href="/pricing">Pricing</a></li></ul></div>
@@ -127,7 +128,8 @@ def og_card(path, headline, kicker):
     im = Image.new("RGB", (W, H)); d = ImageDraw.Draw(im)
     for y in range(H):
         t = y / H; d.line([(0, y), (W, y)], fill=tuple(int(a * (1 - t) + b * t) for a, b in zip((228, 232, 239), (248, 244, 238))))
-    d.text((80, 64), BRAND, font=ImageFont.truetype(F + "Inter-Bold.otf", 40), fill="#e5131d")
+    paste_mark(im, 80, 58, 52, "#e5131d"); d = ImageDraw.Draw(im)
+    d.text((146, 64), BRAND, font=ImageFont.truetype(F + "Inter-SemiBold.otf", 40), fill="#261703")
     if kicker:
         kf = ImageFont.truetype(F + "Inter-SemiBold.otf", 22); kw = d.textlength(kicker.upper(), font=kf) + 36
         d.rounded_rectangle((80, 138, 80 + kw, 180), radius=21, fill="#fde7f1"); d.text((98, 146), kicker.upper(), font=kf, fill="#8b3770")
@@ -489,10 +491,12 @@ def icons():
     from PIL import Image, ImageDraw, ImageFont
     F = "/usr/share/fonts/opentype/inter/Inter-Bold.otf"
     def mk(n, r):
+        from PIL import Image as I
         im = Image.new("RGBA", (n, n), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
         d.rounded_rectangle((0, 0, n - 1, n - 1), radius=int(n * r), fill="#e5131d")
-        f = ImageFont.truetype(F, int(n * .62)); bb = d.textbbox((0, 0), "A", font=f)
-        d.text(((n - bb[2] - bb[0]) / 2, (n - bb[3] - bb[1]) / 2), "A", font=f, fill="white"); return im
+        s = int(n * .66); im.paste(I.new("RGBA", (s, s), "white"), ((n - s) // 2, int((n - s) * .45)), mark_mask(s)); return im
+    mk(512, .22).save(os.path.join(OUT, "assets", "logo.png"))
+    shutil.copy(os.path.join(OUT, "og", "home.png"), os.path.join(OUT, "assets", "og.png"))
     mk(180, 0).convert("RGB").save(os.path.join(OUT, "apple-touch-icon.png"))
     for n in (192, 512): mk(n, .22).save(os.path.join(OUT, "assets", f"icon-{n}.png"))
     mk(512, 0).convert("RGB").save(os.path.join(OUT, "assets", "icon-maskable-512.png"))
@@ -526,6 +530,7 @@ def main():
         open(os.path.join(OUT, "img", slug + ".svg"), "w").write(placeholder(slug, col, slug))
     for f in os.listdir(os.path.join(SRC, "assets")):
         shutil.copy(os.path.join(SRC, "assets", f), os.path.join(OUT, "assets", f))
+    open(os.path.join(OUT, "assets", "favicon.svg"), "w").write(FAVICON_SVG)
     home(); platform_index(); specialties_index(); demo_page(); trial_page(); pricing_page(); switch_page(); company_page(); try_page()
     legal("/privacy", "Privacy policy"); legal("/terms", "Terms of service")
     for c in CATEGORIES: category(c)
