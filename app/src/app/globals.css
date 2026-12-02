@@ -390,3 +390,51 @@ main:focus { outline: none }
 @keyframes sk { to { background-position: -200% 0 } }
 .demo-pill { white-space: nowrap }
 @media (max-width: 760px) { .demo-pill { font-size: 11px; padding: 3px 8px } }
+
+/* =====================================================================
+   PASTEL CLAY LAYER (Dec 2026): matches the marketing site.
+   Cool off-white canvas, floating white sidebar and top bar, borderless
+   soft-shadow cards, ink pill buttons, a pastel sky "Today" card.
+   ===================================================================== */
+:root {
+  --paper: #F6F8FC; --cream: #EDF2FB; --sand: #E4EAF6;
+  --ink: #1C2340; --ink2: rgba(28, 35, 64, .78); --mute: rgba(28, 35, 64, .66); --line: rgba(28, 35, 64, .09); --line2: rgba(28, 35, 64, .16);
+  --night: #1C2340; --night2: #232B4D; --on-night: #EEF1FA; --on-night2: #B3BAD6;
+  --peri: #6F8CF6; --peri2: #DDE5FD; --peri3: #EEF2FE; --violet: #4B4FC4; --plum: #9A3F7C; --blush: #FDE7F1;
+  --mint: #A9D69B; --mint2: #E8F4E2;
+  --cta: #1C2340; --cta2: #2D3866;
+  --sky: #DCE7FD; --meadow: #E6F1DD; --lav: #ECE6FB; --butter: #FDF5D2; --peach: #FDE8DC;
+  --g-logo: linear-gradient(135deg, #9DB8FF 0%, #C9B6F5 55%, #FFB8D2 100%);
+  --r: 22px;
+  --shadow: 0 1px 0 rgba(28, 35, 64, .04), 0 18px 44px -28px rgba(28, 35, 64, .38);
+}
+body { background: var(--cream) }
+.card { border: 0; box-shadow: var(--shadow) }
+.btn.cta { box-shadow: 0 10px 22px -14px rgba(28, 35, 64, .8) }
+.badge { background: #E2639A }
+.rec { background: #E2639A; box-shadow: 0 0 0 0 rgba(226, 99, 154, .5) }
+.thr.on { box-shadow: inset 3px 0 0 #9A6FE0 }
+.cal .now { border-top-color: #E2639A }
+.nav a { color: #2A3150 }
+.nav a:hover { background: rgba(28, 35, 64, .05) }
+.nav a.on { background: var(--ink); color: #fff }
+
+/* floating sidebar and top bar on wide screens */
+@media (min-width: 1280px) {
+  .shell { padding-left: 12px }
+  .side { top: 12px; height: calc(100vh - 24px); margin: 12px 0; background: #fff; border: 0; border-radius: 24px; box-shadow: var(--shadow) }
+  .top { margin: 12px 16px 0; border-radius: 20px; border: 0; background: rgba(255, 255, 255, .9); box-shadow: var(--shadow); top: 12px }
+}
+.top { border-bottom-color: transparent; background: rgba(237, 242, 251, .9) }
+.top .search input { border-color: transparent; background: #fff; box-shadow: inset 0 0 0 1px var(--line2) }
+.spec { background: var(--cream); border: 0 }
+
+/* Today: a pastel sky card instead of the dark night card */
+.hero { background: linear-gradient(120deg, #DCE7FD 0%, #ECE6FB 55%, #FDE7F1 100%); color: var(--ink); position: relative; overflow: hidden }
+.hero::after { content: ""; position: absolute; right: -40px; bottom: -70px; width: 240px; height: 160px; border-radius: 50%; background: #E6F1DD; opacity: .9; pointer-events: none }
+.hero > * { position: relative; z-index: 1 }
+.hero h1 { color: var(--ink) }
+.hero .muted { color: var(--ink2) }
+.hero .btn { background: #fff; border-color: transparent; color: var(--ink) }
+.hero .btn.cta { background: var(--ink); border-color: var(--ink); color: #fff }
+.pv-bar { background: var(--ink) }
