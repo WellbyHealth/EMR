@@ -375,3 +375,4 @@ body.menu-open{overflow:hidden}
 @media(max-width:860px){.phead .wrap{gap:32px}}
 @media(hover:none){.btn,.chip,.nav>a,.nav>button{-webkit-tap-highlight-color:transparent}}
 img{max-width:100%}
+.pcat .dot{display:grid;margin:0}
