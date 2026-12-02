@@ -4,6 +4,7 @@ Placeholder brand name: **ARIYA**. Everything under one roof for medical practic
 
 - `website/` – the deployed static site (generated) plus `api/lead.js` (Vercel function for demo/trial forms) and `vercel.json`.
 - `website-src/` – the generator. Edit content in `content.py`, product mockups in `ui.py`, pages in `build.py`, styles and scripts in `assets/`.
+- `app/` – the ARIYA product prototype (Next.js). See `app/README.md`.
 
 Rebuild after any change:
 

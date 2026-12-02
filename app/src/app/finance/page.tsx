@@ -1,0 +1,129 @@
+"use client";
+
+import { useState } from "react";
+import { useStore } from "@/lib/store";
+import { date, money } from "@/lib/format";
+import { AiChip, Kpi, PageHead } from "@/components/ui";
+
+export default function Finance() {
+  const { data, update, toast, ask } = useStore();
+  const [tab, setTab] = useState<"bills" | "spend" | "procurement">("bills");
+  const now = Date.now();
+  const cash = data.accounts.reduce((s, a) => s + a.balance, 0);
+  const due14 = data.bills.filter((b) => b.status !== "paid" && new Date(b.due).getTime() - now < 14 * 86400000);
+  const revenue30 = data.payments.filter((p) => now - new Date(p.at).getTime() < 30 * 86400000).reduce((s, p) => s + p.amount, 0);
+  const expenses30 = data.bills.reduce((s, b) => s + b.amount, 0) + data.spend.reduce((s, x) => s + x.amount, 0);
+  const low = data.products.filter((p) => p.stock < 10);
+
+  function approve(id: string) {
+    update((d) => {
+      const b = d.bills.find((x) => x.id === id)!;
+      b.status = "scheduled";
+      d.activity.unshift({ at: new Date().toISOString(), text: `Approved ${b.vendor} bill ${money(b.amount, true)}; scheduled for ${date(b.due)}`, module: "Finance" });
+    });
+    toast("Approved and scheduled (simulated)");
+  }
+  function pay(id: string) {
+    update((d) => {
+      const b = d.bills.find((x) => x.id === id)!;
+      b.status = "paid";
+      d.accounts[0].balance -= b.amount;
+    });
+    toast("Paid from Operating (simulated)");
+  }
+  function po(pid: string) {
+    const p = data.products.find((x) => x.id === pid)!;
+    update((d) => {
+      d.bills.unshift({ id: `PO-${1200 + d.bills.length}`, vendor: d.kind === "vet" ? "Covetrus" : d.specialty === "functional-medicine" ? "Fullscript (wholesale)" : "Henry Schein Medical", category: "Inventory", amount: p.cost * 24, due: new Date(Date.now() + 10 * 86400000).toISOString(), status: "needs approval", memo: `Reorder 24 × ${p.name} (stock ${p.stock})`, poMatch: true });
+      d.products.find((x) => x.id === pid)!.stock += 24;
+    });
+    toast(`Purchase order created for ${p.name}`);
+    setTab("bills");
+  }
+
+  return (
+    <div className="page stack s16">
+      <PageHead title="Ops & finance" sub="Bank accounts, bills, card spend, and purchasing, next to the revenue that pays for them.">
+        <button className="btn peri" onClick={() => ask("Give me a cash summary: balances, bills due in the next two weeks, and anything unusual in spending.")}>✦ Cash summary</button>
+      </PageHead>
+      <div className="grid g4">
+        <Kpi label="Cash on hand" value={money(cash)} delta={`${data.accounts.length} accounts`} />
+        <Kpi label="Bills due in 14 days" value={money(due14.reduce((s, b) => s + b.amount, 0))} delta={`${data.bills.filter((b) => b.status === "needs approval").length} need approval`} />
+        <Kpi label="Revenue, 30 days" value={money(revenue30)} delta="From Payments and RCM" up />
+        <Kpi label="Net, 30 days" value={money(revenue30 - expenses30)} delta={`Expenses ${money(expenses30)}`} up={revenue30 > expenses30} />
+      </div>
+
+      <div className="grid g3">
+        {data.accounts.map((a) => (
+          <div key={a.id} className="card">
+            <div className="row sb"><span className="b">{a.name}</span><span className="tiny muted">··{a.last4}</span></div>
+            <div className="kpi" style={{ marginTop: 8 }}><span className="v">{money(a.balance)}</span><span className="l">{a.bank}</span></div>
+          </div>
+        ))}
+      </div>
+
+      <div className="tabs">
+        <button className={tab === "bills" ? "on" : ""} onClick={() => setTab("bills")}>Bills ({data.bills.filter((b) => b.status !== "paid").length})</button>
+        <button className={tab === "spend" ? "on" : ""} onClick={() => setTab("spend")}>Card spend</button>
+        <button className={tab === "procurement" ? "on" : ""} onClick={() => setTab("procurement")}>Purchasing {low.length > 0 && <span className="badge">{low.length}</span>}</button>
+      </div>
+
+      {tab === "bills" && (
+        <div className="card pad0 tw">
+          <table className="t">
+            <thead><tr><th>Vendor</th><th>Category</th><th>Due</th><th>Match</th><th>Status</th><th className="right">Amount</th><th /></tr></thead>
+            <tbody>
+              {data.bills.map((b) => (
+                <tr key={b.id}>
+                  <td><div className="b">{b.vendor}</div><div className="tiny muted">{b.id} · {b.memo}</div></td>
+                  <td>{b.category}</td>
+                  <td>{date(b.due)}</td>
+                  <td>{b.poMatch ? <span className="pill ok">Matched</span> : <span className="pill warn">Check</span>}</td>
+                  <td><span className={`pill ${b.status === "paid" ? "ok" : b.status === "scheduled" ? "peri" : "warn"}`}>{b.status}</span></td>
+                  <td className="right">{money(b.amount, true)}</td>
+                  <td className="right">
+                    {b.status === "needs approval" && <button className="btn sm ink" onClick={() => approve(b.id)}>Approve</button>}
+                    {b.status === "scheduled" && <button className="btn sm" onClick={() => pay(b.id)}>Pay now</button>}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <div style={{ padding: "12px 16px", borderTop: "1px solid var(--line)" }} className="small"><AiChip label="ARIYA" /> Bills arrive by email forward, are read automatically, matched to purchase orders and receiving, and coded to your chart of accounts.</div>
+        </div>
+      )}
+
+      {tab === "spend" && (
+        <div className="card pad0 tw">
+          <table className="t">
+            <thead><tr><th>Date</th><th>Merchant</th><th>Category</th><th>Card</th><th>Receipt</th><th className="right">Amount</th></tr></thead>
+            <tbody>
+              {data.spend.map((s) => (
+                <tr key={s.id}>
+                  <td>{date(s.at)}</td><td className="b">{s.merchant}</td><td>{s.category}</td><td className="small">{s.card}</td>
+                  <td>{s.receipt ? <span className="pill ok">Attached</span> : <button className="btn sm" onClick={() => { update((d) => { d.spend.find((x) => x.id === s.id)!.receipt = true; }); toast("Receipt request texted to cardholder (simulated)"); }}>Request</button>}</td>
+                  <td className="right">{money(s.amount, true)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+
+      {tab === "procurement" && (
+        <div className="card">
+          <h2>Reorder suggestions</h2>
+          <p className="muted small" style={{ margin: "6px 0 12px" }}>Based on stock levels and how fast each item sells or gets used in visits.</p>
+          <div className="list">
+            {data.products.slice().sort((a, b) => a.stock - b.stock).map((p) => (
+              <div key={p.id} className="row sb">
+                <div><div className="b small">{p.name}</div><div className="tiny muted">{p.stock} in stock · unit cost {money(p.cost)}</div></div>
+                {p.stock < 10 ? <button className="btn sm ink" onClick={() => po(p.id)}>Create PO for 24</button> : <span className="pill ok">OK</span>}
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
