@@ -57,7 +57,7 @@ p{margin:0}
 /* header */
 .hdr{position:sticky;top:0;z-index:50;background:rgba(252,251,248,.86);backdrop-filter:saturate(1.4) blur(14px)}
 .hdr .wrap{display:flex;align-items:center;gap:20px;height:72px;max-width:1280px}
-.logo{font:600 23px/1 "Inter Tight",Inter,sans-serif;letter-spacing:.07em;text-decoration:none;color:var(--ink);display:flex;align-items:center;gap:9px}.logo .mk{width:32px;height:32px;flex:none;margin-top:-3px}
+.logo{text-decoration:none;color:var(--ink);display:flex;align-items:center;gap:9px}.logo .mk{width:34px;height:34px;flex:none}.logo .wm{height:27px;width:auto;margin-top:3px}
 .logo i{display:none}
 .nav{display:flex;align-items:center;justify-content:center;gap:6px;flex:1}
 .nav>a,.nav>button{background:none;border:0;font:400 16px/1 Inter,sans-serif;color:#302b28;padding:8px 10px;border-radius:999px;cursor:pointer;text-decoration:none;display:flex;align-items:center;gap:8px;min-height:40px}
@@ -324,7 +324,7 @@ body.menu-open{overflow:hidden}
 .ftr .fh{font:500 15px Inter,sans-serif;color:#fff;margin:0 0 14px;letter-spacing:0}
 .ftr ul{list-style:none;padding:0;margin:0;display:grid;gap:10px;font-size:15px}
 .ftr a{text-decoration:none}.ftr a:hover{color:#fff}
-.ftr .logo{color:#fff;font-size:32px;gap:12px}.ftr .logo .mk{width:44px;height:44px}
+.ftr .logo{color:#fff;gap:12px}.ftr .logo .mk{width:46px;height:46px}.ftr .logo .wm{height:37px}
 .ftr .legal{grid-column:1/-1;border-top:1px solid #2c2826;padding:24px 0 40px;font-size:13px;color:#8a817a;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 @media(max-width:860px){.ftr .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}.ftr .wrap>div:first-child{grid-column:1/-1;border-right:0;border-bottom:1px solid #2c2826}.ftr .wrap>div+div{padding-left:0}.ftr .wrap>div{padding:28px 16px 20px 0}}
 
