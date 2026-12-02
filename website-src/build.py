@@ -14,8 +14,20 @@ DOT = {"ehr": ("var(--mint2)", "var(--teal)", "EH"), "rcm": ("var(--peri2)", "#4
 
 IMG_EXT = {}  # slug -> ext, filled in main() from what exists in OUT/img
 
-def img(slug):
-    return f"/img/{slug}.{IMG_EXT.get(slug, 'svg')}"
+REMOTE = {}
+_imf = os.path.join(SRC, "images.txt")
+if os.path.exists(_imf):
+    for _l in open(_imf):
+        if _l.strip():
+            _k, _u = _l.split()
+            REMOTE[_k] = _u
+
+def img(slug, w=1200):
+    if slug in IMG_EXT:
+        return f"/img/{slug}.{IMG_EXT[slug]}"
+    if slug in REMOTE:
+        return f"{REMOTE[slug]}?tr=w-{w},q-80,f-auto"
+    return f"/img/{slug}.svg"
 
 def placeholder(slug, color, label):
     """Warm abstract placeholder art until FLORA photography is generated."""
@@ -41,7 +53,7 @@ def header():
         pc += f'<a class="pcat" href="/platform/{c["slug"]}"><b>{dot(c["slug"])}{E(c["name"])}</b><span>{E(c["short"])}</span><em>{E(feats)}</em></a>'
     plat = f'''<div class="mega mega-plat" id="m-plat"><div class="wrap">{pc}<div class="mega-foot"><span class="muted small">Everything under one roof: one login, one patient timeline, one bill.</span><span class="btn-row"><a class="arrow" href="/try">Try the interactive demo</a></span></div></div></div>'''
     return f'''<header class="hdr"><div class="wrap">
-<a class="logo" href="/" aria-label="{BRAND} home"><i></i>{BRAND}</a>
+<a class="logo" href="/" aria-label="{BRAND} home">{BRAND}</a>
 <nav class="nav" aria-label="Main">
 <button type="button" data-mega="m-plat" aria-expanded="false" aria-controls="m-plat">Platform</button>
 <button type="button" data-mega="m-spec" aria-expanded="false" aria-controls="m-spec">Specialties</button>
@@ -56,7 +68,7 @@ def footer():
     top = ["primary-care", "functional-medicine", "dermatology", "med-spa", "behavioral-health", "veterinary"]
     sp = "".join(f'<li><a href="/specialties/{s}">{E(next(x["name"] for x in SPECIALTIES if x["slug"] == s))}</a></li>' for s in top)
     return f'''<footer class="ftr"><div class="wrap">
-<div class="stack"><a class="logo" href="/"><i></i>{BRAND}</a><p class="small">The AI-native operating system for medical practices. Everything under one roof.</p><a class="btn btn-cta" href="/demo">Book a demo</a></div>
+<div class="stack"><a class="logo" href="/">{BRAND}</a><p style="font-size:20px;color:#d8d1c8;max-width:20ch">The AI-native operating system for medical practices.</p></div>
 <div><h6>Platform</h6><ul>{plat}</ul></div>
 <div><h6>Specialties</h6><ul>{sp}<li><a href="/specialties">All specialties</a></li></ul></div>
 <div><h6>Get started</h6><ul><li><a href="/demo">Book a demo</a></li><li><a href="/trial">14-day free trial</a></li><li><a href="/try">Interactive demo</a></li><li><a href="/switch">Free data migration</a></li><li><a href="/pricing">Pricing</a></li></ul></div>
@@ -84,9 +96,9 @@ def player(scenes, label="Product walkthrough"):
     sc = "".join(f'<div class="scene" data-cap="{E(cap)}">{ui.SCREENS[k]()}</div>' for k, cap in scenes)
     return f'''<div class="player" aria-label="{E(label)}"><div class="screen">{sc}</div><div class="pbar"><button type="button" aria-label="Play walkthrough"></button><span class="pcap"></span><span class="ptrack"><i></i></span></div></div>'''
 
-def ctaband(h="See your whole practice under one roof.", p="Book a live walkthrough on your own workflows, or start a 14-day free trial today."):
+def ctaband(h="Run your whole practice under one roof.", p="Book a live walkthrough on your own workflows, or start a 14-day free trial today."):
     li = "".join(f'<li><span class="check"></span>{E(a)}</li>' for a, _ in OFFERS)
-    return f'''<section class="band"><div class="wrap"><div class="ctaband"><div class="stack"><h2>{E(h)}</h2><p class="lead">{E(p)}</p><div class="btn-row"><a class="btn btn-cta" href="/demo">Book a demo</a><a class="btn btn-ghost" href="/trial">Start free trial</a></div></div><ul>{li}</ul></div></div></section>'''
+    return f'''<section class="ctawrap"><div class="wrap"><div class="ctaband"><h2>{E(h)}</h2><p class="lead">{E(p)}</p><div class="btn-row"><a class="btn btn-ghost" href="/trial">Start free trial</a><a class="btn btn-cta" href="/demo">Book a demo</a></div><ul>{li}</ul></div></div></section>'''
 
 def spec_tiles(items):
     return '<div class="spec-grid">' + "".join(f'<a class="spec" href="/specialties/{s["slug"]}"><img src="{img(s["slug"])}" alt="" loading="lazy"><span>{E(s["name"])}<small>{E(s["hero"][:60].rsplit(" ",1)[0])}…</small></span></a>' for s in items) + "</div>"
@@ -95,61 +107,64 @@ TOOLS = ["EHR", "AI scribe", "Billing", "Clearinghouse", "Patient CRM", "Texting
 
 # ------------------------------------------------------------------ pages
 def home():
+    plat_steps = "".join(f'<div class="st{" on" if i==0 else ""}"><h4>{E(t)}</h4><p>{E(d)}</p></div>' for i,(t,d) in enumerate([
+        ("Your AI agents fill the schedule", "Voice and chat agents answer every call and text, and patients' own AI assistants can book through a secure API."),
+        ("The scribe writes the note", "Ambient AI drafts the chart, suggests codes and queues orders while you talk."),
+        ("The claim builds itself", "Codes flow from the note into a scrubbed claim. Patients pay their balance by text."),
+        ("The business runs in the same place", "Vendor bills, cards, budgets and supplies sit next to every visit and payment.")]))
+    bento = ""
+    for i, c in enumerate(CATEGORIES):
+        wide = " wide" if i == 0 else (" full" if i == 5 else "")
+        mini = f'<div class="mini">{ui.SCREENS[c["screen"]]()}</div>' if wide else ""
+        bento += f'<a class="bx{wide}" href="/platform/{c["slug"]}"><span class="ico">{DOT[c["slug"]][2]}</span><h3>{E(c["name"])}</h3><p>{E(c["lead"].split(". ")[0])}.</p><span class="arrow" style="color:#fff">See features</span>{mini}</a>'
+    sizes = [("SO","Solo practices","One login for everything, from the first call to the bank deposit."),("GR","Group practices","Shared schedules, templates and a single inbox across providers."),("ML","Multi-location","Budgets, reporting and permissions per location, rolled up."),("CP","Cash-pay clinics","Memberships, packages, retail and deposits in one checkout.")]
+    rows = [("One login for the EHR, billing, CRM, eRx, payments and finance.","15+ logins that don't talk to each other."),("Notes drafted by the AI scribe in the room.","Charting after hours."),("Claims built straight from the note.","Codes re-keyed into a separate billing system."),("Every text, call and message on one patient timeline.","Five inboxes and sticky notes."),("Supplements and products dispensed from the chart.","A separate store with its own login."),("Vendor bills, cards and budgets next to revenue.","Spreadsheets and three bank portals."),("Ask any question across the chart and the money.","Export, merge and guess.")]
+    ct = "".join(f'<div class="rw"><div><span class="ok"></span>{E(a)}</div><div><span class="no"></span>{E(b)}</div></div>' for a,b in rows)
     body = f'''
 <section class="hero"><div class="wrap">
-<div><h1>{E(HEADLINE)}</h1><p class="kicker">{E(KICKER)}</p><p class="lead">{E(SUBHEAD)}</p>
-<div class="btn-row"><a class="btn btn-cta" href="/demo">Book a demo</a><a class="btn btn-ghost" href="/try">Try it yourself</a></div>
-<p class="note">Free data migration · 14-day free trial, no credit card</p></div>
-<div class="hero-art"><div class="hero-photo"><img src="{img('hero')}" alt="A physician using ARIYA on a tablet in her clinic"></div>
-<div class="float f1">{ui.timeline()}</div><div class="float f2">{ui.assistant("Who owes over $200 and has a visit next week?")}</div><div class="float f3">{ui.payment()}</div></div>
-</div></section>
-{offers()}
-<section class="band"><div class="wrap roof">
-<div class="stack"><h2>Fifteen logins out. One roof in.</h2><p class="lead">The average practice pays for a separate EHR, scribe, billing service, texting app, phone system, portal, eRx tool, supplement store and bill-pay system. None of them talk. ARIYA replaces the stack with one platform and one patient timeline.</p>
-<div class="tools">{"".join(f'<span class="tool"><s>{t}</s></span>' for t in TOOLS)}</div></div>
-<div class="house"><h3>Everything under one roof</h3><p style="color:#cfe0dc;margin-top:8px">One login. One patient record. One bill. One AI that sees all of it.</p>
-<div class="rooms">{"".join(f'<a class="room" style="text-decoration:none" href="/platform/{c["slug"]}"><b>{E(c["name"])}</b>{E(c["short"])}</a>' for c in CATEGORIES)}</div></div>
-</div></section>
-<section class="band cream"><div class="wrap stack">
-<div class="center stack"><h2>Watch a day run itself</h2><p class="lead">From the first call to the paid claim and the paid vendor, every step happens in ARIYA.</p></div>
-<div style="max-width:980px;margin:36px auto 0">{player([("schedule","8:00 am · The AI agents booked and filled the day overnight"),("scribe","9:40 am · The scribe drafts the note while you talk"),("claims","9:45 am · Codes and claim go out from the visit"),("inbox","11:00 am · Every text, call and message in one inbox"),("dispense","11:20 am · Supplements ordered in one click"),("spend","4:00 pm · Bills approved, budgets on track"),("assistant","5:00 pm · Ask ARIYA anything about the day")])}</div>
-<p class="note center">Animated walkthrough with sample data.</p>
+<h1>{E(HEADLINE)}</h1><p class="kicker">{E(KICKER)}</p><p class="lead">{E(SUBHEAD)}</p>
+<div class="btn-row"><a class="btn btn-ghost" href="/try">Try the demo</a><a class="btn btn-cta" href="/demo">Book a demo</a></div>
+<p class="note">Live walkthrough · Free data migration · 14-day free trial</p></div>
+<div class="wrap"><div class="hero-art"><div class="hero-photo"><img src="{img('hero', 2000)}" alt="A physician using ARIYA in her clinic"></div>
+<div class="float f1">{ui.timeline()}</div><div class="float f2">{ui.assistant("Who owes over $200 and has a visit next week?")}</div><div class="float f3">{ui.payment()}</div></div></div>
+</section>
+<section class="strip"><div class="wrap"><p class="eyebrow">One platform replaces</p><div class="row">{"".join(f"<span>{t}</span>" for t in TOOLS)}</div></div></section>
+<section class="band cream"><div class="wrap">
+<div class="shead"><h2>Everything under one roof, from first call to paid claim</h2><p class="lead">ARIYA replaces the stack of disconnected tools with one AI-native platform and one patient timeline.</p></div>
+<div class="split"><div class="pcard">{ui.schedule()}{ui.scribe()}</div><div class="stepper">{plat_steps}<p style="margin-top:26px"><a class="btn btn-ghost" href="/try">See how it works</a></p></div></div>
 </div></section>
 <section class="band"><div class="wrap">
-<div class="stack" style="max-width:760px"><h2>Six products. One platform.</h2><p class="lead">Each one would be a company on its own. Under one roof they share the same patient, the same data and the same AI.</p></div>
-<div class="grid g3" style="margin-top:40px">{"".join(f'<a class="catcard c-{c["slug"]}" href="/platform/{c["slug"]}"><h3>{E(c["name"])}</h3><p>{E(c["lead"].split(". ")[0])}.</p><span class="arrow">See features</span><div class="mini">{ui.SCREENS[c["screen"]]()}</div></a>' for c in CATEGORIES)}</div>
+<div class="shead"><h2>Switch without the risk</h2><p class="lead">See it live, move your data for free, and try everything for 14 days.</p></div>
+</div>{offers()}<div class="wrap">
+<div class="feat" style="margin-top:96px"><div class="stack"><h3 style="font-size:clamp(28px,2.6vw,36px)">Ready for agentic scheduling</h3><p class="lead">ARIYA's voice and chat agents book, move and confirm visits around the clock. Outside AI assistants can book for patients through a secure booking API.</p><p><a class="btn btn-ghost" href="/platform/ai-assistant">Learn more</a></p></div><div class="pcard blush">{ui.schedule()}</div></div>
+<div class="feat rev"><div class="stack"><h3 style="font-size:clamp(28px,2.6vw,36px)">The record and the money, together</h3><p class="lead">Codes come from the note, claims come from the codes, and balances get collected by text. No re-keying, no separate billing system.</p><p><a class="btn btn-ghost" href="/platform/rcm">Learn more</a></p></div><div class="pcard mint">{ui.claims()}</div></div>
+<div class="feat"><div class="stack"><h3 style="font-size:clamp(28px,2.6vw,36px)">Prescribe and dispense in one click</h3><p class="lead">Send prescriptions, supplement protocols and products from the chart. Patients check out by text and refills run on auto-ship.</p><p><a class="btn btn-ghost" href="/platform/dispensing">Learn more</a></p></div><div class="pcard sand">{ui.dispense()}</div></div>
+</div></section>
+<section class="band dark"><div class="wrap">
+<div class="shead"><h2>Six products. One roof.</h2><p class="lead">Each would be a company on its own. Together they share one patient, one record and one AI.</p></div>
+<div class="bento">{bento}</div>
 </div></section>
 <section class="band cream"><div class="wrap">
-<div class="feat"><div class="stack"><h2>Ready for agentic scheduling</h2><p class="lead">Patients increasingly book through AI. ARIYA's own voice and chat agents answer every call and text, and outside AI assistants can book directly through a secure booking API.</p>
-<ul><li><span><b>24/7 voice and chat agents</b> book, move and confirm visits in your rules.</span></li><li><span><b>Open booking API</b> lets a patient's AI assistant find a slot and book it.</span></li><li><span><b>Gap filling</b> offers cancelled slots to the waitlist by text, automatically.</span></li></ul>
-<p style="margin-top:22px"><a class="arrow" href="/platform/ai-assistant">How the AI works</a></p></div>
-<div>{ui.schedule()}</div></div>
-<div class="feat rev"><div class="stack"><h2>The record and the money, together</h2><p class="lead">Because ARIYA holds the chart and the payments, nothing gets re-keyed. Codes come from the note, claims come from the codes, and patient balances get collected by text.</p>
-<ul><li><span><b>AI coding</b> from the visit note, with reasoning shown.</span></li><li><span><b>Text-to-pay</b> and cards on file for every patient.</span></li><li><span><b>Vendor bills</b> paid from the same place you get paid.</span></li></ul>
-<p style="margin-top:22px"><a class="arrow" href="/platform/rcm">Revenue cycle</a></p></div>
-<div>{ui.claims()}</div></div>
+<div class="shead"><h2>Watch a day run itself</h2><p class="lead">From the first call to the paid claim and the paid vendor, every step happens in ARIYA.</p></div>
+<div style="max-width:1000px;margin:0 auto">{player([("schedule","8:00 am · AI agents booked and filled the day overnight"),("scribe","9:40 am · The scribe drafts the note while you talk"),("claims","9:45 am · Codes and claim go out from the visit"),("inbox","11:00 am · Every text, call and message in one inbox"),("dispense","11:20 am · Supplements ordered in one click"),("spend","4:00 pm · Bills approved, budgets on track"),("assistant","5:00 pm · Ask ARIYA anything about the day")])}<p class="note center">Animated walkthrough with sample data.</p></div>
 </div></section>
 <section class="band"><div class="wrap">
-<div class="stack" style="max-width:760px"><h2>The old way vs. under one roof</h2></div>
-<div class="scroll" style="margin-top:32px"><table class="compare"><thead><tr><th style="width:24%"></th><th>Today, on 15 tools</th><th>{BRAND}</th></tr></thead><tbody>
-<tr><td><b>Charting</b></td><td>Typing notes after hours</td><td>Scribe drafts the note in the room</td></tr>
-<tr><td><b>Billing</b></td><td>Re-key codes into a billing system</td><td>Claims built from the note</td></tr>
-<tr><td><b>Patient messages</b></td><td>Five inboxes, nothing linked</td><td>One timeline per patient</td></tr>
-<tr><td><b>Supplements</b></td><td>Separate store and login</td><td>One-click protocols from the chart</td></tr>
-<tr><td><b>Vendors and spend</b></td><td>Spreadsheets and bank portals</td><td>Bills, cards and budgets built in</td></tr>
-<tr><td><b>Answers</b></td><td>Export, merge, guess</td><td>Ask in plain language</td></tr>
-</tbody></table></div></div></section>
+<div class="shead"><h2>Built for every specialty</h2><p class="lead">Licensed medical practices and cash-pay clinics on one platform, with templates, workflows and billing rules for each.</p></div>
+{spec_tiles([s for s in SPECIALTIES if s["slug"] in ["primary-care","functional-medicine","dermatology","med-spa","pediatrics","behavioral-health","weight-loss","veterinary"]])}
+<div class="chips c" style="margin-top:28px">{"".join(f'<a class="chip" href="/specialties/{s["slug"]}">{E(s["name"])}</a>' for s in SPECIALTIES)}</div>
+</div></section>
 <section class="band cream"><div class="wrap">
-<div class="stack" style="max-width:760px"><h2>Built for your specialty</h2><p class="lead">Licensed medical practices and cash-pay clinics alike. Each specialty gets its own templates, workflows and billing rules.</p></div>
-<div style="margin-top:36px">{spec_tiles([s for s in SPECIALTIES if s["slug"] in ["primary-care","functional-medicine","dermatology","med-spa","pediatrics","behavioral-health","weight-loss","veterinary"]])}</div>
-<div class="chips" style="margin-top:24px">{"".join(f'<a class="chip" href="/specialties/{s["slug"]}">{E(s["name"])}</a>' for s in SPECIALTIES)}</div>
+<div class="shead" style="margin-bottom:40px"><h2>Better for practices of every size</h2></div>
+<div class="grid g4">{"".join(f'<div class="wcard"><span class="ico">{i}</span><h4>{E(t)}</h4><p>{E(d)}</p></div>' for i,t,d in sizes)}</div>
 </div></section>
 <section class="band"><div class="wrap">
-<div class="feat"><div class="stack"><h2>Switching is free</h2><p class="lead">We move your patients, charts, documents, balances and schedules from your current systems for you, and train your team before go-live.</p><p style="margin-top:18px"><a class="arrow" href="/switch">How migration works</a></p></div>
-<div class="steps" style="grid-template-columns:minmax(0,1fr)">
-<div class="step"><div class="n">1</div><h4>Live walkthrough</h4><p>See ARIYA on your own workflows with a product expert.</p></div>
-<div class="step"><div class="n">2</div><h4>We migrate your data</h4><p>Our team exports, maps and imports everything. Free.</p></div>
-<div class="step"><div class="n">3</div><h4>Go live in weeks</h4><p>Training for every role, then one login for the whole practice.</p></div></div></div>
+<div class="shead"><h2>How {BRAND} compares to the 15-tool stack</h2><p class="lead">The way most practices run today wasn't built for practices.</p></div>
+<div class="ctable"><div class="hd"><div>{BRAND}</div><div>Today's tool stack</div></div>{ct}</div>
+<div class="btn-row c" style="margin-top:36px"><a class="btn btn-cta" href="/demo">Book a demo</a></div>
+</div></section>
+<section class="band cream"><div class="wrap">
+<div class="shead"><h2>Switching is free. We do the work.</h2><p class="lead">We migrate your patients, charts, documents, balances and schedules, then train your team before go-live.</p></div>
+<div class="steps"><div class="step"><div class="n">1</div><h4>Live walkthrough</h4><p>See ARIYA on your own workflows with a product expert.</p></div><div class="step"><div class="n">2</div><h4>We migrate your data</h4><p>Our team exports, maps and imports everything. Free.</p></div><div class="step"><div class="n">3</div><h4>Go live in weeks</h4><p>Training for every role, then one login for the whole practice.</p></div></div>
 </div></section>
 {ctaband()}'''
     page("/", f"{BRAND} · Your whole practice, under one roof", body)
