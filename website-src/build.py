@@ -179,6 +179,8 @@ def page(path, title, body, desc=SUBHEAD, ld=None, crumbs=None, image=None, og_t
     fp = os.path.join(OUT, path.strip("/"), "index.html") if path != "/" else os.path.join(OUT, "index.html")
     if path == "/404": fp = os.path.join(OUT, "404.html")
     os.makedirs(os.path.dirname(fp), exist_ok=True)
+    if APP_DEMO_URL:  # demo CTAs link straight into the real app
+        doc = doc.replace('href="/try"', f'href="{E(APP_DEMO_URL)}"')
     open(fp, "w").write(doc)
     if not noindex: PAGES.append((path, lastmod, priority))
 
@@ -433,11 +435,11 @@ def legal(path, title):
 APP_DEMO_URL = os.environ.get("APP_DEMO_URL", "").strip()  # public demo deployment of the real app, once approved
 
 def try_page():
-    if APP_DEMO_URL:
-        body = f'''<section style="background:var(--cream);padding:28px 0 12px"><div class="wrap" style="display:flex;flex-wrap:wrap;gap:16px;align-items:end;justify-content:space-between"><div><h1 style="font-size:clamp(30px,4vw,44px)">Try {BRAND} yourself</h1><p class="muted" style="margin-top:8px">The real {BRAND} app, running a demo practice with sample patients. Click anything.</p></div>
-<div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn btn-ghost" href="{E(APP_DEMO_URL)}" target="_blank" rel="noopener">Open full screen</a><a class="btn btn-cta" href="/demo">Book a demo</a></div></div></section>
-<section style="background:var(--cream);padding:8px 0 56px"><div class="wrap"><div class="appframe"><iframe src="{E(APP_DEMO_URL)}" title="{BRAND} demo app" loading="lazy" allow="clipboard-write"></iframe></div><p class="note">Demo with sample data. Nothing you do here is saved or sent.</p></div></section>'''
-        return page("/try", f"Interactive demo: try the practice platform | {BRAND}", body, "Click through the real ARIYA app running a demo practice with sample patients: AI scribe, claims, inbox, dispensing, finance and the AI assistant. No sign-up needed.", crumbs=[("Interactive demo", "/try")], priority=0.9)
+    if APP_DEMO_URL:  # old /try links hand off to the live demo app
+        u = E(APP_DEMO_URL)
+        body = f'''<section class="band"><div class="wrap center" style="max-width:640px"><h1 style="font-size:40px">Opening the {BRAND} demo</h1><p class="lead" style="margin-top:14px">The real {BRAND} app, running a demo practice with sample patients.</p><p style="margin-top:22px"><a class="btn btn-cta" href="{u}">Open the demo</a></p></div></section>
+<script>location.replace({json.dumps(APP_DEMO_URL)})</script>'''
+        return page("/try", f"Interactive demo | {BRAND}", body, "Open the ARIYA demo app with sample patients.", noindex=True)
     body = f'''<section style="background:var(--cream);padding:28px 0 12px"><div class="wrap" style="display:flex;flex-wrap:wrap;gap:16px;align-items:end;justify-content:space-between"><div><h1 style="font-size:clamp(30px,4vw,44px)">Try {BRAND} yourself</h1><p class="muted" style="margin-top:8px">A working demo practice with sample patients. Click anything.</p></div>
 <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><label class="small" for="dspec">Practice type</label><select id="dspec" class="btn btn-ghost" style="padding:0 16px"></select><button type="button" class="btn btn-ghost" id="tourbtn">Take the tour</button><a class="btn btn-cta" href="/demo">Book a demo</a></div></div></section>
 <section style="background:var(--cream);padding:8px 0 56px"><div class="wrap"><div id="app" class="app"><div class="formcard center" style="padding:60px 20px"><h3>The interactive demo is being built</h3><p class="muted" style="margin-top:10px">Check back shortly, or book a live walkthrough.</p></div></div><p class="note">Demo with sample data. Nothing you do here is saved or sent.</p></div></section>
