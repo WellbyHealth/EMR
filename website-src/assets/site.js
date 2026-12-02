@@ -176,8 +176,12 @@ const alertBox = (form, text) => { let p = form.querySelector('.form-err'); if (
       items.forEach((it, j) => { const on = i === j; it.classList.toggle('on', on); it.querySelector('button').setAttribute('aria-expanded', on); it.querySelector('.lay-p').hidden = !on; });
       screens.forEach((s, j) => { s.classList.toggle('on', i === j); s.setAttribute('aria-hidden', i !== j); });
     };
-    items.forEach((it, i) => it.querySelector('button').addEventListener('click', () => show(i)));
     const wide = matchMedia('(min-width:901px)');
+    const stage = root.querySelector('.lay-r'), home = stage.parentNode;
+    // on phones and iPads the product screen sits right under the open layer
+    const place = () => { if (wide.matches) { if (stage.parentNode !== home) home.appendChild(stage); } else items[cur].appendChild(stage); };
+    items.forEach((it, i) => it.querySelector('button').addEventListener('click', () => { show(i); place(); }));
+    wide.addEventListener('change', place); place();
     if ('IntersectionObserver' in window) {
       const io = new IntersectionObserver(es => { if (!wide.matches) return; es.forEach(e => { if (e.isIntersecting) show(items.indexOf(e.target)); }); }, { rootMargin: '-48% 0px -48% 0px' });
       items.forEach(it => io.observe(it));

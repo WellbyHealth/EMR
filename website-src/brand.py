@@ -1,4 +1,4 @@
-"""ARIYA brand: a pastel (sky to lavender to pink) rounded-square app icon with a dark ink single-storey "a" (was red until the Dec 2026 clay refresh), and a lowercase "ariya" wordmark.
+"""ARIYA brand: a sky blue rounded-square app icon with a white single-storey "a" (option A of the Dec 2026 clay refresh; was red before), and a lowercase "ariya" wordmark.
 Wordmark and icon letter are Inter Display SemiBold (single-storey a, cv11), converted to outlines."""
 ICON_A = "M520 21C658 21 773 -39 839 -159H842V0H1089V-1056H842V-909H838C773 -1021 655 -1077 518 -1077C247 -1077 63 -854 63 -529C63 -200 244 21 520 21ZM579 -190C423 -190 318 -310 318 -529C318 -747 423 -868 579 -868C744 -868 852 -734 852 -529C852 -323 744 -190 579 -190Z"
 ICON_T = "translate(14.89 47.69) scale(0.02971)"
@@ -10,8 +10,9 @@ INK = "#1C2340"
 _n = [0]
 def _grad(uid):
     return f'<defs><linearGradient id="ag{uid}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{G1}"/><stop offset=".55" stop-color="{G2}"/><stop offset="1" stop-color="{G3}"/></linearGradient></defs>'
+SKY = "#5B7BF0"
 def _tile(uid):
-    return f'{_grad(uid)}<rect width="64" height="64" rx="15" fill="url(#ag{uid})"/><path fill="{INK}" transform="{ICON_T}" d="{ICON_A}"/>'
+    return f'<rect width="64" height="64" rx="15" fill="{SKY}"/><path fill="#fff" transform="{ICON_T}" d="{ICON_A}"/>'
 
 FONT = "/usr/share/fonts/opentype/inter/InterDisplay-SemiBold.otf"
 
@@ -34,19 +35,12 @@ def draw_icon(im, x, y, n, radius=.234):
     from PIL import Image, ImageDraw, ImageFont
     S = n * 4
     hx = lambda h: tuple(int(h[i:i + 2], 16) for i in (1, 3, 5))
-    c1, c2, c3 = hx(G1), hx(G2), hx(G3)
-    g = Image.new("RGBA", (S, S))
-    gp = g.load()
-    for yy in range(S):
-        for xx in range(S):
-            k = (xx + yy) / (2 * S - 2)
-            a, b, f = (c1, c2, k / .55) if k < .55 else (c2, c3, (k - .55) / .45)
-            gp[xx, yy] = tuple(int(a[i] + (b[i] - a[i]) * f) for i in range(3)) + (255,)
+    g = Image.new("RGBA", (S, S), hx(SKY) + (255,))
     m = Image.new("L", (S, S), 0); ImageDraw.Draw(m).rounded_rectangle((0, 0, S - 1, S - 1), radius=int(S * radius), fill=255)
     t = Image.new("RGBA", (S, S), (0, 0, 0, 0)); t.paste(g, (0, 0), m); d = ImageDraw.Draw(t)
     f = ImageFont.truetype(FONT, int(S * .69))
     bb = d.textbbox((0, 0), "a", font=f, features=["cv11"])
-    d.text(((S - (bb[2] - bb[0])) / 2 - bb[0], (S - (bb[3] - bb[1])) / 2 - bb[1]), "a", font=f, fill=INK, features=["cv11"])
+    d.text(((S - (bb[2] - bb[0])) / 2 - bb[0], (S - (bb[3] - bb[1])) / 2 - bb[1]), "a", font=f, fill="white", features=["cv11"])
     t = t.resize((n, n), Image.LANCZOS)
     im.paste(t, (int(x), int(y)), t)
 
