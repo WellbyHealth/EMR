@@ -388,3 +388,5 @@ main:focus { outline: none }
 .brief-skel { display: flex; flex-direction: column; gap: 14px; padding-top: 6px }
 .brief-skel .sk { height: 30px; border-radius: 10px; background: linear-gradient(90deg, var(--line) 0%, rgba(43, 27, 6, .04) 50%, var(--line) 100%); background-size: 200% 100%; animation: sk 1.4s ease infinite }
 @keyframes sk { to { background-position: -200% 0 } }
+.demo-pill { white-space: nowrap }
+@media (max-width: 760px) { .demo-pill { font-size: 11px; padding: 3px 8px } }

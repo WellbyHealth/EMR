@@ -11,6 +11,7 @@ const REASON_TEXT: Record<NonNullable<AiResponse["reason"]>, string> = {
   error: "The AI service had a problem, so this is a sample answer. Try again.",
   refused: "The AI declined this request, so this is a sample answer",
   "rate-limited": "Too many AI requests in a minute, so this is a sample answer. Try again shortly.",
+  "demo-limit": "You've used today's live AI answers in this demo, so this is a sample answer. Live answers come back tomorrow.",
   invalid: "The AI answer didn't check out, so this is a sample answer",
   offline: "Couldn't reach ARIYA, so this is a sample answer. Check your connection.",
 };
