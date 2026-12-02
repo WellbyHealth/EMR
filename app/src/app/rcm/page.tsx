@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { useStore } from "@/lib/store";
+import { shortLink } from "@/lib/links";
 import { recordPayment } from "@/lib/ledger";
 import { cardVolume, paymentsLast, processingFee } from "@/lib/metrics";
 import { useQuery } from "@/lib/useQuery";
@@ -154,7 +155,7 @@ function ClaimDrawer({ c, onClose, move }: { c: Claim; onClose: () => void; move
 }
 
 function Payments() {
-  const { data, update, toast } = useStore();
+  const { data, specialty, update, toast } = useStore();
   const now = Date.now();
   const [tab, setTab] = useState<"payments" | "members" | "balances">("payments");
   const pt = (id: string) => data.patients.find((p) => p.id === id)!;
@@ -169,7 +170,7 @@ function Payments() {
   function textPay(id: string) {
     const p = pt(id);
     update((d) => {
-      d.threads.unshift({ id: uid("th"), patientId: id, subject: "Balance due", unread: false, status: "open", assignee: "Billing", priority: "normal", messages: [{ id: uid("m"), dir: "out", channel: "sms", author: "Billing", body: `Hi ${p.firstName}, you have a balance of ${money(p.balance, true)} at ${d.practice}. Pay here: ariya.pay/x${id}`, at: new Date().toISOString() }] });
+      d.threads.unshift({ id: uid("th"), patientId: id, subject: "Balance due", unread: false, status: "open", assignee: "Billing", priority: "normal", messages: [{ id: uid("m"), dir: "out", channel: "sms", author: "Billing", body: `Hi ${p.firstName}, you have a balance of ${money(p.balance, true)} at ${d.practice}. Pay here: ${shortLink("pay", id, specialty)}`, at: new Date().toISOString() }] });
     });
     toast(`Text-to-pay sent to ${p.pet?.owner ?? p.name} (simulated)`);
   }

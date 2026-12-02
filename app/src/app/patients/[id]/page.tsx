@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { use, useState } from "react";
 import { useStore } from "@/lib/store";
+import { shortLink } from "@/lib/links";
 import { recordPayment } from "@/lib/ledger";
 import { SPECIALTIES } from "@/lib/specialties";
 import { ago, date, money, time, uid } from "@/lib/format";
@@ -48,7 +49,7 @@ export default function PatientPage({ params }: { params: Promise<{ id: string }
         d.threads.unshift(t);
         return t;
       })();
-      th.messages.push({ id: uid("m"), dir: "out", channel: "sms", author: "Billing", body: `Hi ${p!.firstName}, you have a balance of ${money(p!.balance, true)} at ${d.practice}. Pay securely here: ariya.pay/x${p!.id}`, at: new Date().toISOString() });
+      th.messages.push({ id: uid("m"), dir: "out", channel: "sms", author: "Billing", body: `Hi ${p!.firstName}, you have a balance of ${money(p!.balance, true)} at ${d.practice}. Pay securely here: ${shortLink("pay", p!.id, specialty)}`, at: new Date().toISOString() });
     });
     toast(`Text-to-pay link sent to ${contactName} (simulated)`);
   }
@@ -85,6 +86,7 @@ export default function PatientPage({ params }: { params: Promise<{ id: string }
             <Link className="btn" href={`/inbox?p=${p.id}`}><Icon name="send" /> Message</Link>
             <Link className="btn" href={`/schedule?book=${p.id}`}><Icon name="plus" /> Book</Link>
             {upcoming[0] && <Link className="btn cta" href={`/visit/${upcoming[0].id}`}><Icon name="mic" /> Start visit</Link>}
+            <button className="btn" onClick={async () => { const url = shortLink("p", p.id, specialty); try { await navigator.clipboard.writeText(url); toast("Patient app link copied"); } catch { toast(url); } }}><Icon name="phoneapp" /> Copy app link</button>
             <button className="btn peri" onClick={() => ask(`Summarize everything about ${p.name}: clinical, messages, billing, and what we should do next.`)}>✦ Summarize</button>
           </div>
         </div>

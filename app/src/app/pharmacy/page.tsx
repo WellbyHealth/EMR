@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useStore } from "@/lib/store";
+import { shortLink } from "@/lib/links";
 import { recordPayment } from "@/lib/ledger";
 import { useQuery } from "@/lib/useQuery";
 import { SPECIALTIES } from "@/lib/specialties";
@@ -153,7 +154,7 @@ function RxDrawer({ patientId, onClose }: { patientId: string; onClose: () => vo
 }
 
 function RecDrawer({ patientId, onClose }: { patientId: string; onClose: () => void }) {
-  const { data, update, toast } = useStore();
+  const { data, specialty, update, toast } = useStore();
   const [pid, setPid] = useState(patientId);
   const [pick, setPick] = useState<string[]>(data.products.slice(0, 2).map((x) => x.id));
   const [autoship, setAutoship] = useState(true);
@@ -162,7 +163,7 @@ function RecDrawer({ patientId, onClose }: { patientId: string; onClose: () => v
     const p = data.patients.find((x) => x.id === pid)!;
     update((d) => {
       d.orders.unshift({ id: `ORD-${3300 + d.orders.length}`, patientId: pid, items: pick.map((id) => ({ productId: id, qty: 1 })), total, status: "recommended", at: new Date().toISOString(), autoship });
-      d.threads.unshift({ id: uid("th"), patientId: pid, subject: "Your recommended products", unread: false, status: "done", assignee: "Front desk", priority: "normal", messages: [{ id: uid("m"), dir: "out", channel: "sms", author: d.providers[0].name, body: `Hi ${p.firstName}, here are the products we discussed. Tap to order and we'll ship them to you: ariya.shop/r${pid}`, at: new Date().toISOString() }] });
+      d.threads.unshift({ id: uid("th"), patientId: pid, subject: "Your recommended products", unread: false, status: "done", assignee: "Front desk", priority: "normal", messages: [{ id: uid("m"), dir: "out", channel: "sms", author: d.providers[0].name, body: `Hi ${p.firstName}, here are the products we discussed. Tap to order and we'll ship them to you: ${shortLink("p", pid, specialty)}`, at: new Date().toISOString() }] });
     });
     toast("Recommendation texted with a one-tap checkout link (simulated)");
     onClose();

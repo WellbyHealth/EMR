@@ -45,7 +45,11 @@ export function BriefingCard() {
         <button className="btn sm ghost" onClick={run} disabled={busy}>{busy ? <span className="dots">Refreshing</span> : "Refresh"}</button>
       </div>
       {!b ? (
-        <div className="muted small"><span className="dots">ARIYA is reading your schedule, inbox, claims and books</span></div>
+        <div className="brief-skel" aria-busy="true">
+          <div className="muted small"><span className="dots">ARIYA is reading your schedule, inbox, claims and books</span></div>
+          {/* Placeholder rows hold the card's final height so the page doesn't jump when the briefing arrives. */}
+          {[0, 1, 2, 3, 4].map((i) => <div key={i} className="sk" aria-hidden="true" />)}
+        </div>
       ) : (
         <>
           <p className="brief-h">{b.headline}</p>

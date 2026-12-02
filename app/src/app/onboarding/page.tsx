@@ -8,6 +8,7 @@ import { SPECIALTIES, SPECIALTY_LIST } from "@/lib/specialties";
 import { stripeStatus, type StripeStatus } from "@/lib/pay-client";
 import { uid } from "@/lib/format";
 import type { Patient, SpecialtyId } from "@/lib/types";
+import { BrandLogo } from "@/components/Brand";
 
 const SOURCES: Record<string, string[]> = {
   insurance: ["athenahealth", "Tebra (Kareo)", "eClinicalWorks", "DrChrono", "Elation", "ModMed"],
@@ -116,7 +117,7 @@ export default function Onboarding() {
   return (
     <div className="ob">
       <header className="ob-top">
-        <Link href="/" className="logo">ARIYA</Link>
+        <Link href="/" className="logo" aria-label="ariya home"><BrandLogo size={28} /></Link>
         <span className="pill">Setup preview · sample data only</span>
         <Link href="/" className="btn ghost sm" style={{ marginLeft: "auto" }}>Exit</Link>
       </header>

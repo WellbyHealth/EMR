@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useStore } from "@/lib/store";
+import { shortLink } from "@/lib/links";
 import { useQuery } from "@/lib/useQuery";
 import { openSlots, mins, sameDay, type Slot } from "@/lib/slots";
 import { ago, date, time, uid } from "@/lib/format";
@@ -127,7 +128,7 @@ export default function Schedule() {
 }
 
 function BookModal({ init, onClose, onBooked }: { init: { patientId: string; slot?: Slot }; onClose: () => void; onBooked: (a: Appointment) => void }) {
-  const { data, update, toast } = useStore();
+  const { data, specialty, update, toast } = useStore();
   const [patientId, setPatientId] = useState(init.patientId);
   const [type, setType] = useState(data.visitTypes[0].name);
   const vt = data.visitTypes.find((v) => v.name === type)!;
@@ -140,9 +141,15 @@ function BookModal({ init, onClose, onBooked }: { init: { patientId: string; slo
     const a: Appointment = { id: uid("ap"), patientId, providerId: slot.providerId, start: slot.start, minutes: vt.minutes, type, status: "scheduled", source: "Front desk", room: "Room 1" };
     update((d) => {
       d.appointments.push(a);
-      d.activity.unshift({ at: new Date().toISOString(), text: `Booked ${d.patients.find((p) => p.id === patientId)!.name} for ${type}; confirmation texted`, module: "Scheduling" });
+      const pt = d.patients.find((p) => p.id === patientId)!;
+      d.activity.unshift({ at: new Date().toISOString(), text: `Booked ${pt.name} for ${type}; confirmation texted`, module: "Scheduling" });
+      const body = `Hi ${pt.pet ? pt.pet.owner.split(" ")[0] : pt.firstName}, you're booked at ${d.practice} for ${type.toLowerCase()} on ${date(a.start, { weekday: "short", month: "short", day: "numeric" })} at ${time(a.start)}. Check in ahead here: ${shortLink("intake", a.id, specialty)}`;
+      const msg = { id: uid("m"), dir: "out" as const, channel: "sms" as const, author: "ARIYA", body, at: new Date().toISOString(), ai: true };
+      const th = d.threads.find((t) => t.patientId === patientId && t.status === "open");
+      if (th) th.messages.push(msg);
+      else d.threads.unshift({ id: uid("th"), patientId, subject: "Appointment confirmation", messages: [msg], unread: false, status: "done", assignee: "Front desk", priority: "normal" });
     });
-    toast("Booked. Confirmation and intake forms texted (simulated).");
+    toast("Booked. Confirmation with a check-in link texted (simulated).");
     onBooked(a);
   }
 

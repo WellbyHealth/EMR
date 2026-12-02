@@ -1,9 +1,10 @@
 "use client";
 
-import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import { generate } from "./generate";
 import { SPECIALTIES } from "./specialties";
 import type { PracticeData, SpecialtyId } from "./types";
+import { BrandIcon } from "@/components/Brand";
 
 const VERSION = 5;
 const keyFor = (s: SpecialtyId) => `ariya:v${VERSION}:${s}`;
@@ -65,6 +66,9 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   const [askOpen, setAskOpen] = useState(false);
   const [askSeed, setAskSeed] = useState("");
   const [toastMsg, setToastMsg] = useState("");
+  // Latest practice and type, so switching practice types can save the one being left first.
+  const latest = useRef<{ data: PracticeData | null; specialty: SpecialtyId | null }>({ data: null, specialty: null });
+  useEffect(() => { latest.current = { data, specialty }; }, [data, specialty]);
 
   useEffect(() => {
     let s: SpecialtyId = "primary-care";
@@ -78,15 +82,26 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     setData(load(s));
   }, []);
 
+  // Save at most a few times a second (typing in a note or reply shouldn't rewrite the whole practice on every
+  // keystroke), and flush right away when the tab is hidden or closed.
   useEffect(() => {
     if (!data || !specialty) return;
-    try {
-      localStorage.setItem(keyFor(specialty), JSON.stringify({ day: new Date().toDateString(), data }));
-      localStorage.setItem(SPEC_KEY, specialty);
-    } catch {}
+    const save = () => {
+      try {
+        localStorage.setItem(keyFor(specialty), JSON.stringify({ day: new Date().toDateString(), data }));
+        localStorage.setItem(SPEC_KEY, specialty);
+      } catch {}
+    };
+    let pending = true;
+    const flush = () => { if (pending) { pending = false; save(); } };
+    const t = window.setTimeout(flush, 300);
+    window.addEventListener("pagehide", flush);
+    return () => { window.clearTimeout(t); window.removeEventListener("pagehide", flush); };
   }, [data, specialty]);
 
   const setSpecialty = useCallback((s: SpecialtyId) => {
+    const { data: d, specialty: cur } = latest.current;
+    if (d && cur) try { localStorage.setItem(keyFor(cur), JSON.stringify({ day: new Date().toDateString(), data: d })); } catch {}
     setSpec(s);
     setData(load(s));
   }, []);
@@ -124,7 +139,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   if (!value) {
     return (
       <div className="boot">
-        <div className="logo">ARIYA</div>
+        <BrandIcon size={56} title="ariya" />
       </div>
     );
   }

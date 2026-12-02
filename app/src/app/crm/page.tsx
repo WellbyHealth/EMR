@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { useStore } from "@/lib/store";
+import { shortLink } from "@/lib/links";
 import { money, uid } from "@/lib/format";
 import { callAi } from "@/lib/ai-client";
 import type { Campaign, Channel, Patient, PracticeData } from "@/lib/types";
@@ -90,7 +91,7 @@ export default function Crm() {
 }
 
 function CampaignDrawer({ init, onClose, onSave }: { init: Campaign | null; onClose: () => void; onSave: (c: Campaign) => void }) {
-  const { data } = useStore();
+  const { data, specialty } = useStore();
   const segKey = init && SEGMENTS.find((s) => s.key === init.segment) ? init.segment : "lapsed";
   const [seg, setSeg] = useState(segKey);
   const segment = SEGMENTS.find((s) => s.key === seg)!;
@@ -115,7 +116,7 @@ function CampaignDrawer({ init, onClose, onSave }: { init: Campaign | null; onCl
     setBusy(false);
   }
   const sample = consented[0] ?? members[0];
-  const preview = message.replace(/\{first\}/g, sample ? (sample.pet ? sample.pet.owner.split(" ")[0] : sample.firstName) : "Alex").replace(/\{pet\}/g, sample?.pet ? sample.name.split(" ")[0] : "your pet").replace(/\{link\}/g, "ariya.link/book");
+  const preview = message.replace(/\{first\}/g, sample ? (sample.pet ? sample.pet.owner.split(" ")[0] : sample.firstName) : "Alex").replace(/\{pet\}/g, sample?.pet ? sample.name.split(" ")[0] : "your pet").replace(/\{link\}/g, shortLink("book", sample?.id ?? "p1", specialty));
   const checks = [
     { ok: /stop/i.test(message), t: "Includes opt-out (Reply STOP)" },
     { ok: message.length > 0 && message.length <= 320, t: "Fits in 2 SMS segments" },

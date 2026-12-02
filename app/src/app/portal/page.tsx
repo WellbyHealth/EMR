@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useStore } from "@/lib/store";
+import { useDialog } from "@/lib/useDialog";
 import { recordPayment } from "@/lib/ledger";
 import { SPECIALTIES } from "@/lib/specialties";
 import { ago, date, money, time, uid } from "@/lib/format";
@@ -10,6 +11,7 @@ import { openSlots } from "@/lib/slots";
 import { startCheckout, stripeStatus, verifySession, type StripeStatus } from "@/lib/pay-client";
 import type { Appointment, Patient } from "@/lib/types";
 import { Icon } from "@/components/Icon";
+import { BrandIcon } from "@/components/Brand";
 
 type Tab = "home" | "book" | "messages" | "pay";
 
@@ -21,6 +23,8 @@ export default function Portal() {
   const [pid, setPid] = useState<string>("");
   const [tab, setTab] = useState<Tab>("home");
   const [intakeFor, setIntakeFor] = useState<string | null>(null);
+  // Opened from a texted link: show what the patient would see, without the staff preview controls.
+  const [viaLink, setViaLink] = useState(false);
   const [stripe, setStripe] = useState<StripeStatus | null>(null);
   const handled = useRef(false);
 
@@ -31,7 +35,10 @@ export default function Portal() {
     const q = new URLSearchParams(window.location.search);
     const fromUrl = q.get("p");
     const fallback = data.patients.find((p) => p.balance > 0 && upcomingFor(p.id).length) ?? data.patients.find((p) => upcomingFor(p.id).length) ?? data.patients[0];
-    setPid(fromUrl && data.patients.some((p) => p.id === fromUrl) ? fromUrl : fallback.id);
+    setViaLink(q.get("via") === "link");
+    const intakeAppt = data.appointments.find((a) => a.id === q.get("intake") && a.status === "scheduled");
+    setPid(intakeAppt ? intakeAppt.patientId : fromUrl && data.patients.some((p) => p.id === fromUrl) ? fromUrl : fallback.id);
+    if (intakeAppt && !intakeAppt.intake) setIntakeFor(intakeAppt.id);
     const t = q.get("tab") as Tab | null;
     if (t && ["home", "book", "messages", "pay"].includes(t)) setTab(t);
     stripeStatus().then(setStripe);
@@ -58,7 +65,7 @@ export default function Portal() {
       });
       setTab("pay");
       toast(`Payment of ${money(v.amount, true)} confirmed by Stripe (test mode)`);
-      window.history.replaceState(null, "", `/portal?p=${v.patientId}&tab=pay`);
+      window.history.replaceState(null, "", `/portal?p=${v.patientId}&tab=pay${q.get("via") ? "&via=link" : ""}`);
     });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [toast, update]);
@@ -66,7 +73,7 @@ export default function Portal() {
   useEffect(() => { if (tab === "messages") return; window.scrollTo(0, 0); document.querySelector(".ph-body")?.scrollTo(0, 0); }, [tab, pid]);
 
   const p = data.patients.find((x) => x.id === pid);
-  if (!p) return <div className="boot"><div className="logo">ARIYA</div></div>;
+  if (!p) return <div className="boot"><BrandIcon size={56} title="ariya" /></div>;
   const who = isVet ? p.pet!.owner : p.name;
   const first = who.split(" ")[0];
   const upcoming = upcomingFor(p.id);
@@ -79,10 +86,14 @@ export default function Portal() {
     <div className="portal">
       <div className="pv-bar">
         <span><b>Patient app preview</b> · sample data</span>
-        <select value={p.id} onChange={(e) => switchTo(e.target.value)} aria-label="View as">
-          {data.patients.map((x) => <option key={x.id} value={x.id}>{x.pet ? `${x.pet.owner} (${x.name})` : x.name}</option>)}
-        </select>
-        <Link href="/" className="pv-back">Staff app →</Link>
+        {!viaLink && (
+          <>
+            <select value={p.id} onChange={(e) => switchTo(e.target.value)} aria-label="View as">
+              {data.patients.map((x) => <option key={x.id} value={x.id}>{x.pet ? `${x.pet.owner} (${x.name})` : x.name}</option>)}
+            </select>
+            <Link href="/" className="pv-back">Staff app →</Link>
+          </>
+        )}
       </div>
 
       <div className="phone">
@@ -273,7 +284,7 @@ function Pay({ patient, stripe }: { patient: Patient; stripe: StripeStatus | nul
     setErr("");
     if (stripe?.mode === "test") {
       setBusy(true);
-      const e = await startCheckout({ patientId: patient.id, payer: patient.pet?.owner ?? patient.name, practice: data.practice, description: "Balance payment", amount: amt, returnPath: `/portal?p=${patient.id}` });
+      const e = await startCheckout({ patientId: patient.id, payer: patient.pet?.owner ?? patient.name, practice: data.practice, description: "Balance payment", amount: amt, returnPath: `/portal?p=${patient.id}${window.location.search.includes("via=link") ? "&via=link" : ""}` });
       if (e) { setErr(e); setBusy(false); }
       return;
     }
@@ -327,6 +338,7 @@ function Pay({ patient, stripe }: { patient: Patient; stripe: StripeStatus | nul
 }
 
 function Intake({ appt, patient, onClose }: { appt: Appointment; patient: Patient; onClose: () => void }) {
+  const dialogRef = useDialog<HTMLDivElement>(onClose);
   const { update, toast } = useStore();
   const [reason, setReason] = useState("");
   const [meds, setMeds] = useState(true);
@@ -347,8 +359,8 @@ function Intake({ appt, patient, onClose }: { appt: Appointment; patient: Patien
   return (
     <div className="sheet-wrap">
       <div className="scrim" onClick={onClose} />
-      <div className="sheet" role="dialog" aria-modal="true" aria-label="Intake">
-        <div className="row sb"><h2>Before your visit</h2><button className="btn ghost sm" onClick={onClose} aria-label="Close">✕</button></div>
+      <div className="sheet" role="dialog" aria-modal="true" aria-labelledby="intake-h" ref={dialogRef} tabIndex={-1}>
+        <div className="row sb"><h2 id="intake-h">Before your visit</h2><button className="btn ghost sm" onClick={onClose} aria-label="Close">✕</button></div>
         <p className="small muted" style={{ margin: "4px 0 14px" }}>{appt.type} · {date(appt.start, { weekday: "short", month: "short", day: "numeric" })} at {time(appt.start)}</p>
         <div className="stack s16">
           <label className="field"><span>What would you like to talk about{isVet ? ` for ${patient.name}` : ""}?</span><textarea className="in" rows={3} value={reason} onChange={(e) => setReason(e.target.value)} placeholder={isVet ? "Symptoms, behavior changes, questions…" : "Symptoms, questions, refills…"} /></label>

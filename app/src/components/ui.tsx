@@ -1,6 +1,9 @@
 "use client";
 
+import { useId } from "react";
 import { initials } from "@/lib/format";
+import { useDialog } from "@/lib/useDialog";
+import { lastAiReason, reasonText } from "@/lib/ai-client";
 import type { ApptStatus, Channel } from "@/lib/types";
 
 export const STATUS_PILL: Record<ApptStatus, string> = { scheduled: "", "checked-in": "peri", "in-room": "warn", done: "ok", "no-show": "bad", cancelled: "bad" };
@@ -49,12 +52,14 @@ export function PageHead({ title, sub, children }: { title: string; sub?: string
 }
 
 export function Drawer({ title, onClose, children, footer }: { title: React.ReactNode; onClose: () => void; children: React.ReactNode; footer?: React.ReactNode }) {
+  const ref = useDialog<HTMLDivElement>(onClose);
+  const id = useId();
   return (
     <>
       <div className="scrim" onClick={onClose} />
-      <div className="drawer" role="dialog" aria-modal="true">
+      <div className="drawer" role="dialog" aria-modal="true" aria-labelledby={id} ref={ref} tabIndex={-1}>
         <div className="dh">
-          <h2>{title}</h2>
+          <h2 id={id}>{title}</h2>
           <button className="btn ghost sm" onClick={onClose} aria-label="Close">✕</button>
         </div>
         <div className="db">{children}</div>
@@ -65,12 +70,14 @@ export function Drawer({ title, onClose, children, footer }: { title: React.Reac
 }
 
 export function Modal({ title, onClose, children }: { title: string; onClose: () => void; children: React.ReactNode }) {
+  const ref = useDialog<HTMLDivElement>(onClose);
+  const id = useId();
   return (
     <>
       <div className="scrim" onClick={onClose} />
-      <div className="modal" role="dialog" aria-modal="true">
+      <div className="modal" role="dialog" aria-modal="true" aria-labelledby={id} ref={ref} tabIndex={-1}>
         <div className="row sb" style={{ marginBottom: 14 }}>
-          <h2>{title}</h2>
+          <h2 id={id}>{title}</h2>
           <button className="btn ghost sm" onClick={onClose} aria-label="Close">✕</button>
         </div>
         {children}
@@ -81,5 +88,6 @@ export function Modal({ title, onClose, children }: { title: string; onClose: ()
 
 export function LiveTag({ live }: { live: boolean | null }) {
   if (live === null) return null;
-  return <span className={`pill ${live ? "ok" : ""}`} title={live ? "Generated live by Claude" : "AI keys not configured; showing a canned response"}>{live ? "Live AI" : "Demo AI"}</span>;
+  const why = live ? "Generated live by Claude" : reasonText(lastAiReason());
+  return <span className={`pill ${live ? "ok" : ""}`} title={why} aria-label={`${live ? "Live AI" : "Demo AI"}: ${why}`}>{live ? "Live AI" : lastAiReason() && lastAiReason() !== "no-key" ? "Sample answer" : "Demo AI"}</span>;
 }

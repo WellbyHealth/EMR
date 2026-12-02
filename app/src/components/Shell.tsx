@@ -4,17 +4,21 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import { useStore } from "@/lib/store";
+import { useDialog } from "@/lib/useDialog";
 import { SPECIALTY_LIST, SPECIALTIES } from "@/lib/specialties";
 import type { SpecialtyId } from "@/lib/types";
 import { Icon } from "./Icon";
 import { AskDrawer } from "./AskDrawer";
 import { Avatar } from "./ui";
+import { BrandIcon, BrandLogo } from "@/components/Brand";
 
 export function Shell({ children }: { children: React.ReactNode }) {
-  const { data, specialty, setSpecialty, setAskOpen, toastMsg, reset } = useStore();
+  const { data, specialty, setSpecialty, setAskOpen, toastMsg } = useStore();
   const path = usePathname();
   const router = useRouter();
   const [menu, setMenu] = useState(false);
+  // On phones and tablets the menu opens as a drawer, so it behaves like a dialog while open.
+  const menuRef = useDialog<HTMLElement>(() => setMenu(false), menu);
   const [q, setQ] = useState("");
   const [hl, setHl] = useState(0);
   const cfg = SPECIALTIES[specialty];
@@ -61,24 +65,25 @@ export function Shell({ children }: { children: React.ReactNode }) {
   ];
   const on = (href: string) => (href === "/" ? path === "/" : path.startsWith(href));
   // The patient app and onboarding are full-screen experiences without the staff navigation.
-  const bare = path.startsWith("/portal") || path.startsWith("/onboarding");
+  const bare = /^\/(portal|onboarding|book|pay\/|intake\/|msg\/|p\/)/.test(path);
 
   if (bare) {
     return (
       <>
         {children}
         <AskDrawer />
-        {toastMsg && <div className="toast" role="status">{toastMsg}</div>}
+        <div className="toast-live" role="status" aria-live="polite">{toastMsg && <div className="toast">{toastMsg}</div>}</div>
       </>
     );
   }
 
   return (
     <div className="shell">
+      <a href="#main" className="skip">Skip to content</a>
       {menu && <div className="scrim" onClick={() => setMenu(false)} />}
-      <aside className={`side ${menu ? "open" : ""}`}>
+      <aside className={`side ${menu ? "open" : ""}`} ref={menuRef} aria-label="Menu" {...(menu ? { role: "dialog", "aria-modal": true } : {})}>
         <div className="row sb side-head">
-          <Link href="/" className="logo"><span className="lbl">ARIYA</span><span className="mark">A</span></Link>
+          <Link href="/" className="logo" aria-label="ariya, go to Today"><span className="lbl"><BrandLogo size={28} /></span><span className="mark"><BrandIcon size={34} /></span></Link>
           <button className="btn ghost sm menu-btn" onClick={() => setMenu(false)} aria-label="Close menu"><Icon name="close" /></button>
         </div>
         <button className="btn ghost sm rail-btn" onClick={() => setMenu(true)} aria-label="Expand menu" title="Practice type and full menu"><Icon name="menu" /></button>
@@ -89,26 +94,26 @@ export function Shell({ children }: { children: React.ReactNode }) {
           </select>
           <div className="pr">{data.practice}</div>
         </div>
-        <nav className="nav">
+        <nav className="nav" aria-label="Modules">
           {nav.map((n) => (
             <div key={n.href} className={n.group ? "grp" : undefined}>
               {n.group && <h5>{n.group}</h5>}
-              <Link href={n.href} className={on(n.href) ? "on" : ""} title={n.label}>
+              <Link href={n.href} className={on(n.href) ? "on" : ""} title={n.label} aria-label={n.badge ? `${n.label}, ${n.badge} need attention` : n.label} aria-current={on(n.href) ? "page" : undefined} onClick={() => setMenu(false)}>
                 <Icon name={n.icon} />
                 <span className="lbl">{n.label}</span>
-                {!!n.badge && <span className="badge">{n.badge}</span>}
+                {!!n.badge && <span className="badge" aria-hidden="true">{n.badge}</span>}
               </Link>
             </div>
           ))}
           <h5>Assistant</h5>
-          <a href="#" title="Ask ARIYA" onClick={(e) => { e.preventDefault(); setAskOpen(true); }}>
+          <a href="#" role="button" title="Ask ARIYA" aria-label="Ask ARIYA" onClick={(e) => { e.preventDefault(); setMenu(false); setAskOpen(true); }}>
             <Icon name="ask" /> <span className="lbl">Ask ARIYA</span> <span className="tiny muted kbd" style={{ marginLeft: "auto" }}>⌘J</span>
           </a>
         </nav>
         <div className="foot">
           Prototype with fictional sample data. No real patient information.
           <br />
-          <button className="btn ghost sm" style={{ padding: "4px 0", marginTop: 6 }} onClick={() => { reset(); router.push("/"); }}>Reset sample data</button>
+          <Link href="/settings" className="btn ghost sm" style={{ padding: "4px 0", marginTop: 6 }} onClick={() => setMenu(false)}>Reset sample data…</Link>
         </div>
       </aside>
       <div className="main">
@@ -151,22 +156,22 @@ export function Shell({ children }: { children: React.ReactNode }) {
           </button>
           <Avatar name={data.providers[0].name.replace("Dr. ", "")} />
         </header>
-        {children}
+        <main id="main" tabIndex={-1}>{children}</main>
       </div>
       <nav className="tabbar" aria-label="Main">
         {[nav[0], nav[2], nav[3], nav[1]].map((n) => (
-          <Link key={n.href} href={n.href} className={on(n.href) ? "on" : ""}>
+          <Link key={n.href} href={n.href} className={on(n.href) ? "on" : ""} aria-current={on(n.href) ? "page" : undefined}>
             <span className="ti"><Icon name={n.icon} />{!!n.badge && <span className="badge">{n.badge}</span>}</span>
             <span>{n.href === "/patients" ? (cfg.kind === "vet" ? "Patients" : n.label) : n.label}</span>
           </Link>
         ))}
-        <button className={menu ? "on" : ""} onClick={() => setMenu(true)}>
+        <button className={menu ? "on" : ""} onClick={() => setMenu(true)} aria-expanded={menu} aria-label="More: all modules and settings">
           <span className="ti"><Icon name="menu" />{!!((nav[4].badge ?? 0) + (nav[7].badge ?? 0)) && <span className="badge dot" />}</span>
           <span>More</span>
         </button>
       </nav>
       <AskDrawer />
-      {toastMsg && <div className="toast" role="status">{toastMsg}</div>}
+      <div className="toast-live" role="status" aria-live="polite">{toastMsg && <div className="toast">{toastMsg}</div>}</div>
     </div>
   );
 }

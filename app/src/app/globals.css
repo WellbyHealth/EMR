@@ -1,11 +1,11 @@
 /* ARIYA app — same Thatch-like system as the marketing site: warm paper, brown-black ink, periwinkle accents, red pill CTA */
 :root {
   --paper: #fcfbf8; --cream: #f8f4ee; --sand: #efe8dc; --white: #fff;
-  --ink: #261703; --ink2: rgba(48, 43, 40, .8); --mute: rgba(48, 43, 40, .6); --line: rgba(43, 27, 6, .1); --line2: rgba(43, 27, 6, .18);
+  --ink: #261703; --ink2: rgba(48, 43, 40, .8); --mute: rgba(48, 43, 40, .74); --line: rgba(43, 27, 6, .1); --line2: rgba(43, 27, 6, .18);
   --night: #151312; --night2: #1c1918; --on-night: #f3efe8; --on-night2: #b9b1a8;
   --peri: #7e7dff; --peri2: #d9ddff; --peri3: #eef0ff; --violet: #473ab7; --plum: #a64c88; --blush: #fde7f1;
   --teal: #0b413b; --mint: #b4d2cd; --mint2: #e3efec;
-  --cta: #e5131d; --cta2: #c80d16; --ok: #1f8a5b; --ok2: #e3f3ea; --warn: #b7700e; --warn2: #fbf0dc; --bad: #c2412d; --bad2: #fbe6e1;
+  --cta: #e5131d; --cta2: #c80d16; --ok: #17704a; --ok2: #e3f3ea; --warn: #8f560a; --warn2: #fbf0dc; --bad: #a83524; --bad2: #fbe6e1;
   --r: 18px; --shadow: 0 1px 2px rgba(38, 23, 3, .05), 0 12px 32px -16px rgba(38, 23, 3, .22);
   --side: 248px;
   color-scheme: light;
@@ -21,7 +21,8 @@ button, input, select, textarea { font: inherit; color: inherit }
 button { cursor: pointer }
 :focus-visible { outline: 3px solid var(--peri); outline-offset: 2px; border-radius: 8px }
 .boot { height: 100vh; display: grid; place-items: center }
-.logo { font: 700 22px/1 "Inter Tight", Inter, sans-serif; letter-spacing: .08em; color: var(--cta) }
+.logo { display: inline-flex; align-items: center; line-height: 0 }
+.logo .lbl, .logo .mark { line-height: 0 }
 
 /* shell */
 .shell { display: grid; grid-template-columns: var(--side) minmax(0, 1fr); min-height: 100vh }
@@ -210,7 +211,7 @@ table.t { width: 100%; border-collapse: collapse }
   .side:not(.open) { padding: 16px 10px; align-items: center; overflow-x: hidden }
   .side:not(.open) .logo .lbl, .side:not(.open) .spec, .side:not(.open) .foot, .side:not(.open) .nav h5, .side:not(.open) .nav .lbl, .side:not(.open) .nav .kbd { display: none }
   .side:not(.open) .logo { padding: 4px 0 }
-  .side:not(.open) .logo .mark { display: inline }
+  .side:not(.open) .logo .mark { display: inline-flex }
   .side:not(.open) .side-head { justify-content: center }
   .side:not(.open) .btn.rail-btn { display: inline-flex; width: 44px; height: 44px; padding: 0 }
   .side:not(.open) .nav { gap: 6px; align-items: center }
@@ -370,3 +371,20 @@ table.t { width: 100%; border-collapse: collapse }
 .ob-nav { border-top: 1px solid var(--line); padding-top: 16px; margin-top: 4px }
 .note-warn, .note-ok { padding: 12px 14px; border-radius: 14px; background: var(--warn2); color: #6b4308 } .note-ok { background: var(--ok2); color: var(--ok) }
 @media (max-width: 760px) { .ob-card { padding: 20px 16px; border-radius: 0; border-left: 0; border-right: 0 } .ob-top { padding: 12px 16px } .ob-steps { justify-content: flex-start } .ob .in { font-size: 16px } }
+
+/* accessibility */
+.skip { position: absolute; left: 12px; top: -60px; z-index: 200; background: var(--ink); color: var(--paper); padding: 10px 16px; border-radius: 999px; font-weight: 600 }
+.skip:focus { top: 12px }
+main:focus { outline: none }
+.toast-live:empty { display: none }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; scroll-behavior: auto !important }
+}
+@media (hover: none) and (pointer: coarse) {
+  .btn.sm { min-height: 36px }
+  .tabs button { min-height: 40px }
+}
+#main { min-width: 0; flex: 1; display: flex; flex-direction: column }
+.brief-skel { display: flex; flex-direction: column; gap: 14px; padding-top: 6px }
+.brief-skel .sk { height: 30px; border-radius: 10px; background: linear-gradient(90deg, var(--line) 0%, rgba(43, 27, 6, .04) 50%, var(--line) 100%); background-size: 200% 100%; animation: sk 1.4s ease infinite }
+@keyframes sk { to { background-position: -200% 0 } }
