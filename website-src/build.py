@@ -7,6 +7,7 @@ import ui
 from brand import logo_html, icon_svg, draw_icon, draw_word, FAVICON_SVG, LOGO_SVG
 from blog import POSTS
 import more
+from showcase import showcase, layers, feature_index
 
 OUT = sys.argv[1] if len(sys.argv) > 1 else "dist"
 SRC = os.path.dirname(os.path.abspath(__file__))
@@ -66,7 +67,7 @@ def header():
     for c in CATEGORIES:
         feats = " · ".join(f[0] for f in c["features"])
         pc += f'<a class="pcat" href="/platform/{c["slug"]}"><b>{dot(c["slug"])}{E(c["name"])}</b><span>{E(c["short"])}</span><em>{E(feats)}</em></a>'
-    plat = f'''<div class="mega mega-plat" id="m-plat"><div class="wrap">{pc}<div class="mega-foot"><span class="muted small">Everything under one roof: one login, one patient timeline, one bill.</span><span class="btn-row"><a class="arrow" href="/replace-your-stack">What it replaces</a><a class="arrow" href="/roi">ROI calculator</a><a class="arrow" href="/try">Try the interactive demo</a></span></div></div></div>'''
+    plat = f'''<div class="mega mega-plat" id="m-plat"><div class="wrap">{feature_index("fx fx-mega")}<div class="mega-foot"><span class="muted small">Everything under one roof: one login, one patient timeline, one bill.</span><span class="btn-row"><a class="arrow" href="/replace-your-stack">What it replaces</a><a class="arrow" href="/roi">ROI calculator</a><a class="arrow" href="/try">Try the interactive demo</a></span></div></div></div>'''
     return f'''<header class="hdr"><div class="wrap">
 <a class="logo" href="/" aria-label="{BRAND} home">{logo_html()}<span class="sr">{BRAND}</span></a>
 <nav class="nav" aria-label="Main">
@@ -127,12 +128,12 @@ def og_card(path, headline, kicker):
     W, H = 1200, 630
     im = Image.new("RGB", (W, H)); d = ImageDraw.Draw(im)
     for y in range(H):
-        t = y / H; d.line([(0, y), (W, y)], fill=tuple(int(a * (1 - t) + b * t) for a, b in zip((228, 232, 239), (248, 244, 238))))
+        t = y / H; d.line([(0, y), (W, y)], fill=tuple(int(a * (1 - t) + b * t) for a, b in zip((221, 231, 253), (240, 246, 236))))
     draw_icon(im, 80, 56, 56); d = ImageDraw.Draw(im)
-    draw_word(d, 150, 50, 50, "#261703")
+    draw_word(d, 150, 50, 50, "#1C2340")
     if kicker:
         kf = ImageFont.truetype(F + "Inter-SemiBold.otf", 22); kw = d.textlength(kicker.upper(), font=kf) + 36
-        d.rounded_rectangle((80, 138, 80 + kw, 180), radius=21, fill="#fde7f1"); d.text((98, 146), kicker.upper(), font=kf, fill="#8b3770")
+        d.rounded_rectangle((80, 138, 80 + kw, 180), radius=21, fill="#ECE6FB"); d.text((98, 146), kicker.upper(), font=kf, fill="#5B3FA8")
     size = 76
     while True:
         f = ImageFont.truetype(F + "InterDisplay-Medium.otf", size); words, lines, cur = headline.split(), [], ""
@@ -143,10 +144,10 @@ def og_card(path, headline, kicker):
         lines.append(cur)
         if len(lines) <= 3 or size <= 48: break
         size -= 6
-    d.multiline_text((80, 214), "\n".join(lines[:4]), font=f, fill="#261703", spacing=int(size * .16))
-    d.rounded_rectangle((80, 520, 330, 580), radius=30, fill="#e5131d")
+    d.multiline_text((80, 214), "\n".join(lines[:4]), font=f, fill="#1C2340", spacing=int(size * .16))
+    d.rounded_rectangle((80, 520, 330, 580), radius=30, fill="#1C2340")
     bf = ImageFont.truetype(F + "Inter-Medium.otf", 24); d.text((205 - d.textlength("Book a demo", font=bf) / 2, 535), "Book a demo", font=bf, fill="white")
-    d.text((360, 535), "Your whole practice, under one roof." if path != "/" else "AI EHR, billing, CRM, dispensing and finance in one.", font=ImageFont.truetype(F + "Inter-Regular.otf", 26), fill="#5a524b")
+    d.text((360, 535), "Your whole practice, under one roof." if path != "/" else "AI EHR, billing, CRM, dispensing and finance in one.", font=ImageFont.truetype(F + "Inter-Regular.otf", 26), fill="#4A5272")
     im.save(fp, optimize=True)
     return f"{SITE}/og/{name}.png"
 
@@ -171,7 +172,7 @@ def page(path, title, body, desc=SUBHEAD, ld=None, crumbs=None, image=None, og_t
 <title>{E(title)}</title><meta name="description" content="{E(desc)}">{robots}<link rel="canonical" href="{url}">
 <meta property="og:type" content="{og_type}"><meta property="og:site_name" content="{BRAND}"><meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta property="og:url" content="{url}"><meta property="og:image" content="{E(image)}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/png"><meta property="og:image:alt" content="{E(headline)}"><meta name="twitter:image:alt" content="{E(headline)}"><meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{E(title)}"><meta name="twitter:description" content="{E(desc)}"><meta name="twitter:image" content="{E(image)}">
-<meta name="theme-color" content="#fcfbf8"><link rel="alternate" type="application/rss+xml" title="{BRAND} blog" href="/blog/rss.xml">
+<meta name="theme-color" content="#F6F8FC"><link rel="alternate" type="application/rss+xml" title="{BRAND} blog" href="/blog/rss.xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preconnect" href="https://media.flora.ai" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/site.css?v={V('site.css')}"><link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><meta name="apple-mobile-web-app-title" content="{BRAND}"><meta name="application-name" content="{BRAND}"><meta name="format-detection" content="telephone=no">{ldtags}</head><body>
@@ -198,7 +199,7 @@ def ctaband(h="Run your whole practice under one roof.", p="Book a live walkthro
     return f'''<section class="ctawrap"><div class="wrap"><div class="ctaband"><h2>{E(h)}</h2><p class="lead">{E(p)}</p><div class="btn-row"><a class="btn btn-ghost" href="/trial">Start free trial</a><a class="btn btn-cta" href="/demo">Book a demo</a></div><ul>{li}</ul></div></div></section>'''
 
 def spec_tiles(items):
-    return '<div class="spec-grid">' + "".join(f'<a class="spec" href="/specialties/{s["slug"]}"><img src="{img(s["slug"], 600)}" alt="{E(s["name"])}" loading="lazy" decoding="async" width="600" height="750"><span>{E(s["name"])}<small>{E(s["hero"][:60].rsplit(" ",1)[0])}…</small></span></a>' for s in items) + "</div>"
+    return '<div class="spec-grid">' + "".join(f'<a class="spec" href="/specialties/{s["slug"]}"><img src="{img(s["slug"], 600)}" alt="" loading="lazy" decoding="async" width="600" height="450"><span>{E(s["name"])}<small>{E(s["hero"][:60].rsplit(" ",1)[0])}…</small></span></a>' for s in items) + "</div>"
 
 TOOLS = ["EHR", "AI scribe", "Billing", "Clearinghouse", "Patient CRM", "Texting", "Phones and voicemail", "Fax", "Patient portal", "Online booking", "E-prescribing", "Supplement dispensary", "Bill pay", "Procurement", "Business banking", "Reporting"]
 
@@ -213,22 +214,23 @@ def home():
     for i, c in enumerate(CATEGORIES):
         wide = " wide" if i == 0 else (" full" if i == 5 else "")
         mini = f'<div class="mini">{ui.SCREENS[c["screen"]]()}</div>' if wide else ""
-        bento += f'<a class="bx{wide}" href="/platform/{c["slug"]}"><span class="ico">{DOT[c["slug"]][2]}</span><h3>{E(c["name"])}</h3><p>{E(c["lead"].split(". ")[0])}.</p><span class="arrow" style="color:#fff">See features</span>{mini}</a>'
+        bento += f'<a class="bx{wide} t-{c["slug"]}" href="/platform/{c["slug"]}"><img class="art" src="{img("clay-" + c["slug"], 640)}" alt="" loading="lazy" decoding="async" width="640" height="480"><h3>{E(c["name"])}</h3><p>{E(c["lead"].split(". ")[0])}.</p><span class="arrow">See features</span>{mini}</a>'
     sizes = [("SO","Solo practices","One login for everything, from the first call to the bank deposit."),("GR","Group practices","Shared schedules, templates and a single inbox across providers."),("ML","Multi-location","Budgets, reporting and permissions per location, rolled up."),("CP","Cash-pay clinics","Memberships, packages, retail and deposits in one checkout.")]
     rows = [("One login for the EHR, billing, CRM, eRx, payments and finance.","15+ logins that don't talk to each other."),("Notes drafted by the AI scribe in the room.","Charting after hours."),("Claims built straight from the note.","Codes re-keyed into a separate billing system."),("Every text, call and message on one patient timeline.","Five inboxes and sticky notes."),("Supplements and products dispensed from the chart.","A separate store with its own login."),("Vendor bills, cards and budgets next to revenue.","Spreadsheets and three bank portals."),("Ask any question across the chart and the money.","Export, merge and guess.")]
     ct = "".join(f'<div class="rw"><div><span class="ok"></span>{E(a)}</div><div><span class="no"></span>{E(b)}</div></div>' for a,b in rows)
     body = f'''
-<section class="hero"><div class="wrap">
-<h1>{E(HEADLINE)}</h1><p class="kicker">{E(KICKER)}</p><p class="lead">{E(SUBHEAD)}</p>
-<div class="btn-row"><a class="btn btn-ghost" href="/try">Try the demo</a><a class="btn btn-cta" href="/demo">Book a demo</a></div>
-<p class="note">Live walkthrough · Free data migration · 14-day free trial</p></div>
-<div class="wrap"><div class="hero-art"><div class="hero-photo"><img src="{img('hero', 2000)}" srcset="{img('hero', 800)} 800w, {img('hero', 1400)} 1400w, {img('hero', 2000)} 2000w" sizes="(max-width:1240px) 100vw, 1200px" alt="A physician using ARIYA in her clinic" fetchpriority="high" decoding="async" width="2000" height="1000"></div>
-<div class="float f1">{ui.timeline()}</div><div class="float f2">{ui.assistant("Who owes over $200 and has a visit next week?")}</div><div class="float f3">{ui.payment()}</div></div></div>
+<section class="hero clay"><div class="scene"><img src="{img('clay-hero', 2400)}" srcset="{img('clay-hero', 900)} 900w, {img('clay-hero', 1600)} 1600w, {img('clay-hero', 2400)} 2400w" sizes="100vw" alt="Clay illustration of a medical practice under one red roof, with the front desk, exam room, pharmacy and office inside, and the phone, calendar, messages, payments, prescriptions and stethoscope floating around it" fetchpriority="high" decoding="async" width="2400" height="1018"></div>
+<div class="wrap hero-copy"><h1>{E(HEADLINE)}</h1><div class="hero-side"><p class="kicker">{E(KICKER)}</p><p class="lead">{E(SUBHEAD)}</p>
+<div class="btn-row"><a class="btn btn-cta" href="/demo">Book a demo</a><a class="btn btn-ghost" href="/try">Try the demo</a></div>
+<p class="note">Live walkthrough · Free data migration · 14-day free trial</p></div></div>
+<div class="wrap"><div class="hero-peek"><div class="float f1">{ui.timeline()}</div><div class="float f2">{ui.assistant("Who owes over $200 and has a visit next week?")}</div><div class="float f3">{ui.payment()}</div></div></div>
 </section>
 <section class="strip"><div class="wrap"><p class="eyebrow">One platform replaces</p><div class="row">{"".join(f"<span>{t}</span>" for t in TOOLS)}</div></div></section>
-<section class="band cream"><div class="wrap">
-<div class="shead"><h2>Everything under one roof, from first call to paid claim</h2><p class="lead">ARIYA replaces the stack of disconnected tools with one AI-native platform and one patient timeline.</p></div>
-<div class="split"><div class="pcard">{ui.schedule()}{ui.scribe()}</div><div class="stepper">{plat_steps}<p style="margin-top:26px"><a class="btn btn-ghost" href="/try">See how it works</a></p></div></div>
+{showcase()}
+{layers(img('clay-hero', 1600))}
+<section class="band cream fx-band"><div class="wrap">
+<div class="shead"><p class="tagpill"><span>Everything included</span></p><h2>Every tool the practice runs on</h2><p class="lead">Thirty features across the front desk, the exam room and the back office, all on one record.</p></div>
+{feature_index()}
 </div></section>
 <section class="band"><div class="wrap">
 <div class="shead"><h2>Switch without the risk</h2><p class="lead">See it live, move your data for free, and try everything for 14 days.</p></div>
@@ -237,8 +239,8 @@ def home():
 <div class="feat rev"><div class="stack"><h3 style="font-size:clamp(28px,2.6vw,36px)">The record and the money, together</h3><p class="lead">Codes come from the note, claims come from the codes, and balances get collected by text. No re-keying, no separate billing system.</p><p><a class="btn btn-ghost" href="/platform/rcm">Learn more<span class="sr"> about the record and the money, together</span></a></p></div><div class="pcard mint">{ui.claims()}</div></div>
 <div class="feat"><div class="stack"><h3 style="font-size:clamp(28px,2.6vw,36px)">Prescribe and dispense in one click</h3><p class="lead">Send prescriptions, supplement protocols and products from the chart. Patients check out by text and refills run on auto-ship.</p><p><a class="btn btn-ghost" href="/platform/dispensing">Learn more<span class="sr"> about prescribe and dispense in one click</span></a></p></div><div class="pcard sand">{ui.dispense()}</div></div>
 </div></section>
-<section class="band dark"><div class="wrap">
-<div class="shead"><h2>Six products. One roof.</h2><p class="lead">Each would be a company on its own. Together they share one patient, one record and one AI.</p></div>
+<section class="band clay-bento"><div class="wrap">
+<div class="shead"><p class="tagpill"><span>The platform</span></p><h2>Six products. One roof.</h2><p class="lead">Each would be a company on its own. Together they share one patient, one record and one AI.</p></div>
 <div class="bento">{bento}</div>
 </div></section>
 <section class="band cream"><div class="wrap">
@@ -278,7 +280,7 @@ def category(c):
     body = f'''
 <section class="phead"><div class="wrap"><div><div class="crumbs"><a href="/">Home</a> / Platform</div><h1 style="font-size:clamp(38px,5vw,60px)">{E(c["name"])}</h1><p class="kicker" style="font-size:22px;color:var(--teal2);margin-top:14px">{E(c["short"])}</p><p class="lead">{E(c["lead"])}</p>
 <div class="btn-row"><a class="btn btn-cta" href="/demo">Book a demo</a><a class="btn btn-ghost" href="/try">Try the demo</a></div></div>
-<div>{ui.SCREENS[c["screen"]]()}</div></div></section>
+<div class="stage t-{c["slug"]}"><img class="stage-art" src="{img("clay-" + c["slug"], 720)}" alt="" decoding="async" width="720" height="540">{ui.SCREENS[c["screen"]]()}</div></div></section>
 <section class="band"><div class="wrap"><div class="feat"><div class="stack"><h2>The problem</h2><p class="lead">{E(c["problem"])}</p><p class="lead">In {BRAND}, {E(c["name"].lower() if c["slug"]!="ehr" else "the EHR")} shares one patient record with everything else, so nothing is re-keyed and nothing falls through the cracks.</p></div>
 <div>{player([(s, cap) for s, cap in zip(shots, ["See it in action", "Connected to the patient timeline", "Ask ARIYA about it"])], c["name"] + " walkthrough")}</div></div></div></section>
 <section class="band cream"><div class="wrap"><h2>What's included</h2><div class="pains" style="margin-top:32px">{feats}</div></div></section>
@@ -289,6 +291,7 @@ def category(c):
 
 def platform_index():
     body = f'''<section class="phead"><div class="wrap"><div><div class="crumbs"><a href="/">Home</a> / Platform</div><h1 style="font-size:clamp(38px,5vw,60px)">One platform for the whole practice</h1><p class="lead">Six products that would each be a company on their own, built as one.</p><div class="btn-row"><a class="btn btn-cta" href="/demo">Book a demo</a><a class="btn btn-ghost" href="/try">Try the demo</a></div></div><div>{ui.timeline()}</div></div></section>
+{layers(img('clay-hero', 1600))}<section class="band cream fx-band"><div class="wrap"><div class="shead"><h2>Every feature, by team</h2></div>{feature_index()}</div></section>
 <section class="band"><div class="wrap"><div class="grid g3">{"".join(f'<a class="catcard c-{c["slug"]}" href="/platform/{c["slug"]}"><h3>{E(c["name"])}</h3><p>{E(c["short"])}</p><ul class="small" style="margin:0;padding-left:18px;color:var(--ink2)">{"".join(f"<li>{E(f[0])}</li>" for f in c["features"])}</ul><span class="arrow">See features</span></a>' for c in CATEGORIES)}</div></div></section>{ctaband()}'''
     page("/platform", f"All-in-one medical practice software platform | {BRAND}", body, "One platform for the whole medical practice: AI EHR and scribe, billing and RCM, patient CRM, e-prescribing and dispensing, ops and finance, and an AI assistant.", crumbs=[("Platform", "/platform")], priority=0.9)
 
@@ -322,7 +325,7 @@ def specialty(s):
 <section class="phead"><div class="wrap"><div><div class="crumbs"><a href="/">Home</a> / <a href="/specialties">Specialties</a> / {E(s["group"])}</div>
 <h1 style="font-size:clamp(36px,5vw,58px)">{BRAND} for {E(s["name"].lower() if s["slug"] not in ("ent",) else s["name"])}</h1><p class="lead">{E(s["hero"])} Your EHR, billing, patient messages, prescribing, payments and finances, all under one roof.</p>
 <div class="btn-row"><a class="btn btn-cta" href="/demo?specialty={s["slug"]}">Book a demo</a><a class="btn btn-ghost" href="/trial">Start free trial</a></div></div>
-<div class="phead-img"><img src="{img(s["slug"], 1000)}" srcset="{img(s["slug"], 600)} 600w, {img(s["slug"], 1000)} 1000w" sizes="(max-width:860px) 100vw, 50vw" alt="{E(s["name"])} practice using {BRAND}" fetchpriority="high" decoding="async" width="1000" height="850"><div class="float">{ui.timeline(meta=s["name"] + " · sample patient", visit=s["workflows"][0])}</div></div></div></section>
+<div class="phead-img"><img src="{img(s["slug"], 1000)}" srcset="{img(s["slug"], 600)} 600w, {img(s["slug"], 1000)} 1000w" sizes="(max-width:860px) 100vw, 50vw" alt="Clay illustration for {E(s["name"].lower() if s["slug"] != "ent" else s["name"])}" fetchpriority="high" decoding="async" width="1000" height="850"><div class="float">{ui.timeline(meta=s["name"] + " · sample patient", visit=s["workflows"][0])}</div></div></div></section>
 <section class="band"><div class="wrap"><h2>What gets in the way</h2><div class="pains" style="margin-top:28px">{pains}</div></div></section>
 <section class="band cream"><div class="wrap"><div class="feat"><div class="stack"><h2>Built for how {E(s["name"].split(" and ")[0].lower())} works</h2><ul>{wf}<li><span><b>Getting paid:</b> {money}</span></li></ul><p style="margin-top:20px"><a class="arrow" href="/try">Try the {E(s["name"].lower())} demo</a></p></div>
 <div>{player([("scribe","The scribe writes your " + s["name"].lower() + " note"),("timeline","Every visit, message and payment in one timeline"),("claims" if not s["cash"] else "payment","Getting paid, automatically"),("assistant","Ask ARIYA about your practice")], s["name"] + " walkthrough")}</div></div></div></section>
@@ -507,7 +510,7 @@ def icons():
     for n in (192, 512): mk(n, .22).save(os.path.join(OUT, "assets", f"icon-{n}.png"))
     mk(512, 0).convert("RGB").save(os.path.join(OUT, "assets", "icon-maskable-512.png"))
     mk(64, .22).save(os.path.join(OUT, "favicon.ico"), sizes=[(16, 16), (32, 32), (48, 48)])
-    open(os.path.join(OUT, "site.webmanifest"), "w").write(json.dumps({"name": f"{BRAND}: your whole practice, under one roof", "short_name": BRAND, "start_url": "/", "display": "browser", "background_color": "#fcfbf8", "theme_color": "#fcfbf8",
+    open(os.path.join(OUT, "site.webmanifest"), "w").write(json.dumps({"name": f"{BRAND}: your whole practice, under one roof", "short_name": BRAND, "start_url": "/", "display": "browser", "background_color": "#F6F8FC", "theme_color": "#F6F8FC",
         "icons": [{"src": "/assets/icon-192.png", "sizes": "192x192", "type": "image/png"}, {"src": "/assets/icon-512.png", "sizes": "512x512", "type": "image/png"}, {"src": "/assets/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}]}, indent=1))
 
 def seo_files():

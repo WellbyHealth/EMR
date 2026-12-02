@@ -130,3 +130,61 @@ const alertBox = (form, text) => { let p = form.querySelector('.form-err'); if (
   };
   root.addEventListener('input', calc); root.addEventListener('change', calc); calc();
 })();
+{
+  // use-case carousel: pill tabs that slide sideways and swap the panel below
+  document.querySelectorAll('[data-uc]').forEach(root => {
+    const tabs = [...root.querySelectorAll('.uc-tab')], strip = root.querySelector('.uc-tabs');
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let timer = null, touched = false;
+    const show = (i, focus) => {
+      tabs.forEach((t, j) => {
+        const on = i === j;
+        t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1;
+        document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+      });
+      const t = tabs[i];
+      strip.scrollTo({ left: t.offsetLeft - (strip.clientWidth - t.offsetWidth) / 2, behavior: reduce ? 'auto' : 'smooth' });
+      if (focus) t.focus({ preventScroll: true });
+    };
+    const stop = () => { touched = true; clearInterval(timer); };
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => { stop(); show(i); });
+      t.addEventListener('keydown', e => {
+        const k = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+        if (k) { e.preventDefault(); stop(); show((i + k + tabs.length) % tabs.length, true); }
+        if (e.key === 'Home' || e.key === 'End') { e.preventDefault(); stop(); show(e.key === 'Home' ? 0 : tabs.length - 1, true); }
+      });
+    });
+    root.addEventListener('pointerenter', () => clearInterval(timer));
+    root.addEventListener('pointerleave', () => { if (!touched && !reduce) start(); });
+    root.addEventListener('focusin', stop);
+    const cur = () => tabs.findIndex(t => t.getAttribute('aria-selected') === 'true');
+    const start = () => { clearInterval(timer); timer = setInterval(() => { if (!document.hidden) show((cur() + 1) % tabs.length); }, 6000); };
+    if (!reduce && 'IntersectionObserver' in window) {
+      new IntersectionObserver(([en]) => { if (touched) return; en.isIntersecting ? start() : clearInterval(timer); }, { threshold: .35 }).observe(root);
+    }
+    requestAnimationFrame(() => show(0));
+  });
+}
+{
+  // platform layers: click a layer (or scroll past it on desktop) to swap the product screen
+  document.querySelectorAll('[data-layers]').forEach(root => {
+    const items = [...root.querySelectorAll('.lay-i')], screens = [...root.querySelectorAll('.lay-s')];
+    let cur = 0;
+    const show = i => {
+      if (i === cur) return; cur = i;
+      items.forEach((it, j) => { const on = i === j; it.classList.toggle('on', on); it.querySelector('button').setAttribute('aria-expanded', on); it.querySelector('.lay-p').hidden = !on; });
+      screens.forEach((s, j) => { s.classList.toggle('on', i === j); s.setAttribute('aria-hidden', i !== j); });
+    };
+    const wide = matchMedia('(min-width:901px)');
+    const stage = root.querySelector('.lay-r'), home = stage.parentNode;
+    // on phones and iPads the product screen sits right under the open layer
+    const place = () => { if (wide.matches) { if (stage.parentNode !== home) home.appendChild(stage); } else items[cur].appendChild(stage); };
+    items.forEach((it, i) => it.querySelector('button').addEventListener('click', () => { show(i); place(); }));
+    wide.addEventListener('change', place); place();
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver(es => { if (!wide.matches) return; es.forEach(e => { if (e.isIntersecting) show(items.indexOf(e.target)); }); }, { rootMargin: '-48% 0px -48% 0px' });
+      items.forEach(it => io.observe(it));
+    }
+  });
+}

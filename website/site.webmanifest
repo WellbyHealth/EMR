@@ -3,8 +3,8 @@
  "short_name": "ARIYA",
  "start_url": "/",
  "display": "browser",
- "background_color": "#fcfbf8",
- "theme_color": "#fcfbf8",
+ "background_color": "#F6F8FC",
+ "theme_color": "#F6F8FC",
  "icons": [
   {
    "src": "/assets/icon-192.png",

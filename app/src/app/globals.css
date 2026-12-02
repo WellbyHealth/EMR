@@ -1,12 +1,12 @@
 /* ARIYA app — same Thatch-like system as the marketing site: warm paper, brown-black ink, periwinkle accents, red pill CTA */
 :root {
   --paper: #fcfbf8; --cream: #f8f4ee; --sand: #efe8dc; --white: #fff;
-  --ink: #261703; --ink2: rgba(48, 43, 40, .8); --mute: rgba(48, 43, 40, .74); --line: rgba(43, 27, 6, .1); --line2: rgba(43, 27, 6, .18);
+  --ink: #261703; --ink2: rgba(28, 35, 64, .8); --mute: rgba(28, 35, 64, .74); --line: rgba(28, 35, 64, .1); --line2: rgba(28, 35, 64, .18);
   --night: #151312; --night2: #1c1918; --on-night: #f3efe8; --on-night2: #b9b1a8;
   --peri: #7e7dff; --peri2: #d9ddff; --peri3: #eef0ff; --violet: #473ab7; --plum: #a64c88; --blush: #fde7f1;
   --teal: #0b413b; --mint: #b4d2cd; --mint2: #e3efec;
   --cta: #e5131d; --cta2: #c80d16; --ok: #17704a; --ok2: #e3f3ea; --warn: #8f560a; --warn2: #fbf0dc; --bad: #a83524; --bad2: #fbe6e1;
-  --r: 18px; --shadow: 0 1px 2px rgba(38, 23, 3, .05), 0 12px 32px -16px rgba(38, 23, 3, .22);
+  --r: 18px; --shadow: 0 1px 2px rgba(28, 35, 64, .05), 0 12px 32px -16px rgba(28, 35, 64, .22);
   --side: 248px;
   color-scheme: light;
 }
@@ -34,8 +34,8 @@ button { cursor: pointer }
 .spec .pr { font-size: 13px; color: var(--ink2) }
 .nav { display: flex; flex-direction: column; gap: 2px }
 .nav h5 { margin: 12px 10px 4px; font: 500 11px/1 Inter, sans-serif; letter-spacing: .1em; text-transform: uppercase; color: var(--mute) }
-.nav a { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 10px; color: #302b28; font-size: 14.5px }
-.nav a:hover { background: rgba(38, 23, 3, .05) }
+.nav a { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 10px; color: #2A3150; font-size: 14.5px }
+.nav a:hover { background: rgba(28, 35, 64, .05) }
 .nav a.on { background: var(--ink); color: var(--paper) }
 .nav a .ico { width: 18px; height: 18px; flex: none; opacity: .85 }
 .nav a .badge { margin-left: auto }
@@ -54,7 +54,7 @@ button { cursor: pointer }
 .phead .sub { color: var(--mute); margin-top: 6px }
 
 /* building blocks */
-.card { background: var(--white); border: 1px solid var(--line); border-radius: var(--r); padding: 18px; box-shadow: 0 1px 2px rgba(38, 23, 3, .03) }
+.card { background: var(--white); border: 1px solid var(--line); border-radius: var(--r); padding: 18px; box-shadow: 0 1px 2px rgba(28, 35, 64, .03) }
 .card.pad0 { padding: 0 }
 .card > h2, .card > .ch { margin-bottom: 12px }
 .ch { display: flex; align-items: center; justify-content: space-between; gap: 10px }
@@ -76,7 +76,7 @@ button { cursor: pointer }
 .btn.cta { background: var(--cta); border-color: var(--cta); color: #fff } .btn.cta:hover { background: var(--cta2) }
 .btn.ink { background: var(--ink); border-color: var(--ink); color: var(--paper) } .btn.ink:hover { background: #3a2a14 }
 .btn.peri { background: var(--peri3); border-color: var(--peri2); color: var(--violet) }
-.btn.ghost { border-color: transparent; background: transparent } .btn.ghost:hover { background: rgba(38, 23, 3, .05) }
+.btn.ghost { border-color: transparent; background: transparent } .btn.ghost:hover { background: rgba(28, 35, 64, .05) }
 .btn.sm { min-height: 30px; padding: 5px 12px; font-size: 13px }
 .btn:disabled { opacity: .5; cursor: default }
 .pill { display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px; border-radius: 999px; font-size: 12px; font-weight: 500; background: var(--cream); color: var(--ink2); white-space: nowrap; border: 1px solid var(--line) }
@@ -126,7 +126,7 @@ table.t { width: 100%; border-collapse: collapse }
 .inbox .col:last-child { border-right: 0 }
 .inbox .conv { background: var(--cream); display: flex; flex-direction: column }
 .thr { display: block; padding: 12px 16px; border-bottom: 1px solid var(--line); cursor: pointer; width: 100%; text-align: left; background: none; border-left: 0; border-right: 0; border-top: 0 }
-.thr:hover { background: rgba(38, 23, 3, .03) } .thr.on { background: var(--white); box-shadow: inset 3px 0 0 var(--cta) }
+.thr:hover { background: rgba(28, 35, 64, .03) } .thr.on { background: var(--white); box-shadow: inset 3px 0 0 var(--cta) }
 .thr .s { font-size: 13px; color: var(--ink2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
 .thr.unread .n { font-weight: 700 }
 .msgs { flex: 1; overflow: auto; padding: 20px 24px; display: flex; flex-direction: column; gap: 12px }
@@ -159,7 +159,7 @@ table.t { width: 100%; border-collapse: collapse }
 
 /* drawer + modal */
 .scrim { position: fixed; inset: 0; background: rgba(21, 19, 18, .35); z-index: 60 }
-.drawer { position: fixed; top: 0; right: 0; bottom: 0; width: min(520px, 100vw); background: var(--paper); z-index: 61; display: flex; flex-direction: column; box-shadow: -20px 0 60px -20px rgba(38, 23, 3, .4) }
+.drawer { position: fixed; top: 0; right: 0; bottom: 0; width: min(520px, 100vw); background: var(--paper); z-index: 61; display: flex; flex-direction: column; box-shadow: -20px 0 60px -20px rgba(28, 35, 64, .4) }
 .drawer .dh { display: flex; align-items: center; justify-content: space-between; padding: 16px 20px; border-bottom: 1px solid var(--line) }
 .drawer .db { flex: 1; overflow: auto; padding: 18px 20px }
 .drawer .df { padding: 12px 20px; border-top: 1px solid var(--line) }
@@ -219,7 +219,7 @@ table.t { width: 100%; border-collapse: collapse }
   .side:not(.open) .nav a .ico { width: 21px; height: 21px }
   .side:not(.open) .nav a .badge { position: absolute; top: 3px; right: 1px; min-width: 18px; height: 18px; font-size: 10.5px; padding: 0 5px }
   .side:not(.open) .nav > div.grp:not(:first-child) { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line) }
-  .side.open { position: fixed; left: 0; top: 0; z-index: 70; width: 272px; box-shadow: 20px 0 60px -20px rgba(38, 23, 3, .4) }
+  .side.open { position: fixed; left: 0; top: 0; z-index: 70; width: 272px; box-shadow: 20px 0 60px -20px rgba(28, 35, 64, .4) }
   .side.open .btn.menu-btn { display: inline-flex }
   .page { padding: 22px 22px 56px }
   .top { padding: 10px 22px }
@@ -234,7 +234,7 @@ table.t { width: 100%; border-collapse: collapse }
 @media (max-width: 760px) {
   .shell { grid-template-columns: minmax(0, 1fr) }
   .side { position: fixed; left: 0; top: 0; z-index: 70; width: 280px; max-width: 86vw; transform: translateX(-100%); transition: transform .2s; padding-bottom: calc(18px + env(safe-area-inset-bottom)) }
-  .side.open { transform: none; box-shadow: 20px 0 60px -20px rgba(38, 23, 3, .4) }
+  .side.open { transform: none; box-shadow: 20px 0 60px -20px rgba(28, 35, 64, .4) }
   .side .btn.menu-btn { display: inline-flex }
   .top .btn.menu-btn { display: none }
   .top { padding: 8px 14px; padding-top: calc(8px + env(safe-area-inset-top)); gap: 8px }
@@ -282,7 +282,7 @@ table.t { width: 100%; border-collapse: collapse }
   .timeline > div { grid-template-columns: 30px minmax(0, 1fr); }
   .timeline > div > :nth-child(3) { grid-column: 2 }
   /* bottom tab bar */
-  .tabbar { display: grid; grid-template-columns: repeat(5, 1fr); position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; background: rgba(252, 251, 248, .94); backdrop-filter: blur(14px); border-top: 1px solid var(--line); padding: 6px 4px calc(6px + env(safe-area-inset-bottom)) }
+  .tabbar { display: grid; grid-template-columns: repeat(5, 1fr); position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; background: rgba(255, 255, 255, .94); backdrop-filter: blur(14px); border-top: 1px solid var(--line); padding: 6px 4px calc(6px + env(safe-area-inset-bottom)) }
   .tabbar a, .tabbar button { display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 5px 0; border: 0; background: none; font-size: 11px; font-weight: 500; color: var(--mute); border-radius: 12px }
   .tabbar .on { color: var(--ink) }
   .tabbar .on .ti { background: var(--ink); color: var(--paper) }
@@ -319,7 +319,7 @@ table.t { width: 100%; border-collapse: collapse }
 .pv-bar { width: 100%; display: flex; align-items: center; gap: 12px; padding: 10px 16px; background: var(--night); color: var(--on-night); font-size: 13px; flex-wrap: wrap; position: sticky; top: 0; z-index: 40 }
 .pv-bar select { background: var(--night2); color: var(--on-night); border: 1px solid rgba(255,255,255,.2); border-radius: 999px; padding: 5px 10px; max-width: 56vw }
 .pv-back { margin-left: auto; color: #fff; font-weight: 600 }
-.phone { width: 100%; max-width: 430px; background: var(--paper); margin-top: 22px; border-radius: 34px; box-shadow: 0 30px 80px -30px rgba(38,23,3,.45), 0 0 0 10px #fff; min-height: 760px; display: flex; flex-direction: column; position: relative; overflow: hidden }
+.phone { width: 100%; max-width: 430px; background: var(--paper); margin-top: 22px; border-radius: 34px; box-shadow: 0 30px 80px -30px rgba(28,35,64,.45), 0 0 0 10px #fff; min-height: 760px; display: flex; flex-direction: column; position: relative; overflow: hidden }
 .ph-head { display: flex; justify-content: space-between; align-items: center; padding: 22px 20px 10px }
 .ph-head h2 { font-size: 24px }
 .ph-body { flex: 1; padding: 8px 16px 96px; overflow-y: auto }
@@ -335,7 +335,7 @@ table.t { width: 100%; border-collapse: collapse }
 .slots button small { font-weight: 400; font-size: 11px; color: var(--mute); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100% }
 .slots button.on { background: var(--ink); color: var(--paper); border-color: var(--ink) } .slots button.on small { color: var(--on-night2) }
 .ph-sticky { position: sticky; bottom: 76px; background: linear-gradient(180deg, transparent, var(--paper) 30%); padding-top: 14px }
-.ph-tabs { position: absolute; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: repeat(4, 1fr); background: rgba(252, 251, 248, .96); border-top: 1px solid var(--line); padding: 8px 6px calc(10px + env(safe-area-inset-bottom)); backdrop-filter: blur(12px) }
+.ph-tabs { position: absolute; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: repeat(4, 1fr); background: rgba(255, 255, 255, .96); border-top: 1px solid var(--line); padding: 8px 6px calc(10px + env(safe-area-inset-bottom)); backdrop-filter: blur(12px) }
 .ph-tabs button { border: 0; background: none; display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 11px; font-weight: 500; color: var(--mute) }
 .ph-tabs .ti { position: relative; display: grid; place-items: center; width: 46px; height: 28px; border-radius: 999px }
 .ph-tabs .ti .ico { width: 20px; height: 20px }
@@ -386,7 +386,57 @@ main:focus { outline: none }
 }
 #main { min-width: 0; flex: 1; display: flex; flex-direction: column }
 .brief-skel { display: flex; flex-direction: column; gap: 14px; padding-top: 6px }
-.brief-skel .sk { height: 30px; border-radius: 10px; background: linear-gradient(90deg, var(--line) 0%, rgba(43, 27, 6, .04) 50%, var(--line) 100%); background-size: 200% 100%; animation: sk 1.4s ease infinite }
+.brief-skel .sk { height: 30px; border-radius: 10px; background: linear-gradient(90deg, var(--line) 0%, rgba(28, 35, 64, .04) 50%, var(--line) 100%); background-size: 200% 100%; animation: sk 1.4s ease infinite }
 @keyframes sk { to { background-position: -200% 0 } }
 .demo-pill { white-space: nowrap }
 @media (max-width: 760px) { .demo-pill { font-size: 11px; padding: 3px 8px } }
+
+/* =====================================================================
+   PASTEL CLAY LAYER (Dec 2026): matches the marketing site.
+   Cool off-white canvas, floating white sidebar and top bar, borderless
+   soft-shadow cards, ink pill buttons, a pastel sky "Today" card.
+   ===================================================================== */
+:root {
+  --paper: #F6F8FC; --cream: #EDF2FB; --sand: #E4EAF6;
+  --ink: #1C2340; --ink2: rgba(28, 35, 64, .78); --mute: rgba(28, 35, 64, .66); --line: rgba(28, 35, 64, .09); --line2: rgba(28, 35, 64, .16);
+  --night: #1C2340; --night2: #232B4D; --on-night: #EEF1FA; --on-night2: #B3BAD6;
+  --peri: #6F8CF6; --peri2: #DDE5FD; --peri3: #EEF2FE; --violet: #4B4FC4; --plum: #9A3F7C; --blush: #FDE7F1;
+  --mint: #A9D69B; --mint2: #E8F4E2;
+  --cta: #1C2340; --cta2: #2D3866;
+  --sky: #DCE7FD; --meadow: #E6F1DD; --lav: #ECE6FB; --butter: #FDF5D2; --peach: #FDE8DC;
+  --g-logo: linear-gradient(135deg, #9DB8FF 0%, #C9B6F5 55%, #FFB8D2 100%);
+  --r: 22px;
+  --shadow: 0 1px 0 rgba(28, 35, 64, .04), 0 18px 44px -28px rgba(28, 35, 64, .38);
+}
+body { background: var(--cream) }
+.card { border: 0; box-shadow: var(--shadow) }
+.btn.cta { box-shadow: 0 10px 22px -14px rgba(28, 35, 64, .8) }
+.badge { background: #E2639A }
+.rec { background: #E2639A; box-shadow: 0 0 0 0 rgba(226, 99, 154, .5) }
+.thr.on { box-shadow: inset 3px 0 0 #5B7BF0 }
+.cal .now { border-top-color: #E2639A }
+.nav a { color: #2A3150 }
+.nav a:hover { background: rgba(28, 35, 64, .05) }
+.nav a.on { background: var(--ink); color: #fff }
+
+/* floating sidebar and top bar on wide screens */
+@media (min-width: 1280px) {
+  .shell { padding-left: 12px }
+  .side { top: 12px; height: calc(100vh - 24px); margin: 12px 0; background: #fff; border: 0; border-radius: 24px; box-shadow: var(--shadow) }
+  .top { margin: 12px 16px 0; border-radius: 20px; border: 0; background: rgba(255, 255, 255, .9); box-shadow: var(--shadow); top: 12px }
+}
+.top { border-bottom-color: transparent; background: rgba(237, 242, 251, .9) }
+.top .search input { border-color: transparent; background: #fff; box-shadow: inset 0 0 0 1px var(--line2) }
+.spec { background: var(--cream); border: 0 }
+
+/* Today: a pastel sky card instead of the dark night card */
+.hero { background: linear-gradient(120deg, #DCE7FD 0%, #ECE6FB 55%, #FDE7F1 100%); color: var(--ink); position: relative; overflow: hidden }
+.hero::after { content: ""; position: absolute; right: -40px; bottom: -70px; width: 240px; height: 160px; border-radius: 50%; background: #E6F1DD; opacity: .9; pointer-events: none }
+.hero > * { position: relative; z-index: 1 }
+.hero h1 { color: var(--ink) }
+.hero .muted { color: var(--ink2) }
+.hero .btn { background: #fff; border-color: transparent; color: var(--ink) }
+.hero .btn.cta { background: var(--ink); border-color: var(--ink); color: #fff }
+.pv-bar { background: var(--ink) }
+.top .search input { padding-right: 48px }
+@media (max-width: 1279px) { .top .search { flex: 1; max-width: 460px } .top .search .kbd { display: none } .top .search input { padding-right: 16px } }

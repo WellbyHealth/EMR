@@ -8,7 +8,7 @@ import { money } from "@/lib/format";
 import { Kpi, PageHead } from "@/components/ui";
 
 const DAY = 86400000;
-const PALETTE = ["#7e7dff", "#0b413b", "#a64c88", "#b7700e", "#473ab7", "#b4d2cd", "#e5131d", "#c9c1b4"];
+const PALETTE = ["#7e7dff", "#0b413b", "#a64c88", "#b7700e", "#473ab7", "#b4d2cd", "#E2639A", "#c9c1b4"];
 
 export default function Owner() {
   const { data, ask } = useStore();
