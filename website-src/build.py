@@ -89,6 +89,11 @@ def footer():
 <div class="legal"><span>© 2026 {BRAND} (placeholder name). Product screens show sample data.</span><span>HIPAA-ready · BAA with every workspace</span></div>
 </div></footer>'''
 
+import hashlib
+def V(name):
+    """Cache-busting version for an asset, from its content."""
+    return hashlib.md5(open(os.path.join(SRC, "assets", name), "rb").read()).hexdigest()[:8]
+
 def _clip(t, n=158):
     t = " ".join(t.split())
     return t if len(t) <= n else t[:n-1].rsplit(" ", 1)[0].rstrip(",.;:") + "…"
@@ -124,8 +129,8 @@ def page(path, title, body, desc=SUBHEAD, ld=None, crumbs=None, image=None, og_t
 <meta name="theme-color" content="#fcfbf8"><link rel="alternate" type="application/rss+xml" title="{BRAND} blog" href="/blog/rss.xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preconnect" href="https://media.flora.ai" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css"><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/logo.png">{ldtags}</head><body>
-<a class="skip" href="#main">Skip to content</a>{header()}<main id="main">{body}</main>{footer()}<script src="/assets/site.js" defer></script></body></html>'''
+<link rel="stylesheet" href="/assets/site.css?v={V('site.css')}"><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/logo.png">{ldtags}</head><body>
+<a class="skip" href="#main">Skip to content</a>{header()}<main id="main">{body}</main>{footer()}<script src="/assets/site.js?v={V('site.js')}" defer></script></body></html>'''
     fp = os.path.join(OUT, path.strip("/"), "index.html") if path != "/" else os.path.join(OUT, "index.html")
     if path == "/404": fp = os.path.join(OUT, "404.html")
     os.makedirs(os.path.dirname(fp), exist_ok=True)
@@ -378,7 +383,7 @@ def try_page():
     body = f'''<section style="background:var(--cream);padding:28px 0 12px"><div class="wrap" style="display:flex;flex-wrap:wrap;gap:16px;align-items:end;justify-content:space-between"><div><h1 style="font-size:clamp(30px,4vw,44px)">Try {BRAND} yourself</h1><p class="muted" style="margin-top:8px">A working demo practice with sample patients. Click anything.</p></div>
 <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><label class="small" for="dspec">Practice type</label><select id="dspec" class="btn btn-ghost" style="padding:0 16px"></select><button type="button" class="btn btn-ghost" id="tourbtn">Take the tour</button><a class="btn btn-cta" href="/demo">Book a demo</a></div></div></section>
 <section style="background:var(--cream);padding:8px 0 56px"><div class="wrap"><div id="app" class="app"><div class="formcard center" style="padding:60px 20px"><h3>The interactive demo is being built</h3><p class="muted" style="margin-top:10px">Check back shortly, or book a live walkthrough.</p></div></div><p class="note">Demo with sample data. Nothing you do here is saved or sent.</p></div></section>
-<link rel="stylesheet" href="/assets/demo.css"><script src="/assets/demo.js" defer></script>'''
+<link rel="stylesheet" href="/assets/demo.css?v={V('demo.css')}"><script src="/assets/demo.js?v={V('demo.js')}" defer></script>'''
     page("/try", f"Interactive demo: try the practice platform | {BRAND}", body, "Click through a working demo practice with sample patients: AI scribe, claims, unified inbox, dispensing, bills and the AI assistant. No sign-up needed.", crumbs=[("Interactive demo", "/try")], priority=0.9)
 
 # ------------------------------------------------------------------ blog
