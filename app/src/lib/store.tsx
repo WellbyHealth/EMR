@@ -5,7 +5,7 @@ import { generate } from "./generate";
 import { SPECIALTIES } from "./specialties";
 import type { PracticeData, SpecialtyId } from "./types";
 
-const VERSION = 4;
+const VERSION = 5;
 const keyFor = (s: SpecialtyId) => `ariya:v${VERSION}:${s}`;
 const SPEC_KEY = `ariya:v${VERSION}:specialty`;
 

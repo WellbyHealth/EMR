@@ -6,6 +6,7 @@ import { SPECIALTIES } from "@/lib/specialties";
 import { ago, dayKey, isToday, money, time } from "@/lib/format";
 import { Avatar, Kpi, STATUS_PILL } from "@/components/ui";
 import { Icon } from "@/components/Icon";
+import { BriefingCard } from "@/components/BriefingCard";
 
 export default function Today() {
   const { data, specialty, update, ask } = useStore();
@@ -52,9 +53,11 @@ export default function Today() {
         </div>
         <div className="row wrap">
           {next && <Link className="btn cta" href={`/visit/${next.id}`}><Icon name="mic" /> Start visit: {pt(next.patientId).name.split(" ")[0]}</Link>}
-          <button className="btn" onClick={() => ask("Give me a quick briefing for today: schedule, anything urgent, and money.")}>✦ Brief me</button>
+          <button className="btn" onClick={() => ask("Give me a quick briefing for today: schedule, anything urgent, and money.")}>✦ Ask ARIYA</button>
         </div>
       </div>
+
+      <BriefingCard />
 
       <div className="grid g4">
         <Kpi label="Collected today" value={money(collectedToday)} delta={`${money(sumSince(7))} last 7 days`} />
@@ -85,6 +88,7 @@ export default function Today() {
                   </div>
                 </Link>
                 <div className="row">
+                  {a.intake && a.status !== "done" && <span className="pill teal" title="Intake completed in the patient app">Intake ✓</span>}
                   <span className={`pill ${STATUS_PILL[a.status]}`}>{a.status}</span>
                   {(a.status === "scheduled" || a.status === "checked-in") && (
                     <button className="btn sm" onClick={() => update((d) => { const x = d.appointments.find((y) => y.id === a.id)!; x.status = x.status === "scheduled" ? "checked-in" : "in-room"; })}>

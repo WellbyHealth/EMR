@@ -81,6 +81,21 @@ function build(req: AiRequest): { system: string; messages: Anthropic.MessagePar
         messages: [{ role: "user", content: `Segment: ${req.segment}\nGoal: ${req.goal}` }],
         maxTokens: 600,
       };
+    case "brief":
+      return {
+        system: `You are ARIYA, writing the morning briefing for ${req.owner} at ${req.practice}. Pick the 4 to 6 things that most need attention today across clinical, schedule, inbox, billing, growth and finance, most important first. Each item gets a short title (under 8 words), one specific sentence with names and dollar amounts, and the href and module of the candidate fact it came from. Use only the facts and practice data given; never invent numbers. The headline is one warm sentence summarizing the day. ${GUARD}\n\nPRACTICE DATA:\n${req.snapshot}`,
+        messages: [{ role: "user", content: `Candidate facts (with suggested links):\n${req.facts.map((f) => `- [${f.module} ${f.href}] ${f.title}: ${f.detail}`).join("\n")}\n\nWrite today's briefing.` }],
+        schema: {
+          type: "object",
+          additionalProperties: false,
+          required: ["headline", "items"],
+          properties: {
+            headline: { type: "string" },
+            items: { type: "array", items: { type: "object", additionalProperties: false, required: ["title", "detail", "href", "module"], properties: { title: { type: "string" }, detail: { type: "string" }, href: { type: "string" }, module: { type: "string" } } } },
+          },
+        },
+        maxTokens: 2000,
+      };
     case "appeal":
       return {
         system: `You are a medical billing specialist writing a concise, professional insurance appeal letter. Address the specific denial reason, cite the documentation, and request reprocessing. Plain text, under 220 words. ${GUARD}`,

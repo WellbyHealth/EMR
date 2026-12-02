@@ -235,6 +235,19 @@ export function generate(specialty: SpecialtyId): PracticeData {
       if (amt > 0) payments.push({ id: id("pay"), patientId: pt.id, amount: amt, at: a.start, method: pick(["Card on file", "Tap to pay", "Text-to-pay", "HSA card"]), kind: a.type });
     }
   });
+  // Earlier history (days 15 to 30): the schedule only covers two weeks back, so add payments at a similar daily pace
+  // so 30-day reports aren't half empty. Each is tied to a real sample patient.
+  const recent = payments.filter((p) => p.method !== "Membership");
+  const perDay = Math.max(1, Math.round(recent.length / 14));
+  for (let dAgo = 15; dAgo <= 30; dAgo++) {
+    const day = new Date(today.getTime() - dAgo * DAY);
+    if (day.getDay() === 0) continue;
+    for (let k = 0; k < perDay; k++) {
+      const src = recent[int(0, recent.length - 1)];
+      if (!src) break;
+      payments.push({ ...src, id: id("pay"), patientId: patients[int(0, patients.length - 1)].id, at: daysAgo(dAgo, int(8, 17)), kind: src.method === "Insurance (ERA)" ? "ERA batch (earlier claims)" : src.kind });
+    }
+  }
   if (cfg.memberships.length) {
     patients.filter((p) => p.membership).forEach((p, i) => {
       const price = Number((p.membership!.match(/\$(\d+)/) || [0, 99])[1]);
@@ -275,6 +288,9 @@ export function generate(specialty: SpecialtyId): PracticeData {
     id: `BILL-${880 + i}`, vendor: v.vendor, category: v.category, amount: v.amount, due: new Date(today.getTime() + (i * 4 - 2) * DAY).toISOString(),
     status: i < 2 ? "needs approval" : i < 4 ? "scheduled" : "paid", memo: i === 0 ? "Invoice matched to PO-1142; 1 line short-shipped" : v.category === "Rent" ? "Monthly lease, autopay" : "Matched to receiving log", poMatch: i !== 0,
   }));
+  // Payroll is the biggest cost for most practices; two runs in the last 30 days and one coming up.
+  const payroll = Math.round((cfg.providers.length * 7200 + 3 * 2300) / 10) * 10;
+  [-14, -1, 13].forEach((dd, i) => bills.push({ id: `PAY-${310 + i}`, vendor: "Payroll (Gusto)", category: "Payroll", amount: payroll, due: new Date(today.getTime() + dd * DAY).toISOString(), status: dd < 0 ? "paid" : "scheduled", memo: `Semi-monthly payroll, ${cfg.providers.length} providers and 3 staff`, poMatch: true }));
   const accounts: BankAccount[] = [
     { id: "acc1", name: "Operating", bank: "First Republic Business", balance: int(84000, 160000), last4: "4471" },
     { id: "acc2", name: "Payroll", bank: "First Republic Business", balance: int(38000, 72000), last4: "9902" },

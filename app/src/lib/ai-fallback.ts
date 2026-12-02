@@ -28,6 +28,10 @@ export function fallback(req: AiRequest): { text?: string; json?: unknown } {
         },
       };
     }
+    case "brief": {
+      const top = [...req.facts].sort((a, b) => b.weight - a.weight).slice(0, 5);
+      return { json: { headline: `Here's what needs you today at ${req.practice}.`, items: top.map(({ title, detail, href, module }) => ({ title, detail, href, module })) } };
+    }
     case "reply":
       return {
         text: `Hi ${req.firstName}, thanks for reaching out to ${req.practice}. ${

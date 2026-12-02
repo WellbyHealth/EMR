@@ -87,6 +87,7 @@ export interface Appointment {
   status: ApptStatus;
   source: BookingSource;
   room?: string;
+  intake?: { at: string; reason: string; medsConfirmed: boolean; consent: boolean; insuranceCard: boolean };
 }
 
 export interface Message {
@@ -139,7 +140,8 @@ export interface Payment {
   patientId: string;
   amount: number;
   at: string;
-  method: "Card on file" | "Tap to pay" | "Text-to-pay" | "Insurance (ERA)" | "HSA card" | "Membership";
+  method: "Card on file" | "Tap to pay" | "Text-to-pay" | "Insurance (ERA)" | "HSA card" | "Membership" | "Online (Stripe test)" | "Online (simulated)";
+  ref?: string;
   kind: string;
 }
 
@@ -234,4 +236,15 @@ export interface PracticeData {
   spend: SpendTxn[];
   tasks: Task[];
   activity: { at: string; text: string; module: string }[];
+  /** Set by the onboarding wizard. */
+  setup?: { source: string; imported: number; payments: "stripe-test" | "simulated"; phone: string; team: string[]; agents: string[]; at: string };
+  /** Cached AI morning briefing, one per day. */
+  briefing?: Briefing;
+}
+
+export interface Briefing {
+  day: string;
+  headline: string;
+  items: { title: string; detail: string; href: string; module: string }[];
+  live: boolean;
 }

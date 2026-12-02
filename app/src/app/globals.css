@@ -217,7 +217,7 @@ table.t { width: 100%; border-collapse: collapse }
   .side:not(.open) .nav a { width: 48px; height: 48px; padding: 0; justify-content: center; position: relative }
   .side:not(.open) .nav a .ico { width: 21px; height: 21px }
   .side:not(.open) .nav a .badge { position: absolute; top: 3px; right: 1px; min-width: 18px; height: 18px; font-size: 10.5px; padding: 0 5px }
-  .side:not(.open) .nav > div:nth-child(5), .side:not(.open) .nav > div:nth-child(8) { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line) }
+  .side:not(.open) .nav > div.grp:not(:first-child) { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line) }
   .side.open { position: fixed; left: 0; top: 0; z-index: 70; width: 272px; box-shadow: 20px 0 60px -20px rgba(38, 23, 3, .4) }
   .side.open .btn.menu-btn { display: inline-flex }
   .page { padding: 22px 22px 56px }
@@ -290,3 +290,83 @@ table.t { width: 100%; border-collapse: collapse }
   .tabbar .badge { position: absolute; top: -4px; right: 2px; min-width: 17px; height: 17px; font-size: 10px; padding: 0 4px }
   .tabbar .badge.dot { min-width: 9px; width: 9px; height: 9px; padding: 0; top: 0; right: 10px }
 }
+
+/* briefing */
+.brief { background: linear-gradient(180deg, #fff, var(--peri3) 260%) }
+.brief-h { font: 500 18px/1.35 "Inter Tight", Inter, sans-serif; margin: 2px 0 10px }
+.brief-list { list-style: none; margin: 0; padding: 0 }
+.brief-list li + li { border-top: 1px solid var(--line) }
+.brief-list a { display: flex; align-items: flex-start; gap: 12px; padding: 10px 0 }
+.brief-list a:hover .b { text-decoration: underline }
+.brief-list .n { width: 24px; height: 24px; border-radius: 50%; background: var(--ink); color: var(--paper); display: grid; place-items: center; font-size: 12px; font-weight: 600; flex: none; margin-top: 1px }
+
+/* owner */
+.lg { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; flex: none }
+.cf { display: flex; gap: 14px; align-items: flex-end; height: 190px; padding-top: 8px }
+.cfc { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; height: 100% }
+.cfb { flex: 1; width: 100%; display: flex; gap: 4px; align-items: flex-end; justify-content: center }
+.cfb i { width: min(26px, 42%); border-radius: 6px 6px 2px 2px; min-height: 3px }
+.mix { display: flex; gap: 22px; align-items: center }
+.donut { width: 150px; height: 150px; border-radius: 50%; flex: none; display: grid; place-items: center; position: relative }
+.donut::after { content: ""; position: absolute; inset: 26px; background: var(--white); border-radius: 50% }
+.donut span { position: relative; z-index: 1; text-align: center; font: 600 24px/1 "Inter Tight", Inter, sans-serif; display: grid; gap: 4px }
+.donut small { font: 500 11px/1 Inter, sans-serif; color: var(--mute) }
+@media (max-width: 760px) { .mix { flex-direction: column; align-items: stretch } .donut { align-self: center } .cf { gap: 8px } }
+
+/* patient app */
+.portal { min-height: 100vh; background: radial-gradient(1200px 600px at 50% -10%, var(--peri3), var(--cream)); display: flex; flex-direction: column; align-items: center; padding: 0 0 24px }
+.pv-bar { width: 100%; display: flex; align-items: center; gap: 12px; padding: 10px 16px; background: var(--night); color: var(--on-night); font-size: 13px; flex-wrap: wrap; position: sticky; top: 0; z-index: 40 }
+.pv-bar select { background: var(--night2); color: var(--on-night); border: 1px solid rgba(255,255,255,.2); border-radius: 999px; padding: 5px 10px; max-width: 56vw }
+.pv-back { margin-left: auto; color: #fff; font-weight: 600 }
+.phone { width: 100%; max-width: 430px; background: var(--paper); margin-top: 22px; border-radius: 34px; box-shadow: 0 30px 80px -30px rgba(38,23,3,.45), 0 0 0 10px #fff; min-height: 760px; display: flex; flex-direction: column; position: relative; overflow: hidden }
+.ph-head { display: flex; justify-content: space-between; align-items: center; padding: 22px 20px 10px }
+.ph-head h2 { font-size: 24px }
+.ph-body { flex: 1; padding: 8px 16px 96px; overflow-y: auto }
+.pcard { display: block; width: 100%; background: var(--white); border: 1px solid var(--line); border-radius: 20px; padding: 16px; font: inherit; color: inherit }
+.pcard.dark { background: var(--night); color: var(--on-night); border-color: var(--night) }
+.pcard.dark .btn:not(.cta) { background: transparent; color: #fff; border-color: rgba(255,255,255,.3) }
+.pbig { font: 500 22px/1.2 "Inter Tight", Inter, sans-serif; margin: 4px 0 }
+.pgrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px }
+.pcard.tile { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 14px 4px; font-size: 12.5px; font-weight: 500; cursor: pointer }
+.pcard.tile .ico { width: 22px; height: 22px; color: var(--violet) }
+.slots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px }
+.slots button { border: 1px solid var(--line2); background: var(--white); border-radius: 14px; padding: 9px 4px; font-weight: 600; font-size: 14px; display: flex; flex-direction: column; align-items: center; gap: 2px }
+.slots button small { font-weight: 400; font-size: 11px; color: var(--mute); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100% }
+.slots button.on { background: var(--ink); color: var(--paper); border-color: var(--ink) } .slots button.on small { color: var(--on-night2) }
+.ph-sticky { position: sticky; bottom: 76px; background: linear-gradient(180deg, transparent, var(--paper) 30%); padding-top: 14px }
+.ph-tabs { position: absolute; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: repeat(4, 1fr); background: rgba(252, 251, 248, .96); border-top: 1px solid var(--line); padding: 8px 6px calc(10px + env(safe-area-inset-bottom)); backdrop-filter: blur(12px) }
+.ph-tabs button { border: 0; background: none; display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 11px; font-weight: 500; color: var(--mute) }
+.ph-tabs .ti { position: relative; display: grid; place-items: center; width: 46px; height: 28px; border-radius: 999px }
+.ph-tabs .ti .ico { width: 20px; height: 20px }
+.ph-tabs .on { color: var(--ink) } .ph-tabs .on .ti { background: var(--ink); color: var(--paper) }
+.ph-tabs .badge.dot { position: absolute; top: 0; right: 10px; min-width: 9px; width: 9px; height: 9px; padding: 0 }
+.sheet-wrap .scrim { position: absolute } .sheet-wrap { position: absolute; inset: 0; z-index: 60 }
+.sheet { position: absolute; left: 0; right: 0; bottom: 0; max-height: 90%; overflow: auto; background: var(--paper); border-radius: 26px 26px 0 0; padding: 20px 18px 28px; z-index: 61 }
+.pv-note { max-width: 430px; text-align: center; margin: 18px 16px 0; line-height: 1.5 }
+@media (max-width: 760px) {
+  .portal { padding: 0; background: var(--paper) }
+  .phone { margin: 0; border-radius: 0; box-shadow: none; min-height: calc(100dvh - 44px); max-width: none }
+  .ph-tabs { position: fixed }
+  .sheet-wrap { position: fixed } .sheet-wrap .scrim { position: fixed } .sheet { position: fixed }
+  .pv-note { margin-bottom: 90px }
+  .ph-body input.in, .ph-body select.in, .ph-body textarea.in, .sheet .in { font-size: 16px }
+}
+
+/* onboarding */
+.ob { min-height: 100vh; background: radial-gradient(1000px 500px at 80% -10%, var(--peri3), var(--cream)); padding-bottom: 40px }
+.ob-top { display: flex; align-items: center; gap: 12px; padding: 16px 24px }
+.ob-steps { display: flex; gap: 6px; justify-content: center; padding: 4px 16px 18px; overflow-x: auto; scrollbar-width: none }
+.ob-steps button { display: flex; align-items: center; gap: 8px; border: 0; background: none; font-size: 13.5px; font-weight: 500; color: var(--mute); padding: 6px 10px; border-radius: 999px; white-space: nowrap }
+.ob-steps button span { width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; border: 1px solid var(--line2); font-size: 12px }
+.ob-steps button.on { color: var(--ink); background: var(--white) } .ob-steps button.on span { background: var(--ink); color: var(--paper); border-color: var(--ink) }
+.ob-steps button.done span { background: var(--ok2); color: var(--ok); border-color: transparent } .ob-steps button:disabled { cursor: default }
+.ob-card { max-width: 860px; margin: 0 auto; padding: 30px; display: flex; flex-direction: column; gap: 18px }
+.ob-types { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px }
+.ob-types button, .ob-src button { border: 1px solid var(--line2); background: var(--white); border-radius: 16px; padding: 14px; text-align: left; display: flex; flex-direction: column; gap: 4px; font: inherit }
+.ob-types button.on, .ob-src button.on { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); background: var(--paper) }
+.ob-src { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 8px }
+.ob-src button { font-weight: 600; padding: 12px 14px }
+.ob-toggles { display: grid; gap: 10px } .ob-toggles label { padding: 12px 14px; border: 1px solid var(--line); border-radius: 14px; background: var(--white) }
+.ob-nav { border-top: 1px solid var(--line); padding-top: 16px; margin-top: 4px }
+.note-warn, .note-ok { padding: 12px 14px; border-radius: 14px; background: var(--warn2); color: #6b4308 } .note-ok { background: var(--ok2); color: var(--ok) }
+@media (max-width: 760px) { .ob-card { padding: 20px 16px; border-radius: 0; border-left: 0; border-right: 0 } .ob-top { padding: 12px 16px } .ob-steps { justify-content: flex-start } .ob .in { font-size: 16px } }

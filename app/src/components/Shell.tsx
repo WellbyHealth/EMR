@@ -54,9 +54,24 @@ export function Shell({ children }: { children: React.ReactNode }) {
     { href: "/crm", label: "Growth & CRM", icon: "crm" },
     { href: "/pharmacy", label: cfg.kind === "vet" ? "Pharmacy & store" : "Rx & dispensary", icon: "pharmacy" },
     { href: "/finance", label: "Ops & finance", icon: "finance", badge: approve, group: "Business" },
+    { href: "/owner", label: "Owner view", icon: "owner" },
     { href: "/settings", label: "Integrations", icon: "settings" },
+    { href: "/portal", label: "Patient app", icon: "phoneapp", group: "Previews" },
+    { href: "/onboarding", label: "New practice setup", icon: "spark" },
   ];
   const on = (href: string) => (href === "/" ? path === "/" : path.startsWith(href));
+  // The patient app and onboarding are full-screen experiences without the staff navigation.
+  const bare = path.startsWith("/portal") || path.startsWith("/onboarding");
+
+  if (bare) {
+    return (
+      <>
+        {children}
+        <AskDrawer />
+        {toastMsg && <div className="toast" role="status">{toastMsg}</div>}
+      </>
+    );
+  }
 
   return (
     <div className="shell">
@@ -76,7 +91,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
         </div>
         <nav className="nav">
           {nav.map((n) => (
-            <div key={n.href}>
+            <div key={n.href} className={n.group ? "grp" : undefined}>
               {n.group && <h5>{n.group}</h5>}
               <Link href={n.href} className={on(n.href) ? "on" : ""} title={n.label}>
                 <Icon name={n.icon} />
