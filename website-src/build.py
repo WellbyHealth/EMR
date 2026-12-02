@@ -213,17 +213,16 @@ def home():
     for i, c in enumerate(CATEGORIES):
         wide = " wide" if i == 0 else (" full" if i == 5 else "")
         mini = f'<div class="mini">{ui.SCREENS[c["screen"]]()}</div>' if wide else ""
-        bento += f'<a class="bx{wide}" href="/platform/{c["slug"]}"><span class="ico">{DOT[c["slug"]][2]}</span><h3>{E(c["name"])}</h3><p>{E(c["lead"].split(". ")[0])}.</p><span class="arrow" style="color:#fff">See features</span>{mini}</a>'
+        bento += f'<a class="bx{wide} t-{c["slug"]}" href="/platform/{c["slug"]}"><img class="art" src="{img("clay-" + c["slug"], 640)}" alt="" loading="lazy" decoding="async" width="640" height="480"><h3>{E(c["name"])}</h3><p>{E(c["lead"].split(". ")[0])}.</p><span class="arrow">See features</span>{mini}</a>'
     sizes = [("SO","Solo practices","One login for everything, from the first call to the bank deposit."),("GR","Group practices","Shared schedules, templates and a single inbox across providers."),("ML","Multi-location","Budgets, reporting and permissions per location, rolled up."),("CP","Cash-pay clinics","Memberships, packages, retail and deposits in one checkout.")]
     rows = [("One login for the EHR, billing, CRM, eRx, payments and finance.","15+ logins that don't talk to each other."),("Notes drafted by the AI scribe in the room.","Charting after hours."),("Claims built straight from the note.","Codes re-keyed into a separate billing system."),("Every text, call and message on one patient timeline.","Five inboxes and sticky notes."),("Supplements and products dispensed from the chart.","A separate store with its own login."),("Vendor bills, cards and budgets next to revenue.","Spreadsheets and three bank portals."),("Ask any question across the chart and the money.","Export, merge and guess.")]
     ct = "".join(f'<div class="rw"><div><span class="ok"></span>{E(a)}</div><div><span class="no"></span>{E(b)}</div></div>' for a,b in rows)
     body = f'''
-<section class="hero"><div class="wrap">
-<h1>{E(HEADLINE)}</h1><p class="kicker">{E(KICKER)}</p><p class="lead">{E(SUBHEAD)}</p>
-<div class="btn-row"><a class="btn btn-ghost" href="/try">Try the demo</a><a class="btn btn-cta" href="/demo">Book a demo</a></div>
-<p class="note">Live walkthrough · Free data migration · 14-day free trial</p></div>
-<div class="wrap"><div class="hero-art"><div class="hero-photo"><img src="{img('hero', 2000)}" srcset="{img('hero', 800)} 800w, {img('hero', 1400)} 1400w, {img('hero', 2000)} 2000w" sizes="(max-width:1240px) 100vw, 1200px" alt="A physician using ARIYA in her clinic" fetchpriority="high" decoding="async" width="2000" height="1000"></div>
-<div class="float f1">{ui.timeline()}</div><div class="float f2">{ui.assistant("Who owes over $200 and has a visit next week?")}</div><div class="float f3">{ui.payment()}</div></div></div>
+<section class="hero clay"><div class="scene"><img src="{img('clay-hero', 2400)}" srcset="{img('clay-hero', 900)} 900w, {img('clay-hero', 1600)} 1600w, {img('clay-hero', 2400)} 2400w" sizes="100vw" alt="Clay illustration of a medical practice under one red roof, with the front desk, exam room, pharmacy and office inside, and the phone, calendar, messages, payments, prescriptions and stethoscope floating around it" fetchpriority="high" decoding="async" width="2400" height="1018"></div>
+<div class="wrap hero-copy"><h1>{E(HEADLINE)}</h1><div class="hero-side"><p class="kicker">{E(KICKER)}</p><p class="lead">{E(SUBHEAD)}</p>
+<div class="btn-row"><a class="btn btn-cta" href="/demo">Book a demo</a><a class="btn btn-ghost" href="/try">Try the demo</a></div>
+<p class="note">Live walkthrough · Free data migration · 14-day free trial</p></div></div>
+<div class="wrap"><div class="hero-peek"><div class="float f1">{ui.timeline()}</div><div class="float f2">{ui.assistant("Who owes over $200 and has a visit next week?")}</div><div class="float f3">{ui.payment()}</div></div></div>
 </section>
 <section class="strip"><div class="wrap"><p class="eyebrow">One platform replaces</p><div class="row">{"".join(f"<span>{t}</span>" for t in TOOLS)}</div></div></section>
 <section class="band cream"><div class="wrap">
@@ -237,8 +236,8 @@ def home():
 <div class="feat rev"><div class="stack"><h3 style="font-size:clamp(28px,2.6vw,36px)">The record and the money, together</h3><p class="lead">Codes come from the note, claims come from the codes, and balances get collected by text. No re-keying, no separate billing system.</p><p><a class="btn btn-ghost" href="/platform/rcm">Learn more<span class="sr"> about the record and the money, together</span></a></p></div><div class="pcard mint">{ui.claims()}</div></div>
 <div class="feat"><div class="stack"><h3 style="font-size:clamp(28px,2.6vw,36px)">Prescribe and dispense in one click</h3><p class="lead">Send prescriptions, supplement protocols and products from the chart. Patients check out by text and refills run on auto-ship.</p><p><a class="btn btn-ghost" href="/platform/dispensing">Learn more<span class="sr"> about prescribe and dispense in one click</span></a></p></div><div class="pcard sand">{ui.dispense()}</div></div>
 </div></section>
-<section class="band dark"><div class="wrap">
-<div class="shead"><h2>Six products. One roof.</h2><p class="lead">Each would be a company on its own. Together they share one patient, one record and one AI.</p></div>
+<section class="band clay-bento"><div class="wrap">
+<div class="shead"><p class="tagpill"><span>The platform</span></p><h2>Six products. One roof.</h2><p class="lead">Each would be a company on its own. Together they share one patient, one record and one AI.</p></div>
 <div class="bento">{bento}</div>
 </div></section>
 <section class="band cream"><div class="wrap">

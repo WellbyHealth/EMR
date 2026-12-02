@@ -42,3 +42,10 @@ sleep-medicine https://media.flora.ai/node-inputs/2026/12/2/px7f8y72vp0w6y64bac1
 veterinary https://media.flora.ai/node-inputs/2026/12/2/px7f8y72vp0w6y64bac1g7tfp58gtdrb/gen-m17c8ymfyqx080vemmd40vhhvd8ka7n7-0.png
 team https://media.flora.ai/node-inputs/2026/12/2/px7f8y72vp0w6y64bac1g7tfp58gtdrb/gen-m17axgf4yma5gb1nyf25ghsdd98kaxg3-0.png
 manager https://media.flora.ai/node-inputs/2026/12/2/px7f8y72vp0w6y64bac1g7tfp58gtdrb/gen-m177k3t5cz4j26gghjmkxep6ph8kbrzb-0.png
+clay-hero https://media.flora.ai/node-inputs/2026/12/2/px7f8y72vp0w6y64bac1g7tfp58gtdrb/gen-m17dhwvdsfyfyrmmfvwd6fnqcs8ka302-0.png
+clay-ehr https://media.flora.ai/node-inputs/2026/12/2/px7f8y72vp0w6y64bac1g7tfp58gtdrb/gen-m173jmg4bnn6bwqnf2cr1nkkw18kbm3x-0.png
+clay-rcm https://media.flora.ai/node-inputs/2026/12/2/px7f8y72vp0w6y64bac1g7tfp58gtdrb/gen-m178jfrhwy5yyhvaxdts13t46s8kap70-0.png
+clay-crm https://media.flora.ai/node-inputs/2026/12/2/px7f8y72vp0w6y64bac1g7tfp58gtdrb/gen-m173jk5hpsqzva7ytwww1kjq9h8kbcyk-0.png
+clay-dispensing https://media.flora.ai/node-inputs/2026/12/2/px7f8y72vp0w6y64bac1g7tfp58gtdrb/gen-m17ez5bapj70ec53qgw3d42m7n8kbjfk-0.png
+clay-ops-finance https://media.flora.ai/node-inputs/2026/12/2/px7f8y72vp0w6y64bac1g7tfp58gtdrb/gen-m179ksennghzfdfg2f34n7ce0d8kb0vn-0.png
+clay-ai-assistant https://media.flora.ai/node-inputs/2026/12/2/px7f8y72vp0w6y64bac1g7tfp58gtdrb/gen-m172d7sv0wetqfdh1exb1ee2gx8kaa53-0.png
