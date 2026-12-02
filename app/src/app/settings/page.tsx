@@ -1,0 +1,55 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import { PageHead } from "@/components/ui";
+import { useStore } from "@/lib/store";
+
+const ROWS: { area: string; now: string; live: string; needs: string }[] = [
+  { area: "AI scribe, Ask ARIYA, inbox drafts, booking agent", now: "Live Claude calls when an API key is set, canned answers otherwise", live: "Same, with a BAA-covered AI provider and audit logging", needs: "Anthropic or Vercel AI Gateway key; BAA for PHI" },
+  { area: "Hosting and data", now: "Vercel preview; sample data stored in your browser only", live: "HIPAA-eligible hosting, encrypted Postgres, backups, access logs", needs: "Choice of HIPAA host (e.g. AWS, Aptible) and signed BAAs" },
+  { area: "Patient payments", now: "Patient app checkout runs on Stripe test mode when a test key is set (live keys are refused); otherwise simulated", live: "Stripe Connect: card on file, tap to pay, daily payouts, ARIYA fee as an application fee", needs: "Stripe platform account, Connect onboarding for each practice, a test key to try it now (STRIPE_SECRET_KEY=sk_test_…)" },
+  { area: "Claims and eligibility", now: "Simulated 270/271, 837P, ERA posting, denials", live: "Real eligibility, claim submission, remits, prior auth", needs: "Clearinghouse contract (Availity, Change, Waystar, or Stedi)" },
+  { area: "E-prescribing", now: "Simulated send with safety checks", live: "Surescripts routing, EPCS for controlled substances", needs: "Certified eRx partner (DoseSpot, ScriptSure) and identity proofing" },
+  { area: "Supplement dispensing", now: "Simulated orders, autoship, margin", live: "Drop-ship catalog with practitioner pricing", needs: "Fullscript or Wellevate partnership, or own fulfillment" },
+  { area: "Texts, email, calls, voicemail", now: "Simulated; nothing leaves the app", live: "Two-way SMS, email, VoIP numbers, voice agent", needs: "Twilio (or Telnyx) with 10DLC registration, email domain setup" },
+  { area: "Partner booking API", now: "Simulated request and response", live: "Public API with keys, rate limits, and partner terms", needs: "API design review, partner agreements" },
+  { area: "Bank accounts, bills, cards", now: "Sample balances, bills, and card spend", live: "Bank feeds, bill pay, corporate cards", needs: "Banking partner or Ramp/Plaid integration; Ramp sign-in expired" },
+  { area: "Users and security", now: "No login, single demo user", live: "SSO, roles, MFA, audit trail, break-glass access", needs: "Auth provider choice (e.g. WorkOS, Clerk)" },
+];
+
+export default function Settings() {
+  const [ai, setAi] = useState<{ live: boolean; model: string | null } | null>(null);
+  const [pay, setPay] = useState<{ mode: string; reason: string } | null>(null);
+  const { reset, toast, data } = useStore();
+  const [confirmReset, setConfirmReset] = useState(false);
+  useEffect(() => {
+    fetch("/api/ai").then((r) => r.json()).then(setAi).catch(() => setAi({ live: false, model: null }));
+    fetch("/api/stripe").then((r) => r.json()).then(setPay).catch(() => setPay({ mode: "off", reason: "Couldn't reach the payments service." }));
+  }, []);
+  return (
+    <div className="page stack s16">
+      <PageHead title="Integrations" sub="What is real in this prototype, and what each piece needs to go live." />
+      <div className="card row sb wrap">
+        <div><div className="b">AI status</div><div className="small muted">{ai ? (ai.live ? `Live: ${ai.model}` : "Demo mode: canned responses. Add an API key to turn on live AI.") : "Checking…"}</div></div>
+        <span className={`pill ${ai?.live ? "ok" : ""}`}>{ai?.live ? "Live AI" : "Demo AI"}</span>
+      </div>
+      <div className="card row sb wrap">
+        <div><div className="b">Payments status</div><div className="small muted">{pay ? pay.reason : "Checking…"}</div></div>
+        <span className={`pill ${pay?.mode === "test" ? "ok" : ""}`}>{pay?.mode === "test" ? "Stripe test mode" : "Simulated"}</span>
+      </div>
+      <div className="card row sb wrap">
+        <div><div className="b">Sample data</div><div className="small muted">{data.practice} is fictional. Your changes are kept in this browser and roll forward each day. Reset to start the demo fresh.</div></div>
+        {confirmReset
+          ? <span className="row"><button className="btn" onClick={() => setConfirmReset(false)}>Keep my changes</button><button className="btn cta" onClick={() => { reset(); setConfirmReset(false); toast("Sample data reset"); }}>Yes, reset</button></span>
+          : <button className="btn" onClick={() => setConfirmReset(true)}>Reset sample data</button>}
+      </div>
+      <div className="card pad0 tw">
+        <table className="t">
+          <thead><tr><th>Area</th><th>In this prototype</th><th>Production version</th><th>Needs from you</th></tr></thead>
+          <tbody>{ROWS.map((r) => <tr key={r.area}><td className="b">{r.area}</td><td className="small">{r.now}</td><td className="small">{r.live}</td><td className="small">{r.needs}</td></tr>)}</tbody>
+        </table>
+      </div>
+      <p className="small muted">All data here is fictional. Do not enter real patient information into this prototype.</p>
+    </div>
+  );
+}

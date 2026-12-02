@@ -1,0 +1,224 @@
+"use client";
+
+import Link from "next/link";
+import { useEffect, useMemo, useState } from "react";
+import { useStore } from "@/lib/store";
+import { shortLink } from "@/lib/links";
+import { recordPayment } from "@/lib/ledger";
+import { cardVolume, paymentsLast, processingFee } from "@/lib/metrics";
+import { useQuery } from "@/lib/useQuery";
+import { date, money, uid } from "@/lib/format";
+import { callAi } from "@/lib/ai-client";
+import type { Claim, ClaimStatus } from "@/lib/types";
+import { AiChip, Avatar, Drawer, Kpi, LiveTag, PageHead } from "@/components/ui";
+
+const COLS: { k: ClaimStatus; label: string; hint: string }[] = [
+  { k: "eligibility", label: "Eligibility", hint: "Verify coverage" },
+  { k: "prior-auth", label: "Prior auth", hint: "Payer approval needed" },
+  { k: "ready", label: "Ready to submit", hint: "Coded and scrubbed" },
+  { k: "submitted", label: "Submitted", hint: "Waiting on payer" },
+  { k: "denied", label: "Denied", hint: "AI fix ready" },
+  { k: "paid", label: "Paid", hint: "Posted from ERA" },
+];
+
+export default function Rcm() {
+  const { data } = useStore();
+  return data.kind === "insurance" ? <Claims /> : <Payments />;
+}
+
+function Claims() {
+  const { data, update, toast } = useStore();
+  const qc = useQuery("c");
+  const [sel, setSel] = useState<string | null>(null);
+  useEffect(() => { if (qc) setSel(qc); }, [qc]);
+  const pt = (id: string) => data.patients.find((p) => p.id === id)!;
+  const c = data.claims.find((x) => x.id === sel) ?? null;
+  const now = Date.now();
+  const paid30 = data.claims.filter((x) => x.status === "paid" && now - new Date(x.dos).getTime() < 30 * 86400000);
+  const ar = data.claims.filter((x) => x.status === "submitted").reduce((s, x) => s + x.billed, 0);
+  const denials = data.claims.filter((x) => x.status === "denied");
+  const clean = data.claims.length ? Math.round((1 - denials.length / data.claims.length) * 100) : 100;
+  const pays30 = paymentsLast(data, 30, now);
+  const volume = cardVolume(pays30);
+
+  function move(id: string, status: ClaimStatus, text: string, patch: Partial<Claim> = {}) {
+    update((d) => {
+      const x = d.claims.find((y) => y.id === id)!;
+      Object.assign(x, patch);
+      x.status = status;
+      x.history.push({ at: new Date().toISOString(), text });
+      if (status === "paid") {
+        recordPayment(d, { patientId: x.patientId, amount: x.paid, method: "Insurance (ERA)", kind: `Claim ${x.id}` });
+        d.activity.unshift({ at: new Date().toISOString(), text: `${x.payer} paid ${money(x.paid)} on ${x.id}; posted automatically`, module: "RCM" });
+      }
+    });
+  }
+  function batchSubmit() {
+    const ready = data.claims.filter((x) => x.status === "ready");
+    ready.forEach((x) => move(x.id, "submitted", "Claim scrubbed and submitted (837P) in batch"));
+    toast(`${ready.length} claims submitted to the clearinghouse (simulated)`);
+  }
+  function payerResponses() {
+    const subs = data.claims.filter((x) => x.status === "submitted");
+    subs.forEach((x, i) => {
+      if (i % 5 === 4) move(x.id, "denied", "Denied: CO-16: Missing modifier 25", { denialReason: "CO-16: Missing modifier 25", aiNote: "Fix: add modifier 25 to E/M line, documentation supports separate service. Ready to resubmit." });
+      else { const allowed = Math.round(x.billed * 0.74); move(x.id, "paid", `ERA received, ${money(allowed - x.patientResp)} posted automatically`, { allowed, paid: allowed - x.patientResp }); }
+    });
+    toast(`${subs.length} payer responses received and posted`);
+  }
+
+  return (
+    <div className="page">
+      <PageHead title="Billing & RCM" sub="Eligibility, prior auth, coding, claims, denials, and payment posting, run by ARIYA with your team in the loop.">
+        <button className="btn" onClick={payerResponses}>Simulate payer responses</button>
+        <button className="btn cta" onClick={batchSubmit} disabled={!data.claims.some((x) => x.status === "ready")}>Submit all ready ({data.claims.filter((x) => x.status === "ready").length})</button>
+      </PageHead>
+      <div className="grid g4" style={{ marginBottom: 16 }}>
+        <Kpi label="Insurance collected, 30 days" value={money(paid30.reduce((s, x) => s + x.paid, 0))} delta={`${paid30.length} claims paid`} up />
+        <Kpi label="Open A/R" value={money(ar)} delta="Avg 11 days to pay" />
+        <Kpi label="Clean claim rate" value={`${clean}%`} delta={`${denials.length} denials, all with fixes`} up={clean > 90} />
+        <Kpi label="ARIYA Payments volume, 30 days" value={money(volume)} delta={`Fees ${money(processingFee(pays30))} (2.9% + 30¢ per card payment)`} />
+      </div>
+      <div className="kanban">
+        {COLS.map((col) => {
+          const items = data.claims.filter((x) => x.status === col.k);
+          return (
+            <div key={col.k} className="kcol">
+              <h4><span>{col.label}</span><span className="muted">{items.length}</span></h4>
+              <div className="tiny muted" style={{ padding: "0 4px", marginTop: -6 }}>{col.hint}</div>
+              {items.slice(0, col.k === "paid" ? 8 : 50).map((x) => (
+                <button key={x.id} className="kcard" onClick={() => setSel(x.id)}>
+                  <div className="row sb"><span className="b small">{pt(x.patientId).name}</span><span className="small">{money(x.billed)}</span></div>
+                  <div className="tiny muted">{x.id} · {x.payer} · {date(x.dos)}</div>
+                  <div className="tiny" style={{ marginTop: 4 }}>{x.codes.join(", ")}</div>
+                  {x.denialReason && <div className="tiny down" style={{ marginTop: 4 }}>{x.denialReason}</div>}
+                  {x.aiNote && x.status !== "paid" && x.status !== "submitted" && <div className="tiny ai" style={{ marginTop: 4 }}>✦ {x.aiNote}</div>}
+                </button>
+              ))}
+              {col.k === "paid" && items.length > 8 && <div className="tiny muted center">+{items.length - 8} more</div>}
+            </div>
+          );
+        })}
+      </div>
+      {c && <ClaimDrawer c={c} onClose={() => setSel(null)} move={move} />}
+    </div>
+  );
+}
+
+function ClaimDrawer({ c, onClose, move }: { c: Claim; onClose: () => void; move: (id: string, s: ClaimStatus, t: string, p?: Partial<Claim>) => void }) {
+  const { data, toast } = useStore();
+  const p = data.patients.find((x) => x.id === c.patientId)!;
+  const [appeal, setAppeal] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [live, setLive] = useState<boolean | null>(null);
+  async function draftAppeal() {
+    setBusy(true);
+    const res = await callAi({ mode: "appeal", practice: data.practice, payer: c.payer, claimId: c.id, dos: date(c.dos, { month: "short", day: "numeric", year: "numeric" }), reason: c.denialReason ?? "", codes: c.codes, icd: c.icd, note: p.notes[0]?.sections.map((s) => `${s.title}: ${s.body}`).join(" ") ?? "" });
+    setLive(res.live);
+    setAppeal(res.text ?? "");
+    setBusy(false);
+  }
+  return (
+    <Drawer title={`Claim ${c.id}`} onClose={onClose}>
+      <div className="stack s16">
+        <div className="row"><Avatar name={p.name} /><div><Link href={`/patients/${p.id}`} className="b">{p.name}</Link><div className="tiny muted">{c.payer} · ID {p.memberId}</div></div></div>
+        <div className="list small">
+          <div className="row sb"><span className="muted">Date of service</span><span>{date(c.dos, { month: "short", day: "numeric", year: "numeric" })}</span></div>
+          <div className="row sb"><span className="muted">CPT</span><span>{c.codes.join(", ")}</span></div>
+          <div className="row sb"><span className="muted">ICD-10</span><span>{c.icd.join(", ")}</span></div>
+          <div className="row sb"><span className="muted">Billed / allowed / paid</span><span>{money(c.billed)} / {money(c.allowed)} / {money(c.paid)}</span></div>
+          <div className="row sb"><span className="muted">Patient responsibility</span><span>{money(c.patientResp)}</span></div>
+        </div>
+        {c.aiNote && <div className="card" style={{ background: "var(--peri3)", borderColor: "var(--peri2)" }}><AiChip label="ARIYA" /> <span className="small">{c.aiNote}</span></div>}
+        <div className="row wrap">
+          {c.status === "eligibility" && <button className="btn ink" onClick={() => { move(c.id, "ready", "Eligibility verified (270/271): active coverage, $30 copay", { aiNote: "Codes validated. No scrubber errors." }); toast("Eligibility verified"); }}>Verify eligibility</button>}
+          {c.status === "prior-auth" && <button className="btn ink" onClick={() => { move(c.id, "ready", "Prior authorization approved, auth #PA" + Math.floor(Math.random() * 900000 + 100000), { aiNote: "Auth approved and attached." }); toast("Prior auth submitted and approved (simulated)"); }}>Submit prior auth</button>}
+          {c.status === "ready" && <button className="btn cta" onClick={() => { move(c.id, "submitted", "Claim scrubbed and submitted (837P)"); toast("Submitted"); }}>Submit claim</button>}
+          {c.status === "submitted" && <button className="btn" onClick={() => { const allowed = Math.round(c.billed * 0.74); move(c.id, "paid", `ERA received, ${money(allowed - c.patientResp)} posted automatically`, { allowed, paid: allowed - c.patientResp }); }}>Simulate payment</button>}
+          {c.status === "denied" && <button className="btn cta" onClick={() => { move(c.id, "submitted", "Corrected claim resubmitted with AI fix", { denialReason: undefined, aiNote: undefined }); toast("Fixed and resubmitted"); onClose(); }}>Apply fix and resubmit</button>}
+          {c.status === "denied" && <button className="btn peri" onClick={draftAppeal} disabled={busy}>{busy ? <span className="dots">Writing</span> : "✦ Draft appeal letter"}</button>}
+        </div>
+        {appeal && (
+          <div className="stack">
+            <div className="row sb"><h4>Appeal letter</h4><LiveTag live={live} /></div>
+            <textarea className="in" style={{ minHeight: 260 }} value={appeal} onChange={(e) => setAppeal(e.target.value)} />
+            <button className="btn ink" onClick={() => { move(c.id, "submitted", "Appeal submitted with visit documentation", { aiNote: "Appeal submitted. Payer decision typically in 30 days." }); toast("Appeal submitted (simulated)"); onClose(); }}>Submit appeal</button>
+          </div>
+        )}
+        <div>
+          <h4 style={{ marginBottom: 6 }}>History</h4>
+          <div className="list small">{c.history.map((h, i) => <div key={i} className="row sb top"><span>{h.text}</span><span className="tiny muted nowrap">{date(h.at)}</span></div>)}</div>
+        </div>
+      </div>
+    </Drawer>
+  );
+}
+
+function Payments() {
+  const { data, specialty, update, toast } = useStore();
+  const now = Date.now();
+  const [tab, setTab] = useState<"payments" | "members" | "balances">("payments");
+  const pt = (id: string) => data.patients.find((p) => p.id === id)!;
+  const pays = useMemo(() => [...data.payments].sort((a, b) => b.at.localeCompare(a.at)), [data.payments]);
+  const p30 = paymentsLast(data, 30, now);
+  const total30 = p30.reduce((s, p) => s + p.amount, 0);
+  const members = data.patients.filter((p) => p.membership);
+  const mrr = members.reduce((s, p) => s + Number((p.membership!.match(/\$(\d+)/) || [0, 0])[1]), 0);
+  const owed = data.patients.filter((p) => p.balance > 0);
+  const superbill = data.specialty === "functional-medicine";
+
+  function textPay(id: string) {
+    const p = pt(id);
+    update((d) => {
+      d.threads.unshift({ id: uid("th"), patientId: id, subject: "Balance due", unread: false, status: "open", assignee: "Billing", priority: "normal", messages: [{ id: uid("m"), dir: "out", channel: "sms", author: "Billing", body: `Hi ${p.firstName}, you have a balance of ${money(p.balance, true)} at ${d.practice}. Pay here: ${shortLink("pay", id, specialty)}`, at: new Date().toISOString() }] });
+    });
+    toast(`Text-to-pay sent to ${p.pet?.owner ?? p.name} (simulated)`);
+  }
+  function collectAll() {
+    update((d) => {
+      d.patients.filter((p) => p.balance > 0).forEach((p) => {
+        recordPayment(d, { patientId: p.id, amount: p.balance, method: "Card on file", kind: "Balance" });
+      });
+    });
+    toast("Charged all cards on file (simulated)");
+  }
+
+  return (
+    <div className="page">
+      <PageHead title="Payments" sub="Card on file, tap to pay, text-to-pay, memberships, and packages, all reconciled to the chart.">
+        {superbill && <button className="btn" onClick={() => toast("Superbills generated for 12 visits and sent to patient portals (simulated)")}>Generate superbills</button>}
+        <button className="btn cta" onClick={collectAll} disabled={!owed.length}>Collect all balances ({owed.length})</button>
+      </PageHead>
+      <div className="grid g4" style={{ marginBottom: 16 }}>
+        <Kpi label="Collected, 30 days" value={money(total30)} delta={`${p30.length} payments`} up />
+        <Kpi label="Membership revenue" value={`${money(mrr)}/mo`} delta={`${members.length} active members`} up />
+        <Kpi label="Outstanding balances" value={money(owed.reduce((s, p) => s + p.balance, 0))} delta={`${owed.length} ${data.kind === "vet" ? "clients" : "patients"}`} />
+        <Kpi label="ARIYA Payments fee, 30 days" value={money(processingFee(p30))} delta="2.9% + 30¢ per card payment, no separate processor" />
+      </div>
+      <div className="tabs">
+        <button className={tab === "payments" ? "on" : ""} onClick={() => setTab("payments")}>Payments</button>
+        <button className={tab === "members" ? "on" : ""} onClick={() => setTab("members")}>{data.kind === "vet" ? "Wellness plans" : "Memberships"} ({members.length})</button>
+        <button className={tab === "balances" ? "on" : ""} onClick={() => setTab("balances")}>Balances ({owed.length})</button>
+      </div>
+      <div className="card pad0 tw">
+        <table className="t">
+          {tab === "payments" && (<>
+            <thead><tr><th>Date</th><th>Who</th><th>For</th><th>Method</th><th className="right">Amount</th></tr></thead>
+            <tbody>{pays.slice(0, 40).map((x) => <tr key={x.id}><td>{date(x.at)}</td><td><Link href={`/patients/${x.patientId}`}>{pt(x.patientId).name}</Link></td><td>{x.kind}</td><td>{x.method}</td><td className="right">{money(x.amount, true)}</td></tr>)}</tbody>
+          </>)}
+          {tab === "members" && (<>
+            <thead><tr><th>Member</th><th>Plan</th><th>Since</th><th>Next charge</th><th className="right">Lifetime value</th></tr></thead>
+            <tbody>{members.map((p, i) => <tr key={p.id}><td><Link href={`/patients/${p.id}`} className="b">{p.name}</Link></td><td>{p.membership}</td><td>{date(new Date(now - (i + 3) * 41 * 86400000).toISOString(), { month: "short", year: "numeric" })}</td><td>{date(new Date(now + ((i % 27) + 1) * 86400000).toISOString())}</td><td className="right">{money(p.ltv)}</td></tr>)}</tbody>
+          </>)}
+          {tab === "balances" && (<>
+            <thead><tr><th>Who</th><th>Last visit</th><th className="right">Balance</th><th /></tr></thead>
+            <tbody>
+              {owed.map((p) => <tr key={p.id}><td><Link href={`/patients/${p.id}`} className="b">{p.name}</Link></td><td>{p.lastVisit ? date(p.lastVisit) : "-"}</td><td className="right down b">{money(p.balance, true)}</td><td className="right"><button className="btn sm" onClick={() => textPay(p.id)}>Text-to-pay</button></td></tr>)}
+              {owed.length === 0 && <tr><td colSpan={4} className="empty">All balances collected.</td></tr>}
+            </tbody>
+          </>)}
+        </table>
+      </div>
+    </div>
+  );
+}

@@ -1,0 +1,25 @@
+import type { MetadataRoute } from "next";
+
+// Lets staff and patients add ARIYA to their home screen and open it full screen.
+export default function manifest(): MetadataRoute.Manifest {
+  return {
+    name: "ARIYA",
+    short_name: "ARIYA",
+    description: "Your whole practice, under one roof. Prototype running on sample data.",
+    start_url: "/",
+    scope: "/",
+    display: "standalone",
+    background_color: "#f8f4ee",
+    theme_color: "#f8f4ee",
+    icons: [
+      { src: "/icons/icon-192.png", sizes: "192x192", type: "image/png", purpose: "any" },
+      { src: "/icons/icon-512.png", sizes: "512x512", type: "image/png", purpose: "any" },
+      { src: "/icons/icon-maskable-512.png", sizes: "512x512", type: "image/png", purpose: "maskable" },
+    ],
+    shortcuts: [
+      { name: "Inbox", url: "/inbox" },
+      { name: "Schedule", url: "/schedule" },
+      { name: "Patient app", url: "/portal" },
+    ],
+  };
+}

@@ -1,0 +1,90 @@
+// QA pass for the ARIYA prototype: every practice type × every screen size × every module.
+// Checks for page crashes, console errors, horizontal overflow, unlabeled controls, and tiny tap targets on touch screens.
+//
+//   npm run build && npx next start -p 3100 &
+//   node scripts/qa.mjs [baseUrl] [--shots dir]
+//
+// Uses the Playwright that is installed globally (NODE_PATH=$(npm root -g)) or locally.
+import { createRequire } from "node:module";
+import { mkdirSync } from "node:fs";
+
+const require = createRequire(import.meta.url);
+const { chromium } = require("playwright");
+
+const args = process.argv.slice(2);
+const BASE = args.find((a) => a.startsWith("http")) ?? "http://localhost:3100";
+const shotsAt = args.indexOf("--shots");
+const SHOTS = shotsAt >= 0 ? args[shotsAt + 1] : null;
+if (SHOTS) mkdirSync(SHOTS, { recursive: true });
+
+const SPECIALTIES = ["primary-care", "dermatology", "med-spa", "functional-medicine", "veterinary"];
+const SIZES = {
+  phone: { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true },
+  ipadPortrait: { viewport: { width: 820, height: 1180 }, isMobile: true, hasTouch: true },
+  ipadLandscape: { viewport: { width: 1180, height: 820 }, isMobile: true, hasTouch: true },
+  desktop: { viewport: { width: 1440, height: 900 } },
+};
+const ROUTES = ["/", "/patients", "@patient", "@visit", "/inbox", "/schedule", "/rcm", "/crm", "/pharmacy", "/finance", "/owner", "/settings", "/portal", "/onboarding"];
+
+const problems = [];
+const note = (where, what) => { problems.push(`${where}: ${what}`); console.log(`  ✗ ${what}`); };
+
+async function audit(page) {
+  return page.evaluate(() => {
+    const W = document.documentElement.clientWidth;
+    const out = { overflow: [], unlabeled: [], small: [] };
+    const scrolls = (el) => { for (let q = el.parentElement; q; q = q.parentElement) { if (/(auto|scroll|hidden)/.test(getComputedStyle(q).overflowX)) return true; } return false; };
+    document.querySelectorAll("body *").forEach((el) => {
+      const r = el.getBoundingClientRect();
+      if (r.width > 0 && r.right > W + 1 && !scrolls(el)) out.overflow.push(`${el.tagName.toLowerCase()}.${String(el.className).split(" ")[0]}`);
+    });
+    document.querySelectorAll("button, a[href], input, select, textarea").forEach((el) => {
+      const r = el.getBoundingClientRect();
+      if (!r.width || getComputedStyle(el).visibility === "hidden") return;
+      const name = (el.getAttribute("aria-label") || el.textContent || el.getAttribute("title") || el.getAttribute("placeholder") || "").trim()
+        || (el.id && document.querySelector(`label[for="${el.id}"]`)?.textContent) || el.closest("label")?.textContent?.trim();
+      if (!name && el.type !== "hidden") out.unlabeled.push(el.outerHTML.slice(0, 80));
+      // Calendar blocks are sized by visit length (a 15-minute visit is short by design), so they are exempt.
+      if ((el.tagName === "BUTTON" || el.classList.contains("btn")) && !el.classList.contains("slot") && (r.height < 24 || r.width < 24)) out.small.push(`${(el.textContent || el.getAttribute("aria-label") || "").trim().slice(0, 20)} ${Math.round(r.width)}×${Math.round(r.height)}`);
+    });
+    out.overflow = [...new Set(out.overflow)].slice(0, 5);
+    out.unlabeled = out.unlabeled.slice(0, 5);
+    out.small = [...new Set(out.small)].slice(0, 5);
+    return { ...out, scrollW: document.documentElement.scrollWidth, W };
+  });
+}
+
+const browser = await chromium.launch();
+for (const spec of SPECIALTIES) {
+  for (const [size, opts] of Object.entries(SIZES)) {
+    const ctx = await browser.newContext(opts);
+    const page = await ctx.newPage();
+    const errors = [];
+    page.on("pageerror", (e) => errors.push(e.message));
+    page.on("console", (m) => { if (m.type() === "error" && !/favicon|Failed to load resource/.test(m.text())) errors.push(m.text()); });
+    await page.goto(`${BASE}/?specialty=${spec}`);
+    await page.waitForSelector(".page, .portal, .ob", { timeout: 15000 });
+    const pick = (sel) => page.evaluate((s) => document.querySelector(s)?.getAttribute("href"), sel);
+    const links = { "@patient": await pick('a[href^="/patients/"]'), "@visit": await pick('a[href^="/visit/"]') };
+    console.log(`${spec} · ${size}`);
+    for (const r of ROUTES) {
+      const route = links[r] ?? r;
+      if (!route || route.startsWith("@")) { note(`${spec}/${size}`, `no link found for ${r}`); continue; }
+      errors.length = 0;
+      await page.goto(BASE + route);
+      await page.waitForTimeout(500);
+      const a = await audit(page);
+      const where = `${spec}/${size}${route}`;
+      if (a.scrollW > a.W) note(where, `page scrolls sideways (${a.scrollW}px > ${a.W}px): ${a.overflow.join(", ")}`);
+      if (a.unlabeled.length) note(where, `controls without an accessible name: ${a.unlabeled.join(" | ")}`);
+      if (opts.hasTouch && a.small.length) note(where, `tap targets under 24px: ${a.small.join(", ")}`);
+      if (errors.length) note(where, `errors: ${errors.slice(0, 3).join(" | ")}`);
+      if (SHOTS) await page.screenshot({ path: `${SHOTS}/${spec}-${size}-${route.replace(/[/?=&]/g, "_") || "today"}.png` });
+    }
+    await ctx.close();
+  }
+}
+await browser.close();
+
+console.log(`\n${problems.length ? `${problems.length} problems found` : "No problems found"} across ${SPECIALTIES.length} practice types, ${Object.keys(SIZES).length} screen sizes, ${ROUTES.length} screens.`);
+process.exit(problems.length ? 1 : 0);

@@ -1,0 +1,250 @@
+export type SpecialtyId = "primary-care" | "dermatology" | "med-spa" | "functional-medicine" | "veterinary";
+export type PracticeKind = "insurance" | "cash" | "vet";
+
+export type Channel = "sms" | "email" | "call" | "voicemail" | "portal" | "note" | "chat";
+
+export interface Provider {
+  id: string;
+  name: string;
+  role: string;
+  color: string;
+}
+
+export interface VisitType {
+  name: string;
+  minutes: number;
+  price: number;
+  codes: string[];
+}
+
+export interface Product {
+  id: string;
+  name: string;
+  category: string;
+  price: number;
+  cost: number;
+  stock: number;
+}
+
+export interface NoteSection {
+  title: string;
+  body: string;
+}
+
+export interface VisitNote {
+  id: string;
+  date: string;
+  providerId: string;
+  visitType: string;
+  sections: NoteSection[];
+  codes: string[];
+  signed: boolean;
+  aiDrafted: boolean;
+}
+
+export interface Pet {
+  species: string;
+  breed: string;
+  owner: string;
+  weightLb: number;
+}
+
+export interface Patient {
+  id: string;
+  name: string;
+  firstName: string;
+  age: number;
+  sex: "F" | "M";
+  phone: string;
+  email: string;
+  pet?: Pet;
+  payer: string;
+  memberId: string;
+  membership?: string;
+  status: "active" | "new" | "lapsed";
+  tags: string[];
+  problems: { code: string; label: string }[];
+  meds: string[];
+  allergies: string[];
+  vitals: { label: string; value: string }[];
+  balance: number;
+  ltv: number;
+  lastVisit?: string;
+  notes: VisitNote[];
+  consentMarketing: boolean;
+}
+
+export type ApptStatus = "scheduled" | "checked-in" | "in-room" | "done" | "no-show" | "cancelled";
+export type BookingSource = "Front desk" | "Online booking" | "ARIYA voice agent" | "ARIYA chat agent" | "Partner AI assistant" | "Patient portal";
+
+export interface Appointment {
+  id: string;
+  patientId: string;
+  providerId: string;
+  start: string;
+  minutes: number;
+  type: string;
+  status: ApptStatus;
+  source: BookingSource;
+  room?: string;
+  intake?: { at: string; reason: string; medsConfirmed: boolean; consent: boolean; insuranceCard: boolean };
+}
+
+export interface Message {
+  id: string;
+  dir: "in" | "out" | "internal";
+  channel: Channel;
+  author: string;
+  body: string;
+  at: string;
+  ai?: boolean;
+}
+
+export interface Thread {
+  id: string;
+  patientId: string;
+  subject: string;
+  messages: Message[];
+  unread: boolean;
+  status: "open" | "done";
+  assignee: string;
+  priority: "normal" | "high";
+}
+
+export type ClaimStatus = "eligibility" | "prior-auth" | "ready" | "submitted" | "denied" | "paid";
+
+export interface ClaimEvent {
+  at: string;
+  text: string;
+}
+
+export interface Claim {
+  id: string;
+  patientId: string;
+  payer: string;
+  dos: string;
+  codes: string[];
+  icd: string[];
+  billed: number;
+  allowed: number;
+  paid: number;
+  patientResp: number;
+  status: ClaimStatus;
+  denialReason?: string;
+  aiNote?: string;
+  history: ClaimEvent[];
+}
+
+export interface Payment {
+  id: string;
+  patientId: string;
+  amount: number;
+  at: string;
+  method: "Card on file" | "Tap to pay" | "Text-to-pay" | "Insurance (ERA)" | "HSA card" | "Membership" | "Online (Stripe test)" | "Online (simulated)";
+  ref?: string;
+  kind: string;
+}
+
+export interface Campaign {
+  id: string;
+  name: string;
+  goal: string;
+  segment: string;
+  audience: number;
+  channels: Channel[];
+  status: "draft" | "scheduled" | "sent";
+  message: string;
+  stats?: { delivered: number; opened: number; booked: number; revenue: number };
+}
+
+export interface Prescription {
+  id: string;
+  patientId: string;
+  drug: string;
+  sig: string;
+  qty: string;
+  refills: number;
+  pharmacy: string;
+  status: "draft" | "sent" | "filled";
+  at: string;
+}
+
+export interface DispenseOrder {
+  id: string;
+  patientId: string;
+  items: { productId: string; qty: number }[];
+  total: number;
+  status: "recommended" | "paid" | "shipped" | "delivered";
+  at: string;
+  autoship: boolean;
+}
+
+export interface Bill {
+  id: string;
+  vendor: string;
+  category: string;
+  amount: number;
+  due: string;
+  status: "needs approval" | "scheduled" | "paid";
+  memo: string;
+  poMatch: boolean;
+}
+
+export interface BankAccount {
+  id: string;
+  name: string;
+  bank: string;
+  balance: number;
+  last4: string;
+}
+
+export interface SpendTxn {
+  id: string;
+  at: string;
+  merchant: string;
+  category: string;
+  amount: number;
+  card: string;
+  receipt: boolean;
+}
+
+export interface Task {
+  id: string;
+  text: string;
+  module: string;
+  href: string;
+  done: boolean;
+}
+
+export interface PracticeData {
+  specialty: SpecialtyId;
+  practice: string;
+  kind: PracticeKind;
+  providers: Provider[];
+  visitTypes: VisitType[];
+  products: Product[];
+  patients: Patient[];
+  appointments: Appointment[];
+  threads: Thread[];
+  claims: Claim[];
+  payments: Payment[];
+  campaigns: Campaign[];
+  prescriptions: Prescription[];
+  orders: DispenseOrder[];
+  bills: Bill[];
+  accounts: BankAccount[];
+  spend: SpendTxn[];
+  tasks: Task[];
+  activity: { at: string; text: string; module: string }[];
+  /** Set by the onboarding wizard. */
+  setup?: { source: string; imported: number; payments: "stripe-test" | "simulated"; phone: string; team: string[]; agents: string[]; at: string };
+  /** Cached AI morning briefing, one per day. */
+  briefing?: Briefing;
+}
+
+export interface Briefing {
+  day: string;
+  headline: string;
+  items: { title: string; detail: string; href: string; module: string }[];
+  live: boolean;
+}
