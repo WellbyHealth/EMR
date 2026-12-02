@@ -151,7 +151,7 @@ def home():
 <section class="band"><div class="wrap">
 <div class="shead"><h2>Built for every specialty</h2><p class="lead">Licensed medical practices and cash-pay clinics on one platform, with templates, workflows and billing rules for each.</p></div>
 {spec_tiles([s for s in SPECIALTIES if s["slug"] in ["primary-care","functional-medicine","dermatology","med-spa","pediatrics","behavioral-health","weight-loss","veterinary"]])}
-<div class="chips c" style="margin-top:28px">{"".join(f'<a class="chip" href="/specialties/{s["slug"]}">{E(s["name"])}</a>' for s in SPECIALTIES)}</div>
+<div class="chips c chips-all" style="margin-top:28px">{"".join(f'<a class="chip" href="/specialties/{s["slug"]}">{E(s["name"])}</a>' for s in SPECIALTIES)}<a class="chip more" href="/specialties">All {len(SPECIALTIES)} specialties</a></div>
 </div></section>
 <section class="band cream"><div class="wrap">
 <div class="shead" style="margin-bottom:40px"><h2>Better for practices of every size</h2></div>
@@ -223,10 +223,10 @@ def specialties_index():
 
 def demo_page():
     opts = "".join(f'<option value="{s["slug"]}">{E(s["name"])}</option>' for s in SPECIALTIES)
-    body = f'''<section class="phead"><div class="wrap" style="align-items:start">
+    body = f'''<section class="phead formpage"><div class="wrap" style="align-items:start">
 <div class="stack"><h1 style="font-size:clamp(38px,5vw,58px)">Book a live walkthrough</h1><p class="lead">30 minutes with a product expert, on your own workflows. We'll show you your whole practice under one roof, and plan your free data migration.</p>
-<ul style="padding:0;list-style:none;display:grid;gap:14px;margin-top:24px">{"".join(f'<li style="display:flex;gap:12px"><span class="check"></span><div><b>{E(a)}</b><div class="muted">{E(b)}</div></div></li>' for a,b in OFFERS)}</ul>
-<p class="muted" style="margin-top:24px">Prefer to explore alone? <a href="/try">Try the interactive demo</a> or <a href="/trial">start a free trial</a>.</p></div>
+<ul class="after" style="padding:0;list-style:none;display:grid;gap:14px;margin-top:24px">{"".join(f'<li style="display:flex;gap:12px"><span class="check"></span><div><b>{E(a)}</b><div class="muted">{E(b)}</div></div></li>' for a,b in OFFERS)}</ul>
+<p class="muted after" style="margin-top:24px">Prefer to explore alone? <a href="/try">Try the interactive demo</a> or <a href="/trial">start a free trial</a>.</p></div>
 <div class="formcard"><form id="book-form" class="stack" novalidate>
 <div class="fgrid">
 <div class="field"><label for="b-name">Full name</label><input id="b-name" name="name" required autocomplete="name"></div>
@@ -250,9 +250,9 @@ def demo_page():
 
 def trial_page():
     opts = "".join(f'<option value="{s["slug"]}">{E(s["name"])}</option>' for s in SPECIALTIES)
-    body = f'''<section class="phead"><div class="wrap" style="align-items:start">
+    body = f'''<section class="phead formpage"><div class="wrap" style="align-items:start">
 <div class="stack"><h1 style="font-size:clamp(38px,5vw,58px)">Start your 14-day free trial</h1><p class="lead">Self-serve and free for 14 days. No credit card. Your workspace comes pre-loaded with sample patients so you can explore every part of {BRAND} right away.</p>
-<div class="steps" style="grid-template-columns:minmax(0,1fr);margin-top:24px"><div class="step"><div class="n">1</div><h4>Create your workspace</h4><p>Takes about two minutes. Your BAA is signed on creation.</p></div><div class="step"><div class="n">2</div><h4>Explore with sample data</h4><p>Chart a visit with the scribe, send a claim, run a campaign.</p></div><div class="step"><div class="n">3</div><h4>Bring your data when ready</h4><p>We migrate it for free when you decide to switch.</p></div></div></div>
+<div class="steps after" style="grid-template-columns:minmax(0,1fr);margin-top:24px"><div class="step"><div class="n">1</div><h4>Create your workspace</h4><p>Takes about two minutes. Your BAA is signed on creation.</p></div><div class="step"><div class="n">2</div><h4>Explore with sample data</h4><p>Chart a visit with the scribe, send a claim, run a campaign.</p></div><div class="step"><div class="n">3</div><h4>Bring your data when ready</h4><p>We migrate it for free when you decide to switch.</p></div></div></div>
 <div class="formcard"><form id="trial-form" class="stack">
 <div class="fgrid">
 <div class="field"><label for="t-first">First name</label><input id="t-first" name="first" required autocomplete="given-name"></div>

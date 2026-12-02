@@ -47,7 +47,7 @@
     app.querySelector('.side').addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (b) go(b.dataset.v); });
     render();
   };
-  const go = v => { view = v; app.querySelectorAll('.side [data-v]').forEach(b => b.setAttribute('aria-current', b.dataset.v === v)); render(); };
+  const go = v => { view = v; app.querySelectorAll('.side [data-v]').forEach(b => b.setAttribute('aria-current', b.dataset.v === v)); render(); if (matchMedia('(max-width:900px)').matches) { const b = app.querySelector(`.side [data-v="${v}"]`); if (b) b.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' }); const top = app.getBoundingClientRect().top; if (top < 0) window.scrollBy({ top: top - 80, behavior: 'smooth' }); } };
   const ini = n => n.split(' ').map(w => w[0]).join('').slice(0, 2);
   const V = {
     today: () => `<h2>Good morning, ${esc(P.dr)}</h2><p class="sub">${esc(P.practice)} · everything under one roof</p>

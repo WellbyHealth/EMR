@@ -10,22 +10,28 @@
       closeAll();
       if (!open) { b.setAttribute('aria-expanded', 'true'); document.getElementById(b.dataset.mega).classList.add('open'); }
     });
-    if (matchMedia('(hover:hover) and (min-width:901px)').matches) {
+    if (matchMedia('(hover:hover) and (min-width:921px)').matches) {
       b.addEventListener('mouseenter', () => { closeAll(); b.setAttribute('aria-expanded', 'true'); document.getElementById(b.dataset.mega).classList.add('open'); });
     }
   });
   document.querySelectorAll('.mega').forEach(m => m.addEventListener('click', e => e.stopPropagation()));
-  if (hdr) hdr.addEventListener('mouseleave', () => { if (matchMedia('(min-width:901px)').matches) closeAll(); });
+  if (hdr) hdr.addEventListener('mouseleave', () => { if (matchMedia('(min-width:921px)').matches) closeAll(); });
   document.addEventListener('click', closeAll);
   document.addEventListener('keydown', e => { if (e.key === 'Escape') closeAll(); });
   const burger = document.querySelector('.burger');
+  // on small screens each mega menu sits inline under its button; on desktop it floats from the header
+  const mq = matchMedia('(max-width:920px)');
+  const place = () => btns.forEach(b => { const m = document.getElementById(b.dataset.mega); if (mq.matches) b.after(m); else hdr.appendChild(m); });
+  const closeMenu = () => { hdr.classList.remove('mopen'); document.body.classList.remove('menu-open'); if (burger) burger.setAttribute('aria-expanded', 'false'); closeAll(); };
+  if (hdr) { place(); mq.addEventListener('change', () => { place(); closeMenu(); }); }
   if (burger) burger.addEventListener('click', e => {
     e.stopPropagation();
     const o = hdr.classList.toggle('mopen');
     burger.setAttribute('aria-expanded', o);
-    const nav = hdr.querySelector('.nav'), cta = hdr.querySelector('.hdr-cta');
-    if (o) requestAnimationFrame(() => { cta.style.top = (72 + nav.offsetHeight) + 'px'; });
+    document.body.classList.toggle('menu-open', o);
+    if (!o) closeAll();
   });
+  if (hdr) hdr.querySelectorAll('.nav a, .hdr-cta a').forEach(a => a.addEventListener('click', closeMenu));
 
   // walkthrough players
   document.querySelectorAll('.player').forEach(p => {
