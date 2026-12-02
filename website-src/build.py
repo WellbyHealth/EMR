@@ -5,6 +5,7 @@ import html, json, os, re, shutil, sys, datetime
 from content import BRAND, HEADLINE, KICKER, SUBHEAD, OFFERS, CATEGORIES, SPECIALTIES, GROUPS
 import ui
 from blog import POSTS
+import more
 
 OUT = sys.argv[1] if len(sys.argv) > 1 else "dist"
 SRC = os.path.dirname(os.path.abspath(__file__))
@@ -64,7 +65,7 @@ def header():
     for c in CATEGORIES:
         feats = " · ".join(f[0] for f in c["features"])
         pc += f'<a class="pcat" href="/platform/{c["slug"]}"><b>{dot(c["slug"])}{E(c["name"])}</b><span>{E(c["short"])}</span><em>{E(feats)}</em></a>'
-    plat = f'''<div class="mega mega-plat" id="m-plat"><div class="wrap">{pc}<div class="mega-foot"><span class="muted small">Everything under one roof: one login, one patient timeline, one bill.</span><span class="btn-row"><a class="arrow" href="/try">Try the interactive demo</a></span></div></div></div>'''
+    plat = f'''<div class="mega mega-plat" id="m-plat"><div class="wrap">{pc}<div class="mega-foot"><span class="muted small">Everything under one roof: one login, one patient timeline, one bill.</span><span class="btn-row"><a class="arrow" href="/replace-your-stack">What it replaces</a><a class="arrow" href="/roi">ROI calculator</a><a class="arrow" href="/try">Try the interactive demo</a></span></div></div></div>'''
     return f'''<header class="hdr"><div class="wrap">
 <a class="logo" href="/" aria-label="{BRAND} home">{BRAND}</a>
 <nav class="nav" aria-label="Main">
@@ -85,7 +86,8 @@ def footer():
 <div><h6>Platform</h6><ul>{plat}</ul></div>
 <div><h6>Specialties</h6><ul>{sp}<li><a href="/specialties">All specialties</a></li></ul></div>
 <div><h6>Get started</h6><ul><li><a href="/demo">Book a demo</a></li><li><a href="/trial">14-day free trial</a></li><li><a href="/try">Interactive demo</a></li><li><a href="/switch">Free data migration</a></li><li><a href="/pricing">Pricing</a></li></ul></div>
-<div><h6>Company</h6><ul><li><a href="/company">About</a></li><li><a href="/blog">Blog</a></li><li><a href="/company#contact">Contact</a></li><li><a href="/privacy">Privacy</a></li><li><a href="/terms">Terms</a></li></ul></div>
+<div><h6>Resources</h6><ul><li><a href="/blog">Blog</a></li><li><a href="/roi">ROI calculator</a></li><li><a href="/replace-your-stack">Replace your stack</a></li><li><a href="/compare">Compare</a></li><li><a href="/integrations">Integrations</a></li><li><a href="/customers">Sample stories</a></li></ul></div>
+<div><h6>Company</h6><ul><li><a href="/company">About</a></li><li><a href="/security">Security and HIPAA</a></li><li><a href="/company#contact">Contact</a></li><li><a href="/privacy">Privacy</a></li><li><a href="/terms">Terms</a></li></ul></div>
 <div class="legal"><span>© 2026 {BRAND} (placeholder name). Product screens show sample data.</span><span>HIPAA-ready · BAA with every workspace</span></div>
 </div></footer>'''
 
@@ -130,7 +132,7 @@ def page(path, title, body, desc=SUBHEAD, ld=None, crumbs=None, image=None, og_t
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preconnect" href="https://media.flora.ai" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/site.css?v={V('site.css')}"><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/logo.png">{ldtags}</head><body>
-<a class="skip" href="#main">Skip to content</a>{header()}<main id="main">{body}</main>{footer()}<script src="/assets/site.js?v={V('site.js')}" defer></script></body></html>'''
+<a class="skip" href="#main">Skip to content</a>{header()}<main id="main">{body}</main>{footer()}<script src="/assets/site.js?v={V('site.js')}" defer></script><script src="/assets/chat.js?v={V('chat.js')}" defer></script></body></html>'''
     fp = os.path.join(OUT, path.strip("/"), "index.html") if path != "/" else os.path.join(OUT, "index.html")
     if path == "/404": fp = os.path.join(OUT, "404.html")
     os.makedirs(os.path.dirname(fp), exist_ok=True)
@@ -466,8 +468,10 @@ def main():
     legal("/privacy", "Privacy policy"); legal("/terms", "Terms of service")
     for c in CATEGORIES: category(c)
     for s in SPECIALTIES: specialty(s)
+    more.build(globals())
     blog_index()
     for p in POSTS: blog_post(p)
+    open(os.path.join(OUT, "assets", "chat-kb.json"), "w").write(json.dumps(more.chat_kb(BRAND, CATEGORIES, SPECIALTIES, POSTS), separators=(",", ":")))
     not_found(); seo_files()
     print("built", OUT, len(PAGES), "indexable pages")
 

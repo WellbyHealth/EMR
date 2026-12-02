@@ -93,3 +93,24 @@
     pv.addEventListener('input', calc); pl.addEventListener('change', calc); calc();
   }
 }
+
+// ROI calculator
+(() => {
+  const root = document.querySelector('.roi');
+  if (!root) return;
+  const $ = id => document.getElementById(id), num = id => Math.max(0, +$(id).value || 0);
+  const money = n => (n < 0 ? '-$' : '$') + Math.round(Math.abs(n)).toLocaleString();
+  const calc = () => {
+    let tools = 0;
+    root.querySelectorAll('.roi-tool').forEach(t => { if (t.querySelector('[data-cost]').checked) tools += +t.querySelector('input[type=number]').value || 0; });
+    tools *= 12;
+    const provH = num('r-prov') * num('r-chart') * 48 * Math.min(100, num('r-chartcut')) / 100;
+    const staffH = num('r-staff') * num('r-rekey') * 48 * Math.min(100, num('r-rekeycut')) / 100;
+    const prov = provH * num('r-provrate'), staff = staffH * num('r-staffrate');
+    const ariya = num('r-prov') * +$('r-plan').value * 12;
+    $('o-tools').textContent = money(tools); $('o-prov').textContent = money(prov); $('o-staff').textContent = money(staff);
+    $('o-ariya').textContent = '-' + money(ariya); $('o-net').textContent = money(tools + prov + staff - ariya);
+    $('o-hours').textContent = Math.round(provH + staffH).toLocaleString();
+  };
+  root.addEventListener('input', calc); root.addEventListener('change', calc); calc();
+})();
