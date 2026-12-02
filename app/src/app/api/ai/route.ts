@@ -1,5 +1,6 @@
 import Anthropic from "@anthropic-ai/sdk";
 import { NextResponse } from "next/server";
+import { getVercelOidcToken } from "@vercel/oidc";
 import { fallback } from "@/lib/ai-fallback";
 import type { AiRequest, AiResponse } from "@/lib/ai-types";
 
@@ -9,12 +10,15 @@ export const maxDuration = 60;
 // Credentials: ANTHROPIC_API_KEY calls Claude directly. Otherwise AI_GATEWAY_API_KEY (or the Vercel
 // OIDC token on Vercel deployments) routes through Vercel AI Gateway's Anthropic-compatible endpoint.
 // With neither, every mode returns a canned response so the prototype still works.
-function client(): { c: Anthropic; model: string } | null {
+async function client(): Promise<{ c: Anthropic; model: string } | null> {
   if (process.env.ARIYA_AI === "off") return null;
   if (process.env.ANTHROPIC_API_KEY) {
     return { c: new Anthropic(), model: process.env.ARIYA_MODEL || "claude-opus-5-5" };
   }
-  const gw = process.env.AI_GATEWAY_API_KEY || process.env.VERCEL_OIDC_TOKEN;
+  let gw = process.env.AI_GATEWAY_API_KEY;
+  if (!gw && process.env.VERCEL) {
+    try { gw = await getVercelOidcToken(); } catch { gw = undefined; }
+  }
   if (gw) {
     return {
       c: new Anthropic({ apiKey: gw, baseURL: "https://ai-gateway.vercel.sh" }),
@@ -93,7 +97,7 @@ export async function POST(request: Request) {
   } catch {
     return NextResponse.json({ live: false, error: "Bad request" } satisfies AiResponse, { status: 400 });
   }
-  const ai = client();
+  const ai = await client();
   if (!ai) return NextResponse.json({ live: false, ...fallback(req) } satisfies AiResponse);
 
   const b = build(req);
@@ -121,6 +125,6 @@ export async function POST(request: Request) {
 }
 
 export async function GET() {
-  const ai = client();
+  const ai = await client();
   return NextResponse.json({ live: !!ai, model: ai?.model ?? null });
 }
