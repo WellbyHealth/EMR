@@ -23,5 +23,5 @@ export interface AiResponse {
   json?: unknown;
   error?: string;
   /** Why a canned answer was used instead of a live one. */
-  reason?: "no-key" | "timeout" | "error" | "refused" | "rate-limited" | "invalid" | "offline";
+  reason?: "no-key" | "timeout" | "error" | "refused" | "rate-limited" | "demo-limit" | "invalid" | "offline";
 }

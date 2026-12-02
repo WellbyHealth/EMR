@@ -65,7 +65,10 @@ for (const spec of SPECIALTIES) {
     await page.goto(`${BASE}/?specialty=${spec}`);
     await page.waitForSelector(".page, .portal, .ob", { timeout: 15000 });
     const pick = (sel) => page.evaluate((s) => document.querySelector(s)?.getAttribute("href"), sel);
-    const links = { "@patient": await pick('a[href^="/patients/"]'), "@visit": await pick('a[href^="/visit/"]') };
+    // Today only links visits that are under way, so after hours fall back to any visit in the saved sample data.
+    const anyVisit = () => page.evaluate((s) => { try { const d = JSON.parse(localStorage.getItem(Object.keys(localStorage).find((k) => k.endsWith(`:${s}`)))).data; return `/visit/${d.appointments[0].id}`; } catch { return null; } }, spec);
+    await page.waitForTimeout(600);
+    const links = { "@patient": await pick('a[href^="/patients/"]'), "@visit": (await pick('a[href^="/visit/"]')) ?? (await anyVisit()) };
     console.log(`${spec} · ${size}`);
     for (const r of ROUTES) {
       const route = links[r] ?? r;

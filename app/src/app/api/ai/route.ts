@@ -4,7 +4,7 @@ import { getVercelOidcToken } from "@vercel/oidc";
 import { fallback } from "@/lib/ai-fallback";
 import type { AiRequest, AiResponse } from "@/lib/ai-types";
 import { validOutput, validateAi } from "@/lib/ai-validate";
-import { rateLimit } from "@/lib/ratelimit";
+import { clientIp, rateLimit } from "@/lib/ratelimit";
 
 export const runtime = "nodejs";
 export const maxDuration = 60;
@@ -127,8 +127,23 @@ export async function POST(request: Request) {
   const ai = await client();
   if (!ai) return NextResponse.json({ live: false, reason: "no-key", ...fallback(req) } satisfies AiResponse);
 
-  const limit = rateLimit(request, "ai", 30, 60_000);
-  if (!limit.ok) return NextResponse.json({ live: false, reason: "rate-limited", ...fallback(req) } satisfies AiResponse, { headers: { "retry-after": String(limit.retryAfter) } });
+  // Public demo: each visitor gets a daily allowance of live AI answers (then sample answers), plus a per-minute
+  // limit and a looser per-network cap so clearing cookies doesn't reset it. ARIYA_AI_DAILY_CAP tunes the allowance.
+  const cookieVid = request.headers.get("cookie")?.match(/(?:^|;\s*)ariya_vid=([a-z0-9]{8,40})/)?.[1];
+  const vid = cookieVid ?? crypto.randomUUID().replace(/-/g, "");
+  const daily = Math.max(1, Number(process.env.ARIYA_AI_DAILY_CAP) || 40);
+  const checks = [
+    rateLimit(request, "ai-min", 10, 60_000, vid),
+    rateLimit(request, "ai-day", daily, 86_400_000, vid),
+    rateLimit(request, "ai-ip-day", daily * 4, 86_400_000, clientIp(request)),
+  ];
+  const blocked = checks.find((c) => !c.ok);
+  const out = (body: AiResponse, init?: ResponseInit) => {
+    const res = NextResponse.json(body, init);
+    if (!cookieVid) res.cookies.set("ariya_vid", vid, { httpOnly: true, sameSite: "lax", secure: true, path: "/api/ai", maxAge: 60 * 60 * 24 * 30 });
+    return res;
+  };
+  if (blocked && !blocked.ok) return out({ live: false, reason: blocked === checks[0] ? "rate-limited" : "demo-limit", ...fallback(req) }, { headers: { "retry-after": String(blocked.retryAfter) } });
 
   const b = build(req);
   try {
@@ -143,7 +158,7 @@ export async function POST(request: Request) {
       { timeout: TIMEOUT_MS[req.mode] },
     );
     if (res.stop_reason === "refusal") {
-      return NextResponse.json({ live: false, reason: "refused", ...fallback(req) } satisfies AiResponse);
+      return out({ live: false, reason: "refused", ...fallback(req) });
     }
     const text = res.content.map((blk) => (blk.type === "text" ? blk.text : "")).join("").trim();
     if (b.schema) {
@@ -151,18 +166,18 @@ export async function POST(request: Request) {
       try { json = JSON.parse(text); } catch {}
       if (res.stop_reason === "max_tokens" || !validOutput(req.mode, json, req)) {
         console.error("[ariya ai] invalid structured output", req.mode, res.stop_reason);
-        return NextResponse.json({ live: false, reason: "invalid", ...fallback(req) } satisfies AiResponse);
+        return out({ live: false, reason: "invalid", ...fallback(req) });
       }
-      return NextResponse.json({ live: true, json } satisfies AiResponse);
+      return out({ live: true, json });
     }
-    if (!text) return NextResponse.json({ live: false, reason: "invalid", ...fallback(req) } satisfies AiResponse);
-    return NextResponse.json({ live: true, text } satisfies AiResponse);
+    if (!text) return out({ live: false, reason: "invalid", ...fallback(req) });
+    return out({ live: true, text });
   } catch (e) {
     const timeout = e instanceof Anthropic.APIConnectionTimeoutError;
     const msg = e instanceof Anthropic.APIError ? `${e.status ?? ""} ${e.message}` : e instanceof Error ? e.message : "error";
     console.error("[ariya ai]", req.mode, timeout ? "timeout" : msg);
     // Details stay in the server log; the browser only learns that the live call didn't work.
-    return NextResponse.json({ live: false, reason: timeout ? "timeout" : "error", ...fallback(req) } satisfies AiResponse);
+    return out({ live: false, reason: timeout ? "timeout" : "error", ...fallback(req) });
   }
 }
 

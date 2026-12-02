@@ -2,9 +2,10 @@
 // a preview link from being used to run up model or Stripe costs. Production would use a shared store.
 const hits = new Map<string, number[]>();
 
-export function rateLimit(request: Request, bucket: string, max: number, windowMs: number) {
-  const ip = (request.headers.get("x-forwarded-for") ?? "").split(",")[0].trim() || request.headers.get("x-real-ip") || "local";
-  const key = `${bucket}:${ip}`;
+export const clientIp = (request: Request) => (request.headers.get("x-forwarded-for") ?? "").split(",")[0].trim() || request.headers.get("x-real-ip") || "local";
+
+export function rateLimit(request: Request, bucket: string, max: number, windowMs: number, who = clientIp(request)) {
+  const key = `${bucket}:${who}`;
   const now = Date.now();
   const recent = (hits.get(key) ?? []).filter((t) => now - t < windowMs);
   if (recent.length >= max) {
