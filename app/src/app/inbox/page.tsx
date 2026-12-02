@@ -56,6 +56,11 @@ export default function Inbox() {
     .filter((t) => (filter === "unread" ? t.unread : filter === "high" ? t.priority === "high" : filter === "mine" ? t.assignee === "Front desk" : true))
     .sort((a, b) => (b.priority === "high" ? 1 : 0) - (a.priority === "high" ? 1 : 0) || (last(b)?.at ?? "").localeCompare(last(a)?.at ?? "")), [data.threads, filter]);
 
+  // On tablets and desktops, open the top conversation instead of an empty pane (phones show the list first).
+  useEffect(() => {
+    if (!sel && !qt && !qp && list[0] && window.matchMedia("(min-width: 761px)").matches) setSel(list[0].id);
+  }, [sel, qt, qp, list]);
+
   const th = data.threads.find((t) => t.id === sel);
   const p = th ? pt(th.patientId) : null;
 
@@ -134,7 +139,7 @@ export default function Inbox() {
         <div style={{ padding: "16px 16px 10px" }}>
           <div className="row sb"><h2>Inbox</h2><span className="muted small">{counts.open} open</span></div>
           <p className="tiny muted" style={{ margin: "4px 0 10px" }}>Texts, email, calls, voicemail, portal, and web chat in one place.</p>
-          <div className="seg" style={{ flexWrap: "wrap" }}>
+          <div className="seg">
             {([["open", "Open"], ["unread", `Unread ${counts.unread}`], ["high", `Urgent ${counts.high}`], ["mine", "Front desk"], ["done", "Done"]] as [Filter, string][]).map(([k, l]) => (
               <button key={k} className={filter === k ? "on" : ""} onClick={() => setFilter(k)}>{l}</button>
             ))}
@@ -166,7 +171,7 @@ export default function Inbox() {
           <div className="empty" style={{ margin: "auto" }}>Select a conversation</div>
         ) : (
           <>
-            <div className="row sb" style={{ padding: "12px 20px", borderBottom: "1px solid var(--line)", background: "var(--paper)" }}>
+            <div className="row sb conv-head">
               <div className="row">
                 <button className="btn ghost sm menu-btn" onClick={() => setSel(null)} aria-label="Back">←</button>
                 <div>
@@ -196,7 +201,7 @@ export default function Inbox() {
               <div ref={endRef} />
             </div>
             <div className="composer">
-              <div className="row sb" style={{ marginBottom: 8 }}>
+              <div className="row sb wrap" style={{ marginBottom: 8 }}>
                 <div className="seg">
                   {(["sms", "email", "portal", "note"] as Channel[]).map((c) => <button key={c} className={ch === c ? "on" : ""} onClick={() => setCh(c)}>{channelLabel(c)}</button>)}
                 </div>
@@ -205,7 +210,7 @@ export default function Inbox() {
               <textarea className="in" placeholder={ch === "note" ? "Internal note, only your team sees this" : `Reply by ${channelLabel(ch).toLowerCase()}…`} value={body} onChange={(e) => { setBody(e.target.value); }} style={ch === "note" ? { background: "var(--warn2)" } : undefined}
                 onKeyDown={(e) => { if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) send(); }} />
               <div className="row sb" style={{ marginTop: 8 }}>
-                <span className="tiny muted">{aiDrafted ? "AI draft, review before sending" : "⌘↵ to send"}</span>
+                <span className="tiny muted">{aiDrafted ? "AI draft, review before sending" : <span className="kbd">⌘↵ to send</span>}</span>
                 <button className="btn ink" onClick={send} disabled={!body.trim()}><Icon name="send" /> {ch === "note" ? "Add note" : "Send"}</button>
               </div>
             </div>

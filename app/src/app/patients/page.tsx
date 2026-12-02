@@ -27,15 +27,15 @@ export default function Patients() {
   return (
     <div className="page">
       <PageHead title={word} sub={`${data.patients.length} ${cfg.kind === "vet" ? "pets" : cfg.patientWord + "s"} · one record across chart, messages, billing, and marketing`}>
-        <input className="in" style={{ width: 260 }} placeholder="Filter by name, phone, email" value={q} onChange={(e) => setQ(e.target.value)} />
+        <input className="in filter-in" placeholder="Filter by name, phone, email" value={q} onChange={(e) => setQ(e.target.value)} />
       </PageHead>
-      <div className="seg" style={{ marginBottom: 14, flexWrap: "wrap" }}>
+      <div className="seg" style={{ marginBottom: 14 }}>
         {(["all", "active", "new", "lapsed", "balance", ...(cfg.memberships.length ? ["members"] : [])] as const).map((k) => (
           <button key={k} className={f === k ? "on" : ""} onClick={() => setF(k as typeof f)}>{k === "balance" ? "Has balance" : k[0].toUpperCase() + k.slice(1)}</button>
         ))}
       </div>
       <div className="card pad0 tw">
-        <table className="t">
+        <table className="t pt-t">
           <thead>
             <tr>
               <th>Name</th>

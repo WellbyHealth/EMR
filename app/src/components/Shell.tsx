@@ -62,10 +62,11 @@ export function Shell({ children }: { children: React.ReactNode }) {
     <div className="shell">
       {menu && <div className="scrim" onClick={() => setMenu(false)} />}
       <aside className={`side ${menu ? "open" : ""}`}>
-        <div className="row sb">
-          <Link href="/" className="logo">ARIYA</Link>
+        <div className="row sb side-head">
+          <Link href="/" className="logo"><span className="lbl">ARIYA</span><span className="mark">A</span></Link>
           <button className="btn ghost sm menu-btn" onClick={() => setMenu(false)} aria-label="Close menu"><Icon name="close" /></button>
         </div>
+        <button className="btn ghost sm rail-btn" onClick={() => setMenu(true)} aria-label="Expand menu" title="Practice type and full menu"><Icon name="menu" /></button>
         <div className="spec">
           <label htmlFor="spec">Practice type</label>
           <select id="spec" value={specialty} onChange={(e) => { setSpecialty(e.target.value as SpecialtyId); router.push("/"); }}>
@@ -77,16 +78,16 @@ export function Shell({ children }: { children: React.ReactNode }) {
           {nav.map((n) => (
             <div key={n.href}>
               {n.group && <h5>{n.group}</h5>}
-              <Link href={n.href} className={on(n.href) ? "on" : ""}>
+              <Link href={n.href} className={on(n.href) ? "on" : ""} title={n.label}>
                 <Icon name={n.icon} />
-                {n.label}
+                <span className="lbl">{n.label}</span>
                 {!!n.badge && <span className="badge">{n.badge}</span>}
               </Link>
             </div>
           ))}
           <h5>Assistant</h5>
-          <a href="#" onClick={(e) => { e.preventDefault(); setAskOpen(true); }}>
-            <Icon name="ask" /> Ask ARIYA <span className="tiny muted" style={{ marginLeft: "auto" }}>⌘J</span>
+          <a href="#" title="Ask ARIYA" onClick={(e) => { e.preventDefault(); setAskOpen(true); }}>
+            <Icon name="ask" /> <span className="lbl">Ask ARIYA</span> <span className="tiny muted kbd" style={{ marginLeft: "auto" }}>⌘J</span>
           </a>
         </nav>
         <div className="foot">
@@ -102,7 +103,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
             <Icon name="search" />
             <input
               id="gsearch"
-              placeholder={`Search ${cfg.kind === "vet" ? "pets and owners" : cfg.patientWord + "s"}…  ⌘K`}
+              placeholder={`Search ${cfg.kind === "vet" ? "pets and owners" : cfg.patientWord + "s"}…`}
               value={q}
               onChange={(e) => { setQ(e.target.value); setHl(0); }}
               onKeyDown={(e) => {
@@ -114,6 +115,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
               onBlur={() => setTimeout(() => setQ(""), 150)}
               aria-label="Search"
             />
+            <span className="kbd tiny muted">⌘K</span>
             {results.length > 0 && (
               <div className="results">
                 {results.map((p, i) => (
@@ -136,6 +138,18 @@ export function Shell({ children }: { children: React.ReactNode }) {
         </header>
         {children}
       </div>
+      <nav className="tabbar" aria-label="Main">
+        {[nav[0], nav[2], nav[3], nav[1]].map((n) => (
+          <Link key={n.href} href={n.href} className={on(n.href) ? "on" : ""}>
+            <span className="ti"><Icon name={n.icon} />{!!n.badge && <span className="badge">{n.badge}</span>}</span>
+            <span>{n.href === "/patients" ? (cfg.kind === "vet" ? "Patients" : n.label) : n.label}</span>
+          </Link>
+        ))}
+        <button className={menu ? "on" : ""} onClick={() => setMenu(true)}>
+          <span className="ti"><Icon name="menu" />{!!((nav[4].badge ?? 0) + (nav[7].badge ?? 0)) && <span className="badge dot" />}</span>
+          <span>More</span>
+        </button>
+      </nav>
       <AskDrawer />
       {toastMsg && <div className="toast" role="status">{toastMsg}</div>}
     </div>
