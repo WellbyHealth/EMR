@@ -1,4 +1,4 @@
-{
+(() => {
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const PRESETS = {
     'primary-care': { name: 'Primary care', practice: 'Maple Family Health', dr: 'Dr. Lee',
@@ -138,4 +138,4 @@
   const load = k => { P = PRESETS[k]; st = fresh(); view = 'today'; shell(); };
   sel.addEventListener('change', () => { load(sel.value); toast('Switched to a ' + P.name.toLowerCase() + ' practice.'); });
   load('primary-care');
-}
+})();
