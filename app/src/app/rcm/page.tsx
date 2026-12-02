@@ -3,6 +3,8 @@
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { useStore } from "@/lib/store";
+import { recordPayment } from "@/lib/ledger";
+import { cardVolume, paymentsLast, processingFee } from "@/lib/metrics";
 import { useQuery } from "@/lib/useQuery";
 import { date, money, uid } from "@/lib/format";
 import { callAi } from "@/lib/ai-client";
@@ -35,7 +37,8 @@ function Claims() {
   const ar = data.claims.filter((x) => x.status === "submitted").reduce((s, x) => s + x.billed, 0);
   const denials = data.claims.filter((x) => x.status === "denied");
   const clean = data.claims.length ? Math.round((1 - denials.length / data.claims.length) * 100) : 100;
-  const volume = data.payments.filter((p) => now - new Date(p.at).getTime() < 30 * 86400000).reduce((s, p) => s + p.amount, 0);
+  const pays30 = paymentsLast(data, 30, now);
+  const volume = cardVolume(pays30);
 
   function move(id: string, status: ClaimStatus, text: string, patch: Partial<Claim> = {}) {
     update((d) => {
@@ -44,7 +47,7 @@ function Claims() {
       x.status = status;
       x.history.push({ at: new Date().toISOString(), text });
       if (status === "paid") {
-        d.payments.unshift({ id: uid("pay"), patientId: x.patientId, amount: x.paid, at: new Date().toISOString(), method: "Insurance (ERA)", kind: `Claim ${x.id}` });
+        recordPayment(d, { patientId: x.patientId, amount: x.paid, method: "Insurance (ERA)", kind: `Claim ${x.id}` });
         d.activity.unshift({ at: new Date().toISOString(), text: `${x.payer} paid ${money(x.paid)} on ${x.id}; posted automatically`, module: "RCM" });
       }
     });
@@ -73,7 +76,7 @@ function Claims() {
         <Kpi label="Insurance collected, 30 days" value={money(paid30.reduce((s, x) => s + x.paid, 0))} delta={`${paid30.length} claims paid`} up />
         <Kpi label="Open A/R" value={money(ar)} delta="Avg 11 days to pay" />
         <Kpi label="Clean claim rate" value={`${clean}%`} delta={`${denials.length} denials, all with fixes`} up={clean > 90} />
-        <Kpi label="ARIYA Payments volume, 30 days" value={money(volume)} delta={`Platform fee ${money(volume * 0.029)} (2.9%)`} />
+        <Kpi label="ARIYA Payments volume, 30 days" value={money(volume)} delta={`Fees ${money(processingFee(pays30))} (2.9% + 30¢ per card payment)`} />
       </div>
       <div className="kanban">
         {COLS.map((col) => {
@@ -156,7 +159,7 @@ function Payments() {
   const [tab, setTab] = useState<"payments" | "members" | "balances">("payments");
   const pt = (id: string) => data.patients.find((p) => p.id === id)!;
   const pays = useMemo(() => [...data.payments].sort((a, b) => b.at.localeCompare(a.at)), [data.payments]);
-  const p30 = data.payments.filter((p) => now - new Date(p.at).getTime() < 30 * 86400000);
+  const p30 = paymentsLast(data, 30, now);
   const total30 = p30.reduce((s, p) => s + p.amount, 0);
   const members = data.patients.filter((p) => p.membership);
   const mrr = members.reduce((s, p) => s + Number((p.membership!.match(/\$(\d+)/) || [0, 0])[1]), 0);
@@ -173,8 +176,7 @@ function Payments() {
   function collectAll() {
     update((d) => {
       d.patients.filter((p) => p.balance > 0).forEach((p) => {
-        d.payments.unshift({ id: uid("pay"), patientId: p.id, amount: p.balance, at: new Date().toISOString(), method: "Card on file", kind: "Balance" });
-        p.ltv += p.balance; p.balance = 0;
+        recordPayment(d, { patientId: p.id, amount: p.balance, method: "Card on file", kind: "Balance" });
       });
     });
     toast("Charged all cards on file (simulated)");
@@ -190,7 +192,7 @@ function Payments() {
         <Kpi label="Collected, 30 days" value={money(total30)} delta={`${p30.length} payments`} up />
         <Kpi label="Membership revenue" value={`${money(mrr)}/mo`} delta={`${members.length} active members`} up />
         <Kpi label="Outstanding balances" value={money(owed.reduce((s, p) => s + p.balance, 0))} delta={`${owed.length} ${data.kind === "vet" ? "clients" : "patients"}`} />
-        <Kpi label="ARIYA Payments fee, 30 days" value={money(total30 * 0.029)} delta="2.9% blended, no separate processor" />
+        <Kpi label="ARIYA Payments fee, 30 days" value={money(processingFee(p30))} delta="2.9% + 30¢ per card payment, no separate processor" />
       </div>
       <div className="tabs">
         <button className={tab === "payments" ? "on" : ""} onClick={() => setTab("payments")}>Payments</button>

@@ -37,3 +37,26 @@ export function briefingFacts(d: PracticeData) {
   f.push({ title: `Collected ${money(yday)} yesterday`, detail: `Cash on hand is ${money(d.accounts.reduce((s, a) => s + a.balance, 0))} across ${d.accounts.length} accounts.`, href: "/owner", module: "Owner", weight: 30 });
   return f;
 }
+
+/** Live "Needs you" items, recomputed from current data so counts drop as work gets done. */
+export function needsYou(d: PracticeData) {
+  const items: { id: string; text: string; module: string; href: string }[] = [];
+  const plural = (n: number, one: string, many = one + "s") => `${n} ${n === 1 ? one : many}`;
+  const urgent = d.threads.filter((t) => t.status === "open" && t.priority === "high");
+  if (urgent.length) items.push({ id: "urgent", text: `Answer ${plural(urgent.length, "urgent message")}`, module: "Inbox", href: urgent.length === 1 ? `/inbox?t=${urgent[0].id}` : "/inbox" });
+  const unread = d.threads.filter((t) => t.status === "open" && t.unread);
+  if (unread.length) items.push({ id: "unread", text: `Review ${plural(unread.length, "unread message")}`, module: "Inbox", href: "/inbox" });
+  const denied = d.claims.filter((c) => c.status === "denied").length;
+  if (denied) items.push({ id: "denied", text: `${plural(denied, "denied claim")} ${denied === 1 ? "has an" : "have"} AI fix${denied === 1 ? "" : "es"} ready`, module: "RCM", href: "/rcm" });
+  const ready = d.claims.filter((c) => c.status === "ready").length;
+  if (ready) items.push({ id: "ready", text: `Submit ${plural(ready, "clean claim")}`, module: "RCM", href: "/rcm" });
+  const bills = d.bills.filter((b) => b.status === "needs approval").length;
+  if (bills) items.push({ id: "bills", text: `Approve ${plural(bills, "bill")}`, module: "Finance", href: "/finance" });
+  const rx = d.prescriptions.filter((p) => p.status === "draft").length;
+  if (rx) items.push({ id: "rx", text: `Sign ${plural(rx, "draft prescription")}`, module: "Pharmacy", href: "/pharmacy" });
+  const camp = d.campaigns.find((c) => c.status === "draft");
+  if (camp) items.push({ id: `camp-${camp.id}`, text: `Launch "${camp.name}" campaign`, module: "CRM", href: "/crm" });
+  const owed = d.patients.filter((p) => p.balance > 0).length;
+  if (owed && d.kind !== "insurance") items.push({ id: "balances", text: `Send text-to-pay to ${plural(owed, d.kind === "vet" ? "client" : "patient")} with a balance`, module: "Payments", href: "/rcm" });
+  return items;
+}

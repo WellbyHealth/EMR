@@ -7,6 +7,7 @@ import { ago, dayKey, isToday, money, time } from "@/lib/format";
 import { Avatar, Kpi, STATUS_PILL } from "@/components/ui";
 import { Icon } from "@/components/Icon";
 import { BriefingCard } from "@/components/BriefingCard";
+import { needsYou } from "@/lib/briefing";
 
 export default function Today() {
   const { data, specialty, update, ask } = useStore();
@@ -39,6 +40,7 @@ export default function Today() {
   const members = data.patients.filter((p) => p.membership);
   const mrr = members.reduce((s, p) => s + Number((p.membership!.match(/\$(\d+)/) || [0, 0])[1]), 0);
   const ar = data.claims.filter((c) => c.status === "submitted").reduce((s, c) => s + c.billed, 0);
+  const needs = needsYou(data).map((t) => ({ ...t, done: !!data.tasks.find((x) => x.id === t.id)?.done }));
   const cleanRate = data.claims.length ? Math.round((data.claims.filter((c) => c.status !== "denied").length / data.claims.length) * 100) : 0;
 
   return (
@@ -104,11 +106,12 @@ export default function Today() {
 
         <div className="stack s16">
           <div className="card">
-            <h2>Needs you</h2>
+            <div className="ch"><h2>Needs you</h2>{needs.length > 0 && <span className="pill">{needs.filter((t) => !t.done).length} open</span>}</div>
             <div className="list">
-              {data.tasks.map((t) => (
+              {needs.length === 0 && <div className="empty">You&apos;re all caught up.</div>}
+              {needs.map((t) => (
                 <div key={t.id} className="row">
-                  <input type="checkbox" checked={t.done} onChange={() => update((d) => { const x = d.tasks.find((y) => y.id === t.id)!; x.done = !x.done; })} aria-label={t.text} />
+                  <input type="checkbox" checked={t.done} onChange={() => update((d) => { const x = d.tasks.find((y) => y.id === t.id); if (x) x.done = !x.done; else d.tasks.push({ id: t.id, text: t.text, module: t.module, href: t.href, done: true }); })} aria-label={`Mark done: ${t.text}`} />
                   <Link href={t.href} className="grow" style={{ textDecoration: t.done ? "line-through" : "none", opacity: t.done ? 0.5 : 1 }}>{t.text}</Link>
                   <span className="pill">{t.module}</span>
                 </div>

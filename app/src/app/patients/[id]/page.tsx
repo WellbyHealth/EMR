@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { use, useState } from "react";
 import { useStore } from "@/lib/store";
+import { recordPayment } from "@/lib/ledger";
 import { SPECIALTIES } from "@/lib/specialties";
 import { ago, date, money, time, uid } from "@/lib/format";
 import { Avatar, AiChip, ChannelPill } from "@/components/ui";
@@ -54,10 +55,8 @@ export default function PatientPage({ params }: { params: Promise<{ id: string }
   function collect() {
     update((d) => {
       const x = d.patients.find((y) => y.id === p!.id)!;
-      d.payments.unshift({ id: uid("pay"), patientId: x.id, amount: x.balance, at: new Date().toISOString(), method: "Card on file", kind: "Balance" });
       d.activity.unshift({ at: new Date().toISOString(), text: `Collected ${money(x.balance, true)} from ${x.name} (card on file)`, module: "Payments" });
-      x.ltv += x.balance;
-      x.balance = 0;
+      recordPayment(d, { patientId: x.id, amount: x.balance, method: "Card on file", kind: "Balance" });
     });
     toast("Charged card on file (simulated)");
   }
@@ -115,8 +114,8 @@ export default function PatientPage({ params }: { params: Promise<{ id: string }
             {upcoming.slice(0, 2).map((a) => (
               <div key={a.id}>
                 <span className="tico" style={{ background: "var(--ink)", color: "var(--paper)" }}>UP</span>
-                <div><div className="b small">Upcoming: {a.type} with {prov(a.providerId)}</div><div className="tiny muted">{date(a.start, { weekday: "long", month: "short", day: "numeric" })} at {time(a.start)} · booked via {a.source}</div></div>
-                <span className="pill">{a.status}</span>
+                <div><div className="b small">Upcoming: {a.type} with {prov(a.providerId)}</div><div className="tiny muted">{date(a.start, { weekday: "long", month: "short", day: "numeric" })} at {time(a.start)} · booked via {a.source}</div>{a.intake && <div className="tiny">Intake: {a.intake.reason || "no reason given"}</div>}</div>
+                <span className="row">{a.intake && <span className="pill teal">Intake ✓</span>}<span className="pill">{a.status}</span></span>
               </div>
             ))}
             {events.map((e, i) => (

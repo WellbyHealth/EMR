@@ -303,14 +303,8 @@ export function generate(specialty: SpecialtyId): PracticeData {
   });
 
   // ---------- tasks and activity
-  const denied = claims.filter((c) => c.status === "denied").length;
-  const tasks: Task[] = [
-    { id: id("t"), text: `Review ${threads.filter((t) => t.unread).length} unread messages`, module: "Inbox", href: "/inbox", done: false },
-    ...(insured ? [{ id: id("t"), text: `${denied} denied claims have AI fixes ready`, module: "RCM", href: "/rcm", done: false }] : [{ id: id("t"), text: "3 memberships renew tomorrow, 1 card expiring", module: "Payments", href: "/rcm", done: false }]),
-    { id: id("t"), text: `${bills.filter((b) => b.status === "needs approval").length} bills need approval`, module: "Finance", href: "/finance", done: false },
-    { id: id("t"), text: `Sign ${prescriptions.filter((p) => p.status === "draft").length} draft prescription`, module: "Pharmacy", href: "/pharmacy", done: false },
-    { id: id("t"), text: `Launch "${campaigns[2].name}" campaign`, module: "CRM", href: "/crm", done: false },
-  ];
+  // "Needs you" items are derived live from the data (see briefing.ts); this only holds the ones ticked off.
+  const tasks: Task[] = [];
   const activity = [
     { at: new Date(Date.now() - 6 * 60000).toISOString(), text: `Partner AI assistant booked ${patients[5].name} for ${cfg.visitTypes[0].name.toLowerCase()}`, module: "Scheduling" },
     { at: new Date(Date.now() - 22 * 60000).toISOString(), text: insured ? "ERA from Aetna auto-posted to 6 claims" : "Membership renewals collected for 9 clients", module: "Payments" },

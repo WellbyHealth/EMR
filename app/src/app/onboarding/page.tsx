@@ -24,6 +24,22 @@ Morgan,Placeholder,(555) 201-0005,morgan.p@example.com,2001-05-18`;
 
 interface Row { name: string; first: string; phone: string; email: string; dob: string }
 
+/** Age from a date of birth in YYYY-MM-DD, MM/DD/YYYY or DD.MM.YYYY form. Unknown or impossible dates fall back to null. */
+function ageFrom(dob: string): number | null {
+  const v = dob.trim();
+  let y: number, m: number, d: number;
+  let x = v.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
+  if (x) { y = +x[1]; m = +x[2]; d = +x[3]; }
+  else if ((x = v.match(/^(\d{1,2})[/.-](\d{1,2})[/.-](\d{2,4})$/))) { m = +x[1]; d = +x[2]; y = +x[3]; if (y < 100) y += y > new Date().getFullYear() % 100 ? 1900 : 2000; }
+  else return null;
+  const born = new Date(y, m - 1, d);
+  if (isNaN(born.getTime()) || born.getMonth() !== m - 1) return null;
+  const now = new Date();
+  let age = now.getFullYear() - y;
+  if (now.getMonth() < m - 1 || (now.getMonth() === m - 1 && now.getDate() < d)) age--;
+  return age >= 0 && age <= 120 ? age : null;
+}
+
 function parseCsv(text: string): { rows: Row[]; mapped: Record<string, string> } {
   const lines = text.split(/\r?\n/).filter((l) => l.trim());
   if (lines.length < 2) return { rows: [], mapped: {} };
@@ -34,8 +50,8 @@ function parseCsv(text: string): { rows: Row[]; mapped: Record<string, string> }
   const mapped: Record<string, string> = {};
   Object.entries(ix).forEach(([k, i]) => { if (i >= 0) mapped[k] = head[i]; });
   const rows = lines.slice(1, 501).map(split).map((c) => {
-    const first = ix.first >= 0 ? c[ix.first] : (ix.name >= 0 ? c[ix.name].split(" ")[0] : "");
-    const name = ix.first >= 0 ? `${c[ix.first] ?? ""} ${ix.last >= 0 ? c[ix.last] ?? "" : ""}`.trim() : ix.name >= 0 ? c[ix.name] : "";
+    const first = ix.first >= 0 ? c[ix.first] : (ix.name >= 0 ? (c[ix.name] ?? "").split(" ")[0] : "");
+    const name = ix.first >= 0 ? `${c[ix.first] ?? ""} ${ix.last >= 0 ? c[ix.last] ?? "" : ""}`.trim() : ix.name >= 0 ? c[ix.name] ?? "" : "";
     return { name, first, phone: ix.phone >= 0 ? c[ix.phone] ?? "" : "", email: ix.email >= 0 ? c[ix.email] ?? "" : "", dob: ix.dob >= 0 ? c[ix.dob] ?? "" : "" };
   }).filter((r) => r.name);
   return { rows, mapped };
@@ -86,7 +102,7 @@ export default function Onboarding() {
     update((d) => {
       d.practice = name.trim();
       const imported: Patient[] = parsed.rows.map((r) => ({
-        id: uid("pt"), name: d.kind === "vet" ? `${r.first}'s pet` : r.name, firstName: r.first || r.name.split(" ")[0], age: r.dob ? Math.max(0, new Date().getFullYear() - Number(r.dob.slice(0, 4)) || 0) : 40, sex: "F",
+        id: uid("pt"), name: d.kind === "vet" ? `${r.first}'s pet` : r.name, firstName: r.first || r.name.split(" ")[0], age: ageFrom(r.dob) ?? 40, sex: "F",
         phone: r.phone || "(555) 000-0000", email: r.email || "", payer: d.kind === "insurance" ? "Self-pay" : d.kind === "vet" ? "Self-pay" : "Self-pay", memberId: "", status: "new", tags: ["Imported"], problems: [], meds: [], allergies: [], vitals: [], balance: 0, ltv: 0, notes: [], consentMarketing: false,
         ...(d.kind === "vet" ? { pet: { species: "Dog", breed: "Mixed", owner: r.name, weightLb: 40 } } : {}),
       }));

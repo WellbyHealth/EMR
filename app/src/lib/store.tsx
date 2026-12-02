@@ -25,13 +25,35 @@ interface Store {
 
 const Ctx = createContext<Store | null>(null);
 
+const ISO = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/;
+
+/** Move every timestamp in the saved practice forward by `ms`, so yesterday's demo becomes today's without losing edits. */
+function shiftDates<T>(v: T, ms: number): T {
+  if (typeof v === "string") return (ISO.test(v) ? new Date(new Date(v).getTime() + ms).toISOString() : v) as T;
+  if (Array.isArray(v)) return v.map((x) => shiftDates(x, ms)) as T;
+  if (v && typeof v === "object") {
+    const o: Record<string, unknown> = {};
+    for (const [k, x] of Object.entries(v)) o[k] = shiftDates(x, ms);
+    return o as T;
+  }
+  return v;
+}
+
 function load(s: SpecialtyId): PracticeData {
   try {
     const raw = localStorage.getItem(keyFor(s));
     if (raw) {
       const saved = JSON.parse(raw) as { day: string; data: PracticeData };
-      // Sample data is built around "today"; regenerate on a new day so the schedule stays current.
-      if (saved.day === new Date().toDateString()) return saved.data;
+      const today = new Date().toDateString();
+      if (saved.day === today) return saved.data;
+      // Sample data is built around "today". On a new day, slide the saved practice forward instead of
+      // regenerating it, so changes people made (bookings, payments, setup) survive. Reset in Settings starts fresh.
+      const days = Math.round((new Date(today).getTime() - new Date(saved.day).getTime()) / 86400000);
+      if (days > 0 && days <= 60) {
+        const data = shiftDates(saved.data, days * 86400000);
+        data.briefing = undefined;
+        return data;
+      }
     }
   } catch {}
   return generate(s);

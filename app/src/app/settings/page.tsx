@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { PageHead } from "@/components/ui";
+import { useStore } from "@/lib/store";
 
 const ROWS: { area: string; now: string; live: string; needs: string }[] = [
   { area: "AI scribe, Ask ARIYA, inbox drafts, booking agent", now: "Live Claude calls when an API key is set, canned answers otherwise", live: "Same, with a BAA-covered AI provider and audit logging", needs: "Anthropic or Vercel AI Gateway key; BAA for PHI" },
@@ -19,6 +20,8 @@ const ROWS: { area: string; now: string; live: string; needs: string }[] = [
 export default function Settings() {
   const [ai, setAi] = useState<{ live: boolean; model: string | null } | null>(null);
   const [pay, setPay] = useState<{ mode: string; reason: string } | null>(null);
+  const { reset, toast, data } = useStore();
+  const [confirmReset, setConfirmReset] = useState(false);
   useEffect(() => {
     fetch("/api/ai").then((r) => r.json()).then(setAi).catch(() => setAi({ live: false, model: null }));
     fetch("/api/stripe").then((r) => r.json()).then(setPay).catch(() => setPay({ mode: "off", reason: "Couldn't reach the payments service." }));
@@ -33,6 +36,12 @@ export default function Settings() {
       <div className="card row sb wrap">
         <div><div className="b">Payments status</div><div className="small muted">{pay ? pay.reason : "Checking…"}</div></div>
         <span className={`pill ${pay?.mode === "test" ? "ok" : ""}`}>{pay?.mode === "test" ? "Stripe test mode" : "Simulated"}</span>
+      </div>
+      <div className="card row sb wrap">
+        <div><div className="b">Sample data</div><div className="small muted">{data.practice} is fictional. Your changes are kept in this browser and roll forward each day. Reset to start the demo fresh.</div></div>
+        {confirmReset
+          ? <span className="row"><button className="btn" onClick={() => setConfirmReset(false)}>Keep my changes</button><button className="btn cta" onClick={() => { reset(); setConfirmReset(false); toast("Sample data reset"); }}>Yes, reset</button></span>
+          : <button className="btn" onClick={() => setConfirmReset(true)}>Reset sample data</button>}
       </div>
       <div className="card pad0 tw">
         <table className="t">

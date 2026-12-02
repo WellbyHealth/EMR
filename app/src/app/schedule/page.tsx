@@ -5,7 +5,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { useStore } from "@/lib/store";
 import { useQuery } from "@/lib/useQuery";
 import { openSlots, mins, sameDay, type Slot } from "@/lib/slots";
-import { date, time, uid } from "@/lib/format";
+import { ago, date, time, uid } from "@/lib/format";
 import { callAi } from "@/lib/ai-client";
 import type { Appointment, BookingSource } from "@/lib/types";
 import { Drawer, LiveTag, Modal, PageHead, STATUS_PILL } from "@/components/ui";
@@ -97,6 +97,17 @@ export default function Schedule() {
               <div className="row sb"><span className="muted">Room</span><span>{sel.room}</span></div>
               <div className="row sb"><span className="muted">Booked via</span><span>{sel.source}</span></div>
               <div className="row sb"><span className="muted">Status</span><span className={`pill ${STATUS_PILL[sel.status]}`}>{sel.status}</span></div>
+              {(() => {
+                const ik = data.appointments.find((x) => x.id === sel.id)?.intake;
+                if (!ik) return sel.status === "scheduled" ? <div className="row sb"><span className="muted">Intake</span><span className="pill warn">Not started</span></div> : null;
+                return (
+                  <>
+                    <div className="row sb"><span className="muted">Intake</span><span className="pill teal">Done {ago(ik.at)}</span></div>
+                    <div className="row sb top"><span className="muted">Reason</span><span style={{ textAlign: "right" }}>{ik.reason || "Not given"}</span></div>
+                    <div className="row sb"><span className="muted">Checklist</span><span>{[ik.medsConfirmed && "meds", ik.consent && "consent", ik.insuranceCard && "card"].filter(Boolean).join(", ") || "none"}</span></div>
+                  </>
+                );
+              })()}
             </div>
             <div className="row wrap">
               {sel.status === "scheduled" && <button className="btn" onClick={() => setStatus(sel, "checked-in")}>Check in</button>}

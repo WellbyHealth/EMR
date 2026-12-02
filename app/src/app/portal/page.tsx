@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useStore } from "@/lib/store";
+import { recordPayment } from "@/lib/ledger";
 import { SPECIALTIES } from "@/lib/specialties";
 import { ago, date, money, time, uid } from "@/lib/format";
 import { openSlots } from "@/lib/slots";
@@ -47,18 +48,19 @@ export default function Portal() {
     handled.current = true;
     verifySession(sid).then((v) => {
       if (!v.paid || !v.patientId || !v.amount) { toast("We couldn't confirm that payment."); return; }
+      if (!data.patients.some((x) => x.id === v.patientId)) { toast("Stripe confirmed the payment, but that patient isn't in this practice's sample data."); return; }
       update((d) => {
         if (d.payments.some((x) => x.ref === sid)) return;
         const p = d.patients.find((x) => x.id === v.patientId);
         if (!p) return;
-        d.payments.unshift({ id: uid("pay"), patientId: p.id, amount: v.amount!, at: new Date().toISOString(), method: "Online (Stripe test)", kind: "Balance", ref: sid });
-        p.balance = Math.max(0, Math.round((p.balance - v.amount!) * 100) / 100);
+        recordPayment(d, { patientId: p.id, amount: v.amount!, method: "Online (Stripe test)", kind: "Balance", ref: sid });
         d.activity.unshift({ at: new Date().toISOString(), text: `${p.pet?.owner ?? p.name} paid ${money(v.amount!, true)} online (Stripe test mode)`, module: "Payments" });
       });
       setTab("pay");
       toast(`Payment of ${money(v.amount, true)} confirmed by Stripe (test mode)`);
       window.history.replaceState(null, "", `/portal?p=${v.patientId}&tab=pay`);
     });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [toast, update]);
 
   useEffect(() => { if (tab === "messages") return; window.scrollTo(0, 0); document.querySelector(".ph-body")?.scrollTo(0, 0); }, [tab, pid]);
@@ -281,8 +283,7 @@ function Pay({ patient, stripe }: { patient: Patient; stripe: StripeStatus | nul
   function simulate() {
     update((d) => {
       const p = d.patients.find((x) => x.id === patient.id)!;
-      d.payments.unshift({ id: uid("pay"), patientId: p.id, amount: amt, at: new Date().toISOString(), method: "Online (simulated)", kind: "Balance" });
-      p.balance = Math.max(0, Math.round((p.balance - amt) * 100) / 100);
+      recordPayment(d, { patientId: p.id, amount: amt, method: "Online (simulated)", kind: "Balance" });
       d.activity.unshift({ at: new Date().toISOString(), text: `${p.pet?.owner ?? p.name} paid ${money(amt, true)} in the patient app (simulated checkout)`, module: "Payments" });
     });
     setCard(false);

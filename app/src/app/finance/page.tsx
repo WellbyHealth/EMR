@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useStore } from "@/lib/store";
+import { expensesLast, revenueLast } from "@/lib/metrics";
 import { date, money } from "@/lib/format";
 import { AiChip, Kpi, PageHead } from "@/components/ui";
 
@@ -11,8 +12,8 @@ export default function Finance() {
   const now = Date.now();
   const cash = data.accounts.reduce((s, a) => s + a.balance, 0);
   const due14 = data.bills.filter((b) => b.status !== "paid" && new Date(b.due).getTime() - now < 14 * 86400000);
-  const revenue30 = data.payments.filter((p) => now - new Date(p.at).getTime() < 30 * 86400000).reduce((s, p) => s + p.amount, 0);
-  const expenses30 = data.bills.reduce((s, b) => s + b.amount, 0) + data.spend.reduce((s, x) => s + x.amount, 0);
+  const revenue30 = revenueLast(data, 30, now);
+  const expenses30 = expensesLast(data, 30, now);
   const low = data.products.filter((p) => p.stock < 10);
 
   function approve(id: string) {

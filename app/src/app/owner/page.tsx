@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { useStore } from "@/lib/store";
+import { expensesLast, processingFee } from "@/lib/metrics";
 import { money } from "@/lib/format";
 import { Kpi, PageHead } from "@/components/ui";
 
@@ -20,7 +21,7 @@ export default function Owner() {
     const spend = data.spend.filter((x) => inRange(x.at));
     // Bills count when they fall due inside the range. Paid vendor bills without a due date in range are spread evenly.
     const billsPaid = data.bills.filter((b) => b.status !== "needs approval" && inRange(b.due));
-    const expenses = spend.reduce((s, x) => s + x.amount, 0) + billsPaid.reduce((s, b) => s + b.amount, 0);
+    const expenses = expensesLast(data, range, now);
     const cash = data.accounts.reduce((s, a) => s + a.balance, 0);
 
     // weekly (or half-weekly for 14d) cash in vs out
@@ -81,7 +82,7 @@ export default function Owner() {
     });
     const provMax = Math.max(1, ...prov.map((p) => p.rev));
 
-    const fee = revenue * 0.029 + pays.filter((p) => p.method !== "Insurance (ERA)").length * 0.3;
+    const fee = processingFee(pays);
     const aiNotes = data.patients.reduce((s, p) => s + p.notes.filter((n) => n.aiDrafted).length, 0);
     const aiBooked = data.appointments.filter((a) => (a.source.startsWith("ARIYA") || a.source === "Partner AI assistant") && inRange(a.start)).length;
     return { revenue, expenses, cash, buckets, expectedVisits, mrr, billsDue, runRateSpend, booked: booked.length, mixRows, mixTotal, donut, lines, collRate, daysAR, aging, patientAR, prov, provMax, fee, aiNotes, aiBooked };

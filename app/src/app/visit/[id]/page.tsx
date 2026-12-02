@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { use, useEffect, useRef, useState } from "react";
 import { useStore } from "@/lib/store";
+import { recordPayment } from "@/lib/ledger";
 import { SPECIALTIES } from "@/lib/specialties";
 import { money, time, uid } from "@/lib/format";
 import { callAi } from "@/lib/ai-client";
@@ -80,10 +81,10 @@ export default function Visit({ params }: { params: Promise<{ id: string }> }) {
           icd: note.codes.filter((c) => /^[A-Z]\d/.test(c)).slice(0, 4), billed: vt.price, allowed: 0, paid: 0, patientResp: 30, status: "ready",
           aiNote: "Coded from the signed note by ARIYA. Eligibility verified, no scrubber errors.", history: [{ at: now, text: "Encounter signed, charges captured by AI scribe" }, { at: now, text: "Eligibility verified (270/271): active coverage" }],
         });
-        d.payments.unshift({ id: uid("pay"), patientId: pt.id, amount: 30, at: now, method: "Card on file", kind: "Copay" });
+        recordPayment(d, { patientId: pt.id, amount: 30, at: now, method: "Card on file", kind: "Copay" });
       } else {
         const amt = pt.membership ? 0 : vt.price;
-        if (amt) d.payments.unshift({ id: uid("pay"), patientId: pt.id, amount: amt, at: now, method: "Card on file", kind: appt!.type });
+        if (amt) recordPayment(d, { patientId: pt.id, amount: amt, at: now, method: "Card on file", kind: appt!.type });
         pt.ltv += amt;
       }
       if (rx) d.prescriptions.unshift({ id: uid("rx"), patientId: pt.id, drug: rx.drug, sig: rx.sig, qty: rx.qty, refills: 1, pharmacy: d.kind === "vet" ? "In-house pharmacy" : "CVS #4410, Main St", status: "sent", at: now });

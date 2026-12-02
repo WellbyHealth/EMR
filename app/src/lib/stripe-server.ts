@@ -14,5 +14,4 @@ export function stripe(): Stripe | null {
 }
 
 /** ARIYA's take rate on patient payments, shown to the practice. In production this is a Stripe Connect application fee. */
-export const TAKE_RATE = 0.029;
-export const TAKE_FIXED = 0.3;
+export { TAKE_RATE_DEFAULT as TAKE_RATE, TAKE_FIXED_DEFAULT as TAKE_FIXED } from "./fees";

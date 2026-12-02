@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useStore } from "@/lib/store";
+import { recordPayment } from "@/lib/ledger";
 import { useQuery } from "@/lib/useQuery";
 import { SPECIALTIES } from "@/lib/specialties";
 import { date, money, uid } from "@/lib/format";
@@ -83,7 +84,7 @@ export default function Pharmacy() {
                       <td className="small">{o.items.map((it) => prod(it.productId).name).join(", ")}</td>
                       <td><span className={`pill ${o.status === "recommended" ? "warn" : o.status === "delivered" ? "ok" : "peri"}`}>{o.status}</span></td>
                       <td className="right">{money(o.total)}</td>
-                      <td className="right">{NEXT[o.status] && <button className="btn sm" onClick={() => update((d) => { const x = d.orders.find((y) => y.id === o.id)!; x.status = NEXT[o.status]!; if (o.status === "recommended") d.payments.unshift({ id: uid("pay"), patientId: o.patientId, amount: o.total, at: new Date().toISOString(), method: "Card on file", kind: "Dispensary order" }); })}>{o.status === "recommended" ? "Mark paid" : o.status === "paid" ? "Ship" : "Delivered"}</button>}</td>
+                      <td className="right">{NEXT[o.status] && <button className="btn sm" onClick={() => update((d) => { const x = d.orders.find((y) => y.id === o.id)!; x.status = NEXT[o.status]!; if (o.status === "recommended") recordPayment(d, { patientId: o.patientId, amount: o.total, method: "Card on file", kind: "Dispensary order" }); })}>{o.status === "recommended" ? "Mark paid" : o.status === "paid" ? "Ship" : "Delivered"}</button>}</td>
                     </tr>
                   ))}
                 </tbody>

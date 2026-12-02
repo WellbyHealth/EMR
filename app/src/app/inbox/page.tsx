@@ -34,10 +34,12 @@ export default function Inbox() {
   const [live, setLive] = useState<boolean | null>(null);
   const [aiDrafted, setAiDrafted] = useState(false);
   const endRef = useRef<HTMLDivElement>(null);
+  // A conversation opened automatically (tablet/desktop) stays unread until someone actually picks or answers it.
+  const autoSel = useRef<string | null>(null);
 
   useEffect(() => {
-    if (qt) setSel(qt);
-    else if (qp) {
+    if (qt) { if (data.threads.some((x) => x.id === qt)) setSel(qt); }
+    else if (qp && data.patients.some((x) => x.id === qp)) {
       const t = data.threads.find((x) => x.patientId === qp);
       if (t) setSel(t.id);
       else {
@@ -58,7 +60,7 @@ export default function Inbox() {
 
   // On tablets and desktops, open the top conversation instead of an empty pane (phones show the list first).
   useEffect(() => {
-    if (!sel && !qt && !qp && list[0] && window.matchMedia("(min-width: 761px)").matches) setSel(list[0].id);
+    if (!sel && !qt && !qp && list[0] && window.matchMedia("(min-width: 761px)").matches) { autoSel.current = list[0].id; setSel(list[0].id); }
   }, [sel, qt, qp, list]);
 
   const th = data.threads.find((t) => t.id === sel);
@@ -66,7 +68,7 @@ export default function Inbox() {
 
   useEffect(() => {
     if (!th) return;
-    if (th.unread) update((d) => { d.threads.find((x) => x.id === th.id)!.unread = false; });
+    if (th.unread && autoSel.current !== th.id) update((d) => { d.threads.find((x) => x.id === th.id)!.unread = false; });
     const lc = last(th)?.channel;
     setCh(lc === "email" ? "email" : lc === "portal" ? "portal" : "sms");
     setBody("");
@@ -98,6 +100,7 @@ export default function Inbox() {
     const internal = ch === "note";
     update((d) => {
       const t = d.threads.find((x) => x.id === th.id)!;
+      t.unread = false;
       t.messages.push({ id: uid("m"), dir: internal ? "internal" : "out", channel: ch, author: internal ? "You" : "Front desk", body: body.trim(), at: new Date().toISOString(), ai: aiDrafted });
     });
     setBody("");
@@ -149,7 +152,7 @@ export default function Inbox() {
           const lm = last(t);
           const [il, ic] = intent(t);
           return (
-            <button key={t.id} className={`thr ${t.id === sel ? "on" : ""} ${t.unread ? "unread" : ""}`} onClick={() => setSel(t.id)}>
+            <button key={t.id} className={`thr ${t.id === sel ? "on" : ""} ${t.unread ? "unread" : ""}`} onClick={() => { autoSel.current = null; if (t.id === sel && t.unread) update((d) => { d.threads.find((x) => x.id === t.id)!.unread = false; }); setSel(t.id); }}>
               <div className="row sb">
                 <span className="n">{pt(t.patientId).pet?.owner ?? pt(t.patientId).name}</span>
                 <span className="tiny muted">{lm ? ago(lm.at) : ""}</span>
