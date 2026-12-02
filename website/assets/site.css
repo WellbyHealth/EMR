@@ -585,9 +585,9 @@ body{background:var(--paper)}
 /* hero: the clay scene, full bleed, headline on its cream floor */
 .hero.clay{background:linear-gradient(180deg,var(--sky) 0,#f7efe6 30%,var(--floor) 70%);padding:0;margin-top:calc(-84px - env(safe-area-inset-top));overflow:hidden;text-align:left}
 .hero.clay .scene{position:relative}
-.hero.clay .scene img{width:100%;aspect-ratio:2400/1018;object-fit:cover;object-position:50% 100%;-webkit-mask-image:linear-gradient(180deg,#000 62%,transparent 96%);mask-image:linear-gradient(180deg,#000 62%,transparent 96%)}
-.hero.clay .hero-copy{text-align:left;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:24px 56px;align-items:end;margin-top:clamp(-330px,-21vw,-130px);position:relative;padding-bottom:clamp(40px,5vw,64px)}
-.hero.clay h1{margin:0;max-width:11ch;font-size:clamp(46px,6.6vw,88px);letter-spacing:-.035em;line-height:.98}
+.hero.clay .scene img{width:100%;height:auto;aspect-ratio:2400/1018;object-fit:cover;object-position:50% 100%;-webkit-mask-image:linear-gradient(180deg,#000 62%,transparent 96%);mask-image:linear-gradient(180deg,#000 62%,transparent 96%)}
+.hero.clay .hero-copy{text-align:left;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:24px 56px;align-items:end;margin-top:clamp(-250px,-14vw,-90px);position:relative;padding-bottom:clamp(40px,5vw,64px)}
+.hero.clay h1{margin:0;max-width:13ch;font-size:clamp(44px,5.8vw,84px);letter-spacing:-.035em;line-height:.98}
 .hero.clay .kicker{margin:0;max-width:none;color:var(--ink);font-weight:600}
 .hero.clay .lead{margin:12px 0 0;max-width:46ch}
 .hero.clay .btn-row{justify-content:flex-start;margin-top:24px}
