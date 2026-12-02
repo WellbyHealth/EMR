@@ -83,11 +83,11 @@ def footer():
     sp = "".join(f'<li><a href="/specialties/{s}">{E(next(x["name"] for x in SPECIALTIES if x["slug"] == s))}</a></li>' for s in top)
     return f'''<footer class="ftr"><div class="wrap">
 <div class="stack"><a class="logo" href="/">{BRAND}</a><p style="font-size:20px;color:#d8d1c8;max-width:20ch">The AI-native operating system for medical practices.</p></div>
-<div><h6>Platform</h6><ul>{plat}</ul></div>
-<div><h6>Specialties</h6><ul>{sp}<li><a href="/specialties">All specialties</a></li></ul></div>
-<div><h6>Get started</h6><ul><li><a href="/demo">Book a demo</a></li><li><a href="/trial">14-day free trial</a></li><li><a href="/try">Interactive demo</a></li><li><a href="/switch">Free data migration</a></li><li><a href="/pricing">Pricing</a></li></ul></div>
-<div><h6>Resources</h6><ul><li><a href="/blog">Blog</a></li><li><a href="/roi">ROI calculator</a></li><li><a href="/replace-your-stack">Replace your stack</a></li><li><a href="/compare">Compare</a></li><li><a href="/integrations">Integrations</a></li><li><a href="/customers">Sample stories</a></li></ul></div>
-<div><h6>Company</h6><ul><li><a href="/company">About</a></li><li><a href="/security">Security and HIPAA</a></li><li><a href="/company#contact">Contact</a></li><li><a href="/privacy">Privacy</a></li><li><a href="/terms">Terms</a></li></ul></div>
+<div><h2 class="fh">Platform</h2><ul>{plat}</ul></div>
+<div><h2 class="fh">Specialties</h2><ul>{sp}<li><a href="/specialties">All specialties</a></li></ul></div>
+<div><h2 class="fh">Get started</h2><ul><li><a href="/demo">Book a demo</a></li><li><a href="/trial">14-day free trial</a></li><li><a href="/try">Interactive demo</a></li><li><a href="/switch">Free data migration</a></li><li><a href="/pricing">Pricing</a></li></ul></div>
+<div><h2 class="fh">Resources</h2><ul><li><a href="/blog">Blog</a></li><li><a href="/roi">ROI calculator</a></li><li><a href="/replace-your-stack">Replace your stack</a></li><li><a href="/compare">Compare</a></li><li><a href="/integrations">Integrations</a></li><li><a href="/customers">Sample stories</a></li></ul></div>
+<div><h2 class="fh">Company</h2><ul><li><a href="/company">About</a></li><li><a href="/security">Security and HIPAA</a></li><li><a href="/company#contact">Contact</a></li><li><a href="/privacy">Privacy</a></li><li><a href="/terms">Terms</a></li></ul></div>
 <div class="legal"><span>© 2026 {BRAND} (placeholder name). Product screens show sample data.</span><span>HIPAA-ready · BAA with every workspace</span></div>
 </div></footer>'''
 
@@ -114,10 +114,51 @@ def faq_ld(body):
 ORG_LD = {"@context": "https://schema.org", "@type": "Organization", "@id": SITE + "/#org", "name": BRAND, "url": SITE + "/",
           "logo": SITE + "/assets/logo.png", "description": "The AI-native operating system for medical practices."}
 
+def og_card(path, headline, kicker):
+    """Branded 1200x630 share card per page, for iMessage, WhatsApp, Slack, LinkedIn and X previews."""
+    from PIL import Image, ImageDraw, ImageFont
+    F = "/usr/share/fonts/opentype/inter/"
+    name = "home" if path == "/" else path.strip("/").replace("/", "-")
+    fp = os.path.join(OUT, "og", name + ".png")
+    if not os.path.exists(F + "Inter-Bold.otf"):
+        return SITE + "/assets/og.png"
+    os.makedirs(os.path.dirname(fp), exist_ok=True)
+    W, H = 1200, 630
+    im = Image.new("RGB", (W, H)); d = ImageDraw.Draw(im)
+    for y in range(H):
+        t = y / H; d.line([(0, y), (W, y)], fill=tuple(int(a * (1 - t) + b * t) for a, b in zip((228, 232, 239), (248, 244, 238))))
+    d.text((80, 64), BRAND, font=ImageFont.truetype(F + "Inter-Bold.otf", 40), fill="#e5131d")
+    if kicker:
+        kf = ImageFont.truetype(F + "Inter-SemiBold.otf", 22); kw = d.textlength(kicker.upper(), font=kf) + 36
+        d.rounded_rectangle((80, 138, 80 + kw, 180), radius=21, fill="#fde7f1"); d.text((98, 146), kicker.upper(), font=kf, fill="#8b3770")
+    size = 76
+    while True:
+        f = ImageFont.truetype(F + "InterDisplay-Medium.otf", size); words, lines, cur = headline.split(), [], ""
+        for w in words:
+            tryl = (cur + " " + w).strip()
+            if d.textlength(tryl, font=f) > 1000: lines.append(cur); cur = w
+            else: cur = tryl
+        lines.append(cur)
+        if len(lines) <= 3 or size <= 48: break
+        size -= 6
+    d.multiline_text((80, 214), "\n".join(lines[:4]), font=f, fill="#261703", spacing=int(size * .16))
+    d.rounded_rectangle((80, 520, 330, 580), radius=30, fill="#e5131d")
+    bf = ImageFont.truetype(F + "Inter-Medium.otf", 24); d.text((205 - d.textlength("Book a demo", font=bf) / 2, 535), "Book a demo", font=bf, fill="white")
+    d.text((360, 535), "Your whole practice, under one roof." if path != "/" else "AI EHR, billing, CRM, dispensing and finance in one.", font=ImageFont.truetype(F + "Inter-Regular.otf", 26), fill="#5a524b")
+    im.save(fp, optimize=True)
+    return f"{SITE}/og/{name}.png"
+
 def page(path, title, body, desc=SUBHEAD, ld=None, crumbs=None, image=None, og_type="website", noindex=False, priority=0.6, lastmod=TODAY):
     url = SITE + (path if path != "/" else "/")
     desc = _clip(desc)
-    image = image or SITE + "/assets/og.png"
+    h1 = re.search(r"<h1[^>]*>(.*?)</h1>", body, re.S)
+    if h1:  # keep heading levels in order for screen readers: no jump from h1 straight to h3
+        nxt = re.compile(r"<h([2-6])\b").search(body, h1.end())
+        if nxt and nxt.group(1) == "3":
+            body = body[:nxt.start()] + '<h2 class="sr">Overview</h2>' + body[nxt.start():]
+    headline = html.unescape(re.sub(r"<[^>]+>", "", h1.group(1))).strip() if h1 else title.split(" | ")[0]
+    kicker = crumbs[0][0] if crumbs else ("" if path == "/" else "")
+    image = og_card(path, headline, kicker) if not noindex else SITE + "/assets/og.png"
     blocks = list(ld or [])
     if crumbs: blocks.append(crumbs_ld([("Home", "/")] + crumbs))
     f = faq_ld(body)
@@ -126,13 +167,13 @@ def page(path, title, body, desc=SUBHEAD, ld=None, crumbs=None, image=None, og_t
     robots = '<meta name="robots" content="noindex,follow">' if noindex else '<meta name="robots" content="index,follow,max-image-preview:large">'
     doc = f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{E(title)}</title><meta name="description" content="{E(desc)}">{robots}<link rel="canonical" href="{url}">
-<meta property="og:type" content="{og_type}"><meta property="og:site_name" content="{BRAND}"><meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta property="og:url" content="{url}"><meta property="og:image" content="{E(image)}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="en_US">
+<meta property="og:type" content="{og_type}"><meta property="og:site_name" content="{BRAND}"><meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta property="og:url" content="{url}"><meta property="og:image" content="{E(image)}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/png"><meta property="og:image:alt" content="{E(headline)}"><meta name="twitter:image:alt" content="{E(headline)}"><meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{E(title)}"><meta name="twitter:description" content="{E(desc)}"><meta name="twitter:image" content="{E(image)}">
 <meta name="theme-color" content="#fcfbf8"><link rel="alternate" type="application/rss+xml" title="{BRAND} blog" href="/blog/rss.xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preconnect" href="https://media.flora.ai" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v={V('site.css')}"><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/logo.png">{ldtags}</head><body>
-<a class="skip" href="#main">Skip to content</a>{header()}<main id="main">{body}</main>{footer()}<script src="/assets/site.js?v={V('site.js')}" defer></script><script src="/assets/chat.js?v={V('chat.js')}" defer></script></body></html>'''
+<link rel="stylesheet" href="/assets/site.css?v={V('site.css')}"><link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><meta name="apple-mobile-web-app-title" content="{BRAND}"><meta name="application-name" content="{BRAND}"><meta name="format-detection" content="telephone=no">{ldtags}</head><body>
+<a class="skip" href="#content">Skip to content</a>{header()}<main id="content">{body}</main>{footer()}<script src="/assets/site.js?v={V('site.js')}" defer></script><script src="/assets/chat.js?v={V('chat.js')}" defer></script></body></html>'''
     fp = os.path.join(OUT, path.strip("/"), "index.html") if path != "/" else os.path.join(OUT, "index.html")
     if path == "/404": fp = os.path.join(OUT, "404.html")
     os.makedirs(os.path.dirname(fp), exist_ok=True)
@@ -159,7 +200,7 @@ TOOLS = ["EHR", "AI scribe", "Billing", "Clearinghouse", "Patient CRM", "Texting
 
 # ------------------------------------------------------------------ pages
 def home():
-    plat_steps = "".join(f'<div class="st{" on" if i==0 else ""}"><h4>{E(t)}</h4><p>{E(d)}</p></div>' for i,(t,d) in enumerate([
+    plat_steps = "".join(f'<div class="st{" on" if i==0 else ""}"><h3>{E(t)}</h3><p>{E(d)}</p></div>' for i,(t,d) in enumerate([
         ("Your AI agents fill the schedule", "Voice and chat agents answer every call and text, and patients' own AI assistants can book through a secure API."),
         ("The scribe writes the note", "Ambient AI drafts the chart, suggests codes and queues orders while you talk."),
         ("The claim builds itself", "Codes flow from the note into a scrubbed claim. Patients pay their balance by text."),
@@ -188,9 +229,9 @@ def home():
 <section class="band"><div class="wrap">
 <div class="shead"><h2>Switch without the risk</h2><p class="lead">See it live, move your data for free, and try everything for 14 days.</p></div>
 </div>{offers()}<div class="wrap">
-<div class="feat" style="margin-top:96px"><div class="stack"><h3 style="font-size:clamp(28px,2.6vw,36px)">Ready for agentic scheduling</h3><p class="lead">ARIYA's voice and chat agents book, move and confirm visits around the clock. Outside AI assistants can book for patients through a secure booking API.</p><p><a class="btn btn-ghost" href="/platform/ai-assistant">Learn more</a></p></div><div class="pcard blush">{ui.schedule()}</div></div>
-<div class="feat rev"><div class="stack"><h3 style="font-size:clamp(28px,2.6vw,36px)">The record and the money, together</h3><p class="lead">Codes come from the note, claims come from the codes, and balances get collected by text. No re-keying, no separate billing system.</p><p><a class="btn btn-ghost" href="/platform/rcm">Learn more</a></p></div><div class="pcard mint">{ui.claims()}</div></div>
-<div class="feat"><div class="stack"><h3 style="font-size:clamp(28px,2.6vw,36px)">Prescribe and dispense in one click</h3><p class="lead">Send prescriptions, supplement protocols and products from the chart. Patients check out by text and refills run on auto-ship.</p><p><a class="btn btn-ghost" href="/platform/dispensing">Learn more</a></p></div><div class="pcard sand">{ui.dispense()}</div></div>
+<div class="feat" style="margin-top:96px"><div class="stack"><h3 style="font-size:clamp(28px,2.6vw,36px)">Ready for agentic scheduling</h3><p class="lead">ARIYA's voice and chat agents book, move and confirm visits around the clock. Outside AI assistants can book for patients through a secure booking API.</p><p><a class="btn btn-ghost" href="/platform/ai-assistant">Learn more<span class="sr"> about ready for agentic scheduling</span></a></p></div><div class="pcard blush">{ui.schedule()}</div></div>
+<div class="feat rev"><div class="stack"><h3 style="font-size:clamp(28px,2.6vw,36px)">The record and the money, together</h3><p class="lead">Codes come from the note, claims come from the codes, and balances get collected by text. No re-keying, no separate billing system.</p><p><a class="btn btn-ghost" href="/platform/rcm">Learn more<span class="sr"> about the record and the money, together</span></a></p></div><div class="pcard mint">{ui.claims()}</div></div>
+<div class="feat"><div class="stack"><h3 style="font-size:clamp(28px,2.6vw,36px)">Prescribe and dispense in one click</h3><p class="lead">Send prescriptions, supplement protocols and products from the chart. Patients check out by text and refills run on auto-ship.</p><p><a class="btn btn-ghost" href="/platform/dispensing">Learn more<span class="sr"> about prescribe and dispense in one click</span></a></p></div><div class="pcard sand">{ui.dispense()}</div></div>
 </div></section>
 <section class="band dark"><div class="wrap">
 <div class="shead"><h2>Six products. One roof.</h2><p class="lead">Each would be a company on its own. Together they share one patient, one record and one AI.</p></div>
@@ -207,7 +248,7 @@ def home():
 </div></section>
 <section class="band cream"><div class="wrap">
 <div class="shead" style="margin-bottom:40px"><h2>Better for practices of every size</h2></div>
-<div class="grid g4">{"".join(f'<div class="wcard"><span class="ico">{i}</span><h4>{E(t)}</h4><p>{E(d)}</p></div>' for i,t,d in sizes)}</div>
+<div class="grid g4">{"".join(f'<div class="wcard"><span class="ico">{i}</span><h3 class="h4">{E(t)}</h3><p>{E(d)}</p></div>' for i,t,d in sizes)}</div>
 </div></section>
 <section class="band"><div class="wrap">
 <div class="shead"><h2>How {BRAND} compares to the 15-tool stack</h2><p class="lead">The way most practices run today wasn't built for practices.</p></div>
@@ -216,7 +257,7 @@ def home():
 </div></section>
 <section class="band cream"><div class="wrap">
 <div class="shead"><h2>Switching is free. We do the work.</h2><p class="lead">We migrate your patients, charts, documents, balances and schedules, then train your team before go-live.</p></div>
-<div class="steps"><div class="step"><div class="n">1</div><h4>Live walkthrough</h4><p>See ARIYA on your own workflows with a product expert.</p></div><div class="step"><div class="n">2</div><h4>We migrate your data</h4><p>Our team exports, maps and imports everything. Free.</p></div><div class="step"><div class="n">3</div><h4>Go live in weeks</h4><p>Training for every role, then one login for the whole practice.</p></div></div>
+<div class="steps"><div class="step"><div class="n">1</div><h3 class="h4">Live walkthrough</h3><p>See ARIYA on your own workflows with a product expert.</p></div><div class="step"><div class="n">2</div><h3 class="h4">We migrate your data</h3><p>Our team exports, maps and imports everything. Free.</p></div><div class="step"><div class="n">3</div><h3 class="h4">Go live in weeks</h3><p>Training for every role, then one login for the whole practice.</p></div></div>
 </div></section>
 {blog_teaser()}{ctaband()}'''
     soft = {"@context": "https://schema.org", "@type": "SoftwareApplication", "name": BRAND, "applicationCategory": "BusinessApplication", "applicationSubCategory": "Medical practice management and EHR software", "operatingSystem": "Web, iOS, Android", "url": SITE + "/", "description": SUBHEAD, "publisher": {"@id": SITE + "/#org"},
@@ -229,7 +270,7 @@ def category(c):
     shots = [c["screen"]] + [s for s in ["timeline", "assistant", "inbox", "claims", "schedule", "spend", "dispense", "scribe"] if s != c["screen"]][:2]
     feats = ""
     for i, (n, d) in enumerate(c["features"]):
-        feats += f'<div class="pain"><h4>{E(n)}</h4><p class="muted" style="margin-top:8px">{E(d)}</p></div>'
+        feats += f'<div class="pain"><h3 class="h4">{E(n)}</h3><p class="muted" style="margin-top:8px">{E(d)}</p></div>'
     body = f'''
 <section class="phead"><div class="wrap"><div><div class="crumbs"><a href="/">Home</a> / Platform</div><h1 style="font-size:clamp(38px,5vw,60px)">{E(c["name"])}</h1><p class="kicker" style="font-size:22px;color:var(--teal2);margin-top:14px">{E(c["short"])}</p><p class="lead">{E(c["lead"])}</p>
 <div class="btn-row"><a class="btn btn-cta" href="/demo">Book a demo</a><a class="btn btn-ghost" href="/try">Try the demo</a></div></div>
@@ -247,6 +288,11 @@ def platform_index():
 <section class="band"><div class="wrap"><div class="grid g3">{"".join(f'<a class="catcard c-{c["slug"]}" href="/platform/{c["slug"]}"><h3>{E(c["name"])}</h3><p>{E(c["short"])}</p><ul class="small" style="margin:0;padding-left:18px;color:var(--ink2)">{"".join(f"<li>{E(f[0])}</li>" for f in c["features"])}</ul><span class="arrow">See features</span></a>' for c in CATEGORIES)}</div></div></section>{ctaband()}'''
     page("/platform", f"All-in-one medical practice software platform | {BRAND}", body, "One platform for the whole medical practice: AI EHR and scribe, billing and RCM, patient CRM, e-prescribing and dispensing, ops and finance, and an AI assistant.", crumbs=[("Platform", "/platform")], priority=0.9)
 
+def spec_posts(s):
+    want = (["cash-pay-clinic-memberships-packages-dispensing", "ambient-ai-scribe-buyers-guide", "hipaa-compliant-patient-texting-reactivation"] if s["cash"]
+            else ["ambient-ai-scribe-buyers-guide", "reduce-claim-denials-checklist", "switching-ehr-data-migration-plan"])
+    return [p for w in want for p in POSTS if p["slug"] == w]
+
 def spec_faq(s):
     nm = s["name"]; low = nm.lower() if s["slug"] != "ent" else nm
     money = ("memberships, packages, deposits, retail and superbills in one checkout" if s["cash"]
@@ -260,13 +306,13 @@ def spec_faq(s):
     return "".join(f"<details><summary>{E(q)}</summary><p>{E(a)}</p></details>" for q, a in qa)
 
 def specialty(s):
-    pains = "".join(f'<div class="pain"><s>Today</s><h4>{E(p)}</h4></div>' for p in s["pains"])
+    pains = "".join(f'<div class="pain"><s>Today</s><h3 class="h4">{E(p)}</h3></div>' for p in s["pains"])
     wf = "".join(f"<li><span>{E(w)}</span></li>" for w in s["workflows"])
     rel = [x for x in SPECIALTIES if x["group"] == s["group"] and x is not s][:4]
     cats = ["ehr", "rcm", "crm", "dispensing", "ops-finance", "ai-assistant"]
     if s["cash"]:
         cats = ["crm", "dispensing", "rcm", "ehr", "ai-assistant", "ops-finance"]
-    cards = "".join(f'<a class="catcard c-{k}" href="/platform/{k}"><h4>{E(CAT[k]["name"])}</h4><p>{E(CAT[k]["short"])}</p><span class="arrow">Learn more</span></a>' for k in cats)
+    cards = "".join(f'<a class="catcard c-{k}" href="/platform/{k}"><h3 class="h4">{E(CAT[k]["name"])}</h3><p>{E(CAT[k]["short"])}</p><span class="arrow">Learn more<span class="sr"> about {E(CAT[k]["name"])}</span></span></a>' for k in cats)
     money = "Memberships, packages, deposits, superbills and retail, all in one checkout." if s["cash"] else "Eligibility, coding, claims, denials and patient balances, handled from the visit."
     body = f'''
 <section class="phead"><div class="wrap"><div><div class="crumbs"><a href="/">Home</a> / <a href="/specialties">Specialties</a> / {E(s["group"])}</div>
@@ -278,7 +324,8 @@ def specialty(s):
 <div>{player([("scribe","The scribe writes your " + s["name"].lower() + " note"),("timeline","Every visit, message and payment in one timeline"),("claims" if not s["cash"] else "payment","Getting paid, automatically"),("assistant","Ask ARIYA about your practice")], s["name"] + " walkthrough")}</div></div></div></section>
 <section class="band"><div class="wrap"><h2>Everything under one roof</h2><div class="grid g3" style="margin-top:28px">{cards}</div></div></section>
 <section class="band cream"><div class="wrap"><h3>Related specialties</h3><div style="margin-top:22px">{spec_tiles(rel)}</div></div></section>
-<section class="band"><div class="wrap" style="max-width:900px"><h2>{E(s["name"])} software FAQ</h2><div class="faq" style="margin-top:20px">{spec_faq(s)}</div></div></section>
+<section class="band"><div class="wrap"><h2>Guides for {E(s["name"].lower() if s["slug"]!="ent" else s["name"])} practices</h2><div class="pgrid" style="margin-top:24px">{"".join(post_card(p) for p in spec_posts(s))}</div></div></section>
+<section class="band cream"><div class="wrap" style="max-width:900px"><h2>{E(s["name"])} software FAQ</h2><div class="faq" style="margin-top:20px">{spec_faq(s)}</div></div></section>
 {ctaband(f"See {BRAND} for {s['name'].lower()}.")}'''
     nm = s["name"]
     page(f"/specialties/{s['slug']}", f"{nm} EHR and practice software | {BRAND}", body,
@@ -299,7 +346,7 @@ def demo_page():
 <div class="stack"><h1 style="font-size:clamp(38px,5vw,58px)">Book a live walkthrough</h1><p class="lead">30 minutes with a product expert, on your own workflows. We'll show you your whole practice under one roof, and plan your free data migration.</p>
 <ul class="after" style="padding:0;list-style:none;display:grid;gap:14px;margin-top:24px">{"".join(f'<li style="display:flex;gap:12px"><span class="check"></span><div><b>{E(a)}</b><div class="muted">{E(b)}</div></div></li>' for a,b in OFFERS)}</ul>
 <p class="muted after" style="margin-top:24px">Prefer to explore alone? <a href="/try">Try the interactive demo</a> or <a href="/trial">start a free trial</a>.</p></div>
-<div class="formcard"><form id="book-form" class="stack" novalidate>
+<div class="formcard"><form id="book-form" class="stack" novalidate><input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
 <div class="fgrid">
 <div class="field"><label for="b-name">Full name</label><input id="b-name" name="name" required autocomplete="name"></div>
 <div class="field"><label for="b-email">Work email</label><input id="b-email" name="email" type="email" required autocomplete="email"></div>
@@ -311,11 +358,11 @@ def demo_page():
 </div>
 <div class="field"><label>Pick a day</label><div class="days" id="days"></div></div>
 <div class="field"><label>Pick a time (your local time)</label><div class="slots" id="slots"></div></div>
-<p id="book-msg" class="small" style="color:var(--bad)" hidden></p>
+<p id="book-msg" class="small" role="alert" style="color:var(--bad)" hidden></p>
 <button class="btn btn-cta" type="submit" style="width:100%">Book my walkthrough</button>
 <label class="small muted" style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="b-callback" name="callback" style="width:20px;height:20px"> Call me back instead</label>
 </form>
-<div id="book-ok" class="ok-msg stack" hidden><h3>You're booked</h3><p>Your walkthrough is set for <b data-when></b>. A calendar invite is on its way to <b data-who></b>.</p><p>In the meantime, <a href="/try">try the interactive demo</a>.</p></div>
+<div id="book-ok" class="ok-msg stack" hidden><h3>Request received</h3><p>We've received your request for <b data-when></b>. We'll email <b data-who></b> to confirm the time.</p><p>In the meantime, <a href="/try">try the interactive demo</a>.</p></div>
 </div></div></section>
 <script>{{const s=new URLSearchParams(location.search).get('specialty');if(s){{const o=document.querySelector('#b-spec option[value="'+s.replace(/[^a-z-]/g,'')+'"]');if(o)o.selected=true}}}}</script>'''
     page("/demo", f"Book a demo | {BRAND}", body, "Book a 30-minute live walkthrough of ARIYA on your own workflows, and plan your free data migration with a product expert.", crumbs=[("Book a demo", "/demo")], priority=0.9)
@@ -324,8 +371,8 @@ def trial_page():
     opts = "".join(f'<option value="{s["slug"]}">{E(s["name"])}</option>' for s in SPECIALTIES)
     body = f'''<section class="phead formpage"><div class="wrap" style="align-items:start">
 <div class="stack"><h1 style="font-size:clamp(38px,5vw,58px)">Start your 14-day free trial</h1><p class="lead">Self-serve and free for 14 days. No credit card. Your workspace comes pre-loaded with sample patients so you can explore every part of {BRAND} right away.</p>
-<div class="steps after" style="grid-template-columns:minmax(0,1fr);margin-top:24px"><div class="step"><div class="n">1</div><h4>Create your workspace</h4><p>Takes about two minutes. Your BAA is signed on creation.</p></div><div class="step"><div class="n">2</div><h4>Explore with sample data</h4><p>Chart a visit with the scribe, send a claim, run a campaign.</p></div><div class="step"><div class="n">3</div><h4>Bring your data when ready</h4><p>We migrate it for free when you decide to switch.</p></div></div></div>
-<div class="formcard"><form id="trial-form" class="stack">
+<div class="steps after" style="grid-template-columns:minmax(0,1fr);margin-top:24px"><div class="step"><div class="n">1</div><h3 class="h4">Create your workspace</h3><p>Takes about two minutes. Your BAA is signed on creation.</p></div><div class="step"><div class="n">2</div><h3 class="h4">Explore with sample data</h3><p>Chart a visit with the scribe, send a claim, run a campaign.</p></div><div class="step"><div class="n">3</div><h3 class="h4">Bring your data when ready</h3><p>We migrate it for free when you decide to switch.</p></div></div></div>
+<div class="formcard"><form id="trial-form" class="stack"><input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
 <div class="fgrid">
 <div class="field"><label for="t-first">First name</label><input id="t-first" name="first" required autocomplete="given-name"></div>
 <div class="field"><label for="t-last">Last name</label><input id="t-last" name="last" required autocomplete="family-name"></div>
@@ -336,7 +383,7 @@ def trial_page():
 <button class="btn btn-cta" type="submit" style="width:100%">Start free trial</button>
 <p class="small muted">By starting a trial you agree to the <a href="/terms">terms</a> and <a href="/privacy">privacy policy</a>.</p>
 </form>
-<div id="trial-ok" class="ok-msg stack" hidden><h3>Check your inbox</h3><p>We sent a link to <b data-who></b> to finish setting up your workspace.</p><p>Want a guided tour instead? <a href="/demo">Book a live walkthrough</a>.</p></div>
+<div id="trial-ok" class="ok-msg stack" hidden><h3>Thanks, you're on the list</h3><p>We'll email <b data-who></b> with access to your 14-day trial workspace.</p><p>Want a guided tour instead? <a href="/demo">Book a live walkthrough</a>.</p></div>
 </div></div></section>'''
     page("/trial", f"Start a 14-day free trial | {BRAND}", body, "Try the AI-native practice platform free for 14 days. Self-serve, no credit card, with sample patients pre-loaded so you can explore every feature.", crumbs=[("Free trial", "/trial")], priority=0.8)
 
@@ -360,9 +407,9 @@ def pricing_page():
 def switch_page():
     body = f'''<section class="phead"><div class="wrap"><div><h1 style="font-size:clamp(38px,5vw,60px)">Switching is free. We do the work.</h1><p class="lead">Moving off your EHR, billing service and a dozen other tools sounds hard. Our migration team handles it, at no cost, and trains your team before go-live.</p><div class="btn-row"><a class="btn btn-cta" href="/demo">Plan my migration</a></div></div><div class="phead-img"><img src="{img("manager", 1000)}" alt="" loading="lazy" decoding="async" width="1000" height="850"></div></div></section>
 <section class="band"><div class="wrap"><div class="steps">
-<div class="step"><div class="n">1</div><h4>Map your stack</h4><p>On your walkthrough we list every tool you use today and what moves where.</p></div>
-<div class="step"><div class="n">2</div><h4>We migrate your data</h4><p>Patients, charts, documents, medications, balances, appointments, vendors and templates.</p></div>
-<div class="step"><div class="n">3</div><h4>Train and go live</h4><p>Role-based training for providers, front desk, billing and owners. Then one login.</p></div>
+<div class="step"><div class="n">1</div><h3 class="h4">Map your stack</h3><p>On your walkthrough we list every tool you use today and what moves where.</p></div>
+<div class="step"><div class="n">2</div><h3 class="h4">We migrate your data</h3><p>Patients, charts, documents, medications, balances, appointments, vendors and templates.</p></div>
+<div class="step"><div class="n">3</div><h3 class="h4">Train and go live</h3><p>Role-based training for providers, front desk, billing and owners. Then one login.</p></div>
 </div></div></section>
 <section class="band cream"><div class="wrap"><h2>What we move for you</h2><div class="chips" style="margin-top:24px">{"".join(f'<span class="chip">{t}</span>' for t in ["Demographics","Charts and notes","Problem lists","Medications and allergies","Lab results","Documents and images","Appointments","Balances and ledgers","Insurance details","Memberships and packages","Supplement protocols","Vendors and bills","Templates and forms"])}</div></div></section>{ctaband()}'''
     page("/switch", f"Switch EHRs with free data migration | {BRAND}", body, "Switching EHRs is free with ARIYA. We migrate your patients, charts, documents, balances and schedules, and train your team before go-live.", crumbs=[("Switching", "/switch")], priority=0.8)
@@ -438,6 +485,21 @@ def not_found():
     body = f'''<section class="phead"><div class="wrap" style="grid-template-columns:minmax(0,1fr)"><div><h1 style="font-size:clamp(38px,5vw,60px)">Page not found</h1><p class="lead">The page you're looking for has moved or doesn't exist.</p><div class="btn-row"><a class="btn btn-cta" href="/">Go home</a><a class="btn btn-ghost" href="/specialties">Browse specialties</a><a class="btn btn-ghost" href="/blog">Read the blog</a></div></div></div></section>'''
     page("/404", f"Page not found | {BRAND}", body, "Page not found.", noindex=True)
 
+def icons():
+    from PIL import Image, ImageDraw, ImageFont
+    F = "/usr/share/fonts/opentype/inter/Inter-Bold.otf"
+    def mk(n, r):
+        im = Image.new("RGBA", (n, n), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+        d.rounded_rectangle((0, 0, n - 1, n - 1), radius=int(n * r), fill="#e5131d")
+        f = ImageFont.truetype(F, int(n * .62)); bb = d.textbbox((0, 0), "A", font=f)
+        d.text(((n - bb[2] - bb[0]) / 2, (n - bb[3] - bb[1]) / 2), "A", font=f, fill="white"); return im
+    mk(180, 0).convert("RGB").save(os.path.join(OUT, "apple-touch-icon.png"))
+    for n in (192, 512): mk(n, .22).save(os.path.join(OUT, "assets", f"icon-{n}.png"))
+    mk(512, 0).convert("RGB").save(os.path.join(OUT, "assets", "icon-maskable-512.png"))
+    mk(64, .22).save(os.path.join(OUT, "favicon.ico"), sizes=[(16, 16), (32, 32), (48, 48)])
+    open(os.path.join(OUT, "site.webmanifest"), "w").write(json.dumps({"name": f"{BRAND}: your whole practice, under one roof", "short_name": BRAND, "start_url": "/", "display": "browser", "background_color": "#fcfbf8", "theme_color": "#fcfbf8",
+        "icons": [{"src": "/assets/icon-192.png", "sizes": "192x192", "type": "image/png"}, {"src": "/assets/icon-512.png", "sizes": "512x512", "type": "image/png"}, {"src": "/assets/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}]}, indent=1))
+
 def seo_files():
     urls = "".join(f"<url><loc>{SITE}{p if p != '/' else '/'}</loc><lastmod>{m}</lastmod><priority>{pr:.1f}</priority></url>" for p, m, pr in PAGES)
     open(os.path.join(OUT, "sitemap.xml"), "w").write(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n')
@@ -472,7 +534,7 @@ def main():
     blog_index()
     for p in POSTS: blog_post(p)
     open(os.path.join(OUT, "assets", "chat-kb.json"), "w").write(json.dumps(more.chat_kb(BRAND, CATEGORIES, SPECIALTIES, POSTS), separators=(",", ":")))
-    not_found(); seo_files()
+    not_found(); seo_files(); icons()
     print("built", OUT, len(PAGES), "indexable pages")
 
 if __name__ == "__main__":

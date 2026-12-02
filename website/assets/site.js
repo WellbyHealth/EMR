@@ -1,3 +1,12 @@
+// Lead attribution: first-touch UTM parameters, landing page and referrer, sent with every form.
+(() => {
+  try {
+    const q = new URLSearchParams(location.search), k = 'ariya_attr';
+    if (!sessionStorage.getItem(k)) sessionStorage.setItem(k, JSON.stringify({ utm_source: q.get('utm_source') || '', utm_medium: q.get('utm_medium') || '', utm_campaign: q.get('utm_campaign') || '', landing: location.pathname, referrer: document.referrer.slice(0, 200) }));
+  } catch {}
+})();
+window.ARIYA_ATTR = () => { let a = {}; try { a = JSON.parse(sessionStorage.getItem('ariya_attr') || '{}'); } catch {} return { ...a, page: location.pathname }; };
+const alertBox = (form, text) => { let p = form.querySelector('.form-err'); if (!p) { p = document.createElement('p'); p.className = 'form-err small'; p.setAttribute('role', 'alert'); p.style.color = 'var(--bad)'; form.append(p); } p.textContent = text; };
 {
   // mega menus
   const hdr = document.querySelector('.hdr');
@@ -58,32 +67,39 @@
     const names = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
     const d0 = new Date(); let out = [];
     for (let k = 1; out.length < 8; k++) { const d = new Date(d0); d.setDate(d0.getDate() + k); if (d.getDay() % 6) out.push(d); }
-    days.innerHTML = out.map((d, k) => `<button type="button" class="day" aria-pressed="${k === 0}" data-d="${d.toDateString()}">${names[d.getDay()]}<b>${d.getDate()}</b></button>`).join('');
+    days.innerHTML = out.map((d, k) => `<button type="button" class="day" aria-pressed="${k === 0}" data-d="${d.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' })}">${names[d.getDay()]}<b>${d.getDate()}</b></button>`).join('');
     const times = ['9:00 am', '9:30 am', '10:30 am', '11:00 am', '1:00 pm', '2:30 pm', '3:00 pm', '4:00 pm', '4:30 pm'];
-    let pickDay = out[0].toDateString(), pickTime = '';
+    let pickDay = out[0].toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' }), pickTime = '';
     const drawSlots = () => { slots.innerHTML = times.map(t => `<button type="button" class="slot" aria-pressed="${t === pickTime}">${t}</button>`).join(''); };
     drawSlots();
     days.addEventListener('click', e => { const b = e.target.closest('.day'); if (!b) return; days.querySelectorAll('.day').forEach(x => x.setAttribute('aria-pressed', x === b)); pickDay = b.dataset.d; });
     slots.addEventListener('click', e => { const b = e.target.closest('.slot'); if (!b) return; pickTime = b.textContent; drawSlots(); });
-    bf.addEventListener('submit', e => {
+    bf.addEventListener('submit', async e => {
       e.preventDefault();
-      const msg = document.getElementById('book-msg');
-      if (!pickTime) { msg.hidden = false; msg.textContent = 'Pick a time for your walkthrough.'; return; }
-      const fd = new FormData(bf); const data = Object.fromEntries(fd.entries()); data.day = pickDay; data.time = pickTime;
-      fetch('/api/lead', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ type: 'demo', ...data }) }).catch(() => {});
+      const msg = document.getElementById('book-msg'); msg.hidden = true;
+      const bad = [...bf.querySelectorAll('[required]')].find(i => !i.value.trim() || (i.type === 'email' && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(i.value)));
+      if (bad) { msg.hidden = false; msg.textContent = bad.type === 'email' ? 'Enter a valid work email.' : `Enter your ${bad.labels[0].textContent.toLowerCase()}.`; bad.setAttribute('aria-invalid', 'true'); bad.focus(); return; }
+      const callback = document.getElementById('b-callback').checked;
+      if (!pickTime && !callback) { msg.hidden = false; msg.textContent = 'Pick a time for your walkthrough, or tick "Call me back instead".'; slots.querySelector('button').focus(); return; }
+      const data = { type: 'demo', ...Object.fromEntries(new FormData(bf).entries()), day: callback ? '' : pickDay, time: callback ? '' : pickTime, ...ARIYA_ATTR() };
+      const btn = bf.querySelector('[type=submit]'); btn.disabled = true; btn.textContent = 'Sending…';
+      try { const r = await fetch('/api/lead', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(data) }); if (!r.ok) throw 0; }
+      catch { btn.disabled = false; btn.textContent = 'Book my walkthrough'; msg.hidden = false; msg.textContent = 'Something went wrong. Please try again, or email us.'; return; }
       bf.hidden = true;
       const ok = document.getElementById('book-ok'); ok.hidden = false;
-      ok.querySelector('[data-when]').textContent = `${pickDay} at ${pickTime}`;
+      ok.querySelector('[data-when]').textContent = callback ? 'a call back' : `${pickDay} at ${pickTime}`;
       ok.querySelector('[data-who]').textContent = data.email || '';
+      ok.setAttribute('tabindex', '-1'); ok.focus();
     });
   }
-  // trial
   const tf = document.getElementById('trial-form');
-  if (tf) tf.addEventListener('submit', e => {
+  if (tf) tf.addEventListener('submit', async e => {
     e.preventDefault();
-    const data = Object.fromEntries(new FormData(tf).entries());
-    fetch('/api/lead', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ type: 'trial', ...data }) }).catch(() => {});
-    tf.hidden = true; const ok = document.getElementById('trial-ok'); ok.hidden = false; ok.querySelector('[data-who]').textContent = data.email || '';
+    const data = { type: 'trial', ...Object.fromEntries(new FormData(tf).entries()), ...ARIYA_ATTR() };
+    const btn = tf.querySelector('[type=submit]'); btn.disabled = true;
+    try { const r = await fetch('/api/lead', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(data) }); if (!r.ok) throw 0; }
+    catch { btn.disabled = false; alertBox(tf, 'Something went wrong. Please check your email and try again.'); return; }
+    tf.hidden = true; const ok = document.getElementById('trial-ok'); ok.hidden = false; ok.querySelector('[data-who]').textContent = data.email || ''; ok.setAttribute('tabindex', '-1'); ok.focus();
   });
   // pricing estimator
   const est = document.getElementById('est');

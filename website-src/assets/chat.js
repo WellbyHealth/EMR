@@ -3,7 +3,7 @@
   let KB = null;
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const fab = document.createElement('button');
-  fab.className = 'chat-fab'; fab.type = 'button'; fab.setAttribute('aria-label', 'Ask ARIYA a question');
+  fab.className = 'chat-fab'; fab.type = 'button'; fab.setAttribute('aria-label', 'Ask ARIYA');
   fab.innerHTML = '<i>AI</i><span>Ask ARIYA</span>';
   const box = document.createElement('div');
   box.className = 'aichat'; box.hidden = true; box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', 'Ask ARIYA');
@@ -38,7 +38,7 @@
       e.preventDefault(); const f = e.target, data = Object.fromEntries(new FormData(f));
       if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(data.email || '')) { f.email.focus(); return; }
       f.querySelector('button').disabled = true;
-      try { const r = await fetch('/api/lead', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...data, type: 'chat-demo' }) }); if (!r.ok) throw 0;
+      try { const r = await fetch('/api/lead', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...data, type: 'chat-demo', ...(window.ARIYA_ATTR ? window.ARIYA_ATTR() : {}) }) }); if (!r.ok) throw 0;
         f.outerHTML = `<p><b>Thanks, ${esc(data.name || 'there')}!</b> We'll email ${esc(data.email)} to confirm your walkthrough.</p>`;
       } catch { f.querySelector('button').disabled = false; add('bot', 'Something went wrong sending that. You can also book on the <a href="/demo">demo page</a>.'); }
     });

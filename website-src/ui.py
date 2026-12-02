@@ -15,14 +15,14 @@ def scribe(lines=None, note=None):
     lines = lines or ['"Any chest pain or shortness of breath?"', '"No, just tired in the afternoons."', '"Let\'s check a CBC and a thyroid panel."']
     note = note or [("Subjective", "Afternoon fatigue x 3 weeks. Denies chest pain, SOB."), ("Assessment", "Fatigue, unspecified (R53.83)."), ("Plan", "CBC, TSH. Follow up in 2 weeks by portal.")]
     l = "".join(f'<div class="bub ai">{x}</div>' for x in lines)
-    n = "".join(f"<h6>{h}</h6><p>{p}</p>" for h, p in note)
+    n = "".join(f"<div class='sh'>{h}</div><p>{p}</p>" for h, p in note)
     return f'''<div class="ui"><div class="ui-h"><span class="ic i-ai" style="width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font-size:10px;font-weight:700">AI</span><b>Ambient scribe</b><span class="sp wave"><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
 <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)"><div class="chat" style="border-right:1px solid #efeae3">{l}</div><div class="ui-b soap">{n}<div style="margin-top:10px;display:flex;gap:6px;flex-wrap:wrap"><span class="pill b">99214</span><span class="pill b">R53.83</span><span class="pill g">Orders queued</span></div></div></div></div>'''
 
 def claims():
     rows = [("J. Alvarez", "BCBS", "$212.00", "g", "Paid"), ("M. Chen", "Aetna", "$148.00", "b", "Submitted"), ("R. Okafor", "UHC", "$96.00", "y", "Needs info"), ("L. Brooks", "Cigna", "$310.00", "r", "Denied · appeal drafted"), ("S. Kim", "Medicare", "$184.50", "g", "Paid")]
     tr = "".join(f'<tr><td>{a}</td><td>{b}</td><td class="n">{c}</td><td><span class="pill {d}">{e}</span></td></tr>' for a, b, c, d, e in rows)
-    return f'''<div class="ui"><div class="ui-h"><b>Claims</b><span class="sp pill g">97.8% clean claim rate</span></div><table class="tbl"><thead><tr><th>Patient</th><th>Payer</th><th style="text-align:right">Amount</th><th>Status</th></tr></thead><tbody>{tr}</tbody></table></div>'''
+    return f'''<div class="ui"><div class="ui-h"><b>Claims</b><span class="sp pill g">97.8% clean claim rate</span></div><table class="tbl" role="presentation"><thead><tr><th>Patient</th><th>Payer</th><th style="text-align:right">Amount</th><th>Status</th></tr></thead><tbody>{tr}</tbody></table></div>'''
 
 def inbox():
     items = [("MP", "", "Maya Patel", "SMS", "When are my labs back?"), ("DR", "p", "Dan Ruiz", "Voicemail", "Calling to reschedule Thursday…"), ("KL", "b", "Kim Lau", "Portal", "Is the rash cream safe while nursing?"), ("TO", "s", "Tom Owens", "Email", "Receipt for my last visit please")]
@@ -32,17 +32,17 @@ def inbox():
 def dispense():
     rows = [("Vitamin D3 5,000 IU", "60 caps", "$24.00"), ("Magnesium glycinate", "120 caps", "$31.00"), ("Omega-3 1,000 mg", "90 softgels", "$38.00")]
     tr = "".join(f'<tr><td>{a}<div class="muted" style="font-size:11px">{b}</div></td><td class="n">{c}</td></tr>' for a, b, c in rows)
-    return f'''<div class="ui"><div class="ui-h"><span class="ic i-rx" style="width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font-size:10px;font-weight:700">RX</span><b>Protocol · Energy reset</b><span class="sp pill g">Ordered</span></div><table class="tbl"><tbody>{tr}</tbody></table><div class="ui-b" style="display:flex;justify-content:space-between;font-size:12px"><span class="muted">Ships direct · auto-ship 60 days</span><b>$93.00</b></div></div>'''
+    return f'''<div class="ui"><div class="ui-h"><span class="ic i-rx" style="width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font-size:10px;font-weight:700">RX</span><b>Protocol · Energy reset</b><span class="sp pill g">Ordered</span></div><table class="tbl" role="presentation"><tbody>{tr}</tbody></table><div class="ui-b" style="display:flex;justify-content:space-between;font-size:12px"><span class="muted">Ships direct · auto-ship 60 days</span><b>$93.00</b></div></div>'''
 
 def spend():
     bills = [("Henry Schein", "Medical supplies", "$1,284.10", "y", "Approve"), ("LabCorp", "Lab services", "$642.00", "g", "Scheduled"), ("Office lease", "Rent", "$6,500.00", "g", "Autopay")]
     tr = "".join(f'<tr><td>{a}<div class="muted" style="font-size:11px">{b}</div></td><td class="n">{c}</td><td><span class="pill {d}">{e}</span></td></tr>' for a, b, c, d, e in bills)
     bud = [("Supplies", 72), ("Marketing", 41), ("Software", 18)]
     bb = "".join(f'<div style="display:grid;grid-template-columns:80px minmax(0,1fr) 36px;gap:10px;align-items:center;font-size:12px;margin-top:8px"><span>{a}</span><div class="bar"><i style="width:{p}%"></i></div><span class="muted">{p}%</span></div>' for a, p in bud)
-    return f'''<div class="ui"><div class="ui-h"><b>Bills and spend</b><span class="sp muted" style="font-size:12px">December</span></div><table class="tbl"><tbody>{tr}</tbody></table><div class="ui-b"><b style="font-size:12px">Budget used</b>{bb}</div></div>'''
+    return f'''<div class="ui"><div class="ui-h"><b>Bills and spend</b><span class="sp muted" style="font-size:12px">December</span></div><table class="tbl" role="presentation"><tbody>{tr}</tbody></table><div class="ui-b"><b style="font-size:12px">Budget used</b>{bb}</div></div>'''
 
 def assistant(q="Which patients have an unpaid balance over $200 and a visit next week?"):
-    return f'''<div class="ui"><div class="ui-h"><span class="ic i-ai" style="width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font-size:10px;font-weight:700">AI</span><b>Ask ARIYA</b></div><div class="chat"><div class="bub me">{q}</div><div class="bub ai"><b>4 patients, $1,382 total.</b> Want me to text each one a payment link before their visit?<table class="tbl" style="margin-top:8px;background:#fff;border-radius:8px"><tbody><tr><td>L. Brooks</td><td class="n">$480</td><td>Tue</td></tr><tr><td>R. Okafor</td><td class="n">$356</td><td>Wed</td></tr><tr><td>J. Diaz</td><td class="n">$312</td><td>Thu</td></tr><tr><td>A. Grant</td><td class="n">$234</td><td>Fri</td></tr></tbody></table></div><div class="bub me">Yes, send them.</div></div></div>'''
+    return f'''<div class="ui"><div class="ui-h"><span class="ic i-ai" style="width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font-size:10px;font-weight:700">AI</span><b>Ask ARIYA</b></div><div class="chat"><div class="bub me">{q}</div><div class="bub ai"><b>4 patients, $1,382 total.</b> Want me to text each one a payment link before their visit?<table class="tbl" role="presentation" style="margin-top:8px;background:#fff;border-radius:8px"><tbody><tr><td>L. Brooks</td><td class="n">$480</td><td>Tue</td></tr><tr><td>R. Okafor</td><td class="n">$356</td><td>Wed</td></tr><tr><td>J. Diaz</td><td class="n">$312</td><td>Thu</td></tr><tr><td>A. Grant</td><td class="n">$234</td><td>Fri</td></tr></tbody></table></div><div class="bub me">Yes, send them.</div></div></div>'''
 
 def schedule():
     ev = {
