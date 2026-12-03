@@ -274,9 +274,9 @@ def newway(pg):
     return f'<section class="lp lp-new"><div class="frame">{pg(head=h, sec="lp-pg", note=False)}{flex}</div></section>'
 
 TYPES = [("Primary care", "Chronic care visits, refills and care gaps on one chart.", "/specialties/primary-care", "visit"),
-         ("Pediatrics", "Well visits, vaccine schedules and parent messages.", "/specialties/pediatrics", "schedule"),
+         ("Dental", "Treatment plans, hygiene recalls and financing on one chart.", "/specialties/dental", "schedule"),
+         ("Surgery centers", "Case schedules, day-before calls and facility claims.", "/specialties/asc", "rcm"),
          ("Dermatology", "Procedures, photos and biopsy results in one place.", "/specialties/dermatology", "chart"),
-         ("Behavioral health", "Recurring sessions, telehealth and a quiet inbox.", "/specialties/behavioral-health", "inbox"),
          ("Med spa", "Packages, memberships and products from the chart.", "/specialties/med-spa", "pharmacy"),
          ("Multi-location groups", "Every location's revenue and schedule side by side.", "/platform/ops-finance", "owner")]
 

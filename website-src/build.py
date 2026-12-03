@@ -100,9 +100,11 @@ def header():
                 feat(ask, "Ask Arrow", "Ask about your schedule, claims or inbox in plain words.", "See the assistant", "/platform/ai-assistant"))
     sp = {s["slug"]: s["name"] for s in SPECIALTIES}
     med = [("primary-care", "Chronic care, refills and care gaps"), ("dermatology", "Photos, procedures and cosmetic checkout"),
-           ("pediatrics", "Well visits, vaccines and family accounts"), ("behavioral-health", "Therapy notes, telehealth and recurring visits")]
+           ("pediatrics", "Well visits, vaccines and family accounts"), ("behavioral-health", "Therapy notes, telehealth and recurring visits"),
+           ("dental", "Treatment plans, hygiene recalls and financing"), ("asc", "Case schedules and facility claims")]
     cash = [("functional-medicine", "Protocols, labs and supplement auto-ship"), ("med-spa", "Packages, memberships and deposits"),
-            ("weight-loss", "Programs, check-ins and dispensing"), ("concierge-dpc", "Memberships billed on one chart")]
+            ("weight-loss", "Programs, check-ins and dispensing"), ("concierge-dpc", "Memberships billed on one chart"),
+            ("hormone-longevity", "Lab-driven dosing and memberships"), ("iv-therapy", "Drip menus, mobile visits and packages")]
     spec = mega("m-spec", col("Medical practices", [(sp[k], d, f"/specialties/{k}") for k, d in med])
                 + col("Cash-pay clinics", [(sp[k], d, f"/specialties/{k}") for k, d in cash]),
                 feat(f'<div class="dd-shot">{screen_img("schedule", "web", "440px")}</div>', f"All {len(SPECIALTIES)} specialties",
@@ -127,7 +129,7 @@ def header():
 
 def footer():
     plat = "".join(f'<li><a href="/platform/{c["slug"]}">{E(c["name"])}</a></li>' for c in CATEGORIES)
-    top = ["primary-care", "functional-medicine", "dermatology", "med-spa", "behavioral-health", "pediatrics", "veterinary"]
+    top = ["primary-care", "dental", "asc", "dermatology", "med-spa", "functional-medicine", "behavioral-health"]
     sp = "".join(f'<li><a href="/specialties/{s}">{E(next(x["name"] for x in SPECIALTIES if x["slug"] == s))}</a></li>' for s in top)
     return f'''<footer class="ftr" data-nav-dark><div class="wrap">
 <div class="stack"><a class="logo" href="/" aria-label="{BRAND} home">{logo_html()}<span class="sr">{BRAND}</span></a><p style="font-size:20px;color:#d8d1c8;max-width:20ch">One system for the chart, the inbox and the billing office.</p></div>
@@ -320,8 +322,8 @@ CAT_FAQ = {
             ("What is agentic scheduling?", "Arrow's voice and chat agents answer calls and texts, and book, move and confirm visits around the clock. Patients' own AI assistants can book through a secure booking API."),
             ("Does the assistant respect permissions?", "That is how it will work at launch: it will only see what each team member is allowed to see, and every question and action will be logged. The preview has a single demo user and no logins yet.")],
 }
-CAT_SPECS = {"ehr": ["primary-care", "internal-medicine", "pediatrics", "behavioral-health", "dermatology", "cardiology"],
-             "rcm": ["primary-care", "urgent-care", "physical-therapy", "orthopedics", "gastroenterology", "family-medicine"],
+CAT_SPECS = {"ehr": ["primary-care", "internal-medicine", "pediatrics", "behavioral-health", "dermatology", "dental"],
+             "rcm": ["primary-care", "asc", "dental", "urgent-care", "physical-therapy", "orthopedics"],
              "crm": ["med-spa", "dental", "chiropractic", "weight-loss", "primary-care", "womens-health"],
              "dispensing": ["functional-medicine", "naturopathy", "concierge-dpc", "med-spa", "hormone-longevity", "weight-loss"],
              "ops-finance": ["med-spa", "dental", "urgent-care", "veterinary", "orthopedics", "plastic-surgery"],
@@ -389,7 +391,7 @@ def spec_posts(s):
     return [p for w in want for p in POSTS if p["slug"] == w]
 
 def spec_faq(s):
-    nm = s["name"]; low = nm.lower() if s["slug"] != "ent" else nm
+    nm = s["name"]; low = s.get("low") or (nm.lower() if s["slug"] != "ent" else nm)
     money = ("memberships, packages, deposits, retail and superbills in one checkout" if s["cash"]
              else "eligibility checks, AI-suggested coding, claim scrubbing, denial management and online payments for patient balances")
     qa = [
@@ -409,18 +411,21 @@ def specialty(s):
     money = "Memberships, packages, deposits, superbills and retail, all in one checkout." if s["cash"] else "Eligibility, coding, claims, denials and patient balances, handled from the visit."
     pains = "".join(f'<div class="sx-pain">{lp.si("alert", "warn tile")}<b>{E(p)}</b></div>' for p in s["pains"])
     wf = "".join(f'<li>{lp.si("check", "ok")}<span>{E(w)}</span></li>' for w in s["workflows"])
-    short = s["name"].split(" and ")[0].lower() if s["slug"] != "ent" else "ENT"
+    short = s.get("short") or (s["name"].split(" and ")[0].lower() if s["slug"] != "ent" else "ENT")
+    art = "an" if short[0] in "aeioAEFHILMNORSX" or short.startswith("urg") else "a"
+    note = s.get("note") or (s["name"].lower() if s["slug"] != "ent" else "ENT")
+    h1 = s.get("h1") or f'{s["name"]} EHR and practice software'
     body = f'''
 <section class="sx-hero"><div class="sx-hc">
 <p class="sx-eye"><a href="/specialties">Specialties</a><span>/</span>{E(s["group"])}</p>
-<h1 class="sx-h1">{E(s["name"])} EHR and practice software</h1>
+<h1 class="sx-h1">{E(h1)}</h1>
 <p class="sx-sub">{E(s["hero"])} The chart, billing, patient texts and prescribing share one record.</p>
 <p class="sx-btns"><a class="lbtn" href="/demo?specialty={s["slug"]}">Book a demo{lp.ARROW}</a><a class="sx-ghost" href="/trial">Start 14-day free trial</a></p></div>
 <div class="sx-stage sx-stage-f">{screen(spec_screen(s), "(max-width: 900px) 94vw, 1100px")}<div class="sx-float">{ui.timeline(meta=s["name"] + " · sample patient", visit=s["workflows"][0])}</div></div></section>
-<section class="sx-sec"><div class="sx-head"><h2>Where the time goes now</h2><p>The jobs that fill a {E(short)} week outside the exam room.</p></div><div class="sx-pains">{pains}</div></section>
-<section class="sx-sec sx-row sx-wf"><div><h2>Built for how {E(short)} works</h2><ul class="sx-list">{wf}<li>{lp.si("dollar", "ok")}<span><b>Getting paid:</b> {money}</span></li></ul>
-<p class="sx-more"><a href="/try">Try the {E(s["name"].lower())} demo{lp.ARROW}</a></p><p class="sx-note">Switching from another system? See <a href="/switch">how we move your data</a>.</p></div>
-<div class="sx-tint">{player([("scribe","The scribe writes your " + s["name"].lower() + " note"),("timeline","Every visit, message and payment in one timeline"),("claims" if not s["cash"] else "payment","Getting paid, automatically"),("assistant","Ask Arrow about your practice")], s["name"] + " walkthrough")}</div></section>
+<section class="sx-sec"><div class="sx-head"><h2>Where the time goes now</h2><p>The jobs that fill {art} {E(short)} week outside the exam room.</p></div><div class="sx-pains">{pains}</div></section>
+<section class="sx-sec sx-row sx-wf"><div><h2>{E(s.get("how") or "Built for how " + short + " works")}</h2><ul class="sx-list">{wf}<li>{lp.si("dollar", "ok")}<span><b>Getting paid:</b> {money}</span></li></ul>
+<p class="sx-more"><a href="/try">Try the {E(s.get("low") or s["name"].lower())} demo{lp.ARROW}</a></p><p class="sx-note">Switching from another system? See <a href="/switch">how we move your data</a>.</p></div>
+<div class="sx-tint">{player([("scribe","The scribe writes your " + note + " notes"),("timeline","Every visit, message and payment in one timeline"),("claims" if not s["cash"] else "payment","Getting paid, automatically"),("assistant","Ask Arrow about your practice")], s["name"] + " walkthrough")}</div></section>
 {frontdesk() if s["slug"] != "veterinary" else ""}
 <section class="sx-sec"><div class="sx-head"><h2>Everything else your {E(short)} practice runs on</h2><p>Six areas on one patient record. Pick one to see it in the app.</p></div>
 <div class="sx-tint">{fs.explorer([(E(CAT[k]["name"]), E(CAT[k]["short"]), CAT_SHOT[k][0]) for k in cats], screen, "Arrow products")}</div>
@@ -430,7 +435,7 @@ def specialty(s):
 <section class="sx-sec sx-faq"><h2>{E(s["name"])} software FAQ</h2><div class="faq">{spec_faq(s)}</div></section>
 {ctaband(f"See {BRAND} for {s['name'].lower()}.")}'''
     nm = s["name"]
-    ttl = f"{nm} EHR and practice software | {BRAND}"
+    ttl = f"{s['h1'] if s.get('h1') else nm + ' EHR and practice software'} | {BRAND}"
     if len(ttl) > 60: ttl = f"{nm} EHR software | {BRAND}"
     page(f"/specialties/{s['slug']}", ttl, body,
          f"{s['hero']} {BRAND} brings the EHR, AI scribe, {'payments, memberships' if s['cash'] else 'billing'}, patient messaging and finances for {nm.lower() if s['slug']!='ent' else nm} in one system.",
@@ -441,8 +446,8 @@ def specialties_index():
     for g in GROUPS:
         items = [s for s in SPECIALTIES if s["group"] == g]
         secs += f'<section class="band {"cream" if GROUPS.index(g)%2 else ""}"><div class="wrap"><h2 style="font-size:clamp(28px,3vw,40px)">{E(g)}</h2><div style="margin-top:24px">{spec_tiles(items)}</div></div></section>'
-    body = f'''<section class="phead"><div class="wrap"><div><div class="crumbs"><a href="/">Home</a> / Specialties</div><h1 style="font-size:clamp(38px,5vw,60px)">Software for 41 specialties</h1><p class="lead">From primary care and cardiology to med spas, functional medicine and veterinary clinics. Licensed and cash-pay practices run on the same platform, with templates and workflows for each.</p><div class="btn-row"><a class="btn btn-cta" href="/demo">Book a demo</a></div></div><div class="phead-img painted">{paint("pagehead", valley("tm", house=True, mood="dawn"), "ph-bg", sizes="(max-width: 900px) 100vw, 640px")}</div></div></section>{secs}{ctaband()}'''
-    page("/specialties", f"EHR and practice software for every specialty | {BRAND}", body, "Practice management and EHR software for 41 specialties, from primary care, cardiology and dermatology to med spas, functional medicine and veterinary clinics.", crumbs=[("Specialties", "/specialties")], priority=0.9)
+    body = f'''<section class="phead"><div class="wrap"><div><div class="crumbs"><a href="/">Home</a> / Specialties</div><h1 style="font-size:clamp(38px,5vw,60px)">Software for {len(SPECIALTIES)} specialties</h1><p class="lead">From primary care and cardiology to dental offices, surgery centers, med spas, functional medicine and veterinary clinics. Licensed and cash-pay practices run on the same platform, with templates and workflows for each.</p><div class="btn-row"><a class="btn btn-cta" href="/demo">Book a demo</a></div></div><div class="phead-img painted">{paint("pagehead", valley("tm", house=True, mood="dawn"), "ph-bg", sizes="(max-width: 900px) 100vw, 640px")}</div></div></section>{secs}{ctaband()}'''
+    page("/specialties", f"EHR and practice software for every specialty | {BRAND}", body, f"Practice management and EHR software for {len(SPECIALTIES)} specialties, from primary care, cardiology, dental and surgery centers to med spas, functional medicine and veterinary clinics.", crumbs=[("Specialties", "/specialties")], priority=0.9)
 
 def demo_page():
     opts = "".join(f'<option value="{s["slug"]}">{E(s["name"])}</option>' for s in SPECIALTIES)

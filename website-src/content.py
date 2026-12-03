@@ -114,8 +114,9 @@ CATEGORIES = [
 # group: licensed groups first, then cash-pay
 GROUPS = ["Primary care", "Specialty medicine", "Surgical and procedural", "Cash-pay and wellness", "Allied and other"]
 
-def S(slug, name, group, hero, pains, workflows, cash=False, color="#2f6f5e"):
-    return dict(slug=slug, name=name, group=group, hero=hero, pains=pains, workflows=workflows, cash=cash, color=color)
+def S(slug, name, group, hero, pains, workflows, cash=False, color="#2f6f5e", **kw):
+    # kw: short (word used in "a {short} week"), low (used in FAQ questions), note (what the scribe writes), h1
+    return dict(slug=slug, name=name, group=group, hero=hero, pains=pains, workflows=workflows, cash=cash, color=color, **kw)
 
 SPECIALTIES = [
     # Primary care
@@ -222,9 +223,15 @@ SPECIALTIES = [
       ["EPCS and PDMP checks", "Procedure auths", "Opioid agreement compliance"],
       ["EPCS with PDMP checks", "Injection and procedure billing", "Treatment agreements and urine drug screens", "Functional outcome scores"], color="#6b3e3e"),
     S("dental", "Dental and oral surgery", "Surgical and procedural",
-      "Chairs, treatment plans and patient financing in one system.",
-      ["Treatment plan acceptance", "Dental and medical billing", "Recall hygiene schedules"],
-      ["Treatment plans with financing options", "Dental and medical claims", "Hygiene recall automation", "Chair and operatory scheduling"], color="#3a7a7a"),
+      "Chairs, hygiene recalls, treatment plans and patient financing in one system.",
+      ["Treatment plans that never get scheduled", "Dental and medical billing for the same patient", "Hygiene recalls that slip"],
+      ["Treatment plans with phased costs and financing options", "Dental and medical claims from one chart", "Six-month hygiene recalls booked by text", "Chair and operatory scheduling"],
+      color="#3a7a7a", short="dental", low="dental practices", note="dental", how="Built for how dental offices work"),
+    S("asc", "Ambulatory surgery centers", "Surgical and procedural",
+      "Case schedules, day-before calls and facility claims, from booking to discharge.",
+      ["Booking cases across rooms and surgeons", "Day-before calls and missing paperwork", "Facility claims with implants and supplies"],
+      ["Case scheduling by room, surgeon and block time", "Arrival-time reminders and forms sent the day before", "Facility claims with implant and supply charges", "Post-op follow-up visits booked before discharge"],
+      color="#3a5a7a", short="ASC", low="ambulatory surgery centers", note="pre-op and post-op", how="Built for how surgery centers work", h1="Software for ambulatory surgery centers"),
     # Cash-pay and wellness
     S("functional-medicine", "Functional and integrative medicine", "Cash-pay and wellness",
       "Specialty labs, supplement protocols and memberships without three extra logins.",
