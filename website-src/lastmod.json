@@ -40,23 +40,47 @@
 "2026-12-03"
 ],
 "/compare": [
-"9d14e077dc9a6a85",
+"74b3999d2b1d0168",
 "2026-12-03"
 ],
 "/compare/athenahealth": [
-"faf647c6d4adf36f",
+"40f7eaaf2b69a429",
 "2026-12-03"
 ],
+"/compare/drchrono": [
+"980c1f5f9bdf3afc",
+"2026-12-02"
+],
+"/compare/elation": [
+"ff07d77c5a0bd07e",
+"2026-12-03"
+],
+"/compare/jane": [
+"ef3e41c58ef8cbc1",
+"2026-12-02"
+],
+"/compare/modmed": [
+"02e36ed0ec9ca71d",
+"2026-12-02"
+],
 "/compare/ona": [
-"6e98a08dd00e6022",
+"f4a5f3259588aa24",
 "2026-12-03"
 ],
 "/compare/practice-better": [
-"8861879cb6853c3b",
+"4f665986109cb61e",
+"2026-12-03"
+],
+"/compare/simplepractice": [
+"463399be32424ea6",
+"2026-12-02"
+],
+"/compare/sis": [
+"d00ad69b91fe0dc7",
 "2026-12-03"
 ],
 "/compare/tebra": [
-"a6534686c034247b",
+"fd1272b9577ffd56",
 "2026-12-03"
 ],
 "/demo": [
