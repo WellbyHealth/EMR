@@ -30,6 +30,14 @@
   --ariya-info-500:#2E9BD6; --ariya-info-100:#DDF0FA;   /* sky: messages and calls */
   /* AI mark: a thin gradient edge on anything ARIYA drafted or wrote, kept inside the blue family */
   --ariya-ai-edge:linear-gradient(125deg,#3E5BD8 0%,#5B7BF0 30%,#2E9BD6 62%,#2DB36F 100%);
+  /* item kinds in the app's clinical screens: a tinted icon plus a word, never colour alone.
+     Conditions and alerts use the red family, done green, due amber (above); these add the rest. Text tones pass AA on their tint and on white. */
+  --ariya-cond:#A8321F;  --ariya-cond-bg:#FDE7E4;   /* conditions, diagnoses (same as bad) */
+  --ariya-alert:#A8321F; --ariya-alert-bg:#FCE0E1;  /* alerts, flags (red family) */
+  --ariya-med:#2B4FB0;   --ariya-med-bg:#EAF0FE;    /* medications, prescriptions (brand blue family) */
+  --ariya-lab:#0E6E80;   --ariya-lab-bg:#E1F4F7;    /* labs, results, vitals */
+  --ariya-note:#5E45C2;  --ariya-note-bg:#F1ECFD;   /* notes, documents, history */
+  --ariya-bill:#A23E7E;  --ariya-bill-bg:#FDEBF3;   /* billing, plans, payments */
   /* pastel accents (workflow tabs, avatars, category dots) */
   --ariya-pastel-blue:#AFC6FB;
   --ariya-pastel-lavender:#CDBDF6;

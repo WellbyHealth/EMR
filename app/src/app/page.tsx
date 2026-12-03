@@ -8,6 +8,7 @@ import { ago, dayKey, isToday, money, time } from "@/lib/format";
 import { Avatar, EmptyState, Kpi, StatusPill } from "@/components/ui";
 import type { Appointment } from "@/lib/types";
 import { Icon } from "@/components/Icon";
+import { ModulePill, TH, TIco, moduleTone } from "@/components/Tone";
 import { Columns } from "@/components/charts";
 import { BriefingCard } from "@/components/BriefingCard";
 import { needsYou } from "@/lib/briefing";
@@ -64,12 +65,12 @@ export default function Today() {
         <Link href={`/patients/${p.id}`} className="row appt-who">
           <Avatar name={p.name} />
           <div>
-            <div className="b">{p.name} {p.tags.includes("New") && <span className="pill peri">New</span>}{p.allergies.length > 0 && a.status !== "done" && <span className="pill bad" title={`Allergies: ${p.allergies.join(", ")}`}>Allergy</span>}</div>
-            <div className="tiny muted">{a.type} · {prov(a.providerId).name} · {a.room}{a.source !== "Front desk" ? ` · via ${a.source}` : ""}</div>
+            <div className="b">{p.name} {p.tags.includes("New") && <span className="pill notec"><Icon name="plus" size={12} /> New</span>}{p.allergies.length > 0 && a.status !== "done" && <span className="pill bad" title={`Allergies: ${p.allergies.join(", ")}`}><Icon name="alert" size={12} /> Allergy</span>}</div>
+            <div className="tiny muted appt-meta"><span className="dot" style={{ background: prov(a.providerId).color }} aria-hidden="true" /> {a.type} · {prov(a.providerId).name} · {a.room}{a.source !== "Front desk" ? ` · via ${a.source}` : ""}</div>
           </div>
         </Link>
         <div className="row appt-act">
-          {a.intake && a.status !== "done" && <span className="pill teal" title="Intake completed in the patient app">Intake ✓</span>}
+          {a.intake && a.status !== "done" && <span className="pill ok" title="Intake completed in the patient app"><Icon name="note" size={12} /> Intake done</span>}
           <StatusPill s={a.status} />
           {(a.status === "scheduled" || a.status === "checked-in") && (
             <button className="btn sm" onClick={() => advance(a)} aria-label={`${a.status === "scheduled" ? "Check in" : "Room"} ${p.name}`}>{a.status === "scheduled" ? "Check in" : "Room"}</button>
@@ -100,22 +101,22 @@ export default function Today() {
       <BriefingCard />
 
       <div className="grid g4 today-kpis">
-        <Kpi label="Collected today" value={money(collectedToday)} delta={`${money(sumSince(7))} last 7 days`} />
+        <Kpi tone="ok" icon="dollar" label="Collected today" value={money(collectedToday)} delta={`${money(sumSince(7))} last 7 days`} />
         {data.kind === "insurance"
-          ? <Kpi label="Clean claim rate" value={`${cleanRate}%`} delta={`${money(ar)} in A/R`} up={cleanRate > 90} />
-          : <Kpi label="Membership revenue" value={`${money(mrr)}/mo`} delta={`${members.length} active members`} up />}
-        <Kpi label="Booked by AI agents" value={String(agentBooked)} delta="Voice, chat, and partner AI, ±14 days" up />
-        <Kpi label="Notes drafted by AI scribe" value={String(aiNotes)} delta={`~${Math.round(aiNotes * 11 / 60)} provider hours saved`} up />
+          ? <Kpi tone="bill" icon="claim" label="Clean claim rate" value={`${cleanRate}%`} delta={`${money(ar)} in A/R`} up={cleanRate > 90} />
+          : <Kpi tone="bill" icon="card" label="Membership revenue" value={`${money(mrr)}/mo`} delta={`${members.length} active members`} up />}
+        <Kpi tone="info" icon="today" label="Booked by AI agents" value={String(agentBooked)} delta="Voice, chat, and partner AI, ±14 days" up />
+        <Kpi tone="note" icon="mic" label="Notes drafted by AI scribe" value={String(aiNotes)} delta={`~${Math.round(aiNotes * 11 / 60)} provider hours saved`} up />
       </div>
 
       <div className="split today-main">
         <div className="card today-sched">
           <div className="ch">
-            <h2>Today&apos;s schedule</h2>
+            <TH as="h2" tone="warn" icon="today">Today&apos;s schedule</TH>
             <Link href="/schedule" className="btn sm">Full calendar</Link>
           </div>
           {today.length === 0 && <EmptyState icon="today" title={`No ${cfg.kind === "vet" ? "appointments" : "visits"} today`} hint="Open slots are on the calendar, and the AI agents keep booking into them." action={<Link href="/schedule" className="btn sm">Open calendar</Link>} />}
-          {nowList.length > 0 && <h3 className="sec-h">In the clinic now <span className="muted">{nowList.length}</span></h3>}
+          {nowList.length > 0 && <h3 className="sec-h"><span className="live-dot" aria-hidden="true" />In the clinic now <span className="muted">{nowList.length}</span></h3>}
           {nowList.map((a) => row(a))}
           {comingUp.length > 0 && <h3 className="sec-h">Coming up <span className="muted">{comingUp.length}</span></h3>}
           {comingUp.map((a, i) => row(a, i === 0))}
@@ -132,32 +133,32 @@ export default function Today() {
 
         <div className="stack s16">
           <div className="card">
-            <div className="ch"><h2>Needs you</h2>{needs.length > 0 && <span className="pill">{needs.filter((t) => !t.done).length} open</span>}</div>
+            <div className="ch"><TH as="h2" tone="alert" icon="flag">Needs you</TH>{needs.length > 0 && <span className="pill">{needs.filter((t) => !t.done).length} open</span>}</div>
             <div className="list">
               {needs.length === 0 && <EmptyState icon="check" title="You're all caught up" hint="New work from the inbox, billing and the pharmacy shows up here." />}
               {needs.map((t) => (
-                <div key={t.id} className="row needs-row">
+                <div key={t.id} className="row needs-row">{(() => { const m = moduleTone(t.module); return <TIco tone={m.tone} icon={m.icon} size={12} />; })()}
                   <input type="checkbox" checked={t.done} onChange={() => {
                     const flip = () => update((d) => { const x = d.tasks.find((y) => y.id === t.id); if (x) x.done = !x.done; else d.tasks.push({ id: t.id, text: t.text, module: t.module, href: t.href, done: true }); });
                     flip();
                     if (!t.done) toast("Marked done", { label: "Undo", run: flip });
                   }} aria-label={`Mark done: ${t.text}`} />
                   <Link href={t.href} className="grow" style={{ textDecoration: t.done ? "line-through" : "none", opacity: t.done ? 0.5 : 1 }}>{t.text}</Link>
-                  <span className="pill">{t.module}</span>
+                  <ModulePill m={t.module} />
                 </div>
               ))}
             </div>
           </div>
           <div className="card">
-            <div className="ch"><h2>Collections, last 7 days</h2><span className="b">{money(sumSince(7))}</span></div>
+            <div className="ch"><TH as="h2" tone="ok" icon="dollar">Collections, last 7 days</TH><span className="b hv-t">{money(sumSince(7))}</span></div>
             <Columns label="Collections by day, last 7 days" series={[{ name: "Collected", color: "var(--ariya-blue)" }]} data={days.map((d) => ({ label: d.label, values: [d.v] }))} fmt={(v) => (v >= 1000 ? `$${(v / 1000).toFixed(1)}k` : money(v))} height={130} />
           </div>
           <div className="card">
-            <h2>What ARIYA did for you</h2>
+            <div className="ch" style={{ marginBottom: 12 }}><span className="row" style={{ gap: 10 }}><TH as="h2" tone="note" icon="layers">What ARIYA did for you</TH></span><span className="ai-tag">Automated</span></div>
             <div className="list">
               {data.activity.slice(0, 6).map((a, i) => (
                 <div key={i} className="row top">
-                  <span className="act-dot" aria-hidden="true" />
+                  {(() => { const m = moduleTone(a.module); return <TIco tone={m.tone} icon={m.icon} size={12} />; })()}
                   <div className="grow">
                     <div className="small">{a.text}</div>
                     <div className="tiny muted">{a.module} · {ago(a.at)}</div>

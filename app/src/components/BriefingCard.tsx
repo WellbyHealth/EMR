@@ -1,5 +1,6 @@
 "use client";
 
+import { ModulePill } from "./Tone";
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useStore } from "@/lib/store";
@@ -39,7 +40,7 @@ export function BriefingCard() {
   }, [b, run]);
 
   return (
-    <div className="card brief">
+    <div className="card brief ai-edge">
       <div className="ch">
         <div className="row"><span className="ai-chip">Morning briefing</span>{b && <LiveTag live={b.live} />}</div>
         <button className="btn sm ghost" onClick={run} disabled={busy}>{busy ? <span className="dots">Refreshing</span> : "Refresh"}</button>
@@ -59,7 +60,7 @@ export function BriefingCard() {
                 <Link href={it.href}>
                   <span className={`n ${/^urgent/i.test(it.title) ? "urgent" : ""}`} aria-label={/^urgent/i.test(it.title) ? "Urgent" : undefined}>{/^urgent/i.test(it.title) ? "!" : i + 1}</span>
                   <span className="grow"><span className="b">{it.title}</span><span className="small muted"> {it.detail}</span></span>
-                  <span className="pill">{it.module}</span>
+                  <ModulePill m={it.module} />
                 </Link>
               </li>
             ))}
