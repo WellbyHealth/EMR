@@ -76,7 +76,7 @@ def _chip_crm():
 
 def _chip_rcm():
     return '''<div class="f3-ui"><div class="fchip"><span class="av p">NL</span><div><b>Claim CLM-2460 · $110</b><small>Nora Lau · 99213-25</small></div></div>
-<div class="frow"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><circle cx="8" cy="8" r="6.2" fill="none" stroke="#717583" stroke-width="1.5" stroke-dasharray="2.4 1.6"/></svg><span>Tracked under Aetna payer ID 60054</span><i aria-hidden="true">›</i></div></div>'''
+<div class="frow"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><circle cx="8" cy="8" r="6.2" fill="none" stroke="#666B7E" stroke-width="1.5" stroke-dasharray="2.4 1.6"/></svg><span>Tracked under Aetna payer ID 60054</span><i aria-hidden="true">›</i></div></div>'''
 
 def feat3():
     from paint import paint

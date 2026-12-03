@@ -11,7 +11,7 @@
   /* neutrals */
   --ariya-ink:#1A2035;           /* headings, body text, dark buttons, footer */
   --ariya-ink-2:#4A5068;         /* secondary text on white */
-  --ariya-mute:#717583;          /* captions, nav, helper text */
+  --ariya-mute:#666B7E;          /* captions, nav, helper text */
   --ariya-line:#E6E9F0;          /* borders and dividers */
   --ariya-bg:#FFFFFF;
   --ariya-band:#F7FAFC;          /* alternating section bands */
@@ -31,5 +31,6 @@
   --ariya-pastel-green:#A9D69B;
   /* type */
   --ariya-font:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+  /* The app uses the system font stack (approved Apple-style direction); the site keeps Inter. */
   --ariya-radius:8px;
 }
