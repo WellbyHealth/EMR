@@ -865,3 +865,79 @@ fieldset legend { padding: 0; margin-bottom: 6px }
 .lab-t tr.flag td { background: var(--bad2) }
 .msgs > .triage, .msgs > .refill { margin: 0 0 4px; align-self: stretch; flex-shrink: 0 }
 .msgs > * { flex-shrink: 0 }
+
+/* ===== VISIT WORKSPACE ===== */
+.ws-page { display: flex; flex-direction: column; gap: 14px; max-width: 1680px }
+.chip { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line); background: var(--white); font-size: 13px; line-height: 1.3; white-space: nowrap }
+.chip.ok { background: var(--ok2); border-color: transparent; color: var(--ok) }
+.chip .dot { width: 8px; height: 8px; border-radius: 50% }
+.ws-head { padding: 16px 20px; display: flex; flex-direction: column; gap: 12px }
+.ws-top { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; align-items: flex-start }
+.ws-title h1 { font-size: 22px; line-height: 1.25; margin-bottom: 8px }
+.ws-meta { gap: 6px }
+.ws-actions { gap: 8px }
+.ws-strip { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding-top: 12px; border-top: 1px solid var(--line) }
+.ws-who { gap: 10px; margin-right: 6px }
+.ws-strip .pill .ico { vertical-align: -2px }
+.ws { display: grid; grid-template-columns: 270px minmax(0, 1fr) minmax(360px, 420px); gap: 14px; align-items: start }
+.ws-card { padding: 16px 18px }
+.ws-card h2 { font-size: 16px; margin-bottom: 10px }
+.ws-card .ch h2 { margin-bottom: 0 }
+.ws-sub { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--mute); font-weight: 600; margin: 10px 0 4px }
+.kv { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 12px; margin: 0 }
+.kv > div { min-width: 0 } .kv .span2 { grid-column: span 2 }
+.kv dt { font-size: 11.5px; color: var(--mute); margin-bottom: 1px }
+.kv dd { margin: 0; font-size: 13.5px; overflow-wrap: anywhere }
+.search-in { display: flex; align-items: center; gap: 6px; border: 1px solid var(--line2, var(--line)); border-radius: 10px; padding: 0 10px; margin: 10px 0; background: var(--white) }
+.search-in .in { border: 0; padding: 8px 0; min-height: 36px; background: transparent; box-shadow: none }
+.hist { display: grid; gap: 6px; max-height: 420px; overflow: auto }
+.hist-item { border: 1px solid var(--line); border-radius: 10px }
+.hist-item.on { border-color: var(--act) }
+.hist-item > button { display: flex; flex-direction: column; gap: 2px; width: 100%; text-align: left; background: none; border: 0; padding: 8px 10px; cursor: pointer; font: inherit; color: inherit; min-height: 44px }
+.hist-body { padding: 0 10px 8px } .hist-body p { margin: 0 0 4px }
+.ws-tabs { margin: 0; overflow-x: auto; flex-wrap: nowrap }
+.ws-tabs button { white-space: nowrap }
+.sum-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 18px; margin-top: 12px }
+.sum-grid h4 { display: flex; align-items: center; gap: 6px; font-size: 13.5px; margin-bottom: 6px }
+.sum-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; font-size: 13.5px }
+.sum-list li { padding-left: 10px; border-left: 2px solid var(--line) }
+.linkish { background: none; border: 0; padding: 0; font: inherit; color: var(--act); cursor: pointer; text-align: left; text-decoration: underline; text-underline-offset: 2px; min-height: 24px }
+.confirm-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px }
+.cfm { border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; background: var(--white) }
+.cfm h4 { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; font-size: 13.5px }
+.decide { display: inline-flex; align-items: center; gap: 4px; padding: 3px 4px 3px 10px; border-radius: 999px; border: 1px dashed var(--line2, #c9ccd8); background: var(--paper) }
+.decide button { width: 28px; height: 28px; min-height: 28px; border-radius: 50%; border: 0; background: transparent; cursor: pointer; display: inline-grid; place-items: center; color: var(--mute); font-size: 16px }
+.decide button:hover { background: rgba(0,0,0,.06) }
+.decide.yes { border-style: solid; border-color: transparent; background: var(--ok2) } .decide.yes button[aria-label="Accept"] { color: var(--ok) }
+.decide.no { opacity: .55; text-decoration: line-through }
+.risk { padding: 8px 10px; border-radius: 10px; background: var(--warn2); margin-bottom: 8px }
+.risk p { margin: 0 0 6px; color: #6b4308 } .risk.off { opacity: .55 }
+.charge { padding: 6px 0; border-bottom: 1px solid var(--line) } .charge.off { opacity: .5; text-decoration: line-through }
+.trig { margin: 2px 0 0; font-style: italic }
+.fu p { margin: 0 0 8px }
+.note-panel { position: sticky; top: 76px; display: flex; flex-direction: column; max-height: calc(100vh - 96px) }
+.note-panel .ch { gap: 8px }
+.tpl select { min-height: 34px; padding: 4px 8px; font-size: 13px; width: auto }
+.recbar { display: flex; align-items: center; gap: 10px; padding: 8px 10px; margin-top: 10px; border-radius: 14px; border: 1px solid var(--line); background: var(--paper) }
+.recbar.on { border-color: var(--bad); background: var(--bad2) }
+.wave { display: inline-flex; align-items: center; gap: 2px; height: 22px }
+.wave i { width: 3px; height: 6px; border-radius: 2px; background: var(--mute); opacity: .5 }
+.recbar.on .wave i { background: var(--bad); opacity: 1; animation: wv 0.9s ease-in-out infinite }
+@keyframes wv { 0%, 100% { height: 5px } 50% { height: 20px } }
+@media (prefers-reduced-motion: reduce) { .recbar.on .wave i { animation: none; height: 12px } }
+.live-t { min-height: 180px; max-height: none; flex: 1; margin-top: 10px }
+.note-body { overflow: auto; flex: 1; margin-top: 6px }
+.note-foot { display: flex; justify-content: space-between; align-items: center; gap: 8px; border-top: 1px solid var(--line); padding-top: 10px; margin-top: 10px }
+.hl-chips { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; padding: 10px 0 }
+@media (max-width: 1640px) {
+  .ws { grid-template-columns: minmax(0, 1fr) minmax(340px, 400px) }
+  .ws-left { grid-column: 1 / -1; order: 3; display: grid; grid-template-columns: 1fr 1fr; gap: 14px }
+  .ws-center { order: 1 } .ws-right { order: 2 }
+}
+@media (max-width: 960px) {
+  .ws { grid-template-columns: minmax(0, 1fr) }
+  .ws-right { order: 0 } .ws-center { order: 1 }
+  .note-panel { position: static; max-height: none }
+  .sum-grid, .confirm-grid { grid-template-columns: 1fr }
+}
+@media (max-width: 640px) { .ws-left { grid-template-columns: 1fr } .ws-title h1 { font-size: 19px } .ws-contact { display: none } }
