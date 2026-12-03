@@ -371,26 +371,24 @@ document.querySelectorAll('[data-agents]').forEach(el => {
 // ===== v3 home =====
 (() => {
   const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  // hero film: five chapters on a timer, only while on screen; tabs jump to a chapter
+  // hero film: an opening beat, then five chapters on a timer; plays only while on screen and can be paused
   document.querySelectorAll('[data-hf]').forEach(hf => {
-    const chs = [...hf.querySelectorAll('.hf-ch')], tabs = [...hf.querySelectorAll('.hf-tab')];
-    const DUR = [6500, 9000, 7000, 7000, 6500];
-    let cur = chs.findIndex(c => c.classList.contains('on')), t = null, vis = false;
+    const chs = [...hf.querySelectorAll('.hf-ch')], pp = hf.querySelector('.hf-pp');
+    const DUR = [3600, 7500, 9500, 7000, 7000, 6500];
+    let cur = 0, t = null, vis = false, paused = false;
     const show = i => {
-      if (i === cur) return;
       const prev = chs[cur]; prev.classList.add('out'); prev.classList.remove('on');
-      setTimeout(() => prev.classList.remove('out'), 650);
-      cur = i; setTimeout(() => chs[i].classList.add('on'), RM ? 0 : 380);
-      tabs.forEach((b, k) => { b.classList.toggle('on', k === i); b.style.setProperty('--dur', DUR[k] / 1000 + 's'); });
-      const on = tabs[i].querySelector('i'); if (on) { on.style.animation = 'none'; on.offsetWidth; on.style.animation = ''; }
+      setTimeout(() => prev.classList.remove('out'), 800);
+      cur = i; setTimeout(() => chs[i].classList.add('on'), 250);
     };
-    const next = () => { clearTimeout(t); if (!vis || RM) return; t = setTimeout(() => { show((cur + 1) % chs.length); next(); }, DUR[cur]); };
-    tabs.forEach((b, k) => { b.style.setProperty('--dur', DUR[k] / 1000 + 's'); b.addEventListener('click', () => { show(k); next(); }); });
-    if (!RM) {
-      // start on the first chapter once it is in view
-      chs.forEach(c => c.classList.remove('on')); cur = 0; chs[0].classList.add('on'); tabs.forEach((b, k) => b.classList.toggle('on', k === 0));
-      new IntersectionObserver(([e]) => { vis = e.isIntersecting; hf.classList.toggle('play', vis); if (vis) next(); else clearTimeout(t); }, { threshold: .25 }).observe(hf);
-    }
+    const next = () => { clearTimeout(t); if (!vis || paused) return; t = setTimeout(() => { show(cur === chs.length - 1 ? 1 : cur + 1); next(); }, DUR[cur]); };
+    if (RM) { chs[0].classList.remove('on'); cur = 2; chs[2].classList.add('on'); if (pp) pp.hidden = true; return; }
+    if (pp) pp.addEventListener('click', () => {
+      paused = !paused; hf.classList.toggle('paused', paused);
+      pp.setAttribute('aria-label', paused ? 'Play the product tour' : 'Pause the product tour');
+      if (paused) clearTimeout(t); else next();
+    });
+    new IntersectionObserver(([e]) => { vis = e.isIntersecting; hf.classList.toggle('play', vis); if (vis) next(); else clearTimeout(t); }, { threshold: .25 }).observe(hf);
   });
   // old way: words light up in reading order as the lead scrolls through; the collage follows
   const scrub = document.querySelector('[data-scrub]');
@@ -412,7 +410,7 @@ document.querySelectorAll('[data-agents]').forEach(el => {
       const l = Math.min(1, Math.max(0, (p - .62) / .38));
       lates.forEach(e => e.style.setProperty('--late', p >= 1 ? 1 : l));
     }
-    if (dark) document.body.classList.toggle('is-dark', dark.getBoundingClientRect().top < vh * .4);
+    if (dark) document.body.classList.toggle('is-dark', dark.getBoundingClientRect().top < vh * .3);
     if (hero) document.body.classList.toggle('past-hero', hero.getBoundingClientRect().bottom < vh * .4);
     if (rows.length) {
       let a = 0; rows.forEach((r, i) => { if (r.getBoundingClientRect().top < vh * .45) a = i; });
