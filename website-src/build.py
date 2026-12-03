@@ -279,6 +279,7 @@ def home():
 {fs.letter(screen)}
 {showcase()}
 {fs.feat3()}
+{fs.control()}
 {fs.roles(screen)}
 <section class="fsec center"><div class="wrap">
 <span class="stag">Specialties</span>

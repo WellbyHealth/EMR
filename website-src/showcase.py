@@ -16,16 +16,16 @@ CASES = [
                     '<p class="in">Can I move Thursday to earlier in the week?</p><p class="out">Tuesday at 9:30 am with Dr. Lee is open. Want it?</p><p class="in">Yes please</p><p class="out">Done. See you Tuesday at 9:30.</p>')),
     dict(key="claims", tab="Claims and billing", t="#ECE6FB", a="#CDBDF6",
          lead="Codes flow from the note into a scrubbed claim, and denials come back with an appeal drafted.",
-         left=_card("<b>Denial · Nora Lau</b><span class='pill r'>CO-16</span>",
-                    '<p>Aetna says modifier 25 was missing. The note documents a separate service, so ARIYA <mark>added the modifier</mark> and queued the claim to resubmit.</p><div class="uc-btns"><span class="ghost">Review</span><span class="go">Resubmit</span></div>')),
+         left=_card("<b>Denial · Nora Lau</b><span class='pill r'>CO-4</span>",
+                    '<p>Aetna denied the office visit billed with a knee injection (20610). The note documents a separate problem, so ARIYA <mark>suggests modifier 25</mark> on 99213. Your biller approves before it resubmits.</p><div class="uc-btns"><span class="ghost">Review</span><span class="go">Approve and resubmit</span></div>')),
     dict(key="crm", tab="Patient campaigns", t="#FDE8DC", a="#F8C2A2",
          lead="Find patients who are due, overdue or drifting away, and reach them with a compliant message.",
          left=_card("<b>Text message</b><span class='muted'>Preview</span>",
                     '<p class="out">Hi <mark>Jenna</mark>, it\'s Dr. Lee\'s office. You\'re due for your annual physical. Tap to pick a time that works: ariya.link/book</p><p class="muted small">Reply STOP to opt out</p>')),
     dict(key="inbox", tab="Unified inbox", t="#E3EBFD", a="#AFC6FB",
-         lead="Texts, calls, voicemail, portal and email land on one timeline, with replies drafted for you.",
+         lead="Texts, calls, voicemail, portal and email land on one timeline. Replies are drafted for staff to edit and send, and clinical questions go to a clinician.",
          left=_card("<b>Maya Patel</b><span class='muted'>SMS</span>",
-                    '<p class="in">When are my labs back?</p><p class="out draft">Hi Maya, your CBC and thyroid results came in this morning and look normal. Dr. Lee left a note in your portal.</p><div class="uc-btns"><span class="ghost">Edit</span><span class="go">Send</span></div>')),
+                    '<p class="in">When are my labs back?</p><p class="out draft">Hi Maya, Dr. Lee reviewed your CBC and thyroid results this morning and left you a note in the portal.</p><div class="uc-btns"><span class="ghost">Edit</span><span class="go">Send</span></div>')),
     dict(key="dispensing", tab="Dispensing", t="#DCEFD3", a="#A9D69B",
          lead="Send prescriptions, supplement protocols and products from the chart. Patients pay by text.",
          left=_card("<b>Protocol · Energy reset</b><span class='pill g'>Ordered</span>",
@@ -44,8 +44,9 @@ CASES = [
 UC_SHOT = {"scribe": ("visit", "visit"), "booking": ("schedule", "today"), "claims": ("rcm", "rcm"), "crm": ("crm", "crm"),
            "inbox": ("inbox", "inbox"), "dispensing": ("pharmacy", "pharmacy"), "finance": ("finance", "finance"), "ask": ("ask", "ask")}
 
-# tab order is balanced so Unified inbox, the default, sits in the middle of the row
-ORDER = ["booking", "scribe", "dispensing", "ask", "inbox", "crm", "claims", "finance"]
+# tab order follows the patient: recalled, booked, seen, prescribed, messaged after the visit, billed;
+# then the back office. Unified inbox, the default, stays in the middle of the row
+ORDER = ["crm", "booking", "scribe", "dispensing", "inbox", "claims", "finance", "ask"]
 DEFAULT = "inbox"
 
 def showcase():

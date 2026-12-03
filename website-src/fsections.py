@@ -50,7 +50,7 @@ def letter(screen, h2='<span class="u-block">Run your practice.</span> <span cla
 def _mini_note():
     return '''<div class="mui"><div class="mui-h"><span class="mav">EG</span><b>Eli Gomez</b><span class="mt">Sick visit · Room 3</span></div>
 <p class="mq">“No chest pain. Just tired in the afternoons.”</p>
-<div class="mrow"><span class="mk">Assessment</span>Fatigue, unspecified (R53.83)</div>
+<div class="mrow"><span class="mk">Assessment</span>Other fatigue (R53.83)</div>
 <div class="mtag">Drafted by the scribe · ready to sign</div></div>'''
 
 def _mini_claim():
@@ -63,7 +63,7 @@ def _mini_pay():
     return '''<div class="mui"><div class="mui-h"><span class="mav b">MP</span><b>Maya Patel</b><span class="mt">Text</span></div>
 <div class="mbub">Your balance of $40.00 is ready. Pay securely here.</div>
 <div class="mbub me">Paid, thank you!</div>
-<div class="mtag">Copay paid · $40.00 · card on file</div></div>'''
+<div class="mtag">Copay paid by text · $40.00</div></div>'''
 
 def _chip_emr():
     return '''<div class="f3-ui"><div class="fchip"><span class="av b">AO</span><div><b>Andre Okafor</b><small>Annual wellness · Room 1</small></div></div>
@@ -128,7 +128,7 @@ ROLES = [
     ("providers", "Providers", "visit", "Leave when the last patient leaves.",
      "Notes typed after dinner, orders entered twice, and results scattered across tabs and faxes.",
      ["The ambient scribe drafts the note in your template while you talk",
-      "Codes and orders are suggested from the conversation. You review and sign",
+      "Codes and orders are suggested from the conversation. Nothing is filed until you sign",
       "Out-of-range results are flagged on the chart, not buried in a fax queue",
       "Only messages that need a clinician reach you. The rest are handled or drafted"]),
     ("front", "Front desk", "inbox", "Answer every patient without juggling five inboxes.",
@@ -144,6 +144,26 @@ ROLES = [
       "Denials are sorted by reason, with an appeal drafted and ready to send",
       "Text-to-pay, cards on file and payment plans for patient balances"]),
 ]
+
+ROLES = [ROLES[1], ROLES[2], ROLES[3], ROLES[0]]  # clinician first, then the day: front desk, billing, owner
+
+def control():
+    """Clinician-in-control section: what the scribe drafts, what the doctor changes, what gets signed."""
+    note = '''<div class="ctl-note"><div class="ctl-h"><span class="mav">OK</span><div><b>Omar Kim</b><small>Follow-up · type 2 diabetes</small></div><span class="ctl-ai">Drafted by ARIYA</span></div>
+<div class="ctl-sec"><span class="mk">Assessment</span><p>1. Type 2 diabetes without complications (E11.9), improving. A1c 7.1%, down from 7.8%.</p><p>2. Fatigue (R53.83). <del>Start vitamin B12 1,000 mcg daily.</del> <ins>Check B12 first, on metformin.</ins></p></div>
+<div class="ctl-sec"><span class="mk">Orders</span><p class="ctl-chips"><span>CBC</span><span>TSH</span><span>Vitamin B12</span></p></div>
+<div class="ctl-sec"><span class="mk">Rx</span><p>Metformin ER 500 mg, 2 tablets with dinner <small>· you pick the dose</small></p></div>
+<div class="ctl-sign"><span class="ctl-edit">Edited by Dr. Haddad</span><span class="go">Sign note</span></div></div>'''
+    steps = [("Drafted", "The scribe drafts the note in your template from what was said in the room, with the patient's consent to record."),
+             ("Yours to change", "Every section, code, order and prescription is editable. Delete what's wrong, add what it missed."),
+             ("Nothing filed until you sign", "Orders, prescriptions and the claim wait for your signature. AI drafts are never sent on their own."),
+             ("On the record", "The signed note shows it was AI-drafted, and every view and change is logged.")]
+    li = "".join(f'<li><span class="ctl-n">{i+1}</span><div><b>{t}</b><p>{d}</p></div></li>' for i, (t, d) in enumerate(steps))
+    return f'''<section class="fsec ctl"><div class="wrap fsplit">
+<div><span class="stag">You stay the doctor</span><h2>ARIYA drafts.<br class="m-hide"> You decide and sign.</h2>
+<ol class="ctl-steps">{li}</ol></div>
+<div class="ctl-art">{note}</div>
+</div></section>'''
 
 def roles(screen):
     tabs = "".join(f'<button class="rl-tab" role="tab" id="rlt-{k}" aria-controls="rlp-{k}" aria-selected="{"true" if i == 0 else "false"}" tabindex="{0 if i == 0 else -1}">{n}</button>' for i, (k, n, *_ ) in enumerate(ROLES))
