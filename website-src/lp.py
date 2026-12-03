@@ -265,8 +265,8 @@ def open_panel():
             f'<span class="op-n">{tag("4 on", "ok", "check")}</span></div><ul>{rows}</ul></div></div>')
 
 def newway(pg):
-    h = ('<div class="lp-head"><p class="eyebrow">The new way</p><h2>Meet Arrow, the operating system for your practice. '
-         '<span class="mute">Complete from the first message to the paid claim, on one patient record.</span></h2></div>')
+    h = ('<div class="lp-head"><p class="eyebrow">The new way</p><h2>Meet Arrow. We started with the chart and built the practice around it. '
+         '<span class="mute">CRM, EHR and revenue cycle on one record, from the first call to the final payment.</span></h2></div>')
     flex = ('<div class="lp-head split lp-open"><h2>And open by design.</h2>'
             '<p class="lp-osub">Arrow is built API-first, so the tools your practice already uses can connect to the same patient record. '
             'Each connection is marked built in or planned on the <a href="/integrations">integrations page</a>.</p></div>'
