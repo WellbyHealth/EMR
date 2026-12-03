@@ -464,3 +464,75 @@ document.querySelectorAll('[data-agents]').forEach(el => {
   const check = () => { if (vc.getBoundingClientRect().top < innerHeight * .7) { removeEventListener('scroll', check); run(); } };
   addEventListener('scroll', check, { passive: true }); check();
 })();
+
+// Why: live product visuals (study P4-B). Pill → S-curve beam (.55s) → card opens → working → done → rows rise.
+(() => {
+  const stages = [...document.querySelectorAll('[data-lv]')];
+  if (!stages.length) return;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const NS = 'http://www.w3.org/2000/svg', EZ = 'cubic-bezier(.45,0,.55,1)';
+  const ease = t => t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+  const mk = (n, a, p) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); p.appendChild(e); return e; };
+  stages.forEach(st => {
+    const svg = st.querySelector('.lv-svg'), pill = st.querySelector('.lv-p'), cards = [...st.querySelectorAll('.lv-c')];
+    const bars = [...st.querySelectorAll('.lv-wv i')].map((el, i, a) => ({ el, env: .35 + .65 * Math.sin(Math.PI * (i + .5) / a.length), f: 5 + (i * 7 % 5), p: i * 1.7 }));
+    let beams = [], timers = [], running = false, raf = 0, spark;
+    const T = (f, ms) => timers.push(setTimeout(f, ms));
+    const build = () => {
+      const s = st.getBoundingClientRect(), p = pill.getBoundingClientRect(), vert = s.width < 560;
+      svg.setAttribute('viewBox', `0 0 ${s.width} ${s.height}`); svg.textContent = '';
+      beams = cards.map(c => {
+        const r = c.getBoundingClientRect();
+        let d;
+        if (vert) { const x1 = p.left - s.left + 14, y1 = p.bottom - s.top, x2 = r.left - s.left, y2 = r.top - s.top + Math.min(26, r.height / 2); d = `M${x1},${y1} C${x1},${y2} ${x1},${y2} ${x2},${y2}`; }
+        else { const x1 = p.right - s.left, y1 = p.top - s.top + p.height / 2, x2 = r.left - s.left, y2 = r.top - s.top + r.height / 2, m = (x1 + x2) / 2; d = `M${x1},${y1} C${m},${y1} ${m},${y2} ${x2},${y2}`; }
+        const g = mk('path', { d, class: 'g' }, svg), b = mk('path', { d, class: 'b' }, svg), len = b.getTotalLength();
+        [g, b].forEach(e => { e.style.strokeDasharray = len; e.style.strokeDashoffset = c.classList.contains('o') ? 0 : len; e.style.opacity = c.classList.contains('dn') ? .5 : 1; });
+        return { g, b, len };
+      });
+      spark = mk('g', { class: 'sk' }, svg); mk('circle', { r: 10 }, spark); mk('circle', { r: 4 }, spark);
+    };
+    const setBeam = (bm, off, op, tr) => [bm.g, bm.b].forEach(e => { e.style.transition = tr ? `stroke-dashoffset .55s ${EZ}, opacity .8s` : 'none'; e.style.strokeDashoffset = off; e.style.opacity = op; });
+    const fire = i => {
+      const bm = beams[i], c = cards[i];
+      setBeam(bm, bm.len, 1, false); bm.b.getBoundingClientRect(); setBeam(bm, 0, 1, true);
+      pill.classList.add('pu'); T(() => pill.classList.remove('pu'), 140);
+      spark.classList.add('on'); const t0 = performance.now();
+      const mv = now => { const k = Math.min(1, (now - t0) / 550), pt = bm.b.getPointAtLength(bm.len * ease(k)); spark.setAttribute('transform', `translate(${pt.x},${pt.y})`); if (k < 1) requestAnimationFrame(mv); else T(() => spark.classList.remove('on'), 300); };
+      requestAnimationFrame(mv);
+      T(() => c.classList.add('o'), 500);
+      T(() => { c.classList.add('dn'); setBeam(bm, 0, .5, true); }, 1250);
+      T(() => c.classList.add('rw'), 1700);
+    };
+    const reset = () => { cards.forEach(c => c.classList.remove('o', 'dn', 'rw')); beams.forEach(bm => setBeam(bm, bm.len, 1, false)); };
+    const final = () => { cards.forEach(c => c.classList.add('o', 'dn', 'rw')); beams.forEach(bm => setBeam(bm, 0, .5, false)); };
+    const cycle = () => {
+      reset(); let t = 350;
+      cards.forEach((_, i) => { T(() => fire(i), t); t += 2300; });
+      T(() => st.classList.add('fade'), t + 3600);
+      T(() => { st.classList.remove('fade'); if (running) cycle(); }, t + 4050);
+    };
+    const wave = now => { const t = now / 1000; bars.forEach(b => { b.el.style.transform = `scaleY(${Math.max(.12, b.env * (.6 + .4 * Math.sin(t * b.f + b.p)))})`; }); if (running) raf = requestAnimationFrame(wave); };
+    const start = () => { if (running) return; running = true; build(); cycle(); if (bars.length) raf = requestAnimationFrame(wave); };
+    const stop = () => { running = false; timers.forEach(clearTimeout); timers = []; cancelAnimationFrame(raf); st.classList.remove('fade'); reset(); };
+    build();
+    if (reduce) { final(); bars.forEach(b => { b.el.style.transform = `scaleY(${Math.max(.12, b.env * .8)})`; }); addEventListener('resize', () => { build(); }); return; }
+    new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? start() : stop()), { threshold: .3 }).observe(st);
+    let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(build, 150); });
+  });
+})();
+
+// Pricing calculator card: practitioner stepper, live total and line item.
+(() => {
+  const c = document.getElementById('calc');
+  if (!c) return;
+  const price = +c.dataset.price, fmt = v => '$' + v.toLocaleString('en-US');
+  let k = 3;
+  const calc = () => {
+    c.querySelector('#pc-n').textContent = k;
+    c.querySelector('#pc-tot').textContent = c.querySelector('#pc-sub').textContent = fmt(k * price);
+    c.querySelector('#pc-line').textContent = `${fmt(price)} × ${k} practitioner${k === 1 ? '' : 's'}`;
+  };
+  c.querySelectorAll('.pc-step button').forEach(b => b.addEventListener('click', () => { k = Math.min(50, Math.max(1, k + +b.dataset.d)); calc(); }));
+  calc();
+})();

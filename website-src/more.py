@@ -40,7 +40,7 @@ dict(slug="athenahealth", name="athenahealth", product="athenaOne",
     ("Supplement and product dispensing", "Built-in dispensary with protocols and auto-ship, sent from the chart.", "Check with the vendor."),
     ("Ops and finance", "Vendor bills and AP, cards, budgets, inventory and banking next to revenue.", "Focused on clinical and revenue workflows; check with the vendor."),
     ("Agentic scheduling", "Voice and chat agents, plus a booking API for patients' own AI assistants.", "Check with the vendor for current AI scheduling features."),
-    ("Pricing model", "Per provider, per month (sample pricing during preview).", "Publicly described as a percentage of collections."),
+    ("Pricing model", "$149 per practitioner, per month.", "Publicly described as a percentage of collections."),
   ],
   sources=["athenahealth.com/solutions/athenaone"]),
 dict(slug="tebra", name="Tebra", product="Tebra (formerly Kareo and PatientPop)",
@@ -138,7 +138,7 @@ def build(g):
 <div class="formcard"><h3>1. Your practice</h3><div class="fgrid" style="margin-top:18px">
 <div class="field"><label for="r-prov">Providers</label><input id="r-prov" type="number" min="1" value="3"></div>
 <div class="field"><label for="r-staff">Admin and front-desk staff</label><input id="r-staff" type="number" min="0" value="3"></div>
-<div class="field full"><label for="r-plan">{BRAND} plan (sample pricing)</label><select id="r-plan"><option value="199">Essentials, $199 per provider</option><option value="349" selected>Practice, $349 per provider</option><option value="499">Complete, $499 per provider</option></select></div></div></div>
+<div class="field full"><label for="r-plan">{BRAND} price per practitioner, per month</label><input id="r-plan" type="number" value="149" readonly></div></div></div>
 <div class="formcard"><h3>2. Tools you'd replace</h3><p class="muted small" style="margin-top:6px">Typical costs are filled in. Edit them to match your bills, and untick anything you'd keep.</p><div class="roi-tools">{tools}</div></div>
 <div class="formcard"><h3>3. Time</h3><div class="fgrid" style="margin-top:18px">
 <div class="field"><label for="r-chart">After-hours charting per provider (hours/week)</label><input id="r-chart" type="number" min="0" step="0.5" value="4"></div>
@@ -154,7 +154,7 @@ def build(g):
 <dl><div><dt>Tools you'd replace</dt><dd id="o-tools">$0</dd></div><div><dt>Provider time recovered</dt><dd id="o-prov">$0</dd></div><div><dt>Staff time recovered</dt><dd id="o-staff">$0</dd></div><div><dt>{BRAND} subscription</dt><dd id="o-ariya">$0</dd></div></dl>
 <p class="roi-hours"><b id="o-hours">0</b> hours a year back for your team</p>
 <a class="btn btn-cta" href="/demo" style="width:100%">Review this with an expert</a>
-<p class="note">An estimate based on the numbers and assumptions you enter, not a guarantee. Payment processing fees and one-time costs are not included. Pricing shown is sample pricing for this preview.</p></div></aside>
+<p class="note">An estimate based on the numbers and assumptions you enter, not a guarantee. Payment processing fees and one-time costs are not included.</p></div></aside>
 </div></section>{ctaband()}'''
     page("/roi", f"Medical practice software ROI calculator | {BRAND}", body, "Estimate what your practice could save by replacing 10 to 20 separate tools with one platform: software costs, after-hours charting and staff time spent re-keying data.", crumbs=[("ROI calculator", "/roi")], priority=0.8)
 
@@ -171,7 +171,7 @@ def build(g):
 <div><h2 class="rs-h">With {BRAND}: one platform</h2><div class="rs-roof"><div class="rs-top">{BRAND}<small>One login for the team</small></div><div class="rs-mods">{mods}</div></div></div>
 </div></div></section>
 <section class="band cream"><div class="wrap"><div class="shead"><h2>Why one record matters more than one invoice</h2><p class="lead">Bundling separate products behind one bill doesn't remove the re-keying. These are the things to test in any all-in-one demo.</p></div>
-<div class="grid g3">{"".join(f'<div class="wcard"><span class="ico">{i+1}</span><h3 class="h4">{E(t)}</h3><p>{E(d)}</p></div>' for i, (t, d) in enumerate([("Codes flow from note to claim", "Sign the note and the claim is already built, with no copy and paste."), ("One timeline per patient", "Visits, texts, calls, payments and orders appear in one place."), ("One login and permission model", "Every role sees what it needs, with one audit log."), ("Products dispensed from the chart", "Protocols go straight to checkout and auto-ship."), ("Money next to the medicine", "Vendor bills, cards and budgets sit beside revenue."), ("Questions across everything", "Ask about the chart and the money in one sentence.")]))}</div></div></section>{ctaband()}'''
+<div class="grid g3">{"".join(f'<div class="wcard"><span class="ico">{i+1}</span><h3 class="h4">{E(t)}</h3><p>{E(d)}</p></div>' for i, (t, d) in enumerate([("Codes flow from note to claim", "Sign the note and the claim is already built, with no copy and paste."), ("One timeline per patient", "Visits, texts, calls, payments and orders appear in one place."), ("One login and permission model", "Planned for launch: one login, roles and one audit log for the whole team."), ("Products dispensed from the chart", "Protocols go straight to checkout and auto-ship."), ("Money next to the medicine", "Vendor bills, cards and budgets sit beside revenue."), ("Questions across everything", "Ask about the chart and the money in one sentence.")]))}</div></div></section>{ctaband()}'''
     page("/replace-your-stack", f"Replace 15+ practice tools with one platform | {BRAND}", body, "See the 15+ tools a typical medical practice runs, from the EHR and clearinghouse to texting, dispensing and bill pay, and how Arrow replaces them with one platform.", crumbs=[("Replace your stack", "/replace-your-stack")], priority=0.8)
 
     # ---------------- comparisons
@@ -183,7 +183,7 @@ def build(g):
         rows = "".join(f'<div class="rw"><div class="cap">{E(a)}</div><div><span class="ok"></span>{E(b)}</div><div>{E(x)}</div></div>' for a, b, x in c["rows"])
         others = "".join(f'<a class="chip" href="/compare/{o["slug"]}">{BRAND} vs {E(o["name"])}</a>' for o in COMPARE if o is not c)
         body = head(f"{BRAND} vs {E(c['name'])}", E(c["summary"]), [("Compare", "/compare"), (f"vs {c['name']}", f"/compare/{c['slug']}")],
-                    '<div class="btn-row"><a class="btn btn-cta" href="/demo">Book a demo</a><a class="btn btn-ghost" href="/try">Try the demo</a></div>') + f'''
+                    '<div class="btn-row"><a class="btn btn-cta" href="/demo">Book a demo</a><a class="btn btn-ghost" href="/trial">Start 14-day free trial</a></div>') + f'''
 <section class="band"><div class="wrap"><div class="grid g2"><div class="wcard"><h3>{E(c["name"])} may be a better fit if</h3><p>{E(c["fit_them"])}</p></div><div class="wcard" style="background:var(--peri3)"><h3>{BRAND} may be a better fit if</h3><p>{E(c["fit_us"])}</p></div></div></div></section>
 <section class="band cream"><div class="wrap"><div class="shead"><h2>Side by side</h2></div>
 <div class="ctable c3"><div class="hd"><div>&nbsp;</div><div>{BRAND}</div><div>{E(c["product"])}</div></div>{rows}</div>
@@ -192,15 +192,15 @@ def build(g):
         page(f"/compare/{c['slug']}", f"{BRAND} vs {c['name']}: side-by-side comparison", body, f"Compare {BRAND} and {c['name']} on EHR, billing, patient engagement, dispensing, finance and AI scheduling, and see which fits your practice.", crumbs=[("Compare", "/compare"), (f"vs {c['name']}", f"/compare/{c['slug']}")], priority=0.7)
 
     # ---------------- security and HIPAA
-    sec = [("BAA with every workspace", "A Business Associate Agreement is signed when your workspace is created, before any patient data is added."),
-           ("Encryption", "Data is encrypted in transit with TLS and at rest."),
-           ("Access controls", "Role-based permissions, two-step sign-in and single sign-on for larger groups."),
-           ("Audit logs", "Every view and change to a patient record is logged and can be reviewed by your admins."),
-           ("Backups and recovery", "Automated backups with tested restore procedures."),
+    sec = [("BAA with every workspace", "At launch, a Business Associate Agreement is signed when your workspace is created, before any patient data is added."),
+           ("Encryption", "Data will be encrypted in transit with TLS and at rest, on HIPAA-eligible hosting."),
+           ("Access controls", "Role-based permissions, two-step sign-in and single sign-on for larger groups. The preview has a single demo user and no logins yet."),
+           ("Audit logs", "At launch, every view and change to a patient record will be logged and reviewable by your admins."),
+           ("Backups and recovery", "At launch, automated backups with tested restore procedures."),
            ("AI and your data", "Patient data is used to provide the service to your practice. It is not used to train models for anyone else, and AI drafts are always reviewed by a clinician."),
            ("Minimum necessary", "Patient messages and campaigns are designed to share only what's needed, with consent and opt-outs tracked."),
            ("Your data is yours", "Export your data at any time, in standard formats.")]
-    body = head("Security and HIPAA", f"{BRAND} is built to handle protected health information. Here's how we protect it, and what we will and won't claim.", [("Security", "/security")]) + f'''
+    body = head("Security and HIPAA", f"{BRAND} is in preview and holds sample data only today, so no real patient data should go in yet. This page describes the security program it will launch with, and what we will and won't claim.", [("Security", "/security")]) + f'''
 <section class="band"><div class="wrap"><div class="grid g2">{"".join(f'<div class="wcard"><span class="check"></span><h3 class="h4">{E(t)}</h3><p>{E(d)}</p></div>' for t, d in sec)}</div></div></section>
 <section class="band cream"><div class="wrap" style="max-width:860px"><h2>Certifications and audits</h2><p class="lead" style="margin-top:14px">{BRAND} is in preview and does not yet hold third-party certifications such as SOC 2 or HITRUST. We'll list each audit here, with its report date, as it's completed. HIPAA has no official certification, so be wary of any vendor that claims to be "HIPAA certified."</p>
 <h2 style="margin-top:40px">Report a security issue</h2><p class="lead" style="margin-top:14px">Email security@ariya.example (placeholder) and we'll respond promptly.</p>
@@ -228,11 +228,11 @@ def build(g):
 def chat_kb(BRAND, CATEGORIES, SPECIALTIES, POSTS):
     """Knowledge base for the on-site assistant: [keywords, answer, links]."""
     kb = [
-        (["price", "pricing", "cost", "how much", "plan", "expensive"], f"Sample pricing during the preview is per provider per month: Essentials $199, Practice $349 and Complete $499. Data migration is free and there's a 14-day free trial.", [("See pricing", "/pricing"), ("ROI calculator", "/roi")]),
-        (["trial", "free trial", "try it", "sign up", "signup"], "You can start a self-serve 14-day free trial with no credit card. Your workspace comes with sample patients so you can explore everything.", [("Start free trial", "/trial"), ("Try the demo now", "/try")]),
+        (["price", "pricing", "cost", "how much", "plan", "expensive"], f"$149 per practitioner, per month, for the whole platform. Data migration is free and there's a 14-day free trial.", [("See pricing", "/pricing"), ("ROI calculator", "/roi")]),
+        (["trial", "free trial", "try it", "sign up", "signup"], "You can start a self-serve 14-day free trial. Your workspace comes with sample patients so you can explore everything.", [("Start 14-day free trial", "/trial"), ("Try the demo now", "/try")]),
         (["demo", "walkthrough", "talk to", "sales", "meeting", "call me"], "A live walkthrough is 30 minutes with a product expert, on your own workflows. I can take your details here, or you can pick a time on the booking page.", [("Pick a time", "/demo")]),
         (["migrat", "switch", "move my data", "import", "change ehr", "current ehr"], "Switching is free. We export, map and import your patients, charts, documents, balances and appointments, then train your team before go-live. Most small practices switch within a few weeks.", [("How switching works", "/switch"), ("Migration guide", "/blog/switching-ehr-data-migration-plan")]),
-        (["hipaa", "secure", "security", "baa", "privacy", "soc", "hitrust", "encrypt"], f"A BAA is signed with every workspace. Data is encrypted in transit and at rest, with role-based access and audit logs. {BRAND} is in preview and doesn't yet hold SOC 2 or HITRUST certification.", [("Security and HIPAA", "/security")]),
+        (["hipaa", "secure", "security", "baa", "privacy", "soc", "hitrust", "encrypt"], f"{BRAND} is in preview and holds sample data only today. Before launch, every workspace gets a signed BAA, encrypted hosting, role-based access and audit logs. It doesn't yet hold SOC 2 or HITRUST certification.", [("Security and HIPAA", "/security")]),
         (["scribe", "ambient", "note", "charting", "documentation", "dictation"], "The ambient AI scribe listens to the visit with consent, drafts the note in your specialty's format, suggests codes and queues orders. The clinician reviews and signs, and codes flow into the claim.", [("AI EHR", "/platform/ehr"), ("Scribe buyer's guide", "/blog/ambient-ai-scribe-buyers-guide")]),
         (["billing", "claim", "denial", "rcm", "insurance", "coding", "clearinghouse", "eligibility"], "Revenue cycle is built in: eligibility checks, AI-suggested codes from the note, claim scrubbing, denial management with draft appeals, and online payments for patient balances.", [("Revenue cycle", "/platform/rcm"), ("Denials checklist", "/blog/reduce-claim-denials-checklist")]),
         (["text", "sms", "inbox", "message", "crm", "marketing", "campaign", "reactivat", "recall", "voicemail"], "Every text, call, voicemail and portal message lands in one inbox, threaded per patient. You can run compliant recall and reactivation campaigns with consent tracked.", [("Patient CRM", "/platform/crm")]),

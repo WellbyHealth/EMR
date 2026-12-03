@@ -224,7 +224,7 @@ def hero(headline):
     return f'''<section class="lp lp-hero"><div class="sky" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div class="frame">
 <div class="lp-hc"><h1 class="lp-h1">{lines}</h1>
 <p class="lp-sub rise">{E(SUBHEAD)}</p>
-<p class="rise"><a class="lbtn" href="/demo">Book a demo<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 4l4 4-4 4"/></svg></a></p></div>
+<p class="rise"><a class="lbtn" href="/demo">Book a demo<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 4l4 4-4 4"/></svg></a></p><p class="lp-alt rise">or <a href="/trial">start a 14-day free trial</a></p></div>
 <div class="hf" data-hf role="region" aria-label="Arrow product tour"><div class="hf-stage">{chs}</div>
 <button type="button" class="hf-pp" aria-label="Pause the product tour"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="pa" d="M5 3.5v9M11 3.5v9"/><path class="pl" d="M5 3l8 5-8 5z"/></svg></button></div>
 </div></section>'''
@@ -274,9 +274,9 @@ def newway(pg):
     return f'<section class="lp lp-new"><div class="frame">{pg(head=h, sec="lp-pg", note=False)}{flex}</div></section>'
 
 TYPES = [("Primary care", "Chronic care visits, refills and care gaps on one chart.", "/specialties/primary-care", "visit"),
-         ("Pediatrics", "Well visits, vaccine schedules and parent messages.", "/specialties/pediatrics", "schedule"),
+         ("Dental", "Treatment plans, hygiene recalls and financing on one chart.", "/specialties/dental", "schedule"),
+         ("Surgery centers", "Room schedules, pre-op forms and scribe-drafted notes.", "/specialties/asc", "rcm"),
          ("Dermatology", "Procedures, photos and biopsy results in one place.", "/specialties/dermatology", "chart"),
-         ("Behavioral health", "Recurring sessions, telehealth and a quiet inbox.", "/specialties/behavioral-health", "inbox"),
          ("Med spa", "Packages, memberships and products from the chart.", "/specialties/med-spa", "pharmacy"),
          ("Multi-location groups", "Every location's revenue and schedule side by side.", "/platform/ops-finance", "owner")]
 
@@ -286,7 +286,7 @@ def types(n_spec):
     cards = "".join(f'<a class="ty" href="{u}"><div class="ty-m"><div class="ty-i">{screen_img(s, "web", "(max-width: 760px) 90vw, 400px")}</div></div><h3>{E(t)}{ARROW}</h3><p>{E(d)}</p></a>' for t, d, u, s in TYPES)
     return f'''<section class="lp lp-types"><div class="frame">
 <div class="lp-head split"><h2>Set up for the way your practice works.</h2><a class="lnk" href="/specialties">All {n_spec} specialties{ARROW}</a></div>
-<div class="ty-g">{cards}</div></div></section>'''
+<div class="ty-g">{cards}</div><p class="lp-cta"><a class="lbtn" href="/demo">Book a demo{ARROW}</a></p></div></section>'''
 
 def migr():
     rows = [("Export", "Charts, balances, appointments and documents from your current system"), ("Map", "Templates, fee schedules and payer settings matched to yours"),
@@ -305,11 +305,52 @@ REASONS = [
      [("Your history comes with you", "Past visits, documents and balances arrive before go-live.", None), ("Training for each role", "Front desk, providers and billing each learn their own day.", None)]),
 ]
 
+# Live product visuals for the Why rows (DESIGN-STYLE-DIFF P4-B): an Arrow pill sends an S-curve beam
+# to each card in turn; the card opens, goes from working to done, then its rows rise in.
+def lv_card(icon, tone, title, rows, ai=False):
+    a = '<em class="aim">' + si("spark") + 'Arrow</em>' if ai else ""
+    return (f'<div class="lv-c{" ai" if ai else ""}"><div class="lv-h">{si(icon, tone + " tile")}<b>{title}</b>{a}'
+            '<span class="lv-st"><i></i><em class="w">Working</em><em class="d">Done</em></span></div>'
+            f'<dl class="hc-dl">{rows}</dl></div>')
+
+LV_WAVE = '<span class="lv-wv" aria-hidden="true">' + "<i></i>" * 22 + '</span>'
+LIVE_WHY = {
+    "one": ('<span class="av">RN</span><span><b>Rafael Nakamura</b><small>New items for his chart</small></span>', [
+        lv_card("flask", "lab", "Lab result filed", row("drop", "lab", "A1c", '<b class="v">7.1%</b> ' + tag("↓ 0.7", "ok"))
+                + row("cal", "lab", "Visit", "Dec 3 with Dr. Lee")),
+        lv_card("msg", "info", "Text linked to the visit", row("msg", "info", "Rafael", "“Can I come in the afternoon?”")
+                + row("cal", "blue", "Booked", '<b class="v">Thu Mar 4 · 2:30 pm</b>')),
+        lv_card("dollar", "ok", "Copay posted", row("dollar", "ok", "Paid", '<b class="v">$25.00</b> by card')
+                + row("doc", "bill", "Claim", "<code>99214</code> <code>83036</code>")),
+    ]),
+    "ai": (f'{si("spark", "blue tile")}<span><b>Arrow scribe</b><small>Listening · 04:12</small></span>{LV_WAVE}', [
+        lv_card("pen", "note", "Visit note drafted", row("doc", "note", "Subjective", "Sugars better, tired in the afternoons")
+                + row("list", "note", "Plan", 'Metformin <b class="v">1000 mg</b>, A1c in 3 months'), ai=True),
+        lv_card("flask", "lab", "Orders lined up", row("flask", "lab", "Labs", "CBC, TSH, B12 " + tag("To confirm", "warn"))
+                + row("eye", "lab", "Referral", "Retinal exam · Ophthalmology"), ai=True),
+        lv_card("hash", "bill", "Codes suggested", row("hash", "bill", "Visit", "<code>99214</code> Established patient")
+                + row("heart", "bad", "Problem", "<code>E11.9</code> Type 2 diabetes"), ai=True),
+    ]),
+    "paid": (f'{si("shield", "blue tile")}<span><b>Arrow billing</b><small>From the signed note</small></span>', [
+        lv_card("doc", "bill", "Claim built", row("shield", "bill", "Payer", "Aetna Choice " + tag("Eligible", "ok"))
+                + row("hash", "bill", "Codes", "<code>99214</code> <code>83036</code> <code>E11.9</code>")),
+        lv_card("check", "ok", "Claim scrubbed", row("check", "ok", "Checks", "<b>14 passed</b> · 0 errors")
+                + row("send", "info", "Sent", "To the clearinghouse")),
+        lv_card("bank", "ok", "Payment matched", row("bank", "ok", "ERA", "Aetna Choice · EFT 88213")
+                + row("dollar", "ok", "Paid", '<b class="v">$181.00</b>')),
+    ]),
+}
+
+def live_why(k):
+    pill, cards = LIVE_WHY[k]
+    return (f'<div class="wy-m wy-lv" data-lv aria-hidden="true"><svg class="lv-svg"></svg>'
+            f'<div class="lv-p">{pill}</div><div class="lv-cs">{"".join(cards)}</div></div>')
+
 def why():
     lst = "".join(f'<li><a href="#why-{k}" data-k="{k}">{E(t)}</a></li>' for k, t, *_ in REASONS)
     body = ""
     for k, t, d, shot, subs in REASONS:
-        media = f'<div class="wy-m">{screen_img(shot, "web", "(max-width: 900px) 92vw, 800px")}</div>' if shot else f'<div class="wy-m wy-mg">{migr()}</div>'
+        media = live_why(k) if k in LIVE_WHY else f'<div class="wy-m">{screen_img(shot, "web", "(max-width: 900px) 92vw, 800px")}</div>' if shot else f'<div class="wy-m wy-mg">{migr()}</div>'
         sc = ""
         for st, sd, ss in subs:
             v = f'<div class="wy-sv">{screen_img(ss, "web", "(max-width: 900px) 92vw, 400px")}</div>' if ss else ""
@@ -318,7 +359,7 @@ def why():
     return f'''<section class="lp lp-why" data-dark><div class="frame">
 <div class="lp-head"><h2>Why practices choose Arrow</h2></div>
 <div class="wy"><nav class="wy-l" aria-label="Reasons"><ul>{lst}</ul></nav><div class="wy-b">{body}</div></div>
-</div></section>'''
+<p class="lp-cta"><a class="lbtn ol" href="/demo">Book a demo{ARROW}</a></p></div></section>'''
 
 # The chart band, drawn the way the study measures it (DESIGN-STYLE-DIFF P4-A), in Arrow blue.
 # Numbers are the demo practice's own (Owner view, last 30 days, plus what is booked and due), labelled as sample data.
@@ -366,12 +407,15 @@ def proof():
     return ('<section class="lp lp-vel" data-nav-dark><div class="frame">'
             '<div class="lp-head roomy"><p class="eyebrow">Owner view</p><h2>Know where the practice stands before the month ends. '
             '<span class="mute">Every visit, claim and bill lands on the same ledger, so the numbers are current.</span></h2></div>'
-            f'<div class="lp-vcell">{chart()}</div></div></section>')
+            f'<div class="lp-vcell">{chart()}</div><p class="lp-cta"><a class="lbtn ol" href="/demo">Book a demo{ARROW}</a></p></div></section>')
 
 def close(h="Run tomorrow's clinic day on Arrow."):
     return f'''<section class="lp lp-close" data-nav-dark><div class="frame"><h2>{E(h)}</h2>
 <p class="lp-close-s">See it on your own schedule, payers and templates in a live walkthrough.</p>
-<p><a class="lbtn ol" href="/demo">Book a demo{ARROW}</a></p></div></section>'''
+<p><a class="lbtn ol" href="/demo">Book a demo{ARROW}</a></p><p class="lp-alt">or <a href="/trial">start a 14-day free trial</a></p></div></section>'''
 
-def home(pgrid, mess_html, n_spec):
-    return (hero(HEADLINE_LINES) + oldway(mess_html) + newway(pgrid) + types(n_spec) + why() + proof() + close())
+def faq(items):
+    return f'''<section class="lp lp-faq" data-nav-dark><div class="sx-sec sx-faq"><h2>Questions</h2><div class="faq">{items}</div></div></section>'''
+
+def home(pgrid, mess_html, n_spec, faq_html=""):
+    return (hero(HEADLINE_LINES) + oldway(mess_html) + newway(pgrid) + types(n_spec) + why() + proof() + (faq(faq_html) if faq_html else "") + close())
