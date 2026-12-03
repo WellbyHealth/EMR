@@ -521,3 +521,21 @@ document.querySelectorAll('[data-agents]').forEach(el => {
     let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(build, 150); });
   });
 })();
+
+// Pricing calculator card: plan segments, provider stepper, live total and line items.
+(() => {
+  const c = document.getElementById('calc');
+  if (!c) return;
+  const segs = [...c.querySelectorAll('.pc-seg button')], n = c.querySelector('#pc-n');
+  const fmt = v => '$' + v.toLocaleString('en-US');
+  let k = 3;
+  const calc = () => {
+    const s = segs.find(b => b.getAttribute('aria-checked') === 'true'), t = k * +s.dataset.p;
+    n.textContent = k;
+    c.querySelector('#pc-tot').textContent = fmt(t); c.querySelector('#pc-sub').textContent = fmt(t);
+    c.querySelector('#pc-line').textContent = `${s.dataset.n} plan × ${k} provider${k === 1 ? '' : 's'}`;
+  };
+  segs.forEach(b => b.addEventListener('click', () => { segs.forEach(x => x.setAttribute('aria-checked', x === b)); calc(); }));
+  c.querySelectorAll('.pc-step button').forEach(b => b.addEventListener('click', () => { k = Math.min(40, Math.max(1, k + +b.dataset.d)); calc(); }));
+  calc();
+})();

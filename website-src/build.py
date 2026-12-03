@@ -491,24 +491,44 @@ def trial_page():
 </div></div></section>'''
     page("/trial", f"Start a 14-day free trial | {BRAND}", body, "Try the AI-native practice platform free for 14 days. Self-serve, no credit card, with sample patients pre-loaded so you can explore every feature.", crumbs=[("Free trial", "/trial")], priority=0.8)
 
+PLANS = [("Essentials", 199, "For solo and small practices.", ["AI EHR and ambient scribe", "Scheduling and patient portal", "Unified inbox", "E-prescribing and dispensing"]),
+         ("Practice", 349, "Everything to run and grow.", ["Everything in Essentials", "Revenue cycle and claims", "CRM, re-engagement and campaigns", "AI receptionist and agentic scheduling"]),
+         ("Complete", 499, "For groups that also want AP and purchasing in Arrow.", ["Everything in Practice", "Ops and finance: AP, cards, spend", "Procurement and vendor management", "Multi-location reporting"])]
+REPLACES = [("EHR and scribe", "pen", "note"), ("Billing and clearinghouse", "dollar", "bill"), ("Texting and phones", "msg", "info"), ("Online booking", "cal", "blue"),
+            ("Patient portal", "person", "blue"), ("E-prescribing", "pill", "med"), ("Bill pay and cards", "bank", "ok"), ("Reporting", "pct", "ok")]
+
+CHK = lp.si("check", "ok")
 def pricing_page():
-    body = f'''<section class="phead"><div class="wrap"><div><h1 style="font-size:clamp(38px,5vw,60px)">One bill for the whole practice</h1><p class="lead">Per provider, per month, instead of a dozen separate subscriptions. Every plan includes free data migration, onboarding, a signed BAA and a 14-day free trial.</p></div>
-<div class="formcard" id="est"><h3>Estimate your price</h3><div class="field" style="margin-top:18px"><label for="prov">Providers: <span id="provout"></span></label><input id="prov" type="range" min="1" max="40" value="3" style="min-height:44px;padding:0;accent-color:var(--act)"></div><div class="field" style="margin-top:12px"><label for="planpick">Plan</label><select id="planpick"><option value="199">Essentials</option><option value="349" selected>Practice</option><option value="499">Complete</option></select></div><div style="margin-top:18px;font:500 44px/1 Inter,system-ui,-apple-system,sans-serif;letter-spacing:-.03em" id="estout"></div><p class="note">Sample pricing for this preview. Payment processing billed separately.</p></div></div></section>
-<section class="band"><div class="wrap"><div class="plans">
-<div class="plan"><h3>Essentials</h3><div class="price">$199<small> /provider/mo</small></div><p class="muted">For solo and small practices.</p><ul><li>AI EHR and ambient scribe</li><li>Scheduling and patient portal</li><li>Unified inbox</li><li>E-prescribing and dispensing</li></ul><a class="btn btn-ghost" href="/trial">Start free trial</a></div>
-<div class="plan hot"><h3>Practice</h3><div class="price">$349<small> /provider/mo</small></div><p class="muted">Most popular. Everything to run and grow.</p><ul><li>Everything in Essentials</li><li>Revenue cycle and claims</li><li>CRM, re-engagement and campaigns</li><li>AI receptionist and agentic scheduling</li></ul><a class="btn btn-cta" href="/demo">Book a demo</a></div>
-<div class="plan"><h3>Complete</h3><div class="price">$499<small> /provider/mo</small></div><p class="muted">For groups that also want AP and purchasing in Arrow.</p><ul><li>Everything in Practice</li><li>Ops and finance: AP, cards, spend</li><li>Procurement and vendor management</li><li>Multi-location reporting</li></ul><a class="btn btn-ghost" href="/demo">Talk to us</a></div>
-</div><p class="note">Sample pricing for this preview; final pricing to be confirmed.</p></div></section>
-<section class="band cream"><div class="wrap"><div class="feat"><div class="stack"><h2>What a practice like yours would pay</h2><p class="lead">A three-provider practice on the Practice plan pays $1,047 a month for the EHR and ambient scribe, billing and claims, the unified inbox and campaigns, and the AI receptionist and booking agents. Add up what you pay today for those tools, then compare.</p><p><a class="btn btn-ghost" href="/roi">Compare with your current tools</a></p><p class="note">Sample pricing for this preview.</p></div>
-<div class="wcard"><h3>Included in every plan</h3><ul class="incl">{"".join(f'<li><span class="check"></span>{t}</li>' for t in ["Free data migration from your current systems", "Onboarding and training for every role", "A signed BAA with every workspace", "Sample-data workspace to explore before you switch", "14-day free trial, no credit card"])}</ul></div></div></div></section>
-<section class="band cream"><div class="wrap"><h2>Questions</h2><div class="faq" style="margin-top:20px">
+    seg = "".join(f'<button type="button" role="radio" aria-checked="{"true" if n == "Practice" else "false"}" data-p="{p}" data-n="{n}">{n}<small>${p}</small></button>' for n, p, _, _ in PLANS)
+    inc = "".join(f'<li>{lp.si("check", "ok")}{t}</li>' for t in ["Free data migration", "Onboarding and training for every role", "A signed BAA with every workspace", "14-day free trial, no credit card"])
+    plans = "".join(f'<div class="pl{" hot" if n == "Practice" else ""}"><h3>{n}</h3><p class="pl-p">${p}<small>/provider/mo</small></p><p class="pl-d">{d}</p>'
+                    f'<ul>{"".join(f"<li>{CHK}{x}</li>" for x in fs_)}</ul>'
+                    f'<a class="{"lbtn" if n == "Practice" else "sx-ghost"}" href="{"/demo" if n != "Essentials" else "/trial"}">{"Book a demo" + lp.ARROW if n == "Practice" else ("Start free trial" if n == "Essentials" else "Talk to us")}</a></div>'
+                    for n, p, d, fs_ in PLANS)
+    rep = "".join(f'<div class="rp">{lp.si(i, t + " tile")}<b>{E(n)}</b></div>' for n, i, t in REPLACES)
+    body = f'''
+<section class="sx-hero"><div class="sx-hc">
+<p class="sx-eye">Pricing</p>
+<h1 class="sx-h1">One bill for the whole practice</h1>
+<p class="sx-sub">Per provider, per month, instead of a dozen separate subscriptions.</p></div>
+<div class="pc" id="calc">
+<div class="pc-l"><p class="pc-k">Plan</p><div class="pc-seg" role="radiogroup" aria-label="Plan">{seg}</div>
+<p class="pc-k">Providers</p><div class="pc-step"><button type="button" data-d="-1" aria-label="Fewer providers">−</button><output id="pc-n" aria-live="polite">3</output><button type="button" data-d="1" aria-label="More providers">+</button></div>
+<ul class="pc-inc">{inc}</ul></div>
+<div class="pc-r"><p class="pc-k">Estimated monthly total</p><p class="pc-tot"><span id="pc-tot">$1,047</span><small>/mo</small></p>
+<dl class="pc-li"><dt id="pc-line">Practice plan × 3 providers</dt><dd id="pc-sub">$1,047</dd><dt>Data migration</dt><dd>$0</dd><dt>Onboarding and training</dt><dd>$0</dd><dt>Signed BAA</dt><dd>Included</dd></dl>
+<p class="sx-btns pc-b"><a class="lbtn" href="/demo">Book a demo{lp.ARROW}</a><a class="sx-ghost" href="/trial">Start free trial</a></p>
+<p class="pc-note">Sample pricing for this preview; final pricing to be confirmed. Payment processing is billed separately.</p></div></div></section>
+<section class="sx-sec"><div class="sx-head"><h2>Plans</h2><p>Every plan has the same patient record underneath. Turn on more of Arrow when you're ready.</p></div><div class="pls">{plans}</div></section>
+<section class="sx-sec"><div class="sx-head"><h2>One bill instead of these</h2><p>Add up what you pay for these today, then compare. <a href="/roi">Use the calculator</a>.</p></div><div class="rps">{rep}</div></section>
+<section class="sx-sec sx-faq"><h2>Pricing questions</h2><div class="faq">
 <details><summary>Is {BRAND} HIPAA compliant?</summary><p>Yes. Data is encrypted in transit and at rest, access is role-based with audit logs and two-step sign-in, and a BAA is signed when your workspace is created.</p></details>
 <details><summary>How does the free data migration work?</summary><p>Our team exports your patients, charts, documents, balances and appointments from your current systems, maps them and imports them before go-live. There is no charge.</p></details>
 <details><summary>Do I need a credit card for the trial?</summary><p>No. The 14-day trial is self-serve and free. You only add payment details if you decide to continue.</p></details>
 <details><summary>How do payments and processing work?</summary><p>Patient payments, claims and vendor payments run through {BRAND}. Card processing is billed at a transparent per-transaction rate.</p></details>
 <details><summary>Do I pay extra for the AI?</summary><p>The ambient scribe and AI coding suggestions are in every plan. The AI receptionist and booking agents are part of the Practice plan and above.</p></details>
 <details><summary>Can I use only part of the platform?</summary><p>Yes. Start with the parts you need and turn on the rest when you're ready. Everything is already on the same chart, so nothing needs migrating later.</p></details>
-</div></div></section>{ctaband()}'''
+</div></section>{ctaband("See what Arrow would cost your practice.")}'''
     page("/pricing", f"EHR and practice software pricing | {BRAND}", body, "Simple per-provider pricing for the whole practice platform: EHR and scribe, billing, CRM, dispensing, finance and AI assistant. Free migration and a 14-day trial.", crumbs=[("Pricing", "/pricing")], priority=0.8)
 
 def switch_page():
