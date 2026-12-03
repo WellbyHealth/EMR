@@ -20,6 +20,12 @@ const csp = [
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
+  // The old address forwards to the app's own domain. Preview and branch addresses are unaffected.
+  async redirects() {
+    return [
+      { source: "/:path*", has: [{ type: "host", value: "ariya-app.vercel.app" }], destination: "https://app.runonarrow.com/:path*", permanent: true },
+    ];
+  },
   async headers() {
     return [
       {
