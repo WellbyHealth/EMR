@@ -44,13 +44,18 @@ CASES = [
 UC_SHOT = {"scribe": ("visit", "visit"), "booking": ("schedule", "today"), "claims": ("rcm", "rcm"), "crm": ("crm", "crm"),
            "inbox": ("inbox", "inbox"), "dispensing": ("pharmacy", "pharmacy"), "finance": ("finance", "finance"), "ask": ("ask", "ask")}
 
+# tab order is balanced so Unified inbox, the default, sits in the middle of the row
+ORDER = ["booking", "scribe", "dispensing", "ask", "inbox", "crm", "claims", "finance"]
+DEFAULT = "inbox"
+
 def showcase():
+    cases = sorted(CASES, key=lambda c: ORDER.index(c["key"]))
     from paint import paint
     from calm import valley
     BACK = lambda k: paint('landscape', valley('uc' + k, house=False, mood='day'), 'uc-bg', sizes='(max-width: 900px) 100vw, 1290px')
-    tabs = "".join(f'<button class="uc-tab" role="tab" id="uct-{c["key"]}" aria-controls="ucp-{c["key"]}" aria-selected="{"true" if i == 0 else "false"}" tabindex="{0 if i == 0 else -1}" style="--a:{c["a"]}">{c["tab"]}</button>' for i, c in enumerate(CASES))
-    panels = "".join(f'''<div class="uc-panel" role="tabpanel" id="ucp-{c["key"]}" aria-labelledby="uct-{c["key"]}" style="--t:{c["t"]};--a:{c["a"]}"{"" if i == 0 else " hidden"}>
-<p class="uc-lead">{c["lead"]}</p><div class="uc-stage"><div class="uc-block">{BACK(c["key"])}</div><div class="uc-dev">{screen(UC_SHOT[c["key"]][0], "(max-width: 600px) 1px, (max-width: 900px) 90vw, 960px")}</div><div class="uc-ph">{mscreen(UC_SHOT[c["key"]][1], "(max-width: 600px) 70vw, 1px")}</div><div class="uc-fl l">{c["left"]}</div></div></div>''' for i, c in enumerate(CASES))
+    tabs = "".join(f'<button class="uc-tab" role="tab" id="uct-{c["key"]}" aria-controls="ucp-{c["key"]}" aria-selected="{"true" if c["key"] == DEFAULT else "false"}" tabindex="{0 if c["key"] == DEFAULT else -1}" style="--a:{c["a"]}"><i class="uc-dot" aria-hidden="true"></i>{c["tab"]}</button>' for c in cases)
+    panels = "".join(f'''<div class="uc-panel" role="tabpanel" id="ucp-{c["key"]}" aria-labelledby="uct-{c["key"]}" style="--t:{c["t"]};--a:{c["a"]}"{"" if c["key"] == DEFAULT else " hidden"}>
+<p class="uc-lead">{c["lead"]}</p><div class="uc-stage"><div class="uc-block">{BACK(c["key"])}</div><div class="uc-dev">{screen(UC_SHOT[c["key"]][0], "(max-width: 600px) 1px, (max-width: 900px) 90vw, 960px")}</div><div class="uc-ph">{mscreen(UC_SHOT[c["key"]][1], "(max-width: 600px) 70vw, 1px")}</div><div class="uc-fl l">{c["left"]}</div></div></div>''' for c in cases)
     return f'''<section class="band usecases fuc"><div class="wrap">
 <div class="shead"><p class="tagpill"><span>See it work</span></p><h2><span class="u-block">One platform.</span> <span class="u-subtle">Every job in the practice.</span></h2><p class="lead">Pick a workflow to see how ARIYA runs it. Real ARIYA screens with fictional sample data.</p></div>
 <div class="uc" data-uc><div class="uc-tabs-wrap"><div class="uc-tabs" role="tablist" aria-label="ARIYA workflows">{tabs}</div></div>{panels}</div>

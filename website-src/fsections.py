@@ -26,11 +26,12 @@ def channels(cats, E):
 
 def letter():
     return '''<section class="why"><div class="wrap pitch">
-<h2>Run your practice.<br>Not fifteen tools.</h2>
-<p>A chart in one system. Claims in another. Texts on a phone, voicemails on a second line, faxes on a third. Supplements in a separate store, bills in three bank portals, reports in a spreadsheet nobody trusts.</p>
-<p>Every handoff between them is a place where something gets re-keyed, missed or paid late. A code typed twice. A refill nobody saw. A patient balance that sat for ninety days because the claim lived somewhere else.</p>
-<p>ARIYA puts the whole practice under one roof. The scribe writes the note while you talk. Codes flow from the note into a scrubbed claim. Patients pay by text. Vendor bills, cards and budgets sit next to every visit and payment.</p>
-<p>We move your data for free, train every role, and stay on one login with you after go-live. No setup maze, and nothing to stitch together.</p>
+<span class="stag">Sound familiar?</span>
+<h2>It's 7:40 pm. The last patient left two hours ago.</h2>
+<p>You're still finishing notes. The front desk left a stack of voicemails for the morning. A claim from three weeks ago came back denied for a missing modifier, and nobody noticed. Patient balances sit in a billing system someone logs into once a month.</p>
+<p>None of that is because your team isn't good. It's because the practice runs on a dozen tools that don't talk to each other, and your people are the glue between them. Every handoff is a code typed twice, a refill nobody saw, a patient who never got a call back.</p>
+<p>ARIYA replaces the glue. The scribe drafts the note while you talk. The claim is built from the signed note. Calls, texts and portal messages land on one timeline per patient, and AI agents answer when the office is closed. The owner sees the schedule, the money and the bills in one place.</p>
+<p>We move your data for free and train every role before go-live.</p>
 <p class="why-sign">The ARIYA team</p>
 </div></section>'''
 
@@ -103,4 +104,42 @@ def calm_cards():
 <h2><span class="u-block">ARIYA is built to be calm.</span><span class="u-subtle">Fewer tabs, fewer clicks, nothing typed twice.</span></h2>
 <p class="subtext">The front desk, the exam room and the back office see the same record, so the day has fewer handoffs and fewer surprises.</p>
 <div class="crow three">{row}</div>{keys}
+</div></section>'''
+
+ROLES = [
+    ("owner", "Owners and managers", "owner", "Know where the practice stands without asking anyone.",
+     "Revenue lives in the billing system, costs in three bank portals, the schedule in the EHR, and the bookkeeper sees it all a month late.",
+     ["A morning briefing: today's open slots, balances to collect and claims at risk",
+      "One subscription in place of a dozen, with one login to manage",
+      "A live P&L by provider and location, next to vendor bills and card spend",
+      "Ask \u201cwho owes over $200 and is booked next week?\u201d and get the list"]),
+    ("providers", "Providers", "visit", "Leave when the last patient leaves.",
+     "Notes typed after dinner, orders entered twice, and results scattered across tabs and faxes.",
+     ["The ambient scribe drafts the note in your template while you talk",
+      "Codes and orders are suggested from the conversation. You review and sign",
+      "Out-of-range results are flagged on the chart, not buried in a fax queue",
+      "Only messages that need a clinician reach you. The rest are handled or drafted"]),
+    ("front", "Front desk", "inbox", "Answer every patient without juggling five inboxes.",
+     "The phone rings over the patient at the counter, texts are in one app, voicemail in another, and portal messages wait for whoever remembers to check.",
+     ["Calls, texts, voicemail, email and portal messages on one timeline per patient",
+      "AI agents answer calls and texts after hours, and book or move visits",
+      "Reminders, intake forms and consents go out on their own",
+      "Balances are collected by text before the visit, not chased after it"]),
+    ("billing", "Billing", "rcm", "Claims that come from the note, not from retyping it.",
+     "Codes are re-keyed from the chart, denials surface weeks later, and patient balances are chased by phone.",
+     ["Eligibility is checked at booking and again the day before the visit",
+      "Claims are built from the signed note and scrubbed before they go",
+      "Denials are sorted by reason, with an appeal drafted and ready to send",
+      "Text-to-pay, cards on file and payment plans for patient balances"]),
+]
+
+def roles(screen):
+    tabs = "".join(f'<button class="rl-tab" role="tab" id="rlt-{k}" aria-controls="rlp-{k}" aria-selected="{"true" if i == 0 else "false"}" tabindex="{0 if i == 0 else -1}">{n}</button>' for i, (k, n, *_ ) in enumerate(ROLES))
+    panels = ""
+    for i, (k, n, shot, h, now, items) in enumerate(ROLES):
+        li = "".join(f"<li><span class=\"check\"></span>{x}</li>" for x in items)
+        panels += f'''<div class="rl-panel" role="tabpanel" id="rlp-{k}" aria-labelledby="rlt-{k}"{"" if i == 0 else " hidden"}><div class="rl-copy"><h3>{h}</h3><p class="rl-now"><b>Today:</b> {now}</p><p class="rl-with">With ARIYA:</p><ul>{li}</ul></div><div class="rl-shot">{screen(shot, "(max-width: 900px) 92vw, 620px")}</div></div>'''
+    return f'''<section class="fsec roles"><div class="wrap">
+<div class="center-head"><span class="stag">Built for your whole team</span><h2>Everyone in the practice gets their day back</h2><p class="subtext">Owners, providers, the front desk and billing all work from the same record, so each of them gets a simpler day. Pick a role.</p></div>
+<div class="rl" data-roles><div class="rl-tabs" role="tablist" aria-label="Roles in the practice">{tabs}</div>{panels}</div>
 </div></section>'''

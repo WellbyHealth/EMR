@@ -163,7 +163,7 @@ const alertBox = (form, text) => { let p = form.querySelector('.form-err'); if (
     if (!reduce && 'IntersectionObserver' in window) {
       new IntersectionObserver(([en]) => { if (touched) return; en.isIntersecting ? start() : clearInterval(timer); }, { threshold: .35 }).observe(root);
     }
-    requestAnimationFrame(() => show(0));
+    requestAnimationFrame(() => show(Math.max(0, cur())));
   });
 }
 {
@@ -232,3 +232,24 @@ addEventListener('keydown', e => {
   if (!v) return;
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) { v.removeAttribute('autoplay'); v.pause(); }
 })();
+{
+  // role tabs on the home page
+  document.querySelectorAll('[data-roles]').forEach(root => {
+    const tabs = [...root.querySelectorAll('.rl-tab')];
+    const show = (i, focus) => tabs.forEach((t, j) => {
+      const on = i === j; t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1;
+      document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+      if (on && focus) t.focus();
+    });
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => show(i));
+      t.addEventListener('keydown', e => {
+        const k = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+        if (k) { e.preventDefault(); show((i + k + tabs.length) % tabs.length, true); }
+      });
+    });
+  });
+  // sticky mobile call to action, shown once the hero is out of view
+  const m = document.querySelector('.mcta'), h = document.querySelector('main section');
+  if (m && h && 'IntersectionObserver' in window) new IntersectionObserver(([e]) => m.classList.toggle('on', !e.isIntersecting)).observe(h);
+}
