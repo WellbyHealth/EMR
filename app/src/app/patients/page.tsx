@@ -27,7 +27,7 @@ export default function Patients() {
   return (
     <div className="page">
       <PageHead title={word} sub={`${data.patients.length} ${cfg.kind === "vet" ? "pets" : cfg.patientWord + "s"} · one record across chart, messages, billing, and marketing`}>
-        <input className="in filter-in" placeholder="Filter by name, phone, email" value={q} onChange={(e) => setQ(e.target.value)} />
+        <input className="in filter-in" type="search" aria-label={`Filter ${word.toLowerCase()} by name, phone or email`} placeholder="Filter by name, phone, email" value={q} onChange={(e) => setQ(e.target.value)} />
       </PageHead>
       <div className="seg" style={{ marginBottom: 14 }}>
         {(["all", "active", "new", "lapsed", "balance", ...(cfg.memberships.length ? ["members"] : [])] as const).map((k) => (
@@ -70,7 +70,7 @@ export default function Patients() {
                 </tr>
               );
             })}
-            {rows.length === 0 && <tr><td colSpan={7} className="empty">No matches.</td></tr>}
+            {rows.length === 0 && <tr><td colSpan={7} className="empty">{q ? <>No {word.toLowerCase()} match &ldquo;{q}&rdquo;{f !== "all" ? " in this view" : ""}.</> : <>No {word.toLowerCase()} in this view yet.</>}{(q || f !== "all") && <> <button type="button" className="btn sm" style={{ marginLeft: 8 }} onClick={() => { setQ(""); setF("all"); }}>Clear filters</button></>}</td></tr>}
           </tbody>
         </table>
       </div>

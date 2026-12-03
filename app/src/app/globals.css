@@ -441,3 +441,87 @@ body { background: var(--cream) }
 .pv-bar { background: var(--ink) }
 .top .search input { padding-right: 48px }
 @media (max-width: 1279px) { .top .search { flex: 1; max-width: 460px } .top .search .kbd { display: none } .top .search input { padding-right: 16px } }
+
+/* =====================================================================
+   CALM LAYER (Dec 2026): matches the marketing site's calm redesign.
+   White surfaces, navy ink, grey secondary text, ARIYA blue as the one
+   accent, Inter with light headings, 8px buttons, 12px ring cards.
+   ===================================================================== */
+:root {
+  --paper: #FFFFFF; --cream: #F6F7FB; --sand: #EEF0F6;
+  --ink: #1C2340; --ink2: #4A5068; --mute: #6B7186; --line: #E7E9F2; --line2: #D9DCE8;
+  --peri: #5B7BF0; --peri2: #DDE5FD; --peri3: #EEF2FE; --violet: #3E5BD8;
+  --act: #3E5BD8; --act2: #334DC0; --tint: #EEF2FE;
+  --cta: #1C2340; --cta2: #2B3355;
+  --r: 12px;
+  --ring: 0 0 0 1px rgba(28, 35, 64, .08), 0 1px 1px rgba(28, 35, 64, .04), 0 2px 4px rgba(28, 35, 64, .06);
+  --shadow: var(--ring);
+}
+body { background: var(--cream) }
+h1, h2, h3 { font-weight: 500; letter-spacing: -.01em }
+.phead h1, .hero h1 { font-weight: 400 }
+:focus-visible { outline: 2px solid var(--act); outline-offset: 2px; border-radius: 6px }
+.card { border: 0; border-radius: 12px; box-shadow: var(--ring) }
+.btn { border-radius: 8px; min-height: 36px; transition: background .15s ease-out, box-shadow .15s ease-out, transform .16s cubic-bezier(.23, 1, .32, 1) }
+.btn:active { transform: scale(.97) }
+.btn:hover { border-color: var(--line2); box-shadow: 0 2px 6px rgba(28, 35, 64, .08) }
+.btn.cta { background: var(--ink); border-color: var(--ink); box-shadow: none }
+.btn.cta:hover { background: var(--cta2); border-color: var(--cta2) }
+.btn.ink { background: var(--ink); border-color: var(--ink) }
+.btn.peri { background: var(--tint); border-color: transparent; color: var(--act) }
+.seg, .seg button { border-radius: 8px } .seg { padding: 3px; border-color: var(--line) } .seg button { border-radius: 6px }
+.seg button.on { background: var(--ink) }
+.pill { border-radius: 6px }
+.badge, .rec { background: var(--act) }
+.rec { box-shadow: 0 0 0 0 rgba(62, 91, 216, .5) }
+.cal .now { border-top-color: var(--act) }
+.av { background: var(--tint); color: var(--act) }
+.ai { color: var(--act) }
+.ai-chip { background: var(--tint); color: var(--act); border-radius: 6px }
+.bar > i { background: var(--blue, #5B7BF0) }
+input.in, select.in, textarea.in { border-radius: 8px; border-color: var(--line2) }
+input.in:focus, select.in:focus, textarea.in:focus { border-color: var(--act); box-shadow: 0 0 0 3px var(--tint); outline: none }
+.results { border-radius: 10px; box-shadow: 0 0 0 1px rgba(28, 35, 64, .08), 0 12px 32px -12px rgba(28, 35, 64, .25) }
+
+/* shell: white sidebar with a hairline, active item in blue tint */
+.side, .top { background: #fff }
+@media (min-width: 1280px) {
+  .shell { padding-left: 0 }
+  .side { top: 0; height: 100vh; margin: 0; border-radius: 0; border-right: 1px solid var(--line); box-shadow: none }
+  .top { margin: 0; border-radius: 0; top: 0; box-shadow: none; background: rgba(255, 255, 255, .92) }
+}
+.top { border-bottom: 1px solid var(--line) }
+.top .search input { border-radius: 8px; background: var(--cream); box-shadow: none; border: 1px solid transparent }
+.top .search input:focus { background: #fff; border-color: var(--act); box-shadow: 0 0 0 3px var(--tint); outline: none }
+.nav a { color: var(--ink2); border-radius: 6px; font-weight: 500 }
+.nav a:hover { background: var(--cream) }
+.nav a.on { background: var(--tint); color: var(--act) }
+.spec { background: var(--cream); border-radius: 10px }
+.tabs button.on { color: var(--ink); border-color: var(--act) }
+.thr.on { box-shadow: inset 2px 0 0 var(--act) }
+
+/* Today: a calm white card instead of the pastel sky card */
+.hero { background: #fff; color: var(--ink); box-shadow: var(--ring); border-radius: 12px }
+.hero::after { display: none }
+.hero h1 { color: var(--ink) }
+.hero .muted { color: var(--mute) }
+.hero .btn { background: #fff; color: var(--ink); box-shadow: var(--ring); border-color: transparent }
+.hero .btn.cta { background: var(--ink); border-color: var(--ink); color: #fff; box-shadow: none }
+.kbd { border-radius: 5px }
+@media (prefers-reduced-motion: reduce) { .btn { transition: none } .btn:active { transform: none } }
+
+/* UX pass (Dec 2026) */
+/* .lg is also the legend-swatch class; keep the large avatar round and centered. */
+.av.lg { display: grid; border-radius: 50%; margin-right: 0; width: 56px; height: 56px }
+.tabs { scrollbar-width: none; -webkit-overflow-scrolling: touch }
+.tabs::-webkit-scrollbar { display: none }
+.tabs button { flex: none }
+.needs-row { position: relative }
+.needs-row input[type=checkbox] { width: 18px; height: 18px; accent-color: var(--act) }
+@media (max-width: 760px) {
+  .needs-row { min-height: 48px }
+  .needs-row .grow { padding: 12px 0 }
+  .needs-row input[type=checkbox] { width: 22px; height: 22px }
+}
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible { outline: 2px solid var(--act); outline-offset: 2px }
+td.empty { padding: 28px 16px; color: var(--mute) }

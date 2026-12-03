@@ -39,7 +39,7 @@
 
   const leadForm = () => {
     const d = add('bot', `Great. Leave your details and we'll confirm a time by email. Or <a href="/demo">pick a time yourself</a>.
-<form class="chat-lead"><input name="name" placeholder="Your name" autocomplete="name" required><input name="email" type="email" placeholder="Work email" autocomplete="email" required><input name="practice" placeholder="Practice name"><button type="submit">Request a walkthrough</button></form>`);
+<form class="chat-lead"><input name="name" placeholder="Your name" aria-label="Your name" autocomplete="name" required><input name="email" type="email" placeholder="Work email" aria-label="Work email" autocomplete="email" required><input name="practice" placeholder="Practice name" aria-label="Practice name"><button type="submit">Request a walkthrough</button></form>`);
     d.querySelector('form').addEventListener('submit', async e => {
       e.preventDefault(); const f = e.target, data = Object.fromEntries(new FormData(f));
       if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(data.email || '')) { f.email.focus(); return; }

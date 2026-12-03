@@ -188,3 +188,47 @@ const alertBox = (form, text) => { let p = form.querySelector('.form-err'); if (
     }
   });
 }
+
+// Calm reveal: sections fade, lift 8px and un-blur once as they enter. Siblings stagger by 90ms.
+(() => {
+  if (!('IntersectionObserver' in window)) return;
+  const sel = '.hero-devs,.shead,.fcard,.f3-card,.ch-card,.fshot,.fx-card,.why .pitch,.fsec h2,.feat,.bx,.wcard,.offer,.catcard,.spec,.plan,.step,.ctaband,.lay,.uc-stage,.ctable,.pcard-b,.story';
+  const els = [...document.querySelectorAll(sel)].filter(el => !el.closest('.mega,.hdr'));
+  if (!els.length) return;
+  document.documentElement.classList.add('js');
+  els.forEach(el => el.classList.add('rv'));
+  const io = new IntersectionObserver(es => {
+    es.filter(e => e.isIntersecting).forEach(e => {
+      const el = e.target, sibs = [...el.parentElement.children].filter(c => c.classList.contains('rv'));
+      el.style.transitionDelay = Math.min(sibs.indexOf(el), 5) * 90 + 'ms';
+      el.classList.add('in'); io.unobserve(el);
+    });
+  }, { rootMargin: '0px 0px -8% 0px' });
+  els.forEach(el => io.observe(el));
+  setTimeout(() => els.forEach(el => el.classList.add('in')), 4000); // never leave content hidden
+})();
+
+// Header turns white once the page scrolls; channel rail arrows.
+(() => {
+  const h = document.querySelector('.hdr');
+  if (h) { const f = () => h.classList.toggle('scrolled', scrollY > 8); f(); addEventListener('scroll', f, { passive: true }); }
+  document.querySelectorAll('[data-rail]').forEach(w => {
+    const r = w.querySelector('.ch-rail'), step = () => Math.min(r.clientWidth * .8, 640);
+    w.querySelector('.l')?.addEventListener('click', () => r.scrollBy({ left: -step(), behavior: 'smooth' }));
+    w.querySelector('.r')?.addEventListener('click', () => r.scrollBy({ left: step(), behavior: 'smooth' }));
+  });
+})();
+
+// The "D" chip on the hero button is a real shortcut: press D to book a demo.
+addEventListener('keydown', e => {
+  if (e.key !== 'd' && e.key !== 'D' || e.metaKey || e.ctrlKey || e.altKey) return;
+  if (!document.querySelector('.kchip') || e.target.closest('input,textarea,select,[contenteditable]')) return;
+  location.href = '/demo';
+});
+
+// Hero demo video: respect reduced motion (show the poster frame instead of the loop).
+(() => {
+  const v = document.querySelector('.hd-vid');
+  if (!v) return;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { v.removeAttribute('autoplay'); v.pause(); }
+})();
