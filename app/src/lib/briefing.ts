@@ -24,6 +24,8 @@ export function briefingFacts(d: PracticeData) {
   if (bills.length) f.push({ title: `${bills.length} bills need approval`, detail: `${bills.map((b) => `${b.vendor} ${money(b.amount)}`).slice(0, 3).join(", ")}.`, href: "/finance", module: "Finance", weight: 65 });
   const unsigned = d.patients.flatMap((p) => p.notes.filter((n) => !n.signed && n.apptId).map((n) => ({ p, n })));
   if (unsigned.length) f.push({ title: `${unsigned.length} visit note${unsigned.length > 1 ? "s" : ""} waiting for your signature`, detail: `${unsigned.map((u) => u.p.name).slice(0, 2).join(", ")}. The claim and orders go out when you sign.`, href: `/visit/${unsigned[0].n.apptId}`, module: "Notes", weight: 90 });
+  const labsIn = (d.labs ?? []).filter((l) => l.status === "resulted");
+  if (labsIn.length) f.push({ title: `${labsIn.length} lab results to review`, detail: `${labsIn.filter((l) => l.abnormal).length} abnormal, including ${labsIn.filter((l) => l.abnormal).map((l) => `${pname(l.patientId)}'s ${l.test}`).slice(0, 1).join("") || "none"}.`, href: "/results", module: "Results", weight: 85 });
   const drafts = d.prescriptions.filter((r) => r.status === "draft");
   if (drafts.length) f.push({ title: `Sign ${drafts.length} prescription${drafts.length > 1 ? "s" : ""}`, detail: `${drafts.slice(0, 2).map((r) => `${r.drug} for ${pname(r.patientId)}`).join("; ")}.`, href: "/pharmacy", module: "Pharmacy", weight: 70 });
   const bal = d.patients.filter((p) => p.balance > 0).sort((a, b) => b.balance - a.balance);
@@ -48,6 +50,8 @@ export function needsYou(d: PracticeData) {
   const unsigned = d.patients.flatMap((p) => p.notes.filter((n) => !n.signed && n.apptId).map((n) => ({ p, n })));
   if (urgent.length) items.push({ id: "urgent", text: `Answer ${plural(urgent.length, "urgent message")}`, module: "Inbox", href: urgent.length === 1 ? `/inbox?t=${urgent[0].id}` : "/inbox" });
   if (unsigned.length) items.push({ id: "unsigned", text: `Sign ${plural(unsigned.length, "visit note")}${unsigned.length === 1 ? ` for ${unsigned[0].p.name}` : ""}`, module: "Notes", href: `/visit/${unsigned[0].n.apptId}` });
+  const labs = (d.labs ?? []).filter((l) => l.status === "resulted");
+  if (labs.length) items.push({ id: "labs", text: `Review ${plural(labs.length, "lab result")}${labs.some((l) => l.abnormal) ? `, ${labs.filter((l) => l.abnormal).length} abnormal` : ""}`, module: "Results", href: "/results" });
   const unread = d.threads.filter((t) => t.status === "open" && t.unread);
   if (unread.length) items.push({ id: "unread", text: `Review ${plural(unread.length, "unread message")}`, module: "Inbox", href: "/inbox" });
   const denied = d.claims.filter((c) => c.status === "denied").length;

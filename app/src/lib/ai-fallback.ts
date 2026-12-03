@@ -34,7 +34,9 @@ export function fallback(req: AiRequest): { text?: string; json?: unknown } {
     }
     case "reply":
       return {
-        text: `Hi ${req.firstName}, thanks for reaching out to ${req.practice}. ${
+        text: req.channel !== "Portal" && /result|biopsy|refill|rash|bruis|stitch|limp|mole|pain|chest|symptom|medic|dose|supplement|probiotic|lab/i.test(req.lastMessage)
+          ? `Hi ${req.firstName}, thanks for reaching out to ${req.practice}. To keep your health information private we don't discuss it by ${req.channel.toLowerCase()}. Your care team will reply in your patient portal today, or call you if that's easier.`
+          : `Hi ${req.firstName}, thanks for reaching out to ${req.practice}. ${
           /result/i.test(req.lastMessage) ? "Your results are in and your provider is reviewing them now. You'll get a portal message with their notes by end of day." :
           /move|reschedule|book|opening|saturday|session/i.test(req.lastMessage) ? "I can help with that. We have openings Tuesday at 3:15 PM or Wednesday at 10:00 AM. Which works better?" :
           /refill/i.test(req.lastMessage) ? "I've sent the refill request to your provider for approval. You'll get a text when it's at the pharmacy." :

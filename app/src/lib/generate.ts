@@ -238,6 +238,12 @@ export function generate(specialty: SpecialtyId): PracticeData {
     const pt = patients[(i * 5 + 2) % patients.length];
     const at = new Date(Date.now() - (i * 47 + 12) * 60000).toISOString();
     const msgs: Message[] = [];
+    // A refill request is for a drug the patient actually takes.
+    if (/refill/i.test(m.subject + m.body)) {
+      const med = cfg.meds.find((x) => m.body.toLowerCase().includes(x.split(" ")[0].toLowerCase()));
+      if (med && !pt.meds.includes(med)) pt.meds = [med, ...pt.meds.filter((x) => x !== "None")];
+      if (!pt.lastVisit) pt.lastVisit = daysAgo(64);
+    }
     if (i % 2 === 0) {
       msgs.push({ id: id("m"), dir: "out", channel: "sms", author: "ARIYA", body: `Reminder: your visit at ${cfg.practice} is confirmed. Reply C to confirm or R to reschedule.`, at: daysAgo(6, 9), ai: true });
       msgs.push({ id: id("m"), dir: "in", channel: "sms", author: pt.name, body: "C", at: daysAgo(6, 9, 4) });
@@ -246,7 +252,8 @@ export function generate(specialty: SpecialtyId): PracticeData {
     msgs.push({ id: id("m"), dir: "in", channel: m.channel, author: isVet ? pt.pet!.owner : pt.name, body: m.body, at });
     threads.push({
       id: id("th"), patientId: pt.id, subject: m.subject, messages: msgs, unread: i < 4 || !!m.priority, status: "open",
-      assignee: m.subject.toLowerCase().includes("bill") || m.subject.toLowerCase().includes("superbill") || m.subject.toLowerCase().includes("claim") ? "Billing" : m.priority ? "Nursing" : "Front desk",
+      // Route by what the message needs: billing to billing, symptoms and refills to nursing, results to the ordering provider.
+      assignee: /bill|superbill|claim/i.test(m.subject) ? "Billing" : m.priority || /refill|prior auth/i.test(m.subject + m.body) ? "Nursing" : /result|biopsy/i.test(m.subject) ? cfg.providers[0].name : "Front desk",
       priority: m.priority ?? "normal",
     });
   });

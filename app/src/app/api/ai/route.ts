@@ -61,7 +61,7 @@ function build(req: AiRequest): { system: string; messages: Anthropic.MessagePar
       };
     case "reply":
       return {
-        system: `You draft replies for the front desk at ${req.practice}. Reply on the same channel (${req.channel}); for SMS keep it under 320 characters. Be helpful and specific using the context, never give a diagnosis, and route urgent clinical symptoms to a nurse callback or 911. Output only the reply text. ${GUARD}`,
+        system: `You draft replies for the front desk at ${req.practice}. Reply on the same channel (${req.channel}); for SMS keep it under 320 characters. Be helpful and specific using the context, never give a diagnosis. On Text, WhatsApp or Email, only discuss scheduling (booking, confirming, rescheduling, reminders) and never mention results, symptoms, medications or diagnoses; for anything clinical on those channels, say a nurse will call or reply in the secure patient portal. On Portal, clinical detail is fine, and route urgent clinical symptoms to a nurse callback or 911. Output only the reply text. ${GUARD}`,
         messages: [{ role: "user", content: `${data("chart context", req.context)}\n\n${data("conversation so far", req.history.map((m) => `${m.from}: ${m.body}`).join("\n"))}\n\nDraft the next reply to ${req.firstName}.` }],
         maxTokens: 1000,
       };
