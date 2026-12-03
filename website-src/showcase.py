@@ -7,12 +7,12 @@ def _card(head, body, cls=""):
 
 CASES = [
     dict(key="scribe", tab="AI scribe", t="#FDE7F1", a="#F7B6D2",
-         lead="The note writes itself while you talk, with codes and orders ready to sign.",
+         lead="The scribe drafts the note while you talk. Codes and orders wait for your signature.",
          left=_card("<b>Live transcript</b><span class='uc-live'>● Recording</span>",
                     '<p class="q">"Any dizziness, chest pain, or shortness of breath?"</p><p class="a">"No, nothing like that. I\'m sleeping okay, maybe six hours."</p><p class="q">"For the fatigue, let\'s check a CBC, TSH and B12."</p>')),
     dict(key="booking", tab="Booking agent", t="#FDF5D2", a="#F3DE74",
-         lead="Voice and text agents book, move and fill visits around the clock.",
-         left=_card("<b>Text · Dan Ruiz</b><span class='muted'>11:48 pm</span>",
+         lead="A patient texts at midnight to move a visit, and gets an answer before they put the phone down.",
+         left=_card("<b>Text · Dan Whitaker</b><span class='muted'>11:48 pm</span>",
                     '<p class="in">Can I move Thursday to earlier in the week?</p><p class="out">Tuesday at 9:30 am with Dr. Lee is open. Want it?</p><p class="in">Yes please</p><p class="out">Done. See you Tuesday at 9:30.</p>')),
     dict(key="claims", tab="Claims and billing", t="#ECE6FB", a="#CDBDF6",
          lead="Codes flow from the note into a scrubbed claim, and denials come back with an appeal drafted.",
@@ -29,10 +29,10 @@ CASES = [
     dict(key="dispensing", tab="Dispensing", t="#DCEFD3", a="#A9D69B",
          lead="Send prescriptions, supplement protocols and products from the chart. Patients pay by text.",
          left=_card("<b>Protocol · Energy reset</b><span class='pill g'>Ordered</span>",
-                    '<ul class="uc-list"><li>Vitamin D3 5,000 IU<span>$24.00</span></li><li>Magnesium glycinate<span>$31.00</span></li><li>Omega-3 1,000 mg<span>$38.00</span></li></ul>')),
+                    '<ul class="uc-list"><li>Vitamin D3 5,000 IU<span>$23.40</span></li><li>Magnesium glycinate<span>$31.95</span></li><li>Omega-3 1,000 mg<span>$37.50</span></li></ul>')),
     dict(key="finance", tab="Bills and spend", t="#FDE7F1", a="#F7B6D2",
          lead="Vendor bills, cards and budgets live next to every visit and payment.",
-         left=_card("<b>Approve bill</b><span class='muted'>Henry Schein</span>",
+         left=_card("<b>Approve bill</b><span class='muted'>Tri-County Medical Supply</span>",
                     '<p>Matches PO #1042 and the packing slip. <mark>2 items</mark> back-ordered and left off the bill.</p><div class="uc-btns"><span class="ghost">Hold</span><span class="go">Approve $1,284.10</span></div>')),
     dict(key="ask", tab="Ask ARIYA", t="#ECE6FB", a="#CDBDF6",
          lead="Ask anything across the chart and the money, and let ARIYA take the next step.",
@@ -58,7 +58,7 @@ def showcase():
     panels = "".join(f'''<div class="uc-panel" role="tabpanel" id="ucp-{c["key"]}" aria-labelledby="uct-{c["key"]}" style="--t:{c["t"]};--a:{c["a"]}"{"" if c["key"] == DEFAULT else " hidden"}>
 <p class="uc-lead">{c["lead"]}</p><div class="uc-stage"><div class="uc-block">{BACK(c["key"])}</div><div class="uc-dev">{screen(UC_SHOT[c["key"]][0], "(max-width: 600px) 1px, (max-width: 900px) 90vw, 960px")}</div><div class="uc-ph">{mscreen(UC_SHOT[c["key"]][1], "(max-width: 600px) 70vw, 1px")}</div><div class="uc-fl l">{c["left"]}</div></div></div>''' for c in cases)
     return f'''<section class="band usecases fuc"><div class="wrap">
-<div class="shead"><p class="tagpill"><span>See it work</span></p><h2><span class="u-block">One platform.</span> <span class="u-subtle">Every job in the practice.</span></h2><p class="lead">Pick a workflow to see how ARIYA runs it. Real ARIYA screens with fictional sample data.</p></div>
+<div class="shead"><p class="tagpill"><span>See it work</span></p><h2><span class="u-block">Eight jobs from a normal day,</span> <span class="u-subtle">done in ARIYA.</span></h2><p class="lead">Pick a workflow to see how ARIYA runs it. Real ARIYA screens with fictional sample data.</p></div>
 <div class="uc" data-uc><div class="uc-tabs-wrap"><div class="uc-tabs" role="tablist" aria-label="ARIYA workflows">{tabs}</div></div>{panels}</div>
 </div></section>'''
 
@@ -91,7 +91,7 @@ def layers(backdrop):
 
 FEATURES = [
     ("Front desk", [("AI receptionist", "Answers calls and texts, books visits.", "crm"), ("Scheduling and booking", "Team calendars, online and AI-agent booking.", "ai-assistant"), ("Unified inbox", "Texts, calls, email and portal, together.", "crm"), ("Reminders and waitlist", "Confirms visits and fills open slots.", "ai-assistant"), ("Intake and consents", "Forms signed before the visit.", "crm"), ("Eligibility checks", "Coverage verified before arrival.", "rcm")]),
-    ("Clinical", [("Patient chart", "One coded record per patient.", "ehr"), ("Ambient AI scribe", "Talk to the patient, the note writes itself.", "ehr"), ("Specialty templates", "Your templates, filled from the visit.", "ehr"), ("Orders and labs", "Order, track and read results.", "ehr"), ("E-prescribing", "Prescriptions and refills from the chart.", "dispensing"), ("Telehealth", "Video visits inside the chart.", "ehr")]),
+    ("Clinical", [("Patient chart", "One coded record per patient.", "ehr"), ("Ambient AI scribe", "The note is drafted while you talk.", "ehr"), ("Specialty templates", "Your templates, filled from the visit.", "ehr"), ("Orders and labs", "Order, track and read results.", "ehr"), ("E-prescribing", "Prescriptions and refills from the chart.", "dispensing"), ("Telehealth", "Video visits inside the chart.", "ehr")]),
     ("Care and engagement", [("Patient portal", "Self-service for patients and families.", "ehr"), ("Recall campaigns", "Due and overdue patients, brought back.", "crm"), ("Reviews and reputation", "Happy patients, asked at the right time.", "crm"), ("Protocols", "Plans patients follow between visits.", "dispensing"), ("Supplement dispensary", "Products sent from the chart.", "dispensing"), ("Refills and auto-ship", "Reorders that run themselves.", "dispensing")]),
     ("Revenue", [("AI coding", "Codes suggested from the note.", "rcm"), ("Claims and clearinghouse", "Scrubbed claims, ERAs and status.", "rcm"), ("Denials and appeals", "Appeals drafted from the chart.", "rcm"), ("Patient payments", "Text-to-pay, cards on file, plans.", "rcm"), ("Memberships and packages", "Recurring plans and credits.", "rcm"), ("Practice storefront", "Retail and checkout in one cart.", "dispensing")]),
     ("Practice operations", [("Bills and AP", "Vendor bills approved and paid.", "ops-finance"), ("Cards and spend controls", "Limits per person and category.", "ops-finance"), ("Procurement and inventory", "Purchase orders and stock levels.", "ops-finance"), ("Reporting", "Live dashboards and accounting sync.", "ops-finance"), ("Ask ARIYA", "Answers across the chart and the money.", "ai-assistant"), ("Permissions and audit trail", "Roles, logs and two-step sign-in.", "ai-assistant")]),

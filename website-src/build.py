@@ -84,7 +84,7 @@ def header():
     for c in CATEGORIES:
         feats = " · ".join(f[0] for f in c["features"])
         pc += f'<a class="pcat" href="/platform/{c["slug"]}"><b>{dot(c["slug"])}{E(c["name"])}</b><span>{E(c["short"])}</span><em>{E(feats)}</em></a>'
-    plat = f'''<div class="mega mega-plat" id="m-plat"><div class="wrap">{feature_index("fx fx-mega")}<div class="mega-foot"><span class="muted small">Everything under one roof: one login, one patient timeline, one bill.</span><span class="btn-row"><a class="arrow" href="/replace-your-stack">What it replaces</a><a class="arrow" href="/roi">ROI calculator</a><a class="arrow" href="/try">Try the interactive demo</a></span></div></div></div>'''
+    plat = f'''<div class="mega mega-plat" id="m-plat"><div class="wrap">{feature_index("fx fx-mega")}<div class="mega-foot"><span class="muted small">All six products share one login and one patient chart.</span><span class="btn-row"><a class="arrow" href="/replace-your-stack">What it replaces</a><a class="arrow" href="/roi">ROI calculator</a><a class="arrow" href="/try">Try the interactive demo</a></span></div></div></div>'''
     return f'''<header class="hdr"><div class="wrap">
 <a class="logo" href="/" aria-label="{BRAND} home">{logo_html()}<span class="sr">{BRAND}</span></a>
 <nav class="nav" aria-label="Main">
@@ -164,7 +164,7 @@ def og_card(path, headline, kicker):
     d.multiline_text((80, 214), "\n".join(lines[:4]), font=f, fill="#1A2035", spacing=int(size * .16))
     d.rounded_rectangle((80, 520, 330, 580), radius=30, fill="#1A2035")
     bf = ImageFont.truetype(F + "Inter-Medium.otf", 24); d.text((205 - d.textlength("Book a demo", font=bf) / 2, 535), "Book a demo", font=bf, fill="white")
-    d.text((360, 535), "Your whole practice, under one roof." if path != "/" else "AI EHR, billing, CRM, dispensing and finance in one.", font=ImageFont.truetype(F + "Inter-Regular.otf", 26), fill="#4A5272")
+    d.text((360, 535), "EHR, billing and patient messaging in one system." if path != "/" else "AI EHR, billing, CRM, dispensing and finance in one.", font=ImageFont.truetype(F + "Inter-Regular.otf", 26), fill="#4A5272")
     im.save(fp, optimize=True)
     return f"{SITE}/og/{name}.png"
 
@@ -220,7 +220,7 @@ def player(scenes, label="Product walkthrough", real=False, device=False):
     sc = "".join(f'<div class="scene" data-cap="{E(cap)}">{ui.SCREENS[k]()}</div>' for k, cap in scenes)
     return f'''<div class="player" aria-label="{E(label)}"><div class="screen">{sc}</div><div class="pbar"><button type="button" aria-label="Play walkthrough"></button><span class="pcap"></span><span class="ptrack"><i></i></span></div></div>'''
 
-def ctaband(h="Run your whole practice under one roof.", p="Book a live walkthrough on your own workflows, or start a 14-day free trial today."):
+def ctaband(h="See it on your own schedule and payers.", p="Book a live walkthrough on your own workflows, or start a 14-day free trial today."):
     li = "".join(f'<li><span class="check"></span>{E(a)}</li>' for a, _ in OFFERS)
     return f'''<section class="ctawrap"><div class="wrap"><div class="ctaband"><h2>{E(h)}</h2><p class="lead">{E(p)}</p><div class="btn-row"><a class="btn btn-ghost" href="/trial">Start free trial</a><a class="btn btn-cta" href="/demo">Book a demo</a></div><ul>{li}</ul></div></div>{paint("footer", valley("cv"), "cta-scene")}</section>'''
 
@@ -269,7 +269,7 @@ def home():
     sizecards = "".join(f'<div class="fcard"><h3>{E(t)}</h3><p>{E(d)}</p></div>' for i, t, d in sizes)
     body = f'''
 <section class="fhero">{paint("hero-bg", valley("hv", house=True, mood="day"), "fhero-art", eager=True)}<div class="wrap">
-<a class="annc" href="/platform/ai-assistant"><b>New</b><span>Ready for agentic scheduling</span></a>
+<a class="annc" href="/platform/ai-assistant"><b>New</b><span>Patients' AI assistants can book with you</span></a>
 <h1>{E(HEADLINE)}<br class="m-hide"> <span class="u-subtle">{E(KICKER)}</span></h1>
 <p class="hero-sub">{E(SUBHEAD)}</p>
 <div class="hero-ctas"><a class="btn btn-cta" href="/demo">Book a demo <span class="kchip" aria-hidden="true">D</span></a><a class="btn btn-ghost" href="/try">Try the demo</a><a class="btn btn-text" href="/trial">Start free trial</a></div>
@@ -282,16 +282,14 @@ def home():
 {fs.control()}
 {fs.roles(screen)}
 <section class="fsec center"><div class="wrap">
-<span class="stag">Specialties</span>
-<h2>Built for your specialty and your size</h2>
-<p class="subtext">Templates, workflows and billing rules for each.</p>
+<h2>Pick your specialty</h2>
+<p class="subtext">Each page shows the templates and billing rules we set up for it.</p>
 <div class="chips c chips-all">{chips}</div>
 <div class="crow four">{sizecards}</div>
 </div></section>
-<section class="fsec center"><div class="wrap">
-<span class="stag">Switching</span>
-<h2>Switching is free. We do the work.</h2>
-<p class="subtext">We migrate your data and train every role. You keep seeing patients.</p>
+<section class="fsec"><div class="wrap">
+<h2>We move your data for you</h2>
+<p class="subtext">Charts, balances and appointments come across before go-live, at no charge. You keep seeing patients that week.</p>
 <div class="crow three">{steps}</div>
 <p style="margin-top:36px"><a class="btn btn-ghost" href="/switch">How switching works</a></p>
 </div></section>
@@ -304,7 +302,7 @@ def home():
 <h2 style="text-align:center">Questions practice owners ask</h2>
 <div class="faq" style="margin-top:28px">{home_faq()}</div>
 </div></section>
-{ctaband("Finish the day when the last patient leaves.", "Book a 30-minute walkthrough on your own workflows. We'll map the tools you use today, show you what moves, and plan your free migration.")}'''
+{ctaband("Try it on a real day in your clinic.", "Book a 30-minute walkthrough on your own workflows. We'll map the tools you use today, show you what moves, and plan your free migration.")}'''
     soft = {"@context": "https://schema.org", "@type": "SoftwareApplication", "name": BRAND, "applicationCategory": "BusinessApplication", "applicationSubCategory": "Medical practice management and EHR software", "operatingSystem": "Web, iOS, Android", "url": SITE + "/", "description": SUBHEAD, "publisher": {"@id": SITE + "/#org"},
             "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD", "description": "14-day free trial"}, "featureList": [c["name"] for c in CATEGORIES] + ["Agentic scheduling", "Free data migration"]}
     site_ld = {"@context": "https://schema.org", "@type": "WebSite", "name": BRAND, "url": SITE + "/", "publisher": {"@id": SITE + "/#org"}}
@@ -361,7 +359,7 @@ def category(c):
 <section class="phead"><div class="wrap"><div><div class="crumbs"><a href="/">Home</a> / Platform</div><h1 style="font-size:clamp(38px,5vw,60px)">{E(c["name"])}</h1><p class="kicker" style="font-size:22px;color:var(--teal2);margin-top:14px">{E(c["short"])}</p><p class="lead">{E(c["lead"].split(". ")[0])}.</p>
 <div class="btn-row"><a class="btn btn-cta" href="/demo">Book a demo</a><a class="btn btn-ghost" href="/try">Try the demo</a></div></div>
 <div class="stage shot-stage t-{c["slug"]}">{paint(CAT_PAINT[c["slug"]], "", "stage-art", sizes="(max-width: 860px) 92vw, 640px", eager=True)}{screen(CAT_SHOT[c["slug"]][0], "(max-width: 860px) 86vw, 560px")}</div></div></section>
-<section class="fsec center"><div class="wrap"><span class="stag">What's included</span><h2>{E(c["short"])}, feature by feature</h2><p class="subtext">{E(c["problem"].split(". ")[0])}. Not anymore.</p>{fs.explorer([(E(n), E(d), FEAT_SHOT[c["slug"]][k]) for k, (n, d) in enumerate(c["features"])], screen, c["name"] + " features")}</div></section>
+<section class="fsec center"><div class="wrap"><span class="stag">What's included</span><h2>{E(c["short"])}, feature by feature</h2><p class="subtext">Pick a feature to see it in the app.</p>{fs.explorer([(E(n), E(d), FEAT_SHOT[c["slug"]][k]) for k, (n, d) in enumerate(c["features"])], screen, c["name"] + " features")}</div></section>
 <section class="band"><div class="wrap"><h2>Popular with</h2><p class="lead" style="margin-top:10px">Specialties that lean on {E(c["name"].lower() if c["slug"] != "ehr" else "the EHR")} every day.</p><div class="chips" style="margin-top:20px">{"".join(f'<a class="chip" href="/specialties/{k}">{E(next(x["name"] for x in SPECIALTIES if x["slug"] == k))}</a>' for k in CAT_SPECS[c["slug"]])}<a class="chip more" href="/specialties">All specialties</a></div></div></section>
 <section class="band"><div class="wrap"><div class="feat rev"><div class="stack"><h2>Under one roof with the rest</h2><p class="lead">Same patient, same record, no re-keying.</p><div class="chips" style="margin-top:18px">{others}</div></div><div class="dv-pad">{screen("chart", "(max-width: 860px) 86vw, 560px")}</div></div></div></section>
 <section class="band cream"><div class="wrap" style="max-width:900px"><h2>{E(c["name"])} FAQ</h2><div class="faq" style="margin-top:20px">{"".join(f"<details><summary>{E(q)}</summary><p>{E(a)}</p></details>" for q, a in CAT_FAQ[c["slug"]])}</div></div></section>
@@ -403,13 +401,13 @@ def specialty(s):
     money = "Memberships, packages, deposits, superbills and retail, all in one checkout." if s["cash"] else "Eligibility, coding, claims, denials and patient balances, handled from the visit."
     body = f'''
 <section class="phead"><div class="wrap"><div><div class="crumbs"><a href="/">Home</a> / <a href="/specialties">Specialties</a> / {E(s["group"])}</div>
-<h1 style="font-size:clamp(36px,5vw,58px)">{E(s["name"])} EHR and practice software <span class="u-subtle">that runs the whole practice</span></h1><p class="lead">{E(s["hero"])} Your EHR, billing, patient messages, prescribing, payments and finances, all under one roof.</p>
+<h1 style="font-size:clamp(36px,5vw,58px)">{E(s["name"])} EHR and practice software <span class="u-subtle">for the whole practice</span></h1><p class="lead">{E(s["hero"])} The chart, billing, patient texts and prescribing share one record.</p>
 <div class="btn-row"><a class="btn btn-cta" href="/demo?specialty={s["slug"]}">Book a demo</a><a class="btn btn-ghost" href="/trial">Start free trial</a></div></div>
 <div class="phead-img painted">{paint("pagehead", valley("sp", house=True, mood="day"), "ph-bg", sizes="(max-width: 900px) 100vw, 640px")}<div class="float">{ui.timeline(meta=s["name"] + " · sample patient", visit=s["workflows"][0])}</div></div></div></section>
-<section class="band"><div class="wrap"><h2>Sound familiar?</h2><div class="pains" style="margin-top:28px">{pains}</div></div></section>
+<section class="band"><div class="wrap"><h2>Where the time goes now</h2><div class="pains" style="margin-top:28px">{pains}</div></div></section>
 <section class="band cream"><div class="wrap"><div class="feat"><div class="stack"><h2>Built for how {E(s["name"].split(" and ")[0].lower())} works</h2><ul>{wf}<li><span><b>Getting paid:</b> {money}</span></li></ul><p style="margin-top:20px"><a class="arrow" href="/try">Try the {E(s["name"].lower())} demo</a></p><p class="muted" style="margin-top:8px">Switching from another system? See <a href="/switch">how free migration works</a> or <a href="/compare">compare {BRAND} with other platforms</a>.</p></div>
 <div>{player([("scribe","The scribe writes your " + s["name"].lower() + " note"),("timeline","Every visit, message and payment in one timeline"),("claims" if not s["cash"] else "payment","Getting paid, automatically"),("assistant","Ask ARIYA about your practice")], s["name"] + " walkthrough")}</div></div></div></section>
-<section class="fsec center"><div class="wrap"><span class="stag">Everything under one roof</span><h2>One platform for your whole {E(s["name"].split(" and ")[0].lower() if s["slug"] != "ent" else "ENT")} practice</h2>{fs.explorer([(E(CAT[k]["name"]), E(CAT[k]["short"]), CAT_SHOT[k][0]) for k in cats], screen, "ARIYA products")}<div class="chips c" style="margin-top:32px">{"".join(f'<a class="chip" href="/platform/{k}">{E(CAT[k]["name"])}</a>' for k in cats)}</div></div></section>
+<section class="fsec center"><div class="wrap"><span class="stag">The rest of ARIYA</span><h2>Everything else your {E(s["name"].split(" and ")[0].lower() if s["slug"] != "ent" else "ENT")} practice runs on</h2>{fs.explorer([(E(CAT[k]["name"]), E(CAT[k]["short"]), CAT_SHOT[k][0]) for k in cats], screen, "ARIYA products")}<div class="chips c" style="margin-top:32px">{"".join(f'<a class="chip" href="/platform/{k}">{E(CAT[k]["name"])}</a>' for k in cats)}</div></div></section>
 <section class="band cream"><div class="wrap"><h3>Related specialties</h3><div style="margin-top:22px">{spec_tiles(rel)}</div></div></section>
 <section class="band"><div class="wrap"><h2>Guides for {E(s["name"].lower() if s["slug"]!="ent" else s["name"])} practices</h2><div class="pgrid" style="margin-top:24px">{"".join(post_card(p) for p in spec_posts(s))}</div></div></section>
 <section class="band cream"><div class="wrap" style="max-width:900px"><h2>{E(s["name"])} software FAQ</h2><div class="faq" style="margin-top:20px">{spec_faq(s)}</div></div></section>
@@ -418,7 +416,7 @@ def specialty(s):
     ttl = f"{nm} EHR and practice software | {BRAND}"
     if len(ttl) > 60: ttl = f"{nm} EHR software | {BRAND}"
     page(f"/specialties/{s['slug']}", ttl, body,
-         f"{s['hero']} {BRAND} brings the EHR, AI scribe, {'payments, memberships' if s['cash'] else 'billing'}, patient messaging and finances for {nm.lower() if s['slug']!='ent' else nm} under one roof.",
+         f"{s['hero']} {BRAND} brings the EHR, AI scribe, {'payments, memberships' if s['cash'] else 'billing'}, patient messaging and finances for {nm.lower() if s['slug']!='ent' else nm} in one system.",
          crumbs=[("Specialties", "/specialties"), (nm, f"/specialties/{s['slug']}")], image=None, priority=0.8)
 
 def specialties_index():
@@ -426,13 +424,13 @@ def specialties_index():
     for g in GROUPS:
         items = [s for s in SPECIALTIES if s["group"] == g]
         secs += f'<section class="band {"cream" if GROUPS.index(g)%2 else ""}"><div class="wrap"><h2 style="font-size:clamp(28px,3vw,40px)">{E(g)}</h2><div style="margin-top:24px">{spec_tiles(items)}</div></div></section>'
-    body = f'''<section class="phead"><div class="wrap"><div><div class="crumbs"><a href="/">Home</a> / Specialties</div><h1 style="font-size:clamp(38px,5vw,60px)">Every specialty, under one roof</h1><p class="lead">From primary care and cardiology to med spas, functional medicine and veterinary clinics. Licensed and cash-pay practices run on the same platform, with templates and workflows for each.</p><div class="btn-row"><a class="btn btn-cta" href="/demo">Book a demo</a></div></div><div class="phead-img painted">{paint("pagehead", valley("tm", house=True, mood="dawn"), "ph-bg", sizes="(max-width: 900px) 100vw, 640px")}</div></div></section>{secs}{ctaband()}'''
+    body = f'''<section class="phead"><div class="wrap"><div><div class="crumbs"><a href="/">Home</a> / Specialties</div><h1 style="font-size:clamp(38px,5vw,60px)">Software for 41 specialties</h1><p class="lead">From primary care and cardiology to med spas, functional medicine and veterinary clinics. Licensed and cash-pay practices run on the same platform, with templates and workflows for each.</p><div class="btn-row"><a class="btn btn-cta" href="/demo">Book a demo</a></div></div><div class="phead-img painted">{paint("pagehead", valley("tm", house=True, mood="dawn"), "ph-bg", sizes="(max-width: 900px) 100vw, 640px")}</div></div></section>{secs}{ctaband()}'''
     page("/specialties", f"EHR and practice software for every specialty | {BRAND}", body, "Practice management and EHR software for 41 specialties, from primary care, cardiology and dermatology to med spas, functional medicine and veterinary clinics.", crumbs=[("Specialties", "/specialties")], priority=0.9)
 
 def demo_page():
     opts = "".join(f'<option value="{s["slug"]}">{E(s["name"])}</option>' for s in SPECIALTIES)
     body = f'''<section class="phead formpage"><div class="wrap" style="align-items:start">
-<div class="stack"><h1 style="font-size:clamp(38px,5vw,58px)">Book a live walkthrough</h1><p class="lead">30 minutes with a product expert, on your own workflows. We'll show you your whole practice under one roof, and plan your free data migration.</p>
+<div class="stack"><h1 style="font-size:clamp(38px,5vw,58px)">Book a live walkthrough</h1><p class="lead">30 minutes with a product expert, on your own workflows. We'll walk through a day in your practice, and plan your free data migration.</p>
 <ul class="after" style="padding:0;list-style:none;display:grid;gap:14px;margin-top:24px">{"".join(f'<li style="display:flex;gap:12px"><span class="check"></span><div><b>{E(a)}</b><div class="muted">{E(b)}</div></div></li>' for a,b in OFFERS)}</ul>
 <p class="muted after" style="margin-top:24px">Prefer to explore alone? <a href="/try">Try the interactive demo</a> or <a href="/trial">start a free trial</a>.</p></div>
 <div class="formcard"><form id="book-form" class="stack" novalidate><input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
@@ -482,7 +480,7 @@ def pricing_page():
 <section class="band"><div class="wrap"><div class="plans">
 <div class="plan"><h3>Essentials</h3><div class="price">$199<small> /provider/mo</small></div><p class="muted">For solo and small practices.</p><ul><li>AI EHR and ambient scribe</li><li>Scheduling and patient portal</li><li>Unified inbox</li><li>E-prescribing and dispensing</li></ul><a class="btn btn-ghost" href="/trial">Start free trial</a></div>
 <div class="plan hot"><h3>Practice</h3><div class="price">$349<small> /provider/mo</small></div><p class="muted">Most popular. Everything to run and grow.</p><ul><li>Everything in Essentials</li><li>Revenue cycle and claims</li><li>CRM, re-engagement and campaigns</li><li>AI receptionist and agentic scheduling</li></ul><a class="btn btn-cta" href="/demo">Book a demo</a></div>
-<div class="plan"><h3>Complete</h3><div class="price">$499<small> /provider/mo</small></div><p class="muted">The whole practice under one roof.</p><ul><li>Everything in Practice</li><li>Ops and finance: AP, cards, spend</li><li>Procurement and vendor management</li><li>Multi-location reporting</li></ul><a class="btn btn-ghost" href="/demo">Talk to us</a></div>
+<div class="plan"><h3>Complete</h3><div class="price">$499<small> /provider/mo</small></div><p class="muted">For groups that also want AP and purchasing in ARIYA.</p><ul><li>Everything in Practice</li><li>Ops and finance: AP, cards, spend</li><li>Procurement and vendor management</li><li>Multi-location reporting</li></ul><a class="btn btn-ghost" href="/demo">Talk to us</a></div>
 </div><p class="note">Sample pricing for this preview; final pricing to be confirmed.</p></div></section>
 <section class="band cream"><div class="wrap"><div class="feat"><div class="stack"><h2>What a practice like yours would pay</h2><p class="lead">A three-provider practice on the Practice plan pays $1,047 a month for the EHR and ambient scribe, billing and claims, the unified inbox and campaigns, and the AI receptionist and booking agents. Add up what you pay today for those tools, then compare.</p><p><a class="btn btn-ghost" href="/roi">Compare with your current tools</a></p><p class="note">Sample pricing for this preview.</p></div>
 <div class="wcard"><h3>Included in every plan</h3><ul class="incl">{"".join(f'<li><span class="check"></span>{t}</li>' for t in ["Free data migration from your current systems", "Onboarding and training for every role", "A signed BAA with every workspace", "Sample-data workspace to explore before you switch", "14-day free trial, no credit card"])}</ul></div></div></div></section>
@@ -492,7 +490,7 @@ def pricing_page():
 <details><summary>Do I need a credit card for the trial?</summary><p>No. The 14-day trial is self-serve and free. You only add payment details if you decide to continue.</p></details>
 <details><summary>How do payments and processing work?</summary><p>Patient payments, claims and vendor payments run through {BRAND}. Card processing is billed at a transparent per-transaction rate.</p></details>
 <details><summary>Do I pay extra for the AI?</summary><p>The ambient scribe and AI coding suggestions are in every plan. The AI receptionist and booking agents are part of the Practice plan and above.</p></details>
-<details><summary>Can I use only part of the platform?</summary><p>Yes. Start with the parts you need and turn on the rest when you're ready. It's all already under one roof.</p></details>
+<details><summary>Can I use only part of the platform?</summary><p>Yes. Start with the parts you need and turn on the rest when you're ready. Everything is already on the same chart, so nothing needs migrating later.</p></details>
 </div></div></section>{ctaband()}'''
     page("/pricing", f"EHR and practice software pricing | {BRAND}", body, "Simple per-provider pricing for the whole practice platform: EHR and scribe, billing, CRM, dispensing, finance and AI assistant. Free migration and a 14-day trial.", crumbs=[("Pricing", "/pricing")], priority=0.8)
 
@@ -516,7 +514,7 @@ def switch_page():
 def company_page():
     body = f'''<section class="phead"><div class="wrap"><div><h1 style="font-size:clamp(38px,5vw,60px)">Why we're building {BRAND}</h1><p class="lead">Practices run on 10 to 20 disconnected tools. Every handoff between them costs time, money and attention that should go to patients. We believe a practice should run on one platform, with one record and one AI that sees it all.</p></div><div class="phead-img painted">{paint("pagehead", valley("tm", house=True, mood="dawn"), "ph-bg", sizes="(max-width: 900px) 100vw, 640px")}</div></div></section>
 <section class="band"><div class="wrap grid g3">
-<div class="stack"><h3>Everything under one roof</h3><p class="muted">The clinical record, the patient relationship and the money belong in one system.</p></div>
+<div class="stack"><h3>One chart for all of it</h3><p class="muted">When the note, the messages and the payments sit on one record, nobody copies them between systems.</p></div>
 <div class="stack"><h3>AI-native from day one</h3><p class="muted">Not AI added to old software. ARIYA is built around agents that do the work.</p></div>
 <div class="stack"><h3>Every kind of practice</h3><p class="muted">From primary care and specialty medicine to med spas, wellness clinics and veterinary.</p></div>
 </div></section>
