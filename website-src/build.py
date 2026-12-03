@@ -267,8 +267,8 @@ TOOLS = ["EHR", "AI scribe", "Billing", "Clearinghouse", "Patient CRM", "Texting
 HOME_FAQ = [
     (f"What is {BRAND}?", f"{BRAND} is an AI-native platform that runs a medical practice on one patient record: the EHR with an ambient AI scribe, billing and claims, a patient CRM with a unified inbox, e-prescribing and dispensing, practice finances, and AI agents that answer and book."),
     (f"Who is {BRAND} for?", f"Independent practices, from a solo provider to multi-location groups, across {len(SPECIALTIES)} specialties. It works for insurance-based practices, cash-pay clinics and hybrids, with memberships, packages and retail alongside claims."),
-    (f"How much does {BRAND} cost?", "$149 per practitioner, per month, for the whole platform. Data migration and onboarding are free, and there is a 14-day free trial."),
-    (f"Do I pay extra for the AI?", "No. The ambient scribe and AI coding suggestions are part of the $149."),
+    (f"How much does {BRAND} cost?", "$149 per practitioner, per month, for the whole platform. Voice AI is the one add-on, billed by usage in credits. Data migration and onboarding are free, and there is a 14-day free trial."),
+    (f"Do I pay extra for the AI?", "Only for voice AI, which is billed by usage in credits. The ambient scribe, AI coding suggestions, the assistant and the text and chat agents are part of the $149."),
     (f"How hard is it to switch?", "We do the work. Our team exports your patients, charts, documents, balances and appointments from your current systems, imports them, and trains each role before go-live. We agree a go-live date with you on your walkthrough, based on how much data you have and how many tools you're replacing."),
     (f"Is {BRAND} HIPAA compliant?", "Arrow is in preview and holds sample data only, so no real patient data should go in yet. Before launch, every workspace gets a signed Business Associate Agreement, encrypted HIPAA-eligible hosting, role-based access with audit logs, and two-step sign-in."),
     (f"Does the AI make clinical decisions?", "No. The scribe drafts notes, suggests codes and queues orders, and a clinician reviews and signs everything. AI drafts are never sent or filed without a person's approval."),
@@ -508,7 +508,7 @@ def trial_page():
 PRICE = 149
 CHK = lp.si("check", "ok")
 INCLUDED = [("AI EHR and ambient scribe", "pen", "note"), ("Revenue cycle and claims", "dollar", "bill"), ("Patient CRM and inbox", "msg", "info"),
-            ("Prescribing and dispensing", "pill", "med"), ("Ops and finance", "bank", "ok"), ("AI assistant and booking agents", "spark", "blue")]
+            ("Prescribing and dispensing", "pill", "med"), ("Ops and finance", "bank", "ok"), ("AI assistant and chat agents", "spark", "blue")]
 REPLACES = [("EHR and scribe", "pen", "note"), ("Billing and clearinghouse", "dollar", "bill"), ("Texting and phones", "msg", "info"), ("Online booking", "cal", "blue"),
             ("Patient portal", "person", "blue"), ("E-prescribing", "pill", "med"), ("Bill pay and cards", "bank", "ok"), ("Reporting", "pct", "ok")]
 
@@ -525,17 +525,17 @@ def pricing_page():
 <div class="pc-l"><p class="pc-k">Practitioners</p><div class="pc-step"><button type="button" data-d="-1" aria-label="Fewer practitioners">−</button><output id="pc-n" aria-live="polite">3</output><button type="button" data-d="1" aria-label="More practitioners">+</button></div>
 <p class="pc-k">Every workspace gets</p><ul class="pc-inc">{inc}</ul></div>
 <div class="pc-r"><p class="pc-k">Monthly total</p><p class="pc-tot"><span id="pc-tot">${3 * PRICE:,}</span><small>/mo</small></p>
-<dl class="pc-li"><dt id="pc-line">${PRICE} × 3 practitioners</dt><dd id="pc-sub">${3 * PRICE:,}</dd><dt>Data migration</dt><dd>$0</dd><dt>Onboarding and training</dt><dd>$0</dd><dt>Signed BAA</dt><dd>Included</dd></dl>
+<dl class="pc-li"><dt id="pc-line">${PRICE} × 3 practitioners</dt><dd id="pc-sub">${3 * PRICE:,}</dd><dt>Data migration</dt><dd>$0</dd><dt>Onboarding and training</dt><dd>$0</dd><dt>Signed BAA</dt><dd>Included</dd><dt>Voice AI calls</dt><dd>Usage credits</dd></dl>
 <p class="sx-btns pc-b"><a class="lbtn" href="/demo">Book a demo{lp.ARROW}</a><a class="sx-ghost" href="/trial">Start 14-day free trial</a></p>
-<p class="pc-note">Payment processing is billed separately.</p></div></div></section>
-<section class="sx-sec"><div class="sx-head"><h2>What the ${PRICE} covers</h2><p>One plan. Every part of Arrow works on the same patient record.</p></div><div class="rps rps3">{areas}</div></section>
+<p class="pc-note">Voice AI is billed by usage in credits. Payment processing is billed separately.</p></div></div></section>
+<section class="sx-sec"><div class="sx-head"><h2>What the ${PRICE} covers</h2><p>One plan. Every part of Arrow works on the same patient record.</p></div><div class="rps rps3">{areas}</div><p class="pc-x">{lp.si("vm", "info tile")}<span><b>Voice AI is the one add-on.</b> The voice agent that answers and places phone calls uses credits, billed by usage on top of the ${PRICE}.</span></p></section>
 <section class="sx-sec"><div class="sx-head"><h2>One bill instead of these</h2><p>Add up what you pay for these today, then compare. <a href="/roi">Use the calculator</a>.</p></div><div class="rps">{rep}</div></section>
 <section class="sx-sec sx-faq"><h2>Pricing questions</h2><div class="faq">
 <details><summary>Who counts as a practitioner?</summary><p>Each clinician who sees patients and signs notes in {BRAND}.</p></details>
 <details><summary>Is {BRAND} HIPAA compliant?</summary><p>{BRAND} is in preview and runs on sample data today. Before launch, every workspace gets a signed BAA, encrypted hosting, role-based access and audit logs.</p></details>
 <details><summary>How does the free data migration work?</summary><p>Our team exports your patients, charts, documents, balances and appointments from your current systems, maps them and imports them before go-live. There is no charge.</p></details>
 <details><summary>How do payments and processing work?</summary><p>Patient payments, claims and vendor payments run through {BRAND}. Card processing is billed separately, per transaction.</p></details>
-<details><summary>Do I pay extra for the AI?</summary><p>No. The ambient scribe and AI coding suggestions are part of the ${PRICE}.</p></details>
+<details><summary>Do I pay extra for the AI?</summary><p>Only for voice AI. The ambient scribe, AI coding suggestions, the assistant and the text and chat agents are part of the ${PRICE}. The voice agent that answers and places phone calls uses credits, billed by usage.</p></details>
 <details><summary>{E(HOME_FAQ[-1][0])}</summary><p>{E(HOME_FAQ[-1][1])}</p></details>
 </div></section>{ctaband("See what Arrow would cost your practice.")}'''
     page("/pricing", f"EHR and practice software pricing | {BRAND}", body, f"${PRICE} per practitioner per month for the whole practice platform: EHR and scribe, billing, CRM, dispensing, finance and AI assistant. Free data migration and a 14-day free trial.", crumbs=[("Pricing", "/pricing")], priority=0.8)
@@ -557,15 +557,40 @@ def switch_page():
 </div></div></section>{ctaband()}'''
     page("/switch", f"Switch EHRs with free data migration | {BRAND}", body, "Switching EHRs is free with Arrow. We migrate your patients, charts, documents, balances and schedules, and train your team before go-live.", crumbs=[("Switching", "/switch")], priority=0.8)
 
+# About page slots. Fill these from the founder's own details; nothing renders until they are set.
+FOUNDER = None   # e.g. dict(name="", role="Founder and CEO", photo="/img/team/<file>.webp", bio="")
+ADDRESS = None   # e.g. "Street, City, State ZIP"
+EMAIL = "hello@runonarrow.com"
+
 def company_page():
-    body = f'''<section class="phead"><div class="wrap"><div><h1 style="font-size:clamp(38px,5vw,60px)">Why we're building {BRAND}</h1><p class="lead">Practices run on 10 to 20 disconnected tools. Every handoff between them costs time, money and attention that should go to patients. We believe a practice should run on one platform, with one record and one AI that sees it all.</p></div><div class="phead-img painted">{paint("pagehead", valley("tm", house=True, mood="dawn"), "ph-bg", sizes="(max-width: 900px) 100vw, 640px")}</div></div></section>
-<section class="band"><div class="wrap grid g3">
-<div class="stack"><h3>One chart for all of it</h3><p class="muted">When the note, the messages and the payments sit on one record, nobody copies them between systems.</p></div>
-<div class="stack"><h3>AI-native from day one</h3><p class="muted">Not AI added to old software. Arrow is built around agents that do the work.</p></div>
-<div class="stack"><h3>Every kind of practice</h3><p class="muted">From primary care and specialty medicine to med spas, wellness clinics and veterinary.</p></div>
+    mail = f'<a href="mailto:{EMAIL}">{EMAIL}</a>'
+    founder = ""
+    if FOUNDER:
+        f = FOUNDER
+        founder = (f'<section class="sx-sec sx-row co-f"><div class="co-ph"><img src="{E(f["photo"])}" alt="{E(f["name"])}" width="480" height="560" loading="lazy" decoding="async"></div>'
+                   f'<div><p class="sx-eye">Who builds {BRAND}</p><h2>{E(f["name"])}</h2><p class="co-role">{E(f["role"])}</p><p class="co-bio">{E(f["bio"])}</p></div></section>')
+    addr = f'<dt>Address</dt><dd>{E(ADDRESS)}</dd>' if ADDRESS else ""
+    body = f'''
+<section class="sx-hero"><div class="sx-hc">
+<p class="sx-eye">About {BRAND}</p>
+<h1 class="sx-h1">We started at the center: the chart.</h1>
+<p class="sx-sub">Then we built the rest of the practice around it, on one record.</p></div></section>
+<section class="sx-sec co-story"><div class="co-txt">
+<p>Most independent practices run on a stack of tools that were never meant to work together. An EHR, a billing system, a texting app, a phone service, a patient portal, and spreadsheets for the money. Every handoff between them is a place where time slips and revenue leaks.</p>
+<p>So we started at the center. We rebuilt the EHR from the ground up as an AI-native system, then put the patient CRM, the revenue cycle, prescribing and the practice finances on the same record. A patient's first call, the visit note, the claim and the final payment are one connected history, with nothing copied between systems.</p>
+<p>The aim is plain: give clinicians and the people who run the practice their time back, so it goes to patients instead of paperwork.</p>
+<p class="co-now">{BRAND} is in preview today and runs on sample data. You can <a href="/try">click through the app</a> or <a href="/demo">book a walkthrough</a>.</p>
 </div></section>
-<section class="band cream" id="contact"><div class="wrap"><div class="feat"><div class="stack"><h2>Get in touch</h2><p class="lead">The fastest way to reach us is to book a walkthrough. We reply to every request within one business day.</p><div class="btn-row"><a class="btn btn-cta" href="/demo">Book a demo</a></div></div><div class="formcard"><p class="muted">Sales and partnerships</p><p style="font-size:20px;margin-top:6px">hello@ariya.example</p><p class="muted" style="margin-top:16px">Support for customers</p><p style="font-size:20px;margin-top:6px">support@ariya.example</p><p class="note">Placeholder addresses until the domain is set.</p></div></div></div></section>'''
-    page("/company", f"About {BRAND}", body, "Why we're building Arrow: one AI-native platform that replaces the 15-tool stack medical practices run on today.", crumbs=[("Company", "/company")], priority=0.5)
+<section class="sx-sec"><div class="rps rps3">
+<div class="rp co-p">{lp.si("doc", "note tile")}<b>One record for all of it</b><span>When the note, the messages and the payments sit on one record, nobody retypes them.</span></div>
+<div class="rp co-p">{lp.si("spark", "blue tile")}<b>AI-native, not AI added on</b><span>The scribe and agents draft the work. A person reviews and signs.</span></div>
+<div class="rp co-p">{lp.si("person", "ok tile")}<b>Every kind of practice</b><span>From primary care and dental to surgery centers, med spas and veterinary clinics.</span></div>
+</div></section>
+{founder}
+<section class="sx-sec co-c" id="contact"><div class="sx-head"><h2>Get in touch</h2><p>Sales, support, partnerships and security reports all go to one inbox.</p></div>
+<dl class="co-dl"><dt>Email</dt><dd>{mail}</dd>{addr}<dt>Demo</dt><dd><a href="/demo">Book a walkthrough</a></dd></dl></section>
+{ctaband()}'''
+    page("/company", f"About {BRAND}", body, "Why we're building Arrow: we started with the EHR, rebuilt it AI-native, and put the CRM, revenue cycle and practice finances on the same record.", crumbs=[("Company", "/company")], priority=0.5)
 
 def legal(path, title):
     body = f'''<section class="band"><div class="wrap" style="max-width:780px"><h1 style="font-size:44px">{title}</h1><p class="lead" style="margin-top:18px">This page is a placeholder for the preview site. The final {title.lower()} will be published before launch.</p><p style="margin-top:18px">{BRAND} collects only the business contact details you submit in our forms, to respond to your request. We do not collect patient data on this website.</p></div></section>'''
