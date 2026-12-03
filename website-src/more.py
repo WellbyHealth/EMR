@@ -149,7 +149,7 @@ def build(g):
 <div class="field"><label for="r-chartcut">Charting time saved by the scribe (%)</label><input id="r-chartcut" type="number" min="0" max="100" value="40"></div>
 <div class="field"><label for="r-rekeycut">Re-keying time saved by one record (%)</label><input id="r-rekeycut" type="number" min="0" max="100" value="50"></div></div></details></div>
 </div>
-<aside class="roi-out" aria-live="polite"><div class="roi-card"><span class="ptag" style="background:#2c2826;color:#d9ddff">Your estimate</span>
+<aside class="roi-out" aria-live="polite"><div class="roi-card"><span class="ptag" style="background:var(--ariya-blue);color:#fff">Your estimate</span>
 <div class="roi-big"><small>Estimated yearly savings</small><b id="o-net">$0</b></div>
 <dl><div><dt>Tools you'd replace</dt><dd id="o-tools">$0</dd></div><div><dt>Provider time recovered</dt><dd id="o-prov">$0</dd></div><div><dt>Staff time recovered</dt><dd id="o-staff">$0</dd></div><div><dt>{BRAND} subscription</dt><dd id="o-ariya">$0</dd></div></dl>
 <p class="roi-hours"><b id="o-hours">0</b> hours a year back for your team</p>
@@ -210,7 +210,7 @@ def build(g):
     # ---------------- customers (sample, noindex)
     st = ""
     for s in STORIES:
-        st += f'''<article class="story"><div class="story-img"><img src="{img(s["img"], 900)}" alt="" loading="lazy" decoding="async" width="900" height="700"></div><div class="story-body"><span class="ptag">Sample story · illustrative</span><h2>{E(s["practice"])}</h2>
+        st += f'''<article class="story"><div class="story-img">{g["painted"]({"functional-medicine": "card-olive", "med-spa": "feat-sunset", "primary-care": "feat-sky"}.get(s["slug"], "feat-valley"), {"functional-medicine": "pharmacy", "med-spa": "schedule", "primary-care": "visit"}.get(s["slug"], "today"))}</div><div class="story-body"><span class="ptag">Sample story · illustrative</span><h2>{E(s["practice"])}</h2>
 <div class="grid g2" style="margin-top:20px"><div><h3 class="h4">Before</h3><ul>{"".join(f"<li>{E(x)}</li>" for x in s["before"])}</ul></div><div><h3 class="h4">With {BRAND}</h3><ul>{"".join(f"<li>{E(x)}</li>" for x in s["after"])}</ul></div></div>
 <blockquote>“{E(s["quote"])}”<cite>{E(s["who"])}</cite></blockquote></div></article>'''
     body = head("How practices run on one roof", f"These are illustrative sample stories that show how {BRAND} is designed to work. They are composites, not real customers, and include no real results.", [("Customers", "/customers")]) + f'<section class="band"><div class="wrap stories">{st}</div></section>{ctaband("Be one of our first practices.", "Book a live walkthrough, or start a 14-day free trial.")}'

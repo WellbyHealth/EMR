@@ -14,11 +14,12 @@ import fsections as fs
 from devices import laptop, tablet, phone, imac, studio, screen, screen_img
 
 OUT = sys.argv[1] if len(sys.argv) > 1 else "dist"
+import subprocess; subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "brand", "sync.py")], check=True)
 SRC = os.path.dirname(os.path.abspath(__file__))
 E = html.escape
 CAT = {c["slug"]: c for c in CATEGORIES}
-DOT = {"ehr": ("var(--mint2)", "var(--teal)", "EH"), "rcm": ("var(--peri2)", "#4544b8", "$"), "crm": ("var(--blush)", "var(--plum)", "CR"),
-       "dispensing": ("#f3ead8", "#7a5a1e", "RX"), "ops-finance": ("#e6efe1", "#3d6b2f", "OP"), "ai-assistant": ("var(--ink)", "#fff", "AI")}
+DOT = {"ehr": ("var(--ariya-tint)", "var(--ariya-action)", "EH"), "rcm": ("var(--ariya-blue-100)", "var(--ariya-action)", "$"), "crm": ("#FDE7F1", "var(--ariya-ink)", "CR"),
+       "dispensing": ("#E6F3E0", "var(--ariya-ok)", "RX"), "ops-finance": ("#FDF5D2", "var(--ariya-warn)", "OP"), "ai-assistant": ("var(--ariya-ink)", "#fff", "AI")}
 
 SITE = os.environ.get("SITE_URL", "https://ariya-website-three.vercel.app").rstrip("/")
 TODAY = "2026-12-02"
@@ -146,7 +147,7 @@ def og_card(path, headline, kicker):
     for y in range(H):
         t = y / H; d.line([(0, y), (W, y)], fill=tuple(int(a * (1 - t) + b * t) for a, b in zip((221, 231, 253), (240, 246, 236))))
     draw_icon(im, 80, 56, 56); d = ImageDraw.Draw(im)
-    draw_word(d, 150, 50, 50, "#1C2340")
+    draw_word(d, 150, 50, 50, "#1A2035")
     if kicker:
         kf = ImageFont.truetype(F + "Inter-SemiBold.otf", 22); kw = d.textlength(kicker.upper(), font=kf) + 36
         d.rounded_rectangle((80, 138, 80 + kw, 180), radius=21, fill="#ECE6FB"); d.text((98, 146), kicker.upper(), font=kf, fill="#5B3FA8")
@@ -160,8 +161,8 @@ def og_card(path, headline, kicker):
         lines.append(cur)
         if len(lines) <= 3 or size <= 48: break
         size -= 6
-    d.multiline_text((80, 214), "\n".join(lines[:4]), font=f, fill="#1C2340", spacing=int(size * .16))
-    d.rounded_rectangle((80, 520, 330, 580), radius=30, fill="#1C2340")
+    d.multiline_text((80, 214), "\n".join(lines[:4]), font=f, fill="#1A2035", spacing=int(size * .16))
+    d.rounded_rectangle((80, 520, 330, 580), radius=30, fill="#1A2035")
     bf = ImageFont.truetype(F + "Inter-Medium.otf", 24); d.text((205 - d.textlength("Book a demo", font=bf) / 2, 535), "Book a demo", font=bf, fill="white")
     d.text((360, 535), "Your whole practice, under one roof." if path != "/" else "AI EHR, billing, CRM, dispensing and finance in one.", font=ImageFont.truetype(F + "Inter-Regular.otf", 26), fill="#4A5272")
     im.save(fp, optimize=True)
@@ -191,7 +192,7 @@ def page(path, title, body, desc=SUBHEAD, ld=None, crumbs=None, image=None, og_t
 <meta name="theme-color" content="#F6F8FC"><link rel="alternate" type="application/rss+xml" title="{BRAND} blog" href="/blog/rss.xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preconnect" href="https://media.flora.ai">
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
-<link rel="stylesheet" href="/assets/site.css?v={V('site.css')}"><link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><meta name="apple-mobile-web-app-title" content="{BRAND}"><meta name="application-name" content="{BRAND}"><meta name="format-detection" content="telephone=no">{ldtags}</head><body{" class=home" if path == "/" else ""}>
+<link rel="stylesheet" href="/assets/tokens.css?v={V('tokens.css')}"><link rel="stylesheet" href="/assets/site.css?v={V('site.css')}"><link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><meta name="apple-mobile-web-app-title" content="{BRAND}"><meta name="application-name" content="{BRAND}"><meta name="format-detection" content="telephone=no">{ldtags}</head><body{" class=home" if path == "/" else ""}>
 <a class="skip" href="#content">Skip to content</a>{header()}<main id="content">{body}</main>{footer()}<div class="mcta"><a class="btn btn-ghost" href="/try">Try the demo</a><a class="btn btn-cta" href="/demo">Book a demo</a></div><script src="/assets/site.js?v={V('site.js')}" defer></script><script src="/assets/chat.js?v={V('chat.js')}" defer></script></body></html>'''
     fp = os.path.join(OUT, path.strip("/"), "index.html") if path != "/" else os.path.join(OUT, "index.html")
     if path == "/404": fp = os.path.join(OUT, "404.html")
@@ -276,14 +277,15 @@ def home():
 <div class="hero-demo"><a class="hd-frame" href="/try" aria-label="Try the live ARIYA demo"><video class="hd-vid" autoplay loop muted playsinline preload="auto" poster="/img/video/hero-demo-poster.webp" width="1280" height="721" aria-label="ARIYA's AI scribe listening to a visit and drafting the note"><source src="/img/video/hero-demo.mp4" type="video/mp4"></video><span class="hd-cta"><span class="hd-btn"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M2.25 12a9.75 9.75 0 1 1 19.5 0 9.75 9.75 0 0 1-19.5 0Zm14.02-.98a1.13 1.13 0 0 1 0 1.96l-5.6 3.12A1.13 1.13 0 0 1 9 15.11V8.89c0-.86.92-1.4 1.67-.99l5.6 3.12Z" clip-rule="evenodd"/></svg>Try the live demo</span></span></a></div>
 </div>{paint("hero-fg", "", "fhero-fg")}</section>
 {fs.letter(screen)}
-{fs.feat3()}
 {showcase()}
+{fs.feat3()}
 {fs.roles(screen)}
-<section class="fsec tinted center"><div class="wrap">
-<span class="stag">A day on {BRAND}</span>
-<h2>Watch a day run itself</h2>
-<p class="subtext">One day at a practice, from the first call to the last claim.</p>
-<div class="fvid">{player([("schedule","8:00 am · AI agents booked and filled the day overnight"),("scribe","9:40 am · The scribe drafts the note while you talk"),("claims","9:45 am · The claim is built from the signed note"),("inbox","11:00 am · Every text, call and message in one inbox"),("dispense","11:20 am · Supplements ordered from the chart"),("spend","4:00 pm · Vendor bills approved, budgets on track"),("assistant","5:00 pm · Ask ARIYA anything about the day")], real=True, device=True)}</div>
+<section class="fsec center"><div class="wrap">
+<span class="stag">Specialties</span>
+<h2>Built for your specialty and your size</h2>
+<p class="subtext">Templates, workflows and billing rules for each.</p>
+<div class="chips c chips-all">{chips}</div>
+<div class="crow four">{sizecards}</div>
 </div></section>
 <section class="fsec center"><div class="wrap">
 <span class="stag">Switching</span>
@@ -297,18 +299,11 @@ def home():
 <p><a class="btn btn-cta" href="/pricing">See pricing</a> <a class="btn btn-ghost" href="/roi">Compare with your tools today</a></p></div>
 <div class="pt-card"><small>Example: a 3-provider practice on the Practice plan</small><b>$1,047<span>/month</span></b><ul><li><span class="check"></span>EHR and ambient AI scribe</li><li><span class="check"></span>Billing, claims and denials</li><li><span class="check"></span>Unified inbox and patient campaigns</li><li><span class="check"></span>AI receptionist and booking agents</li></ul><p class="note">Sample pricing for this preview. Final pricing to be confirmed.</p></div>
 </div></section>
-<section class="fsec center"><div class="wrap">
-<span class="stag">Specialties</span>
-<h2>Built for your specialty and your size</h2>
-<p class="subtext">Templates, workflows and billing rules for each.</p>
-<div class="chips c chips-all">{chips}</div>
-<div class="crow four">{sizecards}</div>
-</div></section>
 <section class="fsec home-faq"><div class="wrap" style="max-width:900px">
 <h2 style="text-align:center">Questions practice owners ask</h2>
 <div class="faq" style="margin-top:28px">{home_faq()}</div>
 </div></section>
-{blog_teaser()}{ctaband("Finish the day when the last patient leaves.", "Book a 30-minute walkthrough on your own workflows. We'll map the tools you use today, show you what moves, and plan your free migration.")}'''
+{ctaband("Finish the day when the last patient leaves.", "Book a 30-minute walkthrough on your own workflows. We'll map the tools you use today, show you what moves, and plan your free migration.")}'''
     soft = {"@context": "https://schema.org", "@type": "SoftwareApplication", "name": BRAND, "applicationCategory": "BusinessApplication", "applicationSubCategory": "Medical practice management and EHR software", "operatingSystem": "Web, iOS, Android", "url": SITE + "/", "description": SUBHEAD, "publisher": {"@id": SITE + "/#org"},
             "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD", "description": "14-day free trial"}, "featureList": [c["name"] for c in CATEGORIES] + ["Agentic scheduling", "Free data migration"]}
     site_ld = {"@context": "https://schema.org", "@type": "WebSite", "name": BRAND, "url": SITE + "/", "publisher": {"@id": SITE + "/#org"}}
@@ -341,6 +336,8 @@ CAT_SPECS = {"ehr": ["primary-care", "internal-medicine", "pediatrics", "behavio
              "ops-finance": ["med-spa", "dental", "urgent-care", "veterinary", "orthopedics", "plastic-surgery"],
              "ai-assistant": ["primary-care", "urgent-care", "med-spa", "pediatrics", "dental", "behavioral-health"]}
 
+CAT_PAINT = {'ehr': 'feat-sky', 'rcm': 'feat-sunset', 'crm': 'feat-valley', 'dispensing': 'card-olive', 'ops-finance': 'feat-valley', 'ai-assistant': 'feat-sky'}
+
 # product screen for each feature in the explorer, in the order of CATEGORIES[...]["features"]
 FEAT_SHOT = {"ehr": ["visit", "chart", "chart", "schedule", "today", "visit"],
              "rcm": ["schedule", "rcm", "rcm", "rcm", "inbox", "owner"],
@@ -362,7 +359,7 @@ def category(c):
     body = f'''
 <section class="phead"><div class="wrap"><div><div class="crumbs"><a href="/">Home</a> / Platform</div><h1 style="font-size:clamp(38px,5vw,60px)">{E(c["name"])}</h1><p class="kicker" style="font-size:22px;color:var(--teal2);margin-top:14px">{E(c["short"])}</p><p class="lead">{E(c["lead"].split(". ")[0])}.</p>
 <div class="btn-row"><a class="btn btn-cta" href="/demo">Book a demo</a><a class="btn btn-ghost" href="/try">Try the demo</a></div></div>
-<div class="stage shot-stage t-{c["slug"]}"><img class="stage-art" src="{img("clay-" + c["slug"], 720)}" alt="" decoding="async" width="720" height="540">{screen(CAT_SHOT[c["slug"]][0], "(max-width: 860px) 86vw, 560px")}</div></div></section>
+<div class="stage shot-stage t-{c["slug"]}">{paint(CAT_PAINT[c["slug"]], "", "stage-art", sizes="(max-width: 860px) 92vw, 640px", eager=True)}{screen(CAT_SHOT[c["slug"]][0], "(max-width: 860px) 86vw, 560px")}</div></div></section>
 <section class="fsec center"><div class="wrap"><span class="stag">What's included</span><h2>{E(c["short"])}, feature by feature</h2><p class="subtext">{E(c["problem"].split(". ")[0])}. Not anymore.</p>{fs.explorer([(E(n), E(d), FEAT_SHOT[c["slug"]][k]) for k, (n, d) in enumerate(c["features"])], screen, c["name"] + " features")}</div></section>
 <section class="band"><div class="wrap"><h2>Popular with</h2><p class="lead" style="margin-top:10px">Specialties that lean on {E(c["name"].lower() if c["slug"] != "ehr" else "the EHR")} every day.</p><div class="chips" style="margin-top:20px">{"".join(f'<a class="chip" href="/specialties/{k}">{E(next(x["name"] for x in SPECIALTIES if x["slug"] == k))}</a>' for k in CAT_SPECS[c["slug"]])}<a class="chip more" href="/specialties">All specialties</a></div></div></section>
 <section class="band"><div class="wrap"><div class="feat rev"><div class="stack"><h2>Under one roof with the rest</h2><p class="lead">Same patient, same record, no re-keying.</p><div class="chips" style="margin-top:18px">{others}</div></div><div class="dv-pad">{screen("chart", "(max-width: 860px) 86vw, 560px")}</div></div></div></section>
@@ -545,8 +542,19 @@ def try_page():
 
 # ------------------------------------------------------------------ blog
 def _d(iso): return datetime.date.fromisoformat(iso).strftime("%B %-d, %Y")
+# One image style: a FLORA painting as the backdrop, with a real ARIYA screen floating on it.
+POST_ART = {"how-many-software-tools-does-a-medical-practice-need": ("feat-valley", "owner"), "ambient-ai-scribe-buyers-guide": ("feat-sky", "visit"),
+            "reduce-claim-denials-checklist": ("feat-sunset", "rcm"), "switching-ehr-data-migration-plan": ("landscape", "today"),
+            "cash-pay-clinic-memberships-packages-dispensing": ("card-olive", "pharmacy"), "agentic-scheduling-ai-agents-book-appointments": ("feat-sky", "schedule"),
+            "hipaa-compliant-patient-texting-reactivation": ("feat-valley", "inbox")}
+def painted(name, shot, sizes="(max-width: 900px) 92vw, 600px", eager=False):
+    return f'<div class="pa">{paint(name, valley("pa" + shot, house=False, mood="day"), "pa-bg", sizes=sizes, eager=eager)}<div class="pa-shot">{screen_img(shot, "web", sizes)}</div></div>'
+def post_art(p, sizes="(max-width: 900px) 92vw, 600px", eager=False):
+    n, sh = POST_ART.get(p["slug"], ("feat-sky", "today"))
+    return painted(n, sh, sizes, eager)
+
 def post_card(p):
-    return f'''<a class="pcard-b" href="/blog/{p["slug"]}"><div class="pimg"><img src="{img(p["image"], 800)}" alt="" loading="lazy" decoding="async" width="800" height="500"></div><div class="pbody"><span class="ptag">{E(p["tag"])}</span><h3>{E(p["title"])}</h3><p>{E(p["desc"])}</p><span class="pmeta">{_d(p["date"])} · {p["minutes"]} min read</span></div></a>'''
+    return f'''<a class="pcard-b" href="/blog/{p["slug"]}"><div class="pimg">{post_art(p, "(max-width: 760px) 92vw, 380px")}</div><div class="pbody"><span class="ptag">{E(p["tag"])}</span><h3>{E(p["title"])}</h3><p>{E(p["desc"])}</p><span class="pmeta">{_d(p["date"])} · {p["minutes"]} min read</span></div></a>'''
 
 def blog_index():
     posts = sorted(POSTS, key=lambda p: p["date"], reverse=True)
@@ -554,7 +562,7 @@ def blog_index():
     feat, rest = posts[0], posts[1:]
     body = f'''<section class="phead"><div class="wrap" style="grid-template-columns:minmax(0,1fr)"><div><div class="crumbs"><a href="/">Home</a> / Blog</div><h1 style="font-size:clamp(38px,5vw,60px)">The {BRAND} blog</h1><p class="lead">Practical guides for practice owners and managers on running a modern medical practice: clinical AI, billing, patient engagement, cash-pay revenue and switching software.</p>
 <div class="chips" style="margin-top:22px">{"".join(f'<span class="chip">{E(t)}</span>' for t in tags)}</div></div></div></section>
-<section class="band"><div class="wrap"><a class="pfeat" href="/blog/{feat["slug"]}"><div class="pimg"><img src="{img(feat["image"], 1400)}" alt="" fetchpriority="high" decoding="async" width="1400" height="875"></div><div class="pbody"><span class="ptag">{E(feat["tag"])}</span><h2>{E(feat["title"])}</h2><p class="lead">{E(feat["desc"])}</p><span class="pmeta">{_d(feat["date"])} · {feat["minutes"]} min read</span></div></a>
+<section class="band"><div class="wrap"><a class="pfeat" href="/blog/{feat["slug"]}"><div class="pimg">{post_art(feat, "(max-width: 760px) 92vw, 640px")}</div><div class="pbody"><span class="ptag">{E(feat["tag"])}</span><h2>{E(feat["title"])}</h2><p class="lead">{E(feat["desc"])}</p><span class="pmeta">{_d(feat["date"])} · {feat["minutes"]} min read</span></div></a>
 <div class="pgrid" style="margin-top:28px">{"".join(post_card(p) for p in rest)}</div></div></section>{ctaband()}'''
     ld = {"@context": "https://schema.org", "@type": "Blog", "name": f"{BRAND} blog", "url": SITE + "/blog", "publisher": {"@id": SITE + "/#org"},
           "blogPost": [{"@type": "BlogPosting", "headline": p["title"], "url": f"{SITE}/blog/{p['slug']}", "datePublished": p["date"]} for p in posts]}
@@ -571,10 +579,10 @@ def blog_post(p):
     rel_posts = [q for q in POSTS if q is not p and (set(q["related"]) & set(p["related"]))][:3]
     if len(rel_posts) < 3: rel_posts += [q for q in POSTS if q is not p and q not in rel_posts][:3 - len(rel_posts)]
     prods = "".join(f'<a class="chip" href="/platform/{k}">{E(CAT[k]["name"])}</a>' for k in p["related"])
-    hero = img(p["image"], 1600)
+    hero = f"{SITE}/og/blog-{p['slug']}.png"
     body = f'''<article class="post"><header class="post-head"><div class="wrap narrow"><div class="crumbs"><a href="/">Home</a> / <a href="/blog">Blog</a> / {E(p["tag"])}</div><span class="ptag">{E(p["tag"])}</span><h1>{E(p["title"])}</h1><p class="lead">{E(p["desc"])}</p>
 <p class="pmeta">By the {BRAND} team · <time datetime="{p["date"]}">{_d(p["date"])}</time> · {p["minutes"]} min read</p></div>
-<div class="wrap"><div class="post-hero"><img src="{hero}" alt="" fetchpriority="high" decoding="async" width="1600" height="800"></div></div></header>
+<div class="wrap"><div class="post-hero">{post_art(p, "(max-width: 1100px) 94vw, 1100px", eager=True)}</div></div></header>
 <div class="wrap post-grid"><aside class="toc" aria-label="On this page"><b>On this page</b><ol>{"".join(f'<li><a href="#{a}">{E(t)}</a></li>' for a, t in toc)}</ol>
 <div class="toc-cta"><b>See it on your workflows</b><p>Book a 30-minute live walkthrough.</p><a class="btn btn-cta" href="/demo">Book a demo</a></div></aside>
 <div class="prose">{content}<div class="post-foot"><b>Related products</b><div class="chips" style="margin-top:12px">{prods}</div></div></div></div></article>

@@ -25,8 +25,8 @@ def channels(cats, E):
 </div></section>'''
 
 TOOLS15 = [("EHR", "#5B7BF0"), ("AI scribe", "#F7B6D2"), ("Billing system", "#CDBDF6"), ("Clearinghouse", "#AFC6FB"), ("Texting app", "#F8C2A2"),
-           ("Phone lines", "#F3DE74"), ("Fax", "#C9CED8"), ("Patient portal", "#A9D69B"), ("Online booking", "#F5B3C9"), ("Intake forms", "#CAF1FE"),
-           ("E‑prescribing", "#C9B8F4"), ("Supplement store", "#A9D69B"), ("Bill pay", "#F8C2A2"), ("Business bank", "#AFC6FB"), ("Spreadsheets", "#D7E8C8")]
+           ("Phone lines", "#F3DE74"), ("Fax", "#DDE5FD"), ("Patient portal", "#A9D69B"), ("Online booking", "#F7B6D2"), ("Intake forms", "#CAF1FE"),
+           ("E‑prescribing", "#CDBDF6"), ("Supplement store", "#A9D69B"), ("Bill pay", "#F8C2A2"), ("Business bank", "#AFC6FB"), ("Spreadsheets", "#A9D69B")]
 
 def letter(screen, h2='<span class="u-block">Run your practice.</span> <span class="u-subtle">Not fifteen tools.</span>', sub="Every tool below is another login, another copy of the patient and another bill.", labels=("Today: 15 tools", "With ARIYA: one"), shot="today"):
     import math
@@ -76,7 +76,7 @@ def _chip_crm():
 
 def _chip_rcm():
     return '''<div class="f3-ui"><div class="fchip"><span class="av p">NL</span><div><b>Claim CLM-2460 · $110</b><small>Nora Lau · 99213-25</small></div></div>
-<div class="frow"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><circle cx="8" cy="8" r="6.2" fill="none" stroke="#8A90A3" stroke-width="1.5" stroke-dasharray="2.4 1.6"/></svg><span>Tracked under Aetna payer ID 60054</span><i aria-hidden="true">›</i></div></div>'''
+<div class="frow"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><circle cx="8" cy="8" r="6.2" fill="none" stroke="#717583" stroke-width="1.5" stroke-dasharray="2.4 1.6"/></svg><span>Tracked under Aetna payer ID 60054</span><i aria-hidden="true">›</i></div></div>'''
 
 def feat3():
     from paint import paint

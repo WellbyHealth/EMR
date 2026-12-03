@@ -6,7 +6,7 @@ WORD_D = "M520 21C658 21 773 -39 839 -159H842V0H1089V-1056H842V-909H838C773 -102
 WORD_VB = "63 -1500 4498 1918"
 RED = "#e5131d"  # legacy brand red, kept for reference only
 G1, G2, G3 = "#9DB8FF", "#C9B6F5", "#FFB8D2"  # sky, lavender, pink
-INK = "#1C2340"
+INK = "#1A2035"
 _n = [0]
 def _grad(uid):
     return f'<defs><linearGradient id="ag{uid}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{G1}"/><stop offset=".55" stop-color="{G2}"/><stop offset="1" stop-color="{G3}"/></linearGradient></defs>'
