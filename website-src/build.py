@@ -67,7 +67,7 @@ def placeholder(slug, color, label):
 
 def dot(slug):
     bg, fg, t = DOT[slug]
-    return f'<span class="dot" style="background:{bg};color:{fg};font:700 10px Inter,sans-serif">{t}</span>'
+    return f'<span class="dot" style="background:{bg};color:{fg};font:700 10px -apple-system,BlinkMacSystemFont,SF Pro Text,Inter,sans-serif">{t}</span>'
 
 # ------------------------------------------------------------------ chrome
 def header():
@@ -211,7 +211,7 @@ PLAYER_SHOT = {"schedule": "schedule", "scribe": "visit", "claims": "rcm", "inbo
 def player(scenes, label="Product walkthrough", real=False):
     if real:
         sc = "".join(f'<div class="scene" data-cap="{E(cap)}">{screen_img(PLAYER_SHOT[k], "d", "(max-width: 900px) 90vw, 900px")}</div>' for k, cap in scenes)
-        return f'''<div class="player real" aria-label="{E(label)}"><div class="dv dv-lap"><div class="dv-lid"><span class="dv-cam" aria-hidden="true"></span><div class="dv-scr screen">{sc}</div></div><div class="dv-base" aria-hidden="true"></div></div><div class="pbar"><button type="button" aria-label="Play walkthrough"></button><span class="pcap"></span><span class="ptrack"><i></i></span></div></div>'''
+        return f'''<div class="player real" aria-label="{E(label)}"><div class="screen">{sc}</div><div class="pbar"><button type="button" aria-label="Play walkthrough"></button><span class="pcap"></span><span class="ptrack"><i></i></span></div></div>'''
     sc = "".join(f'<div class="scene" data-cap="{E(cap)}">{ui.SCREENS[k]()}</div>' for k, cap in scenes)
     return f'''<div class="player" aria-label="{E(label)}"><div class="screen">{sc}</div><div class="pbar"><button type="button" aria-label="Play walkthrough"></button><span class="pcap"></span><span class="ptrack"><i></i></span></div></div>'''
 
@@ -421,7 +421,7 @@ def trial_page():
 
 def pricing_page():
     body = f'''<section class="phead"><div class="wrap"><div><h1 style="font-size:clamp(38px,5vw,60px)">One price for everything under one roof</h1><p class="lead">Per provider, per month. Every plan includes free data migration, onboarding, a signed BAA and a 14-day free trial.</p></div>
-<div class="formcard" id="est"><h3>Estimate your price</h3><div class="field" style="margin-top:18px"><label for="prov">Providers: <span id="provout"></span></label><input id="prov" type="range" min="1" max="40" value="3" style="min-height:44px;padding:0;accent-color:var(--teal)"></div><div class="field" style="margin-top:12px"><label for="planpick">Plan</label><select id="planpick"><option value="199">Essentials</option><option value="349" selected>Practice</option><option value="499">Complete</option></select></div><div style="margin-top:18px;font:500 44px/1 'Inter Tight',Inter,sans-serif;letter-spacing:-.03em" id="estout"></div><p class="note">Sample pricing for this preview. Payment processing billed separately.</p></div></div></section>
+<div class="formcard" id="est"><h3>Estimate your price</h3><div class="field" style="margin-top:18px"><label for="prov">Providers: <span id="provout"></span></label><input id="prov" type="range" min="1" max="40" value="3" style="min-height:44px;padding:0;accent-color:var(--teal)"></div><div class="field" style="margin-top:12px"><label for="planpick">Plan</label><select id="planpick"><option value="199">Essentials</option><option value="349" selected>Practice</option><option value="499">Complete</option></select></div><div style="margin-top:18px;font:500 44px/1 -apple-system,BlinkMacSystemFont,SF Pro Display,Inter Tight,Inter,sans-serif;letter-spacing:-.03em" id="estout"></div><p class="note">Sample pricing for this preview. Payment processing billed separately.</p></div></div></section>
 <section class="band"><div class="wrap"><div class="plans">
 <div class="plan"><h3>Essentials</h3><div class="price">$199<small> /provider/mo</small></div><p class="muted">For solo and small practices.</p><ul><li>AI EHR and ambient scribe</li><li>Scheduling and patient portal</li><li>Unified inbox</li><li>E-prescribing and dispensing</li></ul><a class="btn btn-ghost" href="/trial">Start free trial</a></div>
 <div class="plan hot"><h3>Practice</h3><div class="price">$349<small> /provider/mo</small></div><p class="muted">Most popular. Everything to run and grow.</p><ul><li>Everything in Essentials</li><li>Revenue cycle and claims</li><li>CRM, re-engagement and campaigns</li><li>AI receptionist and agentic scheduling</li></ul><a class="btn btn-cta" href="/demo">Book a demo</a></div>
