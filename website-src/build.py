@@ -101,7 +101,7 @@ def header():
     sp = {s["slug"]: s["name"] for s in SPECIALTIES}
     med = [("primary-care", "Chronic care, refills and care gaps"), ("dermatology", "Photos, procedures and cosmetic checkout"),
            ("pediatrics", "Well visits, vaccines and family accounts"), ("behavioral-health", "Therapy notes, telehealth and recurring visits"),
-           ("dental", "Treatment plans, hygiene recalls and financing"), ("asc", "Case schedules and facility claims")]
+           ("dental", "Treatment plans, hygiene recalls and financing"), ("asc", "Room schedules, pre-op forms and notes")]
     cash = [("functional-medicine", "Protocols, labs and supplement auto-ship"), ("med-spa", "Packages, memberships and deposits"),
             ("weight-loss", "Programs, check-ins and dispensing"), ("concierge-dpc", "Memberships billed on one chart"),
             ("hormone-longevity", "Lab-driven dosing and memberships"), ("iv-therapy", "Drip menus, mobile visits and packages")]
@@ -400,6 +400,7 @@ def spec_faq(s):
         (f"Can we switch to {BRAND} from our current {low} software?", f"Yes. We migrate your patients, charts, documents, balances and appointments for free, and train your team before go-live. Most small practices switch within a few weeks."),
         (f"Is {BRAND} HIPAA compliant?", f"{BRAND} is in preview and runs on sample data today. Before launch, every workspace gets a signed Business Associate Agreement (BAA), encrypted hosting, role-based access and audit logs."),
     ]
+    qa[1:1] = s.get("faq_extra", [])
     return "".join(f"<details><summary>{E(q)}</summary><p>{E(a)}</p></details>" for q, a in qa)
 
 def specialty(s):
@@ -414,6 +415,13 @@ def specialty(s):
     short = s.get("short") or (s["name"].split(" and ")[0].lower() if s["slug"] != "ent" else "ENT")
     art = "an" if short[0] in "aeioAEFHILMNORSX" or short.startswith("urg") else "a"
     note = s.get("note") or (s["name"].lower() if s["slug"] != "ent" else "ENT")
+    rm = ""
+    if s.get("roadmap"):
+        now, nxt = s["roadmap"]
+        li = lambda xs, t: "".join(f'<li>{lp.si(i, "lab tile" if t == "ok" else "ink tile")}<span>{E(x)}</span></li>' for x, i in xs)
+        rm = (f'<section class="sx-sec"><div class="sx-head"><h2>One record from booking to discharge</h2><p>What works in the preview today, and what we are building for surgery centers next.</p></div>'
+              f'<div class="sx-rm"><div class="sx-rmc"><p class="sx-rmh">{lp.tag("In the preview", "ok")}<span>On sample data</span></p><ul>{li(now, "ok")}</ul></div>'
+              f'<div class="sx-rmc"><p class="sx-rmh">{lp.tag("Planned", "ink")}<span>For surgery centers</span></p><ul>{li(nxt, "ink")}</ul></div></div></section>')
     h1 = s.get("h1") or f'{s["name"]} EHR and practice software'
     body = f'''
 <section class="sx-hero"><div class="sx-hc">
@@ -426,7 +434,7 @@ def specialty(s):
 <section class="sx-sec sx-row sx-wf"><div><h2>{E(s.get("how") or "Built for how " + short + " works")}</h2><ul class="sx-list">{wf}<li>{lp.si("dollar", "ok")}<span><b>Getting paid:</b> {money}</span></li></ul>
 <p class="sx-more"><a href="/try">Try the {E(s.get("low") or s["name"].lower())} demo{lp.ARROW}</a></p><p class="sx-note">Switching from another system? See <a href="/switch">how we move your data</a>.</p></div>
 <div class="sx-tint">{player([("scribe","The scribe writes your " + note + " notes"),("timeline","Every visit, message and payment in one timeline"),("claims" if not s["cash"] else "payment","Getting paid, automatically"),("assistant","Ask Arrow about your practice")], s["name"] + " walkthrough")}</div></section>
-{frontdesk() if s["slug"] != "veterinary" else ""}
+{rm}{frontdesk() if s["slug"] != "veterinary" else ""}
 <section class="sx-sec"><div class="sx-head"><h2>Everything else your {E(short)} practice runs on</h2><p>Six areas on one patient record. Pick one to see it in the app.</p></div>
 <div class="sx-tint">{fs.explorer([(E(CAT[k]["name"]), E(CAT[k]["short"]), CAT_SHOT[k][0]) for k in cats], screen, "Arrow products")}</div>
 <div class="chips sx-chips">{"".join(f'<a class="chip" href="/platform/{k}">{E(CAT[k]["name"])}</a>' for k in cats)}</div></section>
