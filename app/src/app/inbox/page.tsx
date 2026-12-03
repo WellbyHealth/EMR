@@ -9,6 +9,7 @@ import { callAi } from "@/lib/ai-client";
 import type { Channel, Thread } from "@/lib/types";
 import { AiChip, Avatar, CHANNEL_ICON, ChannelPill, EmptyState, LiveTag, channelLabel } from "@/components/ui";
 import { Icon } from "@/components/Icon";
+import { TH, TIco } from "@/components/Tone";
 import { checkRx } from "@/lib/safety";
 import { shortLink } from "@/lib/links";
 
@@ -16,13 +17,13 @@ type Filter = "open" | "unread" | "high" | "mine" | "done";
 
 function intent(t: Thread) {
   const b = (t.subject + " " + t.messages.filter((m) => m.dir === "in").map((m) => m.body).join(" ")).toLowerCase();
-  if (/chest|bruis|spread|stitch|licking|rash|limping|darker/.test(b)) return ["Clinical", "bad"];
-  if (/new patient|accepting|adopted|first time|bridal|how much|do you offer|do you take/.test(b)) return ["New lead", "peri"];
-  if (/result|biopsy|lab kit/.test(b)) return ["Results", "plum"];
-  if (/refill|prior auth|dupixent|apoquel|supplement|iron/.test(b)) return ["Rx / refill", "teal"];
-  if (/bill|superbill|claim|price|gift|credit|pay|membership/.test(b)) return ["Billing", "warn"];
-  if (/reschedul|move my|book|opening|saturday|session|late|appointment|vaccine/.test(b)) return ["Scheduling", ""];
-  return ["General", ""];
+  if (/chest|bruis|spread|stitch|licking|rash|limping|darker/.test(b)) return ["Clinical", "cond", "pulse"];
+  if (/new patient|accepting|adopted|first time|bridal|how much|do you offer|do you take/.test(b)) return ["New lead", "notec", "plus"];
+  if (/result|biopsy|lab kit/.test(b)) return ["Results", "lab", "lab"];
+  if (/refill|prior auth|dupixent|apoquel|supplement|iron/.test(b)) return ["Rx / refill", "med", "pill"];
+  if (/bill|superbill|claim|price|gift|credit|pay|membership/.test(b)) return ["Billing", "bill", "dollar"];
+  if (/reschedul|move my|book|opening|saturday|session|late|appointment|vaccine/.test(b)) return ["Scheduling", "warn", "today"];
+  return ["General", "", "chat"];
 }
 
 /** Reply templates. Texts, WhatsApp and email stay about scheduling; clinical wording only goes in the portal. */
@@ -257,7 +258,7 @@ export default function Inbox() {
         </div>
         {list.map((t) => {
           const lm = last(t);
-          const [il, ic] = intent(t);
+          const [il, ic, ii] = intent(t);
           return (
             <button key={t.id} className={`thr ${t.id === sel ? "on" : ""} ${t.unread ? "unread" : ""} ${t.priority === "high" ? "urgent" : ""}`} aria-current={t.id === sel ? "true" : undefined} onClick={() => { autoSel.current = null; if (t.id === sel && t.unread) update((d) => { d.threads.find((x) => x.id === t.id)!.unread = false; }); setSel(t.id); }}>
               <div className="row sb">
@@ -266,7 +267,7 @@ export default function Inbox() {
               </div>
               <div className="row" style={{ gap: 6, margin: "3px 0" }}>
                 <ChannelPill ch={threadChannel(t)} />
-                {t.priority === "high" ? <span className="pill bad">Urgent</span> : <span className={`pill ${ic}`}>{il}</span>}
+                {t.priority === "high" ? <span className="pill bad"><Icon name="alert" size={12} /> Urgent</span> : <span className={`pill ${ic}`}><Icon name={ii} size={12} /> {il}</span>}
                 <span className="tiny muted grow right nowrap">{t.assignee}</span>
               </div>
               <div className="row tiny wait-row">{t.status === "open" && waiting(t) > 0 && <span className={waiting(t) > target(t) ? "late" : "muted"}>{waiting(t) > target(t) ? `Waiting ${dur(waiting(t))}, over the ${dur(target(t))} target` : `Waiting ${dur(waiting(t))}`}</span>}
@@ -291,7 +292,7 @@ export default function Inbox() {
               <div className="row">
                 <button className="btn ghost sm menu-btn" onClick={() => setSel(null)} aria-label="Back to conversations"><Icon name="back" /></button>
                 <div>
-                  <div className="b row" style={{ gap: 8 }}>{th.subject} {th.priority === "high" && <span className="pill bad">Urgent</span>}</div>
+                  <div className="b row" style={{ gap: 8 }}>{th.subject} {th.priority === "high" && <span className="pill bad"><Icon name="alert" size={12} /> Urgent</span>}</div>
                   <div className="tiny muted"><Link href={`/patients/${p.id}`} className="ul">{p.pet ? `${p.pet.owner} · ${p.name}` : p.name}</Link> · via {channelLabel(origin)} · assigned to {th.assignee}</div>
                 </div>
               </div>
@@ -357,19 +358,19 @@ export default function Inbox() {
           <div style={{ padding: 18 }} className="stack s16">
             <div className="row"><Avatar name={p.name} size="lg" /><div><div className="b">{p.name}</div><div className="tiny muted">{p.pet ? `${p.pet.breed} · Owner ${p.pet.owner}` : `${p.age}${p.sex} · ${p.phone}`}</div></div></div>
             <div className="list small">
-              <div className="row sb"><span className="muted">Plan</span><span>{p.membership ?? p.payer}</span></div>
-              <div className="row sb"><span className="muted">Next visit</span><span>{next ? `${date(next.start)} ${time(next.start)}` : "None"}</span></div>
-              <div className="row sb"><span className="muted">Last visit</span><span>{p.lastVisit ? ago(p.lastVisit) : "New"}</span></div>
-              <div className="row sb"><span className="muted">Balance</span><span className={p.balance ? "down b" : ""}>{money(p.balance, true)}</span></div>
-              <div className="row sb"><span className="muted">Lifetime value</span><span>{money(p.ltv)}</span></div>
+              <div className="irow"><TIco tone="med" icon="shield" size={12} /><span className="muted grow">Plan</span><span>{p.membership ?? p.payer}</span></div>
+              <div className="irow"><TIco tone="warn" icon="today" size={12} /><span className="muted grow">Next visit</span><span className={next ? "hv-t b" : ""}>{next ? `${date(next.start)} ${time(next.start)}` : "None"}</span></div>
+              <div className="irow"><TIco tone="note" icon="clock" size={12} /><span className="muted grow">Last visit</span><span>{p.lastVisit ? ago(p.lastVisit) : "New"}</span></div>
+              <div className="irow"><TIco tone={p.balance ? "cond" : "ok"} icon="card" size={12} /><span className="muted grow">Balance</span><span className={p.balance ? "down b" : ""}>{money(p.balance, true)}</span></div>
+              <div className="irow"><TIco tone="bill" icon="dollar" size={12} /><span className="muted grow">Lifetime value</span><span className="hv-t b">{money(p.ltv)}</span></div>
             </div>
             <div className="stack">
               <Link className="btn" href={`/schedule?book=${p.id}`}><Icon name="plus" /> Book visit</Link>
               <Link className="btn" href={`/patients/${p.id}`}>Open chart</Link>
             </div>
             <div>
-              <h4 style={{ marginBottom: 6 }}>Problems</h4>
-              <div className="row wrap" style={{ gap: 4 }}>{p.problems.map((x) => <span key={x.code} className="pill">{x.label}</span>)}</div>
+              <TH tone="cond">Problems</TH>
+              <div className="row wrap" style={{ gap: 4, marginTop: 6 }}>{p.problems.map((x) => <span key={x.code} className="pill cond">{x.label}</span>)}{!p.problems.length && <span className="small muted">None recorded</span>}</div>
             </div>
           </div>
         )}

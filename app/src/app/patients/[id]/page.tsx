@@ -10,6 +10,7 @@ import { ago, date, money, time, uid } from "@/lib/format";
 import { Avatar, AiChip, CHANNEL_ICON, ChannelPill, EmptyState, StatusPill, channelLabel, label } from "@/components/ui";
 import { isToday } from "@/lib/format";
 import { Icon } from "@/components/Icon";
+import { HlText, TH, TIco } from "@/components/Tone";
 
 type Tab = "timeline" | "chart" | "billing" | "orders";
 
@@ -50,13 +51,13 @@ export default function PatientPage({ params }: { params: Promise<{ id: string }
 
   type Ev = { at: string; icon: string; color: string; title: string; sub: string; href?: string; ai?: boolean; kind: "visits" | "messages" | "billing" | "rx" };
   const events: Ev[] = [
-    ...appts.filter((a) => new Date(a.start).getTime() <= Date.now()).map((a) => ({ kind: "visits" as const, at: a.start, icon: "visit", color: "var(--peri3)", title: `${a.type} with ${prov(a.providerId)}`, sub: `${a.status === "no-show" ? "No-show" : "Visit completed"} · booked via ${a.source}` })),
-    ...p.notes.map((n) => ({ kind: "visits" as const, at: n.date, icon: "note", color: "var(--mint2)", title: `Visit note ${n.signed ? "signed" : "draft"}`, sub: n.sections[2]?.body.slice(0, 90) ?? "", ai: n.aiDrafted })),
-    ...threads.flatMap((t) => t.messages.map((m) => ({ kind: "messages" as const, at: m.at, icon: CHANNEL_ICON[m.channel], color: m.dir === "internal" ? "var(--warn2)" : "var(--blush)", title: `${m.dir === "in" ? "From" : m.dir === "out" ? "To" : "Note by"} ${m.dir === "in" ? m.author : m.dir === "out" ? contactName : m.author} · ${channelLabel(m.channel)}`, sub: m.body.slice(0, 110), href: `/inbox?t=${t.id}`, ai: m.ai }))),
-    ...claims.flatMap((c) => c.history.map((h) => ({ kind: "billing" as const, at: h.at, icon: "claim", color: "var(--sand)", title: `Claim ${c.id} · ${c.payer}`, sub: h.text, href: `/rcm?c=${c.id}` }))),
-    ...pays.map((x) => ({ kind: "billing" as const, at: x.at, icon: "dollar", color: "var(--ok2)", title: `Payment ${money(x.amount, true)}`, sub: `${x.kind} · ${x.method}` })),
-    ...rxs.map((x) => ({ kind: "rx" as const, at: x.at, icon: "pill", color: "var(--peri3)", title: `Prescription ${label(x.status).toLowerCase()}: ${x.drug}`, sub: `${x.sig} · ${x.pharmacy}` })),
-    ...orders.map((o) => ({ kind: "rx" as const, at: o.at, icon: "box", color: "var(--mint2)", title: `Dispensary order ${o.id} ${o.status}`, sub: o.items.map((it) => data.products.find((pr) => pr.id === it.productId)?.name).join(", ") })),
+    ...appts.filter((a) => new Date(a.start).getTime() <= Date.now()).map((a) => ({ kind: "visits" as const, at: a.start, icon: "visit", color: "info", title: `${a.type} with ${prov(a.providerId)}`, sub: `${a.status === "no-show" ? "No-show" : "Visit completed"} · booked via ${a.source}` })),
+    ...p.notes.map((n) => ({ kind: "visits" as const, at: n.date, icon: "note", color: "note", title: `Visit note ${n.signed ? "signed" : "draft"}`, sub: n.sections[2]?.body.slice(0, 90) ?? "", ai: n.aiDrafted })),
+    ...threads.flatMap((t) => t.messages.map((m) => ({ kind: "messages" as const, at: m.at, icon: CHANNEL_ICON[m.channel], color: m.dir === "internal" ? "warn" : "bill", title: `${m.dir === "in" ? "From" : m.dir === "out" ? "To" : "Note by"} ${m.dir === "in" ? m.author : m.dir === "out" ? contactName : m.author} · ${channelLabel(m.channel)}`, sub: m.body.slice(0, 110), href: `/inbox?t=${t.id}`, ai: m.ai }))),
+    ...claims.flatMap((c) => c.history.map((h) => ({ kind: "billing" as const, at: h.at, icon: "claim", color: "bill", title: `Claim ${c.id} · ${c.payer}`, sub: h.text, href: `/rcm?c=${c.id}` }))),
+    ...pays.map((x) => ({ kind: "billing" as const, at: x.at, icon: "dollar", color: "ok", title: `Payment ${money(x.amount, true)}`, sub: `${x.kind} · ${x.method}` })),
+    ...rxs.map((x) => ({ kind: "rx" as const, at: x.at, icon: "pill", color: "med", title: `Prescription ${label(x.status).toLowerCase()}: ${x.drug}`, sub: `${x.sig} · ${x.pharmacy}` })),
+    ...orders.map((o) => ({ kind: "rx" as const, at: o.at, icon: "box", color: "med", title: `Dispensary order ${o.id} ${o.status}`, sub: o.items.map((it) => data.products.find((pr) => pr.id === it.productId)?.name).join(", ") })),
   ].sort((a, b) => b.at.localeCompare(a.at));
   const shown = kind === "all" ? events : events.filter((e) => e.kind === kind);
 
@@ -106,10 +107,11 @@ export default function PatientPage({ params }: { params: Promise<{ id: string }
                 {p.pet ? `${p.pet.species} · ${p.pet.breed} · ${p.age}y · ${p.pet.weightLb} lb · Owner ${p.pet.owner}` : `${p.age}${p.sex} · ${p.phone} · ${p.email}`}
               </div>
               <div className="row wrap" style={{ gap: 6, marginTop: 6 }}>
-                <span className="pill">{p.membership ?? p.payer}</span>
-                {p.memberId && <span className="pill">ID {p.memberId}</span>}
-                {p.tags.map((t) => <span key={t} className="pill peri">{t}</span>)}
-                {!p.consentMarketing && <span className="pill warn">No marketing consent</span>}
+                <span className="pill med"><Icon name="shield" size={12} /> {p.membership ?? p.payer}</span>
+                {p.memberId && <span className="pill"><Icon name="tag" size={12} /> ID {p.memberId}</span>}
+                {p.tags.map((t) => <span key={t} className="pill notec"><Icon name="tag" size={12} /> {t}</span>)}
+                {p.allergies.length === 0 && <span className="pill ok"><Icon name="shield" size={12} /> No known allergies</span>}
+                {!p.consentMarketing && <span className="pill warn"><Icon name="send" size={12} /> No marketing consent</span>}
               </div>
             </div>
           </div>
@@ -124,12 +126,12 @@ export default function PatientPage({ params }: { params: Promise<{ id: string }
       </div>
 
       <div className="grid g4">
-        <div className="card kpi"><span className="l">Next visit</span><span className="v" style={{ fontSize: 20 }}>{upcoming[0] ? `${date(upcoming[0].start, { weekday: "short", month: "short", day: "numeric" })}, ${time(upcoming[0].start)}` : "Not booked"}</span><span className="d muted">{upcoming[0]?.type ?? "Recall due"}</span></div>
-        <div className="card kpi"><span className="l">Last visit</span><span className="v" style={{ fontSize: 20 }}>{p.lastVisit ? ago(p.lastVisit) : "New"}</span><span className="d muted">{p.notes[0]?.visitType ?? ""}</span></div>
-        <div className="card kpi"><span className="l">Balance</span><span className="v" style={{ fontSize: 20 }}>{money(p.balance, true)}</span>
+        <div className="card kpi"><span className="l th"><TIco tone="warn" icon="today" size={13} />Next visit</span><span className="v" style={{ fontSize: 20 }}>{upcoming[0] ? `${date(upcoming[0].start, { weekday: "short", month: "short", day: "numeric" })}, ${time(upcoming[0].start)}` : "Not booked"}</span><span className="d muted">{upcoming[0]?.type ?? "Recall due"}</span></div>
+        <div className="card kpi"><span className="l th"><TIco tone="note" icon="clock" size={13} />Last visit</span><span className="v" style={{ fontSize: 20 }}>{p.lastVisit ? ago(p.lastVisit) : "New"}</span><span className="d muted">{p.notes[0]?.visitType ?? ""}</span></div>
+        <div className="card kpi"><span className="l th"><TIco tone={p.balance > 0 ? "cond" : "ok"} icon="card" size={13} />Balance</span><span className="v" style={{ fontSize: 20 }}>{money(p.balance, true)}</span>
           {p.balance > 0 ? <span className="row"><button className="btn sm" onClick={textToPay}>Text-to-pay</button><button className="btn sm ink" onClick={collect}>Charge card</button></span> : <span className="d muted">Card on file ··4242</span>}
         </div>
-        <div className="card kpi"><span className="l">Lifetime value</span><span className="v" style={{ fontSize: 20 }}>{money(p.ltv)}</span><span className="d muted">{appts.filter((a) => a.status === "done").length} visits</span></div>
+        <div className="card kpi"><span className="l th"><TIco tone="bill" icon="dollar" size={13} />Lifetime value</span><span className="v" style={{ fontSize: 20 }}>{money(p.ltv)}</span><span className="d muted">{appts.filter((a) => a.status === "done").length} visits</span></div>
       </div>
 
       <div className="tabs" role="tablist" aria-label="Record">
@@ -143,14 +145,14 @@ export default function PatientPage({ params }: { params: Promise<{ id: string }
 
       {tab === "timeline" && threads.some((t) => t.status === "open") && (
         <div className="card">
-          <div className="ch"><h2>Open conversations</h2><Link className="btn sm" href={`/inbox?p=${p.id}`}>Open in Inbox</Link></div>
-          <div className="list">{threads.filter((t) => t.status === "open").map((t) => <Link key={t.id} href={`/inbox?t=${t.id}`} className="row sb"><span className="row"><ChannelPill ch={t.messages[t.messages.length - 1].channel} /> {t.subject}{t.priority === "high" && <span className="pill bad">Urgent</span>}</span><span className="tiny muted">{ago(t.messages[t.messages.length - 1].at)}</span></Link>)}</div>
+          <div className="ch"><TH as="h2" tone="info" icon="inbox">Open conversations</TH><Link className="btn sm" href={`/inbox?p=${p.id}`}>Open in Inbox</Link></div>
+          <div className="list">{threads.filter((t) => t.status === "open").map((t) => <Link key={t.id} href={`/inbox?t=${t.id}`} className="row sb"><span className="row"><ChannelPill ch={t.messages[t.messages.length - 1].channel} /> {t.subject}{t.priority === "high" && <span className="pill bad"><Icon name="alert" size={12} /> Urgent</span>}</span><span className="tiny muted">{ago(t.messages[t.messages.length - 1].at)}</span></Link>)}</div>
         </div>
       )}
 
       {tab === "timeline" && (
         <div className="card">
-          <div className="ch"><h2>Everything, in one timeline</h2><span className="muted small">{shown.length} of {events.length}</span></div>
+          <div className="ch"><TH as="h2" tone="note" icon="clock">Everything, in one timeline</TH><span className="muted small">{shown.length} of {events.length}</span></div>
           <div className="seg" style={{ marginBottom: 6 }} aria-label="Show">
             {([["all", "All"], ["visits", "Visits & notes"], ["messages", "Messages"], ["billing", "Billing"], ["rx", "Rx & orders"]] as const).map(([k, l]) => (
               <button key={k} className={kind === k ? "on" : ""} aria-pressed={kind === k} onClick={() => setKind(k)}>{l}</button>
@@ -159,15 +161,15 @@ export default function PatientPage({ params }: { params: Promise<{ id: string }
           <div className="timeline">
             {(kind === "all" || kind === "visits") && upcoming.slice(0, 2).map((a) => (
               <div key={a.id}>
-                <span className="tico" style={{ background: "var(--ink)", color: "var(--paper)" }}><Icon name="today" size={15} /></span>
+                <span className="tico t-warn"><Icon name="today" size={15} /></span>
                 <div><div className="b small">Upcoming: {a.type} with {prov(a.providerId)}</div><div className="tiny muted">{date(a.start, { weekday: "long", month: "short", day: "numeric" })} at {time(a.start)} · booked via {a.source}</div>{a.intake && <div className="tiny">Intake: {a.intake.reason || "no reason given"}</div>}</div>
-                <span className="row">{a.intake && <span className="pill teal">Intake ✓</span>}<StatusPill s={a.status} /></span>
+                <span className="row">{a.intake && <span className="pill ok"><Icon name="note" size={12} /> Intake done</span>}<StatusPill s={a.status} /></span>
               </div>
             ))}
             {shown.length === 0 && <EmptyState title="Nothing here yet" hint="Switch to All to see the whole record." />}
             {(all ? shown : shown.slice(0, 15)).map((e, i) => (
               <div key={i}>
-                <span className="tico" style={{ background: e.color }}><Icon name={e.icon} size={15} /></span>
+                <span className={`tico t-${e.color}`}><Icon name={e.icon} size={15} /></span>
                 <div>
                   <div className="b small">{e.href ? <Link href={e.href}>{e.title}</Link> : e.title} {e.ai && <AiChip />}</div>
                   <div className="tiny muted">{e.sub}</div>
@@ -183,7 +185,7 @@ export default function PatientPage({ params }: { params: Promise<{ id: string }
       {tab === "chart" && (
         <div className="split">
           <div className="card">
-            <h2>Visit notes</h2>
+            <TH as="h2" tone="note">Visit notes</TH>
             {p.notes.length === 0 && <EmptyState icon="note" title="No visit notes yet" hint={todayVisit ? "Start today's visit and the AI scribe drafts the first note." : "Notes from the AI scribe appear here after each visit."} />}
             <div className="list">
               {p.notes.map((n) => (
@@ -193,11 +195,11 @@ export default function PatientPage({ params }: { params: Promise<{ id: string }
                       <div className="b">{n.visitType} · {date(n.date, { month: "short", day: "numeric", year: "numeric" })}</div>
                       <div className="tiny muted">{prov(n.providerId)} · {n.codes.join(", ")}</div>
                     </div>
-                    <span className="row">{n.aiDrafted && <AiChip label="AI scribe" />}<span className={`pill ${n.signed ? "ok" : "warn"}`}>{n.signed ? (n.addenda?.length ? "Signed, addended" : "Signed") : "Not signed"}</span></span>
+                    <span className="row">{n.aiDrafted && <AiChip label="AI scribe" />}<span className={`pill ${n.signed ? "ok" : "warn"}`}><Icon name={n.signed ? "check" : "clock"} size={12} /> {n.signed ? (n.addenda?.length ? "Signed, addended" : "Signed") : "Not signed"}</span></span>
                   </button>
                   {openNote === n.id && (
                     <div style={{ marginTop: 10 }}>
-                      {n.sections.map((s) => <div key={s.title} className="note-sec"><h4>{s.title}</h4><p className="small" style={{ whiteSpace: "pre-wrap" }}>{s.body}</p></div>)}
+                      {n.sections.map((s) => <div key={s.title} className="note-sec"><h4>{s.title}</h4><p className="small" style={{ whiteSpace: "pre-wrap" }}><HlText text={s.body} /></p></div>)}
                       {(n.addenda ?? []).map((a, k) => <div key={k} className="note-sec addendum"><h4>Addendum · {a.by} · {date(a.at, { month: "short", day: "numeric" })}, {time(a.at)}</h4><p className="small" style={{ whiteSpace: "pre-wrap" }}>{a.text}</p></div>)}
                       {n.signed ? (
                         <div className="stack" style={{ marginTop: 8 }}>
@@ -214,19 +216,19 @@ export default function PatientPage({ params }: { params: Promise<{ id: string }
           </div>
           <div className="stack s16">
             <div className="card">
-              <h2>{p.pet ? "Problems" : "Problem list"}</h2>
-              <div className="list">{p.problems.map((d) => <div key={d.code} className="row sb"><span>{d.label}</span><span className="pill">{d.code}</span></div>)}</div>
+              <TH as="h2" tone="cond">{p.pet ? "Problems" : "Problem list"}</TH>
+              <ul className="irows">{p.problems.map((d, i) => <li key={d.code} className="irow"><span className="tico sm t-cond" aria-hidden="true"><Icon name={i % 2 ? "heart" : "pulse"} size={11} /></span><span className="grow">{d.label}</span><span className="pill cond">{d.code}</span></li>)}{!p.problems.length && <li className="muted small">None recorded</li>}</ul>
             </div>
             <div className="card">
-              <h2>Medications</h2>
-              <div className="list">{p.meds.length ? p.meds.map((m) => <div key={m}>{m}</div>) : <div className="muted">None recorded</div>}</div>
+              <TH as="h2" tone="med">Medications</TH>
+              <ul className="irows">{p.meds.length ? p.meds.map((m) => <li key={m} className="irow"><span className="tico sm t-med" aria-hidden="true"><Icon name="pill" size={11} /></span><span className="grow"><HlText text={m} /></span><span className="side-t">Active</span></li>) : <li className="muted small">None recorded</li>}</ul>
             </div>
             <div className="card">
-              <div className="ch"><h2>Lab results</h2><Link className="btn sm" href="/results">All results</Link></div>
+              <div className="ch"><TH as="h2" tone="lab">Lab results</TH><Link className="btn sm" href="/results">All results</Link></div>
               <div className="list">
                 {(data.labs ?? []).filter((l) => l.patientId === p.id).map((l) => (
                   <Link key={l.id} href={`/results?l=${l.id}`} className="row sb">
-                    <span><span className="b small">{l.test}</span><span className="tiny muted d-block">{l.status === "ordered" ? `Sent ${date(l.orderedAt)}` : l.status === "resulted" ? `Back ${date(l.resultAt!)}, not reviewed` : `Reviewed by ${l.reviewedBy}`}</span></span>
+                    <span className="row" style={{ gap: 8 }}><span className={`tico sm t-${l.abnormal && l.status !== "ordered" ? "cond" : "lab"}`} aria-hidden="true"><Icon name="lab" size={11} /></span><span><span className="b small">{l.test}</span><span className="tiny muted d-block">{l.status === "ordered" ? `Sent ${date(l.orderedAt)}` : l.status === "resulted" ? `Back ${date(l.resultAt!)}, not reviewed` : `Reviewed by ${l.reviewedBy}`}</span></span></span>
                     <span className={`pill ${l.status === "resulted" ? (l.abnormal ? "bad" : "warn") : l.status === "reviewed" ? "ok" : ""}`}>{l.status === "resulted" ? (l.abnormal ? "Abnormal, review" : "Review") : l.status === "reviewed" ? "Reviewed" : "Pending"}</span>
                   </Link>
                 ))}
@@ -234,8 +236,8 @@ export default function PatientPage({ params }: { params: Promise<{ id: string }
               </div>
             </div>
             <div className="card">
-              <h2>Latest vitals</h2>
-              <div className="grid g3">{p.vitals.map((v) => <div key={v.label} className="kpi"><span className="l">{v.label}</span><span className="b">{v.value}</span></div>)}</div>
+              <TH as="h2" tone="lab" icon="thermo">Latest vitals</TH>
+              <div className="row wrap" style={{ gap: 6 }}>{p.vitals.map((v) => <span key={v.label} className="vchip"><span className="muted">{v.label}</span> <span className="v">{v.value}</span></span>)}</div>
             </div>
           </div>
         </div>
@@ -245,7 +247,7 @@ export default function PatientPage({ params }: { params: Promise<{ id: string }
         <div className="stack s16">
           {claims.length > 0 && (
             <div className="card pad0 tw" tabIndex={0} role="region" aria-label="Claims">
-              <div className="ch" style={{ padding: "16px 18px 0" }}><h2>Claims</h2></div>
+              <div className="ch" style={{ padding: "16px 18px 0" }}><TH as="h2" tone="bill" icon="claim">Claims</TH></div>
               <table className="t">
                 <thead><tr><th>Claim</th><th>DOS</th><th>Payer</th><th>Codes</th><th>Status</th><th className="right">Billed</th><th className="right">Paid</th></tr></thead>
                 <tbody>{claims.map((c) => (
@@ -256,7 +258,7 @@ export default function PatientPage({ params }: { params: Promise<{ id: string }
             </div>
           )}
           <div className="card pad0 tw" tabIndex={0} role="region" aria-label="Payments">
-            <div className="ch" style={{ padding: "16px 18px 0" }}><h2>Payments</h2></div>
+            <div className="ch" style={{ padding: "16px 18px 0" }}><TH as="h2" tone="ok" icon="dollar">Payments</TH></div>
             <table className="t">
               <thead><tr><th>Date</th><th>For</th><th>Method</th><th className="right">Amount</th></tr></thead>
               <tbody>
@@ -271,14 +273,14 @@ export default function PatientPage({ params }: { params: Promise<{ id: string }
       {tab === "orders" && (
         <div className="grid g2">
           <div className="card">
-            <div className="ch"><h2>Prescriptions</h2><Link className="btn sm" href={`/pharmacy?new=${p.id}`}>New Rx</Link></div>
+            <div className="ch"><TH as="h2" tone="med">Prescriptions</TH><Link className="btn sm" href={`/pharmacy?new=${p.id}`}>New Rx</Link></div>
             <div className="list">
               {rxs.map((r) => <div key={r.id} className="row sb"><div><div className="b">{r.drug}</div><div className="tiny muted">{r.sig} · Qty {r.qty} · {r.refills} refills · {r.pharmacy}</div></div><span className={`pill ${r.status === "draft" ? "warn" : "ok"}`}>{label(r.status)}</span></div>)}
               {rxs.length === 0 && <EmptyState icon="pill" title="No prescriptions" />}
             </div>
           </div>
           <div className="card">
-            <div className="ch"><h2>Dispensary orders</h2><Link className="btn sm" href={`/pharmacy?tab=store&p=${p.id}`}>Recommend</Link></div>
+            <div className="ch"><TH as="h2" tone="bill" icon="box">Dispensary orders</TH><Link className="btn sm" href={`/pharmacy?tab=store&p=${p.id}`}>Recommend</Link></div>
             <div className="list">
               {orders.map((o) => <div key={o.id} className="row sb"><div><div className="b">{o.id} · {money(o.total)}</div><div className="tiny muted">{o.items.map((it) => data.products.find((x) => x.id === it.productId)?.name).join(", ")}{o.autoship ? " · Autoship" : ""}</div></div><span className="pill">{label(o.status)}</span></div>)}
               {orders.length === 0 && <EmptyState icon="box" title="No dispensary orders" />}

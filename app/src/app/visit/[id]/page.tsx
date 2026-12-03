@@ -15,6 +15,7 @@ import type { ScribeResult } from "@/lib/ai-types";
 import type { LabOrder, VisitNote } from "@/lib/types";
 import { Avatar, EmptyState, LiveTag, StatusPill } from "@/components/ui";
 import { Icon } from "@/components/Icon";
+import { HlText, TH, TIco } from "@/components/Tone";
 import { RoomingDrawer } from "@/components/RoomingDrawer";
 import { ReviewDrawer } from "@/components/ReviewDrawer";
 
@@ -246,8 +247,8 @@ export default function Visit({ params }: { params: Promise<{ id: string }> }) {
             <div className="row wrap ws-meta">
               <span className="chip"><Icon name="today" size={14} /> {date(appt.start, { weekday: "short", month: "short", day: "numeric" })}, {time(appt.start)} to {time(end)}</span>
               <span className="chip"><span className="dot" style={{ background: prov.color }} /> {prov.name}</span>
-              {appt.room && <span className="chip">{appt.room}</span>}
-              <span className="chip">{data.kind === "insurance" ? "Est. " : ""}{money(vt.price)}</span>
+              {appt.room && <span className="chip"><Icon name="door" size={14} /> {appt.room}</span>}
+              <span className="chip"><Icon name="dollar" size={14} /> {data.kind === "insurance" ? "Est. " : ""}{money(vt.price)}</span>
               <StatusPill s={appt.status} />
             </div>
           </div>
@@ -261,12 +262,12 @@ export default function Visit({ params }: { params: Promise<{ id: string }> }) {
         {/* Patient strip */}
         <div className="ws-strip">
           <span className="row ws-who"><Avatar name={p.name} /><span><span className="b">{p.name}</span> <span className="muted small">{isVet ? `${p.pet!.species}, ${p.pet!.breed}, ${p.age}y, ${p.pet!.weightLb} lb` : `${p.age}${p.sex}`}</span></span></span>
-          {p.allergies.length ? p.allergies.map((a) => <span key={a} className="pill bad"><Icon name="alert" size={13} /> {a}</span>) : <span className="pill ok">No known allergies</span>}
-          {p.tags.filter((t) => t !== "New").map((t) => <span key={t} className="pill peri">{t}</span>)}
+          {p.allergies.length ? p.allergies.map((a) => <span key={a} className="pill bad"><Icon name="alert" size={13} /> {a}</span>) : <span className="pill ok"><Icon name="shield" size={13} /> No known allergies</span>}
+          {p.tags.filter((t) => t !== "New").map((t) => <span key={t} className="pill notec"><Icon name="tag" size={13} /> {t}</span>)}
           <span className="grow" />
           <span className="small muted ws-contact">{isVet ? `Owner ${p.pet!.owner} · ` : ""}{p.phone}</span>
-          <span className={`pill ${p.balance > 0 ? "bad" : ""}`}>{p.balance > 0 ? `Owes ${money(p.balance, true)}` : "No balance"}</span>
-          <span className="pill">{p.membership ?? p.payer}</span>
+          <span className={`pill ${p.balance > 0 ? "bad" : "ok"}`}><Icon name="card" size={13} /> {p.balance > 0 ? `Owes ${money(p.balance, true)}` : "No balance"}</span>
+          <span className="pill med"><Icon name="shield" size={13} /> {p.membership ?? p.payer}</span>
         </div>
       </header>
 
@@ -274,34 +275,34 @@ export default function Visit({ params }: { params: Promise<{ id: string }> }) {
         {/* Left: details and visit history */}
         <aside className="ws-left stack s16">
           <section className="card ws-card" aria-label="Details">
-            <h2>Details</h2>
+            <TH as="h2" tone="info" icon="user">Details</TH>
             <dl className="kv">
               {isVet ? <>
-                <div><dt>Species</dt><dd>{p.pet!.species}</dd></div><div><dt>Breed</dt><dd>{p.pet!.breed}</dd></div>
-                <div><dt>Age</dt><dd>{p.age} yr</dd></div><div><dt>Weight</dt><dd>{p.pet!.weightLb} lb</dd></div>
-                <div><dt>Owner</dt><dd>{p.pet!.owner}</dd></div><div><dt>Phone</dt><dd>{p.phone}</dd></div>
+                <div><dt><Icon name="heart" size={13} />Species</dt><dd>{p.pet!.species}</dd></div><div><dt><Icon name="tag" size={13} />Breed</dt><dd>{p.pet!.breed}</dd></div>
+                <div><dt><Icon name="user" size={13} />Age</dt><dd>{p.age} yr</dd></div><div><dt><Icon name="scale" size={13} />Weight</dt><dd>{p.pet!.weightLb} lb</dd></div>
+                <div><dt><Icon name="user" size={13} />Owner</dt><dd>{p.pet!.owner}</dd></div><div><dt><Icon name="phone" size={13} />Phone</dt><dd>{p.phone}</dd></div>
               </> : <>
-                <div><dt>Age, sex</dt><dd>{p.age}, {p.sex === "F" ? "female" : "male"}</dd></div><div><dt>Phone</dt><dd>{p.phone}</dd></div>
-                <div className="span2"><dt>Email</dt><dd>{p.email}</dd></div>
+                <div><dt><Icon name="user" size={13} />Age, sex</dt><dd>{p.age}, {p.sex === "F" ? "female" : "male"}</dd></div><div><dt><Icon name="phone" size={13} />Phone</dt><dd>{p.phone}</dd></div>
+                <div className="span2"><dt><Icon name="email" size={13} />Email</dt><dd>{p.email}</dd></div>
               </>}
-              <div><dt>{cfg.kind === "insurance" ? "Insurance" : isVet ? "Pet insurance" : "Plan"}</dt><dd>{p.membership ?? p.payer}</dd></div>
-              {p.memberId ? <div><dt>Member ID</dt><dd>{p.memberId}</dd></div> : <div><dt>Card on file</dt><dd>··4242</dd></div>}
-              <div><dt>{isVet ? "Primary vet" : "Primary care"}</dt><dd>{data.providers[0].name}</dd></div>
-              <div><dt>Pharmacy</dt><dd>{isVet ? "In-house" : "CVS #4410, Main St"}</dd></div>
-              <div><dt>Marketing</dt><dd>{p.consentMarketing ? "Opted in" : "Opted out"}</dd></div>
-              <div><dt>Upcoming</dt><dd>{upcoming ? `${upcoming} booked` : "None booked"}</dd></div>
+              <div><dt><Icon name="shield" size={13} />{cfg.kind === "insurance" ? "Insurance" : isVet ? "Pet insurance" : "Plan"}</dt><dd>{p.membership ?? p.payer}</dd></div>
+              {p.memberId ? <div><dt><Icon name="tag" size={13} />Member ID</dt><dd>{p.memberId}</dd></div> : <div><dt><Icon name="card" size={13} />Card on file</dt><dd>··4242</dd></div>}
+              <div><dt><Icon name="user" size={13} />{isVet ? "Primary vet" : "Primary care"}</dt><dd>{data.providers[0].name}</dd></div>
+              <div><dt><Icon name="store" size={13} />Pharmacy</dt><dd>{isVet ? "In-house" : "CVS #4410, Main St"}</dd></div>
+              <div><dt><Icon name="send" size={13} />Marketing</dt><dd>{p.consentMarketing ? "Opted in" : "Opted out"}</dd></div>
+              <div><dt><Icon name="today" size={13} />Upcoming</dt><dd>{upcoming ? `${upcoming} booked` : "None booked"}</dd></div>
             </dl>
           </section>
           <section className="card ws-card" aria-label="Visit history">
-            <div className="ch"><h2>History</h2><span className="tiny muted">{history.length}</span></div>
+            <div className="ch"><TH as="h2" tone="note" icon="clock">History</TH><span className="tiny muted">{history.length}</span></div>
             <label className="search-in"><Icon name="search" size={15} /><input className="in" placeholder="Search past notes" value={hq} onChange={(e) => setHq(e.target.value)} aria-label="Search past notes" /></label>
             <div className="hist">
               {history.length === 0 && <p className="small muted">{hq ? "No matches" : "First visit"}</p>}
               {history.map((n) => (
                 <div key={n.id} className={`hist-item ${openHist === n.id ? "on" : ""}`}>
                   <button onClick={() => setOpenHist(openHist === n.id ? null : n.id)} aria-expanded={openHist === n.id}>
-                    <span className="b small">{n.visitType}</span>
-                    <span className="tiny muted">{date(n.date, { month: "short", day: "numeric", year: "numeric" })} · {data.providers.find((x) => x.id === n.providerId)?.name}{n.signed ? "" : " · not signed"}</span>
+                    <span className="row" style={{ gap: 8 }}><TIco tone="note" icon="note" size={12} /><span className="b small">{n.visitType}</span>{!n.signed && <span className="pill warn">Not signed</span>}</span>
+                    <span className="tiny muted">{date(n.date, { month: "short", day: "numeric", year: "numeric" })} · {data.providers.find((x) => x.id === n.providerId)?.name}</span>
                   </button>
                   {openHist === n.id && <div className="tiny hist-body">{n.sections.map((s) => <p key={s.title}><b>{s.title}.</b> {s.body}</p>)}</div>}
                 </div>
@@ -322,60 +323,60 @@ export default function Visit({ params }: { params: Promise<{ id: string }> }) {
 
           {tab === "summary" && <>
             <section className="card ws-card summary-card" aria-label="Patient summary">
-              <div className="ch"><h2>Patient summary</h2><span className="tiny muted">From the chart{p.lastVisit ? `, last visit ${date(p.lastVisit)}` : ""}</span></div>
+              <div className="ch"><TH as="h2" tone="info" icon="layers">Patient summary</TH><span className="tiny muted">From the chart{p.lastVisit ? `, last visit ${date(p.lastVisit)}` : ""}</span></div>
               <div className="sum-grid">
                 <div>
-                  <h4><Icon name="note" size={15} /> Conditions</h4>
-                  <ul className="sum-list">{p.problems.length ? p.problems.map((d) => <li key={d.code}><span className="b">{d.label}</span><span className="tiny muted"> {d.code}</span></li>) : <li className="muted">None on the problem list</li>}</ul>
+                  <TH tone="cond">Conditions</TH>
+                  <ul className="irows">{p.problems.length ? p.problems.map((d, i) => <li key={d.code} className="irow"><span className="tico sm t-cond" aria-hidden="true"><Icon name={i % 2 ? "heart" : "pulse"} size={11} /></span><span className="grow small b">{d.label}</span><span className="side-t">{d.code}</span></li>) : <li className="muted small">None on the problem list</li>}</ul>
                 </div>
                 <div>
-                  <h4><Icon name="pill" size={15} /> Medications</h4>
-                  <ul className="sum-list">{meds.length ? meds.map((m) => <li key={m}>{m}</li>) : <li className="muted">None</li>}</ul>
+                  <TH tone="med">Medications</TH>
+                  <ul className="irows">{meds.length ? meds.map((m) => <li key={m} className="irow"><span className="tico sm t-med" aria-hidden="true"><Icon name="pill" size={11} /></span><span className="grow small"><HlText text={m} /></span></li>) : <li className="muted small">None</li>}</ul>
                   {appt.rooming?.medsReviewed && <p className="tiny muted">Reconciled at rooming today</p>}
                 </div>
                 <div>
-                  <h4><Icon name="lab" size={15} /> Results and documents</h4>
-                  <ul className="sum-list">
-                    {labs.slice(0, 4).map((l) => <li key={l.id}><button className="linkish" onClick={() => setReview(l)}>{l.test}</button> <span className={`tiny ${l.status === "resulted" ? (l.abnormal ? "down" : "warn-t") : "muted"}`}>{l.status === "resulted" ? (l.abnormal ? "abnormal, not reviewed" : "not reviewed") : l.status === "ordered" ? "pending" : "reviewed"}</span></li>)}
-                    {p.notes.filter((n) => n.signed && n.apptId !== appt.id).slice(0, 1).map((n) => <li key={n.id}>Last note, {date(n.date)} <span className="tiny muted">signed</span></li>)}
-                    {!labs.length && !p.notes.some((n) => n.signed) && <li className="muted">Nothing on file</li>}
+                  <TH tone="lab">Results and documents</TH>
+                  <ul className="irows">
+                    {labs.slice(0, 4).map((l) => <li key={l.id} className="irow"><span className="tico sm t-lab" aria-hidden="true"><Icon name="lab" size={11} /></span><button className="linkish grow small" onClick={() => setReview(l)}>{l.test}</button> <span className={`pill ${l.status === "resulted" ? (l.abnormal ? "bad" : "warn") : l.status === "ordered" ? "" : "ok"}`}>{l.status === "resulted" ? (l.abnormal ? "Abnormal" : "To review") : l.status === "ordered" ? "Pending" : "Reviewed"}</span></li>)}
+                    {p.notes.filter((n) => n.signed && n.apptId !== appt.id).slice(0, 1).map((n) => <li key={n.id} className="irow"><span className="tico sm t-note" aria-hidden="true"><Icon name="note" size={11} /></span><span className="grow small">Last note, {date(n.date)}</span><span className="pill ok">Signed</span></li>)}
+                    {!labs.length && !p.notes.some((n) => n.signed) && <li className="muted small">Nothing on file</li>}
                   </ul>
                 </div>
               </div>
             </section>
             <div className="grid g2">
               <section className="card ws-card" aria-label="Today">
-                <div className="ch"><h2>Today</h2>{!appt.rooming && !locked && appt.status !== "done" && <button className="btn sm" onClick={() => setRooming(true)}>Room patient</button>}</div>
-                <h4 className="ws-sub">Reason for visit</h4>
+                <div className="ch"><TH as="h2" tone="warn" icon="today">Today</TH>{!appt.rooming && !locked && appt.status !== "done" && <button className="btn sm" onClick={() => setRooming(true)}>Room patient</button>}</div>
+                <h4 className="ws-sub th"><TIco tone="cond" icon="flag" size={12} /> Reason for visit</h4>
                 <p className="small">{reason || <span className="muted">Not recorded yet</span>}</p>
-                <h4 className="ws-sub">Vitals</h4>
-                {appt.rooming?.vitals.length ? <div className="row wrap" style={{ gap: 6 }}>{appt.rooming.vitals.map((v) => <span key={v.label} className="chip"><span className="muted">{v.label}</span> <b>{v.value}</b></span>)}</div>
+                <h4 className="ws-sub th"><TIco tone="lab" icon="thermo" size={12} /> Vitals</h4>
+                {appt.rooming?.vitals.length ? <div className="row wrap" style={{ gap: 6 }}>{appt.rooming.vitals.map((v) => <span key={v.label} className="vchip"><span className="muted">{v.label}</span> <span className="v">{v.value}</span></span>)}</div>
                   : <p className="small warn-t">{appt.rooming ? "Roomed without vitals" : "Not roomed yet"}</p>}
               </section>
               <section className="card ws-card" aria-label="Booking notes">
-                <h2>Booking notes</h2>
-                <h4 className="ws-sub">From the {isVet ? "owner" : "patient"}</h4>
+                <TH as="h2" tone="bill" icon="today">Booking notes</TH>
+                <h4 className="ws-sub th"><TIco tone="info" icon="chat" size={12} /> From the {isVet ? "owner" : "patient"}</h4>
                 <p className="small">{appt.intake ? (appt.intake.reason || "Intake done, no note left") : <span className="muted">No intake yet</span>}</p>
-                <h4 className="ws-sub">Internal</h4>
+                <h4 className="ws-sub th"><TIco tone="note" icon="note" size={12} /> Internal</h4>
                 <p className="small">Booked via {appt.source}{appt.copay ? `. Copay ${money(appt.copay)} paid at check-in` : ""}{appt.intake?.insuranceCard ? ". Insurance card on file" : ""}.</p>
               </section>
             </div>
           </>}
 
           {tab === "confirm" && note && (
-            <section className="card ws-card" aria-label="To confirm">
-              <div className="ch"><h2>From the visit, to confirm</h2>{toConfirm > 0 && !locked && <button className="btn sm" onClick={() => { setObsOk(Object.fromEntries(obs.map((o) => [o.key, true]))); setRiskOk(Object.fromEntries(risk.map((r) => [r.key, true]))); if (follow === null) setFollow(true); setApplied(true); }}>Accept all</button>}</div>
+            <section className="card ws-card ai-edge" aria-label="To confirm">
+              <div className="ch"><span className="row" style={{ gap: 10 }}><TH as="h2" tone="note" icon="mic">From the visit, to confirm</TH><span className="ai-tag">Drafted by ARIYA</span></span>{toConfirm > 0 && !locked && <button className="btn sm" onClick={() => { setObsOk(Object.fromEntries(obs.map((o) => [o.key, true]))); setRiskOk(Object.fromEntries(risk.map((r) => [r.key, true]))); if (follow === null) setFollow(true); setApplied(true); }}>Accept all</button>}</div>
               <p className="small muted" style={{ marginBottom: 12 }}>The scribe pulled these from what was said. Nothing is filed, ordered or sent until you accept it and sign.</p>
               <div className="confirm-grid">
                 <div className="cfm">
-                  <h4>Observations from the note <Status left={obs.filter((o) => obsOk[o.key] === undefined).length} /></h4>
+                  <h4 className="th"><TIco tone="lab" icon="thermo" size={12} /> Observations from the note <Status left={obs.filter((o) => obsOk[o.key] === undefined).length} /></h4>
                   {obs.length === 0 && <p className="tiny muted">None found</p>}
                   <div className="row wrap" style={{ gap: 6 }}>
-                    {obs.map((o) => <Decide key={o.key} state={obsOk[o.key]} onYes={() => setObsOk((x) => ({ ...x, [o.key]: true }))} onNo={() => setObsOk((x) => ({ ...x, [o.key]: false }))} disabled={locked}><span className="muted">{o.label}</span> <b>{o.value}</b>{o.unit && <span className="muted"> {o.unit}</span>}</Decide>)}
+                    {obs.map((o) => <Decide key={o.key} state={obsOk[o.key]} onYes={() => setObsOk((x) => ({ ...x, [o.key]: true }))} onNo={() => setObsOk((x) => ({ ...x, [o.key]: false }))} disabled={locked}><span className="muted">{o.label}</span> <b className="hv-t">{o.value}</b>{o.unit && <span className="muted"> {o.unit}</span>}</Decide>)}
                   </div>
                 </div>
                 <div className="cfm">
-                  <h4>Flagged for you <Status left={risk.filter((r) => riskOk[r.key] === undefined).length} /></h4>
+                  <h4 className="th"><TIco tone="alert" size={12} /> Flagged for you <Status left={risk.filter((r) => riskOk[r.key] === undefined).length} /></h4>
                   {risk.length === 0 && <p className="tiny muted">Nothing flagged</p>}
                   {risk.map((r) => (
                     <div key={r.key} className={`risk ${riskOk[r.key] === false ? "off" : ""}`}>
@@ -386,7 +387,7 @@ export default function Visit({ params }: { params: Promise<{ id: string }> }) {
                   ))}
                 </div>
                 <div className="cfm">
-                  <h4>Charges, with what triggered them <Status left={applied ? 0 : 1} /></h4>
+                  <h4 className="th"><TIco tone="bill" size={12} /> Charges, with what triggered them <Status left={applied ? 0 : 1} /></h4>
                   {chargeList.map((c) => (
                     <div key={c.key} className={`charge ${chargeOff.includes(c.key) ? "off" : ""}`}>
                       <div className="row sb"><span className="small"><b>{c.code}</b> <span className="muted">{c.label}</span></span>
@@ -397,7 +398,7 @@ export default function Visit({ params }: { params: Promise<{ id: string }> }) {
                   <button className={`btn sm ${applied ? "" : "ink"}`} style={{ marginTop: 8 }} disabled={locked || applied} onClick={() => setApplied(true)}>{applied ? <><Icon name="check" size={14} /> {data.kind === "insurance" ? "Applied to the claim" : "Applied to the invoice"}</> : data.kind === "insurance" ? "Apply to claim" : "Apply to invoice"}</button>
                 </div>
                 <div className="cfm">
-                  <h4>Follow-up and paperwork <Status left={note.followUp && follow === null ? 1 : 0} /></h4>
+                  <h4 className="th"><TIco tone="ok" icon="today" size={12} /> Follow-up and paperwork <Status left={note.followUp && follow === null ? 1 : 0} /></h4>
                   {note.followUp ? (
                     <div className="fu">
                       <p className="small">Book a follow-up in <b>{note.followUp}</b>. A scheduling text goes to {isVet ? p.pet!.owner.split(" ")[0] : p.firstName} when you sign.</p>
@@ -415,11 +416,11 @@ export default function Visit({ params }: { params: Promise<{ id: string }> }) {
 
           {tab === "orders" && (
             <section className="card ws-card" aria-label="Orders and prescriptions">
-              <h2>Orders and prescriptions</h2>
+              <TH as="h2" tone="med" icon="pill">Orders and prescriptions</TH>
               {!note && <p className="small muted" style={{ marginBottom: 10 }}>Orders are suggested from the note once the scribe finishes. You can pick them now too.</p>}
               <div className="grid g2 orders-grid">
                 <fieldset className="stack" disabled={locked}>
-                  <legend><h4>Prescription</h4></legend>
+                  <legend><TH tone="med">Prescription</TH></legend>
                   {cfg.rx.map((r, i) => {
                     const c = rxChecks[i];
                     return (
@@ -438,13 +439,13 @@ export default function Visit({ params }: { params: Promise<{ id: string }> }) {
                   {chk && chk.interactions.length > 0 && <label className="row small ack"><input type="checkbox" checked={ack} onChange={() => setAck(!ack)} /> I&apos;ve reviewed the interaction and want to prescribe</label>}
                 </fieldset>
                 <fieldset className="stack" disabled={locked}>
-                  <legend><h4>Labs and in-visit orders</h4></legend>
+                  <legend><TH tone="lab">Labs and in-visit orders</TH></legend>
                   {(note?.orders ?? []).length === 0 && riskOrders.length === 0 && <p className="small muted">None yet</p>}
                   {(note?.orders ?? []).map((o) => (
-                    <label key={o} className="row small"><input type="checkbox" checked={labPick.includes(o)} onChange={() => setLabPick((x) => (x.includes(o) ? x.filter((y) => y !== o) : [...x, o]))} /> {o} <span className="tiny muted">{inVisit(o) ? "given today" : "to lab"}</span></label>
+                    <label key={o} className="row small"><input type="checkbox" checked={labPick.includes(o)} onChange={() => setLabPick((x) => (x.includes(o) ? x.filter((y) => y !== o) : [...x, o]))} /> {o} <span className={`pill ${inVisit(o) ? "ok" : "lab"}`}>{inVisit(o) ? <><Icon name="syringe" size={12} /> Given today</> : <><Icon name="lab" size={12} /> To lab</>}</span></label>
                   ))}
                   {riskOrders.filter((o) => !(note?.orders ?? []).includes(o)).map((o) => <div key={o} className="row small"><Icon name="check" size={14} /> {o} <span className="tiny muted">added from a flag</span></div>)}
-                  <h4 style={{ marginTop: 12 }}>{isVet ? "Home care to recommend" : "Products to recommend"}</h4>
+                  <h4 className="th" style={{ marginTop: 12 }}><TIco tone="bill" icon="box" size={12} /> {isVet ? "Home care to recommend" : "Products to recommend"}</h4>
                   {data.products.slice(0, 4).map((pr) => (
                     <label key={pr.id} className="row small">
                       <input type="checkbox" checked={prodPick.includes(pr.id)} onChange={() => setProdPick((x) => (x.includes(pr.id) ? x.filter((y) => y !== pr.id) : [...x, pr.id]))} />
@@ -458,10 +459,11 @@ export default function Visit({ params }: { params: Promise<{ id: string }> }) {
 
           {tab === "results" && (
             <section className="card ws-card" aria-label="Results">
-              <div className="ch"><h2>Results</h2><Link className="btn sm" href="/results">All results</Link></div>
+              <div className="ch"><TH as="h2" tone="lab">Results</TH><Link className="btn sm" href="/results">All results</Link></div>
               {labs.length === 0 ? <EmptyState icon="lab" title="No labs on file" hint="Labs you order at sign-off show up here and on the Lab results screen." /> : (
                 <div className="list">{labs.map((l) => (
                   <button key={l.id} className="res-row" onClick={() => setReview(l)}>
+                    <TIco tone={l.abnormal && l.status !== "ordered" ? "cond" : "lab"} />
                     <div className="grow"><div className="b small">{l.test} {l.abnormal && l.status !== "ordered" && <span className="pill bad">Abnormal</span>}</div><div className="tiny muted">{l.status === "ordered" ? `Sent ${date(l.orderedAt)}` : l.status === "resulted" ? `Back ${date(l.resultAt!)}` : `Reviewed by ${l.reviewedBy}`}</div></div>
                     <span className={`pill ${l.status === "resulted" ? "warn" : l.status === "reviewed" ? "ok" : ""}`}>{l.status === "resulted" ? "Review" : l.status === "reviewed" ? "Reviewed" : "Pending"}</span>
                   </button>
@@ -472,22 +474,22 @@ export default function Visit({ params }: { params: Promise<{ id: string }> }) {
 
           {tab === "billing" && (
             <section className="card ws-card" id="signoff" aria-label="Plan and billing">
-              <h2>Plan and billing</h2>
+              <TH as="h2" tone="bill">Plan and billing</TH>
               {!note ? <p className="small muted">Charges and sign-off appear once there&apos;s a note.</p> : (
                 <div className="grid g2">
                   <div className="stack">
-                    <h4>{data.kind === "insurance" ? "Diagnoses (ICD-10)" : "Findings"}</h4>
+                    <TH tone="cond">{data.kind === "insurance" ? "Diagnoses (ICD-10)" : "Findings"}</TH>
                     <div className="row wrap" style={{ gap: 6 }}>{(data.kind === "insurance" ? dx : note.codes).map((c) => <CodeChip key={c} c={c} label={p.problems.find((d) => d.code === c)?.label} locked={locked} onDrop={dropCode} />)}{!(data.kind === "insurance" ? dx : note.codes).length && <span className="small down">None. Add a diagnosis to the assessment.</span>}</div>
-                    <h4 style={{ marginTop: 8 }}>Charges</h4>
+                    <h4 className="th" style={{ marginTop: 8 }}><TIco tone="bill" size={12} /> Charges</h4>
                     <div className="list small">
                       {keptCharges.map((c) => <div key={c.key} className="row sb"><span>{c.code} <span className="muted">{c.label}</span></span></div>)}
                       <div className="row sb"><span>{appt.type}</span><b>{money(vt.price)}</b></div>
                       {data.kind === "insurance" ? <div className="row sb"><span>Copay</span><span>{appt.copay ? `${money(appt.copay)} paid at check-in` : "Not collected"}</span></div> : p.membership ? <div className="row sb"><span>Membership credit</span><span>−{money(vt.price)}</span></div> : <div className="row sb"><span>Card on file</span><span>Charged on signing</span></div>}
                     </div>
-                    {(allOrders.length > 0 || rx) && <><h4 style={{ marginTop: 8 }}>Goes out on signing</h4><ul className="small plain-list">{rx && <li>{rx.drug} to {isVet ? "in-house pharmacy" : "CVS #4410"}</li>}{allOrders.map((o) => <li key={o}>{o}</li>)}</ul></>}
+                    {(allOrders.length > 0 || rx) && <><h4 className="th" style={{ marginTop: 8 }}><TIco tone="info" icon="send" size={12} /> Goes out on signing</h4><ul className="small plain-list">{rx && <li>{rx.drug} to {isVet ? "in-house pharmacy" : "CVS #4410"}</li>}{allOrders.map((o) => <li key={o}>{o}</li>)}</ul></>}
                   </div>
                   <div className="stack">
-                    <h4>Before you sign</h4>
+                    <TH tone="ok" icon="check">Before you sign</TH>
                     <ul className="checks">
                       {checks.slice(0, -1).map((c) => <li key={c.text} className={c.ok ? "ok" : c.soft ? "soft" : "no"}><span aria-hidden="true">{c.ok ? "✓" : c.soft ? "!" : "○"}</span> {c.text}</li>)}
                     </ul>
@@ -505,8 +507,8 @@ export default function Visit({ params }: { params: Promise<{ id: string }> }) {
 
         {/* Right: the note */}
         <aside className="ws-right">
-          <section className="card ws-card note-panel" aria-label="Visit note">
-            <div className="ch"><h2>Visit note</h2>
+          <section className={`card ws-card note-panel ${note ? "ai-edge" : ""}`} aria-label="Visit note">
+            <div className="ch"><TH as="h2" tone="note">Visit note</TH>
               <label className="tpl"><span className="sr">Note template</span><select className="in" value={tpl} disabled={locked} onChange={(e) => pickTemplate(e.target.value as Template)}>{TEMPLATES.map(([k, l]) => <option key={k} value={k}>{l}</option>)}</select></label>
             </div>
             {!locked && !saved && (
@@ -535,7 +537,7 @@ export default function Visit({ params }: { params: Promise<{ id: string }> }) {
             ) : (
               <div className="transcript live-t" tabIndex={0} role="log" aria-label="Live transcript">
                 {lines.length === 0 && <div className="empty small">Press Start when the visit begins. The note is written when you press Finish.</div>}
-                {lines.map((l, i) => { const [who, ...rest] = l.split(":"); return <div key={i} className="tline"><b>{who}:</b>{rest.join(":")}</div>; })}
+                {lines.map((l, i) => { const [who, ...rest] = l.split(":"); const k = /doctor|dr\.|vet|provider|np|pa\b/i.test(who) ? "doc" : /patient|owner|client/i.test(who) ? "pt" : "ot"; return <div key={i} className="tline"><span className={`spk ${k}`}>{who}:</span><HlText text={rest.join(":")} /></div>; })}
               </div>
             ))}
             {note && (
@@ -543,12 +545,12 @@ export default function Visit({ params }: { params: Promise<{ id: string }> }) {
                 {note.sections.map((s, i) => (s.title === "Orders" && !locked ? null : (
                   <div key={s.title + i} className="note-sec">
                     <h4>{s.title}{!s.body.trim() && <span className="pill bad" style={{ marginLeft: 8 }}>Empty</span>}</h4>
-                    {locked ? <p className="small" style={{ whiteSpace: "pre-wrap" }}>{s.body}</p> : <textarea rows={Math.max(2, Math.ceil(s.body.length / 46))} value={s.body} onChange={(e) => setSecBody(i, e.target.value)} aria-label={s.title} />}
+                    {locked ? <p className="small" style={{ whiteSpace: "pre-wrap" }}><HlText text={s.body} /></p> : <textarea rows={Math.max(2, Math.ceil(s.body.length / 46))} value={s.body} onChange={(e) => setSecBody(i, e.target.value)} aria-label={s.title} />}
                   </div>
                 )))}
                 {locked && signedNote?.addenda?.map((a, k) => <div key={k} className="note-sec addendum"><h4>Addendum · {a.by}</h4><p className="small">{a.text}</p></div>)}
                 {!locked && obs.length > 0 && (
-                  <div className="hl-chips"><span className="tiny muted">Highlights</span>{obs.slice(0, 4).map((o) => <span key={o.key} className={`chip ${obsOk[o.key] ? "ok" : ""}`}>{o.label} {o.value}</span>)}</div>
+                  <div className="hl-chips"><span className="tiny muted">Highlights</span>{obs.slice(0, 4).map((o) => <span key={o.key} className={`vchip ${obsOk[o.key] ? "ok" : ""}`}><span className="muted">{o.label}</span> <span className="v">{o.value}</span>{o.unit && <span className="u">{o.unit}</span>}{obsOk[o.key] && <Icon name="check" size={12} />}</span>)}</div>
                 )}
               </div>
             )}
@@ -567,7 +569,7 @@ export default function Visit({ params }: { params: Promise<{ id: string }> }) {
 }
 
 function Status({ left }: { left: number }) {
-  return <span className={`pill ${left ? "warn" : "ok"}`}>{left ? `${left} to confirm` : "Done"}</span>;
+  return <span className={`pill ${left ? "warn" : "ok"}`}><Icon name={left ? "clock" : "check"} size={12} /> {left ? `${left} to confirm` : "Done"}</span>;
 }
 
 function Decide({ state, onYes, onNo, disabled, children }: { state: boolean | undefined; onYes: () => void; onNo: () => void; disabled?: boolean; children: React.ReactNode }) {

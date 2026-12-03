@@ -8,9 +8,10 @@ import type { ApptStatus, Channel } from "@/lib/types";
 import { Icon } from "./Icon";
 
 export const STATUS_PILL: Record<ApptStatus, string> = { scheduled: "", "checked-in": "peri", "in-room": "warn", done: "ok", "no-show": "bad", cancelled: "bad" };
+const STATUS_ICON: Record<ApptStatus, string> = { scheduled: "today", "checked-in": "check", "in-room": "door", done: "check", "no-show": "close", cancelled: "close" };
 export const STATUS_LABEL: Record<ApptStatus, string> = { scheduled: "Scheduled", "checked-in": "Checked in", "in-room": "In room", done: "Done", "no-show": "No-show", cancelled: "Cancelled" };
 export function StatusPill({ s }: { s: ApptStatus }) {
-  return <span className={`pill ${STATUS_PILL[s]}`}>{STATUS_LABEL[s]}</span>;
+  return <span className={`pill ${STATUS_PILL[s]}`}><Icon name={STATUS_ICON[s]} size={12} /> {STATUS_LABEL[s]}</span>;
 }
 /** Plain-language label for any status word in the data ("needs approval" → "Needs approval", "prior-auth" → "Prior auth"). */
 export const label = (s: string) => { const t = s.replace(/-/g, " "); return t.charAt(0).toUpperCase() + t.slice(1); };
@@ -41,10 +42,10 @@ export function ChannelPill({ ch }: { ch: Channel }) {
 }
 export const channelLabel = (ch: Channel) => CH[ch][0];
 
-export function Kpi({ label, value, delta, up }: { label: string; value: string; delta?: string; up?: boolean }) {
+export function Kpi({ label, value, delta, up, tone, icon }: { label: string; value: string; delta?: string; up?: boolean; tone?: string; icon?: string }) {
   return (
     <div className="card kpi">
-      <span className="l">{label}</span>
+      <span className="l row" style={{ gap: 8 }}>{tone && <span className={`tico t-${tone}`} aria-hidden="true"><Icon name={icon ?? "dollar"} size={14} /></span>}{label}</span>
       <span className="v">{value}</span>
       {delta && <span className={`d ${up === undefined ? "muted" : up ? "up" : "down"}`}>{delta}</span>}
     </div>
