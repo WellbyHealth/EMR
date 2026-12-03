@@ -401,27 +401,33 @@ def spec_faq(s):
     return "".join(f"<details><summary>{E(q)}</summary><p>{E(a)}</p></details>" for q, a in qa)
 
 def specialty(s):
-    pains = "".join(f'<div class="pain"><s>Today</s><h3 class="h4">{E(p)}</h3></div>' for p in s["pains"])
-    wf = "".join(f"<li><span>{E(w)}</span></li>" for w in s["workflows"])
     rel = [x for x in SPECIALTIES if x["group"] == s["group"] and x is not s][:4]
     cats = ["ehr", "rcm", "crm", "dispensing", "ops-finance", "ai-assistant"]
     if s["cash"]:
         cats = ["crm", "dispensing", "rcm", "ehr", "ai-assistant", "ops-finance"]
     cards = "".join(f'<a class="catcard c-{k}" href="/platform/{k}"><h3 class="h4">{E(CAT[k]["name"])}</h3><p>{E(CAT[k]["short"])}</p><span class="arrow">Learn more<span class="sr"> about {E(CAT[k]["name"])}</span></span></a>' for k in cats)
     money = "Memberships, packages, deposits, superbills and retail, all in one checkout." if s["cash"] else "Eligibility, coding, claims, denials and patient balances, handled from the visit."
+    pains = "".join(f'<div class="sx-pain">{lp.si("alert", "warn tile")}<b>{E(p)}</b></div>' for p in s["pains"])
+    wf = "".join(f'<li>{lp.si("check", "ok")}<span>{E(w)}</span></li>' for w in s["workflows"])
+    short = s["name"].split(" and ")[0].lower() if s["slug"] != "ent" else "ENT"
     body = f'''
-<section class="phead"><div class="wrap"><div><div class="crumbs"><a href="/">Home</a> / <a href="/specialties">Specialties</a> / {E(s["group"])}</div>
-<h1 style="font-size:clamp(36px,5vw,58px)">{E(s["name"])} EHR and practice software <span class="u-subtle">for the whole practice</span></h1><p class="lead">{E(s["hero"])} The chart, billing, patient texts and prescribing share one record.</p>
-<div class="btn-row"><a class="btn btn-cta" href="/demo?specialty={s["slug"]}">Book a demo</a><a class="btn btn-ghost" href="/trial">Start free trial</a></div></div>
-<div class="phead-img painted">{paint("pagehead", valley("sp", house=True, mood="day"), "ph-bg", sizes="(max-width: 900px) 100vw, 640px")}<div class="float">{ui.timeline(meta=s["name"] + " · sample patient", visit=s["workflows"][0])}</div></div></div></section>
-<section class="band"><div class="wrap"><h2>Where the time goes now</h2><div class="pains" style="margin-top:28px">{pains}</div></div></section>
-<section class="band cream"><div class="wrap"><div class="feat"><div class="stack"><h2>Built for how {E(s["name"].split(" and ")[0].lower())} works</h2><ul>{wf}<li><span><b>Getting paid:</b> {money}</span></li></ul><p style="margin-top:20px"><a class="arrow" href="/try">Try the {E(s["name"].lower())} demo</a></p><p class="muted" style="margin-top:8px">Switching from another system? See <a href="/switch">how free migration works</a> or <a href="/compare">compare {BRAND} with other platforms</a>.</p></div>
-<div>{player([("scribe","The scribe writes your " + s["name"].lower() + " note"),("timeline","Every visit, message and payment in one timeline"),("claims" if not s["cash"] else "payment","Getting paid, automatically"),("assistant","Ask Arrow about your practice")], s["name"] + " walkthrough")}</div></div></div></section>
+<section class="sx-hero"><div class="sx-hc">
+<p class="sx-eye"><a href="/specialties">Specialties</a><span>/</span>{E(s["group"])}</p>
+<h1 class="sx-h1">{E(s["name"])} EHR and practice software</h1>
+<p class="sx-sub">{E(s["hero"])} The chart, billing, patient texts and prescribing share one record.</p>
+<p class="sx-btns"><a class="lbtn" href="/demo?specialty={s["slug"]}">Book a demo{lp.ARROW}</a><a class="sx-ghost" href="/trial">Start free trial</a></p></div>
+<div class="sx-stage sx-stage-f">{screen(spec_screen(s), "(max-width: 900px) 94vw, 1100px")}<div class="sx-float">{ui.timeline(meta=s["name"] + " · sample patient", visit=s["workflows"][0])}</div></div></section>
+<section class="sx-sec"><div class="sx-head"><h2>Where the time goes now</h2><p>The jobs that fill a {E(short)} week outside the exam room.</p></div><div class="sx-pains">{pains}</div></section>
+<section class="sx-sec sx-row sx-wf"><div><h2>Built for how {E(short)} works</h2><ul class="sx-list">{wf}<li>{lp.si("dollar", "ok")}<span><b>Getting paid:</b> {money}</span></li></ul>
+<p class="sx-more"><a href="/try">Try the {E(s["name"].lower())} demo{lp.ARROW}</a></p><p class="sx-note">Switching from another system? See <a href="/switch">how we move your data</a>.</p></div>
+<div class="sx-tint">{player([("scribe","The scribe writes your " + s["name"].lower() + " note"),("timeline","Every visit, message and payment in one timeline"),("claims" if not s["cash"] else "payment","Getting paid, automatically"),("assistant","Ask Arrow about your practice")], s["name"] + " walkthrough")}</div></section>
 {frontdesk() if s["slug"] != "veterinary" else ""}
-<section class="fsec center"><div class="wrap"><span class="stag">The rest of Arrow</span><h2>Everything else your {E(s["name"].split(" and ")[0].lower() if s["slug"] != "ent" else "ENT")} practice runs on</h2>{fs.explorer([(E(CAT[k]["name"]), E(CAT[k]["short"]), CAT_SHOT[k][0]) for k in cats], screen, "Arrow products")}<div class="chips c" style="margin-top:32px">{"".join(f'<a class="chip" href="/platform/{k}">{E(CAT[k]["name"])}</a>' for k in cats)}</div></div></section>
-<section class="band cream"><div class="wrap"><h3>Related specialties</h3><div style="margin-top:22px">{spec_tiles(rel)}</div></div></section>
-<section class="band"><div class="wrap"><h2>Guides for {E(s["name"].lower() if s["slug"]!="ent" else s["name"])} practices</h2><div class="pgrid" style="margin-top:24px">{"".join(post_card(p) for p in spec_posts(s))}</div></div></section>
-<section class="band cream"><div class="wrap" style="max-width:900px"><h2>{E(s["name"])} software FAQ</h2><div class="faq" style="margin-top:20px">{spec_faq(s)}</div></div></section>
+<section class="sx-sec"><div class="sx-head"><h2>Everything else your {E(short)} practice runs on</h2><p>Six areas on one patient record. Pick one to see it in the app.</p></div>
+<div class="sx-tint">{fs.explorer([(E(CAT[k]["name"]), E(CAT[k]["short"]), CAT_SHOT[k][0]) for k in cats], screen, "Arrow products")}</div>
+<div class="chips sx-chips">{"".join(f'<a class="chip" href="/platform/{k}">{E(CAT[k]["name"])}</a>' for k in cats)}</div></section>
+<section class="sx-sec"><div class="sx-head"><h2>Related specialties</h2><p>Other {E(s["group"].lower())} practices on Arrow.</p></div>{spec_tiles(rel)}</section>
+<section class="sx-sec"><div class="sx-head"><h2>Guides for {E(s["name"].lower() if s["slug"]!="ent" else s["name"])} practices</h2></div><div class="pgrid">{"".join(post_card(p) for p in spec_posts(s))}</div></section>
+<section class="sx-sec sx-faq"><h2>{E(s["name"])} software FAQ</h2><div class="faq">{spec_faq(s)}</div></section>
 {ctaband(f"See {BRAND} for {s['name'].lower()}.")}'''
     nm = s["name"]
     ttl = f"{nm} EHR and practice software | {BRAND}"
