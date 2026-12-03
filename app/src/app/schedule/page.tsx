@@ -9,7 +9,7 @@ import { openSlots, mins, sameDay, type Slot } from "@/lib/slots";
 import { ago, date, time, uid } from "@/lib/format";
 import { callAi } from "@/lib/ai-client";
 import type { Appointment, BookingSource } from "@/lib/types";
-import { Drawer, LiveTag, Modal, PageHead, STATUS_PILL } from "@/components/ui";
+import { Drawer, LiveTag, Modal, PageHead, StatusPill } from "@/components/ui";
 import { Icon } from "@/components/Icon";
 
 const START = 8 * 60, END = 17 * 60, PX = 1.6;
@@ -97,7 +97,7 @@ export default function Schedule() {
               <div className="row sb"><span className="muted">Provider</span><span>{data.providers.find((x) => x.id === sel.providerId)?.name}</span></div>
               <div className="row sb"><span className="muted">Room</span><span>{sel.room}</span></div>
               <div className="row sb"><span className="muted">Booked via</span><span>{sel.source}</span></div>
-              <div className="row sb"><span className="muted">Status</span><span className={`pill ${STATUS_PILL[sel.status]}`}>{sel.status}</span></div>
+              <div className="row sb"><span className="muted">Status</span><StatusPill s={sel.status} /></div>
               {(() => {
                 const ik = data.appointments.find((x) => x.id === sel.id)?.intake;
                 if (!ik) return sel.status === "scheduled" ? <div className="row sb"><span className="muted">Intake</span><span className="pill warn">Not started</span></div> : null;

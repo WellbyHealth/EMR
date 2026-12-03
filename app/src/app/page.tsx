@@ -1,22 +1,28 @@
 "use client";
 
 import Link from "next/link";
+import { useState } from "react";
 import { useStore } from "@/lib/store";
 import { SPECIALTIES } from "@/lib/specialties";
 import { ago, dayKey, isToday, money, time } from "@/lib/format";
-import { Avatar, Kpi, STATUS_PILL } from "@/components/ui";
+import { Avatar, EmptyState, Kpi, StatusPill } from "@/components/ui";
+import type { Appointment } from "@/lib/types";
 import { Icon } from "@/components/Icon";
 import { BriefingCard } from "@/components/BriefingCard";
 import { needsYou } from "@/lib/briefing";
 
 export default function Today() {
-  const { data, specialty, update, ask } = useStore();
+  const { data, specialty, update, ask, toast } = useStore();
+  const [showDone, setShowDone] = useState(false);
   const cfg = SPECIALTIES[specialty];
   const pt = (id: string) => data.patients.find((p) => p.id === id)!;
   const prov = (id: string) => data.providers.find((p) => p.id === id)!;
   const today = data.appointments.filter((a) => isToday(a.start) && a.status !== "cancelled").sort((a, b) => a.start.localeCompare(b.start));
   const next = today.find((a) => a.status === "checked-in" || a.status === "scheduled" || a.status === "in-room");
   const done = today.filter((a) => a.status === "done").length;
+  const nowList = today.filter((a) => a.status === "in-room" || a.status === "checked-in").sort((a, b) => (a.status === "in-room" ? 0 : 1) - (b.status === "in-room" ? 0 : 1) || a.start.localeCompare(b.start));
+  const comingUp = today.filter((a) => a.status === "scheduled");
+  const finished = today.filter((a) => a.status === "done" || a.status === "no-show");
   const now = Date.now();
   const sumSince = (days: number) => data.payments.filter((p) => now - new Date(p.at).getTime() < days * 86400000).reduce((s, p) => s + p.amount, 0);
   const collectedToday = data.payments.filter((p) => isToday(p.at)).reduce((s, p) => s + p.amount, 0);
@@ -40,11 +46,41 @@ export default function Today() {
   const members = data.patients.filter((p) => p.membership);
   const mrr = members.reduce((s, p) => s + Number((p.membership!.match(/\$(\d+)/) || [0, 0])[1]), 0);
   const ar = data.claims.filter((c) => c.status === "submitted").reduce((s, c) => s + c.billed, 0);
-  const needs = needsYou(data).map((t) => ({ ...t, done: !!data.tasks.find((x) => x.id === t.id)?.done }));
+  // Open tasks first; finished ones sink to the bottom.
+  const needs = needsYou(data).map((t) => ({ ...t, done: !!data.tasks.find((x) => x.id === t.id)?.done })).sort((a, b) => Number(a.done) - Number(b.done));
+  const advance = (a: Appointment) => {
+    const from = a.status;
+    const to = from === "scheduled" ? "checked-in" : "in-room";
+    update((d) => { d.appointments.find((y) => y.id === a.id)!.status = to; });
+    toast(`${pt(a.patientId).name} ${to === "checked-in" ? "checked in" : "roomed"}`, { label: "Undo", run: () => update((d) => { d.appointments.find((y) => y.id === a.id)!.status = from; }) });
+  };
+  const row = (a: Appointment, isNext = false) => {
+    const p = pt(a.patientId);
+    return (
+      <div className={`appt ${a.status === "in-room" ? "is-now" : ""}`} key={a.id}>
+        <span className="tm">{time(a.start)}{isNext && <span className="tiny next-in">{ago(a.start)}</span>}</span>
+        <Link href={`/patients/${p.id}`} className="row appt-who">
+          <Avatar name={p.name} />
+          <div>
+            <div className="b">{p.name} {p.tags.includes("New") && <span className="pill peri">New</span>}{p.allergies.length > 0 && a.status !== "done" && <span className="pill bad" title={`Allergies: ${p.allergies.join(", ")}`}>Allergy</span>}</div>
+            <div className="tiny muted">{a.type} · {prov(a.providerId).name} · {a.room}{a.source !== "Front desk" ? ` · via ${a.source}` : ""}</div>
+          </div>
+        </Link>
+        <div className="row appt-act">
+          {a.intake && a.status !== "done" && <span className="pill teal" title="Intake completed in the patient app">Intake ✓</span>}
+          <StatusPill s={a.status} />
+          {(a.status === "scheduled" || a.status === "checked-in") && (
+            <button className="btn sm" onClick={() => advance(a)} aria-label={`${a.status === "scheduled" ? "Check in" : "Room"} ${p.name}`}>{a.status === "scheduled" ? "Check in" : "Room"}</button>
+          )}
+          {a.status === "in-room" && <Link className="btn sm ink" href={`/visit/${a.id}`} aria-label={`Start AI scribe for ${p.name}`}><Icon name="mic" /> Scribe</Link>}
+        </div>
+      </div>
+    );
+  };
   const cleanRate = data.claims.length ? Math.round((data.claims.filter((c) => c.status !== "denied").length / data.claims.length) * 100) : 0;
 
   return (
-    <div className="page stack s16">
+    <div className="page stack s16 today">
       <div className="hero">
         <div className="stack">
           <h1>{greet}, {first}</h1>
@@ -61,7 +97,7 @@ export default function Today() {
 
       <BriefingCard />
 
-      <div className="grid g4">
+      <div className="grid g4 today-kpis">
         <Kpi label="Collected today" value={money(collectedToday)} delta={`${money(sumSince(7))} last 7 days`} />
         {data.kind === "insurance"
           ? <Kpi label="Clean claim rate" value={`${cleanRate}%`} delta={`${money(ar)} in A/R`} up={cleanRate > 90} />
@@ -70,48 +106,40 @@ export default function Today() {
         <Kpi label="Notes drafted by AI scribe" value={String(aiNotes)} delta={`~${Math.round(aiNotes * 11 / 60)} provider hours saved`} up />
       </div>
 
-      <div className="split">
-        <div className="card">
+      <div className="split today-main">
+        <div className="card today-sched">
           <div className="ch">
             <h2>Today&apos;s schedule</h2>
             <Link href="/schedule" className="btn sm">Full calendar</Link>
           </div>
-          {today.length === 0 && <div className="empty">No visits scheduled today.</div>}
-          {today.map((a) => {
-            const p = pt(a.patientId);
-            return (
-              <div className="appt" key={a.id}>
-                <span className="tm">{time(a.start)}</span>
-                <Link href={`/patients/${p.id}`} className="row">
-                  <Avatar name={p.name} />
-                  <div>
-                    <div className="b">{p.name} {p.tags.includes("New") && <span className="pill peri">New</span>}</div>
-                    <div className="tiny muted">{a.type} · {prov(a.providerId).name} · {a.room}{a.source !== "Front desk" ? ` · via ${a.source}` : ""}</div>
-                  </div>
-                </Link>
-                <div className="row">
-                  {a.intake && a.status !== "done" && <span className="pill teal" title="Intake completed in the patient app">Intake ✓</span>}
-                  <span className={`pill ${STATUS_PILL[a.status]}`}>{a.status}</span>
-                  {(a.status === "scheduled" || a.status === "checked-in") && (
-                    <button className="btn sm" onClick={() => update((d) => { const x = d.appointments.find((y) => y.id === a.id)!; x.status = x.status === "scheduled" ? "checked-in" : "in-room"; })}>
-                      {a.status === "scheduled" ? "Check in" : "Room"}
-                    </button>
-                  )}
-                  {a.status === "in-room" && <Link className="btn sm ink" href={`/visit/${a.id}`}>Scribe</Link>}
-                </div>
-              </div>
-            );
-          })}
+          {today.length === 0 && <EmptyState icon="today" title={`No ${cfg.kind === "vet" ? "appointments" : "visits"} today`} hint="Open slots are on the calendar, and the AI agents keep booking into them." action={<Link href="/schedule" className="btn sm">Open calendar</Link>} />}
+          {nowList.length > 0 && <h3 className="sec-h">In the clinic now <span className="muted">{nowList.length}</span></h3>}
+          {nowList.map((a) => row(a))}
+          {comingUp.length > 0 && <h3 className="sec-h">Coming up <span className="muted">{comingUp.length}</span></h3>}
+          {comingUp.map((a, i) => row(a, i === 0))}
+          {today.length > 0 && comingUp.length === 0 && nowList.length === 0 && <p className="small muted" style={{ padding: "10px 0" }}>Everyone has been seen today.</p>}
+          {finished.length > 0 && (
+            <>
+              <button className="fold" aria-expanded={showDone} onClick={() => setShowDone((v) => !v)}>
+                <Icon name="chevron" className={`ico ${showDone ? "flip" : ""}`} /> {showDone ? "Hide" : "Show"} {finished.length} finished
+              </button>
+              {showDone && finished.map((a) => row(a))}
+            </>
+          )}
         </div>
 
         <div className="stack s16">
           <div className="card">
             <div className="ch"><h2>Needs you</h2>{needs.length > 0 && <span className="pill">{needs.filter((t) => !t.done).length} open</span>}</div>
             <div className="list">
-              {needs.length === 0 && <div className="empty">You&apos;re all caught up.</div>}
+              {needs.length === 0 && <EmptyState icon="check" title="You're all caught up" hint="New work from the inbox, billing and the pharmacy shows up here." />}
               {needs.map((t) => (
                 <div key={t.id} className="row needs-row">
-                  <input type="checkbox" checked={t.done} onChange={() => update((d) => { const x = d.tasks.find((y) => y.id === t.id); if (x) x.done = !x.done; else d.tasks.push({ id: t.id, text: t.text, module: t.module, href: t.href, done: true }); })} aria-label={`Mark done: ${t.text}`} />
+                  <input type="checkbox" checked={t.done} onChange={() => {
+                    const flip = () => update((d) => { const x = d.tasks.find((y) => y.id === t.id); if (x) x.done = !x.done; else d.tasks.push({ id: t.id, text: t.text, module: t.module, href: t.href, done: true }); });
+                    flip();
+                    if (!t.done) toast("Marked done", { label: "Undo", run: flip });
+                  }} aria-label={`Mark done: ${t.text}`} />
                   <Link href={t.href} className="grow" style={{ textDecoration: t.done ? "line-through" : "none", opacity: t.done ? 0.5 : 1 }}>{t.text}</Link>
                   <span className="pill">{t.module}</span>
                 </div>

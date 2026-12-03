@@ -57,7 +57,7 @@ export function BriefingCard() {
             {b.items.map((it, i) => (
               <li key={i}>
                 <Link href={it.href}>
-                  <span className="n">{i + 1}</span>
+                  <span className={`n ${/^urgent/i.test(it.title) ? "urgent" : ""}`} aria-label={/^urgent/i.test(it.title) ? "Urgent" : undefined}>{/^urgent/i.test(it.title) ? "!" : i + 1}</span>
                   <span className="grow"><span className="b">{it.title}</span><span className="small muted"> {it.detail}</span></span>
                   <span className="pill">{it.module}</span>
                 </Link>

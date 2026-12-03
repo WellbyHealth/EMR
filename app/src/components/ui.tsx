@@ -8,6 +8,12 @@ import type { ApptStatus, Channel } from "@/lib/types";
 import { Icon } from "./Icon";
 
 export const STATUS_PILL: Record<ApptStatus, string> = { scheduled: "", "checked-in": "peri", "in-room": "warn", done: "ok", "no-show": "bad", cancelled: "bad" };
+export const STATUS_LABEL: Record<ApptStatus, string> = { scheduled: "Scheduled", "checked-in": "Checked in", "in-room": "In room", done: "Done", "no-show": "No-show", cancelled: "Cancelled" };
+export function StatusPill({ s }: { s: ApptStatus }) {
+  return <span className={`pill ${STATUS_PILL[s]}`}>{STATUS_LABEL[s]}</span>;
+}
+/** Plain-language label for any status word in the data ("needs approval" → "Needs approval", "prior-auth" → "Prior auth"). */
+export const label = (s: string) => { const t = s.replace(/-/g, " "); return t.charAt(0).toUpperCase() + t.slice(1); };
 
 const AV_COLORS = [["#eef0ff", "#473ab7"], ["#fde7f1", "#8f3d76"], ["#e3efec", "#0b413b"], ["#fbf0dc", "#8a5208"], ["#efe8dc", "#261703"]];
 
