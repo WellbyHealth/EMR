@@ -11,6 +11,9 @@ from showcase import showcase, layers, feature_index
 from calm import valley
 from pgrid import pgrid
 from mess import mess
+from seq import hero_seq
+from agents import agents
+from frontdesk import frontdesk
 from paint import paint
 import fsections as fs
 from devices import laptop, tablet, phone, imac, studio, screen, screen_img
@@ -40,7 +43,7 @@ def content_date(path, body, floor):
     return d
 CAT_SEO = {
     "ehr": ("AI EHR with ambient AI scribe", "An AI-native EHR with a built-in ambient scribe, specialty templates, e-prescribing, labs and orders, all on one patient record with billing and messaging."),
-    "rcm": ("Medical billing and revenue cycle software", "Revenue cycle management built into the EHR: eligibility, AI coding, claim scrubbing, denial management, patient payments and text-to-pay."),
+    "rcm": ("Medical billing and revenue cycle software", "Revenue cycle management built into the EHR: eligibility, AI coding, claim scrubbing, denial management, patient payments and online payments."),
     "crm": ("Patient CRM, texting and unified inbox", "A HIPAA-ready patient CRM with a unified inbox for texts, calls, voicemail and portal messages, plus compliant reactivation and recall campaigns."),
     "dispensing": ("E-prescribing and supplement dispensing", "E-prescribing plus an integrated supplement and product dispensary with protocols, auto-ship and patient checkout, sent straight from the chart."),
     "ops-finance": ("Practice finance, AP and spend management", "Run the business side of your practice: vendor bills and AP, cards, budgets, banking, inventory and reporting next to clinical and revenue data."),
@@ -255,7 +258,7 @@ def home():
     plat_steps = "".join(f'<div class="st{" on" if i==0 else ""}"><h3>{E(t)}</h3><p>{E(d)}</p></div>' for i,(t,d) in enumerate([
         ("Your AI agents fill the schedule", "Voice and chat agents answer every call and text, and patients' own AI assistants can book through a secure API."),
         ("The scribe writes the note", "Ambient AI drafts the chart, suggests codes and queues orders while you talk."),
-        ("The claim builds itself", "Codes flow from the note into a scrubbed claim. Patients pay their balance by text."),
+        ("The claim builds itself", "Codes flow from the note into a scrubbed claim. Patients pay their balance online."),
         ("The business runs in the same place", "Vendor bills, cards, budgets and supplies sit next to every visit and payment.")]))
     bento = ""
     for i, c in enumerate(CATEGORIES):
@@ -270,18 +273,14 @@ def home():
     chips = "".join(f'<a class="chip" href="/specialties/{s["slug"]}">{E(s["name"])}</a>' for s in SPECIALTIES) + f'<a class="chip more" href="/specialties">All {len(SPECIALTIES)} specialties</a>'
     sizecards = "".join(f'<div class="fcard"><h3>{E(t)}</h3><p>{E(d)}</p></div>' for i, t, d in sizes)
     body = f'''
-<section class="fhero">{paint("hero-bg", valley("hv", house=True, mood="day"), "fhero-art", eager=True)}<div class="wrap">
-<a class="annc" href="/platform/ai-assistant"><b>New</b><span>Patients' AI assistants can book with you</span></a>
-<h1>{E(HEADLINE)}<br class="m-hide"> <span class="u-subtle">{E(KICKER)}</span></h1>
-<p class="hero-sub">{E(SUBHEAD)}</p>
-<div class="hero-ctas"><a class="btn btn-cta" href="/demo">Book a demo <span class="kchip" aria-hidden="true">D</span></a><a class="btn btn-ghost" href="/try">Try the demo</a><a class="btn btn-text" href="/trial">Start free trial</a></div>
-<ul class="hero-trust"><li>Free data migration</li><li>14-day trial, no card</li><li>BAA included</li></ul>
-<div class="hero-demo"><a class="hd-frame" href="/try" aria-label="Try the live ARIYA demo"><video class="hd-vid" autoplay loop muted playsinline preload="auto" poster="/img/video/hero-demo-poster.webp" width="1280" height="721" aria-label="ARIYA's AI scribe listening to a visit and drafting the note"><source src="/img/video/hero-demo.mp4" type="video/mp4"></video><span class="hd-cta"><span class="hd-btn"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M2.25 12a9.75 9.75 0 1 1 19.5 0 9.75 9.75 0 0 1-19.5 0Zm14.02-.98a1.13 1.13 0 0 1 0 1.96l-5.6 3.12A1.13 1.13 0 0 1 9 15.11V8.89c0-.86.92-1.4 1.67-.99l5.6 3.12Z" clip-rule="evenodd"/></svg>Try the live demo</span></span></a></div>
-</div>{paint("hero-fg", "", "fhero-fg")}</section>
+{hero_seq(screen, HEADLINE, KICKER, SUBHEAD)}
+<section class="fsec forwho"><div class="wrap"><p class="fw-line" data-words>For independent practices in 41 specialties, from solo family medicine to multi-site dermatology groups.</p></div></section>
 {mess(screen)}
+<section class="fsec center meet"><div class="wrap"><h2 class="meet-h" data-words>Meet ARIYA.</h2></div></section>
 {showcase()}
+{agents()}
 {pgrid()}
-{fs.control()}
+{frontdesk()}
 {fs.roles(screen)}
 <section class="fsec center"><div class="wrap">
 <h2>Pick your specialty</h2>
@@ -316,11 +315,11 @@ CAT_FAQ = {
             ("Does the EHR include scheduling and a patient portal?", "Yes. Multi-provider scheduling, online booking, reminders, telehealth and a patient portal are part of the EHR, on the same record as billing and messages.")],
     "rcm": [("Do I need separate billing software?", "No. ARIYA builds the claim from the signed note, checks eligibility, scrubs the claim and tracks it to payment, so codes are never re-keyed into a second system."),
             ("How does ARIYA handle denials?", "Each denial is sorted by reason with the note and claim side by side, and ARIYA drafts the correction or appeal for your biller to review and send."),
-            ("Can patients pay by text?", "Yes. Balances go out as a secure text-to-pay link, and you can keep cards on file and set up payment plans.")],
+            ("Can patients pay online?", "Yes. Balances go out as a secure payment link in the patient app, and you can keep cards on file and set up payment plans.")],
     "crm": [("What is a patient CRM?", "A patient CRM keeps every conversation and relationship detail on one timeline per patient, and helps you bring patients back with recalls and campaigns. In ARIYA it shares the record with the chart and billing."),
             ("Which channels land in the unified inbox?", "Texts, calls, voicemail, email, portal messages and internal notes, threaded under each patient."),
             ("Are patient texts and campaigns HIPAA-aware?", "Campaigns track consent and opt-outs, and messages are designed to share only what's needed. A BAA is signed with every workspace.")],
-    "dispensing": [("Can I sell supplements from the chart?", "Yes. Recommend products or saved protocols from the visit, and the patient checks out by text with auto-ship for refills."),
+    "dispensing": [("Can I sell supplements from the chart?", "Yes. Recommend products or saved protocols from the visit, and the patient checks out in the patient app with auto-ship for refills."),
             ("Does ARIYA support e-prescribing?", "ARIYA's prescribing screens sit in the chart with interaction checks. Connection to the Surescripts network is on the roadmap, and our integrations page shows its current status."),
             ("Can I track in-office inventory?", "Yes. Stock, lots and expiry dates are tracked for what you dispense on site.")],
     "ops-finance": [("Does ARIYA replace my accounting software?", "No. ARIYA handles bills, approvals, cards, budgets and reporting next to your clinical and revenue data. Sync with QuickBooks and Xero is on the roadmap."),
@@ -383,7 +382,7 @@ def spec_posts(s):
 def spec_faq(s):
     nm = s["name"]; low = nm.lower() if s["slug"] != "ent" else nm
     money = ("memberships, packages, deposits, retail and superbills in one checkout" if s["cash"]
-             else "eligibility checks, AI-suggested coding, claim scrubbing, denial management and text-to-pay for patient balances")
+             else "eligibility checks, AI-suggested coding, claim scrubbing, denial management and online payments for patient balances")
     qa = [
         (f"What is the best EHR for {low}?", f"The best EHR for {low} is one that fits your workflows and doesn't need a stack of other tools around it. {BRAND} combines the EHR and ambient AI scribe with {money}, plus patient messaging, prescribing and practice finances, all on one patient record."),
         (f"Does {BRAND} have templates for {low}?", f"Yes. {BRAND} includes templates and workflows for {low}, such as {', '.join(w[0].lower() + w[1:] for w in s['workflows'][:2])}. You can adjust them to match how your practice works."),

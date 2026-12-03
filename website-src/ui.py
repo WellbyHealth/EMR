@@ -8,7 +8,7 @@ def timeline(name="Maya Patel", meta="42 · Primary care · Dr. Lee", visit="Ann
 <li><span class="ic i-msg">SMS</span><div>"Thanks! When are my labs back?"<small>Text · answered by Ana</small></div><time>10:05</time></li>
 <li><span class="ic i-claim">CL</span><div>Claim submitted · Aetna<small>99396, 36415 · scrubbed, no errors</small></div><time>10:06</time></li>
 <li><span class="ic i-rx">RX</span><div>Vitamin D3 protocol sent<small>Auto-ship every 60 days</small></div><time>10:08</time></li>
-<li><span class="ic i-pay">$</span><div>Copay paid · $40.00<small>Text-to-pay · card on file</small></div><time>10:11</time></li>
+<li><span class="ic i-pay">$</span><div>Copay paid · $40.00<small>Payment link · card on file</small></div><time>10:11</time></li>
 </ul></div>'''
 
 def scribe(lines=None, note=None):

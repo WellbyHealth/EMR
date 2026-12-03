@@ -63,7 +63,7 @@ def _mini_pay():
     return '''<div class="mui"><div class="mui-h"><span class="mav b">MP</span><b>Maya Patel</b><span class="mt">Text</span></div>
 <div class="mbub">Your balance of $40.00 is ready. Pay securely here.</div>
 <div class="mbub me">Paid, thank you!</div>
-<div class="mtag">Copay paid by text · $40.00</div></div>'''
+<div class="mtag">Copay paid online · $40.00</div></div>'''
 
 def _chip_emr():
     return '''<div class="f3-ui"><div class="fchip"><span class="av b">AO</span><div><b>Andre Okafor</b><small>Annual wellness · Room 1</small></div></div>
@@ -136,13 +136,13 @@ ROLES = [
      ["Calls, texts, voicemail, email and portal messages on one timeline per patient",
       "AI agents answer calls and texts after hours, and book or move visits",
       "Reminders, intake forms and consents go out on their own",
-      "Balances are collected by text before the visit, not chased after it"]),
+      "Confirmations and running-late texts handled without a phone call"]),
     ("billing", "Billing", "rcm", "Work denials with the note open beside them.",
      "Codes are re-keyed from the chart, denials surface weeks later, and patient balances are chased by phone.",
      ["Eligibility is checked at booking and again the day before the visit",
       "Claims are built from the signed note and scrubbed before they go",
       "Denials are sorted by reason, with an appeal drafted and ready to send",
-      "Text-to-pay, cards on file and payment plans for patient balances"]),
+      "Online payment links, cards on file and payment plans for patient balances"]),
 ]
 
 ROLES = [ROLES[1], ROLES[2], ROLES[3], ROLES[0]]  # clinician first, then the day: front desk, billing, owner

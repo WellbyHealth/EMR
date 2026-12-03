@@ -296,3 +296,52 @@ document.querySelectorAll('[data-pgrid]').forEach(g => {
   g.addEventListener('focusin', e => { const el = e.target.closest('[data-cat]'); if (el) g.dataset.hl = el.dataset.cat; });
   g.addEventListener('focusout', () => { delete g.dataset.hl; });
 });
+
+// headlines that blur in word by word when they enter the screen
+(() => {
+  const els = document.querySelectorAll('[data-words]');
+  if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) { els.forEach(e => e.classList.add('in')); return; }
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .3 });
+  els.forEach(e => io.observe(e));
+})();
+
+// scroll sequence: one product scene turns into the next as the page scrolls
+document.querySelectorAll('[data-seq]').forEach(root => {
+  const mq = matchMedia('(max-width: 900px), (prefers-reduced-motion: reduce)');
+  const scenes = [...root.querySelectorAll('.sq-s')], dots = [...root.querySelectorAll('.sq-dots i')], n = scenes.length;
+  const tf = [ // how each scene's art arrives and leaves: [rotateX, rotateY, rotateZ, translateY px, scale]
+    [0, 0, 0, 0, 1], [0, 0, 0, 0, 1], [24, -10, 4, 60, .92], [20, 12, -4, 60, .92]];
+  let raf = 0, last = -1;
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const frame = () => {
+    raf = 0;
+    if (mq.matches) { scenes.forEach(s => { s.style.opacity = ''; s.classList.add('on'); s.querySelector('.sq-t').classList.add('in'); }); return; }
+    const r = root.getBoundingClientRect(), total = root.offsetHeight - innerHeight;
+    const p = Math.min(Math.max(-r.top / total, 0), 1) * (n - 1 + .6);
+    const cur = Math.min(n - 1, Math.round(p - .1));
+    scenes.forEach((s, i) => {
+      const d = p - i; // <0 coming, 0..1 here, >1 leaving
+      let op = 1, k = 0;
+      if (d < -.5) op = 0; else if (d < 0) { op = (d + .5) / .5; k = -d * 2; } else if (d > .6 && i < n - 1) { op = Math.max(0, 1 - (d - .6) / .35); k = -(d - .6) * 2; }
+      s.style.opacity = op.toFixed(3);
+      s.classList.toggle('on', op > .5);
+      const a = s.querySelector('.sq-art'), t = tf[i] || tf[0], m = Math.min(Math.abs(k), 1), sign = k < 0 ? -1 : 1;
+      const settle = d >= 0 && d <= .6 ? Math.max(0, 1 - d / .45) : 0; // tilted scenes flatten as they settle
+      const rx = lerp(0, t[0], Math.max(m, settle)), ry = lerp(0, t[1], Math.max(m, settle)), rz = lerp(0, t[2], Math.max(m, settle));
+      const ty = (k > 0 ? 80 : k < 0 ? -60 : 0) * m + lerp(0, t[3], settle), sc = lerp(1, k ? .9 : t[4], Math.max(m, settle));
+      a.style.transform = `translateY(${ty.toFixed(1)}px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) rotateZ(${rz.toFixed(2)}deg) scale(${sc.toFixed(3)})`;
+      if (op > .4) s.querySelector('.sq-t').classList.add('in'); else if (op < .05) s.querySelector('.sq-t').classList.remove('in');
+      const card = s.querySelector('.sq-card'); if (card) { const cp = Math.min(Math.max(d + .3, 0), 1); card.style.setProperty('--cx', `${lerp(160, 30, cp).toFixed(0)}px`); card.style.setProperty('--cy', `${lerp(-80, 0, cp).toFixed(0)}px`); }
+    });
+    if (cur !== last) { dots.forEach((d, i) => d.classList.toggle('on', i === cur)); last = cur; }
+  };
+  const q = () => { if (!raf) raf = requestAnimationFrame(frame); };
+  addEventListener('scroll', q, { passive: true }); addEventListener('resize', q); mq.addEventListener?.('change', q); frame();
+});
+
+// agents scene: result cards arrive one by one when it comes into view
+document.querySelectorAll('[data-agents]').forEach(el => {
+  if (!('IntersectionObserver' in window)) { el.classList.add('in'); return; }
+  const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { el.classList.add('in'); io.disconnect(); } }, { threshold: .2 });
+  io.observe(el);
+});
