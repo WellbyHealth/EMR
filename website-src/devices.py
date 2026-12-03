@@ -25,6 +25,7 @@ ALT = {
     "pharmacy": "prescriptions and dispensary orders",
     "finance": "bank balances, payroll and vendor bills waiting for approval",
     "owner": "the owner view with revenue, cash flow and payer mix",
+    "surgery": "the surgery case board with rooms, surgeons, block use and each case's stage",
     "ask": "Ask Arrow answering a question about denied claims",
     "results": "lab results waiting for review, with abnormal values flagged",
     "reminders": "the reminder sequence builder with a preview of each text on a phone",

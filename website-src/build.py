@@ -101,7 +101,7 @@ def header():
     sp = {s["slug"]: s["name"] for s in SPECIALTIES}
     med = [("primary-care", "Chronic care, refills and care gaps"), ("dermatology", "Photos, procedures and cosmetic checkout"),
            ("pediatrics", "Well visits, vaccines and family accounts"), ("behavioral-health", "Therapy notes, telehealth and recurring visits"),
-           ("dental", "Treatment plans, hygiene recalls and financing"), ("asc", "Room schedules, pre-op forms and notes")]
+           ("dental", "Treatment plans, hygiene recalls and financing"), ("asc", "Case board, preference cards and facility claims")]
     cash = [("functional-medicine", "Protocols, labs and supplement auto-ship"), ("med-spa", "Packages, memberships and deposits"),
             ("weight-loss", "Programs, check-ins and dispensing"), ("concierge-dpc", "Memberships billed on one chart"),
             ("hormone-longevity", "Lab-driven dosing and memberships"), ("iv-therapy", "Drip menus, mobile visits and packages")]
@@ -254,6 +254,7 @@ def ctaband(h="Run tomorrow's clinic day on Arrow.", p=None):
     return lp.close(h)
 
 def spec_screen(s):
+    if s["slug"] == "asc": return "surgery"
     if s["cash"]: return "pharmacy"
     if s["slug"] in ("behavioral-health", "speech-therapy"): return "inbox"
     return {"Primary care": "today", "Specialty medicine": "chart", "Surgical and procedural": "schedule"}.get(s["group"], "visit")
@@ -419,9 +420,9 @@ def specialty(s):
     if s.get("roadmap"):
         now, nxt = s["roadmap"]
         li = lambda xs, t: "".join(f'<li>{lp.si(i, "lab tile" if t == "ok" else "ink tile")}<span>{E(x)}</span></li>' for x, i in xs)
-        rm = (f'<section class="sx-sec"><div class="sx-head"><h2>One record from booking to discharge</h2><p>What works in the preview today, and what we are building for surgery centers next.</p></div>'
+        rm = (f'<section class="sx-sec"><div class="sx-head"><h2>One record from booking to the claim</h2><p>What works in the preview today, and what is still to come.</p></div>'
               f'<div class="sx-rm"><div class="sx-rmc"><p class="sx-rmh">{lp.tag("In the preview", "ok")}<span>On sample data</span></p><ul>{li(now, "ok")}</ul></div>'
-              f'<div class="sx-rmc"><p class="sx-rmh">{lp.tag("Planned", "ink")}<span>For surgery centers</span></p><ul>{li(nxt, "ink")}</ul></div></div></section>')
+              f'<div class="sx-rmc"><p class="sx-rmh">{lp.tag("Planned", "ink")}<span>Next</span></p><ul>{li(nxt, "ink")}</ul></div></div></section>')
     h1 = s.get("h1") or f'{s["name"]} EHR and practice software'
     body = f'''
 <section class="sx-hero"><div class="sx-hc">
