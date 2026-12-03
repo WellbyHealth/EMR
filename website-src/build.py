@@ -9,6 +9,7 @@ from blog import POSTS
 import more
 from showcase import showcase, layers, feature_index
 from calm import valley
+import fsections as fs
 from devices import laptop, tablet, phone, imac, studio, screen, screen_img
 
 OUT = sys.argv[1] if len(sys.argv) > 1 else "dist"
@@ -189,7 +190,7 @@ def page(path, title, body, desc=SUBHEAD, ld=None, crumbs=None, image=None, og_t
 <meta name="theme-color" content="#F6F8FC"><link rel="alternate" type="application/rss+xml" title="{BRAND} blog" href="/blog/rss.xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preconnect" href="https://media.flora.ai">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v={V('site.css')}"><link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><meta name="apple-mobile-web-app-title" content="{BRAND}"><meta name="application-name" content="{BRAND}"><meta name="format-detection" content="telephone=no">{ldtags}</head><body>
+<link rel="stylesheet" href="/assets/site.css?v={V('site.css')}"><link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><meta name="apple-mobile-web-app-title" content="{BRAND}"><meta name="application-name" content="{BRAND}"><meta name="format-detection" content="telephone=no">{ldtags}</head><body{" class=home" if path == "/" else ""}>
 <a class="skip" href="#content">Skip to content</a>{header()}<main id="content">{body}</main>{footer()}<script src="/assets/site.js?v={V('site.js')}" defer></script><script src="/assets/chat.js?v={V('chat.js')}" defer></script></body></html>'''
     fp = os.path.join(OUT, path.strip("/"), "index.html") if path != "/" else os.path.join(OUT, "index.html")
     if path == "/404": fp = os.path.join(OUT, "404.html")
@@ -241,55 +242,59 @@ def home():
     sizes = [("SO","Solo practices","One login for everything, from the first call to the bank deposit."),("GR","Group practices","Shared schedules, templates and a single inbox across providers."),("ML","Multi-location","Budgets, reporting and permissions per location, rolled up."),("CP","Cash-pay clinics","Memberships, packages, retail and deposits in one checkout.")]
     rows = [("One login for the EHR, billing, CRM, eRx, payments and finance.","15+ logins that don't talk to each other."),("Notes drafted by the AI scribe in the room.","Charting after hours."),("Claims built straight from the note.","Codes re-keyed into a separate billing system."),("Every text, call and message on one patient timeline.","Five inboxes and sticky notes."),("Supplements and products dispensed from the chart.","A separate store with its own login."),("Vendor bills, cards and budgets next to revenue.","Spreadsheets and three bank portals."),("Ask any question across the chart and the money.","Export, merge and guess.")]
     ct = "".join(f'<div class="rw"><div><span class="ok"></span>{E(a)}</div><div><span class="no"></span>{E(b)}</div></div>' for a,b in rows)
+    rp = "".join('<div class="rp-col">' + "".join(f"<span>{t}</span>" for t in TOOLS[i:i+4]) + "</div>" for i in range(0, 16, 4))
+    steps = "".join(f'<div class="fcard"><span class="fnum">{n}</span><h3>{t}</h3><p>{d}</p></div>' for n, t, d in [("1", "Live walkthrough", "See ARIYA on your own workflows with a product expert."), ("2", "We migrate your data", "Our team exports, maps and imports everything. Free."), ("3", "Go live in weeks", "Training for every role, then one login for the whole practice.")])
+    chips = "".join(f'<a class="chip" href="/specialties/{s["slug"]}">{E(s["name"])}</a>' for s in SPECIALTIES) + f'<a class="chip more" href="/specialties">All {len(SPECIALTIES)} specialties</a>'
+    sizecards = "".join(f'<div class="fcard"><h3>{E(t)}</h3><p>{E(d)}</p></div>' for i, t, d in sizes)
     body = f'''
-<section class="hero calm"><div class="wrap hero-copy">
+<section class="fhero"><div class="fhero-art" aria-hidden="true">{valley("hv", house=True, mood="day")}</div><div class="wrap">
 <a class="annc" href="/platform/ai-assistant"><b>New</b><span>Ready for agentic scheduling</span></a>
-<h1>{E(HEADLINE)} <span class="sub">{E(KICKER)}</span></h1><p class="lead">{E(SUBHEAD)}</p>
-<div class="btn-row"><a class="btn btn-cta" href="/demo">Book a demo</a><a class="btn btn-ghost" href="/try">Try the demo</a></div>
-<p class="note">Live walkthrough · Free data migration · 14-day free trial</p></div>
-<div class="wrap"><div class="hero-devs"><div class="valley">{valley("hv", house=False)}</div>{imac("today", "(max-width: 600px) 1px, (max-width: 900px) 56vw, 560px", eager=True)}{laptop("visit", "(max-width: 600px) 88vw, (max-width: 900px) 34vw, 340px")}{tablet("schedule", "(max-width: 900px) 1px, 300px")}{phone("inbox", "(max-width: 600px) 24vw, 100px")}</div></div>
-</section>
-<section class="strip"><div class="wrap"><p class="eyebrow">One platform replaces</p><div class="row">{"".join(f"<span>{t}</span>" for t in TOOLS)}</div></div></section>
-{showcase()}
-{layers(valley('lv', house=False))}
-<section class="band cream fx-band"><div class="wrap">
-<div class="shead"><p class="tagpill"><span>Everything included</span></p><h2>Every tool the practice runs on</h2><p class="lead">Thirty features across the front desk, the exam room and the back office, all on one record.</p></div>
-{feature_index()}
+<h1>{E(HEADLINE)}<br class="m-hide"> <span class="u-subtle">{E(KICKER)}</span></h1>
+<p class="hero-sub">{E(SUBHEAD)}</p>
+<div class="hero-ctas"><a class="btn btn-cta" href="/demo">Book a demo <span class="kchip" aria-hidden="true">D</span></a><a class="btn btn-ghost" href="/try">Try the demo</a><a class="btn btn-text" href="/trial">Start free trial</a></div>
+<div class="hero-devs">{imac("today", "(max-width: 600px) 1px, (max-width: 900px) 56vw, 560px", eager=True)}{laptop("visit", "(max-width: 600px) 88vw, (max-width: 900px) 34vw, 340px")}{tablet("schedule", "(max-width: 900px) 1px, 300px")}{phone("inbox", "(max-width: 600px) 24vw, 100px")}</div>
+<div class="replaces"><p class="rp-h">One platform replaces<br class="m-hide"> the 15-tool stack</p>{rp}</div>
 </div></section>
-<section class="band"><div class="wrap">
-<div class="shead"><h2>Switch without the risk</h2><p class="lead">See it live, move your data for free, and try everything for 14 days.</p></div>
-</div>{offers()}<div class="wrap">
-<div class="feat" style="margin-top:96px"><div class="stack"><h3 style="font-size:clamp(28px,2.6vw,36px)">Ready for agentic scheduling</h3><p class="lead">ARIYA's voice and chat agents book, move and confirm visits around the clock. Outside AI assistants can book for patients through a secure booking API.</p><p><a class="btn btn-ghost" href="/platform/ai-assistant">Learn more<span class="sr"> about ready for agentic scheduling</span></a></p></div><div class="pcard blush">{ui.schedule()}</div></div>
-<div class="feat rev"><div class="stack"><h3 style="font-size:clamp(28px,2.6vw,36px)">The record and the money, together</h3><p class="lead">Codes come from the note, claims come from the codes, and balances get collected by text. No re-keying, no separate billing system.</p><p><a class="btn btn-ghost" href="/platform/rcm">Learn more<span class="sr"> about the record and the money, together</span></a></p></div><div class="pcard mint">{ui.claims()}</div></div>
-<div class="feat"><div class="stack"><h3 style="font-size:clamp(28px,2.6vw,36px)">Prescribe and dispense in one click</h3><p class="lead">Send prescriptions, supplement protocols and products from the chart. Patients check out by text and refills run on auto-ship.</p><p><a class="btn btn-ghost" href="/platform/dispensing">Learn more<span class="sr"> about prescribe and dispense in one click</span></a></p></div><div class="pcard sand">{ui.dispense()}</div></div>
+{fs.channels(CATEGORIES, E)}
+{fs.letter()}
+{fs.feat3()}
+{fs.statement()}
+<section class="fsec tinted center"><div class="wrap">
+<span class="stag">AI assistant</span>
+<h2>An AI that knows the chart and the money</h2>
+<p class="subtext">Because ARIYA holds the clinical record and the revenue in one place, its AI can draft, code, book and answer questions no single tool can.</p>
+<div class="fvid">{player([("schedule","8:00 am · AI agents booked and filled the day overnight"),("scribe","9:40 am · The scribe drafts the note while you talk"),("claims","9:45 am · Codes and claim go out from the visit"),("inbox","11:00 am · Every text, call and message in one inbox"),("dispense","11:20 am · Supplements ordered in one click"),("spend","4:00 pm · Bills approved, budgets on track"),("assistant","5:00 pm · Ask ARIYA anything about the day")], real=True, device=True)}</div>
+{fs.ai_cards()}
 </div></section>
-<section class="band clay-bento"><div class="wrap">
-<div class="shead"><p class="tagpill"><span>The platform</span></p><h2>Six products. One roof.</h2><p class="lead">Each would be a company on its own. Together they share one patient, one record and one AI.</p></div>
-<div class="bento">{bento}</div>
+<section class="fsec"><div class="wrap fsplit">
+<div><span class="stag">Agentic scheduling</span><h2>Booked around the clock, by your agents and theirs</h2><p class="subtext">{BRAND}'s voice and chat agents book, move and confirm visits day and night. Outside AI assistants can book for patients through a secure booking API.</p><p><a class="btn btn-ghost" href="/platform/ai-assistant">Learn more<span class="sr"> about agentic scheduling</span></a></p></div>
+<div class="fshot">{ui.schedule()}</div>
 </div></section>
-<section class="band cream"><div class="wrap">
-<div class="shead"><h2>Watch a day run itself</h2><p class="lead">From the first call to the paid claim and the paid vendor, every step happens in ARIYA.</p></div>
-<div style="max-width:1000px;margin:0 auto">{player([("schedule","8:00 am · AI agents booked and filled the day overnight"),("scribe","9:40 am · The scribe drafts the note while you talk"),("claims","9:45 am · Codes and claim go out from the visit"),("inbox","11:00 am · Every text, call and message in one inbox"),("dispense","11:20 am · Supplements ordered in one click"),("spend","4:00 pm · Bills approved, budgets on track"),("assistant","5:00 pm · Ask ARIYA anything about the day")], real=True, device=True)}<p class="note center">Real ARIYA screens with fictional sample data.</p></div>
+<section class="fsec"><div class="wrap fcols">
+<div><span class="stag">Dispensing</span><h2>Prescribe and dispense in one click</h2><p class="subtext">Send prescriptions, supplement protocols and products from the chart. Patients check out by text and refills run on auto-ship.</p><div class="fshot">{ui.dispense()}</div></div>
+<div><span class="stag">Revenue cycle</span><h2>Claims that come from the note</h2><p class="subtext">Codes come from the note, claims come from the codes, and denials come back with an appeal already drafted.</p><div class="fshot">{ui.claims()}</div></div>
 </div></section>
-<section class="band"><div class="wrap">
-<div class="shead"><h2>Built for every specialty</h2><p class="lead">Licensed medical practices and cash-pay clinics on one platform, with templates, workflows and billing rules for each.</p></div>
-{spec_tiles([s for s in SPECIALTIES if s["slug"] in ["primary-care","functional-medicine","dermatology","med-spa","pediatrics","behavioral-health","weight-loss","veterinary"]])}
-<div class="chips c chips-all" style="margin-top:28px">{"".join(f'<a class="chip" href="/specialties/{s["slug"]}">{E(s["name"])}</a>' for s in SPECIALTIES)}<a class="chip more" href="/specialties">All {len(SPECIALTIES)} specialties</a></div>
+<section class="fsec center"><div class="wrap">
+<h2>Every tool the practice runs on</h2>
+<p class="subtext">Thirty features across the front desk, the exam room and the back office, all on one record.</p>
+<div class="fx-card">{feature_index()}</div>
 </div></section>
-<section class="band cream"><div class="wrap">
-<div class="shead" style="margin-bottom:40px"><h2>Better for practices of every size</h2></div>
-<div class="grid g4">{"".join(f'<div class="wcard"><span class="ico">{i}</span><h3 class="h4">{E(t)}</h3><p>{E(d)}</p></div>' for i,t,d in sizes)}</div>
+<section class="fsec center"><div class="wrap">
+<span class="stag">Switching</span>
+<h2>Switching is free. We do the work.</h2>
+<p class="subtext">We migrate your patients, charts, documents, balances and schedules, then train your team before go-live.</p>
+<div class="crow three">{steps}</div>
+<div class="ctable fct"><div class="hd"><div>{BRAND}</div><div>Today's tool stack</div></div>{ct}</div>
 </div></section>
-<section class="band"><div class="wrap">
-<div class="shead"><h2>How {BRAND} compares to the 15-tool stack</h2><p class="lead">The way most practices run today wasn't built for practices.</p></div>
-<div class="ctable"><div class="hd"><div>{BRAND}</div><div>Today's tool stack</div></div>{ct}</div>
-<div class="btn-row c" style="margin-top:36px"><a class="btn btn-cta" href="/demo">Book a demo</a></div>
+<section class="fsec center"><div class="wrap">
+<span class="stag">Specialties</span>
+<h2>Built for every specialty</h2>
+<p class="subtext">Licensed medical practices and cash-pay clinics on one platform, with templates, workflows and billing rules for each.</p>
+<div class="chips c chips-all">{chips}</div>
+<div class="crow four">{sizecards}</div>
 </div></section>
-<section class="band cream"><div class="wrap">
-<div class="shead"><h2>Switching is free. We do the work.</h2><p class="lead">We migrate your patients, charts, documents, balances and schedules, then train your team before go-live.</p></div>
-<div class="steps"><div class="step"><div class="n">1</div><h3 class="h4">Live walkthrough</h3><p>See ARIYA on your own workflows with a product expert.</p></div><div class="step"><div class="n">2</div><h3 class="h4">We migrate your data</h3><p>Our team exports, maps and imports everything. Free.</p></div><div class="step"><div class="n">3</div><h3 class="h4">Go live in weeks</h3><p>Training for every role, then one login for the whole practice.</p></div></div>
-</div></section>
-{blog_teaser()}{ctaband()}'''
+{fs.calm_cards()}
+{blog_teaser()}{ctaband("Run your whole practice under one roof.", "Free data migration, a 14-day free trial, and a signed BAA with every workspace.")}'''
     soft = {"@context": "https://schema.org", "@type": "SoftwareApplication", "name": BRAND, "applicationCategory": "BusinessApplication", "applicationSubCategory": "Medical practice management and EHR software", "operatingSystem": "Web, iOS, Android", "url": SITE + "/", "description": SUBHEAD, "publisher": {"@id": SITE + "/#org"},
             "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD", "description": "14-day free trial"}, "featureList": [c["name"] for c in CATEGORIES] + ["Agentic scheduling", "Free data migration"]}
     site_ld = {"@context": "https://schema.org", "@type": "WebSite", "name": BRAND, "url": SITE + "/", "publisher": {"@id": SITE + "/#org"}}

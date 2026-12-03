@@ -192,7 +192,7 @@ const alertBox = (form, text) => { let p = form.querySelector('.form-err'); if (
 // Calm reveal: sections fade, lift 8px and un-blur once as they enter. Siblings stagger by 90ms.
 (() => {
   if (!('IntersectionObserver' in window)) return;
-  const sel = '.hero-devs,.shead,.feat,.bx,.wcard,.offer,.catcard,.spec,.plan,.step,.ctaband,.lay,.uc-stage,.ctable,.pcard-b,.story';
+  const sel = '.hero-devs,.shead,.fcard,.f3-card,.ch-card,.fshot,.fx-card,.why .pitch,.fsec h2,.feat,.bx,.wcard,.offer,.catcard,.spec,.plan,.step,.ctaband,.lay,.uc-stage,.ctable,.pcard-b,.story';
   const els = [...document.querySelectorAll(sel)].filter(el => !el.closest('.mega,.hdr'));
   if (!els.length) return;
   document.documentElement.classList.add('js');
@@ -206,4 +206,15 @@ const alertBox = (form, text) => { let p = form.querySelector('.form-err'); if (
   }, { rootMargin: '0px 0px -8% 0px' });
   els.forEach(el => io.observe(el));
   setTimeout(() => els.forEach(el => el.classList.add('in')), 4000); // never leave content hidden
+})();
+
+// Header turns white once the page scrolls; channel rail arrows.
+(() => {
+  const h = document.querySelector('.hdr');
+  if (h) { const f = () => h.classList.toggle('scrolled', scrollY > 8); f(); addEventListener('scroll', f, { passive: true }); }
+  document.querySelectorAll('[data-rail]').forEach(w => {
+    const r = w.querySelector('.ch-rail'), step = () => Math.min(r.clientWidth * .8, 640);
+    w.querySelector('.l')?.addEventListener('click', () => r.scrollBy({ left: -step(), behavior: 'smooth' }));
+    w.querySelector('.r')?.addEventListener('click', () => r.scrollBy({ left: step(), behavior: 'smooth' }));
+  });
 })();

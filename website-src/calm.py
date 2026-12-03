@@ -15,9 +15,16 @@ def _grass(r, n, y0, y1, w=1600):
     return "".join(out)
 
 
-def valley(uid="v", house=True, h=700):
+PAL = {
+    "dawn": ("#ffffff", "#eef3fb", "#f6e6d6", "#f4cfae", "#fff6e4", "#ffe9c9"),
+    "day":  ("#caf1fe", "#d9f4fd", "#eef6f0", "#f6efdf", "#ffffff", "#fff8e6"),
+    "dusk": ("#e9e4f6", "#f3dfe3", "#f6cdb6", "#f2b48e", "#ffe4c4", "#ffcf9e"),
+}
+
+def valley(uid="v", house=True, h=700, mood="dawn"):
     """Return an inline SVG string. uid keeps gradient and filter ids unique per page."""
     r = random.Random(uid)
+    p = PAL[mood]
     g1 = _grass(r, 260, 560, 700)
     g2 = _grass(r, 160, 610, 700)
     house_svg = ""
@@ -33,8 +40,8 @@ def valley(uid="v", house=True, h=700):
 <g fill="#4d5c3f" opacity=".9"><path d="M312 498c4-26 9-44 13-44s9 18 13 44z"/><path d="M462 500c3-20 7-34 10-34s7 14 10 34z"/><path d="M482 502c3-15 6-26 8-26s5 11 8 26z"/></g>'''
     return f'''<svg viewBox="0 0 1600 {h}" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
 <defs>
-<linearGradient id="{uid}s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".38" stop-color="#eef3fb"/><stop offset=".6" stop-color="#f6e6d6"/><stop offset=".72" stop-color="#f4cfae"/></linearGradient>
-<radialGradient id="{uid}sun" cx="1150" cy="430" r="340" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff6e4"/><stop offset=".25" stop-color="#ffe9c9" stop-opacity=".85"/><stop offset="1" stop-color="#ffe9c9" stop-opacity="0"/></radialGradient>
+<linearGradient id="{uid}s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{p[0]}"/><stop offset=".38" stop-color="{p[1]}"/><stop offset=".6" stop-color="{p[2]}"/><stop offset=".72" stop-color="{p[3]}"/></linearGradient>
+<radialGradient id="{uid}sun" cx="1150" cy="430" r="340" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="{p[4]}"/><stop offset=".25" stop-color="{p[5]}" stop-opacity=".85"/><stop offset="1" stop-color="{p[5]}" stop-opacity="0"/></radialGradient>
 <linearGradient id="{uid}m1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b8c2d8"/><stop offset="1" stop-color="#d9c9c0"/></linearGradient>
 <linearGradient id="{uid}m2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7f8eae"/><stop offset="1" stop-color="#a3a2ae"/></linearGradient>
 <linearGradient id="{uid}h1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a6ad8a"/><stop offset="1" stop-color="#7b8763"/></linearGradient>
