@@ -1373,3 +1373,16 @@ img.cta-scene{width:100%;height:clamp(220px,30vw,420px)}
   body:has(#book-form,#trial-form) .chat-fab{display:none}
 }
 :where(a,button,summary,input,select,textarea,[tabindex]):focus-visible{outline:2px solid var(--act);outline-offset:2px}
+/* Foreground flowers were painted on plain white; multiply drops the white so they sit in front of the window. */
+img.fhero-fg{mix-blend-mode:multiply}
+img.fhero-art{height:auto}
+img.f3-bg,img.uc-bg,img.ph-bg{object-fit:cover}
+/* Hero: replaces row moved below the painting; foreground flowers only touch the demo's lower edge */
+.fhero{margin-bottom:0}
+.fhero .hero-demo{margin-bottom:clamp(96px,14vw,260px)}
+img.fhero-fg{-webkit-mask-image:linear-gradient(to top,#000 38%,transparent 62%);mask-image:linear-gradient(to top,#000 38%,transparent 62%)}
+.rp-band{padding-top:56px;margin-bottom:96px}
+.rp-band .replaces{padding:32px 0 0;border-top:1px solid rgba(14,17,23,.08)}
+.rp-band .replaces::before{display:none}
+.rp-band .rp-h{color:#0E1117}
+.rp-band .rp-col span{color:#6B7080;text-decoration-color:rgba(14,17,23,.3)}
