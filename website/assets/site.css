@@ -57,7 +57,7 @@ p{margin:0}
 /* header */
 .hdr{position:sticky;top:0;z-index:50;background:rgba(252,251,248,.86);backdrop-filter:saturate(1.4) blur(14px)}
 .hdr .wrap{display:flex;align-items:center;gap:20px;height:72px;max-width:1280px}
-.logo{text-decoration:none;color:var(--ink);display:flex;align-items:center;gap:9px}.logo .mk{width:34px;height:34px;flex:none}.logo .wm{height:27px;width:auto;margin-top:3px}
+.logo{text-decoration:none;color:var(--ink);display:flex;align-items:center;gap:9px}.logo .mk{width:34px;height:34px;min-width:0;flex:none}.logo .wm{height:27px;width:auto}
 .logo i{display:none}
 .nav{display:flex;align-items:center;justify-content:center;gap:6px;flex:1}
 .nav>a,.nav>button{background:none;border:0;font:400 16px/1 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:#1A2035;padding:8px 10px;border-radius:999px;cursor:pointer;text-decoration:none;display:flex;align-items:center;gap:8px;min-height:40px}
