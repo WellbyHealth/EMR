@@ -5,9 +5,9 @@ import { PageHead } from "@/components/ui";
 import { useStore } from "@/lib/store";
 
 const ROWS: { area: string; now: string; live: string; needs: string }[] = [
-  { area: "AI scribe, Ask ARIYA, inbox drafts, booking agent", now: "Live Claude calls when an API key is set, canned answers otherwise", live: "Same, with a BAA-covered AI provider and audit logging", needs: "Anthropic or Vercel AI Gateway key; BAA for PHI" },
+  { area: "AI scribe, Ask Arrow, inbox drafts, booking agent", now: "Live Claude calls when an API key is set, canned answers otherwise", live: "Same, with a BAA-covered AI provider and audit logging", needs: "Anthropic or Vercel AI Gateway key; BAA for PHI" },
   { area: "Hosting and data", now: "Vercel preview; sample data stored in your browser only", live: "HIPAA-eligible hosting, encrypted Postgres, backups, access logs", needs: "Choice of HIPAA host (e.g. AWS, Aptible) and signed BAAs" },
-  { area: "Patient payments", now: "Patient app checkout runs on Stripe test mode when a test key is set (live keys are refused); otherwise simulated", live: "Stripe Connect: card on file, tap to pay, daily payouts, ARIYA fee as an application fee", needs: "Stripe platform account, Connect onboarding for each practice, a test key to try it now (STRIPE_SECRET_KEY=sk_test_…)" },
+  { area: "Patient payments", now: "Patient app checkout runs on Stripe test mode when a test key is set (live keys are refused); otherwise simulated", live: "Stripe Connect: card on file, tap to pay, daily payouts, Arrow fee as an application fee", needs: "Stripe platform account, Connect onboarding for each practice, a test key to try it now (STRIPE_SECRET_KEY=sk_test_…)" },
   { area: "Claims and eligibility", now: "Simulated 270/271, 837P, ERA posting, denials", live: "Real eligibility, claim submission, remits, prior auth", needs: "Clearinghouse contract (Availity, Change, Waystar, or Stedi)" },
   { area: "E-prescribing", now: "Simulated send with safety checks", live: "Surescripts routing, EPCS for controlled substances", needs: "Certified eRx partner (DoseSpot, ScriptSure) and identity proofing" },
   { area: "Supplement dispensing", now: "Simulated orders, autoship, margin", live: "Drop-ship catalog with practitioner pricing", needs: "Fullscript or Wellevate partnership, or own fulfillment" },

@@ -13,7 +13,7 @@ const REASON_TEXT: Record<NonNullable<AiResponse["reason"]>, string> = {
   "rate-limited": "Too many AI requests in a minute, so this is a sample answer. Try again shortly.",
   "demo-limit": "You've used today's live AI answers in this demo, so this is a sample answer. Live answers come back tomorrow.",
   invalid: "The AI answer didn't check out, so this is a sample answer",
-  offline: "Couldn't reach ARIYA, so this is a sample answer. Check your connection.",
+  offline: "Couldn't reach Arrow, so this is a sample answer. Check your connection.",
 };
 export const reasonText = (r?: AiResponse["reason"]) => (r ? REASON_TEXT[r] : "Showing a sample answer");
 

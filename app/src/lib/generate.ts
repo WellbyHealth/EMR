@@ -179,7 +179,7 @@ export function generate(specialty: SpecialtyId): PracticeData {
 
   // ---------- appointments: past 14 days + today + next 14 days
   const appointments: Appointment[] = [];
-  const sources: BookingSource[] = ["Front desk", "Online booking", "ARIYA voice agent", "ARIYA chat agent", "Partner AI assistant", "Patient portal"];
+  const sources: BookingSource[] = ["Front desk", "Online booking", "Arrow voice agent", "Arrow chat agent", "Partner AI assistant", "Patient portal"];
   const rooms = isVet ? ["Exam 1", "Exam 2", "Treatment"] : cfg.kind === "cash" ? ["Suite A", "Suite B", "Suite C"] : ["Room 1", "Room 2", "Room 3"];
   const nowMin = new Date().getHours() * 60 + new Date().getMinutes();
   for (let d = -14; d <= 14; d++) {
@@ -277,7 +277,7 @@ export function generate(specialty: SpecialtyId): PracticeData {
       if (!pt.lastVisit) pt.lastVisit = daysAgo(64);
     }
     if (i % 2 === 0) {
-      msgs.push({ id: id("m"), dir: "out", channel: "sms", author: "ARIYA", body: `Reminder: your visit at ${cfg.practice} is confirmed. Reply C to confirm or R to reschedule.`, at: daysAgo(6, 9), ai: true });
+      msgs.push({ id: id("m"), dir: "out", channel: "sms", author: "Arrow", body: `Reminder: your visit at ${cfg.practice} is confirmed. Reply C to confirm or R to reschedule.`, at: daysAgo(6, 9), ai: true });
       msgs.push({ id: id("m"), dir: "in", channel: "sms", author: pt.name, body: "C", at: daysAgo(6, 9, 4) });
     }
     if (i === 1) msgs.push({ id: id("m"), dir: "internal", channel: "note", author: team[0], body: "Checked the schedule, Tue 3:15 or Wed 10:00 are open.", at: daysAgo(0, 8, 2) });
@@ -296,7 +296,7 @@ export function generate(specialty: SpecialtyId): PracticeData {
       id: id("th"), patientId: pt.id, subject: pick(["Appointment confirmed", "Receipt request", "Directions", "Form received"]), unread: false, status: "done", assignee: "Front desk", priority: "normal",
       messages: [
         { id: id("m"), dir: "in", channel: pick(["sms", "email", "portal"] as const), author: pt.name, body: pick(["Thanks so much!", "Got it, see you then.", "Can you send my receipt?", "Where do I park?"]), at: daysAgo(i + 1, 14) },
-        { id: id("m"), dir: "out", channel: "sms", author: "ARIYA", body: "Happy to help! Let us know if you need anything else.", at: daysAgo(i + 1, 14, 3), ai: true },
+        { id: id("m"), dir: "out", channel: "sms", author: "Arrow", body: "Happy to help! Let us know if you need anything else.", at: daysAgo(i + 1, 14, 3), ai: true },
       ],
     });
   }
@@ -324,7 +324,7 @@ export function generate(specialty: SpecialtyId): PracticeData {
         history: [{ at: a.start, text: "Encounter signed, charges captured" }],
       };
       if (status !== "eligibility") c.history.push({ at: a.start, text: "Eligibility verified (270/271): active coverage" });
-      if (status === "prior-auth") c.aiNote = "Procedure requires prior auth for this payer. ARIYA drafted the request with chart excerpts.";
+      if (status === "prior-auth") c.aiNote = "Procedure requires prior auth for this payer. Arrow drafted the request with chart excerpts.";
       if (status === "ready") c.aiNote = "Codes validated. No scrubber errors.";
       if (["submitted", "paid", "denied"].includes(status)) c.history.push({ at: a.start, text: "Claim scrubbed and submitted (837P)" });
       if (status === "paid") c.history.push({ at: new Date(new Date(a.start).getTime() + int(6, 18) * DAY).toISOString(), text: `ERA received, $${c.paid} posted automatically` });
@@ -413,7 +413,7 @@ export function generate(specialty: SpecialtyId): PracticeData {
   const accounts: BankAccount[] = [
     { id: "acc1", name: "Operating", bank: "First Republic Business", balance: int(84000, 160000), last4: "4471" },
     { id: "acc2", name: "Payroll", bank: "First Republic Business", balance: int(38000, 72000), last4: "9902" },
-    { id: "acc3", name: "Tax reserve", bank: "ARIYA Treasury (4.1% APY)", balance: int(22000, 51000), last4: "1180" },
+    { id: "acc3", name: "Tax reserve", bank: "Arrow Treasury (4.1% APY)", balance: int(22000, 51000), last4: "1180" },
   ];
   const merchants = [["Amazon Business", "Office supplies"], ["Staples", "Office supplies"], ["Uber", "Travel"], ["Google Workspace", "Software"], ["Zoom", "Software"], ["Costco", "Breakroom"], ["Shell", "Travel"], ["Canva", "Marketing"]];
   const spend: SpendTxn[] = Array.from({ length: 12 }, (_, i) => {

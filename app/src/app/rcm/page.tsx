@@ -81,7 +81,7 @@ function Claims() {
 
   return (
     <div className="page">
-      <PageHead title="Billing & RCM" sub="Eligibility, prior auth, coding, claims, denials, and payment posting, run by ARIYA with your team in the loop.">
+      <PageHead title="Billing & RCM" sub="Eligibility, prior auth, coding, claims, denials, and payment posting, run by Arrow with your team in the loop.">
         <button className="btn" onClick={payerResponses}>Simulate payer responses</button>
         <button className="btn cta" onClick={batchSubmit} disabled={!data.claims.some((x) => x.status === "ready")}>Submit all ready ({data.claims.filter((x) => x.status === "ready").length})</button>
       </PageHead>
@@ -89,7 +89,7 @@ function Claims() {
         <Kpi label="Insurance collected, 30 days" value={money(paid30.reduce((s, x) => s + x.paid, 0))} delta={`${paid30.length} claims paid`} up />
         <Kpi label="Open A/R" value={money(ar)} delta="Avg 11 days to pay" />
         <Kpi label="Clean claim rate" value={`${clean}%`} delta={`${denials.length} denials, all with fixes`} up={clean > 90} />
-        <Kpi label="ARIYA Payments volume, 30 days" value={money(volume)} delta={`Fees ${money(processingFee(pays30))} (2.9% + 30¢ per card payment)`} />
+        <Kpi label="Arrow Payments volume, 30 days" value={money(volume)} delta={`Fees ${money(processingFee(pays30))} (2.9% + 30¢ per card payment)`} />
       </div>
       <div className="wq" aria-label="Work queue">
         <span className="wq-h">Needs your team</span>
@@ -108,7 +108,7 @@ function Claims() {
             denials.forEach((x) => { const k = x.denialReason ?? "Other"; m[k] = (m[k] ?? 0) + 1; });
             return Object.entries(m).sort((a, b) => b[1] - a[1]).map(([k, v]) => ({ label: k, value: v, color: "var(--ariya-pastel-pink)" }));
           })()} />
-          <p className="tiny muted" style={{ marginTop: 10 }}>ARIYA has a fix drafted for each one. Fixing the top reason prevents most repeat denials.</p>
+          <p className="tiny muted" style={{ marginTop: 10 }}>Arrow has a fix drafted for each one. Fixing the top reason prevents most repeat denials.</p>
         </div>
       )}
       <div className="kanban">
@@ -162,7 +162,7 @@ function ClaimDrawer({ c, onClose, move }: { c: Claim; onClose: () => void; move
           <div className="row sb"><span className="muted">Billed / allowed / paid</span><span>{money(c.billed)} / {money(c.allowed)} / {money(c.paid)}</span></div>
           <div className="row sb"><span className="muted">Patient responsibility</span><span>{money(c.patientResp)}</span></div>
         </div>
-        {c.aiNote && <div className="card" style={{ background: "var(--peri3)", borderColor: "var(--peri2)" }}><AiChip label="ARIYA" /> <span className="small">{c.aiNote}</span></div>}
+        {c.aiNote && <div className="card" style={{ background: "var(--peri3)", borderColor: "var(--peri2)" }}><AiChip label="Arrow" /> <span className="small">{c.aiNote}</span></div>}
         <div className="row wrap">
           {c.status === "eligibility" && <button className="btn ink" onClick={() => { move(c.id, "ready", "Eligibility verified (270/271): active coverage, $30 copay", { aiNote: "Codes validated. No scrubber errors." }); toast("Eligibility verified"); }}>Verify eligibility</button>}
           {c.status === "prior-auth" && <button className="btn ink" onClick={() => { move(c.id, "ready", "Prior authorization approved, auth #PA" + Math.floor(Math.random() * 900000 + 100000), { aiNote: "Auth approved and attached." }); toast("Prior auth submitted and approved (simulated)"); }}>Submit prior auth</button>}
@@ -226,7 +226,7 @@ function Payments() {
         <Kpi label="Collected, 30 days" value={money(total30)} delta={`${p30.length} payments`} up />
         <Kpi label="Membership revenue" value={`${money(mrr)}/mo`} delta={`${members.length} active members`} up />
         <Kpi label="Outstanding balances" value={money(owed.reduce((s, p) => s + p.balance, 0))} delta={`${owed.length} ${data.kind === "vet" ? "clients" : "patients"}`} />
-        <Kpi label="ARIYA Payments fee, 30 days" value={money(processingFee(p30))} delta="2.9% + 30¢ per card payment, no separate processor" />
+        <Kpi label="Arrow Payments fee, 30 days" value={money(processingFee(p30))} delta="2.9% + 30¢ per card payment, no separate processor" />
       </div>
       <div className="tabs">
         <button className={tab === "payments" ? "on" : ""} onClick={() => setTab("payments")}>Payments</button>

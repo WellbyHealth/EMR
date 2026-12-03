@@ -61,7 +61,7 @@ export default function Crm() {
           <BarList share fmt={(v) => String(v)} rows={(() => {
             const m: Record<string, number> = {};
             data.appointments.filter((a) => Math.abs(new Date(a.start).getTime() - Date.now()) < 14 * 86400000 && a.status !== "cancelled").forEach((a) => (m[a.source] = (m[a.source] ?? 0) + 1));
-            return Object.entries(m).sort((a, b) => b[1] - a[1]).map(([k, v]) => ({ label: k, value: v, color: k.startsWith("ARIYA") || k.startsWith("Partner") ? "var(--ariya-blue)" : "var(--ariya-pastel-blue)" }));
+            return Object.entries(m).sort((a, b) => b[1] - a[1]).map(([k, v]) => ({ label: k, value: v, color: k.startsWith("Arrow") || k.startsWith("Partner") ? "var(--ariya-blue)" : "var(--ariya-pastel-blue)" }));
           })()} />
           <p className="tiny muted" style={{ marginTop: 10 }}>Dark bars are bookings made by AI agents.</p>
         </div>

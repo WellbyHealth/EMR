@@ -24,7 +24,7 @@ export function linkMetadata(kind: LinkKind, ref?: string): Metadata {
   return {
     title: { absolute: title },
     description: c.sub,
-    openGraph: { title, description: c.sub, type: "website", siteName: c.practice ?? "ARIYA" },
+    openGraph: { title, description: c.sub, type: "website", siteName: c.practice ?? "Arrow" },
     twitter: { card: "summary_large_image", title, description: c.sub },
   };
 }

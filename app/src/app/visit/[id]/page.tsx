@@ -365,7 +365,7 @@ export default function Visit({ params }: { params: Promise<{ id: string }> }) {
 
           {tab === "confirm" && note && (
             <section className="card ws-card ai-edge" aria-label="To confirm">
-              <div className="ch"><span className="row" style={{ gap: 10 }}><TH as="h2" tone="note" icon="mic">From the visit, to confirm</TH><span className="ai-tag">Drafted by ARIYA</span></span>{toConfirm > 0 && !locked && <button className="btn sm" onClick={() => { setObsOk(Object.fromEntries(obs.map((o) => [o.key, true]))); setRiskOk(Object.fromEntries(risk.map((r) => [r.key, true]))); if (follow === null) setFollow(true); setApplied(true); }}>Accept all</button>}</div>
+              <div className="ch"><span className="row" style={{ gap: 10 }}><TH as="h2" tone="note" icon="mic">From the visit, to confirm</TH><span className="ai-tag">Drafted by Arrow</span></span>{toConfirm > 0 && !locked && <button className="btn sm" onClick={() => { setObsOk(Object.fromEntries(obs.map((o) => [o.key, true]))); setRiskOk(Object.fromEntries(risk.map((r) => [r.key, true]))); if (follow === null) setFollow(true); setApplied(true); }}>Accept all</button>}</div>
               <p className="small muted" style={{ marginBottom: 12 }}>The scribe pulled these from what was said. Nothing is filed, ordered or sent until you accept it and sign.</p>
               <div className="confirm-grid">
                 <div className="cfm">

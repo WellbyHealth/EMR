@@ -26,7 +26,7 @@ export function Reminders() {
   const cur = steps.find((s) => s.id === sel) ?? steps[0];
   const p = data.patients[4] ?? data.patients[0];
   const first = p.pet ? p.pet.owner.split(" ")[0] : p.firstName;
-  const fill = (b: string) => b.replaceAll("{first}", first).replaceAll("{practice}", data.practice).replaceAll("{date}", "Thu, Dec 10").replaceAll("{time}", "10:30 AM").replaceAll("{link}", "ariya.link/b/…");
+  const fill = (b: string) => b.replaceAll("{first}", first).replaceAll("{practice}", data.practice).replaceAll("{date}", "Thu, Dec 10").replaceAll("{time}", "10:30 AM").replaceAll("{link}", `${typeof window !== "undefined" ? window.location.host : "link"}/b/…`);
   const save = (next: ReminderStep[]) => update((d) => { d.reminders = next; });
   const set = (id: string, patch: Partial<ReminderStep>) => save(steps.map((s) => (s.id === id ? { ...s, ...patch } : s)));
   const ordered = [...steps].sort((a, b) => (a.when === "booked" ? -1 : b.when === "booked" ? 1 : b.when - a.when));
