@@ -151,7 +151,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
             )}
           </div>
           <div className="grow" />
-          <span className="pill warn demo-pill" title="This is a demo with fictional sample data. Don't enter real patient information.">Demo · sample data</span>
+          <span className="pill warn demo-pill" title="This is a demo with fictional sample data. Don't enter real patient information.">Demo<span className="demo-more"> · sample data</span></span>
           <button className="btn peri" onClick={() => setAskOpen(true)} aria-label="Ask ARIYA">
             <Icon name="ask" /> <span className="ask-label">Ask ARIYA</span>
           </button>
