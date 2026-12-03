@@ -155,7 +155,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   if (!value) {
     return (
       <div className="boot">
-        <BrandIcon size={56} title="ariya" />
+        <BrandIcon size={56} title="Arrow" />
       </div>
     );
   }
