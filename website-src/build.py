@@ -4,7 +4,7 @@ Usage: python3 build.py OUT_DIR
 import html, json, os, re, shutil, sys, datetime
 from content import BRAND, HEADLINE, KICKER, SUBHEAD, OFFERS, CATEGORIES, SPECIALTIES, GROUPS
 import ui
-from brand import logo_html, icon_svg, draw_icon, draw_word, FAVICON_SVG, LOGO_SVG
+from brand import logo_html, icon_svg, draw_icon, draw_word, FAVICON_SVG, LOGO_SVG, word_svg
 from blog import POSTS
 import more
 from showcase import showcase, layers, feature_index
@@ -12,6 +12,7 @@ from calm import valley
 from pgrid import pgrid
 from mess import mess
 from seq import hero_seq
+import lp
 from agents import agents
 from frontdesk import frontdesk
 from paint import paint
@@ -118,7 +119,7 @@ def footer():
 <div><h2 class="fh">Resources</h2><ul><li><a href="/blog">Blog</a></li><li><a href="/compare">Compare</a></li><li><a href="/roi">ROI calculator</a></li><li><a href="/replace-your-stack">What it replaces</a></li><li><a href="/try">Interactive demo</a></li><li><a href="/customers">Sample stories</a></li></ul></div>
 <div><h2 class="fh">Contact</h2><ul><li><a href="/demo">Book a demo</a></li><li><a href="/pricing">Pricing</a></li><li><a href="/trial">14-day free trial</a></li><li><a href="/company#contact">Contact us</a></li><li><a href="/company">About</a></li><li><a href="/security">Security and HIPAA</a></li></ul></div>
 <div class="legal"><span>© 2026 {BRAND} (placeholder name). Product screens show sample data. <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></span><span>HIPAA-ready · BAA with every workspace</span></div>
-</div></footer>'''
+</div><div class="ftr-glow" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div class="ftr-big" aria-hidden="true">{word_svg("big")}</div></footer>'''
 
 import hashlib
 def V(name):
@@ -202,7 +203,7 @@ def page(path, title, body, desc=SUBHEAD, ld=None, crumbs=None, image=None, og_t
 <meta name="theme-color" content="#F6F8FC"><link rel="alternate" type="application/rss+xml" title="{BRAND} blog" href="/blog/rss.xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preconnect" href="https://media.flora.ai">
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
-<link rel="stylesheet" href="/assets/tokens.css?v={V('tokens.css')}"><link rel="stylesheet" href="/assets/site.css?v={V('site.css')}"><link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><meta name="apple-mobile-web-app-title" content="{BRAND}"><meta name="application-name" content="{BRAND}"><meta name="format-detection" content="telephone=no">{ldtags}</head><body{" class=home" if path == "/" else ""}>
+<link rel="stylesheet" href="/assets/tokens.css?v={V('tokens.css')}"><link rel="stylesheet" href="/assets/site.css?v={V('site.css')}"><link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><meta name="apple-mobile-web-app-title" content="{BRAND}"><meta name="application-name" content="{BRAND}"><meta name="format-detection" content="telephone=no">{ldtags}</head><body{' class="home v3"' if path == "/" else ""}>
 <a class="skip" href="#content">Skip to content</a>{header()}<main id="content">{body}</main>{footer()}<div class="mcta"><a class="btn btn-ghost" href="/try">Try the demo</a><a class="btn btn-cta" href="/demo">Book a demo</a></div><script src="/assets/site.js?v={V('site.js')}" defer></script><script src="/assets/chat.js?v={V('chat.js')}" defer></script></body></html>'''
     fp = os.path.join(OUT, path.strip("/"), "index.html") if path != "/" else os.path.join(OUT, "index.html")
     if path == "/404": fp = os.path.join(OUT, "404.html")
@@ -230,9 +231,8 @@ def player(scenes, label="Product walkthrough", real=False, device=False):
     sc = "".join(f'<div class="scene" data-cap="{E(cap)}">{ui.SCREENS[k]()}</div>' for k, cap in scenes)
     return f'''<div class="player" aria-label="{E(label)}"><div class="screen">{sc}</div><div class="pbar"><button type="button" aria-label="Play walkthrough"></button><span class="pcap"></span><span class="ptrack"><i></i></span></div></div>'''
 
-def ctaband(h="See it on your own schedule and payers.", p="Book a live walkthrough on your own workflows, or start a 14-day free trial today."):
-    li = "".join(f'<li><span class="check"></span>{E(a)}</li>' for a, _ in OFFERS)
-    return f'''<section class="ctawrap"><div class="wrap"><div class="ctaband"><h2>{E(h)}</h2><p class="lead">{E(p)}</p><div class="btn-row"><a class="btn btn-ghost" href="/trial">Start free trial</a><a class="btn btn-cta" href="/demo">Book a demo</a></div><ul>{li}</ul></div></div>{paint("footer", valley("cv"), "cta-scene")}</section>'''
+def ctaband(h="Run tomorrow's clinic day on ARIYA.", p=None):
+    return lp.close(h)
 
 def spec_screen(s):
     if s["cash"]: return "pharmacy"
@@ -277,38 +277,7 @@ def home():
     steps = "".join(f'<div class="fcard"><span class="fnum">{n}</span><h3>{t}</h3><p>{d}</p></div>' for n, t, d in [("1", "Live walkthrough", "See ARIYA on your own workflows with a product expert."), ("2", "We migrate your data", "Our team exports, maps and imports everything. Free."), ("3", "Go live on your date", "Training for every role, then one login for the whole practice.")])
     chips = "".join(f'<a class="chip" href="/specialties/{s["slug"]}">{E(s["name"])}</a>' for s in SPECIALTIES) + f'<a class="chip more" href="/specialties">All {len(SPECIALTIES)} specialties</a>'
     sizecards = "".join(f'<div class="fcard"><h3>{E(t)}</h3><p>{E(d)}</p></div>' for i, t, d in sizes)
-    body = f'''
-{hero_seq(screen, HEADLINE, KICKER, SUBHEAD)}
-<section class="fsec forwho"><div class="wrap"><p class="fw-line" data-words>For independent practices in 41 specialties, from solo family medicine to multi-site dermatology groups.</p></div></section>
-{mess(screen)}
-<section class="fsec center meet"><div class="wrap"><h2 class="meet-h" data-words>Meet ARIYA.</h2></div></section>
-{showcase()}
-{agents()}
-{pgrid()}
-{frontdesk()}
-{fs.roles(screen)}
-<section class="fsec center"><div class="wrap">
-<h2>Pick your specialty</h2>
-<p class="subtext">Each page shows the templates and billing rules we set up for it.</p>
-<div class="chips c chips-all">{chips}</div>
-<div class="crow four">{sizecards}</div>
-</div></section>
-<section class="fsec"><div class="wrap">
-<h2>We move your data for you</h2>
-<p class="subtext">Charts, balances and appointments come across before go-live, at no charge. You keep seeing patients that week.</p>
-<div class="crow three">{steps}</div>
-<p style="margin-top:36px"><a class="btn btn-ghost" href="/switch">How switching works</a></p>
-</div></section>
-<section class="fsec price-tease"><div class="wrap fsplit">
-<div><span class="stag">Pricing</span><h2>One bill, per provider</h2><p class="subtext">Migration, onboarding and the AI scribe are included.</p>
-<p><a class="btn btn-cta" href="/pricing">See pricing</a> <a class="btn btn-ghost" href="/roi">Compare with your tools today</a></p></div>
-<div class="pt-card"><small>Example: a 3-provider practice on the Practice plan</small><b>$1,047<span>/month</span></b><ul><li><span class="check"></span>EHR and ambient AI scribe</li><li><span class="check"></span>Billing, claims and denials</li><li><span class="check"></span>Unified inbox and patient campaigns</li><li><span class="check"></span>AI receptionist and booking agents</li></ul><p class="note">Sample pricing for this preview. Final pricing to be confirmed.</p></div>
-</div></section>
-<section class="fsec home-faq"><div class="wrap" style="max-width:900px">
-<h2 style="text-align:center">Questions practice owners ask</h2>
-<div class="faq" style="margin-top:28px">{home_faq()}</div>
-</div></section>
-{ctaband("Try it on a real day in your clinic.", "Book a 30-minute walkthrough on your own workflows. We'll map the tools you use today, show you what moves, and plan your free migration.")}'''
+    body = lp.home(pgrid, mess(screen), len(SPECIALTIES))
     soft = {"@context": "https://schema.org", "@type": "SoftwareApplication", "name": BRAND, "applicationCategory": "BusinessApplication", "applicationSubCategory": "Medical practice management and EHR software", "operatingSystem": "Web, iOS, Android", "url": SITE + "/", "description": SUBHEAD, "publisher": {"@id": SITE + "/#org"},
             "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD", "description": "14-day free trial"}, "featureList": [c["name"] for c in CATEGORIES] + ["Agentic scheduling", "Free data migration"]}
     site_ld = {"@context": "https://schema.org", "@type": "WebSite", "name": BRAND, "url": SITE + "/", "publisher": {"@id": SITE + "/#org"}}

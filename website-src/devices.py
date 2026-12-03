@@ -17,7 +17,7 @@ DEVICE = {"d": "MacBook Pro", "t": "iPad Pro", "m": "iPhone", "i": "iMac", "s": 
 ALT = {
     "today": "the Today dashboard with the morning briefing, collections and the day's schedule",
     "chart": "a patient record with the visit, message and payment timeline",
-    "visit": "the ambient AI scribe with the visit transcript and the drafted note and codes",
+    "visit": "the visit workspace with the drafted note and the items the scribe found, each waiting to be confirmed",
     "schedule": "the provider schedule with visits booked by staff and AI agents",
     "inbox": "the unified inbox with texts, calls and portal messages and a drafted reply",
     "rcm": "the claims board, from prior auth to paid, with AI fixes for denials",
@@ -26,6 +26,7 @@ ALT = {
     "finance": "bank balances, payroll and vendor bills waiting for approval",
     "owner": "the owner view with revenue, cash flow and payer mix",
     "ask": "Ask ARIYA answering a question about denied claims",
+    "results": "lab results waiting for review, with abnormal values flagged",
 }
 
 def screen_img(name, kind, sizes, eager=False):
