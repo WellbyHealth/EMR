@@ -1843,3 +1843,24 @@ a:hover .pa-shot img{transform:translateY(-4px)}
 @media (max-width:420px){.fd-rem{grid-template-columns:1fr}.fd-ph{max-width:200px;margin:0 auto}}
 .ag-h,.fd-h{line-height:1.06}
 .fsec .ag-sub,.fsec .fd-sub{margin-left:auto;margin-right:auto;text-align:center}
+/* ---- Lupa-style IA: product mega, resources mega ---- */
+.mega-plat .wrap{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}
+.mp-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 8px}
+.mp-grid .pcat{padding:12px 14px}
+.mp-more{border-left:1px solid var(--line);padding-left:24px}
+.mega .ml li a{padding:9px 0}.mega .ml b{display:block;font-weight:500}.mega .ml span{display:block;font-size:13.5px;color:var(--mute);margin-top:2px}
+.mega-res{width:min(720px,calc(100vw - 32px))}
+.mega-res .wrap{grid-template-columns:minmax(0,1fr)}.ml.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px}
+.ftr .legal a{color:inherit}
+@media(max-width:900px){.mega-plat .wrap{grid-template-columns:minmax(0,1fr)}.mp-grid,.ml.two{grid-template-columns:minmax(0,1fr)}.mp-more{border-left:0;padding-left:0}}
+@media(min-width:901px){.ftr .wrap{grid-template-columns:1.3fr repeat(4,minmax(0,1fr))}}
+/* agents: staged states (recording -> drafting -> ready; a person confirms) */
+.ag-st i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#FF6B6B;margin-right:6px;vertical-align:0;animation:agrec 1s infinite}
+@keyframes agrec{50%{opacity:.25}}
+.ag-c .ag-l span{transition:background .3s,box-shadow .3s}
+.ag-c.wk .ag-l span{background:#E9A23B;box-shadow:0 0 0 3px #FBEBD3}
+.ag-b .go{transition:background .25s,transform .15s}
+.ag-b .go.pr{transform:scale(.94)}
+.ag-b .go.yes{background:var(--ariya-ok)}
+.ag-c.done{border-color:#BFE3CD}
+@media(max-width:900px){.mega-res{width:auto}}
