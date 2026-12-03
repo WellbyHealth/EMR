@@ -345,3 +345,25 @@ document.querySelectorAll('[data-agents]').forEach(el => {
   const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { el.classList.add('in'); io.disconnect(); } }, { threshold: .2 });
   io.observe(el);
 });
+
+// agents scene, staged like a real session: recording timer, drafting, then cards
+// flip from "working" to ready and a person confirms two of them
+document.querySelectorAll('[data-agents]').forEach(el => {
+  const st = el.querySelector('.ag-st'); const cards = [...el.querySelectorAll('.ag-c')];
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !st) return;
+  cards.forEach(c => c.classList.add('wk'));
+  let started = false;
+  const io = new IntersectionObserver(([e]) => {
+    if (!e.isIntersecting || started) return; started = true; io.disconnect();
+    let t = 232; const tick = () => { st.innerHTML = `<i></i>Recording ${String(t / 60 | 0).padStart(2, '0')}:${String(t % 60).padStart(2, '0')}`; };
+    tick(); const iv = setInterval(() => { t++; tick(); if (t >= 248) { clearInterval(iv); st.textContent = 'Drafting note…';
+      setTimeout(() => { st.textContent = 'Review note';
+        cards.forEach((c, i) => setTimeout(() => c.classList.remove('wk'), 250 + i * 260));
+        [[0, 'Accepted'], [3, 'Sent']].forEach(([i, lbl], k) => setTimeout(() => {
+          const b = cards[i] && cards[i].querySelector('.go'); if (!b) return;
+          b.classList.add('pr'); setTimeout(() => { b.classList.remove('pr'); b.classList.add('yes'); b.textContent = lbl + ' ✓'; cards[i].classList.add('done'); }, 180);
+        }, 2600 + k * 1300));
+      }, 1100); } }, 160);
+  }, { threshold: .35 });
+  io.observe(el);
+});

@@ -85,34 +85,39 @@ def header():
         items = "".join(f'<li><a href="/specialties/{s["slug"]}">{E(s["name"])}{"<span class=tag>Cash-pay</span>" if s["cash"] and g != "Cash-pay and wellness" else ""}</a></li>' for s in SPECIALTIES if s["group"] == g)
         cols += f"<div><h5>{E(g)}</h5><ul>{items}</ul></div>"
     spec = f'''<div class="mega mega-spec" id="m-spec"><div class="wrap">{cols}<div class="mega-foot"><span class="muted small">Licensed medical practices and cash-pay clinics, on one platform.</span><a class="arrow" href="/specialties">All specialties</a></div></div></div>'''
-    pc = ""
-    for c in CATEGORIES:
-        feats = " · ".join(f[0] for f in c["features"])
-        pc += f'<a class="pcat" href="/platform/{c["slug"]}"><b>{dot(c["slug"])}{E(c["name"])}</b><span>{E(c["short"])}</span><em>{E(feats)}</em></a>'
-    plat = f'''<div class="mega mega-plat" id="m-plat"><div class="wrap">{feature_index("fx fx-mega")}<div class="mega-foot"><span class="muted small">All six products share one login and one patient chart.</span><span class="btn-row"><a class="arrow" href="/replace-your-stack">What it replaces</a><a class="arrow" href="/roi">ROI calculator</a><a class="arrow" href="/try">Try the interactive demo</a></span></div></div></div>'''
+    pc = "".join(f'<a class="pcat" href="/platform/{c["slug"]}"><b>{dot(c["slug"])}{E(c["name"])}</b><span>{E(c["short"])}</span></a>' for c in CATEGORIES)
+    more = [("All features", "Everything ARIYA does, by workflow", "/platform"), ("Integrations", "Labs, clearinghouses, eRx and payments", "/integrations"),
+            ("Switch to ARIYA", "We move your data before go-live, free", "/switch"), ("Interactive demo", "Click through the app with sample data", "/try")]
+    ml = "".join(f'<li><a href="{u}"><b>{E(n)}</b><span>{E(d)}</span></a></li>' for n, d, u in more)
+    plat = f'''<div class="mega mega-plat" id="m-plat"><div class="wrap"><div class="mp-mods"><h5>Products</h5><div class="mp-grid">{pc}</div></div><div class="mp-more"><h5>Get to know ARIYA</h5><ul class="ml">{ml}</ul></div></div></div>'''
+    res = [("Blog", "Guides for running an independent practice", "/blog"), ("Compare", "ARIYA next to athenahealth, Tebra and others", "/compare"),
+           ("ROI calculator", "What one system saves your practice", "/roi"), ("What it replaces", "The tools ARIYA retires", "/replace-your-stack"),
+           ("Security and HIPAA", "BAA, encryption and access controls", "/security"), ("Company", "Who builds ARIYA and how to reach us", "/company")]
+    rl = "".join(f'<li><a href="{u}"><b>{E(n)}</b><span>{E(d)}</span></a></li>' for n, d, u in res)
+    resm = f'<div class="mega mega-res" id="m-res"><div class="wrap"><ul class="ml two">{rl}</ul></div></div>'
     return f'''<header class="hdr"><div class="wrap">
 <a class="logo" href="/" aria-label="{BRAND} home">{logo_html()}<span class="sr">{BRAND}</span></a>
 <nav class="nav" aria-label="Main">
 <button type="button" data-mega="m-plat" aria-expanded="false" aria-controls="m-plat">Platform</button>
-<button type="button" data-mega="m-spec" aria-expanded="false" aria-controls="m-spec">Specialties</button>
-<a href="/try">Try the demo</a><a href="/pricing">Pricing</a><a href="/switch">Switching</a><a href="/blog">Blog</a><a href="/company">Company</a>
+<button type="button" data-mega="m-spec" aria-expanded="false" aria-controls="m-spec">Solutions</button>
+<a href="/pricing">Pricing</a>
+<button type="button" data-mega="m-res" aria-expanded="false" aria-controls="m-res">Resources</button>
 </nav>
-<div class="hdr-cta"><a class="signin" href="/trial">Sign in</a><a class="btn btn-ghost" href="/trial">Start free trial</a><a class="btn btn-cta" href="/demo">Book a demo</a></div>
+<div class="hdr-cta"><a class="signin" href="/trial">Log in</a><a class="btn btn-cta" href="/demo">Book a demo</a></div>
 <button class="burger" type="button" aria-label="Menu" aria-expanded="false"><span></span></button>
-</div>{plat}{spec}</header>'''
+</div>{plat}{spec}{resm}</header>'''
 
 def footer():
     plat = "".join(f'<li><a href="/platform/{c["slug"]}">{E(c["name"])}</a></li>' for c in CATEGORIES)
-    top = ["primary-care", "functional-medicine", "dermatology", "med-spa", "behavioral-health", "veterinary"]
+    top = ["primary-care", "functional-medicine", "dermatology", "med-spa", "behavioral-health", "pediatrics", "veterinary"]
     sp = "".join(f'<li><a href="/specialties/{s}">{E(next(x["name"] for x in SPECIALTIES if x["slug"] == s))}</a></li>' for s in top)
     return f'''<footer class="ftr"><div class="wrap">
-<div class="stack"><a class="logo" href="/" aria-label="{BRAND} home">{logo_html()}<span class="sr">{BRAND}</span></a><p style="font-size:20px;color:#d8d1c8;max-width:20ch">The AI-native operating system for medical practices.</p></div>
-<div><h2 class="fh">Platform</h2><ul>{plat}</ul></div>
-<div><h2 class="fh">Specialties</h2><ul>{sp}<li><a href="/specialties">All specialties</a></li></ul></div>
-<div><h2 class="fh">Get started</h2><ul><li><a href="/demo">Book a demo</a></li><li><a href="/trial">14-day free trial</a></li><li><a href="/try">Interactive demo</a></li><li><a href="/switch">Free data migration</a></li><li><a href="/pricing">Pricing</a></li></ul></div>
-<div><h2 class="fh">Resources</h2><ul><li><a href="/blog">Blog</a></li><li><a href="/roi">ROI calculator</a></li><li><a href="/replace-your-stack">Replace your stack</a></li><li><a href="/compare">Compare</a></li><li><a href="/integrations">Integrations</a></li><li><a href="/customers">Sample stories</a></li></ul></div>
-<div><h2 class="fh">Company</h2><ul><li><a href="/company">About</a></li><li><a href="/security">Security and HIPAA</a></li><li><a href="/company#contact">Contact</a></li><li><a href="/privacy">Privacy</a></li><li><a href="/terms">Terms</a></li></ul></div>
-<div class="legal"><span>© 2026 {BRAND} (placeholder name). Product screens show sample data.</span><span>HIPAA-ready · BAA with every workspace</span></div>
+<div class="stack"><a class="logo" href="/" aria-label="{BRAND} home">{logo_html()}<span class="sr">{BRAND}</span></a><p style="font-size:20px;color:#d8d1c8;max-width:20ch">One system for the chart, the inbox and the billing office.</p></div>
+<div><h2 class="fh">Platform</h2><ul>{plat}<li><a href="/platform">All features</a></li><li><a href="/integrations">Integrations</a></li><li><a href="/switch">Switch to ARIYA</a></li></ul></div>
+<div><h2 class="fh">Solutions</h2><ul>{sp}<li><a href="/specialties">All {len(SPECIALTIES)} specialties</a></li></ul></div>
+<div><h2 class="fh">Resources</h2><ul><li><a href="/blog">Blog</a></li><li><a href="/compare">Compare</a></li><li><a href="/roi">ROI calculator</a></li><li><a href="/replace-your-stack">What it replaces</a></li><li><a href="/try">Interactive demo</a></li><li><a href="/customers">Sample stories</a></li></ul></div>
+<div><h2 class="fh">Contact</h2><ul><li><a href="/demo">Book a demo</a></li><li><a href="/pricing">Pricing</a></li><li><a href="/trial">14-day free trial</a></li><li><a href="/company#contact">Contact us</a></li><li><a href="/company">About</a></li><li><a href="/security">Security and HIPAA</a></li></ul></div>
+<div class="legal"><span>© 2026 {BRAND} (placeholder name). Product screens show sample data. <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></span><span>HIPAA-ready · BAA with every workspace</span></div>
 </div></footer>'''
 
 import hashlib
@@ -408,6 +413,7 @@ def specialty(s):
 <section class="band"><div class="wrap"><h2>Where the time goes now</h2><div class="pains" style="margin-top:28px">{pains}</div></div></section>
 <section class="band cream"><div class="wrap"><div class="feat"><div class="stack"><h2>Built for how {E(s["name"].split(" and ")[0].lower())} works</h2><ul>{wf}<li><span><b>Getting paid:</b> {money}</span></li></ul><p style="margin-top:20px"><a class="arrow" href="/try">Try the {E(s["name"].lower())} demo</a></p><p class="muted" style="margin-top:8px">Switching from another system? See <a href="/switch">how free migration works</a> or <a href="/compare">compare {BRAND} with other platforms</a>.</p></div>
 <div>{player([("scribe","The scribe writes your " + s["name"].lower() + " note"),("timeline","Every visit, message and payment in one timeline"),("claims" if not s["cash"] else "payment","Getting paid, automatically"),("assistant","Ask ARIYA about your practice")], s["name"] + " walkthrough")}</div></div></div></section>
+{frontdesk() if s["slug"] != "veterinary" else ""}
 <section class="fsec center"><div class="wrap"><span class="stag">The rest of ARIYA</span><h2>Everything else your {E(s["name"].split(" and ")[0].lower() if s["slug"] != "ent" else "ENT")} practice runs on</h2>{fs.explorer([(E(CAT[k]["name"]), E(CAT[k]["short"]), CAT_SHOT[k][0]) for k in cats], screen, "ARIYA products")}<div class="chips c" style="margin-top:32px">{"".join(f'<a class="chip" href="/platform/{k}">{E(CAT[k]["name"])}</a>' for k in cats)}</div></div></section>
 <section class="band cream"><div class="wrap"><h3>Related specialties</h3><div style="margin-top:22px">{spec_tiles(rel)}</div></div></section>
 <section class="band"><div class="wrap"><h2>Guides for {E(s["name"].lower() if s["slug"]!="ent" else s["name"])} practices</h2><div class="pgrid" style="margin-top:24px">{"".join(post_card(p) for p in spec_posts(s))}</div></div></section>
