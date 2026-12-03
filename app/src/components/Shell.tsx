@@ -62,6 +62,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
     { href: "/inbox", label: "Inbox", icon: "inbox", badge: unread },
     { href: "/schedule", label: "Schedule", icon: "schedule" },
     { href: "/patients", label: cfg.kind === "vet" ? "Patients & owners" : cfg.patientWord === "client" ? "Clients" : "Patients", icon: "patients", group: "Care" },
+    { href: "/results", label: "Lab results", icon: "lab", badge: (data.labs ?? []).filter((l) => l.status === "resulted").length || undefined },
     { href: "/pharmacy", label: cfg.kind === "vet" ? "Pharmacy & store" : "Rx & dispensary", icon: "pharmacy" },
     { href: "/rcm", label: isRcm ? "Billing & RCM" : "Payments", icon: "rcm", badge: isRcm ? denied : undefined, group: "Money" },
     { href: "/finance", label: "Ops & finance", icon: "finance", badge: approve },
@@ -175,7 +176,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
           </Link>
         ))}
         <button className={menu ? "on" : ""} onClick={() => setMenu(true)} aria-expanded={menu} aria-label="More: all modules and settings">
-          <span className="ti"><Icon name="menu" />{!!((nav[5].badge ?? 0) + (nav[6].badge ?? 0)) && <span className="badge dot" />}</span>
+          <span className="ti"><Icon name="menu" />{!!nav.slice(4).reduce((n, x) => n + (x.badge ?? 0), 0) && <span className="badge dot" />}</span>
           <span>More</span>
         </button>
       </nav>

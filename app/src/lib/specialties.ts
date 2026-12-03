@@ -82,9 +82,9 @@ export const SPECIALTIES: Record<SpecialtyId, SpecialtyConfig> = {
       { vendor: "Stericycle", category: "Medical waste", amount: 189 },
     ],
     inbound: [
-      { channel: "whatsapp", subject: "Travel vaccines", body: "Hola! I'm traveling to Colombia in three weeks. Do I need any vaccines before I go, and can I get them at your office?" },
+      { channel: "whatsapp", subject: "Travel visit", body: "Hola! I'm traveling in three weeks and need to book a travel visit before I go. Do you have anything next week?" },
       { channel: "chat", subject: "New patient question", body: "Are you accepting new patients? I just moved here and have Blue Cross PPO." },
-      { channel: "sms", subject: "Lab results", body: "Hi, are my lab results back yet? I did the blood draw on Monday." },
+      { channel: "portal", subject: "Lab results", body: "Hi, are my lab results back yet? I did the blood draw on Monday." },
       { channel: "voicemail", subject: "Reschedule", body: "Hi this is calling to move my Thursday appointment, something came up at work. Any afternoon next week works. Thanks." },
       { channel: "portal", subject: "Refill request", body: "I'm almost out of my lisinopril, can you send a refill to the CVS on Main?" },
       { channel: "email", subject: "Billing question", body: "I got a bill for $85 but I thought my visit was covered as preventive. Can someone check?" },
@@ -104,7 +104,7 @@ export const SPECIALTIES: Record<SpecialtyId, SpecialtyConfig> = {
     ],
     segments: [
       { name: "Overdue annual wellness", goal: "Book preventive visits", message: "Hi {first}, it's been over a year since your last wellness visit at Maple Family Health. Most plans cover it at no cost. Tap to pick a time: {link}" },
-      { name: "Diabetes patients without A1c in 6 months", goal: "Close care gaps", message: "Hi {first}, you're due for an A1c check. You can book a quick lab visit here: {link}" },
+      { name: "Diabetes patients without A1c in 6 months", goal: "Close care gaps", message: "Hi {first}, it's time to book your next check-in at Maple Family Health. Pick a time here: {link}" },
       { name: "Flu shot not yet received", goal: "Seasonal vaccines", message: "Flu season is here, {first}. Walk-in flu shots are available weekdays 8 to 11, or book a time: {link}" },
     ],
   },
@@ -161,10 +161,10 @@ export const SPECIALTIES: Record<SpecialtyId, SpecialtyConfig> = {
       { vendor: "Cutera", category: "Laser lease", amount: 2950 },
     ],
     inbound: [
-      { channel: "whatsapp", subject: "Mole check photo", body: "Sending a photo of the mole on my back you looked at in May. It looks a little darker to me. Should I come in sooner?" },
+      { channel: "portal", subject: "Mole check photo", body: "Sending a photo of the mole on my back you looked at in May. It looks a little darker to me. Should I come in sooner?" },
       { channel: "chat", subject: "Acne consult", body: "Do you take new patients for acne? My son is 16 and nothing over the counter is working." },
       { channel: "portal", subject: "Biopsy results", body: "Hi, it's been a week since my biopsy. Are the results back?" },
-      { channel: "sms", subject: "Photo of rash", body: "The rash on my arm is spreading after starting the new cream. Should I stop it? I can send a photo.", priority: "high" },
+      { channel: "portal", subject: "Photo of rash", body: "The rash on my arm is spreading after starting the new cream. Should I stop it? I can send a photo.", priority: "high" },
       { channel: "voicemail", subject: "Prior auth", body: "Calling about my Dupixent, the pharmacy says it needs a prior authorization from your office." },
       { channel: "email", subject: "Botox pricing", body: "What's the price for Botox for forehead lines? Do you have any openings this month?" },
       { channel: "sms", subject: "Running late", body: "Running 10 minutes late for my 2:30, sorry!" },
@@ -182,8 +182,8 @@ export const SPECIALTIES: Record<SpecialtyId, SpecialtyConfig> = {
     ],
     segments: [
       { name: "Annual skin check due", goal: "Book skin exams", message: "Hi {first}, it's time for your yearly skin check at Clearview. Early detection matters. Book here: {link}" },
-      { name: "Acne patients, no visit in 4 months", goal: "Re-engage", message: "Hi {first}, how is your skin doing? Let's make sure your plan is still working. Book a quick follow-up: {link}" },
-      { name: "Summer SPF promo (opted in)", goal: "Retail revenue", message: "Summer is here, {first}. Members get 20% off mineral SPF this month. Order for pickup or delivery: {link}" },
+      { name: "Acne patients, no visit in 4 months", goal: "Re-engage", message: "Hi {first}, it's time to book your follow-up at Clearview. Pick a time here: {link}" },
+      { name: "Summer openings (opted in)", goal: "Fill summer slots", message: "Hi {first}, summer appointments at Clearview are open. Book a time that works for you: {link}" },
     ],
   },
 
@@ -241,7 +241,7 @@ export const SPECIALTIES: Record<SpecialtyId, SpecialtyConfig> = {
       { channel: "instagram", subject: "Instagram DM: lip filler", body: "Saw your before and after post! How much is half a syringe of lip filler and do you have anything next week?" },
       { channel: "sms", subject: "Membership credit", body: "Can I use my membership credit for lip filler or only Botox?" },
       { channel: "chat", subject: "Booking via website chat", body: "Hi! Do you have anything Saturday for a HydraFacial? First time." },
-      { channel: "email", subject: "Bruising", body: "I have a small bruise near my lip from Tuesday's filler. Is that normal? It's not painful.", priority: "high" },
+      { channel: "portal", subject: "Bruising", body: "I have a small bruise near my lip from Tuesday's filler. Is that normal? It's not painful.", priority: "high" },
       { channel: "voicemail", subject: "Gift card", body: "Hi, I want to buy a $300 gift card for my sister's birthday. Can I do that over the phone?" },
       { channel: "sms", subject: "Package session", body: "When can I book my 2nd microneedling session?" },
     ],
@@ -257,7 +257,7 @@ export const SPECIALTIES: Record<SpecialtyId, SpecialtyConfig> = {
       "Injector: Yes, it covers today in full. Come back in two weeks for a quick check.",
     ],
     segments: [
-      { name: "Neurotoxin due (90+ days)", goal: "Rebook toxin", message: "Hi {first}, it's been about 3 months since your last tox. Book your refresh and use your member pricing: {link}" },
+      { name: "Neurotoxin due (90+ days)", goal: "Rebook toxin", message: "Hi {first}, it's been about 3 months since your last visit at Lumen. Book your next appointment with member pricing: {link}" },
       { name: "Lapsed clients (6+ months)", goal: "Win back", message: "We miss you at Lumen, {first}! Enjoy a complimentary HydraFacial add-on with your next visit this month: {link}" },
       { name: "Unfinished packages", goal: "Complete packages", message: "Hi {first}, you have sessions left in your package. Grab a time that works for you: {link}" },
     ],
@@ -314,11 +314,11 @@ export const SPECIALTIES: Record<SpecialtyId, SpecialtyConfig> = {
       { vendor: "Empower Pharmacy", category: "IV supplies", amount: 1890 },
     ],
     inbound: [
-      { channel: "whatsapp", subject: "Protocol while traveling", body: "I'm in Lisbon for two weeks. Should I keep taking the methylated B complex and magnesium on the same schedule with the time change?" },
+      { channel: "whatsapp", subject: "Move my visit", body: "I'm in Lisbon for two weeks. Can we move my follow-up to a video visit on the 18th instead?" },
       { channel: "chat", subject: "Hormone testing", body: "Do you offer a DUTCH hormone test? Is it covered by membership?" },
       { channel: "portal", subject: "Supplement question", body: "Should I take the iron with or without food? It's upsetting my stomach a bit." },
       { channel: "email", subject: "Superbill for HSA", body: "Can you send me a superbill for my last two visits? I want to submit to my insurance for out-of-network reimbursement." },
-      { channel: "sms", subject: "Lab kit", body: "My GI-MAP kit arrived. Do I need to stop the probiotic before collecting?" },
+      { channel: "portal", subject: "Lab kit", body: "My GI-MAP kit arrived. Do I need to stop the probiotic before collecting?" },
       { channel: "voicemail", subject: "Membership pause", body: "Hi, I'm traveling for two months this summer. Is it possible to pause my membership?" },
     ],
     transcript: [
@@ -333,8 +333,8 @@ export const SPECIALTIES: Record<SpecialtyId, SpecialtyConfig> = {
       "Doctor: Recheck ferritin and vitamin D in eight weeks. I'll generate a superbill for today.",
     ],
     segments: [
-      { name: "Labs due for recheck", goal: "Book lab reviews", message: "Hi {first}, it's time to recheck your labs and see how your protocol is working. Book here: {link}" },
-      { name: "Supplement refill running low", goal: "Autoship enrollment", message: "Hi {first}, your supplements are running low. Turn on autoship and save 10%: {link}" },
+      { name: "Labs due for recheck", goal: "Book lab reviews", message: "Hi {first}, it's time to book your follow-up visit at Root. Pick a time here: {link}" },
+      { name: "Due for 3-month check-in", goal: "Book check-ins", message: "Hi {first}, it's time to book your 3-month check-in at Root. Pick a time here: {link}" },
       { name: "Ex-members (cancelled < 6 mo)", goal: "Win back", message: "Hi {first}, we'd love to have you back at Root. Rejoin this month and your first visit is on us: {link}" },
     ],
   },
@@ -390,13 +390,13 @@ export const SPECIALTIES: Record<SpecialtyId, SpecialtyConfig> = {
       { vendor: "MedVet Specialty", category: "Referrals", amount: 860 },
     ],
     inbound: [
-      { channel: "whatsapp", subject: "Video of limping", body: "Sending a video. She's been limping on her back left leg since this morning. She's still eating. Does she need to come in today?", priority: "high" },
+      { channel: "call", subject: "Limping", body: "Owner called: limping on the back left leg since this morning, still eating. Asking whether she needs to come in today.", priority: "high" },
       { channel: "chat", subject: "Puppy vaccines", body: "Just adopted a 9 week old puppy! What vaccines does she need and do you have a puppy package?" },
-      { channel: "sms", subject: "Post-op question", body: "Biscuit is licking his stitches a lot tonight. Should I put the cone back on?", priority: "high" },
+      { channel: "portal", subject: "Post-op question", body: "Biscuit is licking his stitches a lot tonight. Should I put the cone back on?", priority: "high" },
       { channel: "voicemail", subject: "Boarding vaccines", body: "Hi, we're boarding Luna next month and the kennel needs proof of vaccines. Can you email the records?" },
       { channel: "portal", subject: "Food recommendation", body: "Max has gained some weight. Is there a food you recommend for weight loss?" },
       { channel: "email", subject: "Insurance claim form", body: "Can you fill out the Trupanion claim form for Pepper's visit last week?" },
-      { channel: "sms", subject: "Refill", body: "Need a refill on Apoquel for Charlie please." },
+      { channel: "portal", subject: "Refill", body: "Need a refill on Apoquel for Charlie please." },
     ],
     transcript: [
       "Vet: How has Biscuit been eating and drinking?",
@@ -411,8 +411,8 @@ export const SPECIALTIES: Record<SpecialtyId, SpecialtyConfig> = {
     ],
     segments: [
       { name: "Vaccines due in 30 days", goal: "Book vaccine visits", message: "Hi {first}, {pet} is due for vaccines soon. Book a quick visit at Oak Street: {link}" },
-      { name: "Dental grade 2+ not booked", goal: "Book dentals", message: "Hi {first}, {pet}'s exam showed dental disease. February is dental month: 15% off cleanings. Book: {link}" },
-      { name: "Preventives running out", goal: "Retail refills", message: "Hi {first}, {pet}'s flea and heartworm prevention is running low. Refill and get it shipped: {link}" },
+      { name: "Dental grade 2+ not booked", goal: "Book dentals", message: "Hi {first}, it's time to book {pet}'s dental cleaning at Oak Street. February visits are 15% off. Book: {link}" },
+      { name: "Wellness visit due", goal: "Book wellness visits", message: "Hi {first}, it's time to book {pet}'s yearly wellness visit at Oak Street: {link}" },
     ],
     species: [
       { species: "Dog", breeds: ["Labrador", "Golden retriever", "French bulldog", "Mixed breed", "German shepherd", "Beagle", "Poodle"] },

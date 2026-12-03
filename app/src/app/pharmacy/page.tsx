@@ -178,13 +178,13 @@ function RecDrawer({ patientId, onClose }: { patientId: string; onClose: () => v
     const p = data.patients.find((x) => x.id === pid)!;
     update((d) => {
       d.orders.unshift({ id: `ORD-${3300 + d.orders.length}`, patientId: pid, items: pick.map((id) => ({ productId: id, qty: 1 })), total, status: "recommended", at: new Date().toISOString(), autoship });
-      d.threads.unshift({ id: uid("th"), patientId: pid, subject: "Your recommended products", unread: false, status: "done", assignee: "Front desk", priority: "normal", messages: [{ id: uid("m"), dir: "out", channel: "sms", author: d.providers[0].name, body: `Hi ${p.firstName}, here are the products we discussed. Tap to order and we'll ship them to you: ${shortLink("p", pid, specialty)}`, at: new Date().toISOString() }] });
+      d.threads.unshift({ id: uid("th"), patientId: pid, subject: "Your recommended products", unread: false, status: "done", assignee: "Front desk", priority: "normal", messages: [{ id: uid("m"), dir: "out", channel: "portal", author: d.providers[0].name, body: `Hi ${p.firstName}, here are the products we discussed. Tap to order and we'll ship them to you: ${shortLink("p", pid, specialty)}`, at: new Date().toISOString() }] });
     });
-    toast("Recommendation texted with a one-tap checkout link (simulated)");
+    toast("Recommendation sent to the patient portal with a one-tap checkout (simulated)");
     onClose();
   }
   return (
-    <Drawer title="Recommend products" onClose={onClose} footer={<div className="row sb"><span className="b">{money(total)}</span><button className="btn cta" onClick={send} disabled={!pick.length}>Text to {data.kind === "vet" ? "owner" : "patient"}</button></div>}>
+    <Drawer title="Recommend products" onClose={onClose} footer={<div className="row sb"><span className="b">{money(total)}</span><button className="btn cta" onClick={send} disabled={!pick.length}>Send to {data.kind === "vet" ? "owner" : "patient"} portal</button></div>}>
       <div className="stack s16">
         <label className="field"><span>For</span><select className="in" value={pid} onChange={(e) => setPid(e.target.value)}>{data.patients.map((x) => <option key={x.id} value={x.id}>{x.name}</option>)}</select></label>
         <div className="list">

@@ -9,6 +9,8 @@ import { callAi } from "@/lib/ai-client";
 import type { Channel, Thread } from "@/lib/types";
 import { AiChip, Avatar, CHANNEL_ICON, ChannelPill, EmptyState, LiveTag, channelLabel } from "@/components/ui";
 import { Icon } from "@/components/Icon";
+import { checkRx } from "@/lib/safety";
+import { shortLink } from "@/lib/links";
 
 type Filter = "open" | "unread" | "high" | "mine" | "done";
 
@@ -22,6 +24,19 @@ function intent(t: Thread) {
   if (/reschedul|move my|book|opening|saturday|session|late|appointment|vaccine/.test(b)) return ["Scheduling", ""];
   return ["General", ""];
 }
+
+/** Response targets: symptoms in 30 minutes, clinical questions the same afternoon, everything else within a business day. */
+function target(t: Thread): number {
+  if (t.priority === "high") return 30;
+  const [k] = intent(t);
+  return k === "Clinical" || k === "Results" || k === "Rx / refill" ? 240 : 1440;
+}
+/** Minutes the patient has been waiting for a reply, or 0 if the practice spoke last. */
+function waiting(t: Thread): number {
+  const lastReal = [...t.messages].reverse().find((m) => m.dir !== "internal");
+  return lastReal?.dir === "in" ? Math.max(0, Math.round((Date.now() - new Date(lastReal.at).getTime()) / 60000)) : 0;
+}
+const dur = (m: number) => (m < 60 ? `${m}m` : m < 1440 ? `${Math.floor(m / 60)}h ${m % 60 ? `${m % 60}m` : ""}`.trim() : `${Math.floor(m / 1440)}d`);
 
 /** Channel groups for the bar at the top of the Inbox. Calls and voicemail sit together, as front desks treat them as one queue. */
 type ChannelTab = "all" | "sms" | "whatsapp" | "email" | "phone" | "portal" | "chat" | "instagram";
@@ -48,6 +63,7 @@ export default function Inbox() {
   const qt = useQuery("t");
   const qp = useQuery("p");
   const [filter, setFilter] = useState<Filter>("open");
+  const [me, setMe] = useState("Front desk");
   const [chTab, setChTab] = useState<ChannelTab>("all");
   const [sel, setSel] = useState<string | null>(null);
   const [body, setBody] = useState("");
@@ -74,12 +90,14 @@ export default function Inbox() {
   }, [qt, qp]);
 
   const pt = (id: string) => data.patients.find((p) => p.id === id)!;
+  const team = ["Front desk", "Nursing", "Billing", ...data.providers.map((x) => x.name)];
   const last = (t: Thread) => t.messages[t.messages.length - 1];
   const list = useMemo(() => data.threads
     .filter((t) => (filter === "done" ? t.status === "done" : t.status === "open"))
     .filter((t) => inTab(threadChannel(t), chTab))
-    .filter((t) => (filter === "unread" ? t.unread : filter === "high" ? t.priority === "high" : filter === "mine" ? t.assignee === "Front desk" : true))
-    .sort((a, b) => (b.priority === "high" ? 1 : 0) - (a.priority === "high" ? 1 : 0) || (last(b)?.at ?? "").localeCompare(last(a)?.at ?? "")), [data.threads, filter, chTab]);
+    .filter((t) => (filter === "unread" ? t.unread : filter === "high" ? t.priority === "high" : filter === "mine" ? t.assignee === me : true))
+    // Urgent first, then anything past its response target, then newest.
+    .sort((a, b) => (b.priority === "high" ? 1 : 0) - (a.priority === "high" ? 1 : 0) || Number(waiting(b) > target(b)) - Number(waiting(a) > target(a)) || (last(b)?.at ?? "").localeCompare(last(a)?.at ?? "")), [data.threads, filter, chTab, me]);
 
   // On tablets and desktops, open the top conversation instead of an empty pane (phones show the list first).
   useEffect(() => {
@@ -92,7 +110,8 @@ export default function Inbox() {
   useEffect(() => {
     if (!th) return;
     if (th.unread && autoSel.current !== th.id) update((d) => { d.threads.find((x) => x.id === th.id)!.unread = false; });
-    setCh(defaultReply(threadChannel(th)));
+    // Clinical conversations are answered in the secure portal; texts, WhatsApp and email stay about scheduling.
+    setCh(["Clinical", "Results", "Rx / refill"].includes(intent(th)[0]) || th.priority === "high" ? "portal" : defaultReply(threadChannel(th)));
     setBody("");
     setAiDrafted(false);
     endRef.current?.scrollIntoView({ block: "nearest" });
@@ -162,7 +181,7 @@ export default function Inbox() {
   const perChannel = (tab: ChannelTab) => data.threads.filter((t) => t.status === "open" && inTab(threadChannel(t), tab));
   const origin = th ? threadChannel(th) : "sms";
   const contact = p ? (p.pet ? p.pet.owner : p.name) : "";
-  const emptyText: Record<Filter, string> = { open: "No open conversations", unread: "Nothing unread", high: "No urgent conversations", mine: "Nothing waiting for the front desk", done: "No finished conversations yet" };
+  const emptyText: Record<Filter, string> = { open: "No open conversations", unread: "Nothing unread", high: "No urgent conversations", mine: `Nothing assigned to ${me}`, done: "No finished conversations yet" };
 
   return (
     <div className={`inbox-page ${th ? "has-sel" : ""}`}>
@@ -190,10 +209,11 @@ export default function Inbox() {
       <div className="col list-col">
         <div className="list-filters">
           <div className="seg" aria-label="Show">
-            {([["open", "Open"], ["unread", `Unread ${counts.unread}`], ["high", `Urgent ${counts.high}`], ["mine", "Front desk"], ["done", "Done"]] as [Filter, string][]).map(([k, l]) => (
+            {([["open", "Open"], ["unread", `Unread ${counts.unread}`], ["high", `Urgent ${counts.high}`], ["mine", "Mine"], ["done", "Done"]] as [Filter, string][]).map(([k, l]) => (
               <button key={k} className={filter === k ? "on" : ""} aria-pressed={filter === k} onClick={() => setFilter(k)}>{l}</button>
             ))}
           </div>
+          <label className="row tiny muted me-pick">I&apos;m working as <select className="in" value={me} onChange={(e) => { setMe(e.target.value); setFilter("mine"); }}>{team.map((a) => <option key={a}>{a}</option>)}</select></label>
         </div>
         {list.map((t) => {
           const lm = last(t);
@@ -208,6 +228,8 @@ export default function Inbox() {
                 <ChannelPill ch={threadChannel(t)} />
                 {t.priority === "high" ? <span className="pill bad">Urgent</span> : <span className={`pill ${ic}`}>{il}</span>}
                 <span className="tiny muted grow right nowrap">{t.assignee}</span>
+              </div>
+              <div className="row tiny wait-row">{t.status === "open" && waiting(t) > 0 && <span className={waiting(t) > target(t) ? "late" : "muted"}>{waiting(t) > target(t) ? `Waiting ${dur(waiting(t))}, over the ${dur(target(t))} target` : `Waiting ${dur(waiting(t))}`}</span>}
               </div>
               <div className="s">{t.unread && <span className="dot-new" aria-label="Unread" />}{lm ? lm.body : t.subject}</div>
             </button>
@@ -235,13 +257,17 @@ export default function Inbox() {
               </div>
               <div className="row">
                 <select className="in assign" value={th.assignee} onChange={(e) => assign(e.target.value)} aria-label="Assign">
-                  {["Front desk", "Billing", "Nursing", ...data.providers.map((x) => x.name)].map((a) => <option key={a}>{a}</option>)}
+                  {team.map((a) => <option key={a}>{a}</option>)}
                 </select>
                 <button className="btn sm" onClick={logCall}><Icon name="phone" /> Call</button>
                 {th.status === "open" ? <button className="btn sm ink" onClick={() => setStatus("done")}><Icon name="check" /> Done</button> : <button className="btn sm" onClick={() => setStatus("open")}>Reopen</button>}
               </div>
             </div>
-            <div className="msgs">
+            <div className="msgs" tabIndex={0} role="log" aria-label="Conversation">
+            {th.priority === "high" && th.status === "open" && (
+              <div className="triage" role="note"><Icon name="alert" size={16} /><span><b>Symptom message.</b> {p.pet ? "A nurse or tech" : "A nurse"} should call back within 30 minutes{waiting(th) ? ` (waiting ${dur(waiting(th))})` : ""}. If it sounds severe, tell the {p.pet ? "owner to go to the nearest emergency hospital" : "patient to call 911"}. Document the call here.</span></div>
+            )}
+            {th.status === "open" && <RefillPanel th={th} />}
               {th.messages.map((m) => (
                 <div key={m.id} className={`msg ${m.dir}`}>
                   <div className="meta">
@@ -268,7 +294,7 @@ export default function Inbox() {
               <textarea className="in" aria-label={ch === "note" ? "Internal note" : `Reply by ${channelLabel(ch).toLowerCase()}`} placeholder={ch === "note" ? "Internal note, only your team sees this" : `Reply by ${channelLabel(ch).toLowerCase()}…`} value={body} onChange={(e) => { setBody(e.target.value); }} style={ch === "note" ? { background: "var(--warn2)" } : undefined}
                 onKeyDown={(e) => { if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) send(); }} />
               <div className="row sb" style={{ marginTop: 8 }}>
-                <span className="tiny muted">{aiDrafted ? "AI draft, review before sending" : ch === "note" ? "Only your team sees internal notes" : <>To {contact} by {channelLabel(ch)}{ch === "whatsapp" ? " (opted in)" : ""} <span className="kbd">⌘↵</span></>}</span>
+                <span className="tiny muted">{aiDrafted ? "AI draft, review before sending" : ch === "note" ? "Only your team sees internal notes" : <>To {contact} by {channelLabel(ch)}{ch === "whatsapp" ? " (opted in)" : ""}{ch === "sms" || ch === "whatsapp" || ch === "email" ? ". Scheduling only, health details go in the portal" : ""} <span className="kbd">⌘↵</span></>}</span>
                 <button className="btn ink" onClick={send} disabled={!body.trim()}><Icon name="send" /> {ch === "note" ? "Add note" : `Send ${channelLabel(ch) === "Text" ? "text" : channelLabel(ch)}`}</button>
               </div>
             </div>
@@ -299,6 +325,54 @@ export default function Inbox() {
         )}
       </div>
     </div>
+    </div>
+  );
+}
+
+/** Refill protocol: a nurse can send a refill when the drug is on the active list, the patient was seen within a year, and the safety checks pass. Anything else goes to a visit. */
+function RefillPanel({ th }: { th: Thread }) {
+  const { data, specialty, update, toast } = useStore();
+  const asks = th.messages.filter((m) => m.dir === "in").map((m) => m.body).join(" ");
+  if (!/refill|almost out|running out|ran out/i.test(th.subject + " " + asks)) return null;
+  const p = data.patients.find((x) => x.id === th.patientId)!;
+  const med = p.meds.find((m) => m !== "None" && asks.toLowerCase().includes(m.split(" ")[0].toLowerCase()));
+  const seenDays = p.lastVisit ? Math.floor((Date.now() - new Date(p.lastVisit).getTime()) / 86400000) : null;
+  const chk = med ? checkRx(med, { allergies: p.allergies, meds: p.meds.filter((m) => m !== med) }) : null;
+  const rules = [
+    { ok: !!med, text: med ? `${med} is on the active med list` : "The drug asked for isn't on the active med list" },
+    { ok: seenDays !== null && seenDays <= 365, text: seenDays === null ? "No visit on file" : `Last seen ${seenDays} days ago (within 12 months: ${seenDays <= 365 ? "yes" : "no"})` },
+    { ok: !!chk && !chk.allergy && !chk.interactions.length, text: !chk ? "Safety checks need a drug" : chk.allergy ?? (chk.interactions[0] ?? "No allergy or interaction flags") },
+  ];
+  const ok = rules.every((r) => r.ok);
+  const contact = p.pet ? p.pet.owner.split(" ")[0] : p.firstName;
+  // Medication details only go through the secure portal; texts, WhatsApp and email stay about scheduling.
+  const replyOn: Channel = "portal";
+  function approve() {
+    const now = new Date().toISOString();
+    update((d) => {
+      const [drug, ...rest] = med!.split(/ (?=\d)/);
+      d.prescriptions.unshift({ id: uid("rx"), patientId: p.id, drug: med!, sig: rest.join(" ") || "As directed", qty: "90", refills: 1, pharmacy: d.kind === "vet" ? "In-house pharmacy" : "CVS #4410, Main St", status: "sent", at: now });
+      const t = d.threads.find((x) => x.id === th.id)!;
+      t.messages.push({ id: uid("m"), dir: "internal", channel: "note", author: "Nursing", body: `Refill sent per protocol: ${drug}. Checks passed.`, at: now });
+      t.messages.push({ id: uid("m"), dir: "out", channel: replyOn, author: "Nursing", body: `Hi ${contact}, your ${med!.split(" ")[0]} refill is on its way to the pharmacy. It's usually ready in about 2 hours.`, at: now });
+      t.status = "done"; t.unread = false;
+    });
+    toast("Refill sent and the patient told");
+  }
+  function needsVisit() {
+    const now = new Date().toISOString();
+    update((d) => {
+      const t = d.threads.find((x) => x.id === th.id)!;
+      t.messages.push({ id: uid("m"), dir: "out", channel: "sms", author: "Nursing", body: `Hi ${contact}, it's time to book a visit with us. Pick a time here: ${shortLink("book", p.id, specialty)}`, at: now });
+      t.assignee = "Front desk";
+    });
+    toast("Booking link sent; handed to the front desk");
+  }
+  return (
+    <div className="refill" aria-label="Refill request">
+      <div className="row sb wrap"><b className="small">Refill request{med ? `: ${med}` : ""}</b><span className={`pill ${ok ? "ok" : "warn"}`}>{ok ? "Meets protocol" : "Needs provider review"}</span></div>
+      <ul className="checks" style={{ margin: "6px 0 8px" }}>{rules.map((r) => <li key={r.text} className={r.ok ? "ok" : "soft"}><span aria-hidden="true">{r.ok ? "✓" : "!"}</span> {r.text}</li>)}</ul>
+      <div className="row wrap"><button className="btn sm ink" disabled={!ok} onClick={approve}>Send refill</button><button className="btn sm" onClick={needsVisit}>Needs a visit first</button></div>
     </div>
   );
 }

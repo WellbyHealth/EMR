@@ -222,6 +222,18 @@ export default function PatientPage({ params }: { params: Promise<{ id: string }
               <div className="list">{p.meds.length ? p.meds.map((m) => <div key={m}>{m}</div>) : <div className="muted">None recorded</div>}</div>
             </div>
             <div className="card">
+              <div className="ch"><h2>Lab results</h2><Link className="btn sm" href="/results">All results</Link></div>
+              <div className="list">
+                {(data.labs ?? []).filter((l) => l.patientId === p.id).map((l) => (
+                  <Link key={l.id} href={`/results?l=${l.id}`} className="row sb">
+                    <span><span className="b small">{l.test}</span><span className="tiny muted d-block">{l.status === "ordered" ? `Sent ${date(l.orderedAt)}` : l.status === "resulted" ? `Back ${date(l.resultAt!)}, not reviewed` : `Reviewed by ${l.reviewedBy}`}</span></span>
+                    <span className={`pill ${l.status === "resulted" ? (l.abnormal ? "bad" : "warn") : l.status === "reviewed" ? "ok" : ""}`}>{l.status === "resulted" ? (l.abnormal ? "Abnormal, review" : "Review") : l.status === "reviewed" ? "Reviewed" : "Pending"}</span>
+                  </Link>
+                ))}
+                {!(data.labs ?? []).some((l) => l.patientId === p.id) && <div className="muted small">No labs ordered</div>}
+              </div>
+            </div>
+            <div className="card">
               <h2>Latest vitals</h2>
               <div className="grid g3">{p.vitals.map((v) => <div key={v.label} className="kpi"><span className="l">{v.label}</span><span className="b">{v.value}</span></div>)}</div>
             </div>

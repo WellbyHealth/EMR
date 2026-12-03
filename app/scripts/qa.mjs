@@ -24,7 +24,7 @@ const SIZES = {
   ipadLandscape: { viewport: { width: 1180, height: 820 }, isMobile: true, hasTouch: true },
   desktop: { viewport: { width: 1440, height: 900 } },
 };
-const ROUTES = ["/", "/patients", "@patient", "@visit", "/inbox", "/schedule", "/rcm", "/crm", "/pharmacy", "/finance", "/owner", "/settings", "/portal", "/onboarding"];
+const ROUTES = ["/", "/patients", "@patient", "@visit", "/inbox", "/results", "/schedule", "/rcm", "/crm", "/pharmacy", "/finance", "/owner", "/settings", "/portal", "/onboarding"];
 
 // Accessibility scan (axe-core, WCAG 2.2 AA, serious and critical findings) at phone and desktop size, when axe-core is installed.
 let AXE = null;
