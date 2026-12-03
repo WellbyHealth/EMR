@@ -74,7 +74,7 @@ p{margin:0}
 .mega .wrap{display:grid;align-items:start;gap:24px 28px;padding:28px;height:auto;max-width:none}
 .mega-spec .wrap{grid-template-columns:repeat(5,minmax(0,1fr))}
 .mega-plat .wrap{grid-template-columns:repeat(3,minmax(0,1fr))}
-.mega h5{font:500 13px/1.2 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);margin:0 0 10px}
+.mega h5,.mega .fx-h{font:500 13px/1.2 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);margin:0 0 10px}
 .mega ul{list-style:none;margin:0;padding:0}
 .mega li a{display:block;padding:6px 0;text-decoration:none;font-size:15px;color:#302b28}
 .mega li a:hover{color:var(--cta)}
@@ -801,7 +801,7 @@ body{background:var(--paper)}
 
 /* ---------- grouped feature index (page section + platform mega menu) ---------- */
 .fx{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:28px 32px}
-.fx h5{font:600 12.5px/1.2 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin:0 0 14px}
+.fx h5,.fx .fx-h{font:600 12.5px/1.2 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin:0 0 14px}
 .fx ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
 .fx li a{display:block;text-decoration:none;padding:9px 10px;margin:0 -10px;border-radius:12px;transition:background .15s}
 .fx li a:hover{background:rgba(255,255,255,.75)}
@@ -1033,7 +1033,7 @@ p{color:inherit}
 .stat b{font-weight:400}
 .story blockquote{background:var(--cream);border-radius:10px;font-weight:400}
 .faq summary{font:500 18px/1.35 Inter,system-ui,sans-serif}
-.fx h5{letter-spacing:0;text-transform:none;font-size:14px;font-weight:500;color:var(--ink)}
+.fx h5,.fx .fx-h{letter-spacing:0;text-transform:none;font-size:14px;font-weight:500;color:var(--ink)}
 .fx b{font-weight:500}
 .fx li a{border-radius:8px}.fx li a:hover{background:#fff;box-shadow:var(--ring)}
 input,select,textarea{border-radius:8px}
@@ -1433,3 +1433,7 @@ img.fhero-fg{-webkit-mask-image:linear-gradient(to top,#000 38%,transparent 62%)
   body:has(.mcta.on) .chat-fab{bottom:calc(100px + env(safe-area-inset-bottom))}
   body:has(#book-form,#trial-form) .mcta{display:none}
 }
+.incl{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:12px}
+.incl li{display:flex;gap:12px;align-items:flex-start;color:var(--fbody);line-height:24px}
+.incl .check{width:22px;height:22px}
+.incl li::before{display:none!important}.incl li{padding-left:0!important}

@@ -97,5 +97,5 @@ FEATURES = [
 ]
 
 def feature_index(cls="fx"):
-    cols = "".join(f'<div><h5>{g}</h5><ul>' + "".join(f'<li><a href="/platform/{s}"><b>{n}</b><span>{d}</span></a></li>' for n, d, s in items) + "</ul></div>" for g, items in FEATURES)
+    cols = "".join(f'<div><h3 class="fx-h">{g}</h3><ul>' + "".join(f'<li><a href="/platform/{s}"><b>{n}</b><span>{d}</span></a></li>' for n, d, s in items) + "</ul></div>" for g, items in FEATURES)
     return f'<div class="{cls}">{cols}</div>'

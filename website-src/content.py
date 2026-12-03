@@ -20,7 +20,7 @@ CATEGORIES = [
         "slug": "ehr", "name": "AI EHR", "short": "Charting that writes itself",
         "menu": "Ambient scribe, charting, scheduling, portal",
         "lead": "An EHR built around AI from the first line of code. The scribe listens, drafts the note, suggests codes and queues the orders, so your providers finish the visit with the chart done.",
-        "problem": "Providers spend two hours on documentation for every eight hours with patients, in EHRs designed for billing, not care.",
+        "problem": "Providers finish their notes after dinner, in EHRs that were designed around billing rather than the visit. Orders get typed twice and results hide in tabs and fax queues.",
         "features": [
             ("Ambient AI scribe", "Records the visit with consent and drafts a structured note in your template, in seconds."),
             ("Smart charting and templates", "Specialty templates, problem lists, vitals, history and care plans that fill themselves from the conversation."),
@@ -35,7 +35,7 @@ CATEGORIES = [
         "slug": "rcm", "name": "Revenue cycle", "short": "Get paid for every visit",
         "menu": "Eligibility, claims, denials, patient billing",
         "lead": "Billing that starts in the exam room. Because ARIYA owns the chart, codes, claims and patient balances come straight from the visit, with no re-keying and no separate billing system.",
-        "problem": "Practices lose 5 to 10 percent of revenue to denials, missed charges and patient balances nobody chases.",
+        "problem": "Codes are re-keyed from the chart into a separate billing system, denials surface weeks later, and patient balances sit until someone has time to chase them.",
         "features": [
             ("Eligibility checks", "Real-time insurance verification at booking and again the day before the visit."),
             ("AI coding assist", "Suggests CPT and ICD-10 codes from the note, with the reasoning shown."),
