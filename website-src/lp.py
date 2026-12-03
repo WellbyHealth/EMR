@@ -321,7 +321,7 @@ def why():
 </div></section>'''
 
 def close(h="Run tomorrow's clinic day on ARIYA."):
-    return f'''<section class="lp lp-close"><div class="frame"><h2>{E(h)}</h2>
+    return f'''<section class="lp lp-close" data-nav-dark><div class="frame"><h2>{E(h)}</h2>
 <p class="lp-close-s">See it on your own schedule, payers and templates in a live walkthrough.</p>
 <p><a class="lbtn ol" href="/demo">Book a demo{ARROW}</a></p></div></section>'''
 

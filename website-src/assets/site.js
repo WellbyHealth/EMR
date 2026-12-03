@@ -211,7 +211,14 @@ const alertBox = (form, text) => { let p = form.querySelector('.form-err'); if (
 // Header turns white once the page scrolls; channel rail arrows.
 (() => {
   const h = document.querySelector('.hdr');
-  if (h) { const f = () => h.classList.toggle('scrolled', scrollY > 400); f(); addEventListener('scroll', f, { passive: true }); }
+  // white once the page moves (scrollY > 8, instant); dark while a [data-nav-dark] section, or the dark finale, spans the bar's bottom edge
+  if (h) {
+    const darks = [...document.querySelectorAll('[data-nav-dark]')]; let q = 0;
+    const f = () => { q = 0; h.classList.toggle('scrolled', scrollY > 8);
+      const nb = h.getBoundingClientRect().bottom - 1;
+      h.classList.toggle('nav-dark', document.body.classList.contains('is-dark') || darks.some(d => { const r = d.getBoundingClientRect(); return r.top <= nb && nb < r.bottom; })); };
+    f(); addEventListener('scroll', () => { if (!q) q = requestAnimationFrame(f); }, { passive: true });
+  }
   document.querySelectorAll('[data-rail]').forEach(w => {
     const r = w.querySelector('.ch-rail'), step = () => Math.min(r.clientWidth * .8, 640);
     w.querySelector('.l')?.addEventListener('click', () => r.scrollBy({ left: -step(), behavior: 'smooth' }));
