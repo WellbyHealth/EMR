@@ -2409,3 +2409,7 @@ body.is-dark .lp-why::before{opacity:1}
   .dd-e:empty,.dd-c+.dd-c .dd-e{display:none}
 }
 @media (max-width:920px){.hdr .mega{box-shadow:none;border:0;border-radius:0;background:none;backdrop-filter:none;-webkit-backdrop-filter:none;padding:0 4px}}
+/* item kinds, the same as the app: medication, labs and vitals, notes and documents, billing */
+.si.c-med{color:var(--ariya-med)}.si.c-lab{color:var(--ariya-lab)}.si.c-note{color:var(--ariya-note)}.si.c-bill{color:var(--ariya-bill)}
+.tg.c-med{background:var(--ariya-med-bg);color:var(--ariya-med)}.tg.c-lab{background:var(--ariya-lab-bg);color:var(--ariya-lab)}.tg.c-note{background:var(--ariya-note-bg);color:var(--ariya-note)}.tg.c-bill{background:var(--ariya-bill-bg);color:var(--ariya-bill)}
+.hc-li>.si.c-bill{background:var(--ariya-bill-bg)}.hc-li>.si.c-lab{background:var(--ariya-lab-bg)}
