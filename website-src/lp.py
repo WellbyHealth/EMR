@@ -224,7 +224,7 @@ def hero(headline):
     return f'''<section class="lp lp-hero"><div class="sky" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div class="frame">
 <div class="lp-hc"><h1 class="lp-h1">{lines}</h1>
 <p class="lp-sub rise">{E(SUBHEAD)}</p>
-<p class="rise"><a class="lbtn" href="/demo">Book a demo<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 4l4 4-4 4"/></svg></a></p></div>
+<p class="rise"><a class="lbtn" href="/demo">Book a demo<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 4l4 4-4 4"/></svg></a></p><p class="lp-alt rise">or <a href="/trial">start a 14-day free trial</a></p></div>
 <div class="hf" data-hf role="region" aria-label="Arrow product tour"><div class="hf-stage">{chs}</div>
 <button type="button" class="hf-pp" aria-label="Pause the product tour"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="pa" d="M5 3.5v9M11 3.5v9"/><path class="pl" d="M5 3l8 5-8 5z"/></svg></button></div>
 </div></section>'''
@@ -286,7 +286,7 @@ def types(n_spec):
     cards = "".join(f'<a class="ty" href="{u}"><div class="ty-m"><div class="ty-i">{screen_img(s, "web", "(max-width: 760px) 90vw, 400px")}</div></div><h3>{E(t)}{ARROW}</h3><p>{E(d)}</p></a>' for t, d, u, s in TYPES)
     return f'''<section class="lp lp-types"><div class="frame">
 <div class="lp-head split"><h2>Set up for the way your practice works.</h2><a class="lnk" href="/specialties">All {n_spec} specialties{ARROW}</a></div>
-<div class="ty-g">{cards}</div></div></section>'''
+<div class="ty-g">{cards}</div><p class="lp-cta"><a class="lbtn" href="/demo">Book a demo{ARROW}</a></p></div></section>'''
 
 def migr():
     rows = [("Export", "Charts, balances, appointments and documents from your current system"), ("Map", "Templates, fee schedules and payer settings matched to yours"),
@@ -359,7 +359,7 @@ def why():
     return f'''<section class="lp lp-why" data-dark><div class="frame">
 <div class="lp-head"><h2>Why practices choose Arrow</h2></div>
 <div class="wy"><nav class="wy-l" aria-label="Reasons"><ul>{lst}</ul></nav><div class="wy-b">{body}</div></div>
-</div></section>'''
+<p class="lp-cta"><a class="lbtn ol" href="/demo">Book a demo{ARROW}</a></p></div></section>'''
 
 # The chart band, drawn the way the study measures it (DESIGN-STYLE-DIFF P4-A), in Arrow blue.
 # Numbers are the demo practice's own (Owner view, last 30 days, plus what is booked and due), labelled as sample data.
@@ -407,12 +407,15 @@ def proof():
     return ('<section class="lp lp-vel" data-nav-dark><div class="frame">'
             '<div class="lp-head roomy"><p class="eyebrow">Owner view</p><h2>Know where the practice stands before the month ends. '
             '<span class="mute">Every visit, claim and bill lands on the same ledger, so the numbers are current.</span></h2></div>'
-            f'<div class="lp-vcell">{chart()}</div></div></section>')
+            f'<div class="lp-vcell">{chart()}</div><p class="lp-cta"><a class="lbtn ol" href="/demo">Book a demo{ARROW}</a></p></div></section>')
 
 def close(h="Run tomorrow's clinic day on Arrow."):
     return f'''<section class="lp lp-close" data-nav-dark><div class="frame"><h2>{E(h)}</h2>
 <p class="lp-close-s">See it on your own schedule, payers and templates in a live walkthrough.</p>
-<p><a class="lbtn ol" href="/demo">Book a demo{ARROW}</a></p></div></section>'''
+<p><a class="lbtn ol" href="/demo">Book a demo{ARROW}</a></p><p class="lp-alt">or <a href="/trial">start a 14-day free trial</a></p></div></section>'''
 
-def home(pgrid, mess_html, n_spec):
-    return (hero(HEADLINE_LINES) + oldway(mess_html) + newway(pgrid) + types(n_spec) + why() + proof() + close())
+def faq(items):
+    return f'''<section class="lp lp-faq" data-nav-dark><div class="sx-sec sx-faq"><h2>Questions</h2><div class="faq">{items}</div></div></section>'''
+
+def home(pgrid, mess_html, n_spec, faq_html=""):
+    return (hero(HEADLINE_LINES) + oldway(mess_html) + newway(pgrid) + types(n_spec) + why() + proof() + (faq(faq_html) if faq_html else "") + close())

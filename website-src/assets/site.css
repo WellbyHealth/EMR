@@ -2659,3 +2659,13 @@ body.is-dark .lp-why::before{opacity:1}
 .sx-head p a{color:var(--ariya-action)}
 @media (max-width:900px){.pc{grid-template-columns:minmax(0,1fr)}.pls{grid-template-columns:minmax(0,1fr)}.rps{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:760px){.pc{margin-top:36px;border-radius:16px}.pc-l,.pc-r{padding:24px 20px}.pc-tot{font-size:48px}.rps{grid-template-columns:minmax(0,1fr)}.pc-b{flex-direction:row;flex-wrap:wrap}}
+.pc-l .pc-step{margin-bottom:28px}.rps3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:900px){.rps3{grid-template-columns:repeat(2,minmax(0,1fr))}}@media (max-width:760px){.rps3{grid-template-columns:minmax(0,1fr)}}
+.lp-alt{margin:14px 0 0;font-size:14.5px;color:#5B6478}.lp-alt a{color:inherit;text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(91,100,120,.4)}.lp-alt a:hover{color:var(--ariya-action)}
+.lp-close .lp-alt{color:rgba(242,243,247,.6)}.lp-close .lp-alt a:hover{color:#fff}
+.lp-faq{background:#fff}
+.lp-cta{margin:0;padding:56px 0 0;text-align:center}.lp-why .lp-cta{padding:56px 0 96px}.lp-vel .lp-cta{padding:48px 0 0}
+.lp-hero .lp-alt{margin-top:12px}
+.lp-faq{background:var(--dk);color:#F2F3F7}.lp-faq .sx-faq h2{color:#F2F3F7}
+.lp-faq .faq summary{color:#F2F3F7}.lp-faq .faq p{color:rgba(242,243,247,.66)}
+.lp-faq .faq details{border-color:rgba(255,255,255,.1)}.lp-faq .faq summary::after,.lp-faq .faq summary svg{color:rgba(242,243,247,.7)}
