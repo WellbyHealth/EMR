@@ -163,7 +163,7 @@ const alertBox = (form, text) => { let p = form.querySelector('.form-err'); if (
     if (!reduce && 'IntersectionObserver' in window) {
       new IntersectionObserver(([en]) => { if (touched) return; en.isIntersecting ? start() : clearInterval(timer); }, { threshold: .35 }).observe(root);
     }
-    requestAnimationFrame(() => show(0));
+    requestAnimationFrame(() => show(Math.max(0, cur())));
   });
 }
 {
@@ -232,3 +232,46 @@ addEventListener('keydown', e => {
   if (!v) return;
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) { v.removeAttribute('autoplay'); v.pause(); }
 })();
+{
+  // role tabs on the home page: auto-advance while in view until someone picks a role
+  document.querySelectorAll('[data-roles]').forEach(root => {
+    const tabs = [...root.querySelectorAll('.rl-tab')];
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let cur = 0, timer = null, touched = false;
+    tabs.forEach(t => { const b = document.createElement('i'); b.className = 'rl-prog'; b.setAttribute('aria-hidden', 'true'); t.appendChild(b); });
+    const show = (i, focus) => { cur = i; tabs.forEach((t, j) => {
+      const on = i === j; t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1;
+      document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+      if (on && focus) t.focus();
+    }); };
+    const stop = () => { touched = true; clearInterval(timer); root.classList.remove('auto'); };
+    const start = () => { if (touched || reduce) return; clearInterval(timer); root.classList.add('auto'); timer = setInterval(() => { if (!document.hidden) show((cur + 1) % tabs.length); }, 6000); };
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => { stop(); show(i); });
+      t.addEventListener('keydown', e => {
+        const k = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+        if (k) { e.preventDefault(); stop(); show((i + k + tabs.length) % tabs.length, true); }
+      });
+    });
+    if ('IntersectionObserver' in window) new IntersectionObserver(([e]) => { e.isIntersecting ? start() : (clearInterval(timer), root.classList.remove('auto')); }, { threshold: .4 }).observe(root);
+  });
+  // sticky mobile call to action, shown once the hero is out of view
+  const m = document.querySelector('.mcta'), h = document.querySelector('main section');
+  if (m && h && 'IntersectionObserver' in window) new IntersectionObserver(([e]) => m.classList.toggle('on', !e.isIntersecting)).observe(h);
+}
+{
+  // 15 tools collapse into one ARIYA window: loops while in view until someone uses the toggle
+  document.querySelectorAll('[data-collapse]').forEach(root => {
+    const bs = [...root.querySelectorAll('.cl-b')];
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const set = one => { root.classList.toggle('one', one); bs.forEach(b => b.setAttribute('aria-pressed', String((b.dataset.s === '1') === one))); };
+    let touched = false, t = null;
+    const loop = () => { clearTimeout(t); if (touched) return;
+      t = setTimeout(() => { set(true); t = setTimeout(() => { if (!touched) { set(false); loop(); } }, 6500); }, 2200); };
+    const stop = () => { touched = true; clearTimeout(t); };
+    bs.forEach(b => b.addEventListener('click', () => { stop(); set(b.dataset.s === '1'); }));
+    root.querySelector('.cl-win').addEventListener('click', () => { stop(); set(!root.classList.contains('one')); });
+    if (reduce) { set(true); return; }
+    if ('IntersectionObserver' in window) new IntersectionObserver(([e]) => { if (e.isIntersecting) loop(); else clearTimeout(t); }, { threshold: .5 }).observe(root.querySelector('.cl-stage'));
+  });
+}

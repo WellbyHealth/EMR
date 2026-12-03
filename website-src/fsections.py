@@ -24,15 +24,28 @@ def channels(cats, E):
 <div class="ch-wrap" data-rail><button class="ch-arrow l" type="button" aria-label="Scroll left">‹</button><div class="ch-rail">{cards}</div><button class="ch-arrow r" type="button" aria-label="Scroll right">›</button></div>
 </div></section>'''
 
-def letter():
-    return '''<section class="why"><div class="wrap pitch">
-<h2>Run your practice.<br>Not fifteen tools.</h2>
-<p>A chart in one system. Claims in another. Texts on a phone, voicemails on a second line, faxes on a third. Supplements in a separate store, bills in three bank portals, reports in a spreadsheet nobody trusts.</p>
-<p>Every handoff between them is a place where something gets re-keyed, missed or paid late. A code typed twice. A refill nobody saw. A patient balance that sat for ninety days because the claim lived somewhere else.</p>
-<p>ARIYA puts the whole practice under one roof. The scribe writes the note while you talk. Codes flow from the note into a scrubbed claim. Patients pay by text. Vendor bills, cards and budgets sit next to every visit and payment.</p>
-<p>We move your data for free, train every role, and stay on one login with you after go-live. No setup maze, and nothing to stitch together.</p>
-<p class="why-sign">The ARIYA team</p>
-</div></section>'''
+TOOLS15 = [("EHR", "#5B7BF0"), ("AI scribe", "#F7B6D2"), ("Billing system", "#CDBDF6"), ("Clearinghouse", "#AFC6FB"), ("Texting app", "#F8C2A2"),
+           ("Phone lines", "#F3DE74"), ("Fax", "#C9CED8"), ("Patient portal", "#A9D69B"), ("Online booking", "#F5B3C9"), ("Intake forms", "#CAF1FE"),
+           ("E‑prescribing", "#C9B8F4"), ("Supplement store", "#A9D69B"), ("Bill pay", "#F8C2A2"), ("Business bank", "#AFC6FB"), ("Spreadsheets", "#D7E8C8")]
+
+def letter(screen):
+    import math
+    tiles = ""
+    n = len(TOOLS15)
+    for i, (t, c) in enumerate(TOOLS15):
+        ang = -math.pi / 2 + 2 * math.pi * i / n
+        x = 50 + 44 * math.cos(ang); y = 50 + 41 * math.sin(ang)
+        r = ((i * 37) % 13) - 6
+        mx = (18, 50, 82)[i % 3]; my = 8 + 21 * (i // 3)
+        tiles += f'<li class="cl-t" style="--x:{x:.1f}%;--y:{y:.1f}%;--mx:{mx}%;--my:{my}%;--r:{r}deg;--i:{i};--c:{c}"><i aria-hidden="true"></i>{t}</li>'
+    return f'''<section class="fsec collapse-sec center"><div class="wrap">
+<h2><span class="u-block">Run your practice.</span> <span class="u-subtle">Not fifteen tools.</span></h2>
+<p class="subtext">Every tool below is another login, another copy of the patient and another bill.</p>
+<div class="cl" data-collapse>
+<div class="cl-seg" role="group" aria-label="Compare"><button type="button" class="cl-b" data-s="0" aria-pressed="true">Today: 15 tools</button><button type="button" class="cl-b" data-s="1" aria-pressed="false">With ARIYA: one</button></div>
+<div class="cl-stage"><ul class="cl-tiles" aria-label="Tools a typical practice runs today">{tiles}</ul><div class="cl-win">{screen("today", "(max-width: 900px) 80vw, 680px")}</div></div>
+<ul class="cl-out" aria-label="With ARIYA"><li>One login</li><li>One patient record</li><li>One bill</li></ul>
+</div></div></section>'''
 
 def _mini_note():
     return '''<div class="mui"><div class="mui-h"><span class="mav">EG</span><b>Eli Gomez</b><span class="mt">Sick visit · Room 3</span></div>
@@ -103,4 +116,42 @@ def calm_cards():
 <h2><span class="u-block">ARIYA is built to be calm.</span><span class="u-subtle">Fewer tabs, fewer clicks, nothing typed twice.</span></h2>
 <p class="subtext">The front desk, the exam room and the back office see the same record, so the day has fewer handoffs and fewer surprises.</p>
 <div class="crow three">{row}</div>{keys}
+</div></section>'''
+
+ROLES = [
+    ("owner", "Owners and managers", "owner", "Know where the practice stands without asking anyone.",
+     "Revenue lives in the billing system, costs in three bank portals, the schedule in the EHR, and the bookkeeper sees it all a month late.",
+     ["A morning briefing: today's open slots, balances to collect and claims at risk",
+      "One subscription in place of a dozen, with one login to manage",
+      "A live P&L by provider and location, next to vendor bills and card spend",
+      "Ask \u201cwho owes over $200 and is booked next week?\u201d and get the list"]),
+    ("providers", "Providers", "visit", "Leave when the last patient leaves.",
+     "Notes typed after dinner, orders entered twice, and results scattered across tabs and faxes.",
+     ["The ambient scribe drafts the note in your template while you talk",
+      "Codes and orders are suggested from the conversation. You review and sign",
+      "Out-of-range results are flagged on the chart, not buried in a fax queue",
+      "Only messages that need a clinician reach you. The rest are handled or drafted"]),
+    ("front", "Front desk", "inbox", "Answer every patient without juggling five inboxes.",
+     "The phone rings over the patient at the counter, texts are in one app, voicemail in another, and portal messages wait for whoever remembers to check.",
+     ["Calls, texts, voicemail, email and portal messages on one timeline per patient",
+      "AI agents answer calls and texts after hours, and book or move visits",
+      "Reminders, intake forms and consents go out on their own",
+      "Balances are collected by text before the visit, not chased after it"]),
+    ("billing", "Billing", "rcm", "Claims that come from the note, not from retyping it.",
+     "Codes are re-keyed from the chart, denials surface weeks later, and patient balances are chased by phone.",
+     ["Eligibility is checked at booking and again the day before the visit",
+      "Claims are built from the signed note and scrubbed before they go",
+      "Denials are sorted by reason, with an appeal drafted and ready to send",
+      "Text-to-pay, cards on file and payment plans for patient balances"]),
+]
+
+def roles(screen):
+    tabs = "".join(f'<button class="rl-tab" role="tab" id="rlt-{k}" aria-controls="rlp-{k}" aria-selected="{"true" if i == 0 else "false"}" tabindex="{0 if i == 0 else -1}">{n}</button>' for i, (k, n, *_ ) in enumerate(ROLES))
+    panels = ""
+    for i, (k, n, shot, h, now, items) in enumerate(ROLES):
+        li = "".join(f"<li><span class=\"check\"></span>{x}</li>" for x in items)
+        panels += f'''<div class="rl-panel" role="tabpanel" id="rlp-{k}" aria-labelledby="rlt-{k}"{"" if i == 0 else " hidden"}><div class="rl-copy"><h3>{h}</h3><ul>{li}</ul></div><div class="rl-shot">{screen(shot, "(max-width: 900px) 92vw, 620px")}</div></div>'''
+    return f'''<section class="fsec roles"><div class="wrap">
+<div class="center-head"><span class="stag">Built for your whole team</span><h2>Everyone in the practice gets their day back</h2><p class="subtext">Pick a role and see their screen.</p></div>
+<div class="rl" data-roles><div class="rl-tabs" role="tablist" aria-label="Roles in the practice">{tabs}</div>{panels}</div>
 </div></section>'''
