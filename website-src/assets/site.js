@@ -437,3 +437,30 @@ document.querySelectorAll('[data-agents]').forEach(el => {
   const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { op.classList.add('in'); io.disconnect(); } }, { threshold: .45 });
   io.observe(op);
 })();
+/* chart draw (study P4-A): once, when the chart's top reaches 70% of the viewport; clip-path wipe over 2.4s easeInOutCubic with a glowing pen head on the tip */
+(() => {
+  const vc = document.querySelector('[data-vc]');
+  if (!vc) return;
+  const data = vc.querySelector('.vc-data'), pen = vc.querySelector('.vc-pen'), svg = vc.querySelector('svg');
+  const pts = vc.dataset.pts.split(' ').map(p => p.split(',').map(Number));
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { vc.classList.add('in'); return; }
+  const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  const stops = [[43, 79, 176], [91, 123, 240], [169, 193, 255]];
+  const col = f => { const s = f < .55 ? 0 : 1, a = stops[s], b = stops[s + 1], t = s ? (f - .55) / .45 : f / .55; return a.map((v, i) => Math.round(v + (b[i] - v) * t)).join(','); };
+  const yAt = x => { for (let i = 1; i < pts.length; i++) if (x <= pts[i][0]) { const [ax, ay] = pts[i - 1], [bx, by] = pts[i], t = (x - ax) / (bx - ax), e = t * t * (3 - 2 * t); return ay + (by - ay) * e; } return pts[pts.length - 1][1]; };
+  const run = () => {
+    const t0 = performance.now(), D = 2400;
+    const step = now => {
+      const p = Math.min(1, (now - t0) / D), e = ease(p), R = 97 - e * 101;
+      data.style.clipPath = `inset(-160px ${R}% -40px -40px)`;
+      const x = 1000 * (1 - R / 100), cx = Math.min(976, Math.max(24, x)), w = svg.clientWidth / 1000;
+      pen.style.transform = `translate(${cx * w}px, ${yAt(cx) * w}px)`;
+      pen.style.setProperty('--c', col((cx - 24) / 952));
+      pen.style.opacity = p > .002 && p < .999 ? 1 : 0;
+      if (p < 1) requestAnimationFrame(step); else vc.classList.add('in');
+    };
+    requestAnimationFrame(step);
+  };
+  const check = () => { if (vc.getBoundingClientRect().top < innerHeight * .7) { removeEventListener('scroll', check); run(); } };
+  addEventListener('scroll', check, { passive: true }); check();
+})();
