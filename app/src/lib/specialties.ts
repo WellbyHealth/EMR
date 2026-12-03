@@ -36,9 +36,9 @@ export const SPECIALTIES: Record<SpecialtyId, SpecialtyConfig> = {
     kind: "insurance",
     patientWord: "patient",
     providers: [
-      { id: "p1", name: "Dr. Sarah Lee", role: "MD, Family medicine", color: "#7e7dff" },
-      { id: "p2", name: "Dr. Omar Haddad", role: "DO, Internal medicine", color: "#0b413b" },
-      { id: "p3", name: "Jess Moreno", role: "NP-C", color: "#a64c88" },
+      { id: "p1", name: "Dr. Sarah Lee", role: "MD, Family medicine", color: "#3E5BD8" },
+      { id: "p2", name: "Dr. Omar Haddad", role: "DO, Internal medicine", color: "#8B6FE0" },
+      { id: "p3", name: "Jess Moreno", role: "NP-C", color: "#D0558F" },
     ],
     visitTypes: [
       { name: "Annual wellness", minutes: 40, price: 245, codes: ["99396"] },
@@ -116,9 +116,9 @@ export const SPECIALTIES: Record<SpecialtyId, SpecialtyConfig> = {
     kind: "insurance",
     patientWord: "patient",
     providers: [
-      { id: "p1", name: "Dr. Elena Ortiz", role: "MD, FAAD", color: "#7e7dff" },
-      { id: "p2", name: "Dr. James Whitfield", role: "MD, Mohs surgeon", color: "#0b413b" },
-      { id: "p3", name: "Kara Benson", role: "PA-C", color: "#a64c88" },
+      { id: "p1", name: "Dr. Elena Ortiz", role: "MD, FAAD", color: "#3E5BD8" },
+      { id: "p2", name: "Dr. James Whitfield", role: "MD, Mohs surgeon", color: "#8B6FE0" },
+      { id: "p3", name: "Kara Benson", role: "PA-C", color: "#D0558F" },
     ],
     visitTypes: [
       { name: "Full skin exam", minutes: 20, price: 185, codes: ["99213"] },
@@ -194,9 +194,9 @@ export const SPECIALTIES: Record<SpecialtyId, SpecialtyConfig> = {
     kind: "cash",
     patientWord: "client",
     providers: [
-      { id: "p1", name: "Kayla Brooks", role: "RN, Aesthetic injector", color: "#a64c88" },
-      { id: "p2", name: "Dr. Priya Nair", role: "MD, Medical director", color: "#7e7dff" },
-      { id: "p3", name: "Mia Torres", role: "Licensed esthetician", color: "#0b413b" },
+      { id: "p1", name: "Kayla Brooks", role: "RN, Aesthetic injector", color: "#D0558F" },
+      { id: "p2", name: "Dr. Priya Nair", role: "MD, Medical director", color: "#3E5BD8" },
+      { id: "p3", name: "Mia Torres", role: "Licensed esthetician", color: "#8B6FE0" },
     ],
     visitTypes: [
       { name: "Neurotoxin", minutes: 30, price: 420, codes: ["Service"] },
@@ -270,9 +270,9 @@ export const SPECIALTIES: Record<SpecialtyId, SpecialtyConfig> = {
     kind: "cash",
     patientWord: "patient",
     providers: [
-      { id: "p1", name: "Dr. Anjali Shah", role: "MD, IFMCP", color: "#0b413b" },
-      { id: "p2", name: "Dr. Ben Lindqvist", role: "ND", color: "#7e7dff" },
-      { id: "p3", name: "Coach Talia Green", role: "Health coach", color: "#a64c88" },
+      { id: "p1", name: "Dr. Anjali Shah", role: "MD, IFMCP", color: "#8B6FE0" },
+      { id: "p2", name: "Dr. Ben Lindqvist", role: "ND", color: "#3E5BD8" },
+      { id: "p3", name: "Coach Talia Green", role: "Health coach", color: "#D0558F" },
     ],
     visitTypes: [
       { name: "Initial consult", minutes: 75, price: 450, codes: ["Superbill 99205"] },
@@ -346,9 +346,9 @@ export const SPECIALTIES: Record<SpecialtyId, SpecialtyConfig> = {
     kind: "vet",
     patientWord: "pet",
     providers: [
-      { id: "p1", name: "Dr. Carmen Reyes", role: "DVM", color: "#0b413b" },
-      { id: "p2", name: "Dr. Will Archer", role: "DVM, Surgery", color: "#7e7dff" },
-      { id: "p3", name: "Jamie Lin", role: "RVT", color: "#a64c88" },
+      { id: "p1", name: "Dr. Carmen Reyes", role: "DVM", color: "#8B6FE0" },
+      { id: "p2", name: "Dr. Will Archer", role: "DVM, Surgery", color: "#3E5BD8" },
+      { id: "p3", name: "Jamie Lin", role: "RVT", color: "#D0558F" },
     ],
     visitTypes: [
       { name: "Wellness exam", minutes: 30, price: 78, codes: ["Exam"] },

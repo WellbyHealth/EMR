@@ -15,7 +15,8 @@ export function StatusPill({ s }: { s: ApptStatus }) {
 /** Plain-language label for any status word in the data ("needs approval" → "Needs approval", "prior-auth" → "Prior auth"). */
 export const label = (s: string) => { const t = s.replace(/-/g, " "); return t.charAt(0).toUpperCase() + t.slice(1); };
 
-const AV_COLORS = [["#eef0ff", "#473ab7"], ["#fde7f1", "#8f3d76"], ["#e3efec", "#0b413b"], ["#fbf0dc", "#8a5208"], ["#efe8dc", "#261703"]];
+// Avatar tints from the brand palette (logo blue, lavender, pink, sky, ink), so initials never introduce off-brand colors.
+const AV_COLORS = [["var(--tint)", "var(--act)"], ["var(--lav)", "var(--lav-ink)"], ["var(--blush)", "var(--plum)"], ["var(--sky)", "var(--sky-ink)"], ["var(--cream)", "var(--ink)"]];
 
 export function Avatar({ name, size }: { name: string; size?: "lg" }) {
   const h = [...name].reduce((s, c) => s + c.charCodeAt(0), 0) % AV_COLORS.length;

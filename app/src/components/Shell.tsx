@@ -28,6 +28,13 @@ export function Shell({ children }: { children: React.ReactNode }) {
   const isRcm = data.kind === "insurance";
 
   useEffect(() => { setMenu(false); }, [path]);
+  // Phone tables become stacked rows; each cell takes its column name from the header as a label.
+  useEffect(() => {
+    document.querySelectorAll<HTMLTableElement>("table.resp").forEach((t) => {
+      const heads = [...t.querySelectorAll("thead th")].map((th) => th.textContent?.trim() ?? "");
+      t.querySelectorAll("tbody tr").forEach((tr) => [...tr.children].forEach((td, i) => { if (heads[i] && td.getAttribute("data-label") !== heads[i]) td.setAttribute("data-label", heads[i]); }));
+    });
+  });
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
@@ -111,9 +118,9 @@ export function Shell({ children }: { children: React.ReactNode }) {
           </a>
         </nav>
         <div className="foot">
-          Prototype with fictional sample data. No real patient information.
-          <br />
-          <Link href="/settings" className="btn ghost sm" style={{ padding: "4px 0", marginTop: 6 }} onClick={() => setMenu(false)}>Reset sample data…</Link>
+          <div className="me row"><Avatar name={data.providers[0].name.replace("Dr. ", "")} /><span><span className="b">{data.providers[0].name}</span><span className="tiny muted" style={{ display: "block" }}>{data.practice}</span></span></div>
+          <span title="Prototype with fictional sample data. No real patient information.">Fictional sample data · </span>
+          <Link href="/settings" className="ul" onClick={() => setMenu(false)}>Reset</Link>
         </div>
       </aside>
       <div className="main">

@@ -4,7 +4,7 @@ import { useState } from "react";
 import { useStore } from "@/lib/store";
 import { expensesLast, revenueLast } from "@/lib/metrics";
 import { date, money } from "@/lib/format";
-import { AiChip, Kpi, PageHead } from "@/components/ui";
+import { AiChip, Kpi, PageHead, label } from "@/components/ui";
 
 export default function Finance() {
   const { data, update, toast, ask } = useStore();
@@ -71,7 +71,7 @@ export default function Finance() {
 
       {tab === "bills" && (
         <div className="card pad0 tw" tabIndex={0} role="region" aria-label="Bills">
-          <table className="t">
+          <table className="t resp">
             <thead><tr><th>Vendor</th><th>Category</th><th>Due</th><th>Match</th><th>Status</th><th className="right">Amount</th><th /></tr></thead>
             <tbody>
               {data.bills.map((b) => (
@@ -80,7 +80,7 @@ export default function Finance() {
                   <td>{b.category}</td>
                   <td>{date(b.due)}</td>
                   <td>{b.poMatch ? <span className="pill ok">Matched</span> : <span className="pill warn">Check</span>}</td>
-                  <td><span className={`pill ${b.status === "paid" ? "ok" : b.status === "scheduled" ? "peri" : "warn"}`}>{b.status}</span></td>
+                  <td><span className={`pill ${b.status === "paid" ? "ok" : b.status === "scheduled" ? "peri" : "warn"}`}>{label(b.status)}</span></td>
                   <td className="right">{money(b.amount, true)}</td>
                   <td className="right">
                     {b.status === "needs approval" && <button className="btn sm ink" onClick={() => approve(b.id)}>Approve</button>}
@@ -96,7 +96,7 @@ export default function Finance() {
 
       {tab === "spend" && (
         <div className="card pad0 tw" tabIndex={0} role="region" aria-label="Card spend">
-          <table className="t">
+          <table className="t resp">
             <thead><tr><th>Date</th><th>Merchant</th><th>Category</th><th>Card</th><th>Receipt</th><th className="right">Amount</th></tr></thead>
             <tbody>
               {data.spend.map((s) => (

@@ -9,7 +9,7 @@ import { SPECIALTIES } from "@/lib/specialties";
 import { money, time, uid } from "@/lib/format";
 import { callAi } from "@/lib/ai-client";
 import type { ScribeResult } from "@/lib/ai-types";
-import { AiChip, Avatar, LiveTag } from "@/components/ui";
+import { AiChip, Avatar, EmptyState, LiveTag } from "@/components/ui";
 import { Icon } from "@/components/Icon";
 
 type Phase = "ready" | "listening" | "paused" | "drafting" | "review" | "signed";
@@ -47,7 +47,7 @@ export default function Visit({ params }: { params: Promise<{ id: string }> }) {
 
   useEffect(() => { setProdPick(data.products.slice(0, 2).map((x) => x.id)); }, [data.products]);
 
-  if (!appt || !p) return <div className="page"><div className="empty">Visit not found. <Link className="b" href="/">Back to Today</Link></div></div>;
+  if (!appt || !p) return <div className="page"><EmptyState icon="visit" title="We couldn't find that visit" hint="It may have been cancelled, or the sample data was reset." action={<Link className="btn sm" href="/">Back to Today</Link>} /></div>;
   const prov = data.providers.find((x) => x.id === appt.providerId)!;
   const vt = data.visitTypes.find((v) => v.name === appt.type) ?? data.visitTypes[0];
 
@@ -106,6 +106,8 @@ export default function Visit({ params }: { params: Promise<{ id: string }> }) {
 
   return (
     <div className="page stack s16">
+      <Link href={`/patients/${p.id}`} className="crumb"><Icon name="back" size={16} /> {p.name}&apos;s chart</Link>
+      {p.allergies.length > 0 && <div className="allergy-bar" role="note"><Icon name="alert" size={18} /><span><b>Allergies:</b> {p.allergies.join(", ")}</span></div>}
       <div className="card row wrap sb">
         <div className="row">
           <Avatar name={p.name} size="lg" />
@@ -114,7 +116,6 @@ export default function Visit({ params }: { params: Promise<{ id: string }> }) {
             <h1 style={{ fontSize: 24 }}><Link href={`/patients/${p.id}`}>{p.name}</Link></h1>
             <div className="row wrap" style={{ gap: 6, marginTop: 4 }}>
               {p.problems.map((d) => <span key={d.code} className="pill">{d.label}</span>)}
-              {p.allergies.map((a) => <span key={a} className="pill bad">Allergy: {a}</span>)}
               <span className="pill">{p.membership ?? p.payer}</span>
             </div>
           </div>
@@ -138,11 +139,7 @@ export default function Visit({ params }: { params: Promise<{ id: string }> }) {
                 {lines.length === 0 && <div className="empty">Press Start to begin listening.</div>}
                 {lines.map((l, i) => { const [who, ...rest] = l.split(":"); return <div key={i} className="tline"><b>{who}:</b>{rest.join(":")}</div>; })}
               </div>
-              <div className="row" style={{ marginTop: 12 }}>
-                {(phase === "ready" || phase === "paused") && lines.length < cfg.transcript.length && <button className="btn cta" onClick={() => setPhase("listening")}><Icon name="mic" /> {lines.length ? "Resume" : "Start listening"}</button>}
-                {phase === "listening" && <button className="btn" onClick={() => setPhase("paused")}>Pause</button>}
-                {(phase === "paused" || phase === "listening") && lines.length > 2 && <button className="btn ink" onClick={generate}>✦ End visit and draft note</button>}
-              </div>
+
             </>
           ) : (
             <div className="stack">
@@ -214,6 +211,18 @@ export default function Visit({ params }: { params: Promise<{ id: string }> }) {
           </div>
         </div>
       )}
+      {/* Floating control bar, like a media player: always in reach while the visit runs. */}
+      <div className="scribe-bar" role="toolbar" aria-label="Scribe controls">
+        <span className="sb-state">
+          {phase === "listening" ? <span className="rec" /> : <Icon name="mic" size={16} />}
+          <span><span className="b">{phaseLabel}</span>{(phase === "listening" || phase === "paused") && <span className="muted"> · {mm}</span>}</span>
+        </span>
+        {!custom && (phase === "ready" || phase === "paused") && lines.length < cfg.transcript.length && <button className="btn cta" onClick={() => setPhase("listening")}><Icon name="mic" /> {lines.length ? "Resume" : "Start listening"}</button>}
+        {!custom && phase === "listening" && <button className="btn" onClick={() => setPhase("paused")}>Pause</button>}
+        {!custom && (phase === "paused" || phase === "listening") && lines.length > 2 && <button className="btn ink" onClick={generate}>✦ End and draft note</button>}
+        {phase === "review" && <button className="btn cta" onClick={sign}><Icon name="check" /> Sign note</button>}
+        {phase === "signed" && <button className="btn ink" onClick={() => router.push("/")}>Next patient</button>}
+      </div>
     </div>
   );
 }

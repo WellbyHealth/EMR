@@ -44,7 +44,7 @@ export default function Settings() {
           : <button className="btn" onClick={() => setConfirmReset(true)}>Reset sample data</button>}
       </div>
       <div className="card pad0 tw" tabIndex={0} role="region" aria-label="Integrations">
-        <table className="t">
+        <table className="t resp">
           <thead><tr><th>Area</th><th>In this prototype</th><th>Production version</th><th>Needs from you</th></tr></thead>
           <tbody>{ROWS.map((r) => <tr key={r.area}><td className="b">{r.area}</td><td className="small">{r.now}</td><td className="small">{r.live}</td><td className="small">{r.needs}</td></tr>)}</tbody>
         </table>
