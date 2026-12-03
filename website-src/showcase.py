@@ -1,4 +1,4 @@
-"""Homepage use-case carousel: pastel pill tabs that slide sideways, each showing a real ARIYA
+"""Homepage use-case carousel: pastel pill tabs that slide sideways, each showing a real Arrow
 screen with one story card (the phone screen on phones). Fictional sample data only."""
 from devices import screen, mscreen
 
@@ -17,7 +17,7 @@ CASES = [
     dict(key="claims", tab="Claims and billing", t="#ECE6FB", a="#CDBDF6",
          lead="Codes flow from the note into a scrubbed claim, and denials come back with an appeal drafted.",
          left=_card("<b>Denial · Nora Lau</b><span class='pill r'>CO-4</span>",
-                    '<p>Aetna denied the office visit billed with a knee injection (20610). The note documents a separate problem, so ARIYA <mark>suggests modifier 25</mark> on 99213. Your biller approves before it resubmits.</p><div class="uc-btns"><span class="ghost">Review</span><span class="go">Approve and resubmit</span></div>')),
+                    '<p>Aetna denied the office visit billed with a knee injection (20610). The note documents a separate problem, so Arrow <mark>suggests modifier 25</mark> on 99213. Your biller approves before it resubmits.</p><div class="uc-btns"><span class="ghost">Review</span><span class="go">Approve and resubmit</span></div>')),
     dict(key="crm", tab="Patient campaigns", t="#FDE8DC", a="#F8C2A2",
          lead="Find patients who are due, overdue or drifting away, and reach them with a compliant message.",
          left=_card("<b>Text message</b><span class='muted'>Preview</span>",
@@ -34,8 +34,8 @@ CASES = [
          lead="Vendor bills, cards and budgets live next to every visit and payment.",
          left=_card("<b>Approve bill</b><span class='muted'>Tri-County Medical Supply</span>",
                     '<p>Matches PO #1042 and the packing slip. <mark>2 items</mark> back-ordered and left off the bill.</p><div class="uc-btns"><span class="ghost">Hold</span><span class="go">Approve $1,284.10</span></div>')),
-    dict(key="ask", tab="Ask ARIYA", t="#ECE6FB", a="#CDBDF6",
-         lead="Ask anything across the chart and the money, and let ARIYA take the next step.",
+    dict(key="ask", tab="Ask Arrow", t="#ECE6FB", a="#CDBDF6",
+         lead="Ask anything across the chart and the money, and let Arrow take the next step.",
          left=_card("<b>You asked</b>",
                     '<p class="out">Who is booked next week and has not confirmed?</p><p class="in"><b>11 patients, 4 of them new.</b> Want me to text each one a reminder to confirm their visit?</p><div class="uc-btns"><span class="go">Yes, send reminders</span></div>')),
 ]
@@ -55,8 +55,8 @@ def showcase():
     panels = "".join(f'''<div class="uc-panel" role="tabpanel" id="ucp-{c["key"]}" aria-labelledby="uct-{c["key"]}" style="--t:{c["t"]};--a:{c["a"]}"{"" if c["key"] == DEFAULT else " hidden"}>
 <div class="uc-copy"><h3 class="uc-name">{c["tab"]}</h3><p class="uc-lead">{c["lead"]}</p></div><div class="uc-stage"><div class="uc-dev">{screen(UC_SHOT[c["key"]][0], "(max-width: 600px) 1px, (max-width: 900px) 92vw, 1000px")}</div><div class="uc-ph">{mscreen(UC_SHOT[c["key"]][1], "(max-width: 600px) 72vw, 1px")}</div><div class="uc-fl l">{c["left"]}</div></div></div>''' for c in cases)
     return f'''<section class="fsec usecases fuc ux-sec"><div class="wrap">
-<div class="uc ux" data-uc><div class="ux-head"><p class="tagpill"><span>See it work</span></p><h2 data-words>Eight jobs from a normal clinic day.</h2></div><div class="uc-tabs-wrap"><div class="uc-tabs" role="tablist" aria-label="ARIYA workflows">{tabs}</div></div>{panels}</div>
-<p class="ux-note">Real ARIYA screens with fictional sample data.</p>
+<div class="uc ux" data-uc><div class="ux-head"><p class="tagpill"><span>See it work</span></p><h2 data-words>Eight jobs from a normal clinic day.</h2></div><div class="uc-tabs-wrap"><div class="uc-tabs" role="tablist" aria-label="Arrow workflows">{tabs}</div></div>{panels}</div>
+<p class="ux-note">Real Arrow screens with fictional sample data.</p>
 </div></section>'''
 
 # ---------------------------------------------------------------- platform layers + feature index
@@ -66,7 +66,7 @@ LAYERS = [
     ("crm", "Patient CRM", "Inbox and campaigns", "Every text, call, voicemail and portal message lands on one timeline. Find patients who are due or drifting away and reach them with a compliant message."),
     ("dispensing", "Prescribing and dispensing", "eRx and dispensary", "Send prescriptions, supplement protocols and products from the chart. Patients check out in the patient app and refills run on auto-ship."),
     ("ops-finance", "Ops and finance", "Bills, cards and budgets", "Vendor bills, purchase orders, cards and budgets sit next to every visit and payment, so you see the whole business in one place."),
-    ("ai-assistant", "AI assistant", "Agents across the practice", "Ask anything across the chart and the money, and let ARIYA take the next step: book the visit, send the link, chase the balance."),
+    ("ai-assistant", "AI assistant", "Agents across the practice", "Ask anything across the chart and the money, and let Arrow take the next step: book the visit, send the link, chase the balance."),
 ]
 LAYER_TAB = {"ehr": "chart", "rcm": "rcm", "crm": "inbox", "dispensing": "pharmacy", "ops-finance": "finance", "ai-assistant": "ask"}
 LAYER_SCREEN = {"rcm": "claims", "crm": "crm", "dispensing": "dispensing", "ops-finance": "finance", "ai-assistant": "ask"}
@@ -81,9 +81,9 @@ def layers(backdrop):
         c = win[LAYER_SCREEN.get(slug, "scribe")]
         screens += f'<div class="lay-s{" on" if on else ""}" data-i="{i}" style="--t:{c["t"]};--a:{c["a"]}" aria-hidden="{"false" if on else "true"}">{scr}</div>'
     return f'''<section class="band layers"><div class="wrap lay" data-layers>
-<div class="lay-l"><h2>One roof,<br><em>six layers.</em></h2><p class="lead">ARIYA is your EHR, your revenue cycle, your patient CRM, your dispensary and your back office on one record, so a visit goes from first call to signed note to paid claim without leaving it.</p>
+<div class="lay-l"><h2>One roof,<br><em>six layers.</em></h2><p class="lead">Arrow is your EHR, your revenue cycle, your patient CRM, your dispensary and your back office on one record, so a visit goes from first call to signed note to paid claim without leaving it.</p>
 <div class="lay-list">{items}</div></div>
-<div class="lay-r"><div class="lay-stage">{('<div class="lay-bg">' + backdrop + '</div>') if backdrop.startswith("<svg") else f'<img class="lay-bg" src="{backdrop}" alt="" loading="lazy" decoding="async" width="1600" height="680">'}{screens}</div><p class="lay-note">Real ARIYA screens, fictional sample data.</p></div>
+<div class="lay-r"><div class="lay-stage">{('<div class="lay-bg">' + backdrop + '</div>') if backdrop.startswith("<svg") else f'<img class="lay-bg" src="{backdrop}" alt="" loading="lazy" decoding="async" width="1600" height="680">'}{screens}</div><p class="lay-note">Real Arrow screens, fictional sample data.</p></div>
 </div></section>'''
 
 FEATURES = [
@@ -91,7 +91,7 @@ FEATURES = [
     ("Clinical", [("Patient chart", "One coded record per patient.", "ehr"), ("Ambient AI scribe", "The note is drafted while you talk.", "ehr"), ("Specialty templates", "Your templates, filled from the visit.", "ehr"), ("Orders and labs", "Order, track and read results.", "ehr"), ("E-prescribing", "Prescriptions and refills from the chart.", "dispensing"), ("Telehealth", "Video visits inside the chart.", "ehr")]),
     ("Care and engagement", [("Patient portal", "Self-service for patients and families.", "ehr"), ("Recall campaigns", "Due and overdue patients, brought back.", "crm"), ("Reviews and reputation", "Happy patients, asked at the right time.", "crm"), ("Protocols", "Plans patients follow between visits.", "dispensing"), ("Supplement dispensary", "Products sent from the chart.", "dispensing"), ("Refills and auto-ship", "Reorders that run themselves.", "dispensing")]),
     ("Revenue", [("AI coding", "Codes suggested from the note.", "rcm"), ("Claims and clearinghouse", "Scrubbed claims, ERAs and status.", "rcm"), ("Denials and appeals", "Appeals drafted from the chart.", "rcm"), ("Patient payments", "Online payment links, cards on file, plans.", "rcm"), ("Memberships and packages", "Recurring plans and credits.", "rcm"), ("Practice storefront", "Retail and checkout in one cart.", "dispensing")]),
-    ("Practice operations", [("Bills and AP", "Vendor bills approved and paid.", "ops-finance"), ("Cards and spend controls", "Limits per person and category.", "ops-finance"), ("Procurement and inventory", "Purchase orders and stock levels.", "ops-finance"), ("Reporting", "Live dashboards and accounting sync.", "ops-finance"), ("Ask ARIYA", "Answers across the chart and the money.", "ai-assistant"), ("Permissions and audit trail", "Roles, logs and two-step sign-in.", "ai-assistant")]),
+    ("Practice operations", [("Bills and AP", "Vendor bills approved and paid.", "ops-finance"), ("Cards and spend controls", "Limits per person and category.", "ops-finance"), ("Procurement and inventory", "Purchase orders and stock levels.", "ops-finance"), ("Reporting", "Live dashboards and accounting sync.", "ops-finance"), ("Ask Arrow", "Answers across the chart and the money.", "ai-assistant"), ("Permissions and audit trail", "Roles, logs and two-step sign-in.", "ai-assistant")]),
 ]
 
 def feature_index(cls="fx"):

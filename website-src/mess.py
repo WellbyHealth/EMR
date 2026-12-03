@@ -1,5 +1,5 @@
-"""The 'before ARIYA' scene: the systems a small practice really juggles, drawn as original artifacts
-(invented product names), joined by dashed lines. The toggle collapses them into one ARIYA window."""
+"""The 'before Arrow' scene: the systems a small practice really juggles, drawn as original artifacts
+(invented product names), joined by dashed lines. The toggle collapses them into one Arrow window."""
 
 def _a(cls, x, y, w, inner, r=0, m=None, label=""):
     mx, my, mw = m if m else (None, None, None)
@@ -80,7 +80,7 @@ def mess(screen, shot="today"):
 <h2 class="mx-h" data-words>One patient, scattered across five systems.</h2>
 <p class="subtext">An old desktop EHR, a payer portal, the fax tray, three spreadsheets and a phone that never stops. Each one keeps its own copy of the patient.</p>
 <div class="cl" data-collapse data-wait="5200">
-<div class="cl-seg" role="group" aria-label="Compare"><button type="button" class="cl-b" data-s="0" aria-pressed="true">Today</button><button type="button" class="cl-b" data-s="1" aria-pressed="false">With ARIYA</button></div>
+<div class="cl-seg" role="group" aria-label="Compare"><button type="button" class="cl-b" data-s="0" aria-pressed="true">Today</button><button type="button" class="cl-b" data-s="1" aria-pressed="false">With Arrow</button></div>
 <div class="cl-stage mx-stage">{lines}{"".join(parts)}<div class="cl-win mx-one">{screen(shot, "(max-width: 900px) 92vw, 760px")}</div></div>
-<ul class="cl-out" aria-label="With ARIYA"><li>One login for the whole team</li><li>One chart per patient</li></ul>
+<ul class="cl-out" aria-label="With Arrow"><li>One login for the whole team</li><li>One chart per patient</li></ul>
 </div></div></section>'''

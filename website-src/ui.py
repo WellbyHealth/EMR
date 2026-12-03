@@ -1,4 +1,4 @@
-"""Product UI mockups for ARIYA, rendered as HTML. Sample data only."""
+"""Product UI mockups for Arrow, rendered as HTML. Sample data only."""
 
 def timeline(name="Maya Patel", meta="42 · Primary care · Dr. Lee", visit="Annual wellness visit"):
     ini = "".join(w[0] for w in name.split()[:2])
@@ -42,13 +42,13 @@ def spend():
     return f'''<div class="ui"><div class="ui-h"><b>Bills and spend</b><span class="sp muted" style="font-size:12px">December</span></div><table class="tbl" role="presentation"><tbody>{tr}</tbody></table><div class="ui-b"><b style="font-size:12px">Budget used</b>{bb}</div></div>'''
 
 def assistant(q="Which patients have an unpaid balance over $200 and a visit next week?"):
-    return f'''<div class="ui"><div class="ui-h"><span class="ic i-ai" style="width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font-size:10px;font-weight:700">AI</span><b>Ask ARIYA</b></div><div class="chat"><div class="bub me">{q}</div><div class="bub ai"><b>4 patients, $1,382 total.</b> Want me to text each one a payment link before their visit?<table class="tbl" role="presentation" style="margin-top:8px;background:#fff;border-radius:8px"><tbody><tr><td>L. Brooks</td><td class="n">$480</td><td>Tue</td></tr><tr><td>R. Okafor</td><td class="n">$356</td><td>Wed</td></tr><tr><td>J. Diaz</td><td class="n">$312</td><td>Thu</td></tr><tr><td>A. Grant</td><td class="n">$234</td><td>Fri</td></tr></tbody></table></div><div class="bub me">Yes, send them.</div></div></div>'''
+    return f'''<div class="ui"><div class="ui-h"><span class="ic i-ai" style="width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font-size:10px;font-weight:700">AI</span><b>Ask Arrow</b></div><div class="chat"><div class="bub me">{q}</div><div class="bub ai"><b>4 patients, $1,382 total.</b> Want me to text each one a payment link before their visit?<table class="tbl" role="presentation" style="margin-top:8px;background:#fff;border-radius:8px"><tbody><tr><td>L. Brooks</td><td class="n">$480</td><td>Tue</td></tr><tr><td>R. Okafor</td><td class="n">$356</td><td>Wed</td></tr><tr><td>J. Diaz</td><td class="n">$312</td><td>Thu</td></tr><tr><td>A. Grant</td><td class="n">$234</td><td>Fri</td></tr></tbody></table></div><div class="bub me">Yes, send them.</div></div></div>'''
 
 def schedule():
     ev = {
         "9:00": '<div class="ev a">Maya Patel · Follow-up<small>Booked by front desk</small></div>',
-        "9:30": '<div class="ev v">Dan Ruiz · Moved from Thu<small>Rescheduled by ARIYA voice agent, 11:48 pm</small></div>',
-        "10:00": '<div class="ev h">New patient · Sara Lin<small>Booked by her AI assistant via ARIYA booking API</small></div>',
+        "9:30": '<div class="ev v">Dan Ruiz · Moved from Thu<small>Rescheduled by Arrow voice agent, 11:48 pm</small></div>',
+        "10:00": '<div class="ev h">New patient · Sara Lin<small>Booked by her AI assistant via Arrow booking API</small></div>',
         "10:30": '<div class="ev v">Gap filled · Tom Owens<small>Waitlist offer accepted by text</small></div>',
     }
     rows = "".join(f'<div class="t">{t}</div><div class="e">{e}</div>' for t, e in ev.items())

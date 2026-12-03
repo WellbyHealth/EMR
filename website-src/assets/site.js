@@ -267,7 +267,7 @@ addEventListener('keydown', e => {
   if (m && h && 'IntersectionObserver' in window) new IntersectionObserver(([e]) => m.classList.toggle('on', !e.isIntersecting)).observe(h);
 }
 {
-  // 15 tools collapse into one ARIYA window: loops while in view until someone uses the toggle
+  // 15 tools collapse into one Arrow window: loops while in view until someone uses the toggle
   document.querySelectorAll('[data-collapse]').forEach(root => {
     const bs = [...root.querySelectorAll('.cl-b')];
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -401,7 +401,7 @@ document.querySelectorAll('[data-agents]').forEach(el => {
   const scrub = document.querySelector('[data-scrub]');
   const lates = [...document.querySelectorAll('.lp-old .late')];
   const words = scrub ? [...scrub.querySelectorAll('span')] : [];
-  // dark finale: from "Why ARIYA" to the end
+  // dark finale: from "Why Arrow" to the end
   const dark = document.querySelector('[data-dark]');
   const hero = document.querySelector('.lp-hero');
   const why = document.querySelector('.lp-why');

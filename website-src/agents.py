@@ -1,4 +1,4 @@
-"""'ARIYA does the paperwork' scene: the signed-to-be note in the middle, and around it the work the
+"""'Arrow does the paperwork' scene: the signed-to-be note in the middle, and around it the work the
 agents did from it. Every card waits for a person to confirm. Messages to patients stay about scheduling."""
 
 NOTE = '''<div class="ag-note"><div class="ag-nh"><span class="ag-av">WK</span><div><b>Walter Kim</b><small>Follow-up · Dr. Omar Haddad · Room 2</small></div><span class="ag-st">Review note</span></div>
@@ -25,7 +25,7 @@ CARDS_R = [
 def agents():
     L = "".join(CARDS_L); R = "".join(CARDS_R)
     return f'''<section class="fsec ag-sec dotbg"><div class="wrap">
-<h2 class="ag-h" data-words>ARIYA does the paperwork. You confirm each step.</h2>
+<h2 class="ag-h" data-words>Arrow does the paperwork. You confirm each step.</h2>
 <p class="subtext ag-sub">After the visit, the agents pull vitals, flag care gaps, code the claim, queue orders and draft the follow-up text. Nothing goes out until someone on your team says yes.</p>
 <div class="ag" data-agents><div class="ag-col">{L}</div><div class="ag-mid">{NOTE}</div><div class="ag-col">{R}</div></div>
 </div></section>'''

@@ -19,7 +19,7 @@ def booking():
 
 STEPS = [("When booked", "Text", "Confirmation with time, address and parking"),
          ("2 days before", "Text", "Reminder with reply C to confirm, R to reschedule"),
-         ("If no reply", "Call", "ARIYA voice agent calls to confirm"),
+         ("If no reply", "Call", "Arrow voice agent calls to confirm"),
          ("2 hours before", "Text", "Running late? Reply and we'll tell the front desk")]
 
 def reminders():
