@@ -639,3 +639,154 @@ th .sort { min-height: 28px; padding: 4px 0 }
 .msg .meta { opacity: 1; color: var(--mute) }
 .msg.out .meta { color: var(--on-night2) }
 .msg.internal .meta { color: #6b4308 }
+/* Billing: work queue on top, short columns */
+.wq { display: flex; gap: 10px; align-items: stretch; flex-wrap: wrap; margin-bottom: 16px }
+.wq-h { align-self: center; font: 600 12px/1 Inter, sans-serif; letter-spacing: .06em; text-transform: uppercase; color: var(--mute); margin-right: 4px }
+.wq-i { display: flex; align-items: center; gap: 10px; text-align: left; background: #fff; border: 0; box-shadow: var(--ring); border-radius: 10px; padding: 10px 14px; min-height: 52px }
+.wq-i:hover:not(:disabled) { box-shadow: 0 0 0 1px var(--act) }
+.wq-i:disabled { opacity: .6; cursor: default }
+.wq-n { min-width: 30px; height: 30px; border-radius: 8px; display: grid; place-items: center; background: var(--tint); color: var(--act); font-weight: 600 }
+.wq-i.hot .wq-n { background: var(--bad2); color: var(--bad) }
+.kcol { transition: box-shadow .3s }
+.kcol.flash { box-shadow: 0 0 0 2px var(--act) }
+.kempty { padding: 10px 4px }
+.kmore { width: 100% }
+.kanban { grid-template-columns: repeat(6, minmax(200px, 1fr)) }
+@media (max-width: 760px) {
+  .wq { flex-wrap: nowrap; overflow-x: auto; margin: 0 -14px 14px; padding: 2px 14px 4px; scrollbar-width: none }
+  .wq-h { display: none }
+  .wq-i { flex: none }
+  .kanban { grid-template-columns: repeat(6, 82%) }
+}
+/* Phone: tables turn into stacked rows, so nothing is cut off at the right edge */
+@media (max-width: 760px) {
+  .tw:has(> table.resp), .card:has(> table.resp) { overflow: visible }
+  table.resp thead { display: none }
+  table.resp, table.resp tbody, table.resp tr, table.resp td { display: block; width: 100% }
+  table.resp tr { padding: 12px 15px; border-bottom: 1px solid var(--line) }
+  table.resp tr:last-child { border-bottom: 0 }
+  .tw table.resp td, table.resp td { border: 0; padding: 2px 0; white-space: normal; text-align: left; display: flex; gap: 10px; justify-content: space-between; align-items: center }
+  table.resp td::before { content: attr(data-label); color: var(--mute); font-size: 12.5px; flex: none }
+  table.resp td:first-child { font-size: 15px; padding-bottom: 6px }
+  table.resp td:first-child::before, table.resp td[data-label=""]::before { content: none }
+  table.resp td:first-child > * { flex: 1 }
+  table.resp td.right { text-align: right }
+  table.resp td[colspan] { display: block }
+  table.resp td[colspan]::before { content: none }
+}
+@media (max-width: 760px) { .phead .sub { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: 14px } }
+
+/* =====================================================================
+   BRAND TOKENS (Dec 2026): every app color maps onto the shared ARIYA
+   tokens in brand-tokens.css (same file as the website's brand/tokens.css),
+   so the app, the site and the logo can't drift apart.
+   ===================================================================== */
+:root {
+  --white: var(--ariya-bg); --paper: var(--ariya-bg); --cream: var(--ariya-band); --sand: #EEF1F6;
+  /* --ariya-mute passes AA only on pure white; the app sets helper text on grey and glass surfaces, so it uses one step darker */
+  --ink: var(--ariya-ink); --ink2: var(--ariya-ink-2); --mute: #666B7E; --line: var(--ariya-line); --line2: #D9DCE8;
+  --on-night: var(--ariya-on-ink); --on-night2: var(--ariya-on-ink-2);
+  --night: var(--ariya-ink); --night2: #232B4D; --on-night: #F2F3F7; --on-night2: #A5AABB;
+  --blue: var(--ariya-blue); --act: var(--ariya-action); --act2: var(--ariya-action-hover); --tint: var(--ariya-tint);
+  --peri: var(--ariya-blue); --peri2: var(--ariya-blue-100); --peri3: var(--ariya-tint); --violet: var(--ariya-action);
+  --cta: var(--ariya-ink); --cta2: #2B3355;
+  /* accent pairs: the light fill is the brand pastel at low strength, the ink a deep step of the same hue */
+  --sky: #EAF0FE; --sky-ink: #2B4FB0;
+  --lav: #F1ECFD; --lav-ink: #5E45C2;
+  --blush: #FDEBF3; --plum: #A23E7E;
+  --mint2: #EAF5E6; --teal: #2F6B2A; --mint: var(--ariya-pastel-green);
+  --ok: var(--ariya-ok); --ok2: var(--ariya-ok-bg); --warn: var(--ariya-warn); --warn2: var(--ariya-warn-bg); --bad: var(--ariya-bad); --bad2: var(--ariya-bad-bg);
+}
+.nav a { color: var(--ink2) }
+.btn.ink:hover { background: var(--cta2); border-color: var(--cta2) }
+.rec { background: var(--act) }
+.note-warn, .msg.internal .meta { color: #6E4508 }
+.pill.peri { background: var(--tint); color: var(--act) }
+.toast-act { color: #B9C8FF }
+.kanban { grid-template-columns: repeat(6, minmax(168px, 1fr)) } @media (max-width: 760px) { .kanban { grid-template-columns: repeat(6, 82%) } }
+
+/* =====================================================================
+   APPLE-STYLE LAYER (Dec 2026): system font, translucent glass sidebar
+   and toolbars, large bold titles, quiet section headers, softer rounded
+   cards with more air. Blur only on chrome (sidebar, top bar, tab bar,
+   scribe bar), never behind clinical data. Working screens keep their
+   density and status colors.
+   ===================================================================== */
+body { font-family: -apple-system, BlinkMacSystemFont, system-ui, "Segoe UI", Inter, Roboto, sans-serif; letter-spacing: -.005em }
+h1, h2, h3, h4, .kpi .v, .brief-h, .donut span, .pbig { font-family: -apple-system, BlinkMacSystemFont, system-ui, "Segoe UI", Inter, sans-serif }
+body { background: var(--cream) }
+
+/* glass sidebar with grouped sections */
+.side { background: rgba(246, 247, 251, .72); -webkit-backdrop-filter: blur(24px) saturate(180%); backdrop-filter: blur(24px) saturate(180%); border-right: 1px solid rgba(26, 32, 53, .08) }
+.nav h5 { text-transform: none; letter-spacing: 0; font: 600 12px/1 -apple-system, BlinkMacSystemFont, system-ui, sans-serif; color: var(--mute); margin: 16px 10px 6px }
+.nav a { font-size: 14.5px; font-weight: 500; color: var(--ink); border-radius: 8px; padding: 7px 10px }
+.nav a .ico { color: var(--act); opacity: 1 }
+.nav a:hover { background: rgba(26, 32, 53, .05) }
+.nav a.on { background: rgba(26, 32, 53, .08); color: var(--ink); font-weight: 600 }
+.spec { background: rgba(255, 255, 255, .7); box-shadow: 0 0 0 1px rgba(26, 32, 53, .06) }
+.spec label { text-transform: none; letter-spacing: 0; font-size: 12px; font-weight: 600 }
+.side .foot { border-top: 1px solid rgba(26, 32, 53, .08); padding-top: 12px }
+.side .foot .me { gap: 10px; margin-bottom: 10px; color: var(--ink); font-size: 13.5px }
+.side .foot .me .av { width: 30px; height: 30px; font-size: 11.5px }
+
+/* glass top bar */
+.top, .side + .main .top { background: rgba(255, 255, 255, .72); -webkit-backdrop-filter: blur(20px) saturate(180%); backdrop-filter: blur(20px) saturate(180%); border-bottom: 1px solid rgba(26, 32, 53, .08) }
+@media (min-width: 1280px) { .top { background: rgba(255, 255, 255, .72) } }
+
+/* large bold titles, quiet section headers */
+.phead h1, .hero h1 { font-weight: 700; font-size: 34px; letter-spacing: -.025em }
+.phead { margin-bottom: 24px }
+.phead .sub { font-size: 15px }
+.card > h2, .ch h2, .card h2 { font-size: 19px; font-weight: 600; letter-spacing: -.015em }
+.sec-h, .wq-h { text-transform: none; letter-spacing: 0; font-size: 13px; font-weight: 600 }
+.inbox-title h1 { font-weight: 700; font-size: 26px; letter-spacing: -.02em }
+
+/* softer rounded cards, more air */
+.card { border-radius: 14px; padding: 20px; box-shadow: 0 0 0 1px rgba(26, 32, 53, .05), 0 1px 2px rgba(26, 32, 53, .04), 0 8px 24px -12px rgba(26, 32, 53, .10) }
+.card.pad0 { padding: 0 }
+.hero { border-radius: 16px; padding: 26px 28px; box-shadow: 0 0 0 1px rgba(26, 32, 53, .05), 0 8px 24px -12px rgba(26, 32, 53, .10) }
+.page.stack.s16 > * + *, .stack.s16 > * + * { margin-top: 20px }
+.grid { gap: 18px }
+.kpi .v { font-weight: 600; letter-spacing: -.02em }
+.btn { border-radius: 10px; font-weight: 500 }
+.btn.sm { border-radius: 8px }
+.seg { border-radius: 9px; background: rgba(118, 118, 128, .12); border: 0; padding: 2px }
+.seg button { border-radius: 7px; color: var(--ink) }
+.seg button.on { background: #fff; color: var(--ink); box-shadow: 0 1px 3px rgba(0, 0, 0, .12), 0 0 0 .5px rgba(0, 0, 0, .04); font-weight: 600 }
+.modal { border-radius: 16px } .drawer { border-radius: 16px 0 0 16px }
+.av.lg { width: 60px; height: 60px; font-size: 20px }
+
+/* phone tab bar: glass */
+@media (max-width: 760px) {
+  .tabbar { background: rgba(255, 255, 255, .78); -webkit-backdrop-filter: blur(20px) saturate(180%); backdrop-filter: blur(20px) saturate(180%) }
+  .tabbar .on .ti { background: transparent; color: var(--act) }
+  .tabbar .on { color: var(--act) }
+  .side { background: rgba(246, 247, 251, .92) }
+  .phead h1 { font-size: 30px }
+  .hero h1 { font-size: 26px }
+  .card { padding: 16px }
+  .drawer { border-radius: 0 }
+}
+@media (min-width: 761px) and (max-width: 1279px) { .side:not(.open) .nav a.on { background: rgba(26, 32, 53, .08) } }
+
+/* floating scribe control bar */
+.scribe-bar { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); z-index: 40; display: flex; align-items: center; gap: 10px; padding: 8px 8px 8px 16px; border-radius: 16px;
+  background: rgba(255, 255, 255, .78); -webkit-backdrop-filter: blur(24px) saturate(180%); backdrop-filter: blur(24px) saturate(180%);
+  box-shadow: 0 0 0 1px rgba(26, 32, 53, .08), 0 18px 40px -16px rgba(26, 32, 53, .35); max-width: calc(100vw - 24px) }
+.scribe-bar .sb-state { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; margin-right: 6px; white-space: nowrap }
+.scribe-bar .sb-state .ico { color: var(--act) }
+.scribe-bar .btn { min-height: 40px }
+.page:has(.scribe-bar) { padding-bottom: 120px }
+@media (min-width: 761px) { .scribe-bar { left: calc(50% + var(--side) / 2) } }
+@media (max-width: 760px) { .scribe-bar { bottom: calc(78px + env(safe-area-inset-bottom)); left: 12px; right: 12px; transform: none; justify-content: flex-end; flex-wrap: wrap } .scribe-bar .sb-state { margin-right: auto } .page:has(.scribe-bar) { padding-bottom: 200px } }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .side, .top, .tabbar, .scribe-bar { background: #fff }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .side, .top, .tabbar, .scribe-bar { background: #fff; -webkit-backdrop-filter: none; backdrop-filter: none }
+}
+.rec, .scribe-bar .rec { background: #E5484D; box-shadow: 0 0 0 0 rgba(229, 72, 77, .5) }
+.side { gap: 10px }
+.nav a { padding: 6px 10px }
+.nav h5 { margin-top: 12px }
+.ch { flex-wrap: wrap }

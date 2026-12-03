@@ -7,7 +7,7 @@ import { shortLink } from "@/lib/links";
 import { money, uid } from "@/lib/format";
 import { callAi } from "@/lib/ai-client";
 import type { Campaign, Channel, Patient, PracticeData } from "@/lib/types";
-import { Avatar, Drawer, Kpi, LiveTag, PageHead, channelLabel } from "@/components/ui";
+import { Avatar, Drawer, Kpi, LiveTag, PageHead, channelLabel, label } from "@/components/ui";
 
 interface Segment { key: string; name: string; goal: string; members: (d: PracticeData) => Patient[] }
 
@@ -44,7 +44,7 @@ export default function Crm() {
       <div className="split">
         <div className="card pad0 tw" tabIndex={0} role="region" aria-label="Campaigns">
           <div className="ch" style={{ padding: "16px 18px 4px" }}><h2>Campaigns</h2></div>
-          <table className="t">
+          <table className="t resp">
             <thead><tr><th>Campaign</th><th>Channels</th><th>Audience</th><th>Status</th><th className="right">Booked</th><th className="right">Revenue</th></tr></thead>
             <tbody>
               {data.campaigns.map((c) => (
@@ -52,7 +52,7 @@ export default function Crm() {
                   <td><div className="b">{c.name}</div><div className="tiny muted">{c.goal}</div></td>
                   <td>{c.channels.map(channelLabel).join(" + ")}</td>
                   <td>{c.audience}</td>
-                  <td><span className={`pill ${c.status === "sent" ? "ok" : c.status === "scheduled" ? "peri" : ""}`}>{c.status}</span></td>
+                  <td><span className={`pill ${c.status === "sent" ? "ok" : c.status === "scheduled" ? "peri" : ""}`}>{label(c.status)}</span></td>
                   <td className="right">{c.stats?.booked ?? "-"}</td>
                   <td className="right">{c.stats ? money(c.stats.revenue) : "-"}</td>
                 </tr>

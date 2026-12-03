@@ -51,6 +51,9 @@ function load(s: SpecialtyId): PracticeData {
     if (raw) {
       const saved = JSON.parse(raw) as { day: string; data: PracticeData };
       const today = new Date().toDateString();
+      // Provider colors follow the current brand palette even in practices saved before it changed.
+      const cfgProv = SPECIALTIES[s].providers;
+      saved.data.providers.forEach((p) => { const c = cfgProv.find((x) => x.id === p.id)?.color; if (c) p.color = c; });
       if (saved.day === today) return saved.data;
       // Sample data is built around "today". On a new day, slide the saved practice forward instead of
       // regenerating it, so changes people made (bookings, payments, setup) survive. Reset in Settings starts fresh.

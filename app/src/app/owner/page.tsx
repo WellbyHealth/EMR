@@ -8,7 +8,8 @@ import { money } from "@/lib/format";
 import { Kpi, PageHead } from "@/components/ui";
 
 const DAY = 86400000;
-const PALETTE = ["#7e7dff", "#0b413b", "#a64c88", "#b7700e", "#473ab7", "#b4d2cd", "#E2639A", "#c9c1b4"];
+// Chart colors come from the ARIYA logo: the tile blue and the sky, lavender and pink of its gradient, each in a deep and a light step.
+const PALETTE = ["#3E5BD8", "#9DB8FF", "#8B6FE0", "#C9B6F5", "#D0558F", "#FFB8D2", "#1C2340", "#B9BECD"];
 
 export default function Owner() {
   const { data, ask } = useStore();
@@ -182,7 +183,7 @@ export default function Owner() {
 
       <div className="card pad0 tw" tabIndex={0} role="region" aria-label="Providers">
         <div className="ch" style={{ padding: "16px 18px 4px" }}><h2>Providers, {range} days</h2></div>
-        <table className="t">
+        <table className="t resp">
           <thead><tr><th>Provider</th><th className="right">Visits</th><th className="right">Revenue</th><th className="right">Per visit</th><th style={{ width: "34%" }} /></tr></thead>
           <tbody>
             {m.prov.map((p) => (

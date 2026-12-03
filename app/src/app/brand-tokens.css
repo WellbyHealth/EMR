@@ -1,0 +1,35 @@
+/* ARIYA brand tokens: the one palette for the website and the app.
+   Anchored on the logo tile blue #5B7BF0. Edit here, then run: python3 brand/sync.py
+   (copies this file into the website build; the app keeps its own copy at app/src/app/brand-tokens.css). */
+:root{
+  /* brand blue */
+  --ariya-blue:#5B7BF0;          /* logo tile, focus accents, highlights */
+  --ariya-action:#3E5BD8;        /* links, primary actions on light backgrounds */
+  --ariya-action-hover:#334DC0;
+  --ariya-blue-100:#DDE5FD;
+  --ariya-tint:#EEF2FE;          /* selected rows, chips, soft fills */
+  /* neutrals */
+  --ariya-ink:#1A2035;           /* headings, body text, dark buttons, footer */
+  --ariya-ink-2:#4A5068;         /* secondary text on white */
+  --ariya-mute:#717583;          /* captions, nav, helper text */
+  --ariya-line:#E6E9F0;          /* borders and dividers */
+  --ariya-bg:#FFFFFF;
+  --ariya-band:#F7FAFC;          /* alternating section bands */
+  --ariya-sky:#CAF1FE;           /* painted-sky backdrop behind product art */
+  --ariya-on-ink:#F2F3F7;        /* text on ink */
+  --ariya-on-ink-2:#A5AABB;      /* secondary text on ink */
+  /* status */
+  --ariya-ok:#1F7A4D;   --ariya-ok-bg:#E5F4EC;
+  --ariya-warn:#94590A; --ariya-warn-bg:#FDF5D2;
+  --ariya-bad:#A8321F;  --ariya-bad-bg:#FDE7E4;
+  /* pastel accents (workflow tabs, avatars, category dots) */
+  --ariya-pastel-blue:#AFC6FB;
+  --ariya-pastel-lavender:#CDBDF6;
+  --ariya-pastel-pink:#F7B6D2;
+  --ariya-pastel-butter:#F3DE74;
+  --ariya-pastel-peach:#F8C2A2;
+  --ariya-pastel-green:#A9D69B;
+  /* type */
+  --ariya-font:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --ariya-radius:8px;
+}

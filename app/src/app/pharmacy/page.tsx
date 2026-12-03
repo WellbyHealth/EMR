@@ -9,7 +9,7 @@ import { useQuery } from "@/lib/useQuery";
 import { SPECIALTIES } from "@/lib/specialties";
 import { date, money, uid } from "@/lib/format";
 import type { DispenseOrder } from "@/lib/types";
-import { Drawer, Kpi, PageHead } from "@/components/ui";
+import { Drawer, Kpi, PageHead, label } from "@/components/ui";
 
 const NEXT: Record<DispenseOrder["status"], DispenseOrder["status"] | null> = { recommended: "paid", paid: "shipped", shipped: "delivered", delivered: null };
 
@@ -47,14 +47,14 @@ export default function Pharmacy() {
             <Kpi label="Avg time to send" value="38s" delta="With safety checks" up />
           </div>
           <div className="card pad0 tw" tabIndex={0} role="region" aria-label="Prescriptions">
-            <table className="t">
+            <table className="t resp">
               <thead><tr><th>{cfg.kind === "vet" ? "Pet" : "Patient"}</th><th>Medication</th><th>Sig</th><th>Qty / refills</th><th>Pharmacy</th><th>Status</th><th /></tr></thead>
               <tbody>
                 {data.prescriptions.map((r) => (
                   <tr key={r.id}>
                     <td><Link href={`/patients/${r.patientId}`} className="b">{pt(r.patientId).name}</Link><div className="tiny muted">{date(r.at)}</div></td>
                     <td>{r.drug}</td><td className="small">{r.sig}</td><td>{r.qty} / {r.refills}</td><td className="small">{r.pharmacy}</td>
-                    <td><span className={`pill ${r.status === "draft" ? "warn" : r.status === "filled" ? "ok" : "peri"}`}>{r.status}</span></td>
+                    <td><span className={`pill ${r.status === "draft" ? "warn" : r.status === "filled" ? "ok" : "peri"}`}>{label(r.status)}</span></td>
                     <td className="right">{r.status === "draft" && <button className="btn sm ink" onClick={() => { update((d) => { d.prescriptions.find((x) => x.id === r.id)!.status = "sent"; }); toast("Signed and sent (simulated)"); }}>Sign & send</button>}</td>
                   </tr>
                 ))}
@@ -75,7 +75,7 @@ export default function Pharmacy() {
           <div className="split">
             <div className="card pad0 tw" tabIndex={0} role="region" aria-label="Orders">
               <div className="ch" style={{ padding: "16px 18px 4px" }}><h2>Orders</h2></div>
-              <table className="t">
+              <table className="t resp">
                 <thead><tr><th>Order</th><th>For</th><th>Items</th><th>Status</th><th className="right">Total</th><th /></tr></thead>
                 <tbody>
                   {data.orders.map((o) => (
@@ -83,7 +83,7 @@ export default function Pharmacy() {
                       <td>{o.id}<div className="tiny muted">{date(o.at)}{o.autoship ? " · autoship" : ""}</div></td>
                       <td><Link href={`/patients/${o.patientId}`}>{pt(o.patientId).name}</Link></td>
                       <td className="small">{o.items.map((it) => prod(it.productId).name).join(", ")}</td>
-                      <td><span className={`pill ${o.status === "recommended" ? "warn" : o.status === "delivered" ? "ok" : "peri"}`}>{o.status}</span></td>
+                      <td><span className={`pill ${o.status === "recommended" ? "warn" : o.status === "delivered" ? "ok" : "peri"}`}>{label(o.status)}</span></td>
                       <td className="right">{money(o.total)}</td>
                       <td className="right">{NEXT[o.status] && <button className="btn sm" onClick={() => update((d) => { const x = d.orders.find((y) => y.id === o.id)!; x.status = NEXT[o.status]!; if (o.status === "recommended") recordPayment(d, { patientId: o.patientId, amount: o.total, method: "Card on file", kind: "Dispensary order" }); })}>{o.status === "recommended" ? "Mark paid" : o.status === "paid" ? "Ship" : "Delivered"}</button>}</td>
                     </tr>

@@ -30,7 +30,18 @@ function Claims() {
   const { data, update, toast } = useStore();
   const qc = useQuery("c");
   const [sel, setSel] = useState<string | null>(null);
+  const [open, setOpen] = useState<Record<string, boolean>>({});
+  const [flash, setFlash] = useState<string | null>(null);
   useEffect(() => { if (qc) setSel(qc); }, [qc]);
+  const jump = (k: string) => {
+    document.getElementById(`col-${k}`)?.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "start" });
+    setFlash(k);
+    window.setTimeout(() => setFlash((f) => (f === k ? null : f)), 1600);
+  };
+  const queue = (["denied", "prior-auth", "eligibility", "ready"] as ClaimStatus[]).map((k) => {
+    const items = data.claims.filter((x) => x.status === k);
+    return { k, n: items.length, amt: items.reduce((s, x) => s + x.billed, 0), label: k === "denied" ? "Denials with AI fixes" : k === "prior-auth" ? "Prior auths to send" : k === "eligibility" ? "Coverage to verify" : "Ready to submit" };
+  });
   const pt = (id: string) => data.patients.find((p) => p.id === id)!;
   const c = data.claims.find((x) => x.id === sel) ?? null;
   const now = Date.now();
@@ -79,14 +90,24 @@ function Claims() {
         <Kpi label="Clean claim rate" value={`${clean}%`} delta={`${denials.length} denials, all with fixes`} up={clean > 90} />
         <Kpi label="ARIYA Payments volume, 30 days" value={money(volume)} delta={`Fees ${money(processingFee(pays30))} (2.9% + 30¢ per card payment)`} />
       </div>
+      <div className="wq" aria-label="Work queue">
+        <span className="wq-h">Needs your team</span>
+        {queue.map((q) => (
+          <button key={q.k} className={`wq-i ${q.k === "denied" && q.n ? "hot" : ""}`} disabled={!q.n} onClick={() => jump(q.k)}>
+            <span className="wq-n">{q.n}</span>
+            <span><span className="b">{q.label}</span><span className="tiny muted" style={{ display: "block" }}>{q.n ? `${money(q.amt)} billed` : "All clear"}</span></span>
+          </button>
+        ))}
+      </div>
       <div className="kanban">
         {COLS.map((col) => {
           const items = data.claims.filter((x) => x.status === col.k);
           return (
-            <div key={col.k} className="kcol">
+            <div key={col.k} id={`col-${col.k}`} className={`kcol ${flash === col.k ? "flash" : ""}`}>
               <h4><span>{col.label}</span><span className="muted">{items.length}</span></h4>
               <div className="tiny muted" style={{ padding: "0 4px", marginTop: -6 }}>{col.hint}</div>
-              {items.slice(0, col.k === "paid" ? 8 : 50).map((x) => (
+              {items.length === 0 && <p className="tiny muted kempty">Nothing here</p>}
+              {items.slice(0, open[col.k] || col.k === "denied" ? 999 : 6).map((x) => (
                 <button key={x.id} className="kcard" onClick={() => setSel(x.id)}>
                   <div className="row sb"><span className="b small">{pt(x.patientId).name}</span><span className="small">{money(x.billed)}</span></div>
                   <div className="tiny muted">{x.id} · {x.payer} · {date(x.dos)}</div>
@@ -95,7 +116,7 @@ function Claims() {
                   {x.aiNote && x.status !== "paid" && x.status !== "submitted" && <div className="tiny ai" style={{ marginTop: 4 }}>✦ {x.aiNote}</div>}
                 </button>
               ))}
-              {col.k === "paid" && items.length > 8 && <div className="tiny muted center">+{items.length - 8} more</div>}
+              {items.length > 6 && col.k !== "denied" && <button className="btn sm ghost kmore" aria-expanded={!!open[col.k]} onClick={() => setOpen((o) => ({ ...o, [col.k]: !o[col.k] }))}>{open[col.k] ? "Show fewer" : `Show all ${items.length}`}</button>}
             </div>
           );
         })}
@@ -201,7 +222,7 @@ function Payments() {
         <button className={tab === "balances" ? "on" : ""} onClick={() => setTab("balances")}>Balances ({owed.length})</button>
       </div>
       <div className="card pad0 tw" tabIndex={0} role="region" aria-label="Patient accounts">
-        <table className="t">
+        <table className="t resp">
           {tab === "payments" && (<>
             <thead><tr><th>Date</th><th>Who</th><th>For</th><th>Method</th><th className="right">Amount</th></tr></thead>
             <tbody>{pays.slice(0, 40).map((x) => <tr key={x.id}><td>{date(x.at)}</td><td><Link href={`/patients/${x.patientId}`}>{pt(x.patientId).name}</Link></td><td>{x.kind}</td><td>{x.method}</td><td className="right">{money(x.amount, true)}</td></tr>)}</tbody>
