@@ -10,6 +10,7 @@ import type { Appointment } from "@/lib/types";
 import { Icon } from "@/components/Icon";
 import { ModulePill, TH, TIco, moduleTone } from "@/components/Tone";
 import { Columns } from "@/components/charts";
+import { SurgeryToday } from "@/components/Surgery";
 import { BriefingCard } from "@/components/BriefingCard";
 import { needsYou } from "@/lib/briefing";
 import { checkIn, undoCheckIn } from "@/lib/workflow";
@@ -99,6 +100,7 @@ export default function Today() {
       </div>
 
       <BriefingCard />
+      {data.asc && <SurgeryToday />}
 
       <div className="grid g4 today-kpis">
         <Kpi tone="ok" icon="dollar" label="Collected today" value={money(collectedToday)} delta={`${money(sumSince(7))} last 7 days`} />

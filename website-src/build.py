@@ -27,7 +27,7 @@ CAT = {c["slug"]: c for c in CATEGORIES}
 DOT = {"ehr": ("var(--ariya-tint)", "var(--ariya-action)", "EH"), "rcm": ("var(--ariya-blue-100)", "var(--ariya-action)", "$"), "crm": ("#FDE7F1", "var(--ariya-ink)", "CR"),
        "dispensing": ("#E6F3E0", "var(--ariya-ok)", "RX"), "ops-finance": ("#FDF5D2", "var(--ariya-warn)", "OP"), "ai-assistant": ("var(--ariya-ink)", "#fff", "AI")}
 
-SITE = os.environ.get("SITE_URL", "https://ariya-website-three.vercel.app").rstrip("/")
+SITE = os.environ.get("SITE_URL", "https://runonarrow.com").rstrip("/")
 TODAY = "2026-12-02"
 PAGES = []  # (path, lastmod, priority) for sitemap.xml
 # Sitemap dates: each page keeps the date its content last changed, tracked by a hash of its body.
@@ -101,7 +101,7 @@ def header():
     sp = {s["slug"]: s["name"] for s in SPECIALTIES}
     med = [("primary-care", "Chronic care, refills and care gaps"), ("dermatology", "Photos, procedures and cosmetic checkout"),
            ("pediatrics", "Well visits, vaccines and family accounts"), ("behavioral-health", "Therapy notes, telehealth and recurring visits"),
-           ("dental", "Treatment plans, hygiene recalls and financing"), ("asc", "Room schedules, pre-op forms and notes")]
+           ("dental", "Treatment plans, hygiene recalls and financing"), ("asc", "Case board, preference cards and facility claims")]
     cash = [("functional-medicine", "Protocols, labs and supplement auto-ship"), ("med-spa", "Packages, memberships and deposits"),
             ("weight-loss", "Programs, check-ins and dispensing"), ("concierge-dpc", "Memberships billed on one chart"),
             ("hormone-longevity", "Lab-driven dosing and memberships"), ("iv-therapy", "Drip menus, mobile visits and packages")]
@@ -254,6 +254,7 @@ def ctaband(h="Run tomorrow's clinic day on Arrow.", p=None):
     return lp.close(h)
 
 def spec_screen(s):
+    if s["slug"] == "asc": return "surgery"
     if s["cash"]: return "pharmacy"
     if s["slug"] in ("behavioral-health", "speech-therapy"): return "inbox"
     return {"Primary care": "today", "Specialty medicine": "chart", "Surgical and procedural": "schedule"}.get(s["group"], "visit")
@@ -419,9 +420,9 @@ def specialty(s):
     if s.get("roadmap"):
         now, nxt = s["roadmap"]
         li = lambda xs, t: "".join(f'<li>{lp.si(i, "lab tile" if t == "ok" else "ink tile")}<span>{E(x)}</span></li>' for x, i in xs)
-        rm = (f'<section class="sx-sec"><div class="sx-head"><h2>One record from booking to discharge</h2><p>What works in the preview today, and what we are building for surgery centers next.</p></div>'
+        rm = (f'<section class="sx-sec"><div class="sx-head"><h2>One record from booking to the claim</h2><p>What works in the preview today, and what is still to come.</p></div>'
               f'<div class="sx-rm"><div class="sx-rmc"><p class="sx-rmh">{lp.tag("In the preview", "ok")}<span>On sample data</span></p><ul>{li(now, "ok")}</ul></div>'
-              f'<div class="sx-rmc"><p class="sx-rmh">{lp.tag("Planned", "ink")}<span>For surgery centers</span></p><ul>{li(nxt, "ink")}</ul></div></div></section>')
+              f'<div class="sx-rmc"><p class="sx-rmh">{lp.tag("Planned", "ink")}<span>Next</span></p><ul>{li(nxt, "ink")}</ul></div></div></section>')
     h1 = s.get("h1") or f'{s["name"]} EHR and practice software'
     body = f'''
 <section class="sx-hero"><div class="sx-hc">
@@ -570,7 +571,7 @@ def legal(path, title):
     body = f'''<section class="band"><div class="wrap" style="max-width:780px"><h1 style="font-size:44px">{title}</h1><p class="lead" style="margin-top:18px">This page is a placeholder for the preview site. The final {title.lower()} will be published before launch.</p><p style="margin-top:18px">{BRAND} collects only the business contact details you submit in our forms, to respond to your request. We do not collect patient data on this website.</p></div></section>'''
     page(path, f"{title} | {BRAND}", body, f"{BRAND} {title.lower()}.", noindex=True)
 
-APP_DEMO_URL = os.environ.get("APP_DEMO_URL", "https://ariya-app.vercel.app/").strip()  # public demo deployment of the real app, once approved
+APP_DEMO_URL = os.environ.get("APP_DEMO_URL", "https://app.runonarrow.com/").strip()  # public demo deployment of the real app, once approved
 
 def try_page():
     if APP_DEMO_URL:  # old /try links hand off to the live demo app

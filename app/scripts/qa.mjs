@@ -17,14 +17,14 @@ const shotsAt = args.indexOf("--shots");
 const SHOTS = shotsAt >= 0 ? args[shotsAt + 1] : null;
 if (SHOTS) mkdirSync(SHOTS, { recursive: true });
 
-const SPECIALTIES = ["primary-care", "dermatology", "med-spa", "functional-medicine", "veterinary"];
+const SPECIALTIES = ["primary-care", "dermatology", "med-spa", "functional-medicine", "veterinary", "surgery-center"];
 const SIZES = {
   phone: { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true },
   ipadPortrait: { viewport: { width: 820, height: 1180 }, isMobile: true, hasTouch: true },
   ipadLandscape: { viewport: { width: 1180, height: 820 }, isMobile: true, hasTouch: true },
   desktop: { viewport: { width: 1440, height: 900 } },
 };
-const ROUTES = ["/", "/patients", "@patient", "@visit", "/inbox", "/results", "/schedule", "/schedule?tab=reminders", "/rcm", "/crm", "/pharmacy", "/finance", "/owner", "/settings", "/portal", "/portal?tab=book", "/onboarding"];
+const ROUTES = ["/", "/patients", "@patient", "@visit", "/inbox", "/results", "/schedule", "/schedule?tab=reminders", "/rcm", "/crm", "/pharmacy", "/finance", "/owner", "/settings", "/portal", "/portal?tab=book", "/onboarding", "/surgery", "/surgery?tab=prep", "/surgery?tab=cards", "/surgery?tab=implants", "@case", "/tracker"];
 
 // Accessibility scan (axe-core, WCAG 2.2 AA, serious and critical findings) at phone and desktop size, when axe-core is installed.
 let AXE = null;
@@ -79,7 +79,7 @@ for (const spec of SPECIALTIES) {
     // Today only links visits that are under way, so after hours fall back to any visit in the saved sample data.
     const anyVisit = () => page.evaluate((s) => { try { const d = JSON.parse(localStorage.getItem(Object.keys(localStorage).find((k) => k.endsWith(`:${s}`)))).data; return `/visit/${d.appointments[0].id}`; } catch { return null; } }, spec);
     await page.waitForTimeout(600);
-    const links = { "@patient": (await pick('a[href^="/patients/"]')) ?? (await page.evaluate((s) => { try { const d = JSON.parse(localStorage.getItem(Object.keys(localStorage).find((k) => k.endsWith(`:${s}`)))).data; return `/patients/${d.patients[0].id}`; } catch { return null; } }, spec)), "@visit": (await pick('a[href^="/visit/"]')) ?? (await anyVisit()) };
+    const links = { "@patient": (await pick('a[href^="/patients/"]')) ?? (await page.evaluate((s) => { try { const d = JSON.parse(localStorage.getItem(Object.keys(localStorage).find((k) => k.endsWith(`:${s}`)))).data; return `/patients/${d.patients[0].id}`; } catch { return null; } }, spec)), "@visit": (await pick('a[href^="/visit/"]')) ?? (await anyVisit()), "@case": await page.evaluate((s) => { try { const d = JSON.parse(localStorage.getItem(Object.keys(localStorage).find((k) => k.endsWith(`:${s}`)))).data; const c = d.asc?.cases.find((x) => x.stage === "in-or") ?? d.asc?.cases[0]; return c ? `/surgery/${c.id}` : "/surgery/none"; } catch { return null; } }, spec) };
     console.log(`${spec} · ${size}`);
     for (const r of ROUTES) {
       const route = links[r] ?? r;

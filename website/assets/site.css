@@ -57,7 +57,7 @@ p{margin:0}
 /* header */
 .hdr{position:sticky;top:0;z-index:50;background:rgba(252,251,248,.86);backdrop-filter:saturate(1.4) blur(14px)}
 .hdr .wrap{display:flex;align-items:center;gap:20px;height:72px;max-width:1280px}
-.logo{text-decoration:none;color:var(--ink);display:flex;align-items:center;gap:9px}.logo .mk{width:34px;height:34px;flex:none}.logo .wm{height:27px;width:auto;margin-top:3px}
+.logo{text-decoration:none;color:var(--ink);display:flex;align-items:center;gap:9px}.logo .mk{width:34px;height:34px;min-width:0;flex:none}.logo .wm{height:27px;width:auto}
 .logo i{display:none}
 .nav{display:flex;align-items:center;justify-content:center;gap:6px;flex:1}
 .nav>a,.nav>button{background:none;border:0;font:400 16px/1 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:#1A2035;padding:8px 10px;border-radius:999px;cursor:pointer;text-decoration:none;display:flex;align-items:center;gap:8px;min-height:40px}
@@ -2670,7 +2670,7 @@ body.is-dark .lp-why::before{opacity:1}
 .lp-faq .faq summary{color:#F2F3F7}.lp-faq .faq p{color:rgba(242,243,247,.66)}
 .lp-faq .faq details{border-color:rgba(255,255,255,.1)}.lp-faq .faq summary::after,.lp-faq .faq summary svg{color:rgba(242,243,247,.7)}
 /* specialty roadmap: what works today vs planned */
-.sx-rm{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.sx-rm{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:14px;align-items:start}
 .sx-rmc{border:1px solid var(--ariya-line);border-radius:14px;background:#fff;padding:22px 24px}
 .sx-rmc+.sx-rmc{background:#FAFBFD}
 .sx-rmh{display:flex;align-items:center;gap:10px;margin:0 0 14px;font-size:13px;color:var(--ariya-ink-3,#6B7385)}
