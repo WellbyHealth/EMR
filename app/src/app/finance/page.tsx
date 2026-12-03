@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useStore } from "@/lib/store";
 import { expensesLast, revenueLast } from "@/lib/metrics";
 import { date, money } from "@/lib/format";
+import { BarList } from "@/components/charts";
 import { AiChip, Kpi, PageHead, label } from "@/components/ui";
 
 export default function Finance() {
@@ -61,6 +62,27 @@ export default function Finance() {
             <div className="kpi" style={{ marginTop: 8 }}><span className="v">{money(a.balance)}</span><span className="l">{a.bank}</span></div>
           </div>
         ))}
+      </div>
+
+      <div className="grid g2">
+        <div className="card">
+          <div className="ch"><h2>Where the money goes</h2><span className="tiny muted">Bills and card spend, 30 days</span></div>
+          <BarList share rows={(() => {
+            const m: Record<string, number> = {};
+            const since = Date.now() - 30 * 86400000;
+            data.spend.filter((x) => new Date(x.at).getTime() > since).forEach((x) => (m[x.category] = (m[x.category] ?? 0) + x.amount));
+            data.bills.filter((b) => new Date(b.due).getTime() > since).forEach((b) => (m[b.category] = (m[b.category] ?? 0) + b.amount));
+            return Object.entries(m).sort((a, b) => b[1] - a[1]).slice(0, 6).map(([k, v]) => ({ label: k, value: v }));
+          })()} />
+        </div>
+        <div className="card">
+          <div className="ch"><h2>Bills coming due</h2><span className="tiny muted">Unpaid, by week</span></div>
+          <BarList rows={[0, 1, 2, 3].map((w) => {
+            const a = Date.now() + w * 7 * 86400000, b = a + 7 * 86400000;
+            const due = data.bills.filter((x) => x.status !== "paid" && (w === 0 ? new Date(x.due).getTime() < b : new Date(x.due).getTime() >= a && new Date(x.due).getTime() < b));
+            return { label: w === 0 ? "This week" : w === 1 ? "Next week" : `In ${w} weeks`, value: due.reduce((s, x) => s + x.amount, 0), note: `${due.length} bill${due.length === 1 ? "" : "s"}`, color: w === 0 ? "var(--ariya-pastel-peach)" : "var(--ariya-pastel-butter)" };
+          })} />
+        </div>
       </div>
 
       <div className="tabs">

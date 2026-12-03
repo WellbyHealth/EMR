@@ -8,6 +8,7 @@ import { ago, dayKey, isToday, money, time } from "@/lib/format";
 import { Avatar, EmptyState, Kpi, StatusPill } from "@/components/ui";
 import type { Appointment } from "@/lib/types";
 import { Icon } from "@/components/Icon";
+import { Columns } from "@/components/charts";
 import { BriefingCard } from "@/components/BriefingCard";
 import { needsYou } from "@/lib/briefing";
 
@@ -41,7 +42,6 @@ export default function Today() {
     const k = dayKey(d);
     return { label: d.toLocaleDateString("en-US", { weekday: "short" }), v: data.payments.filter((p) => dayKey(p.at) === k).reduce((s, p) => s + p.amount, 0) };
   });
-  const max = Math.max(1, ...days.map((d) => d.v));
 
   const members = data.patients.filter((p) => p.membership);
   const mrr = members.reduce((s, p) => s + Number((p.membership!.match(/\$(\d+)/) || [0, 0])[1]), 0);
@@ -148,14 +148,7 @@ export default function Today() {
           </div>
           <div className="card">
             <div className="ch"><h2>Collections, last 7 days</h2><span className="b">{money(sumSince(7))}</span></div>
-            <div className="row" style={{ alignItems: "flex-end", height: 120, gap: 8 }}>
-              {days.map((d) => (
-                <div key={d.label} className="grow" style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 6, height: "100%", justifyContent: "flex-end" }} title={money(d.v)}>
-                  <div style={{ width: "100%", height: `${(d.v / max) * 90}%`, minHeight: 3, background: "var(--peri)", borderRadius: 6 }} />
-                  <span className="tiny muted">{d.label}</span>
-                </div>
-              ))}
-            </div>
+            <Columns label="Collections by day, last 7 days" series={[{ name: "Collected", color: "var(--ariya-blue)" }]} data={days.map((d) => ({ label: d.label, values: [d.v] }))} fmt={(v) => (v >= 1000 ? `$${(v / 1000).toFixed(1)}k` : money(v))} height={130} />
           </div>
           <div className="card">
             <h2>What ARIYA did for you</h2>

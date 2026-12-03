@@ -56,20 +56,22 @@ export function Shell({ children }: { children: React.ReactNode }) {
     return data.patients.filter((p) => p.name.toLowerCase().includes(s) || p.pet?.owner.toLowerCase().includes(s) || p.phone.includes(s)).slice(0, 6);
   }, [q, data.patients]);
 
+  // Grouped by the job someone is doing, in the order they reach for it during a day.
   const nav: { href: string; label: string; icon: string; badge?: number; group?: string }[] = [
-    { href: "/", label: "Today", icon: "today", group: "Practice" },
-    { href: "/patients", label: cfg.kind === "vet" ? "Patients & owners" : cfg.patientWord === "client" ? "Clients" : "Patients", icon: "patients" },
-    { href: "/schedule", label: "Schedule", icon: "schedule" },
+    { href: "/", label: "Today", icon: "today", group: "Daily" },
     { href: "/inbox", label: "Inbox", icon: "inbox", badge: unread },
-    { href: "/rcm", label: isRcm ? "Billing & RCM" : "Payments", icon: "rcm", badge: isRcm ? denied : undefined, group: "Revenue" },
-    { href: "/crm", label: "Growth & CRM", icon: "crm" },
+    { href: "/schedule", label: "Schedule", icon: "schedule" },
+    { href: "/patients", label: cfg.kind === "vet" ? "Patients & owners" : cfg.patientWord === "client" ? "Clients" : "Patients", icon: "patients", group: "Care" },
     { href: "/pharmacy", label: cfg.kind === "vet" ? "Pharmacy & store" : "Rx & dispensary", icon: "pharmacy" },
-    { href: "/finance", label: "Ops & finance", icon: "finance", badge: approve, group: "Business" },
+    { href: "/rcm", label: isRcm ? "Billing & RCM" : "Payments", icon: "rcm", badge: isRcm ? denied : undefined, group: "Money" },
+    { href: "/finance", label: "Ops & finance", icon: "finance", badge: approve },
+    { href: "/crm", label: "Growth & CRM", icon: "crm", group: "Grow" },
     { href: "/owner", label: "Owner view", icon: "owner" },
-    { href: "/settings", label: "Integrations", icon: "settings" },
-    { href: "/portal", label: "Patient app", icon: "phoneapp", group: "Previews" },
+    { href: "/settings", label: "Integrations", icon: "settings", group: "Setup" },
+    { href: "/portal", label: "Patient app preview", icon: "phoneapp" },
     { href: "/onboarding", label: "New practice setup", icon: "spark" },
   ];
+
   const on = (href: string) => (href === "/" ? path === "/" : path.startsWith(href));
   // The patient app and onboarding are full-screen experiences without the staff navigation.
   const bare = /^\/(portal|onboarding|book|pay\/|intake\/|msg\/|p\/)/.test(path);
@@ -102,6 +104,9 @@ export function Shell({ children }: { children: React.ReactNode }) {
           <div className="pr">{data.practice}</div>
         </div>
         <nav className="nav" aria-label="Modules">
+          <a href="#" role="button" className="ask-row" title="Ask ARIYA" aria-label="Ask ARIYA" onClick={(e) => { e.preventDefault(); setMenu(false); setAskOpen(true); }}>
+            <Icon name="ask" /> <span className="lbl">Ask ARIYA</span> <span className="tiny muted kbd" style={{ marginLeft: "auto" }}>⌘J</span>
+          </a>
           {nav.map((n) => (
             <div key={n.href} className={n.group ? "grp" : undefined}>
               {n.group && <h5>{n.group}</h5>}
@@ -112,10 +117,6 @@ export function Shell({ children }: { children: React.ReactNode }) {
               </Link>
             </div>
           ))}
-          <h5>Assistant</h5>
-          <a href="#" role="button" title="Ask ARIYA" aria-label="Ask ARIYA" onClick={(e) => { e.preventDefault(); setMenu(false); setAskOpen(true); }}>
-            <Icon name="ask" /> <span className="lbl">Ask ARIYA</span> <span className="tiny muted kbd" style={{ marginLeft: "auto" }}>⌘J</span>
-          </a>
         </nav>
         <div className="foot">
           <div className="me row"><Avatar name={data.providers[0].name.replace("Dr. ", "")} /><span><span className="b">{data.providers[0].name}</span><span className="tiny muted" style={{ display: "block" }}>{data.practice}</span></span></div>
@@ -167,14 +168,14 @@ export function Shell({ children }: { children: React.ReactNode }) {
         <main id="main" tabIndex={-1}>{children}</main>
       </div>
       <nav className="tabbar" aria-label="Main">
-        {[nav[0], nav[2], nav[3], nav[1]].map((n) => (
+        {[nav[0], nav[1], nav[2], nav[3]].map((n) => (
           <Link key={n.href} href={n.href} className={on(n.href) ? "on" : ""} aria-current={on(n.href) ? "page" : undefined}>
             <span className="ti"><Icon name={n.icon} />{!!n.badge && <span className="badge">{n.badge}</span>}</span>
             <span>{n.href === "/patients" ? (cfg.kind === "vet" ? "Patients" : n.label) : n.label}</span>
           </Link>
         ))}
         <button className={menu ? "on" : ""} onClick={() => setMenu(true)} aria-expanded={menu} aria-label="More: all modules and settings">
-          <span className="ti"><Icon name="menu" />{!!((nav[4].badge ?? 0) + (nav[7].badge ?? 0)) && <span className="badge dot" />}</span>
+          <span className="ti"><Icon name="menu" />{!!((nav[5].badge ?? 0) + (nav[6].badge ?? 0)) && <span className="badge dot" />}</span>
           <span>More</span>
         </button>
       </nav>

@@ -7,6 +7,7 @@ import { shortLink } from "@/lib/links";
 import { money, uid } from "@/lib/format";
 import { callAi } from "@/lib/ai-client";
 import type { Campaign, Channel, Patient, PracticeData } from "@/lib/types";
+import { BarList } from "@/components/charts";
 import { Avatar, Drawer, Kpi, LiveTag, PageHead, channelLabel, label } from "@/components/ui";
 
 interface Segment { key: string; name: string; goal: string; members: (d: PracticeData) => Patient[] }
@@ -39,6 +40,31 @@ export default function Crm() {
         <Kpi label="Booked from campaigns" value={String(booked)} delta="Last 30 days" up />
         <Kpi label="Campaign revenue" value={money(rev)} delta="Attributed to booked visits" up />
         <Kpi label="Marketing consent" value={`${Math.round((data.patients.filter((p) => p.consentMarketing).length / data.patients.length) * 100)}%`} delta="Others are excluded automatically" />
+      </div>
+
+      <div className="grid g2">
+        <div className="card">
+          <div className="ch"><h2>Campaign funnel</h2><span className="tiny muted">All sent campaigns</span></div>
+          {(() => {
+            const t = sent.reduce((a, c) => ({ aud: a.aud + c.audience, del: a.del + (c.stats?.delivered ?? 0), op: a.op + (c.stats?.opened ?? 0), bk: a.bk + (c.stats?.booked ?? 0) }), { aud: 0, del: 0, op: 0, bk: 0 });
+            const pct = (n: number) => (t.aud ? `${Math.round((n / t.aud) * 100)}% of audience` : "");
+            return <BarList fmt={(v) => v.toLocaleString("en-US")} max={Math.max(1, t.aud)} rows={[
+              { label: "Reached", value: t.aud, color: "var(--ariya-pastel-blue)" },
+              { label: "Delivered", value: t.del, note: pct(t.del), color: "var(--ariya-pastel-blue)" },
+              { label: "Opened", value: t.op, note: pct(t.op), color: "var(--ariya-pastel-lavender)" },
+              { label: "Booked a visit", value: t.bk, note: pct(t.bk), color: "var(--ariya-blue)" },
+            ]} />;
+          })()}
+        </div>
+        <div className="card">
+          <div className="ch"><h2>Where bookings come from</h2><span className="tiny muted">Past and next 14 days</span></div>
+          <BarList share fmt={(v) => String(v)} rows={(() => {
+            const m: Record<string, number> = {};
+            data.appointments.filter((a) => Math.abs(new Date(a.start).getTime() - Date.now()) < 14 * 86400000 && a.status !== "cancelled").forEach((a) => (m[a.source] = (m[a.source] ?? 0) + 1));
+            return Object.entries(m).sort((a, b) => b[1] - a[1]).map(([k, v]) => ({ label: k, value: v, color: k.startsWith("ARIYA") || k.startsWith("Partner") ? "var(--ariya-blue)" : "var(--ariya-pastel-blue)" }));
+          })()} />
+          <p className="tiny muted" style={{ marginTop: 10 }}>Dark bars are bookings made by AI agents.</p>
+        </div>
       </div>
 
       <div className="split">
