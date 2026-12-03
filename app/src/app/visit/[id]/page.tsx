@@ -16,6 +16,8 @@ import type { LabOrder, VisitNote } from "@/lib/types";
 import { Avatar, EmptyState, LiveTag, StatusPill } from "@/components/ui";
 import { Icon } from "@/components/Icon";
 import { HlText, TH, TIco } from "@/components/Tone";
+import { Wave } from "@/components/Wave";
+import { useStagger } from "@/lib/motion";
 import { RoomingDrawer } from "@/components/RoomingDrawer";
 import { ReviewDrawer } from "@/components/ReviewDrawer";
 
@@ -56,6 +58,7 @@ export default function Visit({ params }: { params: Promise<{ id: string }> }) {
   const [draft, setDraft] = useState("");
   const [base, setBase] = useState<ScribeResult | null>(saved ? { sections: saved.sections, codes: saved.codes, orders: [], followUp: "", patientSummary: "" } : null);
   const [note, setNote] = useState<ScribeResult | null>(base);
+  const [draftedAt, setDraftedAt] = useState<number | null>(null);
   const [tpl, setTpl] = useState<Template>("soap");
   const [live, setLive] = useState<boolean | null>(null);
   const [rxPick, setRxPick] = useState<number | null>(null);
@@ -92,6 +95,7 @@ export default function Visit({ params }: { params: Promise<{ id: string }> }) {
   const obs = useMemo(() => (note && base && !saved ? observations(note, transcript) : []), [note, base, saved, transcript]);
   const risk = useMemo(() => (note && base && !saved && p ? deriveRisks(specialty, note, transcript, p.meds) : []), [note, base, saved, transcript, specialty, p]);
 
+  const cardsDone = useStagger(draftedAt, 4);
   if (!appt || !p) return <div className="page"><EmptyState icon="visit" title="We couldn't find that visit" hint="It may have been cancelled, or the sample data was reset." action={<Link className="btn sm" href="/">Back to Today</Link>} /></div>;
   const prov = data.providers.find((x) => x.id === appt.providerId)!;
   const vt = data.visitTypes.find((v) => v.name === appt.type) ?? data.visitTypes[0];
@@ -148,6 +152,7 @@ export default function Visit({ params }: { params: Promise<{ id: string }> }) {
     setRxPick(null);
     setProdPick([]);
     setPhase("review");
+    setDraftedAt(performance.now());
     setTab("confirm");
   }
   function pickTemplate(t: Template) {
@@ -368,15 +373,15 @@ export default function Visit({ params }: { params: Promise<{ id: string }> }) {
               <div className="ch"><span className="row" style={{ gap: 10 }}><TH as="h2" tone="note" icon="mic">From the visit, to confirm</TH><span className="ai-tag">Drafted by Arrow</span></span>{toConfirm > 0 && !locked && <button className="btn sm" onClick={() => { setObsOk(Object.fromEntries(obs.map((o) => [o.key, true]))); setRiskOk(Object.fromEntries(risk.map((r) => [r.key, true]))); if (follow === null) setFollow(true); setApplied(true); }}>Accept all</button>}</div>
               <p className="small muted" style={{ marginBottom: 12 }}>The scribe pulled these from what was said. Nothing is filed, ordered or sent until you accept it and sign.</p>
               <div className="confirm-grid">
-                <div className="cfm">
-                  <h4 className="th"><TIco tone="lab" icon="thermo" size={12} /> Observations from the note <Status left={obs.filter((o) => obsOk[o.key] === undefined).length} /></h4>
+                <div className={`cfm ${draftedAt ? "card-open" : ""}`} style={{ ["--d" as string]: `0ms` }} aria-busy={cardsDone < 1}>
+                  <h4 className="th"><TIco tone="lab" icon="thermo" size={12} /> Observations from the note <Status left={obs.filter((o) => obsOk[o.key] === undefined).length} working={cardsDone < 1} /></h4>
                   {obs.length === 0 && <p className="tiny muted">None found</p>}
                   <div className="row wrap" style={{ gap: 6 }}>
                     {obs.map((o) => <Decide key={o.key} state={obsOk[o.key]} onYes={() => setObsOk((x) => ({ ...x, [o.key]: true }))} onNo={() => setObsOk((x) => ({ ...x, [o.key]: false }))} disabled={locked}><span className="muted">{o.label}</span> <b className="hv-t">{o.value}</b>{o.unit && <span className="muted"> {o.unit}</span>}</Decide>)}
                   </div>
                 </div>
-                <div className="cfm">
-                  <h4 className="th"><TIco tone="alert" size={12} /> Flagged for you <Status left={risk.filter((r) => riskOk[r.key] === undefined).length} /></h4>
+                <div className={`cfm ${draftedAt ? "card-open" : ""}`} style={{ ["--d" as string]: `120ms` }} aria-busy={cardsDone < 2}>
+                  <h4 className="th"><TIco tone="alert" size={12} /> Flagged for you <Status left={risk.filter((r) => riskOk[r.key] === undefined).length} working={cardsDone < 2} /></h4>
                   {risk.length === 0 && <p className="tiny muted">Nothing flagged</p>}
                   {risk.map((r) => (
                     <div key={r.key} className={`risk ${riskOk[r.key] === false ? "off" : ""}`}>
@@ -386,8 +391,8 @@ export default function Visit({ params }: { params: Promise<{ id: string }> }) {
                     </div>
                   ))}
                 </div>
-                <div className="cfm">
-                  <h4 className="th"><TIco tone="bill" size={12} /> Charges, with what triggered them <Status left={applied ? 0 : 1} /></h4>
+                <div className={`cfm ${draftedAt ? "card-open" : ""}`} style={{ ["--d" as string]: `240ms` }} aria-busy={cardsDone < 3}>
+                  <h4 className="th"><TIco tone="bill" size={12} /> Charges, with what triggered them <Status left={applied ? 0 : 1} working={cardsDone < 3} /></h4>
                   {chargeList.map((c) => (
                     <div key={c.key} className={`charge ${chargeOff.includes(c.key) ? "off" : ""}`}>
                       <div className="row sb"><span className="small"><b>{c.code}</b> <span className="muted">{c.label}</span></span>
@@ -397,8 +402,8 @@ export default function Visit({ params }: { params: Promise<{ id: string }> }) {
                   ))}
                   <button className={`btn sm ${applied ? "" : "ink"}`} style={{ marginTop: 8 }} disabled={locked || applied} onClick={() => setApplied(true)}>{applied ? <><Icon name="check" size={14} /> {data.kind === "insurance" ? "Applied to the claim" : "Applied to the invoice"}</> : data.kind === "insurance" ? "Apply to claim" : "Apply to invoice"}</button>
                 </div>
-                <div className="cfm">
-                  <h4 className="th"><TIco tone="ok" icon="today" size={12} /> Follow-up and paperwork <Status left={note.followUp && follow === null ? 1 : 0} /></h4>
+                <div className={`cfm ${draftedAt ? "card-open" : ""}`} style={{ ["--d" as string]: `360ms` }} aria-busy={cardsDone < 4}>
+                  <h4 className="th"><TIco tone="ok" icon="today" size={12} /> Follow-up and paperwork <Status left={note.followUp && follow === null ? 1 : 0} working={cardsDone < 4} /></h4>
                   {note.followUp ? (
                     <div className="fu">
                       <p className="small">Book a follow-up in <b>{note.followUp}</b>. A scheduling text goes to {isVet ? p.pet!.owner.split(" ")[0] : p.firstName} when you sign.</p>
@@ -514,7 +519,7 @@ export default function Visit({ params }: { params: Promise<{ id: string }> }) {
             {!locked && !saved && (
               <div className={`recbar ${phase === "listening" ? "on" : ""}`}>
                 {phase === "listening" ? <span className="rec" /> : <Icon name="mic" size={16} />}
-                <span className="wave" aria-hidden="true">{Array.from({ length: 14 }, (_, i) => <i key={i} style={{ animationDelay: `${(i % 7) * 90}ms` }} />)}</span>
+                <Wave on={phase === "listening"} />
                 <span className="small b nowrap">{phase === "ready" ? "Scribe ready" : mm}</span>
                 <span className="grow" />
                 {!custom && (phase === "ready" || phase === "paused") && lines.length < cfg.transcript.length && <button className="btn sm cta" onClick={() => setPhase("listening")}>{lines.length ? "Resume" : "Start"}</button>}
@@ -541,7 +546,7 @@ export default function Visit({ params }: { params: Promise<{ id: string }> }) {
               </div>
             ))}
             {note && (
-              <div className="note-body">
+              <div className={`note-body ${draftedAt ? "rows-in" : ""}`}>
                 {note.sections.map((s, i) => (s.title === "Orders" && !locked ? null : (
                   <div key={s.title + i} className="note-sec">
                     <h4>{s.title}{!s.body.trim() && <span className="pill bad" style={{ marginLeft: 8 }}>Empty</span>}</h4>
@@ -568,8 +573,9 @@ export default function Visit({ params }: { params: Promise<{ id: string }> }) {
   );
 }
 
-function Status({ left }: { left: number }) {
-  return <span className={`pill ${left ? "warn" : "ok"}`}><Icon name={left ? "clock" : "check"} size={12} /> {left ? `${left} to confirm` : "Done"}</span>;
+function Status({ left, working }: { left: number; working?: boolean }) {
+  if (working) return <span className="pill work"><span className="wdot" aria-hidden="true" /> Working</span>;
+  return <span className={`pill swap-in ${left ? "warn" : "ok"}`}><Icon name={left ? "clock" : "check"} size={12} /> {left ? `${left} to confirm` : "Done"}</span>;
 }
 
 function Decide({ state, onYes, onNo, disabled, children }: { state: boolean | undefined; onYes: () => void; onNo: () => void; disabled?: boolean; children: React.ReactNode }) {
