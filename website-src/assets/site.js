@@ -267,7 +267,7 @@ addEventListener('keydown', e => {
     const set = one => { root.classList.toggle('one', one); bs.forEach(b => b.setAttribute('aria-pressed', String((b.dataset.s === '1') === one))); };
     let touched = false, t = null;
     const loop = () => { clearTimeout(t); if (touched) return;
-      t = setTimeout(() => { set(true); t = setTimeout(() => { if (!touched) { set(false); loop(); } }, 6500); }, 2200); };
+      t = setTimeout(() => { set(true); t = setTimeout(() => { if (!touched) { set(false); loop(); } }, 6500); }, +(root.dataset.wait || 2200)); };
     const stop = () => { touched = true; clearTimeout(t); };
     bs.forEach(b => b.addEventListener('click', () => { stop(); set(b.dataset.s === '1'); }));
     root.querySelector('.cl-win').addEventListener('click', () => { stop(); set(!root.classList.contains('one')); });
@@ -288,3 +288,11 @@ addEventListener('keydown', e => {
     if ('IntersectionObserver' in window) new IntersectionObserver(([e]) => { e.isIntersecting ? start() : (clearInterval(timer), root.classList.remove('auto')); }, { threshold: .4 }).observe(root);
   });
 }
+
+// feature grid: hovering a feature or a tile lights up its group
+document.querySelectorAll('[data-pgrid]').forEach(g => {
+  g.addEventListener('pointerover', e => { const el = e.target.closest('[data-cat]'); if (el) g.dataset.hl = el.dataset.cat; });
+  g.addEventListener('pointerleave', () => { delete g.dataset.hl; });
+  g.addEventListener('focusin', e => { const el = e.target.closest('[data-cat]'); if (el) g.dataset.hl = el.dataset.cat; });
+  g.addEventListener('focusout', () => { delete g.dataset.hl; });
+});

@@ -9,6 +9,8 @@ from blog import POSTS
 import more
 from showcase import showcase, layers, feature_index
 from calm import valley
+from pgrid import pgrid
+from mess import mess
 from paint import paint
 import fsections as fs
 from devices import laptop, tablet, phone, imac, studio, screen, screen_img
@@ -276,9 +278,9 @@ def home():
 <ul class="hero-trust"><li>Free data migration</li><li>14-day trial, no card</li><li>BAA included</li></ul>
 <div class="hero-demo"><a class="hd-frame" href="/try" aria-label="Try the live ARIYA demo"><video class="hd-vid" autoplay loop muted playsinline preload="auto" poster="/img/video/hero-demo-poster.webp" width="1280" height="721" aria-label="ARIYA's AI scribe listening to a visit and drafting the note"><source src="/img/video/hero-demo.mp4" type="video/mp4"></video><span class="hd-cta"><span class="hd-btn"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M2.25 12a9.75 9.75 0 1 1 19.5 0 9.75 9.75 0 0 1-19.5 0Zm14.02-.98a1.13 1.13 0 0 1 0 1.96l-5.6 3.12A1.13 1.13 0 0 1 9 15.11V8.89c0-.86.92-1.4 1.67-.99l5.6 3.12Z" clip-rule="evenodd"/></svg>Try the live demo</span></span></a></div>
 </div>{paint("hero-fg", "", "fhero-fg")}</section>
-{fs.letter(screen)}
+{mess(screen)}
 {showcase()}
-{fs.feat3()}
+{pgrid()}
 {fs.control()}
 {fs.roles(screen)}
 <section class="fsec center"><div class="wrap">
