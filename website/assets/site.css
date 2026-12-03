@@ -481,7 +481,7 @@ img{max-width:100%}
 .ctable.c3 .rw>div:first-child{color:var(--ink);font-weight:500}
 .ctable.c3 .rw>div:last-child{color:var(--ink2)}
 @media(max-width:760px){.ctable.c3 .hd{display:none}.ctable.c3 .rw{grid-template-columns:minmax(0,1fr)}.ctable.c3 .rw>div+div{border-left:0;border-top:0;padding-top:0}.ctable.c3 .rw>div:first-child{padding-bottom:10px;font-size:18px}
-.ctable.c3 .rw>div:nth-child(2)::before{content:"ARIYA";font-weight:700;color:var(--cta);font-size:12px;letter-spacing:.08em;margin-right:4px}.ctable.c3 .rw>div:nth-child(3)::before{content:"Them";font-weight:600;color:var(--mute);font-size:12px;letter-spacing:.06em;text-transform:uppercase;margin-right:4px;min-width:44px}}
+.ctable.c3 .rw>div:nth-child(2)::before{content:"Arrow";font-weight:700;color:var(--cta);font-size:12px;letter-spacing:.08em;margin-right:4px}.ctable.c3 .rw>div:nth-child(3)::before{content:"Them";font-weight:600;color:var(--mute);font-size:12px;letter-spacing:.06em;text-transform:uppercase;margin-right:4px;min-width:44px}}
 
 /* integrations */
 .ig+.ig{margin-top:40px}

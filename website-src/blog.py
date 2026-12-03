@@ -1,4 +1,4 @@
-"""Blog posts for the ARIYA marketing site.
+"""Blog posts for the Arrow marketing site.
 Each post: slug, title, seo_title, desc, date (ISO), updated, tag, image (slug from images.txt), minutes, related (category slugs), body (HTML).
 Bodies are plain HTML with h2/h3/p/ul/ol so the generator can build a table of contents from the h2s.
 """
@@ -104,7 +104,7 @@ body="""
 </ul>
 
 <h2>See it in practice</h2>
-<p>ARIYA's ambient scribe writes directly into the chart, suggests codes and passes them to the claim. You can <a href="/try">record a sample visit in the interactive demo</a>, or read more about the <a href="/platform/ehr">AI EHR</a>.</p>
+<p>Arrow's ambient scribe writes directly into the chart, suggests codes and passes them to the claim. You can <a href="/try">record a sample visit in the interactive demo</a>, or read more about the <a href="/platform/ehr">AI EHR</a>.</p>
 <p class="small muted">This article is general information, not legal advice. Confirm recording-consent and privacy requirements for your state with qualified counsel.</p>
 """),
 
@@ -160,7 +160,7 @@ body="""
 </ul>
 
 <h2>Where software helps most</h2>
-<p>Denials often happen at the hand-offs between systems: from scheduling to eligibility, from note to claim, from remittance to patient statement. When charting and billing live in the same platform, codes flow from the signed note into a scrubbed claim, and denials come back with the note attached and a draft appeal ready to review. See how this works in <a href="/platform/rcm">ARIYA's revenue cycle</a>, or <a href="/try">open the claims screen in the demo</a>.</p>
+<p>Denials often happen at the hand-offs between systems: from scheduling to eligibility, from note to claim, from remittance to patient statement. When charting and billing live in the same platform, codes flow from the signed note into a scrubbed claim, and denials come back with the note attached and a draft appeal ready to review. See how this works in <a href="/platform/rcm">Arrow's revenue cycle</a>, or <a href="/try">open the claims screen in the demo</a>.</p>
 """),
 
 dict(
@@ -229,7 +229,7 @@ body="""
 <p>After go-live, spot-check charts, balances and appointments against the old system. Keep read-only access to the old system for as long as your contract and retention obligations require.</p>
 
 <h2>Let someone else do the heavy lifting</h2>
-<p>ARIYA migrates your patients, charts, documents, balances and schedules for free, and trains your team before go-live. Read about <a href="/switch">free data migration</a> or <a href="/demo">book a walkthrough</a> to plan your switch.</p>
+<p>Arrow migrates your patients, charts, documents, balances and schedules for free, and trains your team before go-live. Read about <a href="/switch">free data migration</a> or <a href="/demo">book a walkthrough</a> to plan your switch.</p>
 """),
 
 dict(
@@ -274,7 +274,7 @@ body="""
 <p>Many cash-pay patients still have insurance. A superbill, an itemized receipt with codes, lets them seek out-of-network reimbursement on their own. Generating it automatically from the visit saves the front desk time and patients appreciate it.</p>
 
 <h2>One checkout for everything</h2>
-<p>The admin burden of cash-pay revenue comes from running memberships, packages, retail and deposits in separate tools. When they share one patient record and one checkout, patients pay once, staff see one balance, and reporting shows true revenue per patient. See how <a href="/specialties/med-spa">ARIYA works for med spas</a> and <a href="/specialties/functional-medicine">functional medicine</a>, or explore <a href="/platform/dispensing">prescribing and dispensing</a>.</p>
+<p>The admin burden of cash-pay revenue comes from running memberships, packages, retail and deposits in separate tools. When they share one patient record and one checkout, patients pay once, staff see one balance, and reporting shows true revenue per patient. See how <a href="/specialties/med-spa">Arrow works for med spas</a> and <a href="/specialties/functional-medicine">functional medicine</a>, or explore <a href="/platform/dispensing">prescribing and dispensing</a>.</p>
 <p class="small muted">This article is general information, not legal or tax advice.</p>
 """),
 
@@ -324,7 +324,7 @@ body="""
 </ol>
 
 <h2>How to get started</h2>
-<p>Start with after-hours calls and simple visit types, review transcripts weekly, and expand the agent's permissions as confidence grows. Read more about <a href="/platform/ai-assistant">ARIYA's AI assistant and agentic scheduling</a>, or <a href="/try">see an AI-booked schedule in the demo</a>.</p>
+<p>Start with after-hours calls and simple visit types, review transcripts weekly, and expand the agent's permissions as confidence grows. Read more about <a href="/platform/ai-assistant">Arrow's AI assistant and agentic scheduling</a>, or <a href="/try">see an AI-booked schedule in the demo</a>.</p>
 """),
 
 dict(
@@ -376,7 +376,7 @@ body="""
 </ul>
 
 <h2>Put every message in one place</h2>
-<p>Compliance gets much easier when texts, calls, portal messages and campaigns live on one patient timeline with consent tracked automatically. See how <a href="/platform/crm">ARIYA's patient CRM</a> handles unified messaging and compliant campaigns, or <a href="/try">try the inbox in the demo</a>.</p>
+<p>Compliance gets much easier when texts, calls, portal messages and campaigns live on one patient timeline with consent tracked automatically. See how <a href="/platform/crm">Arrow's patient CRM</a> handles unified messaging and compliant campaigns, or <a href="/try">try the inbox in the demo</a>.</p>
 <p class="small muted">This article is general information, not legal advice. Consult qualified counsel about HIPAA, TCPA and state rules for your campaigns.</p>
 """),
 ]

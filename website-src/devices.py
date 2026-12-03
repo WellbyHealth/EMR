@@ -1,7 +1,7 @@
-"""Real ARIYA app screens, on their own (screen, mscreen) or in Apple's product bezels
+"""Real Arrow app screens, on their own (screen, mscreen) or in Apple's product bezels
 (iMac 24", Studio Display, MacBook Pro 14", iPad Pro 13", iPhone 18 Pro) for a few key spots.
 
-capture_app.cjs captures the screens from the ARIYA app with its built-in fictional sample data;
+capture_app.cjs captures the screens from the Arrow app with its built-in fictional sample data;
 capture_app.py composites them into the bezels in website-src/bezels/ and writes website/img/app/.
 Each image is a finished device with the screen inside, on a transparent background.
 """
@@ -25,7 +25,7 @@ ALT = {
     "pharmacy": "prescriptions and dispensary orders",
     "finance": "bank balances, payroll and vendor bills waiting for approval",
     "owner": "the owner view with revenue, cash flow and payer mix",
-    "ask": "Ask ARIYA answering a question about denied claims",
+    "ask": "Ask Arrow answering a question about denied claims",
     "results": "lab results waiting for review, with abnormal values flagged",
     "reminders": "the reminder sequence builder with a preview of each text on a phone",
     "book": "the patient app booking screen: pick a provider, then a day and time",
@@ -36,7 +36,7 @@ def screen_img(name, kind, sizes, eager=False):
     srcset = ", ".join(f"/img/app/{name}-{kind}-{x}.webp {x}w" for x in ws)
     load = 'fetchpriority="high"' if eager else 'loading="lazy"'
     return (f'<img src="/img/app/{name}-{kind}-{ws[0]}.webp" srcset="{srcset}" sizes="{sizes}" '
-            f'width="{w}" height="{h}" alt="ARIYA{" on " + DEVICE[kind] if kind in DEVICE else ""}: {E(ALT[name])}" {load} decoding="async">')
+            f'width="{w}" height="{h}" alt="Arrow{" on " + DEVICE[kind] if kind in DEVICE else ""}: {E(ALT[name])}" {load} decoding="async">')
 
 def laptop(name, sizes="(max-width: 900px) 92vw, 760px", cls="", eager=False):
     return f'<div class="dv dv-lap {cls}">{screen_img(name, "d", sizes, eager)}</div>'
@@ -54,9 +54,9 @@ def studio(name, sizes="(max-width: 860px) 86vw, 560px", cls=""):
     return f'<div class="dv dv-studio {cls}">{screen_img(name, "s", sizes)}</div>'
 
 def screen(name, sizes="(max-width: 900px) 92vw, 760px", cls=""):
-    """The ARIYA desktop screen on its own, no device."""
+    """The Arrow desktop screen on its own, no device."""
     return f'<div class="shot {cls}">{screen_img(name, "web", sizes)}</div>'
 
 def mscreen(name, sizes="(max-width: 600px) 70vw, 260px", cls=""):
-    """The ARIYA phone screen on its own, no device."""
+    """The Arrow phone screen on its own, no device."""
     return f'<div class="shot shot-m {cls}">{screen_img(name, "mob", sizes)}</div>'

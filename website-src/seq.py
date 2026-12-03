@@ -13,11 +13,11 @@ def _phone_pay():
 <div class="sq-bub in">Yes please</div>
 <div class="sq-paid"><i></i>Booked · Tue 9:40 am</div>
 <div class="sq-home"></div></div>
-<div class="sq-card"><small>TUESDAY, DEC 8</small><b>9:40 am</b><span class="sq-cl">Dan Whitaker · Follow-up</span><span class="sq-cl">Dr. Sarah Lee · Room 2</span><em>Booked by the ARIYA agent</em></div></div>'''
+<div class="sq-card"><small>TUESDAY, DEC 8</small><b>9:40 am</b><span class="sq-cl">Dan Whitaker · Follow-up</span><span class="sq-cl">Dr. Sarah Lee · Room 2</span><em>Booked by the Arrow agent</em></div></div>'''
 
 def hero_seq(screen, HEADLINE, KICKER, SUBHEAD):
     scenes = [
-        ("The note, drafted in the room", "scribe", '''<div class="sq-win"><video class="hd-vid" autoplay loop muted playsinline preload="metadata" poster="/img/video/hero-demo-poster.webp" width="1280" height="721" aria-label="ARIYA's AI scribe listening to a visit and drafting the note"><source src="/img/video/hero-demo.mp4" type="video/mp4"></video></div>'''),
+        ("The note, drafted in the room", "scribe", '''<div class="sq-win"><video class="hd-vid" autoplay loop muted playsinline preload="metadata" poster="/img/video/hero-demo-poster.webp" width="1280" height="721" aria-label="Arrow's AI scribe listening to a visit and drafting the note"><source src="/img/video/hero-demo.mp4" type="video/mp4"></video></div>'''),
         ("Rebooked by text at midnight", "pay", _phone_pay()),
         ("Every message, one inbox", "tilt", f'<div class="sq-win">{screen("inbox", "(max-width: 900px) 92vw, 900px")}</div>'),
         ("Claims from the signed note", "tilt2", f'<div class="sq-win">{screen("rcm", "(max-width: 900px) 92vw, 900px")}</div>'),

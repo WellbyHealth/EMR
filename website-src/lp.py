@@ -19,7 +19,7 @@ def card(done, work, body, side, tone="ok", foot="", ai=False):
     """A result card. It arrives in a working state (present tense, grey pulsing dot, skeleton bars)
     and resolves about 1.2s later to what was done (past tense, green dot). side is "l" or "r"."""
     if ai:
-        done += '<em class="aim">' + si("spark") + 'ARIYA</em>'
+        done += '<em class="aim">' + si("spark") + 'Arrow</em>'
     w = (f'<div class="hc-w" aria-hidden="true"><p class="hc-l t-wk"><span></span>{work}</p><i class="sk"></i><i class="sk s2"></i></div>' if work else "")
     return (f'<div class="hc {side}{"" if work else " now"}{" ai" if ai else ""}"><i class="k k1"></i><i class="k k2"></i><i class="k k3"></i><i class="k k4"></i>{w}'
             f'<div class="hc-r"><p class="hc-l t-{tone}"><span></span>{done}</p>{body}{foot}</div></div>')
@@ -143,7 +143,7 @@ def row(icn, tone, label, val):
     return f'<dt>{si(icn, tone)}{label}</dt><dd>{val}</dd>'
 
 # (caption, window html, [(delay s, card)]); cards keep their column order top to bottom.
-# ai=True puts the gradient edge on cards ARIYA wrote or drafted; a person confirms them.
+# ai=True puts the gradient edge on cards Arrow wrote or drafted; a person confirms them.
 CHAPTERS = [
     ("The note writes itself while you talk", note_win(True), [
         (1.0, card("Chart summary ready", "Reading the chart",
@@ -151,7 +151,7 @@ CHAPTERS = [
                    '<dl class="hc-dl">' + row("heart", "bad", "Problem", 'Type 2 diabetes <span class="tg bad">Chronic</span>')
                    + row("pill", "med", "Medication", 'Metformin <b class="v">1000 mg</b> twice daily')
                    + row("drop", "lab", "Last A1c", '<b class="v">7.8%</b> · Sep 2026') + '</dl>', "l", ai=True)),
-        (1.6, card("ARIYA listening · 00:11", None,
+        (1.6, card("Arrow listening · 00:11", None,
                    f'<div class="hc-rec">{WAVE}<span class="t">00:11</span><span class="fin">Finish</span></div>'
                    f'<p class="hc-tr"><b class="s1">Dr. Lee</b> {typed("How have you been feeling since we adjusted the *metformin?*")}</p>'
                    f'<p class="hc-tr"><b class="s2">Rafael</b> {typed("Sugars are *better.* I’m just *tired* in the afternoons.", 10)}</p>', "r", "rec")),
@@ -225,7 +225,7 @@ def hero(headline):
 <div class="lp-hc"><h1 class="lp-h1">{lines}</h1>
 <p class="lp-sub rise">{E(SUBHEAD)}</p>
 <p class="rise"><a class="lbtn" href="/demo">Book a demo<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 4l4 4-4 4"/></svg></a></p></div>
-<div class="hf" data-hf role="region" aria-label="ARIYA product tour"><div class="hf-stage">{chs}</div>
+<div class="hf" data-hf role="region" aria-label="Arrow product tour"><div class="hf-stage">{chs}</div>
 <button type="button" class="hf-pp" aria-label="Pause the product tour"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="pa" d="M5 3.5v9M11 3.5v9"/><path class="pl" d="M5 3l8 5-8 5z"/></svg></button></div>
 </div></section>'''
 
@@ -265,10 +265,10 @@ def open_panel():
             f'<span class="op-n">{tag("4 on", "ok", "check")}</span></div><ul>{rows}</ul></div></div>')
 
 def newway(pg):
-    h = ('<div class="lp-head"><p class="eyebrow">The new way</p><h2>Meet ARIYA, the operating system for your practice. '
+    h = ('<div class="lp-head"><p class="eyebrow">The new way</p><h2>Meet Arrow, the operating system for your practice. '
          '<span class="mute">Complete from the first message to the paid claim, on one patient record.</span></h2></div>')
     flex = ('<div class="lp-head split lp-open"><h2>And open by design.</h2>'
-            '<p class="lp-osub">ARIYA is built API-first, so the tools your practice already uses can connect to the same patient record. '
+            '<p class="lp-osub">Arrow is built API-first, so the tools your practice already uses can connect to the same patient record. '
             'Each connection is marked built in or planned on the <a href="/integrations">integrations page</a>.</p></div>'
             f'<div class="lp-ostage">{open_panel()}</div>')
     return f'<section class="lp lp-new"><div class="frame">{pg(head=h, sec="lp-pg", note=False)}{flex}</div></section>'
@@ -292,7 +292,7 @@ def migr():
     rows = [("Export", "Charts, balances, appointments and documents from your current system"), ("Map", "Templates, fee schedules and payer settings matched to yours"),
             ("Check", "Your team spot-checks patients side by side before go-live"), ("Go live", "Training for each role, then one login for everyone")]
     li = "".join(f'<li><b>{i+1}</b><div><p class="t">{E(a)}</p><p class="s">{E(b)}</p></div></li>' for i, (a, b) in enumerate(rows))
-    return f'<div class="mg"><p class="mg-h">Data migration · Maple Family Health</p><ol>{li}</ol><p class="mg-f">Done by the ARIYA team, at no charge</p></div>'
+    return f'<div class="mg"><p class="mg-h">Data migration · Maple Family Health</p><ol>{li}</ol><p class="mg-f">Done by the Arrow team, at no charge</p></div>'
 
 REASONS = [
     ("one", "One chart for everything", "Visits, messages, results and payments land on the same patient record.", "chart",
@@ -301,7 +301,7 @@ REASONS = [
      [("Ask your practice anything", "Questions across charts, claims and money, answered with sources.", "ask"), ("Replies drafted in the inbox", "Scheduling texts go out after one tap.", "inbox")]),
     ("paid", "Gets you paid", "Claims are built from the signed note and scrubbed before they leave.", "rcm",
      [("Denials with fixes ready", "Each denial comes with the appeal or correction drafted.", "rcm"), ("Money in and out", "Deposits, payroll and vendor bills next to revenue.", "finance")]),
-    ("switch", "Easy to switch to", "We move your data and train your team before you see a patient on ARIYA.", None,
+    ("switch", "Easy to switch to", "We move your data and train your team before you see a patient on Arrow.", None,
      [("Your history comes with you", "Past visits, documents and balances arrive before go-live.", None), ("Training for each role", "Front desk, providers and billing each learn their own day.", None)]),
 ]
 
@@ -316,11 +316,11 @@ def why():
             sc += f'<div class="wy-sc"><h4>{E(st)}</h4><p>{E(sd)}</p>{v}</div>'
         body += f'<article class="wy-r" id="why-{k}" data-k="{k}"><div class="wy-c"><h3>{E(t)}</h3><p>{E(d)}</p></div>{media}<div class="wy-subs">{sc}</div></article>'
     return f'''<section class="lp lp-why" data-dark><div class="frame">
-<div class="lp-head"><h2>Why practices choose ARIYA</h2></div>
+<div class="lp-head"><h2>Why practices choose Arrow</h2></div>
 <div class="wy"><nav class="wy-l" aria-label="Reasons"><ul>{lst}</ul></nav><div class="wy-b">{body}</div></div>
 </div></section>'''
 
-# The chart band, drawn the way the study measures it (DESIGN-STYLE-DIFF P4-A), in ARIYA blue.
+# The chart band, drawn the way the study measures it (DESIGN-STYLE-DIFF P4-A), in Arrow blue.
 # Numbers are the demo practice's own (Owner view, last 30 days, plus what is booked and due), labelled as sample data.
 CH_X = ["Oct 28", "Nov 3", "Nov 9", "Nov 15", "Nov 21", "Nov 27", "Dec 27"]
 CH_IN = [0, 21688, 47948, 72928, 97228, 119695, 155014]     # collected, then booked visits (dashed)
@@ -360,7 +360,7 @@ def chart():
     pen_path = " ".join(f"{x},{yy}" for x, yy in pin)
     return (f'<div class="vc" data-vc data-pts="{pen_path}">{stats}<div class="vc-plot">{svg}<i class="vc-pen" aria-hidden="true"></i></div>'
             '<div class="vc-lg"><span><i></i>Collected</span><span><i class="c"></i>Spent</span><span><i class="d"></i>Booked and due</span></div>'
-            '<p class="vc-src">Maple Family Health, from the ARIYA demo. Sample data.</p></div>')
+            '<p class="vc-src">Maple Family Health, from the Arrow demo. Sample data.</p></div>')
 
 def proof():
     return ('<section class="lp lp-vel" data-nav-dark><div class="frame">'
@@ -368,7 +368,7 @@ def proof():
             '<span class="mute">Every visit, claim and bill lands on the same ledger, so the numbers are current.</span></h2></div>'
             f'<div class="lp-vcell">{chart()}</div></div></section>')
 
-def close(h="Run tomorrow's clinic day on ARIYA."):
+def close(h="Run tomorrow's clinic day on Arrow."):
     return f'''<section class="lp lp-close" data-nav-dark><div class="frame"><h2>{E(h)}</h2>
 <p class="lp-close-s">See it on your own schedule, payers and templates in a live walkthrough.</p>
 <p><a class="lbtn ol" href="/demo">Book a demo{ARROW}</a></p></div></section>'''
