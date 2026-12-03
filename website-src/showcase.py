@@ -41,7 +41,7 @@ CASES = [
 ]
 
 # app screens per workflow: (laptop, phone)
-UC_SHOT = {"scribe": ("visit", "visit"), "booking": ("schedule", "today"), "claims": ("rcm", "rcm"), "crm": ("crm", "crm"),
+UC_SHOT = {"scribe": ("visit", "visit"), "booking": ("schedule", "book"), "claims": ("rcm", "rcm"), "crm": ("crm", "crm"),
            "inbox": ("inbox", "inbox"), "dispensing": ("pharmacy", "pharmacy"), "finance": ("finance", "finance"), "ask": ("ask", "ask")}
 
 # tab order follows the patient: recalled, booked, seen, prescribed, messaged after the visit, billed;

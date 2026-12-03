@@ -8,8 +8,8 @@ const OUT = '/tmp/ariya-cap';
 require('fs').mkdirSync(OUT, { recursive: true });
 const sizes = {d:[1512,956,2], t:[1376,1008,2], m:[402,812,3], i:[1600,874,2.8], s:[1600,874,3.2]};  // device screen minus the menu or status bar capture_app.py draws
 const shots = {
-  today:['/'], chart:['/patients/pt9'], schedule:['/schedule'], inbox:['/inbox', async p => { if (p.viewportSize().width < 500) return; const t = p.getByText('Tamara Diaz').first(); if (await t.count()) { await t.click(); await p.waitForTimeout(700); } }], rcm:['/rcm'], crm:['/crm'],
-  pharmacy:['/pharmacy'], results:['/results'], finance:['/finance'], owner:['/owner'],
+  today:['/'], chart:['/patients/pt9'], schedule:['/schedule'], inbox:['/inbox', async p => { const sp = p.locator('select.sort-pick').first(); if (await sp.count()) { await sp.selectOption('newest'); await p.waitForTimeout(400); } if (p.viewportSize().width < 500) return; const t = p.locator('text=Tamara Diaz').first(); if (await t.count()) { await t.scrollIntoViewIfNeeded(); }; const t2 = (await t.count()) ? t : p.locator('text=Josephine Rossi').first(); if (await t2.count()) { await t2.click(); await p.waitForTimeout(700); await p.evaluate(()=>document.querySelectorAll('*').forEach(e=>{if(e.scrollTop)e.scrollTop=0})); } }], rcm:['/rcm'], crm:['/crm'],
+  pharmacy:['/pharmacy'], results:['/results'], reminders:['/schedule?tab=reminders'], book:['/portal?tab=book'], finance:['/finance'], owner:['/owner'],
   visit:['/', async p => { await p.locator('a[href^="/visit/"]').first().click(); await p.waitForURL(/visit/); await p.waitForTimeout(1500); await p.getByRole('button',{name:/^Start/}).first().click(); await p.waitForTimeout(11000); await p.getByRole('button',{name:/Finish/}).first().click(); await p.waitForTimeout(7000); await p.evaluate(()=>window.scrollTo(0,0)); }],
   ask:['/', async p => { await p.keyboard.press('Control+j'); await p.waitForTimeout(600); await p.getByRole('button',{name:'Which claims were denied and how do we fix them?'}).click(); await p.waitForTimeout(6000); }],
 };

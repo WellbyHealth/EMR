@@ -19,7 +19,7 @@ ALT = {
     "chart": "a patient record with the visit, message and payment timeline",
     "visit": "the visit workspace with the drafted note and the items the scribe found, each waiting to be confirmed",
     "schedule": "the provider schedule with visits booked by staff and AI agents",
-    "inbox": "the unified inbox with texts, calls and portal messages and a drafted reply",
+    "inbox": "the unified inbox with patient and internal tabs, templates and a drafted reply",
     "rcm": "the claims board, from prior auth to paid, with AI fixes for denials",
     "crm": "patient campaigns with smart segments and results",
     "pharmacy": "prescriptions and dispensary orders",
@@ -27,6 +27,8 @@ ALT = {
     "owner": "the owner view with revenue, cash flow and payer mix",
     "ask": "Ask ARIYA answering a question about denied claims",
     "results": "lab results waiting for review, with abnormal values flagged",
+    "reminders": "the reminder sequence builder with a preview of each text on a phone",
+    "book": "the patient app booking screen: pick a provider, then a day and time",
 }
 
 def screen_img(name, kind, sizes, eager=False):
