@@ -47,7 +47,7 @@ export function BriefingCard() {
       </div>
       {!b ? (
         <div className="brief-skel" aria-busy="true">
-          <div className="muted small"><span className="dots">ARIYA is reading your schedule, inbox, claims and books</span></div>
+          <div className="muted small"><span className="dots">Arrow is reading your schedule, inbox, claims and books</span></div>
           {/* Placeholder rows hold the card's final height so the page doesn't jump when the briefing arrives. */}
           {[0, 1, 2, 3, 4].map((i) => <div key={i} className="sk" aria-hidden="true" />)}
         </div>

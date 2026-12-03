@@ -112,7 +112,7 @@ export default function Finance() {
               ))}
             </tbody>
           </table>
-          <div style={{ padding: "12px 16px", borderTop: "1px solid var(--line)" }} className="small"><AiChip label="ARIYA" /> Bills arrive by email forward, are read automatically, matched to purchase orders and receiving, and coded to your chart of accounts.</div>
+          <div style={{ padding: "12px 16px", borderTop: "1px solid var(--line)" }} className="small"><AiChip label="Arrow" /> Bills arrive by email forward, are read automatically, matched to purchase orders and receiving, and coded to your chart of accounts.</div>
         </div>
       )}
 

@@ -203,7 +203,7 @@ export default function Inbox() {
   function logCall() {
     if (!th || !p) return;
     update((d) => {
-      d.threads.find((x) => x.id === th.id)!.messages.push({ id: uid("m"), dir: "out", channel: "call", author: "Front desk", body: `Outbound call, 3m 12s. ARIYA summary: discussed "${th.subject.toLowerCase()}", ${p.firstName} confirmed next steps.`, at: new Date().toISOString(), ai: true });
+      d.threads.find((x) => x.id === th.id)!.messages.push({ id: uid("m"), dir: "out", channel: "call", author: "Front desk", body: `Outbound call, 3m 12s. Arrow summary: discussed "${th.subject.toLowerCase()}", ${p.firstName} confirmed next steps.`, at: new Date().toISOString(), ai: true });
     });
     toast("Call logged with AI summary (simulated)");
   }
@@ -314,11 +314,11 @@ export default function Inbox() {
                   <div className="meta">
                     <span className="ch-ico"><Icon name={CHANNEL_ICON[m.channel]} size={12} />{channelLabel(m.channel)}</span>· {m.author} · {ago(m.at)} {m.ai && <AiChip label={m.dir === "out" ? "AI" : "AI summary"} />}
                   </div>
-                  {m.channel === "voicemail" && m.dir === "in" && <div className="tiny" style={{ opacity: 0.7, marginBottom: 4 }}>▶ 0:24 · transcribed by ARIYA</div>}
+                  {m.channel === "voicemail" && m.dir === "in" && <div className="tiny" style={{ opacity: 0.7, marginBottom: 4 }}>▶ 0:24 · transcribed by Arrow</div>}
                   <div style={{ whiteSpace: "pre-wrap" }}>{m.body}</div>
                 </div>
               ))}
-              {th.messages.length === 0 && <EmptyState icon="sms" title={`Start a conversation with ${contact}`} hint="Pick a channel below. ARIYA can draft the first message." />}
+              {th.messages.length === 0 && <EmptyState icon="sms" title={`Start a conversation with ${contact}`} hint="Pick a channel below. Arrow can draft the first message." />}
               <div ref={endRef} />
             </div>
             <div className="composer">

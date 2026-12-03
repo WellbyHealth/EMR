@@ -82,7 +82,7 @@ export default function Owner() {
 
     const fee = processingFee(pays);
     const aiNotes = data.patients.reduce((s, p) => s + p.notes.filter((n) => n.aiDrafted).length, 0);
-    const aiBooked = data.appointments.filter((a) => (a.source.startsWith("ARIYA") || a.source === "Partner AI assistant") && inRange(a.start)).length;
+    const aiBooked = data.appointments.filter((a) => (a.source.startsWith("Arrow") || a.source === "Partner AI assistant") && inRange(a.start)).length;
     return { revenue, expenses, cash, buckets, expectedVisits, mrr, billsDue, runRateSpend, booked: booked.length, mixRows, mixTotal, lines, collRate, daysAR, aging, patientAR, prov, provMax, fee, aiNotes, aiBooked };
   }, [data, range]);
 
@@ -180,7 +180,7 @@ export default function Owner() {
         </table>
       </div>
 
-      <h2 className="q-h">What does ARIYA cost and save?</h2>
+      <h2 className="q-h">What does Arrow cost and save?</h2>
       <div className="grid g4">
         <Kpi label={`Payment fees, ${range} days`} value={money(m.fee)} delta="2.9% + 30¢ per card payment" />
         <Kpi label="Visits booked by AI agents" value={String(m.aiBooked)} delta={`Last ${range} days`} up />

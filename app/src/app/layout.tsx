@@ -15,16 +15,16 @@ const DESCRIPTION = "Charting with an AI scribe, scheduling, inbox, billing, pay
 
 export const metadata: Metadata = {
   metadataBase: new URL(host ? `https://${host}` : "http://localhost:3000"),
-  title: { default: "ARIYA", template: "%s · ARIYA" },
+  title: { default: "Arrow", template: "%s · Arrow" },
   description: DESCRIPTION,
-  applicationName: "ARIYA",
+  applicationName: "Arrow",
   robots: { index: false, follow: false },
-  openGraph: { type: "website", siteName: "ARIYA", title: "ARIYA: your whole practice, under one roof", description: DESCRIPTION },
-  twitter: { card: "summary_large_image", title: "ARIYA: your whole practice, under one roof", description: DESCRIPTION },
+  openGraph: { type: "website", siteName: "Arrow", title: "Arrow: your whole practice, under one roof", description: DESCRIPTION },
+  twitter: { card: "summary_large_image", title: "Arrow: your whole practice, under one roof", description: DESCRIPTION },
   icons: {
     apple: [{ url: "/icons/apple-touch-icon.png", sizes: "180x180" }],
   },
-  appleWebApp: { capable: true, title: "ARIYA", statusBarStyle: "default" },
+  appleWebApp: { capable: true, title: "Arrow", statusBarStyle: "default" },
   formatDetection: { telephone: false, email: false, address: false },
 };
 
