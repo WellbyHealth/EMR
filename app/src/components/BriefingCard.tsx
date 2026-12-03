@@ -54,7 +54,7 @@ export function BriefingCard() {
       ) : (
         <>
           <p className="brief-h">{b.headline}</p>
-          <ol className="brief-list">
+          <ol className="brief-list rows-in">
             {b.items.map((it, i) => (
               <li key={i}>
                 <Link href={it.href}>

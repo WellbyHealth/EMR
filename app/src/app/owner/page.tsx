@@ -6,7 +6,7 @@ import { useStore } from "@/lib/store";
 import { expensesLast, processingFee } from "@/lib/metrics";
 import { money } from "@/lib/format";
 import { Kpi, PageHead } from "@/components/ui";
-import { BarList, Columns, StackBar, Waterfall } from "@/components/charts";
+import { BarList, Columns, LineChart, StackBar, Waterfall } from "@/components/charts";
 
 const DAY = 86400000;
 
@@ -34,6 +34,14 @@ export default function Owner() {
       const out = spend.filter((x) => within(x.at)).reduce((s, x) => s + x.amount, 0) + billsPaid.filter((b) => within(b.due)).reduce((s, b) => s + b.amount, 0);
       return { label: new Date(start).toLocaleDateString("en-US", { month: "short", day: "numeric" }), inn, out };
     });
+
+    // daily collections, smoothed over 7 days, against the period average
+    const daily = Array.from({ length: range }, (_, i) => {
+      const start = now - (range - i) * DAY, end = start + DAY;
+      return { t: start, v: pays.filter((p) => { const t = new Date(p.at).getTime(); return t >= start && t < end; }).reduce((s, p) => s + p.amount, 0) };
+    });
+    const trend = daily.map((d, i) => { const w = daily.slice(Math.max(0, i - 6), i + 1); return { label: new Date(d.t).toLocaleDateString("en-US", { month: "short", day: "numeric" }), v: w.reduce((s, x) => s + x.v, 0) / w.length }; });
+    const avgDay = daily.reduce((s, d) => s + d.v, 0) / Math.max(1, daily.length);
 
     // forecast: next 30 days of booked visits + memberships − bills due
     const price = (type: string) => data.visitTypes.find((v) => v.name === type)?.price ?? 150;
@@ -83,7 +91,7 @@ export default function Owner() {
     const fee = processingFee(pays);
     const aiNotes = data.patients.reduce((s, p) => s + p.notes.filter((n) => n.aiDrafted).length, 0);
     const aiBooked = data.appointments.filter((a) => (a.source.startsWith("Arrow") || a.source === "Partner AI assistant") && inRange(a.start)).length;
-    return { revenue, expenses, cash, buckets, expectedVisits, mrr, billsDue, runRateSpend, booked: booked.length, mixRows, mixTotal, lines, collRate, daysAR, aging, patientAR, prov, provMax, fee, aiNotes, aiBooked };
+    return { revenue, expenses, cash, buckets, trend, avgDay, expectedVisits, mrr, billsDue, runRateSpend, booked: booked.length, mixRows, mixTotal, lines, collRate, daysAR, aging, patientAR, prov, provMax, fee, aiNotes, aiBooked };
   }, [data, range]);
 
   const projected = m.cash + m.expectedVisits + m.mrr - m.billsDue - m.runRateSpend;
@@ -106,6 +114,10 @@ export default function Owner() {
         <Kpi label="Expenses" value={money(m.expenses)} delta="Payroll, bills and card spend" />
         <Kpi label="Net" value={money(net)} delta={`${margin}% margin`} up={net > 0} />
         <Kpi label="Cash on hand" value={money(m.cash)} delta={`${data.accounts.length} accounts`} />
+      </div>
+      <div className="card">
+        <div className="ch"><h2>Collections per day</h2><span className="tiny muted">7-day average, last {range} days</span></div>
+        <LineChart label={`Collections per day, 7-day average, last ${range} days`} name="Collected per day" compare={{ name: `${range}-day average`, values: m.trend.map(() => m.avgDay) }} data={m.trend} fmt={(v) => (v >= 1000 ? `$${(v / 1000).toFixed(1)}k` : money(v))} height={240} />
       </div>
       <div className="card">
         <div className="ch"><h2>Money in and out</h2><span className="tiny muted">Net {money(net)} · {range === 30 ? "6-day" : "3.5-day"} periods</span></div>
