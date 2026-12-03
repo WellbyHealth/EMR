@@ -341,23 +341,41 @@ FEAT_SHOT = {"ehr": ["visit", "chart", "results", "reminders", "book", "visit"],
 CAT_SHOT = {"ehr": ("visit", "chart"), "rcm": ("rcm", "rcm"), "crm": ("inbox", "crm"), "dispensing": ("pharmacy", "pharmacy"),
             "ops-finance": ("finance", "owner"), "ai-assistant": ("ask", "ask")}
 
+CAT_ICON = {"ehr": ("pen", "note"), "rcm": ("dollar", "bill"), "crm": ("msg", "info"), "dispensing": ("pill", "med"),
+            "ops-finance": ("bank", "ok"), "ai-assistant": ("spark", "blue")}
+CAT_CLOSE = {"ehr": "See the scribe draft a note in your own template.", "rcm": "See a claim go out from a signed note.",
+             "crm": "See every patient conversation in one inbox.", "dispensing": "See a prescription sent from the note.",
+             "ops-finance": "See your margins next to your visits.", "ai-assistant": "Ask Arrow about your own practice."}
+
 def category(c):
-    others = "".join(f'<a class="chip" href="/platform/{o["slug"]}">{E(o["name"])}</a>' for o in CATEGORIES if o is not c)
-    shots = [c["screen"]] + [s for s in ["timeline", "assistant", "inbox", "claims", "schedule", "spend", "dispense", "scribe"] if s != c["screen"]][:2]
-    feats = ""
-    for i, (n, d) in enumerate(c["features"]):
-        feats += f'<div class="pain"><h3 class="h4">{E(n)}</h3><p class="muted" style="margin-top:8px">{E(d)}</p></div>'
+    # The study's light "Sections" template: centred hero and stage, then head + UI, a label/UI row, an icon grid, FAQ, shared close.
+    slug, name = c["slug"], c["name"]
+    lead = c["lead"].split(". ")[0] + "."
+    rest = c["lead"][len(lead):].strip()
+    ic, tn = CAT_ICON[slug]
+    others = "".join(
+        f'<a class="sx-g" href="/platform/{o["slug"]}">{lp.si(CAT_ICON[o["slug"]][0], CAT_ICON[o["slug"]][1] + " tile")}'
+        f'<b>{E(o["name"])}</b><span>{E(o["short"])}</span><em>Learn more{lp.ARROW}</em></a>'
+        for o in CATEGORIES if o is not c)
+    specs = "".join(f'<a class="chip" href="/specialties/{k}">{E(next(x["name"] for x in SPECIALTIES if x["slug"] == k))}</a>' for k in CAT_SPECS[slug])
+    faq = "".join(f"<details><summary>{E(q)}</summary><p>{E(a)}</p></details>" for q, a in CAT_FAQ[slug])
     body = f'''
-<section class="phead"><div class="wrap"><div><div class="crumbs"><a href="/">Home</a> / Platform</div><h1 style="font-size:clamp(38px,5vw,60px)">{E(c["name"])}</h1><p class="kicker" style="font-size:22px;color:var(--teal2);margin-top:14px">{E(c["short"])}</p><p class="lead">{E(c["lead"].split(". ")[0])}.</p>
-<div class="btn-row"><a class="btn btn-cta" href="/demo">Book a demo</a><a class="btn btn-ghost" href="/try">Try the demo</a></div></div>
-<div class="stage shot-stage t-{c["slug"]}">{paint(CAT_PAINT[c["slug"]], "", "stage-art", sizes="(max-width: 860px) 92vw, 640px", eager=True)}{screen(CAT_SHOT[c["slug"]][0], "(max-width: 860px) 86vw, 560px")}</div></div></section>
-<section class="fsec center"><div class="wrap"><span class="stag">What's included</span><h2>{E(c["short"])}, feature by feature</h2><p class="subtext">Pick a feature to see it in the app.</p>{fs.explorer([(E(n), E(d), FEAT_SHOT[c["slug"]][k]) for k, (n, d) in enumerate(c["features"])], screen, c["name"] + " features")}</div></section>
-<section class="band"><div class="wrap"><h2>Popular with</h2><p class="lead" style="margin-top:10px">Specialties that lean on {E(c["name"].lower() if c["slug"] != "ehr" else "the EHR")} every day.</p><div class="chips" style="margin-top:20px">{"".join(f'<a class="chip" href="/specialties/{k}">{E(next(x["name"] for x in SPECIALTIES if x["slug"] == k))}</a>' for k in CAT_SPECS[c["slug"]])}<a class="chip more" href="/specialties">All specialties</a></div></div></section>
-<section class="band"><div class="wrap"><div class="feat rev"><div class="stack"><h2>Under one roof with the rest</h2><p class="lead">Same patient, same record, no re-keying.</p><div class="chips" style="margin-top:18px">{others}</div></div><div class="dv-pad">{screen("chart", "(max-width: 860px) 86vw, 560px")}</div></div></div></section>
-<section class="band cream"><div class="wrap" style="max-width:900px"><h2>{E(c["name"])} FAQ</h2><div class="faq" style="margin-top:20px">{"".join(f"<details><summary>{E(q)}</summary><p>{E(a)}</p></details>" for q, a in CAT_FAQ[c["slug"]])}</div></div></section>
-{ctaband()}'''
-    t, d = CAT_SEO[c["slug"]]
-    page(f"/platform/{c['slug']}", f"{t} | {BRAND}", body, d, crumbs=[("Platform", "/platform"), (c["name"], f"/platform/{c['slug']}")], priority=0.9)
+<section class="sx-hero"><div class="sx-hc">
+<p class="sx-eye"><a href="/platform">Platform</a><span>/</span>{lp.si(ic, tn)}{E(name)}</p>
+<h1 class="sx-h1">{E(c["short"])}</h1>
+<p class="sx-sub">{E(lead)}</p>
+<p class="sx-btns"><a class="lbtn" href="/demo">Book a demo{lp.ARROW}</a><a class="sx-ghost" href="/try">Try the demo</a></p></div>
+<div class="sx-stage">{screen(CAT_SHOT[slug][0], "(max-width: 900px) 94vw, 1100px")}</div></section>
+<section class="sx-sec"><div class="sx-head"><h2>{E(name)}, feature by feature</h2><p>{E(rest) if rest else "Pick a feature to see it in the app."}</p></div>
+<div class="sx-tint">{fs.explorer([(E(n), E(d), FEAT_SHOT[slug][k]) for k, (n, d) in enumerate(c["features"])], screen, name + " features")}</div></section>
+<section class="sx-sec sx-row"><div><h3>Popular with</h3><p>Specialties that lean on {E(name.lower() if slug != "ehr" else "the EHR")} every day.</p></div>
+<div class="chips">{specs}<a class="chip more" href="/specialties">All specialties</a></div></section>
+<section class="sx-sec"><div class="sx-head"><h2>On the same patient record</h2><p>{E(name)} shares one chart with the rest of Arrow, so nothing is typed twice.</p></div>
+<div class="sx-grid">{others}</div></section>
+<section class="sx-sec sx-faq"><h2>{E(name)} questions</h2><div class="faq">{faq}</div></section>
+{ctaband(CAT_CLOSE[slug])}'''
+    t, d = CAT_SEO[slug]
+    page(f"/platform/{slug}", f"{t} | {BRAND}", body, d, crumbs=[("Platform", "/platform"), (name, f"/platform/{slug}")], priority=0.9)
 
 def platform_index():
     body = f'''<section class="phead"><div class="wrap"><div><div class="crumbs"><a href="/">Home</a> / Platform</div><h1 style="font-size:clamp(38px,5vw,60px)">One platform for the whole practice</h1><p class="lead">Six products that would each be a company on their own, built as one.</p><div class="btn-row"><a class="btn btn-cta" href="/demo">Book a demo</a><a class="btn btn-ghost" href="/try">Try the demo</a></div></div><div class="studio-stage">{studio("owner")}</div></div></section>
