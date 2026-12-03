@@ -1,4 +1,5 @@
 import { NAMES, PET_NAMES, SPECIALTIES } from "./specialties";
+import { buildAsc } from "./asc";
 import type {
   Appointment, BankAccount, Bill, BookingSource, Campaign, Claim, ClaimStatus, DispenseOrder, Message, Patient,
   LabOrder, LabResultLine, Payment, PracticeData, Prescription, Product, SpecialtyId, SpendTxn, Task, Thread, VisitNote,
@@ -43,6 +44,13 @@ const LAB_SEEDS: Record<SpecialtyId, LabSeed[]> = {
     { test: "Heartworm antigen (4Dx)", lines: [L("Heartworm", "Negative", "Negative"), L("Lyme", "Negative", "Negative")] },
     { test: "Urinalysis with culture", lines: [] },
   ],
+  "surgery-center": [
+    { test: "Optical biometry, right eye", lines: [L("Axial length", "23.62 mm", "22.0-24.5"), L("K1 / K2", "43.25 / 44.75 D", "41-46"), L("Corneal astigmatism", "1.50 D at 92°", "<0.75 D", "H"), L("Suggested IOL", "Toric T3, +21.0 D", "Target plano")] },
+    { test: "Pre-op ECG", lines: [L("Rhythm", "Sinus rhythm, 72 bpm", "Normal"), L("QTc", "438 ms", "<450")] },
+    { test: "Basic metabolic panel", lines: [L("Glucose", "142 mg/dL", "70-99", "H"), L("Potassium", "4.1 mmol/L", "3.5-5.1"), L("Creatinine", "0.98 mg/dL", "0.6-1.2")] },
+    { test: "PT/INR", lines: [L("INR", "1.1", "0.8-1.2")] },
+    { test: "Endothelial cell count, left eye", lines: [] },
+  ],
 };
 
 /** Medications that match the problem list, so the chart tells one consistent story. */
@@ -51,6 +59,7 @@ const MED_FOR: [RegExp, RegExp][] = [
   [/hypothyroid|hashimoto|thyroid/i, /levothyroxine|armour/i], [/depress|anxiety/i, /sertraline/i], [/acne/i, /tretinoin|doxycycline|spironolactone/i],
   [/psoriasis/i, /clobetasol/i], [/dermatitis|eczema/i, /dupilumab|clobetasol/i], [/iron|anemia|fatigue/i, /iron/i], [/vitamin d/i, /vitamin d/i],
   [/atopic|allerg|pruritus/i, /apoquel/i], [/arthritis|osteo/i, /carprofen/i], [/kidney|renal/i, /renal diet/i],
+  [/glaucoma/i, /latanoprost|timolol/i],
 ];
 function medsFor(problems: { label: string }[], meds: string[], r: () => number) {
   const out = new Set<string>();
@@ -102,20 +111,23 @@ export function generate(specialty: SpecialtyId): PracticeData {
   // ---------- patients
   const patients: Patient[] = [];
   const usedNames = new Set<string>(cfg.providers.map((x) => x.name.split(" ").slice(-1)[0]));
-  for (let i = 0; i < 36; i++) {
+  // A surgery center sees far more people, mostly once or twice (one case per eye).
+  const asc = specialty === "surgery-center";
+  const usedFull = new Set<string>();
+  for (let i = 0; i < (asc ? 220 : 36); i++) {
     const sex: "F" | "M" = cfg.id === "med-spa" ? (r() < 0.85 ? "F" : "M") : r() < 0.55 ? "F" : "M";
     let first = "", last = "", full = "";
     do {
       first = pick(sex === "F" ? NAMES.FIRST_F : NAMES.FIRST_M);
       last = pick(NAMES.LAST);
       full = `${first} ${last}`;
-    } while (usedNames.has(first) || usedNames.has(last));
+    } while (asc ? usedFull.has(full) || usedNames.has(last) && cfg.providers.some((x) => x.name.endsWith(last)) : usedNames.has(first) || usedNames.has(last));
     // No repeated first or last names: a real panel of 36 rarely has two Kims.
-    usedNames.add(first); usedNames.add(last);
+    usedNames.add(first); usedNames.add(last); usedFull.add(full);
     const sp = cfg.species ? pick(cfg.species) : undefined;
     const petName = isVet ? PET_NAMES[i % PET_NAMES.length] : "";
     const name = isVet ? `${petName} ${last}` : full;
-    const age = isVet ? int(1, 14) : cfg.id === "med-spa" ? int(26, 62) : int(19, 81);
+    const age = isVet ? int(1, 14) : cfg.id === "med-spa" ? int(26, 62) : asc ? int(56, 89) : int(19, 81);
     const nProb = int(1, 3);
     const problems = [...cfg.diagnoses].sort(() => r() - 0.5).slice(0, nProb);
     const status: Patient["status"] = i < 4 ? "new" : r() < 0.2 ? "lapsed" : "active";
@@ -187,10 +199,13 @@ export function generate(specialty: SpecialtyId): PracticeData {
     const dow = date.getDay();
     if (dow === 0 || (dow === 6 && cfg.kind === "insurance")) continue;
     for (const prov of cfg.providers) {
+      // Surgeons keep their own room so a day's cases never overlap; Procedure 2 is the open block.
+      if (cfg.blockDays && !cfg.blockDays[prov.id]?.includes(dow)) continue;
+      const vts = cfg.visitTypesFor?.[prov.id]?.map((n) => cfg.visitTypes.find((v) => v.name === n)!) ?? cfg.visitTypes;
       let t = 8 * 60 + (prov.id === "p2" ? 30 : 0);
       const end = dow === 6 ? 13 * 60 : 17 * 60;
       while (t < end) {
-        const vt = pick(cfg.visitTypes);
+        const vt = pick(vts);
         const fill = d < 0 ? 0.62 : d === 0 ? 0.6 : Math.max(0.2, 0.55 - d * 0.03);
         if (r() < fill && t + vt.minutes <= end) {
           const pt = pick(patients);
@@ -204,7 +219,7 @@ export function generate(specialty: SpecialtyId): PracticeData {
           }
           appointments.push({
             id: id("ap"), patientId: pt.id, providerId: prov.id, start: startD.toISOString(), minutes: vt.minutes, type: vt.name,
-            status, source: r() < 0.45 ? "Front desk" : pick(sources), room: pick(rooms),
+            status, source: asc ? (r() < 0.8 ? "Front desk" : "Patient portal") : r() < 0.45 ? "Front desk" : pick(sources), room: asc ? ({ p1: "OR 1", p2: "OR 2", p3: "Procedure 1" } as Record<string, string>)[prov.id] : pick(rooms),
           });
           t += vt.minutes;
         } else {
@@ -218,14 +233,37 @@ export function generate(specialty: SpecialtyId): PracticeData {
   const todays = appointments.filter((a) => startOfDay(new Date(a.start)).getTime() === today.getTime());
   // The next visit up is the one the sample scribe recording is about, so give it the patient whose chart matches.
   const upcomingToday = todays.filter((a) => a.status === "scheduled" || a.status === "checked-in" || a.status === "in-room").sort((a, b) => a.start.localeCompare(b.start));
-  if (upcomingToday[0]) { upcomingToday[0].patientId = "pt5"; upcomingToday[0].type = cfg.visitTypes[cfg.kind === "insurance" ? 1 : 0].name; }
-  if (upcomingToday[1]) upcomingToday[1].patientId = "pt1";
-  if (upcomingToday[2]) { upcomingToday[2].patientId = "pt6"; upcomingToday[2].source = "Partner AI assistant"; }
-  const HERO: Record<SpecialtyId, RegExp> = { "primary-care": /diabetes|hypertension/i, dermatology: /acne|rosacea/i, "med-spa": /glabellar|photodamage/i, "functional-medicine": /iron|vitamin d|fatigue/i, veterinary: /otitis|atopic/i };
+  if (specialty === "surgery-center") {
+    // The hero is the next cataract case in Dr. Kessler's room; the sample pre-op recording is about her.
+    const h = upcomingToday.find((a) => a.providerId !== "p3");
+    if (h) { upcomingToday.splice(upcomingToday.indexOf(h), 1); upcomingToday.unshift(h); h.type = "Cataract surgery"; h.minutes = 20; }
+  }
+  if (upcomingToday[0]) { upcomingToday[0].patientId = "pt5"; if (specialty !== "surgery-center") upcomingToday[0].type = cfg.visitTypes[cfg.kind === "insurance" ? 1 : 0].name; }
+  if (asc) {
+    // One case per patient per day; a second cataract case comes two to five weeks after the first, on the other eye.
+    const pool = patients.filter((p) => p.id !== "pt5");
+    const last = new Map<string, { at: number; n: number }>();
+    const hero = upcomingToday[0];
+    let k = 0;
+    for (const a of [...appointments].sort((x, y) => x.start.localeCompare(y.start))) {
+      if (a === hero) continue;
+      const t = +new Date(a.start);
+      const ok = (p: Patient) => { const l = last.get(p.id); return !l || (l.n < 2 && t - l.at >= 14 * DAY); };
+      let pt = /cataract/i.test(a.type) ? pool.find((p) => { const l = last.get(p.id); return l && ok(p) && t - l.at <= 35 * DAY && r() < 0.5; }) : undefined;
+      for (let tries = 0; !pt && tries < pool.length; tries++) { const c = pool[(k++) % pool.length]; if (ok(c)) pt = c; }
+      pt ??= pool[(k++) % pool.length];
+      a.patientId = pt.id;
+      const l = last.get(pt.id); last.set(pt.id, { at: t, n: (l?.n ?? 0) + 1 });
+    }
+  }
+  if (upcomingToday[1] && !asc) upcomingToday[1].patientId = "pt1";
+  if (upcomingToday[2] && !asc) { upcomingToday[2].patientId = "pt6"; upcomingToday[2].source = "Partner AI assistant"; }
+  const HERO: Record<SpecialtyId, RegExp> = { "primary-care": /diabetes|hypertension/i, dermatology: /acne|rosacea/i, "med-spa": /glabellar|photodamage/i, "functional-medicine": /iron|vitamin d|fatigue/i, veterinary: /otitis|atopic/i, "surgery-center": /nuclear cataract, right|diabetes|hypertension/i };
   const hero = patients.find((x) => x.id === "pt5");
   if (hero) {
     hero.problems = cfg.diagnoses.filter((d) => HERO[specialty].test(d.label)).slice(0, 3);
     hero.meds = medsFor(hero.problems, cfg.meds, () => 0.9);
+    if (specialty === "surgery-center") hero.meds = ["Tamsulosin 0.4 mg nightly", ...hero.meds];
     if (specialty === "primary-care") hero.meds = hero.meds.map((m) => (/metformin/i.test(m) ? "Metformin 500 mg BID" : m));
     if (hero.status === "new") { hero.status = "active"; hero.tags = hero.tags.filter((t) => t !== "New"); }
     if (!hero.lastVisit) hero.lastVisit = daysAgo(92);
@@ -431,8 +469,10 @@ export function generate(specialty: SpecialtyId): PracticeData {
     { at: new Date(Date.now() - 95 * 60000).toISOString(), text: `Win-back campaign booked ${campaigns[0].stats?.booked ?? 4} visits`, module: "CRM" },
   ];
 
-  return {
+  const out: PracticeData = {
     specialty, practice: cfg.practice, kind: cfg.kind, providers: cfg.providers, visitTypes: cfg.visitTypes, products, patients, appointments,
     threads, claims, payments, campaigns, prescriptions, labs, orders, bills, accounts, spend, tasks, activity,
   };
+  if (specialty === "surgery-center") out.asc = buildAsc(out, r);
+  return out;
 }

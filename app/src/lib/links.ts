@@ -7,7 +7,7 @@ import type { SpecialtyId } from "./types";
 export const LINK_KINDS = ["p", "book", "pay", "intake", "msg"] as const;
 export type LinkKind = (typeof LINK_KINDS)[number];
 
-const CODE: Record<SpecialtyId, string> = { "primary-care": "pc", dermatology: "de", "med-spa": "ms", "functional-medicine": "fm", veterinary: "vt" };
+const CODE: Record<SpecialtyId, string> = { "primary-care": "pc", dermatology: "de", "med-spa": "ms", "functional-medicine": "fm", veterinary: "vt", "surgery-center": "sc" };
 const FROM_CODE = Object.fromEntries(Object.entries(CODE).map(([k, v]) => [v, k])) as Record<string, SpecialtyId>;
 
 export const encodeRef = (id: string, s: SpecialtyId) => `${id}.${CODE[s]}`;

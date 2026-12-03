@@ -1108,3 +1108,54 @@ ul.irows { list-style: none; margin: 0; padding: 0 }
 .lc-dot { position: absolute; width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%; background: #fff; border: 2.5px solid #5B7BF0; pointer-events: none }
 .line-chart svg { height: var(--lc-h, 260px) }
 .lc-plot { position: relative; height: var(--lc-h, 260px) } .lc-plot svg { height: 100% }
+
+/* ---------- SURGERY CENTER ---------- */
+.stack.s12 > * + * { margin-top: 12px } .stack.s8 > * + * { margin-top: 8px }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0 }
+.r { text-align: right } .mono { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .95em }
+.ok-t { color: var(--ok) } .bad-t { color: var(--bad) }
+.callout { padding: 10px 12px; border-radius: 10px; background: var(--tint); font-size: 13px; line-height: 1.45 }
+.callout.warn { background: var(--warn2); color: var(--warn) } .callout.bad { background: var(--bad2); color: var(--bad); margin-top: 12px }
+table.mini { font-size: 13px } table.mini th, table.mini td { padding: 6px 8px 6px 0 }
+.or-lanes { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; align-items: start }
+.or-lane { padding: 14px }
+.or-head h3 { font-size: 16px; font-weight: 600 }
+.or-head { padding-bottom: 10px; margin-bottom: 10px; border-bottom: 1px solid var(--line) }
+.or-use { display: flex; align-items: center; gap: 8px; margin-top: 8px } .or-use .bar { flex: 1 }
+.or-cases { display: flex; flex-direction: column; gap: 8px }
+.or-case { display: flex; flex-direction: column; gap: 4px; padding: 10px 12px; border: 1px solid var(--line); border-left: 3px solid var(--line2); border-radius: 10px; color: inherit; text-decoration: none; background: var(--white) }
+.or-case:hover { border-color: var(--act) }
+.or-case.st-in-or { border-left-color: var(--warn) } .or-case.st-pacu { border-left-color: var(--lab) } .or-case.st-pre-op { border-left-color: var(--act) }
+.or-case.st-discharged { border-left-color: var(--ok); background: var(--paper) } .or-case.st-transferred { border-left-color: var(--bad) }
+.prep-row { display: flex; align-items: flex-start; gap: 12px }
+.cost-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; padding: 10px; border-radius: 10px; background: var(--sand, #F4F3EF) }
+.cost-row > div { display: flex; flex-direction: column; gap: 2px }
+.case-title { font-size: 22px; font-weight: 600; letter-spacing: -.02em; margin: 0 0 4px }
+.stepper { list-style: none; padding: 0; margin: 16px 0 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px }
+.stepper li { display: flex; flex-direction: column; gap: 2px; padding-top: 10px; border-top: 3px solid var(--line) }
+.stepper li.done { border-top-color: var(--act) }
+.stepper li[aria-current="step"] { border-top-color: var(--warn) }
+.stepper .dot { display: none }
+.op-note { line-height: 1.5 }
+@media (max-width: 640px) {
+  .cost-row { grid-template-columns: repeat(2, 1fr) }
+  .stepper { grid-template-columns: repeat(5, minmax(0, 1fr)) } .stepper .small { font-size: 11.5px }
+  .prep-row { flex-direction: column }
+}
+/* Lobby board: large type, readable across a waiting room. */
+.tracker { min-height: 100vh; padding: 28px clamp(16px, 4vw, 48px); background: var(--paper); color: var(--ink) }
+.tr-head { display: flex; align-items: center; gap: 18px; flex-wrap: wrap }
+.tr-head h1 { font-size: clamp(22px, 3vw, 34px); font-weight: 600; letter-spacing: -.02em; margin: 0 }
+.tr-head p { margin: 4px 0 0; color: var(--mute); font-size: 15px }
+.tr-clock { font-size: clamp(24px, 3vw, 36px); font-weight: 600; font-variant-numeric: tabular-nums }
+.tr-legend { list-style: none; display: flex; flex-wrap: wrap; gap: 10px; padding: 0; margin: 20px 0 }
+.tr-st { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px; font-weight: 600; font-size: 15px }
+.tr-st.s-pre-op { background: var(--tint, #EAF0FE); color: var(--act) } .tr-st.s-in-or { background: var(--warn2); color: var(--warn) }
+.tr-st.s-pacu { background: var(--lab-bg); color: var(--lab) } .tr-st.s-discharged { background: var(--ok2); color: var(--ok) } .tr-st.s-transferred { background: var(--bad2); color: var(--bad) }
+.tr-table { width: 100%; border-collapse: collapse; font-size: clamp(15px, 1.6vw, 20px) }
+.tr-table th { text-align: left; font-size: 13px; text-transform: uppercase; letter-spacing: .1em; color: var(--mute); padding: 8px 10px; border-bottom: 1px solid var(--line) }
+.tr-table td { padding: 12px 10px; border-bottom: 1px solid var(--line) }
+.tr-code { font-size: clamp(22px, 2.6vw, 32px); font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: .04em }
+.tr-foot, .tr-none { margin-top: 20px; color: var(--mute); font-size: 14px }
+.tr-empty { padding: 40px; text-align: center }
+@media (max-width: 640px) { .tr-table th:nth-child(3), .tr-table td:nth-child(3) { display: none } }
