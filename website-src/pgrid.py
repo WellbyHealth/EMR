@@ -53,7 +53,7 @@ FEAT = {
 def _svg(k, cls="pg-ic", w=22):
     return f'<svg class="{cls}" viewBox="0 0 24 24" width="{w}" height="{w}" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{I[k]}</svg>'
 
-V_EHR = '''<div class="pv pv-ehr"><div class="pv-top"><span class="pv-av">OK</span><div><b>Omar Kim</b><small>Follow-up · Room 2</small></div><span class="pv-rec"><i></i>Listening</span></div>
+V_EHR = '''<div class="pv pv-ehr"><div class="pv-top"><span class="pv-av">RN</span><div><b>Rafael Nakamura</b><small>Follow-up · Room 1</small></div><span class="pv-rec"><i></i>Listening</span></div>
 <div class="pv-wave" aria-hidden="true">''' + "".join(f'<i style="--d:{(i*53)%9/10}s"></i>' for i in range(22)) + '''</div>
 <ul class="pv-lines"><li><span>A1c</span>7.1% <em>from 7.8%</em></li><li><span>BP</span>134/84</li><li><span>Dx</span><code>E11.9</code><code>R53.83</code></li></ul></div>'''
 
@@ -73,7 +73,7 @@ V_RCM = '''<div class="pv pv-rcm"><div class="pv-oh"><b>CLM-2471 · Aetna</b><sp
 TILES = {"ehr": ("Chart and scribe", "t-ehr", V_EHR, "/platform/ehr"), "inbox": ("Patient inbox", "sms", V_INBOX, "/platform/crm"),
          "ops": ("Agents and ops", "ask", V_OPS, "/platform/ai-assistant"), "rcm": ("Billing and claims", "claims", V_RCM, "/platform/rcm")}
 
-def pgrid():
+def pgrid(head=None, sec='fsec pgrid-sec', note=True):
     # 8 x 6 grid; the middle 4 x 4 holds the tiles. Each quadrant's 8 outer cells belong to the tile beside them.
     quad = {(0, 0): "ehr", (0, 1): "inbox", (1, 0): "ops", (1, 1): "rcm"}
     used = {k: 0 for k in FEAT}
@@ -88,8 +88,9 @@ def pgrid():
     for (rr, cc), cat in quad.items():
         name, ic, v, href = TILES[cat]
         tiles += f'<a class="pg-t" data-cat="{cat}" href="{href}" style="grid-row:{2 + rr*2} / span 2;grid-column:{3 + cc*2} / span 2"><div class="pg-v">{v}</div><b class="pg-n">{_svg(ic, "pg-ti", 26)}{name}</b></a>'
-    return f'''<section class="fsec pgrid-sec"><div class="wrap">
-<h2 class="pg-h">Thirty-two things your practice does every week,<br class="m-hide"> <span class="u-subtle">all on the same chart.</span></h2>
+    h = head if head is not None else '<h2 class="pg-h">Thirty-two things your practice does every week,<br class="m-hide"> <span class="u-subtle">all on the same chart.</span></h2>'
+    return f'''<section class="{sec}"><div class="wrap">
+{h}
 <div class="pg" data-pgrid><ul class="pg-cells" aria-label="Features">{cells}</ul>{tiles}</div>
-<p class="pg-note">Every item on this grid is in the app today.</p>
+{"<p class=pg-note>Every item on this grid is in the app today.</p>" if note else ""}
 </div></section>'''

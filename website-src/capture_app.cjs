@@ -8,9 +8,9 @@ const OUT = '/tmp/ariya-cap';
 require('fs').mkdirSync(OUT, { recursive: true });
 const sizes = {d:[1512,956,2], t:[1376,1008,2], m:[402,812,3], i:[1600,874,2.8], s:[1600,874,3.2]};  // device screen minus the menu or status bar capture_app.py draws
 const shots = {
-  today:['/'], chart:['/patients/pt9'], schedule:['/schedule'], inbox:['/inbox'], rcm:['/rcm'], crm:['/crm'],
-  pharmacy:['/pharmacy'], finance:['/finance'], owner:['/owner'],
-  visit:['/', async p => { await p.goto(B + await p.locator('a[href^="/visit/"]', {hasText: 'Start visit'}).first().getAttribute('href'), {waitUntil:'networkidle'}); await p.waitForTimeout(800); await p.getByRole('button',{name:'Start listening'}).click(); for (let i=0;i<120;i++){ await p.waitForTimeout(1000); const e = p.getByRole('button',{name:/End (visit|and draft)/i}); if (await e.count() && await e.isEnabled()) { const done = await p.locator('text=/Sign|Assessment/').count(); if (i>25) { await e.click(); break; } } } await p.waitForTimeout(8000); await p.evaluate(()=>window.scrollTo(0,0)); }],
+  today:['/'], chart:['/patients/pt9'], schedule:['/schedule'], inbox:['/inbox', async p => { if (p.viewportSize().width < 500) return; const t = p.getByText('Tamara Diaz').first(); if (await t.count()) { await t.click(); await p.waitForTimeout(700); } }], rcm:['/rcm'], crm:['/crm'],
+  pharmacy:['/pharmacy'], results:['/results'], finance:['/finance'], owner:['/owner'],
+  visit:['/', async p => { await p.locator('a[href^="/visit/"]').first().click(); await p.waitForURL(/visit/); await p.waitForTimeout(1500); await p.getByRole('button',{name:/^Start/}).first().click(); await p.waitForTimeout(11000); await p.getByRole('button',{name:/Finish/}).first().click(); await p.waitForTimeout(7000); await p.evaluate(()=>window.scrollTo(0,0)); }],
   ask:['/', async p => { await p.keyboard.press('Control+j'); await p.waitForTimeout(600); await p.getByRole('button',{name:'Which claims were denied and how do we fix them?'}).click(); await p.waitForTimeout(6000); }],
 };
 const only = process.argv[2] && process.argv[2] !== 'all' ? process.argv[2] : null, kinds = process.argv[3];
