@@ -13,7 +13,7 @@ import { Avatar } from "./ui";
 import { BrandIcon, BrandLogo } from "@/components/Brand";
 
 export function Shell({ children }: { children: React.ReactNode }) {
-  const { data, specialty, setSpecialty, setAskOpen, toastMsg } = useStore();
+  const { data, specialty, setSpecialty, setAskOpen } = useStore();
   const path = usePathname();
   const router = useRouter();
   const [menu, setMenu] = useState(false);
@@ -72,7 +72,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
       <>
         {children}
         <AskDrawer />
-        <div className="toast-live" role="status" aria-live="polite">{toastMsg && <div className="toast">{toastMsg}</div>}</div>
+        <Toast />
       </>
     );
   }
@@ -172,7 +172,21 @@ export function Shell({ children }: { children: React.ReactNode }) {
         </button>
       </nav>
       <AskDrawer />
-      <div className="toast-live" role="status" aria-live="polite">{toastMsg && <div className="toast">{toastMsg}</div>}</div>
+      <Toast />
+    </div>
+  );
+}
+
+function Toast() {
+  const { toastMsg, toastAction, dismissToast } = useStore();
+  return (
+    <div className="toast-live" role="status" aria-live="polite">
+      {toastMsg && (
+        <div className="toast">
+          <span>{toastMsg}</span>
+          {toastAction && <button className="toast-act" onClick={() => { toastAction.run(); dismissToast(); }}>{toastAction.label}</button>}
+        </div>
+      )}
     </div>
   );
 }

@@ -1,13 +1,14 @@
 "use client";
 
 import Link from "next/link";
-import { use, useState } from "react";
+import { use, useEffect, useState } from "react";
 import { useStore } from "@/lib/store";
 import { shortLink } from "@/lib/links";
 import { recordPayment } from "@/lib/ledger";
 import { SPECIALTIES } from "@/lib/specialties";
 import { ago, date, money, time, uid } from "@/lib/format";
-import { Avatar, AiChip, ChannelPill } from "@/components/ui";
+import { Avatar, AiChip, CHANNEL_ICON, ChannelPill, EmptyState, StatusPill, channelLabel, label } from "@/components/ui";
+import { isToday } from "@/lib/format";
 import { Icon } from "@/components/Icon";
 
 type Tab = "timeline" | "chart" | "billing" | "orders";
@@ -16,14 +17,29 @@ export default function PatientPage({ params }: { params: Promise<{ id: string }
   const { id } = use(params);
   const { data, specialty, update, toast, ask } = useStore();
   const cfg = SPECIALTIES[specialty];
-  const [tab, setTab] = useState<Tab>("timeline");
+  const [tab, setTabState] = useState<Tab>("timeline");
+  const [all, setAll] = useState(false);
+  const [kind, setKind] = useState<"all" | "visits" | "messages" | "billing" | "rx">("all");
+  // Keep the open tab in the address, so Back and shared links return to the same place.
+  useEffect(() => {
+    const t = new URLSearchParams(window.location.search).get("tab") as Tab | null;
+    if (t && ["timeline", "chart", "billing", "orders"].includes(t)) setTabState(t);
+  }, []);
+  const setTab = (t: Tab) => {
+    setTabState(t);
+    const u = new URL(window.location.href);
+    if (t === "timeline") u.searchParams.delete("tab"); else u.searchParams.set("tab", t);
+    window.history.replaceState(window.history.state, "", u);
+  };
   const [openNote, setOpenNote] = useState<string | null>(null);
   const p = data.patients.find((x) => x.id === id);
-  if (!p) return <div className="page"><div className="empty">Not found. <Link href="/patients" className="b">Back to list</Link></div></div>;
+  if (!p) return <div className="page"><EmptyState icon="patients" title="We couldn't find that record" hint="It may belong to another practice type, or the sample data was reset." action={<Link href="/patients" className="btn sm">Back to the list</Link>} /></div>;
 
   const prov = (pid: string) => data.providers.find((x) => x.id === pid)?.name ?? "";
   const appts = data.appointments.filter((a) => a.patientId === p.id).sort((a, b) => b.start.localeCompare(a.start));
   const upcoming = appts.filter((a) => new Date(a.start).getTime() > Date.now() && a.status === "scheduled").reverse();
+  // A visit happening today (checked in, in the room, or later today) is the one to start.
+  const todayVisit = appts.filter((a) => isToday(a.start) && (a.status === "in-room" || a.status === "checked-in" || a.status === "scheduled")).sort((a, b) => a.start.localeCompare(b.start))[0];
   const threads = data.threads.filter((t) => t.patientId === p.id);
   const claims = data.claims.filter((c) => c.patientId === p.id);
   const pays = data.payments.filter((x) => x.patientId === p.id);
@@ -31,16 +47,17 @@ export default function PatientPage({ params }: { params: Promise<{ id: string }
   const orders = data.orders.filter((x) => x.patientId === p.id);
   const contactName = p.pet ? p.pet.owner : p.name;
 
-  type Ev = { at: string; icon: string; color: string; title: string; sub: string; href?: string; ai?: boolean };
+  type Ev = { at: string; icon: string; color: string; title: string; sub: string; href?: string; ai?: boolean; kind: "visits" | "messages" | "billing" | "rx" };
   const events: Ev[] = [
-    ...appts.filter((a) => new Date(a.start).getTime() <= Date.now()).map((a) => ({ at: a.start, icon: "VI", color: "var(--peri3)", title: `${a.type} with ${prov(a.providerId)}`, sub: `${a.status === "no-show" ? "No-show" : "Visit completed"} · booked via ${a.source}` })),
-    ...p.notes.map((n) => ({ at: n.date, icon: "NT", color: "var(--mint2)", title: `Visit note ${n.signed ? "signed" : "draft"}`, sub: n.sections[2]?.body.slice(0, 90) ?? "", ai: n.aiDrafted })),
-    ...threads.flatMap((t) => t.messages.map((m) => ({ at: m.at, icon: m.channel.slice(0, 2).toUpperCase(), color: m.dir === "internal" ? "var(--warn2)" : "var(--blush)", title: `${m.dir === "in" ? "From" : m.dir === "out" ? "To" : "Note by"} ${m.dir === "in" ? m.author : m.dir === "out" ? contactName : m.author}: ${m.channel}`, sub: m.body.slice(0, 110), href: `/inbox?t=${t.id}`, ai: m.ai }))),
-    ...claims.flatMap((c) => c.history.map((h) => ({ at: h.at, icon: "CL", color: "var(--sand)", title: `Claim ${c.id} · ${c.payer}`, sub: h.text, href: `/rcm?c=${c.id}` }))),
-    ...pays.map((x) => ({ at: x.at, icon: "$", color: "var(--ok2)", title: `Payment ${money(x.amount, true)}`, sub: `${x.kind} · ${x.method}` })),
-    ...rxs.map((x) => ({ at: x.at, icon: "RX", color: "var(--peri3)", title: `Prescription ${x.status}: ${x.drug}`, sub: `${x.sig} · ${x.pharmacy}` })),
-    ...orders.map((o) => ({ at: o.at, icon: "OR", color: "var(--mint2)", title: `Dispensary order ${o.id} ${o.status}`, sub: o.items.map((it) => data.products.find((pr) => pr.id === it.productId)?.name).join(", ") })),
+    ...appts.filter((a) => new Date(a.start).getTime() <= Date.now()).map((a) => ({ kind: "visits" as const, at: a.start, icon: "visit", color: "var(--peri3)", title: `${a.type} with ${prov(a.providerId)}`, sub: `${a.status === "no-show" ? "No-show" : "Visit completed"} · booked via ${a.source}` })),
+    ...p.notes.map((n) => ({ kind: "visits" as const, at: n.date, icon: "note", color: "var(--mint2)", title: `Visit note ${n.signed ? "signed" : "draft"}`, sub: n.sections[2]?.body.slice(0, 90) ?? "", ai: n.aiDrafted })),
+    ...threads.flatMap((t) => t.messages.map((m) => ({ kind: "messages" as const, at: m.at, icon: CHANNEL_ICON[m.channel], color: m.dir === "internal" ? "var(--warn2)" : "var(--blush)", title: `${m.dir === "in" ? "From" : m.dir === "out" ? "To" : "Note by"} ${m.dir === "in" ? m.author : m.dir === "out" ? contactName : m.author} · ${channelLabel(m.channel)}`, sub: m.body.slice(0, 110), href: `/inbox?t=${t.id}`, ai: m.ai }))),
+    ...claims.flatMap((c) => c.history.map((h) => ({ kind: "billing" as const, at: h.at, icon: "claim", color: "var(--sand)", title: `Claim ${c.id} · ${c.payer}`, sub: h.text, href: `/rcm?c=${c.id}` }))),
+    ...pays.map((x) => ({ kind: "billing" as const, at: x.at, icon: "dollar", color: "var(--ok2)", title: `Payment ${money(x.amount, true)}`, sub: `${x.kind} · ${x.method}` })),
+    ...rxs.map((x) => ({ kind: "rx" as const, at: x.at, icon: "pill", color: "var(--peri3)", title: `Prescription ${label(x.status).toLowerCase()}: ${x.drug}`, sub: `${x.sig} · ${x.pharmacy}` })),
+    ...orders.map((o) => ({ kind: "rx" as const, at: o.at, icon: "box", color: "var(--mint2)", title: `Dispensary order ${o.id} ${o.status}`, sub: o.items.map((it) => data.products.find((pr) => pr.id === it.productId)?.name).join(", ") })),
   ].sort((a, b) => b.at.localeCompare(a.at));
+  const shown = kind === "all" ? events : events.filter((e) => e.kind === kind);
 
   function textToPay() {
     update((d) => {
@@ -64,6 +81,10 @@ export default function PatientPage({ params }: { params: Promise<{ id: string }
 
   return (
     <div className="page stack s16">
+      <Link href="/patients" className="crumb"><Icon name="back" size={16} /> {cfg.kind === "vet" ? "Patients" : cfg.patientWord === "client" ? "Clients" : "Patients"}</Link>
+      {p.allergies.length > 0 && (
+        <div className="allergy-bar" role="note"><Icon name="alert" size={18} /><span><b>Allergies:</b> {p.allergies.join(", ")}</span></div>
+      )}
       <div className="card">
         <div className="row wrap sb">
           <div className="row">
@@ -77,15 +98,14 @@ export default function PatientPage({ params }: { params: Promise<{ id: string }
                 <span className="pill">{p.membership ?? p.payer}</span>
                 {p.memberId && <span className="pill">ID {p.memberId}</span>}
                 {p.tags.map((t) => <span key={t} className="pill peri">{t}</span>)}
-                {p.allergies.map((a) => <span key={a} className="pill bad">Allergy: {a}</span>)}
                 {!p.consentMarketing && <span className="pill warn">No marketing consent</span>}
               </div>
             </div>
           </div>
           <div className="row wrap">
+            {todayVisit && <Link className="btn cta" href={`/visit/${todayVisit.id}`}><Icon name="mic" /> Start visit, {time(todayVisit.start)}</Link>}
             <Link className="btn" href={`/inbox?p=${p.id}`}><Icon name="send" /> Message</Link>
             <Link className="btn" href={`/schedule?book=${p.id}`}><Icon name="plus" /> Book</Link>
-            {upcoming[0] && <Link className="btn cta" href={`/visit/${upcoming[0].id}`}><Icon name="mic" /> Start visit</Link>}
             <button className="btn" onClick={async () => { const url = shortLink("p", p.id, specialty); try { await navigator.clipboard.writeText(url); toast("Patient app link copied"); } catch { toast(url); } }}><Icon name="phoneapp" /> Copy app link</button>
             <button className="btn peri" onClick={() => ask(`Summarize everything about ${p.name}: clinical, messages, billing, and what we should do next.`)}>✦ Summarize</button>
           </div>
@@ -101,28 +121,42 @@ export default function PatientPage({ params }: { params: Promise<{ id: string }
         <div className="card kpi"><span className="l">Lifetime value</span><span className="v" style={{ fontSize: 20 }}>{money(p.ltv)}</span><span className="d muted">{appts.filter((a) => a.status === "done").length} visits</span></div>
       </div>
 
-      <div className="tabs">
+      <div className="tabs" role="tablist" aria-label="Record">
         {(["timeline", "chart", "billing", "orders"] as Tab[]).map((t) => (
-          <button key={t} className={tab === t ? "on" : ""} onClick={() => setTab(t)}>
+          <button key={t} role="tab" aria-selected={tab === t} className={tab === t ? "on" : ""} onClick={() => setTab(t)}>
             {t === "timeline" ? "Timeline" : t === "chart" ? "Chart & notes" : t === "billing" ? (cfg.kind === "insurance" ? "Claims & payments" : "Payments") : "Rx & orders"}
+            <span className="tab-n">{t === "timeline" ? events.length : t === "chart" ? p.notes.length : t === "billing" ? claims.length + pays.length : rxs.length + orders.length}</span>
           </button>
         ))}
       </div>
 
+      {tab === "timeline" && threads.some((t) => t.status === "open") && (
+        <div className="card">
+          <div className="ch"><h2>Open conversations</h2><Link className="btn sm" href={`/inbox?p=${p.id}`}>Open in Inbox</Link></div>
+          <div className="list">{threads.filter((t) => t.status === "open").map((t) => <Link key={t.id} href={`/inbox?t=${t.id}`} className="row sb"><span className="row"><ChannelPill ch={t.messages[t.messages.length - 1].channel} /> {t.subject}{t.priority === "high" && <span className="pill bad">Urgent</span>}</span><span className="tiny muted">{ago(t.messages[t.messages.length - 1].at)}</span></Link>)}</div>
+        </div>
+      )}
+
       {tab === "timeline" && (
         <div className="card">
-          <div className="ch"><h2>Everything, in one timeline</h2><span className="muted small">{events.length} events</span></div>
+          <div className="ch"><h2>Everything, in one timeline</h2><span className="muted small">{shown.length} of {events.length}</span></div>
+          <div className="seg" style={{ marginBottom: 6 }} aria-label="Show">
+            {([["all", "All"], ["visits", "Visits & notes"], ["messages", "Messages"], ["billing", "Billing"], ["rx", "Rx & orders"]] as const).map(([k, l]) => (
+              <button key={k} className={kind === k ? "on" : ""} aria-pressed={kind === k} onClick={() => setKind(k)}>{l}</button>
+            ))}
+          </div>
           <div className="timeline">
-            {upcoming.slice(0, 2).map((a) => (
+            {(kind === "all" || kind === "visits") && upcoming.slice(0, 2).map((a) => (
               <div key={a.id}>
-                <span className="tico" style={{ background: "var(--ink)", color: "var(--paper)" }}>UP</span>
+                <span className="tico" style={{ background: "var(--ink)", color: "var(--paper)" }}><Icon name="today" size={15} /></span>
                 <div><div className="b small">Upcoming: {a.type} with {prov(a.providerId)}</div><div className="tiny muted">{date(a.start, { weekday: "long", month: "short", day: "numeric" })} at {time(a.start)} · booked via {a.source}</div>{a.intake && <div className="tiny">Intake: {a.intake.reason || "no reason given"}</div>}</div>
-                <span className="row">{a.intake && <span className="pill teal">Intake ✓</span>}<span className="pill">{a.status}</span></span>
+                <span className="row">{a.intake && <span className="pill teal">Intake ✓</span>}<StatusPill s={a.status} /></span>
               </div>
             ))}
-            {events.map((e, i) => (
+            {shown.length === 0 && <EmptyState title="Nothing here yet" hint="Switch to All to see the whole record." />}
+            {(all ? shown : shown.slice(0, 15)).map((e, i) => (
               <div key={i}>
-                <span className="tico" style={{ background: e.color }}>{e.icon}</span>
+                <span className="tico" style={{ background: e.color }}><Icon name={e.icon} size={15} /></span>
                 <div>
                   <div className="b small">{e.href ? <Link href={e.href}>{e.title}</Link> : e.title} {e.ai && <AiChip />}</div>
                   <div className="tiny muted">{e.sub}</div>
@@ -131,6 +165,7 @@ export default function PatientPage({ params }: { params: Promise<{ id: string }
               </div>
             ))}
           </div>
+          {shown.length > 15 && <button className="fold" aria-expanded={all} onClick={() => setAll((v) => !v)}><Icon name="chevron" className={`ico ${all ? "flip" : ""}`} /> {all ? "Show fewer" : `Show all ${shown.length}`}</button>}
         </div>
       )}
 
@@ -138,7 +173,7 @@ export default function PatientPage({ params }: { params: Promise<{ id: string }
         <div className="split">
           <div className="card">
             <h2>Visit notes</h2>
-            {p.notes.length === 0 && <div className="empty">No notes yet.</div>}
+            {p.notes.length === 0 && <EmptyState icon="note" title="No visit notes yet" hint={todayVisit ? "Start today's visit and the AI scribe drafts the first note." : "Notes from the AI scribe appear here after each visit."} />}
             <div className="list">
               {p.notes.map((n) => (
                 <div key={n.id}>
@@ -184,7 +219,7 @@ export default function PatientPage({ params }: { params: Promise<{ id: string }
                 <thead><tr><th>Claim</th><th>DOS</th><th>Payer</th><th>Codes</th><th>Status</th><th className="right">Billed</th><th className="right">Paid</th></tr></thead>
                 <tbody>{claims.map((c) => (
                   <tr key={c.id}><td><Link className="b" href={`/rcm?c=${c.id}`}>{c.id}</Link></td><td>{date(c.dos)}</td><td>{c.payer}</td><td className="small">{c.codes.join(", ")}</td>
-                    <td><span className={`pill ${c.status === "paid" ? "ok" : c.status === "denied" ? "bad" : "peri"}`}>{c.status}</span></td><td className="right">{money(c.billed)}</td><td className="right">{money(c.paid)}</td></tr>
+                    <td><span className={`pill ${c.status === "paid" ? "ok" : c.status === "denied" ? "bad" : "peri"}`}>{label(c.status)}</span></td><td className="right">{money(c.billed)}</td><td className="right">{money(c.paid)}</td></tr>
                 ))}</tbody>
               </table>
             </div>
@@ -207,26 +242,20 @@ export default function PatientPage({ params }: { params: Promise<{ id: string }
           <div className="card">
             <div className="ch"><h2>Prescriptions</h2><Link className="btn sm" href={`/pharmacy?new=${p.id}`}>New Rx</Link></div>
             <div className="list">
-              {rxs.map((r) => <div key={r.id} className="row sb"><div><div className="b">{r.drug}</div><div className="tiny muted">{r.sig} · Qty {r.qty} · {r.refills} refills · {r.pharmacy}</div></div><span className={`pill ${r.status === "draft" ? "warn" : "ok"}`}>{r.status}</span></div>)}
-              {rxs.length === 0 && <div className="muted">No prescriptions.</div>}
+              {rxs.map((r) => <div key={r.id} className="row sb"><div><div className="b">{r.drug}</div><div className="tiny muted">{r.sig} · Qty {r.qty} · {r.refills} refills · {r.pharmacy}</div></div><span className={`pill ${r.status === "draft" ? "warn" : "ok"}`}>{label(r.status)}</span></div>)}
+              {rxs.length === 0 && <EmptyState icon="pill" title="No prescriptions" />}
             </div>
           </div>
           <div className="card">
             <div className="ch"><h2>Dispensary orders</h2><Link className="btn sm" href={`/pharmacy?tab=store&p=${p.id}`}>Recommend</Link></div>
             <div className="list">
-              {orders.map((o) => <div key={o.id} className="row sb"><div><div className="b">{o.id} · {money(o.total)}</div><div className="tiny muted">{o.items.map((it) => data.products.find((x) => x.id === it.productId)?.name).join(", ")}{o.autoship ? " · Autoship" : ""}</div></div><span className="pill">{o.status}</span></div>)}
-              {orders.length === 0 && <div className="muted">No orders.</div>}
+              {orders.map((o) => <div key={o.id} className="row sb"><div><div className="b">{o.id} · {money(o.total)}</div><div className="tiny muted">{o.items.map((it) => data.products.find((x) => x.id === it.productId)?.name).join(", ")}{o.autoship ? " · Autoship" : ""}</div></div><span className="pill">{label(o.status)}</span></div>)}
+              {orders.length === 0 && <EmptyState icon="box" title="No dispensary orders" />}
             </div>
           </div>
         </div>
       )}
 
-      {threads.length > 0 && tab === "timeline" && (
-        <div className="card">
-          <h2>Open conversations</h2>
-          <div className="list">{threads.filter((t) => t.status === "open").map((t) => <Link key={t.id} href={`/inbox?t=${t.id}`} className="row sb"><span className="row"><ChannelPill ch={t.messages[t.messages.length - 1].channel} /> {t.subject}</span><span className="tiny muted">{ago(t.messages[t.messages.length - 1].at)}</span></Link>)}</div>
-        </div>
-      )}
     </div>
   );
 }

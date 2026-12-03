@@ -9,7 +9,7 @@ import { openSlots, mins, sameDay, type Slot } from "@/lib/slots";
 import { ago, date, time, uid } from "@/lib/format";
 import { callAi } from "@/lib/ai-client";
 import type { Appointment, BookingSource } from "@/lib/types";
-import { Drawer, LiveTag, Modal, PageHead, STATUS_PILL } from "@/components/ui";
+import { Avatar, Drawer, LiveTag, Modal, PageHead, StatusPill } from "@/components/ui";
 import { Icon } from "@/components/Icon";
 
 const START = 8 * 60, END = 17 * 60, PX = 1.6;
@@ -47,7 +47,7 @@ export default function Schedule() {
     <div className="page">
       <PageHead title="Schedule" sub="Your staff, your AI voice and chat agents, and outside AI assistants all book into the same calendar.">
         <div className="seg"><button className={tab === "calendar" ? "on" : ""} onClick={() => setTab("calendar")}>Calendar</button><button className={tab === "agents" ? "on" : ""} onClick={() => setTab("agents")}>Booking agents</button></div>
-        <button className="btn cta" onClick={() => setBook({ patientId: data.patients[0].id })}><Icon name="plus" /> Book visit</button>
+        <button className="btn cta" onClick={() => setBook({ patientId: "" })}><Icon name="plus" /> Book visit</button>
       </PageHead>
 
       {tab === "calendar" && (
@@ -57,9 +57,19 @@ export default function Schedule() {
               <button className="btn sm" onClick={() => shift(-1)} aria-label="Previous day">←</button>
               <button className="btn sm" onClick={() => { const d = new Date(); d.setHours(0, 0, 0, 0); setDay(d); }}>Today</button>
               <button className="btn sm" onClick={() => shift(1)} aria-label="Next day">→</button>
-              <h2 style={{ marginLeft: 8 }}>{day.toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" })}</h2>
+              <label className="date-jump">
+                <h2>{day.toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" })}</h2>
+                <Icon name="chevron" size={16} />
+                <input type="date" aria-label="Jump to date" value={`${day.getFullYear()}-${String(day.getMonth() + 1).padStart(2, "0")}-${String(day.getDate()).padStart(2, "0")}`}
+                  onChange={(e) => { if (!e.target.value) return; const [y, m, dd] = e.target.value.split("-").map(Number); setDay(new Date(y, m - 1, dd)); }} />
+              </label>
             </div>
-            <div className="row small muted">{appts.length} booked · {slots.length} open 30-min slots</div>
+            <div className="row wrap small muted cal-legend">
+              <span>{appts.length} booked · {slots.length} open 30-min slots</span>
+              <span className="lg-i"><i style={{ background: "var(--cream)" }} />Upcoming</span>
+              <span className="lg-i"><i style={{ background: "var(--paper)", boxShadow: "inset 0 0 0 1px var(--line2)" }} />Done</span>
+              <span className="lg-i"><i style={{ background: "var(--bad2)" }} />No-show</span>
+            </div>
           </div>
           <div className="cal" style={{ ["--cols" as string]: data.providers.length }}>
             <div className="hd" style={{ borderLeft: 0 }} />
@@ -71,7 +81,7 @@ export default function Schedule() {
               <div key={p.id} className="lane" style={{ height: (END - START) * PX }}>
                 {Array.from({ length: (END - START) / 60 }, (_, i) => <div key={i} className="hl" style={{ top: i * 60 * PX }} />)}
                 {slots.filter((s) => s.providerId === p.id).map((s) => (
-                  <button key={s.id} className="open" style={{ top: (mins(s.start) - START) * PX + 2, height: s.minutes * PX - 4 }} onClick={() => setBook({ patientId: data.patients[0].id, slot: s })}>+ Open {time(s.start)}</button>
+                  <button key={s.id} className="open" style={{ top: (mins(s.start) - START) * PX + 2, height: s.minutes * PX - 4 }} onClick={() => setBook({ patientId: "", slot: s })} aria-label={`Book ${time(s.start)} with ${p.name}`}>+ Open {time(s.start)}</button>
                 ))}
                 {appts.filter((a) => a.providerId === p.id).map((a) => (
                   <button key={a.id} className="slot" style={{ top: (mins(a.start) - START) * PX + 1, height: a.minutes * PX - 2, borderColor: p.color, background: a.status === "done" ? "var(--paper)" : a.status === "no-show" ? "var(--bad2)" : "var(--cream)", textAlign: "left", border: 0, borderLeft: `3px solid ${p.color}` }} onClick={() => setSel(a)}>
@@ -97,7 +107,7 @@ export default function Schedule() {
               <div className="row sb"><span className="muted">Provider</span><span>{data.providers.find((x) => x.id === sel.providerId)?.name}</span></div>
               <div className="row sb"><span className="muted">Room</span><span>{sel.room}</span></div>
               <div className="row sb"><span className="muted">Booked via</span><span>{sel.source}</span></div>
-              <div className="row sb"><span className="muted">Status</span><span className={`pill ${STATUS_PILL[sel.status]}`}>{sel.status}</span></div>
+              <div className="row sb"><span className="muted">Status</span><StatusPill s={sel.status} /></div>
               {(() => {
                 const ik = data.appointments.find((x) => x.id === sel.id)?.intake;
                 if (!ik) return sel.status === "scheduled" ? <div className="row sb"><span className="muted">Intake</span><span className="pill warn">Not started</span></div> : null;
@@ -115,7 +125,7 @@ export default function Schedule() {
               {sel.status === "checked-in" && <button className="btn" onClick={() => setStatus(sel, "in-room")}>Room patient</button>}
               {(sel.status === "in-room" || sel.status === "checked-in" || sel.status === "scheduled") && <Link className="btn cta" href={`/visit/${sel.id}`}><Icon name="mic" /> Start visit</Link>}
               {sel.status === "scheduled" && <button className="btn" onClick={() => { setStatus(sel, "no-show"); toast("Marked no-show. ARIYA will text a reschedule link."); }}>No-show</button>}
-              {sel.status === "scheduled" && <button className="btn" onClick={() => { update((d) => { d.appointments.find((x) => x.id === sel.id)!.status = "cancelled"; }); setSel(null); toast("Cancelled. Waitlist offered the slot to 3 patients (simulated)."); }}>Cancel</button>}
+              {sel.status === "scheduled" && <button className="btn" onClick={() => { const id = sel.id; update((d) => { d.appointments.find((x) => x.id === id)!.status = "cancelled"; }); setSel(null); toast("Cancelled. Waitlist offered the slot to 3 patients (simulated).", { label: "Undo", run: () => update((d) => { d.appointments.find((x) => x.id === id)!.status = "scheduled"; }) }); }}>Cancel visit</button>}
               <Link className="btn" href={`/patients/${sel.patientId}`}>Open chart</Link>
             </div>
           </div>
@@ -130,14 +140,26 @@ export default function Schedule() {
 function BookModal({ init, onClose, onBooked }: { init: { patientId: string; slot?: Slot }; onClose: () => void; onBooked: (a: Appointment) => void }) {
   const { data, specialty, update, toast } = useStore();
   const [patientId, setPatientId] = useState(init.patientId);
+  const [q, setQ] = useState("");
   const [type, setType] = useState(data.visitTypes[0].name);
   const vt = data.visitTypes.find((v) => v.name === type)!;
   const slots = useMemo(() => openSlots(data, new Date(), 10, vt.minutes, init.slot?.providerId), [data, vt.minutes, init.slot?.providerId]);
   const [slotId, setSlotId] = useState<string>(init.slot?.id ?? "");
   const slot = slots.find((s) => s.id === slotId) ?? (init.slot && init.slot.minutes >= vt.minutes ? init.slot : undefined) ?? slots[0];
+  const who = data.patients.find((p) => p.id === patientId);
+  const word = data.kind === "vet" ? "pet or owner" : "patient";
+  const matches = q.trim() ? data.patients.filter((p) => `${p.name} ${p.pet?.owner ?? ""} ${p.phone}`.toLowerCase().includes(q.trim().toLowerCase())).slice(0, 6) : [];
+  // Times grouped by day, a few days at a time, so picking one is a tap instead of a long dropdown.
+  const byDay = useMemo(() => {
+    const m = new Map<string, Slot[]>();
+    for (const s of slots) { const k = date(s.start, { weekday: "short", month: "short", day: "numeric" }); if (!m.has(k)) m.set(k, []); m.get(k)!.push(s); }
+    return [...m.entries()].slice(0, 5);
+  }, [slots]);
+  const [dayIdx, setDayIdx] = useState(0);
+  const prov = (id: string) => data.providers.find((p) => p.id === id)?.name.replace("Dr. ", "Dr ") ?? "";
 
   function save() {
-    if (!slot) return;
+    if (!slot || !who) return;
     const a: Appointment = { id: uid("ap"), patientId, providerId: slot.providerId, start: slot.start, minutes: vt.minutes, type, status: "scheduled", source: "Front desk", room: "Room 1" };
     update((d) => {
       d.appointments.push(a);
@@ -149,23 +171,55 @@ function BookModal({ init, onClose, onBooked }: { init: { patientId: string; slo
       if (th) th.messages.push(msg);
       else d.threads.unshift({ id: uid("th"), patientId, subject: "Appointment confirmation", messages: [msg], unread: false, status: "done", assignee: "Front desk", priority: "normal" });
     });
-    toast("Booked. Confirmation with a check-in link texted (simulated).");
+    toast("Booked. Confirmation with a check-in link texted (simulated).", { label: "Undo", run: () => update((d) => { const x = d.appointments.find((y) => y.id === a.id); if (x) x.status = "cancelled"; }) });
     onBooked(a);
   }
 
   return (
     <Modal title="Book a visit" onClose={onClose}>
       <div className="stack s16">
-        <label className="field"><span>{data.kind === "vet" ? "Pet" : "Patient"}</span>
-          <select className="in" value={patientId} onChange={(e) => setPatientId(e.target.value)}>{data.patients.map((p) => <option key={p.id} value={p.id}>{p.name}{p.pet ? ` (${p.pet.owner})` : ""}</option>)}</select>
-        </label>
+        <div className="field"><span>{data.kind === "vet" ? "Pet" : "Patient"}</span>
+          {who ? (
+            <div className="row sb picked">
+              <span className="row"><Avatar name={who.name} /><span><span className="b">{who.name}</span><span className="tiny muted" style={{ display: "block" }}>{who.pet ? `Owner ${who.pet.owner}` : `${who.age} ${who.sex}`} · {who.phone}</span></span></span>
+              <button className="btn sm ghost" onClick={() => { setPatientId(""); setQ(""); }}>Change</button>
+            </div>
+          ) : (
+            <div className="pick">
+              <input className="in" autoFocus type="search" placeholder={`Search by ${word} name or phone`} aria-label={`Find a ${word}`} value={q} onChange={(e) => setQ(e.target.value)}
+                onKeyDown={(e) => { if (e.key === "Enter" && matches[0]) { e.preventDefault(); setPatientId(matches[0].id); } }} />
+              {matches.length > 0 && (
+                <div className="pick-list" role="listbox" aria-label="Matches">
+                  {matches.map((p) => <button key={p.id} role="option" aria-selected="false" onClick={() => setPatientId(p.id)}><Avatar name={p.name} /><span><span className="b">{p.name}</span><span className="tiny muted" style={{ display: "block" }}>{p.pet ? `Owner ${p.pet.owner}` : `${p.age} ${p.sex}`} · {p.phone}</span></span></button>)}
+                </div>
+              )}
+              {q.trim() && matches.length === 0 && <p className="tiny muted" style={{ marginTop: 6 }}>No match. Check the spelling or search by phone number.</p>}
+            </div>
+          )}
+        </div>
         <label className="field"><span>Visit type</span>
           <select className="in" value={type} onChange={(e) => setType(e.target.value)}>{data.visitTypes.map((v) => <option key={v.name} value={v.name}>{v.name} · {v.minutes} min</option>)}</select>
         </label>
-        <label className="field"><span>Time</span>
-          <select className="in" value={slot?.id ?? ""} onChange={(e) => setSlotId(e.target.value)}>{slots.slice(0, 60).map((s) => <option key={s.id} value={s.id}>{s.label}</option>)}</select>
-        </label>
-        <div className="row sb"><span className="muted small">Sends confirmation, intake forms, and a card-on-file request.</span><button className="btn cta" onClick={save} disabled={!slot}>Book</button></div>
+        <div className="field"><span>Time</span>
+          {byDay.length === 0 ? <p className="small muted">No open times in the next 10 days for this visit length.</p> : (
+            <>
+              <div className="seg day-seg" aria-label="Day">
+                {byDay.map(([d], i) => <button key={d} className={i === dayIdx ? "on" : ""} aria-pressed={i === dayIdx} onClick={() => setDayIdx(i)}>{d}</button>)}
+              </div>
+              <div className="slot-grid" role="radiogroup" aria-label="Open times">
+                {byDay[Math.min(dayIdx, byDay.length - 1)][1].slice(0, 12).map((s) => (
+                  <button key={s.id} role="radio" aria-checked={slot?.id === s.id} className={slot?.id === s.id ? "on" : ""} onClick={() => setSlotId(s.id)}>
+                    {time(s.start)}<small>{prov(s.providerId)}</small>
+                  </button>
+                ))}
+              </div>
+            </>
+          )}
+        </div>
+        <div className="row sb wrap">
+          <span className="muted small">{who && slot ? `${who.name.split(" ")[0]}, ${date(slot.start, { weekday: "short", month: "short", day: "numeric" })} at ${time(slot.start)}. ` : ""}Sends a confirmation, intake forms and a card-on-file request.</span>
+          <button className="btn cta" onClick={save} disabled={!slot || !who}>Book</button>
+        </div>
       </div>
     </Modal>
   );

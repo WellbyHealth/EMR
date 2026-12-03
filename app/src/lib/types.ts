@@ -1,7 +1,7 @@
 export type SpecialtyId = "primary-care" | "dermatology" | "med-spa" | "functional-medicine" | "veterinary";
 export type PracticeKind = "insurance" | "cash" | "vet";
 
-export type Channel = "sms" | "email" | "call" | "voicemail" | "portal" | "note" | "chat";
+export type Channel = "sms" | "whatsapp" | "email" | "call" | "voicemail" | "portal" | "chat" | "instagram" | "note";
 
 export interface Provider {
   id: string;

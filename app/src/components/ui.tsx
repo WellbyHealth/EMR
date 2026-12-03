@@ -5,8 +5,15 @@ import { initials } from "@/lib/format";
 import { useDialog } from "@/lib/useDialog";
 import { lastAiReason, reasonText } from "@/lib/ai-client";
 import type { ApptStatus, Channel } from "@/lib/types";
+import { Icon } from "./Icon";
 
 export const STATUS_PILL: Record<ApptStatus, string> = { scheduled: "", "checked-in": "peri", "in-room": "warn", done: "ok", "no-show": "bad", cancelled: "bad" };
+export const STATUS_LABEL: Record<ApptStatus, string> = { scheduled: "Scheduled", "checked-in": "Checked in", "in-room": "In room", done: "Done", "no-show": "No-show", cancelled: "Cancelled" };
+export function StatusPill({ s }: { s: ApptStatus }) {
+  return <span className={`pill ${STATUS_PILL[s]}`}>{STATUS_LABEL[s]}</span>;
+}
+/** Plain-language label for any status word in the data ("needs approval" → "Needs approval", "prior-auth" → "Prior auth"). */
+export const label = (s: string) => { const t = s.replace(/-/g, " "); return t.charAt(0).toUpperCase() + t.slice(1); };
 
 const AV_COLORS = [["#eef0ff", "#473ab7"], ["#fde7f1", "#8f3d76"], ["#e3efec", "#0b413b"], ["#fbf0dc", "#8a5208"], ["#efe8dc", "#261703"]];
 
@@ -21,11 +28,15 @@ export function AiChip({ label = "AI" }: { label?: string }) {
 }
 
 const CH: Record<Channel, [string, string]> = {
-  sms: ["Text", "peri"], email: ["Email", "teal"], call: ["Call", "warn"], voicemail: ["Voicemail", "plum"], portal: ["Portal", "ok"], note: ["Internal", "warn"], chat: ["Web chat", "peri"],
+  sms: ["Text", "peri"], whatsapp: ["WhatsApp", "ok"], email: ["Email", "teal"], call: ["Call", "warn"], voicemail: ["Voicemail", "plum"],
+  portal: ["Portal", "peri"], chat: ["Web chat", "teal"], instagram: ["Instagram", "plum"], note: ["Internal", "warn"],
+};
+export const CHANNEL_ICON: Record<Channel, string> = {
+  sms: "sms", whatsapp: "whatsapp", email: "email", call: "phone", voicemail: "voicemail", portal: "phoneapp", chat: "chat", instagram: "instagram", note: "note",
 };
 export function ChannelPill({ ch }: { ch: Channel }) {
   const [l, c] = CH[ch];
-  return <span className={`pill ${c}`}>{l}</span>;
+  return <span className={`pill ${c}`}><Icon name={CHANNEL_ICON[ch]} className="ico pill-ico" size={12} />{l}</span>;
 }
 export const channelLabel = (ch: Channel) => CH[ch][0];
 
@@ -90,4 +101,16 @@ export function LiveTag({ live }: { live: boolean | null }) {
   if (live === null) return null;
   const why = live ? "Generated live by Claude" : reasonText(lastAiReason());
   return <span className={`pill ${live ? "ok" : ""}`} title={why} aria-label={`${live ? "Live AI" : "Demo AI"}: ${why}`}>{live ? "Live AI" : lastAiReason() && lastAiReason() !== "no-key" ? "Sample answer" : "Demo AI"}</span>;
+}
+
+/** One empty-state pattern for every list: what is (not) here, why, and the next step. */
+export function EmptyState({ icon, title, hint, action }: { icon?: string; title: string; hint?: string; action?: React.ReactNode }) {
+  return (
+    <div className="empty-state">
+      {icon && <span className="es-ico"><Icon name={icon} size={20} /></span>}
+      <div className="b">{title}</div>
+      {hint && <p className="small muted">{hint}</p>}
+      {action}
+    </div>
+  );
 }

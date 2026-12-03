@@ -525,3 +525,117 @@ input.in:focus, select.in:focus, textarea.in:focus { border-color: var(--act); b
 }
 :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible { outline: 2px solid var(--act); outline-offset: 2px }
 td.empty { padding: 28px 16px; color: var(--mute) }
+
+/* =====================================================================
+   UX pass 2 (Dec 2026): every channel in the Inbox, empty states, undo
+   ===================================================================== */
+.empty-state { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px; padding: 32px 16px; color: var(--ink) }
+.empty-state p { max-width: 340px }
+.empty-state .btn { margin-top: 6px }
+.es-ico { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--tint); color: var(--act); margin-bottom: 4px }
+.pill .pill-ico { width: 12px; height: 12px; margin-left: -2px }
+.ul:hover { text-decoration: underline }
+.toast { display: flex; align-items: center; gap: 14px; border-radius: 10px }
+.toast-act { background: none; border: 0; color: #AFC2FF; font-weight: 600; padding: 4px 2px; min-height: 32px }
+.toast-act:hover { text-decoration: underline }
+
+/* inbox: channel bar on top, then list / conversation / patient */
+.inbox-page { display: flex; flex-direction: column; height: calc(100vh - 65px); min-height: 0 }
+.inbox-page .inbox { height: auto; flex: 1; min-height: 0 }
+.inbox-top { background: #fff; border-bottom: 1px solid var(--line); padding: 14px 20px 0 }
+.inbox-title h1 { font-size: 22px; font-weight: 500 }
+.chbar { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; margin-top: 10px }
+.chbar::-webkit-scrollbar { display: none }
+.chbar button { flex: none; display: inline-flex; align-items: center; gap: 7px; background: none; border: 0; border-bottom: 2px solid transparent; padding: 9px 10px 11px; font-size: 14px; font-weight: 500; color: var(--mute); white-space: nowrap }
+.chbar button:hover { color: var(--ink) }
+.chbar button.on { color: var(--ink); border-bottom-color: var(--act) }
+.chbar button.on .ico { color: var(--act) }
+.chbar .ico { width: 16px; height: 16px }
+.chbar .cnt { min-width: 20px; height: 20px; padding: 0 6px; border-radius: 6px; background: var(--cream); color: var(--ink2); font-size: 11.5px; font-weight: 600; display: inline-grid; place-items: center }
+.chbar .cnt.new { background: var(--act); color: #fff }
+.list-filters { padding: 12px 14px; border-bottom: 1px solid var(--line); position: sticky; top: 0; background: var(--paper); z-index: 1 }
+.list-filters .seg { max-width: 100% }
+.thr.urgent { box-shadow: inset 3px 0 0 var(--bad) }
+.thr.urgent.on { box-shadow: inset 3px 0 0 var(--bad) }
+.thr .dot-new { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--act); margin-right: 6px; vertical-align: 1px }
+.ch-ico .ico { width: 12px; height: 12px }
+.reply-ch { max-width: 100% }
+.reply-ch button { display: inline-flex; align-items: center; gap: 6px }
+.in.assign { width: 140px; padding: 6px 10px }
+@media (max-width: 1279px) { .inbox-page .inbox { grid-template-columns: 320px minmax(0, 1fr) } }
+@media (min-width: 761px) and (max-width: 1023px) { .inbox-page .inbox { grid-template-columns: 280px minmax(0, 1fr) } }
+@media (max-width: 760px) {
+  .inbox-page { height: calc(100dvh - 57px - 64px - env(safe-area-inset-top) - env(safe-area-inset-bottom)) }
+  .inbox-page .inbox { grid-template-columns: minmax(0, 1fr) }
+  .inbox-page.has-sel .inbox-top { display: none }
+  .inbox-top { padding: 12px 14px 0 }
+  .chbar { margin: 8px -14px 0; padding: 0 10px }
+  .chbar button { padding: 8px 8px 10px; font-size: 13.5px }
+  .conv-head .in.assign { width: 118px }
+  .conv-head > .row:last-child { width: 100%; justify-content: flex-end }
+  .toast { border-radius: 10px; justify-content: center }
+}
+
+/* Today: who is here now, who is next, finished visits folded away */
+.sec-h { font: 600 12px/1 Inter, sans-serif; letter-spacing: .06em; text-transform: uppercase; color: var(--mute); margin: 14px 0 2px; display: flex; gap: 6px }
+.sec-h:first-of-type { margin-top: 4px }
+.appt.is-now { background: linear-gradient(90deg, var(--warn2), transparent 70%); margin: 0 -18px; padding-left: 18px; padding-right: 18px }
+.appt .tm { display: flex; flex-direction: column; gap: 2px }
+.next-in { color: var(--act); font-weight: 600 }
+.appt-act { justify-content: flex-end; flex-wrap: wrap; gap: 6px }
+.fold { display: flex; align-items: center; gap: 6px; width: 100%; background: none; border: 0; border-top: 1px solid var(--line); padding: 12px 0 2px; margin-top: 4px; color: var(--ink2); font-weight: 500; font-size: 14px; min-height: 40px }
+.fold:hover { color: var(--act) }
+.ico.flip { transform: rotate(180deg) }
+.brief-list .n.urgent { background: var(--bad) }
+@media (max-width: 760px) {
+  .page.today { display: flex; flex-direction: column }
+  .page.today > * + * { margin-top: 14px }
+  .today .today-main { order: 3 } .today .today-kpis { order: 4 }
+  .appt.is-now { margin: 0 -15px; padding-left: 15px; padding-right: 15px }
+  .appt { grid-template-columns: 58px minmax(0, 1fr); row-gap: 6px }
+  .appt .appt-act { grid-column: 2; justify-content: flex-start }
+}
+
+/* Patient chart */
+.crumb { display: inline-flex; align-items: center; gap: 6px; color: var(--ink2); font-weight: 500; font-size: 14px; min-height: 32px; align-self: flex-start }
+.crumb:hover { color: var(--act) }
+.allergy-bar { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-radius: 10px; background: var(--bad2); color: var(--bad); font-size: 14.5px }
+.allergy-bar b { font-weight: 600 }
+.tab-n { margin-left: 6px; font-size: 11.5px; font-weight: 600; color: var(--mute); background: var(--cream); border-radius: 6px; padding: 1px 6px }
+.tabs button.on .tab-n { color: var(--act); background: var(--tint) }
+.tico { color: var(--ink2) }
+/* Patients list: sortable table on wider screens, cards on phones */
+th .sort { background: none; border: 0; padding: 0; font: inherit; color: inherit; cursor: pointer; white-space: nowrap }
+th .sort:hover { color: var(--ink) }
+th[aria-sort="ascending"] .sort, th[aria-sort="descending"] .sort { color: var(--ink); font-weight: 600 }
+.pt-cards { display: none }
+.pt-card { display: flex; gap: 12px; align-items: flex-start; padding: 14px 15px; border-bottom: 1px solid var(--line) }
+.pt-card:last-child { border-bottom: 0 }
+.pt-card:active { background: var(--cream) }
+@media (max-width: 760px) { .pt-cards { display: block } .pt-table { display: none } }
+/* Schedule: date jump, legend, booking picker */
+.date-jump { position: relative; display: inline-flex; align-items: center; gap: 6px; margin-left: 8px; cursor: pointer; border-radius: 8px; padding: 2px 6px }
+.date-jump:hover { background: var(--cream) }
+.date-jump input { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100% }
+.date-jump:focus-within { outline: 2px solid var(--act); outline-offset: 2px }
+.cal-legend { gap: 14px }
+.lg-i { display: inline-flex; align-items: center; gap: 6px }
+.lg-i i { width: 12px; height: 12px; border-radius: 3px; display: inline-block }
+.picked { border: 1px solid var(--line2); border-radius: 10px; padding: 8px 10px; background: #fff }
+.pick { position: relative }
+.pick-list { margin-top: 6px; border: 1px solid var(--line); border-radius: 10px; background: #fff; overflow: hidden }
+.pick-list button { display: flex; gap: 10px; align-items: center; width: 100%; text-align: left; background: none; border: 0; border-bottom: 1px solid var(--line); padding: 8px 10px; min-height: 48px }
+.pick-list button:last-child { border-bottom: 0 }
+.pick-list button:hover, .pick-list button:focus-visible { background: var(--cream) }
+.day-seg { overflow-x: auto; max-width: 100%; scrollbar-width: none }
+.slot-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 8px; margin-top: 8px }
+.slot-grid button { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 8px 6px; border: 1px solid var(--line2); background: #fff; border-radius: 8px; font-weight: 600; font-size: 14px; min-height: 48px }
+.slot-grid button small { font-weight: 400; font-size: 11.5px; color: var(--mute); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100% }
+.slot-grid button:hover { border-color: var(--act) }
+.slot-grid button.on { background: var(--ink); border-color: var(--ink); color: #fff } .slot-grid button.on small { color: var(--on-night2) }
+@media (max-width: 760px) { .cal-legend .lg-i { display: none } .date-jump h2 { font-size: 17px } }
+@media (max-width: 760px) { .phead > .row:has(.filter-in) { width: 100% } }
+th .sort { min-height: 28px; padding: 4px 0 }
+.msg .meta { opacity: 1; color: var(--mute) }
+.msg.out .meta { color: var(--on-night2) }
+.msg.internal .meta { color: #6b4308 }

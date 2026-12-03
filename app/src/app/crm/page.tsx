@@ -7,7 +7,7 @@ import { shortLink } from "@/lib/links";
 import { money, uid } from "@/lib/format";
 import { callAi } from "@/lib/ai-client";
 import type { Campaign, Channel, Patient, PracticeData } from "@/lib/types";
-import { Avatar, Drawer, Kpi, LiveTag, PageHead } from "@/components/ui";
+import { Avatar, Drawer, Kpi, LiveTag, PageHead, channelLabel } from "@/components/ui";
 
 interface Segment { key: string; name: string; goal: string; members: (d: PracticeData) => Patient[] }
 
@@ -50,7 +50,7 @@ export default function Crm() {
               {data.campaigns.map((c) => (
                 <tr key={c.id} className="click" onClick={() => setOpen(c)}>
                   <td><div className="b">{c.name}</div><div className="tiny muted">{c.goal}</div></td>
-                  <td>{c.channels.map((x) => (x === "sms" ? "Text" : x === "email" ? "Email" : x)).join(" + ")}</td>
+                  <td>{c.channels.map(channelLabel).join(" + ")}</td>
                   <td>{c.audience}</td>
                   <td><span className={`pill ${c.status === "sent" ? "ok" : c.status === "scheduled" ? "peri" : ""}`}>{c.status}</span></td>
                   <td className="right">{c.stats?.booked ?? "-"}</td>
@@ -148,7 +148,7 @@ function CampaignDrawer({ init, onClose, onSave }: { init: Campaign | null; onCl
         </label>
         <label className="field"><span>Goal</span><input className="in" value={goal} onChange={(e) => setGoal(e.target.value)} disabled={readOnly} /></label>
         <div className="field"><span>Channels</span>
-          <div className="row">{(["sms", "email", "portal"] as Channel[]).map((c) => <label key={c} className="row small"><input type="checkbox" disabled={readOnly} checked={channels.includes(c)} onChange={() => setChannels((x) => (x.includes(c) ? x.filter((y) => y !== c) : [...x, c]))} /> {c === "sms" ? "Text" : c === "email" ? "Email" : "Portal"}</label>)}</div>
+          <div className="row">{(["sms", "whatsapp", "email", "portal"] as Channel[]).map((c) => <label key={c} className="row small"><input type="checkbox" disabled={readOnly} checked={channels.includes(c)} onChange={() => setChannels((x) => (x.includes(c) ? x.filter((y) => y !== c) : [...x, c]))} /> {channelLabel(c)}</label>)}</div>
         </div>
         <div className="field">
           <span className="row sb">Message <span className="row"><LiveTag live={live} />{!readOnly && <button className="btn sm peri" onClick={write} disabled={busy}>{busy ? <span className="dots">Writing</span> : "✦ Write with AI"}</button>}</span></span>
