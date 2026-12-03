@@ -1290,3 +1290,71 @@ a,.btn{transition:color .75s var(--fx),background .75s var(--fx),box-shadow .75s
 .spec:hover .spec-shot img{transform:none}
 .phead-img.painted{background:#CAF1FE;border-radius:10px;box-shadow:none;position:relative;overflow:hidden}
 .phead-img.painted>svg{position:absolute;inset:0;width:100%;height:100%}
+
+/* ==========================================================================
+   FERNAND HERO DEMO + PAINTINGS (Dec 2026)
+   Hero: painted meadow behind, the real app recorded as a looping video in a
+   soft-shadowed window, flower cutout in front of its bottom edge, and a pill
+   over the middle. Paintings are FLORA originals; drawn SVG scenes stand in
+   until the WebP files are in website/img/paint.
+   ========================================================================== */
+img.painted-img{display:block;object-fit:cover}
+.fhero{padding-top:170px}
+.fhero::before{content:"";position:absolute;left:0;right:0;top:0;height:600px;background:linear-gradient(#fff 0,#fff 30%,rgba(255,255,255,0));z-index:1;pointer-events:none}
+.fhero>.wrap{z-index:2}
+.fhero-art{position:absolute;left:0;right:0;bottom:0;width:100%;height:min(72%,900px)}
+img.fhero-art{height:auto;max-height:none;aspect-ratio:21/9;object-position:center bottom;-webkit-mask-image:none;mask-image:none}
+.fhero-fg{position:absolute;left:0;right:0;bottom:0;width:100%;height:auto;aspect-ratio:21/9;z-index:3;pointer-events:none}
+.hero-demo{max-width:1280px;margin:64px auto 48px}
+.hd-frame{position:relative;display:block;aspect-ratio:2560/1442;border-radius:6px;overflow:hidden;line-height:0;background:#fff;box-shadow:0 0 30px 10px rgba(27,53,65,.12),0 0 0 1px rgba(14,17,23,.04);cursor:pointer}
+.hd-vid{display:block;width:100%;height:100%;object-fit:cover}
+.hd-cta{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;z-index:5}
+.hd-btn{display:flex;align-items:center;gap:8px;background:#fff;border-radius:40px;padding:16px 20px;font:500 15px/1 Inter,system-ui,sans-serif;color:#3D4259;white-space:nowrap;box-shadow:0 2px 4px rgba(18,55,105,.08),0 1px 1px rgba(18,55,105,.04),0 0 0 1px rgba(18,55,105,.08);transition:transform .16s cubic-bezier(.23,1,.32,1)}
+.hd-frame:hover .hd-btn{transform:translateY(-1px)}
+.hd-frame:active .hd-btn{transform:scale(.97)}
+.hd-frame:focus-visible{outline:3px solid var(--act);outline-offset:4px}
+.fhero .replaces{z-index:4}
+@media(max-width:640px){.hero-demo{margin:40px -8px 32px}.hd-btn{padding:12px 16px;font-size:14px}}
+
+/* Three cards: EHR, CRM, RCM */
+.stag svg{margin-right:7px}
+.f3-art .f3-bg,.f3-art>div.f3-bg{position:absolute;inset:0;width:100%;height:100%}
+.f3-art>div.f3-bg>svg{width:100%;height:100%;display:block}
+.f3-ui{position:relative;z-index:1;width:min(78%,340px);display:grid;gap:10px;font-family:Inter,system-ui,sans-serif}
+.fchip{display:flex;align-items:center;gap:12px;background:#fff;border-radius:8px;padding:14px 16px;box-shadow:0 0 0 1px rgba(18,55,105,.06),0 10px 30px -12px rgba(27,53,65,.25)}
+.fchip b{display:block;font:500 15px/1.25 Inter,sans-serif;color:var(--fink)}
+.fchip small{display:block;font-size:12px;color:var(--fgrey);margin-top:2px}
+.av{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;font:500 12px Inter,sans-serif;background:#E7F0FF;color:#3E5BD8}
+.av.p{background:#F3E8FF;color:#7A44C9}.av.y{background:#FFF4D6;color:#93650F}.av.g{background:#E5F4EC;color:#1F7A4D}.av.b{background:#E7F0FF;color:#3E5BD8}
+.fpick .av{width:24px;height:24px;font-size:10px}
+.frow{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-radius:8px;padding:9px 14px;font-size:13px;color:#5E6478;box-shadow:0 0 0 1px rgba(18,55,105,.06)}
+.frow span{flex:1}.frow i{font-style:normal;color:#8A90A3}
+.fpick-h{justify-self:start;background:rgba(255,255,255,.75);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-radius:40px;padding:8px 16px;font-size:13px;color:#5E6478}
+.fpick{list-style:none;margin:0;padding:6px 0;background:#fff;border-radius:8px;box-shadow:0 0 0 1px rgba(18,55,105,.06),0 10px 30px -12px rgba(27,53,65,.25)}
+.fpick li{display:flex;align-items:center;gap:10px;padding:8px 16px}
+.fpick b{font:500 14px Inter,sans-serif;color:var(--fink)}
+.fpick small{margin-left:auto;font-size:12px;color:var(--fgrey);white-space:nowrap}
+.f3-body .f3-more{display:inline-block;margin-top:14px;font:500 14px Inter,sans-serif;color:var(--fink);text-decoration:none}
+.f3-body .f3-more:hover{color:var(--act)}
+
+/* "See it work" carousel, quiet Fernand styling */
+.usecases.fuc{background:#fff}
+.fuc .shead h2{font-weight:400}
+.fuc .uc-tab{background:#fff;border-radius:40px;padding:11px 18px;font:500 14px/1 Inter,system-ui,sans-serif;color:#6F7B96;box-shadow:0 0 0 1px #E6E9F0}
+.fuc .uc-tab:hover{background:#F7F8FC;color:var(--fink)}
+.fuc .uc-tab[aria-selected=true]{background:#fff;color:var(--fink);font-weight:500;box-shadow:0 2px 4px rgba(18,55,105,.08),0 1px 1px rgba(18,55,105,.04),0 0 0 1px rgba(18,55,105,.16)}
+.fuc .uc-lead{color:var(--fgrey);font-size:16px;line-height:26px}
+.fuc .uc-block{top:18%;border-radius:10px;overflow:hidden;background:#CAF1FE}
+.fuc .uc-block>.uc-bg,.fuc .uc-block>div.uc-bg>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.fuc .uc-dev{position:relative}
+.fuc .uc-dev img,.fuc .uc-ph img{border-radius:6px;box-shadow:0 0 30px 10px rgba(27,53,65,.12),0 0 0 1px rgba(14,17,23,.06)}
+.fuc .uc-card{border-radius:8px;box-shadow:0 0 0 1px rgba(18,55,105,.06),0 10px 30px -12px rgba(27,53,65,.3)}
+.fuc .uc-btns span{border-radius:8px}
+.fuc .uc-btns .go{background:var(--act)}
+
+/* Paintings in page heads and the closing scene */
+.phead-img.painted>.ph-bg{position:absolute;inset:0;width:100%;height:100%}
+.phead-img.painted>div.ph-bg>svg{width:100%;height:100%;display:block}
+img.cta-scene{width:100%;height:clamp(220px,30vw,420px)}
+.usecases.fuc{overflow-x:clip}
+.fhero .replaces::before{top:-90px}

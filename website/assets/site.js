@@ -225,3 +225,10 @@ addEventListener('keydown', e => {
   if (!document.querySelector('.kchip') || e.target.closest('input,textarea,select,[contenteditable]')) return;
   location.href = '/demo';
 });
+
+// Hero demo video: respect reduced motion (show the poster frame instead of the loop).
+(() => {
+  const v = document.querySelector('.hd-vid');
+  if (!v) return;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { v.removeAttribute('autoplay'); v.pause(); }
+})();

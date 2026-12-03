@@ -45,11 +45,14 @@ UC_SHOT = {"scribe": ("visit", "visit"), "booking": ("schedule", "today"), "clai
            "inbox": ("inbox", "inbox"), "dispensing": ("pharmacy", "pharmacy"), "finance": ("finance", "finance"), "ask": ("ask", "ask")}
 
 def showcase():
+    from paint import paint
+    from calm import valley
+    BACK = lambda k: paint('landscape', valley('uc' + k, house=False, mood='day'), 'uc-bg', sizes='(max-width: 900px) 100vw, 1290px')
     tabs = "".join(f'<button class="uc-tab" role="tab" id="uct-{c["key"]}" aria-controls="ucp-{c["key"]}" aria-selected="{"true" if i == 0 else "false"}" tabindex="{0 if i == 0 else -1}" style="--a:{c["a"]}">{c["tab"]}</button>' for i, c in enumerate(CASES))
     panels = "".join(f'''<div class="uc-panel" role="tabpanel" id="ucp-{c["key"]}" aria-labelledby="uct-{c["key"]}" style="--t:{c["t"]};--a:{c["a"]}"{"" if i == 0 else " hidden"}>
-<p class="uc-lead">{c["lead"]}</p><div class="uc-stage"><div class="uc-block"></div><div class="uc-dev">{screen(UC_SHOT[c["key"]][0], "(max-width: 600px) 1px, (max-width: 900px) 90vw, 960px")}</div><div class="uc-ph">{mscreen(UC_SHOT[c["key"]][1], "(max-width: 600px) 70vw, 1px")}</div><div class="uc-fl l">{c["left"]}</div></div></div>''' for i, c in enumerate(CASES))
-    return f'''<section class="band usecases"><div class="wrap">
-<div class="shead"><p class="tagpill"><span>See it work</span></p><h2>One platform, every job in the practice</h2><p class="lead">Pick a workflow to see how ARIYA runs it. Real ARIYA screens with fictional sample data.</p></div>
+<p class="uc-lead">{c["lead"]}</p><div class="uc-stage"><div class="uc-block">{BACK(c["key"])}</div><div class="uc-dev">{screen(UC_SHOT[c["key"]][0], "(max-width: 600px) 1px, (max-width: 900px) 90vw, 960px")}</div><div class="uc-ph">{mscreen(UC_SHOT[c["key"]][1], "(max-width: 600px) 70vw, 1px")}</div><div class="uc-fl l">{c["left"]}</div></div></div>''' for i, c in enumerate(CASES))
+    return f'''<section class="band usecases fuc"><div class="wrap">
+<div class="shead"><p class="tagpill"><span>See it work</span></p><h2><span class="u-block">One platform.</span> <span class="u-subtle">Every job in the practice.</span></h2><p class="lead">Pick a workflow to see how ARIYA runs it. Real ARIYA screens with fictional sample data.</p></div>
 <div class="uc" data-uc><div class="uc-tabs-wrap"><div class="uc-tabs" role="tablist" aria-label="ARIYA workflows">{tabs}</div></div>{panels}</div>
 </div></section>'''
 

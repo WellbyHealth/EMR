@@ -1,6 +1,6 @@
 {
 "/": [
-"1e0326a1b83342c3",
+"84b2b065b14192ce",
 "2026-12-03"
 ],
 "/blog": [
@@ -36,7 +36,7 @@
 "2026-12-03"
 ],
 "/company": [
-"d019f504805d2332",
+"3af1d0c6e0249221",
 "2026-12-03"
 ],
 "/compare": [
@@ -112,175 +112,175 @@
 "2026-12-03"
 ],
 "/specialties": [
-"49ed11e158ddd04a",
+"fcab7ed33a9d9d7e",
 "2026-12-03"
 ],
 "/specialties/acupuncture": [
-"07eb61396df7e26b",
+"bf9f71a72e7b9376",
 "2026-12-03"
 ],
 "/specialties/allergy-immunology": [
-"7b2a7a0d6fa60cfa",
+"9e0c977ac873c02e",
 "2026-12-03"
 ],
 "/specialties/behavioral-health": [
-"1a52e6121c2773b0",
+"167c4c7eba72cad9",
 "2026-12-03"
 ],
 "/specialties/cardiology": [
-"6430bb23f9b6459d",
+"a1a7d2dc8eb3fa06",
 "2026-12-03"
 ],
 "/specialties/chiropractic": [
-"e7711a122cc78b57",
+"426c0c04aa135d54",
 "2026-12-03"
 ],
 "/specialties/concierge-dpc": [
-"8a7a502105c4fa32",
+"6ecc5e8e24eb8846",
 "2026-12-03"
 ],
 "/specialties/dental": [
-"869db4293cc33a07",
+"88b5673715293adb",
 "2026-12-03"
 ],
 "/specialties/dermatology": [
-"abdddcf78a5660b0",
+"68906b6e6b824d4b",
 "2026-12-03"
 ],
 "/specialties/endocrinology": [
-"a5d001e9541a0d15",
+"35349db6d8d81b73",
 "2026-12-03"
 ],
 "/specialties/ent": [
-"3b16686094df1870",
+"407cb7f092c17dd5",
 "2026-12-03"
 ],
 "/specialties/family-medicine": [
-"7c35772f9cabb62d",
+"fefaa8943f755a86",
 "2026-12-03"
 ],
 "/specialties/fertility": [
-"0f76d02b080b8b79",
+"814e1d58ca1f4e38",
 "2026-12-03"
 ],
 "/specialties/functional-medicine": [
-"a43e6204bfa1109d",
+"f6acb87afbb4ca15",
 "2026-12-03"
 ],
 "/specialties/gastroenterology": [
-"5a1c49c041cffbcb",
+"76f03f16944cd4a5",
 "2026-12-03"
 ],
 "/specialties/geriatrics": [
-"14f6c67c22ef7c20",
+"9d008c18b0ae24a4",
 "2026-12-03"
 ],
 "/specialties/hormone-longevity": [
-"579e94ba4e5a7ea3",
+"d980b290015b7e6a",
 "2026-12-03"
 ],
 "/specialties/internal-medicine": [
-"787c1a8c01996233",
+"ce6213fdd0b2a090",
 "2026-12-03"
 ],
 "/specialties/iv-therapy": [
-"51bc9815b77138b4",
+"4caa8d1a3b6e5efe",
 "2026-12-03"
 ],
 "/specialties/med-spa": [
-"a5c4678db14bbcc4",
+"e9359dadaba82080",
 "2026-12-03"
 ],
 "/specialties/naturopathy": [
-"d9507c05674dc9f3",
+"0c47781fd8d2387e",
 "2026-12-03"
 ],
 "/specialties/nephrology": [
-"cb0fd720c0444e9b",
+"4532caeff4943c77",
 "2026-12-03"
 ],
 "/specialties/neurology": [
-"7d9b985b72153126",
+"4a3fe964589dc3b6",
 "2026-12-03"
 ],
 "/specialties/nutrition": [
-"121b8ace4cc41671",
+"cbf03c53e3f9e95e",
 "2026-12-03"
 ],
 "/specialties/oncology": [
-"002a167fab860e2a",
+"73b885884b83492f",
 "2026-12-03"
 ],
 "/specialties/ophthalmology": [
-"a86320fe4061a327",
+"0c5832b816751349",
 "2026-12-03"
 ],
 "/specialties/orthopedics": [
-"af571f2cbc3f3882",
+"ba87d2be9346a726",
 "2026-12-03"
 ],
 "/specialties/pain-management": [
-"a14b7e764b64c899",
+"b094c4cf2fb490f1",
 "2026-12-03"
 ],
 "/specialties/pediatrics": [
-"933b03ef55f204b6",
+"e9e7d30c6e9e667c",
 "2026-12-03"
 ],
 "/specialties/physical-therapy": [
-"02b735b140df99a9",
+"5bc944548fb82e70",
 "2026-12-03"
 ],
 "/specialties/plastic-surgery": [
-"cb373793db81c347",
+"3b87c064c3ae4ba5",
 "2026-12-03"
 ],
 "/specialties/podiatry": [
-"4faf60cbb34f0fd2",
+"e12d737e31868b5d",
 "2026-12-03"
 ],
 "/specialties/primary-care": [
-"3cf1bcb3825989ce",
+"df6eb72ed6eefb1b",
 "2026-12-03"
 ],
 "/specialties/pulmonology": [
-"16531efaa25d83af",
+"1699857f01caa7c7",
 "2026-12-03"
 ],
 "/specialties/rheumatology": [
-"e5daa6f1332f842b",
+"15fe2c822797cc25",
 "2026-12-03"
 ],
 "/specialties/sleep-medicine": [
-"bb816579b54841b2",
+"b9df7ce1778ca6e6",
 "2026-12-03"
 ],
 "/specialties/speech-therapy": [
-"89f9e187de45e970",
+"2de1b58cd084fa7c",
 "2026-12-03"
 ],
 "/specialties/urgent-care": [
-"4de22608d9cb317f",
+"cf5229d697f93a49",
 "2026-12-03"
 ],
 "/specialties/urology": [
-"e3ab1826c9d831e3",
+"76cd799925cd33d0",
 "2026-12-03"
 ],
 "/specialties/veterinary": [
-"5b5dc1dcbea03121",
+"ec11607667e7f1f6",
 "2026-12-03"
 ],
 "/specialties/weight-loss": [
-"b62758dee372f744",
+"50cf7ae8aababbce",
 "2026-12-03"
 ],
 "/specialties/womens-health": [
-"47d085afef6ffaf9",
+"8b9b9145fb7dff10",
 "2026-12-03"
 ],
 "/switch": [
-"d3f8635a87934476",
+"3942fc7f82688928",
 "2026-12-03"
 ],
 "/trial": [

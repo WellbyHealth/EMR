@@ -52,16 +52,30 @@ def _mini_pay():
 <div class="mbub me">Paid, thank you!</div>
 <div class="mtag">Copay paid · $40.00 · card on file</div></div>'''
 
+def _chip_emr():
+    return '''<div class="f3-ui"><div class="fchip"><span class="av b">AO</span><div><b>Andre Okafor</b><small>Annual wellness · Room 1</small></div></div>
+<div class="frow"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="#E5F4EC"/><path d="M5 8.2l2 2 4-4.4" fill="none" stroke="#1F7A4D" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Scribe note signed by Dr. Lee</span><i aria-hidden="true">›</i></div></div>'''
+
+def _chip_crm():
+    rows = [("JR", "p", "Jenna Ruiz", "Due Dec 9"), ("MP", "y", "Maya Patel", "3 months overdue"), ("DR", "g", "Dan Ruiz", "Booked Tue 9:30")]
+    li = "".join(f'<li><span class="av {c}">{a}</span><b>{n}</b><small>{d}</small></li>' for a, c, n, d in rows)
+    return f'''<div class="f3-ui"><div class="fpick-h">Annual physical recall…</div><ul class="fpick">{li}</ul></div>'''
+
+def _chip_rcm():
+    return '''<div class="f3-ui"><div class="fchip"><span class="av p">NL</span><div><b>Claim CLM-2460 · $110</b><small>Nora Lau · 99213-25</small></div></div>
+<div class="frow"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><circle cx="8" cy="8" r="6.2" fill="none" stroke="#8A90A3" stroke-width="1.5" stroke-dasharray="2.4 1.6"/></svg><span>Tracked under Aetna payer ID 60054</span><i aria-hidden="true">›</i></div></div>'''
+
 def feat3():
+    from paint import paint
     cards = [
-        ("dawn", _mini_note(), "The scribe writes the note", "Talk to the patient. Ambient AI drafts the chart, suggests codes and queues orders while you listen."),
-        ("day", _mini_claim(), "The claim builds itself", "Codes flow from the signed note into a scrubbed claim. No re-keying into a separate billing system."),
-        ("dusk", _mini_pay(), "Patients pay by text", "Balances go out as a secure text-to-pay link the moment the visit closes, with cards on file and plans."),
+        ("feat-sky", "dawn", _chip_emr(), "/platform/ehr", "EHR", "An EHR that writes the note", "The ambient scribe drafts the visit note, codes and orders while you talk. You review and sign."),
+        ("feat-valley", "day", _chip_crm(), "/platform/crm", "patient CRM", "A CRM that brings patients back", "Find patients who are due or drifting away and reach them by text, with replies on one timeline."),
+        ("feat-sunset", "dusk", _chip_rcm(), "/platform/rcm", "revenue cycle", "Billing that follows the visit", "Codes flow from the signed note into a scrubbed claim, tracked with the payer until it's paid."),
     ]
-    html = "".join(f'''<div class="f3-card"><div class="f3-art">{valley("f3" + m, house=(m == "dawn"), h=700, mood=m)}{ui}</div><div class="f3-body"><h3>{t}</h3><p>{d}</p></div></div>''' for m, ui, t, d in cards)
+    html = "".join(f'''<div class="f3-card"><div class="f3-art">{paint(img, valley("f3" + m, house=False, h=700, mood=m), "f3-bg", sizes="(max-width: 900px) 92vw, 400px")}{ui}</div><div class="f3-body"><h3>{t}</h3><p>{d}</p><a class="f3-more" href="{href}">Learn more<span class="sr"> about the {sr}</span> <span aria-hidden="true">→</span></a></div></div>''' for img, m, ui, href, sr, t, d in cards)
     return f'''<section class="fsec"><div class="wrap">
-<span class="stag">No more re-keying</span>
-<h2>The record and the money finally<br class="m-hide"> live in the same place</h2>
+<span class="stag"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="2" y="2.5" width="12" height="11" rx="2"/><path d="M2 6.5h12M6 6.5v7"/></svg>One record</span>
+<h2>Your EHR, CRM and RCM finally<br class="m-hide"> work from the same record</h2>
 <div class="f3-grid">{html}</div>
 </div></section>'''
 
