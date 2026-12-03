@@ -8,6 +8,7 @@ import { recordPayment } from "@/lib/ledger";
 import { useQuery } from "@/lib/useQuery";
 import { SPECIALTIES } from "@/lib/specialties";
 import { date, money, uid } from "@/lib/format";
+import { checkRx } from "@/lib/safety";
 import type { DispenseOrder } from "@/lib/types";
 import { Drawer, Kpi, PageHead, label } from "@/components/ui";
 
@@ -22,6 +23,7 @@ export default function Pharmacy() {
   const [tab, setTab] = useState<"rx" | "store">("rx");
   const [rxFor, setRxFor] = useState<string | null>(null);
   const [recFor, setRecFor] = useState<string | null>(null);
+  const [review, setReview] = useState<string | null>(null);
   useEffect(() => { if (qNew) setRxFor(qNew); }, [qNew]);
   useEffect(() => { if (qTab === "store") setTab("store"); if (qP) setRecFor(qP); }, [qTab, qP]);
 
@@ -43,8 +45,8 @@ export default function Pharmacy() {
           <div className="grid g4">
             <Kpi label="Sent this week" value={String(data.prescriptions.filter((r) => r.status !== "draft").length)} />
             <Kpi label="Awaiting signature" value={String(data.prescriptions.filter((r) => r.status === "draft").length)} />
-            <Kpi label="Refill requests" value="3" delta="From inbox and voice agent" />
-            <Kpi label="Avg time to send" value="38s" delta="With safety checks" up />
+            <Kpi label="Refill requests" value={String(data.threads.filter((t) => t.status === "open" && /refill/i.test(t.subject + " " + (t.messages[t.messages.length - 1]?.body ?? ""))).length)} delta="Open in the inbox" />
+            <Kpi label="Filled" value={String(data.prescriptions.filter((r) => r.status === "filled").length)} delta="Confirmed by the pharmacy" />
           </div>
           <div className="card pad0 tw" tabIndex={0} role="region" aria-label="Prescriptions">
             <table className="t resp">
@@ -55,7 +57,7 @@ export default function Pharmacy() {
                     <td><Link href={`/patients/${r.patientId}`} className="b">{pt(r.patientId).name}</Link><div className="tiny muted">{date(r.at)}</div></td>
                     <td>{r.drug}</td><td className="small">{r.sig}</td><td>{r.qty} / {r.refills}</td><td className="small">{r.pharmacy}</td>
                     <td><span className={`pill ${r.status === "draft" ? "warn" : r.status === "filled" ? "ok" : "peri"}`}>{label(r.status)}</span></td>
-                    <td className="right">{r.status === "draft" && <button className="btn sm ink" onClick={() => { update((d) => { d.prescriptions.find((x) => x.id === r.id)!.status = "sent"; }); toast("Signed and sent (simulated)"); }}>Sign & send</button>}</td>
+                    <td className="right">{r.status === "draft" && <button className="btn sm ink" onClick={() => setReview(r.id)}>Review & sign</button>}</td>
                   </tr>
                 ))}
               </tbody>
@@ -107,46 +109,59 @@ export default function Pharmacy() {
       )}
 
       {rxFor && <RxDrawer patientId={rxFor} onClose={() => setRxFor(null)} />}
+      {review && <RxDrawer patientId={data.prescriptions.find((x) => x.id === review)!.patientId} draftId={review} onClose={() => setReview(null)} />}
       {recFor && <RecDrawer patientId={recFor} onClose={() => setRecFor(null)} />}
     </div>
   );
 }
 
-function RxDrawer({ patientId, onClose }: { patientId: string; onClose: () => void }) {
+function RxDrawer({ patientId, draftId, onClose }: { patientId: string; draftId?: string; onClose: () => void }) {
   const { data, specialty, update, toast } = useStore();
   const cfg = SPECIALTIES[specialty];
+  const existing = draftId ? data.prescriptions.find((x) => x.id === draftId) : undefined;
+  const startI = existing ? Math.max(0, cfg.rx.findIndex((r) => r.drug === existing.drug)) : 0;
   const [pid, setPid] = useState(patientId);
-  const [i, setI] = useState(0);
-  const [sig, setSig] = useState(cfg.rx[0].sig);
-  const [qty, setQty] = useState(cfg.rx[0].qty);
-  const [refills, setRefills] = useState(1);
-  const [pharm, setPharm] = useState(data.kind === "vet" ? "In-house pharmacy" : "CVS #4410, Main St");
+  const [i, setI] = useState(startI);
+  const [sig, setSig] = useState(existing?.sig ?? cfg.rx[startI].sig);
+  const [qty, setQty] = useState(existing?.qty ?? cfg.rx[startI].qty);
+  const [refills, setRefills] = useState(existing?.refills ?? 1);
+  const [pharm, setPharm] = useState(existing?.pharmacy ?? (data.kind === "vet" ? "In-house pharmacy" : "CVS #4410, Main St"));
+  const [ack, setAck] = useState(false);
   const p = data.patients.find((x) => x.id === pid)!;
-  const allergyHit = p.allergies.some((a) => (a === "Penicillin" && /amox|clavamox/i.test(cfg.rx[i].drug)) || (a === "Sulfa" && /sulfa/i.test(cfg.rx[i].drug)));
+  const drug = existing && i === startI && !cfg.rx.some((r) => r.drug === existing.drug) ? existing.drug : cfg.rx[i].drug;
+  const chk = checkRx(drug, p);
+  const blocked = !!chk.allergy || (chk.interactions.length > 0 && !ack) || !sig.trim() || !qty.trim();
   function send() {
     update((d) => {
-      d.prescriptions.unshift({ id: uid("rx"), patientId: pid, drug: cfg.rx[i].drug, sig, qty, refills, pharmacy: pharm, status: "sent", at: new Date().toISOString() });
-      d.activity.unshift({ at: new Date().toISOString(), text: `Prescription sent: ${cfg.rx[i].drug} for ${p.name}`, module: "Rx" });
+      if (existing) {
+        const x = d.prescriptions.find((y) => y.id === existing.id)!;
+        Object.assign(x, { drug, sig, qty, refills, pharmacy: pharm, status: "sent", at: new Date().toISOString() });
+      } else d.prescriptions.unshift({ id: uid("rx"), patientId: pid, drug, sig, qty, refills, pharmacy: pharm, status: "sent", at: new Date().toISOString() });
+      d.activity.unshift({ at: new Date().toISOString(), text: `Prescription sent: ${drug} for ${p.name}`, module: "Rx" });
     });
     toast("Prescription sent (simulated, no real pharmacy contacted)");
     onClose();
   }
   return (
-    <Drawer title="New prescription" onClose={onClose} footer={<div className="row sb"><span className="tiny muted">Controlled substances need EPCS setup (later step).</span><button className="btn cta" onClick={send} disabled={allergyHit}>Sign & send</button></div>}>
+    <Drawer title={existing ? "Review and sign prescription" : "New prescription"} onClose={onClose} footer={<div className="row sb"><span className="tiny muted">{chk.allergy ? "Blocked by an allergy." : chk.interactions.length && !ack ? "Review the interaction to continue." : "Controlled substances need EPCS setup."}</span><button className="btn cta" onClick={send} disabled={blocked}>Sign & send</button></div>}>
       <div className="stack s16">
-        <label className="field"><span>{data.kind === "vet" ? "Pet" : "Patient"}</span><select className="in" value={pid} onChange={(e) => setPid(e.target.value)}>{data.patients.map((x) => <option key={x.id} value={x.id}>{x.name}</option>)}</select></label>
-        <label className="field"><span>Medication</span><select className="in" value={i} onChange={(e) => { const n = Number(e.target.value); setI(n); setSig(cfg.rx[n].sig); setQty(cfg.rx[n].qty); }}>{cfg.rx.map((r, k) => <option key={r.drug} value={k}>{r.drug}</option>)}</select></label>
+        <label className="field"><span>{data.kind === "vet" ? "Pet" : "Patient"}</span><select className="in" value={pid} disabled={!!existing} onChange={(e) => { setPid(e.target.value); setAck(false); }}>{data.patients.map((x) => <option key={x.id} value={x.id}>{x.name}</option>)}</select></label>
+        <label className="field"><span>Medication</span><select className="in" value={i} onChange={(e) => { const n = Number(e.target.value); setI(n); setSig(cfg.rx[n].sig); setQty(cfg.rx[n].qty); setAck(false); }}>{cfg.rx.map((r, k) => <option key={r.drug} value={k}>{r.drug}</option>)}</select></label>
         <label className="field"><span>Directions</span><input className="in" value={sig} onChange={(e) => setSig(e.target.value)} /></label>
         <div className="grid g2">
           <label className="field"><span>Quantity</span><input className="in" value={qty} onChange={(e) => setQty(e.target.value)} /></label>
-          <label className="field"><span>Refills</span><input className="in" type="number" min={0} value={refills} onChange={(e) => setRefills(Number(e.target.value))} /></label>
+          <label className="field"><span>Refills</span><input className="in" type="number" min={0} max={11} value={refills} onChange={(e) => setRefills(Math.max(0, Math.min(11, Number(e.target.value))))} /></label>
         </div>
         <label className="field"><span>Pharmacy</span><select className="in" value={pharm} onChange={(e) => setPharm(e.target.value)}>{(data.kind === "vet" ? ["In-house pharmacy", "Chewy Pharmacy", "Covetrus Vetsource home delivery"] : ["CVS #4410, Main St", "Walgreens #1182", "Costco Pharmacy", "Mail order (Amazon Pharmacy)"]).map((x) => <option key={x}>{x}</option>)}</select></label>
         <div>
           <h4 style={{ marginBottom: 6 }}>Safety checks</h4>
-          <div className="small row"><span className={allergyHit ? "down" : "up"}>{allergyHit ? "✕" : "✓"}</span> Allergies: {p.allergies.join(", ") || "none on file"}{allergyHit ? " (conflict)" : ""}</div>
-          <div className="small row"><span className="up">✓</span> Interactions with {p.meds.length} current meds: none significant</div>
-          <div className="small row"><span className="up">✓</span> {data.kind === "insurance" ? `Formulary (${p.payer}): Tier 1, est. copay $10` : "Price check: lowest cash price at selected pharmacy"}</div>
+          <ul className="checks">
+            <li className={chk.allergy ? "no" : "ok"}><span aria-hidden="true">{chk.allergy ? "✕" : "✓"}</span> {chk.allergy ?? `Allergies: ${p.allergies.join(", ") || "none on file"}. No conflict.`}</li>
+            {chk.interactions.length ? chk.interactions.map((x) => <li key={x} className="soft"><span aria-hidden="true">!</span> {x}</li>) : <li className="ok"><span aria-hidden="true">✓</span> No interactions with {p.meds.filter((m) => m !== "None").length} current meds</li>}
+            {chk.duplicate && <li className="soft"><span aria-hidden="true">!</span> {chk.duplicate}</li>}
+            <li className="ok"><span aria-hidden="true">✓</span> {data.kind === "insurance" ? `Formulary (${p.payer}): covered, tier 1` : "Cash price checked at the selected pharmacy"}</li>
+          </ul>
+          {chk.interactions.length > 0 && !chk.allergy && <label className="row small ack" style={{ marginTop: 8 }}><input type="checkbox" checked={ack} onChange={() => setAck(!ack)} /> I&apos;ve reviewed the interaction and want to prescribe</label>}
         </div>
       </div>
     </Drawer>

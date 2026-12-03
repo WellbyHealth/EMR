@@ -21,9 +21,9 @@ export interface SpecialtyConfig {
   species?: { species: string; breeds: string[] }[];
 }
 
-const FIRST_F = ["Maya", "Ana", "Lena", "Rosa", "Ivy", "Nina", "Ella", "Grace", "Sofia", "Priya", "Hannah", "Zoe", "Leah", "Chloe", "Aisha", "Mei", "Olivia", "Camila", "Nora", "Ruth"];
-const FIRST_M = ["Dan", "Ben", "Sam", "Jon", "Raj", "Tom", "Leo", "Marcus", "Eli", "Omar", "Noah", "Kenji", "Luis", "Isaac", "Theo", "Caleb", "Andre", "Felix", "Hugo", "Victor"];
-const LAST = ["Patel", "Ruiz", "Lau", "Owens", "Gomez", "Carter", "Chen", "Mehta", "Brooks", "Kim", "Diaz", "Grant", "Ford", "Stone", "Park", "Alvarez", "Okafor", "Nguyen", "Rossi", "Fischer", "Cohen", "Haddad", "Silva", "Murphy", "Tanaka", "Novak", "Reyes", "Ward", "Bauer", "Shapiro"];
+const FIRST_F = ["Margaret", "Danielle", "Alicia", "Rosalind", "Ivy", "Nina", "Eleanor", "Grace", "Sofia", "Priya", "Hannah", "Josephine", "Leah", "Kathleen", "Aisha", "Mei-Ling", "Olivia", "Camila", "Noor", "Ruth", "Brianna", "Teresa", "Yolanda", "Deborah", "Farah", "Ingrid", "Lucia", "Tamara", "Ximena", "Gwen", "Shauna", "Adaeze", "Beatriz", "Colleen", "Renata", "Sunita", "Marisol", "Whitney", "Esther", "Heather"];
+const FIRST_M = ["Daniel", "Benjamin", "Samuel", "Jonathan", "Rajesh", "Thomas", "Leonard", "Marcus", "Elias", "Omar", "Douglas", "Kenji", "Luis", "Isaac", "Terrence", "Caleb", "Andre", "Felix", "Hugo", "Victor", "Gregory", "Patrick", "Wesley", "Arjun", "Mateo", "Russell", "Desmond", "Graham", "Tobias", "Emeka", "Rafael", "Stuart", "Kwame", "Bradley", "Ignacio", "Curtis", "Nathaniel", "Malik", "Seth", "Howard"];
+const LAST = ["Patel", "Ruiz", "Lau", "Owens", "Gutierrez", "Carter", "Chen", "Mehta", "Brooks", "Kowalski", "Diaz", "Grant", "Fairbanks", "Stone", "Park", "Alvarez", "Okafor", "Nguyen", "Rossi", "Fischer", "Cohen", "Haddad", "Silva", "Murphy", "Tanaka", "Novak", "Reyes", "Whitfield", "Bauer", "Shapiro", "Abernathy", "Lindqvist", "Marchetti", "Osei", "Pruitt", "Delgado", "Hargrove", "Iwasaki", "Jablonski", "Kaplan", "MacLeod", "Ferreira", "Nakamura", "Oyelaran", "Quintero", "Ramaswamy", "Sorensen", "Thibodeaux", "Underwood", "Vasquez", "Wojcik", "Yilmaz", "Zimmerman", "Ashworth", "Bellamy", "Castellanos", "Dunleavy", "Esposito", "Galloway", "Huang"];
 export const NAMES = { FIRST_F, FIRST_M, LAST };
 
 const INS = ["Blue Cross PPO", "Aetna Choice", "UnitedHealthcare", "Cigna Open Access", "Medicare Part B", "Humana Gold"];

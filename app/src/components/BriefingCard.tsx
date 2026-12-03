@@ -41,7 +41,7 @@ export function BriefingCard() {
   return (
     <div className="card brief">
       <div className="ch">
-        <div className="row"><span className="ai-chip">✦ Morning briefing</span>{b && <LiveTag live={b.live} />}</div>
+        <div className="row"><span className="ai-chip">Morning briefing</span>{b && <LiveTag live={b.live} />}</div>
         <button className="btn sm ghost" onClick={run} disabled={busy}>{busy ? <span className="dots">Refreshing</span> : "Refresh"}</button>
       </div>
       {!b ? (

@@ -46,7 +46,7 @@ export default function Finance() {
   return (
     <div className="page stack s16">
       <PageHead title="Ops & finance" sub="Bank accounts, bills, card spend, and purchasing, next to the revenue that pays for them.">
-        <button className="btn peri" onClick={() => ask("Give me a cash summary: balances, bills due in the next two weeks, and anything unusual in spending.")}>✦ Cash summary</button>
+        <button className="btn peri" onClick={() => ask("Give me a cash summary: balances, bills due in the next two weeks, and anything unusual in spending.")}>Cash summary</button>
       </PageHead>
       <div className="grid g4">
         <Kpi label="Cash on hand" value={money(cash)} delta={`${data.accounts.length} accounts`} />

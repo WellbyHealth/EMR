@@ -25,7 +25,7 @@ export function Avatar({ name, size }: { name: string; size?: "lg" }) {
 }
 
 export function AiChip({ label = "AI" }: { label?: string }) {
-  return <span className="ai-chip">✦ {label}</span>;
+  return <span className="ai-chip">{label}</span>;
 }
 
 const CH: Record<Channel, [string, string]> = {

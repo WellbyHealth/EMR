@@ -1,8 +1,49 @@
 import { NAMES, PET_NAMES, SPECIALTIES } from "./specialties";
 import type {
   Appointment, BankAccount, Bill, BookingSource, Campaign, Claim, ClaimStatus, DispenseOrder, Message, Patient,
-  Payment, PracticeData, Prescription, Product, SpecialtyId, SpendTxn, Task, Thread, VisitNote,
+  LabOrder, LabResultLine, Payment, PracticeData, Prescription, Product, SpecialtyId, SpendTxn, Task, Thread, VisitNote,
 } from "./types";
+
+
+type LabSeed = { test: string; lines: LabResultLine[] };
+const L = (name: string, value: string, range: string, flag?: "H" | "L"): LabResultLine => ({ name, value, range, ...(flag ? { flag } : {}) });
+const LAB_SEEDS: Record<SpecialtyId, LabSeed[]> = {
+  "primary-care": [
+    { test: "Hemoglobin A1c", lines: [L("A1c", "7.4 %", "4.0-5.6", "H")] },
+    { test: "Lipid panel", lines: [L("Total cholesterol", "238 mg/dL", "<200", "H"), L("LDL", "162 mg/dL", "<100", "H"), L("HDL", "44 mg/dL", ">40"), L("Triglycerides", "158 mg/dL", "<150", "H")] },
+    { test: "Basic metabolic panel", lines: [L("Sodium", "139 mmol/L", "135-145"), L("Potassium", "4.3 mmol/L", "3.5-5.1"), L("Creatinine", "0.92 mg/dL", "0.6-1.2"), L("Glucose", "96 mg/dL", "70-99")] },
+    { test: "TSH", lines: [L("TSH", "2.14 mIU/L", "0.45-4.5")] },
+    { test: "CBC with differential", lines: [] },
+  ],
+  dermatology: [
+    { test: "Shave biopsy, left upper back", lines: [L("Diagnosis", "Dysplastic nevus, moderate atypia", "Margins involved", "H")] },
+    { test: "Lipid panel (isotretinoin baseline)", lines: [L("Triglycerides", "212 mg/dL", "<150", "H"), L("LDL", "98 mg/dL", "<100")] },
+    { test: "Hepatic function panel", lines: [L("ALT", "22 U/L", "7-56"), L("AST", "19 U/L", "10-40")] },
+    { test: "hCG, serum (iPLEDGE)", lines: [L("hCG", "Negative", "Negative")] },
+    { test: "Shave biopsy, right forearm", lines: [] },
+  ],
+  "med-spa": [
+    { test: "Comprehensive metabolic panel (GLP-1 baseline)", lines: [L("Glucose", "104 mg/dL", "70-99", "H"), L("Creatinine", "0.81 mg/dL", "0.6-1.2"), L("ALT", "31 U/L", "7-56")] },
+    { test: "Lipase", lines: [L("Lipase", "38 U/L", "13-60")] },
+    { test: "hCG, urine (pre-treatment)", lines: [L("hCG", "Negative", "Negative")] },
+    { test: "TSH", lines: [L("TSH", "1.88 mIU/L", "0.45-4.5")] },
+    { test: "Hemoglobin A1c", lines: [] },
+  ],
+  "functional-medicine": [
+    { test: "Iron panel with ferritin", lines: [L("Ferritin", "14 ng/mL", "30-400", "L"), L("Iron", "48 ug/dL", "60-170", "L"), L("TIBC", "412 ug/dL", "250-450")] },
+    { test: "25-OH Vitamin D", lines: [L("Vitamin D, 25-OH", "22 ng/mL", "30-100", "L")] },
+    { test: "Thyroid panel", lines: [L("TSH", "2.6 mIU/L", "0.45-4.5"), L("Free T4", "1.1 ng/dL", "0.8-1.8"), L("Free T3", "2.9 pg/mL", "2.3-4.2")] },
+    { test: "hs-CRP", lines: [L("hs-CRP", "0.6 mg/L", "<1.0")] },
+    { test: "GI-MAP stool panel", lines: [] },
+  ],
+  veterinary: [
+    { test: "Chemistry panel", lines: [L("BUN", "38 mg/dL", "7-27", "H"), L("Creatinine", "2.1 mg/dL", "0.5-1.8", "H"), L("ALT", "54 U/L", "10-125")] },
+    { test: "Ear cytology", lines: [L("Malassezia", "4+ per field", "0-1", "H"), L("Cocci", "2+ per field", "0", "H")] },
+    { test: "CBC", lines: [L("HCT", "44 %", "37-55"), L("WBC", "9.8 K/uL", "5.5-16.9")] },
+    { test: "Heartworm antigen (4Dx)", lines: [L("Heartworm", "Negative", "Negative"), L("Lyme", "Negative", "Negative")] },
+    { test: "Urinalysis with culture", lines: [] },
+  ],
+};
 
 function rng(seed: number) {
   let a = seed >>> 0;
@@ -42,7 +83,7 @@ export function generate(specialty: SpecialtyId): PracticeData {
 
   // ---------- patients
   const patients: Patient[] = [];
-  const usedNames = new Set<string>();
+  const usedNames = new Set<string>(cfg.providers.map((x) => x.name.split(" ").slice(-1)[0]));
   for (let i = 0; i < 36; i++) {
     const sex: "F" | "M" = cfg.id === "med-spa" ? (r() < 0.85 ? "F" : "M") : r() < 0.55 ? "F" : "M";
     let first = "", last = "", full = "";
@@ -50,8 +91,9 @@ export function generate(specialty: SpecialtyId): PracticeData {
       first = pick(sex === "F" ? NAMES.FIRST_F : NAMES.FIRST_M);
       last = pick(NAMES.LAST);
       full = `${first} ${last}`;
-    } while (usedNames.has(full));
-    usedNames.add(full);
+    } while (usedNames.has(first) || usedNames.has(last));
+    // No repeated first or last names: a real panel of 36 rarely has two Kims.
+    usedNames.add(first); usedNames.add(last);
     const sp = cfg.species ? pick(cfg.species) : undefined;
     const petName = isVet ? PET_NAMES[i % PET_NAMES.length] : "";
     const name = isVet ? `${petName} ${last}` : full;
@@ -161,6 +203,34 @@ export function generate(specialty: SpecialtyId): PracticeData {
   if (upcomingToday[1]) upcomingToday[1].patientId = "pt1";
   if (upcomingToday[2]) { upcomingToday[2].patientId = "pt6"; upcomingToday[2].source = "Partner AI assistant"; }
 
+  // Rooming and check-in for visits already under way today, and one note left to sign.
+  for (const a of todays) {
+    const p = patients.find((x) => x.id === a.patientId)!;
+    if (insured && a.status !== "scheduled") a.copay = 30;
+    if (a.status === "in-room" || a.status === "done") {
+      a.rooming = {
+        at: new Date(new Date(a.start).getTime() - 6 * 60000).toISOString(), by: isVet ? "Tech (front team)" : "MA (front team)",
+        chiefComplaint: p.problems[0] ? `Follow-up on ${p.problems[0].label.toLowerCase()}` : a.type,
+        vitals: p.vitals.filter((v) => v.value), medsReviewed: true, allergiesReviewed: true,
+      };
+    }
+  }
+  const unsignedFor = todays.filter((a) => a.status === "done").sort((a, b) => b.start.localeCompare(a.start))[0];
+  if (unsignedFor) {
+    const p = patients.find((x) => x.id === unsignedFor.patientId)!;
+    const vt = cfg.visitTypes.find((v) => v.name === unsignedFor.type) ?? cfg.visitTypes[0];
+    p.notes.unshift({
+      id: id("note"), date: unsignedFor.start, providerId: unsignedFor.providerId, visitType: unsignedFor.type, apptId: unsignedFor.id,
+      sections: [
+        { title: isVet ? "History" : "Subjective", body: `Here for ${unsignedFor.type.toLowerCase()}. ${p.problems[0] ? `${p.problems[0].label} is about the same since the last visit.` : "No new concerns."} No new medications.` },
+        { title: isVet ? "Exam" : "Objective", body: p.vitals.filter((v) => v.value).map((v) => `${v.label} ${v.value}`).join(", ") + ". Exam otherwise unremarkable." },
+        { title: "Assessment", body: p.problems.slice(0, 2).map((d) => `${d.label} (${d.code})`).join("; ") || "Well visit" },
+        { title: "Plan", body: "Continue current plan. Recheck at the next visit." },
+      ],
+      codes: [...vt.codes, ...p.problems.slice(0, 1).map((d) => d.code)], signed: false, aiDrafted: true,
+    });
+  }
+
   // ---------- inbox threads
   const threads: Thread[] = [];
   const team = ["Front desk", "Billing", "Nursing", cfg.providers[0].name];
@@ -255,6 +325,16 @@ export function generate(specialty: SpecialtyId): PracticeData {
     });
   }
 
+  // ---------- lab orders: three back and waiting on review, one already reviewed, one still out at the lab
+  const labs: LabOrder[] = LAB_SEEDS[specialty].map((seed, i) => {
+    const pt = patients[(i * 7 + 3) % patients.length];
+    const orderedAt = daysAgo(i === 4 ? 1 : 3 + i, 9 + i);
+    const base: LabOrder = { id: `LAB-${4100 + i}`, patientId: pt.id, providerId: cfg.providers[i % 2].id, test: seed.test, orderedAt, status: "ordered" };
+    if (!seed.lines.length) return base;
+    const resulted: LabOrder = { ...base, status: "resulted", resultAt: daysAgo(i === 3 ? 2 : 0, 7 + i, 12 * i), lines: seed.lines, abnormal: seed.lines.some((l) => l.flag) };
+    return i === 3 ? { ...resulted, status: "reviewed", reviewedAt: daysAgo(1, 16), reviewedBy: cfg.providers[1].name, disposition: "Normal. Patient notified through the portal." } : resulted;
+  });
+
   // ---------- prescriptions and dispensing
   const prescriptions: Prescription[] = [];
   const orders: DispenseOrder[] = [];
@@ -314,6 +394,6 @@ export function generate(specialty: SpecialtyId): PracticeData {
 
   return {
     specialty, practice: cfg.practice, kind: cfg.kind, providers: cfg.providers, visitTypes: cfg.visitTypes, products, patients, appointments,
-    threads, claims, payments, campaigns, prescriptions, orders, bills, accounts, spend, tasks, activity,
+    threads, claims, payments, campaigns, prescriptions, labs, orders, bills, accounts, spend, tasks, activity,
   };
 }

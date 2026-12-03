@@ -824,3 +824,35 @@ body { background: var(--cream) }
 .net-row { margin-top: 4px } .net-row span { font-size: 12px; font-weight: 600; color: inherit } .net-row .up { color: var(--ok) } .net-row .down { color: var(--bad) }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap }
 .t th.right { text-align: right }
+
+/* ===== CLINICAL WORKFLOW (rooming, prep, orders, sign-off, results) ===== */
+.warn-t { color: var(--warn, #9a6200) }
+.d-block { display: block; margin-top: 2px }
+.plain-list { margin: 0; padding-left: 18px; line-height: 1.6 }
+.act-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--act); flex: 0 0 auto; margin-top: 6px }
+.prep-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px }
+.prep-grid > div { min-width: 0 }
+.prep-grid h4 { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--mute); margin-bottom: 4px; font-weight: 600 }
+.prep-grid p { margin: 0 0 4px }
+.prep .vit { gap: 6px }
+@media (max-width: 1000px) { .prep-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) } }
+@media (max-width: 560px) { .prep-grid { grid-template-columns: 1fr } }
+.transcript { min-height: 220px; max-height: 420px; overflow: auto; background: var(--paper); border-radius: 14px; padding: 10px 14px; border: 1px solid var(--line) }
+fieldset { border: 0; padding: 0; margin: 0; min-width: 0 }
+fieldset legend { padding: 0; margin-bottom: 6px }
+.rx-opt { display: flex; align-items: flex-start; gap: 8px; padding: 6px 0; border-bottom: 1px solid var(--line) }
+.rx-opt input { margin-top: 3px }
+.rx-opt.is-blocked .b { text-decoration: line-through; opacity: .7 }
+.ack { padding: 8px 10px; border-radius: 10px; background: var(--warn2) }
+.checks { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; font-size: 13.5px }
+.checks li { display: flex; gap: 8px; align-items: flex-start }
+.checks li > span { width: 16px; flex: 0 0 16px; text-align: center; font-weight: 700 }
+.checks li.ok > span { color: var(--ok) }
+.checks li.no { color: var(--ink) } .checks li.no > span { color: var(--mute) }
+.checks li.soft > span { color: var(--warn, #9a6200) }
+.code-chip { display: inline-flex; align-items: center; gap: 4px }
+.code-chip button { border: 0; background: none; color: inherit; font-size: 15px; line-height: 1; padding: 0 2px; min-width: 24px; min-height: 24px; cursor: pointer; border-radius: 6px }
+.code-chip button:hover { background: rgba(0,0,0,.06) }
+.vitals-in .field span { font-size: 12.5px }
+.attest { padding: 8px 10px; border-radius: 10px; background: var(--tint, #eef1fd) }
+.sign-btn { width: 100%; justify-content: center }

@@ -54,7 +54,7 @@ export function AskDrawer() {
   if (!askOpen) return null;
   return (
     <Drawer
-      title={<span className="row">✦ Ask ARIYA <LiveTag live={live} /></span>}
+      title={<span className="row">Ask ARIYA <LiveTag live={live} /></span>}
       onClose={() => setAskOpen(false)}
       footer={
         <form className="row" onSubmit={(e) => { e.preventDefault(); void send(input); }}>

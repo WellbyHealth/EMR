@@ -97,7 +97,7 @@ export default function Owner() {
           <button className={range === 14 ? "on" : ""} aria-pressed={range === 14} onClick={() => setRange(14)}>14 days</button>
           <button className={range === 30 ? "on" : ""} aria-pressed={range === 30} onClick={() => setRange(30)}>30 days</button>
         </div>
-        <button className="btn peri" onClick={() => ask(`I'm the owner. In 5 bullets, how is the business doing over the last ${range} days: revenue, collections, payer mix, cash, and the one thing I should change?`)}>✦ Explain my numbers</button>
+        <button className="btn peri" onClick={() => ask(`I'm the owner. In 5 bullets, how is the business doing over the last ${range} days: revenue, collections, payer mix, cash, and the one thing I should change?`)}>Explain my numbers</button>
       </PageHead>
 
       <h2 className="q-h">Are we profitable?<small>Last {range} days.</small></h2>

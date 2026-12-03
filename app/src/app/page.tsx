@@ -11,10 +11,13 @@ import { Icon } from "@/components/Icon";
 import { Columns } from "@/components/charts";
 import { BriefingCard } from "@/components/BriefingCard";
 import { needsYou } from "@/lib/briefing";
+import { checkIn, undoCheckIn } from "@/lib/workflow";
+import { RoomingDrawer } from "@/components/RoomingDrawer";
 
 export default function Today() {
   const { data, specialty, update, ask, toast } = useStore();
   const [showDone, setShowDone] = useState(false);
+  const [rooming, setRooming] = useState<Appointment | null>(null);
   const cfg = SPECIALTIES[specialty];
   const pt = (id: string) => data.patients.find((p) => p.id === id)!;
   const prov = (id: string) => data.providers.find((p) => p.id === id)!;
@@ -49,10 +52,9 @@ export default function Today() {
   // Open tasks first; finished ones sink to the bottom.
   const needs = needsYou(data).map((t) => ({ ...t, done: !!data.tasks.find((x) => x.id === t.id)?.done })).sort((a, b) => Number(a.done) - Number(b.done));
   const advance = (a: Appointment) => {
-    const from = a.status;
-    const to = from === "scheduled" ? "checked-in" : "in-room";
-    update((d) => { d.appointments.find((y) => y.id === a.id)!.status = to; });
-    toast(`${pt(a.patientId).name} ${to === "checked-in" ? "checked in" : "roomed"}`, { label: "Undo", run: () => update((d) => { d.appointments.find((y) => y.id === a.id)!.status = from; }) });
+    if (a.status === "checked-in") { setRooming(a); return; }
+    update((d) => checkIn(d, a.id));
+    toast(`${pt(a.patientId).name} checked in${data.kind === "insurance" ? ", copay collected" : ""}`, { label: "Undo", run: () => update((d) => undoCheckIn(d, a.id)) });
   };
   const row = (a: Appointment, isNext = false) => {
     const p = pt(a.patientId);
@@ -72,7 +74,7 @@ export default function Today() {
           {(a.status === "scheduled" || a.status === "checked-in") && (
             <button className="btn sm" onClick={() => advance(a)} aria-label={`${a.status === "scheduled" ? "Check in" : "Room"} ${p.name}`}>{a.status === "scheduled" ? "Check in" : "Room"}</button>
           )}
-          {a.status === "in-room" && <Link className="btn sm ink" href={`/visit/${a.id}`} aria-label={`Start AI scribe for ${p.name}`}><Icon name="mic" /> Scribe</Link>}
+          {a.status === "in-room" && <Link className="btn sm ink" href={`/visit/${a.id}`} aria-label={`Start visit for ${p.name}`}><Icon name="mic" /> Start visit</Link>}
         </div>
       </div>
     );
@@ -91,7 +93,7 @@ export default function Today() {
         </div>
         <div className="row wrap">
           {next && <Link className="btn cta" href={`/visit/${next.id}`}><Icon name="mic" /> Start visit: {pt(next.patientId).name.split(" ")[0]}</Link>}
-          <button className="btn" onClick={() => ask("Give me a quick briefing for today: schedule, anything urgent, and money.")}>✦ Ask ARIYA</button>
+          <button className="btn" onClick={() => ask("Give me a quick briefing for today: schedule, anything urgent, and money.")}>Ask ARIYA</button>
         </div>
       </div>
 
@@ -155,7 +157,7 @@ export default function Today() {
             <div className="list">
               {data.activity.slice(0, 6).map((a, i) => (
                 <div key={i} className="row top">
-                  <span className="ai">✦</span>
+                  <span className="act-dot" aria-hidden="true" />
                   <div className="grow">
                     <div className="small">{a.text}</div>
                     <div className="tiny muted">{a.module} · {ago(a.at)}</div>
@@ -166,6 +168,7 @@ export default function Today() {
           </div>
         </div>
       </div>
+      {rooming && <RoomingDrawer appt={rooming} onClose={() => setRooming(null)} />}
     </div>
   );
 }
