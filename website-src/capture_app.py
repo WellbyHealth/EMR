@@ -53,10 +53,10 @@ def signal(d, x, by, h):
 def bar(kind, w, h):
     im = Image.new("RGBA", (w, h), BG)
     d = ImageDraw.Draw(im)
-    if kind in "dis":   # macOS menu bar with ARIYA's menus; no Apple logo
+    if kind in "dis":   # macOS menu bar with Arrow's menus; no Apple logo
         f, fb = font("Regular", 30), font("Bold", 30)
         x = 44
-        d.text((x, h / 2), "ARIYA", font=fb, fill=INK, anchor="lm"); x += d.textlength("ARIYA", font=fb) + 44
+        d.text((x, h / 2), "Arrow", font=fb, fill=INK, anchor="lm"); x += d.textlength("Arrow", font=fb) + 44
         for m in ("File", "Edit", "View", "Patients", "Window", "Help"):
             d.text((x, h / 2), m, font=f, fill=INK, anchor="lm"); x += d.textlength(m, font=f) + 40
         t = "Thu Dec 3  9:41 AM"
@@ -98,7 +98,7 @@ for f in sorted(glob.glob("/tmp/ariya-cap/*.png")):
     bezel_file, (x, y, w, h), bh, widths = DEV[kind]
     bezel = Image.open(os.path.join(HERE, "bezels", bezel_file)).convert("RGBA")
     raw = Image.open(f).convert("RGB")
-    if kind in FLAT:  # the screen on its own, for places that show ARIYA without a device
+    if kind in FLAT:  # the screen on its own, for places that show Arrow without a device
         for ow in FLAT[kind][1]:
             raw.resize((ow, round(raw.size[1] * ow / raw.size[0])), Image.LANCZOS).save(
                 os.path.join(OUT, f"{name}-{FLAT[kind][0]}-{ow}.webp"), "WEBP", quality=84, method=6)

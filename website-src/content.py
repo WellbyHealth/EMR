@@ -1,15 +1,15 @@
-"""Site content for the ARIYA marketing site. Sample copy; ARIYA is a placeholder name."""
+"""Site content for the Arrow marketing site. Sample copy."""
 
-BRAND = "ARIYA"
+BRAND = "Arrow"
 
 HEADLINE = "From chaos to clarity, on one patient record."
 HEADLINE_LINES = ["From chaos to clarity,", "on one patient record."]
 KICKER = "Then bill it and text them from the same chart."
-SUBHEAD = ("ARIYA is the AI-first platform that runs your inbox, schedule, charts and billing, "
+SUBHEAD = ("Arrow is the AI-first platform that runs your inbox, schedule, charts and billing, "
            "from the first message to the paid claim.")
 
 OFFERS = [
-    ("Live walkthrough", "A product expert shows ARIYA on your own workflows."),
+    ("Live walkthrough", "A product expert shows Arrow on your own workflows."),
     ("Free data migration", "We move your charts, patients and balances for you."),
     ("14-day free trial", "Self-serve, no credit card. Start in minutes."),
     ("HIPAA and BAA included", "Signed BAA with every workspace."),
@@ -35,7 +35,7 @@ CATEGORIES = [
     {
         "slug": "rcm", "name": "Revenue cycle", "short": "Get paid for every visit",
         "menu": "Eligibility, claims, denials, patient billing",
-        "lead": "Billing that starts in the exam room. Because ARIYA owns the chart, codes, claims and patient balances come straight from the visit, with no re-keying and no separate billing system.",
+        "lead": "Billing that starts in the exam room. Because Arrow owns the chart, codes, claims and patient balances come straight from the visit, with no re-keying and no separate billing system.",
         "problem": "Codes are re-keyed from the chart into a separate billing system, denials surface weeks later, and patient balances sit until someone has time to chase them.",
         "features": [
             ("Eligibility checks", "Real-time insurance verification at booking and again the day before the visit."),
@@ -50,7 +50,7 @@ CATEGORIES = [
     {
         "slug": "crm", "name": "Patient CRM", "short": "Every conversation, one timeline",
         "menu": "Unified inbox, re-engagement, compliant marketing",
-        "lead": "Texts, emails, calls, voicemails, portal messages and internal notes land in one inbox, threaded under each patient. Then ARIYA helps you bring patients back.",
+        "lead": "Texts, emails, calls, voicemails, portal messages and internal notes land in one inbox, threaded under each patient. Then Arrow helps you bring patients back.",
         "problem": "Front desks juggle five inboxes, and patients who miss a follow-up quietly never come back.",
         "features": [
             ("Unified inbox", "Text, email, calls, voicemail, portal messages and internal notes in one timeline per patient."),
@@ -85,7 +85,7 @@ CATEGORIES = [
         "features": [
             ("Vendor management", "Every vendor, contract, renewal date and price in one place."),
             ("Procurement and purchase orders", "Request, approve and reorder supplies with budgets per location."),
-            ("AP and bill pay", "Forward a bill, ARIYA reads it, codes it and schedules the payment for approval."),
+            ("AP and bill pay", "Forward a bill, Arrow reads it, codes it and schedules the payment for approval."),
             ("Bank accounts and cards", "Business accounts and corporate cards with limits per person and category."),
             ("Spend controls", "Budgets, approvals and alerts before spend gets out of hand."),
             ("Reporting and accounting sync", "Live P&L by provider and location, synced to QuickBooks or Xero."),
@@ -95,14 +95,14 @@ CATEGORIES = [
     {
         "slug": "ai-assistant", "name": "AI assistant", "short": "Ask your practice anything",
         "menu": "Ask anything, agentic scheduling, automations",
-        "lead": "Because ARIYA holds the clinical record and the money in one place, its assistant can answer questions no single tool can, and act on them.",
+        "lead": "Because Arrow holds the clinical record and the money in one place, its assistant can answer questions no single tool can, and act on them.",
         "problem": "Answers about your practice are split across ten tools, so nobody asks the questions that would change the business.",
         "features": [
             ("Ask anything", "Plain-language questions across patients, schedule, claims, payments and spend."),
-            ("Agentic scheduling", "ARIYA's voice and chat agents book, move and fill appointments around the clock, and outside AI assistants can book on a patient's behalf through a secure booking API."),
+            ("Agentic scheduling", "Arrow's voice and chat agents book, move and fill appointments around the clock, and outside AI assistants can book on a patient's behalf through a secure booking API."),
             ("Take action", "Turn an answer into a campaign, a task list or a batch of reminders."),
             ("Daily briefing", "Each morning: today's schedule, gaps to fill, balances to collect and claims at risk."),
-            ("Automations", "Describe a workflow in words and ARIYA sets it up."),
+            ("Automations", "Describe a workflow in words and Arrow sets it up."),
             ("Permissions built in", "The assistant only sees what each team member is allowed to see."),
             ("Audit trail", "Every question and action is logged for compliance."),
         ],

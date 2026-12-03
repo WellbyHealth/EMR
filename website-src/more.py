@@ -4,8 +4,8 @@ import json
 
 AS_OF = "December 2026"
 
-# --------------------------------------------------------------- the stack ARIYA replaces
-# (tool category, what it usually is, ARIYA module slug, typical monthly cost per practice in USD, editable in the ROI calculator)
+# --------------------------------------------------------------- the stack Arrow replaces
+# (tool category, what it usually is, Arrow module slug, typical monthly cost per practice in USD, editable in the ROI calculator)
 STACK = [
     ("EHR", "Charting, orders, labs and the patient chart", "ehr", 450),
     ("AI scribe", "A separate dictation or ambient note tool", "ehr", 300),
@@ -59,7 +59,7 @@ dict(slug="tebra", name="Tebra", product="Tebra (formerly Kareo and PatientPop)"
   ],
   sources=["g2.com feature listing for Tebra", "tebra.com"]),
 dict(slug="ona", name="Ona", product="Ona",
-  summary="Ona is a newer practice platform that, like ARIYA, puts the EHR, billing and patient relationship management on one patient record, with an AI receptionist, online booking and payment, call transcripts and eligibility checks. It serves cash-pay and insured practices across several specialties.",
+  summary="Ona is a newer practice platform that, like Arrow, puts the EHR, billing and patient relationship management on one patient record, with an AI receptionist, online booking and payment, call transcripts and eligibility checks. It serves cash-pay and insured practices across several specialties.",
   fit_them="You want a one-record practice platform with an AI receptionist and your needs center on clinical, billing and patient communication workflows.",
   fit_us="You also want supplement and product dispensing, the business side of the practice (vendor bills, cards, budgets and inventory), an AI assistant that answers questions across the chart and the money, and a booking API for patients' own AI assistants.",
   rows=[
@@ -90,7 +90,7 @@ dict(slug="practice-better", name="Practice Better", product="Practice Better",
 
 # --------------------------------------------------------------- integrations (status is honest: built in vs planned)
 INTEGRATIONS = [
-    ("Built into ARIYA", "built", [
+    ("Built into Arrow", "built", [
         ("Ambient AI scribe", "Part of the EHR. No separate tool."), ("Telehealth video", "Visits from the schedule and the patient portal."),
         ("Patient portal", "Messages, forms, payments and records."), ("Online and AI booking", "Booking page, voice and chat agents."),
         ("Supplement dispensary", "Protocols, checkout and auto-ship."), ("Payments and payment links", "Cards on file, links and terminals."),
@@ -172,7 +172,7 @@ def build(g):
 </div></div></section>
 <section class="band cream"><div class="wrap"><div class="shead"><h2>Why one record matters more than one invoice</h2><p class="lead">Bundling separate products behind one bill doesn't remove the re-keying. These are the things to test in any all-in-one demo.</p></div>
 <div class="grid g3">{"".join(f'<div class="wcard"><span class="ico">{i+1}</span><h3 class="h4">{E(t)}</h3><p>{E(d)}</p></div>' for i, (t, d) in enumerate([("Codes flow from note to claim", "Sign the note and the claim is already built, with no copy and paste."), ("One timeline per patient", "Visits, texts, calls, payments and orders appear in one place."), ("One login and permission model", "Every role sees what it needs, with one audit log."), ("Products dispensed from the chart", "Protocols go straight to checkout and auto-ship."), ("Money next to the medicine", "Vendor bills, cards and budgets sit beside revenue."), ("Questions across everything", "Ask about the chart and the money in one sentence.")]))}</div></div></section>{ctaband()}'''
-    page("/replace-your-stack", f"Replace 15+ practice tools with one platform | {BRAND}", body, "See the 15+ tools a typical medical practice runs, from the EHR and clearinghouse to texting, dispensing and bill pay, and how ARIYA replaces them with one platform.", crumbs=[("Replace your stack", "/replace-your-stack")], priority=0.8)
+    page("/replace-your-stack", f"Replace 15+ practice tools with one platform | {BRAND}", body, "See the 15+ tools a typical medical practice runs, from the EHR and clearinghouse to texting, dispensing and bill pay, and how Arrow replaces them with one platform.", crumbs=[("Replace your stack", "/replace-your-stack")], priority=0.8)
 
     # ---------------- comparisons
     disc = f'<p class="note">Competitor information is based on public materials as of {AS_OF} and may have changed. Check each vendor for current features and pricing. All trademarks belong to their owners; {BRAND} is not affiliated with them.</p>'
@@ -240,14 +240,14 @@ def chat_kb(BRAND, CATEGORIES, SPECIALTIES, POSTS):
         (["prescri", "erx", "e-prescrib", "pharmacy", "refill"], "E-prescribing is part of the platform, alongside dispensing, so refills and protocols live on the patient record.", [("Prescribing and dispensing", "/platform/dispensing")]),
         (["finance", "vendor", "bill pay", "ap", "accounts payable", "card", "expense", "budget", "inventory", "bank"], "The business side runs in the same place: vendor bills and approvals, cards and budgets, inventory and banking, next to your revenue.", [("Ops and finance", "/platform/ops-finance")]),
         (["schedul", "book", "appointment", "agent", "receptionist", "phone", "voice", "no-show", "waitlist"], "Agentic scheduling: voice and chat agents answer calls and texts around the clock and book, move or fill visits from the waitlist. Patients' own AI assistants can book through a secure API.", [("AI assistant", "/platform/ai-assistant"), ("Agentic scheduling guide", "/blog/agentic-scheduling-ai-agents-book-appointments")]),
-        (["assistant", "ask ariya", "question", "report", "analytics", "dashboard"], "Ask ARIYA answers questions across the chart and the money, like who owes over $200 and has a visit next week, and can act on the answer.", [("AI assistant", "/platform/ai-assistant")]),
+        (["assistant", "ask ariya", "question", "report", "analytics", "dashboard"], "Ask Arrow answers questions across the chart and the money, like who owes over $200 and has a visit next week, and can act on the answer.", [("AI assistant", "/platform/ai-assistant")]),
         (["cash", "membership", "package", "med spa", "medspa", "deposit", "superbill", "self-pay"], "Cash-pay practices get memberships, packages, deposits, retail and superbills in one checkout, with remaining sessions on the patient record.", [("Med spa", "/specialties/med-spa"), ("Cash-pay guide", "/blog/cash-pay-clinic-memberships-packages-dispensing")]),
         (["integrat", "lab", "quest", "labcorp", "quickbooks", "stripe", "api", "fhir"], "Much of what other platforms integrate is built in. Lab, eRx network, payments and accounting integrations are on the roadmap, and each one is labeled built in or planned.", [("Integrations", "/integrations")]),
         (["athena", "tebra", "kareo", "ona", "practice better", "compare", "vs", "versus", "competitor", "alternative"], "Here are side-by-side comparisons with athenahealth, Tebra, Ona and Practice Better, based on public information.", [("Compare", "/compare")]),
         (["save", "roi", "return", "worth it", "tools", "stack", "replace"], "Most practices run 15 or more tools. The ROI calculator adds up your current tools and time, and estimates what changes on one platform.", [("ROI calculator", "/roi"), ("Replace your stack", "/replace-your-stack")]),
         (["telehealth", "video", "virtual"], "Telehealth video is built in, from the schedule and the patient portal.", [("Platform", "/platform")]),
         (["mobile", "ipad", "app", "phone app", "tablet"], f"{BRAND} works on desktop, iPad and phone, so you can chart, message and approve bills from anywhere.", [("Try the demo", "/try")]),
-        (["who are you", "company", "founder", "about"], f"{BRAND} is building one AI-native platform to replace the 15-tool stack practices run on today. ({BRAND} is a placeholder name.)", [("Company", "/company")]),
+        (["who are you", "company", "founder", "about"], f"{BRAND} is building one AI-native platform to replace the 15-tool stack practices run on today.", [("Company", "/company")]),
     ]
     spec = [s for s in SPECIALTIES]
     return {"kb": [{"k": k, "a": a, "l": l} for k, a, l in kb],

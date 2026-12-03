@@ -3,11 +3,11 @@
   let KB = null;
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const fab = document.createElement('button');
-  fab.className = 'chat-fab'; fab.type = 'button'; fab.setAttribute('aria-label', 'Ask ARIYA');
-  fab.innerHTML = '<i>AI</i><span>Ask ARIYA</span>';
+  fab.className = 'chat-fab'; fab.type = 'button'; fab.setAttribute('aria-label', 'Ask Arrow');
+  fab.innerHTML = '<i>AI</i><span>Ask Arrow</span>';
   const box = document.createElement('div');
-  box.className = 'aichat'; box.hidden = true; box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', 'Ask ARIYA');
-  box.innerHTML = `<div class="chat-h"><i>AI</i><div><b>Ask ARIYA</b><small>Automated assistant · answers from our site</small></div><button class="chat-x" type="button" aria-label="Close chat">×</button></div>
+  box.className = 'aichat'; box.hidden = true; box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', 'Ask Arrow');
+  box.innerHTML = `<div class="chat-h"><i>AI</i><div><b>Ask Arrow</b><small>Automated assistant · answers from our site</small></div><button class="chat-x" type="button" aria-label="Close chat">×</button></div>
 <div class="chat-log" aria-live="polite"></div><div class="chat-q"></div>
 <form class="chat-f"><input name="q" autocomplete="off" placeholder="Ask about features, pricing, switching…" aria-label="Your question"><button type="submit">Send</button></form>
 <div class="chat-note">Please don't share patient information here.</div>`;
@@ -27,7 +27,7 @@
   const open = async () => {
     box.hidden = false; fab.hidden = true; document.body.classList.add('chat-open');
     await load();
-    if (!started) { started = true; add('bot', "Hi! I can answer questions about ARIYA, from features and pricing to switching and security, or book you a live walkthrough. What would you like to know?"); setQuick(['How much does it cost?', 'Book a demo', 'How does switching work?', 'Is it HIPAA compliant?']); }
+    if (!started) { started = true; add('bot', "Hi! I can answer questions about Arrow, from features and pricing to switching and security, or book you a live walkthrough. What would you like to know?"); setQuick(['How much does it cost?', 'Book a demo', 'How does switching work?', 'Is it HIPAA compliant?']); }
     setTimeout(() => input.focus(), 50);
   };
   const close = () => { box.hidden = true; fab.hidden = false; document.body.classList.remove('chat-open'); fab.focus(); };
@@ -63,7 +63,7 @@
     if (/^(try the demo|interactive demo)$/.test(s)) { add('bot', 'Here you go: a working demo practice with sample patients.' + links([['Open the interactive demo', '/try']])); return; }
     const sp = KB.spec.map(x => [score(s, x.k), x]).sort((a, b) => b[0] - a[0])[0];
     const best = KB.kb.map(x => [score(s, x.k), x]).sort((a, b) => b[0] - a[0])[0];
-    if (sp && sp[0] >= 5 && (!best || sp[0] >= best[0])) { add('bot', `Yes, ARIYA supports ${esc(sp[1].n.toLowerCase())}. ${esc(sp[1].h)}` + links([[sp[1].n, sp[1].u], ['Book a demo', '/demo']])); setQuick(['Book a demo', 'How much does it cost?']); return; }
+    if (sp && sp[0] >= 5 && (!best || sp[0] >= best[0])) { add('bot', `Yes, Arrow supports ${esc(sp[1].n.toLowerCase())}. ${esc(sp[1].h)}` + links([[sp[1].n, sp[1].u], ['Book a demo', '/demo']])); setQuick(['Book a demo', 'How much does it cost?']); return; }
     if (best && best[0] > 0) { add('bot', esc(best[1].a) + links(best[1].l)); setQuick(['Book a demo', 'What does it replace?']); return; }
     add('bot', "I'm not sure about that one, and I'd rather not guess. A product expert can answer it on a live walkthrough." + links([['Book a demo', '/demo'], ['Browse the platform', '/platform']]));
     setQuick(['Book a demo', 'How much does it cost?', 'What does it replace?']);

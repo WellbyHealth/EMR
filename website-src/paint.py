@@ -1,4 +1,4 @@
-"""Painted backdrops generated with FLORA (original ARIYA scenes).
+"""Painted backdrops generated with FLORA (original Arrow scenes).
 Each painting lives at website/img/paint/<name>-<w>.webp; prepare_paint.py makes those sizes.
 Until a painting's files exist, the page falls back to the drawn SVG scene passed in."""
 import os
@@ -7,7 +7,7 @@ WIDTHS = {"hero-bg": (1280, 1920, 2560), "hero-fg": (1280, 1920, 2560), "footer"
           "landscape": (960, 1600, 2400), "feat-sky": (480, 800, 1200), "feat-valley": (480, 800, 1200), "feat-sunset": (480, 800, 1200), "card-olive": (480, 800, 1200)}
 RATIO = {"hero-bg": (21, 9), "hero-fg": (21, 9), "footer": (21, 9), "pagehead": (21, 9), "landscape": (16, 9)}
 
-# FLORA-hosted originals (project "ARIYA website paintings"). media.flora.ai resizes on the fly
+# FLORA-hosted originals (project "Arrow website paintings"). media.flora.ai resizes on the fly
 # with ?tr=w-<width>, so the site hotlinks them like its other FLORA images.
 _B = "https://media.flora.ai/node-inputs/2026/12/3/px7f8y72vp0w6y64bac1g7tfp58gtdrb/gen-"
 REMOTE = {"hero-bg": _B + "m171dn32bzk55q4n3pkzyr7xd58kcmq6-0.png", "feat-sky": _B + "m17372z9tkf44pmqnffy1vv3r58kczjs-0.png",

@@ -1,5 +1,5 @@
 """Home page sections in the calm (Fernand-style) system: small UI drawings for cards,
-channel-style product cards, and the icon set. All copy is ARIYA's own."""
+channel-style product cards, and the icon set. All copy is Arrow's own."""
 from calm import valley
 
 ICON = {
@@ -28,7 +28,7 @@ TOOLS15 = [("EHR", "#5B7BF0"), ("AI scribe", "#F7B6D2"), ("Billing system", "#CD
            ("Phone lines", "#F3DE74"), ("Fax", "#DDE5FD"), ("Patient portal", "#A9D69B"), ("Online booking", "#F7B6D2"), ("Intake forms", "#CAF1FE"),
            ("E‑prescribing", "#CDBDF6"), ("Supplement store", "#A9D69B"), ("Bill pay", "#F8C2A2"), ("Business bank", "#AFC6FB"), ("Spreadsheets", "#A9D69B")]
 
-def letter(screen, h2='<span class="u-block">Count the logins</span> <span class="u-subtle">your practice uses today.</span>', sub="A typical list for a small practice. Each one keeps its own copy of the patient and sends its own invoice.", labels=("Today: 15 tools", "With ARIYA: one"), shot="today"):
+def letter(screen, h2='<span class="u-block">Count the logins</span> <span class="u-subtle">your practice uses today.</span>', sub="A typical list for a small practice. Each one keeps its own copy of the patient and sends its own invoice.", labels=("Today: 15 tools", "With Arrow: one"), shot="today"):
     import math
     tiles = ""
     n = len(TOOLS15)
@@ -44,7 +44,7 @@ def letter(screen, h2='<span class="u-block">Count the logins</span> <span class
 <div class="cl" data-collapse>
 <div class="cl-seg" role="group" aria-label="Compare"><button type="button" class="cl-b" data-s="0" aria-pressed="true">{labels[0]}</button><button type="button" class="cl-b" data-s="1" aria-pressed="false">{labels[1]}</button></div>
 <div class="cl-stage"><ul class="cl-tiles" aria-label="Tools a typical practice runs today">{tiles}</ul><div class="cl-win">{screen(shot, "(max-width: 900px) 80vw, 680px")}</div></div>
-<ul class="cl-out" aria-label="With ARIYA"><li>One login for the whole team</li><li>One chart per patient</li></ul>
+<ul class="cl-out" aria-label="With Arrow"><li>One login for the whole team</li><li>One chart per patient</li></ul>
 </div></div></section>'''
 
 def _mini_note():
@@ -93,13 +93,13 @@ def feat3():
 </div></section>'''
 
 def statement():
-    return '''<section class="fsec statement"><div class="wrap"><p>“Why run your practice on 15 platforms when you can run it on one?”</p><span>The question ARIYA was built to answer</span></div></section>'''
+    return '''<section class="fsec statement"><div class="wrap"><p>“Why run your practice on 15 platforms when you can run it on one?”</p><span>The question Arrow was built to answer</span></div></section>'''
 
 def ai_cards():
     items = [("Ambient scribe", "Records the visit with consent and drafts a structured note in your template, in seconds."),
              ("AI coding", "Suggests codes from the note and flags what a payer will reject before the claim goes out."),
              ("Booking agents", "Voice and chat agents answer every call and text and fill the schedule around the clock."),
-             ("Ask ARIYA", "Answers questions across the chart and the money, then offers to act on them.")]
+             ("Ask Arrow", "Answers questions across the chart and the money, then offers to act on them.")]
     return '<div class="crow">' + "".join(f'<div class="fcard"><h3>{t}</h3><p>{d}</p></div>' for t, d in items) + "</div>"
 
 def calm_cards():
@@ -107,13 +107,13 @@ def calm_cards():
     needs = '<div class="ci ci-needs"><div><small>NEEDS YOU</small><b>7</b></div><div><small>VISITS LEFT</small><b>19</b></div><div><small>DENIALS</small><b class="good">0</b></div></div>'
     prog = '<div class="ci ci-prog"><small>18 OF 37 VISITS SIGNED</small><span><i style="width:49%"></i></span></div>'
     cards = [(one, "One patient at a time", "Each visit opens on one patient timeline, so nobody hunts across tabs for what happened last."),
-             (needs, "A Needs-you list", "Every morning ARIYA lists what actually needs a person today, and drafts the rest."),
+             (needs, "A Needs-you list", "Every morning Arrow lists what actually needs a person today, and drafts the rest."),
              (prog, "Progress you can see", "Signed notes, sent claims and paid balances add up through the day, so the team knows where it stands.")]
     row = "".join(f'<div class="fcard c">{i}<h3>{t}</h3><p>{d}</p></div>' for i, t, d in cards)
-    keys = f'''<div class="krow"><div class="fcard kbig"><div class="keys"><span class="key">⌘</span><span class="key">K</span></div><h3>Find any patient in a keystroke</h3><p>Search every chart, claim and conversation from anywhere in ARIYA.</p></div>
-<div class="fcard ksmall"><div class="keys sm"><span class="kl">Press</span><span class="key">⌘</span><span class="key">J</span><span class="kl">to ask</span></div><h3>Ask ARIYA from any screen</h3><p>Open the assistant over whatever you're working on, and keep your place.</p></div></div>'''
+    keys = f'''<div class="krow"><div class="fcard kbig"><div class="keys"><span class="key">⌘</span><span class="key">K</span></div><h3>Find any patient in a keystroke</h3><p>Search every chart, claim and conversation from anywhere in Arrow.</p></div>
+<div class="fcard ksmall"><div class="keys sm"><span class="kl">Press</span><span class="key">⌘</span><span class="key">J</span><span class="kl">to ask</span></div><h3>Ask Arrow from any screen</h3><p>Open the assistant over whatever you're working on, and keep your place.</p></div></div>'''
     return f'''<section class="fsec center"><div class="wrap">
-<h2><span class="u-block">ARIYA is built to be calm.</span><span class="u-subtle">Fewer tabs, fewer clicks, nothing typed twice.</span></h2>
+<h2><span class="u-block">Arrow is built to be calm.</span><span class="u-subtle">Fewer tabs, fewer clicks, nothing typed twice.</span></h2>
 <p class="subtext">The front desk, the exam room and the back office see the same record, so the day has fewer handoffs and fewer surprises.</p>
 <div class="crow three">{row}</div>{keys}
 </div></section>'''
@@ -149,7 +149,7 @@ ROLES = [ROLES[1], ROLES[2], ROLES[3], ROLES[0]]  # clinician first, then the da
 
 def control():
     """Clinician-in-control section: what the scribe drafts, what the doctor changes, what gets signed."""
-    note = '''<div class="ctl-note"><div class="ctl-h"><span class="mav">OK</span><div><b>Omar Kim</b><small>Follow-up · type 2 diabetes</small></div><span class="ctl-ai">Drafted by ARIYA</span></div>
+    note = '''<div class="ctl-note"><div class="ctl-h"><span class="mav">OK</span><div><b>Omar Kim</b><small>Follow-up · type 2 diabetes</small></div><span class="ctl-ai">Drafted by Arrow</span></div>
 <div class="ctl-sec"><span class="mk">Assessment</span><p>1. Type 2 diabetes without complications (E11.9), improving. A1c 7.1%, down from 7.8%.</p><p>2. Fatigue (R53.83). <del>Start vitamin B12 1,000 mcg daily.</del> <ins>Check B12 first, on metformin.</ins></p></div>
 <div class="ctl-sec"><span class="mk">Orders</span><p class="ctl-chips"><span>CBC</span><span>TSH</span><span>Vitamin B12</span></p></div>
 <div class="ctl-sec"><span class="mk">Rx</span><p>Metformin ER 500 mg, 2 tablets with dinner <small>· you pick the dose</small></p></div>
@@ -160,7 +160,7 @@ def control():
              ("On the record", "The signed note shows it was AI-drafted, and every view and change is logged.")]
     li = "".join(f'<li><span class="ctl-n">{i+1}</span><div><b>{t}</b><p>{d}</p></div></li>' for i, (t, d) in enumerate(steps))
     return f'''<section class="fsec ctl"><div class="wrap fsplit">
-<div><span class="stag">You stay the doctor</span><h2>ARIYA drafts.<br class="m-hide"> You decide and sign.</h2>
+<div><span class="stag">You stay the doctor</span><h2>Arrow drafts.<br class="m-hide"> You decide and sign.</h2>
 <ol class="ctl-steps">{li}</ol></div>
 <div class="ctl-art">{note}</div>
 </div></section>'''
