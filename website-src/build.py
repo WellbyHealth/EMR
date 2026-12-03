@@ -8,7 +8,7 @@ from brand import logo_html, icon_svg, draw_icon, draw_word, FAVICON_SVG, LOGO_S
 from blog import POSTS
 import more
 from showcase import showcase, layers, feature_index
-from devices import laptop, tablet, phone, screen_img
+from devices import laptop, tablet, phone, imac, studio, screen, screen_img
 
 OUT = sys.argv[1] if len(sys.argv) > 1 else "dist"
 SRC = os.path.dirname(os.path.abspath(__file__))
@@ -208,10 +208,11 @@ def offers():
 PLAYER_SHOT = {"schedule": "schedule", "scribe": "visit", "claims": "rcm", "inbox": "inbox", "dispense": "pharmacy", "spend": "finance",
                "assistant": "ask", "timeline": "chart", "payment": "owner"}
 
-def player(scenes, label="Product walkthrough", real=False):
+def player(scenes, label="Product walkthrough", real=False, device=False):
     if real:
-        sc = "".join(f'<div class="scene" data-cap="{E(cap)}">{screen_img(PLAYER_SHOT[k], "d", "(max-width: 900px) 90vw, 900px")}</div>' for k, cap in scenes)
-        return f'''<div class="player real" aria-label="{E(label)}"><div class="screen">{sc}</div><div class="pbar"><button type="button" aria-label="Play walkthrough"></button><span class="pcap"></span><span class="ptrack"><i></i></span></div></div>'''
+        kind = "d" if device else "web"
+        sc = "".join(f'<div class="scene" data-cap="{E(cap)}">{screen_img(PLAYER_SHOT[k], kind, "(max-width: 900px) 90vw, 900px")}</div>' for k, cap in scenes)
+        return f'''<div class="player real{" dev" if device else ""}" aria-label="{E(label)}"><div class="screen">{sc}</div><div class="pbar"><button type="button" aria-label="Play walkthrough"></button><span class="pcap"></span><span class="ptrack"><i></i></span></div></div>'''
     sc = "".join(f'<div class="scene" data-cap="{E(cap)}">{ui.SCREENS[k]()}</div>' for k, cap in scenes)
     return f'''<div class="player" aria-label="{E(label)}"><div class="screen">{sc}</div><div class="pbar"><button type="button" aria-label="Play walkthrough"></button><span class="pcap"></span><span class="ptrack"><i></i></span></div></div>'''
 
@@ -244,7 +245,7 @@ def home():
 <div class="wrap hero-copy"><h1>{E(HEADLINE)}</h1><div class="hero-side"><p class="kicker">{E(KICKER)}</p><p class="lead">{E(SUBHEAD)}</p>
 <div class="btn-row"><a class="btn btn-cta" href="/demo">Book a demo</a><a class="btn btn-ghost" href="/try">Try the demo</a></div>
 <p class="note">Live walkthrough · Free data migration · 14-day free trial</p></div></div>
-<div class="wrap"><div class="hero-devs">{tablet("schedule", "(max-width: 900px) 1px, 400px")}{laptop("today", "(max-width: 900px) 88vw, 820px", eager=True)}{phone("inbox", "(max-width: 600px) 32vw, (max-width: 900px) 24vw, 180px")}</div></div>
+<div class="wrap"><div class="hero-devs">{imac("today", "(max-width: 600px) 1px, (max-width: 900px) 56vw, 560px", eager=True)}{laptop("visit", "(max-width: 600px) 88vw, (max-width: 900px) 34vw, 340px")}{tablet("schedule", "(max-width: 900px) 1px, 300px")}{phone("inbox", "(max-width: 600px) 24vw, 100px")}</div></div>
 </section>
 <section class="strip"><div class="wrap"><p class="eyebrow">One platform replaces</p><div class="row">{"".join(f"<span>{t}</span>" for t in TOOLS)}</div></div></section>
 {showcase()}
@@ -266,7 +267,7 @@ def home():
 </div></section>
 <section class="band cream"><div class="wrap">
 <div class="shead"><h2>Watch a day run itself</h2><p class="lead">From the first call to the paid claim and the paid vendor, every step happens in ARIYA.</p></div>
-<div style="max-width:1000px;margin:0 auto">{player([("schedule","8:00 am · AI agents booked and filled the day overnight"),("scribe","9:40 am · The scribe drafts the note while you talk"),("claims","9:45 am · Codes and claim go out from the visit"),("inbox","11:00 am · Every text, call and message in one inbox"),("dispense","11:20 am · Supplements ordered in one click"),("spend","4:00 pm · Bills approved, budgets on track"),("assistant","5:00 pm · Ask ARIYA anything about the day")], real=True)}<p class="note center">Real ARIYA screens with fictional sample data.</p></div>
+<div style="max-width:1000px;margin:0 auto">{player([("schedule","8:00 am · AI agents booked and filled the day overnight"),("scribe","9:40 am · The scribe drafts the note while you talk"),("claims","9:45 am · Codes and claim go out from the visit"),("inbox","11:00 am · Every text, call and message in one inbox"),("dispense","11:20 am · Supplements ordered in one click"),("spend","4:00 pm · Bills approved, budgets on track"),("assistant","5:00 pm · Ask ARIYA anything about the day")], real=True, device=True)}<p class="note center">Real ARIYA screens with fictional sample data.</p></div>
 </div></section>
 <section class="band"><div class="wrap">
 <div class="shead"><h2>Built for every specialty</h2><p class="lead">Licensed medical practices and cash-pay clinics on one platform, with templates, workflows and billing rules for each.</p></div>
@@ -305,17 +306,17 @@ def category(c):
     body = f'''
 <section class="phead"><div class="wrap"><div><div class="crumbs"><a href="/">Home</a> / Platform</div><h1 style="font-size:clamp(38px,5vw,60px)">{E(c["name"])}</h1><p class="kicker" style="font-size:22px;color:var(--teal2);margin-top:14px">{E(c["short"])}</p><p class="lead">{E(c["lead"])}</p>
 <div class="btn-row"><a class="btn btn-cta" href="/demo">Book a demo</a><a class="btn btn-ghost" href="/try">Try the demo</a></div></div>
-<div class="stage dv-stage t-{c["slug"]}"><img class="stage-art" src="{img("clay-" + c["slug"], 720)}" alt="" decoding="async" width="720" height="540">{laptop(CAT_SHOT[c["slug"]][0], "(max-width: 860px) 86vw, 560px")}{phone(CAT_SHOT[c["slug"]][1], "(max-width: 600px) 30vw, 160px")}</div></div></section>
+<div class="stage shot-stage t-{c["slug"]}"><img class="stage-art" src="{img("clay-" + c["slug"], 720)}" alt="" decoding="async" width="720" height="540">{screen(CAT_SHOT[c["slug"]][0], "(max-width: 860px) 86vw, 560px")}</div></div></section>
 <section class="band"><div class="wrap"><div class="feat"><div class="stack"><h2>The problem</h2><p class="lead">{E(c["problem"])}</p><p class="lead">In {BRAND}, {E(c["name"].lower() if c["slug"]!="ehr" else "the EHR")} shares one patient record with everything else, so nothing is re-keyed and nothing falls through the cracks.</p></div>
 <div>{player([(s, cap) for s, cap in zip(shots, ["See it in action", "Connected to the patient timeline", "Ask ARIYA about it"])], c["name"] + " walkthrough", real=True)}</div></div></div></section>
 <section class="band cream"><div class="wrap"><h2>What's included</h2><div class="pains" style="margin-top:32px">{feats}</div></div></section>
-<section class="band"><div class="wrap"><div class="feat rev"><div class="stack"><h2>Under one roof with the rest</h2><p class="lead">{E(c["name"])} is one part of {BRAND}. Every other part sees the same patient and the same data.</p><div class="chips" style="margin-top:18px">{others}</div></div><div class="dv-pad">{tablet("chart", "(max-width: 860px) 86vw, 560px")}</div></div></div></section>
+<section class="band"><div class="wrap"><div class="feat rev"><div class="stack"><h2>Under one roof with the rest</h2><p class="lead">{E(c["name"])} is one part of {BRAND}. Every other part sees the same patient and the same data.</p><div class="chips" style="margin-top:18px">{others}</div></div><div class="dv-pad">{screen("chart", "(max-width: 860px) 86vw, 560px")}</div></div></div></section>
 {ctaband()}'''
     t, d = CAT_SEO[c["slug"]]
     page(f"/platform/{c['slug']}", f"{t} | {BRAND}", body, d, crumbs=[("Platform", "/platform"), (c["name"], f"/platform/{c['slug']}")], priority=0.9)
 
 def platform_index():
-    body = f'''<section class="phead"><div class="wrap"><div><div class="crumbs"><a href="/">Home</a> / Platform</div><h1 style="font-size:clamp(38px,5vw,60px)">One platform for the whole practice</h1><p class="lead">Six products that would each be a company on their own, built as one.</p><div class="btn-row"><a class="btn btn-cta" href="/demo">Book a demo</a><a class="btn btn-ghost" href="/try">Try the demo</a></div></div><div class="stage dv-stage">{laptop("owner", "(max-width: 860px) 86vw, 560px")}{phone("today", "(max-width: 600px) 30vw, 160px")}</div></div></section>
+    body = f'''<section class="phead"><div class="wrap"><div><div class="crumbs"><a href="/">Home</a> / Platform</div><h1 style="font-size:clamp(38px,5vw,60px)">One platform for the whole practice</h1><p class="lead">Six products that would each be a company on their own, built as one.</p><div class="btn-row"><a class="btn btn-cta" href="/demo">Book a demo</a><a class="btn btn-ghost" href="/try">Try the demo</a></div></div><div class="studio-stage">{studio("owner")}</div></div></section>
 {layers(img('clay-hero', 1600))}<section class="band cream fx-band"><div class="wrap"><div class="shead"><h2>Every feature, by team</h2></div>{feature_index()}</div></section>
 <section class="band"><div class="wrap"><div class="grid g3">{"".join(f'<a class="catcard c-{c["slug"]}" href="/platform/{c["slug"]}"><h3>{E(c["name"])}</h3><p>{E(c["short"])}</p><ul class="small" style="margin:0;padding-left:18px;color:var(--ink2)">{"".join(f"<li>{E(f[0])}</li>" for f in c["features"])}</ul><span class="arrow">See features</span></a>' for c in CATEGORIES)}</div></div></section>{ctaband()}'''
     page("/platform", f"All-in-one medical practice software platform | {BRAND}", body, "One platform for the whole medical practice: AI EHR and scribe, billing and RCM, patient CRM, e-prescribing and dispensing, ops and finance, and an AI assistant.", crumbs=[("Platform", "/platform")], priority=0.9)

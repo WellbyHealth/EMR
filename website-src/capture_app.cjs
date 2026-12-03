@@ -6,7 +6,7 @@ const { chromium } = require('playwright');
 const B = process.env.ARIYA_APP || 'http://localhost:3100';
 const OUT = '/tmp/ariya-cap';
 require('fs').mkdirSync(OUT, { recursive: true });
-const sizes = {d:[1512,956,2], t:[1376,1008,2], m:[402,812,3]};  // device screen minus the menu or status bar capture_app.py draws
+const sizes = {d:[1512,956,2], t:[1376,1008,2], m:[402,812,3], i:[1600,874,2.8], s:[1600,874,3.2]};  // device screen minus the menu or status bar capture_app.py draws
 const shots = {
   today:['/'], chart:['/patients/pt9'], schedule:['/schedule'], inbox:['/inbox'], rcm:['/rcm'], crm:['/crm'],
   pharmacy:['/pharmacy'], finance:['/finance'], owner:['/owner'],

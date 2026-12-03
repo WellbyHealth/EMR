@@ -1,4 +1,5 @@
-"""Real ARIYA app screens shown in Apple's product bezels (MacBook Pro 14", iPad Pro 13", iPhone 18 Pro).
+"""Real ARIYA app screens, on their own (screen, mscreen) or in Apple's product bezels
+(iMac 24", Studio Display, MacBook Pro 14", iPad Pro 13", iPhone 18 Pro) for a few key spots.
 
 capture_app.cjs captures the screens from the ARIYA app with its built-in fictional sample data;
 capture_app.py composites them into the bezels in website-src/bezels/ and writes website/img/app/.
@@ -8,8 +9,10 @@ from html import escape as E
 
 # capture viewport and the widths written to /img/app/<name>-<kind>-<w>.webp
 # composited image size and the widths written to /img/app/<name>-<kind>-<w>.webp
-KIND = {"d": (3664, 2245, (1600, 960)), "t": (2936, 2249, (1200, 720)), "m": (1318, 2717, (600, 390))}
-DEVICE = {"d": "MacBook Pro", "t": "iPad Pro", "m": "iPhone"}
+KIND = {"d": (3664, 2245, (1600, 960)), "t": (2936, 2249, (1200, 720)), "m": (1318, 2717, (600, 390)),
+        "i": (4718, 3976, (1400, 900)), "s": (5357, 4115, (1400, 900)),
+        "web": (3024, 1912, (1600, 960)), "mob": (1206, 2436, (600, 390))}
+DEVICE = {"d": "MacBook Pro", "t": "iPad Pro", "m": "iPhone", "i": "iMac", "s": "Studio Display"}
 
 ALT = {
     "today": "the Today dashboard with the morning briefing, collections and the day's schedule",
@@ -30,7 +33,7 @@ def screen_img(name, kind, sizes, eager=False):
     srcset = ", ".join(f"/img/app/{name}-{kind}-{x}.webp {x}w" for x in ws)
     load = 'fetchpriority="high"' if eager else 'loading="lazy"'
     return (f'<img src="/img/app/{name}-{kind}-{ws[0]}.webp" srcset="{srcset}" sizes="{sizes}" '
-            f'width="{w}" height="{h}" alt="ARIYA on {DEVICE[kind]}: {E(ALT[name])}" {load} decoding="async">')
+            f'width="{w}" height="{h}" alt="ARIYA{" on " + DEVICE[kind] if kind in DEVICE else ""}: {E(ALT[name])}" {load} decoding="async">')
 
 def laptop(name, sizes="(max-width: 900px) 92vw, 760px", cls="", eager=False):
     return f'<div class="dv dv-lap {cls}">{screen_img(name, "d", sizes, eager)}</div>'
@@ -40,3 +43,17 @@ def tablet(name, sizes="(max-width: 900px) 90vw, 620px", cls=""):
 
 def phone(name, sizes="(max-width: 600px) 60vw, 240px", cls=""):
     return f'<div class="dv dv-ph {cls}">{screen_img(name, "m", sizes)}</div>'
+
+def imac(name, sizes="(max-width: 900px) 60vw, 560px", cls="", eager=False):
+    return f'<div class="dv dv-imac {cls}">{screen_img(name, "i", sizes, eager)}</div>'
+
+def studio(name, sizes="(max-width: 860px) 86vw, 560px", cls=""):
+    return f'<div class="dv dv-studio {cls}">{screen_img(name, "s", sizes)}</div>'
+
+def screen(name, sizes="(max-width: 900px) 92vw, 760px", cls=""):
+    """The ARIYA desktop screen on its own, no device."""
+    return f'<div class="shot {cls}">{screen_img(name, "web", sizes)}</div>'
+
+def mscreen(name, sizes="(max-width: 600px) 70vw, 260px", cls=""):
+    """The ARIYA phone screen on its own, no device."""
+    return f'<div class="shot shot-m {cls}">{screen_img(name, "mob", sizes)}</div>'

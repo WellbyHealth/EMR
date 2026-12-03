@@ -1,4 +1,5 @@
-"""Composite the screens from capture_app.cjs into Apple's product bezels and write the WebP sizes
+"""Composite the screens from capture_app.cjs into Apple's product bezels (MacBook Pro, iPad Pro,
+iPhone, iMac, Studio Display) and write the WebP sizes
 devices.py serves (website/img/app/<name>-<kind>-<w>.webp).
 
 Bezels: Apple Design Resources (developer.apple.com/design/resources), kept in website-src/bezels/.
@@ -19,6 +20,8 @@ DEV = {
     "d": ("macbook-pro-14-space-black.png", (418, 277, 3024, 1986), 74, (1600, 960)),
     "t": ("ipad-pro-13-space-black-landscape.png", (124, 118, 2752, 2064), 48, (1200, 720)),
     "m": ("iphone-18-pro-black.png", (72, 69, 1206, 2622), 186, (600, 390)),
+    "i": ("imac-24-blue.png", (140, 150, 4480, 2520), 73, (1400, 900)),
+    "s": ("studio-display.png", (140, 140, 5120, 2880), 83, (1400, 900)),
 }
 
 def font(weight, size):
@@ -50,7 +53,7 @@ def signal(d, x, by, h):
 def bar(kind, w, h):
     im = Image.new("RGBA", (w, h), BG)
     d = ImageDraw.Draw(im)
-    if kind == "d":   # macOS menu bar with ARIYA's menus; no Apple logo
+    if kind in "dis":   # macOS menu bar with ARIYA's menus; no Apple logo
         f, fb = font("Regular", 30), font("Bold", 30)
         x = 44
         d.text((x, h / 2), "ARIYA", font=fb, fill=INK, anchor="lm"); x += d.textlength("ARIYA", font=fb) + 44
@@ -74,6 +77,9 @@ def bar(kind, w, h):
         signal(d, w - 340, h * 0.56 + 17, 36)
     return im
 
+# plain screens: kind -> (file suffix, widths)
+FLAT = {"d": ("web", (1600, 960)), "m": ("mob", (600, 390))}
+
 _MASKS = {}
 def screen_mask(key, bezel, center):
     """The see-through screen area: the transparent region connected to the screen's centre,
@@ -91,7 +97,12 @@ for f in sorted(glob.glob("/tmp/ariya-cap/*.png")):
     name, kind = os.path.basename(f)[:-4].rsplit("-", 1)
     bezel_file, (x, y, w, h), bh, widths = DEV[kind]
     bezel = Image.open(os.path.join(HERE, "bezels", bezel_file)).convert("RGBA")
-    shot = Image.open(f).convert("RGBA").resize((w, h - bh), Image.LANCZOS)
+    raw = Image.open(f).convert("RGB")
+    if kind in FLAT:  # the screen on its own, for places that show ARIYA without a device
+        for ow in FLAT[kind][1]:
+            raw.resize((ow, round(raw.size[1] * ow / raw.size[0])), Image.LANCZOS).save(
+                os.path.join(OUT, f"{name}-{FLAT[kind][0]}-{ow}.webp"), "WEBP", quality=84, method=6)
+    shot = raw.convert("RGBA").resize((w, h - bh), Image.LANCZOS)
     screen = Image.new("RGBA", bezel.size, (0, 0, 0, 0))
     screen.paste(bar(kind, w, bh), (x, y))
     screen.paste(shot, (x, y + bh))
