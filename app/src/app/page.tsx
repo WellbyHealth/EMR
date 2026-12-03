@@ -37,7 +37,7 @@ export default function Today() {
   const n0 = data.providers[0].name;
   const first = n0.startsWith("Dr.") ? `Dr. ${n0.split(" ").slice(-1)[0]}` : n0.split(" ")[0];
   const aiNotes = data.patients.reduce((s, p) => s + p.notes.filter((n) => n.aiDrafted).length, 0);
-  const agentBooked = data.appointments.filter((a) => a.source.startsWith("ARIYA") || a.source === "Partner AI assistant").length;
+  const agentBooked = data.appointments.filter((a) => a.source.startsWith("Arrow") || a.source === "Partner AI assistant").length;
 
   // 7-day revenue bars
   const days = Array.from({ length: 7 }, (_, i) => {
@@ -94,7 +94,7 @@ export default function Today() {
         </div>
         <div className="row wrap">
           {next && <Link className="btn cta" href={`/visit/${next.id}`}><Icon name="mic" /> Start visit: {pt(next.patientId).name.split(" ")[0]}</Link>}
-          <button className="btn" onClick={() => ask("Give me a quick briefing for today: schedule, anything urgent, and money.")}>Ask ARIYA</button>
+          <button className="btn" onClick={() => ask("Give me a quick briefing for today: schedule, anything urgent, and money.")}>Ask Arrow</button>
         </div>
       </div>
 
@@ -154,7 +154,7 @@ export default function Today() {
             <Columns label="Collections by day, last 7 days" series={[{ name: "Collected", color: "var(--ariya-blue)" }]} data={days.map((d) => ({ label: d.label, values: [d.v] }))} fmt={(v) => (v >= 1000 ? `$${(v / 1000).toFixed(1)}k` : money(v))} height={130} />
           </div>
           <div className="card">
-            <div className="ch" style={{ marginBottom: 12 }}><span className="row" style={{ gap: 10 }}><TH as="h2" tone="note" icon="layers">What ARIYA did for you</TH></span><span className="ai-tag">Automated</span></div>
+            <div className="ch" style={{ marginBottom: 12 }}><span className="row" style={{ gap: 10 }}><TH as="h2" tone="note" icon="layers">What Arrow did for you</TH></span><span className="ai-tag">Automated</span></div>
             <div className="list">
               {data.activity.slice(0, 6).map((a, i) => (
                 <div key={i} className="row top">

@@ -6,7 +6,7 @@ import { SPECIALTIES } from "./specialties";
 import type { PracticeData, SpecialtyId } from "./types";
 import { BrandIcon } from "@/components/Brand";
 
-const VERSION = 9;
+const VERSION = 10;
 const keyFor = (s: SpecialtyId) => `ariya:v${VERSION}:${s}`;
 const SPEC_KEY = `ariya:v${VERSION}:specialty`;
 
@@ -155,7 +155,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   if (!value) {
     return (
       <div className="boot">
-        <BrandIcon size={56} title="ariya" />
+        <BrandIcon size={56} title="Arrow" />
       </div>
     );
   }

@@ -1,4 +1,4 @@
-// QA pass for the ARIYA prototype: every practice type × every screen size × every module.
+// QA pass for the Arrow prototype: every practice type × every screen size × every module.
 // Checks for page crashes, console errors, horizontal overflow, unlabeled controls, and tiny tap targets on touch screens.
 //
 //   npm run build && npx next start -p 3100 &

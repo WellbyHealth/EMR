@@ -109,7 +109,7 @@ export default function Onboarding() {
       }));
       d.patients.unshift(...imported);
       d.setup = { source: source || "Spreadsheet", imported: imported.length, payments: stripe?.mode === "test" ? "stripe-test" : "simulated", phone, team: inviteList, agents: Object.entries(agents).filter(([, v]) => v).map(([k]) => k), at: new Date().toISOString() };
-      d.activity.unshift({ at: new Date().toISOString(), text: `${d.practice} went live on ARIYA. Migrated from ${source || "a spreadsheet"}${imported.length ? `, plus ${imported.length} records from your CSV` : ""}.`, module: "Setup" });
+      d.activity.unshift({ at: new Date().toISOString(), text: `${d.practice} went live on Arrow. Migrated from ${source || "a spreadsheet"}${imported.length ? `, plus ${imported.length} records from your CSV` : ""}.`, module: "Setup" });
     });
     router.push("/");
   }
@@ -117,7 +117,7 @@ export default function Onboarding() {
   return (
     <div className="ob">
       <header className="ob-top">
-        <Link href="/" className="logo" aria-label="ariya home"><BrandLogo size={28} /></Link>
+        <Link href="/" className="logo" aria-label="Arrow home"><BrandLogo size={28} /></Link>
         <span className="pill">Setup preview · sample data only</span>
         <Link href="/" className="btn ghost sm" style={{ marginLeft: "auto" }}>Exit</Link>
       </header>
@@ -128,7 +128,7 @@ export default function Onboarding() {
       <main className="ob-card card">
         {step === 0 && (
           <div className="stack s16">
-            <div><h1>Let&apos;s set up your practice</h1><p className="muted" style={{ marginTop: 6 }}>Pick the kind of practice you run. ARIYA sets up visit types, billing, forms and AI for it.</p></div>
+            <div><h1>Let&apos;s set up your practice</h1><p className="muted" style={{ marginTop: 6 }}>Pick the kind of practice you run. Arrow sets up visit types, billing, forms and AI for it.</p></div>
             <div className="ob-types">
               {SPECIALTY_LIST.map((s) => (
                 <button key={s.id} className={s.id === spec ? "on" : ""} onClick={() => setSpec(s.id)}>
@@ -204,7 +204,7 @@ export default function Onboarding() {
 
         {step === 3 && (
           <div className="stack s16">
-            <div><h1>Phones and AI</h1><p className="muted" style={{ marginTop: 6 }}>Pick a number for texts and calls (or keep yours), and choose what ARIYA handles for you.</p></div>
+            <div><h1>Phones and AI</h1><p className="muted" style={{ marginTop: 6 }}>Pick a number for texts and calls (or keep yours), and choose what Arrow handles for you.</p></div>
             <div className="ob-src">{numbers.map((n) => <button key={n} className={n === phone ? "on" : ""} onClick={() => setPhone(n)}>{n}</button>)}</div>
             <div className="ob-toggles">
               {([["scribe", "Ambient AI scribe drafts every note"], ["voice", "Voice agent answers calls 24/7"], ["chat", "Chat agent books from your website and texts"], ["partner", "Let outside AI assistants book through your API"]] as [keyof typeof agents, string][]).map(([k, l]) => (

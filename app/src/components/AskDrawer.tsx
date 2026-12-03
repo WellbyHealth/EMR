@@ -54,7 +54,7 @@ export function AskDrawer() {
   if (!askOpen) return null;
   return (
     <Drawer
-      title={<span className="row">Ask ARIYA <LiveTag live={live} /></span>}
+      title={<span className="row">Ask Arrow <LiveTag live={live} /></span>}
       onClose={() => setAskOpen(false)}
       footer={
         <form className="row" onSubmit={(e) => { e.preventDefault(); void send(input); }}>
@@ -66,7 +66,7 @@ export function AskDrawer() {
       <div className="chat">
         {msgs.length === 0 && (
           <div className="stack">
-            <p className="muted">Ask anything across {data.practice}: clinical, scheduling, billing, marketing, and finance. ARIYA answers from the practice&apos;s live data.</p>
+            <p className="muted">Ask anything across {data.practice}: clinical, scheduling, billing, marketing, and finance. Arrow answers from the practice&apos;s live data.</p>
             <div className="sugg">{suggestions.map((s) => <button key={s} onClick={() => void send(s)}>{s}</button>)}</div>
           </div>
         )}

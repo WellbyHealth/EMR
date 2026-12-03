@@ -90,7 +90,7 @@ export interface Patient {
 }
 
 export type ApptStatus = "scheduled" | "checked-in" | "in-room" | "done" | "no-show" | "cancelled";
-export type BookingSource = "Front desk" | "Online booking" | "ARIYA voice agent" | "ARIYA chat agent" | "Partner AI assistant" | "Patient portal";
+export type BookingSource = "Front desk" | "Online booking" | "Arrow voice agent" | "Arrow chat agent" | "Partner AI assistant" | "Patient portal";
 
 export interface Appointment {
   id: string;

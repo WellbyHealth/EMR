@@ -10,14 +10,14 @@ export function briefingFacts(d: PracticeData) {
   open.filter((t) => t.priority === "high").forEach((t) =>
     f.push({ title: `Urgent: ${t.subject}`, detail: `${pname(t.patientId)} reached out: "${t.messages[t.messages.length - 1]?.body.slice(0, 110) ?? ""}"`, href: `/inbox?t=${t.id}`, module: "Inbox", weight: 100 }));
   const unread = open.filter((t) => t.unread && t.priority !== "high");
-  if (unread.length) f.push({ title: `${unread.length} unread messages`, detail: `From ${unread.slice(0, 3).map((t) => pname(t.patientId)).join(", ")}${unread.length > 3 ? " and others" : ""}. ARIYA has reply drafts ready.`, href: "/inbox", module: "Inbox", weight: 60 });
+  if (unread.length) f.push({ title: `${unread.length} unread messages`, detail: `From ${unread.slice(0, 3).map((t) => pname(t.patientId)).join(", ")}${unread.length > 3 ? " and others" : ""}. Arrow has reply drafts ready.`, href: "/inbox", module: "Inbox", weight: 60 });
   const today = d.appointments.filter((a) => isToday(a.start) && a.status !== "cancelled");
   const upcoming = today.filter((a) => new Date(a.start).getTime() > Date.now() && a.status === "scheduled");
   const newPts = upcoming.filter((a) => /new/i.test(a.type));
   const noIntake = upcoming.filter((a) => !a.intake);
   if (upcoming.length) f.push({ title: `${upcoming.length} visits still ahead today`, detail: `Next is ${pname(upcoming[0].patientId)} at ${time(upcoming[0].start)}.${newPts.length ? ` ${newPts.length} new patients.` : ""}${noIntake.length ? ` ${noIntake.length} haven't finished intake yet.` : ""}`, href: "/schedule", module: "Schedule", weight: 50 });
   const denied = d.claims.filter((c) => c.status === "denied");
-  if (denied.length) f.push({ title: `${denied.length} denied claims to fix`, detail: `${money(denied.reduce((s, c) => s + c.billed, 0))} at stake. ARIYA drafted a fix for each, including ${pname(denied[0].patientId)}'s ${denied[0].payer} claim (${denied[0].denialReason ?? "denied"}).`, href: "/rcm", module: "Billing", weight: 80 });
+  if (denied.length) f.push({ title: `${denied.length} denied claims to fix`, detail: `${money(denied.reduce((s, c) => s + c.billed, 0))} at stake. Arrow drafted a fix for each, including ${pname(denied[0].patientId)}'s ${denied[0].payer} claim (${denied[0].denialReason ?? "denied"}).`, href: "/rcm", module: "Billing", weight: 80 });
   const ready = d.claims.filter((c) => c.status === "ready");
   if (ready.length) f.push({ title: `${ready.length} claims ready to submit`, detail: `${money(ready.reduce((s, c) => s + c.billed, 0))} scrubbed and coded, waiting on one click.`, href: "/rcm", module: "Billing", weight: 55 });
   const bills = d.bills.filter((b) => b.status === "needs approval");

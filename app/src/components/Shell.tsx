@@ -93,7 +93,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
       {menu && <div className="scrim" onClick={() => setMenu(false)} />}
       <aside className={`side ${menu ? "open" : ""}`} ref={menuRef} aria-label="Menu" {...(menu ? { role: "dialog", "aria-modal": true } : {})}>
         <div className="row sb side-head">
-          <Link href="/" className="logo" aria-label="ariya, go to Today"><span className="lbl"><BrandLogo size={28} /></span><span className="mark"><BrandIcon size={34} /></span></Link>
+          <Link href="/" className="logo" aria-label="Arrow, go to Today"><span className="lbl"><BrandLogo size={28} /></span><span className="mark"><BrandIcon size={34} /></span></Link>
           <button className="btn ghost sm menu-btn" onClick={() => setMenu(false)} aria-label="Close menu"><Icon name="close" /></button>
         </div>
         <button className="btn ghost sm rail-btn" onClick={() => setMenu(true)} aria-label="Expand menu" title="Practice type and full menu"><Icon name="menu" /></button>
@@ -105,8 +105,8 @@ export function Shell({ children }: { children: React.ReactNode }) {
           <div className="pr">{data.practice}</div>
         </div>
         <nav className="nav" aria-label="Modules">
-          <a href="#" role="button" className="ask-row" title="Ask ARIYA" aria-label="Ask ARIYA" onClick={(e) => { e.preventDefault(); setMenu(false); setAskOpen(true); }}>
-            <Icon name="ask" /> <span className="lbl">Ask ARIYA</span> <span className="tiny muted kbd" style={{ marginLeft: "auto" }}>⌘J</span>
+          <a href="#" role="button" className="ask-row" title="Ask Arrow" aria-label="Ask Arrow" onClick={(e) => { e.preventDefault(); setMenu(false); setAskOpen(true); }}>
+            <Icon name="ask" /> <span className="lbl">Ask Arrow</span> <span className="tiny muted kbd" style={{ marginLeft: "auto" }}>⌘J</span>
           </a>
           {nav.map((n) => (
             <div key={n.href} className={n.group ? "grp" : undefined}>
@@ -161,8 +161,8 @@ export function Shell({ children }: { children: React.ReactNode }) {
           </div>
           <div className="grow" />
           <span className="pill warn demo-pill" title="This is a demo with fictional sample data. Don't enter real patient information.">Demo<span className="demo-more"> · sample data</span></span>
-          <button className="btn peri" onClick={() => setAskOpen(true)} aria-label="Ask ARIYA">
-            <Icon name="ask" /> <span className="ask-label">Ask ARIYA</span>
+          <button className="btn peri" onClick={() => setAskOpen(true)} aria-label="Ask Arrow">
+            <Icon name="ask" /> <span className="ask-label">Ask Arrow</span>
           </button>
           <Avatar name={data.providers[0].name.replace("Dr. ", "")} />
         </header>

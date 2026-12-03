@@ -1,10 +1,10 @@
 import type { MetadataRoute } from "next";
 
-// Lets staff and patients add ARIYA to their home screen and open it full screen.
+// Lets staff and patients add Arrow to their home screen and open it full screen.
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "ARIYA",
-    short_name: "ARIYA",
+    name: "Arrow",
+    short_name: "Arrow",
     description: "Your whole practice, under one roof. Prototype running on sample data.",
     start_url: "/",
     scope: "/",

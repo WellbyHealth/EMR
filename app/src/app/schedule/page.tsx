@@ -92,7 +92,7 @@ export default function Schedule() {
                 {appts.filter((a) => a.providerId === p.id).map((a) => (
                   <button key={a.id} className="slot" style={{ top: (mins(a.start) - START) * PX + 1, height: a.minutes * PX - 2, borderColor: p.color, background: a.status === "done" ? "var(--paper)" : a.status === "no-show" ? "var(--bad2)" : "var(--cream)", textAlign: "left", border: 0, borderLeft: `3px solid ${p.color}` }} onClick={() => setSel(a)}>
                     <div className="b">{a.status === "done" && <span aria-label="Done">✓ </span>}{pt(a.patientId).name}</div>
-                    <div className="muted">{time(a.start)} · {a.type}{a.source !== "Front desk" ? ` · ${a.source.includes("Partner") ? "Partner AI" : a.source.startsWith("ARIYA") ? "" + a.source.replace("ARIYA ", "") : a.source}` : ""}</div>
+                    <div className="muted">{time(a.start)} · {a.type}{a.source !== "Front desk" ? ` · ${a.source.includes("Partner") ? "Partner AI" : a.source.startsWith("Arrow") ? "" + a.source.replace("Arrow ", "") : a.source}` : ""}</div>
                   </button>
                 ))}
                 {isTodayView && nowM > START && nowM < END && <div className="now" style={{ top: (nowM - START) * PX }} />}
@@ -131,7 +131,7 @@ export default function Schedule() {
               {sel.status === "scheduled" && <button className="btn" onClick={() => { const id = sel.id; update((d) => checkIn(d, id)); setSel({ ...sel, status: "checked-in" }); toast(`Checked in${data.kind === "insurance" ? ", copay collected" : ""}`); }}>Check in</button>}
               {sel.status === "checked-in" && <button className="btn" onClick={() => { setRoomingFor(sel); setSel(null); }}>Room patient</button>}
               {(sel.status === "in-room" || sel.status === "checked-in" || sel.status === "scheduled") && <Link className="btn cta" href={`/visit/${sel.id}`}><Icon name="mic" /> Start visit</Link>}
-              {sel.status === "scheduled" && <button className="btn" onClick={() => { setStatus(sel, "no-show"); toast("Marked no-show. ARIYA will text a reschedule link."); }}>No-show</button>}
+              {sel.status === "scheduled" && <button className="btn" onClick={() => { setStatus(sel, "no-show"); toast("Marked no-show. Arrow will text a reschedule link."); }}>No-show</button>}
               {sel.status === "scheduled" && <button className="btn" onClick={() => { const id = sel.id; update((d) => { d.appointments.find((x) => x.id === id)!.status = "cancelled"; }); setSel(null); toast("Cancelled. Waitlist offered the slot to 3 patients (simulated).", { label: "Undo", run: () => update((d) => { d.appointments.find((x) => x.id === id)!.status = "scheduled"; }) }); }}>Cancel visit</button>}
               <Link className="btn" href={`/patients/${sel.patientId}`}>Open chart</Link>
             </div>
@@ -174,7 +174,7 @@ function BookModal({ init, onClose, onBooked }: { init: { patientId: string; slo
       const pt = d.patients.find((p) => p.id === patientId)!;
       d.activity.unshift({ at: new Date().toISOString(), text: `Booked ${pt.name} for ${type}; confirmation texted`, module: "Scheduling" });
       const body = `Hi ${pt.pet ? pt.pet.owner.split(" ")[0] : pt.firstName}, you're booked at ${d.practice} for ${type.toLowerCase()} on ${date(a.start, { weekday: "short", month: "short", day: "numeric" })} at ${time(a.start)}. Check in ahead here: ${shortLink("intake", a.id, specialty)}`;
-      const msg = { id: uid("m"), dir: "out" as const, channel: "sms" as const, author: "ARIYA", body, at: new Date().toISOString(), ai: true };
+      const msg = { id: uid("m"), dir: "out" as const, channel: "sms" as const, author: "Arrow", body, at: new Date().toISOString(), ai: true };
       const th = d.threads.find((t) => t.patientId === patientId && t.status === "open");
       if (th) th.messages.push(msg);
       else d.threads.unshift({ id: uid("th"), patientId, subject: "Appointment confirmation", messages: [msg], unread: false, status: "done", assignee: "Front desk", priority: "normal" });
@@ -270,7 +270,7 @@ function Agents({ slots, sources, total }: { slots: Slot[]; sources: [string, nu
     const j = (res.json ?? { reply: res.text ?? "Sorry, something went wrong.", bookSlotId: null }) as { reply: string; bookSlotId: string | null };
     setMsgs([...next, { role: "assistant", content: j.reply }]);
     if (j.bookSlotId) {
-      const s = doBook(j.bookSlotId, "ARIYA chat agent");
+      const s = doBook(j.bookSlotId, "Arrow chat agent");
       if (s) toast(`Chat agent booked ${s.label}`);
     }
     setBusy(false);
@@ -312,14 +312,14 @@ function Agents({ slots, sources, total }: { slots: Slot[]; sources: [string, nu
             {sources.map(([k, v]) => (
               <div key={k}>
                 <div className="row sb small"><span>{k}</span><span className="b">{v}</span></div>
-                <div className="bar"><i style={{ width: `${(v / total) * 100}%`, background: k.startsWith("ARIYA") ? "var(--violet)" : k.includes("Partner") ? "var(--plum)" : "var(--peri)" }} /></div>
+                <div className="bar"><i style={{ width: `${(v / total) * 100}%`, background: k.startsWith("Arrow") ? "var(--violet)" : k.includes("Partner") ? "var(--plum)" : "var(--peri)" }} /></div>
               </div>
             ))}
           </div>
         </div>
         <div className="card">
           <h2>Open booking API</h2>
-          <p className="muted small" style={{ margin: "6px 0 12px" }}>Outside AI assistants (ChatGPT, Gemini, Siri, insurer apps) can find times and book through ARIYA&apos;s booking API, with your rules for visit types, deposits, and new-patient intake.</p>
+          <p className="muted small" style={{ margin: "6px 0 12px" }}>Outside AI assistants (ChatGPT, Gemini, Siri, insurer apps) can find times and book through Arrow&apos;s booking API, with your rules for visit types, deposits, and new-patient intake.</p>
           <button className="btn" onClick={partner}>Simulate a partner assistant booking</button>
           {apiLog && <pre style={{ marginTop: 12, background: "var(--night)", color: "var(--on-night)", padding: 12, borderRadius: 12, fontSize: 12, overflow: "auto", whiteSpace: "pre-wrap" }}>{apiLog}</pre>}
         </div>
