@@ -40,6 +40,21 @@ export interface VisitNote {
   codes: string[];
   signed: boolean;
   aiDrafted: boolean;
+  /** The visit this note documents, so a draft can be reopened and signed later. */
+  apptId?: string;
+  signedAt?: string;
+  signedBy?: string;
+  /** Corrections after signing. A signed note is never edited in place. */
+  addenda?: { at: string; by: string; text: string }[];
+}
+
+export interface Rooming {
+  at: string;
+  by: string;
+  chiefComplaint: string;
+  vitals: { label: string; value: string }[];
+  medsReviewed: boolean;
+  allergiesReviewed: boolean;
 }
 
 export interface Pet {
@@ -88,6 +103,10 @@ export interface Appointment {
   source: BookingSource;
   room?: string;
   intake?: { at: string; reason: string; medsConfirmed: boolean; consent: boolean; insuranceCard: boolean };
+  /** Filled by the MA when the patient is roomed. */
+  rooming?: Rooming;
+  /** Copay taken at check-in (insurance practices). */
+  copay?: number;
 }
 
 export interface Message {
@@ -208,6 +227,29 @@ export interface SpendTxn {
   receipt: boolean;
 }
 
+export interface LabResultLine {
+  name: string;
+  value: string;
+  range: string;
+  flag?: "H" | "L";
+}
+
+export interface LabOrder {
+  id: string;
+  patientId: string;
+  providerId: string;
+  test: string;
+  orderedAt: string;
+  status: "ordered" | "resulted" | "reviewed";
+  resultAt?: string;
+  lines?: LabResultLine[];
+  abnormal?: boolean;
+  reviewedAt?: string;
+  reviewedBy?: string;
+  /** What the provider decided after reading the result. */
+  disposition?: string;
+}
+
 export interface Task {
   id: string;
   text: string;
@@ -230,6 +272,7 @@ export interface PracticeData {
   payments: Payment[];
   campaigns: Campaign[];
   prescriptions: Prescription[];
+  labs: LabOrder[];
   orders: DispenseOrder[];
   bills: Bill[];
   accounts: BankAccount[];

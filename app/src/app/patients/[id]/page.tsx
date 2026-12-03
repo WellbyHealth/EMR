@@ -32,6 +32,7 @@ export default function PatientPage({ params }: { params: Promise<{ id: string }
     window.history.replaceState(window.history.state, "", u);
   };
   const [openNote, setOpenNote] = useState<string | null>(null);
+  const [addText, setAddText] = useState("");
   const p = data.patients.find((x) => x.id === id);
   if (!p) return <div className="page"><EmptyState icon="patients" title="We couldn't find that record" hint="It may belong to another practice type, or the sample data was reset." action={<Link href="/patients" className="btn sm">Back to the list</Link>} /></div>;
 
@@ -58,6 +59,16 @@ export default function PatientPage({ params }: { params: Promise<{ id: string }
     ...orders.map((o) => ({ kind: "rx" as const, at: o.at, icon: "box", color: "var(--mint2)", title: `Dispensary order ${o.id} ${o.status}`, sub: o.items.map((it) => data.products.find((pr) => pr.id === it.productId)?.name).join(", ") })),
   ].sort((a, b) => b.at.localeCompare(a.at));
   const shown = kind === "all" ? events : events.filter((e) => e.kind === kind);
+
+  function addAddendum(noteId: string) {
+    const by = data.providers.find((x) => x.id === p!.notes.find((n) => n.id === noteId)?.providerId)?.name ?? data.providers[0].name;
+    update((d) => {
+      const n = d.patients.find((x) => x.id === p!.id)!.notes.find((x) => x.id === noteId)!;
+      n.addenda = [...(n.addenda ?? []), { at: new Date().toISOString(), by, text: addText.trim() }];
+    });
+    setAddText("");
+    toast("Addendum added to the signed note");
+  }
 
   function textToPay() {
     update((d) => {
@@ -107,7 +118,7 @@ export default function PatientPage({ params }: { params: Promise<{ id: string }
             <Link className="btn" href={`/inbox?p=${p.id}`}><Icon name="send" /> Message</Link>
             <Link className="btn" href={`/schedule?book=${p.id}`}><Icon name="plus" /> Book</Link>
             <button className="btn" onClick={async () => { const url = shortLink("p", p.id, specialty); try { await navigator.clipboard.writeText(url); toast("Patient app link copied"); } catch { toast(url); } }}><Icon name="phoneapp" /> Copy app link</button>
-            <button className="btn peri" onClick={() => ask(`Summarize everything about ${p.name}: clinical, messages, billing, and what we should do next.`)}>✦ Summarize</button>
+            <button className="btn peri" onClick={() => ask(`Summarize everything about ${p.name}: clinical, messages, billing, and what we should do next.`)}>Summarize</button>
           </div>
         </div>
       </div>
@@ -182,11 +193,19 @@ export default function PatientPage({ params }: { params: Promise<{ id: string }
                       <div className="b">{n.visitType} · {date(n.date, { month: "short", day: "numeric", year: "numeric" })}</div>
                       <div className="tiny muted">{prov(n.providerId)} · {n.codes.join(", ")}</div>
                     </div>
-                    <span className="row">{n.aiDrafted && <AiChip label="AI scribe" />}<span className={`pill ${n.signed ? "ok" : "warn"}`}>{n.signed ? "Signed" : "Draft"}</span></span>
+                    <span className="row">{n.aiDrafted && <AiChip label="AI scribe" />}<span className={`pill ${n.signed ? "ok" : "warn"}`}>{n.signed ? (n.addenda?.length ? "Signed, addended" : "Signed") : "Not signed"}</span></span>
                   </button>
                   {openNote === n.id && (
                     <div style={{ marginTop: 10 }}>
                       {n.sections.map((s) => <div key={s.title} className="note-sec"><h4>{s.title}</h4><p className="small" style={{ whiteSpace: "pre-wrap" }}>{s.body}</p></div>)}
+                      {(n.addenda ?? []).map((a, k) => <div key={k} className="note-sec addendum"><h4>Addendum · {a.by} · {date(a.at, { month: "short", day: "numeric" })}, {time(a.at)}</h4><p className="small" style={{ whiteSpace: "pre-wrap" }}>{a.text}</p></div>)}
+                      {n.signed ? (
+                        <div className="stack" style={{ marginTop: 8 }}>
+                          <p className="tiny muted">{n.signedBy ? `Signed by ${n.signedBy}${n.signedAt ? `, ${date(n.signedAt, { month: "short", day: "numeric" })} ${time(n.signedAt)}` : ""}. ` : ""}Signed notes are locked. Corrections go in an addendum.</p>
+                          <textarea className="in" rows={2} placeholder="Add an addendum" value={addText} onChange={(e) => setAddText(e.target.value)} aria-label="Addendum" />
+                          <div><button className="btn sm" disabled={!addText.trim()} onClick={() => addAddendum(n.id)}>Add addendum</button></div>
+                        </div>
+                      ) : n.apptId ? <Link className="btn sm cta" href={`/visit/${n.apptId}`} style={{ marginTop: 8 }}>Review and sign</Link> : null}
                     </div>
                   )}
                 </div>

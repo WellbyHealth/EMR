@@ -125,7 +125,7 @@ function Claims() {
                   <div className="tiny muted">{x.id} · {x.payer} · {date(x.dos)}</div>
                   <div className="tiny" style={{ marginTop: 4 }}>{x.codes.join(", ")}</div>
                   {x.denialReason && <div className="tiny down" style={{ marginTop: 4 }}>{x.denialReason}</div>}
-                  {x.aiNote && x.status !== "paid" && x.status !== "submitted" && <div className="tiny ai" style={{ marginTop: 4 }}>✦ {x.aiNote}</div>}
+                  {x.aiNote && x.status !== "paid" && x.status !== "submitted" && <div className="tiny ai" style={{ marginTop: 4 }}>{x.aiNote}</div>}
                 </button>
               ))}
               {items.length > 6 && col.k !== "denied" && <button className="btn sm ghost kmore" aria-expanded={!!open[col.k]} onClick={() => setOpen((o) => ({ ...o, [col.k]: !o[col.k] }))}>{open[col.k] ? "Show fewer" : `Show all ${items.length}`}</button>}
@@ -169,7 +169,7 @@ function ClaimDrawer({ c, onClose, move }: { c: Claim; onClose: () => void; move
           {c.status === "ready" && <button className="btn cta" onClick={() => { move(c.id, "submitted", "Claim scrubbed and submitted (837P)"); toast("Submitted"); }}>Submit claim</button>}
           {c.status === "submitted" && <button className="btn" onClick={() => { const allowed = Math.round(c.billed * 0.74); move(c.id, "paid", `ERA received, ${money(allowed - c.patientResp)} posted automatically`, { allowed, paid: allowed - c.patientResp }); }}>Simulate payment</button>}
           {c.status === "denied" && <button className="btn cta" onClick={() => { move(c.id, "submitted", "Corrected claim resubmitted with AI fix", { denialReason: undefined, aiNote: undefined }); toast("Fixed and resubmitted"); onClose(); }}>Apply fix and resubmit</button>}
-          {c.status === "denied" && <button className="btn peri" onClick={draftAppeal} disabled={busy}>{busy ? <span className="dots">Writing</span> : "✦ Draft appeal letter"}</button>}
+          {c.status === "denied" && <button className="btn peri" onClick={draftAppeal} disabled={busy}>{busy ? <span className="dots">Writing</span> : "Draft appeal letter"}</button>}
         </div>
         {appeal && (
           <div className="stack">

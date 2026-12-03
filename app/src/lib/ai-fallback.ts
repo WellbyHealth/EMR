@@ -11,10 +11,10 @@ export function fallback(req: AiRequest): { text?: string; json?: unknown } {
       const isVet = req.kind === "vet";
       const isCash = req.kind === "cash";
       const subjective = req.transcript.filter((l) => /^(patient|client|owner):/i.test(l)).map((l) => l.replace(/^[^:]+:\s*/, "")).join(" ");
-      const plan = req.transcript.filter((l) => /^(doctor|injector|vet):/i.test(l)).slice(-3).map((l) => l.replace(/^[^:]+:\s*/, "")).join(" ");
+      const plan = req.transcript.filter((l) => /^(doctor|injector|vet):/i.test(l)).map((l) => l.replace(/^[^:]+:\s*/, "")).filter((l) => !/\?\s*$/.test(l)).slice(-3).join(" ") || "Continue the current plan. Recheck at the next visit.";
       const sections = [
         { title: isVet ? "History (owner reported)" : isCash && req.specialty === "med-spa" ? "Client goals" : "Subjective", body: subjective.slice(0, 420) },
-        { title: isVet ? "Exam" : "Objective", body: has("a1c") ? "A1c 7.1% (prior 7.8%). BP 134/84." : has("ferritin") ? "Ferritin 14 ng/mL (low). Vitamin D 22 ng/mL. TSH 2.1." : has("ear") ? "Bilateral erythematous ear canals with brown discharge, L > R. Cytology: yeast and cocci. Weight 62 lb (+3)." : has("units") ? "Dynamic glabellar and lateral canthal lines. Before photos captured. Consent signed." : "Inflammatory papules along jawline; mild xerosis of cheeks." },
+        { title: isVet ? "Exam" : "Objective", body: has("a1c") ? "A1c 7.1% (prior 7.8%). BP 134/84." : has("ferritin") ? "Ferritin 14 ng/mL (low). Vitamin D 22 ng/mL. TSH 2.1." : has("ear") ? "Bilateral erythematous ear canals with brown discharge, L > R. Cytology: yeast and cocci. Weight 62 lb (+3)." : has("units") ? "Dynamic glabellar and lateral canthal lines. Before photos captured. Consent signed." : req.specialty === "dermatology" ? "Inflammatory papules along jawline; mild xerosis of cheeks." : isVet ? "Bright, alert, responsive. Vitals from intake reviewed. Exam otherwise within normal limits." : "Vitals from rooming reviewed. Well appearing, no acute distress. Exam otherwise unremarkable." },
         { title: "Assessment", body: req.diagnoses.slice(0, 2).map((d) => `${d.label} (${d.code})`).join("; ") },
         { title: "Plan", body: plan.slice(0, 420) },
       ];

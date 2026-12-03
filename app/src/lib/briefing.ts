@@ -22,6 +22,8 @@ export function briefingFacts(d: PracticeData) {
   if (ready.length) f.push({ title: `${ready.length} claims ready to submit`, detail: `${money(ready.reduce((s, c) => s + c.billed, 0))} scrubbed and coded, waiting on one click.`, href: "/rcm", module: "Billing", weight: 55 });
   const bills = d.bills.filter((b) => b.status === "needs approval");
   if (bills.length) f.push({ title: `${bills.length} bills need approval`, detail: `${bills.map((b) => `${b.vendor} ${money(b.amount)}`).slice(0, 3).join(", ")}.`, href: "/finance", module: "Finance", weight: 65 });
+  const unsigned = d.patients.flatMap((p) => p.notes.filter((n) => !n.signed && n.apptId).map((n) => ({ p, n })));
+  if (unsigned.length) f.push({ title: `${unsigned.length} visit note${unsigned.length > 1 ? "s" : ""} waiting for your signature`, detail: `${unsigned.map((u) => u.p.name).slice(0, 2).join(", ")}. The claim and orders go out when you sign.`, href: `/visit/${unsigned[0].n.apptId}`, module: "Notes", weight: 90 });
   const drafts = d.prescriptions.filter((r) => r.status === "draft");
   if (drafts.length) f.push({ title: `Sign ${drafts.length} prescription${drafts.length > 1 ? "s" : ""}`, detail: `${drafts.slice(0, 2).map((r) => `${r.drug} for ${pname(r.patientId)}`).join("; ")}.`, href: "/pharmacy", module: "Pharmacy", weight: 70 });
   const bal = d.patients.filter((p) => p.balance > 0).sort((a, b) => b.balance - a.balance);
@@ -43,7 +45,9 @@ export function needsYou(d: PracticeData) {
   const items: { id: string; text: string; module: string; href: string }[] = [];
   const plural = (n: number, one: string, many = one + "s") => `${n} ${n === 1 ? one : many}`;
   const urgent = d.threads.filter((t) => t.status === "open" && t.priority === "high");
+  const unsigned = d.patients.flatMap((p) => p.notes.filter((n) => !n.signed && n.apptId).map((n) => ({ p, n })));
   if (urgent.length) items.push({ id: "urgent", text: `Answer ${plural(urgent.length, "urgent message")}`, module: "Inbox", href: urgent.length === 1 ? `/inbox?t=${urgent[0].id}` : "/inbox" });
+  if (unsigned.length) items.push({ id: "unsigned", text: `Sign ${plural(unsigned.length, "visit note")}${unsigned.length === 1 ? ` for ${unsigned[0].p.name}` : ""}`, module: "Notes", href: `/visit/${unsigned[0].n.apptId}` });
   const unread = d.threads.filter((t) => t.status === "open" && t.unread);
   if (unread.length) items.push({ id: "unread", text: `Review ${plural(unread.length, "unread message")}`, module: "Inbox", href: "/inbox" });
   const denied = d.claims.filter((c) => c.status === "denied").length;

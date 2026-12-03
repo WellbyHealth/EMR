@@ -11,6 +11,8 @@ import { callAi } from "@/lib/ai-client";
 import type { Appointment, BookingSource } from "@/lib/types";
 import { Avatar, Drawer, LiveTag, Modal, PageHead, StatusPill } from "@/components/ui";
 import { Icon } from "@/components/Icon";
+import { RoomingDrawer } from "@/components/RoomingDrawer";
+import { checkIn } from "@/lib/workflow";
 
 const START = 8 * 60, END = 17 * 60, PX = 1.6;
 
@@ -20,6 +22,7 @@ export default function Schedule() {
   const [tab, setTab] = useState<"calendar" | "agents">("calendar");
   const [day, setDay] = useState(() => { const d = new Date(); d.setHours(0, 0, 0, 0); return d; });
   const [sel, setSel] = useState<Appointment | null>(null);
+  const [roomingFor, setRoomingFor] = useState<Appointment | null>(null);
   const [book, setBook] = useState<{ patientId: string; slot?: Slot } | null>(null);
 
   useEffect(() => { if (bookFor) setBook({ patientId: bookFor }); }, [bookFor]);
@@ -86,7 +89,7 @@ export default function Schedule() {
                 {appts.filter((a) => a.providerId === p.id).map((a) => (
                   <button key={a.id} className="slot" style={{ top: (mins(a.start) - START) * PX + 1, height: a.minutes * PX - 2, borderColor: p.color, background: a.status === "done" ? "var(--paper)" : a.status === "no-show" ? "var(--bad2)" : "var(--cream)", textAlign: "left", border: 0, borderLeft: `3px solid ${p.color}` }} onClick={() => setSel(a)}>
                     <div className="b">{a.status === "done" && <span aria-label="Done">✓ </span>}{pt(a.patientId).name}</div>
-                    <div className="muted">{time(a.start)} · {a.type}{a.source !== "Front desk" ? ` · ${a.source.includes("Partner") ? "🤖 Partner AI" : a.source.startsWith("ARIYA") ? "✦ " + a.source.replace("ARIYA ", "") : a.source}` : ""}</div>
+                    <div className="muted">{time(a.start)} · {a.type}{a.source !== "Front desk" ? ` · ${a.source.includes("Partner") ? "Partner AI" : a.source.startsWith("ARIYA") ? "" + a.source.replace("ARIYA ", "") : a.source}` : ""}</div>
                   </button>
                 ))}
                 {isTodayView && nowM > START && nowM < END && <div className="now" style={{ top: (nowM - START) * PX }} />}
@@ -121,8 +124,8 @@ export default function Schedule() {
               })()}
             </div>
             <div className="row wrap">
-              {sel.status === "scheduled" && <button className="btn" onClick={() => setStatus(sel, "checked-in")}>Check in</button>}
-              {sel.status === "checked-in" && <button className="btn" onClick={() => setStatus(sel, "in-room")}>Room patient</button>}
+              {sel.status === "scheduled" && <button className="btn" onClick={() => { const id = sel.id; update((d) => checkIn(d, id)); setSel({ ...sel, status: "checked-in" }); toast(`Checked in${data.kind === "insurance" ? ", copay collected" : ""}`); }}>Check in</button>}
+              {sel.status === "checked-in" && <button className="btn" onClick={() => { setRoomingFor(sel); setSel(null); }}>Room patient</button>}
               {(sel.status === "in-room" || sel.status === "checked-in" || sel.status === "scheduled") && <Link className="btn cta" href={`/visit/${sel.id}`}><Icon name="mic" /> Start visit</Link>}
               {sel.status === "scheduled" && <button className="btn" onClick={() => { setStatus(sel, "no-show"); toast("Marked no-show. ARIYA will text a reschedule link."); }}>No-show</button>}
               {sel.status === "scheduled" && <button className="btn" onClick={() => { const id = sel.id; update((d) => { d.appointments.find((x) => x.id === id)!.status = "cancelled"; }); setSel(null); toast("Cancelled. Waitlist offered the slot to 3 patients (simulated).", { label: "Undo", run: () => update((d) => { d.appointments.find((x) => x.id === id)!.status = "scheduled"; }) }); }}>Cancel visit</button>}
@@ -132,6 +135,7 @@ export default function Schedule() {
         </Drawer>
       )}
 
+      {roomingFor && <RoomingDrawer appt={roomingFor} onClose={() => setRoomingFor(null)}/>}
       {book && <BookModal init={book} onClose={() => setBook(null)} onBooked={(a) => { setBook(null); setDay(() => { const d = new Date(a.start); d.setHours(0, 0, 0, 0); return d; }); setTab("calendar"); }} />}
     </div>
   );
@@ -312,7 +316,7 @@ function Agents({ slots, sources, total }: { slots: Slot[]; sources: [string, nu
         <div className="card">
           <h2>Open booking API</h2>
           <p className="muted small" style={{ margin: "6px 0 12px" }}>Outside AI assistants (ChatGPT, Gemini, Siri, insurer apps) can find times and book through ARIYA&apos;s booking API, with your rules for visit types, deposits, and new-patient intake.</p>
-          <button className="btn" onClick={partner}>🤖 Simulate a partner assistant booking</button>
+          <button className="btn" onClick={partner}>Simulate a partner assistant booking</button>
           {apiLog && <pre style={{ marginTop: 12, background: "var(--night)", color: "var(--on-night)", padding: 12, borderRadius: 12, fontSize: 12, overflow: "auto", whiteSpace: "pre-wrap" }}>{apiLog}</pre>}
         </div>
         <div className="card">

@@ -177,7 +177,7 @@ function CampaignDrawer({ init, onClose, onSave }: { init: Campaign | null; onCl
           <div className="row">{(["sms", "whatsapp", "email", "portal"] as Channel[]).map((c) => <label key={c} className="row small"><input type="checkbox" disabled={readOnly} checked={channels.includes(c)} onChange={() => setChannels((x) => (x.includes(c) ? x.filter((y) => y !== c) : [...x, c]))} /> {channelLabel(c)}</label>)}</div>
         </div>
         <div className="field">
-          <span className="row sb">Message <span className="row"><LiveTag live={live} />{!readOnly && <button className="btn sm peri" onClick={write} disabled={busy}>{busy ? <span className="dots">Writing</span> : "✦ Write with AI"}</button>}</span></span>
+          <span className="row sb">Message <span className="row"><LiveTag live={live} />{!readOnly && <button className="btn sm peri" onClick={write} disabled={busy}>{busy ? <span className="dots">Writing</span> : "Write with AI"}</button>}</span></span>
           <textarea className="in" value={message} onChange={(e) => setMessage(e.target.value)} disabled={readOnly} placeholder="Hi {first}, …  Use {first}, {pet}, and {link}." />
         </div>
         {message && (
