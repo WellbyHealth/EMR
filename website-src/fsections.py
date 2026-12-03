@@ -8,7 +8,7 @@ ICON = {
     "crm": '<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/>',
     "dispensing": '<rect x="7" y="3" width="10" height="4" rx="1"/><path d="M8 7h8v13a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1z"/><path d="M10 13h4M12 11v4"/>',
     "ops-finance": '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
-    "ai-assistant": '<path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M18 15l.8 2.2L21 18l-2.2.8L18 21l-.8-2.2L15 18l2.2-.8z"/>',
+    "ai-assistant": '<path d="M4 5h16v11h-7l-5 4v-4H4z"/><path d="M10 9.2a2 2 0 1 1 2.6 1.9c-.4.2-.6.5-.6.9v.4M12 14h.01"/>',
 }
 
 def icon(k):
@@ -28,7 +28,7 @@ TOOLS15 = [("EHR", "#5B7BF0"), ("AI scribe", "#F7B6D2"), ("Billing system", "#CD
            ("Phone lines", "#F3DE74"), ("Fax", "#DDE5FD"), ("Patient portal", "#A9D69B"), ("Online booking", "#F7B6D2"), ("Intake forms", "#CAF1FE"),
            ("E‑prescribing", "#CDBDF6"), ("Supplement store", "#A9D69B"), ("Bill pay", "#F8C2A2"), ("Business bank", "#AFC6FB"), ("Spreadsheets", "#A9D69B")]
 
-def letter(screen, h2='<span class="u-block">Run your practice.</span> <span class="u-subtle">Not fifteen tools.</span>', sub="Every tool below is another login, another copy of the patient and another bill.", labels=("Today: 15 tools", "With ARIYA: one"), shot="today"):
+def letter(screen, h2='<span class="u-block">Count the logins</span> <span class="u-subtle">your practice uses today.</span>', sub="A typical list for a small practice. Each one keeps its own copy of the patient and sends its own invoice.", labels=("Today: 15 tools", "With ARIYA: one"), shot="today"):
     import math
     tiles = ""
     n = len(TOOLS15)
@@ -44,7 +44,7 @@ def letter(screen, h2='<span class="u-block">Run your practice.</span> <span cla
 <div class="cl" data-collapse>
 <div class="cl-seg" role="group" aria-label="Compare"><button type="button" class="cl-b" data-s="0" aria-pressed="true">{labels[0]}</button><button type="button" class="cl-b" data-s="1" aria-pressed="false">{labels[1]}</button></div>
 <div class="cl-stage"><ul class="cl-tiles" aria-label="Tools a typical practice runs today">{tiles}</ul><div class="cl-win">{screen(shot, "(max-width: 900px) 80vw, 680px")}</div></div>
-<ul class="cl-out" aria-label="With ARIYA"><li>One login</li><li>One patient record</li><li>One bill</li></ul>
+<ul class="cl-out" aria-label="With ARIYA"><li>One login for the whole team</li><li>One chart per patient</li></ul>
 </div></div></section>'''
 
 def _mini_note():
@@ -70,7 +70,7 @@ def _chip_emr():
 <div class="frow"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="#E5F4EC"/><path d="M5 8.2l2 2 4-4.4" fill="none" stroke="#1F7A4D" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Scribe note signed by Dr. Lee</span><i aria-hidden="true">›</i></div></div>'''
 
 def _chip_crm():
-    rows = [("JR", "p", "Jenna Ruiz", "Due Dec 9"), ("MP", "y", "Maya Patel", "3 months overdue"), ("DR", "g", "Dan Ruiz", "Booked Tue 9:30")]
+    rows = [("JS", "p", "Jenna Szabo", "Due Dec 9"), ("MP", "y", "Maya Patel", "3 months overdue"), ("DW", "g", "Dan Whitaker", "Booked Tue 9:30")]
     li = "".join(f'<li><span class="av {c}">{a}</span><b>{n}</b><small>{d}</small></li>' for a, c, n, d in rows)
     return f'''<div class="f3-ui"><div class="fpick-h">Annual physical recall…</div><ul class="fpick">{li}</ul></div>'''
 
@@ -81,14 +81,14 @@ def _chip_rcm():
 def feat3():
     from paint import paint
     cards = [
-        ("feat-sky", "dawn", _chip_emr(), "/platform/ehr", "EHR", "An EHR that writes the note", "The ambient scribe drafts the visit note, codes and orders while you talk. You review and sign."),
-        ("feat-valley", "day", _chip_crm(), "/platform/crm", "patient CRM", "A CRM that brings patients back", "Find patients who are due or drifting away and reach them by text, with replies on one timeline."),
-        ("feat-sunset", "dusk", _chip_rcm(), "/platform/rcm", "revenue cycle", "Billing that follows the visit", "Codes flow from the signed note into a scrubbed claim, tracked with the payer until it's paid."),
+        ("feat-sky", "dawn", _chip_emr(), "/platform/ehr", "EHR", "Notes done before the patient leaves", "The scribe drafts the note, codes and orders while you talk. You edit and sign."),
+        ("feat-valley", "day", _chip_crm(), "/platform/crm", "patient CRM", "Who's overdue, and a text to bring them in", "Pull the list of patients due for a physical, send one text, and see who booked."),
+        ("feat-sunset", "dusk", _chip_rcm(), "/platform/rcm", "revenue cycle", "Claims built from the signed note", "Your biller sees the claim with the note beside it, and tracks it until the ERA posts."),
     ]
     html = "".join(f'''<div class="f3-card"><div class="f3-art">{paint(img, valley("f3" + m, house=False, h=700, mood=m), "f3-bg", sizes="(max-width: 900px) 92vw, 400px")}{ui}</div><div class="f3-body"><h3>{t}</h3><p>{d}</p><a class="f3-more" href="{href}">Learn more<span class="sr"> about the {sr}</span> <span aria-hidden="true">→</span></a></div></div>''' for img, m, ui, href, sr, t, d in cards)
     return f'''<section class="fsec"><div class="wrap">
 <span class="stag"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="2" y="2.5" width="12" height="11" rx="2"/><path d="M2 6.5h12M6 6.5v7"/></svg>One record</span>
-<h2>Your EHR, CRM and RCM finally<br class="m-hide"> work from the same record</h2>
+<h2>The note, the claim and the patient's texts<br class="m-hide"> sit on the same chart</h2>
 <div class="f3-grid">{html}</div>
 </div></section>'''
 
@@ -119,25 +119,25 @@ def calm_cards():
 </div></section>'''
 
 ROLES = [
-    ("owner", "Owners and managers", "owner", "Know where the practice stands without asking anyone.",
+    ("owner", "Owners and managers", "owner", "See this month's numbers without waiting on the bookkeeper.",
      "Revenue lives in the billing system, costs in three bank portals, the schedule in the EHR, and the bookkeeper sees it all a month late.",
      ["A morning briefing: today's open slots, balances to collect and claims at risk",
       "One subscription in place of a dozen, with one login to manage",
       "A live P&L by provider and location, next to vendor bills and card spend",
       "Ask \u201cwho owes over $200 and is booked next week?\u201d and get the list"]),
-    ("providers", "Providers", "visit", "Leave when the last patient leaves.",
+    ("providers", "Providers", "visit", "Close your notes before you go home.",
      "Notes typed after dinner, orders entered twice, and results scattered across tabs and faxes.",
      ["The ambient scribe drafts the note in your template while you talk",
       "Codes and orders are suggested from the conversation. Nothing is filed until you sign",
       "Out-of-range results are flagged on the chart, not buried in a fax queue",
       "Only messages that need a clinician reach you. The rest are handled or drafted"]),
-    ("front", "Front desk", "inbox", "Answer every patient without juggling five inboxes.",
+    ("front", "Front desk", "inbox", "Texts, calls and portal messages in one queue.",
      "The phone rings over the patient at the counter, texts are in one app, voicemail in another, and portal messages wait for whoever remembers to check.",
      ["Calls, texts, voicemail, email and portal messages on one timeline per patient",
       "AI agents answer calls and texts after hours, and book or move visits",
       "Reminders, intake forms and consents go out on their own",
       "Balances are collected by text before the visit, not chased after it"]),
-    ("billing", "Billing", "rcm", "Claims that come from the note, not from retyping it.",
+    ("billing", "Billing", "rcm", "Work denials with the note open beside them.",
      "Codes are re-keyed from the chart, denials surface weeks later, and patient balances are chased by phone.",
      ["Eligibility is checked at booking and again the day before the visit",
       "Claims are built from the signed note and scrubbed before they go",
@@ -172,7 +172,7 @@ def roles(screen):
         li = "".join(f"<li><span class=\"check\"></span>{x}</li>" for x in items)
         panels += f'''<div class="rl-panel" role="tabpanel" id="rlp-{k}" aria-labelledby="rlt-{k}"{"" if i == 0 else " hidden"}><div class="rl-copy"><h3>{h}</h3><ul>{li}</ul></div><div class="rl-shot">{screen(shot, "(max-width: 900px) 92vw, 620px")}</div></div>'''
     return f'''<section class="fsec roles"><div class="wrap">
-<div class="center-head"><span class="stag">Built for your whole team</span><h2>Everyone in the practice gets their day back</h2><p class="subtext">Pick a role and see their screen.</p></div>
+<div class="center-head"><h2>What changes for each person</h2><p class="subtext">Pick a role to see the screen they'd start the day on.</p></div>
 <div class="rl" data-roles><div class="rl-tabs" role="tablist" aria-label="Roles in the practice">{tabs}</div>{panels}</div>
 </div></section>'''
 

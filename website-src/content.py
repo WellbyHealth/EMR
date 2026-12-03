@@ -2,10 +2,10 @@
 
 BRAND = "ARIYA"
 
-HEADLINE = "Your whole practice, under one roof."
-KICKER = "Why run your practice on 15 platforms when you can run it on one?"
-SUBHEAD = ("The AI-native EHR, billing and patient CRM for independent practices. "
-           "One login, one patient record, one bill.")
+HEADLINE = "Finish the note before the patient leaves."
+KICKER = "Then bill it and text them from the same chart."
+SUBHEAD = ("ARIYA is practice software for independent clinics. The scribe drafts the note during the visit, "
+           "the claim is built from what you sign, and the front desk answers texts and calls from the same chart.")
 
 OFFERS = [
     ("Live walkthrough", "A product expert shows ARIYA on your own workflows."),
@@ -17,7 +17,7 @@ OFFERS = [
 # ---------------------------------------------------------------- categories
 CATEGORIES = [
     {
-        "slug": "ehr", "name": "AI EHR", "short": "Charting that writes itself",
+        "slug": "ehr", "name": "AI EHR", "short": "Notes drafted in the room",
         "menu": "Ambient scribe, charting, scheduling, portal",
         "lead": "An EHR built around AI from the first line of code. The scribe listens, drafts the note, suggests codes and queues the orders, so your providers finish the visit with the chart done.",
         "problem": "Providers finish their notes after dinner, in EHRs that were designed around billing rather than the visit. Orders get typed twice and results hide in tabs and fax queues.",
@@ -131,7 +131,7 @@ SPECIALTIES = [
       ["Long visits with many problems", "Results to review every day", "Referral loops that never close"],
       ["Problem-oriented notes drafted by the scribe", "Results inbox with abnormal flags", "Referral tracking with closed-loop alerts", "Prior auth drafts from the chart"], color="#41577a"),
     S("pediatrics", "Pediatrics", "Primary care",
-      "Well-child visits, vaccines and parent messages, handled.",
+      "Well-child visits, VFC stock and the 7 pm parent texts.",
       ["Parent messages at all hours", "Vaccine schedules and VFC inventory", "Sick-visit surges"],
       ["Bright Futures well-child templates", "Vaccine tracking and VFC lot inventory", "After-hours parent calls answered, with urgent ones sent to the on-call provider", "Same-day sick slots filled from the waitlist"], color="#d0883a"),
     S("concierge-dpc", "Concierge and direct primary care", "Primary care",
@@ -152,7 +152,7 @@ SPECIALTIES = [
       ["Medication reconciliation with interaction checks", "Caregiver portal access with permissions", "Mobile visits that chart offline", "Annual wellness visit billing"], color="#5b6b4e"),
     # Specialty medicine
     S("cardiology", "Cardiology", "Specialty medicine",
-      "Devices, diagnostics and referrals in one workflow.",
+      "Echo results, device checks and referral letters back to the PCP.",
       ["Device and test results in separate systems", "Referral leakage", "Prior auths for imaging"],
       ["ECG, echo and device data in the chart", "Referral intake with status back to the PCP", "Prior auth drafts for imaging and procedures", "Anticoagulation clinic workflows"], color="#b23a48"),
     S("dermatology", "Dermatology", "Specialty medicine",
@@ -172,7 +172,7 @@ SPECIALTIES = [
       ["Lengthy intake histories", "EEG and imaging results to track", "Infusion and specialty drug auths"],
       ["Structured neuro intake before the visit", "Test results tracked by order", "Specialty drug and infusion prior auths", "Headache and seizure diaries in the portal"], color="#4b4f8c"),
     S("oncology", "Oncology", "Specialty medicine",
-      "Treatment plans, infusions and patient support, coordinated.",
+      "Infusion chairs, buy-and-bill drugs and symptom check-ins between cycles.",
       ["Complex regimens and schedules", "High-cost drug billing", "Patients need constant support"],
       ["Treatment plans and infusion scheduling", "Drug buy-and-bill tracking", "Symptom check-ins by text", "Financial counseling and payment plans"], color="#7a3e5c"),
     S("pulmonology", "Pulmonology", "Specialty medicine",
@@ -193,7 +193,7 @@ SPECIALTIES = [
       ["Immunotherapy schedules and vial mixing", "Skin test documentation", "Shot clinic check-in", "Seasonal recall campaigns"], color="#8c7a3a"),
     # Surgical and procedural
     S("orthopedics", "Orthopedics", "Surgical and procedural",
-      "Clinic, imaging, surgery and therapy, connected.",
+      "From the first knee visit through surgery auth and the 90-day global period.",
       ["Surgery scheduling and auths", "Imaging in separate viewers", "Global period billing"],
       ["Surgery booking with auth tracking", "Imaging links in the chart", "Global period tracking", "Post-op check-ins by text"], color="#4f6b8c"),
     S("podiatry", "Podiatry", "Surgical and procedural",
@@ -209,7 +209,7 @@ SPECIALTIES = [
       ["Device images and exam data", "Medical and vision billing", "Optical retail"],
       ["Eye exam templates and device imports", "Medical and vision plan billing", "Optical orders and retail", "Post-op and glaucoma recalls"], color="#3a5a8c"),
     S("ent", "ENT", "Surgical and procedural",
-      "Clinic, audiology and procedures under one roof.",
+      "Clinic visits, audiology and in-office procedures on one schedule.",
       ["Audiology and hearing aid sales", "In-office procedures", "Allergy services"],
       ["Audiogram results in the chart", "Hearing aid sales and warranties", "In-office procedure billing", "Allergy shot tracking"], color="#5a7a3e"),
     S("urology", "Urology", "Surgical and procedural",
@@ -226,35 +226,35 @@ SPECIALTIES = [
       ["Treatment plans with financing options", "Dental and medical claims", "Hygiene recall automation", "Chair and operatory scheduling"], color="#3a7a7a"),
     # Cash-pay and wellness
     S("functional-medicine", "Functional and integrative medicine", "Cash-pay and wellness",
-      "Labs, protocols, supplements and memberships, all in one place.",
+      "Specialty labs, supplement protocols and memberships without three extra logins.",
       ["Lab panels from many companies", "Supplement protocols in another tool", "Membership and package billing"],
       ["Specialty lab ordering and results", "Supplement protocols dispensed in one click", "Memberships, packages and superbills", "Food and symptom journals in the portal"], cash=True, color="#5e7a3a"),
     S("med-spa", "Med spa and aesthetics", "Cash-pay and wellness",
-      "Bookings, packages, injectables and retail, beautifully run.",
+      "Track Botox units by lot, sell packages and book the next visit at checkout.",
       ["Package and membership tracking", "Injectable lot and unit tracking", "Retail and loyalty"],
       ["Treatment packages and memberships", "Injectable units and lot tracking per patient", "Before and after photos with consent", "Retail, gift cards and loyalty rewards"], cash=True, color="#b0647a"),
     S("weight-loss", "Weight loss and GLP-1", "Cash-pay and wellness",
-      "Run a medical weight loss program that scales.",
+      "Weekly weigh-ins, dose changes and monthly billing for a weight program.",
       ["GLP-1 prior auths and dose titration", "Frequent check-ins", "Subscription billing"],
       ["Program enrollment and subscription billing", "Weight and dose tracking by text", "E-prescribing with prior auth drafts", "Nutrition coaching in the portal"], cash=True, color="#3a7a5e"),
     S("hormone-longevity", "Hormone and longevity", "Cash-pay and wellness",
-      "Hormone therapy, labs and longevity programs on autopilot.",
+      "Dose from the latest labs, track pellet inventory and bill memberships monthly.",
       ["Lab-driven dosing", "Pellets and injections inventory", "High-touch memberships"],
       ["Lab panels with trend views", "Pellet and injection inventory", "Tiered memberships", "Dose change protocols"], cash=True, color="#8c6a3a"),
     S("iv-therapy", "IV therapy and wellness clinics", "Cash-pay and wellness",
-      "Bookings, drips, memberships and mobile visits.",
+      "In-clinic and mobile drips, with bag inventory deducted at each visit.",
       ["Walk-ins and mobile bookings", "Drip menu and inventory", "Membership upsells"],
       ["Online booking for in-clinic and mobile visits", "Drip menu with inventory deduction", "Memberships and packages", "Good faith estimates and consents"], cash=True, color="#3a6b8c"),
     S("naturopathy", "Naturopathic medicine", "Cash-pay and wellness",
-      "Holistic care with labs, protocols and dispensing built in.",
+      "Hour-long intakes, herbal dispensing and superbills for out-of-network patients.",
       ["Long intake visits", "Herbal and supplement dispensing", "Mixed insurance and cash-pay"],
       ["Comprehensive intake forms", "Herbal and supplement dispensary", "Superbills for out-of-network patients", "Protocol templates"], cash=True, color="#6b7a3a"),
     S("chiropractic", "Chiropractic", "Cash-pay and wellness",
-      "Fast visits, care plans and packages.",
+      "Short adjustment visits, care plans and visit limits per payer.",
       ["Short repeat visits", "Care plan packages", "Insurance visit limits"],
       ["Quick SOAP notes from the scribe", "Care plans and prepaid packages", "Visit limit tracking", "Recall and reactivation campaigns"], cash=True, color="#7a5a3a"),
     S("acupuncture", "Acupuncture and TCM", "Cash-pay and wellness",
-      "Treatments, herbs and packages for modern clinics.",
+      "Point charts, herbal formulas and ten-visit packages.",
       ["Point and herb documentation", "Package billing", "Rebooking"],
       ["Point charts and herb formulas", "Herbal dispensary", "Packages and memberships", "Automatic rebooking reminders"], cash=True, color="#8c3e3e"),
     # Allied and other
@@ -271,19 +271,19 @@ SPECIALTIES = [
       ["Goal tracking over months", "Parent communication", "Mixed payers"],
       ["Goal-based notes", "Parent portal and home practice", "Insurance and private-pay billing", "Telehealth sessions"], color="#8c5a7a"),
     S("nutrition", "Nutrition and dietetics", "Allied and other",
-      "Coaching, meal plans and programs that keep clients engaged.",
+      "Food journals, check-ins between visits, and MNT billing where it's covered.",
       ["Clients disengage between visits", "Packages and programs", "Insurance for MNT"],
       ["Food journals and check-ins", "Programs and packages", "MNT insurance billing", "Supplement recommendations"], cash=True, color="#5a8c3a"),
     S("fertility", "Fertility", "Allied and other",
-      "Cycles, labs, medications and financing coordinated.",
+      "Monitoring visits at 7 am, med instructions by text, and financing before the cycle starts.",
       ["Cycle monitoring schedules", "Medication protocols", "High-cost treatment financing"],
       ["Cycle calendars and monitoring visits", "Medication protocols and specialty pharmacy eRx", "Financing and payment plans", "Daily instructions by text"], cash=True, color="#a3646a"),
     S("sleep-medicine", "Sleep medicine", "Allied and other",
-      "Studies, CPAP compliance and follow-up in one flow.",
+      "Home sleep tests, CPAP usage data and the 90-day compliance visit.",
       ["Sleep study scheduling", "CPAP compliance tracking", "DME coordination"],
       ["Home and lab study scheduling", "CPAP compliance data in the chart", "DME orders", "Compliance outreach by text"], color="#3e4a7a"),
     S("veterinary", "Veterinary", "Allied and other",
-      "Patients with paws, owners with phones, and one platform for both.",
+      "Pet records under the owner account, with vaccine reminders by text.",
       ["Owner and pet records in one chart", "Vaccine and wellness reminders", "Pharmacy and retail"],
       ["Owner accounts with multiple pets", "Species-specific templates and dosing", "Vaccine and wellness plan reminders", "In-clinic pharmacy and online store"], color="#8c6b3a"),
 ]
