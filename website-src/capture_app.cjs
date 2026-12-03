@@ -20,6 +20,7 @@ const only = process.argv[2] && process.argv[2] !== 'all' ? process.argv[2] : nu
     if (kinds && !kinds.includes(k)) continue;
     const ctx = await b.newContext({ viewport:{width:w,height:h}, deviceScaleFactor:s, hasTouch: k==='m', isMobile: k==='m' });
     const p = await ctx.newPage();
+    await p.clock.setFixedTime(new Date('2026-12-03T10:00:00'));  // the demo day is Dec 3; capture it mid-morning
     for (const [name,[path,act]] of Object.entries(shots)) {
       if (only && name!==only) continue;
       try { await p.goto(B+path,{waitUntil:'networkidle'}); await p.waitForTimeout(800); if (act) await act(p);

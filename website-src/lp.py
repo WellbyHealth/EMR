@@ -92,8 +92,8 @@ APPBAR = ('<div class="nw-bar"><span class="nw-logo">a</span><span class="nw-org
           '<span class="nw-ics">' + ic("cal") + ic("doc", True) + ic("ppl") + ic("msg") + ic("grid") + '</span>'
           '<span class="nw-r">' + ic("bell") + '<span class="nw-av">SL</span></span></div>')
 
-NOTE = [("Subjective", "msg", "info", "<b>History:</b> Follow-up for type 2 diabetes after a metformin adjustment. Fasting glucose mostly in the 120s. Tired in the afternoons."),
-        ("Objective", "pulse", "ok", None),
+NOTE = [("Subjective", "msg", "note", "<b>History:</b> Follow-up for type 2 diabetes after a metformin adjustment. Fasting glucose mostly in the 120s. Tired in the afternoons."),
+        ("Objective", "pulse", "lab", None),
         ("Assessment", "heart", "bad", "Type 2 diabetes without complications (E11.9), improving. Fatigue (R53.83)."),
         ("Plan", "list", "blue", "CBC, TSH and vitamin B12 today. Retinal exam referral. Follow-up in 3 months.")]
 VITALS = [("Blood pressure", "134/84", "mmHg"), ("A1c", "7.1%", "(was 7.8%)"), ("Weight", "82.4", "kg"), ("Pulse", "72", "bpm")]
@@ -149,8 +149,8 @@ CHAPTERS = [
         (1.0, card("Chart summary ready", "Reading the chart",
                    '<div class="hc-who"><span class="av">RN</span><b>Rafael Nakamura</b><small>60 · M · Aetna Choice</small></div>'
                    '<dl class="hc-dl">' + row("heart", "bad", "Problem", 'Type 2 diabetes <span class="tg bad">Chronic</span>')
-                   + row("pill", "blue", "Medication", 'Metformin <b class="v">1000 mg</b> twice daily')
-                   + row("drop", "warn", "Last A1c", '<b class="v">7.8%</b> · Sep 2026') + '</dl>', "l", ai=True)),
+                   + row("pill", "med", "Medication", 'Metformin <b class="v">1000 mg</b> twice daily')
+                   + row("drop", "lab", "Last A1c", '<b class="v">7.8%</b> · Sep 2026') + '</dl>', "l", ai=True)),
         (1.6, card("ARIYA listening · 00:11", None,
                    f'<div class="hc-rec">{WAVE}<span class="t">00:11</span><span class="fin">Finish</span></div>'
                    f'<p class="hc-tr"><b class="s1">Dr. Lee</b> {typed("How have you been feeling since we adjusted the *metformin?*")}</p>'
@@ -158,8 +158,8 @@ CHAPTERS = [
     ]),
     ("Then the admin is done for you to confirm", note_win(False), [
         (1.0, card("4 observations added", "Reading the note",
-                   '<div class="hc-p"><span>' + si("heart", "bad") + 'BP <b>134/84</b></span><span>' + si("drop", "warn") + 'A1c <b>7.1%</b> <em>↓ 0.7</em></span>'
-                   '<span>' + si("scale", "blue") + 'Weight <b>82.4</b> kg</span><span>' + si("pulse", "ok") + 'Pulse <b>72</b></span></div>', "l", ai=True)),
+                   '<div class="hc-p"><span>' + si("heart", "lab") + 'BP <b>134/84</b></span><span>' + si("drop", "lab") + 'A1c <b>7.1%</b> <em>↓ 0.7</em></span>'
+                   '<span>' + si("scale", "lab") + 'Weight <b>82.4</b> kg</span><span>' + si("pulse", "lab") + 'Pulse <b>72</b></span></div>', "l", ai=True)),
         (2.0, card("Booking text ready", "Drafting a booking text",
                    '<dl class="hc-dl">' + row("person", "blue", "To", "Rafael Nakamura") + row("msg", "info", "By", "Text") + '</dl>'
                    '<div class="hc-sms">Hi Rafael, Dr. Lee would like to see you again in <b class="v">3 months</b>. Tap to pick a time that works.</div>', "r", foot=btns("Cancel", "Confirm"), ai=True)),
@@ -167,21 +167,21 @@ CHAPTERS = [
                    '<p class="hc-row">' + si("eye", "warn") + '<b>Diabetic eye exam</b>' + tag("Overdue", "warn") + '</p><p class="hc-s">Last retinal exam Mar 2025. A1c <b class="v">7.1%</b> today.</p>'
                    '<div class="hc-act"><span>Retinal exam referral · <u>Ophthalmology</u></span><span class="go">+ Accept</span></div>', "l", "warn", ai=True)),
         (4.0, card("Consent signed by Rafael Nakamura", "Waiting for a signature",
-                   '<p class="hc-t">' + si("pen", "blue") + 'Visit recording consent</p><p class="hc-s">I agree to have this visit recorded so a draft note can be written for my doctor.</p>'
+                   '<p class="hc-t">' + si("pen", "note") + 'Visit recording consent</p><p class="hc-s">I agree to have this visit recorded so a draft note can be written for my doctor.</p>'
                    '<div class="hc-sig"><svg viewBox="0 0 120 30" aria-hidden="true"><path d="M4 22c6-14 10-16 11-8s-2 12 3 4 6-12 8-4 3 8 8 0c3-6 6-6 7 0s5 4 9-2 7-6 9 0 6 4 12 0 9-4 12-2"/></svg><span><b>Rafael Nakamura</b> Dec 3, 2026</span></div>', "r")),
         (5.0, card("2 charges added to the claim", "Coding the visit",
-                   f'<div class="hc-li">{si("hash", "blue")}<div><b>99214</b> Office visit, established<em>“Good to see you again.”</em></div><span>$168.00</span><span class="ok2">{OK}Added</span></div>'
-                   f'<div class="hc-li">{si("flask", "blue")}<div><b>83036</b> Hemoglobin A1c<em>“Let’s check your A1c today.”</em></div><span>$13.00</span><span class="ok2">{OK}Added</span></div>'
+                   f'<div class="hc-li">{si("hash", "bill")}<div><b>99214</b> Office visit, established<em>“Good to see you again.”</em></div><span>$168.00</span><span class="ok2">{OK}Added</span></div>'
+                   f'<div class="hc-li">{si("flask", "bill")}<div><b>83036</b> Hemoglobin A1c<em>“Let’s check your A1c today.”</em></div><span>$13.00</span><span class="ok2">{OK}Added</span></div>'
                    '<div class="hc-tot"><span>' + si("dollar") + 'Added to the claim</span><b>+ $181.00</b></div>', "l", ai=True)),
         (6.0, card("Saved to Rafael’s documents", "Filing documents",
                    '<table class="hc-tb"><tr><th>Document</th><th>Status</th><th>Date</th></tr>'
-                   '<tr><td>' + si("pen", "blue") + '<u>Visit recording consent</u></td><td>' + tag("Signed", "ok") + '</td><td>12/03/2026</td></tr>'
-                   '<tr><td>' + si("flask", "blue") + '<u>Lab order: CBC, TSH, B12</u></td><td>' + tag("Sent", "info") + '</td><td>12/03/2026</td></tr></table>', "r")),
+                   '<tr><td>' + si("pen", "note") + '<u>Visit recording consent</u></td><td>' + tag("Signed", "ok") + '</td><td>12/03/2026</td></tr>'
+                   '<tr><td>' + si("flask", "lab") + '<u>Lab order: CBC, TSH, B12</u></td><td>' + tag("Sent", "info") + '</td><td>12/03/2026</td></tr></table>', "r")),
     ]),
     ("Claims go out from the signed note", zwin("rcm", LIVE["billing"], -24), [
         (1.0, card("Claim scrubbed", "Scrubbing the claim",
-                   '<dl class="hc-dl">' + row("shield", "blue", "Payer", 'Aetna Choice ' + tag("Eligible", "ok"))
-                   + row("hash", "blue", "Codes", "<code>99214</code> <code>83036</code> <code>E11.9</code>")
+                   '<dl class="hc-dl">' + row("shield", "bill", "Payer", 'Aetna Choice ' + tag("Eligible", "ok"))
+                   + row("hash", "bill", "Codes", "<code>99214</code> <code>83036</code> <code>E11.9</code>")
                    + row("check", "ok", "Checks", "<b>14 passed</b> · 0 errors") + '</dl>', "l", foot=btns("Submit"))),
         (2.2, card("Denial fix drafted", "Reading the denial",
                    '<p class="hc-row">' + si("alert", "bad") + '<b>CO-50 · Cigna</b>' + tag("Denied", "bad") + '</p><p class="hc-s">Appeal letter written from the chart, with the <b class="v">A1c trend</b> attached. Your biller reviews it before it goes.</p>', "r", "warn", btns("Review"), ai=True)),
