@@ -110,7 +110,7 @@ export default function Today() {
             <div className="list">
               {needs.length === 0 && <div className="empty">You&apos;re all caught up.</div>}
               {needs.map((t) => (
-                <div key={t.id} className="row">
+                <div key={t.id} className="row needs-row">
                   <input type="checkbox" checked={t.done} onChange={() => update((d) => { const x = d.tasks.find((y) => y.id === t.id); if (x) x.done = !x.done; else d.tasks.push({ id: t.id, text: t.text, module: t.module, href: t.href, done: true }); })} aria-label={`Mark done: ${t.text}`} />
                   <Link href={t.href} className="grow" style={{ textDecoration: t.done ? "line-through" : "none", opacity: t.done ? 0.5 : 1 }}>{t.text}</Link>
                   <span className="pill">{t.module}</span>

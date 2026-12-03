@@ -1358,3 +1358,18 @@ img.fhero-art{height:auto;max-height:none;aspect-ratio:21/9;object-position:cent
 img.cta-scene{width:100%;height:clamp(220px,30vw,420px)}
 .usecases.fuc{overflow-x:clip}
 .fhero .replaces::before{top:-90px}
+
+/* ==========================================================================
+   UX PASS (Dec 2026): tighter page heads, bigger tap targets on phones,
+   chat bubble kept off forms, one focus ring.
+   ========================================================================== */
+.phead{padding:72px 0 64px}
+@media(max-width:640px){
+  .phead{padding:40px 0 40px}
+  .phead h1{font-size:32px!important;line-height:40px}
+  .field input,.field select,.field textarea,.formcard input:not(.hp),.formcard select{min-height:44px}
+  .faq summary{min-height:44px;display:flex;align-items:center}
+  .f3-body .f3-more,.arrow{display:inline-flex;align-items:center;min-height:44px}
+  body:has(#book-form,#trial-form) .chat-fab{display:none}
+}
+:where(a,button,summary,input,select,textarea,[tabindex]):focus-visible{outline:2px solid var(--act);outline-offset:2px}

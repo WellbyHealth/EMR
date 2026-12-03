@@ -509,3 +509,19 @@ input.in:focus, select.in:focus, textarea.in:focus { border-color: var(--act); b
 .hero .btn.cta { background: var(--ink); border-color: var(--ink); color: #fff; box-shadow: none }
 .kbd { border-radius: 5px }
 @media (prefers-reduced-motion: reduce) { .btn { transition: none } .btn:active { transform: none } }
+
+/* UX pass (Dec 2026) */
+/* .lg is also the legend-swatch class; keep the large avatar round and centered. */
+.av.lg { display: grid; border-radius: 50%; margin-right: 0; width: 56px; height: 56px }
+.tabs { scrollbar-width: none; -webkit-overflow-scrolling: touch }
+.tabs::-webkit-scrollbar { display: none }
+.tabs button { flex: none }
+.needs-row { position: relative }
+.needs-row input[type=checkbox] { width: 18px; height: 18px; accent-color: var(--act) }
+@media (max-width: 760px) {
+  .needs-row { min-height: 48px }
+  .needs-row .grow { padding: 12px 0 }
+  .needs-row input[type=checkbox] { width: 22px; height: 22px }
+}
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible { outline: 2px solid var(--act); outline-offset: 2px }
+td.empty { padding: 28px 16px; color: var(--mute) }
