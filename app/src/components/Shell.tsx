@@ -62,6 +62,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
     { href: "/inbox", label: "Inbox", icon: "inbox", badge: unread },
     { href: "/schedule", label: "Schedule", icon: "schedule" },
     { href: "/patients", label: cfg.kind === "vet" ? "Patients & owners" : cfg.patientWord === "client" ? "Clients" : "Patients", icon: "patients", group: "Care" },
+    ...(data.asc ? [{ href: "/surgery", label: "Surgery", icon: "eye", badge: data.asc.cases.filter((c) => c.claim === "waiting" && !c.opNote?.signedAt && (c.stage === "pacu" || c.stage === "discharged")).length || undefined }] : []),
     { href: "/results", label: "Lab results", icon: "lab", badge: (data.labs ?? []).filter((l) => l.status === "resulted").length || undefined },
     { href: "/pharmacy", label: cfg.kind === "vet" ? "Pharmacy & store" : "Rx & dispensary", icon: "pharmacy" },
     { href: "/rcm", label: isRcm ? "Billing & RCM" : "Payments", icon: "rcm", badge: isRcm ? denied : undefined, group: "Money" },
@@ -75,7 +76,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
 
   const on = (href: string) => (href === "/" ? path === "/" : path.startsWith(href));
   // The patient app and onboarding are full-screen experiences without the staff navigation.
-  const bare = /^\/(portal|onboarding|book|pay\/|intake\/|msg\/|p\/)/.test(path);
+  const bare = /^\/(portal|onboarding|book|tracker|pay\/|intake\/|msg\/|p\/)/.test(path);
 
   if (bare) {
     return (

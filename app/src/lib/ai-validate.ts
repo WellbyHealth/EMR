@@ -6,7 +6,7 @@ const arr = <T>(v: unknown, max: number, map: (x: unknown) => T | null): T[] => 
 const obj = (v: unknown): Record<string, unknown> => (v && typeof v === "object" ? (v as Record<string, unknown>) : {});
 const role = (v: unknown) => (v === "assistant" ? "assistant" : "user") as "user" | "assistant";
 const turn = (max: number) => (x: unknown) => { const o = obj(x); const c = str(o.content, max); return c ? { role: role(o.role), content: c } : null; };
-const SPECS = ["primary-care", "dermatology", "med-spa", "functional-medicine", "veterinary"] as const;
+const SPECS = ["primary-care", "dermatology", "med-spa", "functional-medicine", "veterinary", "surgery-center"] as const;
 const KINDS = ["insurance", "cash", "vet"] as const;
 
 export function validateAi(body: unknown): AiRequest | null {

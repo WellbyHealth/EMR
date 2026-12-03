@@ -1,4 +1,4 @@
-export type SpecialtyId = "primary-care" | "dermatology" | "med-spa" | "functional-medicine" | "veterinary";
+export type SpecialtyId = "primary-care" | "dermatology" | "med-spa" | "functional-medicine" | "veterinary" | "surgery-center";
 export type PracticeKind = "insurance" | "cash" | "vet";
 
 export type Channel = "sms" | "whatsapp" | "email" | "call" | "voicemail" | "portal" | "chat" | "instagram" | "note";
@@ -295,6 +295,80 @@ export interface PracticeData {
   reminders?: ReminderStep[];
   /** Cached AI morning briefing, one per day. */
   briefing?: Briefing;
+  /** Surgery center (ASC) workflows: cases, preference cards and implants. */
+  asc?: AscData;
+}
+
+/* ---------- Surgery center ---------- */
+
+/** Where a surgical patient is in the day, from booking to going home. */
+export type CaseStage = "booked" | "pre-op" | "in-or" | "pacu" | "discharged" | "transferred";
+
+export interface CaseDoc {
+  key: "hp" | "consent" | "anes" | "biometry" | "meds" | "questionnaire";
+  label: string;
+  status: "done" | "missing" | "requested";
+  note?: string;
+  at?: string;
+}
+
+export interface LoggedImplant { model: string; power: string; lot: string; serial: string; expires: string; at: string }
+
+export interface SurgCase {
+  id: string;
+  apptId: string;
+  patientId: string;
+  surgeonId: string;
+  procedure: string;
+  cpt: string;
+  eye: "Right" | "Left" | "Both";
+  room: string;
+  start: string;
+  minutes: number;
+  stage: CaseStage;
+  times: Partial<Record<CaseStage, string>>;
+  anesthesia: "MAC" | "Local with MAC" | "Topical";
+  anesthetist: string;
+  docs: CaseDoc[];
+  /** Four digits shown on the family board instead of a name. */
+  code: string;
+  /** Second-eye cases reuse the first eye's questionnaire and paperwork. */
+  firstEyeOn?: string;
+  /** Lens planned from biometry, for cataract cases. */
+  plannedLens?: { model: string; power: string; premium?: number };
+  implant?: LoggedImplant;
+  timeOutAt?: string;
+  medsVerifiedAt?: string;
+  opNote?: { sections: NoteSection[]; signedAt?: string; signedBy?: string };
+  claim?: "waiting" | "ready" | "submitted" | "paid";
+  claimId?: string;
+  transfer?: { to: string; at: string; reason: string };
+}
+
+export interface PrefCard {
+  id: string;
+  surgeonId: string;
+  procedure: string;
+  cpt: string;
+  minutes: number;
+  anesthesia: SurgCase["anesthesia"];
+  supplies: { item: string; qty: number; unit: number }[];
+  implant?: { item: string; unit: number };
+  drugs: string[];
+  /** Op note template; {eye}, {lens}, {power}, {lot}, {anes} and {minutes} are filled from the case. */
+  note: NoteSection[];
+  /** Sample facility payment used for case costing. */
+  pays: number;
+  updatedAt: string;
+}
+
+export interface ImplantStock { id: string; item: string; onHand: number; par: number; unit: number; nextExpiry: string }
+
+export interface AscData {
+  rooms: { name: string; surgeonId?: string; note: string }[];
+  cases: SurgCase[];
+  cards: PrefCard[];
+  implants: ImplantStock[];
 }
 
 export interface Briefing {

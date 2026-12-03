@@ -19,6 +19,10 @@ export interface SpecialtyConfig {
   transcript: string[];
   segments: { name: string; goal: string; message: string }[];
   species?: { species: string; breeds: string[] }[];
+  /** Procedures each provider does, when they don't all do everything (surgeons by subspecialty). */
+  visitTypesFor?: Record<string, string[]>;
+  /** Weekdays (0 = Sunday) each provider works, for surgeons with block days. */
+  blockDays?: Record<string, number[]>;
 }
 
 const FIRST_F = ["Margaret", "Danielle", "Alicia", "Rosalind", "Ivy", "Nina", "Eleanor", "Grace", "Sofia", "Priya", "Hannah", "Josephine", "Leah", "Kathleen", "Aisha", "Mei-Ling", "Olivia", "Camila", "Noor", "Ruth", "Brianna", "Teresa", "Yolanda", "Deborah", "Farah", "Ingrid", "Lucia", "Tamara", "Ximena", "Gwen", "Shauna", "Adaeze", "Beatriz", "Colleen", "Renata", "Sunita", "Marisol", "Whitney", "Esther", "Heather"];
@@ -417,6 +421,90 @@ export const SPECIALTIES: Record<SpecialtyId, SpecialtyConfig> = {
     species: [
       { species: "Dog", breeds: ["Labrador", "Golden retriever", "French bulldog", "Mixed breed", "German shepherd", "Beagle", "Poodle"] },
       { species: "Cat", breeds: ["Domestic shorthair", "Maine coon", "Siamese", "Ragdoll"] },
+    ],
+  },
+
+  "surgery-center": {
+    id: "surgery-center",
+    name: "Surgery center (ASC)",
+    practice: "Riverbend Eye Surgery Center",
+    kind: "insurance",
+    patientWord: "patient",
+    providers: [
+      { id: "p1", name: "Dr. Miriam Kessler", role: "MD, Cataract and refractive surgery", color: "#3E5BD8" },
+      { id: "p2", name: "Dr. Paul Okonjo", role: "MD, Glaucoma and cataract surgery", color: "#8B6FE0" },
+      { id: "p3", name: "Dr. Ines Albrecht", role: "MD, Oculoplastic surgery", color: "#D0558F" },
+    ],
+    visitTypes: [
+      { name: "Cataract surgery", minutes: 20, price: 2850, codes: ["66984"] },
+      { name: "Complex cataract surgery", minutes: 30, price: 3400, codes: ["66982"] },
+      { name: "YAG capsulotomy", minutes: 15, price: 690, codes: ["66821"] },
+      { name: "Laser trabeculoplasty (SLT)", minutes: 15, price: 780, codes: ["65855"] },
+      { name: "Upper eyelid blepharoplasty", minutes: 60, price: 3100, codes: ["15823"] },
+      { name: "Pterygium excision with graft", minutes: 45, price: 2600, codes: ["65426"] },
+    ],
+    blockDays: { p1: [1, 3, 4], p2: [2, 4, 5], p3: [1, 3, 5] },
+    visitTypesFor: {
+      p1: ["Cataract surgery", "Cataract surgery", "Cataract surgery", "Complex cataract surgery"],
+      p2: ["Cataract surgery", "Cataract surgery", "Complex cataract surgery", "Laser trabeculoplasty (SLT)", "YAG capsulotomy"],
+      p3: ["Upper eyelid blepharoplasty", "Pterygium excision with graft", "YAG capsulotomy"],
+    },
+    diagnoses: [
+      { code: "H25.11", label: "Age-related nuclear cataract, right eye" },
+      { code: "H25.12", label: "Age-related nuclear cataract, left eye" },
+      { code: "H26.491", label: "Posterior capsule opacification, right eye" },
+      { code: "H40.1131", label: "Primary open-angle glaucoma, both eyes, mild" },
+      { code: "H02.834", label: "Dermatochalasis of left upper eyelid" },
+      { code: "H11.001", label: "Pterygium of right eye" },
+      { code: "E11.9", label: "Type 2 diabetes without complications" },
+      { code: "I10", label: "Essential hypertension" },
+    ],
+    meds: ["Tamsulosin 0.4 mg nightly", "Latanoprost 0.005% drops nightly", "Apixaban 5 mg BID", "Metformin 500 mg BID", "Lisinopril 10 mg daily", "Timolol 0.5% drops BID"],
+    payers: ["Medicare Part B", "Medicare Part B", "Medicare Part B", "Humana Gold", "Blue Cross PPO", "Aetna Choice", "UnitedHealthcare"],
+    memberships: [],
+    products: [
+      { name: "Post-op drop kit (3 bottles)", category: "Post-op", price: 65 },
+      { name: "Clear eye shield with tape", category: "Post-op", price: 12 },
+      { name: "Wraparound sunglasses", category: "Post-op", price: 18 },
+      { name: "Preservative-free tears (30 vials)", category: "Post-op", price: 16 },
+    ],
+    rx: [
+      { drug: "Prednisolone acetate 1% drops", sig: "1 drop operative eye QID x 1 week, then taper", qty: "5 mL" },
+      { drug: "Moxifloxacin 0.5% drops", sig: "1 drop operative eye TID x 1 week", qty: "3 mL" },
+      { drug: "Ketorolac 0.5% drops", sig: "1 drop operative eye QID x 2 weeks", qty: "5 mL" },
+      { drug: "Brimonidine 0.2% drops", sig: "1 drop operative eye once after SLT", qty: "5 mL" },
+    ],
+    vendors: [
+      { vendor: "Alcon Vision", category: "Intraocular lenses", amount: 18450 },
+      { vendor: "Cardinal Health", category: "Surgical supplies", amount: 4210.5 },
+      { vendor: "Riverbend Medical Plaza LLC", category: "Rent", amount: 14800 },
+      { vendor: "STERIS", category: "Instrument sterilization", amount: 2380 },
+      { vendor: "Medline", category: "Drapes and custom packs", amount: 3120 },
+    ],
+    inbound: [
+      { channel: "call", subject: "Pain after surgery", body: "Patient operated on yesterday called: the eye is more painful tonight and vision is blurrier than this morning. Asked for a call back from the surgeon.", priority: "high" },
+      { channel: "sms", subject: "Arrival time", body: "What time should I get there Thursday? And can my daughter wait with me?" },
+      { channel: "portal", subject: "Second eye date", body: "First eye went great! When can I book the other one?" },
+      { channel: "voicemail", subject: "Ride home", body: "Hi, my ride for Tuesday cancelled. Can I take a cab home after or do I need someone with me?" },
+      { channel: "chat", subject: "Blood thinner", body: "I take Eliquis. Do I need to stop it before my cataract surgery?" },
+      { channel: "portal", subject: "Forms question", body: "I started the check-in forms but I don't know the exact doses of my pills. Can I bring the bottles instead?" },
+      { channel: "email", subject: "Two bills", body: "I got a bill from the surgery center and another one from the surgeon. Is that right?" },
+    ],
+    transcript: [
+      "Nurse: Good morning. Can you tell me your full name, date of birth, and which eye we're doing today?",
+      "Patient: Right eye. The doctor already put the mark on it.",
+      "Nurse: I see the mark. Any changes to your medications since your pre-op call?",
+      "Patient: No changes. I still take the tamsulosin at night and my metformin in the morning.",
+      "Nurse: Anything to eat or drink after midnight?",
+      "Patient: Just a sip of water with my pills at six.",
+      "Doctor: Morning. Because of the tamsulosin your pupil may not open as wide, so I'll have a pupil ring ready. We're still planning the toric lens for your astigmatism.",
+      "Patient: Will I still need glasses?",
+      "Doctor: Probably not for distance. You'll likely want readers. Blood pressure is 142 over 86, which is fine for today. Sugar this morning was 131. See you in the OR.",
+    ],
+    segments: [
+      { name: "Second eye not yet booked", goal: "Book second-eye surgery", message: "Hi {first}, you can now pick a date for your next visit at Riverbend Eye Surgery Center. Choose a time here: {link}" },
+      { name: "One-week check not booked", goal: "Book post-op checks", message: "Hi {first}, please book your one-week check at Riverbend. Pick a time here: {link}" },
+      { name: "Referred, not yet scheduled", goal: "Convert referrals", message: "Hi {first}, your eye doctor asked us to set up a visit at Riverbend Eye Surgery Center. Pick a date here: {link}" },
     ],
   },
 };
