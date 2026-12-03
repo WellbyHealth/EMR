@@ -129,7 +129,7 @@ def footer():
     plat = "".join(f'<li><a href="/platform/{c["slug"]}">{E(c["name"])}</a></li>' for c in CATEGORIES)
     top = ["primary-care", "functional-medicine", "dermatology", "med-spa", "behavioral-health", "pediatrics", "veterinary"]
     sp = "".join(f'<li><a href="/specialties/{s}">{E(next(x["name"] for x in SPECIALTIES if x["slug"] == s))}</a></li>' for s in top)
-    return f'''<footer class="ftr"><div class="wrap">
+    return f'''<footer class="ftr" data-nav-dark><div class="wrap">
 <div class="stack"><a class="logo" href="/" aria-label="{BRAND} home">{logo_html()}<span class="sr">{BRAND}</span></a><p style="font-size:20px;color:#d8d1c8;max-width:20ch">One system for the chart, the inbox and the billing office.</p></div>
 <div><h2 class="fh">Platform</h2><ul>{plat}<li><a href="/platform">All features</a></li><li><a href="/integrations">Integrations</a></li><li><a href="/switch">Switch to ARIYA</a></li></ul></div>
 <div><h2 class="fh">Solutions</h2><ul>{sp}<li><a href="/specialties">All {len(SPECIALTIES)} specialties</a></li></ul></div>
