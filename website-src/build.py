@@ -275,34 +275,32 @@ def home():
 <ul class="hero-trust"><li>Free data migration</li><li>14-day trial, no card</li><li>BAA included</li></ul>
 <div class="hero-demo"><a class="hd-frame" href="/try" aria-label="Try the live ARIYA demo"><video class="hd-vid" autoplay loop muted playsinline preload="auto" poster="/img/video/hero-demo-poster.webp" width="1280" height="721" aria-label="ARIYA's AI scribe listening to a visit and drafting the note"><source src="/img/video/hero-demo.mp4" type="video/mp4"></video><span class="hd-cta"><span class="hd-btn"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M2.25 12a9.75 9.75 0 1 1 19.5 0 9.75 9.75 0 0 1-19.5 0Zm14.02-.98a1.13 1.13 0 0 1 0 1.96l-5.6 3.12A1.13 1.13 0 0 1 9 15.11V8.89c0-.86.92-1.4 1.67-.99l5.6 3.12Z" clip-rule="evenodd"/></svg>Try the live demo</span></span></a></div>
 </div>{paint("hero-fg", "", "fhero-fg")}</section>
-<div class="wrap rp-band"><div class="replaces"><p class="rp-h">One platform replaces<br class="m-hide"> the 15-tool stack</p>{rp}</div></div>
-{fs.letter()}
+{fs.letter(screen)}
 {fs.feat3()}
 {showcase()}
 {fs.roles(screen)}
 <section class="fsec tinted center"><div class="wrap">
 <span class="stag">A day on {BRAND}</span>
-<h2>From the first call to the last claim</h2>
-<p class="subtext">Here's one ordinary day at a small practice, with the chart, the inbox and the money all in one place.</p>
+<h2>Watch a day run itself</h2>
+<p class="subtext">One day at a practice, from the first call to the last claim.</p>
 <div class="fvid">{player([("schedule","8:00 am · AI agents booked and filled the day overnight"),("scribe","9:40 am · The scribe drafts the note while you talk"),("claims","9:45 am · The claim is built from the signed note"),("inbox","11:00 am · Every text, call and message in one inbox"),("dispense","11:20 am · Supplements ordered from the chart"),("spend","4:00 pm · Vendor bills approved, budgets on track"),("assistant","5:00 pm · Ask ARIYA anything about the day")], real=True, device=True)}</div>
 </div></section>
 <section class="fsec center"><div class="wrap">
 <span class="stag">Switching</span>
 <h2>Switching is free. We do the work.</h2>
-<p class="subtext">We migrate your patients, charts, documents, balances and schedules, then train every role before go-live. You keep running the practice while we do it.</p>
+<p class="subtext">We migrate your data and train every role. You keep seeing patients.</p>
 <div class="crow three">{steps}</div>
-<div class="ctable fct"><div class="hd"><div>{BRAND}</div><div>Today's tool stack</div></div>{ct}</div>
-<p style="margin-top:28px"><a class="btn btn-ghost" href="/switch">How switching works</a></p>
+<p style="margin-top:36px"><a class="btn btn-ghost" href="/switch">How switching works</a></p>
 </div></section>
 <section class="fsec price-tease"><div class="wrap fsplit">
-<div><span class="stag">Pricing</span><h2>One bill, per provider</h2><p class="subtext">Migration and onboarding are included. The ambient scribe comes with every plan, and you can start with the parts you need and turn on the rest later.</p>
+<div><span class="stag">Pricing</span><h2>One bill, per provider</h2><p class="subtext">Migration, onboarding and the AI scribe are included.</p>
 <p><a class="btn btn-cta" href="/pricing">See pricing</a> <a class="btn btn-ghost" href="/roi">Compare with your tools today</a></p></div>
 <div class="pt-card"><small>Example: a 3-provider practice on the Practice plan</small><b>$1,047<span>/month</span></b><ul><li><span class="check"></span>EHR and ambient AI scribe</li><li><span class="check"></span>Billing, claims and denials</li><li><span class="check"></span>Unified inbox and patient campaigns</li><li><span class="check"></span>AI receptionist and booking agents</li></ul><p class="note">Sample pricing for this preview. Final pricing to be confirmed.</p></div>
 </div></section>
 <section class="fsec center"><div class="wrap">
 <span class="stag">Specialties</span>
 <h2>Built for your specialty and your size</h2>
-<p class="subtext">Licensed medical practices and cash-pay clinics on one platform, with templates, workflows and billing rules for each.</p>
+<p class="subtext">Templates, workflows and billing rules for each.</p>
 <div class="chips c chips-all">{chips}</div>
 <div class="crow four">{sizecards}</div>
 </div></section>
@@ -357,7 +355,7 @@ def category(c):
 <section class="phead"><div class="wrap"><div><div class="crumbs"><a href="/">Home</a> / Platform</div><h1 style="font-size:clamp(38px,5vw,60px)">{E(c["name"])}</h1><p class="kicker" style="font-size:22px;color:var(--teal2);margin-top:14px">{E(c["short"])}</p><p class="lead">{E(c["lead"])}</p>
 <div class="btn-row"><a class="btn btn-cta" href="/demo">Book a demo</a><a class="btn btn-ghost" href="/try">Try the demo</a></div></div>
 <div class="stage shot-stage t-{c["slug"]}"><img class="stage-art" src="{img("clay-" + c["slug"], 720)}" alt="" decoding="async" width="720" height="540">{screen(CAT_SHOT[c["slug"]][0], "(max-width: 860px) 86vw, 560px")}</div></div></section>
-<section class="band"><div class="wrap"><div class="feat"><div class="stack"><h2>Sound familiar?</h2><p class="lead">{E(c["problem"])}</p><p class="lead">In {BRAND}, {E(c["name"].lower() if c["slug"]!="ehr" else "the EHR")} shares one patient record with everything else, so nothing is re-keyed and nothing falls through the cracks.</p></div>
+<section class="band"><div class="wrap"><div class="feat"><div class="stack"><h2>Sound familiar?</h2><p class="lead">{E(c["problem"])}</p></div>
 <div>{player([(s, cap) for s, cap in zip(shots, ["See it in action", "Connected to the patient timeline", "Ask ARIYA about it"])], c["name"] + " walkthrough", real=True)}</div></div></div></section>
 <section class="band cream"><div class="wrap"><h2>What's included</h2><div class="pains" style="margin-top:32px">{feats}</div></div></section>
 <section class="band"><div class="wrap"><h2>Popular with</h2><p class="lead" style="margin-top:10px">Specialties that lean on {E(c["name"].lower() if c["slug"] != "ehr" else "the EHR")} every day.</p><div class="chips" style="margin-top:20px">{"".join(f'<a class="chip" href="/specialties/{k}">{E(next(x["name"] for x in SPECIALTIES if x["slug"] == k))}</a>' for k in CAT_SPECS[c["slug"]])}<a class="chip more" href="/specialties">All specialties</a></div></div></section>
