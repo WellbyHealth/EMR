@@ -320,10 +320,58 @@ def why():
 <div class="wy"><nav class="wy-l" aria-label="Reasons"><ul>{lst}</ul></nav><div class="wy-b">{body}</div></div>
 </div></section>'''
 
+# The chart band, drawn the way the study measures it (DESIGN-STYLE-DIFF P4-A), in ARIYA blue.
+# Numbers are the demo practice's own (Owner view, last 30 days, plus what is booked and due), labelled as sample data.
+CH_X = ["Oct 28", "Nov 3", "Nov 9", "Nov 15", "Nov 21", "Nov 27", "Dec 27"]
+CH_IN = [0, 21688, 47948, 72928, 97228, 119695, 155014]     # collected, then booked visits (dashed)
+CH_OUT = [0, 0, 0, 28861, 29304, 59027, 101901]              # spent, then bills due (dashed)
+
+def chart():
+    X0, X1, Y0, Y1, M = 24, 976, 388, 40, 160000
+    xs = [X0 + (X1 - X0) * i / (len(CH_X) - 1) for i in range(len(CH_X))]
+    y = lambda v: round(Y0 - (Y0 - Y1) * v / M, 1)
+    pts = lambda vals: [(round(xs[i], 1), y(v)) for i, v in enumerate(vals)]
+    def path(p):
+        d = f"M{p[0][0]},{p[0][1]}"
+        for (ax, ay), (bx, by) in zip(p, p[1:]):
+            mx = round((ax + bx) / 2, 1)
+            d += f" C{mx},{ay} {mx},{by} {bx},{by}"
+        return d
+    pin, pout = pts(CH_IN), pts(CH_OUT)
+    act_in, fc_in, act_out, fc_out = path(pin[:6]), path(pin[5:]), path(pout[:6]), path(pout[5:])
+    area = act_in + f" L{pin[5][0]},{Y0} L{pin[0][0]},{Y0} Z"
+    hatch = "".join(f'<line x1="{x}" y1="{Y1 - 10}" x2="{x}" y2="{Y0}"/>' for x in range(X0, int(pin[5][0]) + 1, 7))
+    grid = "".join(f'<line x1="{X0}" y1="{y(v)}" x2="{X1}" y2="{y(v)}"/>' for v in (40000, 80000, 120000, 160000))
+    labels = "".join(f'<text x="{round(x, 1)}" y="{Y0 + 26}" text-anchor="middle">{t}</text>' for x, t in zip(xs, CH_X))
+    dots = "".join(f'<circle cx="{x}" cy="{yy}" r="5"/>' for x, yy in pin[:6])
+    stats = ('<div class="vc-stats"><div><p class="vc-k">Collected, last 30 days</p><p class="vc-n">$119,695</p></div>'
+             '<div><p class="vc-k">Spent</p><p class="vc-n2">$59,027</p></div></div>')
+    svg = (f'<svg viewBox="0 0 1000 420" role="img" aria-label="Collected rises from $0 to $119,695 over 30 days, against $59,027 spent. Booked visits take it to $155,014 by Dec 27.">'
+           f'<defs><linearGradient id="vcg" gradientUnits="userSpaceOnUse" x1="{X0}" y1="0" x2="{X1}" y2="0"><stop offset="0" stop-color="#2B4FB0"/><stop offset=".55" stop-color="#5B7BF0"/><stop offset="1" stop-color="#A9C1FF"/></linearGradient>'
+           f'<clipPath id="vca"><path d="{area}"/></clipPath>'
+           '<linearGradient id="vcf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity=".1"/></linearGradient>'
+           '<mask id="vcm"><rect x="0" y="0" width="1000" height="420" fill="url(#vcf)"/></mask></defs>'
+           f'<g class="vc-grid">{grid}<line x1="{X0}" y1="{Y0}" x2="{X1}" y2="{Y0}"/></g><g class="vc-lb">{labels}</g>'
+           f'<g class="vc-data"><g clip-path="url(#vca)" mask="url(#vcm)" class="vc-hatch">{hatch}</g>'
+           f'<path class="vc-cmp" d="{act_out}"/><path class="vc-cmp fc" d="{fc_out}"/>'
+           f'<path class="vc-glow g2" d="{act_in}"/><path class="vc-glow g1" d="{act_in}"/>'
+           f'<path class="vc-line" d="{act_in}"/><path class="vc-line fc" d="{fc_in}"/>'
+           f'<g class="vc-pt">{dots}</g><text class="vc-tag" x="{pin[5][0] - 8}" y="{pin[5][1] - 18}" text-anchor="end">today</text></g></svg>')
+    pen_path = " ".join(f"{x},{yy}" for x, yy in pin)
+    return (f'<div class="vc" data-vc data-pts="{pen_path}">{stats}<div class="vc-plot">{svg}<i class="vc-pen" aria-hidden="true"></i></div>'
+            '<div class="vc-lg"><span><i></i>Collected</span><span><i class="c"></i>Spent</span><span><i class="d"></i>Booked and due</span></div>'
+            '<p class="vc-src">Maple Family Health, from the ARIYA demo. Sample data.</p></div>')
+
+def proof():
+    return ('<section class="lp lp-vel" data-nav-dark><div class="frame">'
+            '<div class="lp-head roomy"><p class="eyebrow">Owner view</p><h2>Know where the practice stands before the month ends. '
+            '<span class="mute">Every visit, claim and bill lands on the same ledger, so the numbers are current.</span></h2></div>'
+            f'<div class="lp-vcell">{chart()}</div></div></section>')
+
 def close(h="Run tomorrow's clinic day on ARIYA."):
     return f'''<section class="lp lp-close" data-nav-dark><div class="frame"><h2>{E(h)}</h2>
 <p class="lp-close-s">See it on your own schedule, payers and templates in a live walkthrough.</p>
 <p><a class="lbtn ol" href="/demo">Book a demo{ARROW}</a></p></div></section>'''
 
 def home(pgrid, mess_html, n_spec):
-    return (hero(HEADLINE_LINES) + oldway(mess_html) + newway(pgrid) + types(n_spec) + why() + close())
+    return (hero(HEADLINE_LINES) + oldway(mess_html) + newway(pgrid) + types(n_spec) + why() + proof() + close())
