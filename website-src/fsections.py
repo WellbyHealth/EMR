@@ -157,7 +157,7 @@ def control():
     steps = [("Drafted", "The scribe drafts the note in your template from what was said in the room, with the patient's consent to record."),
              ("Yours to change", "Every section, code, order and prescription is editable. Delete what's wrong, add what it missed."),
              ("Nothing filed until you sign", "Orders, prescriptions and the claim wait for your signature. AI drafts are never sent on their own."),
-             ("On the record", "The signed note shows it was AI-drafted, and every view and change is logged.")]
+             ("On the record", "The signed note shows it was AI-drafted.")]
     li = "".join(f'<li><span class="ctl-n">{i+1}</span><div><b>{t}</b><p>{d}</p></div></li>' for i, (t, d) in enumerate(steps))
     return f'''<section class="fsec ctl"><div class="wrap fsplit">
 <div><span class="stag">You stay the doctor</span><h2>Arrow drafts.<br class="m-hide"> You decide and sign.</h2>
