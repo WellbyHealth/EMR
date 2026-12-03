@@ -305,11 +305,52 @@ REASONS = [
      [("Your history comes with you", "Past visits, documents and balances arrive before go-live.", None), ("Training for each role", "Front desk, providers and billing each learn their own day.", None)]),
 ]
 
+# Live product visuals for the Why rows (DESIGN-STYLE-DIFF P4-B): an Arrow pill sends an S-curve beam
+# to each card in turn; the card opens, goes from working to done, then its rows rise in.
+def lv_card(icon, tone, title, rows, ai=False):
+    a = '<em class="aim">' + si("spark") + 'Arrow</em>' if ai else ""
+    return (f'<div class="lv-c{" ai" if ai else ""}"><div class="lv-h">{si(icon, tone + " tile")}<b>{title}</b>{a}'
+            '<span class="lv-st"><i></i><em class="w">Working</em><em class="d">Done</em></span></div>'
+            f'<dl class="hc-dl">{rows}</dl></div>')
+
+LV_WAVE = '<span class="lv-wv" aria-hidden="true">' + "<i></i>" * 22 + '</span>'
+LIVE_WHY = {
+    "one": ('<span class="av">RN</span><span><b>Rafael Nakamura</b><small>New items for his chart</small></span>', [
+        lv_card("flask", "lab", "Lab result filed", row("drop", "lab", "A1c", '<b class="v">7.1%</b> ' + tag("↓ 0.7", "ok"))
+                + row("cal", "lab", "Visit", "Dec 3 with Dr. Lee")),
+        lv_card("msg", "info", "Text linked to the visit", row("msg", "info", "Rafael", "“Can I come in the afternoon?”")
+                + row("cal", "blue", "Booked", '<b class="v">Thu Mar 4 · 2:30 pm</b>')),
+        lv_card("dollar", "ok", "Copay posted", row("dollar", "ok", "Paid", '<b class="v">$25.00</b> by card')
+                + row("doc", "bill", "Claim", "<code>99214</code> <code>83036</code>")),
+    ]),
+    "ai": (f'{si("spark", "blue tile")}<span><b>Arrow scribe</b><small>Listening · 04:12</small></span>{LV_WAVE}', [
+        lv_card("pen", "note", "Visit note drafted", row("doc", "note", "Subjective", "Sugars better, tired in the afternoons")
+                + row("list", "note", "Plan", 'Metformin <b class="v">1000 mg</b>, A1c in 3 months'), ai=True),
+        lv_card("flask", "lab", "Orders lined up", row("flask", "lab", "Labs", "CBC, TSH, B12 " + tag("To confirm", "warn"))
+                + row("eye", "lab", "Referral", "Retinal exam · Ophthalmology"), ai=True),
+        lv_card("hash", "bill", "Codes suggested", row("hash", "bill", "Visit", "<code>99214</code> Established patient")
+                + row("heart", "bad", "Problem", "<code>E11.9</code> Type 2 diabetes"), ai=True),
+    ]),
+    "paid": (f'{si("shield", "blue tile")}<span><b>Arrow billing</b><small>From the signed note</small></span>', [
+        lv_card("doc", "bill", "Claim built", row("shield", "bill", "Payer", "Aetna Choice " + tag("Eligible", "ok"))
+                + row("hash", "bill", "Codes", "<code>99214</code> <code>83036</code> <code>E11.9</code>")),
+        lv_card("check", "ok", "Claim scrubbed", row("check", "ok", "Checks", "<b>14 passed</b> · 0 errors")
+                + row("send", "info", "Sent", "To the clearinghouse")),
+        lv_card("bank", "ok", "Payment matched", row("bank", "ok", "ERA", "Aetna Choice · EFT 88213")
+                + row("dollar", "ok", "Paid", '<b class="v">$181.00</b>')),
+    ]),
+}
+
+def live_why(k):
+    pill, cards = LIVE_WHY[k]
+    return (f'<div class="wy-m wy-lv" data-lv aria-hidden="true"><svg class="lv-svg"></svg>'
+            f'<div class="lv-p">{pill}</div><div class="lv-cs">{"".join(cards)}</div></div>')
+
 def why():
     lst = "".join(f'<li><a href="#why-{k}" data-k="{k}">{E(t)}</a></li>' for k, t, *_ in REASONS)
     body = ""
     for k, t, d, shot, subs in REASONS:
-        media = f'<div class="wy-m">{screen_img(shot, "web", "(max-width: 900px) 92vw, 800px")}</div>' if shot else f'<div class="wy-m wy-mg">{migr()}</div>'
+        media = live_why(k) if k in LIVE_WHY else f'<div class="wy-m">{screen_img(shot, "web", "(max-width: 900px) 92vw, 800px")}</div>' if shot else f'<div class="wy-m wy-mg">{migr()}</div>'
         sc = ""
         for st, sd, ss in subs:
             v = f'<div class="wy-sv">{screen_img(ss, "web", "(max-width: 900px) 92vw, 400px")}</div>' if ss else ""
