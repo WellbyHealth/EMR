@@ -45,6 +45,24 @@ const LAB_SEEDS: Record<SpecialtyId, LabSeed[]> = {
   ],
 };
 
+/** Medications that match the problem list, so the chart tells one consistent story. */
+const MED_FOR: [RegExp, RegExp][] = [
+  [/hypertension/i, /lisinopril|amlodipine/i], [/diabetes/i, /metformin|semaglutide/i], [/lipid|cholesterol/i, /atorvastatin/i],
+  [/hypothyroid|hashimoto|thyroid/i, /levothyroxine|armour/i], [/depress|anxiety/i, /sertraline/i], [/acne/i, /tretinoin|doxycycline|spironolactone/i],
+  [/psoriasis/i, /clobetasol/i], [/dermatitis|eczema/i, /dupilumab|clobetasol/i], [/iron|anemia|fatigue/i, /iron/i], [/vitamin d/i, /vitamin d/i],
+  [/atopic|allerg|pruritus/i, /apoquel/i], [/arthritis|osteo/i, /carprofen/i], [/kidney|renal/i, /renal diet/i],
+];
+function medsFor(problems: { label: string }[], meds: string[], r: () => number) {
+  const out = new Set<string>();
+  for (const pr of problems) {
+    const rule = MED_FOR.find(([d]) => d.test(pr.label));
+    const m = rule && meds.find((x) => rule[1].test(x) && !out.has(x));
+    if (m) out.add(m);
+  }
+  if (r() < 0.25) { const extra = meds[Math.floor(r() * meds.length)]; if (extra && extra !== "None") out.add(extra); }
+  return [...out];
+}
+
 function rng(seed: number) {
   let a = seed >>> 0;
   return () => {
@@ -125,7 +143,7 @@ export function generate(specialty: SpecialtyId): PracticeData {
         ...(r() < 0.15 ? ["Prefers text"] : []),
       ],
       problems,
-      meds: [...cfg.meds].sort(() => r() - 0.5).slice(0, int(0, 3)),
+      meds: medsFor(problems, cfg.meds, r),
       allergies: r() < 0.25 ? [pick(["Penicillin", "Sulfa", "Latex", "Codeine", "Lidocaine"])] : [],
       vitals: isVet
         ? [{ label: "Weight", value: "" }, { label: "Temp", value: `${(100.5 + r() * 2).toFixed(1)} °F` }, { label: "HR", value: `${int(80, 140)} bpm` }]
@@ -198,10 +216,24 @@ export function generate(specialty: SpecialtyId): PracticeData {
   }
   // make sure first 4 patients ("new") appear today/tomorrow and hero patient (pt5) is up next
   const todays = appointments.filter((a) => startOfDay(new Date(a.start)).getTime() === today.getTime());
-  const upcomingToday = todays.filter((a) => a.status === "scheduled" || a.status === "checked-in").sort((a, b) => a.start.localeCompare(b.start));
+  // The next visit up is the one the sample scribe recording is about, so give it the patient whose chart matches.
+  const upcomingToday = todays.filter((a) => a.status === "scheduled" || a.status === "checked-in" || a.status === "in-room").sort((a, b) => a.start.localeCompare(b.start));
   if (upcomingToday[0]) { upcomingToday[0].patientId = "pt5"; upcomingToday[0].type = cfg.visitTypes[cfg.kind === "insurance" ? 1 : 0].name; }
   if (upcomingToday[1]) upcomingToday[1].patientId = "pt1";
   if (upcomingToday[2]) { upcomingToday[2].patientId = "pt6"; upcomingToday[2].source = "Partner AI assistant"; }
+  const HERO: Record<SpecialtyId, RegExp> = { "primary-care": /diabetes|hypertension/i, dermatology: /acne|rosacea/i, "med-spa": /glabellar|photodamage/i, "functional-medicine": /iron|vitamin d|fatigue/i, veterinary: /otitis|atopic/i };
+  const hero = patients.find((x) => x.id === "pt5");
+  if (hero) {
+    hero.problems = cfg.diagnoses.filter((d) => HERO[specialty].test(d.label)).slice(0, 3);
+    hero.meds = medsFor(hero.problems, cfg.meds, () => 0.9);
+    if (specialty === "primary-care") hero.meds = hero.meds.map((m) => (/metformin/i.test(m) ? "Metformin 500 mg BID" : m));
+    if (hero.status === "new") { hero.status = "active"; hero.tags = hero.tags.filter((t) => t !== "New"); }
+    if (!hero.lastVisit) hero.lastVisit = daysAgo(92);
+    for (const n of hero.notes) {
+      n.sections = n.sections.map((x) => /assess/i.test(x.title) ? { ...x, body: hero.problems.map((d) => `${d.label} (${d.code})`).join("; ") } : /subjective|history/i.test(x.title) ? { ...x, body: `Seen for ${n.visitType.toLowerCase()}. ${hero.problems[0]?.label ?? "No new concerns"}, stable.` } : x);
+      n.codes = [...n.codes.filter((c) => !/^[A-Z]\d/.test(c)), ...hero.problems.slice(0, 1).map((d) => d.code)];
+    }
+  }
 
   // Rooming and check-in for visits already under way today, and one note left to sign.
   for (const a of todays) {

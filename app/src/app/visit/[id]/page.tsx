@@ -2,23 +2,43 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { use, useEffect, useRef, useState } from "react";
+import { use, useEffect, useMemo, useRef, useState } from "react";
 import { useStore } from "@/lib/store";
 import { recordPayment } from "@/lib/ledger";
+import { shortLink } from "@/lib/links";
 import { SPECIALTIES } from "@/lib/specialties";
 import { date, money, time, uid } from "@/lib/format";
 import { callAi } from "@/lib/ai-client";
 import { checkRx } from "@/lib/safety";
+import { charges as deriveCharges, observations, risks as deriveRisks } from "@/lib/visitInsights";
 import type { ScribeResult } from "@/lib/ai-types";
-import type { VisitNote } from "@/lib/types";
-import { AiChip, Avatar, EmptyState, LiveTag } from "@/components/ui";
+import type { LabOrder, VisitNote } from "@/lib/types";
+import { Avatar, EmptyState, LiveTag, StatusPill } from "@/components/ui";
 import { Icon } from "@/components/Icon";
 import { RoomingDrawer } from "@/components/RoomingDrawer";
+import { ReviewDrawer } from "@/components/ReviewDrawer";
 
 type Phase = "ready" | "listening" | "paused" | "drafting" | "review" | "signed";
+type Tab = "summary" | "confirm" | "orders" | "results" | "billing";
+type Template = "soap" | "physical" | "phone" | "procedure" | "telehealth";
+const TEMPLATES: [Template, string][] = [["soap", "SOAP visit"], ["physical", "Annual physical"], ["phone", "Phone call"], ["procedure", "Procedure note"], ["telehealth", "Telehealth visit"]];
 
 /** Orders given during the visit (vaccines, injections) go in the note; everything else goes out to a lab. */
-const inVisit = (o: string) => /vaccine|injection|units|administered|cytology/i.test(o);
+const inVisit = (o: string) => /vaccine|injection|units|administered|cytology|given today/i.test(o);
+const VITAL_SHORT: Record<string, string> = { "Blood pressure": "BP", "Heart rate": "HR", Temperature: "Temp" };
+
+/** Reshape the drafted note to the chosen template. The clinical content stays; headings and extra sections change. */
+function applyTemplate(n: ScribeResult, t: Template): ScribeResult {
+  const sec = (re: RegExp) => n.sections.find((s) => re.test(s.title))?.body ?? "";
+  const S = sec(/subjective|history|goals/i), O = sec(/objective|exam/i), A = sec(/assess/i), P = sec(/plan|treatment/i);
+  switch (t) {
+    case "physical": return { ...n, sections: [...n.sections, { title: "Preventive care", body: "Age-appropriate screenings and vaccines reviewed. Due items ordered or scheduled." }] };
+    case "phone": return { ...n, sections: [{ title: "Reason for call", body: S }, { title: "Discussion", body: [O, A].filter(Boolean).join(" ") }, { title: "Plan", body: P }] };
+    case "procedure": return { ...n, sections: [{ title: "Indication", body: A || S }, { title: "Consent", body: "Risks, benefits and alternatives discussed. Written consent signed." }, { title: "Procedure", body: O }, { title: "Post-procedure plan", body: P }] };
+    case "telehealth": return { ...n, sections: [{ title: "Telehealth", body: "Video visit. Patient at home, identity confirmed, consented to telehealth." }, ...n.sections] };
+    default: return n;
+  }
+}
 
 export default function Visit({ params }: { params: Promise<{ id: string }> }) {
   const { id } = use(params);
@@ -29,17 +49,28 @@ export default function Visit({ params }: { params: Promise<{ id: string }> }) {
   const p = data.patients.find((x) => x.id === appt?.patientId);
   const saved = p?.notes.find((n) => n.apptId === id);
   const [phase, setPhase] = useState<Phase>(saved?.signed ? "signed" : saved ? "review" : "ready");
+  const [tab, setTab] = useState<Tab>("summary");
   const [lines, setLines] = useState<string[]>([]);
   const [custom, setCustom] = useState(false);
   const [draft, setDraft] = useState("");
-  const [note, setNote] = useState<ScribeResult | null>(saved ? { sections: saved.sections, codes: saved.codes, orders: [], followUp: "", patientSummary: "" } : null);
+  const [base, setBase] = useState<ScribeResult | null>(saved ? { sections: saved.sections, codes: saved.codes, orders: [], followUp: "", patientSummary: "" } : null);
+  const [note, setNote] = useState<ScribeResult | null>(base);
+  const [tpl, setTpl] = useState<Template>("soap");
   const [live, setLive] = useState<boolean | null>(null);
   const [rxPick, setRxPick] = useState<number | null>(null);
   const [labPick, setLabPick] = useState<string[]>([]);
   const [prodPick, setProdPick] = useState<string[]>([]);
+  const [obsOk, setObsOk] = useState<Record<string, boolean>>({});
+  const [riskOk, setRiskOk] = useState<Record<string, boolean>>({});
+  const [chargeOff, setChargeOff] = useState<string[]>([]);
+  const [follow, setFollow] = useState<boolean | null>(null);
+  const [applied, setApplied] = useState(false);
   const [ack, setAck] = useState(false);
   const [attest, setAttest] = useState(false);
   const [rooming, setRooming] = useState(false);
+  const [review, setReview] = useState<LabOrder | null>(null);
+  const [hq, setHq] = useState("");
+  const [openHist, setOpenHist] = useState<string | null>(null);
   const [secs, setSecs] = useState(0);
   const timer = useRef<number | null>(null);
 
@@ -56,16 +87,20 @@ export default function Visit({ params }: { params: Promise<{ id: string }> }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [phase]);
 
+  const transcript = useMemo(() => (custom ? draft.split("\n").map((s) => s.trim()).filter(Boolean) : lines), [custom, draft, lines]);
+  const obs = useMemo(() => (note && base && !saved ? observations(note, transcript) : []), [note, base, saved, transcript]);
+  const risk = useMemo(() => (note && base && !saved && p ? deriveRisks(specialty, note, transcript, p.meds) : []), [note, base, saved, transcript, specialty, p]);
+
   if (!appt || !p) return <div className="page"><EmptyState icon="visit" title="We couldn't find that visit" hint="It may have been cancelled, or the sample data was reset." action={<Link className="btn sm" href="/">Back to Today</Link>} /></div>;
   const prov = data.providers.find((x) => x.id === appt.providerId)!;
   const vt = data.visitTypes.find((v) => v.name === appt.type) ?? data.visitTypes[0];
-  const prior = p.notes.find((n) => n.signed && n.apptId !== appt.id);
-  const priorPlan = prior?.sections.find((s) => /plan|treatment/i.test(s.title))?.body;
   const meds = p.meds.filter((m) => m !== "None");
-  const pendingLabs = (data.labs ?? []).filter((l) => l.patientId === p.id && l.status !== "reviewed");
+  const labs = (data.labs ?? []).filter((l) => l.patientId === p.id);
   const reason = appt.rooming?.chiefComplaint || appt.intake?.reason || "";
   const signedNote = p.notes.find((n) => n.apptId === appt.id && n.signed);
   const locked = phase === "signed";
+  const isVet = cfg.kind === "vet";
+  const end = new Date(new Date(appt.start).getTime() + appt.minutes * 60000).toISOString();
 
   // Prescribing safety for each option, shown before the provider picks.
   const rxChecks = cfg.rx.map((r) => checkRx(r.drug, p));
@@ -73,24 +108,31 @@ export default function Visit({ params }: { params: Promise<{ id: string }> }) {
   const chk = rxPick !== null ? rxChecks[rxPick] : null;
   const isDx = (c: string) => /^[A-Z]\d/.test(c);
   const dx = note?.codes.filter(isDx) ?? [];
-  const svc = note?.codes.filter((c) => !isDx(c)) ?? [];
+  const chargeList = note ? deriveCharges(data.kind, note, transcript, vt.codes) : [];
+  const keptCharges = chargeList.filter((c) => !chargeOff.includes(c.key));
+  const riskOrders = risk.filter((r) => riskOk[r.key]).flatMap((r) => r.suggest);
+  const allOrders = Array.from(new Set([...labPick, ...riskOrders]));
   const emptySec = note?.sections.filter((s) => !s.body.trim()).map((s) => s.title) ?? [];
-  const hasPlan = !!note?.sections.some((s) => /plan|treatment/i.test(s.title) && s.body.trim());
+  const hasPlan = !!note?.sections.some((s) => /plan|treatment|discussion/i.test(s.title) && s.body.trim());
+  const undecided = obs.filter((o) => obsOk[o.key] === undefined).length + risk.filter((r) => riskOk[r.key] === undefined).length + (note?.followUp && follow === null && !saved ? 1 : 0) + (note && !saved && !applied ? 1 : 0);
+  const consentNeeded = cfg.id === "med-spa" || tpl === "procedure";
+  const consentOk = !!appt.intake?.consent;
 
   const checks = [
-    { ok: !!appt.rooming, soft: true, text: appt.rooming ? "Vitals taken at rooming" : "No vitals from rooming. Fine for telehealth, otherwise room the patient first." },
+    { ok: !!appt.rooming || tpl === "telehealth" || tpl === "phone", soft: true, text: appt.rooming ? "Vitals taken at rooming" : "No vitals from rooming. Fine for telehealth or a call." },
+    { ok: !undecided, text: undecided ? `${undecided} scribe suggestion${undecided === 1 ? "" : "s"} to accept or dismiss` : "Scribe suggestions reviewed" },
     { ok: !emptySec.length, text: emptySec.length ? `Empty section: ${emptySec.join(", ")}` : "Every note section is filled in" },
     { ok: hasPlan, text: "Plan is written" },
-    { ok: data.kind === "insurance" ? dx.length > 0 : (note?.codes.length ?? 0) > 0, text: data.kind === "insurance" ? "At least one diagnosis code (ICD-10) to support the claim" : "At least one finding or service recorded" },
-    { ok: !chk?.allergy, text: chk?.allergy ? `Allergy conflict: pick another drug or no prescription` : "Prescription clears the allergy check" },
+    { ok: data.kind === "insurance" ? dx.length > 0 : (note?.codes.length ?? 0) > 0, text: data.kind === "insurance" ? "At least one diagnosis (ICD-10) supports the claim" : "At least one finding or service recorded" },
+    { ok: !chk?.allergy, text: chk?.allergy ? "Allergy conflict: pick another drug or no prescription" : "Prescription clears the allergy check" },
     { ok: !chk?.interactions.length || ack, text: chk?.interactions.length ? "Interaction reviewed" : "No drug interactions" },
+    { ok: !consentNeeded || consentOk, soft: true, text: !consentNeeded ? "No consent form needed" : consentOk ? "Consent signed in the patient app" : "Consent not on file yet" },
     { ok: attest, text: "I reviewed the draft note, codes and orders" },
   ];
   const blockers = checks.filter((c) => !c.ok && !c.soft);
   const canSign = !!note && !blockers.length && !locked;
 
   async function generate() {
-    const transcript = custom ? draft.split("\n").map((s) => s.trim()).filter(Boolean) : lines;
     if (!transcript.length) return;
     setPhase("drafting");
     const res = await callAi({
@@ -99,23 +141,28 @@ export default function Visit({ params }: { params: Promise<{ id: string }> }) {
     });
     const n = res.json as ScribeResult;
     setLive(res.live);
-    setNote(n);
+    setBase(n);
+    setNote(applyTemplate(n, tpl));
     setLabPick(n.orders);
-    // Nothing is pre-selected: the provider picks each prescription and product on purpose.
     setRxPick(null);
     setProdPick([]);
     setPhase("review");
+    setTab("confirm");
+  }
+  function pickTemplate(t: Template) {
+    setTpl(t);
+    if (base && !locked) setNote({ ...applyTemplate(base, t), codes: note?.codes ?? base.codes });
   }
 
   function noteRecord(signed: boolean): VisitNote {
     const now = new Date().toISOString();
-    const orders = [...labPick, ...(rx ? [`${rx.drug}, ${rx.sig}, qty ${rx.qty}`] : [])];
+    const orders = [...allOrders, ...(rx ? [`${rx.drug}, ${rx.sig}, qty ${rx.qty}`] : [])];
     const sections = note!.sections.filter((s) => s.title !== "Orders").concat(orders.length ? [{ title: "Orders", body: orders.join("\n") }] : []);
     return { id: saved?.id ?? uid("note"), date: appt!.start, providerId: appt!.providerId, visitType: appt!.type, apptId: appt!.id, sections, codes: note!.codes, signed, aiDrafted: true, ...(signed ? { signedAt: now, signedBy: prov.name } : {}) };
   }
 
   function saveDraft() {
-    if (!note) return;
+    if (!note) { router.push("/"); return; }
     update((d) => {
       const pt = d.patients.find((x) => x.id === p!.id)!;
       const rec = noteRecord(false);
@@ -129,21 +176,29 @@ export default function Visit({ params }: { params: Promise<{ id: string }> }) {
   function sign() {
     if (!note) return;
     if (!canSign) {
-      document.getElementById("signoff")?.scrollIntoView({ behavior: "smooth", block: "start" });
+      setTab("billing");
       toast(`${blockers.length} item${blockers.length === 1 ? "" : "s"} left before you can sign`);
       return;
     }
     const now = new Date().toISOString();
+    const labsOut = allOrders.filter((o) => !inVisit(o));
     update((d) => {
       const pt = d.patients.find((x) => x.id === p!.id)!;
       const rec = noteRecord(true);
       pt.notes = [rec, ...pt.notes.filter((n) => n.id !== rec.id)];
       pt.lastVisit = appt!.start;
       if (pt.status === "new") { pt.status = "active"; pt.tags = pt.tags.filter((t) => t !== "New"); }
+      // Accepted observations become structured data on the chart.
+      obs.filter((o) => obsOk[o.key]).forEach((o) => {
+        const label = VITAL_SHORT[o.label] ?? o.label;
+        const value = `${o.value}${o.unit && o.unit !== "mmHg" ? ` ${o.unit}` : ""}`;
+        const v = pt.vitals.find((x) => x.label === label);
+        if (v) v.value = value; else pt.vitals.push({ label, value });
+      });
       d.appointments.find((x) => x.id === appt!.id)!.status = "done";
       // Billing starts only from a signed note.
       if (d.kind === "insurance" && vt.codes[0] !== "Self-pay") {
-        const cpt = note.codes.filter((c) => /^\d/.test(c));
+        const cpt = note.codes.filter((c) => /^\d/.test(c) && !chargeOff.includes(c));
         d.claims.unshift({
           id: `CLM-${3000 + d.claims.length}`, patientId: pt.id, payer: pt.payer, dos: appt!.start, codes: cpt.length ? cpt : vt.codes,
           icd: note.codes.filter(isDx).slice(0, 4), billed: vt.price, allowed: 0, paid: 0, patientResp: appt!.copay ?? 30, status: "ready",
@@ -155,208 +210,373 @@ export default function Visit({ params }: { params: Promise<{ id: string }> }) {
         if (amt) recordPayment(d, { patientId: pt.id, amount: amt, at: now, method: "Card on file", kind: appt!.type });
       }
       if (rx) d.prescriptions.unshift({ id: uid("rx"), patientId: pt.id, drug: rx.drug, sig: rx.sig, qty: rx.qty, refills: 1, pharmacy: d.kind === "vet" ? "In-house pharmacy" : "CVS #4410, Main St", status: "sent", at: now });
-      labPick.filter((o) => !inVisit(o)).forEach((test, i) => {
-        d.labs.unshift({ id: `LAB-${4200 + d.labs.length + i}`, patientId: pt.id, providerId: appt!.providerId, test, orderedAt: now, status: "ordered" });
-      });
+      labsOut.forEach((test, i) => d.labs.unshift({ id: `LAB-${4200 + d.labs.length + i}`, patientId: pt.id, providerId: appt!.providerId, test, orderedAt: now, status: "ordered" }));
       if (prodPick.length) {
         const items = prodPick.map((pid) => ({ productId: pid, qty: 1 }));
         d.orders.unshift({ id: `ORD-${3200 + d.orders.length}`, patientId: pt.id, items, total: items.reduce((s, it) => s + d.products.find((x) => x.id === it.productId)!.price, 0), status: "recommended", at: now, autoship: false });
       }
-      if (note.patientSummary) d.threads.unshift({ id: uid("th"), patientId: pt.id, subject: "Your visit summary", unread: false, status: "done", assignee: "Front desk", priority: "normal",
-        messages: [{ id: uid("m"), dir: "out", channel: "portal", author: prov.name, body: note.patientSummary + (prodPick.length ? "\n\nThe products we talked about are ready to order from your portal." : ""), at: now }] });
-      d.activity.unshift({ at: now, text: `${prov.name} signed ${pt.name}'s note${d.kind === "insurance" ? "; claim ready to submit" : "; card charged"}${labPick.filter((o) => !inVisit(o)).length ? `; ${labPick.filter((o) => !inVisit(o)).length} lab orders sent` : ""}`, module: "EMR" });
+      // Visit summary goes to the secure portal; the follow-up reminder is a scheduling-only text.
+      const msgs = [];
+      if (note.patientSummary) msgs.push({ id: uid("m"), dir: "out" as const, channel: "portal" as const, author: prov.name, body: note.patientSummary + (prodPick.length ? "\n\nThe products we talked about are ready to order from your portal." : ""), at: now });
+      if (follow && note.followUp) msgs.push({ id: uid("m"), dir: "out" as const, channel: "sms" as const, author: "Front desk", body: `Hi ${pt.pet ? pt.pet.owner.split(" ")[0] : pt.firstName}, ${prov.name} would like to see ${pt.pet ? pt.name : "you"} again in ${note.followUp}. Pick a time here: ${shortLink("book", pt.id, specialty)}`, at: now });
+      if (msgs.length) d.threads.unshift({ id: uid("th"), patientId: pt.id, subject: "After your visit", unread: false, status: "done", assignee: "Front desk", priority: "normal", messages: msgs });
+      d.activity.unshift({ at: now, text: `${prov.name} signed ${pt.name}'s note${d.kind === "insurance" ? "; claim ready to submit" : "; card charged"}${labsOut.length ? `; ${labsOut.length} lab orders sent` : ""}`, module: "EMR" });
     });
     setPhase("signed");
     toast(`Signed. ${data.kind === "insurance" ? "Claim is ready in Billing" : "Visit charged"}${rx ? ", prescription sent" : ""}.`);
   }
 
-  const phaseLabel = { ready: "Ready", listening: "Listening", paused: "Paused", drafting: "Drafting note", review: saved && !saved.signed ? "Draft, not signed" : "Review note", signed: "Signed" }[phase];
+  const phaseLabel = { ready: "Not started", listening: "Recording", paused: "Paused", drafting: "Writing note", review: saved && !saved.signed ? "Draft, not signed" : "In review", signed: "Signed" }[phase];
   const mm = `${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, "0")}`;
   const setSecBody = (i: number, body: string) => note && setNote({ ...note, sections: note.sections.map((x, j) => (j === i ? { ...x, body } : x)) });
   const dropCode = (c: string) => note && setNote({ ...note, codes: note.codes.filter((x) => x !== c) });
+  const history = p.notes.filter((n) => n.apptId !== appt.id).filter((n) => !hq.trim() || [n.visitType, ...n.sections.map((s) => s.body), data.providers.find((x) => x.id === n.providerId)?.name ?? ""].join(" ").toLowerCase().includes(hq.toLowerCase()));
+  const upcoming = data.appointments.filter((a) => a.patientId === p.id && a.id !== appt.id && new Date(a.start).getTime() > Date.now() && a.status === "scheduled").length;
+  const toConfirm = undecided;
 
   return (
-    <div className="page stack s16">
+    <div className="page ws-page">
       <Link href={`/patients/${p.id}`} className="crumb"><Icon name="back" size={16} /> {p.name}&apos;s chart</Link>
-      {p.allergies.length > 0 && <div className="allergy-bar" role="note"><Icon name="alert" size={18} /><span><b>Allergies:</b> {p.allergies.join(", ")}</span></div>}
-      <div className="card row wrap sb">
-        <div className="row">
-          <Avatar name={p.name} size="lg" />
-          <div>
-            <div className="tiny muted">{time(appt.start)} · {appt.type} · {prov.name} · {appt.room}</div>
-            <h1 style={{ fontSize: 24 }}><Link href={`/patients/${p.id}`}>{p.name}</Link></h1>
-            <div className="muted small">{p.pet ? `${p.pet.species}, ${p.pet.breed}, ${p.age}y` : `${p.age}${p.sex}`} · {p.membership ?? p.payer}</div>
-          </div>
-        </div>
-        <div className="row"><span className="pill dark">{phaseLabel}</span><LiveTag live={live} /></div>
-      </div>
 
-      {/* Pre-visit prep: what the provider reads before walking in. */}
-      <section className="card prep" aria-label="Before you go in">
-        <div className="ch"><h2>Before you go in</h2>{!appt.rooming && !locked && appt.status !== "done" && <button className="btn sm" onClick={() => setRooming(true)}>Room patient</button>}</div>
-        <div className="prep-grid">
-          <div>
-            <h4>Reason for visit</h4>
-            <p className="small">{reason || <span className="muted">Not recorded yet</span>}</p>
-            {appt.intake && <p className="tiny muted">Intake done in the {cfg.kind === "vet" ? "owner" : "patient"} app{appt.intake.medsConfirmed ? ", meds confirmed" : ""}</p>}
-          </div>
-          <div>
-            <h4>Vitals today</h4>
-            {appt.rooming?.vitals.length ? <div className="row wrap vit">{appt.rooming.vitals.map((v) => <span key={v.label} className="pill"><span className="muted">{v.label}</span> {v.value}</span>)}</div>
-              : appt.rooming ? <p className="small muted">Roomed without vitals</p> : <p className="small warn-t">Not roomed yet</p>}
-            {appt.rooming && <p className="tiny muted">{appt.rooming.medsReviewed ? "Meds" : ""}{appt.rooming.medsReviewed && appt.rooming.allergiesReviewed ? " and allergies" : appt.rooming.allergiesReviewed ? "Allergies" : ""} reviewed at rooming</p>}
-          </div>
-          <div>
-            <h4>Last visit</h4>
-            {prior ? <><p className="small">{priorPlan ?? prior.sections[prior.sections.length - 1]?.body}</p><p className="tiny muted">{prior.visitType}, {date(prior.date, { month: "short", day: "numeric", year: "numeric" })}, {data.providers.find((x) => x.id === prior.providerId)?.name}</p></> : <p className="small muted">First visit</p>}
-          </div>
-          <div>
-            <h4>Meds and problems</h4>
-            <p className="small">{meds.length ? meds.join("; ") : "No medications"}</p>
-            <p className="tiny muted">{p.problems.map((d) => d.label).join(", ") || "No active problems"}</p>
-            {pendingLabs.length > 0 && <p className="tiny"><Link className="ul" href={`/patients/${p.id}?tab=chart`}>{pendingLabs.length} lab result{pendingLabs.length === 1 ? "" : "s"} {pendingLabs.some((l) => l.status === "resulted") ? "to review" : "pending"}</Link></p>}
-          </div>
-        </div>
-      </section>
-
-      {signedNote && locked && saved?.signed ? (
-        <div className="card">
-          <div className="ch"><h2>Signed note</h2><span className="pill ok">Signed{signedNote.signedBy ? ` by ${signedNote.signedBy}` : ""}</span></div>
-          {signedNote.sections.map((s) => <div key={s.title} className="note-sec"><h4>{s.title}</h4><p className="small" style={{ whiteSpace: "pre-wrap" }}>{s.body}</p></div>)}
-          <p className="tiny muted">Signed notes can't be edited. Add an addendum from the chart.</p>
-          <div className="row wrap" style={{ marginTop: 10 }}><Link className="btn sm" href={`/patients/${p.id}?tab=chart`}>Open chart</Link><Link className="btn sm ink" href="/">Back to Today</Link></div>
-        </div>
-      ) : (
-      <div className="split">
-        <div className="card">
-          <div className="ch">
-            <h2 className="row">{phase === "listening" && <span className="rec" />} Scribe {phase === "listening" || phase === "paused" ? <span className="muted small">{mm}</span> : null}</h2>
-            {!saved && <div className="seg">
-              <button className={!custom ? "on" : ""} onClick={() => setCustom(false)}>Sample visit</button>
-              <button className={custom ? "on" : ""} onClick={() => setCustom(true)}>Paste transcript</button>
-            </div>}
-          </div>
-          {saved && !lines.length ? <p className="small muted">This note was drafted earlier and saved without signing. Review it on the right, then sign.</p> : !custom ? (
-            <>
-              <p className="muted small" style={{ marginBottom: 10 }}>In practice the scribe listens through the browser or phone mic. Here a sample {cfg.name.toLowerCase()} visit plays back.</p>
-              <div className="transcript">
-                {lines.length === 0 && <div className="empty">Press Start to begin listening.</div>}
-                {lines.map((l, i) => { const [who, ...rest] = l.split(":"); return <div key={i} className="tline"><b>{who}:</b>{rest.join(":")}</div>; })}
-              </div>
-            </>
-          ) : (
-            <div className="stack">
-              <textarea className="in" style={{ minHeight: 240 }} placeholder={"Doctor: What brings you in today?\nPatient: …"} value={draft} onChange={(e) => setDraft(e.target.value)} aria-label="Transcript" />
-              <button className="btn ink" disabled={!draft.trim() || phase === "drafting"} onClick={generate}>Draft note from transcript</button>
+      {/* Visit header: what, when, who, where, and the two ways out. */}
+      <header className="card ws-head">
+        <div className="ws-top">
+          <div className="ws-title">
+            <h1>{appt.type}{reason ? <span className="muted">: {reason}</span> : null}</h1>
+            <div className="row wrap ws-meta">
+              <span className="chip"><Icon name="today" size={14} /> {date(appt.start, { weekday: "short", month: "short", day: "numeric" })}, {time(appt.start)} to {time(end)}</span>
+              <span className="chip"><span className="dot" style={{ background: prov.color }} /> {prov.name}</span>
+              {appt.room && <span className="chip">{appt.room}</span>}
+              <span className="chip">{data.kind === "insurance" ? "Est. " : ""}{money(vt.price)}</span>
+              <StatusPill s={appt.status} />
             </div>
-          )}
+          </div>
+          <div className="row wrap ws-actions">
+            <span className={`pill ${locked ? "ok" : phase === "listening" ? "bad" : "dark"}`}>{phaseLabel}</span>
+            <LiveTag live={live} />
+            <Link className="btn sm" href={`/inbox?p=${p.id}`}><Icon name="send" size={15} /> Message</Link>
+            {!locked ? <button className="btn sm" onClick={saveDraft}>Save and exit</button> : <Link className="btn sm ink" href="/">Next patient</Link>}
+          </div>
         </div>
+        {/* Patient strip */}
+        <div className="ws-strip">
+          <span className="row ws-who"><Avatar name={p.name} /><span><span className="b">{p.name}</span> <span className="muted small">{isVet ? `${p.pet!.species}, ${p.pet!.breed}, ${p.age}y, ${p.pet!.weightLb} lb` : `${p.age}${p.sex}`}</span></span></span>
+          {p.allergies.length ? p.allergies.map((a) => <span key={a} className="pill bad"><Icon name="alert" size={13} /> {a}</span>) : <span className="pill ok">No known allergies</span>}
+          {p.tags.filter((t) => t !== "New").map((t) => <span key={t} className="pill peri">{t}</span>)}
+          <span className="grow" />
+          <span className="small muted ws-contact">{isVet ? `Owner ${p.pet!.owner} · ` : ""}{p.phone}</span>
+          <span className={`pill ${p.balance > 0 ? "bad" : ""}`}>{p.balance > 0 ? `Owes ${money(p.balance, true)}` : "No balance"}</span>
+          <span className="pill">{p.membership ?? p.payer}</span>
+        </div>
+      </header>
 
-        <div className="card">
-          <div className="ch"><h2>Note</h2>{note && <AiChip label="Draft, check before signing" />}</div>
-          {phase === "drafting" && <div className="empty dots">Writing the note and suggesting codes and orders</div>}
-          {!note && phase !== "drafting" && <div className="empty">The draft note, codes and suggested orders show up here when the visit ends.</div>}
-          {note && (
-            <div>
-              {note.sections.filter((s) => s.title !== "Orders").map((s, i) => (
-                <div key={i} className="note-sec">
-                  <h4>{s.title}{!s.body.trim() && <span className="pill bad" style={{ marginLeft: 8 }}>Empty</span>}</h4>
-                  <textarea rows={Math.max(2, Math.ceil(s.body.length / 52))} disabled={locked} value={s.body} onChange={(e) => setSecBody(i, e.target.value)} aria-label={s.title} />
+      <div className="ws">
+        {/* Left: details and visit history */}
+        <aside className="ws-left stack s16">
+          <section className="card ws-card" aria-label="Details">
+            <h2>Details</h2>
+            <dl className="kv">
+              {isVet ? <>
+                <div><dt>Species</dt><dd>{p.pet!.species}</dd></div><div><dt>Breed</dt><dd>{p.pet!.breed}</dd></div>
+                <div><dt>Age</dt><dd>{p.age} yr</dd></div><div><dt>Weight</dt><dd>{p.pet!.weightLb} lb</dd></div>
+                <div><dt>Owner</dt><dd>{p.pet!.owner}</dd></div><div><dt>Phone</dt><dd>{p.phone}</dd></div>
+              </> : <>
+                <div><dt>Age, sex</dt><dd>{p.age}, {p.sex === "F" ? "female" : "male"}</dd></div><div><dt>Phone</dt><dd>{p.phone}</dd></div>
+                <div className="span2"><dt>Email</dt><dd>{p.email}</dd></div>
+              </>}
+              <div><dt>{cfg.kind === "insurance" ? "Insurance" : isVet ? "Pet insurance" : "Plan"}</dt><dd>{p.membership ?? p.payer}</dd></div>
+              {p.memberId ? <div><dt>Member ID</dt><dd>{p.memberId}</dd></div> : <div><dt>Card on file</dt><dd>··4242</dd></div>}
+              <div><dt>{isVet ? "Primary vet" : "Primary care"}</dt><dd>{data.providers[0].name}</dd></div>
+              <div><dt>Pharmacy</dt><dd>{isVet ? "In-house" : "CVS #4410, Main St"}</dd></div>
+              <div><dt>Marketing</dt><dd>{p.consentMarketing ? "Opted in" : "Opted out"}</dd></div>
+              <div><dt>Upcoming</dt><dd>{upcoming ? `${upcoming} booked` : "None booked"}</dd></div>
+            </dl>
+          </section>
+          <section className="card ws-card" aria-label="Visit history">
+            <div className="ch"><h2>History</h2><span className="tiny muted">{history.length}</span></div>
+            <label className="search-in"><Icon name="search" size={15} /><input className="in" placeholder="Search past notes" value={hq} onChange={(e) => setHq(e.target.value)} aria-label="Search past notes" /></label>
+            <div className="hist">
+              {history.length === 0 && <p className="small muted">{hq ? "No matches" : "First visit"}</p>}
+              {history.map((n) => (
+                <div key={n.id} className={`hist-item ${openHist === n.id ? "on" : ""}`}>
+                  <button onClick={() => setOpenHist(openHist === n.id ? null : n.id)} aria-expanded={openHist === n.id}>
+                    <span className="b small">{n.visitType}</span>
+                    <span className="tiny muted">{date(n.date, { month: "short", day: "numeric", year: "numeric" })} · {data.providers.find((x) => x.id === n.providerId)?.name}{n.signed ? "" : " · not signed"}</span>
+                  </button>
+                  {openHist === n.id && <div className="tiny hist-body">{n.sections.map((s) => <p key={s.title}><b>{s.title}.</b> {s.body}</p>)}</div>}
                 </div>
               ))}
-              <div className="note-sec">
-                <h4>{data.kind === "insurance" ? "Diagnoses (ICD-10)" : "Findings"}</h4>
-                <div className="row wrap" style={{ gap: 6, marginTop: 6 }}>{(data.kind === "insurance" ? dx : note.codes).map((c) => <CodeChip key={c} c={c} label={p.problems.find((d) => d.code === c)?.label} locked={locked} onDrop={dropCode} />)}{!(data.kind === "insurance" ? dx : note.codes).length && <span className="small down">None. Add a diagnosis to the assessment.</span>}</div>
-              </div>
-              {data.kind === "insurance" && <div className="note-sec">
-                <h4>Services (CPT)</h4>
-                <div className="row wrap" style={{ gap: 6, marginTop: 6 }}>{svc.map((c) => <CodeChip key={c} c={c} locked={locked} onDrop={dropCode} />)}</div>
-              </div>}
-              {note.followUp && <div className="note-sec"><h4>Follow-up</h4><p className="small">{note.followUp}</p></div>}
-              {note.patientSummary && <div className="note-sec"><h4>Visit summary for the {cfg.kind === "vet" ? "owner" : "patient"}</h4><p className="small">{note.patientSummary}</p></div>}
             </div>
-          )}
-        </div>
-      </div>
-      )}
+          </section>
+        </aside>
 
-      {note && !(locked && saved?.signed) && (
-        <section className="card" id="signoff" aria-label="Orders and sign-off">
-          <h2>Orders and sign-off</h2>
-          <p className="muted small" style={{ marginBottom: 12 }}>Nothing below goes out until you sign. Signing sends the prescription and lab orders, {data.kind === "insurance" ? "creates the claim from your codes" : "charges the card on file"}, and posts the summary to the portal.</p>
-          <div className="grid g3 orders-grid">
-            <fieldset className="stack" disabled={locked}>
-              <legend><h4>Prescription</h4></legend>
-              {cfg.rx.map((r, i) => {
-                const c = rxChecks[i];
-                return (
-                  <label key={r.drug} className={`rx-opt ${c.allergy ? "is-blocked" : ""}`}>
-                    <input type="radio" name="rx" checked={rxPick === i} disabled={!!c.allergy} onChange={() => { setRxPick(i); setAck(false); }} />
-                    <span className="grow">
-                      <span className="small b">{r.drug}</span> <span className="tiny muted">{r.sig}</span>
-                      {c.allergy && <span className="tiny down d-block">Blocked: {c.allergy}</span>}
-                      {!c.allergy && c.interactions.map((x) => <span key={x} className="tiny warn-t d-block">Interaction. {x}</span>)}
-                      {!c.allergy && c.duplicate && <span className="tiny muted d-block">{c.duplicate}</span>}
-                    </span>
-                  </label>
-                );
-              })}
-              <label className="rx-opt"><input type="radio" name="rx" checked={rxPick === null} onChange={() => { setRxPick(null); setAck(false); }} /> <span className="small">No prescription</span></label>
-              {chk && chk.interactions.length > 0 && <label className="row small ack"><input type="checkbox" checked={ack} onChange={() => setAck(!ack)} /> I&apos;ve reviewed the interaction and want to prescribe</label>}
-            </fieldset>
-            <fieldset className="stack" disabled={locked}>
-              <legend><h4>Labs and in-visit orders</h4></legend>
-              {note.orders.length === 0 && <p className="small muted">None suggested</p>}
-              {note.orders.map((o) => (
-                <label key={o} className="row small"><input type="checkbox" checked={labPick.includes(o)} onChange={() => setLabPick((x) => (x.includes(o) ? x.filter((y) => y !== o) : [...x, o]))} /> {o} <span className="tiny muted">{inVisit(o) ? "given today" : "to lab"}</span></label>
-              ))}
-              <h4 style={{ marginTop: 12 }}>{cfg.kind === "vet" ? "Home care to recommend" : "Products to recommend"}</h4>
-              {data.products.slice(0, 4).map((pr) => (
-                <label key={pr.id} className="row small">
-                  <input type="checkbox" checked={prodPick.includes(pr.id)} onChange={() => setProdPick((x) => (x.includes(pr.id) ? x.filter((y) => y !== pr.id) : [...x, pr.id]))} />
-                  {pr.name} <span className="muted">· {money(pr.price)}</span>
-                </label>
-              ))}
-            </fieldset>
-            <div className="stack">
-              <h4>Before you sign</h4>
-              <ul className="checks">
-                {checks.slice(0, -1).map((c) => <li key={c.text} className={c.ok ? "ok" : c.soft ? "soft" : "no"}><span aria-hidden="true">{c.ok ? "✓" : c.soft ? "!" : "○"}</span> {c.text}</li>)}
-              </ul>
-              {!locked && <label className="row small attest"><input type="checkbox" checked={attest} onChange={() => setAttest(!attest)} /> I reviewed the draft note, codes and orders</label>}
-              <div className="hr" />
-              <div className="row sb small"><span>{appt.type}</span><span>{money(vt.price)}</span></div>
-              {data.kind === "insurance" ? <div className="row sb small"><span>Copay</span><span>{appt.copay ? `${money(appt.copay)} paid at check-in` : "Not collected"}</span></div> : p.membership ? <div className="row sb small"><span>Membership credit</span><span>−{money(vt.price)}</span></div> : null}
-              {!locked ? (
-                <div className="stack">
-                  <button className="btn cta sign-btn" onClick={sign} disabled={!canSign} aria-describedby="sign-why"><Icon name="check" /> Sign and send orders</button>
-                  <span id="sign-why" className="tiny muted d-block">{blockers.length ? `${blockers.length} item${blockers.length === 1 ? "" : "s"} left` : "Ready to sign"}</span>
-                  <button className="btn sm" onClick={saveDraft}>Save draft, sign later</button>
+        {/* Center: tabs */}
+        <main className="ws-center stack s16">
+          <div className="tabs ws-tabs" role="tablist" aria-label="Visit">
+            {([["summary", "Summary"], ...(note && !saved ? [["confirm", "To confirm"]] : []), ["orders", "Orders & Rx"], ["results", "Results"], ["billing", "Plan & billing"]] as [Tab, string][]).map(([k, l]) => (
+              <button key={k} role="tab" aria-selected={tab === k} className={tab === k ? "on" : ""} onClick={() => setTab(k)}>
+                {l}{k === "confirm" && toConfirm > 0 && <span className="tab-n">{toConfirm}</span>}{k === "results" && labs.some((x) => x.status === "resulted") && <span className="tab-n">{labs.filter((x) => x.status === "resulted").length}</span>}{k === "billing" && blockers.length > 0 && note && !locked && <span className="tab-n">{blockers.length}</span>}
+              </button>
+            ))}
+          </div>
+
+          {tab === "summary" && <>
+            <section className="card ws-card summary-card" aria-label="Patient summary">
+              <div className="ch"><h2>Patient summary</h2><span className="tiny muted">From the chart{p.lastVisit ? `, last visit ${date(p.lastVisit)}` : ""}</span></div>
+              <div className="sum-grid">
+                <div>
+                  <h4><Icon name="note" size={15} /> Conditions</h4>
+                  <ul className="sum-list">{p.problems.length ? p.problems.map((d) => <li key={d.code}><span className="b">{d.label}</span><span className="tiny muted"> {d.code}</span></li>) : <li className="muted">None on the problem list</li>}</ul>
                 </div>
-              ) : (
-                <div className="stack">
-                  <span className="pill ok">Signed by {prov.name}</span>
-                  <div className="row wrap"><Link className="btn sm" href={`/patients/${p.id}`}>Open chart</Link><Link className="btn sm" href="/rcm">See billing</Link><button className="btn sm ink" onClick={() => router.push("/")}>Next patient</button></div>
+                <div>
+                  <h4><Icon name="pill" size={15} /> Medications</h4>
+                  <ul className="sum-list">{meds.length ? meds.map((m) => <li key={m}>{m}</li>) : <li className="muted">None</li>}</ul>
+                  {appt.rooming?.medsReviewed && <p className="tiny muted">Reconciled at rooming today</p>}
+                </div>
+                <div>
+                  <h4><Icon name="lab" size={15} /> Results and documents</h4>
+                  <ul className="sum-list">
+                    {labs.slice(0, 4).map((l) => <li key={l.id}><button className="linkish" onClick={() => setReview(l)}>{l.test}</button> <span className={`tiny ${l.status === "resulted" ? (l.abnormal ? "down" : "warn-t") : "muted"}`}>{l.status === "resulted" ? (l.abnormal ? "abnormal, not reviewed" : "not reviewed") : l.status === "ordered" ? "pending" : "reviewed"}</span></li>)}
+                    {p.notes.filter((n) => n.signed && n.apptId !== appt.id).slice(0, 1).map((n) => <li key={n.id}>Last note, {date(n.date)} <span className="tiny muted">signed</span></li>)}
+                    {!labs.length && !p.notes.some((n) => n.signed) && <li className="muted">Nothing on file</li>}
+                  </ul>
+                </div>
+              </div>
+            </section>
+            <div className="grid g2">
+              <section className="card ws-card" aria-label="Today">
+                <div className="ch"><h2>Today</h2>{!appt.rooming && !locked && appt.status !== "done" && <button className="btn sm" onClick={() => setRooming(true)}>Room patient</button>}</div>
+                <h4 className="ws-sub">Reason for visit</h4>
+                <p className="small">{reason || <span className="muted">Not recorded yet</span>}</p>
+                <h4 className="ws-sub">Vitals</h4>
+                {appt.rooming?.vitals.length ? <div className="row wrap" style={{ gap: 6 }}>{appt.rooming.vitals.map((v) => <span key={v.label} className="chip"><span className="muted">{v.label}</span> <b>{v.value}</b></span>)}</div>
+                  : <p className="small warn-t">{appt.rooming ? "Roomed without vitals" : "Not roomed yet"}</p>}
+              </section>
+              <section className="card ws-card" aria-label="Booking notes">
+                <h2>Booking notes</h2>
+                <h4 className="ws-sub">From the {isVet ? "owner" : "patient"}</h4>
+                <p className="small">{appt.intake ? (appt.intake.reason || "Intake done, no note left") : <span className="muted">No intake yet</span>}</p>
+                <h4 className="ws-sub">Internal</h4>
+                <p className="small">Booked via {appt.source}{appt.copay ? `. Copay ${money(appt.copay)} paid at check-in` : ""}{appt.intake?.insuranceCard ? ". Insurance card on file" : ""}.</p>
+              </section>
+            </div>
+          </>}
+
+          {tab === "confirm" && note && (
+            <section className="card ws-card" aria-label="To confirm">
+              <div className="ch"><h2>From the visit, to confirm</h2>{toConfirm > 0 && !locked && <button className="btn sm" onClick={() => { setObsOk(Object.fromEntries(obs.map((o) => [o.key, true]))); setRiskOk(Object.fromEntries(risk.map((r) => [r.key, true]))); if (follow === null) setFollow(true); setApplied(true); }}>Accept all</button>}</div>
+              <p className="small muted" style={{ marginBottom: 12 }}>The scribe pulled these from what was said. Nothing is filed, ordered or sent until you accept it and sign.</p>
+              <div className="confirm-grid">
+                <div className="cfm">
+                  <h4>Observations from the note <Status left={obs.filter((o) => obsOk[o.key] === undefined).length} /></h4>
+                  {obs.length === 0 && <p className="tiny muted">None found</p>}
+                  <div className="row wrap" style={{ gap: 6 }}>
+                    {obs.map((o) => <Decide key={o.key} state={obsOk[o.key]} onYes={() => setObsOk((x) => ({ ...x, [o.key]: true }))} onNo={() => setObsOk((x) => ({ ...x, [o.key]: false }))} disabled={locked}><span className="muted">{o.label}</span> <b>{o.value}</b>{o.unit && <span className="muted"> {o.unit}</span>}</Decide>)}
+                  </div>
+                </div>
+                <div className="cfm">
+                  <h4>Flagged for you <Status left={risk.filter((r) => riskOk[r.key] === undefined).length} /></h4>
+                  {risk.length === 0 && <p className="tiny muted">Nothing flagged</p>}
+                  {risk.map((r) => (
+                    <div key={r.key} className={`risk ${riskOk[r.key] === false ? "off" : ""}`}>
+                      <p className="small"><Icon name="alert" size={14} /> {r.text}</p>
+                      <div className="row wrap sb"><span className="tiny muted">Suggested: {r.suggest.join(", ")}</span>
+                        <span className="row"><button className={`btn sm ${riskOk[r.key] ? "ink" : ""}`} aria-pressed={riskOk[r.key] === true} disabled={locked} onClick={() => setRiskOk((x) => ({ ...x, [r.key]: true }))}>Add to orders</button><button className="btn sm ghost" aria-pressed={riskOk[r.key] === false} disabled={locked} onClick={() => setRiskOk((x) => ({ ...x, [r.key]: false }))}>Dismiss</button></span></div>
+                    </div>
+                  ))}
+                </div>
+                <div className="cfm">
+                  <h4>Charges, with what triggered them <Status left={applied ? 0 : 1} /></h4>
+                  {chargeList.map((c) => (
+                    <div key={c.key} className={`charge ${chargeOff.includes(c.key) ? "off" : ""}`}>
+                      <div className="row sb"><span className="small"><b>{c.code}</b> <span className="muted">{c.label}</span></span>
+                        <button className="btn sm ghost" disabled={locked} onClick={() => setChargeOff((x) => (x.includes(c.key) ? x.filter((y) => y !== c.key) : [...x, c.key]))}>{chargeOff.includes(c.key) ? "Add back" : "Remove"}</button></div>
+                      {c.trigger && <p className="tiny muted trig">&ldquo;{c.trigger}&rdquo;</p>}
+                    </div>
+                  ))}
+                  <button className={`btn sm ${applied ? "" : "ink"}`} style={{ marginTop: 8 }} disabled={locked || applied} onClick={() => setApplied(true)}>{applied ? <><Icon name="check" size={14} /> {data.kind === "insurance" ? "Applied to the claim" : "Applied to the invoice"}</> : data.kind === "insurance" ? "Apply to claim" : "Apply to invoice"}</button>
+                </div>
+                <div className="cfm">
+                  <h4>Follow-up and paperwork <Status left={note.followUp && follow === null ? 1 : 0} /></h4>
+                  {note.followUp ? (
+                    <div className="fu">
+                      <p className="small">Book a follow-up in <b>{note.followUp}</b>. A scheduling text goes to {isVet ? p.pet!.owner.split(" ")[0] : p.firstName} when you sign.</p>
+                      <div className="row"><button className={`btn sm ${follow ? "ink" : ""}`} aria-pressed={follow === true} disabled={locked} onClick={() => setFollow(true)}>Send booking text</button><button className="btn sm ghost" aria-pressed={follow === false} disabled={locked} onClick={() => setFollow(false)}>Skip</button></div>
+                    </div>
+                  ) : <p className="tiny muted">No follow-up mentioned</p>}
+                  <ul className="checks" style={{ marginTop: 10 }}>
+                    <li className={consentNeeded ? (consentOk ? "ok" : "soft") : "ok"}><span aria-hidden="true">{consentNeeded && !consentOk ? "!" : "✓"}</span> {consentNeeded ? (consentOk ? "Consent signed in the patient app" : "Consent form not signed yet") : "No consent form needed for this visit"}</li>
+                    <li className="ok"><span aria-hidden="true">✓</span> Visit summary saves to the chart and portal on signing</li>
+                  </ul>
+                </div>
+              </div>
+            </section>
+          )}
+
+          {tab === "orders" && (
+            <section className="card ws-card" aria-label="Orders and prescriptions">
+              <h2>Orders and prescriptions</h2>
+              {!note && <p className="small muted" style={{ marginBottom: 10 }}>Orders are suggested from the note once the scribe finishes. You can pick them now too.</p>}
+              <div className="grid g2 orders-grid">
+                <fieldset className="stack" disabled={locked}>
+                  <legend><h4>Prescription</h4></legend>
+                  {cfg.rx.map((r, i) => {
+                    const c = rxChecks[i];
+                    return (
+                      <label key={r.drug} className={`rx-opt ${c.allergy ? "is-blocked" : ""}`}>
+                        <input type="radio" name="rx" checked={rxPick === i} disabled={!!c.allergy} onChange={() => { setRxPick(i); setAck(false); }} />
+                        <span className="grow">
+                          <span className="small b">{r.drug}</span> <span className="tiny muted">{r.sig}</span>
+                          {c.allergy && <span className="tiny down d-block">Blocked: {c.allergy}</span>}
+                          {!c.allergy && c.interactions.map((x) => <span key={x} className="tiny warn-t d-block">Interaction. {x}</span>)}
+                          {!c.allergy && c.duplicate && <span className="tiny muted d-block">{c.duplicate}</span>}
+                        </span>
+                      </label>
+                    );
+                  })}
+                  <label className="rx-opt"><input type="radio" name="rx" checked={rxPick === null} onChange={() => { setRxPick(null); setAck(false); }} /> <span className="small">No prescription</span></label>
+                  {chk && chk.interactions.length > 0 && <label className="row small ack"><input type="checkbox" checked={ack} onChange={() => setAck(!ack)} /> I&apos;ve reviewed the interaction and want to prescribe</label>}
+                </fieldset>
+                <fieldset className="stack" disabled={locked}>
+                  <legend><h4>Labs and in-visit orders</h4></legend>
+                  {(note?.orders ?? []).length === 0 && riskOrders.length === 0 && <p className="small muted">None yet</p>}
+                  {(note?.orders ?? []).map((o) => (
+                    <label key={o} className="row small"><input type="checkbox" checked={labPick.includes(o)} onChange={() => setLabPick((x) => (x.includes(o) ? x.filter((y) => y !== o) : [...x, o]))} /> {o} <span className="tiny muted">{inVisit(o) ? "given today" : "to lab"}</span></label>
+                  ))}
+                  {riskOrders.filter((o) => !(note?.orders ?? []).includes(o)).map((o) => <div key={o} className="row small"><Icon name="check" size={14} /> {o} <span className="tiny muted">added from a flag</span></div>)}
+                  <h4 style={{ marginTop: 12 }}>{isVet ? "Home care to recommend" : "Products to recommend"}</h4>
+                  {data.products.slice(0, 4).map((pr) => (
+                    <label key={pr.id} className="row small">
+                      <input type="checkbox" checked={prodPick.includes(pr.id)} onChange={() => setProdPick((x) => (x.includes(pr.id) ? x.filter((y) => y !== pr.id) : [...x, pr.id]))} />
+                      {pr.name} <span className="muted">· {money(pr.price)}</span>
+                    </label>
+                  ))}
+                </fieldset>
+              </div>
+            </section>
+          )}
+
+          {tab === "results" && (
+            <section className="card ws-card" aria-label="Results">
+              <div className="ch"><h2>Results</h2><Link className="btn sm" href="/results">All results</Link></div>
+              {labs.length === 0 ? <EmptyState icon="lab" title="No labs on file" hint="Labs you order at sign-off show up here and on the Lab results screen." /> : (
+                <div className="list">{labs.map((l) => (
+                  <button key={l.id} className="res-row" onClick={() => setReview(l)}>
+                    <div className="grow"><div className="b small">{l.test} {l.abnormal && l.status !== "ordered" && <span className="pill bad">Abnormal</span>}</div><div className="tiny muted">{l.status === "ordered" ? `Sent ${date(l.orderedAt)}` : l.status === "resulted" ? `Back ${date(l.resultAt!)}` : `Reviewed by ${l.reviewedBy}`}</div></div>
+                    <span className={`pill ${l.status === "resulted" ? "warn" : l.status === "reviewed" ? "ok" : ""}`}>{l.status === "resulted" ? "Review" : l.status === "reviewed" ? "Reviewed" : "Pending"}</span>
+                  </button>
+                ))}</div>
+              )}
+            </section>
+          )}
+
+          {tab === "billing" && (
+            <section className="card ws-card" id="signoff" aria-label="Plan and billing">
+              <h2>Plan and billing</h2>
+              {!note ? <p className="small muted">Charges and sign-off appear once there&apos;s a note.</p> : (
+                <div className="grid g2">
+                  <div className="stack">
+                    <h4>{data.kind === "insurance" ? "Diagnoses (ICD-10)" : "Findings"}</h4>
+                    <div className="row wrap" style={{ gap: 6 }}>{(data.kind === "insurance" ? dx : note.codes).map((c) => <CodeChip key={c} c={c} label={p.problems.find((d) => d.code === c)?.label} locked={locked} onDrop={dropCode} />)}{!(data.kind === "insurance" ? dx : note.codes).length && <span className="small down">None. Add a diagnosis to the assessment.</span>}</div>
+                    <h4 style={{ marginTop: 8 }}>Charges</h4>
+                    <div className="list small">
+                      {keptCharges.map((c) => <div key={c.key} className="row sb"><span>{c.code} <span className="muted">{c.label}</span></span></div>)}
+                      <div className="row sb"><span>{appt.type}</span><b>{money(vt.price)}</b></div>
+                      {data.kind === "insurance" ? <div className="row sb"><span>Copay</span><span>{appt.copay ? `${money(appt.copay)} paid at check-in` : "Not collected"}</span></div> : p.membership ? <div className="row sb"><span>Membership credit</span><span>−{money(vt.price)}</span></div> : <div className="row sb"><span>Card on file</span><span>Charged on signing</span></div>}
+                    </div>
+                    {(allOrders.length > 0 || rx) && <><h4 style={{ marginTop: 8 }}>Goes out on signing</h4><ul className="small plain-list">{rx && <li>{rx.drug} to {isVet ? "in-house pharmacy" : "CVS #4410"}</li>}{allOrders.map((o) => <li key={o}>{o}</li>)}</ul></>}
+                  </div>
+                  <div className="stack">
+                    <h4>Before you sign</h4>
+                    <ul className="checks">
+                      {checks.slice(0, -1).map((c) => <li key={c.text} className={c.ok ? "ok" : c.soft ? "soft" : "no"}><span aria-hidden="true">{c.ok ? "✓" : c.soft ? "!" : "○"}</span> {c.text}</li>)}
+                    </ul>
+                    {!locked && <label className="row small attest"><input type="checkbox" checked={attest} onChange={() => setAttest(!attest)} /> I reviewed the draft note, codes and orders</label>}
+                    {!locked ? <>
+                      <button className="btn cta sign-btn" onClick={sign} disabled={!canSign} aria-describedby="sign-why"><Icon name="check" /> Sign and send orders</button>
+                      <span id="sign-why" className="tiny muted">{blockers.length ? `${blockers.length} item${blockers.length === 1 ? "" : "s"} left` : "Ready to sign"}</span>
+                    </> : <span className="pill ok">Signed by {prov.name}</span>}
+                  </div>
                 </div>
               )}
+            </section>
+          )}
+        </main>
+
+        {/* Right: the note */}
+        <aside className="ws-right">
+          <section className="card ws-card note-panel" aria-label="Visit note">
+            <div className="ch"><h2>Visit note</h2>
+              <label className="tpl"><span className="sr">Note template</span><select className="in" value={tpl} disabled={locked} onChange={(e) => pickTemplate(e.target.value as Template)}>{TEMPLATES.map(([k, l]) => <option key={k} value={k}>{l}</option>)}</select></label>
             </div>
-          </div>
-        </section>
-      )}
+            {!locked && !saved && (
+              <div className={`recbar ${phase === "listening" ? "on" : ""}`}>
+                {phase === "listening" ? <span className="rec" /> : <Icon name="mic" size={16} />}
+                <span className="wave" aria-hidden="true">{Array.from({ length: 14 }, (_, i) => <i key={i} style={{ animationDelay: `${(i % 7) * 90}ms` }} />)}</span>
+                <span className="small b nowrap">{phase === "ready" ? "Scribe ready" : mm}</span>
+                <span className="grow" />
+                {!custom && (phase === "ready" || phase === "paused") && lines.length < cfg.transcript.length && <button className="btn sm cta" onClick={() => setPhase("listening")}>{lines.length ? "Resume" : "Start"}</button>}
+                {!custom && phase === "listening" && <button className="btn sm" onClick={() => setPhase("paused")}>Pause</button>}
+                {!custom && (phase === "paused" || phase === "listening") && lines.length > 2 && <button className="btn sm ink" onClick={generate}>Finish</button>}
+              </div>
+            )}
+            {!locked && !saved && !note && (
+              <div className="seg" style={{ margin: "10px 0" }}>
+                <button className={!custom ? "on" : ""} onClick={() => setCustom(false)}>Sample visit</button>
+                <button className={custom ? "on" : ""} onClick={() => setCustom(true)}>Paste transcript</button>
+              </div>
+            )}
+            {phase === "drafting" && <div className="empty dots">Writing the note</div>}
+            {!note && phase !== "drafting" && (custom ? (
+              <div className="stack">
+                <textarea className="in" style={{ minHeight: 200 }} placeholder={"Doctor: What brings you in today?\nPatient: …"} value={draft} onChange={(e) => setDraft(e.target.value)} aria-label="Transcript" />
+                <button className="btn ink" disabled={!draft.trim()} onClick={generate}>Draft note from transcript</button>
+              </div>
+            ) : (
+              <div className="transcript live-t" tabIndex={0} role="log" aria-label="Live transcript">
+                {lines.length === 0 && <div className="empty small">Press Start when the visit begins. The note is written when you press Finish.</div>}
+                {lines.map((l, i) => { const [who, ...rest] = l.split(":"); return <div key={i} className="tline"><b>{who}:</b>{rest.join(":")}</div>; })}
+              </div>
+            ))}
+            {note && (
+              <div className="note-body">
+                {note.sections.map((s, i) => (s.title === "Orders" && !locked ? null : (
+                  <div key={s.title + i} className="note-sec">
+                    <h4>{s.title}{!s.body.trim() && <span className="pill bad" style={{ marginLeft: 8 }}>Empty</span>}</h4>
+                    {locked ? <p className="small" style={{ whiteSpace: "pre-wrap" }}>{s.body}</p> : <textarea rows={Math.max(2, Math.ceil(s.body.length / 46))} value={s.body} onChange={(e) => setSecBody(i, e.target.value)} aria-label={s.title} />}
+                  </div>
+                )))}
+                {locked && signedNote?.addenda?.map((a, k) => <div key={k} className="note-sec addendum"><h4>Addendum · {a.by}</h4><p className="small">{a.text}</p></div>)}
+                {!locked && obs.length > 0 && (
+                  <div className="hl-chips"><span className="tiny muted">Highlights</span>{obs.slice(0, 4).map((o) => <span key={o.key} className={`chip ${obsOk[o.key] ? "ok" : ""}`}>{o.label} {o.value}</span>)}</div>
+                )}
+              </div>
+            )}
+            <div className="note-foot">
+              <span className="tiny muted">{locked ? `Signed by ${signedNote?.signedBy ?? prov.name}. Corrections go in an addendum on the chart.` : note ? "Changes are kept as you type" : ""}</span>
+              {note && !locked && <button className="btn sm cta" onClick={sign}><Icon name="check" size={15} /> {canSign ? "Sign" : "Review and sign"}</button>}
+            </div>
+          </section>
+        </aside>
+      </div>
+
       {rooming && <RoomingDrawer appt={appt} onClose={() => setRooming(false)} />}
-      {/* Floating control bar: always in reach while the visit runs. */}
-      {!(locked && saved?.signed) && <div className="scribe-bar" role="toolbar" aria-label="Scribe controls">
-        <span className="sb-state">
-          {phase === "listening" ? <span className="rec" /> : <Icon name="mic" size={16} />}
-          <span><span className="b">{phaseLabel}</span>{(phase === "listening" || phase === "paused") && <span className="muted"> · {mm}</span>}</span>
-        </span>
-        {!custom && !saved && (phase === "ready" || phase === "paused") && lines.length < cfg.transcript.length && <button className="btn cta" onClick={() => setPhase("listening")}><Icon name="mic" /> {lines.length ? "Resume" : "Start listening"}</button>}
-        {!custom && phase === "listening" && <button className="btn" onClick={() => setPhase("paused")}>Pause</button>}
-        {!custom && (phase === "paused" || phase === "listening") && lines.length > 2 && <button className="btn ink" onClick={generate}>End and draft note</button>}
-        {phase === "review" && <button className="btn cta" onClick={sign}><Icon name="check" /> {canSign ? "Sign" : "Review and sign"}</button>}
-        {phase === "signed" && <button className="btn ink" onClick={() => router.push("/")}>Next patient</button>}
-      </div>}
+      {review && <ReviewDrawer lab={(data.labs ?? []).find((l) => l.id === review.id) ?? review} onClose={() => setReview(null)} />}
     </div>
+  );
+}
+
+function Status({ left }: { left: number }) {
+  return <span className={`pill ${left ? "warn" : "ok"}`}>{left ? `${left} to confirm` : "Done"}</span>;
+}
+
+function Decide({ state, onYes, onNo, disabled, children }: { state: boolean | undefined; onYes: () => void; onNo: () => void; disabled?: boolean; children: React.ReactNode }) {
+  return (
+    <span className={`decide ${state === true ? "yes" : state === false ? "no" : ""}`}>
+      <span className="small">{children}</span>
+      <button type="button" aria-label="Accept" aria-pressed={state === true} disabled={disabled} onClick={onYes}><Icon name="check" size={14} /></button>
+      <button type="button" aria-label="Dismiss" aria-pressed={state === false} disabled={disabled} onClick={onNo}>×</button>
+    </span>
   );
 }
 
