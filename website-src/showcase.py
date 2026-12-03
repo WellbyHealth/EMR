@@ -21,7 +21,7 @@ CASES = [
     dict(key="crm", tab="Patient campaigns", t="#FDE8DC", a="#F8C2A2",
          lead="Find patients who are due, overdue or drifting away, and reach them with a compliant message.",
          left=_card("<b>Text message</b><span class='muted'>Preview</span>",
-                    '<p class="out">Hi <mark>Jenna</mark>, it\'s Dr. Lee\'s office. It\'s time to book your yearly checkup. Tap to pick a time that works: ariya.link/book</p><p class="muted small">Reply STOP to opt out</p>')),
+                    '<p class="out">Hi <mark>Jenna</mark>, it\'s Dr. Lee\'s office. It\'s time to book your yearly checkup. Tap to pick a time that works: runonarrow.com/book</p><p class="muted small">Reply STOP to opt out</p>')),
     dict(key="inbox", tab="Unified inbox", t="#E3EBFD", a="#AFC6FB",
          lead="Texts, calls, voicemail, portal and email land on one timeline. Replies are drafted for staff to edit and send, and clinical questions go to a clinician.",
          left=_card("<b>Maya Patel</b><span class='muted'>SMS</span>",

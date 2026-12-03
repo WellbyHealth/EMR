@@ -27,7 +27,7 @@ CAT = {c["slug"]: c for c in CATEGORIES}
 DOT = {"ehr": ("var(--ariya-tint)", "var(--ariya-action)", "EH"), "rcm": ("var(--ariya-blue-100)", "var(--ariya-action)", "$"), "crm": ("#FDE7F1", "var(--ariya-ink)", "CR"),
        "dispensing": ("#E6F3E0", "var(--ariya-ok)", "RX"), "ops-finance": ("#FDF5D2", "var(--ariya-warn)", "OP"), "ai-assistant": ("var(--ariya-ink)", "#fff", "AI")}
 
-SITE = os.environ.get("SITE_URL", "https://ariya-website-three.vercel.app").rstrip("/")
+SITE = os.environ.get("SITE_URL", "https://runonarrow.com").rstrip("/")
 TODAY = "2026-12-02"
 PAGES = []  # (path, lastmod, priority) for sitemap.xml
 # Sitemap dates: each page keeps the date its content last changed, tracked by a hash of its body.
@@ -570,7 +570,7 @@ def legal(path, title):
     body = f'''<section class="band"><div class="wrap" style="max-width:780px"><h1 style="font-size:44px">{title}</h1><p class="lead" style="margin-top:18px">This page is a placeholder for the preview site. The final {title.lower()} will be published before launch.</p><p style="margin-top:18px">{BRAND} collects only the business contact details you submit in our forms, to respond to your request. We do not collect patient data on this website.</p></div></section>'''
     page(path, f"{title} | {BRAND}", body, f"{BRAND} {title.lower()}.", noindex=True)
 
-APP_DEMO_URL = os.environ.get("APP_DEMO_URL", "https://ariya-app.vercel.app/").strip()  # public demo deployment of the real app, once approved
+APP_DEMO_URL = os.environ.get("APP_DEMO_URL", "https://app.runonarrow.com/").strip()  # public demo deployment of the real app, once approved
 
 def try_page():
     if APP_DEMO_URL:  # old /try links hand off to the live demo app

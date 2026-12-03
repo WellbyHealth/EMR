@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /api/
 
-Sitemap: https://ariya-website-three.vercel.app/sitemap.xml
+Sitemap: https://runonarrow.com/sitemap.xml
