@@ -802,7 +802,7 @@ body { background: var(--cream) }
 .legend, .sb-legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12.5px; color: var(--ink2); margin-bottom: 10px }
 .legend i, .sb-legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: -1px }
 .cols-plot { display: flex; align-items: flex-end; gap: 10px; border-bottom: 1px solid var(--line) }
-.col { flex: 1; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 4px; min-width: 0 }
+.cols-plot > .col { flex: 1; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 4px; min-width: 0 }
 .col-v { font-size: 11.5px; font-weight: 600; color: var(--ink); white-space: nowrap; min-height: 14px; font-variant-numeric: tabular-nums }
 .col-bars { flex: 1; width: 100%; display: flex; align-items: flex-end; justify-content: center; gap: 3px; max-height: calc(100% - 18px) }
 .col-bars i { display: block; flex: 1; max-width: 34px; border-radius: 5px 5px 2px 2px }
@@ -941,3 +941,42 @@ fieldset legend { padding: 0; margin-bottom: 6px }
   .sum-grid, .confirm-grid { grid-template-columns: 1fr }
 }
 @media (max-width: 640px) { .ws-left { grid-template-columns: 1fr } .ws-title h1 { font-size: 19px } .ws-contact { display: none } }
+.kind-seg button { min-width: 84px }
+.sort-pick, .tpl-pick { width: auto; min-height: 34px; padding: 4px 8px; font-size: 13px }
+.send-group { display: inline-flex; align-items: stretch; gap: 0 }
+.send-ch { display: inline-flex; align-items: center; gap: 6px; padding: 0 8px 0 12px; border: 1px solid var(--line2, var(--line)); border-right: 0; border-radius: 12px 0 0 12px; background: var(--white); color: var(--ink) }
+.send-ch select { border: 0; background: transparent; font: inherit; font-size: 14px; min-height: 40px; color: inherit; cursor: pointer }
+.send-group .send-ch + .btn { border-top-left-radius: 0; border-bottom-left-radius: 0 }
+.msg.internal { background: #FFF6D6 }
+.prov-pick { display: grid; gap: 8px }
+.prov-pick button { display: flex; align-items: center; gap: 10px; text-align: left; padding: 10px 12px; border-radius: 14px; border: 1px solid var(--line); background: var(--white); cursor: pointer; font: inherit; color: inherit; min-height: 56px }
+.prov-pick button.on { border-color: var(--act); box-shadow: 0 0 0 2px color-mix(in srgb, var(--act) 25%, transparent) }
+.pp-av { width: 36px; height: 36px; border-radius: 50%; display: inline-grid; place-items: center; color: #fff; font-size: 13px; font-weight: 600; flex: 0 0 36px }
+.pp-av.any { background: var(--ink); font-size: 11px }
+.day-chips { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px }
+.day-chips button { display: flex; flex-direction: column; align-items: center; gap: 1px; min-width: 60px; padding: 8px 6px; border-radius: 14px; border: 1px solid var(--line); background: var(--white); cursor: pointer; font: inherit; color: inherit }
+.day-chips button.on { background: var(--ink); color: var(--paper); border-color: var(--ink) } .day-chips button.on .muted { color: inherit; opacity: .75 }
+.rem-grid { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 16px; align-items: start; margin-top: 16px }
+@media (max-width: 1000px) { .rem-grid { grid-template-columns: 1fr } }
+.rem-steps { list-style: none; margin: 0 0 14px; padding: 0; display: grid; gap: 0; position: relative }
+.rem-steps li { display: flex; align-items: center; gap: 12px; padding: 8px 10px; border-radius: 12px; position: relative }
+.rem-steps li.on { background: var(--tint, #eef1fd) }
+.rem-steps li.off .rem-main .b { color: var(--mute) }
+.rem-n { width: 26px; height: 26px; border-radius: 50%; display: inline-grid; place-items: center; background: var(--white); border: 1px solid var(--line2, var(--line)); font-size: 12.5px; font-weight: 600; flex: 0 0 26px; z-index: 1 }
+.rem-steps li:not(:last-child)::after { content: ""; position: absolute; left: 22px; top: 34px; bottom: -8px; width: 2px; background: var(--line) }
+.rem-main { flex: 1; text-align: left; background: none; border: 0; padding: 0; font: inherit; color: inherit; cursor: pointer; min-height: 40px }
+.switch { position: relative; display: inline-block; width: 40px; height: 24px; flex: 0 0 40px }
+.switch input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; z-index: 1 }
+.switch span { position: absolute; inset: 0; border-radius: 999px; background: #c9ccd8; transition: background .15s }
+.switch span::after { content: ""; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%; background: #fff; transition: transform .15s; box-shadow: 0 1px 2px rgba(0,0,0,.2) }
+.switch input:checked + span { background: var(--ok) } .switch input:checked + span::after { transform: translateX(16px) }
+.switch input:focus-visible + span { outline: 2px solid var(--act); outline-offset: 2px }
+.rem-edit { border-top: 1px solid var(--line); padding-top: 14px }
+.phone-prev { border: 8px solid var(--ink); border-radius: 34px; background: var(--paper); min-height: 460px; overflow: hidden; display: flex; flex-direction: column }
+.pp-top { display: flex; flex-direction: column; align-items: center; padding: 14px 10px 10px; border-bottom: 1px solid var(--line); background: var(--white) }
+.pp-msgs { display: flex; flex-direction: column; gap: 10px; padding: 14px }
+.pp-bubble { align-self: flex-start; max-width: 85%; background: var(--white); border: 1px solid var(--line); border-radius: 16px 16px 16px 4px; padding: 8px 12px; font-size: 13.5px; line-height: 1.4 }
+.pp-bubble.hl { border-color: var(--act); box-shadow: 0 0 0 2px color-mix(in srgb, var(--act) 20%, transparent) }
+
+.inbox .list-filters { position: static }
+.list-col > * { flex-shrink: 0 }

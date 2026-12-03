@@ -250,6 +250,16 @@ export interface LabOrder {
   disposition?: string;
 }
 
+export interface ReminderStep {
+  id: string;
+  name: string;
+  /** "booked" fires right after booking; otherwise hours before the visit. */
+  when: "booked" | number;
+  channel: "sms" | "whatsapp" | "email" | "portal";
+  body: string;
+  on: boolean;
+}
+
 export interface Task {
   id: string;
   text: string;
@@ -281,6 +291,8 @@ export interface PracticeData {
   activity: { at: string; text: string; module: string }[];
   /** Set by the onboarding wizard. */
   setup?: { source: string; imported: number; payments: "stripe-test" | "simulated"; phone: string; team: string[]; agents: string[]; at: string };
+  /** Appointment reminder sequence. */
+  reminders?: ReminderStep[];
   /** Cached AI morning briefing, one per day. */
   briefing?: Briefing;
 }
