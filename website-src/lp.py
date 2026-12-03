@@ -10,7 +10,7 @@ from content import HEADLINE_LINES, SUBHEAD
 E = html.escape
 
 def win(name, live="", sizes="(max-width: 900px) 94vw, 820px"):
-    return f'<div class="hf-win"><div class="hf-bar"><i></i><i></i><i></i><span>app.ariya.health</span></div><div class="hf-sc">{screen_img(name, "web", sizes)}{live}</div></div>'
+    return f'<div class="hf-win"><div class="hf-bar"><i></i><i></i><i></i><span>app.runonarrow.com</span></div><div class="hf-sc">{screen_img(name, "web", sizes)}{live}</div></div>'
 
 def mwin(name):
     return f'<div class="hf-mwin">{screen_img(name, "mob", "(max-width: 700px) 62vw, 260px")}</div>'

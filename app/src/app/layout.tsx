@@ -4,7 +4,7 @@ import "./globals.css";
 import { StoreProvider } from "@/lib/store";
 import { Shell } from "@/components/Shell";
 
-// Absolute URLs for share previews. Production uses its public address (ariya-app.vercel.app): the
+// Absolute URLs for share previews. Production uses its public address (app.runonarrow.com): the
 // per-deployment and branch addresses sit behind Vercel's login, so iMessage, WhatsApp and Slack can't
 // fetch preview images from them. Previews use the branch address, development uses localhost.
 const host =
