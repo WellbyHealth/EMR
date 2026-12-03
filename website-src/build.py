@@ -222,8 +222,13 @@ def ctaband(h="Run your whole practice under one roof.", p="Book a live walkthro
     li = "".join(f'<li><span class="check"></span>{E(a)}</li>' for a, _ in OFFERS)
     return f'''<section class="ctawrap"><div class="wrap"><div class="ctaband"><h2>{E(h)}</h2><p class="lead">{E(p)}</p><div class="btn-row"><a class="btn btn-ghost" href="/trial">Start free trial</a><a class="btn btn-cta" href="/demo">Book a demo</a></div><ul>{li}</ul></div></div><div class="cta-scene">{valley("cv")}</div></section>'''
 
+def spec_screen(s):
+    if s["cash"]: return "pharmacy"
+    if s["slug"] in ("behavioral-health", "speech-therapy"): return "inbox"
+    return {"Primary care": "today", "Specialty medicine": "chart", "Surgical and procedural": "schedule"}.get(s["group"], "visit")
+
 def spec_tiles(items):
-    return '<div class="spec-grid">' + "".join(f'<a class="spec" href="/specialties/{s["slug"]}"><img src="{img(s["slug"], 600)}" alt="" loading="lazy" decoding="async" width="600" height="450"><span>{E(s["name"])}<small>{E(s["hero"][:60].rsplit(" ",1)[0])}…</small></span></a>' for s in items) + "</div>"
+    return '<div class="spec-grid">' + "".join(f'<a class="spec" href="/specialties/{s["slug"]}"><span class="spec-shot">{screen_img(spec_screen(s), "web", "(max-width: 640px) 90vw, 300px")}</span><span>{E(s["name"])}<small>{E(s["hero"][:60].rsplit(" ",1)[0])}…</small></span></a>' for s in items) + "</div>"
 
 TOOLS = ["EHR", "AI scribe", "Billing", "Clearinghouse", "Patient CRM", "Texting", "Phones and voicemail", "Fax", "Patient portal", "Online booking", "E-prescribing", "Supplement dispensary", "Bill pay", "Procurement", "Business banking", "Reporting"]
 
@@ -358,7 +363,7 @@ def specialty(s):
 <section class="phead"><div class="wrap"><div><div class="crumbs"><a href="/">Home</a> / <a href="/specialties">Specialties</a> / {E(s["group"])}</div>
 <h1 style="font-size:clamp(36px,5vw,58px)">{BRAND} for {E(s["name"].lower() if s["slug"] not in ("ent",) else s["name"])}</h1><p class="lead">{E(s["hero"])} Your EHR, billing, patient messages, prescribing, payments and finances, all under one roof.</p>
 <div class="btn-row"><a class="btn btn-cta" href="/demo?specialty={s["slug"]}">Book a demo</a><a class="btn btn-ghost" href="/trial">Start free trial</a></div></div>
-<div class="phead-img"><img src="{img(s["slug"], 1000)}" srcset="{img(s["slug"], 600)} 600w, {img(s["slug"], 1000)} 1000w" sizes="(max-width:860px) 100vw, 50vw" alt="Clay illustration for {E(s["name"].lower() if s["slug"] != "ent" else s["name"])}" fetchpriority="high" decoding="async" width="1000" height="850"><div class="float">{ui.timeline(meta=s["name"] + " · sample patient", visit=s["workflows"][0])}</div></div></div></section>
+<div class="phead-img painted">{valley("sp", house=True, mood="day")}<div class="float">{ui.timeline(meta=s["name"] + " · sample patient", visit=s["workflows"][0])}</div></div></div></section>
 <section class="band"><div class="wrap"><h2>What gets in the way</h2><div class="pains" style="margin-top:28px">{pains}</div></div></section>
 <section class="band cream"><div class="wrap"><div class="feat"><div class="stack"><h2>Built for how {E(s["name"].split(" and ")[0].lower())} works</h2><ul>{wf}<li><span><b>Getting paid:</b> {money}</span></li></ul><p style="margin-top:20px"><a class="arrow" href="/try">Try the {E(s["name"].lower())} demo</a></p></div>
 <div>{player([("scribe","The scribe writes your " + s["name"].lower() + " note"),("timeline","Every visit, message and payment in one timeline"),("claims" if not s["cash"] else "payment","Getting paid, automatically"),("assistant","Ask ARIYA about your practice")], s["name"] + " walkthrough")}</div></div></div></section>
@@ -370,14 +375,14 @@ def specialty(s):
     nm = s["name"]
     page(f"/specialties/{s['slug']}", f"{nm} EHR and practice software | {BRAND}", body,
          f"{s['hero']} {BRAND} brings the EHR, AI scribe, {'payments, memberships' if s['cash'] else 'billing'}, patient messaging and finances for {nm.lower() if s['slug']!='ent' else nm} under one roof.",
-         crumbs=[("Specialties", "/specialties"), (nm, f"/specialties/{s['slug']}")], image=img(s["slug"], 1200) if s["slug"] in REMOTE else None, priority=0.8)
+         crumbs=[("Specialties", "/specialties"), (nm, f"/specialties/{s['slug']}")], image=None, priority=0.8)
 
 def specialties_index():
     secs = ""
     for g in GROUPS:
         items = [s for s in SPECIALTIES if s["group"] == g]
         secs += f'<section class="band {"cream" if GROUPS.index(g)%2 else ""}"><div class="wrap"><h2 style="font-size:clamp(28px,3vw,40px)">{E(g)}</h2><div style="margin-top:24px">{spec_tiles(items)}</div></div></section>'
-    body = f'''<section class="phead"><div class="wrap"><div><div class="crumbs"><a href="/">Home</a> / Specialties</div><h1 style="font-size:clamp(38px,5vw,60px)">Every specialty, under one roof</h1><p class="lead">From primary care and cardiology to med spas, functional medicine and veterinary clinics. Licensed and cash-pay practices run on the same platform, with templates and workflows for each.</p><div class="btn-row"><a class="btn btn-cta" href="/demo">Book a demo</a></div></div><div class="phead-img"><img src="{img("team", 1000)}" alt="" decoding="async" width="1000" height="850"></div></div></section>{secs}{ctaband()}'''
+    body = f'''<section class="phead"><div class="wrap"><div><div class="crumbs"><a href="/">Home</a> / Specialties</div><h1 style="font-size:clamp(38px,5vw,60px)">Every specialty, under one roof</h1><p class="lead">From primary care and cardiology to med spas, functional medicine and veterinary clinics. Licensed and cash-pay practices run on the same platform, with templates and workflows for each.</p><div class="btn-row"><a class="btn btn-cta" href="/demo">Book a demo</a></div></div><div class="phead-img painted">{valley("tm", house=True, mood="dawn")}</div></div></section>{secs}{ctaband()}'''
     page("/specialties", f"EHR and practice software for every specialty | {BRAND}", body, "Practice management and EHR software for 41 specialties, from primary care, cardiology and dermatology to med spas, functional medicine and veterinary clinics.", crumbs=[("Specialties", "/specialties")], priority=0.9)
 
 def demo_page():
@@ -445,7 +450,7 @@ def pricing_page():
     page("/pricing", f"Pricing | {BRAND}", body, "Simple per-provider pricing for the whole practice platform: EHR and scribe, billing, CRM, dispensing, finance and AI assistant. Free migration and a 14-day trial.", crumbs=[("Pricing", "/pricing")], priority=0.8)
 
 def switch_page():
-    body = f'''<section class="phead"><div class="wrap"><div><h1 style="font-size:clamp(38px,5vw,60px)">Switching is free. We do the work.</h1><p class="lead">Moving off your EHR, billing service and a dozen other tools sounds hard. Our migration team handles it, at no cost, and trains your team before go-live.</p><div class="btn-row"><a class="btn btn-cta" href="/demo">Plan my migration</a></div></div><div class="phead-img"><img src="{img("manager", 1000)}" alt="" loading="lazy" decoding="async" width="1000" height="850"></div></div></section>
+    body = f'''<section class="phead"><div class="wrap"><div><h1 style="font-size:clamp(38px,5vw,60px)">Switching is free. We do the work.</h1><p class="lead">Moving off your EHR, billing service and a dozen other tools sounds hard. Our migration team handles it, at no cost, and trains your team before go-live.</p><div class="btn-row"><a class="btn btn-cta" href="/demo">Plan my migration</a></div></div><div class="phead-img painted">{valley("mg", house=True, mood="dusk")}</div></div></section>
 <section class="band"><div class="wrap"><div class="steps">
 <div class="step"><div class="n">1</div><h3 class="h4">Map your stack</h3><p>On your walkthrough we list every tool you use today and what moves where.</p></div>
 <div class="step"><div class="n">2</div><h3 class="h4">We migrate your data</h3><p>Patients, charts, documents, medications, balances, appointments, vendors and templates.</p></div>
@@ -455,7 +460,7 @@ def switch_page():
     page("/switch", f"Switch EHRs with free data migration | {BRAND}", body, "Switching EHRs is free with ARIYA. We migrate your patients, charts, documents, balances and schedules, and train your team before go-live.", crumbs=[("Switching", "/switch")], priority=0.8)
 
 def company_page():
-    body = f'''<section class="phead"><div class="wrap"><div><h1 style="font-size:clamp(38px,5vw,60px)">Why we're building {BRAND}</h1><p class="lead">Practices run on 10 to 20 disconnected tools. Every handoff between them costs time, money and attention that should go to patients. We believe a practice should run on one platform, with one record and one AI that sees it all.</p></div><div class="phead-img"><img src="{img("team", 1000)}" alt="" decoding="async" width="1000" height="850"></div></div></section>
+    body = f'''<section class="phead"><div class="wrap"><div><h1 style="font-size:clamp(38px,5vw,60px)">Why we're building {BRAND}</h1><p class="lead">Practices run on 10 to 20 disconnected tools. Every handoff between them costs time, money and attention that should go to patients. We believe a practice should run on one platform, with one record and one AI that sees it all.</p></div><div class="phead-img painted">{valley("tm", house=True, mood="dawn")}</div></div></section>
 <section class="band"><div class="wrap grid g3">
 <div class="stack"><h3>Everything under one roof</h3><p class="muted">The clinical record, the patient relationship and the money belong in one system.</p></div>
 <div class="stack"><h3>AI-native from day one</h3><p class="muted">Not AI added to old software. ARIYA is built around agents that do the work.</p></div>
