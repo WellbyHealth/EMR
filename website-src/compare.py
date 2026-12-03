@@ -263,24 +263,24 @@ dict(slug="ona", name="Ona", group="ai",
   price_q="Ona publishes its prices: $130 a month per practitioner and $45 per staff seat, with e-prescribing and the AI receptionist as add-ons. Arrow is $149 per practitioner a month, with staff who don't sign notes not charged. Which costs less depends on your mix of clinicians, staff and add-ons."),
 
 dict(slug="sis", name="SIS", group="asc",
-  lead="SIS has built software for ambulatory surgery centers for over 25 years: case scheduling, an ASC EHR, inventory, preference cards, reporting and revenue cycle services. Arrow is a newer, AI-first platform in preview for practices, and it doesn't yet have the surgery center workflows SIS has.",
+  lead="SIS has built software for ambulatory surgery centers for over 25 years: case scheduling, an ASC EHR, inventory, preference cards, reporting and revenue cycle services. Arrow is a newer, AI-first platform in preview. It covers scheduling, pre-op forms, notes, claims and supplies for surgery centers on sample data, and most ASC-specific workflows are still planned.",
   card="Long-standing software for ambulatory surgery centers.",
   them_if=["You run an ambulatory surgery center and need case scheduling, preference cards and supply management today.",
            "You need facility billing and want revenue cycle services from the vendor.",
            "You need interfaces to a large set of third-party systems."],
   us_if=["You run the physician practice that feeds the surgery center, and want the clinic's chart, billing, messaging and finances on one record.",
          "You want a flat, published price per practitioner.",
-         "You want to follow Arrow's surgery center work and can start with a product in preview."],
-  ahead=["It's built for surgery centers. Arrow has no case scheduling, preference cards, anesthesia or implant workflows.",
+         "You want to follow Arrow's surgery center work: case boards, preference cards, implant logging and facility claims are planned."],
+  ahead=["It's built for surgery centers. Arrow's case boards, block time, preference cards, implant logging and anesthesia records are planned, not built.",
          "SIS Complete interfaces with 150+ third-party solutions, according to SIS. Arrow has no lab or hospital interfaces yet.",
          "Inventory management that creates and sends purchase orders to suppliers, tied to the EHR's preference cards.",
-         "Revenue cycle services with billing, coding and transcription experts. Arrow files professional claims only, and in simulation.",
+         "Revenue cycle services with billing, coding and transcription experts. Arrow's claims are simulated in the preview.",
          "Over 25 years in the ASC market."],
   rows=[("Price", A["price"], "Not published. SIS offers a demo and an ROI calculator."),
-        ("Case scheduling", "Clinic scheduling only. No surgical case requests or block scheduling.", "Electronic case requests and scheduling in SIS Office."),
+        ("Case scheduling", "Day-of schedule with rooms, check-in and rooming, plus pre-op forms sent before arrival. Case boards and block time are planned.", "Electronic case requests and scheduling in SIS Office."),
         ("Charting", A["scribe"], "SIS Charts, an ASC EHR, with preference cards and SIS Scribe."),
-        ("Supplies", "Inventory reorders in the finance view, on sample data. No preference cards or implant tracking.", "Inventory management that creates and sends purchase orders to suppliers."),
-        ("Billing", A["claims"], "Revenue Cycle Services: tech-enabled billing, coding and transcription."),
+        ("Supplies", "Supply stock with purchase orders when it runs low, on sample data. Preference cards, case costing and implant logging are planned.", "Inventory management that creates and sends purchase orders to suppliers."),
+        ("Billing", A["claims"] + " Professional claims only; facility claims (UB-04) are planned.", "Revenue Cycle Services: tech-enabled billing, coding and transcription."),
         ("Patients", A["inbox"], "SIS Exchange patient portal for pre- and post-op questionnaires, instructions and reminders."),
         ("Reporting", A["ask"], "SIS Insights self-service reporting with templates and visualizations."),
         ("Status", A["status"], "Live, with 150+ third-party interfaces.")],
@@ -348,7 +348,7 @@ def build(g):
 <section class="sx-sec sx-row"><div><h2>Where {n} is ahead today</h2><p style="margin-top:12px">{BRAND} is in preview. These are the things {n} does now that {BRAND} doesn't, or doesn't yet.</p></div><div>{ul(c["ahead"], lp.si("alert", "warn"))}</div></section>
 <section class="sx-sec"><div class="sx-head"><h2>Side by side</h2><p>{BRAND} as it is in the preview today, next to {n} as its own pages describe it.</p></div>
 <div class="ctable c3"><div class="hd"><div>&nbsp;</div><div>{BRAND}</div><div>{n}</div></div>{rows}</div>
-<p class="sx-note">Sources for {n}: {src}, checked on {CHECKED}. {BRAND}: the <a href="/integrations">integrations</a> and <a href="/security">security</a> pages list what's built and what's planned.</p>{honesty}</section>
+<p class="sx-note">Sources for {n}: {src}, checked on {CHECKED}.{' See the <a href="/specialties/asc">surgery center page</a> for what Arrow covers today and what is planned.' if c['slug'] == 'sis' else ''} {BRAND}: the <a href="/integrations">integrations</a> and <a href="/security">security</a> pages list what's built and what's planned.</p>{honesty}</section>
 <section class="sx-sec sx-faq"><h2>{BRAND} vs {n} questions</h2><div class="faq">{faqh}</div></section>
 <section class="sx-sec sx-row"><div><h3>More comparisons</h3></div><div class="chips">{others}<a class="chip" href="/replace-your-stack">{BRAND} vs separate tools</a><a class="chip more" href="/compare">All comparisons</a></div></section>
 {ctaband(f"See {BRAND} next to {c['name']} on your own workflows.")}'''
