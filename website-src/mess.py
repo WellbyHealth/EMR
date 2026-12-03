@@ -77,7 +77,7 @@ def mess(screen, shot="today"):
 <path d="M260 380 C 300 380, 330 360, 372 370"/><path d="M300 600 C 340 590, 400 560, 430 520"/><path d="M640 120 C 640 170, 640 200, 620 236"/>
 <path d="M240 200 C 290 230, 330 250, 372 270"/><path d="M920 330 C 900 320, 880 300, 846 300"/></svg>'''
     return f'''<section class="fsec collapse-sec mess-sec center"><div class="wrap">
-<h2 class="mx-h" data-words>From chaos to control.</h2>
+<h2 class="mx-h" data-words>One patient, scattered across five systems.</h2>
 <p class="subtext">An old desktop EHR, a payer portal, the fax tray, three spreadsheets and a phone that never stops. Each one keeps its own copy of the patient.</p>
 <div class="cl" data-collapse data-wait="5200">
 <div class="cl-seg" role="group" aria-label="Compare"><button type="button" class="cl-b" data-s="0" aria-pressed="true">Today</button><button type="button" class="cl-b" data-s="1" aria-pressed="false">With ARIYA</button></div>
