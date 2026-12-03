@@ -211,7 +211,7 @@ const alertBox = (form, text) => { let p = form.querySelector('.form-err'); if (
 // Header turns white once the page scrolls; channel rail arrows.
 (() => {
   const h = document.querySelector('.hdr');
-  if (h) { const f = () => h.classList.toggle('scrolled', scrollY > 8); f(); addEventListener('scroll', f, { passive: true }); }
+  if (h) { const f = () => h.classList.toggle('scrolled', scrollY > 400); f(); addEventListener('scroll', f, { passive: true }); }
   document.querySelectorAll('[data-rail]').forEach(w => {
     const r = w.querySelector('.ch-rail'), step = () => Math.min(r.clientWidth * .8, 640);
     w.querySelector('.l')?.addEventListener('click', () => r.scrollBy({ left: -step(), behavior: 'smooth' }));
@@ -415,7 +415,7 @@ document.querySelectorAll('[data-agents]').forEach(el => {
     if (rows.length) {
       let a = 0; rows.forEach((r, i) => { if (r.getBoundingClientRect().top < vh * .45) a = i; });
       items.forEach((it, i) => it.classList.toggle('on', i === a));
-      if (innerWidth <= 760) { const on = items[a]; if (on && on.dataset.sc !== '1') { items.forEach(x => x.dataset.sc = ''); on.dataset.sc = '1'; on.scrollIntoView({ block: 'nearest', inline: 'center' }); } }
+      if (innerWidth <= 760) { const on = items[a]; if (on && on.dataset.sc !== '1') { items.forEach(x => x.dataset.sc = ''); on.dataset.sc = '1'; const sp = on.parentElement; if (sp) sp.scrollTo({ left: on.offsetLeft - (sp.clientWidth - on.offsetWidth) / 2 }); } }
     }
   };
   addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(tick); }, { passive: true });

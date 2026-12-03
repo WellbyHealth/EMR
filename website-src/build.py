@@ -81,21 +81,38 @@ def dot(slug):
 
 # ------------------------------------------------------------------ chrome
 def header():
-    cols = ""
-    for g in GROUPS:
-        items = "".join(f'<li><a href="/specialties/{s["slug"]}">{E(s["name"])}{"<span class=tag>Cash-pay</span>" if s["cash"] and g != "Cash-pay and wellness" else ""}</a></li>' for s in SPECIALTIES if s["group"] == g)
-        cols += f"<div><h5>{E(g)}</h5><ul>{items}</ul></div>"
-    spec = f'''<div class="mega mega-spec" id="m-spec"><div class="wrap">{cols}<div class="mega-foot"><span class="muted small">Licensed medical practices and cash-pay clinics, on one platform.</span><a class="arrow" href="/specialties">All specialties</a></div></div></div>'''
-    pc = "".join(f'<a class="pcat" href="/platform/{c["slug"]}"><b>{dot(c["slug"])}{E(c["name"])}</b><span>{E(c["short"])}</span></a>' for c in CATEGORIES)
-    more = [("All features", "Everything ARIYA does, by workflow", "/platform"), ("Integrations", "Labs, clearinghouses, eRx and payments", "/integrations"),
-            ("Switch to ARIYA", "We move your data before go-live, free", "/switch"), ("Interactive demo", "Click through the app with sample data", "/try")]
-    ml = "".join(f'<li><a href="{u}"><b>{E(n)}</b><span>{E(d)}</span></a></li>' for n, d, u in more)
-    plat = f'''<div class="mega mega-plat" id="m-plat"><div class="wrap"><div class="mp-mods"><h5>Products</h5><div class="mp-grid">{pc}</div></div><div class="mp-more"><h5>Get to know ARIYA</h5><ul class="ml">{ml}</ul></div></div></div>'''
+    """Header and dropdowns, laid out like the study (lupa-study/DESIGN-STYLE-DIFF.md section 1):
+    two link columns under an eyebrow, and a 440px feature column with one card."""
+    from devices import screen_img
+    def items(rows):
+        return "".join(f'<a class="dd-i" href="{u}"><b>{E(n)}</b><span>{E(d)}</span></a>' for n, d, u in rows)
+    def col(eyebrow, rows):
+        return f'<div class="dd-c"><p class="dd-e">{E(eyebrow) if eyebrow else "&nbsp;"}</p>{items(rows)}</div>'
+    def feat(media, title, desc, btn, href):
+        return (f'<div class="dd-f"><div class="dd-card"><div class="dd-m">{media}</div><div class="dd-tx"><b>{E(title)}</b><span>{E(desc)}</span>'
+                f'<a class="dd-b" href="{href}">{E(btn)}<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 4l4 4-4 4"/></svg></a></div></div></div>')
+    def mega(mid, cols, f):
+        return f'<div class="mega" id="{mid}"><div class="dd">{cols}{f}</div></div>'
+    cats = [(c["name"], c["short"], f'/platform/{c["slug"]}') for c in CATEGORIES]
+    ask = ('<div class="dd-ask" aria-hidden="true"><p class="q">Who still needs a reminder for tomorrow?</p>'
+           '<p class="a"><i>a</i><span>3 patients haven’t confirmed. I drafted reminder texts for Josephine Rossi, Farah Bauer and Tamara Diaz.</span></p></div>')
+    plat = mega("m-plat", col("Products", cats[:3]) + col("", cats[3:]),
+                feat(ask, "Ask ARIYA", "Ask about your schedule, claims or inbox in plain words.", "See the assistant", "/platform/ai-assistant"))
+    sp = {s["slug"]: s["name"] for s in SPECIALTIES}
+    med = [("primary-care", "Chronic care, refills and care gaps"), ("dermatology", "Photos, procedures and cosmetic checkout"),
+           ("pediatrics", "Well visits, vaccines and family accounts"), ("behavioral-health", "Therapy notes, telehealth and recurring visits")]
+    cash = [("functional-medicine", "Protocols, labs and supplement auto-ship"), ("med-spa", "Packages, memberships and deposits"),
+            ("weight-loss", "Programs, check-ins and dispensing"), ("concierge-dpc", "Memberships billed on one chart")]
+    spec = mega("m-spec", col("Medical practices", [(sp[k], d, f"/specialties/{k}") for k, d in med])
+                + col("Cash-pay clinics", [(sp[k], d, f"/specialties/{k}") for k, d in cash]),
+                feat(f'<div class="dd-shot">{screen_img("schedule", "web", "440px")}</div>', f"All {len(SPECIALTIES)} specialties",
+                     "Every specialty runs on the same chart, inbox and billing.", "See all specialties", "/specialties"))
     res = [("Blog", "Guides for running an independent practice", "/blog"), ("Compare", "ARIYA next to athenahealth, Tebra and others", "/compare"),
-           ("ROI calculator", "What one system saves your practice", "/roi"), ("What it replaces", "The tools ARIYA retires", "/replace-your-stack"),
+           ("ROI calculator", "What one system saves your practice", "/roi"), ("Integrations", "What connects today and what is planned", "/integrations"),
            ("Security and HIPAA", "BAA, encryption and access controls", "/security"), ("Company", "Who builds ARIYA and how to reach us", "/company")]
-    rl = "".join(f'<li><a href="{u}"><b>{E(n)}</b><span>{E(d)}</span></a></li>' for n, d, u in res)
-    resm = f'<div class="mega mega-res" id="m-res"><div class="wrap"><ul class="ml two">{rl}</ul></div></div>'
+    resm = mega("m-res", col("Resources", res[:3]) + col("", res[3:]),
+                feat(f'<div class="dd-shot">{screen_img("inbox", "web", "440px")}</div>', "Try the interactive demo",
+                     "Click through the app with sample data. No sign-up.", "Open the demo", "/try"))
     return f'''<header class="hdr"><div class="wrap">
 <a class="logo" href="/" aria-label="{BRAND} home">{logo_html()}<span class="sr">{BRAND}</span></a>
 <nav class="nav" aria-label="Main">
