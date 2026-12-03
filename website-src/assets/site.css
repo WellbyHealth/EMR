@@ -1373,3 +1373,7 @@ img.cta-scene{width:100%;height:clamp(220px,30vw,420px)}
   body:has(#book-form,#trial-form) .chat-fab{display:none}
 }
 :where(a,button,summary,input,select,textarea,[tabindex]):focus-visible{outline:2px solid var(--act);outline-offset:2px}
+/* Foreground flowers were painted on plain white; multiply drops the white so they sit in front of the window. */
+img.fhero-fg{mix-blend-mode:multiply}
+img.fhero-art{height:auto}
+img.f3-bg,img.uc-bg,img.ph-bg{object-fit:cover}
