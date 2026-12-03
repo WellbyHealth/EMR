@@ -275,7 +275,7 @@ def newway(pg):
 
 TYPES = [("Primary care", "Chronic care visits, refills and care gaps on one chart.", "/specialties/primary-care", "visit"),
          ("Dental", "Treatment plans, hygiene recalls and financing on one chart.", "/specialties/dental", "schedule"),
-         ("Surgery centers", "Room schedules, pre-op forms and scribe-drafted notes.", "/specialties/asc", "rcm"),
+         ("Surgery centers", "Case board, chart prep and a facility claim from the signed op note.", "/specialties/asc", "surgery"),
          ("Dermatology", "Procedures, photos and biopsy results in one place.", "/specialties/dermatology", "chart"),
          ("Med spa", "Packages, memberships and products from the chart.", "/specialties/med-spa", "pharmacy"),
          ("Multi-location groups", "Every location's revenue and schedule side by side.", "/platform/ops-finance", "owner")]

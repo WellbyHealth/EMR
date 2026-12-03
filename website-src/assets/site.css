@@ -2670,7 +2670,7 @@ body.is-dark .lp-why::before{opacity:1}
 .lp-faq .faq summary{color:#F2F3F7}.lp-faq .faq p{color:rgba(242,243,247,.66)}
 .lp-faq .faq details{border-color:rgba(255,255,255,.1)}.lp-faq .faq summary::after,.lp-faq .faq summary svg{color:rgba(242,243,247,.7)}
 /* specialty roadmap: what works today vs planned */
-.sx-rm{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.sx-rm{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:14px;align-items:start}
 .sx-rmc{border:1px solid var(--ariya-line);border-radius:14px;background:#fff;padding:22px 24px}
 .sx-rmc+.sx-rmc{background:#FAFBFD}
 .sx-rmh{display:flex;align-items:center;gap:10px;margin:0 0 14px;font-size:13px;color:var(--ariya-ink-3,#6B7385)}
