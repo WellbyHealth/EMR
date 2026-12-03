@@ -1437,3 +1437,43 @@ img.fhero-fg{-webkit-mask-image:linear-gradient(to top,#000 38%,transparent 62%)
 .incl li{display:flex;gap:12px;align-items:flex-start;color:var(--fbody);line-height:24px}
 .incl .check{width:22px;height:22px}
 .incl li::before{display:none!important}.incl li{padding-left:0!important}
+/* ---------- 15 tools collapse into one ARIYA window ---------- */
+.collapse-sec{background:var(--fband)}
+.collapse-sec .subtext{margin-bottom:28px}
+.cl-seg{display:inline-flex;background:#fff;border-radius:40px;padding:4px;box-shadow:0 0 0 1px #E6E9F0;gap:4px;margin-bottom:28px}
+.cl-b{border:0;background:none;border-radius:40px;padding:10px 18px;font:500 14px/1 Inter,system-ui,sans-serif;color:#6F7B96;cursor:pointer;min-height:40px}
+.cl-b[aria-pressed=true]{background:var(--fink);color:#fff}
+.cl-stage{position:relative;aspect-ratio:16/9;max-width:1100px;margin:0 auto}
+.cl-tiles{list-style:none;margin:0;padding:0;position:absolute;inset:0;z-index:2;pointer-events:none}
+.cl-t{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%) rotate(var(--r));display:inline-flex;align-items:center;gap:8px;background:#fff;border-radius:10px;padding:10px 14px;font:500 14px/1 Inter,system-ui,sans-serif;color:var(--fink);white-space:nowrap;box-shadow:0 0 0 1px rgba(18,55,105,.08),0 8px 20px -10px rgba(18,55,105,.35);transition:left .7s cubic-bezier(.6,0,.3,1),top .7s cubic-bezier(.6,0,.3,1),transform .7s cubic-bezier(.6,0,.3,1),opacity .5s;transition-delay:calc(var(--i) * 35ms)}
+.cl-t i{width:14px;height:14px;border-radius:4px;background:var(--c);flex:none}
+.cl-t::after{content:"login";font-size:11px;color:#9AA1B2;margin-left:2px}
+.cl-win{position:absolute;left:50%;top:50%;width:58%;transform:translate(-50%,-50%) scale(.82);opacity:.35;filter:grayscale(.6) blur(1px);transition:transform .8s cubic-bezier(.6,0,.3,1) .35s,opacity .6s .35s,filter .6s .35s;z-index:1}
+.cl-win img{width:100%;height:auto;border-radius:8px;box-shadow:0 0 30px 10px rgba(27,53,65,.12),0 0 0 1px rgba(14,17,23,.06)}
+.cl.one .cl-t{left:50%;top:50%;transform:translate(-50%,-50%) rotate(0) scale(.4);opacity:0}
+.cl.one .cl-win{transform:translate(-50%,-50%) scale(1.22);opacity:1;filter:none}
+.cl-out{list-style:none;padding:0;margin:28px 0 0;display:flex;justify-content:center;flex-wrap:wrap;gap:10px;opacity:0;transform:translateY(8px);transition:opacity .4s .9s,transform .4s .9s}
+.cl.one .cl-out{opacity:1;transform:none}
+.cl-out li{background:#fff;border-radius:40px;padding:9px 16px;font:500 14px/1 Inter,system-ui,sans-serif;color:var(--fink);box-shadow:0 0 0 1px #E6E9F0}
+@media(max-width:700px){.cl-stage{aspect-ratio:4/5}.cl-win{width:84%}.cl.one .cl-win{transform:translate(-50%,-50%) scale(1.12)}.cl-t{left:var(--mx);top:var(--my);font-size:11.5px;padding:7px 9px;gap:6px;max-width:31%;white-space:normal;line-height:1.15}.cl-t i{width:10px;height:10px}.cl-t::after{display:none}}
+@media(prefers-reduced-motion:reduce){.cl-t,.cl-win,.cl-out{transition:none}}
+/* dynamic: tiles drift while scattered, role tabs show a progress bar while auto-playing */
+@keyframes clDrift{0%,100%{translate:0 0}50%{translate:0 -6px}}
+.cl:not(.one) .cl-t{animation:clDrift 3.2s ease-in-out infinite;animation-delay:calc(var(--i) * -.23s)}
+.cl-t{pointer-events:auto}
+.cl:not(.one) .cl-t:hover{transform:translate(-50%,-50%) rotate(0) scale(1.06);box-shadow:0 0 0 1px rgba(18,55,105,.12),0 14px 28px -12px rgba(18,55,105,.45);transition-delay:0s;z-index:3}
+.cl-win{cursor:pointer}
+.rl-tab{position:relative;overflow:hidden}
+.rl-tab .rl-prog{position:absolute;left:0;bottom:0;height:3px;width:0;background:#AFC6FB}
+.rl.auto .rl-tab[aria-selected=true] .rl-prog{animation:rlProg 6s linear forwards}
+@keyframes rlProg{to{width:100%}}
+.rl-panel:not([hidden]) .rl-shot{animation:rlIn .5s cubic-bezier(.2,.7,.2,1)}
+.rl-panel:not([hidden]) .rl-copy li{animation:rlIn .45s cubic-bezier(.2,.7,.2,1) both}
+.rl-panel:not([hidden]) .rl-copy li:nth-child(2){animation-delay:.06s}.rl-panel:not([hidden]) .rl-copy li:nth-child(3){animation-delay:.12s}.rl-panel:not([hidden]) .rl-copy li:nth-child(4){animation-delay:.18s}
+@keyframes rlIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.f3-card{transition:transform .25s,box-shadow .25s}
+.f3-card:hover{transform:translateY(-4px)}
+.f3-card:hover .f3-ui{transform:scale(1.03)}
+.f3-ui{transition:transform .3s}
+@media(prefers-reduced-motion:reduce){.cl .cl-t{animation:none!important}.rl-panel .rl-shot,.rl-panel .rl-copy li{animation:none!important}.rl.auto .rl-tab .rl-prog{animation:none}.f3-card,.f3-card:hover,.f3-card:hover .f3-ui{transform:none}}
+.collapse-sec{padding-top:clamp(72px,9vw,120px)}

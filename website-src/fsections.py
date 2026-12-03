@@ -24,16 +24,28 @@ def channels(cats, E):
 <div class="ch-wrap" data-rail><button class="ch-arrow l" type="button" aria-label="Scroll left">‹</button><div class="ch-rail">{cards}</div><button class="ch-arrow r" type="button" aria-label="Scroll right">›</button></div>
 </div></section>'''
 
-def letter():
-    return '''<section class="why"><div class="wrap pitch">
-<span class="stag">Sound familiar?</span>
-<h2>It's 7:40 pm. The last patient left two hours ago.</h2>
-<p>You're still finishing notes. The front desk left a stack of voicemails for the morning. A claim from three weeks ago came back denied for a missing modifier, and nobody noticed. Patient balances sit in a billing system someone logs into once a month.</p>
-<p>None of that is because your team isn't good. It's because the practice runs on a dozen tools that don't talk to each other, and your people are the glue between them. Every handoff is a code typed twice, a refill nobody saw, a patient who never got a call back.</p>
-<p>ARIYA replaces the glue. The scribe drafts the note while you talk. The claim is built from the signed note. Calls, texts and portal messages land on one timeline per patient, and AI agents answer when the office is closed. The owner sees the schedule, the money and the bills in one place.</p>
-<p>We move your data for free and train every role before go-live.</p>
-<p class="why-sign">The ARIYA team</p>
-</div></section>'''
+TOOLS15 = [("EHR", "#5B7BF0"), ("AI scribe", "#F7B6D2"), ("Billing system", "#CDBDF6"), ("Clearinghouse", "#AFC6FB"), ("Texting app", "#F8C2A2"),
+           ("Phone lines", "#F3DE74"), ("Fax", "#C9CED8"), ("Patient portal", "#A9D69B"), ("Online booking", "#F5B3C9"), ("Intake forms", "#CAF1FE"),
+           ("E‑prescribing", "#C9B8F4"), ("Supplement store", "#A9D69B"), ("Bill pay", "#F8C2A2"), ("Business bank", "#AFC6FB"), ("Spreadsheets", "#D7E8C8")]
+
+def letter(screen):
+    import math
+    tiles = ""
+    n = len(TOOLS15)
+    for i, (t, c) in enumerate(TOOLS15):
+        ang = -math.pi / 2 + 2 * math.pi * i / n
+        x = 50 + 44 * math.cos(ang); y = 50 + 41 * math.sin(ang)
+        r = ((i * 37) % 13) - 6
+        mx = (18, 50, 82)[i % 3]; my = 8 + 21 * (i // 3)
+        tiles += f'<li class="cl-t" style="--x:{x:.1f}%;--y:{y:.1f}%;--mx:{mx}%;--my:{my}%;--r:{r}deg;--i:{i};--c:{c}"><i aria-hidden="true"></i>{t}</li>'
+    return f'''<section class="fsec collapse-sec center"><div class="wrap">
+<h2><span class="u-block">Run your practice.</span> <span class="u-subtle">Not fifteen tools.</span></h2>
+<p class="subtext">Every tool below is another login, another copy of the patient and another bill.</p>
+<div class="cl" data-collapse>
+<div class="cl-seg" role="group" aria-label="Compare"><button type="button" class="cl-b" data-s="0" aria-pressed="true">Today: 15 tools</button><button type="button" class="cl-b" data-s="1" aria-pressed="false">With ARIYA: one</button></div>
+<div class="cl-stage"><ul class="cl-tiles" aria-label="Tools a typical practice runs today">{tiles}</ul><div class="cl-win">{screen("today", "(max-width: 900px) 80vw, 680px")}</div></div>
+<ul class="cl-out" aria-label="With ARIYA"><li>One login</li><li>One patient record</li><li>One bill</li></ul>
+</div></div></section>'''
 
 def _mini_note():
     return '''<div class="mui"><div class="mui-h"><span class="mav">EG</span><b>Eli Gomez</b><span class="mt">Sick visit · Room 3</span></div>
@@ -138,8 +150,8 @@ def roles(screen):
     panels = ""
     for i, (k, n, shot, h, now, items) in enumerate(ROLES):
         li = "".join(f"<li><span class=\"check\"></span>{x}</li>" for x in items)
-        panels += f'''<div class="rl-panel" role="tabpanel" id="rlp-{k}" aria-labelledby="rlt-{k}"{"" if i == 0 else " hidden"}><div class="rl-copy"><h3>{h}</h3><p class="rl-now"><b>Today:</b> {now}</p><p class="rl-with">With ARIYA:</p><ul>{li}</ul></div><div class="rl-shot">{screen(shot, "(max-width: 900px) 92vw, 620px")}</div></div>'''
+        panels += f'''<div class="rl-panel" role="tabpanel" id="rlp-{k}" aria-labelledby="rlt-{k}"{"" if i == 0 else " hidden"}><div class="rl-copy"><h3>{h}</h3><ul>{li}</ul></div><div class="rl-shot">{screen(shot, "(max-width: 900px) 92vw, 620px")}</div></div>'''
     return f'''<section class="fsec roles"><div class="wrap">
-<div class="center-head"><span class="stag">Built for your whole team</span><h2>Everyone in the practice gets their day back</h2><p class="subtext">Owners, providers, the front desk and billing all work from the same record, so each of them gets a simpler day. Pick a role.</p></div>
+<div class="center-head"><span class="stag">Built for your whole team</span><h2>Everyone in the practice gets their day back</h2><p class="subtext">Pick a role and see their screen.</p></div>
 <div class="rl" data-roles><div class="rl-tabs" role="tablist" aria-label="Roles in the practice">{tabs}</div>{panels}</div>
 </div></section>'''

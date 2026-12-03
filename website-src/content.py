@@ -4,8 +4,8 @@ BRAND = "ARIYA"
 
 HEADLINE = "Your whole practice, under one roof."
 KICKER = "Why run your practice on 15 platforms when you can run it on one?"
-SUBHEAD = ("ARIYA is the AI-native EHR, billing and patient CRM for independent practices. The note is drafted while you talk, "
-           "the claim is built from the note, and every call and text lands in one inbox. One login, one patient record, one bill.")
+SUBHEAD = ("The AI-native EHR, billing and patient CRM for independent practices. "
+           "One login, one patient record, one bill.")
 
 OFFERS = [
     ("Live walkthrough", "A product expert shows ARIYA on your own workflows."),
