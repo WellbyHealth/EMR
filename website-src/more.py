@@ -222,7 +222,7 @@ def build(g):
         badge = '<span class="st built">Built in</span>' if status == "built" else '<span class="st planned">Planned</span>'
         secs += f'<div class="ig"><h3>{E(name)}</h3><div class="ig-grid">{"".join(f"<div class=ig-item><b>{E(n)}</b><small>{E(d)}</small>{badge}</div>" for n, d in items)}</div></div>'
     body = head("Integrations", f"Most of what other platforms integrate is built into {BRAND}. For everything else, here's what's connected and what's planned.", [("Integrations", "/integrations")]) + f'<section class="band"><div class="wrap">{secs}<p class="note">"Planned" integrations are on our roadmap and are not available yet. The roadmap may change. Third-party names are trademarks of their owners and don\'t imply partnership.</p></div></section>{ctaband()}'
-    page("/integrations", f"Integrations: labs, eRx, payments, accounting and more | {BRAND}", body, f"See what's built into {BRAND} and which lab, e-prescribing, clearinghouse, payments, accounting and calendar integrations are planned.", crumbs=[("Integrations", "/integrations")], priority=0.6)
+    page("/integrations", f"EHR integrations: labs, eRx, payments and more | {BRAND}", body, f"See what's built into {BRAND} and which lab, e-prescribing, clearinghouse, payments, accounting and calendar integrations are planned.", crumbs=[("Integrations", "/integrations")], priority=0.6)
 
 
 def chat_kb(BRAND, CATEGORIES, SPECIALTIES, POSTS):
