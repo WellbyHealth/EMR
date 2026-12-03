@@ -47,7 +47,7 @@ FEAT = {
  "ops": [("ask", "Ask ARIYA"), ("agent", "Booking agent"), ("waitlist", "Waitlist fill"), ("noshow", "No-show follow-up"),
          ("owner", "Owner view"), ("inventory", "Lots and inventory"), ("po", "Purchase orders"), ("autoship", "Supplement auto-ship")],
  "rcm": [("elig", "Eligibility checks"), ("pa", "Prior auth"), ("claims", "Claims and ERAs"), ("denials", "Denial queue"),
-         ("superbill", "Superbills"), ("pay", "Text-to-pay"), ("card", "Cards on file"), ("member", "Memberships")],
+         ("superbill", "Superbills"), ("pay", "Online payments"), ("card", "Cards on file"), ("member", "Memberships")],
 }
 
 def _svg(k, cls="pg-ic", w=22):
@@ -58,12 +58,12 @@ V_EHR = '''<div class="pv pv-ehr"><div class="pv-top"><span class="pv-av">OK</sp
 <ul class="pv-lines"><li><span>A1c</span>7.1% <em>from 7.8%</em></li><li><span>BP</span>134/84</li><li><span>Dx</span><code>E11.9</code><code>R53.83</code></li></ul></div>'''
 
 V_INBOX = '''<div class="pv pv-inbox"><div class="pv-msg m1"><span class="pv-ch wa">WhatsApp</span><p>Can I bring my mom to the 3:40?</p></div>
-<div class="pv-msg m2"><span class="pv-ch vm">Voicemail · 0:41</span><p>“…calling about my refill for lisinopril…”</p></div>
+<div class="pv-msg m2"><span class="pv-ch vm">Voicemail · 0:41</span><p>“…can we move Thursday to the afternoon?”</p></div>
 <div class="pv-msg m3 me"><span class="pv-ch tx">Text · draft</span><p>Yes, she's welcome. Room 4 has two chairs.</p></div></div>'''
 
 V_OPS = '''<div class="pv pv-ops"><div class="pv-oh"><b>Today, before 9 am</b><span>ARIYA</span></div>
 <ul><li class="o1"><i></i>Filled the 2:15 cancellation from the waitlist<small>Priya Raman · new patient</small></li>
-<li class="o2"><i></i>Texted pay links to 4 patients<small>$1,382 open before next week</small></li>
+<li class="o2"><i></i>Sent confirm-your-visit texts to 11 patients<small>8 confirmed so far</small></li>
 <li class="o3"><i></i>Reordered A1c test cartridges<small>PO 1047 · waits for your OK</small></li></ul></div>'''
 
 V_RCM = '''<div class="pv pv-rcm"><div class="pv-oh"><b>CLM-2471 · Aetna</b><span>99214 · $168.40</span></div>
