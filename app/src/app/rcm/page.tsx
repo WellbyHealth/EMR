@@ -10,6 +10,7 @@ import { useQuery } from "@/lib/useQuery";
 import { date, money, uid } from "@/lib/format";
 import { callAi } from "@/lib/ai-client";
 import type { Claim, ClaimStatus } from "@/lib/types";
+import { BarList } from "@/components/charts";
 import { AiChip, Avatar, Drawer, Kpi, LiveTag, PageHead } from "@/components/ui";
 
 const COLS: { k: ClaimStatus; label: string; hint: string }[] = [
@@ -99,6 +100,17 @@ function Claims() {
           </button>
         ))}
       </div>
+      {denials.length > 0 && (
+        <div className="card" style={{ marginBottom: 16 }}>
+          <div className="ch"><h2>Why claims get denied</h2><span className="tiny muted">{denials.length} open denials · {money(denials.reduce((s, x) => s + x.billed, 0))}</span></div>
+          <BarList fmt={(v) => `${v} claim${v === 1 ? "" : "s"}`} rows={(() => {
+            const m: Record<string, number> = {};
+            denials.forEach((x) => { const k = x.denialReason ?? "Other"; m[k] = (m[k] ?? 0) + 1; });
+            return Object.entries(m).sort((a, b) => b[1] - a[1]).map(([k, v]) => ({ label: k, value: v, color: "var(--ariya-pastel-pink)" }));
+          })()} />
+          <p className="tiny muted" style={{ marginTop: 10 }}>ARIYA has a fix drafted for each one. Fixing the top reason prevents most repeat denials.</p>
+        </div>
+      )}
       <div className="kanban">
         {COLS.map((col) => {
           const items = data.claims.filter((x) => x.status === col.k);

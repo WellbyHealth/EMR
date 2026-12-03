@@ -6,10 +6,9 @@ import { useStore } from "@/lib/store";
 import { expensesLast, processingFee } from "@/lib/metrics";
 import { money } from "@/lib/format";
 import { Kpi, PageHead } from "@/components/ui";
+import { BarList, Columns, StackBar, Waterfall } from "@/components/charts";
 
 const DAY = 86400000;
-// Chart colors come from the ARIYA logo: the tile blue and the sky, lavender and pink of its gradient, each in a deep and a light step.
-const PALETTE = ["#3E5BD8", "#9DB8FF", "#8B6FE0", "#C9B6F5", "#D0558F", "#FFB8D2", "#1C2340", "#B9BECD"];
 
 export default function Owner() {
   const { data, ask } = useStore();
@@ -54,8 +53,6 @@ export default function Owner() {
     } else pays.forEach((p) => (mix[p.method === "Membership" ? "Memberships" : p.kind === "Dispensary order" ? "Dispensary" : p.method] = (mix[p.method === "Membership" ? "Memberships" : p.kind === "Dispensary order" ? "Dispensary" : p.method] ?? 0) + p.amount));
     const mixRows = Object.entries(mix).sort((a, b) => b[1] - a[1]);
     const mixTotal = mixRows.reduce((s, [, v]) => s + v, 0) || 1;
-    let acc = 0;
-    const donut = `conic-gradient(${mixRows.map(([, v], i) => { const a0 = (acc / mixTotal) * 360; acc += v; return `${PALETTE[i % PALETTE.length]} ${a0}deg ${(acc / mixTotal) * 360}deg`; }).join(", ")})`;
 
     // revenue lines
     const lines: Record<string, number> = { "Visits and copays": 0, Insurance: 0, Memberships: 0, Dispensary: 0 };
@@ -86,105 +83,89 @@ export default function Owner() {
     const fee = processingFee(pays);
     const aiNotes = data.patients.reduce((s, p) => s + p.notes.filter((n) => n.aiDrafted).length, 0);
     const aiBooked = data.appointments.filter((a) => (a.source.startsWith("ARIYA") || a.source === "Partner AI assistant") && inRange(a.start)).length;
-    return { revenue, expenses, cash, buckets, expectedVisits, mrr, billsDue, runRateSpend, booked: booked.length, mixRows, mixTotal, donut, lines, collRate, daysAR, aging, patientAR, prov, provMax, fee, aiNotes, aiBooked };
+    return { revenue, expenses, cash, buckets, expectedVisits, mrr, billsDue, runRateSpend, booked: booked.length, mixRows, mixTotal, lines, collRate, daysAR, aging, patientAR, prov, provMax, fee, aiNotes, aiBooked };
   }, [data, range]);
 
-  const bmax = Math.max(1, ...m.buckets.flatMap((b) => [b.inn, b.out]));
   const projected = m.cash + m.expectedVisits + m.mrr - m.billsDue - m.runRateSpend;
-  const lmax = Math.max(1, ...Object.values(m.lines));
+  const net = m.revenue - m.expenses;
+  const margin = Math.round((net / Math.max(1, m.revenue)) * 100);
 
   return (
     <div className="page stack s16">
-      <PageHead title="Owner view" sub="Cash, collections, and payer mix across every part of the practice, in one place.">
-        <div className="seg">
-          <button className={range === 14 ? "on" : ""} onClick={() => setRange(14)}>14 days</button>
-          <button className={range === 30 ? "on" : ""} onClick={() => setRange(30)}>30 days</button>
+      <PageHead title="Owner view" sub="How the practice is doing, one question at a time.">
+        <div className="seg" aria-label="Period">
+          <button className={range === 14 ? "on" : ""} aria-pressed={range === 14} onClick={() => setRange(14)}>14 days</button>
+          <button className={range === 30 ? "on" : ""} aria-pressed={range === 30} onClick={() => setRange(30)}>30 days</button>
         </div>
         <button className="btn peri" onClick={() => ask(`I'm the owner. In 5 bullets, how is the business doing over the last ${range} days: revenue, collections, payer mix, cash, and the one thing I should change?`)}>✦ Explain my numbers</button>
       </PageHead>
 
+      <h2 className="q-h">Are we profitable?<small>Last {range} days.</small></h2>
       <div className="grid g4">
-        <Kpi label={`Revenue, ${range} days`} value={money(m.revenue)} delta={`${money(m.revenue / range)} per day`} up />
-        <Kpi label={`Expenses, ${range} days`} value={money(m.expenses)} delta="Payroll, bills, and card spend" />
-        <Kpi label="Net" value={money(m.revenue - m.expenses)} delta={`${Math.round(((m.revenue - m.expenses) / Math.max(1, m.revenue)) * 100)}% margin`} up={m.revenue > m.expenses} />
-        <Kpi label="Cash on hand" value={money(m.cash)} delta={`Projected ${money(projected)} in 30 days`} up={projected > m.cash} />
+        <Kpi label="Revenue" value={money(m.revenue)} delta={`${money(m.revenue / range)} per day`} up />
+        <Kpi label="Expenses" value={money(m.expenses)} delta="Payroll, bills and card spend" />
+        <Kpi label="Net" value={money(net)} delta={`${margin}% margin`} up={net > 0} />
+        <Kpi label="Cash on hand" value={money(m.cash)} delta={`${data.accounts.length} accounts`} />
+      </div>
+      <div className="card">
+        <div className="ch"><h2>Money in and out</h2><span className="tiny muted">Net {money(net)} · {range === 30 ? "6-day" : "3.5-day"} periods</span></div>
+        <Columns label="Cash in and out by period" series={[{ name: "In", color: "var(--ariya-blue)" }, { name: "Out", color: "var(--ariya-pastel-peach)" }]} data={m.buckets.map((b) => ({ label: b.label, values: [b.inn, b.out] }))} height={190} />
+        <div className="cols-x net-row">{m.buckets.map((b) => <span key={b.label} className={b.inn - b.out >= 0 ? "up" : "down"}>{b.inn - b.out >= 0 ? "+" : "−"}{money(Math.abs(b.inn - b.out))}</span>)}</div>
       </div>
 
-      <div className="split">
-        <div className="card">
-          <div className="ch"><h2>Cash flow</h2><span className="row tiny"><i className="lg" style={{ background: "var(--peri)" }} />In <i className="lg" style={{ background: "var(--sand)", marginLeft: 8 }} />Out</span></div>
-          <div className="cf">
-            {m.buckets.map((b) => (
-              <div key={b.label} className="cfc" title={`${b.label}: in ${money(b.inn)}, out ${money(b.out)}`}>
-                <div className="cfb">
-                  <i style={{ height: `${(b.inn / bmax) * 100}%`, background: "var(--peri)" }} />
-                  <i style={{ height: `${(b.out / bmax) * 100}%`, background: "var(--sand)" }} />
-                </div>
-                <span className="tiny muted">{b.label}</span>
-              </div>
-            ))}
-          </div>
-          <div className="hr" />
-          <h4 style={{ marginBottom: 8 }}>Next 30 days</h4>
-          <div className="list small">
-            <div className="row sb"><span className="muted">{m.booked} booked visits, expected collections</span><span className="up b">+{money(m.expectedVisits)}</span></div>
-            {m.mrr > 0 && <div className="row sb"><span className="muted">Membership renewals</span><span className="up b">+{money(m.mrr)}</span></div>}
-            <div className="row sb"><span className="muted">Bills due</span><span className="down b">−{money(m.billsDue)}</span></div>
-            <div className="row sb"><span className="muted">Card spend at current pace</span><span className="down b">−{money(m.runRateSpend)}</span></div>
-            <div className="row sb"><span className="b">Projected cash</span><span className="b">{money(projected)}</span></div>
-          </div>
-        </div>
+      <h2 className="q-h">Will we have cash next month?<small>Today&apos;s cash, plus what is booked, minus what is due.</small></h2>
+      <div className="card">
+        <Waterfall start={{ label: "Cash today", value: m.cash }} endLabel="In 30 days" steps={[
+          { label: `${m.booked} booked visits`, value: m.expectedVisits },
+          ...(m.mrr > 0 ? [{ label: "Membership renewals", value: m.mrr }] : []),
+          { label: "Bills due", value: -m.billsDue },
+          { label: "Card spend at current pace", value: -m.runRateSpend },
+        ]} />
+      </div>
 
+      <h2 className="q-h">Where does the money come from?</h2>
+      <div className="grid g2">
         <div className="card">
           <div className="ch"><h2>{data.kind === "insurance" ? "Payer mix" : "How patients pay"}</h2><span className="tiny muted">{money(m.mixTotal)} collected</span></div>
-          <div className="mix">
-            <div className="donut" style={{ background: m.donut }}><span>{m.mixRows.length}<small>sources</small></span></div>
-            <div className="list small grow">
-              {m.mixRows.map(([k, v], i) => (
-                <div key={k} className="row sb"><span className="row"><i className="lg" style={{ background: PALETTE[i % PALETTE.length] }} />{k}</span><span>{Math.round((v / m.mixTotal) * 100)}% · {money(v)}</span></div>
-              ))}
+          <BarList share rows={(() => {
+            // Small sources fold into one row, so the chart shows what matters.
+            const big = m.mixRows.filter(([, v]) => v / m.mixTotal >= 0.02).slice(0, 5);
+            const rest = m.mixRows.filter((r) => !big.includes(r));
+            const restSum = rest.reduce((s2, [, v]) => s2 + v, 0);
+            return [...big.map(([k, v]) => ({ label: k, value: v })), ...(restSum > 0 ? [{ label: `${rest.length} more`, note: rest.map(([k]) => k).slice(0, 3).join(", ") + (rest.length > 3 ? "…" : ""), value: restSum }] : [])];
+          })()} />
+        </div>
+        <div className="card">
+          <div className="ch"><h2>Revenue by line</h2></div>
+          <BarList share rows={Object.entries(m.lines).filter(([, v]) => v > 0).sort((a, b) => b[1] - a[1]).map(([k, v]) => ({ label: k, value: v }))} />
+        </div>
+      </div>
+
+      <h2 className="q-h">Who still owes us?</h2>
+      <div className="grid g2">
+        {data.kind === "insurance" && (
+          <div className="card">
+            <div className="ch"><h2>Open claims by age</h2><Link href="/rcm" className="btn sm">Billing</Link></div>
+            <StackBar label="Open claims by age" parts={m.aging.map((a, i) => ({ label: a.l, value: a.v, color: ["var(--ariya-blue)", "var(--ariya-pastel-butter)", "var(--ariya-pastel-peach)"][i] }))} />
+            <div className="list small" style={{ marginTop: 12 }}>
+              <div className="row sb"><span className="muted">Collection rate (of allowed)</span><span className="b">{Math.round(m.collRate * 100)}%</span></div>
+              <div className="row sb"><span className="muted">Days to payment</span><span className="b">{m.daysAR.toFixed(1)} days</span></div>
             </div>
           </div>
+        )}
+        <div className="card">
+          <div className="ch"><h2>Patient balances</h2><Link href="/rcm" className="btn sm">Collect</Link></div>
+          <div className="kpi"><span className="v">{money(m.patientAR)}</span><span className="l">owed by {data.patients.filter((p) => p.balance > 0).length} {data.kind === "vet" ? "clients" : "patients"}</span></div>
+          <div style={{ marginTop: 12 }}>
+            <BarList rows={data.patients.filter((p) => p.balance > 0).sort((a, b) => b.balance - a.balance).slice(0, 4).map((p) => ({ label: p.pet ? p.pet.owner : p.name, value: p.balance, color: "var(--ariya-pastel-peach)" }))} />
+          </div>
         </div>
       </div>
 
-      <div className="grid g3">
-        <div className="card">
-          <h2>Collections</h2>
-          <div className="list small">
-            {data.kind === "insurance" && <div className="row sb"><span className="muted">Collection rate (of allowed)</span><span className="b">{Math.round(m.collRate * 100)}%</span></div>}
-            {data.kind === "insurance" && <div className="row sb"><span className="muted">Days to payment</span><span className="b">{m.daysAR.toFixed(1)} days</span></div>}
-            <div className="row sb"><span className="muted">Patient balances owed</span><Link href="/rcm" className="b">{money(m.patientAR)}</Link></div>
-            {data.kind === "insurance" && m.aging.map((a) => <div key={a.l} className="row sb"><span className="muted">Open claims, {a.l}</span><span>{money(a.v)}</span></div>)}
-          </div>
-        </div>
-        <div className="card">
-          <h2>Revenue by line</h2>
-          <div className="stack">
-            {Object.entries(m.lines).filter(([, v]) => v > 0).map(([k, v]) => (
-              <div key={k}>
-                <div className="row sb small"><span>{k}</span><span className="b">{money(v)}</span></div>
-                <div className="bar"><i style={{ width: `${(v / lmax) * 100}%` }} /></div>
-              </div>
-            ))}
-          </div>
-        </div>
-        <div className="card">
-          <h2>What ARIYA costs and saves</h2>
-          <div className="list small">
-            <div className="row sb"><span className="muted">Payment fees ({range} days)</span><span className="b">{money(m.fee)}</span></div>
-            <div className="row sb"><span className="muted">Visits booked by AI agents</span><span className="b">{m.aiBooked}</span></div>
-            <div className="row sb"><span className="muted">Notes drafted by AI scribe</span><span className="b">{m.aiNotes} (~{Math.round((m.aiNotes * 11) / 60)} hrs)</span></div>
-            <div className="row sb"><span className="muted">Separate tools replaced</span><span className="b">EMR, RCM, CRM, phones, eRx, AP</span></div>
-          </div>
-          <p className="tiny muted" style={{ marginTop: 8 }}>Fees are 2.9% + 30¢ on patient card payments, with no separate processor or software subscriptions.</p>
-        </div>
-      </div>
-
+      <h2 className="q-h">How is each provider doing?</h2>
       <div className="card pad0 tw" tabIndex={0} role="region" aria-label="Providers">
-        <div className="ch" style={{ padding: "16px 18px 4px" }}><h2>Providers, {range} days</h2></div>
         <table className="t resp">
-          <thead><tr><th>Provider</th><th className="right">Visits</th><th className="right">Revenue</th><th className="right">Per visit</th><th style={{ width: "34%" }} /></tr></thead>
+          <thead><tr><th>Provider</th><th className="right">Visits</th><th className="right">Revenue</th><th className="right">Per visit</th><th style={{ width: "34%" }}><span className="sr">Share</span></th></tr></thead>
           <tbody>
             {m.prov.map((p) => (
               <tr key={p.id}>
@@ -192,11 +173,19 @@ export default function Owner() {
                 <td className="right">{p.visits}</td>
                 <td className="right">{money(p.rev)}</td>
                 <td className="right">{money(p.per)}</td>
-                <td><div className="bar"><i style={{ width: `${(p.rev / m.provMax) * 100}%`, background: p.color }} /></div></td>
+                <td><div className="bl-track"><i style={{ display: "block", height: "100%", width: `${(p.rev / m.provMax) * 100}%`, background: p.color }} /></div></td>
               </tr>
             ))}
           </tbody>
         </table>
+      </div>
+
+      <h2 className="q-h">What does ARIYA cost and save?</h2>
+      <div className="grid g4">
+        <Kpi label={`Payment fees, ${range} days`} value={money(m.fee)} delta="2.9% + 30¢ per card payment" />
+        <Kpi label="Visits booked by AI agents" value={String(m.aiBooked)} delta={`Last ${range} days`} up />
+        <Kpi label="Notes drafted by AI scribe" value={String(m.aiNotes)} delta={`~${Math.round((m.aiNotes * 11) / 60)} provider hours saved`} up />
+        <Kpi label="Separate tools replaced" value="6" delta="EMR, RCM, CRM, phones, eRx, AP" />
       </div>
     </div>
   );

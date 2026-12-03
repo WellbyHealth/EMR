@@ -683,8 +683,7 @@ th .sort { min-height: 28px; padding: 4px 0 }
    ===================================================================== */
 :root {
   --white: var(--ariya-bg); --paper: var(--ariya-bg); --cream: var(--ariya-band); --sand: #EEF1F6;
-  /* --ariya-mute passes AA only on pure white; the app sets helper text on grey and glass surfaces, so it uses one step darker */
-  --ink: var(--ariya-ink); --ink2: var(--ariya-ink-2); --mute: #666B7E; --line: var(--ariya-line); --line2: #D9DCE8;
+  --ink: var(--ariya-ink); --ink2: var(--ariya-ink-2); --mute: var(--ariya-mute); --line: var(--ariya-line); --line2: #D9DCE8;
   --on-night: var(--ariya-on-ink); --on-night2: var(--ariya-on-ink-2);
   --night: var(--ariya-ink); --night2: #232B4D; --on-night: #F2F3F7; --on-night2: #A5AABB;
   --blue: var(--ariya-blue); --act: var(--ariya-action); --act2: var(--ariya-action-hover); --tint: var(--ariya-tint);
@@ -790,3 +789,38 @@ body { background: var(--cream) }
 .nav a { padding: 6px 10px }
 .nav h5 { margin-top: 12px }
 .ch { flex-wrap: wrap }
+.nav .ask-row { margin-bottom: 4px; background: rgba(255, 255, 255, .7); box-shadow: 0 0 0 1px rgba(26, 32, 53, .06) }
+.nav .ask-row:hover { background: #fff }
+
+/* Charts (components/charts.tsx): one style everywhere */
+.barlist { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px }
+.bl-top { display: flex; justify-content: space-between; gap: 10px; font-size: 14px; margin-bottom: 5px }
+.bl-v { font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums }
+.bl-track, .wf-track, .sb-track { position: relative; display: block; height: 10px; border-radius: 6px; background: var(--sand); overflow: hidden }
+.bl-track i { display: block; height: 100%; border-radius: 6px }
+.cols { margin: 0 }
+.legend, .sb-legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12.5px; color: var(--ink2); margin-bottom: 10px }
+.legend i, .sb-legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: -1px }
+.cols-plot { display: flex; align-items: flex-end; gap: 10px; border-bottom: 1px solid var(--line) }
+.col { flex: 1; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 4px; min-width: 0 }
+.col-v { font-size: 11.5px; font-weight: 600; color: var(--ink); white-space: nowrap; min-height: 14px; font-variant-numeric: tabular-nums }
+.col-bars { flex: 1; width: 100%; display: flex; align-items: flex-end; justify-content: center; gap: 3px; max-height: calc(100% - 18px) }
+.col-bars i { display: block; flex: 1; max-width: 34px; border-radius: 5px 5px 2px 2px }
+.cols-x { display: flex; gap: 10px; margin-top: 6px } .cols-x span { flex: 1; text-align: center; font-size: 12px; color: var(--mute); white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+.cols-x span.b { color: var(--ink) }
+.stack-bar { margin: 0 } .sb-track { height: 14px; display: flex; gap: 2px; background: transparent }
+.sb-track i { display: block; height: 100%; border-radius: 4px }
+.sb-legend { margin: 10px 0 0 } .sb-legend b { font-weight: 600; color: var(--ink) }
+.wf { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px }
+.wf li { display: grid; grid-template-columns: minmax(120px, 1.1fr) 2fr auto; gap: 12px; align-items: center; font-size: 14px }
+.wf-track { background: var(--cream) } .wf-track i { position: absolute; top: 0; bottom: 0; border-radius: 4px }
+.wf .wf-total .wf-track i { background: var(--ariya-blue) } .wf .wf-up .wf-track i { background: var(--ariya-pastel-green) } .wf .wf-down .wf-track i { background: var(--ariya-pastel-peach) }
+.wf-v { font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; min-width: 80px }
+.wf .wf-total .wf-l, .wf .wf-total .wf-v { font-weight: 700 }
+.wf .wf-up .wf-v { color: var(--ok) } .wf .wf-down .wf-v { color: var(--bad) }
+.q-h { font-size: 22px; font-weight: 700; letter-spacing: -.02em; margin: 10px 0 -4px }
+.q-h small { display: block; font-size: 14px; font-weight: 400; color: var(--mute); letter-spacing: 0; margin-top: 4px }
+@media (max-width: 760px) { .wf li { grid-template-columns: 1fr auto; } .wf-track { grid-column: 1 / -1; grid-row: 2 } .cols-plot, .cols-x { gap: 5px } .q-h { font-size: 20px } }
+.net-row { margin-top: 4px } .net-row span { font-size: 12px; font-weight: 600; color: inherit } .net-row .up { color: var(--ok) } .net-row .down { color: var(--bad) }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap }
+.t th.right { text-align: right }
