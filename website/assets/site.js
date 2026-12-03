@@ -275,3 +275,16 @@ addEventListener('keydown', e => {
     if ('IntersectionObserver' in window) new IntersectionObserver(([e]) => { if (e.isIntersecting) loop(); else clearTimeout(t); }, { threshold: .5 }).observe(root.querySelector('.cl-stage'));
   });
 }
+{
+  // feature explorer: auto-advances while in view until someone picks a feature
+  document.querySelectorAll('[data-explore]').forEach(root => {
+    const items = [...root.querySelectorAll('.ex-i')], scr = [...root.querySelectorAll('.ex-s')];
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let cur = 0, timer = null, touched = false;
+    const show = i => { cur = i; items.forEach((b, j) => b.setAttribute('aria-pressed', String(i === j))); const sh = items[i].dataset.shot; scr.forEach(s => s.classList.toggle('on', s.dataset.shot === sh)); };
+    const restart = () => { root.classList.remove('auto'); void root.offsetWidth; root.classList.add('auto'); };
+    const start = () => { if (touched || reduce) return; clearInterval(timer); restart(); timer = setInterval(() => { if (!document.hidden) { show((cur + 1) % items.length); restart(); } }, 5000); };
+    items.forEach((b, i) => b.addEventListener('click', () => { touched = true; clearInterval(timer); root.classList.remove('auto'); show(i); }));
+    if ('IntersectionObserver' in window) new IntersectionObserver(([e]) => { e.isIntersecting ? start() : (clearInterval(timer), root.classList.remove('auto')); }, { threshold: .4 }).observe(root);
+  });
+}
