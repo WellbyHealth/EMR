@@ -175,7 +175,7 @@ export function generate(specialty: SpecialtyId): PracticeData {
     if (i === 1) msgs.push({ id: id("m"), dir: "internal", channel: "note", author: team[0], body: "Checked the schedule, Tue 3:15 or Wed 10:00 are open.", at: daysAgo(0, 8, 2) });
     msgs.push({ id: id("m"), dir: "in", channel: m.channel, author: isVet ? pt.pet!.owner : pt.name, body: m.body, at });
     threads.push({
-      id: id("th"), patientId: pt.id, subject: m.subject, messages: msgs, unread: i < 4, status: "open",
+      id: id("th"), patientId: pt.id, subject: m.subject, messages: msgs, unread: i < 4 || !!m.priority, status: "open",
       assignee: m.subject.toLowerCase().includes("bill") || m.subject.toLowerCase().includes("superbill") || m.subject.toLowerCase().includes("claim") ? "Billing" : m.priority ? "Nursing" : "Front desk",
       priority: m.priority ?? "normal",
     });

@@ -1,4 +1,4 @@
-import type { PracticeKind, Provider, SpecialtyId, VisitType } from "./types";
+import type { Channel, PracticeKind, Provider, SpecialtyId, VisitType } from "./types";
 
 export interface SpecialtyConfig {
   id: SpecialtyId;
@@ -15,7 +15,7 @@ export interface SpecialtyConfig {
   products: { name: string; category: string; price: number }[];
   rx: { drug: string; sig: string; qty: string }[];
   vendors: { vendor: string; category: string; amount: number }[];
-  inbound: { channel: "sms" | "email" | "voicemail" | "portal" | "call" | "chat"; subject: string; body: string; priority?: "high" }[];
+  inbound: { channel: Exclude<Channel, "note">; subject: string; body: string; priority?: "high" }[];
   transcript: string[];
   segments: { name: string; goal: string; message: string }[];
   species?: { species: string; breeds: string[] }[];
@@ -82,6 +82,8 @@ export const SPECIALTIES: Record<SpecialtyId, SpecialtyConfig> = {
       { vendor: "Stericycle", category: "Medical waste", amount: 189 },
     ],
     inbound: [
+      { channel: "whatsapp", subject: "Travel vaccines", body: "Hola! I'm traveling to Colombia in three weeks. Do I need any vaccines before I go, and can I get them at your office?" },
+      { channel: "chat", subject: "New patient question", body: "Are you accepting new patients? I just moved here and have Blue Cross PPO." },
       { channel: "sms", subject: "Lab results", body: "Hi, are my lab results back yet? I did the blood draw on Monday." },
       { channel: "voicemail", subject: "Reschedule", body: "Hi this is calling to move my Thursday appointment, something came up at work. Any afternoon next week works. Thanks." },
       { channel: "portal", subject: "Refill request", body: "I'm almost out of my lisinopril, can you send a refill to the CVS on Main?" },
@@ -159,6 +161,8 @@ export const SPECIALTIES: Record<SpecialtyId, SpecialtyConfig> = {
       { vendor: "Cutera", category: "Laser lease", amount: 2950 },
     ],
     inbound: [
+      { channel: "whatsapp", subject: "Mole check photo", body: "Sending a photo of the mole on my back you looked at in May. It looks a little darker to me. Should I come in sooner?" },
+      { channel: "chat", subject: "Acne consult", body: "Do you take new patients for acne? My son is 16 and nothing over the counter is working." },
       { channel: "portal", subject: "Biopsy results", body: "Hi, it's been a week since my biopsy. Are the results back?" },
       { channel: "sms", subject: "Photo of rash", body: "The rash on my arm is spreading after starting the new cream. Should I stop it? I can send a photo.", priority: "high" },
       { channel: "voicemail", subject: "Prior auth", body: "Calling about my Dupixent, the pharmacy says it needs a prior authorization from your office." },
@@ -233,6 +237,8 @@ export const SPECIALTIES: Record<SpecialtyId, SpecialtyConfig> = {
       { vendor: "Meta Ads", category: "Marketing", amount: 2400 },
     ],
     inbound: [
+      { channel: "whatsapp", subject: "Bridal package", body: "Hi! My wedding is June 14. Can you put together a skin plan for me and my two bridesmaids?" },
+      { channel: "instagram", subject: "Instagram DM: lip filler", body: "Saw your before and after post! How much is half a syringe of lip filler and do you have anything next week?" },
       { channel: "sms", subject: "Membership credit", body: "Can I use my membership credit for lip filler or only Botox?" },
       { channel: "chat", subject: "Booking via website chat", body: "Hi! Do you have anything Saturday for a HydraFacial? First time." },
       { channel: "email", subject: "Bruising", body: "I have a small bruise near my lip from Tuesday's filler. Is that normal? It's not painful.", priority: "high" },
@@ -308,6 +314,8 @@ export const SPECIALTIES: Record<SpecialtyId, SpecialtyConfig> = {
       { vendor: "Empower Pharmacy", category: "IV supplies", amount: 1890 },
     ],
     inbound: [
+      { channel: "whatsapp", subject: "Protocol while traveling", body: "I'm in Lisbon for two weeks. Should I keep taking the methylated B complex and magnesium on the same schedule with the time change?" },
+      { channel: "chat", subject: "Hormone testing", body: "Do you offer a DUTCH hormone test? Is it covered by membership?" },
       { channel: "portal", subject: "Supplement question", body: "Should I take the iron with or without food? It's upsetting my stomach a bit." },
       { channel: "email", subject: "Superbill for HSA", body: "Can you send me a superbill for my last two visits? I want to submit to my insurance for out-of-network reimbursement." },
       { channel: "sms", subject: "Lab kit", body: "My GI-MAP kit arrived. Do I need to stop the probiotic before collecting?" },
@@ -382,6 +390,8 @@ export const SPECIALTIES: Record<SpecialtyId, SpecialtyConfig> = {
       { vendor: "MedVet Specialty", category: "Referrals", amount: 860 },
     ],
     inbound: [
+      { channel: "whatsapp", subject: "Video of limping", body: "Sending a video. She's been limping on her back left leg since this morning. She's still eating. Does she need to come in today?", priority: "high" },
+      { channel: "chat", subject: "Puppy vaccines", body: "Just adopted a 9 week old puppy! What vaccines does she need and do you have a puppy package?" },
       { channel: "sms", subject: "Post-op question", body: "Biscuit is licking his stitches a lot tonight. Should I put the cone back on?", priority: "high" },
       { channel: "voicemail", subject: "Boarding vaccines", body: "Hi, we're boarding Luna next month and the kennel needs proof of vaccines. Can you email the records?" },
       { channel: "portal", subject: "Food recommendation", body: "Max has gained some weight. Is there a food you recommend for weight loss?" },

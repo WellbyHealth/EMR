@@ -6,7 +6,7 @@ import { SPECIALTIES } from "./specialties";
 import type { PracticeData, SpecialtyId } from "./types";
 import { BrandIcon } from "@/components/Brand";
 
-const VERSION = 5;
+const VERSION = 6;
 const keyFor = (s: SpecialtyId) => `ariya:v${VERSION}:${s}`;
 const SPEC_KEY = `ariya:v${VERSION}:specialty`;
 
@@ -20,9 +20,14 @@ interface Store {
   setAskOpen: (v: boolean) => void;
   askSeed: string;
   ask: (q: string) => void;
-  toast: (msg: string) => void;
+  /** Short confirmation at the bottom of the screen, optionally with one action such as Undo. */
+  toast: (msg: string, action?: ToastAction) => void;
   toastMsg: string;
+  toastAction: ToastAction | null;
+  dismissToast: () => void;
 }
+
+export type ToastAction = { label: string; run: () => void };
 
 const Ctx = createContext<Store | null>(null);
 
@@ -66,6 +71,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   const [askOpen, setAskOpen] = useState(false);
   const [askSeed, setAskSeed] = useState("");
   const [toastMsg, setToastMsg] = useState("");
+  const [toastAction, setToastAction] = useState<ToastAction | null>(null);
   // Latest practice and type, so switching practice types can save the one being left first.
   const latest = useRef<{ data: PracticeData | null; specialty: SpecialtyId | null }>({ data: null, specialty: null });
   useEffect(() => { latest.current = { data, specialty }; }, [data, specialty]);
@@ -121,10 +127,17 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     setData(generate(specialty));
   }, [specialty]);
 
-  const toast = useCallback((msg: string) => {
+  const toast = useCallback((msg: string, action?: ToastAction) => {
     setToastMsg(msg);
-    window.setTimeout(() => setToastMsg((m) => (m === msg ? "" : m)), 3200);
+    setToastAction(action ?? null);
+    // Toasts with an action stay longer, so there is time to press Undo.
+    window.setTimeout(() => setToastMsg((m) => {
+      if (m !== msg) return m;
+      setToastAction(null);
+      return "";
+    }), action ? 6000 : 3200);
   }, []);
+  const dismissToast = useCallback(() => { setToastMsg(""); setToastAction(null); }, []);
 
   const ask = useCallback((q: string) => {
     setAskSeed(q + "\u0000" + Date.now());
@@ -132,8 +145,8 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const value = useMemo(
-    () => (data && specialty ? { data, specialty, setSpecialty, update, reset, askOpen, setAskOpen, askSeed, ask, toast, toastMsg } : null),
-    [data, specialty, setSpecialty, update, reset, askOpen, askSeed, ask, toast, toastMsg],
+    () => (data && specialty ? { data, specialty, setSpecialty, update, reset, askOpen, setAskOpen, askSeed, ask, toast, toastMsg, toastAction, dismissToast } : null),
+    [data, specialty, setSpecialty, update, reset, askOpen, askSeed, ask, toast, toastMsg, toastAction, dismissToast],
   );
 
   if (!value) {

@@ -525,3 +525,53 @@ input.in:focus, select.in:focus, textarea.in:focus { border-color: var(--act); b
 }
 :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible { outline: 2px solid var(--act); outline-offset: 2px }
 td.empty { padding: 28px 16px; color: var(--mute) }
+
+/* =====================================================================
+   UX pass 2 (Dec 2026): every channel in the Inbox, empty states, undo
+   ===================================================================== */
+.empty-state { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px; padding: 32px 16px; color: var(--ink) }
+.empty-state p { max-width: 340px }
+.empty-state .btn { margin-top: 6px }
+.es-ico { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--tint); color: var(--act); margin-bottom: 4px }
+.pill .pill-ico { width: 12px; height: 12px; margin-left: -2px }
+.ul:hover { text-decoration: underline }
+.toast { display: flex; align-items: center; gap: 14px; border-radius: 10px }
+.toast-act { background: none; border: 0; color: #AFC2FF; font-weight: 600; padding: 4px 2px; min-height: 32px }
+.toast-act:hover { text-decoration: underline }
+
+/* inbox: channel bar on top, then list / conversation / patient */
+.inbox-page { display: flex; flex-direction: column; height: calc(100vh - 65px); min-height: 0 }
+.inbox-page .inbox { height: auto; flex: 1; min-height: 0 }
+.inbox-top { background: #fff; border-bottom: 1px solid var(--line); padding: 14px 20px 0 }
+.inbox-title h1 { font-size: 22px; font-weight: 500 }
+.chbar { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; margin-top: 10px }
+.chbar::-webkit-scrollbar { display: none }
+.chbar button { flex: none; display: inline-flex; align-items: center; gap: 7px; background: none; border: 0; border-bottom: 2px solid transparent; padding: 9px 10px 11px; font-size: 14px; font-weight: 500; color: var(--mute); white-space: nowrap }
+.chbar button:hover { color: var(--ink) }
+.chbar button.on { color: var(--ink); border-bottom-color: var(--act) }
+.chbar button.on .ico { color: var(--act) }
+.chbar .ico { width: 16px; height: 16px }
+.chbar .cnt { min-width: 20px; height: 20px; padding: 0 6px; border-radius: 6px; background: var(--cream); color: var(--ink2); font-size: 11.5px; font-weight: 600; display: inline-grid; place-items: center }
+.chbar .cnt.new { background: var(--act); color: #fff }
+.list-filters { padding: 12px 14px; border-bottom: 1px solid var(--line); position: sticky; top: 0; background: var(--paper); z-index: 1 }
+.list-filters .seg { max-width: 100% }
+.thr.urgent { box-shadow: inset 3px 0 0 var(--bad) }
+.thr.urgent.on { box-shadow: inset 3px 0 0 var(--bad) }
+.thr .dot-new { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--act); margin-right: 6px; vertical-align: 1px }
+.ch-ico .ico { width: 12px; height: 12px }
+.reply-ch { max-width: 100% }
+.reply-ch button { display: inline-flex; align-items: center; gap: 6px }
+.in.assign { width: 140px; padding: 6px 10px }
+@media (max-width: 1279px) { .inbox-page .inbox { grid-template-columns: 320px minmax(0, 1fr) } }
+@media (min-width: 761px) and (max-width: 1023px) { .inbox-page .inbox { grid-template-columns: 280px minmax(0, 1fr) } }
+@media (max-width: 760px) {
+  .inbox-page { height: calc(100dvh - 57px - 64px - env(safe-area-inset-top) - env(safe-area-inset-bottom)) }
+  .inbox-page .inbox { grid-template-columns: minmax(0, 1fr) }
+  .inbox-page.has-sel .inbox-top { display: none }
+  .inbox-top { padding: 12px 14px 0 }
+  .chbar { margin: 8px -14px 0; padding: 0 10px }
+  .chbar button { padding: 8px 8px 10px; font-size: 13.5px }
+  .conv-head .in.assign { width: 118px }
+  .conv-head > .row:last-child { width: 100%; justify-content: flex-end }
+  .toast { border-radius: 10px; justify-content: center }
+}
