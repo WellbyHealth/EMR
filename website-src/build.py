@@ -341,6 +341,14 @@ CAT_SPECS = {"ehr": ["primary-care", "internal-medicine", "pediatrics", "behavio
              "ops-finance": ["med-spa", "dental", "urgent-care", "veterinary", "orthopedics", "plastic-surgery"],
              "ai-assistant": ["primary-care", "urgent-care", "med-spa", "pediatrics", "dental", "behavioral-health"]}
 
+# product screen for each feature in the explorer, in the order of CATEGORIES[...]["features"]
+FEAT_SHOT = {"ehr": ["visit", "chart", "chart", "schedule", "today", "visit"],
+             "rcm": ["schedule", "rcm", "rcm", "rcm", "inbox", "owner"],
+             "crm": ["inbox", "inbox", "crm", "crm", "crm", "chart"],
+             "dispensing": ["pharmacy", "pharmacy", "pharmacy", "chart", "pharmacy", "finance"],
+             "ops-finance": ["finance", "finance", "finance", "finance", "owner", "owner"],
+             "ai-assistant": ["ask", "schedule", "ask", "today", "ask", "owner", "owner"]}
+
 # app screens per platform page: (laptop, phone)
 CAT_SHOT = {"ehr": ("visit", "chart"), "rcm": ("rcm", "rcm"), "crm": ("inbox", "crm"), "dispensing": ("pharmacy", "pharmacy"),
             "ops-finance": ("finance", "owner"), "ai-assistant": ("ask", "ask")}
@@ -352,14 +360,12 @@ def category(c):
     for i, (n, d) in enumerate(c["features"]):
         feats += f'<div class="pain"><h3 class="h4">{E(n)}</h3><p class="muted" style="margin-top:8px">{E(d)}</p></div>'
     body = f'''
-<section class="phead"><div class="wrap"><div><div class="crumbs"><a href="/">Home</a> / Platform</div><h1 style="font-size:clamp(38px,5vw,60px)">{E(c["name"])}</h1><p class="kicker" style="font-size:22px;color:var(--teal2);margin-top:14px">{E(c["short"])}</p><p class="lead">{E(c["lead"])}</p>
+<section class="phead"><div class="wrap"><div><div class="crumbs"><a href="/">Home</a> / Platform</div><h1 style="font-size:clamp(38px,5vw,60px)">{E(c["name"])}</h1><p class="kicker" style="font-size:22px;color:var(--teal2);margin-top:14px">{E(c["short"])}</p><p class="lead">{E(c["lead"].split(". ")[0])}.</p>
 <div class="btn-row"><a class="btn btn-cta" href="/demo">Book a demo</a><a class="btn btn-ghost" href="/try">Try the demo</a></div></div>
 <div class="stage shot-stage t-{c["slug"]}"><img class="stage-art" src="{img("clay-" + c["slug"], 720)}" alt="" decoding="async" width="720" height="540">{screen(CAT_SHOT[c["slug"]][0], "(max-width: 860px) 86vw, 560px")}</div></div></section>
-<section class="band"><div class="wrap"><div class="feat"><div class="stack"><h2>Sound familiar?</h2><p class="lead">{E(c["problem"])}</p></div>
-<div>{player([(s, cap) for s, cap in zip(shots, ["See it in action", "Connected to the patient timeline", "Ask ARIYA about it"])], c["name"] + " walkthrough", real=True)}</div></div></div></section>
-<section class="band cream"><div class="wrap"><h2>What's included</h2><div class="pains" style="margin-top:32px">{feats}</div></div></section>
+<section class="fsec center"><div class="wrap"><span class="stag">What's included</span><h2>{E(c["short"])}, feature by feature</h2><p class="subtext">{E(c["problem"].split(". ")[0])}. Not anymore.</p>{fs.explorer([(E(n), E(d), FEAT_SHOT[c["slug"]][k]) for k, (n, d) in enumerate(c["features"])], screen, c["name"] + " features")}</div></section>
 <section class="band"><div class="wrap"><h2>Popular with</h2><p class="lead" style="margin-top:10px">Specialties that lean on {E(c["name"].lower() if c["slug"] != "ehr" else "the EHR")} every day.</p><div class="chips" style="margin-top:20px">{"".join(f'<a class="chip" href="/specialties/{k}">{E(next(x["name"] for x in SPECIALTIES if x["slug"] == k))}</a>' for k in CAT_SPECS[c["slug"]])}<a class="chip more" href="/specialties">All specialties</a></div></div></section>
-<section class="band"><div class="wrap"><div class="feat rev"><div class="stack"><h2>Under one roof with the rest</h2><p class="lead">{E(c["name"])} is one part of {BRAND}. Every other part sees the same patient and the same data.</p><div class="chips" style="margin-top:18px">{others}</div></div><div class="dv-pad">{screen("chart", "(max-width: 860px) 86vw, 560px")}</div></div></div></section>
+<section class="band"><div class="wrap"><div class="feat rev"><div class="stack"><h2>Under one roof with the rest</h2><p class="lead">Same patient, same record, no re-keying.</p><div class="chips" style="margin-top:18px">{others}</div></div><div class="dv-pad">{screen("chart", "(max-width: 860px) 86vw, 560px")}</div></div></div></section>
 <section class="band cream"><div class="wrap" style="max-width:900px"><h2>{E(c["name"])} FAQ</h2><div class="faq" style="margin-top:20px">{"".join(f"<details><summary>{E(q)}</summary><p>{E(a)}</p></details>" for q, a in CAT_FAQ[c["slug"]])}</div></div></section>
 {ctaband()}'''
     t, d = CAT_SEO[c["slug"]]
@@ -405,7 +411,7 @@ def specialty(s):
 <section class="band"><div class="wrap"><h2>Sound familiar?</h2><div class="pains" style="margin-top:28px">{pains}</div></div></section>
 <section class="band cream"><div class="wrap"><div class="feat"><div class="stack"><h2>Built for how {E(s["name"].split(" and ")[0].lower())} works</h2><ul>{wf}<li><span><b>Getting paid:</b> {money}</span></li></ul><p style="margin-top:20px"><a class="arrow" href="/try">Try the {E(s["name"].lower())} demo</a></p><p class="muted" style="margin-top:8px">Switching from another system? See <a href="/switch">how free migration works</a> or <a href="/compare">compare {BRAND} with other platforms</a>.</p></div>
 <div>{player([("scribe","The scribe writes your " + s["name"].lower() + " note"),("timeline","Every visit, message and payment in one timeline"),("claims" if not s["cash"] else "payment","Getting paid, automatically"),("assistant","Ask ARIYA about your practice")], s["name"] + " walkthrough")}</div></div></div></section>
-<section class="band"><div class="wrap"><h2>Everything under one roof</h2><div class="grid g3" style="margin-top:28px">{cards}</div></div></section>
+<section class="fsec center"><div class="wrap"><span class="stag">Everything under one roof</span><h2>One platform for your whole {E(s["name"].split(" and ")[0].lower() if s["slug"] != "ent" else "ENT")} practice</h2>{fs.explorer([(E(CAT[k]["name"]), E(CAT[k]["short"]), CAT_SHOT[k][0]) for k in cats], screen, "ARIYA products")}<div class="chips c" style="margin-top:32px">{"".join(f'<a class="chip" href="/platform/{k}">{E(CAT[k]["name"])}</a>' for k in cats)}</div></div></section>
 <section class="band cream"><div class="wrap"><h3>Related specialties</h3><div style="margin-top:22px">{spec_tiles(rel)}</div></div></section>
 <section class="band"><div class="wrap"><h2>Guides for {E(s["name"].lower() if s["slug"]!="ent" else s["name"])} practices</h2><div class="pgrid" style="margin-top:24px">{"".join(post_card(p) for p in spec_posts(s))}</div></div></section>
 <section class="band cream"><div class="wrap" style="max-width:900px"><h2>{E(s["name"])} software FAQ</h2><div class="faq" style="margin-top:20px">{spec_faq(s)}</div></div></section>
@@ -493,14 +499,13 @@ def pricing_page():
     page("/pricing", f"EHR and practice software pricing | {BRAND}", body, "Simple per-provider pricing for the whole practice platform: EHR and scribe, billing, CRM, dispensing, finance and AI assistant. Free migration and a 14-day trial.", crumbs=[("Pricing", "/pricing")], priority=0.8)
 
 def switch_page():
-    body = f'''<section class="phead"><div class="wrap"><div><h1 style="font-size:clamp(38px,5vw,60px)">Switch EHRs for free. We do the work.</h1><p class="lead">Moving off your EHR, billing service and a dozen other tools sounds hard. Our migration team handles it, at no cost, and trains your team before go-live.</p><div class="btn-row"><a class="btn btn-cta" href="/demo">Plan my migration</a></div></div><div class="phead-img painted">{paint("pagehead", valley("mg", house=True, mood="dusk"), "ph-bg", sizes="(max-width: 900px) 100vw, 640px")}</div></div></section>
+    body = f'''<section class="phead"><div class="wrap"><div><h1 style="font-size:clamp(38px,5vw,60px)">Switch EHRs for free. We do the work.</h1><p class="lead">Our team moves your data and trains every role, at no cost.</p><div class="btn-row"><a class="btn btn-cta" href="/demo">Plan my migration</a></div></div><div class="phead-img painted">{paint("pagehead", valley("mg", house=True, mood="dusk"), "ph-bg", sizes="(max-width: 900px) 100vw, 640px")}</div></div></section>
+{fs.letter(screen, h2='<span class="u-block">Everything you run today,</span> <span class="u-subtle">moved into one place.</span>', sub="We export, map and import it all. Watch it happen.", labels=("Before migration", "After go-live"), shot="chart")}
 <section class="band"><div class="wrap"><div class="steps">
 <div class="step"><div class="n">1</div><h3 class="h4">Map your stack</h3><p>On your walkthrough we list every tool you use today and what moves where.</p></div>
 <div class="step"><div class="n">2</div><h3 class="h4">We migrate your data</h3><p>Patients, charts, documents, medications, balances, appointments, vendors and templates.</p></div>
 <div class="step"><div class="n">3</div><h3 class="h4">Train and go live</h3><p>Role-based training for providers, front desk, billing and owners. Then one login.</p></div>
 </div></div></section>
-<section class="band"><div class="wrap"><div class="grid g2"><div class="wcard"><h3>What you do</h3><ul class="incl">{"".join(f'<li><span class="check"></span>{t}</li>' for t in ["Book a walkthrough and tell us which tools you use today", "Give us access to export from your current systems", "Pick a go-live date that suits the practice", "Join role-based training with your team"])}</ul></div>
-<div class="wcard" style="background:var(--peri3)"><h3>What we do</h3><ul class="incl">{"".join(f'<li><span class="check"></span>{t}</li>' for t in ["Map every tool and field to its place in ARIYA", "Export, clean and import your data", "Rebuild your templates, forms and protocols", "Check the import with you before go-live", "Train providers, front desk, billing and owners"])}</ul></div></div></div></section>
 <section class="band cream"><div class="wrap"><h2>What we move for you</h2><div class="chips" style="margin-top:24px">{"".join(f'<span class="chip">{t}</span>' for t in ["Demographics","Charts and notes","Problem lists","Medications and allergies","Lab results","Documents and images","Appointments","Balances and ledgers","Insurance details","Memberships and packages","Supplement protocols","Vendors and bills","Templates and forms"])}</div></div></section>
 <section class="band"><div class="wrap" style="max-width:900px"><h2>Switching FAQ</h2><div class="faq" style="margin-top:20px">
 <details><summary>How much does switching cost?</summary><p>Nothing. Data migration, template setup and training are included.</p></details>

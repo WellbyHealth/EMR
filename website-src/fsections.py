@@ -28,7 +28,7 @@ TOOLS15 = [("EHR", "#5B7BF0"), ("AI scribe", "#F7B6D2"), ("Billing system", "#CD
            ("Phone lines", "#F3DE74"), ("Fax", "#C9CED8"), ("Patient portal", "#A9D69B"), ("Online booking", "#F5B3C9"), ("Intake forms", "#CAF1FE"),
            ("E‑prescribing", "#C9B8F4"), ("Supplement store", "#A9D69B"), ("Bill pay", "#F8C2A2"), ("Business bank", "#AFC6FB"), ("Spreadsheets", "#D7E8C8")]
 
-def letter(screen):
+def letter(screen, h2='<span class="u-block">Run your practice.</span> <span class="u-subtle">Not fifteen tools.</span>', sub="Every tool below is another login, another copy of the patient and another bill.", labels=("Today: 15 tools", "With ARIYA: one"), shot="today"):
     import math
     tiles = ""
     n = len(TOOLS15)
@@ -39,11 +39,11 @@ def letter(screen):
         mx = (18, 50, 82)[i % 3]; my = 8 + 21 * (i // 3)
         tiles += f'<li class="cl-t" style="--x:{x:.1f}%;--y:{y:.1f}%;--mx:{mx}%;--my:{my}%;--r:{r}deg;--i:{i};--c:{c}"><i aria-hidden="true"></i>{t}</li>'
     return f'''<section class="fsec collapse-sec center"><div class="wrap">
-<h2><span class="u-block">Run your practice.</span> <span class="u-subtle">Not fifteen tools.</span></h2>
-<p class="subtext">Every tool below is another login, another copy of the patient and another bill.</p>
+<h2>{h2}</h2>
+<p class="subtext">{sub}</p>
 <div class="cl" data-collapse>
-<div class="cl-seg" role="group" aria-label="Compare"><button type="button" class="cl-b" data-s="0" aria-pressed="true">Today: 15 tools</button><button type="button" class="cl-b" data-s="1" aria-pressed="false">With ARIYA: one</button></div>
-<div class="cl-stage"><ul class="cl-tiles" aria-label="Tools a typical practice runs today">{tiles}</ul><div class="cl-win">{screen("today", "(max-width: 900px) 80vw, 680px")}</div></div>
+<div class="cl-seg" role="group" aria-label="Compare"><button type="button" class="cl-b" data-s="0" aria-pressed="true">{labels[0]}</button><button type="button" class="cl-b" data-s="1" aria-pressed="false">{labels[1]}</button></div>
+<div class="cl-stage"><ul class="cl-tiles" aria-label="Tools a typical practice runs today">{tiles}</ul><div class="cl-win">{screen(shot, "(max-width: 900px) 80vw, 680px")}</div></div>
 <ul class="cl-out" aria-label="With ARIYA"><li>One login</li><li>One patient record</li><li>One bill</li></ul>
 </div></div></section>'''
 
@@ -155,3 +155,12 @@ def roles(screen):
 <div class="center-head"><span class="stag">Built for your whole team</span><h2>Everyone in the practice gets their day back</h2><p class="subtext">Pick a role and see their screen.</p></div>
 <div class="rl" data-roles><div class="rl-tabs" role="tablist" aria-label="Roles in the practice">{tabs}</div>{panels}</div>
 </div></section>'''
+
+def explorer(items, screen, label="Features"):
+    """Feature list that drives a product screen: click (or let it auto-advance) to swap the screen."""
+    shots = []
+    for _, _, sh in items:
+        if sh not in shots: shots.append(sh)
+    btns = "".join(f'<li><button type="button" class="ex-i" aria-pressed="{"true" if i == 0 else "false"}" data-shot="{sh}"><b>{n}</b><span>{d}</span><i class="ex-prog" aria-hidden="true"></i></button></li>' for i, (n, d, sh) in enumerate(items))
+    scr = "".join(f'<div class="ex-s{" on" if sh == items[0][2] else ""}" data-shot="{sh}">{screen(sh, "(max-width: 900px) 92vw, 680px")}</div>' for sh in shots)
+    return f'<div class="ex" data-explore><ul class="ex-list" aria-label="{label}">{btns}</ul><div class="ex-stage">{scr}</div></div>'
