@@ -5,6 +5,7 @@ Patient messages are scheduling only."""
 import html
 from devices import screen_img
 from brand import word_svg
+from content import HEADLINE_LINES, SUBHEAD
 
 E = html.escape
 
@@ -170,7 +171,7 @@ def hero(headline):
     lines = "".join(f'<span class="ln" style="--i:{i}">{E(l)}</span>' for i, l in enumerate(headline))
     return f'''<section class="lp lp-hero"><div class="sky" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div class="frame">
 <div class="lp-hc"><h1 class="lp-h1">{lines}</h1>
-<p class="lp-sub rise">ARIYA is practice software for independent clinics: the chart, the inbox and the billing office in one system.</p>
+<p class="lp-sub rise">{E(SUBHEAD)}</p>
 <p class="rise"><a class="lbtn" href="/demo">Book a demo<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 4l4 4-4 4"/></svg></a></p></div>
 <div class="hf" data-hf role="region" aria-label="ARIYA product tour"><div class="hf-stage">{chs}</div>
 <button type="button" class="hf-pp" aria-label="Pause the product tour"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="pa" d="M5 3.5v9M11 3.5v9"/><path class="pl" d="M5 3l8 5-8 5z"/></svg></button></div>
@@ -188,7 +189,7 @@ def oldway(mess_html):
     body = mess_html[mess_html.index('<div class="cl"'):mess_html.rindex('</div></div></section>')] + "</div>"
     return f'''<section class="lp lp-old"><div class="frame">
 <div class="lp-scrub" data-scrub style="--n:{n}">{words}</div>
-<div class="lp-head c late"><p class="eyebrow">The old way</p><h2>From chaos to control.</h2></div>
+<div class="lp-head c late"><p class="eyebrow">The old way</p><h2>One patient, scattered across five systems.</h2></div>
 <div class="lp-mess late">{body}</div>
 </div></section>'''
 
@@ -249,4 +250,4 @@ def close(h="Run tomorrow's clinic day on ARIYA."):
 <p><a class="lbtn ol" href="/demo">Book a demo{ARROW}</a></p></div></section>'''
 
 def home(pgrid, mess_html, n_spec):
-    return (hero(["Finish the note", "before the patient leaves."]) + oldway(mess_html) + newway(pgrid) + types(n_spec) + why() + close())
+    return (hero(HEADLINE_LINES) + oldway(mess_html) + newway(pgrid) + types(n_spec) + why() + close())

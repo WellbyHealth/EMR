@@ -2,10 +2,11 @@
 
 BRAND = "ARIYA"
 
-HEADLINE = "Finish the note before the patient leaves."
+HEADLINE = "From chaos to clarity, on one patient record."
+HEADLINE_LINES = ["From chaos to clarity,", "on one patient record."]
 KICKER = "Then bill it and text them from the same chart."
-SUBHEAD = ("ARIYA is practice software for independent clinics. The scribe drafts the note during the visit, "
-           "the claim is built from what you sign, and the front desk answers texts and calls from the same chart.")
+SUBHEAD = ("ARIYA is the AI-first platform that runs your inbox, schedule, charts and billing, "
+           "from the first message to the paid claim.")
 
 OFFERS = [
     ("Live walkthrough", "A product expert shows ARIYA on your own workflows."),
