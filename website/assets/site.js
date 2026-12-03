@@ -188,3 +188,22 @@ const alertBox = (form, text) => { let p = form.querySelector('.form-err'); if (
     }
   });
 }
+
+// Calm reveal: sections fade, lift 8px and un-blur once as they enter. Siblings stagger by 90ms.
+(() => {
+  if (!('IntersectionObserver' in window)) return;
+  const sel = '.hero-devs,.shead,.feat,.bx,.wcard,.offer,.catcard,.spec,.plan,.step,.ctaband,.lay,.uc-stage,.ctable,.pcard-b,.story';
+  const els = [...document.querySelectorAll(sel)].filter(el => !el.closest('.mega,.hdr'));
+  if (!els.length) return;
+  document.documentElement.classList.add('js');
+  els.forEach(el => el.classList.add('rv'));
+  const io = new IntersectionObserver(es => {
+    es.filter(e => e.isIntersecting).forEach(e => {
+      const el = e.target, sibs = [...el.parentElement.children].filter(c => c.classList.contains('rv'));
+      el.style.transitionDelay = Math.min(sibs.indexOf(el), 5) * 90 + 'ms';
+      el.classList.add('in'); io.unobserve(el);
+    });
+  }, { rootMargin: '0px 0px -8% 0px' });
+  els.forEach(el => io.observe(el));
+  setTimeout(() => els.forEach(el => el.classList.add('in')), 4000); // never leave content hidden
+})();

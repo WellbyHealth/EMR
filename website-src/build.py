@@ -8,6 +8,7 @@ from brand import logo_html, icon_svg, draw_icon, draw_word, FAVICON_SVG, LOGO_S
 from blog import POSTS
 import more
 from showcase import showcase, layers, feature_index
+from calm import valley
 from devices import laptop, tablet, phone, imac, studio, screen, screen_img
 
 OUT = sys.argv[1] if len(sys.argv) > 1 else "dist"
@@ -67,7 +68,7 @@ def placeholder(slug, color, label):
 
 def dot(slug):
     bg, fg, t = DOT[slug]
-    return f'<span class="dot" style="background:{bg};color:{fg};font:700 10px -apple-system,BlinkMacSystemFont,SF Pro Text,Inter,sans-serif">{t}</span>'
+    return f'<span class="dot" style="background:{bg};color:{fg};font:700 10px Inter,system-ui,-apple-system,sans-serif">{t}</span>'
 
 # ------------------------------------------------------------------ chrome
 def header():
@@ -187,7 +188,7 @@ def page(path, title, body, desc=SUBHEAD, ld=None, crumbs=None, image=None, og_t
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{E(title)}"><meta name="twitter:description" content="{E(desc)}"><meta name="twitter:image" content="{E(image)}">
 <meta name="theme-color" content="#F6F8FC"><link rel="alternate" type="application/rss+xml" title="{BRAND} blog" href="/blog/rss.xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preconnect" href="https://media.flora.ai">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/site.css?v={V('site.css')}"><link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><meta name="apple-mobile-web-app-title" content="{BRAND}"><meta name="application-name" content="{BRAND}"><meta name="format-detection" content="telephone=no">{ldtags}</head><body>
 <a class="skip" href="#content">Skip to content</a>{header()}<main id="content">{body}</main>{footer()}<script src="/assets/site.js?v={V('site.js')}" defer></script><script src="/assets/chat.js?v={V('chat.js')}" defer></script></body></html>'''
     fp = os.path.join(OUT, path.strip("/"), "index.html") if path != "/" else os.path.join(OUT, "index.html")
@@ -218,7 +219,7 @@ def player(scenes, label="Product walkthrough", real=False, device=False):
 
 def ctaband(h="Run your whole practice under one roof.", p="Book a live walkthrough on your own workflows, or start a 14-day free trial today."):
     li = "".join(f'<li><span class="check"></span>{E(a)}</li>' for a, _ in OFFERS)
-    return f'''<section class="ctawrap"><div class="wrap"><div class="ctaband"><h2>{E(h)}</h2><p class="lead">{E(p)}</p><div class="btn-row"><a class="btn btn-ghost" href="/trial">Start free trial</a><a class="btn btn-cta" href="/demo">Book a demo</a></div><ul>{li}</ul></div></div></section>'''
+    return f'''<section class="ctawrap"><div class="wrap"><div class="ctaband"><h2>{E(h)}</h2><p class="lead">{E(p)}</p><div class="btn-row"><a class="btn btn-ghost" href="/trial">Start free trial</a><a class="btn btn-cta" href="/demo">Book a demo</a></div><ul>{li}</ul></div></div><div class="cta-scene">{valley("cv")}</div></section>'''
 
 def spec_tiles(items):
     return '<div class="spec-grid">' + "".join(f'<a class="spec" href="/specialties/{s["slug"]}"><img src="{img(s["slug"], 600)}" alt="" loading="lazy" decoding="async" width="600" height="450"><span>{E(s["name"])}<small>{E(s["hero"][:60].rsplit(" ",1)[0])}…</small></span></a>' for s in items) + "</div>"
@@ -241,15 +242,16 @@ def home():
     rows = [("One login for the EHR, billing, CRM, eRx, payments and finance.","15+ logins that don't talk to each other."),("Notes drafted by the AI scribe in the room.","Charting after hours."),("Claims built straight from the note.","Codes re-keyed into a separate billing system."),("Every text, call and message on one patient timeline.","Five inboxes and sticky notes."),("Supplements and products dispensed from the chart.","A separate store with its own login."),("Vendor bills, cards and budgets next to revenue.","Spreadsheets and three bank portals."),("Ask any question across the chart and the money.","Export, merge and guess.")]
     ct = "".join(f'<div class="rw"><div><span class="ok"></span>{E(a)}</div><div><span class="no"></span>{E(b)}</div></div>' for a,b in rows)
     body = f'''
-<section class="hero clay"><div class="scene"><img src="{img('clay-hero', 2400)}" srcset="{img('clay-hero', 900)} 900w, {img('clay-hero', 1600)} 1600w, {img('clay-hero', 2400)} 2400w" sizes="100vw" alt="Clay illustration of a medical practice under one red roof, with the front desk, exam room, pharmacy and office inside, and the phone, calendar, messages, payments, prescriptions and stethoscope floating around it" fetchpriority="high" decoding="async" width="2400" height="1018"></div>
-<div class="wrap hero-copy"><h1>{E(HEADLINE)}</h1><div class="hero-side"><p class="kicker">{E(KICKER)}</p><p class="lead">{E(SUBHEAD)}</p>
+<section class="hero calm"><div class="wrap hero-copy">
+<a class="annc" href="/platform/ai-assistant"><b>New</b><span>Ready for agentic scheduling</span></a>
+<h1>{E(HEADLINE)} <span class="sub">{E(KICKER)}</span></h1><p class="lead">{E(SUBHEAD)}</p>
 <div class="btn-row"><a class="btn btn-cta" href="/demo">Book a demo</a><a class="btn btn-ghost" href="/try">Try the demo</a></div>
-<p class="note">Live walkthrough · Free data migration · 14-day free trial</p></div></div>
-<div class="wrap"><div class="hero-devs">{imac("today", "(max-width: 600px) 1px, (max-width: 900px) 56vw, 560px", eager=True)}{laptop("visit", "(max-width: 600px) 88vw, (max-width: 900px) 34vw, 340px")}{tablet("schedule", "(max-width: 900px) 1px, 300px")}{phone("inbox", "(max-width: 600px) 24vw, 100px")}</div></div>
+<p class="note">Live walkthrough · Free data migration · 14-day free trial</p></div>
+<div class="wrap"><div class="hero-devs"><div class="valley">{valley("hv", house=False)}</div>{imac("today", "(max-width: 600px) 1px, (max-width: 900px) 56vw, 560px", eager=True)}{laptop("visit", "(max-width: 600px) 88vw, (max-width: 900px) 34vw, 340px")}{tablet("schedule", "(max-width: 900px) 1px, 300px")}{phone("inbox", "(max-width: 600px) 24vw, 100px")}</div></div>
 </section>
 <section class="strip"><div class="wrap"><p class="eyebrow">One platform replaces</p><div class="row">{"".join(f"<span>{t}</span>" for t in TOOLS)}</div></div></section>
 {showcase()}
-{layers(img('clay-hero', 1600))}
+{layers(valley('lv', house=False))}
 <section class="band cream fx-band"><div class="wrap">
 <div class="shead"><p class="tagpill"><span>Everything included</span></p><h2>Every tool the practice runs on</h2><p class="lead">Thirty features across the front desk, the exam room and the back office, all on one record.</p></div>
 {feature_index()}
@@ -317,7 +319,7 @@ def category(c):
 
 def platform_index():
     body = f'''<section class="phead"><div class="wrap"><div><div class="crumbs"><a href="/">Home</a> / Platform</div><h1 style="font-size:clamp(38px,5vw,60px)">One platform for the whole practice</h1><p class="lead">Six products that would each be a company on their own, built as one.</p><div class="btn-row"><a class="btn btn-cta" href="/demo">Book a demo</a><a class="btn btn-ghost" href="/try">Try the demo</a></div></div><div class="studio-stage">{studio("owner")}</div></div></section>
-{layers(img('clay-hero', 1600))}<section class="band cream fx-band"><div class="wrap"><div class="shead"><h2>Every feature, by team</h2></div>{feature_index()}</div></section>
+{layers(valley('lv', house=False))}<section class="band cream fx-band"><div class="wrap"><div class="shead"><h2>Every feature, by team</h2></div>{feature_index()}</div></section>
 <section class="band"><div class="wrap"><div class="grid g3">{"".join(f'<a class="catcard c-{c["slug"]}" href="/platform/{c["slug"]}"><h3>{E(c["name"])}</h3><p>{E(c["short"])}</p><ul class="small" style="margin:0;padding-left:18px;color:var(--ink2)">{"".join(f"<li>{E(f[0])}</li>" for f in c["features"])}</ul><span class="arrow">See features</span></a>' for c in CATEGORIES)}</div></div></section>{ctaband()}'''
     page("/platform", f"All-in-one medical practice software platform | {BRAND}", body, "One platform for the whole medical practice: AI EHR and scribe, billing and RCM, patient CRM, e-prescribing and dispensing, ops and finance, and an AI assistant.", crumbs=[("Platform", "/platform")], priority=0.9)
 
@@ -422,7 +424,7 @@ def trial_page():
 
 def pricing_page():
     body = f'''<section class="phead"><div class="wrap"><div><h1 style="font-size:clamp(38px,5vw,60px)">One price for everything under one roof</h1><p class="lead">Per provider, per month. Every plan includes free data migration, onboarding, a signed BAA and a 14-day free trial.</p></div>
-<div class="formcard" id="est"><h3>Estimate your price</h3><div class="field" style="margin-top:18px"><label for="prov">Providers: <span id="provout"></span></label><input id="prov" type="range" min="1" max="40" value="3" style="min-height:44px;padding:0;accent-color:var(--teal)"></div><div class="field" style="margin-top:12px"><label for="planpick">Plan</label><select id="planpick"><option value="199">Essentials</option><option value="349" selected>Practice</option><option value="499">Complete</option></select></div><div style="margin-top:18px;font:500 44px/1 -apple-system,BlinkMacSystemFont,SF Pro Display,Inter Tight,Inter,sans-serif;letter-spacing:-.03em" id="estout"></div><p class="note">Sample pricing for this preview. Payment processing billed separately.</p></div></div></section>
+<div class="formcard" id="est"><h3>Estimate your price</h3><div class="field" style="margin-top:18px"><label for="prov">Providers: <span id="provout"></span></label><input id="prov" type="range" min="1" max="40" value="3" style="min-height:44px;padding:0;accent-color:var(--teal)"></div><div class="field" style="margin-top:12px"><label for="planpick">Plan</label><select id="planpick"><option value="199">Essentials</option><option value="349" selected>Practice</option><option value="499">Complete</option></select></div><div style="margin-top:18px;font:500 44px/1 Inter,system-ui,-apple-system,sans-serif;letter-spacing:-.03em" id="estout"></div><p class="note">Sample pricing for this preview. Payment processing billed separately.</p></div></div></section>
 <section class="band"><div class="wrap"><div class="plans">
 <div class="plan"><h3>Essentials</h3><div class="price">$199<small> /provider/mo</small></div><p class="muted">For solo and small practices.</p><ul><li>AI EHR and ambient scribe</li><li>Scheduling and patient portal</li><li>Unified inbox</li><li>E-prescribing and dispensing</li></ul><a class="btn btn-ghost" href="/trial">Start free trial</a></div>
 <div class="plan hot"><h3>Practice</h3><div class="price">$349<small> /provider/mo</small></div><p class="muted">Most popular. Everything to run and grow.</p><ul><li>Everything in Essentials</li><li>Revenue cycle and claims</li><li>CRM, re-engagement and campaigns</li><li>AI receptionist and agentic scheduling</li></ul><a class="btn btn-cta" href="/demo">Book a demo</a></div>
