@@ -267,7 +267,7 @@ HOME_FAQ = [
     (f"How much does {BRAND} cost?", "$149 per practitioner, per month, for the whole platform. Data migration and onboarding are free, and there is a 14-day free trial."),
     (f"Do I pay extra for the AI?", "No. The ambient scribe and AI coding suggestions are part of the $149."),
     (f"How hard is it to switch?", "We do the work. Our team exports your patients, charts, documents, balances and appointments from your current systems, imports them, and trains each role before go-live. We agree a go-live date with you on your walkthrough, based on how much data you have and how many tools you're replacing."),
-    (f"Is {BRAND} HIPAA compliant?", "A Business Associate Agreement is signed with every workspace. Data is encrypted in transit and at rest, access is role-based, and every view and change to a record is logged."),
+    (f"Is {BRAND} HIPAA compliant?", "Arrow is in preview and holds sample data only, so no real patient data should go in yet. Before launch, every workspace gets a signed Business Associate Agreement, encrypted HIPAA-eligible hosting, role-based access with audit logs, and two-step sign-in."),
     (f"Does the AI make clinical decisions?", "No. The scribe drafts notes, suggests codes and queues orders, and a clinician reviews and signs everything. AI drafts are never sent or filed without a person's approval."),
     (f"What doesn't {BRAND} do yet?", f"{BRAND} is in preview and runs on sample data today. Claims, eligibility, e-prescribing, texts, calls and bank feeds work in the demo but aren't yet connected to a real clearinghouse, the Surescripts network, phone carriers or banks. There are no lab interfaces such as Quest or Labcorp, no accounting sync and no FHIR API yet, and no third-party audit such as SOC 2. It also doesn't make clinical decisions: a clinician reviews and signs every note, code and order. The integrations and security pages list what's built and what's planned."),
 ]
@@ -318,7 +318,7 @@ CAT_FAQ = {
             ("How does bill pay work?", "Forward a vendor bill and Arrow reads it, codes it, matches it to a purchase order and queues it for your approval.")],
     "ai-assistant": [("What can I ask Arrow?", "Plain-language questions across patients, the schedule, claims, payments and spend, such as who owes a balance and is booked next week. Arrow answers and offers to take the next step."),
             ("What is agentic scheduling?", "Arrow's voice and chat agents answer calls and texts, and book, move and confirm visits around the clock. Patients' own AI assistants can book through a secure booking API."),
-            ("Does the assistant respect permissions?", "Yes. It only sees what each team member is allowed to see, and every question and action is logged.")],
+            ("Does the assistant respect permissions?", "That is how it will work at launch: it will only see what each team member is allowed to see, and every question and action will be logged. The preview has a single demo user and no logins yet.")],
 }
 CAT_SPECS = {"ehr": ["primary-care", "internal-medicine", "pediatrics", "behavioral-health", "dermatology", "cardiology"],
              "rcm": ["primary-care", "urgent-care", "physical-therapy", "orthopedics", "gastroenterology", "family-medicine"],
@@ -396,7 +396,7 @@ def spec_faq(s):
         (f"What is the best EHR for {low}?", f"The best EHR for {low} is one that fits your workflows and doesn't need a stack of other tools around it. {BRAND} combines the EHR and ambient AI scribe with {money}, plus patient messaging, prescribing and practice finances, all on one patient record."),
         (f"Does {BRAND} have templates for {low}?", f"Yes. {BRAND} includes templates and workflows for {low}, such as {', '.join(w[0].lower() + w[1:] for w in s['workflows'][:2])}. You can adjust them to match how your practice works."),
         (f"Can we switch to {BRAND} from our current {low} software?", f"Yes. We migrate your patients, charts, documents, balances and appointments for free, and train your team before go-live. Most small practices switch within a few weeks."),
-        (f"Is {BRAND} HIPAA compliant?", f"Yes. Data is encrypted in transit and at rest, access is role-based with audit logs, and a Business Associate Agreement (BAA) is signed with every workspace."),
+        (f"Is {BRAND} HIPAA compliant?", f"{BRAND} is in preview and runs on sample data today. Before launch, every workspace gets a signed Business Associate Agreement (BAA), encrypted hosting, role-based access and audit logs."),
     ]
     return "".join(f"<details><summary>{E(q)}</summary><p>{E(a)}</p></details>" for q, a in qa)
 
@@ -518,7 +518,7 @@ def pricing_page():
 <section class="sx-sec"><div class="sx-head"><h2>One bill instead of these</h2><p>Add up what you pay for these today, then compare. <a href="/roi">Use the calculator</a>.</p></div><div class="rps">{rep}</div></section>
 <section class="sx-sec sx-faq"><h2>Pricing questions</h2><div class="faq">
 <details><summary>Who counts as a practitioner?</summary><p>Each clinician who sees patients and signs notes in {BRAND}.</p></details>
-<details><summary>Is {BRAND} HIPAA compliant?</summary><p>A BAA is signed with every workspace. Data is encrypted in transit and at rest.</p></details>
+<details><summary>Is {BRAND} HIPAA compliant?</summary><p>{BRAND} is in preview and runs on sample data today. Before launch, every workspace gets a signed BAA, encrypted hosting, role-based access and audit logs.</p></details>
 <details><summary>How does the free data migration work?</summary><p>Our team exports your patients, charts, documents, balances and appointments from your current systems, maps them and imports them before go-live. There is no charge.</p></details>
 <details><summary>How do payments and processing work?</summary><p>Patient payments, claims and vendor payments run through {BRAND}. Card processing is billed separately, per transaction.</p></details>
 <details><summary>Do I pay extra for the AI?</summary><p>No. The ambient scribe and AI coding suggestions are part of the ${PRICE}.</p></details>
