@@ -15,19 +15,60 @@ def win(name, live="", sizes="(max-width: 900px) 94vw, 820px"):
 def mwin(name):
     return f'<div class="hf-mwin">{screen_img(name, "mob", "(max-width: 700px) 62vw, 260px")}</div>'
 
-def card(done, work, body, side, tone="ok", foot=""):
+def card(done, work, body, side, tone="ok", foot="", ai=False):
     """A result card. It arrives in a working state (present tense, grey pulsing dot, skeleton bars)
     and resolves about 1.2s later to what was done (past tense, green dot). side is "l" or "r"."""
+    if ai:
+        done += '<em class="aim">' + si("spark") + 'ARIYA</em>'
     w = (f'<div class="hc-w" aria-hidden="true"><p class="hc-l t-wk"><span></span>{work}</p><i class="sk"></i><i class="sk s2"></i></div>' if work else "")
-    return (f'<div class="hc {side}{"" if work else " now"}"><i class="k k1"></i><i class="k k2"></i><i class="k k3"></i><i class="k k4"></i>{w}'
+    return (f'<div class="hc {side}{"" if work else " now"}{" ai" if ai else ""}"><i class="k k1"></i><i class="k k2"></i><i class="k k3"></i><i class="k k4"></i>{w}'
             f'<div class="hc-r"><p class="hc-l t-{tone}"><span></span>{done}</p>{body}{foot}</div></div>')
 
 def btns(*b):
     return '<div class="hc-b">' + "".join(f'<span class="{"go" if i == len(b) - 1 else "gh"}">{t}</span>' for i, t in enumerate(b)) + '</div>'
 
 def typed(text, base=0):
-    """words that type in one after another once their card is on screen"""
-    return " ".join(f'<span style="--w:{base + i}">{w}</span>' for i, w in enumerate(text.split()))
+    """words that type in one after another once their card is on screen; *word* is a value, shown in the brand blue"""
+    out = []
+    for i, w in enumerate(text.split()):
+        v = w.startswith("*")
+        w = w.strip("*") if v else w
+        out.append(f'<span{" class=v" if v else ""} style="--w:{base + i}">{w}</span>')
+    return " ".join(out)
+
+# 16px stroke icons. Colour carries meaning, the same in every card:
+# ok green = done, warn amber = due or waiting, bad red = alert or condition, blue = the brand and values, info sky = messages and calls
+SI = {
+    "pulse": '<path d="M1.5 8h3l1.5-4 3 8 1.5-4h4"/>',
+    "pill": '<path d="M3.2 12.8a2.8 2.8 0 0 1 0-4L8.8 3.2a2.8 2.8 0 0 1 4 4L7.2 12.8a2.8 2.8 0 0 1-4 0zM6 6l4 4"/>',
+    "drop": '<path d="M8 2s4.5 4.6 4.5 8a4.5 4.5 0 0 1-9 0C3.5 6.6 8 2 8 2z"/>',
+    "heart": '<path d="M8 13.5S2 10 2 6.2A3 3 0 0 1 8 4.8a3 3 0 0 1 6 1.4C14 10 8 13.5 8 13.5z"/>',
+    "scale": '<rect x="2" y="2.5" width="12" height="11" rx="2"/><path d="M5.3 6.8a3.6 3.6 0 0 1 5.4 0L8 8.6"/>',
+    "person": '<circle cx="8" cy="5.5" r="2.5"/><path d="M3 13.5c.8-2.4 2.6-3.5 5-3.5s4.2 1.1 5 3.5"/>',
+    "msg": '<path d="M2.5 3.5h11v7.5H6.5l-3 2.5V11h-1z"/>',
+    "eye": '<path d="M1.5 8S4 3.5 8 3.5 14.5 8 14.5 8 12 12.5 8 12.5 1.5 8 1.5 8z"/><circle cx="8" cy="8" r="2"/>',
+    "doc": '<path d="M4 1.5h5.5L12 4v10.5H4zM6 7.5h4M6 10h4"/>',
+    "shield": '<path d="M8 1.5l5 2v4c0 3.2-2.1 5.4-5 6.5-2.9-1.1-5-3.3-5-6.5v-4z"/><path d="M5.8 8l1.6 1.6L10.4 6.6"/>',
+    "hash": '<path d="M6 2l-1 12M11 2l-1 12M2.5 5.5h11M2 10.5h11"/>',
+    "check": '<circle cx="8" cy="8" r="6.5"/><path d="M5.2 8.2l1.9 1.9 3.8-4"/>',
+    "alert": '<path d="M8 1.8l6.5 11.7h-13z"/><path d="M8 6.5v3M8 11.6v.1"/>',
+    "dollar": '<path d="M8 1.5v13M11 4.6C10.4 3.6 9.3 3 8 3 6.2 3 5 3.9 5 5.3 5 8.5 11 7 11 10.4 11 11.9 9.7 13 8 13c-1.4 0-2.6-.6-3.2-1.7"/>',
+    "cal": '<rect x="2" y="3" width="12" height="11" rx="1.5"/><path d="M2 6.5h12M5 1.5v3M11 1.5v3"/>',
+    "vm": '<circle cx="4.5" cy="9" r="2.5"/><circle cx="11.5" cy="9" r="2.5"/><path d="M4.5 11.5h7"/>',
+    "spark": '<path d="M8 1.5l1.5 4.6 4.9 1.9-4.9 1.9L8 14.5l-1.5-4.6L1.6 8l4.9-1.9z"/>',
+    "list": '<path d="M6 4h8M6 8h8M6 12h5"/><path d="M2.5 4h.01M2.5 8h.01M2.5 12h.01"/>',
+    "pct": '<path d="M12.5 3.5l-9 9"/><circle cx="4.5" cy="4.5" r="1.8"/><circle cx="11.5" cy="11.5" r="1.8"/>',
+    "flask": '<path d="M6 1.5h4M6.5 1.5V6l-4 6.5a1.3 1.3 0 0 0 1.1 2h8.8a1.3 1.3 0 0 0 1.1-2L9.5 6V1.5"/>',
+    "pen": '<path d="M10.5 2.5l3 3-8 8H2.5v-3z"/>',
+    "bank": '<path d="M2 6.5L8 3l6 3.5M3.5 7v5M6.5 7v5M9.5 7v5M12.5 7v5M2 13.5h12"/>',
+    "send": '<path d="M14 2L7 9M14 2l-4.5 12L7 9 2 6.5z"/>',
+}
+def tc(tone):
+    return " ".join(w if w in ("tile", "rec") else "c-" + w for w in tone.split())
+def si(n, tone=""):
+    return f'<i class="si {tc(tone)}"><svg viewBox="0 0 16 16" aria-hidden="true">{SI[n]}</svg></i>'
+def tag(text, tone="ok", icon=None):
+    return f'<span class="tg {tc(tone)}">{si(icon) if icon else ""}{text}</span>'
 
 def caret_lines(lines):
     out, n = "", 0
@@ -51,36 +92,38 @@ APPBAR = ('<div class="nw-bar"><span class="nw-logo">a</span><span class="nw-org
           '<span class="nw-ics">' + ic("cal") + ic("doc", True) + ic("ppl") + ic("msg") + ic("grid") + '</span>'
           '<span class="nw-r">' + ic("bell") + '<span class="nw-av">SL</span></span></div>')
 
-NOTE = [("Subjective", "<b>History:</b> Follow-up for type 2 diabetes after a metformin adjustment. Fasting glucose mostly in the 120s. Tired in the afternoons."),
-        ("Objective", None),
-        ("Assessment", "Type 2 diabetes without complications (E11.9), improving. Fatigue (R53.83)."),
-        ("Plan", "CBC, TSH and vitamin B12 today. Retinal exam referral. Follow-up in 3 months.")]
-VITALS = [("Blood pressure", "134/84 mmHg"), ("A1c", "7.1% (was 7.8%)"), ("Weight", "82.4 kg"), ("Pulse", "72 bpm")]
+NOTE = [("Subjective", "msg", "info", "<b>History:</b> Follow-up for type 2 diabetes after a metformin adjustment. Fasting glucose mostly in the 120s. Tired in the afternoons."),
+        ("Objective", "pulse", "ok", None),
+        ("Assessment", "heart", "bad", "Type 2 diabetes without complications (E11.9), improving. Fatigue (R53.83)."),
+        ("Plan", "list", "blue", "CBC, TSH and vitamin B12 today. Retinal exam referral. Follow-up in 3 months.")]
+VITALS = [("Blood pressure", "134/84", "mmHg"), ("A1c", "7.1%", "(was 7.8%)"), ("Weight", "82.4", "kg"), ("Pulse", "72", "bpm")]
 
 def note_win(typing):
     """the visit note as live UI, so it can write itself on screen"""
     n = 0
-    def t(text):
+    def t(text, cls=""):
         nonlocal n
         if not typing:
-            return text
+            return f'<span class="{cls}">{text}</span>' if cls else text
         out = []
         for w in text.replace("<b>", "\x01").replace("</b>", "\x02").split():
-            out.append(f'<span style="--w:{n}">{w}</span>'); n += 1
+            out.append(f'<span{f" class={cls}" if cls else ""} style="--w:{n}">{w}</span>'); n += 1
         return " ".join(out).replace("\x01", "<b>").replace("\x02", "</b>")
     doc = ""
-    for h, body in NOTE:
-        doc += f'<h5>{h}</h5>'
+    for h, icn, tone, body in NOTE:
+        doc += f'<h5>{si(icn, tone)}{h}</h5>'
         if body:
             doc += f'<p>{t(body)}</p>'
         else:
-            doc += '<p>' + t("<b>Exam:</b> Alert, no distress. Feet: sensation intact.") + '</p><ul>' + "".join(f'<li><b>{k}:</b> {t(v)}</li>' for k, v in VITALS) + '</ul>'
-    chips = "".join(f'<span style="--c:{i}">✓ {c}</span>' for i, c in enumerate(["Type 2 diabetes", "Fatigue", "Diabetic eye exam due"]))
-    return (f'<div class="hf-win nw{" typing" if typing else ""}">{APPBAR}<div class="nw-body"><div class="nw-h"><b>Visit note</b><small>Rafael Nakamura · Chronic care follow-up</small></div>'
+            doc += '<p>' + t("<b>Exam:</b> Alert, no distress. Feet: sensation intact.") + '</p><ul>' + "".join(f'<li><b>{k}:</b> {t(v, "v")} {t(u)}</li>' for k, v, u in VITALS) + '</ul>'
+    chips = "".join(f'<span class="c-{c}" style="--c:{i}">{si(icn)}{x}</span>' for i, (x, icn, c) in enumerate([("Type 2 diabetes", "heart", "bad"), ("Fatigue", "alert", "warn"), ("Diabetic eye exam due", "eye", "warn")]))
+    state = tag("Recording", "bad rec") if typing else tag("Ready to sign", "warn", "pen")
+    return (f'<div class="hf-win nw{" typing" if typing else ""}">{APPBAR}<div class="nw-body"><div class="nw-h"><b>Visit note</b><small>Dec 3, 2026 · 10:30 · Dr. Sarah Lee</small>{state}</div>'
+            f'<div class="nw-pt"><span class="av">RN</span><p><b>Rafael Nakamura</b><small>60 · M · MRN 10482</small></p>{tag("Insured", "ok", "shield")}{tag("Chronic care", "blue")}{tag("Aetna Choice", "ink")}</div>'
             '<div class="nw-tb"><span>↶</span><span>↷</span><span class="sel">Paragraph ⌄</span><span>−</span><span>13</span><span>+</span><span><b>A</b></span><span>≡</span><span>⌕</span></div>'
             f'<div class="nw-doc">{doc}{"<i class=caret></i>" if typing else ""}</div>'
-            f'<div class="nw-hl"><p>Suggested problem list</p><div>{chips}</div></div>'
-            '<div class="nw-ft"><span>All changes saved</span><span>Sign note</span></div></div></div>')
+            f'<div class="nw-hl"><p>{si("spark", "blue")}Suggested problem list</p><div>{chips}</div></div>'
+            f'<div class="nw-ft"><span>{si("check", "ok")}All changes saved</span><span>Sign note</span></div></div></div>')
 
 def zwin(name, live, zl, sizes="(max-width: 900px) 94vw, 900px"):
     """a captured screen, zoomed past the sidebar so it reads at this size, with one live action over it"""
@@ -89,68 +132,77 @@ def zwin(name, live, zl, sizes="(max-width: 900px) 94vw, 900px"):
 
 LIVE = {
     "billing": '<div class="lv lv-chip"><span class="s1">Draft</span><span class="s2">Scrubbed</span><span class="s3">Submitted</span></div>',
-    "inbox": '<div class="lv lv-msg"><p><b>Farah Bauer</b><em>now</em></p><p><span class="tag">Voicemail</span><span class="tag">Scheduling</span></p><p class="m">Hi, this is calling to move my Thursday appointment…</p></div>',
+    "inbox": '<div class="lv lv-msg"><p><b>Farah Bauer</b><em>now</em></p><p>' + tag("Voicemail", "info", "vm") + tag("Scheduling", "blue", "cal") + '</p><p class="m">Hi, this is calling to move my Thursday appointment…</p></div>',
     "owner": '<div class="lv lv-toast"><span class="ok3">$</span><p><b>Deposit received</b>Aetna Choice · EFT 88213</p><em>+ $181.00</em></div>',
 }
 
 OK = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.2l2.3 2.3 4.7-5"/></svg>'
 WAVE = '<span class="wave">' + "".join(f'<i style="--a:{a}"></i>' for a in [3, 6, 9, 5, 11, 7, 4, 8, 12, 6, 3, 9, 5, 10, 7, 4, 6, 11, 8, 5, 3, 7, 9, 4]) + '</span>'
 
-# (caption, window html, [(delay s, card)]); cards keep their column order top to bottom
+def row(icn, tone, label, val):
+    return f'<dt>{si(icn, tone)}{label}</dt><dd>{val}</dd>'
+
+# (caption, window html, [(delay s, card)]); cards keep their column order top to bottom.
+# ai=True puts the gradient edge on cards ARIYA wrote or drafted; a person confirms them.
 CHAPTERS = [
     ("The note writes itself while you talk", note_win(True), [
         (1.0, card("Chart summary ready", "Reading the chart",
-                   '<div class="hc-who"><b>Rafael Nakamura</b> · 60 · M · Aetna Choice</div>'
-                   '<dl class="hc-dl"><dt>Problem</dt><dd>Type 2 diabetes without complications</dd><dt>Medication</dt><dd>Metformin 1000 mg twice daily</dd><dt>Last A1c</dt><dd><b>7.8%</b> · Sep 2026</dd></dl>', "l")),
+                   '<div class="hc-who"><span class="av">RN</span><b>Rafael Nakamura</b><small>60 · M · Aetna Choice</small></div>'
+                   '<dl class="hc-dl">' + row("heart", "bad", "Problem", 'Type 2 diabetes <span class="tg bad">Chronic</span>')
+                   + row("pill", "blue", "Medication", 'Metformin <b class="v">1000 mg</b> twice daily')
+                   + row("drop", "warn", "Last A1c", '<b class="v">7.8%</b> · Sep 2026') + '</dl>', "l", ai=True)),
         (1.6, card("ARIYA listening · 00:11", None,
                    f'<div class="hc-rec">{WAVE}<span class="t">00:11</span><span class="fin">Finish</span></div>'
-                   f'<p class="hc-tr"><b>Dr. Lee</b> {typed("How have you been feeling since we adjusted the metformin?")}</p>'
-                   f'<p class="hc-tr"><b>Rafael</b> {typed("Sugars are better. I’m just tired in the afternoons.", 10)}</p>', "r", "rec")),
+                   f'<p class="hc-tr"><b class="s1">Dr. Lee</b> {typed("How have you been feeling since we adjusted the *metformin?*")}</p>'
+                   f'<p class="hc-tr"><b class="s2">Rafael</b> {typed("Sugars are *better.* I’m just *tired* in the afternoons.", 10)}</p>', "r", "rec")),
     ]),
     ("Then the admin is done for you to confirm", note_win(False), [
         (1.0, card("4 observations added", "Reading the note",
-                   '<p class="hc-ai"><span>AI assist</span>4 observations found in today’s note</p>'
-                   '<div class="hc-p"><span>BP <b>134/84</b> mmHg</span><span>A1c <b>7.1%</b> <em>↓ 0.7</em></span><span>Weight <b>82.4</b> kg</span><span>Pulse <b>72</b> bpm</span></div>', "l")),
+                   '<div class="hc-p"><span>' + si("heart", "bad") + 'BP <b>134/84</b></span><span>' + si("drop", "warn") + 'A1c <b>7.1%</b> <em>↓ 0.7</em></span>'
+                   '<span>' + si("scale", "blue") + 'Weight <b>82.4</b> kg</span><span>' + si("pulse", "ok") + 'Pulse <b>72</b></span></div>', "l", ai=True)),
         (2.0, card("Booking text ready", "Drafting a booking text",
-                   '<dl class="hc-dl"><dt>To</dt><dd>Rafael Nakamura</dd><dt>By</dt><dd>Text</dd></dl>'
-                   '<div class="hc-sms">Hi Rafael, Dr. Lee would like to see you again in 3 months. Tap to pick a time that works.</div>', "r", foot=btns("Cancel", "Confirm"))),
+                   '<dl class="hc-dl">' + row("person", "blue", "To", "Rafael Nakamura") + row("msg", "info", "By", "Text") + '</dl>'
+                   '<div class="hc-sms">Hi Rafael, Dr. Lee would like to see you again in <b class="v">3 months</b>. Tap to pick a time that works.</div>', "r", foot=btns("Cancel", "Confirm"), ai=True)),
         (3.0, card("Care gap flagged", "Checking for care gaps",
-                   '<p class="hc-row"><b>Diabetic eye exam</b><span class="pill warn">Overdue</span></p><p class="hc-s">Last retinal exam Mar 2025. A1c 7.1% today.</p>'
-                   '<div class="hc-act"><span>Retinal exam referral · Ophthalmology</span><span class="go">+ Accept</span></div>', "l", "warn")),
+                   '<p class="hc-row">' + si("eye", "warn") + '<b>Diabetic eye exam</b>' + tag("Overdue", "warn") + '</p><p class="hc-s">Last retinal exam Mar 2025. A1c <b class="v">7.1%</b> today.</p>'
+                   '<div class="hc-act"><span>Retinal exam referral · <u>Ophthalmology</u></span><span class="go">+ Accept</span></div>', "l", "warn", ai=True)),
         (4.0, card("Consent signed by Rafael Nakamura", "Waiting for a signature",
-                   '<p class="hc-t">Visit recording consent</p><p class="hc-s">I agree to have this visit recorded so a draft note can be written for my doctor.</p>'
+                   '<p class="hc-t">' + si("pen", "blue") + 'Visit recording consent</p><p class="hc-s">I agree to have this visit recorded so a draft note can be written for my doctor.</p>'
                    '<div class="hc-sig"><svg viewBox="0 0 120 30" aria-hidden="true"><path d="M4 22c6-14 10-16 11-8s-2 12 3 4 6-12 8-4 3 8 8 0c3-6 6-6 7 0s5 4 9-2 7-6 9 0 6 4 12 0 9-4 12-2"/></svg><span><b>Rafael Nakamura</b> Dec 3, 2026</span></div>', "r")),
         (5.0, card("2 charges added to the claim", "Coding the visit",
-                   f'<div class="hc-li"><div><b>99214</b> Office visit, established<em>“Good to see you again.”</em></div><span>$168.00</span><span class="ok2">{OK}Added</span></div>'
-                   f'<div class="hc-li"><div><b>83036</b> Hemoglobin A1c<em>“Let’s check your A1c today.”</em></div><span>$13.00</span><span class="ok2">{OK}Added</span></div>'
-                   '<div class="hc-tot"><span>Added to the claim</span><b>+ $181.00</b></div>', "l")),
+                   f'<div class="hc-li">{si("hash", "blue")}<div><b>99214</b> Office visit, established<em>“Good to see you again.”</em></div><span>$168.00</span><span class="ok2">{OK}Added</span></div>'
+                   f'<div class="hc-li">{si("flask", "blue")}<div><b>83036</b> Hemoglobin A1c<em>“Let’s check your A1c today.”</em></div><span>$13.00</span><span class="ok2">{OK}Added</span></div>'
+                   '<div class="hc-tot"><span>' + si("dollar") + 'Added to the claim</span><b>+ $181.00</b></div>', "l", ai=True)),
         (6.0, card("Saved to Rafael’s documents", "Filing documents",
                    '<table class="hc-tb"><tr><th>Document</th><th>Status</th><th>Date</th></tr>'
-                   '<tr><td><u>Visit recording consent</u></td><td><span class="pill ok">Signed</span></td><td>12/03/2026</td></tr>'
-                   '<tr><td><u>Lab order: CBC, TSH, B12</u></td><td><span class="pill ok">Sent</span></td><td>12/03/2026</td></tr></table>', "r")),
+                   '<tr><td>' + si("pen", "blue") + '<u>Visit recording consent</u></td><td>' + tag("Signed", "ok") + '</td><td>12/03/2026</td></tr>'
+                   '<tr><td>' + si("flask", "blue") + '<u>Lab order: CBC, TSH, B12</u></td><td>' + tag("Sent", "info") + '</td><td>12/03/2026</td></tr></table>', "r")),
     ]),
     ("Claims go out from the signed note", zwin("rcm", LIVE["billing"], -24), [
         (1.0, card("Claim scrubbed", "Scrubbing the claim",
-                   '<dl class="hc-dl"><dt>Payer</dt><dd>Aetna Choice</dd><dt>Codes</dt><dd>99214 · 83036 · E11.9 · R53.83</dd><dt>Checks</dt><dd><b>14 passed</b> · 0 errors</dd></dl>', "l", foot=btns("Submit"))),
+                   '<dl class="hc-dl">' + row("shield", "blue", "Payer", 'Aetna Choice ' + tag("Eligible", "ok"))
+                   + row("hash", "blue", "Codes", "<code>99214</code> <code>83036</code> <code>E11.9</code>")
+                   + row("check", "ok", "Checks", "<b>14 passed</b> · 0 errors") + '</dl>', "l", foot=btns("Submit"))),
         (2.2, card("Denial fix drafted", "Reading the denial",
-                   '<p class="hc-row"><b>CO-50 · Cigna Open Access</b><span class="pill warn">Denied</span></p><p class="hc-s">Appeal letter written from the chart, with the A1c trend attached. Your biller reviews it before it goes.</p>', "r", "warn", btns("Review"))),
+                   '<p class="hc-row">' + si("alert", "bad") + '<b>CO-50 · Cigna</b>' + tag("Denied", "bad") + '</p><p class="hc-s">Appeal letter written from the chart, with the <b class="v">A1c trend</b> attached. Your biller reviews it before it goes.</p>', "r", "warn", btns("Review"), ai=True)),
         (3.4, card("ERA posted", "Matching the payment",
-                   '<div class="hc-li"><div><b>Rafael Nakamura</b> Dec 3 visit<em>Aetna Choice · EFT 88213</em></div><span>$181.00</span><span class="ok2">' + OK + 'Matched</span></div>', "l")),
+                   '<div class="hc-li">' + si("bank", "ok") + '<div><b>Rafael Nakamura</b> Dec 3 visit<em>Aetna Choice · EFT 88213</em></div><span>$181.00</span><span class="ok2">' + OK + 'Matched</span></div>', "l")),
     ]),
     ("Every patient message lands in one inbox", zwin("inbox", LIVE["inbox"], -20), [
         (1.4, card("Voicemail transcribed", "Transcribing the voicemail",
-                   f'<div class="hc-rec sm">{WAVE}<span class="t">0:18</span></div><p class="hc-s q">“Hi, this is calling to move my Thursday appointment. Any afternoon next week works.”</p>', "l")),
+                   f'<div class="hc-rec sm">{si("vm", "info")}{WAVE}<span class="t">0:18</span></div><p class="hc-s q">“Hi, this is calling to move my Thursday appointment. Any afternoon next week works.”</p>'
+                   '<p class="hc-tags">' + tag("Scheduling", "info", "cal") + tag("Farah Bauer", "ink", "person") + '</p>', "l", ai=True)),
         (2.6, card("2 afternoon slots found", "Checking Dr. Lee’s calendar",
-                   '<div class="hc-p"><span>Tue Dec 8 · <b>2:30 pm</b></span><span>Wed Dec 9 · <b>3:15 pm</b></span></div>', "r")),
+                   '<div class="hc-p">' + f'<span>{si("cal", "blue")}Tue Dec 8 · <b>2:30 pm</b></span><span>{si("cal", "blue")}Wed Dec 9 · <b>3:15 pm</b></span></div>', "r")),
         (3.6, card("Reply ready", "Drafting a reply",
-                   '<div class="hc-sms">Hi Farah, we can move you to Tue Dec 8 at 2:30 pm or Wed Dec 9 at 3:15 pm. Reply 1 or 2.</div>', "r", foot=btns("Cancel", "Confirm"))),
+                   '<div class="hc-sms">Hi Farah, we can move you to <b class="v">Tue Dec 8 at 2:30 pm</b> or <b class="v">Wed Dec 9 at 3:15 pm</b>. Reply 1 or 2.</div>', "r", foot=btns("Cancel", "Confirm"), ai=True)),
         (4.8, card("Rebooked", "Waiting for a reply",
-                   '<p class="hc-row"><b>Farah Bauer</b><span class="pill ok">Confirmed</span></p><p class="hc-s">Tue Dec 8, 2:30 pm with Dr. Sarah Lee. Confirmation text sent.</p>', "l")),
+                   '<p class="hc-row"><span class="av s">FB</span><b>Farah Bauer</b>' + tag("Confirmed", "ok", "check") + '</p><p class="hc-s">Tue Dec 8, <b class="v">2:30 pm</b> with Dr. Sarah Lee. Confirmation text sent.</p>', "l")),
     ]),
     ("And you see the whole practice at a glance", zwin("owner", LIVE["owner"], -24), [
-        (1.0, card("Collected today", "Adding up deposits", '<p class="hc-n">$5,771</p><p class="hc-s">$33,757 in the last 7 days</p>', "l")),
-        (2.0, card("Clean claim rate", "Checking claims", '<p class="hc-n">91%</p><p class="hc-s">$4,106 still in A/R</p>', "r")),
-        (3.0, card("Booked by AI agents", "Counting bookings", '<p class="hc-n">179</p><p class="hc-s">By voice, chat and partner AI in 14 days</p>', "l")),
+        (1.0, card("Collected today", "Adding up deposits", '<p class="hc-n">' + si("dollar", "ok tile") + '$5,771</p><p class="hc-s"><b class="up">↑ $33,757</b> in the last 7 days</p>', "l")),
+        (2.0, card("Clean claim rate", "Checking claims", '<p class="hc-n">' + si("pct", "blue tile") + '91%</p><p class="hc-s"><b class="due">$4,106</b> still in A/R</p>', "r")),
+        (3.0, card("Booked by AI agents", "Counting bookings", '<p class="hc-n">' + si("cal", "info tile") + '179</p><p class="hc-s">By voice, chat and partner AI in 14 days</p>', "l")),
     ]),
 ]
 
@@ -193,9 +245,33 @@ def oldway(mess_html):
 <div class="lp-mess late">{body}</div>
 </div></section>'''
 
+# the "but open" beat: an integrations panel whose switches turn on one by one, ending on the API row.
+# Status is honest and matches /integrations: built-in rows switch on, planned rows say Planned.
+OPEN_ROWS = [("Ambient AI scribe", "Part of the chart", "spark", "c-blue", "on"),
+             ("Patient portal and payments", "Messages, forms, card on file", "person", "c-blue", "on"),
+             ("Telehealth video", "From the schedule", "cal", "c-blue", "on"),
+             ("Quest and Labcorp", "Lab orders and results", "flask", "c-ink", "planned"),
+             ("Clearinghouse", "Claims, eligibility, remittances", "shield", "c-ink", "planned"),
+             ("QuickBooks and Xero", "Journal entries", "bank", "c-ink", "planned"),
+             ("Booking API for AI assistants", "Patients’ own assistants book a visit", "send", "c-blue", "api")]
+
+def open_panel():
+    rows = ""
+    for i, (name, sub, icn, tone, st) in enumerate(OPEN_ROWS):
+        right = (f'<span class="sw" style="--o:{i}"><i></i></span>' if st != "planned" else tag("Planned", "ink"))
+        extra = tag("API · preview", "blue") if st == "api" else ""
+        rows += f'<li class="op-r {st}" style="--o:{i}">{si(icn, tone.replace("c-", "") + " tile")}<p><b>{name}</b>{extra}<small>{sub}</small></p>{right}</li>'
+    return (f'<div class="op" data-op><div class="op-win"><div class="op-h"><b>Connections</b><small>Maple Family Health · Settings</small>'
+            f'<span class="op-n">{tag("4 on", "ok", "check")}</span></div><ul>{rows}</ul></div></div>')
+
 def newway(pg):
-    h = '''<div class="lp-head"><p class="eyebrow">The new way</p><h2>Meet ARIYA, one system for the whole practice. <span class="mute">The note, the messages, the claim and the bank deposit share one patient record.</span></h2></div>'''
-    return f'<section class="lp lp-new"><div class="frame">{pg(head=h, sec="lp-pg", note=False)}</div></section>'
+    h = ('<div class="lp-head"><p class="eyebrow">The new way</p><h2>Meet ARIYA, the operating system for your practice. '
+         '<span class="mute">Complete from the first message to the paid claim, on one patient record.</span></h2></div>')
+    flex = ('<div class="lp-head split lp-open"><h2>And open by design.</h2>'
+            '<p class="lp-osub">ARIYA is built API-first, so the tools your practice already uses can connect to the same patient record. '
+            'Each connection is marked built in or planned on the <a href="/integrations">integrations page</a>.</p></div>'
+            f'<div class="lp-ostage">{open_panel()}</div>')
+    return f'<section class="lp lp-new"><div class="frame">{pg(head=h, sec="lp-pg", note=False)}{flex}</div></section>'
 
 TYPES = [("Primary care", "Chronic care visits, refills and care gaps on one chart.", "/specialties/primary-care", "visit"),
          ("Pediatrics", "Well visits, vaccine schedules and parent messages.", "/specialties/pediatrics", "schedule"),

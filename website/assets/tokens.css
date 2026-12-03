@@ -22,6 +22,14 @@
   --ariya-ok:#1F7A4D;   --ariya-ok-bg:#E5F4EC;
   --ariya-warn:#94590A; --ariya-warn-bg:#FDF5D2;
   --ariya-bad:#A8321F;  --ariya-bad-bg:#FDE7E4;
+  /* signal colours: dots, icons and tags. Colour means one thing everywhere:
+     green done, amber due or waiting, red alert, blue the brand, links and values. Text stays in the darker status tones above. */
+  --ariya-ok-500:#2DB36F;   --ariya-ok-100:#DDF3E6;
+  --ariya-warn-500:#E9A23B; --ariya-warn-100:#FBEBD3;
+  --ariya-bad-500:#E5484D;  --ariya-bad-100:#FCE0E1;
+  --ariya-info-500:#2E9BD6; --ariya-info-100:#DDF0FA;   /* sky: messages and calls */
+  /* AI mark: a thin gradient edge on anything ARIYA drafted or wrote, kept inside the blue family */
+  --ariya-ai-edge:linear-gradient(125deg,#3E5BD8 0%,#5B7BF0 30%,#2E9BD6 62%,#2DB36F 100%);
   /* pastel accents (workflow tabs, avatars, category dots) */
   --ariya-pastel-blue:#AFC6FB;
   --ariya-pastel-lavender:#CDBDF6;

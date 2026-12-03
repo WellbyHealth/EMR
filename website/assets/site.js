@@ -422,3 +422,11 @@ document.querySelectorAll('[data-agents]').forEach(el => {
   addEventListener('resize', () => { if (!raf) raf = requestAnimationFrame(tick); });
   tick();
 })();
+/* "and open by design": switches turn on one by one when the panel is in view */
+(() => {
+  const op = document.querySelector('[data-op]');
+  if (!op) return;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) { op.classList.add('in'); return; }
+  const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { op.classList.add('in'); io.disconnect(); } }, { threshold: .45 });
+  io.observe(op);
+})();
