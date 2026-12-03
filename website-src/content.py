@@ -114,8 +114,9 @@ CATEGORIES = [
 # group: licensed groups first, then cash-pay
 GROUPS = ["Primary care", "Specialty medicine", "Surgical and procedural", "Cash-pay and wellness", "Allied and other"]
 
-def S(slug, name, group, hero, pains, workflows, cash=False, color="#2f6f5e"):
-    return dict(slug=slug, name=name, group=group, hero=hero, pains=pains, workflows=workflows, cash=cash, color=color)
+def S(slug, name, group, hero, pains, workflows, cash=False, color="#2f6f5e", **kw):
+    # kw: short (word used in "a {short} week"), low (used in FAQ questions), note (what the scribe writes), h1
+    return dict(slug=slug, name=name, group=group, hero=hero, pains=pains, workflows=workflows, cash=cash, color=color, **kw)
 
 SPECIALTIES = [
     # Primary care
@@ -222,9 +223,23 @@ SPECIALTIES = [
       ["EPCS and PDMP checks", "Procedure auths", "Opioid agreement compliance"],
       ["EPCS with PDMP checks", "Injection and procedure billing", "Treatment agreements and urine drug screens", "Functional outcome scores"], color="#6b3e3e"),
     S("dental", "Dental and oral surgery", "Surgical and procedural",
-      "Chairs, treatment plans and patient financing in one system.",
-      ["Treatment plan acceptance", "Dental and medical billing", "Recall hygiene schedules"],
-      ["Treatment plans with financing options", "Dental and medical claims", "Hygiene recall automation", "Chair and operatory scheduling"], color="#3a7a7a"),
+      "Chairs, hygiene recalls, treatment plans and patient financing in one system.",
+      ["Treatment plans that never get scheduled", "Dental and medical billing for the same patient", "Hygiene recalls that slip"],
+      ["Treatment plans with phased costs and financing options", "Dental and medical claims from one chart", "Six-month hygiene recalls booked by text", "Chair and operatory scheduling"],
+      color="#3a7a7a", short="dental", low="dental practices", note="dental", how="Built for how dental offices work"),
+    S("asc", "Ambulatory surgery centers", "Surgical and procedural",
+      "Schedule cases, collect pre-op forms, draft notes and bill from one record.",
+      ["Booking cases across rooms and surgeons", "Day-before calls and missing paperwork", "Facility claims with implants and supplies"],
+      ["Day-of schedule with rooms, check-in and rooming", "Pre-op forms patients fill in before they arrive", "Notes drafted by the ambient scribe, signed by the surgeon", "Supply stock with purchase orders when it runs low"],
+      color="#3a5a7a", short="ASC", low="ambulatory surgery centers", note="pre-op and post-op", how="Built for how surgery centers work", h1="Software for ambulatory surgery centers",
+      roadmap=(
+        [("Scheduling with rooms, check-in and rooming", "cal"), ("Pre-op intake forms sent before arrival", "doc"),
+         ("Notes drafted by the scribe for the surgeon to sign", "pen"), ("Claims built from the signed note", "dollar"),
+         ("Supply stock and purchase orders", "list"), ("Owner dashboards and plain-language questions", "pulse")],
+        [("Case board and block time by room and surgeon", "cal"), ("Preference cards and case costing by line item", "list"),
+         ("Implant and lot logging to the case", "list"), ("Intra-op and anesthesia records", "doc"),
+         ("Facility claims (UB-04) next to professional claims", "dollar"), ("Credentialing, logbooks and accreditation tasks", "check")]),
+      faq_extra=[("Which ASC features work today?", "The preview, on sample data, covers scheduling with rooms, pre-op intake forms, scribe-drafted notes, claims built from the signed note, supply stock with purchase orders, and owner reporting. Case boards, block time, preference cards, case costing, implant logging, anesthesia records, facility claims and credentialing are planned. Claims and texts are simulated in the preview.")]),
     # Cash-pay and wellness
     S("functional-medicine", "Functional and integrative medicine", "Cash-pay and wellness",
       "Specialty labs, supplement protocols and memberships without three extra logins.",
