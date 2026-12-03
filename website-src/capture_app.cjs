@@ -1,0 +1,31 @@
+const { chromium } = require('playwright');
+// Captures real ARIYA app screens for the website's device frames.
+// Usage: run the app (cd app && ARIYA_AI=off npm run build && PORT=3100 npm start), then
+//   node website-src/capture_app.cjs [screen] [d|t|m]   and   python3 website-src/capture_app.py
+// PNGs go to /tmp/ariya-cap; capture_app.py writes the WebP sizes into website/img/app/.
+const B = process.env.ARIYA_APP || 'http://localhost:3100';
+const OUT = '/tmp/ariya-cap';
+require('fs').mkdirSync(OUT, { recursive: true });
+const sizes = {d:[1512,956,2], t:[1376,1008,2], m:[402,812,3]};  // device screen minus the menu or status bar capture_app.py draws
+const shots = {
+  today:['/'], chart:['/patients/pt9'], schedule:['/schedule'], inbox:['/inbox'], rcm:['/rcm'], crm:['/crm'],
+  pharmacy:['/pharmacy'], finance:['/finance'], owner:['/owner'],
+  visit:['/', async p => { await p.goto(B + await p.locator('a[href^="/visit/"]', {hasText: 'Start visit'}).first().getAttribute('href'), {waitUntil:'networkidle'}); await p.waitForTimeout(800); await p.getByRole('button',{name:'Start listening'}).click(); for (let i=0;i<120;i++){ await p.waitForTimeout(1000); const e = p.getByRole('button',{name:/End visit/i}); if (await e.count() && await e.isEnabled()) { const done = await p.locator('text=/Sign|Assessment/').count(); if (i>25) { await e.click(); break; } } } await p.waitForTimeout(8000); await p.evaluate(()=>window.scrollTo(0,0)); }],
+  ask:['/', async p => { await p.keyboard.press('Control+j'); await p.waitForTimeout(600); await p.getByRole('button',{name:'Which claims were denied and how do we fix them?'}).click(); await p.waitForTimeout(6000); }],
+};
+const only = process.argv[2] && process.argv[2] !== 'all' ? process.argv[2] : null, kinds = process.argv[3];
+(async () => {
+  const b = await chromium.launch();
+  for (const [k,[w,h,s]] of Object.entries(sizes)) {
+    if (kinds && !kinds.includes(k)) continue;
+    const ctx = await b.newContext({ viewport:{width:w,height:h}, deviceScaleFactor:s, hasTouch: k==='m', isMobile: k==='m' });
+    const p = await ctx.newPage();
+    for (const [name,[path,act]] of Object.entries(shots)) {
+      if (only && name!==only) continue;
+      try { await p.goto(B+path,{waitUntil:'networkidle'}); await p.waitForTimeout(800); if (act) await act(p);
+        await p.screenshot({path:`${OUT}/${name}-${k}.png`}); } catch(e){ console.log('err',name,k,e.message.slice(0,120)); }
+    }
+    await ctx.close();
+  }
+  await b.close();
+})();

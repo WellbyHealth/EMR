@@ -390,6 +390,7 @@ main:focus { outline: none }
 @keyframes sk { to { background-position: -200% 0 } }
 .demo-pill { white-space: nowrap }
 @media (max-width: 760px) { .demo-pill { font-size: 11px; padding: 3px 8px } }
+@media (max-width: 480px) { .demo-more { display: none } }
 
 /* =====================================================================
    PASTEL CLAY LAYER (Dec 2026): matches the marketing site.

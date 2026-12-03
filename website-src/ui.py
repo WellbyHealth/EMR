@@ -55,6 +55,6 @@ def schedule():
     return f'''<div class="ui"><div class="ui-h"><b>Tuesday · Dr. Lee</b><span class="sp pill g">Fully booked</span></div><div class="cal">{rows}</div></div>'''
 
 def payment():
-    return '''<div class="ui"><div class="ui-h"><span class="ic i-pay" style="width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font-size:12px;font-weight:700">$</span><b>Collected today</b><span class="sp pill g">+18%</span></div><div class="ui-b"><div style="font:500 30px/1 'Inter Tight',Inter,sans-serif;letter-spacing:-.02em">$14,820</div><div class="muted" style="font-size:12px;margin-top:6px">Claims $9,410 · Patients $4,060 · Store $1,350</div></div></div>'''
+    return '''<div class="ui"><div class="ui-h"><span class="ic i-pay" style="width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font-size:12px;font-weight:700">$</span><b>Collected today</b><span class="sp pill g">+18%</span></div><div class="ui-b"><div style="font:500 30px/1 -apple-system,BlinkMacSystemFont,SF Pro Display,Inter Tight,Inter,sans-serif;letter-spacing:-.02em">$14,820</div><div class="muted" style="font-size:12px;margin-top:6px">Claims $9,410 · Patients $4,060 · Store $1,350</div></div></div>'''
 
 SCREENS = {"scribe": scribe, "claims": claims, "inbox": inbox, "dispense": dispense, "spend": spend, "assistant": assistant, "timeline": timeline, "schedule": schedule, "payment": payment}
