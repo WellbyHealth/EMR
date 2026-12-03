@@ -521,3 +521,18 @@ document.querySelectorAll('[data-agents]').forEach(el => {
     let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(build, 150); });
   });
 })();
+
+// Pricing calculator card: practitioner stepper, live total and line item.
+(() => {
+  const c = document.getElementById('calc');
+  if (!c) return;
+  const price = +c.dataset.price, fmt = v => '$' + v.toLocaleString('en-US');
+  let k = 3;
+  const calc = () => {
+    c.querySelector('#pc-n').textContent = k;
+    c.querySelector('#pc-tot').textContent = c.querySelector('#pc-sub').textContent = fmt(k * price);
+    c.querySelector('#pc-line').textContent = `${fmt(price)} × ${k} practitioner${k === 1 ? '' : 's'}`;
+  };
+  c.querySelectorAll('.pc-step button').forEach(b => b.addEventListener('click', () => { k = Math.min(50, Math.max(1, k + +b.dataset.d)); calc(); }));
+  calc();
+})();

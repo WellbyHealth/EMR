@@ -11,7 +11,7 @@ SUBHEAD = ("Arrow is the AI-first platform that runs your inbox, schedule, chart
 OFFERS = [
     ("Live walkthrough", "A product expert shows Arrow on your own workflows."),
     ("Free data migration", "We move your charts, patients and balances for you."),
-    ("14-day free trial", "Self-serve, no credit card. Start in minutes."),
+    ("14-day free trial", "Self-serve. Start in minutes."),
     ("HIPAA and BAA included", "Signed BAA with every workspace."),
 ]
 

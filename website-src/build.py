@@ -221,7 +221,7 @@ def page(path, title, body, desc=SUBHEAD, ld=None, crumbs=None, image=None, og_t
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preconnect" href="https://media.flora.ai">
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
 <link rel="stylesheet" href="/assets/tokens.css?v={V('tokens.css')}"><link rel="stylesheet" href="/assets/site.css?v={V('site.css')}"><link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><meta name="apple-mobile-web-app-title" content="{BRAND}"><meta name="application-name" content="{BRAND}"><meta name="format-detection" content="telephone=no">{ldtags}</head><body{' class="home v3"' if path == "/" else ""}>
-<a class="skip" href="#content">Skip to content</a>{header()}<main id="content">{body}</main>{footer()}<div class="mcta"><a class="btn btn-ghost" href="/try">Try the demo</a><a class="btn btn-cta" href="/demo">Book a demo</a></div><script src="/assets/site.js?v={V('site.js')}" defer></script><script src="/assets/chat.js?v={V('chat.js')}" defer></script></body></html>'''
+<a class="skip" href="#content">Skip to content</a>{header()}<main id="content">{body}</main>{footer()}<div class="mcta"><a class="btn btn-ghost" href="/trial">14-day free trial</a><a class="btn btn-cta" href="/demo">Book a demo</a></div><script src="/assets/site.js?v={V('site.js')}" defer></script><script src="/assets/chat.js?v={V('chat.js')}" defer></script></body></html>'''
     fp = os.path.join(OUT, path.strip("/"), "index.html") if path != "/" else os.path.join(OUT, "index.html")
     if path == "/404": fp = os.path.join(OUT, "404.html")
     os.makedirs(os.path.dirname(fp), exist_ok=True)
@@ -264,12 +264,12 @@ TOOLS = ["EHR", "AI scribe", "Billing", "Clearinghouse", "Patient CRM", "Texting
 HOME_FAQ = [
     (f"What is {BRAND}?", f"{BRAND} is an AI-native platform that runs a medical practice on one patient record: the EHR with an ambient AI scribe, billing and claims, a patient CRM with a unified inbox, e-prescribing and dispensing, practice finances, and AI agents that answer and book."),
     (f"Who is {BRAND} for?", f"Independent practices, from a solo provider to multi-location groups, across {len(SPECIALTIES)} specialties. It works for insurance-based practices, cash-pay clinics and hybrids, with memberships, packages and retail alongside claims."),
-    (f"How much does {BRAND} cost?", "Pricing is per provider, per month, with free data migration and onboarding included. During the preview we show sample pricing on the pricing page, and final pricing will be confirmed before launch."),
-    (f"Do I pay extra for the AI?", "The ambient scribe and AI coding suggestions come with every plan. The AI receptionist and booking agents are part of the Practice plan and above."),
+    (f"How much does {BRAND} cost?", "$149 per practitioner, per month, for the whole platform. Data migration and onboarding are free, and there is a 14-day free trial."),
+    (f"Do I pay extra for the AI?", "No. The ambient scribe and AI coding suggestions are part of the $149."),
     (f"How hard is it to switch?", "We do the work. Our team exports your patients, charts, documents, balances and appointments from your current systems, imports them, and trains each role before go-live. We agree a go-live date with you on your walkthrough, based on how much data you have and how many tools you're replacing."),
     (f"Is {BRAND} HIPAA compliant?", "A Business Associate Agreement is signed with every workspace. Data is encrypted in transit and at rest, access is role-based, and every view and change to a record is logged."),
     (f"Does the AI make clinical decisions?", "No. The scribe drafts notes, suggests codes and queues orders, and a clinician reviews and signs everything. AI drafts are never sent or filed without a person's approval."),
-    (f"What doesn't {BRAND} do yet?", f"{BRAND} is in preview. Some connections are still on the roadmap, including lab interfaces such as Quest and Labcorp, the Surescripts network, clearinghouse connectivity, accounting sync and a FHIR API, and there are no third-party audits such as SOC 2 yet. The integrations and security pages list what's built and what's planned."),
+    (f"What doesn't {BRAND} do yet?", f"{BRAND} is in preview and runs on sample data today. Claims, eligibility, e-prescribing, texts, calls and bank feeds work in the demo but aren't yet connected to a real clearinghouse, the Surescripts network, phone carriers or banks. There are no lab interfaces such as Quest or Labcorp, no accounting sync and no FHIR API yet, and no third-party audit such as SOC 2. It also doesn't make clinical decisions: a clinician reviews and signs every note, code and order. The integrations and security pages list what's built and what's planned."),
 ]
 
 def home_faq():
@@ -294,7 +294,7 @@ def home():
     steps = "".join(f'<div class="fcard"><span class="fnum">{n}</span><h3>{t}</h3><p>{d}</p></div>' for n, t, d in [("1", "Live walkthrough", "See Arrow on your own workflows with a product expert."), ("2", "We migrate your data", "Our team exports, maps and imports everything. Free."), ("3", "Go live on your date", "Training for every role, then one login for the whole practice.")])
     chips = "".join(f'<a class="chip" href="/specialties/{s["slug"]}">{E(s["name"])}</a>' for s in SPECIALTIES) + f'<a class="chip more" href="/specialties">All {len(SPECIALTIES)} specialties</a>'
     sizecards = "".join(f'<div class="fcard"><h3>{E(t)}</h3><p>{E(d)}</p></div>' for i, t, d in sizes)
-    body = lp.home(pgrid, mess(screen), len(SPECIALTIES))
+    body = lp.home(pgrid, mess(screen), len(SPECIALTIES), home_faq())
     soft = {"@context": "https://schema.org", "@type": "SoftwareApplication", "name": BRAND, "applicationCategory": "BusinessApplication", "applicationSubCategory": "Medical practice management and EHR software", "operatingSystem": "Web, iOS, Android", "url": SITE + "/", "description": SUBHEAD, "publisher": {"@id": SITE + "/#org"},
             "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD", "description": "14-day free trial"}, "featureList": [c["name"] for c in CATEGORIES] + ["Agentic scheduling", "Free data migration"]}
     site_ld = {"@context": "https://schema.org", "@type": "WebSite", "name": BRAND, "url": SITE + "/", "publisher": {"@id": SITE + "/#org"}}
@@ -364,7 +364,7 @@ def category(c):
 <p class="sx-eye"><a href="/platform">Platform</a><span>/</span>{lp.si(ic, tn)}{E(name)}</p>
 <h1 class="sx-h1">{E(c["short"])}</h1>
 <p class="sx-sub">{E(lead)}</p>
-<p class="sx-btns"><a class="lbtn" href="/demo">Book a demo{lp.ARROW}</a><a class="sx-ghost" href="/try">Try the demo</a></p></div>
+<p class="sx-btns"><a class="lbtn" href="/demo">Book a demo{lp.ARROW}</a><a class="sx-ghost" href="/trial">Start 14-day free trial</a></p></div>
 <div class="sx-stage">{screen(CAT_SHOT[slug][0], "(max-width: 900px) 94vw, 1100px")}</div></section>
 <section class="sx-sec"><div class="sx-head"><h2>{E(name)}, feature by feature</h2><p>{E(rest) if rest else "Pick a feature to see it in the app."}</p></div>
 <div class="sx-tint">{fs.explorer([(E(n), E(d), FEAT_SHOT[slug][k]) for k, (n, d) in enumerate(c["features"])], screen, name + " features")}</div></section>
@@ -378,7 +378,7 @@ def category(c):
     page(f"/platform/{slug}", f"{t} | {BRAND}", body, d, crumbs=[("Platform", "/platform"), (name, f"/platform/{slug}")], priority=0.9)
 
 def platform_index():
-    body = f'''<section class="phead"><div class="wrap"><div><div class="crumbs"><a href="/">Home</a> / Platform</div><h1 style="font-size:clamp(38px,5vw,60px)">One platform for the whole practice</h1><p class="lead">Six products that would each be a company on their own, built as one.</p><div class="btn-row"><a class="btn btn-cta" href="/demo">Book a demo</a><a class="btn btn-ghost" href="/try">Try the demo</a></div></div><div class="studio-stage">{studio("owner")}</div></div></section>
+    body = f'''<section class="phead"><div class="wrap"><div><div class="crumbs"><a href="/">Home</a> / Platform</div><h1 style="font-size:clamp(38px,5vw,60px)">One platform for the whole practice</h1><p class="lead">Six products that would each be a company on their own, built as one.</p><div class="btn-row"><a class="btn btn-cta" href="/demo">Book a demo</a><a class="btn btn-ghost" href="/trial">Start 14-day free trial</a></div></div><div class="studio-stage">{studio("owner")}</div></div></section>
 {layers(valley('lv', house=False))}<section class="band cream fx-band"><div class="wrap"><div class="shead"><h2>Every feature, by team</h2></div>{feature_index()}</div></section>
 <section class="band"><div class="wrap"><div class="grid g3">{"".join(f'<a class="catcard c-{c["slug"]}" href="/platform/{c["slug"]}"><h3>{E(c["name"])}</h3><p>{E(c["short"])}</p><ul class="small" style="margin:0;padding-left:18px;color:var(--ink2)">{"".join(f"<li>{E(f[0])}</li>" for f in c["features"])}</ul><span class="arrow">See features</span></a>' for c in CATEGORIES)}</div></div></section>{ctaband()}'''
     page("/platform", f"All-in-one medical practice software platform | {BRAND}", body, "One platform for the whole medical practice: AI EHR and scribe, billing and RCM, patient CRM, e-prescribing and dispensing, ops and finance, and an AI assistant.", crumbs=[("Platform", "/platform")], priority=0.9)
@@ -415,7 +415,7 @@ def specialty(s):
 <p class="sx-eye"><a href="/specialties">Specialties</a><span>/</span>{E(s["group"])}</p>
 <h1 class="sx-h1">{E(s["name"])} EHR and practice software</h1>
 <p class="sx-sub">{E(s["hero"])} The chart, billing, patient texts and prescribing share one record.</p>
-<p class="sx-btns"><a class="lbtn" href="/demo?specialty={s["slug"]}">Book a demo{lp.ARROW}</a><a class="sx-ghost" href="/trial">Start free trial</a></p></div>
+<p class="sx-btns"><a class="lbtn" href="/demo?specialty={s["slug"]}">Book a demo{lp.ARROW}</a><a class="sx-ghost" href="/trial">Start 14-day free trial</a></p></div>
 <div class="sx-stage sx-stage-f">{screen(spec_screen(s), "(max-width: 900px) 94vw, 1100px")}<div class="sx-float">{ui.timeline(meta=s["name"] + " · sample patient", visit=s["workflows"][0])}</div></div></section>
 <section class="sx-sec"><div class="sx-head"><h2>Where the time goes now</h2><p>The jobs that fill a {E(short)} week outside the exam room.</p></div><div class="sx-pains">{pains}</div></section>
 <section class="sx-sec sx-row sx-wf"><div><h2>Built for how {E(short)} works</h2><ul class="sx-list">{wf}<li>{lp.si("dollar", "ok")}<span><b>Getting paid:</b> {money}</span></li></ul>
@@ -474,7 +474,7 @@ def demo_page():
 def trial_page():
     opts = "".join(f'<option value="{s["slug"]}">{E(s["name"])}</option>' for s in SPECIALTIES)
     body = f'''<section class="phead formpage"><div class="wrap" style="align-items:start">
-<div class="stack"><h1 style="font-size:clamp(38px,5vw,58px)">Start your 14-day free trial</h1><p class="lead">Self-serve and free for 14 days. No credit card. Your workspace comes pre-loaded with sample patients so you can explore every part of {BRAND} right away.</p>
+<div class="stack"><h1 style="font-size:clamp(38px,5vw,58px)">Start your 14-day free trial</h1><p class="lead">Self-serve and free for 14 days. Your workspace comes pre-loaded with sample patients so you can explore every part of {BRAND} right away.</p>
 <div class="steps after" style="grid-template-columns:minmax(0,1fr);margin-top:24px"><div class="step"><div class="n">1</div><h3 class="h4">Create your workspace</h3><p>Takes about two minutes. Your BAA is signed on creation.</p></div><div class="step"><div class="n">2</div><h3 class="h4">Explore with sample data</h3><p>Chart a visit with the scribe, send a claim, run a campaign.</p></div><div class="step"><div class="n">3</div><h3 class="h4">Bring your data when ready</h3><p>We migrate it for free when you decide to switch.</p></div></div></div>
 <div class="formcard"><form id="trial-form" class="stack"><input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
 <div class="fgrid">
@@ -489,27 +489,42 @@ def trial_page():
 </form>
 <div id="trial-ok" class="ok-msg stack" hidden><h3>Thanks, you're on the list</h3><p>We'll email <b data-who></b> with access to your 14-day trial workspace.</p><p>Want a guided tour instead? <a href="/demo">Book a live walkthrough</a>.</p></div>
 </div></div></section>'''
-    page("/trial", f"Start a 14-day free trial | {BRAND}", body, "Try the AI-native practice platform free for 14 days. Self-serve, no credit card, with sample patients pre-loaded so you can explore every feature.", crumbs=[("Free trial", "/trial")], priority=0.8)
+    page("/trial", f"Start a 14-day free trial | {BRAND}", body, "Try the AI-native practice platform free for 14 days. Self-serve, with sample patients pre-loaded so you can explore every feature.", crumbs=[("Free trial", "/trial")], priority=0.8)
+
+PRICE = 149
+CHK = lp.si("check", "ok")
+INCLUDED = [("AI EHR and ambient scribe", "pen", "note"), ("Revenue cycle and claims", "dollar", "bill"), ("Patient CRM and inbox", "msg", "info"),
+            ("Prescribing and dispensing", "pill", "med"), ("Ops and finance", "bank", "ok"), ("AI assistant and booking agents", "spark", "blue")]
+REPLACES = [("EHR and scribe", "pen", "note"), ("Billing and clearinghouse", "dollar", "bill"), ("Texting and phones", "msg", "info"), ("Online booking", "cal", "blue"),
+            ("Patient portal", "person", "blue"), ("E-prescribing", "pill", "med"), ("Bill pay and cards", "bank", "ok"), ("Reporting", "pct", "ok")]
 
 def pricing_page():
-    body = f'''<section class="phead"><div class="wrap"><div><h1 style="font-size:clamp(38px,5vw,60px)">One bill for the whole practice</h1><p class="lead">Per provider, per month, instead of a dozen separate subscriptions. Every plan includes free data migration, onboarding, a signed BAA and a 14-day free trial.</p></div>
-<div class="formcard" id="est"><h3>Estimate your price</h3><div class="field" style="margin-top:18px"><label for="prov">Providers: <span id="provout"></span></label><input id="prov" type="range" min="1" max="40" value="3" style="min-height:44px;padding:0;accent-color:var(--act)"></div><div class="field" style="margin-top:12px"><label for="planpick">Plan</label><select id="planpick"><option value="199">Essentials</option><option value="349" selected>Practice</option><option value="499">Complete</option></select></div><div style="margin-top:18px;font:500 44px/1 Inter,system-ui,-apple-system,sans-serif;letter-spacing:-.03em" id="estout"></div><p class="note">Sample pricing for this preview. Payment processing billed separately.</p></div></div></section>
-<section class="band"><div class="wrap"><div class="plans">
-<div class="plan"><h3>Essentials</h3><div class="price">$199<small> /provider/mo</small></div><p class="muted">For solo and small practices.</p><ul><li>AI EHR and ambient scribe</li><li>Scheduling and patient portal</li><li>Unified inbox</li><li>E-prescribing and dispensing</li></ul><a class="btn btn-ghost" href="/trial">Start free trial</a></div>
-<div class="plan hot"><h3>Practice</h3><div class="price">$349<small> /provider/mo</small></div><p class="muted">Most popular. Everything to run and grow.</p><ul><li>Everything in Essentials</li><li>Revenue cycle and claims</li><li>CRM, re-engagement and campaigns</li><li>AI receptionist and agentic scheduling</li></ul><a class="btn btn-cta" href="/demo">Book a demo</a></div>
-<div class="plan"><h3>Complete</h3><div class="price">$499<small> /provider/mo</small></div><p class="muted">For groups that also want AP and purchasing in Arrow.</p><ul><li>Everything in Practice</li><li>Ops and finance: AP, cards, spend</li><li>Procurement and vendor management</li><li>Multi-location reporting</li></ul><a class="btn btn-ghost" href="/demo">Talk to us</a></div>
-</div><p class="note">Sample pricing for this preview; final pricing to be confirmed.</p></div></section>
-<section class="band cream"><div class="wrap"><div class="feat"><div class="stack"><h2>What a practice like yours would pay</h2><p class="lead">A three-provider practice on the Practice plan pays $1,047 a month for the EHR and ambient scribe, billing and claims, the unified inbox and campaigns, and the AI receptionist and booking agents. Add up what you pay today for those tools, then compare.</p><p><a class="btn btn-ghost" href="/roi">Compare with your current tools</a></p><p class="note">Sample pricing for this preview.</p></div>
-<div class="wcard"><h3>Included in every plan</h3><ul class="incl">{"".join(f'<li><span class="check"></span>{t}</li>' for t in ["Free data migration from your current systems", "Onboarding and training for every role", "A signed BAA with every workspace", "Sample-data workspace to explore before you switch", "14-day free trial, no credit card"])}</ul></div></div></div></section>
-<section class="band cream"><div class="wrap"><h2>Questions</h2><div class="faq" style="margin-top:20px">
-<details><summary>Is {BRAND} HIPAA compliant?</summary><p>Yes. Data is encrypted in transit and at rest, access is role-based with audit logs and two-step sign-in, and a BAA is signed when your workspace is created.</p></details>
+    inc = "".join(f'<li>{CHK}{t}</li>' for t in ["Free data migration", "Onboarding and training for every role", "A signed BAA with every workspace", "14-day free trial"])
+    areas = "".join(f'<div class="rp">{lp.si(i, t + " tile")}<b>{E(n)}</b></div>' for n, i, t in INCLUDED)
+    rep = "".join(f'<div class="rp">{lp.si(i, t + " tile")}<b>{E(n)}</b></div>' for n, i, t in REPLACES)
+    body = f'''
+<section class="sx-hero"><div class="sx-hc">
+<p class="sx-eye">Pricing</p>
+<h1 class="sx-h1">${PRICE} per practitioner, per month</h1>
+<p class="sx-sub">One price for the whole practice, instead of a dozen separate subscriptions.</p></div>
+<div class="pc" id="calc" data-price="{PRICE}">
+<div class="pc-l"><p class="pc-k">Practitioners</p><div class="pc-step"><button type="button" data-d="-1" aria-label="Fewer practitioners">−</button><output id="pc-n" aria-live="polite">3</output><button type="button" data-d="1" aria-label="More practitioners">+</button></div>
+<p class="pc-k">Every workspace gets</p><ul class="pc-inc">{inc}</ul></div>
+<div class="pc-r"><p class="pc-k">Monthly total</p><p class="pc-tot"><span id="pc-tot">${3 * PRICE:,}</span><small>/mo</small></p>
+<dl class="pc-li"><dt id="pc-line">${PRICE} × 3 practitioners</dt><dd id="pc-sub">${3 * PRICE:,}</dd><dt>Data migration</dt><dd>$0</dd><dt>Onboarding and training</dt><dd>$0</dd><dt>Signed BAA</dt><dd>Included</dd></dl>
+<p class="sx-btns pc-b"><a class="lbtn" href="/demo">Book a demo{lp.ARROW}</a><a class="sx-ghost" href="/trial">Start 14-day free trial</a></p>
+<p class="pc-note">Payment processing is billed separately.</p></div></div></section>
+<section class="sx-sec"><div class="sx-head"><h2>What the ${PRICE} covers</h2><p>One plan. Every part of Arrow works on the same patient record.</p></div><div class="rps rps3">{areas}</div></section>
+<section class="sx-sec"><div class="sx-head"><h2>One bill instead of these</h2><p>Add up what you pay for these today, then compare. <a href="/roi">Use the calculator</a>.</p></div><div class="rps">{rep}</div></section>
+<section class="sx-sec sx-faq"><h2>Pricing questions</h2><div class="faq">
+<details><summary>Who counts as a practitioner?</summary><p>Each clinician who sees patients and signs notes in {BRAND}.</p></details>
+<details><summary>Is {BRAND} HIPAA compliant?</summary><p>A BAA is signed with every workspace. Data is encrypted in transit and at rest.</p></details>
 <details><summary>How does the free data migration work?</summary><p>Our team exports your patients, charts, documents, balances and appointments from your current systems, maps them and imports them before go-live. There is no charge.</p></details>
-<details><summary>Do I need a credit card for the trial?</summary><p>No. The 14-day trial is self-serve and free. You only add payment details if you decide to continue.</p></details>
-<details><summary>How do payments and processing work?</summary><p>Patient payments, claims and vendor payments run through {BRAND}. Card processing is billed at a transparent per-transaction rate.</p></details>
-<details><summary>Do I pay extra for the AI?</summary><p>The ambient scribe and AI coding suggestions are in every plan. The AI receptionist and booking agents are part of the Practice plan and above.</p></details>
-<details><summary>Can I use only part of the platform?</summary><p>Yes. Start with the parts you need and turn on the rest when you're ready. Everything is already on the same chart, so nothing needs migrating later.</p></details>
-</div></div></section>{ctaband()}'''
-    page("/pricing", f"EHR and practice software pricing | {BRAND}", body, "Simple per-provider pricing for the whole practice platform: EHR and scribe, billing, CRM, dispensing, finance and AI assistant. Free migration and a 14-day trial.", crumbs=[("Pricing", "/pricing")], priority=0.8)
+<details><summary>How do payments and processing work?</summary><p>Patient payments, claims and vendor payments run through {BRAND}. Card processing is billed separately, per transaction.</p></details>
+<details><summary>Do I pay extra for the AI?</summary><p>No. The ambient scribe and AI coding suggestions are part of the ${PRICE}.</p></details>
+<details><summary>{E(HOME_FAQ[-1][0])}</summary><p>{E(HOME_FAQ[-1][1])}</p></details>
+</div></section>{ctaband("See what Arrow would cost your practice.")}'''
+    page("/pricing", f"EHR and practice software pricing | {BRAND}", body, f"${PRICE} per practitioner per month for the whole practice platform: EHR and scribe, billing, CRM, dispensing, finance and AI assistant. Free data migration and a 14-day free trial.", crumbs=[("Pricing", "/pricing")], priority=0.8)
 
 def switch_page():
     body = f'''<section class="phead"><div class="wrap"><div><h1 style="font-size:clamp(38px,5vw,60px)">Switch EHRs for free. We do the work.</h1><p class="lead">Our team moves your data and trains every role, at no cost.</p><div class="btn-row"><a class="btn btn-cta" href="/demo">Plan my migration</a></div></div><div class="phead-img painted">{paint("pagehead", valley("mg", house=True, mood="dusk"), "ph-bg", sizes="(max-width: 900px) 100vw, 640px")}</div></div></section>
