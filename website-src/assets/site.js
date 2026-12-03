@@ -218,3 +218,10 @@ const alertBox = (form, text) => { let p = form.querySelector('.form-err'); if (
     w.querySelector('.r')?.addEventListener('click', () => r.scrollBy({ left: step(), behavior: 'smooth' }));
   });
 })();
+
+// The "D" chip on the hero button is a real shortcut: press D to book a demo.
+addEventListener('keydown', e => {
+  if (e.key !== 'd' && e.key !== 'D' || e.metaKey || e.ctrlKey || e.altKey) return;
+  if (!document.querySelector('.kchip') || e.target.closest('input,textarea,select,[contenteditable]')) return;
+  location.href = '/demo';
+});
