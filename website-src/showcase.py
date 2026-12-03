@@ -1,6 +1,6 @@
 """Homepage use-case carousel: pastel pill tabs that slide sideways, each showing a real ARIYA
-screen in a laptop and a phone frame with one story card. Fictional sample data only."""
-from devices import laptop, tablet, phone
+screen with one story card (the phone screen on phones). Fictional sample data only."""
+from devices import screen, mscreen
 
 def _card(head, body, cls=""):
     return f'<div class="uc-card {cls}"><div class="uc-ch">{head}</div><div class="uc-cb">{body}</div></div>'
@@ -47,7 +47,7 @@ UC_SHOT = {"scribe": ("visit", "visit"), "booking": ("schedule", "today"), "clai
 def showcase():
     tabs = "".join(f'<button class="uc-tab" role="tab" id="uct-{c["key"]}" aria-controls="ucp-{c["key"]}" aria-selected="{"true" if i == 0 else "false"}" tabindex="{0 if i == 0 else -1}" style="--a:{c["a"]}">{c["tab"]}</button>' for i, c in enumerate(CASES))
     panels = "".join(f'''<div class="uc-panel" role="tabpanel" id="ucp-{c["key"]}" aria-labelledby="uct-{c["key"]}" style="--t:{c["t"]};--a:{c["a"]}"{"" if i == 0 else " hidden"}>
-<p class="uc-lead">{c["lead"]}</p><div class="uc-stage"><div class="uc-block"></div><div class="uc-dev">{laptop(UC_SHOT[c["key"]][0], "(max-width: 600px) 1px, (max-width: 900px) 90vw, 900px")}</div><div class="uc-ph">{phone(UC_SHOT[c["key"]][1], "(max-width: 600px) 62vw, 230px")}</div><div class="uc-fl l">{c["left"]}</div></div></div>''' for i, c in enumerate(CASES))
+<p class="uc-lead">{c["lead"]}</p><div class="uc-stage"><div class="uc-block"></div><div class="uc-dev">{screen(UC_SHOT[c["key"]][0], "(max-width: 600px) 1px, (max-width: 900px) 90vw, 960px")}</div><div class="uc-ph">{mscreen(UC_SHOT[c["key"]][1], "(max-width: 600px) 70vw, 1px")}</div><div class="uc-fl l">{c["left"]}</div></div></div>''' for i, c in enumerate(CASES))
     return f'''<section class="band usecases"><div class="wrap">
 <div class="shead"><p class="tagpill"><span>See it work</span></p><h2>One platform, every job in the practice</h2><p class="lead">Pick a workflow to see how ARIYA runs it. Real ARIYA screens with fictional sample data.</p></div>
 <div class="uc" data-uc><div class="uc-tabs-wrap"><div class="uc-tabs" role="tablist" aria-label="ARIYA workflows">{tabs}</div></div>{panels}</div>
@@ -71,7 +71,7 @@ def layers(backdrop):
     for i, (slug, name, sub, para) in enumerate(LAYERS):
         on = i == 0
         items += f'''<div class="lay-i{" on" if on else ""}" data-i="{i}"><h3><button type="button" aria-expanded="{"true" if on else "false"}" aria-controls="lay-p{i}"><b>{name}</b><span>{sub}</span></button></h3><div class="lay-p" id="lay-p{i}"{"" if on else " hidden"}><p>{para}</p><a class="arrow" href="/platform/{slug}">Explore {name}</a></div></div>'''
-        scr = tablet(LAYER_TAB[slug], "(max-width: 900px) 90vw, 640px")
+        scr = screen(LAYER_TAB[slug], "(max-width: 900px) 90vw, 640px")
         c = win[LAYER_SCREEN.get(slug, "scribe")]
         screens += f'<div class="lay-s{" on" if on else ""}" data-i="{i}" style="--t:{c["t"]};--a:{c["a"]}" aria-hidden="{"false" if on else "true"}">{scr}</div>'
     return f'''<section class="band layers"><div class="wrap lay" data-layers>
