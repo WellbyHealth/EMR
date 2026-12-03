@@ -42,7 +42,7 @@ CHAPTERS = [
     ("Every patient message lands in one inbox", "inbox", [
         card("Voicemail transcribed", '<p class="hc-s q">“Hi, this is calling to move my Thursday appointment. Any afternoon next week works.”</p>', 0, 16, 250),
         card("2 afternoon slots found", '<div class="hc-p"><span>Tue <b>2:30 pm</b></span><span>Wed <b>3:15 pm</b></span></div>', 79, 18, 220, foot=btns("Text options")),
-        card("Rebooked", '<p class="hc-s">Tamara Diaz · Tue Dec 8, 2:30 pm<br>Confirmation text sent</p>', 80, 62, 220),
+        card("Rebooked", '<p class="hc-s">Farah Bauer · Tue Dec 8, 2:30 pm<br>Confirmation text sent</p>', 80, 62, 220),
     ]),
     ("And you see the whole practice at a glance", "owner", [
         card("Collected today", '<p class="hc-n">$5,771</p><p class="hc-s">$33,757 in the last 7 days</p>', 1, 14, 210),

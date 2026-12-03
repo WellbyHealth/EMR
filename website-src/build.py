@@ -313,7 +313,7 @@ CAT_SPECS = {"ehr": ["primary-care", "internal-medicine", "pediatrics", "behavio
 CAT_PAINT = {'ehr': 'feat-sky', 'rcm': 'feat-sunset', 'crm': 'feat-valley', 'dispensing': 'card-olive', 'ops-finance': 'feat-valley', 'ai-assistant': 'feat-sky'}
 
 # product screen for each feature in the explorer, in the order of CATEGORIES[...]["features"]
-FEAT_SHOT = {"ehr": ["visit", "chart", "chart", "schedule", "today", "visit"],
+FEAT_SHOT = {"ehr": ["visit", "chart", "results", "reminders", "book", "visit"],
              "rcm": ["schedule", "rcm", "rcm", "rcm", "inbox", "owner"],
              "crm": ["inbox", "inbox", "crm", "crm", "crm", "chart"],
              "dispensing": ["pharmacy", "pharmacy", "pharmacy", "chart", "pharmacy", "finance"],
