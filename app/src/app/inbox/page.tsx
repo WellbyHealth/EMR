@@ -25,6 +25,27 @@ function intent(t: Thread) {
   return ["General", ""];
 }
 
+/** Reply templates. Texts, WhatsApp and email stay about scheduling; clinical wording only goes in the portal. */
+function templatesFor(ch: Channel, kind: string): { name: string; body: string }[] {
+  if (ch === "note") return [
+    { name: "Call attempted", body: "Called, no answer. Left a voicemail asking for a call back. Will try again this afternoon." },
+    { name: "Hand to nursing", body: "Clinical question, routing to nursing for a call back today." },
+    { name: "Needs provider review", body: "Needs provider review before we reply. Flagged for the next open slot between visits." },
+  ];
+  if (ch === "portal") return [
+    { name: "We got your message", body: "Hi {first}, thanks for your message. Your care team is reviewing it and will reply here today." },
+    { name: "Results are normal", body: "Hi {first}, your recent results are normal and no changes are needed. Let us know if you have questions." },
+    { name: kind === "vet" ? "Call us about this" : "A nurse will call", body: "Hi {first}, a nurse will call you today to talk this through. If anything gets worse before then, call us right away." },
+  ];
+  return [
+    { name: "Offer times", body: "Hi {first}, we have openings Tuesday at 3:15 PM or Wednesday at 10:00 AM. Which works better?" },
+    { name: "Booking link", body: "Hi {first}, you can pick a time that works for you here: {link}" },
+    { name: "Confirm visit", body: "Hi {first}, you're confirmed at {practice}. Reply R if you need to reschedule." },
+    { name: "Running late", body: "No problem, {first}. We'll hold your spot for 15 minutes. See you soon." },
+    { name: "Move to portal", body: "Hi {first}, to keep your health information private we answer this in your patient portal. Your care team will reply there today." },
+  ];
+}
+
 /** Response targets: symptoms in 30 minutes, clinical questions the same afternoon, everything else within a business day. */
 function target(t: Thread): number {
   if (t.priority === "high") return 30;
@@ -59,11 +80,14 @@ function replyChannels(origin: Channel): Channel[] {
 const defaultReply = (origin: Channel): Channel => (origin === "call" || origin === "voicemail" ? "sms" : origin === "note" ? "sms" : origin);
 
 export default function Inbox() {
-  const { data, update, toast } = useStore();
+  const { data, specialty, update, toast } = useStore();
   const qt = useQuery("t");
   const qp = useQuery("p");
   const [filter, setFilter] = useState<Filter>("open");
   const [me, setMe] = useState("Front desk");
+  const [kind, setKind] = useState<"patients" | "internal">("patients");
+  const [q, setQ] = useState("");
+  const [sort, setSort] = useState<"priority" | "waiting" | "newest">("priority");
   const [chTab, setChTab] = useState<ChannelTab>("all");
   const [sel, setSel] = useState<string | null>(null);
   const [body, setBody] = useState("");
@@ -92,12 +116,19 @@ export default function Inbox() {
   const pt = (id: string) => data.patients.find((p) => p.id === id)!;
   const team = ["Front desk", "Nursing", "Billing", ...data.providers.map((x) => x.name)];
   const last = (t: Thread) => t.messages[t.messages.length - 1];
+  const isInternal = (t: Thread) => t.messages.length > 0 && t.messages.every((m) => m.dir === "internal");
   const list = useMemo(() => data.threads
     .filter((t) => (filter === "done" ? t.status === "done" : t.status === "open"))
+    .filter((t) => (kind === "internal" ? isInternal(t) || t.messages.some((m) => m.dir === "internal") : !isInternal(t)))
     .filter((t) => inTab(threadChannel(t), chTab))
     .filter((t) => (filter === "unread" ? t.unread : filter === "high" ? t.priority === "high" : filter === "mine" ? t.assignee === me : true))
-    // Urgent first, then anything past its response target, then newest.
-    .sort((a, b) => (b.priority === "high" ? 1 : 0) - (a.priority === "high" ? 1 : 0) || Number(waiting(b) > target(b)) - Number(waiting(a) > target(a)) || (last(b)?.at ?? "").localeCompare(last(a)?.at ?? "")), [data.threads, filter, chTab, me]);
+    .filter((t) => { const s = q.trim().toLowerCase(); if (!s) return true; const p = data.patients.find((x) => x.id === t.patientId); return [t.subject, p?.name, p?.pet?.owner, ...t.messages.map((m) => m.body)].join(" ").toLowerCase().includes(s); })
+    .sort((a, b) => sort === "newest" ? (last(b)?.at ?? "").localeCompare(last(a)?.at ?? "")
+      : sort === "waiting" ? waiting(b) - waiting(a)
+      // Urgent first, then anything past its response target, then newest.
+      : (b.priority === "high" ? 1 : 0) - (a.priority === "high" ? 1 : 0) || Number(waiting(b) > target(b)) - Number(waiting(a) > target(a)) || (last(b)?.at ?? "").localeCompare(last(a)?.at ?? "")),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [data.threads, filter, chTab, me, kind, q, sort]);
 
   // On tablets and desktops, open the top conversation instead of an empty pane (phones show the list first).
   useEffect(() => {
@@ -114,10 +145,11 @@ export default function Inbox() {
     setCh(["Clinical", "Results", "Rx / refill"].includes(intent(th)[0]) || th.priority === "high" ? "portal" : defaultReply(threadChannel(th)));
     setBody("");
     setAiDrafted(false);
-    endRef.current?.scrollIntoView({ block: "nearest" });
+    { const box = endRef.current?.parentElement; if (box) box.scrollTop = box.scrollHeight; }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [sel]);
-  useEffect(() => { endRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" }); }, [th?.messages.length]);
+  // Scroll only the message pane; scrollIntoView would also shift the list and page.
+  useEffect(() => { const box = endRef.current?.parentElement; if (box) box.scrollTo({ top: box.scrollHeight, behavior: "smooth" }); }, [th?.messages.length]);
 
   async function draft() {
     if (!th || !p) return;
@@ -208,6 +240,14 @@ export default function Inbox() {
     <div className={`inbox ${th ? "has-sel" : ""}`}>
       <div className="col list-col">
         <div className="list-filters">
+          <div className="row sb" style={{ marginBottom: 8, gap: 8 }}>
+            <div className="seg kind-seg" role="tablist" aria-label="Conversations">
+              <button role="tab" aria-selected={kind === "patients"} className={kind === "patients" ? "on" : ""} onClick={() => setKind("patients")}>{data.kind === "vet" ? "Clients" : "Patients"}</button>
+              <button role="tab" aria-selected={kind === "internal"} className={kind === "internal" ? "on" : ""} onClick={() => setKind("internal")}>Internal</button>
+            </div>
+            <select className="in sort-pick" value={sort} onChange={(e) => setSort(e.target.value as typeof sort)} aria-label="Sort"><option value="priority">Urgent first</option><option value="waiting">Longest waiting</option><option value="newest">Newest</option></select>
+          </div>
+          <label className="search-in" style={{ margin: "0 0 8px" }}><Icon name="search" size={15} /><input className="in" placeholder="Search name or message" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Search conversations" /></label>
           <div className="seg" aria-label="Show">
             {([["open", "Open"], ["unread", `Unread ${counts.unread}`], ["high", `Urgent ${counts.high}`], ["mine", "Mine"], ["done", "Done"]] as [Filter, string][]).map(([k, l]) => (
               <button key={k} className={filter === k ? "on" : ""} aria-pressed={filter === k} onClick={() => setFilter(k)}>{l}</button>
@@ -282,20 +322,30 @@ export default function Inbox() {
             </div>
             <div className="composer">
               <div className="row sb wrap" style={{ marginBottom: 8 }}>
-                <div className="seg reply-ch" role="radiogroup" aria-label="Reply on">
-                  {replyChannels(origin).map((c) => (
-                    <button key={c} role="radio" aria-checked={ch === c} className={ch === c ? "on" : ""} onClick={() => setCh(c)}>
-                      <Icon name={CHANNEL_ICON[c]} size={14} />{c === "note" ? "Internal note" : channelLabel(c)}
-                    </button>
-                  ))}
+                <div className="seg" role="tablist" aria-label="Write">
+                  <button role="tab" aria-selected={ch !== "note"} className={ch !== "note" ? "on" : ""} onClick={() => ch === "note" && setCh(defaultReply(origin))}>Reply</button>
+                  <button role="tab" aria-selected={ch === "note"} className={ch === "note" ? "on" : ""} onClick={() => setCh("note")}>Internal note</button>
                 </div>
-                <div className="row"><LiveTag live={live} /><button className="btn sm peri" onClick={draft} disabled={drafting}>{drafting ? <span className="dots">Drafting</span> : "Draft reply"}</button></div>
+                <div className="row">
+                  <select className="in tpl-pick" value="" onChange={(e) => { const t = templatesFor(ch, data.kind)[Number(e.target.value)]; if (t) setBody(t.body.replaceAll("{first}", p.pet ? p.pet.owner.split(" ")[0] : p.firstName).replaceAll("{practice}", data.practice).replaceAll("{link}", shortLink("book", p.id, specialty))); }} aria-label="Insert a template">
+                    <option value="">Templates</option>
+                    {templatesFor(ch, data.kind).map((t, i) => <option key={t.name} value={i}>{t.name}</option>)}
+                  </select>
+                  <LiveTag live={live} /><button className="btn sm peri" onClick={draft} disabled={drafting}>{drafting ? <span className="dots">Drafting</span> : "Draft reply"}</button>
+                </div>
               </div>
               <textarea className="in" aria-label={ch === "note" ? "Internal note" : `Reply by ${channelLabel(ch).toLowerCase()}`} placeholder={ch === "note" ? "Internal note, only your team sees this" : `Reply by ${channelLabel(ch).toLowerCase()}…`} value={body} onChange={(e) => { setBody(e.target.value); }} style={ch === "note" ? { background: "var(--warn2)" } : undefined}
                 onKeyDown={(e) => { if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) send(); }} />
-              <div className="row sb" style={{ marginTop: 8 }}>
-                <span className="tiny muted">{aiDrafted ? "AI draft, review before sending" : ch === "note" ? "Only your team sees internal notes" : <>To {contact} by {channelLabel(ch)}{ch === "whatsapp" ? " (opted in)" : ""}{ch === "sms" || ch === "whatsapp" || ch === "email" ? ". Scheduling only, health details go in the portal" : ""} <span className="kbd">⌘↵</span></>}</span>
-                <button className="btn ink" onClick={send} disabled={!body.trim()}><Icon name="send" /> {ch === "note" ? "Add note" : `Send ${channelLabel(ch) === "Text" ? "text" : channelLabel(ch)}`}</button>
+              <div className="row sb" style={{ marginTop: 8, gap: 10 }}>
+                <span className="tiny muted">{aiDrafted ? "Draft, review before sending" : ch === "note" ? "Only your team sees internal notes" : <>To {contact}{ch === "whatsapp" ? " (opted in)" : ""}{ch === "sms" || ch === "whatsapp" || ch === "email" ? ". Scheduling only, health details go in the portal" : ""} <span className="kbd">⌘↵</span></>}</span>
+                <div className="send-group">
+                  {ch !== "note" && (
+                    <label className="send-ch"><Icon name={CHANNEL_ICON[ch]} size={14} /><span className="sr">Send by</span>
+                      <select value={ch} onChange={(e) => setCh(e.target.value as Channel)}>{replyChannels(origin).filter((c) => c !== "note").map((c) => <option key={c} value={c}>{channelLabel(c)}</option>)}</select>
+                    </label>
+                  )}
+                  <button className="btn ink" onClick={send} disabled={!body.trim()}><Icon name="send" /> {ch === "note" ? "Add note" : "Send"}</button>
+                </div>
               </div>
             </div>
           </>

@@ -12,6 +12,7 @@ import type { Appointment, BookingSource } from "@/lib/types";
 import { Avatar, Drawer, LiveTag, Modal, PageHead, StatusPill } from "@/components/ui";
 import { Icon } from "@/components/Icon";
 import { RoomingDrawer } from "@/components/RoomingDrawer";
+import { Reminders } from "@/components/Reminders";
 import { checkIn } from "@/lib/workflow";
 
 const START = 8 * 60, END = 17 * 60, PX = 1.6;
@@ -19,7 +20,9 @@ const START = 8 * 60, END = 17 * 60, PX = 1.6;
 export default function Schedule() {
   const { data, update, toast } = useStore();
   const bookFor = useQuery("book");
-  const [tab, setTab] = useState<"calendar" | "agents">("calendar");
+  const [tab, setTab] = useState<"calendar" | "agents" | "reminders">("calendar");
+  const qTab = useQuery("tab");
+  useEffect(() => { if (qTab === "reminders" || qTab === "agents") setTab(qTab); }, [qTab]);
   const [day, setDay] = useState(() => { const d = new Date(); d.setHours(0, 0, 0, 0); return d; });
   const [sel, setSel] = useState<Appointment | null>(null);
   const [roomingFor, setRoomingFor] = useState<Appointment | null>(null);
@@ -49,7 +52,7 @@ export default function Schedule() {
   return (
     <div className="page">
       <PageHead title="Schedule" sub="Your staff, your AI voice and chat agents, and outside AI assistants all book into the same calendar.">
-        <div className="seg"><button className={tab === "calendar" ? "on" : ""} onClick={() => setTab("calendar")}>Calendar</button><button className={tab === "agents" ? "on" : ""} onClick={() => setTab("agents")}>Booking agents</button></div>
+        <div className="seg"><button className={tab === "calendar" ? "on" : ""} onClick={() => setTab("calendar")}>Calendar</button><button className={tab === "agents" ? "on" : ""} onClick={() => setTab("agents")}>Booking agents</button><button className={tab === "reminders" ? "on" : ""} onClick={() => setTab("reminders")}>Reminders</button></div>
         <button className="btn cta" onClick={() => setBook({ patientId: "" })}><Icon name="plus" /> Book visit</button>
       </PageHead>
 
@@ -99,6 +102,7 @@ export default function Schedule() {
         </>
       )}
 
+      {tab === "reminders" && <Reminders />}
       {tab === "agents" && <Agents slots={openSlots(data, new Date(), 7, 30)} sources={sources} total={totalSrc} />}
 
       {sel && (

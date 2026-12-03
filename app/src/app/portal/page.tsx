@@ -177,15 +177,20 @@ export default function Portal() {
 function Book({ patient, onDone }: { patient: Patient; onDone: () => void }) {
   const { data, update, toast } = useStore();
   const [type, setType] = useState(data.visitTypes[0].name);
+  const [prov, setProv] = useState<string>("any");
+  const [day, setDay] = useState<string | null>(null);
   const [slotId, setSlotId] = useState<string | null>(null);
   const vt = data.visitTypes.find((v) => v.name === type)!;
-  const slots = useMemo(() => openSlots(data, new Date(), 10, vt.minutes).slice(0, 60), [data, vt.minutes]);
-  const byDay = useMemo(() => {
-    const m = new Map<string, typeof slots>();
-    slots.forEach((s) => { const k = new Date(s.start).toDateString(); m.set(k, [...(m.get(k) ?? []), s]); });
-    return [...m.entries()].slice(0, 5);
+  const slots = useMemo(() => openSlots(data, new Date(), 14, vt.minutes, prov === "any" ? undefined : prov), [data, vt.minutes, prov]);
+  const days = useMemo(() => {
+    const m = new Map<string, number>();
+    slots.forEach((s) => { const k = new Date(s.start).toDateString(); m.set(k, (m.get(k) ?? 0) + 1); });
+    return [...m.entries()].slice(0, 10);
   }, [slots]);
+  const activeDay = day && days.some(([d]) => d === day) ? day : days[0]?.[0] ?? null;
+  const daySlots = slots.filter((s) => new Date(s.start).toDateString() === activeDay);
   const slot = slots.find((s) => s.id === slotId);
+  const nextFor = (pid: string) => openSlots(data, new Date(), 14, vt.minutes, pid)[0];
 
   function confirm() {
     if (!slot) return;
@@ -193,7 +198,7 @@ function Book({ patient, onDone }: { patient: Patient; onDone: () => void }) {
       d.appointments.push({ id: uid("ap"), patientId: patient.id, providerId: slot.providerId, start: slot.start, minutes: vt.minutes, type: vt.name, status: "scheduled", source: "Patient portal", room: "Room 1" });
       d.activity.unshift({ at: new Date().toISOString(), text: `${patient.pet?.owner ?? patient.name} booked ${vt.name} for ${slot.label} in the patient app`, module: "Schedule" });
     });
-    toast("Booked! You'll get a confirmation text.");
+    toast("Booked. You'll get a confirmation text.");
     onDone();
   }
 
@@ -205,19 +210,38 @@ function Book({ patient, onDone }: { patient: Patient; onDone: () => void }) {
           {data.visitTypes.map((v) => <option key={v.name} value={v.name}>{v.name} · {v.minutes} min{data.kind !== "insurance" ? ` · ${money(v.price)}` : ""}</option>)}
         </select>
       </label>
-      {byDay.length === 0 && <div className="empty">No openings in the next 10 days. Message us and we&apos;ll find a time.</div>}
-      {byDay.map(([day, ss]) => (
-        <div key={day}>
-          <div className="small b" style={{ marginBottom: 6 }}>{new Date(day).toLocaleDateString("en-US", { weekday: "long", month: "short", day: "numeric" })}</div>
-          <div className="slots">
-            {ss.slice(0, 8).map((s) => (
-              <button key={s.id} className={s.id === slotId ? "on" : ""} onClick={() => setSlotId(s.id)}>
-                {time(s.start)}<small>{data.providers.find((x) => x.id === s.providerId)?.name.replace("Dr. ", "Dr ")}</small>
+      <div>
+        <div className="small b" style={{ marginBottom: 6 }}>Who would you like to see?</div>
+        <div className="prov-pick" role="radiogroup" aria-label="Provider">
+          <button role="radio" aria-checked={prov === "any"} className={prov === "any" ? "on" : ""} onClick={() => { setProv("any"); setSlotId(null); }}>
+            <span className="pp-av any">Any</span><span><span className="b small d-block">First available</span><span className="tiny muted">{slots[0] ? `${date(slots[0].start, { weekday: "short" })} ${time(slots[0].start)}` : "No openings"}</span></span>
+          </button>
+          {data.providers.map((x) => { const n = nextFor(x.id); return (
+            <button key={x.id} role="radio" aria-checked={prov === x.id} className={prov === x.id ? "on" : ""} onClick={() => { setProv(x.id); setSlotId(null); }}>
+              <span className="pp-av" style={{ background: `color-mix(in srgb, ${x.color} 72%, #000)` }}>{x.name.replace("Dr. ", "").split(" ").map((w) => w[0]).join("").slice(0, 2)}</span>
+              <span><span className="b small d-block">{x.name}</span><span className="tiny muted d-block">{x.role}</span><span className="tiny muted">{n ? `Next: ${date(n.start, { weekday: "short" })} ${time(n.start)}` : "No openings"}</span></span>
+            </button>
+          ); })}
+        </div>
+      </div>
+      {days.length === 0 ? <div className="empty">No openings in the next two weeks. Message us and we&apos;ll find a time.</div> : (
+        <>
+          <div className="day-chips" role="radiogroup" aria-label="Day">
+            {days.map(([d, n]) => (
+              <button key={d} role="radio" aria-checked={d === activeDay} className={d === activeDay ? "on" : ""} onClick={() => { setDay(d); setSlotId(null); }}>
+                <span className="tiny">{new Date(d).toLocaleDateString("en-US", { weekday: "short" })}</span><span className="b">{new Date(d).getDate()}</span><span className="tiny muted">{n} open</span>
               </button>
             ))}
           </div>
-        </div>
-      ))}
+          <div className="slots">
+            {daySlots.slice(0, 16).map((s) => (
+              <button key={s.id} className={s.id === slotId ? "on" : ""} onClick={() => setSlotId(s.id)} aria-pressed={s.id === slotId}>
+                {time(s.start)}{prov === "any" && <small>{data.providers.find((x) => x.id === s.providerId)?.name.replace("Dr. ", "Dr ")}</small>}
+              </button>
+            ))}
+          </div>
+        </>
+      )}
       <div className="ph-sticky">
         <button className="btn cta" style={{ width: "100%" }} disabled={!slot} onClick={confirm}>{slot ? `Book ${time(slot.start)}, ${date(slot.start, { weekday: "short", month: "short", day: "numeric" })}` : "Pick a time"}</button>
       </div>
