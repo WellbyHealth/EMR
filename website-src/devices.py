@@ -56,7 +56,11 @@ def studio(name, sizes="(max-width: 860px) 86vw, 560px", cls=""):
 
 def screen(name, sizes="(max-width: 900px) 92vw, 760px", cls=""):
     """The Arrow desktop screen on its own, no device."""
-    return f'<div class="shot {cls}">{screen_img(name, "web", sizes)}</div>'
+    # Phones get the app's own phone layout instead of the desktop screen shrunk to an unreadable size.
+    w, h, ws = KIND["mob"]
+    mob = ", ".join(f"/img/app/{name}-mob-{x}.webp {x}w" for x in ws)
+    return (f'<div class="shot {cls}"><picture><source media="(max-width: 600px)" srcset="{mob}" sizes="80vw" width="{w}" height="{h}">'
+            f'{screen_img(name, "web", sizes)}</picture></div>')
 
 def mscreen(name, sizes="(max-width: 600px) 70vw, 260px", cls=""):
     """The Arrow phone screen on its own, no device."""

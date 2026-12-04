@@ -381,7 +381,7 @@ document.querySelectorAll('[data-agents]').forEach(el => {
   // hero film: an opening beat, then five chapters on a timer; plays only while on screen and can be paused
   document.querySelectorAll('[data-hf]').forEach(hf => {
     const chs = [...hf.querySelectorAll('.hf-ch')], pp = hf.querySelector('.hf-pp');
-    const DUR = [3600, 7500, 9500, 7000, 7000, 6500];
+    const DUR = [1900, 7500, 9500, 7000, 7000, 6500];
     let cur = 0, t = null, vis = false, paused = false;
     const show = i => {
       const prev = chs[cur]; prev.classList.add('out'); prev.classList.remove('on');

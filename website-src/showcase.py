@@ -83,7 +83,7 @@ def layers(backdrop):
     return f'''<section class="band layers"><div class="wrap lay" data-layers>
 <div class="lay-l"><h2>One roof,<br><em>six layers.</em></h2><p class="lead">Arrow is your EHR, your revenue cycle, your patient CRM, your dispensary and your back office on one record, so a visit goes from first call to signed note to paid claim without leaving it.</p>
 <div class="lay-list">{items}</div></div>
-<div class="lay-r"><div class="lay-stage">{('<div class="lay-bg">' + backdrop + '</div>') if backdrop.startswith("<svg") else f'<img class="lay-bg" src="{backdrop}" alt="" loading="lazy" decoding="async" width="1600" height="680">'}{screens}</div><p class="lay-note">Real Arrow screens, fictional sample data.</p></div>
+<div class="lay-r"><div class="lay-stage">{('<div class="lay-bg">' + backdrop + '</div>') if backdrop.startswith("<svg") else (f'<img class="lay-bg" src="{backdrop}" alt="" loading="lazy" decoding="async" width="1600" height="680">' if backdrop else '')}{screens}</div><p class="lay-note">Real Arrow screens, fictional sample data.</p></div>
 </div></section>'''
 
 FEATURES = [

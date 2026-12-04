@@ -2189,8 +2189,8 @@ body.v3:not(.past-hero) .chat-fab{opacity:0;transform:translateY(12px);pointer-e
 .hf-pill svg rect{fill:#fff;stroke:none}
 .hf-ptr{position:absolute;left:62%;top:78%;width:30px;height:30px;fill:var(--ariya-action);stroke:#fff;stroke-width:1.4;stroke-linejoin:round;filter:drop-shadow(0 6px 10px rgba(26,40,90,.3));opacity:0;transform:translate(90px,110px)}
 .hf-intro.on .hf-pill{opacity:1;transform:none}
-.hf.play .hf-intro.on .hf-ptr{animation:hfptr 1.6s var(--ez) 1.6s forwards}
-.hf.play .hf-intro.on .hf-pill{animation:hfpress .4s var(--ez) 2.8s}
+.hf.play .hf-intro.on .hf-ptr{animation:hfptr 1s var(--ez) .3s forwards}
+.hf.play .hf-intro.on .hf-pill{animation:hfpress .4s var(--ez) 1.35s}
 .hf-intro.out .hf-go{opacity:0;transform:translateX(-50%) perspective(1400px) rotateX(12deg) translateY(-24px) scale(.96);filter:blur(6px);transition:all .7s var(--ez)}
 @keyframes hfptr{0%{opacity:0;transform:translate(90px,110px)}25%{opacity:1}75%{transform:translate(-40px,-24px)}87%{transform:translate(-40px,-24px) scale(.86)}100%{opacity:1;transform:translate(-40px,-24px)}}
 @keyframes hfpress{50%{transform:scale(.95)}}
@@ -2429,7 +2429,7 @@ body.is-dark .lp-why::before{opacity:1}
 @media (min-width:921px){
   body.is-dark .hdr:not(.nav-dark),body.is-dark .hdr.scrolled:not(.nav-dark){background:#fff}
   body.is-dark .hdr:not(.nav-dark)::after{background:linear-gradient(90deg,transparent,rgba(28,37,54,.09) 16%,rgba(28,37,54,.09) 84%,transparent)}
-  body.is-dark .hdr:not(.nav-dark) .nav>a,body.is-dark .hdr:not(.nav-dark) .nav>button{color:#0B0B0F}
+  body.is-dark .hdr:not(.nav-dark) .nav>a,body.is-dark .hdr:not(.nav-dark) .nav>button,body.is-dark .hdr:not(.nav-dark) .logo{color:#0B0B0F}
   body.is-dark .hdr:not(.nav-dark) .hdr-cta .signin{border-color:#E5E5E5;color:#0B0B0F}
   .hdr.nav-dark,.hdr.nav-dark.scrolled{background:var(--dk)}
   .hdr.nav-dark::after{background:linear-gradient(90deg,transparent,rgba(255,255,255,.08) 16%,rgba(255,255,255,.08) 84%,transparent)}
@@ -2691,3 +2691,43 @@ body.is-dark .lp-why::before{opacity:1}
 .co-dl dt{color:var(--ariya-ink-2)}.co-dl dd{margin:0}.co-dl a{color:var(--ariya-action)}
 @media (max-width:760px){.co-txt p{font-size:17px}.co-dl{grid-template-columns:1fr;gap:4px}.co-dl dd{margin-bottom:12px}}
 .co-c{padding-bottom:110px}
+
+/* ===== One look for every page (Dec 4). The older pages (blog, compare, security, integrations, ROI,
+   replace-your-stack, demo, trial) now share the Sections template's hero, buttons and heading scale. ===== */
+.sx-hero-solo{padding-bottom:16px}
+.sx-hero-solo+.band,.sx-hero-solo+section{margin-top:0}
+.sx-eye a+span,.sx-eye span+a{margin:0}
+main .btn{border-radius:6px;min-height:44px;padding:0 20px;font:500 15px/1 Inter,system-ui,sans-serif}
+main .btn-cta{background:var(--ariya-action);border:1px solid #3049B8;color:#fff;box-shadow:none}
+main .btn-cta:hover{background:var(--ariya-action-hover);border-color:#3049B8}
+main .btn-ghost{background:#fff;border:1px solid var(--ariya-line);color:#1C2536}
+main .btn-ghost:hover{border-color:rgba(62,91,216,.4);color:var(--ariya-action)}
+.band h2,.shead h2,.lay-l h2,.prose h2{font-weight:600;letter-spacing:-.03em;color:#1C2536}
+.band>.wrap>h2,.shead h2,.lay-l h2{font-size:43.5px;line-height:1.12}
+.lay-l h2 em{font-style:normal;color:#8A91A3}
+@media (max-width:760px){.band>.wrap>h2,.shead h2,.lay-l h2{font-size:30px}}
+/* forms: clear of the header, same headline as everywhere else */
+.phead.formpage{padding:136px 0 96px;background:#fff}
+.phead.formpage h1{font-size:56px!important;line-height:1.06;letter-spacing:-.04em;font-weight:600;color:#1C2536}
+@media (max-width:760px){.phead.formpage{padding:48px 0 64px}.phead.formpage h1{font-size:36px!important}}
+/* blog art: a real screen on the tinted dot grid, no backdrop painting */
+.pa.pa-tint{background:radial-gradient(rgba(62,91,216,.16) 1px,transparent 1.2px) 0 0/22px 22px,linear-gradient(180deg,var(--ariya-tint),#fff 95%)}
+.pa.pa-tint .pa-shot img{box-shadow:0 0 0 1px rgba(28,37,54,.08),0 24px 60px -20px rgba(28,37,54,.28)}
+/* platform overview layers: plain tinted stage */
+.lay-stage{background:radial-gradient(rgba(62,91,216,.16) 1px,transparent 1.2px) 0 0/22px 22px,var(--ariya-tint)}
+/* tables inside small product cards scroll instead of pushing the page wide */
+.ui{max-width:100%;overflow-x:auto}
+.sx-grid4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:900px){.sx-grid4{grid-template-columns:repeat(2,minmax(0,1fr))}}@media (max-width:760px){.sx-grid4{grid-template-columns:minmax(0,1fr)}}
+.player .scene>.ui{min-width:0}
+@media(max-width:700px){.player .tbl th:nth-child(2),.player .tbl td:nth-child(2){display:none}}
+@media (max-width:600px){
+  .shot:has(picture){max-width:300px;margin-left:auto;margin-right:auto;max-height:520px;overflow:hidden;border-radius:18px!important}
+  .shot picture img{width:100%;height:auto;display:block}
+}
+/* specialty walkthrough sits in a half-width column: show the cards at their natural size so nothing is clipped */
+.sx-tint .player .scene>.ui{zoom:1.05}
+@media(max-width:700px){.sx-tint .player .scene>.ui{zoom:.9}}
+/* articles: same heading weight as the rest of the site */
+.post-head h1{font-weight:600;letter-spacing:-.035em;color:#1C2536}
+@media (max-width:760px){.sx-grid4 .sx-g{display:flex;flex-direction:column;gap:4px}}
