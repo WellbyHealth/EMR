@@ -1,0 +1,77 @@
+/* Arrow app design tokens: the one source of truth for the staff app.
+   Brand colours come from brand-tokens.css (shared with the website). Everything else is defined once, here.
+   Replaces the four theme layers that used to be stacked in globals.css. */
+:root {
+  /* type scale: dense on desktop, comfortable on touch (see the media query below) */
+  --fs-xs: 11px;    /* chip labels, table meta */
+  --fs-sm: 12px;    /* secondary text, timestamps */
+  --fs-base: 13px;  /* body, tables, forms */
+  --fs-md: 14px;    /* note editor, message bodies, buttons */
+  --fs-lg: 16px;    /* section titles */
+  --fs-xl: 20px;    /* page title, patient name */
+  --fs-2xl: 24px;   /* KPI values */
+  --fs-3xl: 28px;   /* display numbers */
+  --lh: 1.5;
+
+  /* spacing: 4px grid */
+  --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px; --sp-5: 24px; --sp-6: 32px;
+
+  /* shape */
+  --r-sm: 4px;   /* chips, inputs, small controls */
+  --r-md: 6px;   /* buttons, menu rows */
+  --r-lg: 8px;   /* cards, panels */
+  --r-xl: 12px;  /* dialogs, drawers, large surfaces */
+  --r: var(--r-lg);
+
+  /* elevation: hairlines on things that sit, shadows only on things that float */
+  --ring: 0 0 0 1px rgba(28, 35, 64, .08), 0 1px 2px rgba(28, 35, 64, .04);
+  --shadow: var(--ring);
+  --float: 0 0 0 1px rgba(28, 35, 64, .08), 0 8px 24px -6px rgba(28, 35, 64, .18);
+  --ease-io: cubic-bezier(.65, 0, .35, 1);
+
+  /* layout */
+  --side: 224px;
+  --top: 52px;
+
+  /* surfaces and text */
+  --white: var(--ariya-bg); --paper: var(--ariya-bg); --cream: var(--ariya-band); --sand: #EEF1F6;
+  --ink: var(--ariya-ink); --ink2: var(--ariya-ink-2); --mute: var(--ariya-mute);
+  --line: var(--ariya-line); --line2: #D9DCE8;
+  --night: var(--ariya-ink); --night2: #232B4D; --on-night: #F2F3F7; --on-night2: #A5AABB;
+
+  /* brand and actions */
+  --blue: var(--ariya-blue); --act: var(--ariya-action); --act2: var(--ariya-action-hover); --tint: var(--ariya-tint);
+  --peri: var(--ariya-blue); --peri2: var(--ariya-blue-100); --peri3: var(--ariya-tint); --violet: var(--ariya-action);
+  --cta: var(--ariya-ink); --cta2: #2B3355;
+
+  /* accent pairs: light fill plus a deep ink of the same hue */
+  --sky: #EAF0FE; --sky-ink: #2B4FB0;
+  --lav: #F1ECFD; --lav-ink: #5E45C2;
+  --blush: #FDEBF3; --plum: #A23E7E;
+  --mint: var(--ariya-pastel-green); --mint2: #EAF5E6; --teal: #2F6B2A;
+  --meadow: #E6F1DD; --butter: #FDF5D2; --peach: #FDE8DC;
+  --g-logo: linear-gradient(135deg, #9DB8FF 0%, #C9B6F5 55%, #FFB8D2 100%);
+
+  /* status */
+  --ok: var(--ariya-ok); --ok2: var(--ariya-ok-bg);
+  --warn: var(--ariya-warn); --warn2: var(--ariya-warn-bg);
+  --bad: var(--ariya-bad); --bad2: var(--ariya-bad-bg);
+
+  /* clinical kinds: a tinted icon plus a word, never colour alone */
+  --cond: var(--ariya-cond); --cond-bg: var(--ariya-cond-bg);
+  --alert: var(--ariya-alert); --alert-bg: var(--ariya-alert-bg);
+  --med: var(--ariya-med); --med-bg: var(--ariya-med-bg);
+  --lab: var(--ariya-lab); --lab-bg: var(--ariya-lab-bg);
+  --notec: var(--ariya-note); --notec-bg: var(--ariya-note-bg);
+  --bill: var(--ariya-bill); --bill-bg: var(--ariya-bill-bg);
+
+  /* AI: one mark, a thin gradient edge on anything Arrow drafted */
+  --ai-edge: var(--ariya-ai-edge);
+
+  color-scheme: light;
+}
+
+/* Touch screens get a roomier scale; desktops stay dense. */
+@media (max-width: 1023px), (pointer: coarse) {
+  :root { --fs-xs: 12px; --fs-sm: 13px; --fs-base: 15px; --fs-md: 16px; --fs-lg: 17px; --fs-xl: 22px; --fs-2xl: 26px; --fs-3xl: 30px }
+}

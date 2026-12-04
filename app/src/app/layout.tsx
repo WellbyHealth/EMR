@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import "./brand-tokens.css";
+import "./tokens.css";
 import "./globals.css";
 import { StoreProvider } from "@/lib/store";
 import { Shell } from "@/components/Shell";
