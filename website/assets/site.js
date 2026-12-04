@@ -11,16 +11,18 @@ const alertBox = (form, text) => { let p = form.querySelector('.form-err'); if (
   // mega menus
   const hdr = document.querySelector('.hdr');
   const btns = [...document.querySelectorAll('[data-mega]')];
-  const closeAll = () => btns.forEach(b => { b.setAttribute('aria-expanded', 'false'); document.getElementById(b.dataset.mega).classList.remove('open'); });
+  const closeAll = () => btns.forEach(b => { b.dataset.hov = ''; b.setAttribute('aria-expanded', 'false'); document.getElementById(b.dataset.mega).classList.remove('open'); });
   btns.forEach(b => {
     b.addEventListener('click', e => {
       e.stopPropagation();
+      // a hover already opened it: the click that follows keeps it open instead of toggling it shut
+      if (b.dataset.hov === '1') { b.dataset.hov = ''; return; }
       const open = b.getAttribute('aria-expanded') === 'true';
       closeAll();
       if (!open) { b.setAttribute('aria-expanded', 'true'); document.getElementById(b.dataset.mega).classList.add('open'); }
     });
     if (matchMedia('(hover:hover) and (min-width:921px)').matches) {
-      b.addEventListener('mouseenter', () => { closeAll(); b.setAttribute('aria-expanded', 'true'); document.getElementById(b.dataset.mega).classList.add('open'); });
+      b.addEventListener('mouseenter', () => { closeAll(); b.dataset.hov = '1'; b.setAttribute('aria-expanded', 'true'); document.getElementById(b.dataset.mega).classList.add('open'); });
     }
   });
   document.querySelectorAll('.mega').forEach(m => m.addEventListener('click', e => e.stopPropagation()));
