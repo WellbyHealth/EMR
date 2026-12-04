@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   openGraph: { type: "website", siteName: "Arrow", title: "Arrow: your whole practice, under one roof", description: DESCRIPTION },
   twitter: { card: "summary_large_image", title: "Arrow: your whole practice, under one roof", description: DESCRIPTION },
   icons: {
-    apple: [{ url: "/icons/apple-touch-icon.png", sizes: "180x180" }],
+    apple: [{ url: "/icons/apple-touch-icon.png?v=arrow2", sizes: "180x180" }],
   },
   appleWebApp: { capable: true, title: "Arrow", statusBarStyle: "default" },
   formatDetection: { telephone: false, email: false, address: false },

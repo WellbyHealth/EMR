@@ -5,8 +5,8 @@ BRAND = "Arrow"
 HEADLINE = "From chaos to clarity, on one patient record."
 HEADLINE_LINES = ["From chaos to clarity,", "on one patient record."]
 KICKER = "Then bill it and text them from the same chart."
-SUBHEAD = ("Arrow is the AI-first platform that runs your inbox, schedule, charts and billing, "
-           "from the first message to the paid claim.")
+SUBHEAD = ("Arrow puts the chart, the inbox, the schedule and the billing office on one patient record, "
+           "with AI doing the typing, coding and follow-up in between.")
 
 OFFERS = [
     ("Live walkthrough", "A product expert shows Arrow on your own workflows."),

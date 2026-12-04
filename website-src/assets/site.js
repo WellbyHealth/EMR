@@ -552,3 +552,24 @@ document.querySelectorAll('[data-agents]').forEach(el => {
   c.querySelectorAll('.pc-step button').forEach(b => b.addEventListener('click', () => { k = Math.min(50, Math.max(1, k + +b.dataset.d)); calc(); }));
   calc();
 })();
+
+// /demo?callback=1 (from "Prefer a call?" on the home page) ticks "Call me back instead"
+(() => { const cb = document.getElementById('b-callback'); if (cb && new URLSearchParams(location.search).has('callback')) { cb.checked = true; cb.dispatchEvent(new Event('change', { bubbles: true })); } })();
+
+// Home hero: the inset blue panel opens to full width as you scroll into the product windows
+(() => {
+  const p = document.querySelector('.hx-panel'); if (!p) return;
+  const mq = matchMedia('(min-width: 761px) and (prefers-reduced-motion: no-preference)');
+  let raf = 0;
+  const set = () => {
+    raf = 0; if (!mq.matches) return;
+    const t = Math.min(1, Math.max(0, scrollY / Math.max(240, innerHeight * 0.45)));
+    const e = 1 - Math.pow(1 - t, 3);
+    const inset = Math.max(16, (innerWidth - 1520) / 2 + 16);
+    p.style.setProperty('--hx-i', (inset * (1 - e)).toFixed(1) + 'px');
+    p.style.setProperty('--hx-r', (28 * (1 - e)).toFixed(1) + 'px');
+    p.style.setProperty('--hx-s', (0.94 + 0.06 * e).toFixed(4));
+  };
+  addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(set); }, { passive: true });
+  addEventListener('resize', set); set();
+})();
