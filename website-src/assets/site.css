@@ -3275,3 +3275,6 @@ main .lbtn:hover,main .btn-cta:hover{background:#2A3350;border-color:#2A3350}
 .lh-c{padding-top:clamp(132px,19vh,176px)}
 @media (max-width:760px){.lh-c{padding-top:112px}}
 .cl-stage{overflow:clip}
+/* keep the floating hero cards inside the screen on iPads and short laptop windows */
+.lz-card.c1{left:max(-7%,calc((100% - 100vw) / 2 + 14px))}.lz-card.c3{left:max(-5%,calc((100% - 100vw) / 2 + 14px))}
+.lz-card.c2{right:max(-8%,calc((100% - 100vw) / 2 + 14px))}
