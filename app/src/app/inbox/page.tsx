@@ -149,6 +149,21 @@ export default function Inbox() {
     { const box = endRef.current?.parentElement; if (box) box.scrollTop = box.scrollHeight; }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [sel]);
+  // Linear-style keys: J/K move through the list, E marks done, R jumps to the reply box.
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      const t = e.target as HTMLElement;
+      if (e.metaKey || e.ctrlKey || e.altKey || t.closest("input, textarea, select, [contenteditable=true], [role=dialog]")) return;
+      const i = list.findIndex((x) => x.id === sel);
+      if (e.key === "j" || e.key === "k") {
+        const next = list[Math.min(Math.max((i < 0 ? -1 : i) + (e.key === "j" ? 1 : -1), 0), list.length - 1)];
+        if (next) { e.preventDefault(); autoSel.current = null; setSel(next.id); document.querySelector(`[data-thr="${next.id}"]`)?.scrollIntoView({ block: "nearest" }); }
+      } else if (e.key === "e" && th && th.status === "open") { e.preventDefault(); setStatus("done"); }
+      else if (e.key === "r" && th) { e.preventDefault(); document.querySelector<HTMLTextAreaElement>(".composer textarea")?.focus(); }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  });
   // Scroll only the message pane; scrollIntoView would also shift the list and page.
   useEffect(() => { const box = endRef.current?.parentElement; if (box) box.scrollTo({ top: box.scrollHeight, behavior: "smooth" }); }, [th?.messages.length]);
 
@@ -260,17 +275,15 @@ export default function Inbox() {
           const lm = last(t);
           const [il, ic, ii] = intent(t);
           return (
-            <button key={t.id} className={`thr ${t.id === sel ? "on" : ""} ${t.unread ? "unread" : ""} ${t.priority === "high" ? "urgent" : ""}`} aria-current={t.id === sel ? "true" : undefined} onClick={() => { autoSel.current = null; if (t.id === sel && t.unread) update((d) => { d.threads.find((x) => x.id === t.id)!.unread = false; }); setSel(t.id); }}>
+            <button key={t.id} data-thr={t.id} className={`thr ${t.id === sel ? "on" : ""} ${t.unread ? "unread" : ""} ${t.priority === "high" ? "urgent" : ""}`} aria-current={t.id === sel ? "true" : undefined} onClick={() => { autoSel.current = null; if (t.id === sel && t.unread) update((d) => { d.threads.find((x) => x.id === t.id)!.unread = false; }); setSel(t.id); }}>
               <div className="row sb">
                 <span className="n">{pt(t.patientId).pet?.owner ?? pt(t.patientId).name}</span>
-                <span className="tiny muted">{lm ? ago(lm.at) : ""}</span>
+                <span className="tiny muted nowrap">{t.assignee} · {lm ? ago(lm.at) : ""}</span>
               </div>
-              <div className="row" style={{ gap: 6, margin: "3px 0" }}>
+              <div className="row thr-tags">
                 <ChannelPill ch={threadChannel(t)} />
                 {t.priority === "high" ? <span className="pill bad"><Icon name="alert" size={12} /> Urgent</span> : <span className={`pill ${ic}`}><Icon name={ii} size={12} /> {il}</span>}
-                <span className="tiny muted grow right nowrap">{t.assignee}</span>
-              </div>
-              <div className="row tiny wait-row">{t.status === "open" && waiting(t) > 0 && <span className={waiting(t) > target(t) ? "late" : "muted"}>{waiting(t) > target(t) ? `Waiting ${dur(waiting(t))}, over the ${dur(target(t))} target` : `Waiting ${dur(waiting(t))}`}</span>}
+                {t.status === "open" && waiting(t) > 0 && <span className={`tiny nowrap ${waiting(t) > target(t) ? "late" : "muted"}`}>{waiting(t) > target(t) ? `${dur(waiting(t))}, over ${dur(target(t))}` : dur(waiting(t))}</span>}
               </div>
               <div className="s">{t.unread && <span className="dot-new" aria-label="Unread" />}{lm ? lm.body : t.subject}</div>
             </button>
