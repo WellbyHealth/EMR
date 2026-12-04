@@ -1,6 +1,6 @@
 """Homepage use-case carousel: pastel pill tabs that slide sideways, each showing a real Arrow
 screen with one story card (the phone screen on phones). Fictional sample data only."""
-from devices import screen, mscreen
+from devices import screen, mscreen, land
 
 def _card(head, body, cls=""):
     return f'<div class="uc-card {cls}"><div class="uc-ch">{head}</div><div class="uc-cb">{body}</div></div>'
@@ -93,7 +93,7 @@ def stack(h2, lead, keys=None, cls=""):
         items += (f'<div class="stk-i{" on" if on else ""}" data-i="{i}"><button type="button" aria-expanded="{"true" if on else "false"}" aria-controls="stk-p{slug}">'
                   f'<b>{name}</b><span>{sub}</span></button><div class="stk-p" id="stk-p{slug}"{"" if on else " hidden"}><p>{para}</p>'
                   f'<a href="/platform/{slug}">See {name.split(" and ")[0] if slug != "ai-assistant" else "the AI assistant"}<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 4l4 4-4 4"/></svg></a></div></div>')
-        shots += f'<div class="stk-s{" on" if on else ""}" data-i="{i}" aria-hidden="{"false" if on else "true"}">{screen(LAYER_TAB[slug], "(max-width: 900px) 92vw, 1100px")}</div>'
+        shots += f'<div class="stk-s{" on" if on else ""}" data-i="{i}" aria-hidden="{"false" if on else "true"}">{land(i)}{screen(LAYER_TAB[slug], "(max-width: 900px) 92vw, 1100px", "win")}</div>'
     return (f'<section class="stk {cls}"><div class="stk-w" data-stack><div class="stk-l"><h2>{h2}</h2><p class="stk-lead">{lead}</p>'
             f'<div class="stk-list">{items}</div></div><div class="stk-r"><div class="stk-stage">{shots}</div>'
             f'<p class="stk-note">Real Arrow screens with sample data.</p></div></div></section>')

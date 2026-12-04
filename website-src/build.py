@@ -18,7 +18,7 @@ from frontdesk import frontdesk
 from scribes import S as SCRIBES
 from paint import paint
 import fsections as fs
-from devices import laptop, tablet, phone, imac, studio, screen, screen_img
+from devices import laptop, tablet, phone, imac, studio, screen, screen_img, land
 
 OUT = sys.argv[1] if len(sys.argv) > 1 else "dist"
 import subprocess; subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "brand", "sync.py")], check=True)
@@ -362,6 +362,8 @@ CAT_CLOSE = {"ehr": "See the scribe draft a note in your own template.", "rcm": 
              "crm": "See every patient conversation in one inbox.", "dispensing": "See a prescription sent from the note.",
              "ops-finance": "See your margins next to your visits.", "ai-assistant": "Ask Arrow about your own practice."}
 
+CAT_PHOTO = {"ehr": "hills", "rcm": "coast", "crm": "sierra", "dispensing": "desert", "ops-finance": "coast", "ai-assistant": "sierra"}
+
 def category(c):
     # The study's light "Sections" template: centred hero and stage, then head + UI, a label/UI row, an icon grid, FAQ, shared close.
     slug, name = c["slug"], c["name"]
@@ -380,7 +382,7 @@ def category(c):
 <h1 class="sx-h1">{E(c["short"])}</h1>
 <p class="sx-sub">{E(lead)}</p>
 <p class="sx-btns"><a class="lbtn" href="/demo">Book a demo{lp.ARROW}</a><a class="sx-ghost" href="/trial">Start 14-day free trial</a></p></div>
-<div class="sx-stage">{screen(CAT_SHOT[slug][0], "(max-width: 900px) 94vw, 1100px")}</div></section>
+<div class="sx-stage sx-photo">{land(CAT_PHOTO[slug], eager=True)}{screen(CAT_SHOT[slug][0], "(max-width: 900px) 94vw, 1100px", "win")}</div></section>
 <section class="sx-sec"><div class="sx-head"><h2>{E(name)}, feature by feature</h2><p>{E(rest) if rest else "Pick a feature to see it in the app."}</p></div>
 <div class="sx-tint">{fs.explorer([(E(n), E(d), FEAT_SHOT[slug][k]) for k, (n, d) in enumerate(c["features"])], screen, name + " features")}</div></section>
 <section class="sx-sec sx-row"><div><h3>Popular with</h3><p>Specialties that lean on {E(name.lower() if slug != "ehr" else "the EHR")} every day.</p></div>
@@ -393,7 +395,7 @@ def category(c):
     page(f"/platform/{slug}", f"{t} | {BRAND}", body, d, crumbs=[("Platform", "/platform"), (name, f"/platform/{slug}")], priority=0.9)
 
 def platform_index():
-    body = f'''<section class="sx-hero"><div class="sx-hc"><p class="sx-eye">Platform</p><h1 class="sx-h1">One platform for the whole practice</h1><p class="sx-sub">Six products that would each be a company on their own, built as one.</p><p class="sx-btns"><a class="lbtn" href="/demo">Book a demo{lp.ARROW}</a><a class="sx-ghost" href="/trial">Start 14-day free trial</a></p></div><div class="sx-stage">{screen("owner", "(max-width: 900px) 94vw, 1100px")}</div></section>
+    body = f'''<section class="sx-hero"><div class="sx-hc"><p class="sx-eye">Platform</p><h1 class="sx-h1">One platform for the whole practice</h1><p class="sx-sub">Six products that would each be a company on their own, built as one.</p><p class="sx-btns"><a class="lbtn" href="/demo">Book a demo{lp.ARROW}</a><a class="sx-ghost" href="/trial">Start 14-day free trial</a></p></div><div class="sx-stage sx-photo">{land("hills", eager=True)}{screen("owner", "(max-width: 900px) 94vw, 1100px", "win")}</div></section>
 {stack("Six products, one patient record.", "Each one could stand alone. Here they share the chart, so a visit, its claim and the follow-up text are never typed twice.")}<section class="band cream fx-band"><div class="wrap"><div class="shead"><h2>Every feature, by team</h2></div>{feature_index()}</div></section>
 <section class="band"><div class="wrap"><div class="grid g3">{"".join(f'<a class="catcard c-{c["slug"]}" href="/platform/{c["slug"]}"><h3>{E(c["name"])}</h3><p>{E(c["short"])}</p><ul class="small" style="margin:0;padding-left:18px;color:var(--ink2)">{"".join(f"<li>{E(f[0])}</li>" for f in c["features"])}</ul><span class="arrow">See features</span></a>' for c in CATEGORIES)}</div></div></section>{ctaband()}'''
     page("/platform", f"All-in-one medical practice software platform | {BRAND}", body, "One platform for the whole medical practice: AI EHR and scribe, billing and RCM, patient CRM, e-prescribing and dispensing, ops and finance, and an AI assistant.", crumbs=[("Platform", "/platform")], priority=0.9)
@@ -442,7 +444,7 @@ def specialty(s):
 <h1 class="sx-h1">{E(h1)}</h1>
 <p class="sx-sub">{E(s["hero"])} The chart, billing, patient texts and prescribing share one record.</p>
 <p class="sx-btns"><a class="lbtn" href="/demo?specialty={s["slug"]}">Book a demo{lp.ARROW}</a><a class="sx-ghost" href="/trial">Start 14-day free trial</a></p></div>
-<div class="sx-stage sx-stage-f">{screen(spec_screen(s), "(max-width: 900px) 94vw, 1100px")}<div class="sx-float">{spec_timeline(s)}</div></div></section>
+<div class="sx-stage sx-stage-f sx-photo">{land(SPECIALTIES.index(s), eager=True)}{screen(spec_screen(s), "(max-width: 900px) 94vw, 1100px", "win")}<div class="sx-float">{spec_timeline(s)}</div></div></section>
 <section class="sx-sec"><div class="sx-head"><h2>Where the time goes now</h2><p>The jobs that fill {art} {E(short)} week outside the exam room.</p></div><div class="sx-pains">{pains}</div></section>
 <section class="sx-sec sx-row sx-wf"><div><h2>{E(s.get("how") or "Built for how " + short + " works")}</h2><ul class="sx-list">{wf}<li>{lp.si("dollar", "ok")}<span><b>Getting paid:</b> {money}</span></li></ul>
 <p class="sx-more"><a href="/try">Try the {E(s.get("low") or s["name"].lower())} demo{lp.ARROW}</a></p><p class="sx-note">Switching from another system? See <a href="/switch">how we move your data</a>.</p></div>
@@ -625,14 +627,14 @@ def try_page():
 # ------------------------------------------------------------------ blog
 def _d(iso): return datetime.date.fromisoformat(iso).strftime("%B %-d, %Y")
 # One image style: a FLORA painting as the backdrop, with a real Arrow screen floating on it.
-POST_ART = {"how-many-software-tools-does-a-medical-practice-need": ("feat-valley", "owner"), "ambient-ai-scribe-buyers-guide": ("feat-sky", "visit"),
-            "reduce-claim-denials-checklist": ("feat-sunset", "rcm"), "switching-ehr-data-migration-plan": ("landscape", "today"),
-            "cash-pay-clinic-memberships-packages-dispensing": ("card-olive", "pharmacy"), "agentic-scheduling-ai-agents-book-appointments": ("feat-sky", "schedule"),
-            "hipaa-compliant-patient-texting-reactivation": ("feat-valley", "inbox")}
+POST_ART = {"how-many-software-tools-does-a-medical-practice-need": ("hills", "owner"), "ambient-ai-scribe-buyers-guide": ("sierra", "visit"),
+            "reduce-claim-denials-checklist": ("coast", "rcm"), "switching-ehr-data-migration-plan": ("desert", "today"),
+            "cash-pay-clinic-memberships-packages-dispensing": ("hills", "pharmacy"), "agentic-scheduling-ai-agents-book-appointments": ("coast", "schedule"),
+            "hipaa-compliant-patient-texting-reactivation": ("sierra", "inbox")}
 def painted(name, shot, sizes="(max-width: 900px) 92vw, 600px", eager=False):
-    return f'<div class="pa pa-tint"><div class="pa-shot">{screen_img(shot, "web", sizes)}</div></div>'
+    return f'<div class="pa pa-photo">{land(name)}<div class="pa-shot win">{screen_img(shot, "web", sizes)}</div></div>'
 def post_art(p, sizes="(max-width: 900px) 92vw, 600px", eager=False):
-    n, sh = POST_ART.get(p["slug"], ("feat-sky", "today"))
+    n, sh = POST_ART.get(p["slug"], ("hills", "today"))
     return painted(n, sh, sizes, eager)
 
 def post_card(p):

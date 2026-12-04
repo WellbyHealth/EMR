@@ -2776,3 +2776,37 @@ main .btn-ghost:hover{border-color:rgba(62,91,216,.4);color:var(--ariya-action)}
   .stk-l{display:contents}.stk-l h2{order:0}.stk-lead{order:1;margin-top:-16px}.stk-r{order:2}.stk-list{order:3;margin-top:0}
   .stk-i button{flex-wrap:wrap;gap:2px 10px}
 }
+
+/* ===== Landscape photo panels (Dec 4): an untouched California photo fills a rounded panel and the Arrow
+   screen sits on it as a window with a thin dark frame, photo showing above and to the left, the window
+   running off the right and bottom edges. No tint, wash or fade on the photo. ===== */
+.ph-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;z-index:0}
+.win{position:relative;z-index:1;background:#16181D;padding:7px;border-radius:16px 0 0 0;box-shadow:0 40px 90px -30px rgba(0,0,0,.6)}
+.win img{border-radius:10px 0 0 0}
+/* layers section */
+.stk-stage{background:#C9B79C}
+.stk-s{inset:0}
+.stk-s .shot.win{position:absolute;left:7%;top:10%;width:150%;border-radius:16px 0 0 0;box-shadow:0 40px 90px -30px rgba(0,0,0,.6)}
+/* page heroes */
+.sx-stage.sx-photo{-webkit-mask-image:none;mask-image:none;overflow:hidden;padding:72px 0 0 72px;border-radius:22px;background:#C9B79C;height:min(640px,52vw)}
+.sx-stage.sx-photo .shot.win{width:calc(100% + 80px);border-radius:16px 0 0 0;overflow:hidden;box-shadow:0 40px 90px -30px rgba(0,0,0,.6)}
+.sx-stage-f.sx-photo{overflow:hidden}
+.sx-stage-f.sx-photo .sx-float{z-index:2}
+/* blog and guide art */
+.pa.pa-photo{background:#C9B79C;display:block}
+.pa.pa-photo .pa-shot{position:absolute;left:8%;top:12%;width:120%;margin:0;padding:5px;border-radius:12px 0 0 0}
+.pa.pa-photo .pa-shot img{box-shadow:none;border-radius:8px 0 0 0}
+.pimg .pa.pa-photo{min-height:220px}
+@media (max-width:900px){
+  .stk-stage{padding:0;height:520px;max-height:none}
+  .stk-s{position:absolute;inset:0;display:block}.stk-s:not(.on){opacity:0}
+  .stk-s .shot.win{left:9%;top:28px;width:auto;max-width:none;right:-40px;max-height:none}
+  .sx-stage.sx-photo{padding:28px 0 0 22px;height:500px;border-radius:18px;margin-left:12px;margin-right:12px}
+  .sx-stage.sx-photo .shot.win{width:auto;margin-right:-60px}
+}
+@media (max-width:600px){
+  .shot.win:has(picture){max-width:none;max-height:none;margin:0;border-radius:16px 0 0 0!important;overflow:hidden}
+  .stk-s .shot.win{right:auto;width:300px}
+  .sx-stage.sx-photo .shot.win{width:300px;margin-right:0}
+  .win picture img{border-radius:10px 0 0 0}
+}
