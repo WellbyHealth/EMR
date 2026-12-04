@@ -2937,3 +2937,7 @@ main .btn-ghost:hover{border-color:rgba(62,91,216,.4);color:var(--ariya-action)}
 .mf-cta p{font-size:19px;margin:0;color:#0b1220;font-weight:500;flex:1 1 320px}
 @media (max-width:760px){.mf{padding:88px 20px 80px}.mf-b{margin-bottom:80px}.mf-p{font-size:17px}.mf-sig{margin-top:-24px}}
 @media (prefers-reduced-motion:reduce){.mf-s span{opacity:1}.mf-p{opacity:1;transform:none}}
+/* calm pass: one photo per layers section; the rest sit on a quiet panel */
+.lyr-ph.plain{background:#F2F4F9;box-shadow:inset 0 0 0 1px #E6E9F0}
+.lyr-i{padding-top:120px}
+@media (max-width:760px){.lyr-i{padding-top:72px}}
