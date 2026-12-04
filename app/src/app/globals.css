@@ -2,8 +2,8 @@
 
 * { box-sizing: border-box; min-width: 0 }
 html, body { height: 100% }
-body { margin: 0; background: var(--cream); color: var(--ink); font: var(--fs-base)/var(--lh) Inter, system-ui, -apple-system, "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased }
-h1, h2, h3, h4 { font-family: "Inter Tight", Inter, system-ui, sans-serif; font-weight: 500; letter-spacing: -.01em; line-height: 1.15; margin: 0 }
+body { margin: 0; background: var(--cream); color: var(--ink); font: var(--fs-base)/var(--lh) var(--font-inter), system-ui, -apple-system, "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased }
+h1, h2, h3, h4 { font-family: var(--font-inter-tight), var(--font-inter), system-ui, sans-serif; font-weight: 500; letter-spacing: -.01em; line-height: 1.15; margin: 0 }
 h1 { font-size: var(--fs-xl) } h2 { font-size: var(--fs-lg) } h3 { font-size: var(--fs-md); font-weight: 600 } h4 { font-size: var(--fs-base); font-weight: 600 }
 p { margin: 0 }
 a { color: inherit; text-decoration: none }
@@ -23,7 +23,7 @@ button { cursor: pointer }
 .spec select { border: 0; background: transparent; font-weight: 600; padding: 0; appearance: auto }
 .spec .pr { font-size: var(--fs-base); color: var(--ink2) }
 .nav { display: flex; flex-direction: column; gap: 2px }
-.nav h5 { margin: 12px 10px 4px; font: 500 var(--fs-xs)/1 Inter, sans-serif; letter-spacing: .1em; text-transform: uppercase; color: var(--mute) }
+.nav h5 { margin: 12px 10px 4px; font: 500 var(--fs-xs)/1 var(--font-inter), sans-serif; letter-spacing: .1em; text-transform: uppercase; color: var(--mute) }
 .nav a { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: var(--r-lg); color: #2A3150; font-size: var(--fs-base) }
 .nav a:hover { background: rgba(28, 35, 64, .05) }
 .nav a.on { background: var(--ink); color: var(--paper) }
@@ -57,7 +57,7 @@ button { cursor: pointer }
 .muted { color: var(--mute) } .small { font-size: var(--fs-base) } .tiny { font-size: var(--fs-sm) } .b { font-weight: 600 } .right { text-align: right } .grow { flex: 1 }
 .nowrap { white-space: nowrap }
 .kpi { display: flex; flex-direction: column; gap: 6px }
-.kpi .v { font: 500 var(--fs-2xl)/1 "Inter Tight", Inter, sans-serif; letter-spacing: -.01em }
+.kpi .v { font: 500 var(--fs-2xl)/1 var(--font-inter-tight), var(--font-inter), sans-serif; letter-spacing: -.01em }
 .kpi .l { font-size: var(--fs-base); color: var(--mute) }
 .kpi .d { font-size: var(--fs-sm) }
 .up { color: var(--ok) } .down { color: var(--bad) }
@@ -272,8 +272,9 @@ table.t { width: 100%; border-collapse: collapse }
   .timeline > div { grid-template-columns: 30px minmax(0, 1fr); }
   .timeline > div > :nth-child(3) { grid-column: 2 }
   /* bottom tab bar */
-  .tabbar { display: grid; grid-template-columns: repeat(5, 1fr); position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; background: rgba(255, 255, 255, .94); backdrop-filter: blur(14px); border-top: 1px solid var(--line); padding: 6px 4px calc(6px + env(safe-area-inset-bottom)) }
-  .tabbar a, .tabbar button { display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 5px 0; border: 0; background: none; font-size: var(--fs-xs); font-weight: 500; color: var(--mute); border-radius: var(--r-lg) }
+  .tabbar { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; background: rgba(255, 255, 255, .94); backdrop-filter: blur(14px); border-top: 1px solid var(--line); padding: 6px 4px calc(6px + env(safe-area-inset-bottom)) }
+  .tabbar a, .tabbar button { display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 5px 0; border: 0; background: none; font-size: var(--fs-xs); font-weight: 500; color: var(--mute); border-radius: var(--r-lg); min-width: 0 }
+  .tabbar a > span:last-child, .tabbar button > span:last-child { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
   .tabbar .on { color: var(--ink) }
   .tabbar .on .ti { background: var(--ink); color: var(--paper) }
   .tabbar .ti { position: relative; display: grid; place-items: center; width: 46px; height: 28px; border-radius: 999px }
@@ -284,7 +285,7 @@ table.t { width: 100%; border-collapse: collapse }
 
 /* briefing */
 .brief { background: linear-gradient(180deg, #fff, var(--peri3) 260%) }
-.brief-h { font: 500 var(--fs-lg)/1.35 "Inter Tight", Inter, sans-serif; margin: 2px 0 10px }
+.brief-h { font: 500 var(--fs-lg)/1.35 var(--font-inter-tight), var(--font-inter), sans-serif; margin: 2px 0 10px }
 .brief-list { list-style: none; margin: 0; padding: 0 }
 .brief-list li + li { border-top: 1px solid var(--line) }
 .brief-list a { display: flex; align-items: flex-start; gap: 12px; padding: 10px 0 }
@@ -300,8 +301,8 @@ table.t { width: 100%; border-collapse: collapse }
 .mix { display: flex; gap: 22px; align-items: center }
 .donut { width: 150px; height: 150px; border-radius: 50%; flex: none; display: grid; place-items: center; position: relative }
 .donut::after { content: ""; position: absolute; inset: 26px; background: var(--white); border-radius: 50% }
-.donut span { position: relative; z-index: 1; text-align: center; font: 600 var(--fs-2xl)/1 "Inter Tight", Inter, sans-serif; display: grid; gap: 4px }
-.donut small { font: 500 var(--fs-xs)/1 Inter, sans-serif; color: var(--mute) }
+.donut span { position: relative; z-index: 1; text-align: center; font: 600 var(--fs-2xl)/1 var(--font-inter-tight), var(--font-inter), sans-serif; display: grid; gap: 4px }
+.donut small { font: 500 var(--fs-xs)/1 var(--font-inter), sans-serif; color: var(--mute) }
 @media (max-width: 760px) { .mix { flex-direction: column; align-items: stretch } .donut { align-self: center } .cf { gap: 8px } }
 
 /* patient app */
@@ -316,7 +317,7 @@ table.t { width: 100%; border-collapse: collapse }
 .pcard { display: block; width: 100%; background: var(--white); border: 1px solid var(--line); border-radius: var(--r-xl); padding: 16px; font: inherit; color: inherit }
 .pcard.dark { background: var(--night); color: var(--on-night); border-color: var(--night) }
 .pcard.dark .btn:not(.cta) { background: transparent; color: #fff; border-color: rgba(255,255,255,.3) }
-.pbig { font: 500 var(--fs-xl)/1.2 "Inter Tight", Inter, sans-serif; margin: 4px 0 }
+.pbig { font: 500 var(--fs-xl)/1.2 var(--font-inter-tight), var(--font-inter), sans-serif; margin: 4px 0 }
 .pgrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px }
 .pcard.tile { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 14px 4px; font-size: var(--fs-sm); font-weight: 500; cursor: pointer }
 .pcard.tile .ico { width: 22px; height: 22px; color: var(--violet) }
@@ -547,7 +548,7 @@ td.empty { padding: 28px 16px; color: var(--mute) }
 }
 
 /* Today: who is here now, who is next, finished visits folded away */
-.sec-h { font: 600 var(--fs-sm)/1 Inter, sans-serif; letter-spacing: .06em; text-transform: uppercase; color: var(--mute); margin: 14px 0 2px; display: flex; gap: 6px }
+.sec-h { font: 600 var(--fs-sm)/1 var(--font-inter), sans-serif; letter-spacing: .06em; text-transform: uppercase; color: var(--mute); margin: 14px 0 2px; display: flex; gap: 6px }
 .sec-h:first-of-type { margin-top: 4px }
 .appt.is-now { background: linear-gradient(90deg, var(--warn2), transparent 70%); margin: 0 -18px; padding-left: 18px; padding-right: 18px }
 .appt .tm { display: flex; flex-direction: column; gap: 2px }
@@ -611,7 +612,7 @@ th .sort { min-height: 28px; padding: 4px 0 }
 .msg.internal .meta { color: #6b4308 }
 /* Billing: work queue on top, short columns */
 .wq { display: flex; gap: 10px; align-items: stretch; flex-wrap: wrap; margin-bottom: 16px }
-.wq-h { align-self: center; font: 600 var(--fs-sm)/1 Inter, sans-serif; letter-spacing: .06em; text-transform: uppercase; color: var(--mute); margin-right: 4px }
+.wq-h { align-self: center; font: 600 var(--fs-sm)/1 var(--font-inter), sans-serif; letter-spacing: .06em; text-transform: uppercase; color: var(--mute); margin-right: 4px }
 .wq-i { display: flex; align-items: center; gap: 10px; text-align: left; background: #fff; border: 0; box-shadow: var(--ring); border-radius: var(--r-lg); padding: 10px 14px; min-height: 52px }
 .wq-i:hover:not(:disabled) { box-shadow: 0 0 0 1px var(--act) }
 .wq-i:disabled { opacity: .6; cursor: default }
@@ -635,7 +636,7 @@ th .sort { min-height: 28px; padding: 4px 0 }
   table.resp, table.resp tbody, table.resp tr, table.resp td { display: block; width: 100% }
   table.resp tr { padding: 12px 15px; border-bottom: 1px solid var(--line) }
   table.resp tr:last-child { border-bottom: 0 }
-  .tw table.resp td, table.resp td { border: 0; padding: 2px 0; white-space: normal; text-align: left; display: flex; gap: 10px; justify-content: space-between; align-items: center }
+  .tw table.resp td, table.resp td { border: 0; padding: 2px 0; white-space: normal; overflow-wrap: anywhere; min-width: 0; text-align: left; display: flex; gap: 10px; justify-content: space-between; align-items: center }
   table.resp td::before { content: attr(data-label); color: var(--mute); font-size: var(--fs-sm); flex: none }
   table.resp td:first-child { font-size: var(--fs-md); padding-bottom: 6px }
   table.resp td:first-child::before, table.resp td[data-label=""]::before { content: none }
@@ -667,8 +668,8 @@ th .sort { min-height: 28px; padding: 4px 0 }
    scribe bar), never behind clinical data. Working screens keep their
    density and status colors.
    ===================================================================== */
-body { font-family: -apple-system, BlinkMacSystemFont, system-ui, "Segoe UI", Inter, Roboto, sans-serif; letter-spacing: -.005em }
-h1, h2, h3, h4, .kpi .v, .brief-h, .donut span, .pbig { font-family: -apple-system, BlinkMacSystemFont, system-ui, "Segoe UI", Inter, sans-serif }
+body { font-family: -apple-system, BlinkMacSystemFont, system-ui, "Segoe UI", var(--font-inter), Roboto, sans-serif; letter-spacing: -.005em }
+h1, h2, h3, h4, .kpi .v, .brief-h, .donut span, .pbig { font-family: -apple-system, BlinkMacSystemFont, system-ui, "Segoe UI", var(--font-inter), sans-serif }
 body { background: var(--cream) }
 
 /* glass sidebar with grouped sections */
@@ -1014,7 +1015,7 @@ ul.irows { list-style: none; margin: 0; padding: 0 }
 .lc-cmp { fill: none; stroke: #A5AABB; stroke-width: 1.5; stroke-dasharray: 8 7; vector-effect: non-scaling-stroke }
 .lc-end { fill: #fff; stroke: #5B7BF0; stroke-width: 2.5 }
 .lc-pen { position: absolute; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 3px rgba(91, 123, 240, .5), 0 0 18px 6px rgba(91, 123, 240, .55), 0 0 50px 14px rgba(91, 123, 240, .25); pointer-events: none }
-.lc-last { position: absolute; font: 600 var(--fs-base)/1 Inter, sans-serif; color: var(--act); background: #fff; padding: 4px 8px; border-radius: var(--r-md); box-shadow: var(--ring); animation: fadeUp .4s var(--ease-out) both }
+.lc-last { position: absolute; font: 600 var(--fs-base)/1 var(--font-inter), sans-serif; color: var(--act); background: #fff; padding: 4px 8px; border-radius: var(--r-md); box-shadow: var(--ring); animation: fadeUp .4s var(--ease-out) both }
 .lc-x { position: absolute; left: 0; right: 0; bottom: 0; height: 18px; font-size: var(--fs-sm); color: var(--mute); font-variant-numeric: tabular-nums }
 .lc-x span { position: absolute; transform: translateX(-50%); white-space: nowrap }
 .lc-x span:first-child { transform: none } .lc-x span:last-child { transform: translateX(-100%) }
