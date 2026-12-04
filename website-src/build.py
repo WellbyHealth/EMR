@@ -652,7 +652,10 @@ def _d(iso): return datetime.date.fromisoformat(iso).strftime("%B %-d, %Y")
 POST_ART = {"how-many-software-tools-does-a-medical-practice-need": ("hills", "owner"), "ambient-ai-scribe-buyers-guide": ("sierra", "visit"),
             "reduce-claim-denials-checklist": ("coast", "rcm"), "switching-ehr-data-migration-plan": ("desert", "today"),
             "cash-pay-clinic-memberships-packages-dispensing": ("hills", "pharmacy"), "agentic-scheduling-ai-agents-book-appointments": ("coast", "schedule"),
-            "hipaa-compliant-patient-texting-reactivation": ("sierra", "inbox")}
+            "hipaa-compliant-patient-texting-reactivation": ("sierra", "inbox"), "ai-scribe-rollout-plan-for-clinicians": ("hills", "visit"),
+            "how-to-write-a-claim-denial-appeal": ("sierra", "rcm"), "prior-authorization-workflow-small-practice": ("coast", "chart"),
+            "reduce-patient-no-shows-playbook": ("desert", "reminders"), "questions-to-ask-before-signing-an-ehr-contract": ("coast", "today"),
+            "collect-patient-balances-without-awkward-conversations": ("desert", "finance"), "practice-owner-monthly-dashboard-kpis": ("hills", "owner")}
 def painted(name, shot, sizes="(max-width: 900px) 92vw, 600px", eager=False):
     from devices import LANDS
     if name not in LANDS: name = LANDS[sum(map(ord, name)) % len(LANDS)]  # older art names map onto the approved photos
