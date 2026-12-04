@@ -429,7 +429,7 @@ def lhero():
     from content import TAGLINE
     chk = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg>'
     badges = "".join(f'<li>{chk}{b}</li>' for b in ["14-day free trial", "Free data migration", "Built with clinicians"])
-    lines = "".join(f'<span class="ln">{E(l)}</span>' for l in HEADLINE_LINES)
+    lines = " ".join(f'<span class="ln">{E(l)}</span>' for l in HEADLINE_LINES)
     tag_main, tag_rest = TAGLINE.split(". ", 1)
     who = lambda n, name, meta: (f'<div class="lz-who"><img src="/img/people/{n}-96.webp" width="96" height="96" alt="" loading="lazy" decoding="async">'
                                  f'<p><b>{name}</b><small>{meta}</small></p></div>')
