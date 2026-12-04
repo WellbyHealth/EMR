@@ -2925,6 +2925,7 @@ main .btn-ghost:hover{border-color:rgba(62,91,216,.4);color:var(--ariya-action)}
 /* manifesto: five beats, large statement revealed word by word, then a paragraph */
 .mf{background:#fff;padding:140px 24px 120px}
 .mf-w{max-width:880px;margin:0 auto}
+.mf-ph{margin:0 0 72px;border-radius:22px;overflow:hidden;aspect-ratio:16/9;background:#8a9bb5}.mf-ph img{width:100%;height:100%;object-fit:cover;display:block}
 .mf-eye{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#4A6AE8;margin:0 0 48px}
 .mf-b{margin:0 0 120px}
 .mf-s{font-size:clamp(32px,4.4vw,56px);line-height:1.12;letter-spacing:-.035em;font-weight:600;color:var(--lp-ink,#0b1220);margin:0 0 32px}

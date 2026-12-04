@@ -362,7 +362,7 @@ CAT_CLOSE = {"ehr": "See the scribe draft a note in your own template.", "rcm": 
              "crm": "See every patient conversation in one inbox.", "dispensing": "See a prescription sent from the note.",
              "ops-finance": "See your margins next to your visits.", "ai-assistant": "Ask Arrow about your own practice."}
 
-CAT_PHOTO = {"ehr": "hills", "rcm": "coast", "crm": "sierra", "dispensing": "desert", "ops-finance": "coast", "ai-assistant": "sierra"}
+CAT_PHOTO = {"ehr": "redwoods", "rcm": "napa", "crm": "cypress", "dispensing": "poppies", "ops-finance": "tahoe", "ai-assistant": "yosemite"}
 
 def category(c):
     # The study's light "Sections" template: centred hero and stage, then head + UI, a label/UI row, an icon grid, FAQ, shared close.
@@ -395,7 +395,7 @@ def category(c):
     page(f"/platform/{slug}", f"{t} | {BRAND}", body, d, crumbs=[("Platform", "/platform"), (name, f"/platform/{slug}")], priority=0.9)
 
 def platform_index():
-    body = f'''<section class="sx-hero"><div class="sx-hc"><p class="sx-eye">Platform</p><h1 class="sx-h1">One platform for the whole practice</h1><p class="sx-sub">Six products that would each be a company on their own, built as one.</p><p class="sx-btns"><a class="lbtn" href="/demo">Book a demo{lp.ARROW}</a><a class="sx-ghost" href="/trial">Start 14-day free trial</a></p></div><div class="sx-stage sx-photo">{land("hills", eager=True)}{screen("owner", "(max-width: 900px) 94vw, 1100px", "win")}</div></section>
+    body = f'''<section class="sx-hero"><div class="sx-hc"><p class="sx-eye">Platform</p><h1 class="sx-h1">One platform for the whole practice</h1><p class="sx-sub">Six products that would each be a company on their own, built as one.</p><p class="sx-btns"><a class="lbtn" href="/demo">Book a demo{lp.ARROW}</a><a class="sx-ghost" href="/trial">Start 14-day free trial</a></p></div><div class="sx-stage sx-photo">{land("bigsur", eager=True)}{screen("owner", "(max-width: 900px) 94vw, 1100px", "win")}</div></section>
 {layers("Six products, one patient record.", "Each one could stand alone. Here they share the chart, so a visit, its claim and the follow-up text are never typed twice.")}<section class="band cream fx-band"><div class="wrap"><div class="shead"><h2>Everything Arrow does</h2></div>{feature_index()}</div></section>
 <section class="band"><div class="wrap"><div class="grid g3">{"".join(f'<a class="catcard c-{c["slug"]}" href="/platform/{c["slug"]}"><h3>{E(c["name"])}</h3><p>{E(c["short"])}</p><ul class="small" style="margin:0;padding-left:18px;color:var(--ink2)">{"".join(f"<li>{E(f[0])}</li>" for f in c["features"])}</ul><span class="arrow">See features</span></a>' for c in CATEGORIES)}</div></div></section>{ctaband()}'''
     page("/platform", f"All-in-one medical practice software platform | {BRAND}", body, "One platform for the whole medical practice: AI EHR and scribe, billing and RCM, patient CRM, e-prescribing and dispensing, ops and finance, and an AI assistant.", crumbs=[("Platform", "/platform")], priority=0.9)
@@ -649,10 +649,10 @@ def try_page():
 # ------------------------------------------------------------------ blog
 def _d(iso): return datetime.date.fromisoformat(iso).strftime("%B %-d, %Y")
 # One image style: a FLORA painting as the backdrop, with a real Arrow screen floating on it.
-POST_ART = {"how-many-software-tools-does-a-medical-practice-need": ("hills", "owner"), "ambient-ai-scribe-buyers-guide": ("sierra", "visit"),
-            "reduce-claim-denials-checklist": ("coast", "rcm"), "switching-ehr-data-migration-plan": ("desert", "today"),
-            "cash-pay-clinic-memberships-packages-dispensing": ("hills", "pharmacy"), "agentic-scheduling-ai-agents-book-appointments": ("coast", "schedule"),
-            "hipaa-compliant-patient-texting-reactivation": ("sierra", "inbox")}
+POST_ART = {"how-many-software-tools-does-a-medical-practice-need": ("bigsur", "owner"), "ambient-ai-scribe-buyers-guide": ("redwoods", "visit"),
+            "reduce-claim-denials-checklist": ("napa", "rcm"), "switching-ehr-data-migration-plan": ("tahoe", "today"),
+            "cash-pay-clinic-memberships-packages-dispensing": ("poppies", "pharmacy"), "agentic-scheduling-ai-agents-book-appointments": ("cypress", "schedule"),
+            "hipaa-compliant-patient-texting-reactivation": ("yosemite", "inbox")}
 def painted(name, shot, sizes="(max-width: 900px) 92vw, 600px", eager=False):
     from devices import LANDS
     if name not in LANDS: name = LANDS[sum(map(ord, name)) % len(LANDS)]  # older art names map onto the approved photos
