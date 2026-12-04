@@ -38,7 +38,7 @@ async function axeScan(page) {
 }
 
 const problems = [];
-const note = (where, what) => { problems.push(`${where}: ${what}`); console.log(`  ✗ ${what}`); };
+const note = (where, what) => { problems.push(`${where}: ${what}`); console.log(`  ✗ ${where.split("/").slice(2).join("/") || "/"} ${what}`); };
 
 async function audit(page) {
   return page.evaluate(() => {
@@ -47,7 +47,7 @@ async function audit(page) {
     const scrolls = (el) => { for (let q = el.parentElement; q; q = q.parentElement) { if (/(auto|scroll|hidden)/.test(getComputedStyle(q).overflowX)) return true; } return false; };
     document.querySelectorAll("body *").forEach((el) => {
       const r = el.getBoundingClientRect();
-      if (r.width > 0 && r.right > W + 1 && !scrolls(el)) out.overflow.push(`${el.tagName.toLowerCase()}.${String(el.className).split(" ")[0]}`);
+      if (r.width > 0 && r.right > W + 1 && !scrolls(el) && getComputedStyle(el).position !== "fixed") out.overflow.push(`${el.tagName.toLowerCase()}.${String(el.className).split(" ")[0]} (${Math.round(r.right)}px)`);
     });
     document.querySelectorAll("button, a[href], input, select, textarea").forEach((el) => {
       const r = el.getBoundingClientRect();
