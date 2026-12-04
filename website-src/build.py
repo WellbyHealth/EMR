@@ -7,7 +7,7 @@ import ui
 from brand import logo_html, icon_svg, draw_icon, draw_word, FAVICON_SVG, LOGO_SVG, word_svg
 from blog import POSTS
 import more
-from showcase import showcase, layers, feature_index
+from showcase import showcase, feature_index, stack
 from calm import valley
 from pgrid import pgrid
 from mess import mess
@@ -309,7 +309,7 @@ def home():
     steps = "".join(f'<div class="fcard"><span class="fnum">{n}</span><h3>{t}</h3><p>{d}</p></div>' for n, t, d in [("1", "Live walkthrough", "See Arrow on your own workflows with a product expert."), ("2", "We migrate your data", "Our team exports, maps and imports everything. Free."), ("3", "Go live on your date", "Training for every role, then one login for the whole practice.")])
     chips = "".join(f'<a class="chip" href="/specialties/{s["slug"]}">{E(s["name"])}</a>' for s in SPECIALTIES) + f'<a class="chip more" href="/specialties">All {len(SPECIALTIES)} specialties</a>'
     sizecards = "".join(f'<div class="fcard"><h3>{E(t)}</h3><p>{E(d)}</p></div>' for i, t, d in sizes)
-    body = lp.home(pgrid, mess(screen), len(SPECIALTIES), home_faq())
+    body = lp.home(pgrid, mess(screen), len(SPECIALTIES), home_faq(), stack("The chart, the claim and the conversation.", "Three jobs that usually live in three systems. In Arrow they share one record. Pick one to see the screen.", ["ehr", "rcm", "crm"], "stk-home"))
     soft = {"@context": "https://schema.org", "@type": "SoftwareApplication", "name": BRAND, "applicationCategory": "BusinessApplication", "applicationSubCategory": "Medical practice management and EHR software", "operatingSystem": "Web, iOS, Android", "url": SITE + "/", "description": SUBHEAD, "publisher": {"@id": SITE + "/#org"},
             "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD", "description": "14-day free trial"}, "featureList": [c["name"] for c in CATEGORIES] + ["Agentic scheduling", "Free data migration"]}
     site_ld = {"@context": "https://schema.org", "@type": "WebSite", "name": BRAND, "url": SITE + "/", "publisher": {"@id": SITE + "/#org"}}
@@ -394,7 +394,7 @@ def category(c):
 
 def platform_index():
     body = f'''<section class="sx-hero"><div class="sx-hc"><p class="sx-eye">Platform</p><h1 class="sx-h1">One platform for the whole practice</h1><p class="sx-sub">Six products that would each be a company on their own, built as one.</p><p class="sx-btns"><a class="lbtn" href="/demo">Book a demo{lp.ARROW}</a><a class="sx-ghost" href="/trial">Start 14-day free trial</a></p></div><div class="sx-stage">{screen("owner", "(max-width: 900px) 94vw, 1100px")}</div></section>
-{layers('')}<section class="band cream fx-band"><div class="wrap"><div class="shead"><h2>Every feature, by team</h2></div>{feature_index()}</div></section>
+{stack("Six products, one patient record.", "Each one could stand alone. Here they share the chart, so a visit, its claim and the follow-up text are never typed twice.")}<section class="band cream fx-band"><div class="wrap"><div class="shead"><h2>Every feature, by team</h2></div>{feature_index()}</div></section>
 <section class="band"><div class="wrap"><div class="grid g3">{"".join(f'<a class="catcard c-{c["slug"]}" href="/platform/{c["slug"]}"><h3>{E(c["name"])}</h3><p>{E(c["short"])}</p><ul class="small" style="margin:0;padding-left:18px;color:var(--ink2)">{"".join(f"<li>{E(f[0])}</li>" for f in c["features"])}</ul><span class="arrow">See features</span></a>' for c in CATEGORIES)}</div></div></section>{ctaband()}'''
     page("/platform", f"All-in-one medical practice software platform | {BRAND}", body, "One platform for the whole medical practice: AI EHR and scribe, billing and RCM, patient CRM, e-prescribing and dispensing, ops and finance, and an AI assistant.", crumbs=[("Platform", "/platform")], priority=0.9)
 

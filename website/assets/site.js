@@ -168,6 +168,22 @@ const alertBox = (form, text) => { let p = form.querySelector('.form-err'); if (
 }
 {
   // platform layers: click a layer (or scroll past it on desktop) to swap the product screen
+  // product layers: click a row to show its screen; rows advance on their own while on screen until someone picks one
+  document.querySelectorAll('[data-stack]').forEach(root => {
+    const items = [...root.querySelectorAll('.stk-i')], shots = [...root.querySelectorAll('.stk-s')];
+    const RMs = matchMedia('(prefers-reduced-motion: reduce)').matches, D = 7000;
+    let cur = 0, t = null, auto = !RMs, vis = false;
+    const pick = (i, run) => {
+      items.forEach((it, k) => { const on = k === i; it.classList.toggle('on', on); it.classList.remove('run');
+        it.querySelector('button').setAttribute('aria-expanded', on); it.querySelector('.stk-p').hidden = !on; });
+      shots.forEach((s, k) => { s.classList.toggle('on', k === i); s.setAttribute('aria-hidden', k !== i); });
+      cur = i; clearTimeout(t);
+      if (run && auto && vis) { void items[i].offsetWidth; items[i].classList.add('run'); t = setTimeout(() => pick((cur + 1) % items.length, true), D); }
+    };
+    root.style.setProperty('--stk-d', D / 1000 + 's');
+    items.forEach((it, i) => it.querySelector('button').addEventListener('click', () => { auto = false; pick(i, false); }));
+    new IntersectionObserver(([e]) => { vis = e.isIntersecting; if (vis) pick(cur, true); else { clearTimeout(t); items[cur].classList.remove('run'); } }, { threshold: .35 }).observe(root);
+  });
   document.querySelectorAll('[data-layers]').forEach(root => {
     const items = [...root.querySelectorAll('.lay-i')], screens = [...root.querySelectorAll('.lay-s')];
     let cur = 0;

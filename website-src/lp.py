@@ -417,5 +417,5 @@ def close(h="Run tomorrow's clinic day on Arrow."):
 def faq(items):
     return f'''<section class="lp lp-faq" data-nav-dark><div class="sx-sec sx-faq"><h2>Questions</h2><div class="faq">{items}</div></div></section>'''
 
-def home(pgrid, mess_html, n_spec, faq_html=""):
-    return (hero(HEADLINE_LINES) + oldway(mess_html) + newway(pgrid) + types(n_spec) + why() + proof() + (faq(faq_html) if faq_html else "") + close())
+def home(pgrid, mess_html, n_spec, faq_html="", stack_html=""):
+    return (hero(HEADLINE_LINES) + oldway(mess_html) + newway(pgrid) + stack_html + types(n_spec) + why() + proof() + (faq(faq_html) if faq_html else "") + close())

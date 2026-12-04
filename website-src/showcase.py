@@ -61,30 +61,15 @@ def showcase():
 
 # ---------------------------------------------------------------- platform layers + feature index
 LAYERS = [
-    ("ehr", "AI EHR", "Electronic health record", "One coded chart per patient. The ambient scribe drafts the note from the visit, suggests diagnoses and codes, and holds anything it adds until a clinician signs."),
-    ("rcm", "Revenue cycle", "Billing and claims", "Eligibility runs before the visit, codes come straight from the note, claims go out scrubbed, and denials come back with an appeal already drafted."),
-    ("crm", "Patient CRM", "Inbox and campaigns", "Every text, call, voicemail and portal message lands on one timeline. Find patients who are due or drifting away and reach them with a compliant message."),
-    ("dispensing", "Prescribing and dispensing", "eRx and dispensary", "Send prescriptions, supplement protocols and products from the chart. Patients check out in the patient app and refills run on auto-ship."),
-    ("ops-finance", "Ops and finance", "Bills, cards and budgets", "Vendor bills, purchase orders, cards and budgets sit next to every visit and payment, so you see the whole business in one place."),
-    ("ai-assistant", "AI assistant", "Agents across the practice", "Ask anything across the chart and the money, and let Arrow take the next step: book the visit, send the link, chase the balance."),
+    ("ehr", "AI EHR", "Charting and the scribe", "The scribe listens to the visit and drafts the note in your template. Diagnoses, orders and codes it suggests wait for a clinician to confirm before anything is filed."),
+    ("rcm", "Revenue cycle", "Claims and payments", "Coverage is checked when the visit is booked. The claim is built from the signed note, checked before it leaves, and a denial comes back with the fix drafted."),
+    ("crm", "Patient CRM", "Inbox and outreach", "Texts, calls, voicemail and portal messages share one inbox, threaded by patient. Recall lists show who is due, and replies are drafted for staff to send."),
+    ("dispensing", "Prescribing and dispensing", "eRx and dispensary", "Prescriptions, supplement protocols and retail products go out from the chart. Patients pay in the app, and refills ship on a schedule."),
+    ("ops-finance", "Ops and finance", "Bills, cards and budgets", "Vendor bills, purchase orders and card spend sit beside visits and payments, so the owner sees margins without a spreadsheet."),
+    ("ai-assistant", "AI assistant", "Ask and act", "Ask a question across charts and money and get an answer with sources. Then let Arrow book the visit, send the link or follow up on the balance."),
 ]
 LAYER_TAB = {"ehr": "chart", "rcm": "rcm", "crm": "inbox", "dispensing": "pharmacy", "ops-finance": "finance", "ai-assistant": "ask"}
 LAYER_SCREEN = {"rcm": "claims", "crm": "crm", "dispensing": "dispensing", "ops-finance": "finance", "ai-assistant": "ask"}
-
-def layers(backdrop):
-    win = {c["key"]: c for c in CASES}
-    items, screens = "", ""
-    for i, (slug, name, sub, para) in enumerate(LAYERS):
-        on = i == 0
-        items += f'''<div class="lay-i{" on" if on else ""}" data-i="{i}"><h3><button type="button" aria-expanded="{"true" if on else "false"}" aria-controls="lay-p{i}"><b>{name}</b><span>{sub}</span></button></h3><div class="lay-p" id="lay-p{i}"{"" if on else " hidden"}><p>{para}</p><a class="arrow" href="/platform/{slug}">Explore {name}</a></div></div>'''
-        scr = screen(LAYER_TAB[slug], "(max-width: 900px) 90vw, 640px")
-        c = win[LAYER_SCREEN.get(slug, "scribe")]
-        screens += f'<div class="lay-s{" on" if on else ""}" data-i="{i}" style="--t:{c["t"]};--a:{c["a"]}" aria-hidden="{"false" if on else "true"}">{scr}</div>'
-    return f'''<section class="band layers"><div class="wrap lay" data-layers>
-<div class="lay-l"><h2>One roof,<br><em>six layers.</em></h2><p class="lead">Arrow is your EHR, your revenue cycle, your patient CRM, your dispensary and your back office on one record, so a visit goes from first call to signed note to paid claim without leaving it.</p>
-<div class="lay-list">{items}</div></div>
-<div class="lay-r"><div class="lay-stage">{('<div class="lay-bg">' + backdrop + '</div>') if backdrop.startswith("<svg") else (f'<img class="lay-bg" src="{backdrop}" alt="" loading="lazy" decoding="async" width="1600" height="680">' if backdrop else '')}{screens}</div><p class="lay-note">Real Arrow screens, fictional sample data.</p></div>
-</div></section>'''
 
 FEATURES = [
     ("Front desk", [("AI receptionist", "Answers calls and texts, books visits.", "crm"), ("Scheduling and booking", "Team calendars, online and AI-agent booking.", "ai-assistant"), ("Unified inbox", "Texts, calls, email and portal, together.", "crm"), ("Reminders and waitlist", "Confirms visits and fills open slots.", "ai-assistant"), ("Intake and consents", "Forms signed before the visit.", "crm"), ("Eligibility checks", "Coverage verified before arrival.", "rcm")]),
@@ -97,3 +82,18 @@ FEATURES = [
 def feature_index(cls="fx"):
     cols = "".join(f'<div><h3 class="fx-h">{g}</h3><ul>' + "".join(f'<li><a href="/platform/{s}"><b>{n}</b><span>{d}</span></a></li>' for n, d, s in items) + "</ul></div>" for g, items in FEATURES)
     return f'<div class="{cls}">{cols}</div>'
+
+
+def stack(h2, lead, keys=None, cls=""):
+    """Product layers: a list on the left, the real screen for the chosen layer large on the right."""
+    rows = [l for l in LAYERS if keys is None or l[0] in keys]
+    items, shots = "", ""
+    for i, (slug, name, sub, para) in enumerate(rows):
+        on = i == 0
+        items += (f'<div class="stk-i{" on" if on else ""}" data-i="{i}"><button type="button" aria-expanded="{"true" if on else "false"}" aria-controls="stk-p{slug}">'
+                  f'<b>{name}</b><span>{sub}</span></button><div class="stk-p" id="stk-p{slug}"{"" if on else " hidden"}><p>{para}</p>'
+                  f'<a href="/platform/{slug}">See {name.split(" and ")[0] if slug != "ai-assistant" else "the AI assistant"}<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 4l4 4-4 4"/></svg></a></div></div>')
+        shots += f'<div class="stk-s{" on" if on else ""}" data-i="{i}" aria-hidden="{"false" if on else "true"}">{screen(LAYER_TAB[slug], "(max-width: 900px) 92vw, 1100px")}</div>'
+    return (f'<section class="stk {cls}"><div class="stk-w" data-stack><div class="stk-l"><h2>{h2}</h2><p class="stk-lead">{lead}</p>'
+            f'<div class="stk-list">{items}</div></div><div class="stk-r"><div class="stk-stage">{shots}</div>'
+            f'<p class="stk-note">Real Arrow screens with sample data.</p></div></div></section>')
