@@ -466,7 +466,9 @@ def manifesto():
         ws = big.split()
         words = " ".join(f'<span style="--i:{k}">{E(w)}</span>' for k, w in enumerate(ws))
         beats += f'<div class="mf-b" data-mf style="--n:{len(ws)}"><h2 class="mf-s">{words}</h2><p class="mf-p">{E(para)}</p></div>'
-    return (f'<section class="mf" aria-label="Why we built Arrow"><div class="mf-w"><p class="mf-eye">Why we built Arrow</p>{beats}'
+    ph = ('<figure class="mf-ph"><img src="/img/land/dusk-960.webp" srcset="/img/land/dusk-960.webp 960w, /img/land/dusk-1800.webp 1800w" '
+          'sizes="(max-width: 900px) 100vw, 880px" width="1800" height="1237" alt="A quiet California beach at dusk" loading="lazy" decoding="async"></figure>')
+    return (f'<section class="mf" aria-label="Why we built Arrow"><div class="mf-w"><p class="mf-eye">Why we built Arrow</p>{ph}{beats}'
             '<p class="mf-sig">The Arrow AI team</p>'
             '<div class="mf-cta"><p>See Arrow on your own workflows in a short live walkthrough.</p>'
             f'<a class="lbtn" href="/demo">Book a demo{ARROW}</a></div></div></section>')

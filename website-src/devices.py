@@ -75,8 +75,9 @@ def mscreen(name, sizes="(max-width: 600px) 70vw, 260px", cls=""):
     """The Arrow phone screen on its own, no device."""
     return f'<div class="shot shot-m {cls}">{screen_img(name, "mob", sizes)}</div>'
 
-# Landscape photos (California hills, coast, Sierra, desert) behind product windows. Shown untouched: no tint or fade.
-LANDS = ["hills", "coast", "sierra", "desert"]
+# California landscape photos behind product windows. Shown untouched: no tint, fade or color overlay.
+# "dusk" (Pacific coast at dusk) is kept out of the rotation: it belongs to the "Why we built Arrow" section.
+LANDS = ["bigsur", "napa", "redwoods", "tahoe", "poppies", "cypress", "yosemite", "hills", "coast", "sierra", "desert"]
 def land(name, sizes="(max-width: 900px) 100vw, 1200px", eager=False):
     if isinstance(name, int): name = LANDS[name % len(LANDS)]
     load = 'fetchpriority="high"' if eager else 'loading="lazy"'
