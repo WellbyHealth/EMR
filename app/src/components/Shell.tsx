@@ -44,6 +44,11 @@ export function Shell({ children }: { children: React.ReactNode }) {
         setCmd((v) => !v);
         return;
       }
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "j") {
+        e.preventDefault();
+        setAskOpen(true);
+        return;
+      }
       // "g" then a letter jumps to a screen, outside text fields.
       const t = e.target as HTMLElement;
       if (e.metaKey || e.ctrlKey || e.altKey || t.closest("input, textarea, select, [contenteditable=true], [role=dialog]")) return;
@@ -52,10 +57,6 @@ export function Shell({ children }: { children: React.ReactNode }) {
         const hit = GO.find((x) => x.key === e.key.toLowerCase());
         gAt = 0;
         if (hit) { e.preventDefault(); router.push(hit.href); }
-      }
-      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "j") {
-        e.preventDefault();
-        setAskOpen(true);
       }
     };
     window.addEventListener("keydown", onKey);
@@ -138,9 +139,6 @@ export function Shell({ children }: { children: React.ReactNode }) {
           )}
         </div>
         <nav className="nav" aria-label="Modules">
-          <a href="#" role="button" className="ask-row" title="Ask Arrow" aria-label="Ask Arrow" onClick={(e) => { e.preventDefault(); setMenu(false); setAskOpen(true); }}>
-            <Icon name="ask" /> <span className="lbl">Ask Arrow</span> <span className="tiny muted kbd" style={{ marginLeft: "auto" }}>⌘J</span>
-          </a>
           {nav.map((n) => (
             <div key={n.href} className={n.group ? "grp" : undefined}>
               {n.group && <h5>{n.group}</h5>}
