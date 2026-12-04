@@ -612,3 +612,44 @@ document.querySelectorAll('[data-agents]').forEach(el => {
   addEventListener('resize', () => { if (!raf) raf = requestAnimationFrame(tick); });
   tick();
 })();
+
+/* home hero zoom: scroll progress through .lz drives --p (window grows from tilted to full size), then cards arrive */
+(function(){
+  var lz = document.querySelector('[data-lz]'); if (!lz) return;
+  var st = lz.querySelector('.lz-pin'), tag = lz.querySelector('.lz-tag'), cards = [].slice.call(lz.querySelectorAll('.lz-card'));
+  var mq = matchMedia('(min-width: 901px) and (prefers-reduced-motion: no-preference)');
+  var at = [.42, .55, .68, .8], ticking = false;
+  function upd(){
+    ticking = false;
+    if (!mq.matches) { st.style.setProperty('--p', 1); st.style.setProperty('--ph', 1); cards.forEach(function(c){ c.classList.add('on'); }); return; }
+    var r = lz.getBoundingClientRect(), span = lz.offsetHeight - innerHeight;
+    var t = Math.min(1, Math.max(0, (-r.top + innerHeight * .55) / (span + innerHeight * .55)));
+    var p = Math.min(1, t / .45), e = 1 - Math.pow(1 - p, 3);
+    st.style.setProperty('--p', e.toFixed(4)); st.style.setProperty('--th', (tag.offsetHeight + 40) + 'px');
+    st.style.setProperty('--ph', Math.min(1, Math.max(0, (t - .3) / .2)).toFixed(3));
+    cards.forEach(function(c, i){ c.classList.toggle('on', t >= at[i]); });
+  }
+  function req(){ if (!ticking) { ticking = true; requestAnimationFrame(upd); } }
+  addEventListener('scroll', req, {passive: true}); addEventListener('resize', req); upd();
+})();
+
+/* everything moves into one system: chips fly into the ring once the stage is on screen */
+(function(){
+  var ig = document.querySelector('[data-ig]'); if (!ig) return;
+  if (!('IntersectionObserver' in window)) { ig.classList.add('on'); return; }
+  var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting) { ig.classList.add('on'); io.disconnect(); } }); }, {threshold: .35});
+  io.observe(ig.querySelector('.ig-stage'));
+})();
+
+/* new way grid: a soft ripple follows the pointer across the feature cells */
+(function(){
+  var g = document.querySelector('.lp-new-fit .pg'); if (!g || matchMedia('(hover: none)').matches) return;
+  var cells = [].slice.call(g.querySelectorAll('.pg-c'));
+  g.addEventListener('mousemove', function(ev){
+    cells.forEach(function(c){
+      var r = c.getBoundingClientRect(), dx = ev.clientX - (r.left + r.width / 2), dy = ev.clientY - (r.top + r.height / 2);
+      c.classList.toggle('rip', Math.hypot(dx, dy) < r.width * 1.1);
+    });
+  });
+  g.addEventListener('mouseleave', function(){ cells.forEach(function(c){ c.classList.remove('rip'); }); });
+})();

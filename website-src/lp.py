@@ -428,15 +428,84 @@ def proof():
             f'<div class="lp-vcell">{chart()}</div><p class="lp-cta"><a class="lbtn ol" href="/demo">Book a demo{ARROW}</a></p></div></section>')
 
 def close(h="Run tomorrow's clinic day on Arrow."):
-    return f'''<section class="lp lp-close" data-nav-dark><div class="frame"><h2>{E(h)}</h2>
+    return f'''<section class="lp lp-close"><div class="frame"><h2>{E(h)}</h2>
 <p class="lp-close-s">See it on your own schedule, payers and templates in a live walkthrough.</p>
-<p><a class="lbtn ol" href="/demo">Book a demo{ARROW}</a></p></div></section>'''
+<p><a class="lbtn" href="/demo">Book a demo{ARROW}</a></p></div></section>'''
 
 def faq(items):
-    return f'''<section class="lp lp-faq" data-nav-dark><div class="sx-sec sx-faq"><h2>Questions</h2><div class="faq">{items}</div></div></section>'''
+    return f'''<section class="lp lp-faq"><div class="sx-sec sx-faq"><h2>Questions</h2><div class="faq">{items}</div></div></section>'''
 
 def home(pgrid, mess_html, n_spec, faq_html="", stack_html=""):
-    return (hero(HEADLINE_LINES) + stack_html + manifesto() + shipping() + types(n_spec) + (faq(faq_html) if faq_html else "") + close())
+    # Order set by Yaniv (Dec 4): zoom hero, EHR/RCM/CRM scroll, the old way, the new way grid, everything moving into one system.
+    return (lhero() + stack_html + oldway(mess_html) + newgrid(pgrid) + integrate() + (faq(faq_html) if faq_html else "") + close())
+
+def lhero():
+    """Home hero: dotted page, a big centred headline, one button, then the product. Scrolling zooms the app window
+    up to full size while Arrow's result cards rise in around it."""
+    from devices import screen_img
+    from content import TAGLINE
+    chk = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg>'
+    badges = "".join(f'<li>{chk}{b}</li>' for b in ["14-day free trial", "Free data migration", "Built with clinicians"])
+    lines = "".join(f'<span class="ln">{E(l)}</span>' for l in HEADLINE_LINES)
+    tag_main, tag_rest = TAGLINE.split(". ", 1)
+    cards = [
+        ("c1", card("Visit note drafted", None,
+              '<p class="hc-t">' + si("doc", "blue") + 'SOAP note · Rafael Nakamura</p><p class="hc-s">Waits for Dr. Lee to review and sign.</p>', "l", ai=True)),
+        ("c2", card("Claim ready", None,
+              '<dl class="hc-dl">' + row("hash", "blue", "Codes", '<code>99214</code> <code>E11.9</code>') + row("shield", "ok", "Eligibility", "Active · Aetna") + '</dl>', "r", ai=True)),
+        ("c3", card("Booking text ready", None,
+              '<div class="hc-sms">Hi Rafael, Dr. Lee would like to see you again in <b class="v">3 months</b>. Tap to pick a time.</div>', "l", ai=True)),
+        ("c4", card("4 observations added", None,
+              '<div class="hc-p"><span>BP <b>134/84</b></span><span>A1c <b>7.1%</b></span><span>Weight <b>82.4</b></span></div>', "r", ai=True)),
+    ]
+    cs = "".join(f'<div class="lz-card {k}">{c}</div>' for k, c in cards)
+    return f'''<section class="lh"><div class="lh-c">
+<h1 class="lh-h1">{lines}</h1>
+<p class="lh-sub">{E(SUBHEAD)}</p>
+<p class="lh-btn"><a class="fb fb-blue" href="/demo">Book a demo{ARROW}</a></p>
+<ul class="lh-badges">{badges}</ul></div>
+<div class="lz" data-lz><div class="lz-pin">
+<h2 class="lz-tag">{E(tag_main)}. <span>{E(tag_rest)}</span></h2>
+<div class="lz-stage"><div class="lz-win"><div class="lz-bar"><i></i><i></i><i></i><span>app.runonarrow.com</span></div><img src="/img/app/hero-chart-1200.webp" srcset="/img/app/hero-chart-1200.webp 1200w, /img/app/hero-chart-1800.webp 1800w" sizes="(max-width: 900px) 94vw, 1180px" width="3440" height="2080" alt="Arrow AI: a patient's chart with the full app menu, a signed visit note, the problem list, medications and a lab result to review" fetchpriority="high" decoding="async"></div>
+<div class="lz-ph">{screen_img("today", "mob", "(max-width: 900px) 40vw, 230px")}</div>{cs}</div>
+</div></div><p class="lz-note">Real Arrow screens with sample data.</p></section>'''
+
+def newgrid(pg):
+    h = ('<div class="lp-head"><p class="eyebrow">The new way</p><h2>Meet Arrow AI. <span class="mute">The chart, the patient inbox, the agents and the billing on one record.</span></h2></div>')
+    return f'<section class="lp lp-new lp-new-fit"><div class="frame">{pg(head=h, sec="lp-pg", note=True)}</div></section>'
+
+# "Everything moves into one system": feature chips start scattered, then fly into a ring around Arrow,
+# their lines draw in and small pulses run along them to the centre. Every chip is a feature in the app today (pgrid.FEAT).
+IG = [("Ambient scribe", "ehr"), ("E-prescribing", "ehr"), ("Lab results", "ehr"), ("Problem list", "ehr"),
+      ("Eligibility checks", "rcm"), ("Claims and ERAs", "rcm"), ("Prior auth", "rcm"), ("Online payments", "rcm"),
+      ("Text messages", "crm"), ("Calls and voicemail", "crm"), ("Online booking", "crm"), ("Recall campaigns", "crm")]
+
+def integrate():
+    import math
+    from brand import icon_svg
+    from pgrid import _svg, FEAT
+    ic = {name: k for v in FEAT.values() for k, name in v}
+    chips, paths = "", ""
+    n = len(IG)
+    for i, (name, grp) in enumerate(IG):
+        a = -math.pi / 2 + (i + .5) * 2 * math.pi / n
+        x, y = 50 + 41 * math.cos(a), 50 + 40 * math.sin(a)   # % of the stage
+        # where it starts: pushed further out and turned, as if it came from another system
+        dx, dy = round(math.cos(a) * 160 + (i % 3 - 1) * 60), round(math.sin(a) * 140 + (i % 2) * 50 - 25)
+        rot = (i * 37 % 24) - 12
+        chips += (f'<li class="ig-chip g-{grp}" style="left:{x:.1f}%;top:{y:.1f}%;--dx:{dx}px;--dy:{dy}px;--r:{rot}deg;--i:{i}">'
+                  f'{_svg(ic[name], "ig-ic", 18)}<span>{E(name)}</span></li>')
+        px, py = x * 10, y * 7
+        paths += f'<path class="g-{grp}" style="--i:{i}" d="M{px:.0f} {py:.0f} Q{(px + 500) / 2 + (py - 350) * .18:.0f} {(py + 350) / 2 - (px - 500) * .18:.0f} 500 350"/>'
+        paths += f'<circle class="ig-dot g-{grp}" r="4" style="--i:{i}"><animateMotion dur="{2.6 + (i % 4) * .4:.1f}s" begin="{(i * .37) % 2.4:.2f}s" repeatCount="indefinite" path="M{px:.0f} {py:.0f} Q{(px + 500) / 2 + (py - 350) * .18:.0f} {(py + 350) / 2 - (px - 500) * .18:.0f} 500 350"/></circle>'
+    core = (f'<div class="ig-core">{icon_svg("ig-mk")}<b>Arrow</b>'
+            '<ul class="ig-rings"><li class="g-ehr">EHR</li><li class="g-rcm">RCM</li><li class="g-crm">CRM</li></ul></div>')
+    return (f'<section class="ig" data-ig><div class="ig-w"><div class="ig-head"><p class="eyebrow">Everything in one system</p>'
+            '<h2>Twelve jobs that usually need their own software. <span class="mute">One record in Arrow.</span></h2>'
+            '<p class="ig-sub">Scheduling, charting, billing and patient messages usually live in different products. In Arrow they are features of the same app, so a call, a note and a claim all land on one patient.</p></div>'
+            f'<div class="ig-stage"><svg class="ig-lines" viewBox="0 0 1000 700" preserveAspectRatio="none" aria-hidden="true">{paths}</svg>'
+            f'<ul class="ig-chips" aria-label="Features in Arrow">{chips}</ul>{core}</div>'
+            f'<p class="ig-cta"><a class="fb fb-dark" href="/platform">Explore the platform{ARROW}</a></p></div></section>')
 
 # Manifesto: five beats, each a large statement revealed word by word on scroll, then a normal paragraph.
 # Every claim here is true of Arrow today (see showcase.LAYER_DESC); keep it that way when editing.
