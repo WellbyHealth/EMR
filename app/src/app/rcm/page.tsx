@@ -232,7 +232,7 @@ function ClaimDrawer({ c, onClose, move }: { c: Claim; onClose: () => void; move
   return (
     <Drawer title={`Claim ${c.id}`} onClose={onClose}>
       <div className="stack s16">
-        <div className="row"><Avatar name={p.name} /><div><Link href={`/patients/${p.id}`} className="b">{p.name}</Link><div className="tiny muted">{c.payer} · ID {p.memberId}</div></div></div>
+        <div className="row"><Avatar name={p.name} patient={p} /><div><Link href={`/patients/${p.id}`} className="b">{p.name}</Link><div className="tiny muted">{c.payer} · ID {p.memberId}</div></div></div>
         <div className="list small">
           <div className="row sb"><span className="muted">Date of service</span><span>{date(c.dos, { month: "short", day: "numeric", year: "numeric" })}</span></div>
           <div className="row sb"><span className="muted">CPT</span><span>{c.codes.join(", ")}</span></div>

@@ -1248,3 +1248,148 @@ table.mini { font-size: var(--fs-base) } table.mini th, table.mini td { padding:
 .srcs { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 8px; font-size: var(--fs-xs); color: var(--mute) }
 .srcs a { padding: 1px 7px; border-radius: var(--r-sm); box-shadow: inset 0 0 0 1px var(--line2); color: var(--act); font-weight: 500 }
 .srcs a:hover { background: var(--tint) }
+
+/* =====================================================================================================
+   FERNAND LAYER (matches the website, Dec 4): calm and crisp. Inter throughout with medium (500) headings,
+   navy ink #1A2035 with grey #717583 secondary text, a #F8F9FC canvas with white ring cards (no borders),
+   10px cards, 8px controls, a quiet #F7FAFC sidebar where the current item is a white ring chip,
+   a frosted white top bar with a hairline, and one blue for actions. Fewer colours, lighter weights.
+   ===================================================================================================== */
+:root {
+  --fn-ink: #1A2035; --fn-ink2: #3D4259; --fn-mute: #717583; --fn-faint: #8A90A3;
+  --fn-canvas: #F8F9FC; --fn-band: #F7FAFC; --fn-line: #E6E9F0;
+  --fn-ring: 0 0 0 1px rgba(18, 55, 105, .08), 0 1px 2px rgba(18, 55, 105, .05);
+  --fn-ring-hover: 0 0 0 1px rgba(18, 55, 105, .12), 0 4px 10px rgba(18, 55, 105, .08);
+  --mute: var(--fn-mute); --ink2: var(--fn-ink2); --line: var(--fn-line);
+  --ring: var(--fn-ring); --shadow: var(--fn-ring);
+  --r: 10px; --r-lg: 10px; --r-md: 8px; --r-sm: 6px;
+}
+body { background: var(--fn-canvas); color: var(--fn-ink); -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; text-rendering: optimizeLegibility }
+h1, h2, h3, h4 { font-family: var(--font-inter), system-ui, sans-serif; color: var(--fn-ink); letter-spacing: -.012em }
+h1 { font-weight: 500 } h2, h3 { font-weight: 500 } h4 { font-weight: 500 }
+.card > h2, .ch h2, .card h2 { font-weight: 500; letter-spacing: -.01em }
+.b, b, strong { font-weight: 500 }
+.muted, .sub, .phead .sub { color: var(--fn-mute) }
+.tiny.muted, .small.muted { color: var(--fn-mute) }
+
+/* canvas, sidebar, top bar */
+.main { background: var(--fn-canvas) }
+.side { background: var(--fn-band); border-right: 1px solid var(--fn-line) }
+.nav a { color: var(--fn-ink2); border-radius: var(--r-md); padding: 7px 10px; font-weight: 400 }
+.nav a:hover { background: rgba(18, 55, 105, .05); color: var(--fn-ink) }
+.nav a.on { background: #fff; color: var(--fn-ink); font-weight: 500; box-shadow: var(--fn-ring) }
+.nav a .ico { opacity: .75 }
+.nav a.on .ico { opacity: 1; color: var(--act) }
+.nav .badge, .nav a .badge { background: rgba(62, 91, 216, .1); color: var(--act); font-weight: 600 }
+.top { background: rgba(255, 255, 255, .86); -webkit-backdrop-filter: saturate(1.6) blur(14px); backdrop-filter: saturate(1.6) blur(14px); border-bottom: 0; box-shadow: inset 0 -1px 0 rgba(25, 30, 90, .07) }
+.top .search, .top .search.cmdk-open { background: #fff; border: 0; box-shadow: var(--fn-ring); border-radius: var(--r-md); color: var(--fn-faint) }
+
+/* cards: white with a soft ring instead of a border */
+.card { background: #fff; border: 0; border-radius: 10px; box-shadow: var(--fn-ring) }
+.card.flat, .card.pad0 { box-shadow: var(--fn-ring) }
+
+/* page header and Today greeting: no gradient banner, just type */
+.hero { background: transparent; color: var(--fn-ink); padding: 6px 2px 2px; border-radius: 0; box-shadow: none }
+.hero::after { content: none }
+.hero h1, .phead h1 { color: var(--fn-ink); font-size: 26px; font-weight: 500; letter-spacing: -.02em; line-height: 1.2 }
+.hero .muted { color: var(--fn-mute); font-size: var(--fs-md) }
+.hero .btn { background: #fff; color: var(--fn-ink); border: 0; box-shadow: var(--fn-ring) }
+
+/* controls: 8px corners; secondary buttons are white ring chips, primary is Arrow blue */
+.btn { border-radius: var(--r-md); border: 0; background: #fff; color: var(--fn-ink); box-shadow: var(--fn-ring); font-weight: 500 }
+.btn:hover { border-color: transparent; box-shadow: var(--fn-ring-hover); background: #fff }
+.btn.cta, .hero .btn.cta { background: var(--act); color: #fff; box-shadow: 0 0 0 1px var(--act), 0 1px 2px rgba(18, 55, 105, .2) }
+.btn.cta:hover { background: var(--act2); box-shadow: 0 0 0 1px var(--act2), 0 4px 10px rgba(62, 91, 216, .25) }
+.btn.ink { background: var(--fn-ink); color: #fff; box-shadow: 0 0 0 1px var(--fn-ink) }
+.btn.peri { background: rgba(62, 91, 216, .08); color: var(--act); box-shadow: none }
+.btn.peri:hover { background: rgba(62, 91, 216, .13); box-shadow: none }
+.btn.ghost { background: transparent; box-shadow: none } .btn.ghost:hover { background: rgba(18, 55, 105, .05); box-shadow: none }
+input:not([type=checkbox]):not([type=radio]):not([type=range]), select, textarea { border-color: var(--fn-line); border-radius: var(--r-md) }
+input:focus-visible, select:focus-visible, textarea:focus-visible, .btn:focus-visible { outline: 2px solid rgba(62, 91, 216, .45); outline-offset: 1px }
+
+/* pills and chips: quieter, 6px corners */
+.pill { border-radius: 6px; font-weight: 500; border-color: transparent }
+.ai-chip { border-radius: 6px }
+
+/* tables: grey headers, hairline rows */
+.t th { color: var(--fn-mute); font-weight: 400; border-bottom-color: var(--fn-line) }
+.t td { border-bottom-color: var(--fn-line) }
+.t tr:hover td { background: rgba(18, 55, 105, .025) }
+
+/* tabs and segmented controls */
+.seg { background: rgba(18, 55, 105, .05); border-radius: var(--r-md) }
+.seg button[aria-pressed=true], .seg button.on, .seg .on { background: #fff; color: var(--fn-ink); box-shadow: var(--fn-ring); border-radius: 6px }
+
+/* section icons: one quiet tone instead of a colour per card */
+h2.th .tico { background: var(--fn-band); color: var(--fn-ink2); box-shadow: inset 0 0 0 1px var(--fn-line) }
+
+/* numbers: medium weight, tight tracking */
+.kpi .v { font-family: var(--font-inter), sans-serif; font-weight: 500; letter-spacing: -.02em }
+.kpi .l { color: var(--fn-mute) }
+
+/* morning briefing: a white ring card with Arrow's thin gradient edge on the left */
+.brief { background: #fff; border: 0 !important; box-shadow: var(--fn-ring) !important; position: relative; overflow: hidden }
+.brief::before, .brief.ai-edge::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 3px; padding: 0; border-radius: 0; background: var(--ai-edge); -webkit-mask: none; mask: none }
+.brief-list .n { background: var(--fn-band); color: var(--fn-ink2); box-shadow: inset 0 0 0 1px var(--fn-line); font-weight: 500 }
+.brief-list .n.urgent { background: var(--bad); color: #fff; box-shadow: none }
+.brief-list li + li { border-top-color: var(--fn-line) }
+
+/* dialogs, drawers and menus float */
+.dialog, .drawer, .cmdk, .wsp-menu, .menu-pop { border-radius: 12px; border: 0; box-shadow: 0 0 0 1px rgba(18, 55, 105, .08), 0 24px 60px -20px rgba(26, 40, 90, .35) }
+
+/* touch screens: a little roomier, never oversized */
+@media (max-width: 1023px), (pointer: coarse) {
+  :root { --fs-xs: 11.5px; --fs-sm: 12.5px; --fs-base: 14px; --fs-md: 15px; --fs-lg: 16px; --fs-xl: 21px; --fs-2xl: 24px; --fs-3xl: 28px }
+  .hero h1, .phead h1 { font-size: 22px }
+}
+
+/* forms: one 34px control height on desktop, white with a hairline */
+input.in, select.in { min-height: 34px; padding: 6px 10px; border: 1px solid var(--fn-line); border-radius: var(--r-md); background: #fff; box-shadow: 0 1px 1px rgba(18, 55, 105, .03) }
+textarea.in { border: 1px solid var(--fn-line); border-radius: var(--r-md) }
+input.in:focus, select.in:focus, textarea.in:focus { border-color: var(--act); box-shadow: 0 0 0 3px rgba(62, 91, 216, .14) }
+.btn { min-height: 34px }
+.btn.sm { min-height: 30px }
+
+/* messages: what we sent is a soft blue bubble, not a dark block */
+.msg.out, .bubble.me { background: #EEF2FE; color: var(--fn-ink); border-color: transparent }
+.msg.out .meta { color: var(--fn-mute) }
+/* one primary colour: "ink" buttons become Arrow blue too */
+.btn.ink { background: var(--act); color: #fff; box-shadow: 0 0 0 1px var(--act), 0 1px 2px rgba(18, 55, 105, .2) }
+.btn.ink:hover { background: var(--act2); box-shadow: 0 0 0 1px var(--act2), 0 4px 10px rgba(62, 91, 216, .25) }
+.btn.ink:disabled, .btn.cta:disabled { background: #C9D2F4; box-shadow: none; color: #fff; opacity: 1 }
+/* calendar blocks: small corners and a hairline so finished (white) visits still read as blocks */
+.cal .slot { border-radius: 4px 6px 6px 4px; box-shadow: inset 0 0 0 1px rgba(18, 55, 105, .07) }
+/* selected states use Arrow blue tints, not navy blocks */
+.ph-tabs .on { color: var(--act) } .ph-tabs .on .ti { background: rgba(62, 91, 216, .1); color: var(--act) }
+.tabbar .on .ti { background: rgba(62, 91, 216, .1); color: var(--act) } .tabbar .on { color: var(--act) }
+.slots button.on, .day-chips button.on { background: var(--act); border-color: var(--act); color: #fff }
+.pcard.dark { background: #1A2035; border-radius: 12px }
+.toast { border-radius: 10px; background: #1A2035; box-shadow: 0 12px 30px -10px rgba(26, 40, 90, .45) }
+/* Patient headshots: the photo fills the same circle as the initials avatar. */
+.av.photo { overflow: hidden; background: var(--line) }
+.av.photo img { width: 100%; height: 100%; object-fit: cover; display: block }
+/* aligned to the shared token sheet (design/fernand-tokens.md): ink primary buttons, 400-weight page titles,
+   the site's exact ring shadow, 40px pills, 6px chips and inputs, #EEF2FE tint for selection */
+:root {
+  --fn-ring: 0 2px 4px rgba(18, 55, 105, .08), 0 1px 1px rgba(18, 55, 105, .04), 0 0 0 1px rgba(18, 55, 105, .08);
+  --fn-ring-hover: 0 4px 10px rgba(18, 55, 105, .1), 0 0 0 1px rgba(18, 55, 105, .12);
+  --fn-band: #F7F8FC;
+  --ok: #1F7A4D; --warn: #94590A; --bad: #A8321F;
+}
+.hero h1, .phead h1 { font-weight: 400; letter-spacing: -.01em }
+.btn.cta, .hero .btn.cta, .btn.ink { background: #1A2035; color: #fff; box-shadow: 0 0 0 1px #1A2035, 0 1px 2px rgba(18, 55, 105, .2) }
+.btn.cta:hover, .btn.ink:hover { background: #2A3350; box-shadow: 0 0 0 1px #2A3350, 0 4px 10px rgba(26, 32, 53, .22) }
+.btn.ink:disabled, .btn.cta:disabled { background: #C5C9D6; box-shadow: none }
+.top .btn.peri { background: var(--act); color: #fff } .top .btn.peri:hover { background: var(--act2) }
+.pill { border-radius: 40px; padding-inline: 8px }
+.code, code.code, .ai-chip { border-radius: 6px }
+input.in, select.in, textarea.in { border-radius: 6px }
+.t tr.picked td, .thr.on, .thr[aria-current=true] { background: #EEF2FE }
+a.linkish, .linkish { color: var(--act) }
+/* contrast: the token grey (#717583) is 4.6:1 on white but dips under 4.5:1 on the grey canvas and sidebar,
+   so app text uses a hair darker grey that passes WCAG AA on every surface (4.9:1 on #F8F9FC). */
+:root { --fn-mute: #676C7B; --mute: #676C7B }
+.muted, .sub, .phead .sub, .tiny.muted, .small.muted, .wsp-type, .t th, .kpi .l, .hero .muted { color: #676C7B }
+.slots button.on .muted, .slots button.on small, .day-chips button.on .muted, .on[role=radio] .muted { color: rgba(255, 255, 255, .9) }
+.top .search .ph { color: #676C7B }
+.day-chips button.on .muted, .slots button.on .muted { opacity: 1; color: #fff }

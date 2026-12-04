@@ -96,7 +96,7 @@ export default function PatientPage({ params }: { params: Promise<{ id: string }
       <Link href="/patients" className="crumb"><Icon name="back" size={16} /> {cfg.kind === "vet" ? "Patients" : cfg.patientWord === "client" ? "Clients" : "Patients"}</Link>
       <header className="pt-head" aria-label="Patient">
         <div className="pt-id">
-          <Avatar name={p.name} />
+          <Avatar name={p.name} patient={p} size="lg" />
           <div className="pt-who">
             <h1>{p.name}</h1>
             <div className="pt-demo">{p.pet ? `${p.pet.species} · ${p.pet.breed} · ${p.age}y · ${p.pet.weightLb} lb · Owner ${p.pet.owner}` : `${p.age}${p.sex} · ${p.phone}`}</div>
