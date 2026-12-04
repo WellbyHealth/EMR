@@ -44,7 +44,7 @@ def letter(screen, h2='<span class="u-block">Count the logins</span> <span class
 <div class="cl" data-collapse>
 <div class="cl-seg" role="group" aria-label="Compare"><button type="button" class="cl-b" data-s="0" aria-pressed="true">{labels[0]}</button><button type="button" class="cl-b" data-s="1" aria-pressed="false">{labels[1]}</button></div>
 <div class="cl-stage"><ul class="cl-tiles" aria-label="Tools a typical practice runs today">{tiles}</ul><div class="cl-win">{screen(shot, "(max-width: 900px) 80vw, 680px")}</div></div>
-<ul class="cl-out" aria-label="With Arrow"><li>One login for the whole team</li><li>One chart per patient</li></ul>
+<ul class="cl-out" aria-label="With Arrow"><li>One chart per patient</li><li>Nothing typed twice</li></ul>
 </div></div></section>'''
 
 def _mini_note():
