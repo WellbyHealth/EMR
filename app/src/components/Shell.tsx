@@ -56,23 +56,37 @@ export function Shell({ children }: { children: React.ReactNode }) {
     return data.patients.filter((p) => p.name.toLowerCase().includes(s) || p.pet?.owner.toLowerCase().includes(s) || p.phone.includes(s)).slice(0, 6);
   }, [q, data.patients]);
 
-  // Grouped by the job someone is doing, in the order they reach for it during a day.
+  // Three groups in the order a day runs: the work that needs me, the people I care for, the practice as a business.
+  // Setup and demo tools live in the workspace menu at the top, not beside daily work.
   const nav: { href: string; label: string; icon: string; badge?: number; group?: string }[] = [
-    { href: "/", label: "Today", icon: "today", group: "Daily" },
+    { href: "/", label: "Today", icon: "today", group: "Work" },
     { href: "/inbox", label: "Inbox", icon: "inbox", badge: unread },
     { href: "/schedule", label: "Schedule", icon: "schedule" },
-    { href: "/patients", label: cfg.kind === "vet" ? "Patients & owners" : cfg.patientWord === "client" ? "Clients" : "Patients", icon: "patients", group: "Care" },
+    { href: "/patients", label: cfg.kind === "vet" ? "Patients & owners" : cfg.patientWord === "client" ? "Clients" : "Patients", icon: "patients", group: "Patients" },
     ...(data.asc ? [{ href: "/surgery", label: "Surgery", icon: "eye", badge: data.asc.cases.filter((c) => c.claim === "waiting" && !c.opNote?.signedAt && (c.stage === "pacu" || c.stage === "discharged")).length || undefined }] : []),
-    { href: "/results", label: "Lab results", icon: "lab", badge: (data.labs ?? []).filter((l) => l.status === "resulted").length || undefined },
+    { href: "/results", label: "Results", icon: "lab", badge: (data.labs ?? []).filter((l) => l.status === "resulted").length || undefined },
     { href: "/pharmacy", label: cfg.kind === "vet" ? "Pharmacy & store" : "Rx & dispensary", icon: "pharmacy" },
-    { href: "/rcm", label: isRcm ? "Billing & RCM" : "Payments", icon: "rcm", badge: isRcm ? denied : undefined, group: "Money" },
-    { href: "/finance", label: "Ops & finance", icon: "finance", badge: approve },
-    { href: "/crm", label: "Growth & CRM", icon: "crm", group: "Grow" },
+    { href: "/rcm", label: isRcm ? "Billing" : "Payments", icon: "rcm", badge: isRcm ? denied : undefined, group: "Practice" },
+    { href: "/finance", label: "Finance", icon: "finance", badge: approve },
+    { href: "/crm", label: "Growth", icon: "crm" },
     { href: "/owner", label: "Owner view", icon: "owner" },
-    { href: "/settings", label: "Integrations", icon: "settings", group: "Setup" },
+  ];
+  const setup = [
+    { href: "/settings", label: "Integrations", icon: "settings" },
     { href: "/portal", label: "Patient app preview", icon: "phoneapp" },
     { href: "/onboarding", label: "New practice setup", icon: "spark" },
   ];
+  const [ws, setWs] = useState(false);
+  useEffect(() => {
+    if (!ws) return;
+    const close = (e: MouseEvent | KeyboardEvent) => {
+      if (e instanceof KeyboardEvent ? e.key === "Escape" : !(e.target as Element).closest?.(".wsp")) setWs(false);
+    };
+    document.addEventListener("mousedown", close);
+    document.addEventListener("keydown", close);
+    return () => { document.removeEventListener("mousedown", close); document.removeEventListener("keydown", close); };
+  }, [ws]);
+  useEffect(() => { setWs(false); }, [path]);
 
   const on = (href: string) => (href === "/" ? path === "/" : path.startsWith(href));
   // The patient app and onboarding are full-screen experiences without the staff navigation.
@@ -98,12 +112,24 @@ export function Shell({ children }: { children: React.ReactNode }) {
           <button className="btn ghost sm menu-btn" onClick={() => setMenu(false)} aria-label="Close menu"><Icon name="close" /></button>
         </div>
         <button className="btn ghost sm rail-btn" onClick={() => setMenu(true)} aria-label="Expand menu" title="Practice type and full menu"><Icon name="menu" /></button>
-        <div className="spec">
-          <label htmlFor="spec">Practice type</label>
-          <select id="spec" value={specialty} onChange={(e) => { setSpecialty(e.target.value as SpecialtyId); router.push("/"); }}>
-            {SPECIALTY_LIST.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}
-          </select>
-          <div className="pr">{data.practice}</div>
+        <div className="wsp">
+          <button className="wsp-btn" onClick={() => setWs((v) => !v)} aria-expanded={ws} aria-haspopup="true">
+            <span className="wsp-txt"><span className="wsp-name">{data.practice}</span><span className="wsp-type">{cfg.name}</span></span>
+            <Icon name="chevron" size={14} />
+          </button>
+          {ws && (
+            <div className="wsp-menu" role="menu">
+              <div className="spec">
+                <label htmlFor="spec">Practice type</label>
+                <select id="spec" value={specialty} onChange={(e) => { setSpecialty(e.target.value as SpecialtyId); router.push("/"); }}>
+                  {SPECIALTY_LIST.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}
+                </select>
+              </div>
+              {setup.map((n) => (
+                <Link key={n.href} href={n.href} role="menuitem" onClick={() => { setWs(false); setMenu(false); }}><Icon name={n.icon} size={16} /> {n.label}</Link>
+              ))}
+            </div>
+          )}
         </div>
         <nav className="nav" aria-label="Modules">
           <a href="#" role="button" className="ask-row" title="Ask Arrow" aria-label="Ask Arrow" onClick={(e) => { e.preventDefault(); setMenu(false); setAskOpen(true); }}>

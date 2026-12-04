@@ -102,7 +102,7 @@ export default function PatientPage({ params }: { params: Promise<{ id: string }
           <div className="row">
             <Avatar name={p.name} size="lg" />
             <div>
-              <h1 style={{ fontSize: 26 }}>{p.name}</h1>
+              <h1 style={{ fontSize: "var(--fs-xl)" }}>{p.name}</h1>
               <div className="muted small">
                 {p.pet ? `${p.pet.species} · ${p.pet.breed} · ${p.age}y · ${p.pet.weightLb} lb · Owner ${p.pet.owner}` : `${p.age}${p.sex} · ${p.phone} · ${p.email}`}
               </div>
@@ -126,12 +126,12 @@ export default function PatientPage({ params }: { params: Promise<{ id: string }
       </div>
 
       <div className="grid g4">
-        <div className="card kpi"><span className="l th"><TIco tone="warn" icon="today" size={13} />Next visit</span><span className="v" style={{ fontSize: 20 }}>{upcoming[0] ? `${date(upcoming[0].start, { weekday: "short", month: "short", day: "numeric" })}, ${time(upcoming[0].start)}` : "Not booked"}</span><span className="d muted">{upcoming[0]?.type ?? "Recall due"}</span></div>
-        <div className="card kpi"><span className="l th"><TIco tone="note" icon="clock" size={13} />Last visit</span><span className="v" style={{ fontSize: 20 }}>{p.lastVisit ? ago(p.lastVisit) : "New"}</span><span className="d muted">{p.notes[0]?.visitType ?? ""}</span></div>
-        <div className="card kpi"><span className="l th"><TIco tone={p.balance > 0 ? "cond" : "ok"} icon="card" size={13} />Balance</span><span className="v" style={{ fontSize: 20 }}>{money(p.balance, true)}</span>
+        <div className="card kpi"><span className="l th"><TIco tone="warn" icon="today" size={13} />Next visit</span><span className="v" style={{ fontSize: "var(--fs-xl)" }}>{upcoming[0] ? `${date(upcoming[0].start, { weekday: "short", month: "short", day: "numeric" })}, ${time(upcoming[0].start)}` : "Not booked"}</span><span className="d muted">{upcoming[0]?.type ?? "Recall due"}</span></div>
+        <div className="card kpi"><span className="l th"><TIco tone="note" icon="clock" size={13} />Last visit</span><span className="v" style={{ fontSize: "var(--fs-xl)" }}>{p.lastVisit ? ago(p.lastVisit) : "New"}</span><span className="d muted">{p.notes[0]?.visitType ?? ""}</span></div>
+        <div className="card kpi"><span className="l th"><TIco tone={p.balance > 0 ? "cond" : "ok"} icon="card" size={13} />Balance</span><span className="v" style={{ fontSize: "var(--fs-xl)" }}>{money(p.balance, true)}</span>
           {p.balance > 0 ? <span className="row"><button className="btn sm" onClick={textToPay}>Text-to-pay</button><button className="btn sm ink" onClick={collect}>Charge card</button></span> : <span className="d muted">Card on file ··4242</span>}
         </div>
-        <div className="card kpi"><span className="l th"><TIco tone="bill" icon="dollar" size={13} />Lifetime value</span><span className="v" style={{ fontSize: 20 }}>{money(p.ltv)}</span><span className="d muted">{appts.filter((a) => a.status === "done").length} visits</span></div>
+        <div className="card kpi"><span className="l th"><TIco tone="bill" icon="dollar" size={13} />Lifetime value</span><span className="v" style={{ fontSize: "var(--fs-xl)" }}>{money(p.ltv)}</span><span className="d muted">{appts.filter((a) => a.status === "done").length} visits</span></div>
       </div>
 
       <div className="tabs" role="tablist" aria-label="Record">
