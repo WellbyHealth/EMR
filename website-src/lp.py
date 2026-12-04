@@ -455,7 +455,7 @@ MANIFESTO = [
     ("Clinicians should spend their judgment on patients, not on software.",
      "So Arrow takes the repetitive work and leaves the decisions with people. The scribe drafts the note, codes are suggested from it, and replies are drafted for your team to send. Nothing Arrow adds to a chart is filed until a clinician signs it."),
     ("So we built one system where there used to be five.",
-     "Arrow puts the EHR, the revenue cycle and the patient CRM on a single record. The visit becomes the note, the signed note becomes the claim, and the follow-up text lands on the same timeline. Eligibility is checked at booking and again before the visit, an AI receptionist answers after hours and books on your real calendar, and prescriptions and refills go out from the chart. One login for the whole team."),
+     "Arrow puts the EHR, the revenue cycle and the patient CRM on a single record. The visit becomes the note, the signed note becomes the claim, and the follow-up text lands on the same timeline. Eligibility checks, an AI receptionist that books visits, and prescriptions and refills sent from the chart all live in that same system, with nothing to retype between them."),
     ("You take care of the patient. Arrow takes care of the rest.",
      "The calls, the notes, the codes, the claims and the follow-ups are ours to carry. What stays with you is the part only a clinician can give: attention, judgment and reassurance. That is the practice we are building for, and we are only getting started."),
 ]

@@ -1,6 +1,6 @@
 {
 "/": [
-"8bb7ad51c5a823e2",
+"b2135c8fb9a9b671",
 "2026-12-04"
 ],
 "/blog": [
@@ -40,28 +40,52 @@
 "2026-12-04"
 ],
 "/compare": [
-"d5da7d5bdc05e548",
+"dd81de8717e20d58",
 "2026-12-04"
 ],
 "/compare/athenahealth": [
-"e548f42de1eb8993",
+"a3318de92a58060c",
+"2026-12-04"
+],
+"/compare/drchrono": [
+"f214b49800ada5c5",
+"2026-12-04"
+],
+"/compare/elation": [
+"3e19d7d930386f6a",
+"2026-12-04"
+],
+"/compare/jane": [
+"1f4188b2a517ec4f",
+"2026-12-04"
+],
+"/compare/modmed": [
+"ff1fc4ae7a705f0b",
 "2026-12-04"
 ],
 "/compare/ona": [
-"8a809aeaca54a962",
+"87b9976281ad2989",
 "2026-12-04"
 ],
 "/compare/practice-better": [
-"5456751de067c34d",
+"710f3540acfef9dd",
+"2026-12-04"
+],
+"/compare/simplepractice": [
+"3c641e682176b2a1",
+"2026-12-04"
+],
+"/compare/sis": [
+"5ddfffa6acd792aa",
 "2026-12-04"
 ],
 "/compare/tebra": [
-"77535f02590d34da",
+"476b953671fb66f5",
 "2026-12-04"
 ],
 "/demo": [
 "8c1a4bcb54141467",
-"2026-12-03"
+"2026-12-02"
 ],
 "/integrations": [
 "7de8f837e3f90374",
@@ -69,31 +93,31 @@
 ],
 "/platform": [
 "d7a88d25b81e450a",
-"2026-12-04"
+"2026-12-02"
 ],
 "/platform/ai-assistant": [
 "18915696d99d5c9f",
-"2026-12-04"
+"2026-12-02"
 ],
 "/platform/crm": [
 "8432eaf52e435222",
-"2026-12-04"
+"2026-12-02"
 ],
 "/platform/dispensing": [
 "5a0edba948e967f6",
-"2026-12-04"
+"2026-12-02"
 ],
 "/platform/ehr": [
 "ed561ed52746176b",
-"2026-12-04"
+"2026-12-02"
 ],
 "/platform/ops-finance": [
 "89b35f25f1720796",
-"2026-12-04"
+"2026-12-02"
 ],
 "/platform/rcm": [
 "6ace9409967de4c4",
-"2026-12-04"
+"2026-12-02"
 ],
 "/pricing": [
 "5c1bcaf944133506",
@@ -113,7 +137,7 @@
 ],
 "/specialties": [
 "25fa917f0f7a89c2",
-"2026-12-04"
+"2026-12-02"
 ],
 "/specialties/acupuncture": [
 "4dde4db175fe96b7",
@@ -285,7 +309,7 @@
 ],
 "/switch": [
 "17f8910b3de6dadf",
-"2026-12-04"
+"2026-12-02"
 ],
 "/trial": [
 "9a36d6975d7ae155",
