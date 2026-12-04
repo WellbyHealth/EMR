@@ -209,24 +209,6 @@ CHAPTERS = [
 MIC = '<svg viewBox="0 0 20 20" aria-hidden="true"><rect x="7" y="2.5" width="6" height="10" rx="3"/><path d="M4.5 9.5a5.5 5.5 0 0 0 11 0M10 15v2.5"/></svg>'
 POINTER = '<svg class="hf-ptr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l14 7.5-6.2 1.7L10 18.5z"/></svg>'
 
-def hero(headline):
-    """Home hero: a short true announcement, an Arrow-blue panel with the promise and the actions, then the real app in a browser window with the phone app beside it."""
-    from devices import screen_img
-    lines = "".join(f'<span class="ln" style="--i:{i}">{E(l)}</span>' for i, l in enumerate(headline))
-    chk = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg>'
-    arr = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 4l4 4-4 4"/></svg>'
-    badges = "".join(f'<li>{chk}{b}</li>' for b in ["14-day free trial", "Free data migration", "Built with clinicians"])
-    from devices import land
-    return f'''<section class="hx"><div class="hx-c">
-<h1 class="hx-h1">{lines}</h1>
-<p class="hx-sub">{E(SUBHEAD)}</p>
-<div class="hx-btns"><a class="hx-b1" href="/demo">Book a demo{arr}</a><a class="hx-b2" href="/pricing">See pricing{arr}</a></div>
-<ul class="hx-badges">{badges}</ul></div>
-<div class="hx-panel">{land("tahoe", "(max-width: 900px) 100vw, 1520px", eager=True)}
-<div class="hx-stage"><div class="hx-win"><div class="hx-bar"><i></i><i></i><i></i><span>app.runonarrow.com</span></div><img src="/img/app/hero-chart-1200.webp" srcset="/img/app/hero-chart-1200.webp 1200w, /img/app/hero-chart-1800.webp 1800w" sizes="(max-width: 900px) 94vw, 1220px" width="3440" height="2080" alt="Arrow AI: a patient's chart with the full app menu, a signed visit note, the problem list, medications and a lab result to review" fetchpriority="high" decoding="async"></div>
-<div class="hx-phone">{screen_img("today", "mob", "(max-width: 900px) 70vw, 250px")}</div></div>
-</div><p class="hx-note">Real Arrow screens with sample data.</p></section>'''
-
 def hero_tour(headline):
     # chapter 0 is the opening beat: one action, the visit starts; then five product chapters
     chs = f'<div class="hf-ch hf-intro on" data-i="0"><div class="hf-go"><span class="hf-pill">{MIC}Start visit</span>{POINTER}</div></div>'
@@ -428,9 +410,10 @@ def proof():
             f'<div class="lp-vcell">{chart()}</div><p class="lp-cta"><a class="lbtn ol" href="/demo">Book a demo{ARROW}</a></p></div></section>')
 
 def close(h="Run tomorrow's clinic day on Arrow."):
-    return f'''<section class="lp lp-close"><div class="frame"><h2>{E(h)}</h2>
-<p class="lp-close-s">See it on your own schedule, payers and templates in a live walkthrough.</p>
-<p><a class="lbtn" href="/demo">Book a demo{ARROW}</a></p></div></section>'''
+    # Fernand-style closing band: centred two-tone head, two buttons, a painted golden-hour landscape fading up from white.
+    return f'''<section class="lp lp-close"><div class="frame"><h2>{E(h)}<span class="mute u-block">See it with your own schedule, payers and templates.</span></h2>
+<p class="lc-btns"><a class="fb fb-dark" href="/demo">Book a demo{ARROW}</a><a class="fb fb-white" href="/trial">Start 14-day free trial</a></p></div>
+<div class="lc-art" aria-hidden="true"><img src="/img/land/valley-1200.webp" srcset="/img/land/valley-1200.webp 1200w, /img/land/valley-2400.webp 2400w, /img/land/valley-3168.webp 3168w" sizes="100vw" width="3168" height="1344" alt="" loading="lazy" decoding="async"></div></section>'''
 
 def faq(items):
     return f'''<section class="lp lp-faq"><div class="sx-sec sx-faq"><h2>Questions</h2><div class="faq">{items}</div></div></section>'''
@@ -468,7 +451,7 @@ def lhero():
 <ul class="lh-badges">{badges}</ul></div>
 <div class="lz" data-lz><div class="lz-pin">
 <h2 class="lz-tag">{E(tag_main)}. <span>{E(tag_rest)}</span></h2>
-<div class="lz-stage"><div class="lz-win"><div class="lz-bar"><i></i><i></i><i></i><span>app.runonarrow.com</span></div><img src="/img/app/hero-chart-1200.webp" srcset="/img/app/hero-chart-1200.webp 1200w, /img/app/hero-chart-1800.webp 1800w" sizes="(max-width: 900px) 94vw, 1180px" width="3440" height="2080" alt="Arrow AI: a patient's chart with the full app menu, a signed visit note, the problem list, medications and a lab result to review" fetchpriority="high" decoding="async"></div>
+<div class="lz-stage"><div class="lz-win"><div class="lz-bar"><i></i><i></i><i></i><span>app.runonarrow.com</span></div><img src="/img/app/hero-chart-1600.webp" srcset="/img/app/hero-chart-1600.webp 1600w, /img/app/hero-chart-2400.webp 2400w, /img/app/hero-chart-3200.webp 3200w" sizes="(max-width: 900px) 94vw, 1080px" width="3200" height="1936" alt="Arrow AI: a patient's chart with the full app menu, a signed visit note, the problem list, medications, vitals and an abnormal lab" fetchpriority="high" decoding="async"></div>
 <div class="lz-ph">{screen_img("today", "mob", "(max-width: 900px) 40vw, 230px")}</div>{cs}</div>
 </div></div><p class="lz-note">Real Arrow screens with sample data. Patients shown are fictional.</p></section>'''
 
