@@ -1,23 +1,21 @@
 """Product UI mockups for Arrow, rendered as HTML. Sample data only."""
 
-def timeline(name="Maya Patel", meta="42 · Primary care · Dr. Lee", visit="Annual wellness visit"):
+def timeline(name="Maya Patel", meta="42 · Primary care · Dr. Lee", visit="Annual wellness visit", codes="99396, 36415", cash=False, vet=False):
     ini = "".join(w[0] for w in name.split()[:2])
     return f'''<div class="ui"><div class="ui-h"><div class="av">{ini}</div><div><b>{name}</b><div class="muted" style="font-size:12px">{meta}</div></div><span class="sp pill t">Balance $0</span></div>
 <ul class="tl">
 <li><span class="ic i-ai">AI</span><div><b>{visit}</b><small>Note drafted by scribe · signed</small></div><time>9:42</time></li>
 <li><span class="ic i-msg">SMS</span><div>"Thanks! When are my labs back?"<small>Text · answered by Ana</small></div><time>10:05</time></li>
-<li><span class="ic i-claim">CL</span><div>Claim submitted · Aetna<small>99396, 36415 · scrubbed, no errors</small></div><time>10:06</time></li>
-<li><span class="ic i-rx">RX</span><div>Vitamin D3 protocol sent<small>Auto-ship every 60 days</small></div><time>10:08</time></li>
-<li><span class="ic i-pay">$</span><div>Copay paid · $40.00<small>Payment link · card on file</small></div><time>10:11</time></li>
+{('<li><span class="ic i-pay">$</span><div>Paid at checkout · $185.00<small>Card on file · receipt texted</small></div><time>10:06</time></li>') if (cash or vet) else (f'<li><span class="ic i-claim">CL</span><div>Claim submitted · Aetna<small>{codes} · scrubbed, no errors</small></div><time>10:06</time></li><li><span class="ic i-pay">$</span><div>Copay paid · $40.00<small>Payment link · card on file</small></div><time>10:11</time></li>')}
 </ul></div>'''
 
-def scribe(lines=None, note=None):
+def scribe(lines=None, note=None, pills=None):
     lines = lines or ['"Any chest pain or shortness of breath?"', '"No, just tired in the afternoons."', '"Let\'s check a CBC and a thyroid panel."']
     note = note or [("Subjective", "Afternoon fatigue x 3 weeks. Denies chest pain, SOB."), ("Assessment", "Fatigue, unspecified (R53.83)."), ("Plan", "CBC, TSH. Follow up in 2 weeks by portal.")]
     l = "".join(f'<div class="bub ai">{x}</div>' for x in lines)
     n = "".join(f"<div class='sh'>{h}</div><p>{p}</p>" for h, p in note)
     return f'''<div class="ui"><div class="ui-h"><span class="ic i-ai" style="width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font-size:10px;font-weight:700">AI</span><b>Ambient scribe</b><span class="sp wave"><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
-<div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)"><div class="chat" style="border-right:1px solid #efeae3">{l}</div><div class="ui-b soap">{n}<div style="margin-top:10px;display:flex;gap:6px;flex-wrap:wrap"><span class="pill b">99214</span><span class="pill b">R53.83</span><span class="pill g">Orders queued</span></div></div></div></div>'''
+<div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)"><div class="chat" style="border-right:1px solid #efeae3">{l}</div><div class="ui-b soap">{n}<div style="margin-top:10px;display:flex;gap:6px;flex-wrap:wrap">{"".join(f'<span class="pill {c}">{x}</span>' for x, c in zip(pills or ["99214", "R53.83", "Orders queued"], ["b", "b", "g"]))}</div></div></div></div>'''
 
 def claims():
     rows = [("J. Alvarez", "BCBS", "$212.00", "g", "Paid"), ("M. Chen", "Aetna", "$148.00", "b", "Submitted"), ("R. Okafor", "UHC", "$96.00", "y", "Needs info"), ("L. Brooks", "Cigna", "$310.00", "r", "Denied · appeal drafted"), ("S. Kim", "Medicare", "$184.50", "g", "Paid")]

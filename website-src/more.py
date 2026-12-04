@@ -1,6 +1,6 @@
 """Extra marketing pages: ROI calculator, replace-your-stack, comparisons,
 security, sample customer stories and integrations. Called from build.py with its globals."""
-import json
+import json, re
 
 import compare
 
@@ -67,9 +67,12 @@ def build(g):
     E, page, ctaband, img, BRAND, CAT, ui, SITE = g["E"], g["page"], g["ctaband"], g["img"], g["BRAND"], g["CAT"], g["ui"], g["SITE"]
 
     def head(h1, lead, crumbs, extra="", right=""):
-        cr = " / ".join([f'<a href="/">Home</a>'] + [f'<a href="{u}">{E(n)}</a>' if i < len(crumbs) - 1 else E(n) for i, (n, u) in enumerate(crumbs)])
-        grid = "" if right else ' style="grid-template-columns:minmax(0,1fr)"'
-        return f'<section class="phead"><div class="wrap"{grid}><div><div class="crumbs">{cr}</div><h1 style="font-size:clamp(36px,5vw,58px)">{h1}</h1><p class="lead" style="max-width:62ch">{lead}</p>{extra}</div>{right}</div></section>'
+        # Same centred hero as the platform and specialty pages; the trail shows as the eyebrow.
+        eye = '<span>/</span>'.join([f'<a href="{u}">{E(n)}</a>' if i < len(crumbs) - 1 else E(n) for i, (n, u) in enumerate(crumbs)])
+        if extra:
+            extra = extra.replace('class="btn-row"', 'class="sx-btns"').replace('class="btn btn-cta"', 'class="lbtn"').replace('class="btn btn-ghost"', 'class="sx-ghost"')
+            extra = re.sub(r'(class="lbtn"[^>]*>[^<]*)</a>', lambda m: m.group(1) + g["lp"].ARROW + '</a>', extra)
+        return f'<section class="sx-hero sx-hero-solo"><div class="sx-hc"><p class="sx-eye">{eye}</p><h1 class="sx-h1">{h1}</h1><p class="sx-sub">{lead}</p>{extra}</div></section>'
 
     # ---------------- ROI calculator
     tools = "".join(f'''<label class="roi-tool"><input type="checkbox" data-cost checked><span class="rt-name"><b>{E(n)}</b><small>{E(d)}</small></span><span class="rt-cost">$<input type="number" min="0" step="10" value="{c}" aria-label="{E(n)} monthly cost">/mo</span></label>''' for n, d, _, c in STACK)
@@ -130,7 +133,7 @@ def build(g):
     body = head("Security and HIPAA", f"{BRAND} is in preview and holds sample data only today, so no real patient data should go in yet. This page describes the security program it will launch with, and what we will and won't claim.", [("Security", "/security")]) + f'''
 <section class="band"><div class="wrap"><div class="grid g2">{"".join(f'<div class="wcard"><span class="check"></span><h3 class="h4">{E(t)}</h3><p>{E(d)}</p></div>' for t, d in sec)}</div></div></section>
 <section class="band cream"><div class="wrap" style="max-width:860px"><h2>Certifications and audits</h2><p class="lead" style="margin-top:14px">{BRAND} is in preview and does not yet hold third-party certifications such as SOC 2 or HITRUST. We'll list each audit here, with its report date, as it's completed. HIPAA has no official certification, so be wary of any vendor that claims to be "HIPAA certified."</p>
-<h2 style="margin-top:40px">Report a security issue</h2><p class="lead" style="margin-top:14px">Email security@ariya.example (placeholder) and we'll respond promptly.</p>
+<h2 style="margin-top:40px">Report a security issue</h2><p class="lead" style="margin-top:14px">Email <a href="mailto:hello@runonarrow.com">hello@runonarrow.com</a> and we'll respond promptly.</p>
 <p class="note">Preview site: this page describes the security program {BRAND} will launch with.</p></div></section>{ctaband()}'''
     page("/security", f"Security and HIPAA compliance | {BRAND}", body, f"How {BRAND} protects patient data: BAAs, encryption, access controls, audit logs, backups and how AI uses your data. Plus our honest certification status.", crumbs=[("Security", "/security")], priority=0.6)
 
@@ -155,7 +158,7 @@ def build(g):
 def chat_kb(BRAND, CATEGORIES, SPECIALTIES, POSTS):
     """Knowledge base for the on-site assistant: [keywords, answer, links]."""
     kb = [
-        (["price", "pricing", "cost", "how much", "plan", "expensive"], f"$149 per practitioner, per month, for the whole platform. Data migration is free and there's a 14-day free trial.", [("See pricing", "/pricing"), ("ROI calculator", "/roi")]),
+        (["price", "pricing", "cost", "how much", "plan", "expensive"], f"$149 per practitioner, per month, for the whole platform. Voice AI is billed by usage in credits. Data migration is free and there's a 14-day free trial.", [("See pricing", "/pricing"), ("ROI calculator", "/roi")]),
         (["trial", "free trial", "try it", "sign up", "signup"], "You can start a self-serve 14-day free trial. Your workspace comes with sample patients so you can explore everything.", [("Start 14-day free trial", "/trial"), ("Try the demo now", "/try")]),
         (["demo", "walkthrough", "talk to", "sales", "meeting", "call me"], "A live walkthrough is 30 minutes with a product expert, on your own workflows. I can take your details here, or you can pick a time on the booking page.", [("Pick a time", "/demo")]),
         (["migrat", "switch", "move my data", "import", "change ehr", "current ehr"], "Switching is free. We export, map and import your patients, charts, documents, balances and appointments, then train your team before go-live. Most small practices switch within a few weeks.", [("How switching works", "/switch"), ("Migration guide", "/blog/switching-ehr-data-migration-plan")]),

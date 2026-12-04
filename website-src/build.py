@@ -7,7 +7,7 @@ import ui
 from brand import logo_html, icon_svg, draw_icon, draw_word, FAVICON_SVG, LOGO_SVG, word_svg
 from blog import POSTS
 import more
-from showcase import showcase, layers, feature_index
+from showcase import showcase, feature_index, stack, layers
 from calm import valley
 from pgrid import pgrid
 from mess import mess
@@ -15,9 +15,10 @@ from seq import hero_seq
 import lp
 from agents import agents
 from frontdesk import frontdesk
+from scribes import S as SCRIBES
 from paint import paint
 import fsections as fs
-from devices import laptop, tablet, phone, imac, studio, screen, screen_img
+from devices import laptop, tablet, phone, imac, studio, screen, screen_img, land
 
 OUT = sys.argv[1] if len(sys.argv) > 1 else "dist"
 import subprocess; subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "brand", "sync.py")], check=True)
@@ -133,12 +134,12 @@ def footer():
     sp = "".join(f'<li><a href="/specialties/{s}">{E(next(x["name"] for x in SPECIALTIES if x["slug"] == s))}</a></li>' for s in top)
     return f'''<footer class="ftr" data-nav-dark><div class="wrap">
 <div class="stack"><a class="logo" href="/" aria-label="{BRAND} home">{logo_html()}<span class="sr">{BRAND}</span></a><p style="font-size:20px;color:#d8d1c8;max-width:20ch">One system for the chart, the inbox and the billing office.</p></div>
-<div><h2 class="fh">Platform</h2><ul>{plat}<li><a href="/platform">All features</a></li><li><a href="/integrations">Integrations</a></li><li><a href="/switch">Switch to Arrow</a></li></ul></div>
+<div><h2 class="fh">Platform</h2><ul>{plat}<li><a href="/platform#features">All features</a></li><li><a href="/integrations">Integrations</a></li><li><a href="/switch">Switch to Arrow</a></li></ul></div>
 <div><h2 class="fh">Solutions</h2><ul>{sp}<li><a href="/specialties">All {len(SPECIALTIES)} specialties</a></li></ul></div>
 <div><h2 class="fh">Resources</h2><ul><li><a href="/blog">Blog</a></li><li><a href="/compare">Compare</a></li><li><a href="/roi">ROI calculator</a></li><li><a href="/replace-your-stack">What it replaces</a></li><li><a href="/try">Interactive demo</a></li><li><a href="/customers">Sample stories</a></li></ul></div>
 <div><h2 class="fh">Contact</h2><ul><li><a href="/demo">Book a demo</a></li><li><a href="/pricing">Pricing</a></li><li><a href="/trial">14-day free trial</a></li><li><a href="/company#contact">Contact us</a></li><li><a href="/company">About</a></li><li><a href="/security">Security and HIPAA</a></li></ul></div>
 <div class="legal"><span>© 2026 {BRAND}. Product screens show sample data. <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></span><span>HIPAA-ready · BAA with every workspace</span></div>
-</div><div class="ftr-glow" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div class="ftr-big" aria-hidden="true">{word_svg("big")}</div></footer>'''
+</div></footer>'''
 
 import hashlib
 def V(name):
@@ -206,7 +207,7 @@ def page(path, title, body, desc=SUBHEAD, ld=None, crumbs=None, image=None, og_t
         nxt = re.compile(r"<h([2-6])\b").search(body, h1.end())
         if nxt and nxt.group(1) == "3":
             body = body[:nxt.start()] + '<h2 class="sr">Overview</h2>' + body[nxt.start():]
-    headline = html.unescape(re.sub(r"<[^>]+>", "", h1.group(1))).strip() if h1 else title.split(" | ")[0]
+    headline = " ".join(html.unescape(re.sub(r"</span>|<br\s*/?>", " ", re.sub(r"<(?!/span|br)[^>]+>", "", h1.group(1)))).split()).replace(" .", ".").replace(" ,", ",") if h1 else title.split(" | ")[0]
     kicker = crumbs[0][0] if crumbs else ("" if path == "/" else "")
     image = og_card(path, headline, kicker) if not noindex else SITE + "/assets/og.png"
     blocks = list(ld or [])
@@ -220,9 +221,9 @@ def page(path, title, body, desc=SUBHEAD, ld=None, crumbs=None, image=None, og_t
 <meta property="og:type" content="{og_type}"><meta property="og:site_name" content="{BRAND}"><meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta property="og:url" content="{url}"><meta property="og:image" content="{E(image)}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/png"><meta property="og:image:alt" content="{E(headline)}"><meta name="twitter:image:alt" content="{E(headline)}"><meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{E(title)}"><meta name="twitter:description" content="{E(desc)}"><meta name="twitter:image" content="{E(image)}">
 <meta name="theme-color" content="#F6F8FC"><link rel="alternate" type="application/rss+xml" title="{BRAND} blog" href="/blog/rss.xml">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preconnect" href="https://media.flora.ai">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
-<link rel="stylesheet" href="/assets/tokens.css?v={V('tokens.css')}"><link rel="stylesheet" href="/assets/site.css?v={V('site.css')}"><link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><meta name="apple-mobile-web-app-title" content="{BRAND}"><meta name="application-name" content="{BRAND}"><meta name="format-detection" content="telephone=no">{ldtags}</head><body{' class="home v3"' if path == "/" else ""}>
+<link rel="stylesheet" href="/assets/tokens.css?v={V('tokens.css')}"><link rel="stylesheet" href="/assets/site.css?v={V('site.css')}"><link rel="icon" href="/favicon.ico?v=arrow2" sizes="32x32"><link rel="icon" href="/assets/favicon.svg?v=arrow2" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=arrow2"><link rel="manifest" href="/site.webmanifest?v=arrow2"><meta name="apple-mobile-web-app-title" content="{BRAND}"><meta name="application-name" content="{BRAND}"><meta name="format-detection" content="telephone=no">{ldtags}</head><body{' class="home v3"' if path == "/" else ""}>
 <a class="skip" href="#content">Skip to content</a>{header()}<main id="content">{body}</main>{footer()}<div class="mcta"><a class="btn btn-ghost" href="/trial">14-day free trial</a><a class="btn btn-cta" href="/demo">Book a demo</a></div><script src="/assets/site.js?v={V('site.js')}" defer></script><script src="/assets/chat.js?v={V('chat.js')}" defer></script></body></html>'''
     fp = os.path.join(OUT, path.strip("/"), "index.html") if path != "/" else os.path.join(OUT, "index.html")
     if path == "/404": fp = os.path.join(OUT, "404.html")
@@ -242,12 +243,17 @@ def offers():
 PLAYER_SHOT = {"schedule": "schedule", "scribe": "visit", "claims": "rcm", "inbox": "inbox", "dispense": "pharmacy", "spend": "finance",
                "assistant": "ask", "timeline": "chart", "payment": "owner"}
 
-def player(scenes, label="Product walkthrough", real=False, device=False):
+def player(scenes, label="Product walkthrough", real=False, device=False, slug=None):
     if real:
         kind = "d" if device else "web"
         sc = "".join(f'<div class="scene" data-cap="{E(cap)}">{screen_img(PLAYER_SHOT[k], kind, "(max-width: 900px) 90vw, 900px")}</div>' for k, cap in scenes)
         return f'''<div class="player real{" dev" if device else ""}" aria-label="{E(label)}"><div class="screen">{sc}</div><div class="pbar"><button type="button" aria-label="Play walkthrough"></button><span class="pcap"></span><span class="ptrack"><i></i></span></div></div>'''
-    sc = "".join(f'<div class="scene" data-cap="{E(cap)}">{ui.SCREENS[k]()}</div>' for k, cap in scenes)
+    def scr(k):
+        if k == "scribe" and slug in SCRIBES:
+            ln, nt, pl = SCRIBES[slug]
+            return ui.scribe([f'"{E(x)}"' for x in ln], [(E(a), E(b)) for a, b in nt], [E(x) for x in pl])
+        return ui.SCREENS[k]()
+    sc = "".join(f'<div class="scene" data-cap="{E(cap)}">{scr(k)}</div>' for k, cap in scenes)
     return f'''<div class="player" aria-label="{E(label)}"><div class="screen">{sc}</div><div class="pbar"><button type="button" aria-label="Play walkthrough"></button><span class="pcap"></span><span class="ptrack"><i></i></span></div></div>'''
 
 def ctaband(h="Run tomorrow's clinic day on Arrow.", p=None):
@@ -259,16 +265,22 @@ def spec_screen(s):
     if s["slug"] in ("behavioral-health", "speech-therapy"): return "inbox"
     return {"Primary care": "today", "Specialty medicine": "chart", "Surgical and procedural": "schedule"}.get(s["group"], "visit")
 
+def spec_timeline(s):
+    pl = SCRIBES.get(s["slug"], (None, None, ["99214", "R53.83"]))[2]
+    codes = ", ".join(x for x in pl if any(ch.isdigit() for ch in x) and " " not in x)
+    name = "Bella (Labrador)" if s["slug"] == "veterinary" else "Maya Patel"
+    return ui.timeline(name=name, meta=s["name"] + " · sample patient", visit=s["workflows"][0], codes=codes or "99213", cash=s["cash"], vet=s["slug"] == "veterinary")
+
 def spec_tiles(items):
-    return '<div class="spec-grid">' + "".join(f'<a class="spec" href="/specialties/{s["slug"]}"><span class="spec-shot">{screen_img(spec_screen(s), "web", "(max-width: 640px) 90vw, 300px")}</span><span>{E(s["name"])}<small>{E(s["hero"][:60].rsplit(" ",1)[0])}…</small></span></a>' for s in items) + "</div>"
+    return '<div class="sx-grid sx-grid4">' + "".join(f'<a class="sx-g" href="/specialties/{s["slug"]}"><b>{E(s["name"])}</b><span>{E(s["workflows"][0])}.</span><em>Learn more{lp.ARROW}</em></a>' for s in items) + "</div>"
 
 TOOLS = ["EHR", "AI scribe", "Billing", "Clearinghouse", "Patient CRM", "Texting", "Phones and voicemail", "Fax", "Patient portal", "Online booking", "E-prescribing", "Supplement dispensary", "Bill pay", "Procurement", "Business banking", "Reporting"]
 
 HOME_FAQ = [
     (f"What is {BRAND}?", f"{BRAND} is an AI-native platform that runs a medical practice on one patient record: the EHR with an ambient AI scribe, billing and claims, a patient CRM with a unified inbox, e-prescribing and dispensing, practice finances, and AI agents that answer and book."),
     (f"Who is {BRAND} for?", f"Independent practices, from a solo provider to multi-location groups, across {len(SPECIALTIES)} specialties. It works for insurance-based practices, cash-pay clinics and hybrids, with memberships, packages and retail alongside claims."),
-    (f"How much does {BRAND} cost?", "$149 per practitioner, per month, for the whole platform. Data migration and onboarding are free, and there is a 14-day free trial."),
-    (f"Do I pay extra for the AI?", "No. The ambient scribe and AI coding suggestions are part of the $149."),
+    (f"How much does {BRAND} cost?", "$149 per practitioner, per month, for the whole platform. Voice AI is the one add-on, billed by usage in credits. Data migration and onboarding are free, and there is a 14-day free trial."),
+    (f"Do I pay extra for the AI?", "Only for voice AI, which is billed by usage in credits. The ambient scribe, AI coding suggestions, the assistant and the text and chat agents are part of the $149."),
     (f"How hard is it to switch?", "We do the work. Our team exports your patients, charts, documents, balances and appointments from your current systems, imports them, and trains each role before go-live. We agree a go-live date with you on your walkthrough, based on how much data you have and how many tools you're replacing."),
     (f"Is {BRAND} HIPAA compliant?", "Arrow is in preview and holds sample data only, so no real patient data should go in yet. Before launch, every workspace gets a signed Business Associate Agreement, encrypted HIPAA-eligible hosting, role-based access with audit logs, and two-step sign-in."),
     (f"Does the AI make clinical decisions?", "No. The scribe drafts notes, suggests codes and queues orders, and a clinician reviews and signs everything. AI drafts are never sent or filed without a person's approval."),
@@ -297,11 +309,11 @@ def home():
     steps = "".join(f'<div class="fcard"><span class="fnum">{n}</span><h3>{t}</h3><p>{d}</p></div>' for n, t, d in [("1", "Live walkthrough", "See Arrow on your own workflows with a product expert."), ("2", "We migrate your data", "Our team exports, maps and imports everything. Free."), ("3", "Go live on your date", "Training for every role, then one login for the whole practice.")])
     chips = "".join(f'<a class="chip" href="/specialties/{s["slug"]}">{E(s["name"])}</a>' for s in SPECIALTIES) + f'<a class="chip more" href="/specialties">All {len(SPECIALTIES)} specialties</a>'
     sizecards = "".join(f'<div class="fcard"><h3>{E(t)}</h3><p>{E(d)}</p></div>' for i, t, d in sizes)
-    body = lp.home(pgrid, mess(screen), len(SPECIALTIES), home_faq())
+    body = lp.home(pgrid, mess(screen), len(SPECIALTIES), home_faq(), layers("The chart, the claim and the conversation.", "Three jobs that usually live in three systems. In Arrow they share one record, so a visit, its claim and the follow-up text are never typed twice.", ["ehr", "rcm", "crm"], "lyr-home"))
     soft = {"@context": "https://schema.org", "@type": "SoftwareApplication", "name": BRAND, "applicationCategory": "BusinessApplication", "applicationSubCategory": "Medical practice management and EHR software", "operatingSystem": "Web, iOS, Android", "url": SITE + "/", "description": SUBHEAD, "publisher": {"@id": SITE + "/#org"},
             "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD", "description": "14-day free trial"}, "featureList": [c["name"] for c in CATEGORIES] + ["Agentic scheduling", "Free data migration"]}
     site_ld = {"@context": "https://schema.org", "@type": "WebSite", "name": BRAND, "url": SITE + "/", "publisher": {"@id": SITE + "/#org"}}
-    page("/", f"{BRAND}: from chaos to clarity, on one patient record", body, SUBHEAD, ld=[ORG_LD, site_ld, soft], priority=1.0)
+    page("/", f"{BRAND} | AI-native EHR, RCM and patient CRM", body, SUBHEAD, ld=[ORG_LD, site_ld, soft], priority=1.0)
 
 CAT_FAQ = {
     "ehr": [("What is an ambient AI scribe?", "An ambient scribe listens to the visit, with the patient's consent, and drafts a structured note in your template. In Arrow it also suggests codes and queues orders, and the clinician reviews and signs everything."),
@@ -350,10 +362,12 @@ CAT_CLOSE = {"ehr": "See the scribe draft a note in your own template.", "rcm": 
              "crm": "See every patient conversation in one inbox.", "dispensing": "See a prescription sent from the note.",
              "ops-finance": "See your margins next to your visits.", "ai-assistant": "Ask Arrow about your own practice."}
 
+CAT_PHOTO = {"ehr": "hills", "rcm": "coast", "crm": "sierra", "dispensing": "desert", "ops-finance": "coast", "ai-assistant": "sierra"}
+
 def category(c):
     # The study's light "Sections" template: centred hero and stage, then head + UI, a label/UI row, an icon grid, FAQ, shared close.
     slug, name = c["slug"], c["name"]
-    lead = c["lead"].split(". ")[0] + "."
+    lead = c["lead"].split(". ")[0].rstrip(".") + "."
     rest = c["lead"][len(lead):].strip()
     ic, tn = CAT_ICON[slug]
     others = "".join(
@@ -368,7 +382,7 @@ def category(c):
 <h1 class="sx-h1">{E(c["short"])}</h1>
 <p class="sx-sub">{E(lead)}</p>
 <p class="sx-btns"><a class="lbtn" href="/demo">Book a demo{lp.ARROW}</a><a class="sx-ghost" href="/trial">Start 14-day free trial</a></p></div>
-<div class="sx-stage">{screen(CAT_SHOT[slug][0], "(max-width: 900px) 94vw, 1100px")}</div></section>
+<div class="sx-stage sx-photo">{land(CAT_PHOTO[slug], eager=True)}{screen(CAT_SHOT[slug][0], "(max-width: 900px) 94vw, 1100px", "win")}</div></section>
 <section class="sx-sec"><div class="sx-head"><h2>{E(name)}, feature by feature</h2><p>{E(rest) if rest else "Pick a feature to see it in the app."}</p></div>
 <div class="sx-tint">{fs.explorer([(E(n), E(d), FEAT_SHOT[slug][k]) for k, (n, d) in enumerate(c["features"])], screen, name + " features")}</div></section>
 <section class="sx-sec sx-row"><div><h3>Popular with</h3><p>Specialties that lean on {E(name.lower() if slug != "ehr" else "the EHR")} every day.</p></div>
@@ -381,8 +395,8 @@ def category(c):
     page(f"/platform/{slug}", f"{t} | {BRAND}", body, d, crumbs=[("Platform", "/platform"), (name, f"/platform/{slug}")], priority=0.9)
 
 def platform_index():
-    body = f'''<section class="phead"><div class="wrap"><div><div class="crumbs"><a href="/">Home</a> / Platform</div><h1 style="font-size:clamp(38px,5vw,60px)">One platform for the whole practice</h1><p class="lead">Six products that would each be a company on their own, built as one.</p><div class="btn-row"><a class="btn btn-cta" href="/demo">Book a demo</a><a class="btn btn-ghost" href="/trial">Start 14-day free trial</a></div></div><div class="studio-stage">{studio("owner")}</div></div></section>
-{layers(valley('lv', house=False))}<section class="band cream fx-band"><div class="wrap"><div class="shead"><h2>Every feature, by team</h2></div>{feature_index()}</div></section>
+    body = f'''<section class="sx-hero"><div class="sx-hc"><p class="sx-eye">Platform</p><h1 class="sx-h1">One platform for the whole practice</h1><p class="sx-sub">Six products that would each be a company on their own, built as one.</p><p class="sx-btns"><a class="lbtn" href="/demo">Book a demo{lp.ARROW}</a><a class="sx-ghost" href="/trial">Start 14-day free trial</a></p></div><div class="sx-stage sx-photo">{land("hills", eager=True)}{screen("owner", "(max-width: 900px) 94vw, 1100px", "win")}</div></section>
+{layers("Six products, one patient record.", "Each one could stand alone. Here they share the chart, so a visit, its claim and the follow-up text are never typed twice.")}<section class="band cream fx-band"><div class="wrap"><div class="shead"><h2>Everything Arrow does</h2></div>{feature_index()}</div></section>
 <section class="band"><div class="wrap"><div class="grid g3">{"".join(f'<a class="catcard c-{c["slug"]}" href="/platform/{c["slug"]}"><h3>{E(c["name"])}</h3><p>{E(c["short"])}</p><ul class="small" style="margin:0;padding-left:18px;color:var(--ink2)">{"".join(f"<li>{E(f[0])}</li>" for f in c["features"])}</ul><span class="arrow">See features</span></a>' for c in CATEGORIES)}</div></div></section>{ctaband()}'''
     page("/platform", f"All-in-one medical practice software platform | {BRAND}", body, "One platform for the whole medical practice: AI EHR and scribe, billing and RCM, patient CRM, e-prescribing and dispensing, ops and finance, and an AI assistant.", crumbs=[("Platform", "/platform")], priority=0.9)
 
@@ -430,11 +444,11 @@ def specialty(s):
 <h1 class="sx-h1">{E(h1)}</h1>
 <p class="sx-sub">{E(s["hero"])} The chart, billing, patient texts and prescribing share one record.</p>
 <p class="sx-btns"><a class="lbtn" href="/demo?specialty={s["slug"]}">Book a demo{lp.ARROW}</a><a class="sx-ghost" href="/trial">Start 14-day free trial</a></p></div>
-<div class="sx-stage sx-stage-f">{screen(spec_screen(s), "(max-width: 900px) 94vw, 1100px")}<div class="sx-float">{ui.timeline(meta=s["name"] + " · sample patient", visit=s["workflows"][0])}</div></div></section>
+<div class="sx-stage sx-stage-f sx-photo">{land(SPECIALTIES.index(s), eager=True)}{screen(spec_screen(s), "(max-width: 900px) 94vw, 1100px", "win")}<div class="sx-float">{spec_timeline(s)}</div></div></section>
 <section class="sx-sec"><div class="sx-head"><h2>Where the time goes now</h2><p>The jobs that fill {art} {E(short)} week outside the exam room.</p></div><div class="sx-pains">{pains}</div></section>
 <section class="sx-sec sx-row sx-wf"><div><h2>{E(s.get("how") or "Built for how " + short + " works")}</h2><ul class="sx-list">{wf}<li>{lp.si("dollar", "ok")}<span><b>Getting paid:</b> {money}</span></li></ul>
 <p class="sx-more"><a href="/try">Try the {E(s.get("low") or s["name"].lower())} demo{lp.ARROW}</a></p><p class="sx-note">Switching from another system? See <a href="/switch">how we move your data</a>.</p></div>
-<div class="sx-tint">{player([("scribe","The scribe writes your " + note + " notes"),("timeline","Every visit, message and payment in one timeline"),("claims" if not s["cash"] else "payment","Getting paid, automatically"),("assistant","Ask Arrow about your practice")], s["name"] + " walkthrough")}</div></section>
+<div class="sx-tint">{player([("scribe","The scribe writes your " + note + " notes"),("timeline","Every visit, message and payment in one timeline"),("claims" if not s["cash"] else "payment","Getting paid, automatically"),("assistant","Ask Arrow about your practice")], s["name"] + " walkthrough", slug=s["slug"])}</div></section>
 {rm}{frontdesk() if s["slug"] != "veterinary" else ""}
 <section class="sx-sec"><div class="sx-head"><h2>Everything else your {E(short)} practice runs on</h2><p>Six areas on one patient record. Pick one to see it in the app.</p></div>
 <div class="sx-tint">{fs.explorer([(E(CAT[k]["name"]), E(CAT[k]["short"]), CAT_SHOT[k][0]) for k in cats], screen, "Arrow products")}</div>
@@ -455,7 +469,7 @@ def specialties_index():
     for g in GROUPS:
         items = [s for s in SPECIALTIES if s["group"] == g]
         secs += f'<section class="band {"cream" if GROUPS.index(g)%2 else ""}"><div class="wrap"><h2 style="font-size:clamp(28px,3vw,40px)">{E(g)}</h2><div style="margin-top:24px">{spec_tiles(items)}</div></div></section>'
-    body = f'''<section class="phead"><div class="wrap"><div><div class="crumbs"><a href="/">Home</a> / Specialties</div><h1 style="font-size:clamp(38px,5vw,60px)">Software for {len(SPECIALTIES)} specialties</h1><p class="lead">From primary care and cardiology to dental offices, surgery centers, med spas, functional medicine and veterinary clinics. Licensed and cash-pay practices run on the same platform, with templates and workflows for each.</p><div class="btn-row"><a class="btn btn-cta" href="/demo">Book a demo</a></div></div><div class="phead-img painted">{paint("pagehead", valley("tm", house=True, mood="dawn"), "ph-bg", sizes="(max-width: 900px) 100vw, 640px")}</div></div></section>{secs}{ctaband()}'''
+    body = f'''<section class="sx-hero sx-hero-solo"><div class="sx-hc"><p class="sx-eye">Specialties</p><h1 class="sx-h1">Software for {len(SPECIALTIES)} specialties</h1><p class="sx-sub">From primary care and cardiology to dental offices, surgery centers, med spas, functional medicine and veterinary clinics. Licensed and cash-pay practices run on the same platform, with templates and workflows for each.</p><p class="sx-btns"><a class="lbtn" href="/demo">Book a demo{lp.ARROW}</a><a class="sx-ghost" href="/trial">Start 14-day free trial</a></p></div></section>{secs}{ctaband()}'''
     page("/specialties", f"EHR and practice software for every specialty | {BRAND}", body, f"Practice management and EHR software for {len(SPECIALTIES)} specialties, from primary care, cardiology, dental and surgery centers to med spas, functional medicine and veterinary clinics.", crumbs=[("Specialties", "/specialties")], priority=0.9)
 
 def demo_page():
@@ -508,7 +522,7 @@ def trial_page():
 PRICE = 149
 CHK = lp.si("check", "ok")
 INCLUDED = [("AI EHR and ambient scribe", "pen", "note"), ("Revenue cycle and claims", "dollar", "bill"), ("Patient CRM and inbox", "msg", "info"),
-            ("Prescribing and dispensing", "pill", "med"), ("Ops and finance", "bank", "ok"), ("AI assistant and booking agents", "spark", "blue")]
+            ("Prescribing and dispensing", "pill", "med"), ("Ops and finance", "bank", "ok"), ("AI assistant and chat agents", "spark", "blue")]
 REPLACES = [("EHR and scribe", "pen", "note"), ("Billing and clearinghouse", "dollar", "bill"), ("Texting and phones", "msg", "info"), ("Online booking", "cal", "blue"),
             ("Patient portal", "person", "blue"), ("E-prescribing", "pill", "med"), ("Bill pay and cards", "bank", "ok"), ("Reporting", "pct", "ok")]
 
@@ -525,23 +539,23 @@ def pricing_page():
 <div class="pc-l"><p class="pc-k">Practitioners</p><div class="pc-step"><button type="button" data-d="-1" aria-label="Fewer practitioners">−</button><output id="pc-n" aria-live="polite">3</output><button type="button" data-d="1" aria-label="More practitioners">+</button></div>
 <p class="pc-k">Every workspace gets</p><ul class="pc-inc">{inc}</ul></div>
 <div class="pc-r"><p class="pc-k">Monthly total</p><p class="pc-tot"><span id="pc-tot">${3 * PRICE:,}</span><small>/mo</small></p>
-<dl class="pc-li"><dt id="pc-line">${PRICE} × 3 practitioners</dt><dd id="pc-sub">${3 * PRICE:,}</dd><dt>Data migration</dt><dd>$0</dd><dt>Onboarding and training</dt><dd>$0</dd><dt>Signed BAA</dt><dd>Included</dd></dl>
+<dl class="pc-li"><dt id="pc-line">${PRICE} × 3 practitioners</dt><dd id="pc-sub">${3 * PRICE:,}</dd><dt>Data migration</dt><dd>$0</dd><dt>Onboarding and training</dt><dd>$0</dd><dt>Signed BAA</dt><dd>Included</dd><dt>Voice AI calls</dt><dd>Usage credits</dd></dl>
 <p class="sx-btns pc-b"><a class="lbtn" href="/demo">Book a demo{lp.ARROW}</a><a class="sx-ghost" href="/trial">Start 14-day free trial</a></p>
-<p class="pc-note">Payment processing is billed separately.</p></div></div></section>
-<section class="sx-sec"><div class="sx-head"><h2>What the ${PRICE} covers</h2><p>One plan. Every part of Arrow works on the same patient record.</p></div><div class="rps rps3">{areas}</div></section>
+<p class="pc-note">Voice AI is billed by usage in credits. Payment processing is billed separately.</p></div></div></section>
+<section class="sx-sec"><div class="sx-head"><h2>What the ${PRICE} covers</h2><p>One plan. Every part of Arrow works on the same patient record.</p></div><div class="rps rps3">{areas}</div><p class="pc-x">{lp.si("vm", "info tile")}<span><b>Voice AI is the one add-on.</b> The voice agent that answers and places phone calls uses credits, billed by usage on top of the ${PRICE}.</span></p></section>
 <section class="sx-sec"><div class="sx-head"><h2>One bill instead of these</h2><p>Add up what you pay for these today, then compare. <a href="/roi">Use the calculator</a>.</p></div><div class="rps">{rep}</div></section>
 <section class="sx-sec sx-faq"><h2>Pricing questions</h2><div class="faq">
 <details><summary>Who counts as a practitioner?</summary><p>Each clinician who sees patients and signs notes in {BRAND}.</p></details>
 <details><summary>Is {BRAND} HIPAA compliant?</summary><p>{BRAND} is in preview and runs on sample data today. Before launch, every workspace gets a signed BAA, encrypted hosting, role-based access and audit logs.</p></details>
 <details><summary>How does the free data migration work?</summary><p>Our team exports your patients, charts, documents, balances and appointments from your current systems, maps them and imports them before go-live. There is no charge.</p></details>
 <details><summary>How do payments and processing work?</summary><p>Patient payments, claims and vendor payments run through {BRAND}. Card processing is billed separately, per transaction.</p></details>
-<details><summary>Do I pay extra for the AI?</summary><p>No. The ambient scribe and AI coding suggestions are part of the ${PRICE}.</p></details>
+<details><summary>Do I pay extra for the AI?</summary><p>Only for voice AI. The ambient scribe, AI coding suggestions, the assistant and the text and chat agents are part of the ${PRICE}. The voice agent that answers and places phone calls uses credits, billed by usage.</p></details>
 <details><summary>{E(HOME_FAQ[-1][0])}</summary><p>{E(HOME_FAQ[-1][1])}</p></details>
 </div></section>{ctaband("See what Arrow would cost your practice.")}'''
     page("/pricing", f"EHR and practice software pricing | {BRAND}", body, f"${PRICE} per practitioner per month for the whole practice platform: EHR and scribe, billing, CRM, dispensing, finance and AI assistant. Free data migration and a 14-day free trial.", crumbs=[("Pricing", "/pricing")], priority=0.8)
 
 def switch_page():
-    body = f'''<section class="phead"><div class="wrap"><div><h1 style="font-size:clamp(38px,5vw,60px)">Switch EHRs for free. We do the work.</h1><p class="lead">Our team moves your data and trains every role, at no cost.</p><div class="btn-row"><a class="btn btn-cta" href="/demo">Plan my migration</a></div></div><div class="phead-img painted">{paint("pagehead", valley("mg", house=True, mood="dusk"), "ph-bg", sizes="(max-width: 900px) 100vw, 640px")}</div></div></section>
+    body = f'''<section class="sx-hero sx-hero-solo"><div class="sx-hc"><p class="sx-eye">Switching</p><h1 class="sx-h1">Switch EHRs for free. We do the work.</h1><p class="sx-sub">Our team moves your data and trains every role, at no cost.</p><p class="sx-btns"><a class="lbtn" href="/demo">Plan my migration{lp.ARROW}</a></p></div></section>
 {fs.letter(screen, h2='<span class="u-block">Everything you run today,</span> <span class="u-subtle">moved into one place.</span>', sub="We export, map and import it all. Watch it happen.", labels=("Before migration", "After go-live"), shot="chart")}
 <section class="band"><div class="wrap"><div class="steps">
 <div class="step"><div class="n">1</div><h3 class="h4">Map your stack</h3><p>On your walkthrough we list every tool you use today and what moves where.</p></div>
@@ -557,19 +571,66 @@ def switch_page():
 </div></div></section>{ctaband()}'''
     page("/switch", f"Switch EHRs with free data migration | {BRAND}", body, "Switching EHRs is free with Arrow. We migrate your patients, charts, documents, balances and schedules, and train your team before go-live.", crumbs=[("Switching", "/switch")], priority=0.8)
 
+# About page slots. Fill these from the founder's own details; nothing renders until they are set.
+FOUNDER = None   # e.g. dict(name="", role="Founder and CEO", photo="/img/team/<file>.webp", bio="")
+ADDRESS = None   # e.g. "Street, City, State ZIP"
+EMAIL = "hello@runonarrow.com"
+
 def company_page():
-    body = f'''<section class="phead"><div class="wrap"><div><h1 style="font-size:clamp(38px,5vw,60px)">Why we're building {BRAND}</h1><p class="lead">Practices run on 10 to 20 disconnected tools. Every handoff between them costs time, money and attention that should go to patients. We believe a practice should run on one platform, with one record and one AI that sees it all.</p></div><div class="phead-img painted">{paint("pagehead", valley("tm", house=True, mood="dawn"), "ph-bg", sizes="(max-width: 900px) 100vw, 640px")}</div></div></section>
-<section class="band"><div class="wrap grid g3">
-<div class="stack"><h3>One chart for all of it</h3><p class="muted">When the note, the messages and the payments sit on one record, nobody copies them between systems.</p></div>
-<div class="stack"><h3>AI-native from day one</h3><p class="muted">Not AI added to old software. Arrow is built around agents that do the work.</p></div>
-<div class="stack"><h3>Every kind of practice</h3><p class="muted">From primary care and specialty medicine to med spas, wellness clinics and veterinary.</p></div>
+    mail = f'<a href="mailto:{EMAIL}">{EMAIL}</a>'
+    founder = ""
+    if FOUNDER:
+        f = FOUNDER
+        founder = (f'<section class="sx-sec sx-row co-f"><div class="co-ph"><img src="{E(f["photo"])}" alt="{E(f["name"])}" width="480" height="560" loading="lazy" decoding="async"></div>'
+                   f'<div><p class="sx-eye">Who builds {BRAND}</p><h2>{E(f["name"])}</h2><p class="co-role">{E(f["role"])}</p><p class="co-bio">{E(f["bio"])}</p></div></section>')
+    addr = f'<dt>Address</dt><dd>{E(ADDRESS)}</dd>' if ADDRESS else ""
+    body = f'''
+<section class="sx-hero"><div class="sx-hc">
+<p class="sx-eye">About {BRAND}</p>
+<h1 class="sx-h1">We started at the center: the chart.</h1>
+<p class="sx-sub">Then we built the rest of the practice around it, on one record.</p></div></section>
+<section class="sx-sec co-story"><div class="co-txt">
+<p>Most independent practices run on a stack of tools that were never meant to work together. An EHR, a billing system, a texting app, a phone service, a patient portal, and spreadsheets for the money. Every handoff between them is a place where time slips and revenue leaks.</p>
+<p>So we started at the center. We rebuilt the EHR from the ground up as an AI-native system, then put the patient CRM, the revenue cycle, prescribing and the practice finances on the same record. A patient's first call, the visit note, the claim and the final payment are one connected history, with nothing copied between systems.</p>
+<p>The aim is plain: give clinicians and the people who run the practice their time back, so it goes to patients instead of paperwork.</p>
+<p class="co-now">{BRAND} is in preview today and runs on sample data. You can <a href="/try">click through the app</a> or <a href="/demo">book a walkthrough</a>.</p>
 </div></section>
-<section class="band cream" id="contact"><div class="wrap"><div class="feat"><div class="stack"><h2>Get in touch</h2><p class="lead">The fastest way to reach us is to book a walkthrough. We reply to every request within one business day.</p><div class="btn-row"><a class="btn btn-cta" href="/demo">Book a demo</a></div></div><div class="formcard"><p class="muted">Sales and partnerships</p><p style="font-size:20px;margin-top:6px">hello@ariya.example</p><p class="muted" style="margin-top:16px">Support for customers</p><p style="font-size:20px;margin-top:6px">support@ariya.example</p><p class="note">Placeholder addresses until the domain is set.</p></div></div></div></section>'''
-    page("/company", f"About {BRAND}", body, "Why we're building Arrow: one AI-native platform that replaces the 15-tool stack medical practices run on today.", crumbs=[("Company", "/company")], priority=0.5)
+<section class="sx-sec"><div class="rps rps3">
+<div class="rp co-p">{lp.si("doc", "note tile")}<b>One record for all of it</b><span>When the note, the messages and the payments sit on one record, nobody retypes them.</span></div>
+<div class="rp co-p">{lp.si("spark", "blue tile")}<b>AI-native, not AI added on</b><span>The scribe and agents draft the work. A person reviews and signs.</span></div>
+<div class="rp co-p">{lp.si("person", "ok tile")}<b>Every kind of practice</b><span>From primary care and dental to surgery centers, med spas and veterinary clinics.</span></div>
+</div></section>
+{founder}
+<section class="sx-sec co-c" id="contact"><div class="sx-head"><h2>Get in touch</h2><p>Sales, support, partnerships and security reports all go to one inbox.</p></div>
+<dl class="co-dl"><dt>Email</dt><dd>{mail}</dd>{addr}<dt>Demo</dt><dd><a href="/demo">Book a walkthrough</a></dd></dl></section>
+{ctaband()}'''
+    page("/company", f"About us | {BRAND}", body, "Why we're building Arrow: we started with the EHR, rebuilt it AI-native, and put the CRM, revenue cycle and practice finances on the same record.", crumbs=[("Company", "/company")], priority=0.5)
+
+LEGAL = {
+    "Privacy policy": ("How this website handles the details you send us.", [
+        ("What this covers", "This notice covers runonarrow.com, the Arrow website. Patient information that a practice keeps in the Arrow app is handled under that practice's own agreement with Arrow, not under this notice."),
+        ("What we collect", "Only what you type into a form or the chat on this site: your name, work email, phone number, practice name, specialty, number of providers, the software you use today and the time you would like to talk. With it we keep where your visit came from (campaign tags in the link, the page you landed on and the referring site) so we know which page brought you here."),
+        ("What we do not collect", "This website does not ask for or store patient health information. We do not use advertising cookies or cross-site trackers, and we do not sell or rent your details."),
+        ("How we use it", "To reply to you, schedule the walkthrough or call back you asked for, set up a trial you started, and send the information you requested."),
+        ("Who else is involved", "The site is hosted on Vercel, which keeps standard server logs such as IP address and browser type. Page fonts load from Google Fonts, which receives your IP address when a page loads."),
+        ("Your choices", "Write to hello@runonarrow.com to see, correct or delete what you have sent us, and we will do it."),
+    ]),
+    "Terms of service": ("The ground rules for using this website.", [
+        ("This website", "runonarrow.com describes Arrow and lets you book a demo or start a trial. Using the Arrow app itself is covered by a separate customer agreement that your practice signs with Arrow."),
+        ("Not professional advice", "Articles, calculators and examples here are general information. They are not medical, legal, coding or billing advice for your practice."),
+        ("Product screens and features", "Screens on this site show the real Arrow app with sample data, not real patients. Features change as we build. Anything marked planned is not available yet."),
+        ("Comparisons and trademarks", "Comparisons with other products use public information as of the date shown and may be out of date. Other product names belong to their owners, and Arrow is not affiliated with them."),
+        ("No warranty", "The site is provided as is. To the extent the law allows, Arrow is not liable for decisions made from its content."),
+        ("Contact", "Questions about these terms go to hello@runonarrow.com."),
+    ]),
+}
 
 def legal(path, title):
-    body = f'''<section class="band"><div class="wrap" style="max-width:780px"><h1 style="font-size:44px">{title}</h1><p class="lead" style="margin-top:18px">This page is a placeholder for the preview site. The final {title.lower()} will be published before launch.</p><p style="margin-top:18px">{BRAND} collects only the business contact details you submit in our forms, to respond to your request. We do not collect patient data on this website.</p></div></section>'''
-    page(path, f"{title} | {BRAND}", body, f"{BRAND} {title.lower()}.", noindex=True)
+    lead, parts = LEGAL[title]
+    secs = "".join(f'<h2>{E(h)}</h2><p>{E(t)}</p>' for h, t in parts)
+    body = f'''<section class="sx-hero sx-hero-solo"><div class="sx-hc"><p class="sx-eye">Legal</p><h1 class="sx-h1">{title}</h1><p class="sx-sub">{lead}</p></div></section>
+<section class="legal"><div class="legal-w"><p class="legal-d">Last updated December 4, 2026</p>{secs}</div></section>'''
+    page(path, f"{title} | {BRAND}", body, f"{BRAND} {title.lower()}: {lead[0].lower() + lead[1:]}", noindex=True)
 
 APP_DEMO_URL = os.environ.get("APP_DEMO_URL", "https://app.runonarrow.com/").strip()  # public demo deployment of the real app, once approved
 
@@ -588,14 +649,16 @@ def try_page():
 # ------------------------------------------------------------------ blog
 def _d(iso): return datetime.date.fromisoformat(iso).strftime("%B %-d, %Y")
 # One image style: a FLORA painting as the backdrop, with a real Arrow screen floating on it.
-POST_ART = {"how-many-software-tools-does-a-medical-practice-need": ("feat-valley", "owner"), "ambient-ai-scribe-buyers-guide": ("feat-sky", "visit"),
-            "reduce-claim-denials-checklist": ("feat-sunset", "rcm"), "switching-ehr-data-migration-plan": ("landscape", "today"),
-            "cash-pay-clinic-memberships-packages-dispensing": ("card-olive", "pharmacy"), "agentic-scheduling-ai-agents-book-appointments": ("feat-sky", "schedule"),
-            "hipaa-compliant-patient-texting-reactivation": ("feat-valley", "inbox")}
+POST_ART = {"how-many-software-tools-does-a-medical-practice-need": ("hills", "owner"), "ambient-ai-scribe-buyers-guide": ("sierra", "visit"),
+            "reduce-claim-denials-checklist": ("coast", "rcm"), "switching-ehr-data-migration-plan": ("desert", "today"),
+            "cash-pay-clinic-memberships-packages-dispensing": ("hills", "pharmacy"), "agentic-scheduling-ai-agents-book-appointments": ("coast", "schedule"),
+            "hipaa-compliant-patient-texting-reactivation": ("sierra", "inbox")}
 def painted(name, shot, sizes="(max-width: 900px) 92vw, 600px", eager=False):
-    return f'<div class="pa">{paint(name, valley("pa" + shot, house=False, mood="day"), "pa-bg", sizes=sizes, eager=eager)}<div class="pa-shot">{screen_img(shot, "web", sizes)}</div></div>'
+    from devices import LANDS
+    if name not in LANDS: name = LANDS[sum(map(ord, name)) % len(LANDS)]  # older art names map onto the approved photos
+    return f'<div class="pa pa-photo">{land(name)}<div class="pa-shot win">{screen_img(shot, "web", sizes)}</div></div>'
 def post_art(p, sizes="(max-width: 900px) 92vw, 600px", eager=False):
-    n, sh = POST_ART.get(p["slug"], ("feat-sky", "today"))
+    n, sh = POST_ART.get(p["slug"], ("hills", "today"))
     return painted(n, sh, sizes, eager)
 
 def post_card(p):
@@ -605,8 +668,7 @@ def blog_index():
     posts = sorted(POSTS, key=lambda p: p["date"], reverse=True)
     tags = sorted({p["tag"] for p in posts})
     feat, rest = posts[0], posts[1:]
-    body = f'''<section class="phead"><div class="wrap" style="grid-template-columns:minmax(0,1fr)"><div><div class="crumbs"><a href="/">Home</a> / Blog</div><h1 style="font-size:clamp(38px,5vw,60px)">The {BRAND} blog</h1><p class="lead">Practical guides for practice owners and managers on running a modern medical practice: clinical AI, billing, patient engagement, cash-pay revenue and switching software.</p>
-<div class="chips" style="margin-top:22px">{"".join(f'<span class="chip">{E(t)}</span>' for t in tags)}</div></div></div></section>
+    body = f'''<section class="sx-hero sx-hero-solo"><div class="sx-hc"><p class="sx-eye">Blog</p><h1 class="sx-h1">The {BRAND} blog</h1><p class="sx-sub">Practical guides for practice owners and managers on running a modern medical practice: clinical AI, billing, patient engagement, cash-pay revenue and switching software.</p></div></section>
 <section class="band"><div class="wrap"><a class="pfeat" href="/blog/{feat["slug"]}"><div class="pimg">{post_art(feat, "(max-width: 760px) 92vw, 640px")}</div><div class="pbody"><span class="ptag">{E(feat["tag"])}</span><h2>{E(feat["title"])}</h2><p class="lead">{E(feat["desc"])}</p><span class="pmeta">{_d(feat["date"])} · {feat["minutes"]} min read</span></div></a>
 <div class="pgrid" style="margin-top:28px">{"".join(post_card(p) for p in rest)}</div></div></section>{ctaband()}'''
     ld = {"@context": "https://schema.org", "@type": "Blog", "name": f"{BRAND} blog", "url": SITE + "/blog", "publisher": {"@id": SITE + "/#org"},
@@ -636,14 +698,14 @@ def blog_post(p):
           "datePublished": p["date"], "dateModified": p["updated"], "wordCount": words, "articleSection": p["tag"],
           "author": {"@type": "Organization", "name": f"{BRAND} team", "url": SITE + "/company"}, "publisher": {"@id": SITE + "/#org"},
           "mainEntityOfPage": f"{SITE}/blog/{p['slug']}"}
-    page(f"/blog/{p['slug']}", (f"{p['seo_title']} | {BRAND}" if len(p['seo_title']) <= 52 else p['seo_title']), body, p["desc"], ld=[ORG_LD, ld], crumbs=[("Blog", "/blog"), (p["title"], f"/blog/{p['slug']}")], image=hero, og_type="article", priority=0.7, lastmod=p["updated"])
+    page(f"/blog/{p['slug']}", f"{p['seo_title']} | {BRAND}", body, p["desc"], ld=[ORG_LD, ld], crumbs=[("Blog", "/blog"), (p["title"], f"/blog/{p['slug']}")], image=hero, og_type="article", priority=0.7, lastmod=p["updated"])
 
 def blog_teaser():
     posts = sorted(POSTS, key=lambda p: p["date"], reverse=True)[:3]
     return f'''<section class="band"><div class="wrap"><div class="shead"><h2>From the blog</h2><p class="lead">Guides for running a modern practice.</p></div><div class="pgrid">{"".join(post_card(p) for p in posts)}</div><div class="btn-row c" style="margin-top:32px"><a class="btn btn-ghost" href="/blog">Read the blog</a></div></div></section>'''
 
 def not_found():
-    body = f'''<section class="phead"><div class="wrap" style="grid-template-columns:minmax(0,1fr)"><div><h1 style="font-size:clamp(38px,5vw,60px)">Page not found</h1><p class="lead">The page you're looking for has moved or doesn't exist.</p><div class="btn-row"><a class="btn btn-cta" href="/">Go home</a><a class="btn btn-ghost" href="/specialties">Browse specialties</a><a class="btn btn-ghost" href="/blog">Read the blog</a></div></div></div></section>'''
+    body = f'''<section class="sx-hero sx-hero-solo"><div class="sx-hc"><p class="sx-eye">404</p><h1 class="sx-h1">Page not found</h1><p class="sx-sub">The page you're looking for has moved or doesn't exist.</p><p class="sx-btns"><a class="lbtn" href="/">Go home{lp.ARROW}</a><a class="sx-ghost" href="/specialties">Browse specialties</a></p></div></section>'''
     page("/404", f"Page not found | {BRAND}", body, "Page not found.", noindex=True)
 
 def icons():
@@ -658,7 +720,7 @@ def icons():
     mk(512, 0).convert("RGB").save(os.path.join(OUT, "assets", "icon-maskable-512.png"))
     mk(64, .22).save(os.path.join(OUT, "favicon.ico"), sizes=[(16, 16), (32, 32), (48, 48)])
     open(os.path.join(OUT, "site.webmanifest"), "w").write(json.dumps({"name": f"{BRAND}: your whole practice, under one roof", "short_name": BRAND, "start_url": "/", "display": "browser", "background_color": "#F6F8FC", "theme_color": "#F6F8FC",
-        "icons": [{"src": "/assets/icon-192.png", "sizes": "192x192", "type": "image/png"}, {"src": "/assets/icon-512.png", "sizes": "512x512", "type": "image/png"}, {"src": "/assets/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}]}, indent=1))
+        "icons": [{"src": "/assets/icon-192.png?v=arrow2", "sizes": "192x192", "type": "image/png"}, {"src": "/assets/icon-512.png?v=arrow2", "sizes": "512x512", "type": "image/png"}, {"src": "/assets/icon-maskable-512.png?v=arrow2", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}]}, indent=1))
 
 def seo_files():
     urls = "".join(f"<url><loc>{SITE}{p if p != '/' else '/'}</loc><lastmod>{m}</lastmod><priority>{pr:.1f}</priority></url>" for p, m, pr in PAGES)

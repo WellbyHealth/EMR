@@ -12,7 +12,7 @@ CHECKED = "December 3, 2026"
 # What Arrow does today, in one place so every page says the same thing. Keep in step with the app's
 # Settings > Integrations table (app/src/app/settings/page.tsx) and the "What doesn't Arrow do yet?" FAQ.
 A = {
-    "price": "$149 per practitioner a month for the whole platform, AI scribe included. Staff who don't sign notes aren't charged. Free data migration and a 14-day free trial.",
+    "price": "$149 per practitioner a month for the whole platform, AI scribe included. Voice AI is the one add-on, billed by usage. Staff who don't sign notes aren't charged. Free data migration and a 14-day free trial.",
     "scribe": "Ambient AI scribe drafts the note in your template, suggests codes and queues orders. The clinician reviews and signs. Included in the price.",
     "claims": "Eligibility, claim scrubbing, denials and draft appeals, built from the signed note. In the preview these run on simulated data: no clearinghouse is connected yet.",
     "erx": "E-prescribing with safety checks in the demo. Not yet connected to Surescripts, and no EPCS for controlled substances yet.",
@@ -54,7 +54,7 @@ dict(slug="athenahealth", name="athenahealth", group="medical",
         ("Practice finances", A["finance"], "Not described on athenaOne's public pages."),
         ("Status", A["status"], "Live, with dedicated onboarding, coaching and 24/7 support.")],
   sources=[("athenaOne product page", "https://www.athenahealth.com/solutions/athenaOne"), ("athenahealth pricing page", "https://www.athenahealth.com/landing/pricing")],
-  price_q="athenahealth doesn't publish prices. It describes athenaOne as priced on a percentage of your collections, with a custom quote. Arrow is $149 per practitioner a month, whatever you collect."),
+  price_q="athenahealth doesn't publish prices. It describes athenaOne as priced on a percentage of your collections, with a custom quote. Arrow is $149 per practitioner a month, whatever you collect, with voice AI billed by usage."),
 
 dict(slug="tebra", name="Tebra", group="medical",
   lead="Tebra, formed from Kareo and PatientPop, sells EHR, billing, patient engagement and practice marketing to independent practices in bundles quoted per practice. Arrow is a newer, AI-first platform in preview with one plan and a published price.",
@@ -80,7 +80,7 @@ dict(slug="tebra", name="Tebra", group="medical",
         ("Practice finances", A["finance"], "Not described on Tebra's public pages."),
         ("Status", A["status"], "Live.")],
   sources=[("Tebra home page", "https://www.tebra.com"), ("Tebra pricing page", "https://www.tebra.com/pricing")],
-  price_q="Tebra doesn't publish monthly prices. Its pricing page says the price depends on the number of providers, the features and implementation, and offers a custom quote for each bundle. Arrow is $149 per practitioner a month for everything."),
+  price_q="Tebra doesn't publish monthly prices. Its pricing page says the price depends on the number of providers, the features and implementation, and offers a custom quote for each bundle. Arrow is $149 per practitioner a month for the whole platform, with voice AI billed by usage."),
 
 dict(slug="modmed", name="ModMed", group="medical",
   lead="ModMed builds specialty-specific EHR, practice management and revenue cycle software for specialties such as dermatology, ophthalmology and orthopedics, with RCM services on top. Arrow is a newer, AI-first platform in preview that covers many specialties with one product and one price.",
@@ -105,7 +105,7 @@ dict(slug="modmed", name="ModMed", group="medical",
         ("Practice finances", A["finance"], "Analytics for leadership. Bill pay and spend aren't described on ModMed's public pages."),
         ("Status", A["status"], "Live.")],
   sources=[("ModMed home page", "https://modmed.com/"), ("ModMed FAQs", "https://www.modmed.com/faqs/")],
-  price_q="ModMed doesn't publish prices; you get a quote after a demo. Arrow is $149 per practitioner a month for the whole platform."),
+  price_q="ModMed doesn't publish prices; you get a quote after a demo. Arrow is $149 per practitioner a month for the whole platform, with voice AI billed by usage."),
 
 dict(slug="simplepractice", name="SimplePractice", group="wellness",
   lead="SimplePractice is practice software for therapists, speech-language pathologists, occupational therapists and psychiatrists, with published plans from $49 a month. Arrow is a newer, AI-first platform in preview built for medical and hybrid practices, at $149 per practitioner.",
@@ -157,7 +157,7 @@ dict(slug="jane", name="Jane", group="wellness",
         ("Practice finances", A["finance"], "Reporting, payroll and timesheets. Bill pay and spend aren't described."),
         ("Status", A["status"], "Live.")],
   sources=[("Jane home page", "https://jane.app"), ("Jane pricing page", "https://jane.app/pricing")],
-  price_q="Jane's plans are $59, $79 and $99 a month, with add-ons such as AI Scribe at $15 per practitioner and Insurance Billing from $20 a month. Arrow is $149 per practitioner a month with everything included, so a small wellness clinic will usually pay less with Jane."),
+  price_q="Jane's plans are $59, $79 and $99 a month, with add-ons such as AI Scribe at $15 per practitioner and Insurance Billing from $20 a month. Arrow is $149 per practitioner a month with the AI scribe and insurance billing included, so a small wellness clinic will usually pay less with Jane."),
 
 dict(slug="drchrono", name="DrChrono", group="medical",
   lead="DrChrono, by EverHealth, is an EHR, practice management and billing platform sold in Foundation, Growth and Premium plans quoted per practice. Arrow is a newer, AI-first platform in preview with one plan and a published price.",
@@ -182,7 +182,7 @@ dict(slug="drchrono", name="DrChrono", group="medical",
         ("Practice finances", A["finance"], "Not described on DrChrono's plans page."),
         ("Status", A["status"], "Live.")],
   sources=[("DrChrono plans and pricing", "https://www.drchrono.com/pricing")],
-  price_q="DrChrono doesn't publish plan prices; Foundation, Growth and Premium are quoted. Its published fees include card processing at 3.25% + $0.30 and $30 per provider a month for extended lab integration. Arrow is $149 per practitioner a month for everything, with card processing billed separately."),
+  price_q="DrChrono doesn't publish plan prices; Foundation, Growth and Premium are quoted. Its published fees include card processing at 3.25% + $0.30 and $30 per provider a month for extended lab integration. Arrow is $149 per practitioner a month for the whole platform, with voice AI billed by usage and card processing billed separately."),
 
 dict(slug="elation", name="Elation Health", group="medical",
   lead="Elation Health is an EHR and billing platform for independent primary care, with an AI scribe, patient portal, telehealth and tools for direct primary care and value-based care. Arrow is a newer, AI-first platform in preview that covers primary care and other specialties at a published price.",
@@ -208,7 +208,7 @@ dict(slug="elation", name="Elation Health", group="medical",
         ("Practice finances", A["finance"], "Practice analytics. Bill pay and spend aren't described on Elation's public pages."),
         ("Status", A["status"], "Live.")],
   sources=[("Elation solutions page", "https://elationhealth.com/solutions"), ("Elation pricing page", "https://elationhealth.com/contact-us/pricing")],
-  price_q="Elation doesn't publish prices; a practice specialist sends personalized pricing, and Elation says its native AI tools are included. Arrow is $149 per practitioner a month for the whole platform."),
+  price_q="Elation doesn't publish prices; a practice specialist sends personalized pricing, and Elation says its native AI tools are included. Arrow is $149 per practitioner a month for the whole platform, with voice AI billed by usage."),
 
 dict(slug="practice-better", name="Practice Better", group="wellness",
   lead="Practice Better is a platform for nutrition, functional medicine, coaching and other wellness practitioners, built around programs, a client app and published plans from $35 a month. Arrow is a newer, AI-first platform in preview built for medical and hybrid practices, at $149 per practitioner.",
@@ -234,7 +234,7 @@ dict(slug="practice-better", name="Practice Better", group="wellness",
         ("Practice finances", A["finance"], "Team reporting and managed billing on Team. Bill pay and spend aren't described."),
         ("Status", A["status"], "Live.")],
   sources=[("Practice Better pricing", "https://practicebetter.io/pricing"), ("Practice Better comparison page", "https://practicebetter.io/compare")],
-  price_q="Practice Better's plans start at $35 a month, with add-ons such as the AI Charting Assistant from $10 and ePrescribe at $49. Its pricing page shows two different sets of plan prices, so confirm before you buy. Arrow is $149 per practitioner a month with everything included."),
+  price_q="Practice Better's plans start at $35 a month, with add-ons such as the AI Charting Assistant from $10 and ePrescribe at $49. Its pricing page shows two different sets of plan prices, so confirm before you buy. Arrow is $149 per practitioner a month with the AI scribe and e-prescribing included, and voice AI billed by usage."),
 
 dict(slug="ona", name="Ona", group="ai",
   lead="Ona is an AI-first practice platform that, like Arrow, puts the front desk, chart, billing and patient engagement on one patient record. It's live, publishes its prices and lists what it doesn't do. Arrow is in preview and adds the business side of the practice.",
@@ -260,7 +260,7 @@ dict(slug="ona", name="Ona", group="ai",
         ("Practice finances", A["finance"] + " " + A["ask"], "Commissions and timesheets, and reports. Bill pay and card spend aren't described."),
         ("What it doesn't do", "No lab interfaces, no FHIR API, no video visits and no logins yet. See the FAQ below.", "Ona lists its own limits: outpatient only, professional claims only, one-on-one video only, no FHIR API, no single sign-on and no outsourced billing.")],
   sources=[("Ona home page", "https://www.ona.health")],
-  price_q="Ona publishes its prices: $130 a month per practitioner and $45 per staff seat, with e-prescribing and the AI receptionist as add-ons. Arrow is $149 per practitioner a month, with staff who don't sign notes not charged. Which costs less depends on your mix of clinicians, staff and add-ons."),
+  price_q="Ona publishes its prices: $130 a month per practitioner and $45 per staff seat, with e-prescribing and the AI receptionist as add-ons. Arrow is $149 per practitioner a month, with staff who don't sign notes not charged, and voice AI billed by usage. Which costs less depends on your mix of clinicians, staff and add-ons."),
 
 dict(slug="sis", name="SIS", group="asc",
   lead="SIS has built software for ambulatory surgery centers for over 25 years: case scheduling, an ASC EHR, inventory, preference cards, reporting and revenue cycle services. Arrow is a newer, AI-first platform in preview that now has its own surgery center workflows, running on a sample eye surgery center.",
@@ -285,7 +285,7 @@ dict(slug="sis", name="SIS", group="asc",
         ("Reporting", A["ask"], "SIS Insights self-service reporting with templates and visualizations."),
         ("Status", A["status"], "Live, with 150+ third-party interfaces.")],
   sources=[("SIS ASC software page", "https://www.sisfirst.com/sis-asc")],
-  price_q="SIS doesn't publish prices; it offers a demo and an ROI calculator. Arrow is $149 per practitioner a month for everything, including the surgery center workflows, which are in preview on sample data."),
+  price_q="SIS doesn't publish prices; it offers a demo and an ROI calculator. Arrow is $149 per practitioner a month for the whole platform, including the surgery center workflows, which are in preview on sample data."),
 ]
 
 GROUPS = [("medical", "Medical EHR and billing platforms", "For insurance-based and hybrid medical practices."),
@@ -324,7 +324,7 @@ def build(g):
 <li>{chk}<span>Where {BRAND} is in preview, simulated or missing a feature, the table says so.</span></li>
 <li>{chk}<span>Every page lists where the other product is ahead, and who should pick it.</span></li>
 <li>{chk}<span>If something here is wrong or out of date, tell us at <a href="/demo">the demo page</a> and we'll fix it.</span></li></ul>{honesty}</div></section>{ctaband()}'''
-    page("/compare", f"Compare {BRAND} with other practice software", body,
+    page("/compare", f"Compare practice platforms | {BRAND}", body,
          f"Honest comparisons of {BRAND} with athenahealth, Tebra, ModMed, DrChrono, Elation, SimplePractice, Jane, Practice Better, Ona and SIS, with prices from their own pages.",
          crumbs=[("Compare", "/compare")], priority=0.7)
 
@@ -352,8 +352,8 @@ def build(g):
 <section class="sx-sec sx-faq"><h2>{BRAND} vs {n} questions</h2><div class="faq">{faqh}</div></section>
 <section class="sx-sec sx-row"><div><h3>More comparisons</h3></div><div class="chips">{others}<a class="chip" href="/replace-your-stack">{BRAND} vs separate tools</a><a class="chip more" href="/compare">All comparisons</a></div></section>
 {ctaband(f"See {BRAND} next to {c['name']} on your own workflows.")}'''
-        title = f"{BRAND} vs {c['name']}: an honest {c['name']} alternative"
-        if len(title) > 60: title = f"{BRAND} vs {c['name']}: honest comparison"
+        title = f"{BRAND} vs {c['name']}: {c['name']} alternative | {BRAND}"
+        if len(title) > 60: title = f"{BRAND} vs {c['name']} comparison | {BRAND}"
         page(f"/compare/{c['slug']}", title, body,
              f"{BRAND} vs {c['name']}, side by side: price, charting, billing, patient messaging and more, from {c['name']}'s own pages. Plus where {c['name']} is ahead today.",
              crumbs=[("Compare", "/compare"), (f"vs {c['name']}", f"/compare/{c['slug']}")], priority=0.7)
