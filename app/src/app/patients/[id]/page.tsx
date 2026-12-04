@@ -94,46 +94,68 @@ export default function PatientPage({ params }: { params: Promise<{ id: string }
   return (
     <div className="page stack s16">
       <Link href="/patients" className="crumb"><Icon name="back" size={16} /> {cfg.kind === "vet" ? "Patients" : cfg.patientWord === "client" ? "Clients" : "Patients"}</Link>
-      {p.allergies.length > 0 && (
-        <div className="allergy-bar" role="note"><Icon name="alert" size={18} /><span><b>Allergies:</b> {p.allergies.join(", ")}</span></div>
-      )}
-      <div className="card">
-        <div className="row wrap sb">
-          <div className="row">
-            <Avatar name={p.name} size="lg" />
-            <div>
-              <h1 style={{ fontSize: "var(--fs-xl)" }}>{p.name}</h1>
-              <div className="muted small">
-                {p.pet ? `${p.pet.species} · ${p.pet.breed} · ${p.age}y · ${p.pet.weightLb} lb · Owner ${p.pet.owner}` : `${p.age}${p.sex} · ${p.phone} · ${p.email}`}
-              </div>
-              <div className="row wrap" style={{ gap: 6, marginTop: 6 }}>
-                <span className="pill med"><Icon name="shield" size={12} /> {p.membership ?? p.payer}</span>
-                {p.memberId && <span className="pill"><Icon name="tag" size={12} /> ID {p.memberId}</span>}
-                {p.tags.map((t) => <span key={t} className="pill notec"><Icon name="tag" size={12} /> {t}</span>)}
-                {p.allergies.length === 0 && <span className="pill ok"><Icon name="shield" size={12} /> No known allergies</span>}
-                {!p.consentMarketing && <span className="pill warn"><Icon name="send" size={12} /> No marketing consent</span>}
-              </div>
-            </div>
+      <header className="pt-head" aria-label="Patient">
+        <div className="pt-id">
+          <Avatar name={p.name} />
+          <div className="pt-who">
+            <h1>{p.name}</h1>
+            <div className="pt-demo">{p.pet ? `${p.pet.species} · ${p.pet.breed} · ${p.age}y · ${p.pet.weightLb} lb · Owner ${p.pet.owner}` : `${p.age}${p.sex} · ${p.phone}`}</div>
           </div>
-          <div className="row wrap">
-            {todayVisit && <Link className="btn cta" href={`/visit/${todayVisit.id}`}><Icon name="mic" /> Start visit, {time(todayVisit.start)}</Link>}
-            <Link className="btn" href={`/inbox?p=${p.id}`}><Icon name="send" /> Message</Link>
-            <Link className="btn" href={`/schedule?book=${p.id}`}><Icon name="plus" /> Book</Link>
-            <button className="btn" onClick={async () => { const url = shortLink("p", p.id, specialty); try { await navigator.clipboard.writeText(url); toast("Patient app link copied"); } catch { toast(url); } }}><Icon name="phoneapp" /> Copy app link</button>
-            <button className="btn peri" onClick={() => ask(`Summarize everything about ${p.name}: clinical, messages, billing, and what we should do next.`)}>Summarize</button>
+          <div className="pt-chips">
+            {p.allergies.length > 0
+              ? <span className="pill bad" role="note"><Icon name="alert" size={12} /> Allergies: {p.allergies.join(", ")}</span>
+              : <span className="pill ok"><Icon name="shield" size={12} /> No known allergies</span>}
+            <span className="pill med"><Icon name="shield" size={12} /> {p.membership ?? p.payer}</span>
+            {p.tags.map((t) => <span key={t} className="pill notec"><Icon name="tag" size={12} /> {t}</span>)}
+            {!p.consentMarketing && <span className="pill warn"><Icon name="send" size={12} /> No marketing consent</span>}
           </div>
         </div>
-      </div>
-
-      <div className="grid g4">
-        <div className="card kpi"><span className="l th"><TIco tone="warn" icon="today" size={13} />Next visit</span><span className="v" style={{ fontSize: "var(--fs-xl)" }}>{upcoming[0] ? `${date(upcoming[0].start, { weekday: "short", month: "short", day: "numeric" })}, ${time(upcoming[0].start)}` : "Not booked"}</span><span className="d muted">{upcoming[0]?.type ?? "Recall due"}</span></div>
-        <div className="card kpi"><span className="l th"><TIco tone="note" icon="clock" size={13} />Last visit</span><span className="v" style={{ fontSize: "var(--fs-xl)" }}>{p.lastVisit ? ago(p.lastVisit) : "New"}</span><span className="d muted">{p.notes[0]?.visitType ?? ""}</span></div>
-        <div className="card kpi"><span className="l th"><TIco tone={p.balance > 0 ? "cond" : "ok"} icon="card" size={13} />Balance</span><span className="v" style={{ fontSize: "var(--fs-xl)" }}>{money(p.balance, true)}</span>
-          {p.balance > 0 ? <span className="row"><button className="btn sm" onClick={textToPay}>Text-to-pay</button><button className="btn sm ink" onClick={collect}>Charge card</button></span> : <span className="d muted">Card on file ··4242</span>}
+        <dl className="pt-facts">
+          <div><dt>Next visit</dt><dd>{upcoming[0] ? `${date(upcoming[0].start, { weekday: "short", month: "short", day: "numeric" })}, ${time(upcoming[0].start)}` : "Not booked"}</dd></div>
+          <div><dt>Last visit</dt><dd>{p.lastVisit ? ago(p.lastVisit) : "New"}</dd></div>
+          <div><dt>Balance</dt><dd className={p.balance > 0 ? "due" : undefined}>{money(p.balance, true)}{p.balance > 0 && <> <button className="linkish" onClick={textToPay}>Text-to-pay</button> · <button className="linkish" onClick={collect}>Charge card</button></>}</dd></div>
+          {p.memberId && <div><dt>Member ID</dt><dd className="mono">{p.memberId}</dd></div>}
+        </dl>
+        <div className="pt-act">
+          {todayVisit && <Link className="btn cta" href={`/visit/${todayVisit.id}`}><Icon name="mic" /> Start visit, {time(todayVisit.start)}</Link>}
+          <Link className="btn" href={`/inbox?p=${p.id}`}><Icon name="send" /> Message</Link>
+          <Link className="btn" href={`/schedule?book=${p.id}`}><Icon name="plus" /> Book</Link>
+          <button className="btn" onClick={async () => { const url = shortLink("p", p.id, specialty); try { await navigator.clipboard.writeText(url); toast("Patient app link copied"); } catch { toast(url); } }} aria-label="Copy patient app link" title="Copy patient app link"><Icon name="phoneapp" /></button>
+          <button className="btn peri" onClick={() => ask(`Summarize everything about ${p.name}: clinical, messages, billing, and what we should do next.`)}><Icon name="ask" /> Summarize</button>
         </div>
-        <div className="card kpi"><span className="l th"><TIco tone="bill" icon="dollar" size={13} />Lifetime value</span><span className="v" style={{ fontSize: "var(--fs-xl)" }}>{money(p.ltv)}</span><span className="d muted">{appts.filter((a) => a.status === "done").length} visits</span></div>
-      </div>
+      </header>
 
+      <div className="pt-body">
+      <aside className="pt-rail" aria-label="Chart summary">
+        <section>
+          <h2><TIco tone="cond" icon="pulse" size={12} />{p.pet ? "Problems" : "Problem list"}<span className="n">{p.problems.length}</span></h2>
+          <ul>{p.problems.map((d) => <li key={d.code}><span className="grow">{d.label}</span><code className="code" aria-label={`code ${d.code}`}>{d.code}</code></li>)}{!p.problems.length && <li className="muted">None recorded</li>}</ul>
+        </section>
+        <section>
+          <h2><TIco tone="med" icon="pill" size={12} />Medications<span className="n">{p.meds.length}</span></h2>
+          <ul>{p.meds.length ? p.meds.map((m) => <li key={m}><span className="grow"><HlText text={m} /></span></li>) : <li className="muted">None recorded</li>}</ul>
+        </section>
+        <section>
+          <h2><TIco tone="alert" icon="alert" size={12} />Allergies<span className="n">{p.allergies.length}</span></h2>
+          <ul>{p.allergies.length ? p.allergies.map((x) => <li key={x} className="bad-t">{x}</li>) : <li className="muted">No known allergies</li>}</ul>
+        </section>
+        <section>
+          <h2><TIco tone="lab" icon="thermo" size={12} />Vitals</h2>
+          <dl className="vitals">{p.vitals.map((v) => <div key={v.label}><dt>{v.label}</dt><dd>{v.value}</dd></div>)}</dl>
+          {!p.vitals.length && <p className="muted">None recorded</p>}
+        </section>
+        <section>
+          <h2><TIco tone="lab" icon="lab" size={12} />Labs<Link className="more" href="/results">All</Link></h2>
+          <ul>
+            {(data.labs ?? []).filter((l) => l.patientId === p.id).map((l) => (
+              <li key={l.id}><Link className="grow" href={`/results?l=${l.id}`}>{l.test}</Link>
+                <span className={`pill ${l.status === "resulted" ? (l.abnormal ? "bad" : "warn") : l.status === "reviewed" ? "ok" : ""}`}>{l.status === "resulted" ? (l.abnormal ? "Abnormal" : "Review") : l.status === "reviewed" ? "Reviewed" : "Pending"}</span></li>
+            ))}
+            {!(data.labs ?? []).some((l) => l.patientId === p.id) && <li className="muted">No labs ordered</li>}
+          </ul>
+        </section>
+      </aside>
+      <div className="pt-main stack s16">
       <div className="tabs" role="tablist" aria-label="Record">
         {(["timeline", "chart", "billing", "orders"] as Tab[]).map((t) => (
           <button key={t} role="tab" aria-selected={tab === t} className={tab === t ? "on" : ""} onClick={() => setTab(t)}>
@@ -183,7 +205,7 @@ export default function PatientPage({ params }: { params: Promise<{ id: string }
       )}
 
       {tab === "chart" && (
-        <div className="split">
+        <div>
           <div className="card">
             <TH as="h2" tone="note">Visit notes</TH>
             {p.notes.length === 0 && <EmptyState icon="note" title="No visit notes yet" hint={todayVisit ? "Start today's visit and the AI scribe drafts the first note." : "Notes from the AI scribe appear here after each visit."} />}
@@ -214,37 +236,12 @@ export default function PatientPage({ params }: { params: Promise<{ id: string }
               ))}
             </div>
           </div>
-          <div className="stack s16">
-            <div className="card">
-              <TH as="h2" tone="cond">{p.pet ? "Problems" : "Problem list"}</TH>
-              <ul className="irows">{p.problems.map((d, i) => <li key={d.code} className="irow"><span className="tico sm t-cond" aria-hidden="true"><Icon name={i % 2 ? "heart" : "pulse"} size={11} /></span><span className="grow">{d.label}</span><span className="pill cond">{d.code}</span></li>)}{!p.problems.length && <li className="muted small">None recorded</li>}</ul>
-            </div>
-            <div className="card">
-              <TH as="h2" tone="med">Medications</TH>
-              <ul className="irows">{p.meds.length ? p.meds.map((m) => <li key={m} className="irow"><span className="tico sm t-med" aria-hidden="true"><Icon name="pill" size={11} /></span><span className="grow"><HlText text={m} /></span><span className="side-t">Active</span></li>) : <li className="muted small">None recorded</li>}</ul>
-            </div>
-            <div className="card">
-              <div className="ch"><TH as="h2" tone="lab">Lab results</TH><Link className="btn sm" href="/results">All results</Link></div>
-              <div className="list">
-                {(data.labs ?? []).filter((l) => l.patientId === p.id).map((l) => (
-                  <Link key={l.id} href={`/results?l=${l.id}`} className="row sb">
-                    <span className="row" style={{ gap: 8 }}><span className={`tico sm t-${l.abnormal && l.status !== "ordered" ? "cond" : "lab"}`} aria-hidden="true"><Icon name="lab" size={11} /></span><span><span className="b small">{l.test}</span><span className="tiny muted d-block">{l.status === "ordered" ? `Sent ${date(l.orderedAt)}` : l.status === "resulted" ? `Back ${date(l.resultAt!)}, not reviewed` : `Reviewed by ${l.reviewedBy}`}</span></span></span>
-                    <span className={`pill ${l.status === "resulted" ? (l.abnormal ? "bad" : "warn") : l.status === "reviewed" ? "ok" : ""}`}>{l.status === "resulted" ? (l.abnormal ? "Abnormal, review" : "Review") : l.status === "reviewed" ? "Reviewed" : "Pending"}</span>
-                  </Link>
-                ))}
-                {!(data.labs ?? []).some((l) => l.patientId === p.id) && <div className="muted small">No labs ordered</div>}
-              </div>
-            </div>
-            <div className="card">
-              <TH as="h2" tone="lab" icon="thermo">Latest vitals</TH>
-              <div className="row wrap" style={{ gap: 6 }}>{p.vitals.map((v) => <span key={v.label} className="vchip"><span className="muted">{v.label}</span> <span className="v">{v.value}</span></span>)}</div>
-            </div>
-          </div>
         </div>
       )}
 
       {tab === "billing" && (
         <div className="stack s16">
+          <p className="small muted">Lifetime value {money(p.ltv)} across {appts.filter((a) => a.status === "done").length} visits · card on file ··4242</p>
           {claims.length > 0 && (
             <div className="card pad0 tw" tabIndex={0} role="region" aria-label="Claims">
               <div className="ch" style={{ padding: "16px 18px 0" }}><TH as="h2" tone="bill" icon="claim">Claims</TH></div>
@@ -288,7 +285,8 @@ export default function PatientPage({ params }: { params: Promise<{ id: string }
           </div>
         </div>
       )}
-
+      </div>
+      </div>
     </div>
   );
 }

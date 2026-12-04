@@ -1145,3 +1145,69 @@ table.mini { font-size: var(--fs-base) } table.mini th, table.mini td { padding:
 .av { width: 28px; height: 28px; font-size: var(--fs-xs) }
 .av.lg { width: 48px; height: 48px; font-size: var(--fs-lg) }
 @media (min-width: 761px) and (max-width: 1279px) { .side:not(.open) .wsp { display: none } }
+
+/* Patient chart home (phase 2): sticky one-band header, coded chart rail, record beside it */
+.pt-head { position: sticky; top: calc(var(--top) + 12px); z-index: 15; display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "id act" "facts facts"; gap: 10px 16px; align-items: center; padding: 12px 16px; background: var(--white); border-radius: var(--r-lg); box-shadow: var(--ring) }
+.pt-id { grid-area: id; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; min-width: 0 }
+.pt-who h1 { font-size: var(--fs-xl); font-weight: 600; line-height: 1.2 }
+.pt-demo { font-size: var(--fs-sm); color: var(--mute) }
+.pt-chips { display: flex; flex-wrap: wrap; gap: 6px }
+.pt-act { grid-area: act; display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end }
+.pt-facts { grid-area: facts; display: flex; flex-wrap: wrap; gap: 4px 28px; margin: 0; padding-top: 10px; border-top: 1px solid var(--line) }
+.pt-facts > div { display: flex; gap: 8px; align-items: baseline }
+.pt-facts dt { font-size: var(--fs-sm); color: var(--mute) }
+.pt-facts dd { margin: 0; font-size: var(--fs-base); font-weight: 500; font-variant-numeric: tabular-nums }
+.pt-facts dd.due { color: var(--bad) }
+.pt-facts .linkish { font-size: var(--fs-sm); font-weight: 500 }
+.mono, code.code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: var(--fs-xs) }
+.pt-body { display: grid; grid-template-columns: 272px minmax(0, 1fr); gap: 12px; align-items: start }
+.pt-rail { position: sticky; top: calc(var(--top) + 120px); max-height: calc(100vh - var(--top) - 140px); overflow: auto; background: var(--white); border-radius: var(--r-lg); box-shadow: var(--ring); padding: 4px 0 }
+.pt-rail section { padding: 10px 14px; border-bottom: 1px solid var(--line) }
+.pt-rail section:last-child { border-bottom: 0 }
+.pt-rail h2 { display: flex; align-items: center; gap: 8px; font-size: var(--fs-sm); font-weight: 600; color: var(--ink); margin-bottom: 6px }
+.pt-rail h2 .tico { width: 20px; height: 20px }
+.pt-rail h2 .n { margin-left: auto; color: var(--mute); font-weight: 500 }
+.pt-rail h2 .more { margin-left: auto; color: var(--act); font-weight: 500 }
+.pt-rail ul { list-style: none; margin: 0; padding: 0 }
+.pt-rail li { display: flex; align-items: center; gap: 8px; padding: 3px 0; font-size: var(--fs-base); line-height: 1.35 }
+.pt-rail li a:hover { color: var(--act) }
+.pt-rail li.muted, .pt-rail p.muted { font-size: var(--fs-sm) }
+.pt-rail code.code { background: var(--cond-bg); color: var(--cond); padding: 1px 6px; border-radius: var(--r-sm); white-space: nowrap }
+.pt-rail .bad-t { color: var(--bad); font-weight: 500 }
+.pt-rail .vitals { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin: 0 }
+.pt-rail .vitals > div { background: var(--cream); border-radius: var(--r-md); padding: 5px 8px }
+.pt-rail .vitals dt { font-size: var(--fs-xs); color: var(--mute) }
+.pt-rail .vitals dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums }
+.pt-main { min-width: 0 }
+.pt-main .timeline > div { padding-top: 7px; padding-bottom: 7px }
+@media (max-width: 1023px) {
+  .pt-head { position: static; grid-template-columns: 1fr; grid-template-areas: "id" "facts" "act" }
+  .pt-act { justify-content: flex-start }
+  .pt-body { grid-template-columns: 1fr }
+  .pt-rail { position: static; max-height: none }
+}
+
+/* Command bar (phase 2): one box for patients, screens, actions and questions */
+.top .search.cmdk-open { display: flex; align-items: center; gap: 10px; height: 34px; padding: 0 10px 0 12px; border: 0; border-radius: var(--r-md); background: var(--cream); box-shadow: inset 0 0 0 1px var(--line); color: var(--mute); text-align: left; font-size: var(--fs-base) }
+.top .search.cmdk-open:hover { box-shadow: inset 0 0 0 1px var(--line2) }
+.top .search.cmdk-open svg { position: static; width: 16px; height: 16px }
+.top .search.cmdk-open .ph { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+.kbd { display: inline-grid; place-items: center; min-width: 20px; height: 20px; padding: 0 5px; border-radius: var(--r-sm); background: var(--white); box-shadow: inset 0 0 0 1px var(--line2); font-size: var(--fs-xs); color: var(--mute); font-weight: 500 }
+.cmdk { position: fixed; z-index: 61; top: 12vh; left: 50%; transform: translateX(-50%); width: min(640px, calc(100vw - 24px)); max-height: 70vh; display: flex; flex-direction: column; background: var(--white); border-radius: var(--r-xl); box-shadow: var(--float); overflow: hidden }
+.cmdk-in { display: flex; align-items: center; gap: 10px; padding: 0 14px; border-bottom: 1px solid var(--line) }
+.cmdk-in svg { color: var(--mute); flex: none }
+.cmdk-in input { flex: 1; height: 50px; border: 0; outline: 0; background: transparent; font-size: var(--fs-md) }
+.cmdk-list { overflow: auto; padding: 6px }
+.cmdk-g { padding: 10px 10px 4px; font-size: var(--fs-xs); font-weight: 600; color: var(--mute) }
+.cmdk-row { display: flex; align-items: center; gap: 10px; padding: 7px 10px; border-radius: var(--r-md); cursor: pointer; min-height: 36px }
+.cmdk-row.on { background: var(--tint) }
+.cmdk-row .av { width: 24px; height: 24px; font-size: 10px }
+.cmdk-ico { width: 24px; height: 24px; display: grid; place-items: center; color: var(--ink2) }
+.cmdk-l { display: block; font-size: var(--fs-base); font-weight: 500 }
+.cmdk-s { display: block; font-size: var(--fs-sm); color: var(--mute) }
+.cmdk-empty { padding: 24px; text-align: center; color: var(--mute) }
+.cmdk-foot { display: flex; gap: 16px; padding: 8px 14px; border-top: 1px solid var(--line); font-size: var(--fs-xs); color: var(--mute) }
+.cmdk-foot .kbd { margin-right: 3px }
+@media (hover: none) { .cmdk-foot { display: none } }
+@media (max-width: 760px) { .cmdk { top: 0; width: 100vw; max-height: 100dvh; height: 100dvh; border-radius: 0 } .top .search.cmdk-open .ph { font-size: var(--fs-sm) } }
+.pt-facts .linkish { font-family: inherit }
