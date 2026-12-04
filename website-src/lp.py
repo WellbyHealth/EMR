@@ -222,7 +222,7 @@ def hero(headline):
                                            ("rcm", "RCM", "Revenue cycle management", "Eligibility at booking, claims from the signed note, and every denial with an appeal drafted.", "rcm", "desert")]:
         three += (f'<a class="hx-l" href="/platform/{slug}"><span class="hx-lt"><b>{ab}</b><span>{full}</span></span><span class="hx-ld">{line}</span>'
                   f'<span class="hx-ph">{land(ph, "(max-width: 900px) 94vw, 480px")}<span class="shot win">{screen_img(shot, "web", "(max-width: 900px) 94vw, 520px")}</span></span></a>')
-    badges = "".join(f'<li>{chk}{b}</li>' for b in ["14-day free trial", "Free data migration", "Built for 42 specialties"])
+    badges = "".join(f'<li>{chk}{b}</li>' for b in ["HIPAA-ready, BAA with every workspace", "14-day free trial", "Free data migration"])
     return f'''<section class="hx"><p class="hx-ann"><a href="/switch"><b>Switching EHRs?</b> We move your charts, balances and schedule for free{arr}</a></p>
 <div class="hx-panel"><div class="hx-c">
 <a class="hx-new" href="/specialties/asc"><span>New</span>Surgery center workflows{arr}</a>
@@ -290,7 +290,7 @@ def open_panel():
             f'<span class="op-n">{tag("4 on", "ok", "check")}</span></div><ul>{rows}</ul></div></div>')
 
 def newway(pg):
-    h = ('<div class="lp-head"><p class="eyebrow">The new way</p><h2>Meet Arrow. We started with the chart and built the practice around it. '
+    h = ('<div class="lp-head"><p class="eyebrow">The new way</p><h2>Meet Arrow AI. We started with the chart and built the practice around it. '
          '<span class="mute">CRM, EHR and revenue cycle on one record, from the first call to the final payment.</span></h2></div>')
     flex = ('<div class="lp-head split lp-open"><h2>And open by design.</h2>'
             '<p class="lp-osub">Arrow is built API-first, so the tools your practice already uses can connect to the same patient record. '

@@ -192,7 +192,7 @@ def build(g):
 <div class="ctable c3"><div class="hd"><div>&nbsp;</div><div>{BRAND}</div><div>{E(c["product"])}</div></div>{rows}</div>
 {disc}<p class="note">Sources: {", ".join(E(s) for s in c["sources"])}.</p></div></section>
 <section class="band"><div class="wrap"><h3>More comparisons</h3><div class="chips" style="margin-top:16px">{others}<a class="chip" href="/replace-your-stack">{BRAND} vs separate tools</a></div></div></section>{ctaband()}'''
-        page(f"/compare/{c['slug']}", f"{BRAND} vs {c['name']} comparison | {BRAND}", body, f"Compare {BRAND} and {c['name']} on EHR, billing, patient engagement, dispensing, finance and AI scheduling, and see which fits your practice.", crumbs=[("Compare", "/compare"), (f"vs {c['name']}", f"/compare/{c['slug']}")], priority=0.7)
+        page(f"/compare/{c['slug']}", f"{BRAND} vs {c['name']}", body, f"Compare {BRAND} and {c['name']} on EHR, billing, patient engagement, dispensing, finance and AI scheduling, and see which fits your practice.", crumbs=[("Compare", "/compare"), (f"vs {c['name']}", f"/compare/{c['slug']}")], priority=0.7)
 
     # ---------------- security and HIPAA
     sec = [("BAA with every workspace", "At launch, a Business Associate Agreement is signed when your workspace is created, before any patient data is added."),

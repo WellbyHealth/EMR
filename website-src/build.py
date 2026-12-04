@@ -110,9 +110,9 @@ def header():
                 + col("Cash-pay clinics", [(sp[k], d, f"/specialties/{k}") for k, d in cash]),
                 feat(f'<div class="dd-shot">{screen_img("schedule", "web", "440px")}</div>', f"All {len(SPECIALTIES)} specialties",
                      "Every specialty runs on the same chart, inbox and billing.", "See all specialties", "/specialties"))
-    res = [("Blog", "Guides for running an independent practice", "/blog"), ("Compare", "Arrow next to athenahealth, Tebra and others", "/compare"),
+    res = [("Blog", "Guides for running an independent practice", "/blog"), ("Compare", "Arrow AI next to athenahealth, Tebra and others", "/compare"),
            ("ROI calculator", "What one system saves your practice", "/roi"), ("Integrations", "What connects today and what is planned", "/integrations"),
-           ("Security and HIPAA", "BAA, encryption and access controls", "/security"), ("Company", "Who builds Arrow and how to reach us", "/company")]
+           ("Security and HIPAA", "BAA, encryption and access controls", "/security"), ("Company", "Who builds Arrow AI and how to reach us", "/company")]
     resm = mega("m-res", col("Resources", res[:3]) + col("", res[3:]),
                 feat(f'<div class="dd-shot">{screen_img("inbox", "web", "440px")}</div>', "Try the interactive demo",
                      "Click through the app with sample data. No sign-up.", "Open the demo", "/try"))
@@ -134,7 +134,7 @@ def footer():
     sp = "".join(f'<li><a href="/specialties/{s}">{E(next(x["name"] for x in SPECIALTIES if x["slug"] == s))}</a></li>' for s in top)
     return f'''<footer class="ftr" data-nav-dark><div class="wrap">
 <div class="stack"><a class="logo" href="/" aria-label="{BRAND} home">{logo_html()}<span class="sr">{BRAND}</span></a><p style="font-size:20px;color:#d8d1c8;max-width:20ch">One system for the chart, the inbox and the billing office.</p></div>
-<div><h2 class="fh">Platform</h2><ul>{plat}<li><a href="/platform#features">All features</a></li><li><a href="/integrations">Integrations</a></li><li><a href="/switch">Switch to Arrow</a></li></ul></div>
+<div><h2 class="fh">Platform</h2><ul>{plat}<li><a href="/platform#features">All features</a></li><li><a href="/integrations">Integrations</a></li><li><a href="/switch">Switch to Arrow AI</a></li></ul></div>
 <div><h2 class="fh">Solutions</h2><ul>{sp}<li><a href="/specialties">All {len(SPECIALTIES)} specialties</a></li></ul></div>
 <div><h2 class="fh">Resources</h2><ul><li><a href="/blog">Blog</a></li><li><a href="/compare">Compare</a></li><li><a href="/roi">ROI calculator</a></li><li><a href="/replace-your-stack">What it replaces</a></li><li><a href="/try">Interactive demo</a></li><li><a href="/customers">Sample stories</a></li></ul></div>
 <div><h2 class="fh">Contact</h2><ul><li><a href="/demo">Book a demo</a></li><li><a href="/pricing">Pricing</a></li><li><a href="/trial">14-day free trial</a></li><li><a href="/company#contact">Contact us</a></li><li><a href="/company">About</a></li><li><a href="/security">Security and HIPAA</a></li></ul></div>
@@ -608,7 +608,7 @@ def company_page():
 
 LEGAL = {
     "Privacy policy": ("How this website handles the details you send us.", [
-        ("What this covers", "This notice covers runonarrow.com, the Arrow website. Patient information that a practice keeps in the Arrow app is handled under that practice's own agreement with Arrow, not under this notice."),
+        ("What this covers", "This notice covers runonarrow.com, the Arrow AI website. Patient information that a practice keeps in the Arrow app is handled under that practice's own agreement with Arrow AI, not under this notice."),
         ("What we collect", "Only what you type into a form or the chat on this site: your name, work email, phone number, practice name, specialty, number of providers, the software you use today and the time you would like to talk. With it we keep where your visit came from (campaign tags in the link, the page you landed on and the referring site) so we know which page brought you here."),
         ("What we do not collect", "This website does not ask for or store patient health information. We do not use advertising cookies or cross-site trackers, and we do not sell or rent your details."),
         ("How we use it", "To reply to you, schedule the walkthrough or call back you asked for, set up a trial you started, and send the information you requested."),
@@ -616,11 +616,11 @@ LEGAL = {
         ("Your choices", "Write to hello@runonarrow.com to see, correct or delete what you have sent us, and we will do it."),
     ]),
     "Terms of service": ("The ground rules for using this website.", [
-        ("This website", "runonarrow.com describes Arrow and lets you book a demo or start a trial. Using the Arrow app itself is covered by a separate customer agreement that your practice signs with Arrow."),
+        ("This website", "runonarrow.com describes Arrow AI and lets you book a demo or start a trial. Using the Arrow AI app itself is covered by a separate customer agreement that your practice signs with Arrow AI."),
         ("Not professional advice", "Articles, calculators and examples here are general information. They are not medical, legal, coding or billing advice for your practice."),
-        ("Product screens and features", "Screens on this site show the real Arrow app with sample data, not real patients. Features change as we build. Anything marked planned is not available yet."),
-        ("Comparisons and trademarks", "Comparisons with other products use public information as of the date shown and may be out of date. Other product names belong to their owners, and Arrow is not affiliated with them."),
-        ("No warranty", "The site is provided as is. To the extent the law allows, Arrow is not liable for decisions made from its content."),
+        ("Product screens and features", "Screens on this site show the real Arrow AI app with sample data, not real patients. Features change as we build. Anything marked planned is not available yet."),
+        ("Comparisons and trademarks", "Comparisons with other products use public information as of the date shown and may be out of date. Other product names belong to their owners, and Arrow AI is not affiliated with them."),
+        ("No warranty", "The site is provided as is. To the extent the law allows, Arrow AI is not liable for decisions made from its content."),
         ("Contact", "Questions about these terms go to hello@runonarrow.com."),
     ]),
 }
