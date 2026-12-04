@@ -3303,3 +3303,4 @@ main .stack>h1,main h1.stack{font-weight:400!important;font-size:clamp(34px,3.4v
 .phead.formpage h1.form-h1{font-size:clamp(34px,3.4vw,46px)!important}
 @media (max-width:900px){.sx-stage.sx-photo{height:auto;max-height:520px;aspect-ratio:auto;padding:28px 0 0 22px}.sx-stage.sx-photo .shot.win{width:auto;margin-right:-40px}}
 @media (max-width:600px){.sx-stage.sx-photo{height:460px}.sx-stage.sx-photo .shot.win{width:300px;margin-right:0}}
+html{touch-action:manipulation}.lz-who img{object-position:50% 50%}
