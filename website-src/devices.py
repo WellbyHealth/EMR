@@ -12,7 +12,7 @@ from html import escape as E
 # composited image size and the widths written to /img/app/<name>-<kind>-<w>.webp
 KIND = {"d": (3664, 2245, (1600, 960)), "t": (2936, 2249, (1200, 720)), "m": (1318, 2717, (600, 390)),
         "i": (4718, 3976, (1400, 900)), "s": (5357, 4115, (1400, 900)),
-        "web": (3024, 1912, (1600, 960)), "mob": (1206, 2436, (600, 390))}
+        "web": (3024, 1912, (2400, 1600, 960)), "mob": (1206, 2436, (900, 600, 390))}
 DEVICE = {"d": "MacBook Pro", "t": "iPad Pro", "m": "iPhone", "i": "iMac", "s": "Studio Display"}
 
 ALT = {
@@ -77,9 +77,13 @@ def mscreen(name, sizes="(max-width: 600px) 70vw, 260px", cls=""):
 
 # California landscape photos behind product windows. Shown untouched: no tint, fade or color overlay.
 # "dusk" (Pacific coast at dusk) is kept out of the rotation: it belongs to the "Why we built Arrow" section.
-LANDS = ["bigsur", "napa", "redwoods", "tahoe", "poppies", "cypress", "yosemite", "hills", "coast", "sierra", "desert"]
+LANDS = ["bloom", "ridge", "clouds", "meadow", "bluff"]
+# Older photo names map onto the pastel set so every photo panel matches the Fernand-style art.
+REMAP = {"bigsur": "bluff", "napa": "meadow", "redwoods": "ridge", "tahoe": "clouds", "poppies": "bloom", "cypress": "bluff", "yosemite": "ridge", "hills": "meadow", "coast": "bluff", "sierra": "ridge", "desert": "clouds", "dusk": "meadow"}
 def land(name, sizes="(max-width: 900px) 100vw, 1200px", eager=False):
     if isinstance(name, int): name = LANDS[name % len(LANDS)]
+    name = REMAP.get(name, name)
     load = 'fetchpriority="high"' if eager else 'loading="lazy"'
-    return (f'<img class="ph-bg" src="/img/land/{name}-960.webp" srcset="/img/land/{name}-960.webp 960w, /img/land/{name}-1800.webp 1800w" '
+    big = f", /img/land/{name}-2400.webp 2400w" if os.path.exists(os.path.join(_IMG, "..", "land", f"{name}-2400.webp")) else ""
+    return (f'<img class="ph-bg" src="/img/land/{name}-960.webp" srcset="/img/land/{name}-960.webp 960w, /img/land/{name}-1800.webp 1800w{big}" '
             f'sizes="{sizes}" width="1800" height="1237" alt="" {load} decoding="async">')

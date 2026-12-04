@@ -38,7 +38,7 @@ async function axeScan(page) {
 }
 
 const problems = [];
-const note = (where, what) => { problems.push(`${where}: ${what}`); console.log(`  ✗ ${what}`); };
+const note = (where, what) => { problems.push(`${where}: ${what}`); console.log(`  ✗ ${where.split("/").slice(2).join("/") || "/"} ${what}`); };
 
 async function audit(page) {
   return page.evaluate(() => {
@@ -47,7 +47,7 @@ async function audit(page) {
     const scrolls = (el) => { for (let q = el.parentElement; q; q = q.parentElement) { if (/(auto|scroll|hidden)/.test(getComputedStyle(q).overflowX)) return true; } return false; };
     document.querySelectorAll("body *").forEach((el) => {
       const r = el.getBoundingClientRect();
-      if (r.width > 0 && r.right > W + 1 && !scrolls(el)) out.overflow.push(`${el.tagName.toLowerCase()}.${String(el.className).split(" ")[0]}`);
+      if (r.width > 0 && r.right > W + 1 && !scrolls(el) && getComputedStyle(el).position !== "fixed") out.overflow.push(`${el.tagName.toLowerCase()}.${String(el.className).split(" ")[0]} (${Math.round(r.right)}px)`);
     });
     document.querySelectorAll("button, a[href], input, select, textarea").forEach((el) => {
       const r = el.getBoundingClientRect();
@@ -58,6 +58,13 @@ async function audit(page) {
       // Calendar blocks are sized by visit length (a 15-minute visit is short by design), so they are exempt.
       if ((el.tagName === "BUTTON" || el.classList.contains("btn")) && !el.classList.contains("slot") && (r.height < 24 || r.width < 24)) out.small.push(`${(el.textContent || el.getAttribute("aria-label") || "").trim().slice(0, 20)} ${Math.round(r.width)}×${Math.round(r.height)}`);
     });
+    // Text can run past its box (a long word, a wide glyph) while every element fits, so check text too.
+    const tw = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    for (let n; (n = tw.nextNode());) {
+      const rg = document.createRange(); rg.selectNodeContents(n); const r = rg.getBoundingClientRect();
+      if (r.width > 0 && r.right > W + 1 && !scrolls(n.parentElement) && !/(auto|scroll|hidden)/.test(getComputedStyle(n.parentElement).overflowX)) out.overflow.push(`text in ${n.parentElement.tagName.toLowerCase()}.${String(n.parentElement.className).split(" ")[0]} "${n.textContent.trim().slice(0, 30)}" (${Math.round(r.right)}px)`);
+    }
+    if (!out.overflow.length && document.documentElement.scrollWidth > W) out.overflow.push(`fixed: ${[...document.querySelectorAll("body *")].filter((el) => getComputedStyle(el).position === "fixed" && el.getBoundingClientRect().right > W + 1).map((el) => `${el.tagName.toLowerCase()}.${String(el.className).split(" ")[0]} (${Math.round(el.getBoundingClientRect().right)}px)`).slice(0, 5).join(", ")}`);
     out.overflow = [...new Set(out.overflow)].slice(0, 5);
     out.unlabeled = out.unlabeled.slice(0, 5);
     out.small = [...new Set(out.small)].slice(0, 5);

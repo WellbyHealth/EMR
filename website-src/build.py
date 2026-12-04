@@ -108,13 +108,13 @@ def header():
             ("hormone-longevity", "Lab-driven dosing and memberships"), ("iv-therapy", "Drip menus, mobile visits and packages")]
     spec = mega("m-spec", col("Medical practices", [(sp[k], d, f"/specialties/{k}") for k, d in med])
                 + col("Cash-pay clinics", [(sp[k], d, f"/specialties/{k}") for k, d in cash]),
-                feat(f'<div class="dd-shot">{screen_img("schedule", "web", "440px")}</div>', f"All {len(SPECIALTIES)} specialties",
+                feat(f'<div class="dd-shot">{screen_img("schedule", "web", "720px")}</div>', f"All {len(SPECIALTIES)} specialties",
                      "Every specialty runs on the same chart, inbox and billing.", "See all specialties", "/specialties"))
     res = [("Blog", "Guides for running an independent practice", "/blog"), ("Compare", "Arrow AI next to athenahealth, Tebra and others", "/compare"),
            ("ROI calculator", "What one system saves your practice", "/roi"), ("Integrations", "What connects today and what is planned", "/integrations"),
            ("Security and HIPAA", "BAA, encryption and access controls", "/security"), ("Company", "Who builds Arrow AI and how to reach us", "/company")]
     resm = mega("m-res", col("Resources", res[:3]) + col("", res[3:]),
-                feat(f'<div class="dd-shot">{screen_img("inbox", "web", "440px")}</div>', "Try the interactive demo",
+                feat(f'<div class="dd-shot">{screen_img("inbox", "web", "720px")}</div>', "Try the interactive demo",
                      "Click through the app with sample data. No sign-up.", "Open the demo", "/try"))
     return f'''<header class="hdr"><div class="wrap">
 <a class="logo" href="/" aria-label="{BRAND} home">{logo_html()}<span class="sr">{BRAND}</span></a>
@@ -362,7 +362,7 @@ CAT_CLOSE = {"ehr": "See the scribe draft a note in your own template.", "rcm": 
              "crm": "See every patient conversation in one inbox.", "dispensing": "See a prescription sent from the note.",
              "ops-finance": "See your margins next to your visits.", "ai-assistant": "Ask Arrow about your own practice."}
 
-CAT_PHOTO = {"ehr": "redwoods", "rcm": "napa", "crm": "cypress", "dispensing": "poppies", "ops-finance": "tahoe", "ai-assistant": "yosemite"}
+CAT_PHOTO = {"ehr": "ridge", "rcm": "meadow", "crm": "bloom", "dispensing": "bluff", "ops-finance": "clouds", "ai-assistant": "ridge"}
 
 def category(c):
     # The study's light "Sections" template: centred hero and stage, then head + UI, a label/UI row, an icon grid, FAQ, shared close.
