@@ -1,6 +1,6 @@
 "use client";
 
-import { useId } from "react";
+import { useId, useState } from "react";
 import { initials } from "@/lib/format";
 import { useDialog } from "@/lib/useDialog";
 import { lastAiReason, reasonText } from "@/lib/ai-client";
@@ -19,9 +19,23 @@ export const label = (s: string) => { const t = s.replace(/-/g, " "); return t.c
 // Avatar tints from the brand palette (logo blue, lavender, pink, sky, ink), so initials never introduce off-brand colors.
 const AV_COLORS = [["var(--tint)", "var(--act)"], ["var(--lav)", "var(--lav-ink)"], ["var(--blush)", "var(--plum)"], ["var(--sky)", "var(--sky-ink)"], ["var(--cream)", "var(--ink)"]];
 
-export function Avatar({ name, size }: { name: string; size?: "lg" }) {
+// Demo headshots (fictional people, generated for the sample data): 10 per sex, ordered youngest to oldest.
+// A patient gets the portrait nearest their age, nudged by a name hash so neighbors in a list rarely share a face.
+type FaceOf = { name: string; age: number; sex: "F" | "M"; pet?: unknown };
+export function facePhoto(p: FaceOf): string | null {
+  if (p.pet) return null;
+  const h = [...p.name].reduce((s, c) => s + c.charCodeAt(0), 0);
+  const base = p.age < 30 ? 0 : p.age < 35 ? 1 : p.age < 40 ? 2 : p.age < 45 ? 3 : p.age < 50 ? 4 : p.age < 55 ? 5 : p.age < 60 ? 6 : p.age < 65 ? 7 : p.age < 70 ? 8 : 9;
+  const band = Math.min(9, Math.max(0, base + ((h % 3) - 1)));
+  return `/faces/${p.sex === "F" ? "f" : "m"}-${String(band + 1).padStart(2, "0")}.webp`;
+}
+
+export function Avatar({ name, size, patient }: { name: string; size?: "lg"; patient?: FaceOf }) {
   const h = [...name].reduce((s, c) => s + c.charCodeAt(0), 0) % AV_COLORS.length;
   const [bg, fg] = AV_COLORS[h];
+  const [broken, setBroken] = useState(false);
+  const src = patient && !broken ? facePhoto(patient) : null;
+  if (src) return <span className={`av photo ${size ?? ""}`}><img src={src} alt="" width={64} height={64} loading="lazy" decoding="async" onError={() => setBroken(true)} /></span>;
   return <span className={`av ${size ?? ""}`} style={{ background: bg, color: fg }}>{initials(name)}</span>;
 }
 

@@ -188,7 +188,7 @@ function CampaignDrawer({ init, onClose, onSave }: { init: Campaign | null; onCl
         )}
         {members.length > 0 && (
           <div><h4 style={{ marginBottom: 6 }}>Recipients ({audience})</h4>
-            <div className="list">{consented.slice(0, 8).map((p) => <Link key={p.id} href={`/patients/${p.id}`} className="row small"><Avatar name={p.name} /> {p.name}</Link>)}</div>
+            <div className="list">{consented.slice(0, 8).map((p) => <Link key={p.id} href={`/patients/${p.id}`} className="row small"><Avatar name={p.name} patient={p} /> {p.name}</Link>)}</div>
             {consented.length > 8 && <div className="tiny muted">+{consented.length - 8} more</div>}
           </div>
         )}

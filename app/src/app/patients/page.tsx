@@ -56,7 +56,7 @@ export default function Patients() {
           const n = nextAppt(p.id);
           return (
             <Link key={p.id} href={`/patients/${p.id}`} className="pt-card">
-              <Avatar name={p.name} />
+              <Avatar name={p.name} patient={p} />
               <div className="grow">
                 <div className="row sb"><span className="b">{p.name}</span>{p.balance > 0 && <span className="down b small">{money(p.balance)} due</span>}</div>
                 <div className="tiny muted">{p.pet ? `${p.pet.species} · Owner ${p.pet.owner}` : `${p.age} ${p.sex}`} · {p.membership ?? p.payer}</div>
@@ -88,7 +88,7 @@ export default function Patients() {
                 <tr key={p.id} className="click" onClick={() => router.push(`/patients/${p.id}`)}>
                   <td>
                     <div className="row">
-                      <Avatar name={p.name} />
+                      <Avatar name={p.name} patient={p} />
                       <div>
                         <Link className="b ul" href={`/patients/${p.id}`} onClick={(e) => e.stopPropagation()}>{p.name}</Link>
                         <div className="row wrap" style={{ gap: 4 }}>{tags(p)}</div>
