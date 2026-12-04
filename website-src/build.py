@@ -2,7 +2,7 @@
 Usage: python3 build.py OUT_DIR
 """
 import html, json, os, re, shutil, sys, datetime
-from content import BRAND, HEADLINE, KICKER, SUBHEAD, OFFERS, CATEGORIES, SPECIALTIES, GROUPS
+from content import BRAND, HEADLINE, KICKER, SUBHEAD, TAGLINE, OFFERS, CATEGORIES, SPECIALTIES, GROUPS
 import ui
 from brand import logo_html, icon_svg, draw_icon, draw_word, FAVICON_SVG, LOGO_SVG, word_svg
 from blog import POSTS
@@ -110,9 +110,9 @@ def header():
                 + col("Cash-pay clinics", [(sp[k], d, f"/specialties/{k}") for k, d in cash]),
                 feat(f'<div class="dd-shot">{screen_img("schedule", "web", "440px")}</div>', f"All {len(SPECIALTIES)} specialties",
                      "Every specialty runs on the same chart, inbox and billing.", "See all specialties", "/specialties"))
-    res = [("Blog", "Guides for running an independent practice", "/blog"), ("Compare", "Arrow next to athenahealth, Tebra and others", "/compare"),
+    res = [("Blog", "Guides for running an independent practice", "/blog"), ("Compare", "Arrow AI next to athenahealth, Tebra and others", "/compare"),
            ("ROI calculator", "What one system saves your practice", "/roi"), ("Integrations", "What connects today and what is planned", "/integrations"),
-           ("Security and HIPAA", "BAA, encryption and access controls", "/security"), ("Company", "Who builds Arrow and how to reach us", "/company")]
+           ("Security and HIPAA", "BAA, encryption and access controls", "/security"), ("Company", "Who builds Arrow AI and how to reach us", "/company")]
     resm = mega("m-res", col("Resources", res[:3]) + col("", res[3:]),
                 feat(f'<div class="dd-shot">{screen_img("inbox", "web", "440px")}</div>', "Try the interactive demo",
                      "Click through the app with sample data. No sign-up.", "Open the demo", "/try"))
@@ -134,7 +134,7 @@ def footer():
     sp = "".join(f'<li><a href="/specialties/{s}">{E(next(x["name"] for x in SPECIALTIES if x["slug"] == s))}</a></li>' for s in top)
     return f'''<footer class="ftr" data-nav-dark><div class="wrap">
 <div class="stack"><a class="logo" href="/" aria-label="{BRAND} home">{logo_html()}<span class="sr">{BRAND}</span></a><p style="font-size:20px;color:#d8d1c8;max-width:20ch">One system for the chart, the inbox and the billing office.</p></div>
-<div><h2 class="fh">Platform</h2><ul>{plat}<li><a href="/platform#features">All features</a></li><li><a href="/integrations">Integrations</a></li><li><a href="/switch">Switch to Arrow</a></li></ul></div>
+<div><h2 class="fh">Platform</h2><ul>{plat}<li><a href="/platform#features">All features</a></li><li><a href="/integrations">Integrations</a></li><li><a href="/switch">Switch to Arrow AI</a></li></ul></div>
 <div><h2 class="fh">Solutions</h2><ul>{sp}<li><a href="/specialties">All {len(SPECIALTIES)} specialties</a></li></ul></div>
 <div><h2 class="fh">Resources</h2><ul><li><a href="/blog">Blog</a></li><li><a href="/compare">Compare</a></li><li><a href="/roi">ROI calculator</a></li><li><a href="/replace-your-stack">What it replaces</a></li><li><a href="/try">Interactive demo</a></li><li><a href="/customers">Sample stories</a></li></ul></div>
 <div><h2 class="fh">Contact</h2><ul><li><a href="/demo">Book a demo</a></li><li><a href="/pricing">Pricing</a></li><li><a href="/trial">14-day free trial</a></li><li><a href="/company#contact">Contact us</a></li><li><a href="/company">About</a></li><li><a href="/security">Security and HIPAA</a></li></ul></div>
@@ -162,7 +162,7 @@ def faq_ld(body):
         {"@type": "Question", "name": strip(q), "acceptedAnswer": {"@type": "Answer", "text": strip(a)}} for q, a in qa]}
 
 ORG_LD = {"@context": "https://schema.org", "@type": "Organization", "@id": SITE + "/#org", "name": BRAND, "url": SITE + "/",
-          "logo": SITE + "/assets/logo.png", "description": "The AI-native operating system for medical practices."}
+          "logo": SITE + "/assets/logo.png", "description": TAGLINE}
 
 def og_card(path, headline, kicker):
     """Branded 1200x630 share card per page, for iMessage, WhatsApp, Slack, LinkedIn and X previews."""
@@ -223,7 +223,7 @@ def page(path, title, body, desc=SUBHEAD, ld=None, crumbs=None, image=None, og_t
 <meta name="theme-color" content="#F6F8FC"><link rel="alternate" type="application/rss+xml" title="{BRAND} blog" href="/blog/rss.xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
-<link rel="stylesheet" href="/assets/tokens.css?v={V('tokens.css')}"><link rel="stylesheet" href="/assets/site.css?v={V('site.css')}"><link rel="icon" href="/favicon.ico?v=arrow2" sizes="32x32"><link rel="icon" href="/assets/favicon.svg?v=arrow2" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=arrow2"><link rel="manifest" href="/site.webmanifest?v=arrow2"><meta name="apple-mobile-web-app-title" content="{BRAND}"><meta name="application-name" content="{BRAND}"><meta name="format-detection" content="telephone=no">{ldtags}</head><body{' class="home v3"' if path == "/" else ""}>
+<link rel="stylesheet" href="/assets/tokens.css?v={V('tokens.css')}"><link rel="stylesheet" href="/assets/site.css?v={V('site.css')}"><link rel="icon" href="/favicon.ico?v=arrow3" sizes="32x32"><link rel="icon" href="/assets/favicon.svg?v=arrow3" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=arrow3"><link rel="manifest" href="/site.webmanifest?v=arrow3"><meta name="apple-mobile-web-app-title" content="{BRAND}"><meta name="application-name" content="{BRAND}"><meta name="format-detection" content="telephone=no">{ldtags}</head><body{' class="home v3"' if path == "/" else ""}>
 <a class="skip" href="#content">Skip to content</a>{header()}<main id="content">{body}</main>{footer()}<div class="mcta"><a class="btn btn-ghost" href="/trial">14-day free trial</a><a class="btn btn-cta" href="/demo">Book a demo</a></div><script src="/assets/site.js?v={V('site.js')}" defer></script><script src="/assets/chat.js?v={V('chat.js')}" defer></script></body></html>'''
     fp = os.path.join(OUT, path.strip("/"), "index.html") if path != "/" else os.path.join(OUT, "index.html")
     if path == "/404": fp = os.path.join(OUT, "404.html")
@@ -310,10 +310,10 @@ def home():
     chips = "".join(f'<a class="chip" href="/specialties/{s["slug"]}">{E(s["name"])}</a>' for s in SPECIALTIES) + f'<a class="chip more" href="/specialties">All {len(SPECIALTIES)} specialties</a>'
     sizecards = "".join(f'<div class="fcard"><h3>{E(t)}</h3><p>{E(d)}</p></div>' for i, t, d in sizes)
     body = lp.home(pgrid, mess(screen), len(SPECIALTIES), home_faq(), layers("The chart, the claim and the conversation.", "Three jobs that usually live in three systems. In Arrow they share one record, so a visit, its claim and the follow-up text are never typed twice.", ["ehr", "rcm", "crm"], "lyr-home"))
-    soft = {"@context": "https://schema.org", "@type": "SoftwareApplication", "name": BRAND, "applicationCategory": "BusinessApplication", "applicationSubCategory": "Medical practice management and EHR software", "operatingSystem": "Web, iOS, Android", "url": SITE + "/", "description": SUBHEAD, "publisher": {"@id": SITE + "/#org"},
+    soft = {"@context": "https://schema.org", "@type": "SoftwareApplication", "name": BRAND, "applicationCategory": "BusinessApplication", "applicationSubCategory": "Medical practice management and EHR software", "operatingSystem": "Web, iOS, Android", "url": SITE + "/", "description": TAGLINE, "publisher": {"@id": SITE + "/#org"},
             "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD", "description": "14-day free trial"}, "featureList": [c["name"] for c in CATEGORIES] + ["Agentic scheduling", "Free data migration"]}
     site_ld = {"@context": "https://schema.org", "@type": "WebSite", "name": BRAND, "url": SITE + "/", "publisher": {"@id": SITE + "/#org"}}
-    page("/", f"{BRAND} | AI-native EHR, RCM and patient CRM", body, SUBHEAD, ld=[ORG_LD, site_ld, soft], priority=1.0)
+    page("/", f"{BRAND} | AI-native EHR, RCM and patient CRM", body, TAGLINE, ld=[ORG_LD, site_ld, soft], priority=1.0)
 
 CAT_FAQ = {
     "ehr": [("What is an ambient AI scribe?", "An ambient scribe listens to the visit, with the patient's consent, and drafts a structured note in your template. In Arrow it also suggests codes and queues orders, and the clinician reviews and signs everything."),
@@ -608,7 +608,7 @@ def company_page():
 
 LEGAL = {
     "Privacy policy": ("How this website handles the details you send us.", [
-        ("What this covers", "This notice covers runonarrow.com, the Arrow website. Patient information that a practice keeps in the Arrow app is handled under that practice's own agreement with Arrow, not under this notice."),
+        ("What this covers", "This notice covers runonarrow.com, the Arrow AI website. Patient information that a practice keeps in the Arrow app is handled under that practice's own agreement with Arrow AI, not under this notice."),
         ("What we collect", "Only what you type into a form or the chat on this site: your name, work email, phone number, practice name, specialty, number of providers, the software you use today and the time you would like to talk. With it we keep where your visit came from (campaign tags in the link, the page you landed on and the referring site) so we know which page brought you here."),
         ("What we do not collect", "This website does not ask for or store patient health information. We do not use advertising cookies or cross-site trackers, and we do not sell or rent your details."),
         ("How we use it", "To reply to you, schedule the walkthrough or call back you asked for, set up a trial you started, and send the information you requested."),
@@ -616,11 +616,11 @@ LEGAL = {
         ("Your choices", "Write to hello@runonarrow.com to see, correct or delete what you have sent us, and we will do it."),
     ]),
     "Terms of service": ("The ground rules for using this website.", [
-        ("This website", "runonarrow.com describes Arrow and lets you book a demo or start a trial. Using the Arrow app itself is covered by a separate customer agreement that your practice signs with Arrow."),
+        ("This website", "runonarrow.com describes Arrow AI and lets you book a demo or start a trial. Using the Arrow AI app itself is covered by a separate customer agreement that your practice signs with Arrow AI."),
         ("Not professional advice", "Articles, calculators and examples here are general information. They are not medical, legal, coding or billing advice for your practice."),
-        ("Product screens and features", "Screens on this site show the real Arrow app with sample data, not real patients. Features change as we build. Anything marked planned is not available yet."),
-        ("Comparisons and trademarks", "Comparisons with other products use public information as of the date shown and may be out of date. Other product names belong to their owners, and Arrow is not affiliated with them."),
-        ("No warranty", "The site is provided as is. To the extent the law allows, Arrow is not liable for decisions made from its content."),
+        ("Product screens and features", "Screens on this site show the real Arrow AI app with sample data, not real patients. Features change as we build. Anything marked planned is not available yet."),
+        ("Comparisons and trademarks", "Comparisons with other products use public information as of the date shown and may be out of date. Other product names belong to their owners, and Arrow AI is not affiliated with them."),
+        ("No warranty", "The site is provided as is. To the extent the law allows, Arrow AI is not liable for decisions made from its content."),
         ("Contact", "Questions about these terms go to hello@runonarrow.com."),
     ]),
 }
@@ -708,19 +708,26 @@ def not_found():
     body = f'''<section class="sx-hero sx-hero-solo"><div class="sx-hc"><p class="sx-eye">404</p><h1 class="sx-h1">Page not found</h1><p class="sx-sub">The page you're looking for has moved or doesn't exist.</p><p class="sx-btns"><a class="lbtn" href="/">Go home{lp.ARROW}</a><a class="sx-ghost" href="/specialties">Browse specialties</a></p></div></section>'''
     page("/404", f"Page not found | {BRAND}", body, "Page not found.", noindex=True)
 
+# The app's six practice types; each specialty page shows the app captured in the closest one.
+PRACTICE_TYPE = {"dermatology": "dermatology", "plastic-surgery": "dermatology",
+                 "med-spa": "med-spa", "iv-therapy": "med-spa", "hormone-longevity": "med-spa", "weight-loss": "med-spa",
+                 "functional-medicine": "functional-medicine", "naturopathy": "functional-medicine", "acupuncture": "functional-medicine", "nutrition": "functional-medicine",
+                 "veterinary": "veterinary", "asc": "surgery-center"}
+
 def icons():
     from PIL import Image, ImageDraw, ImageFont
     F = "/usr/share/fonts/opentype/inter/Inter-Bold.otf"
-    def mk(n, r):
-        im = Image.new("RGBA", (n, n), (0, 0, 0, 0)); draw_icon(im, 0, 0, n, r); return im
-    mk(512, .22).save(os.path.join(OUT, "assets", "logo.png"))
+    def mk(n, pad=2.0, bg=None):
+        im = Image.new("RGBA", (n, n), bg or (0, 0, 0, 0)); draw_icon(im, 0, 0, n, pad=pad); return im
+    WHITE = (255, 255, 255, 255)
+    mk(512).save(os.path.join(OUT, "assets", "logo.png"))
     shutil.copy(os.path.join(OUT, "og", "home.png"), os.path.join(OUT, "assets", "og.png"))
-    mk(180, 0).convert("RGB").save(os.path.join(OUT, "apple-touch-icon.png"))
-    for n in (192, 512): mk(n, .22).save(os.path.join(OUT, "assets", f"icon-{n}.png"))
-    mk(512, 0).convert("RGB").save(os.path.join(OUT, "assets", "icon-maskable-512.png"))
-    mk(64, .22).save(os.path.join(OUT, "favicon.ico"), sizes=[(16, 16), (32, 32), (48, 48)])
+    mk(180, 12, WHITE).convert("RGB").save(os.path.join(OUT, "apple-touch-icon.png"))  # iOS needs an opaque icon: white, arrow large
+    for n in (192, 512): mk(n, 4).save(os.path.join(OUT, "assets", f"icon-{n}.png"))
+    mk(512, 15, WHITE).convert("RGB").save(os.path.join(OUT, "assets", "icon-maskable-512.png"))  # arrow kept inside the safe zone
+    mk(64, 1).save(os.path.join(OUT, "favicon.ico"), sizes=[(16, 16), (32, 32), (48, 48)])
     open(os.path.join(OUT, "site.webmanifest"), "w").write(json.dumps({"name": f"{BRAND}: your whole practice, under one roof", "short_name": BRAND, "start_url": "/", "display": "browser", "background_color": "#F6F8FC", "theme_color": "#F6F8FC",
-        "icons": [{"src": "/assets/icon-192.png?v=arrow2", "sizes": "192x192", "type": "image/png"}, {"src": "/assets/icon-512.png?v=arrow2", "sizes": "512x512", "type": "image/png"}, {"src": "/assets/icon-maskable-512.png?v=arrow2", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}]}, indent=1))
+        "icons": [{"src": "/assets/icon-192.png?v=arrow3", "sizes": "192x192", "type": "image/png"}, {"src": "/assets/icon-512.png?v=arrow3", "sizes": "512x512", "type": "image/png"}, {"src": "/assets/icon-maskable-512.png?v=arrow3", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}]}, indent=1))
 
 def seo_files():
     urls = "".join(f"<url><loc>{SITE}{p if p != '/' else '/'}</loc><lastmod>{m}</lastmod><priority>{pr:.1f}</priority></url>" for p, m, pr in PAGES)
@@ -753,7 +760,11 @@ def main():
     home(); platform_index(); specialties_index(); demo_page(); trial_page(); pricing_page(); switch_page(); company_page(); try_page()
     legal("/privacy", "Privacy policy"); legal("/terms", "Terms of service")
     for c in CATEGORIES: category(c)
-    for s in SPECIALTIES: specialty(s)
+    import devices
+    for s in SPECIALTIES:
+        devices.PRACTICE[0] = PRACTICE_TYPE.get(s["slug"], "primary-care")
+        specialty(s)
+    devices.PRACTICE[0] = None
     more.build(globals())
     blog_index()
     for p in POSTS: blog_post(p)

@@ -1,12 +1,12 @@
 """Site content for the Arrow marketing site. Sample copy."""
 
-BRAND = "Arrow"
+BRAND = "Arrow AI"
 
-HEADLINE = "From chaos to clarity, on one patient record."
-HEADLINE_LINES = ["From chaos to clarity,", "on one patient record."]
+HEADLINE = "Welcome to the new era of medical software"
+HEADLINE_LINES = ["Welcome to the new era", "of medical software"]
 KICKER = "Then bill it and text them from the same chart."
-SUBHEAD = ("Arrow puts the chart, the inbox, the schedule and the billing office on one patient record, "
-           "with AI doing the typing, coding and follow-up in between.")
+TAGLINE = "The AI operating system for medical practices. Your chart, claims, calls and patient messages, on one record."
+SUBHEAD = "Arrow is the AI operating system that writes notes, processes claims, and gives you hours back every day."
 
 OFFERS = [
     ("Live walkthrough", "A product expert shows Arrow on your own workflows."),

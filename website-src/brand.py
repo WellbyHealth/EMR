@@ -15,8 +15,15 @@ _n = [0]
 def _grad(uid):
     return f'<defs><linearGradient id="ag{uid}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{G1}"/><stop offset=".55" stop-color="{G2}"/><stop offset="1" stop-color="{G3}"/></linearGradient></defs>'
 SKY = "#5B7BF0"
+MARK_BLUE = "#4A6AE8"  # the bare arrow, no tile (Dec 2026)
+# The same arrowhead scaled to fill the 64x64 box (2 units of air top and bottom), so the bare mark reads at tab size.
+def _fill_pts(pad=2.0, box=64.0):
+    k = (box - 2 * pad) / 36.0
+    return [(box / 2 + (x - 32) * k, pad + (y - 13.5) * k) for x, y in MARK_PTS]
+MARK_FILL_PTS = _fill_pts()
+MARK_FILL_D = "M" + "L".join(f"{x:.2f} {y:.2f}" for x, y in MARK_FILL_PTS) + "Z"
 def _tile(uid):
-    return f'<rect width="64" height="64" rx="15" fill="{SKY}"/><path fill="#fff" d="{MARK_D}"/>'
+    return f'<path fill="{MARK_BLUE}" d="{MARK_FILL_D}"/>'
 
 FONT = "/usr/share/fonts/opentype/inter/InterDisplay-SemiBold.otf"
 
@@ -32,17 +39,14 @@ def logo_html():
     return icon_svg() + word_svg()
 
 FAVICON_SVG = f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">{_tile("f")}</svg>'
-LOGO_SVG = f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {64 + 18 + int(64 * WORD_W / WORD_H * .8)} 64">{_tile("l")}<g transform="translate(82 6) scale({64*.8/WORD_H:.6f}) translate(-13 1692)"><path fill="{INK}" d="{WORD_D}"/></g></svg>'
+LOGO_SVG = f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {64 + 14 + int(64 * WORD_W / WORD_H * .8)} 64">{_tile("l")}<g transform="translate(78 6) scale({64*.8/WORD_H:.6f}) translate(-13 1692)"><path fill="{INK}" d="{WORD_D}"/></g></svg>'
 
-def draw_icon(im, x, y, n, radius=.234):
-    """Paste the app icon (n x n) onto a PIL image: sky tile, white arrowhead."""
-    from PIL import Image, ImageDraw, ImageFont
+def draw_icon(im, x, y, n, radius=None, pad=2.0):
+    """Paste the bare arrow (n x n box, transparent around it) onto a PIL image. pad is in 64ths of the box."""
+    from PIL import Image, ImageDraw
     S = n * 4
-    hx = lambda h: tuple(int(h[i:i + 2], 16) for i in (1, 3, 5))
-    g = Image.new("RGBA", (S, S), hx(SKY) + (255,))
-    m = Image.new("L", (S, S), 0); ImageDraw.Draw(m).rounded_rectangle((0, 0, S - 1, S - 1), radius=int(S * radius), fill=255)
-    t = Image.new("RGBA", (S, S), (0, 0, 0, 0)); t.paste(g, (0, 0), m); d = ImageDraw.Draw(t)
-    d.polygon([(x0 * S / 64, y0 * S / 64) for x0, y0 in MARK_PTS], fill="white")
+    t = Image.new("RGBA", (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(t)
+    d.polygon([(x0 * S / 64, y0 * S / 64) for x0, y0 in _fill_pts(pad)], fill=MARK_BLUE)
     t = t.resize((n, n), Image.LANCZOS)
     im.paste(t, (int(x), int(y)), t)
 

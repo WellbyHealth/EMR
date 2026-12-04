@@ -102,6 +102,7 @@ for f in sorted(glob.glob("/tmp/ariya-cap/*.png")):
         for ow in FLAT[kind][1]:
             raw.resize((ow, round(raw.size[1] * ow / raw.size[0])), Image.LANCZOS).save(
                 os.path.join(OUT, f"{name}-{FLAT[kind][0]}-{ow}.webp"), "WEBP", quality=84, method=6)
+    if "--" in name: continue  # per-practice-type captures are only shown flat
     shot = raw.convert("RGBA").resize((w, h - bh), Image.LANCZOS)
     screen = Image.new("RGBA", bezel.size, (0, 0, 0, 0))
     screen.paste(bar(kind, w, bh), (x, y))

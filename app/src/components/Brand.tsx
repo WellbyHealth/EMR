@@ -1,23 +1,24 @@
-// Arrow brand marks: a sky blue rounded-square icon with a white arrowhead (an upward arrow with a notched base),
+// Arrow AI brand marks: the bare blue arrowhead (an upward arrow with a notched base, no tile since Dec 2026),
 // and the "Arrow" wordmark. Vectors from the brand kit (source website-src/brand.py).
 // No hooks here, so these render in server components and in share-card images too.
 
 /** The arrowhead mark, in the icon's 64x64 box. Same geometry as MARK_D in website-src/brand.py. */
 export const MARK_PATH = "M32 13.5L46.2 49.5L32 43.1L17.8 49.5Z";
+/** The same arrowhead scaled to fill the 64x64 box, used on its own as the logo mark. Same as MARK_FILL_D in brand.py. */
+export const MARK_FILL_PATH = "M32.00 2.00L55.67 62.00L32.00 51.33L8.33 62.00Z";
 /** "Arrow" wordmark outlines (Inter Display SemiBold, font units). */
 export const WORD_PATH = "M13 0H297L419 -356H997L1116 0H1407L877 -1490H545ZM493 -573 565 -783C610 -920 655 -1063 711 -1251C767 -1063 811 -920 855 -783L925 -573ZM1532 0H1784V-598C1784 -763 1877 -846 1997 -846C2047 -846 2097 -841 2116 -838V-1062C2096 -1064 2068 -1066 2034 -1066C1898 -1066 1817 -1002 1778 -881H1775V-1056H1532ZM2272 0H2524V-598C2524 -763 2617 -846 2737 -846C2787 -846 2837 -841 2856 -838V-1062C2836 -1064 2808 -1066 2774 -1066C2638 -1066 2557 -1002 2518 -881H2515V-1056H2272ZM3460 24C3771 24 3981 -199 3981 -527C3981 -855 3771 -1080 3460 -1080C3149 -1080 2939 -855 2939 -527C2939 -199 3149 24 3460 24ZM3460 -187C3297 -187 3194 -316 3194 -527C3194 -739 3298 -869 3460 -869C3621 -869 3725 -738 3725 -527C3725 -317 3622 -187 3460 -187ZM4356 0H4616L4746 -440C4775 -538 4801 -641 4827 -744C4854 -641 4880 -538 4908 -440L5036 0H5298L5625 -1056H5357L5248 -655C5215 -530 5184 -396 5154 -265C5121 -396 5089 -530 5055 -655L4944 -1056H4711L4599 -655C4564 -529 4532 -394 4499 -263C4467 -394 4437 -529 4404 -655L4295 -1056H4030Z";
 /** Wordmark box: 1918 units tall, capitals centred vertically so it lines up with the icon. */
 export const WORD_VIEWBOX = "13 -1692 5612 1918";
 export const WORD_RATIO = 5612 / 1918;
-export const BRAND = { tile: "#5B7BF0", ink: "#1C2340", cream: "#EDF2FB", paper: "#F6F8FC", sky: "#9DB8FF", lavender: "#C9B6F5", pink: "#FFB8D2" };
+export const BRAND = { mark: "#4A6AE8", tile: "#5B7BF0", ink: "#1C2340", cream: "#EDF2FB", paper: "#F6F8FC", sky: "#9DB8FF", lavender: "#C9B6F5", pink: "#FFB8D2" };
 /** Same blend as a CSS background, for places that can't use SVG gradients. */
 export const BRAND_GRADIENT = `linear-gradient(135deg, ${BRAND.sky} 0%, ${BRAND.lavender} 55%, ${BRAND.pink} 100%)`;
 
 export function BrandIcon({ size = 32, title }: { size?: number; title?: string }) {
   return (
     <svg width={size} height={size} viewBox="0 0 64 64" role={title ? "img" : undefined} aria-label={title} aria-hidden={title ? undefined : true}>
-      <rect width="64" height="64" rx="15" fill={BRAND.tile} />
-      <path fill="#fff" d={MARK_PATH} />
+      <path fill={BRAND.mark} d={MARK_FILL_PATH} />
     </svg>
   );
 }
@@ -34,7 +35,7 @@ export function Wordmark({ height = 24, color = BRAND.ink }: { height?: number; 
 /** Icon + wordmark lockup, proportioned like the site (34px icon next to a 27px-tall wordmark). */
 export function BrandLogo({ size = 30, color }: { size?: number; color?: string }) {
   return (
-    <span style={{ display: "inline-flex", alignItems: "center", gap: Math.round(size * 0.26) }} aria-label="Arrow" role="img">
+    <span style={{ display: "inline-flex", alignItems: "center", gap: Math.round(size * 0.26) }} aria-label="Arrow AI" role="img">
       <BrandIcon size={size} />
       <Wordmark height={Math.round(size * 0.79)} color={color} />
     </span>

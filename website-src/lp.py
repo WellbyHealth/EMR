@@ -222,16 +222,16 @@ def hero(headline):
                                            ("rcm", "RCM", "Revenue cycle management", "Eligibility at booking, claims from the signed note, and every denial with an appeal drafted.", "rcm", "desert")]:
         three += (f'<a class="hx-l" href="/platform/{slug}"><span class="hx-lt"><b>{ab}</b><span>{full}</span></span><span class="hx-ld">{line}</span>'
                   f'<span class="hx-ph">{land(ph, "(max-width: 900px) 94vw, 480px")}<span class="shot win">{screen_img(shot, "web", "(max-width: 900px) 94vw, 520px")}</span></span></a>')
-    badges = "".join(f'<li>{chk}{b}</li>' for b in ["14-day free trial", "Free data migration", "Built for 42 specialties"])
+    badges = "".join(f'<li>{chk}{b}</li>' for b in ["14-day free trial", "Free data migration", "Built with clinicians"])
     return f'''<section class="hx"><p class="hx-ann"><a href="/switch"><b>Switching EHRs?</b> We move your charts, balances and schedule for free{arr}</a></p>
 <div class="hx-panel"><div class="hx-c">
-<a class="hx-new" href="/specialties/asc"><span>New</span>Surgery center workflows{arr}</a>
 <h1 class="hx-h1">{lines}</h1>
 <p class="hx-sub">{E(SUBHEAD)}</p>
 <div class="hx-btns"><a class="hx-b1" href="/demo">Book a demo{arr}</a><a class="hx-b2" href="/pricing">See pricing</a></div>
 <p class="hx-call"><a href="/demo?callback=1"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.2 2.5l1.6 3-1.3 1.2a7 7 0 003.8 3.8l1.2-1.3 3 1.6-.6 2.4c-5.6.2-10.6-4.8-10.4-10.4z"/></svg>Prefer a call? Ask us to call you back</a></p>
 <ul class="hx-badges">{badges}</ul></div>
-<div class="hx-three">{three}</div>
+<div class="hx-stage"><div class="hx-win"><div class="hx-bar"><i></i><i></i><i></i><span>app.runonarrow.com</span></div><img src="/img/app/hero-chart-1200.webp" srcset="/img/app/hero-chart-1200.webp 1200w, /img/app/hero-chart-1800.webp 1800w" sizes="(max-width: 900px) 94vw, 1220px" width="3440" height="2080" alt="Arrow AI: a patient's chart with the full app menu, a signed visit note, the problem list, medications and a lab result to review" fetchpriority="high" decoding="async"></div>
+<div class="hx-phone">{screen_img("today", "mob", "(max-width: 900px) 70vw, 250px")}</div></div>
 </div><p class="hx-note">Real Arrow screens with sample data.</p></section>'''
 
 def hero_tour(headline):
@@ -290,7 +290,7 @@ def open_panel():
             f'<span class="op-n">{tag("4 on", "ok", "check")}</span></div><ul>{rows}</ul></div></div>')
 
 def newway(pg):
-    h = ('<div class="lp-head"><p class="eyebrow">The new way</p><h2>Meet Arrow. We started with the chart and built the practice around it. '
+    h = ('<div class="lp-head"><p class="eyebrow">The new way</p><h2>Meet Arrow AI. We started with the chart and built the practice around it. '
          '<span class="mute">CRM, EHR and revenue cycle on one record, from the first call to the final payment.</span></h2></div>')
     flex = ('<div class="lp-head split lp-open"><h2>And open by design.</h2>'
             '<p class="lp-osub">Arrow is built API-first, so the tools your practice already uses can connect to the same patient record. '
@@ -443,4 +443,30 @@ def faq(items):
     return f'''<section class="lp lp-faq" data-nav-dark><div class="sx-sec sx-faq"><h2>Questions</h2><div class="faq">{items}</div></div></section>'''
 
 def home(pgrid, mess_html, n_spec, faq_html="", stack_html=""):
-    return (hero(HEADLINE_LINES) + oldway(mess_html) + newway(pgrid) + stack_html + types(n_spec) + why() + proof() + (faq(faq_html) if faq_html else "") + close())
+    return (hero(HEADLINE_LINES) + oldway(mess_html) + newway(pgrid) + stack_html + manifesto() + types(n_spec) + why() + proof() + (faq(faq_html) if faq_html else "") + close())
+
+# Manifesto: five beats, each a large statement revealed word by word on scroll, then a normal paragraph.
+# Every claim here is true of Arrow today (see showcase.LAYER_DESC); keep it that way when editing.
+MANIFESTO = [
+    ("Most practices are held together by people copying data from one system to the next.",
+     "The schedule lives in one product and the chart in another. A scribe was added on top last year, billing runs through a service you reach by email, and the phone line takes messages. None of them were designed to share a record, so your staff become the integration, retyping names, dates and codes from screen to screen."),
+    ("Every copy costs a minute. The minutes turn into evenings.",
+     "Notes get finished after the kids are asleep. Claims wait because nobody had time to key them, and balances sit because nobody had time to chase them. It never shows up as a line on a report. It shows up as burnout, slower cash, and less attention for the patient in the room."),
+    ("Clinicians should spend their judgment on patients, not on software.",
+     "So Arrow takes the repetitive work and leaves the decisions with people. The scribe drafts the note, codes are suggested from it, and replies are drafted for your team to send. Nothing Arrow adds to a chart is filed until a clinician signs it."),
+    ("So we built one system where there used to be five.",
+     "Arrow puts the EHR, the revenue cycle and the patient CRM on a single record. The visit becomes the note, the signed note becomes the claim, and the follow-up text lands on the same timeline. Eligibility checks, an AI receptionist that books visits, and prescriptions and refills sent from the chart all live in that same system, with nothing to retype between them."),
+    ("You take care of the patient. Arrow takes care of the rest.",
+     "The calls, the notes, the codes, the claims and the follow-ups are ours to carry. What stays with you is the part only a clinician can give: attention, judgment and reassurance. That is the practice we are building for, and we are only getting started."),
+]
+
+def manifesto():
+    beats = ""
+    for i, (big, para) in enumerate(MANIFESTO):
+        ws = big.split()
+        words = " ".join(f'<span style="--i:{k}">{E(w)}</span>' for k, w in enumerate(ws))
+        beats += f'<div class="mf-b" data-mf style="--n:{len(ws)}"><h2 class="mf-s">{words}</h2><p class="mf-p">{E(para)}</p></div>'
+    return (f'<section class="mf" aria-label="Why we built Arrow"><div class="mf-w"><p class="mf-eye">Why we built Arrow</p>{beats}'
+            '<p class="mf-sig">The Arrow AI team</p>'
+            '<div class="mf-cta"><p>See Arrow on your own workflows in a short live walkthrough.</p>'
+            f'<a class="lbtn" href="/demo">Book a demo{ARROW}</a></div></div></section>')

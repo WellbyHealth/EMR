@@ -573,3 +573,25 @@ document.querySelectorAll('[data-agents]').forEach(el => {
   addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(set); }, { passive: true });
   addEventListener('resize', set); set();
 })();
+// manifesto: each beat's statement lights up word by word as it crosses the viewport, then its paragraph fades in
+(() => {
+  const beats = [...document.querySelectorAll('[data-mf]')];
+  if (!beats.length) return;
+  const RMf = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const all = () => beats.forEach(b => { b.querySelectorAll('.mf-s span').forEach(w => w.style.setProperty('--o', 1)); b.style.setProperty('--pp', 1); });
+  if (RMf) return all();
+  const parts = beats.map(b => [b, [...b.querySelectorAll('.mf-s span')]]);
+  let raf = 0;
+  const tick = () => {
+    raf = 0; const vh = innerHeight;
+    parts.forEach(([b, ws]) => {
+      const s = b.querySelector('.mf-s').getBoundingClientRect(), n = ws.length;
+      const p = Math.min(1, Math.max(0, (vh * .9 - s.top) / (vh * .5)));
+      ws.forEach((w, i) => w.style.setProperty('--o', Math.min(1, Math.max(.14, (p * (n + 2) - i) / 2))));
+      b.style.setProperty('--pp', p >= .95 ? 1 : 0);
+    });
+  };
+  addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(tick); }, { passive: true });
+  addEventListener('resize', () => { if (!raf) raf = requestAnimationFrame(tick); });
+  tick();
+})();
