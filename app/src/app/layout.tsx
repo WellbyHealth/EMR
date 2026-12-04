@@ -15,16 +15,16 @@ const DESCRIPTION = "Charting with an AI scribe, scheduling, inbox, billing, pay
 
 export const metadata: Metadata = {
   metadataBase: new URL(host ? `https://${host}` : "http://localhost:3000"),
-  title: { default: "Arrow", template: "%s · Arrow" },
+  title: { default: "Arrow AI", template: "%s · Arrow AI" },
   description: DESCRIPTION,
-  applicationName: "Arrow",
+  applicationName: "Arrow AI",
   robots: { index: false, follow: false },
-  openGraph: { type: "website", siteName: "Arrow", title: "Arrow: your whole practice, under one roof", description: DESCRIPTION },
-  twitter: { card: "summary_large_image", title: "Arrow: your whole practice, under one roof", description: DESCRIPTION },
+  openGraph: { type: "website", siteName: "Arrow AI", title: "Arrow AI: your whole practice, under one roof", description: DESCRIPTION },
+  twitter: { card: "summary_large_image", title: "Arrow AI: your whole practice, under one roof", description: DESCRIPTION },
   icons: {
-    apple: [{ url: "/icons/apple-touch-icon.png?v=arrow2", sizes: "180x180" }],
+    apple: [{ url: "/icons/apple-touch-icon.png?v=arrow3", sizes: "180x180" }],
   },
-  appleWebApp: { capable: true, title: "Arrow", statusBarStyle: "default" },
+  appleWebApp: { capable: true, title: "Arrow AI", statusBarStyle: "default" },
   formatDetection: { telephone: false, email: false, address: false },
 };
 

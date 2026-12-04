@@ -5,6 +5,7 @@ capture_app.cjs captures the screens from the Arrow app with its built-in fictio
 capture_app.py composites them into the bezels in website-src/bezels/ and writes website/img/app/.
 Each image is a finished device with the screen inside, on a transparent background.
 """
+import os
 from html import escape as E
 
 # capture viewport and the widths written to /img/app/<name>-<kind>-<w>.webp
@@ -32,12 +33,20 @@ ALT = {
     "book": "the patient app booking screen: pick a provider, then a day and time",
 }
 
+# Practice type of the page being built (set by build.py for specialty pages). When the app was captured in that
+# type (files named <screen>--<type>-<kind>-<w>.webp), those screens are used, so the sidebar and sample patients fit.
+PRACTICE = [None]
+_IMG = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "website", "img", "app")
+
 def screen_img(name, kind, sizes, eager=False):
     w, h, ws = KIND[kind]
+    base = name
+    if PRACTICE[0] and os.path.exists(os.path.join(_IMG, f"{name}--{PRACTICE[0]}-{kind}-{ws[0]}.webp")):
+        name = f"{name}--{PRACTICE[0]}"
     srcset = ", ".join(f"/img/app/{name}-{kind}-{x}.webp {x}w" for x in ws)
     load = 'fetchpriority="high"' if eager else 'loading="lazy"'
     return (f'<img src="/img/app/{name}-{kind}-{ws[0]}.webp" srcset="{srcset}" sizes="{sizes}" '
-            f'width="{w}" height="{h}" alt="Arrow{" on " + DEVICE[kind] if kind in DEVICE else ""}: {E(ALT[name])}" {load} decoding="async">')
+            f'width="{w}" height="{h}" alt="Arrow{" on " + DEVICE[kind] if kind in DEVICE else ""}: {E(ALT[base])}" {load} decoding="async">')
 
 def laptop(name, sizes="(max-width: 900px) 92vw, 760px", cls="", eager=False):
     return f'<div class="dv dv-lap {cls}">{screen_img(name, "d", sizes, eager)}</div>'

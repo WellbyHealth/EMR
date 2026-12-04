@@ -5,6 +5,7 @@ const { chromium } = require('playwright');
 // PNGs go to /tmp/ariya-cap; capture_app.py writes the WebP sizes into website/img/app/.
 const B = process.env.ARIYA_APP || 'http://localhost:3100';
 const OUT = '/tmp/ariya-cap';
+const SPEC = process.env.SPEC || '';  // practice type to capture (e.g. dermatology); its files are named <screen>--<type>
 require('fs').mkdirSync(OUT, { recursive: true });
 const sizes = {d:[1512,956,2], t:[1376,1008,2], m:[402,812,3], i:[1600,874,2.8], s:[1600,874,3.2]};  // device screen minus the menu or status bar capture_app.py draws
 const shots = {
@@ -25,8 +26,8 @@ const only = process.argv[2] && process.argv[2] !== 'all' ? process.argv[2] : nu
     for (const [name,[path,act]] of Object.entries(shots)) {
       if (only && name!==only) continue;
       if (name==='surgery') await p.clock.setFixedTime(new Date('2026-12-03T10:20:00'));
-      try { await p.goto(B+path,{waitUntil:'networkidle'}); await p.waitForTimeout(800); if (act) await act(p);
-        await p.screenshot({path:`${OUT}/${name}-${k}.png`}); } catch(e){ console.log('err',name,k,e.message.slice(0,120)); }
+      try { await p.goto(B+path+(SPEC && name!=='surgery' ? (path.includes('?')?'&':'?')+'specialty='+SPEC : ''),{waitUntil:'networkidle'}); await p.waitForTimeout(800); if (act) await act(p);
+        await p.screenshot({path:`${OUT}/${name}${SPEC?'--'+SPEC:''}-${k}.png`}); } catch(e){ console.log('err',name,k,e.message.slice(0,120)); }
     }
     await ctx.close();
   }

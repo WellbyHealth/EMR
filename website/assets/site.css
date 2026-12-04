@@ -2917,3 +2917,22 @@ main .btn-ghost:hover{border-color:rgba(62,91,216,.4);color:var(--ariya-action)}
   .hx-panel{max-width:none;border-radius:0;clip-path:inset(0 var(--hx-i,16px) round var(--hx-r,28px))}
 }
 @media (min-width:761px) and (prefers-reduced-motion:no-preference){.hx-three{transform:scale(var(--hx-s,.94));transform-origin:50% 0;will-change:transform}}
+/* hero: one wide app window with the phone over its corner (the three layer windows live in the section below) */
+@media (min-width:761px) and (prefers-reduced-motion:no-preference){.hx-stage{transform:scale(var(--hx-s,.94));transform-origin:50% 0}}
+.hx-panel .hx-stage{max-width:1280px;margin:64px auto 0}
+.hx-phone{bottom:-1px}
+@media (max-width:760px){.hx-panel .hx-stage{margin-top:40px}}
+/* manifesto: five beats, large statement revealed word by word, then a paragraph */
+.mf{background:#fff;padding:140px 24px 120px}
+.mf-w{max-width:880px;margin:0 auto}
+.mf-eye{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#4A6AE8;margin:0 0 48px}
+.mf-b{margin:0 0 120px}
+.mf-s{font-size:clamp(32px,4.4vw,56px);line-height:1.12;letter-spacing:-.035em;font-weight:600;color:var(--lp-ink,#0b1220);margin:0 0 32px}
+.mf-s span{opacity:var(--o,.14);transition:opacity .15s linear}
+.mf-p{font-size:19px;line-height:1.65;color:#4b5565;max-width:680px;margin:0;opacity:var(--pp,0);transform:translateY(calc((1 - var(--pp,0)) * 14px));transition:opacity .3s,transform .3s}
+.mf-sig{font-size:15px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#0b1220;margin:-40px 0 56px}
+.mf-sig::before{content:"";display:inline-block;width:28px;height:2px;background:#4A6AE8;vertical-align:middle;margin-right:12px}
+.mf-cta{display:flex;align-items:center;gap:24px;flex-wrap:wrap;padding-top:32px;border-top:1px solid #e6e9ef}
+.mf-cta p{font-size:19px;margin:0;color:#0b1220;font-weight:500;flex:1 1 320px}
+@media (max-width:760px){.mf{padding:88px 20px 80px}.mf-b{margin-bottom:80px}.mf-p{font-size:17px}.mf-sig{margin-top:-24px}}
+@media (prefers-reduced-motion:reduce){.mf-s span{opacity:1}.mf-p{opacity:1;transform:none}}
