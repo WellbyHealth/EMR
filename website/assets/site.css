@@ -3274,3 +3274,4 @@ main .lbtn:hover,main .btn-cta:hover{background:#2A3350;border-color:#2A3350}
 .lh-h1{font-size:clamp(36px,4.2vw,56px)}
 .lh-c{padding-top:clamp(132px,19vh,176px)}
 @media (max-width:760px){.lh-c{padding-top:112px}}
+.cl-stage{overflow:clip}
