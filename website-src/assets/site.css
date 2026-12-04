@@ -3262,3 +3262,15 @@ main .lbtn:hover,main .btn-cta:hover{background:#2A3350;border-color:#2A3350}
 @media (max-width:760px){.lp-close .frame{padding:88px 20px 0}.lc-art{height:220px;margin-top:-10px}.sx-head{margin-bottom:28px}}
 .lh-h1{font-weight:500;letter-spacing:-.035em}
 .frame{border-left-color:transparent;border-right-color:transparent}.lp::after{display:none}
+/* Hero in Fernand's manner (Dec 4, Yaniv): no dotted grid or glow, a soft sky wash, a calmer headline */
+.lh{background:linear-gradient(180deg,#EAF1FC 0,#F4F7FD 380px,#fff 760px)}
+.lh::before,.lh::after{display:none}
+.lh-h1{font-size:clamp(38px,4.6vw,62px);font-weight:500;letter-spacing:-.03em;line-height:1.08}
+.lh-sub{font-size:clamp(17px,1.35vw,19px);margin-top:22px}
+/* Logo: explicit sizes so no engine can collapse the inline SVGs */
+.hdr .logo{flex:none;min-width:max-content}
+.logo .mk,.hdr .logo .mk{flex:none;width:28px;height:28px;display:block}
+.logo .wm,.hdr .logo .wm{flex:none;width:64px;height:22px;display:block;overflow:visible}
+.lh-h1{font-size:clamp(36px,4.2vw,56px)}
+.lh-c{padding-top:clamp(132px,19vh,176px)}
+@media (max-width:760px){.lh-c{padding-top:112px}}
