@@ -112,7 +112,7 @@ def build(g):
 <section class="band"><div class="wrap"><div class="rs">
 <div><h2 class="rs-h">Today: {len(STACK)} tools</h2><ul class="rs-tools">{tiles}</ul></div>
 <div class="rs-arrow" aria-hidden="true"><span></span></div>
-<div><h2 class="rs-h">With {BRAND}: one platform</h2><div class="rs-roof"><div class="rs-top">{BRAND}<small>One login for the team</small></div><div class="rs-mods">{mods}</div></div></div>
+<div><h2 class="rs-h">With {BRAND}: one platform</h2><div class="rs-roof"><div class="rs-top">{BRAND}<small>One record for the whole team</small></div><div class="rs-mods">{mods}</div></div></div>
 </div></div></section>
 <section class="band cream"><div class="wrap"><div class="shead"><h2>Why one record matters more than one invoice</h2><p class="lead">Bundling separate products behind one bill doesn't remove the re-keying. These are the things to test in any all-in-one demo.</p></div>
 <div class="grid g3">{"".join(f'<div class="wcard"><span class="ico">{i+1}</span><h3 class="h4">{E(t)}</h3><p>{E(d)}</p></div>' for i, (t, d) in enumerate([("Codes flow from note to claim", "Sign the note and the claim is already built, with no copy and paste."), ("One timeline per patient", "Visits, texts, calls, payments and orders appear in one place."), ("One login and permission model", "Planned for launch: one login, roles and one audit log for the whole team."), ("Products dispensed from the chart", "Protocols go straight to checkout and auto-ship."), ("Money next to the medicine", "Vendor bills, cards and budgets sit beside revenue."), ("Questions across everything", "Ask about the chart and the money in one sentence.")]))}</div></div></section>{ctaband()}'''

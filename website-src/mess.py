@@ -82,5 +82,5 @@ def mess(screen, shot="today"):
 <div class="cl" data-collapse data-wait="5200">
 <div class="cl-seg" role="group" aria-label="Compare"><button type="button" class="cl-b" data-s="0" aria-pressed="true">Today</button><button type="button" class="cl-b" data-s="1" aria-pressed="false">With Arrow</button></div>
 <div class="cl-stage mx-stage">{lines}{"".join(parts)}<div class="cl-win mx-one">{screen(shot, "(max-width: 900px) 92vw, 760px")}</div></div>
-<ul class="cl-out" aria-label="With Arrow"><li>One login for the whole team</li><li>One chart per patient</li></ul>
+<ul class="cl-out" aria-label="With Arrow"><li>One chart per patient</li><li>Nothing typed twice</li></ul>
 </div></div></section>'''
