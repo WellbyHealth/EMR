@@ -632,7 +632,7 @@ def releases_page():
     out = "".join(f'<h2>{datetime.date.fromisoformat(d).strftime("%B %-d, %Y")}</h2><ul>' + "".join(f'<li><span class="sh-tag sh-{g.lower()}">{g}</span>{E(t)}</li>' for g, t in items) + "</ul>" for d, items in days.items())
     lead = f"What changed in Arrow, newest first. {st['count']} releases since {st['since'].strftime('%B %-d')}; the notable ones are listed here."
     body = f'''<section class="sx-hero sx-hero-solo"><div class="sx-hc"><p class="sx-eye">Release notes</p><h1 class="sx-h1">What we shipped</h1><p class="sx-sub">{E(lead)}</p></div></section>
-<section class="rel">{out}<p class="note" style="margin-top:40px">Have a request? <a href="/company#contact">Tell us what's missing</a>.</p></section>'''
+<section class="rel">{out}<p class="note" style="margin-top:40px">Have a request? <a href="mailto:hello@runonarrow.com?subject=Feature%20request">Tell us what's missing</a>.</p></section>'''
     page("/releases", f"Release notes | {BRAND}", body, lead, crumbs=[("Release notes", "/releases")], priority=0.5)
 
 APP_DEMO_URL = os.environ.get("APP_DEMO_URL", "https://app.runonarrow.com/").strip()  # public demo deployment of the real app, once approved
