@@ -215,20 +215,12 @@ def hero(headline):
     lines = "".join(f'<span class="ln" style="--i:{i}">{E(l)}</span>' for i, l in enumerate(headline))
     chk = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg>'
     arr = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 4l4 4-4 4"/></svg>'
-    from devices import land
-    three = ""
-    for slug, ab, full, line, shot, ph in [("ehr", "EHR", "Electronic health record", "The scribe drafts the note and the codes. Nothing is filed until a clinician signs.", "visit", "sierra"),
-                                           ("crm", "CRM", "Patient relationship management", "Texts, calls, voicemail, email and portal in one inbox per patient. AI answers after hours.", "inbox", "hills"),
-                                           ("rcm", "RCM", "Revenue cycle management", "Eligibility at booking, claims from the signed note, and every denial with an appeal drafted.", "rcm", "desert")]:
-        three += (f'<a class="hx-l" href="/platform/{slug}"><span class="hx-lt"><b>{ab}</b><span>{full}</span></span><span class="hx-ld">{line}</span>'
-                  f'<span class="hx-ph">{land(ph, "(max-width: 900px) 94vw, 480px")}<span class="shot win">{screen_img(shot, "web", "(max-width: 900px) 94vw, 520px")}</span></span></a>')
     badges = "".join(f'<li>{chk}{b}</li>' for b in ["14-day free trial", "Free data migration", "Built with clinicians"])
-    return f'''<section class="hx"><p class="hx-ann"><a href="/switch"><b>Switching EHRs?</b> We move your charts, balances and schedule for free{arr}</a></p>
+    return f'''<section class="hx">
 <div class="hx-panel"><div class="hx-c">
 <h1 class="hx-h1">{lines}</h1>
 <p class="hx-sub">{E(SUBHEAD)}</p>
-<div class="hx-btns"><a class="hx-b1" href="/demo">Book a demo{arr}</a><a class="hx-b2" href="/pricing">See pricing</a></div>
-<p class="hx-call"><a href="/demo?callback=1"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.2 2.5l1.6 3-1.3 1.2a7 7 0 003.8 3.8l1.2-1.3 3 1.6-.6 2.4c-5.6.2-10.6-4.8-10.4-10.4z"/></svg>Prefer a call? Ask us to call you back</a></p>
+<div class="hx-btns"><a class="hx-b1" href="/demo">Book a demo{arr}</a></div>
 <ul class="hx-badges">{badges}</ul></div>
 <div class="hx-stage"><div class="hx-win"><div class="hx-bar"><i></i><i></i><i></i><span>app.runonarrow.com</span></div><img src="/img/app/hero-chart-1200.webp" srcset="/img/app/hero-chart-1200.webp 1200w, /img/app/hero-chart-1800.webp 1800w" sizes="(max-width: 900px) 94vw, 1220px" width="3440" height="2080" alt="Arrow AI: a patient's chart with the full app menu, a signed visit note, the problem list, medications and a lab result to review" fetchpriority="high" decoding="async"></div>
 <div class="hx-phone">{screen_img("today", "mob", "(max-width: 900px) 70vw, 250px")}</div></div>
@@ -311,7 +303,7 @@ def types(n_spec):
     cards = "".join(f'<a class="ty" href="{u}"><div class="ty-m"><div class="ty-i">{screen_img(s, "web", "(max-width: 760px) 90vw, 400px")}</div></div><h3>{E(t)}{ARROW}</h3><p>{E(d)}</p></a>' for t, d, u, s in TYPES)
     return f'''<section class="lp lp-types"><div class="frame">
 <div class="lp-head split"><h2>Set up for the way your practice works.</h2><a class="lnk" href="/specialties">All {n_spec} specialties{ARROW}</a></div>
-<div class="ty-g">{cards}</div><p class="lp-cta"><a class="lbtn" href="/demo">Book a demo{ARROW}</a></p></div></section>'''
+<div class="ty-g">{cards}</div></div></section>'''
 
 def migr():
     rows = [("Export", "Charts, balances, appointments and documents from your current system"), ("Map", "Templates, fee schedules and payer settings matched to yours"),
@@ -437,13 +429,13 @@ def proof():
 def close(h="Run tomorrow's clinic day on Arrow."):
     return f'''<section class="lp lp-close" data-nav-dark><div class="frame"><h2>{E(h)}</h2>
 <p class="lp-close-s">See it on your own schedule, payers and templates in a live walkthrough.</p>
-<p><a class="lbtn ol" href="/demo">Book a demo{ARROW}</a></p><p class="lp-alt">or <a href="/trial">start a 14-day free trial</a></p></div></section>'''
+<p><a class="lbtn ol" href="/demo">Book a demo{ARROW}</a></p></div></section>'''
 
 def faq(items):
     return f'''<section class="lp lp-faq" data-nav-dark><div class="sx-sec sx-faq"><h2>Questions</h2><div class="faq">{items}</div></div></section>'''
 
 def home(pgrid, mess_html, n_spec, faq_html="", stack_html=""):
-    return (hero(HEADLINE_LINES) + oldway(mess_html) + newway(pgrid) + stack_html + manifesto() + types(n_spec) + why() + proof() + (faq(faq_html) if faq_html else "") + close())
+    return (hero(HEADLINE_LINES) + stack_html + manifesto() + types(n_spec) + (faq(faq_html) if faq_html else "") + close())
 
 # Manifesto: five beats, each a large statement revealed word by word on scroll, then a normal paragraph.
 # Every claim here is true of Arrow today (see showcase.LAYER_DESC); keep it that way when editing.
