@@ -5,7 +5,7 @@ BRAND = "Arrow AI"
 HEADLINE = "Welcome to the new era of medical software"
 HEADLINE_LINES = ["Welcome to the new era", "of medical software"]
 KICKER = "Then bill it and text them from the same chart."
-TAGLINE = "The AI operating system for medical practices. Your chart, claims, calls and patient messages, on one record."
+TAGLINE = "The AI-native practice management platform. One system in place of your EHR, phone system, billing and patient tools."
 SUBHEAD = "Arrow is the AI operating system that writes notes, processes claims, and gives you hours back every day."
 
 OFFERS = [
