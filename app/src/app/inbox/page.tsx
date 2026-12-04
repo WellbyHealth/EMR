@@ -369,7 +369,7 @@ export default function Inbox() {
       <div className="col ctx">
         {p && (
           <div style={{ padding: 18 }} className="stack s16">
-            <div className="row"><Avatar name={p.name} size="lg" /><div><div className="b">{p.name}</div><div className="tiny muted">{p.pet ? `${p.pet.breed} · Owner ${p.pet.owner}` : `${p.age}${p.sex} · ${p.phone}`}</div></div></div>
+            <div className="row"><Avatar name={p.name} patient={p} size="lg" /><div><div className="b">{p.name}</div><div className="tiny muted">{p.pet ? `${p.pet.breed} · Owner ${p.pet.owner}` : `${p.age}${p.sex} · ${p.phone}`}</div></div></div>
             <div className="list small">
               <div className="irow"><TIco tone="med" icon="shield" size={12} /><span className="muted grow">Plan</span><span>{p.membership ?? p.payer}</span></div>
               <div className="irow"><TIco tone="warn" icon="today" size={12} /><span className="muted grow">Next visit</span><span className={next ? "hv-t b" : ""}>{next ? `${date(next.start)} ${time(next.start)}` : "None"}</span></div>

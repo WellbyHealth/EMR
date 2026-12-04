@@ -266,7 +266,7 @@ export default function Visit({ params }: { params: Promise<{ id: string }> }) {
         </div>
         {/* Patient strip */}
         <div className="ws-strip">
-          <span className="row ws-who"><Avatar name={p.name} /><span><span className="b">{p.name}</span> <span className="muted small">{isVet ? `${p.pet!.species}, ${p.pet!.breed}, ${p.age}y, ${p.pet!.weightLb} lb` : `${p.age}${p.sex}`}</span></span></span>
+          <span className="row ws-who"><Avatar name={p.name} patient={p} /><span><span className="b">{p.name}</span> <span className="muted small">{isVet ? `${p.pet!.species}, ${p.pet!.breed}, ${p.age}y, ${p.pet!.weightLb} lb` : `${p.age}${p.sex}`}</span></span></span>
           {p.allergies.length ? p.allergies.map((a) => <span key={a} className="pill bad"><Icon name="alert" size={13} /> {a}</span>) : <span className="pill ok"><Icon name="shield" size={13} /> No known allergies</span>}
           {p.tags.filter((t) => t !== "New").map((t) => <span key={t} className="pill notec"><Icon name="tag" size={13} /> {t}</span>)}
           <span className="grow" />
