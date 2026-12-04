@@ -2,13 +2,14 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import { useStore } from "@/lib/store";
 import { useDialog } from "@/lib/useDialog";
 import { SPECIALTY_LIST, SPECIALTIES } from "@/lib/specialties";
 import type { SpecialtyId } from "@/lib/types";
 import { Icon } from "./Icon";
 import { AskDrawer } from "./AskDrawer";
+import { CommandBar, GO, useRecentPatient } from "./CommandBar";
 import { Avatar } from "./ui";
 import { BrandIcon, BrandLogo } from "@/components/Brand";
 
@@ -19,8 +20,8 @@ export function Shell({ children }: { children: React.ReactNode }) {
   const [menu, setMenu] = useState(false);
   // On phones and tablets the menu opens as a drawer, so it behaves like a dialog while open.
   const menuRef = useDialog<HTMLElement>(() => setMenu(false), menu);
-  const [q, setQ] = useState("");
-  const [hl, setHl] = useState(0);
+  const [cmd, setCmd] = useState(false);
+  useRecentPatient();
   const cfg = SPECIALTIES[specialty];
   const unread = data.threads.filter((t) => t.status === "open" && t.unread).length;
   const denied = data.claims.filter((c) => c.status === "denied").length;
@@ -36,10 +37,21 @@ export function Shell({ children }: { children: React.ReactNode }) {
     });
   });
   useEffect(() => {
+    let gAt = 0;
     const onKey = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
         e.preventDefault();
-        document.getElementById("gsearch")?.focus();
+        setCmd((v) => !v);
+        return;
+      }
+      // "g" then a letter jumps to a screen, outside text fields.
+      const t = e.target as HTMLElement;
+      if (e.metaKey || e.ctrlKey || e.altKey || t.closest("input, textarea, select, [contenteditable=true], [role=dialog]")) return;
+      if (e.key === "g") { gAt = Date.now(); return; }
+      if (Date.now() - gAt < 1200) {
+        const hit = GO.find((x) => x.key === e.key.toLowerCase());
+        gAt = 0;
+        if (hit) { e.preventDefault(); router.push(hit.href); }
       }
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "j") {
         e.preventDefault();
@@ -48,13 +60,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [setAskOpen]);
-
-  const results = useMemo(() => {
-    const s = q.trim().toLowerCase();
-    if (!s) return [];
-    return data.patients.filter((p) => p.name.toLowerCase().includes(s) || p.pet?.owner.toLowerCase().includes(s) || p.phone.includes(s)).slice(0, 6);
-  }, [q, data.patients]);
+  }, [setAskOpen, router]);
 
   // Three groups in the order a day runs: the work that needs me, the people I care for, the practice as a business.
   // Setup and demo tools live in the workspace menu at the top, not beside daily work.
@@ -155,37 +161,11 @@ export function Shell({ children }: { children: React.ReactNode }) {
       <div className="main">
         <header className="top">
           <button className="btn ghost sm menu-btn" onClick={() => setMenu(true)} aria-label="Open menu"><Icon name="menu" /></button>
-          <div className="search">
+          <button className="search cmdk-open" onClick={() => setCmd(true)} aria-label="Search and commands" aria-keyshortcuts="Meta+K">
             <Icon name="search" />
-            <input
-              id="gsearch"
-              placeholder={`Search ${cfg.kind === "vet" ? "pets and owners" : cfg.patientWord + "s"}…`}
-              value={q}
-              onChange={(e) => { setQ(e.target.value); setHl(0); }}
-              onKeyDown={(e) => {
-                if (e.key === "ArrowDown") setHl((h) => Math.min(h + 1, results.length - 1));
-                if (e.key === "ArrowUp") setHl((h) => Math.max(h - 1, 0));
-                if (e.key === "Enter" && results[hl]) { router.push(`/patients/${results[hl].id}`); setQ(""); }
-                if (e.key === "Escape") setQ("");
-              }}
-              onBlur={() => setTimeout(() => setQ(""), 150)}
-              aria-label="Search"
-            />
+            <span className="ph">Search {cfg.kind === "vet" ? "pets and owners" : cfg.patientWord + "s"}, screens, actions…</span>
             <span className="kbd tiny muted">⌘K</span>
-            {results.length > 0 && (
-              <div className="results">
-                {results.map((p, i) => (
-                  <Link key={p.id} href={`/patients/${p.id}`} className={i === hl ? "hl" : ""} onClick={() => setQ("")}>
-                    <Avatar name={p.name} />
-                    <div>
-                      <div className="b">{p.name}</div>
-                      <div className="tiny muted">{p.pet ? `${p.pet.breed} · Owner ${p.pet.owner}` : `${p.age} · ${p.payer}`}</div>
-                    </div>
-                  </Link>
-                ))}
-              </div>
-            )}
-          </div>
+          </button>
           <div className="grow" />
           <span className="pill warn demo-pill" title="This is a demo with fictional sample data. Don't enter real patient information.">Demo<span className="demo-more"> · sample data</span></span>
           <button className="btn peri" onClick={() => setAskOpen(true)} aria-label="Ask Arrow">
@@ -207,6 +187,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
           <span>More</span>
         </button>
       </nav>
+      <CommandBar open={cmd} onClose={() => setCmd(false)} />
       <AskDrawer />
       <Toast />
     </div>
