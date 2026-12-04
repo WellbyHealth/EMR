@@ -70,6 +70,18 @@ function answerFromSnapshot(q: string, snap: string): string {
     for (let j = i + 1; j < lines.length && lines[j].startsWith("- "); j++) out.push(lines[j]);
     return out.join("\n");
   };
+  // Asked from a patient's chart: answer about that patient from the chart details the panel sends.
+  const pm = q.match(/^About the patient (.+?) \((.+?)\)\. ([\s\S]*)$/);
+  if (pm) {
+    const [, name, facts, ask] = pm;
+    const parts = facts.split("; ");
+    const f: Record<string, string> = {};
+    for (const x of parts.slice(1)) { const i = x.indexOf(":"); if (i > 0) f[x.slice(0, i).trim()] = x.slice(i + 1).trim(); else { const [k, ...v] = x.split(" "); f[k] = v.join(" "); } }
+    if (/message|draft/i.test(ask)) return `Hi ${name.split(" ")[0]}, this is the care team checking in. How have you been feeling since your last visit? Reply here or book a time in the app if anything has changed.`;
+    const out = [`${name}, ${parts[0]}.`, `Problems: ${f.problems ?? "none recorded"}.`, `Medications: ${f.meds ?? "none"}.`, `Allergies: ${f.allergies ?? "none"}.`, Number(f.balance) > 0 ? `Open balance of $${f.balance}; text-to-pay is one click from the chart.` : "No open balance."];
+    if (/gap/i.test(ask)) out.push("Care gaps to check: annual wellness, labs for each chronic condition, and age-based screenings. Live AI checks these against the full record.");
+    return out.join("\n");
+  }
   const ql = q.toLowerCase();
   if (/schedule|today|appointment|who.*(coming|seeing)/.test(ql)) return block("TODAY'S SCHEDULE");
   if (/denied|denial|claim|a\/r|ar\b|insurance/.test(ql)) return block("CLAIMS") || "This practice is cash-pay, so there are no insurance claims. Patient payments and memberships are on the Payments page.";
