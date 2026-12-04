@@ -165,13 +165,11 @@ export function LineChart({ data, name, compare, fmt = (v) => money(v), label, h
         {grid.map((g) => <line key={g} x1={X0} x2={X1} y1={g} y2={g} className="lc-grid" />)}
         <line x1={X0} x2={X1} y1={BASE} y2={BASE} className="lc-axis" />
         <g clipPath={`url(#r${uid})`}>
-          <g clipPath={`url(#c${uid})`} mask={`url(#m${uid})`} opacity=".32">
-            {Array.from({ length: Math.ceil((X1 - X0) / 7) + 1 }, (_, i) => <line key={i} x1={X0 + i * 7} x2={X0 + i * 7} y1={TOP} y2={BASE} stroke={`url(#g${uid})`} strokeWidth="1.4" />)}
+          <g clipPath={`url(#c${uid})`} mask={`url(#m${uid})`} opacity=".16">
+            <rect x={X0} y={TOP} width={X1 - X0} height={BASE - TOP} fill={`url(#g${uid})`} />
           </g>
           {cmp && <path d={cmp} className="lc-cmp" />}
-          <path d={line} fill="none" stroke={`url(#g${uid})`} strokeWidth="14" strokeOpacity=".14" strokeLinecap="round" />
-          <path d={line} fill="none" stroke={`url(#g${uid})`} strokeWidth="5" strokeOpacity=".3" strokeLinecap="round" />
-          <path d={line} fill="none" stroke={`url(#g${uid})`} strokeWidth="3" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
+          <path d={line} fill="none" stroke={`url(#g${uid})`} strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
         </g>
       </svg>
       {p > 0.002 && p < 0.999 && <span className="lc-pen" style={{ left: `${(fx / W) * 100}%`, top: `${(fy / H) * 100}%` }} />}

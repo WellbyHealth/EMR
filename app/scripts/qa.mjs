@@ -9,7 +9,7 @@ import { createRequire } from "node:module";
 import { mkdirSync, readFileSync } from "node:fs";
 
 const require = createRequire(import.meta.url);
-const { chromium } = require("playwright");
+const pw = require("playwright");
 
 const args = process.argv.slice(2);
 const BASE = args.find((a) => a.startsWith("http")) ?? "http://localhost:3100";
@@ -22,8 +22,12 @@ const SIZES = {
   phone: { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true },
   ipadPortrait: { viewport: { width: 820, height: 1180 }, isMobile: true, hasTouch: true },
   ipadLandscape: { viewport: { width: 1180, height: 820 }, isMobile: true, hasTouch: true },
+  laptop: { viewport: { width: 1280, height: 800 } },
   desktop: { viewport: { width: 1440, height: 900 } },
 };
+// --browser webkit runs Safari's engine at iPhone and iPad sizes (portrait and landscape), the way people use those devices.
+const ENGINE = args.includes("--browser") ? args[args.indexOf("--browser") + 1] : "chromium";
+if (ENGINE === "webkit") for (const k of ["laptop", "desktop"]) delete SIZES[k];
 const ROUTES = ["/", "/patients", "@patient", "@visit", "/inbox", "/results", "/schedule", "/schedule?tab=reminders", "/rcm", "/crm", "/pharmacy", "/finance", "/owner", "/settings", "/portal", "/portal?tab=book", "/onboarding", "/surgery", "/surgery?tab=prep", "/surgery?tab=cards", "/surgery?tab=implants", "@case", "/tracker"];
 
 // Accessibility scan (axe-core, WCAG 2.2 AA, serious and critical findings) at phone and desktop size, when axe-core is installed.
@@ -72,14 +76,17 @@ async function audit(page) {
   });
 }
 
-const browser = await chromium.launch();
+const browser = await pw[ENGINE].launch();
+console.log(`Engine: ${ENGINE}, sizes: ${Object.keys(SIZES).join(", ")}`);
 for (const spec of SPECIALTIES) {
   for (const [size, opts] of Object.entries(SIZES)) {
     const ctx = await browser.newContext(opts);
     const page = await ctx.newPage();
     const errors = [];
-    page.on("pageerror", (e) => errors.push(e.message));
-    page.on("console", (m) => { if (m.type() === "error" && !/favicon|Failed to load resource/.test(m.text())) errors.push(m.text()); });
+    // Safari reports a link prefetch (?_rsc=) that is cancelled when the page navigates away as an "access control" error; it is not a real failure.
+    const prefetchCancel = /_rsc=\S*.*access control checks/;
+    page.on("pageerror", (e) => { if (!prefetchCancel.test(e.message)) errors.push(e.message); });
+    page.on("console", (m) => { if (m.type() === "error" && !/favicon|Failed to load resource/.test(m.text()) && !prefetchCancel.test(m.text())) errors.push(m.text()); });
     await page.goto(`${BASE}/?specialty=${spec}`);
     await page.waitForSelector(".page, .portal, .ob", { timeout: 15000 });
     const pick = (sel) => page.evaluate((s) => document.querySelector(s)?.getAttribute("href"), sel);
