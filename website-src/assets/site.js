@@ -183,6 +183,23 @@ const alertBox = (form, text) => { let p = form.querySelector('.form-err'); if (
     root.style.setProperty('--stk-d', D / 1000 + 's');
     items.forEach((it, i) => it.querySelector('button').addEventListener('click', () => { auto = false; pick(i, false); }));
     new IntersectionObserver(([e]) => { vis = e.isIntersecting; if (vis) pick(cur, true); else { clearTimeout(t); items[cur].classList.remove('run'); } }, { threshold: .35 }).observe(root);
+    // sticky scroll version (home): the page scroll picks the layer, no timer
+    const sec = root.closest('.stk-scroll');
+    if (sec && !RMs) {
+      const wideS = matchMedia('(min-width:901px)');
+      const onScroll = () => {
+        if (!wideS.matches) return;
+        auto = false;
+        const r = sec.getBoundingClientRect(), span = r.height - innerHeight;
+        const p = Math.min(.999, Math.max(0, -r.top / span));
+        const i = Math.floor(p * items.length);
+        if (i !== cur) pick(i, false);
+      };
+      addEventListener('scroll', onScroll, { passive: true }); onScroll();
+      items.forEach((it, i) => it.querySelector('button').addEventListener('click', () => {
+        if (!wideS.matches) return; const r = sec.getBoundingClientRect();
+        scrollTo({ top: scrollY + r.top + (r.height - innerHeight) * (i + .5) / items.length, behavior: 'smooth' }); }));
+    }
   });
   document.querySelectorAll('[data-layers]').forEach(root => {
     const items = [...root.querySelectorAll('.lay-i')], screens = [...root.querySelectorAll('.lay-s')];

@@ -136,7 +136,7 @@ def footer():
 <div class="stack"><a class="logo" href="/" aria-label="{BRAND} home">{logo_html()}<span class="sr">{BRAND}</span></a><p style="font-size:20px;color:#d8d1c8;max-width:20ch">One system for the chart, the inbox and the billing office.</p></div>
 <div><h2 class="fh">Platform</h2><ul>{plat}<li><a href="/platform#features">All features</a></li><li><a href="/integrations">Integrations</a></li><li><a href="/switch">Switch to Arrow AI</a></li></ul></div>
 <div><h2 class="fh">Solutions</h2><ul>{sp}<li><a href="/specialties">All {len(SPECIALTIES)} specialties</a></li></ul></div>
-<div><h2 class="fh">Resources</h2><ul><li><a href="/blog">Blog</a></li><li><a href="/compare">Compare</a></li><li><a href="/roi">ROI calculator</a></li><li><a href="/replace-your-stack">What it replaces</a></li><li><a href="/try">Interactive demo</a></li><li><a href="/customers">Sample stories</a></li></ul></div>
+<div><h2 class="fh">Resources</h2><ul><li><a href="/blog">Blog</a></li><li><a href="/compare">Compare</a></li><li><a href="/roi">ROI calculator</a></li><li><a href="/replace-your-stack">What it replaces</a></li><li><a href="/try">Interactive demo</a></li><li><a href="/customers">Sample stories</a></li><li><a href="/releases">Release notes</a></li></ul></div>
 <div><h2 class="fh">Contact</h2><ul><li><a href="/demo">Book a demo</a></li><li><a href="/pricing">Pricing</a></li><li><a href="/trial">14-day free trial</a></li><li><a href="/company#contact">Contact us</a></li><li><a href="/company">About</a></li><li><a href="/security">Security and HIPAA</a></li></ul></div>
 <div class="legal"><span>© 2026 {BRAND}. Product screens show sample data. <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></span><span>HIPAA-ready · BAA with every workspace</span></div>
 </div></footer>'''
@@ -309,7 +309,7 @@ def home():
     steps = "".join(f'<div class="fcard"><span class="fnum">{n}</span><h3>{t}</h3><p>{d}</p></div>' for n, t, d in [("1", "Live walkthrough", "See Arrow on your own workflows with a product expert."), ("2", "We migrate your data", "Our team exports, maps and imports everything. Free."), ("3", "Go live on your date", "Training for every role, then one login for the whole practice.")])
     chips = "".join(f'<a class="chip" href="/specialties/{s["slug"]}">{E(s["name"])}</a>' for s in SPECIALTIES) + f'<a class="chip more" href="/specialties">All {len(SPECIALTIES)} specialties</a>'
     sizecards = "".join(f'<div class="fcard"><h3>{E(t)}</h3><p>{E(d)}</p></div>' for i, t, d in sizes)
-    body = lp.home(pgrid, mess(screen), len(SPECIALTIES), home_faq(), layers("The chart, the claim and the conversation.", "Three jobs that usually live in three systems. In Arrow they share one record, so a visit, its claim and the follow-up text are never typed twice.", ["ehr", "rcm", "crm"], "lyr-home"))
+    body = lp.home(pgrid, mess(screen), len(SPECIALTIES), home_faq(), stack("The chart, the claim and the conversation.", "Three jobs that usually live in three systems. In Arrow they share one record, so a visit, its claim and the follow-up text are never typed twice.", ["ehr", "rcm", "crm"], "stk-home stk-scroll"))
     soft = {"@context": "https://schema.org", "@type": "SoftwareApplication", "name": BRAND, "applicationCategory": "BusinessApplication", "applicationSubCategory": "Medical practice management and EHR software", "operatingSystem": "Web, iOS, Android", "url": SITE + "/", "description": TAGLINE, "publisher": {"@id": SITE + "/#org"},
             "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD", "description": "14-day free trial"}, "featureList": [c["name"] for c in CATEGORIES] + ["Agentic scheduling", "Free data migration"]}
     site_ld = {"@context": "https://schema.org", "@type": "WebSite", "name": BRAND, "url": SITE + "/", "publisher": {"@id": SITE + "/#org"}}
@@ -385,8 +385,6 @@ def category(c):
 <div class="sx-stage sx-photo">{land(CAT_PHOTO[slug], eager=True)}{screen(CAT_SHOT[slug][0], "(max-width: 900px) 94vw, 1100px", "win")}</div></section>
 <section class="sx-sec"><div class="sx-head"><h2>{E(name)}, feature by feature</h2><p>{E(rest) if rest else "Pick a feature to see it in the app."}</p></div>
 <div class="sx-tint">{fs.explorer([(E(n), E(d), FEAT_SHOT[slug][k]) for k, (n, d) in enumerate(c["features"])], screen, name + " features")}</div></section>
-<section class="sx-sec sx-row"><div><h3>Popular with</h3><p>Specialties that lean on {E(name.lower() if slug != "ehr" else "the EHR")} every day.</p></div>
-<div class="chips">{specs}<a class="chip more" href="/specialties">All specialties</a></div></section>
 <section class="sx-sec"><div class="sx-head"><h2>On the same patient record</h2><p>{E(name)} shares one chart with the rest of Arrow, so nothing is typed twice.</p></div>
 <div class="sx-grid">{others}</div></section>
 <section class="sx-sec sx-faq"><h2>{E(name)} questions</h2><div class="faq">{faq}</div></section>
@@ -444,16 +442,11 @@ def specialty(s):
 <h1 class="sx-h1">{E(h1)}</h1>
 <p class="sx-sub">{E(s["hero"])} The chart, billing, patient texts and prescribing share one record.</p>
 <p class="sx-btns"><a class="lbtn" href="/demo?specialty={s["slug"]}">Book a demo{lp.ARROW}</a><a class="sx-ghost" href="/trial">Start 14-day free trial</a></p></div>
-<div class="sx-stage sx-stage-f sx-photo">{land(SPECIALTIES.index(s), eager=True)}{screen(spec_screen(s), "(max-width: 900px) 94vw, 1100px", "win")}<div class="sx-float">{spec_timeline(s)}</div></div></section>
-<section class="sx-sec"><div class="sx-head"><h2>Where the time goes now</h2><p>The jobs that fill {art} {E(short)} week outside the exam room.</p></div><div class="sx-pains">{pains}</div></section>
+<div class="sx-stage sx-stage-f sx-photo">{land(SPECIALTIES.index(s), eager=True)}{screen(spec_screen(s), "(max-width: 900px) 94vw, 1100px", "win")}</div></section>
 <section class="sx-sec sx-row sx-wf"><div><h2>{E(s.get("how") or "Built for how " + short + " works")}</h2><ul class="sx-list">{wf}<li>{lp.si("dollar", "ok")}<span><b>Getting paid:</b> {money}</span></li></ul>
-<p class="sx-more"><a href="/try">Try the {E(s.get("low") or s["name"].lower())} demo{lp.ARROW}</a></p><p class="sx-note">Switching from another system? See <a href="/switch">how we move your data</a>.</p></div>
+<p class="sx-more"><a href="/try">Try the {E(s.get("low") or s["name"].lower())} demo{lp.ARROW}</a></p></div>
 <div class="sx-tint">{player([("scribe","The scribe writes your " + note + " notes"),("timeline","Every visit, message and payment in one timeline"),("claims" if not s["cash"] else "payment","Getting paid, automatically"),("assistant","Ask Arrow about your practice")], s["name"] + " walkthrough", slug=s["slug"])}</div></section>
 {rm}{frontdesk() if s["slug"] != "veterinary" else ""}
-<section class="sx-sec"><div class="sx-head"><h2>Everything else your {E(short)} practice runs on</h2><p>Six areas on one patient record. Pick one to see it in the app.</p></div>
-<div class="sx-tint">{fs.explorer([(E(CAT[k]["name"]), E(CAT[k]["short"]), CAT_SHOT[k][0]) for k in cats], screen, "Arrow products")}</div>
-<div class="chips sx-chips">{"".join(f'<a class="chip" href="/platform/{k}">{E(CAT[k]["name"])}</a>' for k in cats)}</div></section>
-<section class="sx-sec"><div class="sx-head"><h2>Related specialties</h2><p>Other {E(s["group"].lower())} practices on Arrow.</p></div>{spec_tiles(rel)}</section>
 <section class="sx-sec"><div class="sx-head"><h2>Guides for {E(s["name"].lower() if s["slug"]!="ent" else s["name"])} practices</h2></div><div class="pgrid">{"".join(post_card(p) for p in spec_posts(s))}</div></section>
 <section class="sx-sec sx-faq"><h2>{E(s["name"])} software FAQ</h2><div class="faq">{spec_faq(s)}</div></section>
 {ctaband(f"See {BRAND} for {s['name'].lower()}.")}'''
@@ -632,6 +625,16 @@ def legal(path, title):
 <section class="legal"><div class="legal-w"><p class="legal-d">Last updated December 4, 2026</p>{secs}</div></section>'''
     page(path, f"{title} | {BRAND}", body, f"{BRAND} {title.lower()}: {lead[0].lower() + lead[1:]}", noindex=True)
 
+def releases_page():
+    from releases import RELEASES, stats
+    st = stats(); days = {}
+    for d, g, t, n in RELEASES: days.setdefault(d, []).append((g, t))
+    out = "".join(f'<h2>{datetime.date.fromisoformat(d).strftime("%B %-d, %Y")}</h2><ul>' + "".join(f'<li><span class="sh-tag sh-{g.lower()}">{g}</span>{E(t)}</li>' for g, t in items) + "</ul>" for d, items in days.items())
+    lead = f"What changed in Arrow, newest first. {st['count']} releases since {st['since'].strftime('%B %-d')}; the notable ones are listed here."
+    body = f'''<section class="sx-hero sx-hero-solo"><div class="sx-hc"><p class="sx-eye">Release notes</p><h1 class="sx-h1">What we shipped</h1><p class="sx-sub">{E(lead)}</p></div></section>
+<section class="rel">{out}<p class="note" style="margin-top:40px">Have a request? <a href="/company#contact">Tell us what's missing</a>.</p></section>'''
+    page("/releases", f"Release notes | {BRAND}", body, lead, crumbs=[("Release notes", "/releases")], priority=0.5)
+
 APP_DEMO_URL = os.environ.get("APP_DEMO_URL", "https://app.runonarrow.com/").strip()  # public demo deployment of the real app, once approved
 
 def try_page():
@@ -758,7 +761,7 @@ def main():
     open(os.path.join(OUT, "assets", "favicon.svg"), "w").write(FAVICON_SVG)
     open(os.path.join(OUT, "assets", "logo.svg"), "w").write(LOGO_SVG)
     home(); platform_index(); specialties_index(); demo_page(); trial_page(); pricing_page(); switch_page(); company_page(); try_page()
-    legal("/privacy", "Privacy policy"); legal("/terms", "Terms of service")
+    legal("/privacy", "Privacy policy"); legal("/terms", "Terms of service"); releases_page()
     for c in CATEGORIES: category(c)
     import devices
     for s in SPECIALTIES:

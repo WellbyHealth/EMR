@@ -104,7 +104,7 @@ def layers(h2, lead, keys=None, cls=""):
                 "ops-finance": "See ops and finance", "ai-assistant": "See the AI assistant"}[slug]
         out += (f'<article class="lyr-i" id="layer-{slug}"><div class="lyr-t"><h3><b>{ab}</b><span>{full}</span></h3><p>{desc}</p>'
                 f'<a href="/platform/{slug}">{more}<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 4l4 4-4 4"/></svg></a></div>'
-                f'<div class="lyr-ph">{land(i)}{screen(LAYER_TAB[slug], "(max-width: 900px) 92vw, 1200px", "win")}</div></article>')
+                + (f'<div class="lyr-ph">{land(i)}' if i == 0 else '<div class="lyr-ph plain">') + f'{screen(LAYER_TAB[slug], "(max-width: 900px) 92vw, 1200px", "win")}</div></article>')
     return (f'<section class="lyr {cls}"><div class="lyr-w"><div class="lyr-h"><h2>{h2}</h2><p>{lead}</p></div>{out}'
             f'<p class="lyr-note">Real Arrow screens with sample data.</p></div></section>')
 
@@ -114,10 +114,12 @@ def stack(h2, lead, keys=None, cls=""):
     items, shots = "", ""
     for i, (slug, name, sub, para) in enumerate(rows):
         on = i == 0
+        if slug in LAYER_DESC: sub, para = LAYER_DESC[slug][1], LAYER_DESC[slug][2]; label = LAYER_DESC[slug][0]
+        else: label = name
         items += (f'<div class="stk-i{" on" if on else ""}" data-i="{i}"><button type="button" aria-expanded="{"true" if on else "false"}" aria-controls="stk-p{slug}">'
-                  f'<b>{name}</b><span>{sub}</span></button><div class="stk-p" id="stk-p{slug}"{"" if on else " hidden"}><p>{para}</p>'
+                  f'<b>{label}</b><span>{sub}</span></button><div class="stk-p" id="stk-p{slug}"{"" if on else " hidden"}><p>{para}</p>'
                   f'<a href="/platform/{slug}">See {name.split(" and ")[0] if slug != "ai-assistant" else "the AI assistant"}<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 4l4 4-4 4"/></svg></a></div></div>')
-        shots += f'<div class="stk-s{" on" if on else ""}" data-i="{i}" aria-hidden="{"false" if on else "true"}">{land(i)}{screen(LAYER_TAB[slug], "(max-width: 900px) 92vw, 1100px", "win")}</div>'
+        shots += f'<div class="stk-s{" on" if on else ""}" data-i="{i}" aria-hidden="{"false" if on else "true"}">{screen(LAYER_TAB[slug], "(max-width: 900px) 92vw, 1100px", "win")}</div>'
     return (f'<section class="stk {cls}"><div class="stk-w" data-stack><div class="stk-l"><h2>{h2}</h2><p class="stk-lead">{lead}</p>'
-            f'<div class="stk-list">{items}</div></div><div class="stk-r"><div class="stk-stage">{shots}</div>'
+            f'<div class="stk-list">{items}</div></div><div class="stk-r"><div class="stk-stage">{land(0)}{shots}</div>'
             f'<p class="stk-note">Real Arrow screens with sample data.</p></div></div></section>')
