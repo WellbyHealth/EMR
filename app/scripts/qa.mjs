@@ -84,7 +84,8 @@ for (const spec of SPECIALTIES) {
     const page = await ctx.newPage();
     const errors = [];
     page.on("pageerror", (e) => errors.push(e.message));
-    page.on("console", (m) => { if (m.type() === "error" && !/favicon|Failed to load resource/.test(m.text())) errors.push(m.text()); });
+    // Safari logs a link prefetch (?_rsc=) that is cancelled when the page navigates away as an "access control" error; it is not a real failure.
+    page.on("console", (m) => { if (m.type() === "error" && !/favicon|Failed to load resource/.test(m.text()) && !/_rsc=.*access control checks/.test(m.text())) errors.push(m.text()); });
     await page.goto(`${BASE}/?specialty=${spec}`);
     await page.waitForSelector(".page, .portal, .ob", { timeout: 15000 });
     const pick = (sel) => page.evaluate((s) => document.querySelector(s)?.getAttribute("href"), sel);
