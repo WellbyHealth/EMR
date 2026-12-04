@@ -448,15 +448,17 @@ def lhero():
     badges = "".join(f'<li>{chk}{b}</li>' for b in ["14-day free trial", "Free data migration", "Built with clinicians"])
     lines = "".join(f'<span class="ln">{E(l)}</span>' for l in HEADLINE_LINES)
     tag_main, tag_rest = TAGLINE.split(". ", 1)
+    who = lambda n, name, meta: (f'<div class="lz-who"><img src="/img/people/{n}-96.webp" width="96" height="96" alt="" loading="lazy" decoding="async">'
+                                 f'<p><b>{name}</b><small>{meta}</small></p></div>')
     cards = [
-        ("c1", card("Visit note drafted", None,
-              '<p class="hc-t">' + si("doc", "blue") + 'SOAP note · Rafael Nakamura</p><p class="hc-s">Waits for Dr. Lee to review and sign.</p>', "l", ai=True)),
-        ("c2", card("Claim ready", None,
-              '<dl class="hc-dl">' + row("hash", "blue", "Codes", '<code>99214</code> <code>E11.9</code>') + row("shield", "ok", "Eligibility", "Active · Aetna") + '</dl>', "r", ai=True)),
-        ("c3", card("Booking text ready", None,
-              '<div class="hc-sms">Hi Rafael, Dr. Lee would like to see you again in <b class="v">3 months</b>. Tap to pick a time.</div>', "l", ai=True)),
-        ("c4", card("4 observations added", None,
-              '<div class="hc-p"><span>BP <b>134/84</b></span><span>A1c <b>7.1%</b></span><span>Weight <b>82.4</b></span></div>', "r", ai=True)),
+        ("c1", card("Visit note drafted", None, who("rafael", "Rafael Nakamura", "60 · Follow-up")
+              + '<p class="hc-s">SOAP note waits for Dr. Lee to review and sign.</p>', "l", ai=True)),
+        ("c2", card("Claim ready", None, who("mateo", "Mateo Reyes", "62 · Cigna Open Access")
+              + '<dl class="hc-dl">' + row("hash", "blue", "Codes", '<code>99204</code> <code>M54.50</code>') + row("shield", "ok", "Eligibility", "Active") + '</dl>', "r", ai=True)),
+        ("c3", card("Booking text ready", None, who("priya", "Priya Raman", "New patient")
+              + '<div class="hc-sms">Hi Priya, a 2:15 spot opened up today. Tap to take it.</div>', "l", ai=True)),
+        ("c4", card("4 observations added", None, who("yolanda", "Yolanda Okafor", "Annual visit")
+              + '<div class="hc-p"><span>BP <b>128/80</b></span><span>Pulse <b>68</b></span><span>Weight <b>71.2</b></span></div>', "r", ai=True)),
     ]
     cs = "".join(f'<div class="lz-card {k}">{c}</div>' for k, c in cards)
     return f'''<section class="lh"><div class="lh-c">
@@ -468,7 +470,7 @@ def lhero():
 <h2 class="lz-tag">{E(tag_main)}. <span>{E(tag_rest)}</span></h2>
 <div class="lz-stage"><div class="lz-win"><div class="lz-bar"><i></i><i></i><i></i><span>app.runonarrow.com</span></div><img src="/img/app/hero-chart-1200.webp" srcset="/img/app/hero-chart-1200.webp 1200w, /img/app/hero-chart-1800.webp 1800w" sizes="(max-width: 900px) 94vw, 1180px" width="3440" height="2080" alt="Arrow AI: a patient's chart with the full app menu, a signed visit note, the problem list, medications and a lab result to review" fetchpriority="high" decoding="async"></div>
 <div class="lz-ph">{screen_img("today", "mob", "(max-width: 900px) 40vw, 230px")}</div>{cs}</div>
-</div></div><p class="lz-note">Real Arrow screens with sample data.</p></section>'''
+</div></div><p class="lz-note">Real Arrow screens with sample data. Patients shown are fictional.</p></section>'''
 
 def newgrid(pg):
     h = ('<div class="lp-head"><p class="eyebrow">The new way</p><h2>Meet Arrow AI. <span class="mute">The chart, the patient inbox, the agents and the billing on one record.</span></h2></div>')
