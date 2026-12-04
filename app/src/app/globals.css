@@ -636,7 +636,7 @@ th .sort { min-height: 28px; padding: 4px 0 }
   table.resp, table.resp tbody, table.resp tr, table.resp td { display: block; width: 100% }
   table.resp tr { padding: 12px 15px; border-bottom: 1px solid var(--line) }
   table.resp tr:last-child { border-bottom: 0 }
-  .tw table.resp td, table.resp td { border: 0; padding: 2px 0; white-space: normal; text-align: left; display: flex; gap: 10px; justify-content: space-between; align-items: center }
+  .tw table.resp td, table.resp td { border: 0; padding: 2px 0; white-space: normal; overflow-wrap: anywhere; min-width: 0; text-align: left; display: flex; gap: 10px; justify-content: space-between; align-items: center }
   table.resp td::before { content: attr(data-label); color: var(--mute); font-size: var(--fs-sm); flex: none }
   table.resp td:first-child { font-size: var(--fs-md); padding-bottom: 6px }
   table.resp td:first-child::before, table.resp td[data-label=""]::before { content: none }
