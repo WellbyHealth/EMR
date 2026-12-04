@@ -168,6 +168,22 @@ const alertBox = (form, text) => { let p = form.querySelector('.form-err'); if (
 }
 {
   // platform layers: click a layer (or scroll past it on desktop) to swap the product screen
+  // product layers: click a row to show its screen; rows advance on their own while on screen until someone picks one
+  document.querySelectorAll('[data-stack]').forEach(root => {
+    const items = [...root.querySelectorAll('.stk-i')], shots = [...root.querySelectorAll('.stk-s')];
+    const RMs = matchMedia('(prefers-reduced-motion: reduce)').matches, D = 7000;
+    let cur = 0, t = null, auto = !RMs, vis = false;
+    const pick = (i, run) => {
+      items.forEach((it, k) => { const on = k === i; it.classList.toggle('on', on); it.classList.remove('run');
+        it.querySelector('button').setAttribute('aria-expanded', on); it.querySelector('.stk-p').hidden = !on; });
+      shots.forEach((s, k) => { s.classList.toggle('on', k === i); s.setAttribute('aria-hidden', k !== i); });
+      cur = i; clearTimeout(t);
+      if (run && auto && vis) { void items[i].offsetWidth; items[i].classList.add('run'); t = setTimeout(() => pick((cur + 1) % items.length, true), D); }
+    };
+    root.style.setProperty('--stk-d', D / 1000 + 's');
+    items.forEach((it, i) => it.querySelector('button').addEventListener('click', () => { auto = false; pick(i, false); }));
+    new IntersectionObserver(([e]) => { vis = e.isIntersecting; if (vis) pick(cur, true); else { clearTimeout(t); items[cur].classList.remove('run'); } }, { threshold: .35 }).observe(root);
+  });
   document.querySelectorAll('[data-layers]').forEach(root => {
     const items = [...root.querySelectorAll('.lay-i')], screens = [...root.querySelectorAll('.lay-s')];
     let cur = 0;
@@ -381,7 +397,7 @@ document.querySelectorAll('[data-agents]').forEach(el => {
   // hero film: an opening beat, then five chapters on a timer; plays only while on screen and can be paused
   document.querySelectorAll('[data-hf]').forEach(hf => {
     const chs = [...hf.querySelectorAll('.hf-ch')], pp = hf.querySelector('.hf-pp');
-    const DUR = [3600, 7500, 9500, 7000, 7000, 6500];
+    const DUR = [1900, 7500, 9500, 7000, 7000, 6500];
     let cur = 0, t = null, vis = false, paused = false;
     const show = i => {
       const prev = chs[cur]; prev.classList.add('out'); prev.classList.remove('on');
@@ -535,4 +551,25 @@ document.querySelectorAll('[data-agents]').forEach(el => {
   };
   c.querySelectorAll('.pc-step button').forEach(b => b.addEventListener('click', () => { k = Math.min(50, Math.max(1, k + +b.dataset.d)); calc(); }));
   calc();
+})();
+
+// /demo?callback=1 (from "Prefer a call?" on the home page) ticks "Call me back instead"
+(() => { const cb = document.getElementById('b-callback'); if (cb && new URLSearchParams(location.search).has('callback')) { cb.checked = true; cb.dispatchEvent(new Event('change', { bubbles: true })); } })();
+
+// Home hero: the inset blue panel opens to full width as you scroll into the product windows
+(() => {
+  const p = document.querySelector('.hx-panel'); if (!p) return;
+  const mq = matchMedia('(min-width: 761px) and (prefers-reduced-motion: no-preference)');
+  let raf = 0;
+  const set = () => {
+    raf = 0; if (!mq.matches) return;
+    const t = Math.min(1, Math.max(0, scrollY / Math.max(240, innerHeight * 0.45)));
+    const e = 1 - Math.pow(1 - t, 3);
+    const inset = Math.max(16, (innerWidth - 1520) / 2 + 16);
+    p.style.setProperty('--hx-i', (inset * (1 - e)).toFixed(1) + 'px');
+    p.style.setProperty('--hx-r', (28 * (1 - e)).toFixed(1) + 'px');
+    p.style.setProperty('--hx-s', (0.94 + 0.06 * e).toFixed(4));
+  };
+  addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(set); }, { passive: true });
+  addEventListener('resize', set); set();
 })();

@@ -1,6 +1,6 @@
 """Homepage use-case carousel: pastel pill tabs that slide sideways, each showing a real Arrow
 screen with one story card (the phone screen on phones). Fictional sample data only."""
-from devices import screen, mscreen
+from devices import screen, mscreen, land
 
 def _card(head, body, cls=""):
     return f'<div class="uc-card {cls}"><div class="uc-ch">{head}</div><div class="uc-cb">{body}</div></div>'
@@ -61,39 +61,63 @@ def showcase():
 
 # ---------------------------------------------------------------- platform layers + feature index
 LAYERS = [
-    ("ehr", "AI EHR", "Electronic health record", "One coded chart per patient. The ambient scribe drafts the note from the visit, suggests diagnoses and codes, and holds anything it adds until a clinician signs."),
-    ("rcm", "Revenue cycle", "Billing and claims", "Eligibility runs before the visit, codes come straight from the note, claims go out scrubbed, and denials come back with an appeal already drafted."),
-    ("crm", "Patient CRM", "Inbox and campaigns", "Every text, call, voicemail and portal message lands on one timeline. Find patients who are due or drifting away and reach them with a compliant message."),
-    ("dispensing", "Prescribing and dispensing", "eRx and dispensary", "Send prescriptions, supplement protocols and products from the chart. Patients check out in the patient app and refills run on auto-ship."),
-    ("ops-finance", "Ops and finance", "Bills, cards and budgets", "Vendor bills, purchase orders, cards and budgets sit next to every visit and payment, so you see the whole business in one place."),
-    ("ai-assistant", "AI assistant", "Agents across the practice", "Ask anything across the chart and the money, and let Arrow take the next step: book the visit, send the link, chase the balance."),
+    ("ehr", "AI EHR", "Charting and the scribe", "The scribe listens to the visit and drafts the note in your template. Diagnoses, orders and codes it suggests wait for a clinician to confirm before anything is filed."),
+    ("rcm", "Revenue cycle", "Claims and payments", "Coverage is checked when the visit is booked. The claim is built from the signed note, checked before it leaves, and a denial comes back with the fix drafted."),
+    ("crm", "Patient CRM", "Inbox and outreach", "Texts, calls, voicemail and portal messages share one inbox, threaded by patient. Recall lists show who is due, and replies are drafted for staff to send."),
+    ("dispensing", "Prescribing and dispensing", "eRx and dispensary", "Prescriptions, supplement protocols and retail products go out from the chart. Patients pay in the app, and refills ship on a schedule."),
+    ("ops-finance", "Ops and finance", "Bills, cards and budgets", "Vendor bills, purchase orders and card spend sit beside visits and payments, so the owner sees margins without a spreadsheet."),
+    ("ai-assistant", "AI assistant", "Ask and act", "Ask a question across charts and money and get an answer with sources. Then let Arrow book the visit, send the link or follow up on the balance."),
 ]
-LAYER_TAB = {"ehr": "chart", "rcm": "rcm", "crm": "inbox", "dispensing": "pharmacy", "ops-finance": "finance", "ai-assistant": "ask"}
+LAYER_TAB = {"ehr": "visit", "rcm": "rcm", "crm": "inbox", "dispensing": "pharmacy", "ops-finance": "finance", "ai-assistant": "ask"}
 LAYER_SCREEN = {"rcm": "claims", "crm": "crm", "dispensing": "dispensing", "ops-finance": "finance", "ai-assistant": "ask"}
 
-def layers(backdrop):
-    win = {c["key"]: c for c in CASES}
-    items, screens = "", ""
-    for i, (slug, name, sub, para) in enumerate(LAYERS):
-        on = i == 0
-        items += f'''<div class="lay-i{" on" if on else ""}" data-i="{i}"><h3><button type="button" aria-expanded="{"true" if on else "false"}" aria-controls="lay-p{i}"><b>{name}</b><span>{sub}</span></button></h3><div class="lay-p" id="lay-p{i}"{"" if on else " hidden"}><p>{para}</p><a class="arrow" href="/platform/{slug}">Explore {name}</a></div></div>'''
-        scr = screen(LAYER_TAB[slug], "(max-width: 900px) 90vw, 640px")
-        c = win[LAYER_SCREEN.get(slug, "scribe")]
-        screens += f'<div class="lay-s{" on" if on else ""}" data-i="{i}" style="--t:{c["t"]};--a:{c["a"]}" aria-hidden="{"false" if on else "true"}">{scr}</div>'
-    return f'''<section class="band layers"><div class="wrap lay" data-layers>
-<div class="lay-l"><h2>One roof,<br><em>six layers.</em></h2><p class="lead">Arrow is your EHR, your revenue cycle, your patient CRM, your dispensary and your back office on one record, so a visit goes from first call to signed note to paid claim without leaving it.</p>
-<div class="lay-list">{items}</div></div>
-<div class="lay-r"><div class="lay-stage">{('<div class="lay-bg">' + backdrop + '</div>') if backdrop.startswith("<svg") else f'<img class="lay-bg" src="{backdrop}" alt="" loading="lazy" decoding="async" width="1600" height="680">'}{screens}</div><p class="lay-note">Real Arrow screens, fictional sample data.</p></div>
-</div></section>'''
-
 FEATURES = [
-    ("Front desk", [("AI receptionist", "Answers calls and texts, books visits.", "crm"), ("Scheduling and booking", "Team calendars, online and AI-agent booking.", "ai-assistant"), ("Unified inbox", "Texts, calls, email and portal, together.", "crm"), ("Reminders and waitlist", "Confirms visits and fills open slots.", "ai-assistant"), ("Intake and consents", "Forms signed before the visit.", "crm"), ("Eligibility checks", "Coverage verified before arrival.", "rcm")]),
-    ("Clinical", [("Patient chart", "One coded record per patient.", "ehr"), ("Ambient AI scribe", "The note is drafted while you talk.", "ehr"), ("Specialty templates", "Your templates, filled from the visit.", "ehr"), ("Orders and labs", "Order, track and read results.", "ehr"), ("E-prescribing", "Prescriptions and refills from the chart.", "dispensing"), ("Telehealth", "Video visits inside the chart.", "ehr")]),
-    ("Care and engagement", [("Patient portal", "Self-service for patients and families.", "ehr"), ("Recall campaigns", "Due and overdue patients, brought back.", "crm"), ("Reviews and reputation", "Happy patients, asked at the right time.", "crm"), ("Protocols", "Plans patients follow between visits.", "dispensing"), ("Supplement dispensary", "Products sent from the chart.", "dispensing"), ("Refills and auto-ship", "Reorders that run themselves.", "dispensing")]),
-    ("Revenue", [("AI coding", "Codes suggested from the note.", "rcm"), ("Claims and clearinghouse", "Scrubbed claims, ERAs and status.", "rcm"), ("Denials and appeals", "Appeals drafted from the chart.", "rcm"), ("Patient payments", "Online payment links, cards on file, plans.", "rcm"), ("Memberships and packages", "Recurring plans and credits.", "rcm"), ("Practice storefront", "Retail and checkout in one cart.", "dispensing")]),
-    ("Practice operations", [("Bills and AP", "Vendor bills approved and paid.", "ops-finance"), ("Cards and spend controls", "Limits per person and category.", "ops-finance"), ("Procurement and inventory", "Purchase orders and stock levels.", "ops-finance"), ("Reporting", "Live dashboards and accounting sync.", "ops-finance"), ("Ask Arrow", "Answers across the chart and the money.", "ai-assistant"), ("Permissions and audit trail", "Roles, logs and two-step sign-in, planned for launch.", "ai-assistant")]),
+    ("Before the visit", [("Voice and chat agents", "Pick up calls and web chats, and book the visit.", "ai-assistant"), ("Online booking", "Patients pick a time from your live calendar.", "ai-assistant"), ("One inbox", "Texts, WhatsApp, email, calls and portal, per patient.", "crm"), ("Reminders and waitlist", "Visits confirmed by text, cancellations refilled.", "crm"), ("Intake and consent", "Forms and signatures done on the patient's phone.", "crm"), ("Coverage checks", "Eligibility verified before the patient arrives.", "rcm")]),
+    ("In the room", [("Patient record", "History, meds, results and visits on one timeline.", "ehr"), ("Ambient scribe", "Record the visit, review the drafted note.", "ehr"), ("Confirm before filing", "Nothing the AI finds is charted until you accept it.", "ehr"), ("Orders and lab results", "Send orders, see results land in the chart.", "ehr"), ("E-prescribing", "Prescriptions and refill requests from the chart.", "dispensing"), ("Video visits", "Telehealth run from the same visit screen.", "ehr")]),
+    ("Between visits", [("Patient app", "Messages, forms, results and payments in one place.", "crm"), ("Recall campaigns", "Patients who are due, reached on their channel.", "crm"), ("Supplement protocols", "Plans sent from the chart, paid in the app.", "dispensing"), ("Refills on auto-ship", "Repeat orders that ship on a schedule.", "dispensing"), ("Drafted replies", "Arrow writes the answer, staff send it.", "crm")]),
+    ("Getting paid", [("Coding from the note", "ICD-10 and CPT suggested from what was charted.", "rcm"), ("Claims and ERAs", "Scrubbed before sending, posted when paid.", "rcm"), ("Denials and appeals", "The fix and the appeal letter drafted for you.", "rcm"), ("Prior authorization", "Auths tracked and attached to the claim.", "rcm"), ("Patient payments", "Payment links, cards on file and superbills.", "rcm"), ("Memberships and packages", "Recurring plans billed every month.", "rcm")]),
+    ("Running the practice", [("Vendor bills", "Approved and paid next to your revenue.", "ops-finance"), ("Card spend", "Practice cards with spend tracked by category.", "ops-finance"), ("Purchasing and stock", "Reorders suggested from stock levels.", "ops-finance"), ("Owner view", "Revenue, A/R and margins on one screen.", "ops-finance"), ("Ask Arrow", "Questions about patients and money, answered.", "ai-assistant"), ("Surgery centers", "Case board, chart prep, preference cards and op notes.", "/specialties/asc")]),
 ]
 
 def feature_index(cls="fx"):
-    cols = "".join(f'<div><h3 class="fx-h">{g}</h3><ul>' + "".join(f'<li><a href="/platform/{s}"><b>{n}</b><span>{d}</span></a></li>' for n, d, s in items) + "</ul></div>" for g, items in FEATURES)
-    return f'<div class="{cls}">{cols}</div>'
+    cols = "".join(f'<div><h3 class="fx-h">{g}</h3><ul>' + "".join(f'<li><a href="{s if s.startswith("/") else "/platform/" + s}"><b>{n}</b><span>{d}</span></a></li>' for n, d, s in items) + "</ul></div>" for g, items in FEATURES)
+    return f'<div class="{cls}" id="features">{cols}</div>'
+
+
+# Short name, full name and what the layer concretely does, for the stacked layers section.
+LAYER_DESC = {
+    "ehr": ("EHR", "Electronic health record", "The ambient scribe records the visit with consent, drafts the note in your template and suggests diagnoses and codes. Nothing it adds is filed until a clinician signs, and signing sends the charges to billing."),
+    "rcm": ("RCM", "Revenue cycle management", "Eligibility is checked at booking and again before the visit. Codes come from the signed note, claims are scrubbed and tracked in one queue, payments post from the ERA, and each denial arrives with an appeal drafted."),
+    "crm": ("CRM", "Patient relationship management", "Texts, calls, voicemails, emails, WhatsApp and portal messages land in one inbox, threaded under each patient. An AI receptionist answers after hours and books visits, staff send replies Arrow drafts, and recalls go out on their own."),
+    "dispensing": ("Rx", "Prescribing and dispensing", "Prescriptions, supplement protocols and retail products go out from the chart. The patient pays in the app, the order ships to their door, and refills run on a schedule."),
+    "ops-finance": ("Ops", "Operations and finance", "Vendor bills, purchase orders and card spend sit beside visits and payments. Bills are approved and paid in the same place, so the owner sees margins without a spreadsheet."),
+    "ai-assistant": ("AI", "Ask Arrow", "Ask a question across charts, claims and money and get an answer with its sources. Then let Arrow book the visit, send the payment link or follow up on the balance."),
+}
+
+def layers(h2, lead, keys=None, cls=""):
+    """Product layers stacked down the page: short name with full name, what it does, then the real screen on a landscape photo."""
+    rows = [l for l in LAYERS if keys is None or l[0] in keys]
+    out = ""
+    for i, (slug, name, sub, para) in enumerate(rows):
+        ab, full, desc = LAYER_DESC[slug]
+        more = {"ehr": "See the EHR", "rcm": "See billing and RCM", "crm": "See the patient CRM", "dispensing": "See prescribing and dispensing",
+                "ops-finance": "See ops and finance", "ai-assistant": "See the AI assistant"}[slug]
+        out += (f'<article class="lyr-i" id="layer-{slug}"><div class="lyr-t"><h3><b>{ab}</b><span>{full}</span></h3><p>{desc}</p>'
+                f'<a href="/platform/{slug}">{more}<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 4l4 4-4 4"/></svg></a></div>'
+                f'<div class="lyr-ph">{land(i)}{screen(LAYER_TAB[slug], "(max-width: 900px) 92vw, 1200px", "win")}</div></article>')
+    return (f'<section class="lyr {cls}"><div class="lyr-w"><div class="lyr-h"><h2>{h2}</h2><p>{lead}</p></div>{out}'
+            f'<p class="lyr-note">Real Arrow screens with sample data.</p></div></section>')
+
+def stack(h2, lead, keys=None, cls=""):
+    """Product layers: a list on the left, the real screen for the chosen layer large on the right."""
+    rows = [l for l in LAYERS if keys is None or l[0] in keys]
+    items, shots = "", ""
+    for i, (slug, name, sub, para) in enumerate(rows):
+        on = i == 0
+        items += (f'<div class="stk-i{" on" if on else ""}" data-i="{i}"><button type="button" aria-expanded="{"true" if on else "false"}" aria-controls="stk-p{slug}">'
+                  f'<b>{name}</b><span>{sub}</span></button><div class="stk-p" id="stk-p{slug}"{"" if on else " hidden"}><p>{para}</p>'
+                  f'<a href="/platform/{slug}">See {name.split(" and ")[0] if slug != "ai-assistant" else "the AI assistant"}<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 4l4 4-4 4"/></svg></a></div></div>')
+        shots += f'<div class="stk-s{" on" if on else ""}" data-i="{i}" aria-hidden="{"false" if on else "true"}">{land(i)}{screen(LAYER_TAB[slug], "(max-width: 900px) 92vw, 1100px", "win")}</div>'
+    return (f'<section class="stk {cls}"><div class="stk-w" data-stack><div class="stk-l"><h2>{h2}</h2><p class="stk-lead">{lead}</p>'
+            f'<div class="stk-list">{items}</div></div><div class="stk-r"><div class="stk-stage">{shots}</div>'
+            f'<p class="stk-note">Real Arrow screens with sample data.</p></div></div></section>')

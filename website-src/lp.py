@@ -210,6 +210,31 @@ MIC = '<svg viewBox="0 0 20 20" aria-hidden="true"><rect x="7" y="2.5" width="6"
 POINTER = '<svg class="hf-ptr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l14 7.5-6.2 1.7L10 18.5z"/></svg>'
 
 def hero(headline):
+    """Home hero: a short true announcement, an Arrow-blue panel with the promise and the actions, then the real app in a browser window with the phone app beside it."""
+    from devices import screen_img
+    lines = "".join(f'<span class="ln" style="--i:{i}">{E(l)}</span>' for i, l in enumerate(headline))
+    chk = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg>'
+    arr = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 4l4 4-4 4"/></svg>'
+    from devices import land
+    three = ""
+    for slug, ab, full, line, shot, ph in [("ehr", "EHR", "Electronic health record", "The scribe drafts the note and the codes. Nothing is filed until a clinician signs.", "visit", "sierra"),
+                                           ("crm", "CRM", "Patient relationship management", "Texts, calls, voicemail, email and portal in one inbox per patient. AI answers after hours.", "inbox", "hills"),
+                                           ("rcm", "RCM", "Revenue cycle management", "Eligibility at booking, claims from the signed note, and every denial with an appeal drafted.", "rcm", "desert")]:
+        three += (f'<a class="hx-l" href="/platform/{slug}"><span class="hx-lt"><b>{ab}</b><span>{full}</span></span><span class="hx-ld">{line}</span>'
+                  f'<span class="hx-ph">{land(ph, "(max-width: 900px) 94vw, 480px")}<span class="shot win">{screen_img(shot, "web", "(max-width: 900px) 94vw, 520px")}</span></span></a>')
+    badges = "".join(f'<li>{chk}{b}</li>' for b in ["14-day free trial", "Free data migration", "Built for 42 specialties"])
+    return f'''<section class="hx"><p class="hx-ann"><a href="/switch"><b>Switching EHRs?</b> We move your charts, balances and schedule for free{arr}</a></p>
+<div class="hx-panel"><div class="hx-c">
+<a class="hx-new" href="/specialties/asc"><span>New</span>Surgery center workflows{arr}</a>
+<h1 class="hx-h1">{lines}</h1>
+<p class="hx-sub">{E(SUBHEAD)}</p>
+<div class="hx-btns"><a class="hx-b1" href="/demo">Book a demo{arr}</a><a class="hx-b2" href="/pricing">See pricing</a></div>
+<p class="hx-call"><a href="/demo?callback=1"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.2 2.5l1.6 3-1.3 1.2a7 7 0 003.8 3.8l1.2-1.3 3 1.6-.6 2.4c-5.6.2-10.6-4.8-10.4-10.4z"/></svg>Prefer a call? Ask us to call you back</a></p>
+<ul class="hx-badges">{badges}</ul></div>
+<div class="hx-three">{three}</div>
+</div><p class="hx-note">Real Arrow screens with sample data.</p></section>'''
+
+def hero_tour(headline):
     # chapter 0 is the opening beat: one action, the visit starts; then five product chapters
     chs = f'<div class="hf-ch hf-intro on" data-i="0"><div class="hf-go"><span class="hf-pill">{MIC}Start visit</span>{POINTER}</div></div>'
     mob = ["visit", "visit", "rcm", "inbox", "owner"]
@@ -417,5 +442,5 @@ def close(h="Run tomorrow's clinic day on Arrow."):
 def faq(items):
     return f'''<section class="lp lp-faq" data-nav-dark><div class="sx-sec sx-faq"><h2>Questions</h2><div class="faq">{items}</div></div></section>'''
 
-def home(pgrid, mess_html, n_spec, faq_html=""):
-    return (hero(HEADLINE_LINES) + oldway(mess_html) + newway(pgrid) + types(n_spec) + why() + proof() + (faq(faq_html) if faq_html else "") + close())
+def home(pgrid, mess_html, n_spec, faq_html="", stack_html=""):
+    return (hero(HEADLINE_LINES) + oldway(mess_html) + newway(pgrid) + stack_html + types(n_spec) + why() + proof() + (faq(faq_html) if faq_html else "") + close())

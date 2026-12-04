@@ -1,6 +1,6 @@
 """Extra marketing pages: ROI calculator, replace-your-stack, comparisons,
 security, sample customer stories and integrations. Called from build.py with its globals."""
-import json
+import json, re
 
 AS_OF = "December 2026"
 
@@ -126,9 +126,12 @@ def build(g):
     E, page, ctaband, img, BRAND, CAT, ui, SITE = g["E"], g["page"], g["ctaband"], g["img"], g["BRAND"], g["CAT"], g["ui"], g["SITE"]
 
     def head(h1, lead, crumbs, extra="", right=""):
-        cr = " / ".join([f'<a href="/">Home</a>'] + [f'<a href="{u}">{E(n)}</a>' if i < len(crumbs) - 1 else E(n) for i, (n, u) in enumerate(crumbs)])
-        grid = "" if right else ' style="grid-template-columns:minmax(0,1fr)"'
-        return f'<section class="phead"><div class="wrap"{grid}><div><div class="crumbs">{cr}</div><h1 style="font-size:clamp(36px,5vw,58px)">{h1}</h1><p class="lead" style="max-width:62ch">{lead}</p>{extra}</div>{right}</div></section>'
+        # Same centred hero as the platform and specialty pages; the trail shows as the eyebrow.
+        eye = '<span>/</span>'.join([f'<a href="{u}">{E(n)}</a>' if i < len(crumbs) - 1 else E(n) for i, (n, u) in enumerate(crumbs)])
+        if extra:
+            extra = extra.replace('class="btn-row"', 'class="sx-btns"').replace('class="btn btn-cta"', 'class="lbtn"').replace('class="btn btn-ghost"', 'class="sx-ghost"')
+            extra = re.sub(r'(class="lbtn"[^>]*>[^<]*)</a>', lambda m: m.group(1) + g["lp"].ARROW + '</a>', extra)
+        return f'<section class="sx-hero sx-hero-solo"><div class="sx-hc"><p class="sx-eye">{eye}</p><h1 class="sx-h1">{h1}</h1><p class="sx-sub">{lead}</p>{extra}</div></section>'
 
     # ---------------- ROI calculator
     tools = "".join(f'''<label class="roi-tool"><input type="checkbox" data-cost checked><span class="rt-name"><b>{E(n)}</b><small>{E(d)}</small></span><span class="rt-cost">$<input type="number" min="0" step="10" value="{c}" aria-label="{E(n)} monthly cost">/mo</span></label>''' for n, d, _, c in STACK)
@@ -176,9 +179,9 @@ def build(g):
 
     # ---------------- comparisons
     disc = f'<p class="note">Competitor information is based on public materials as of {AS_OF} and may have changed. Check each vendor for current features and pricing. All trademarks belong to their owners; {BRAND} is not affiliated with them.</p>'
-    cards = "".join(f'<a class="catcard" href="/compare/{c["slug"]}"><span class="ptag">Comparison</span><h3>{BRAND} vs {E(c["name"])}</h3><p>{E(c["summary"].split(". ")[0])}.</p><span class="arrow">Compare</span></a>' for c in COMPARE)
+    cards = "".join(f'<a class="catcard" href="/compare/{c["slug"]}"><span class="ptag">Comparison</span><h3>{BRAND} vs {E(c["name"])}</h3><p>{E(c["summary"].split(". ")[0].rstrip("."))}.</p><span class="arrow">Compare</span></a>' for c in COMPARE)
     body = head(f"How {BRAND} compares", "Honest, side-by-side comparisons with other practice platforms, so you can decide what fits your practice.", [("Compare", "/compare")]) + f'<section class="band"><div class="wrap"><div class="grid g2">{cards}<a class="catcard" href="/replace-your-stack"><span class="ptag">Comparison</span><h3>{BRAND} vs a stack of separate tools</h3><p>The 15+ tools most practices run today, and what changes on one platform.</p><span class="arrow">See the stack</span></a></div>{disc}</div></section>{ctaband()}'
-    page("/compare", f"Compare {BRAND} with other practice platforms", body, f"Fair, side-by-side comparisons of {BRAND} with athenahealth, Tebra, Ona and Practice Better, plus the cost of running separate tools.", crumbs=[("Compare", "/compare")], priority=0.7)
+    page("/compare", f"Compare practice platforms | {BRAND}", body, f"Fair, side-by-side comparisons of {BRAND} with athenahealth, Tebra, Ona and Practice Better, plus the cost of running separate tools.", crumbs=[("Compare", "/compare")], priority=0.7)
     for c in COMPARE:
         rows = "".join(f'<div class="rw"><div class="cap">{E(a)}</div><div><span class="ok"></span>{E(b)}</div><div>{E(x)}</div></div>' for a, b, x in c["rows"])
         others = "".join(f'<a class="chip" href="/compare/{o["slug"]}">{BRAND} vs {E(o["name"])}</a>' for o in COMPARE if o is not c)
@@ -189,7 +192,7 @@ def build(g):
 <div class="ctable c3"><div class="hd"><div>&nbsp;</div><div>{BRAND}</div><div>{E(c["product"])}</div></div>{rows}</div>
 {disc}<p class="note">Sources: {", ".join(E(s) for s in c["sources"])}.</p></div></section>
 <section class="band"><div class="wrap"><h3>More comparisons</h3><div class="chips" style="margin-top:16px">{others}<a class="chip" href="/replace-your-stack">{BRAND} vs separate tools</a></div></div></section>{ctaband()}'''
-        page(f"/compare/{c['slug']}", f"{BRAND} vs {c['name']}: side-by-side comparison", body, f"Compare {BRAND} and {c['name']} on EHR, billing, patient engagement, dispensing, finance and AI scheduling, and see which fits your practice.", crumbs=[("Compare", "/compare"), (f"vs {c['name']}", f"/compare/{c['slug']}")], priority=0.7)
+        page(f"/compare/{c['slug']}", f"{BRAND} vs {c['name']} comparison | {BRAND}", body, f"Compare {BRAND} and {c['name']} on EHR, billing, patient engagement, dispensing, finance and AI scheduling, and see which fits your practice.", crumbs=[("Compare", "/compare"), (f"vs {c['name']}", f"/compare/{c['slug']}")], priority=0.7)
 
     # ---------------- security and HIPAA
     sec = [("BAA with every workspace", "At launch, a Business Associate Agreement is signed when your workspace is created, before any patient data is added."),
