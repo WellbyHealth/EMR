@@ -3270,7 +3270,7 @@ main .lbtn:hover,main .btn-cta:hover{background:#2A3350;border-color:#2A3350}
 /* Logo: explicit sizes so no engine can collapse the inline SVGs */
 .hdr .logo{flex:none;min-width:max-content}
 .logo .mk,.hdr .logo .mk{flex:none;width:28px;height:28px;display:block}
-.logo .wm,.hdr .logo .wm{flex:none;width:64px;height:22px;display:block;overflow:visible}
+.logo .wm,.hdr .logo .wm{flex:none;width:107px;height:22px;display:block;overflow:visible}
 .lh-h1{font-size:clamp(36px,4.2vw,56px)}
 .lh-c{padding-top:clamp(132px,19vh,176px)}
 @media (max-width:760px){.lh-c{padding-top:112px}}
