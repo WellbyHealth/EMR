@@ -11,7 +11,7 @@ import { openSlots } from "@/lib/slots";
 import { startCheckout, stripeStatus, verifySession, type StripeStatus } from "@/lib/pay-client";
 import type { Appointment, Patient } from "@/lib/types";
 import { Icon } from "@/components/Icon";
-import { BrandIcon } from "@/components/Brand";
+import { Wordmark } from "@/components/Brand";
 
 type Tab = "home" | "book" | "messages" | "pay";
 
@@ -73,7 +73,7 @@ export default function Portal() {
   useEffect(() => { if (tab === "messages") return; window.scrollTo(0, 0); document.querySelector(".ph-body")?.scrollTo(0, 0); }, [tab, pid]);
 
   const p = data.patients.find((x) => x.id === pid);
-  if (!p) return <div className="boot"><BrandIcon size={56} title="Arrow" /></div>;
+  if (!p) return <div className="boot"><span role="img" aria-label="Arrow"><Wordmark height={28} /></span></div>;
   const who = isVet ? p.pet!.owner : p.name;
   const first = who.split(" ")[0];
   const upcoming = upcomingFor(p.id);

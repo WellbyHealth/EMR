@@ -1,5 +1,5 @@
 import { ImageResponse } from "next/og";
-import { BRAND, MARK_SVG, WORD_PATH, WORD_RATIO, WORD_VIEWBOX } from "@/components/Brand";
+import { BRAND, WORD_PATH, WORD_RATIO, WORD_VIEWBOX } from "@/components/Brand";
 
 export const OG_SIZE = { width: 1200, height: 630 };
 
@@ -9,7 +9,6 @@ export function ogImage({ eyebrow, title, sub, cta }: { eyebrow: string; title: 
     (
       <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "space-between", background: "linear-gradient(180deg, #DDE7FD 0%, #F0F6EC 100%)", padding: "64px 72px", fontFamily: "sans-serif" }}>
         <div style={{ display: "flex", alignItems: "center", gap: 18 }}>
-          <div style={{ display: "flex", width: 64, height: 64 }}><img width={64} height={64} alt="" src={`data:image/svg+xml;utf8,${encodeURIComponent(MARK_SVG)}`} /></div>
           <svg width={Math.round(50 * WORD_RATIO)} height="50" viewBox={WORD_VIEWBOX}><path fill={BRAND.ink} d={WORD_PATH} /></svg>
           <div style={{ marginLeft: "auto", fontSize: 26, color: "#5B6380" }}>{eyebrow}</div>
         </div>

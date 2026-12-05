@@ -177,8 +177,8 @@ def og_card(path, headline, kicker):
     im = Image.new("RGB", (W, H)); d = ImageDraw.Draw(im)
     for y in range(H):
         t = y / H; d.line([(0, y), (W, y)], fill=tuple(int(a * (1 - t) + b * t) for a, b in zip((221, 231, 253), (240, 246, 236))))
-    draw_icon(im, 80, 56, 56); d = ImageDraw.Draw(im)
-    draw_word(d, 150, 50, 50, "#1A2035")
+    d = ImageDraw.Draw(im)
+    draw_word(d, 80, 48, 56, "#1A2035")
     if kicker:
         kf = ImageFont.truetype(F + "Inter-SemiBold.otf", 22); kw = d.textlength(kicker.upper(), font=kf) + 36
         d.rounded_rectangle((80, 138, 80 + kw, 180), radius=21, fill="#ECE6FB"); d.text((98, 146), kicker.upper(), font=kf, fill="#5B3FA8")
