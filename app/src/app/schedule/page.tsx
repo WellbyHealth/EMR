@@ -77,7 +77,7 @@ export default function Schedule() {
               <span className="lg-i"><i style={{ background: "var(--bad2)" }} />No-show</span>
             </div>
           </div>
-          <div className="cal" style={{ ["--cols" as string]: data.providers.length }}>
+          <div className="cal" tabIndex={0} role="region" aria-label="Day schedule by provider" style={{ ["--cols" as string]: data.providers.length }}>
             <div className="hd" style={{ borderLeft: 0 }} />
             {data.providers.map((p) => <div key={p.id} className="hd"><span style={{ color: p.color }}>●</span> {p.name}<div className="tiny muted" style={{ fontWeight: 400 }}>{p.role}</div></div>)}
             <div className="hrs" style={{ height: (END - START) * PX }}>
