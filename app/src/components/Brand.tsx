@@ -55,11 +55,10 @@ export function Wordmark({ height = 24, color = BRAND.ink }: { height?: number; 
   );
 }
 
-/** Icon + wordmark lockup, proportioned like the site (34px icon next to a 27px-tall wordmark). */
+/** The logo: the ARROW wordmark on its own. The mark is kept only for the favicon, app icons and the collapsed sidebar. */
 export function BrandLogo({ size = 30, color }: { size?: number; color?: string }) {
   return (
-    <span style={{ display: "inline-flex", alignItems: "center", gap: Math.round(size * 0.26) }} aria-label="Arrow AI" role="img">
-      <BrandIcon size={size} uid={`al${size}`} />
+    <span style={{ display: "inline-flex", alignItems: "center" }} aria-label="Arrow AI" role="img">
       <Wordmark height={Math.round(size * 0.79)} color={color} />
     </span>
   );

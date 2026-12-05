@@ -3,6 +3,7 @@ The mark is an upward arrowhead with a notched base and softly rounded corners, 
 planes: ARIYA blue #5B7BF0 on the lit side, action blue #3E5BD8 on the other. No gradients, no tile. The wordmark is
 "ARROW" in Montserrat Medium capitals, tracked +70 and converted to outlines, with one custom letter: the A has no
 crossbar, so it reads as an arrowhead. Navy ink #1C2340 (white on dark). Its viewBox is 901 units tall with the capitals centred vertically, so it lines up with the centre of the mark in a row.
+The logo is the wordmark alone (Dec 2026); the mark is kept only for the favicon and app icons.
 History: ARIYA "a" on a red tile, flat blue arrowhead, gem arrow with Fredoka (PR 66), then this."""
 import math
 
@@ -54,12 +55,12 @@ def word_svg(cls="wm"):
     return f'<svg class="{cls}" viewBox="{WORD_VB}" aria-hidden="true" focusable="false"><path fill="currentColor" d="{WORD_D}"/></svg>'
 
 def logo_html():
-    return icon_svg() + word_svg()
+    """Site logo: the ARROW wordmark on its own (the mark stays only as the favicon and app icon)."""
+    return word_svg()
 
 def _lockup(color):
-    k = 64 * .8 / WORD_H  # wordmark box 80% of the icon's height
-    w = 64 + 16 + WORD_W * k
-    return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w:.0f} 64">{mark_inner("l")}<g transform="translate(80 6.4) scale({k:.6f}) translate(1 800)"><path fill="{color}" d="{WORD_D}"/></g></svg>'
+    """The logo is the wordmark alone, in a tight box."""
+    return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{WORD_VB}"><path fill="{color}" d="{WORD_D}"/></svg>'
 FAVICON_SVG = f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">{mark_inner("f")}</svg>'
 LOGO_SVG = _lockup(INK)
 LOGO_WHITE_SVG = _lockup("#FFFFFF")
