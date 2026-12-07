@@ -532,7 +532,7 @@ def demo_page():
 def trial_page():
     opts = "".join(f'<option value="{s["slug"]}">{E(s["name"])}</option>' for s in SPECIALTIES)
     body = f'''<section class="phead formpage"><div class="wrap" style="align-items:start">
-<div class="stack"><h1 class="form-h1">Start your 14-day free trial</h1><p class="lead">Self-serve and free for 14 days. Your workspace comes pre-loaded with sample patients so you can explore every part of {BRAND} right away.</p>
+<div class="stack"><h1 class="form-h1">Start your 14-day free trial</h1><p class="lead">Self-serve and free for 14 days. Add a card to start: nothing is charged until day 15, and you can cancel any time before then. Your workspace comes pre-loaded with sample patients so you can explore every part of {BRAND} right away.</p>
 <div class="steps after" style="grid-template-columns:minmax(0,1fr);margin-top:24px"><div class="step"><div class="n">1</div><h3 class="h4">Create your workspace</h3><p>Takes about two minutes. Your BAA is signed on creation.</p></div><div class="step"><div class="n">2</div><h3 class="h4">Explore with sample data</h3><p>Chart a visit with the scribe, send a claim, run a campaign.</p></div><div class="step"><div class="n">3</div><h3 class="h4">Bring your data when ready</h3><p>We migrate it for free when you decide to switch.</p></div></div></div>
 <div class="formcard"><form id="trial-form" class="stack"><input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
 <div class="fgrid">

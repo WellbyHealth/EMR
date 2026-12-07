@@ -13,7 +13,7 @@ HERO_SUB = "Arrow AI replaces the patchwork of vendors, logins and handwritten n
 OFFERS = [
     ("Live walkthrough", "A product expert shows Arrow on your own workflows."),
     ("Free data migration", "We move your charts, patients and balances for you."),
-    ("14-day free trial", "Self-serve. Start in minutes."),
+    ("14-day free trial", "Card required. No charge for 14 days."),
     ("HIPAA and BAA included", "Signed BAA with every workspace."),
 ]
 

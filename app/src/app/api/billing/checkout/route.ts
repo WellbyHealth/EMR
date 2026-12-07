@@ -21,10 +21,12 @@ export async function POST(request: Request) {
     const session = await s.checkout.sessions.create({
       mode: "subscription",
       line_items: [{ price: await planPrice(s), quantity: seats, adjustable_quantity: { enabled: true, minimum: 1, maximum: PLAN.maxSeats } }],
+      // A card is required to start the free trial (Yaniv's rule): Checkout always collects one, even though $0 is due today.
+      payment_method_collection: "always",
       subscription_data: {
         trial_period_days: PLAN.trialDays,
-        // If the trial ends with no card on file, pause instead of creating an unpaid invoice.
-        trial_settings: { end_behavior: { missing_payment_method: "pause" } },
+        // Belt and braces: if a trial somehow ends with no card on file, cancel rather than bill nothing.
+        trial_settings: { end_behavior: { missing_payment_method: "cancel" } },
         metadata: { arrow_practice: practice },
       },
       customer_email: email,

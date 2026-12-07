@@ -30,6 +30,6 @@ def hero_seq(screen, HEADLINE, KICKER, SUBHEAD):
 <p class="sq-k" data-words>{words(KICKER)}</p>
 <p class="hero-sub">{E(SUBHEAD)}</p>
 <div class="hero-ctas"><a class="btn btn-cta" href="/demo">Book a demo <span class="kchip" aria-hidden="true">D</span></a><a class="btn btn-ghost" href="/trial">Start 14-day free trial</a></div>
-<ul class="hero-trust"><li>Free data migration</li><li>14-day trial, no card</li><li>BAA included</li></ul>
+<ul class="hero-trust"><li>Free data migration</li><li>14-day free trial</li><li>BAA included</li></ul>
 </div></section>
 <section class="sq dotbg" data-seq style="--n:{len(scenes)}"><div class="sq-pin"><div class="sq-glow" aria-hidden="true"></div>{sc}<div class="sq-dots" aria-hidden="true">{dots}</div></div></section>'''
