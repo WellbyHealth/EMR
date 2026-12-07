@@ -1,6 +1,6 @@
 {
 "/": [
-"39de662d36829645",
+"9e53bff3029adf4e",
 "2026-12-07"
 ],
 "/blog": [
@@ -9,23 +9,23 @@
 ],
 "/blog/agentic-scheduling-ai-agents-book-appointments": [
 "d2bb573cd0551d42",
-"2026-12-07"
+"2026-12-02"
 ],
 "/blog/ai-scribe-rollout-plan-for-clinicians": [
 "444d414aabe014e9",
-"2026-12-07"
+"2026-12-04"
 ],
 "/blog/ambient-ai-scribe-buyers-guide": [
 "9360433dc11618d0",
-"2026-12-07"
+"2026-12-02"
 ],
 "/blog/cash-pay-clinic-memberships-packages-dispensing": [
 "a1795cdac9748190",
-"2026-12-07"
+"2026-12-02"
 ],
 "/blog/collect-patient-balances-without-awkward-conversations": [
 "9dd487eafb18880c",
-"2026-12-07"
+"2026-12-04"
 ],
 "/blog/ehr-migration-checklist-group-practices": [
 "e042053fd3c71e97",
@@ -33,15 +33,15 @@
 ],
 "/blog/hipaa-compliant-patient-texting-reactivation": [
 "504cf8c161a15dec",
-"2026-12-07"
+"2026-12-02"
 ],
 "/blog/how-many-software-tools-does-a-medical-practice-need": [
 "bcda67e1c8eea47b",
-"2026-12-07"
+"2026-12-02"
 ],
 "/blog/how-to-write-a-claim-denial-appeal": [
 "1fc3855171b00602",
-"2026-12-07"
+"2026-12-04"
 ],
 "/blog/practice-ai-last-mile-not-the-model": [
 "75997b01338eeb1a",
@@ -49,27 +49,27 @@
 ],
 "/blog/practice-owner-monthly-dashboard-kpis": [
 "2e49fdf4ba3efc0f",
-"2026-12-07"
+"2026-12-04"
 ],
 "/blog/prior-authorization-workflow-small-practice": [
 "8ebd3174d2cbb1d8",
-"2026-12-07"
+"2026-12-04"
 ],
 "/blog/questions-to-ask-before-signing-an-ehr-contract": [
 "e72ec740238dae0e",
-"2026-12-07"
+"2026-12-04"
 ],
 "/blog/reduce-claim-denials-checklist": [
 "d3facfa740717b19",
-"2026-12-07"
+"2026-12-02"
 ],
 "/blog/reduce-patient-no-shows-playbook": [
 "192dd92ba4bb24ca",
-"2026-12-07"
+"2026-12-04"
 ],
 "/blog/switching-ehr-data-migration-plan": [
 "405bb3339098cd00",
-"2026-12-07"
+"2026-12-02"
 ],
 "/company": [
 "5d6f61b2b03c7121",
@@ -121,15 +121,15 @@
 ],
 "/demo": [
 "2fa0ffef3368778f",
-"2026-12-04"
+"2026-12-02"
 ],
 "/integrations": [
 "b9023a0c2f406352",
-"2026-12-04"
+"2026-12-02"
 ],
 "/platform": [
 "14c0bf8e79d1e9c1",
-"2026-12-07"
+"2026-12-02"
 ],
 "/platform/ai-assistant": [
 "119a253ff8b35d89",
@@ -145,19 +145,19 @@
 ],
 "/platform/dispensing": [
 "8d635e71a1f13666",
-"2026-12-07"
+"2026-12-02"
 ],
 "/platform/ehr": [
 "089b5a10b30b68a0",
-"2026-12-07"
+"2026-12-02"
 ],
 "/platform/ops-finance": [
 "fe7269e2f4fbbf4b",
-"2026-12-07"
+"2026-12-02"
 ],
 "/platform/rcm": [
 "56050a0c033c7ed3",
-"2026-12-07"
+"2026-12-02"
 ],
 "/pricing": [
 "f09ea3b12257421f",
@@ -165,7 +165,7 @@
 ],
 "/releases": [
 "1469ce9a4c442c82",
-"2026-12-04"
+"2026-12-02"
 ],
 "/replace-your-stack": [
 "4ea67d3ce9357281",
@@ -173,7 +173,7 @@
 ],
 "/roi": [
 "e844dad59ed3ea1d",
-"2026-12-04"
+"2026-12-02"
 ],
 "/security": [
 "6cf2bd79559899cd",
@@ -181,7 +181,7 @@
 ],
 "/specialties": [
 "c7fa34bfdf7dd9a3",
-"2026-12-04"
+"2026-12-02"
 ],
 "/specialties/acupuncture": [
 "b456ae77040afc40",
@@ -353,10 +353,10 @@
 ],
 "/switch": [
 "dc269d2dcfe9f027",
-"2026-12-07"
+"2026-12-02"
 ],
 "/trial": [
 "34fbab6ed519662e",
-"2026-12-04"
+"2026-12-02"
 ]
 }

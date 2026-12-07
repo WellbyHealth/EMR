@@ -48,6 +48,10 @@ def _badge(n, label, kind):
 def _q(role, text, av):
     return f'<div class="mx-q"><span class="mx-qa">{av}</span><div><small>{role}</small><p>{text}</p></div></div>'
 
+LOGINS = ('<div class="mx-win mx-pw"><div class="mx-tb grey">Practice logins (14)<span><i></i></span></div><div class="mx-pwl">'
+          + "".join(f"<span>{t}</span>" for t in ["EHR", "Billing", "Payer portals", "Phone system", "Texting app", "eFax"])
+          + '<span class="more">+8 more</span></div></div>')
+
 def _note(text):
     return f'<span class="mx-lbl">{text}</span>'
 
@@ -67,6 +71,7 @@ def mess(screen, shot="today"):
         _a("a-q1", 1, 3, 25, _q("Front desk", "Who took the message about Mr. Petrov's refill?", "FD"), 0, (4, 64, 86)),
         _a("a-q2", 35, 83, 27, _q("Medical assistant", "Is the A1c in the chart yet or still in the fax tray?", "MA"), 0, None),
         _a("a-q3", 73, 36, 25, _q("Biller", "Which superbill is current, the paper one or the PDF?", "BL"), 0, None),
+        _a("a-pw", 76, 82, 22, LOGINS, 1.5, None, "A list of 14 separate vendor logins"),
         _a("a-l1", 46, 23, 0, _note("re-keyed by hand"), -2, None),
         _a("a-l2", 71, 49.5, 0, _note("not in the chart"), 2, None),
         _a("a-l3", 34, 76.5, 0, _note("saved on the front desk PC"), -1, None),
@@ -80,7 +85,8 @@ def mess(screen, shot="today"):
 <h2 class="mx-h" data-words>One patient, scattered across five systems.</h2>
 <p class="subtext">An old desktop EHR, a payer portal, the fax tray, three spreadsheets and a phone that never stops. Each one keeps its own copy of the patient.</p>
 <div class="cl" data-collapse data-wait="5200">
-<div class="cl-seg" role="group" aria-label="Compare"><button type="button" class="cl-b" data-s="0" aria-pressed="true">Today</button><button type="button" class="cl-b" data-s="1" aria-pressed="false">With Arrow</button></div>
+<div class="cl-seg" role="group" aria-label="Compare"><button type="button" class="cl-b" data-s="0" aria-pressed="true">The old way</button><button type="button" class="cl-b" data-s="1" aria-pressed="false">With Arrow</button></div>
 <div class="cl-stage mx-stage">{lines}{"".join(parts)}<div class="cl-win mx-one">{screen(shot, "(max-width: 900px) 92vw, 760px")}</div></div>
-<ul class="cl-out" aria-label="With Arrow"><li>One chart per patient</li><li>Nothing typed twice</li></ul>
+<p class="cl-pay">Now you only need one.</p>
+<ul class="cl-out" aria-label="With Arrow"><li>One login</li><li>One record per patient</li><li>Nothing typed twice</li></ul>
 </div></div></section>'''
