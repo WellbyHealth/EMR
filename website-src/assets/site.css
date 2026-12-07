@@ -3332,6 +3332,17 @@ a,button,summary,label,select,[role=button],[role=tab]{-webkit-tap-highlight-col
   .pcard-b:hover,.clay-bento .bx:hover,.spec:hover,.f3-card:hover,.f3-card:hover .f3-ui,.spec:hover img,a:hover .pa-shot img,.hd-frame:hover .hd-btn{transform:none}
 }
 
+/* Home hero cards: smaller, out at the corners so the app shows through, and arriving slowly one at a time */
+@media(min-width:901px){
+  .lz-card{width:clamp(180px,17%,214px);transition:opacity 1.1s var(--ez),transform 1.3s var(--ez);transform:translateY(28px) scale(.97)}
+  .lz-card.on{transform:none}
+  .lz-card .hc{zoom:.84}
+  .lz-card.c1{left:max(-17%,calc((100% - 100vw) / 2 + 14px));top:20%}
+  .lz-card.c2{right:max(-15%,calc((100% - 100vw) / 2 + 14px));top:-2%}
+  .lz-card.c3{left:max(-16%,calc((100% - 100vw) / 2 + 14px));top:70%}
+  .lz-card.c4{right:auto;left:24%;top:80%}
+}
+@media(min-width:901px) and (prefers-reduced-motion:no-preference){.lz{height:250vh}}
 /* ===== Home: AI phone agent, sample calls (calls.py) ===== */
 .ac{max-width:1312px;margin:0 auto;padding:120px 32px 56px;color:#1A2035}
 .ac-head{display:flex;align-items:flex-end;justify-content:space-between;gap:32px;margin:0 0 40px;padding:0 8px}
