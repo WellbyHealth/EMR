@@ -426,14 +426,13 @@ def home(pgrid, mess_html, n_spec, faq_html="", stack_html=""):
 
 PATIENT_FACE = {"Mateo Reyes": "m-08", "Rafael Nakamura": "m-10", "Yolanda Okafor": "f-10", "Omar Murphy": "m-10", "Rajesh Jablonski": "m-02"}
 
-BUILT_WITH = []  # (name, logo path under /img/partners/) once the logos arrive; empty shows neutral placeholders
+BUILT_WITH = []  # (name, logo path under /img/partners/) once the logos arrive; while empty the ribbon is not shown
 
 def built_with():
     """Ribbon under the hero: who builds Arrow, then a row of partner logos."""
-    if BUILT_WITH:
-        row = "".join(f'<li><img src="{src}" alt="{E(n)}" loading="lazy" decoding="async"></li>' for n, src in BUILT_WITH)
-    else:
-        row = "".join(f'<li class="ph" aria-hidden="true"><i style="width:{w}px"></i></li>' for w in (112, 136, 96, 124, 104))
+    if not BUILT_WITH:
+        return ""  # hidden until the partner logos arrive
+    row = "".join(f'<li><img src="{src}" alt="{E(n)}" loading="lazy" decoding="async"></li>' for n, src in BUILT_WITH)
     return ('<section class="bw" aria-label="Who builds Arrow"><p class="bw-t">Built by a world-class team of technologists and medical professionals, '
             f'in collaboration with</p><ul class="bw-l">{row}</ul></section>')
 
