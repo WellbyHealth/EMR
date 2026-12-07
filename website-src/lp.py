@@ -421,10 +421,29 @@ def faq(items):
 def home(pgrid, mess_html, n_spec, faq_html="", stack_html=""):
     # Order set by Yaniv (Dec 4): zoom hero, EHR/RCM/CRM scroll, the old way, the new way grid, everything moving into one system.
     # Dec 7: the AI phone agent's sample calls follow the new way grid.
+    # Dec 7: "Arrow, feature by feature" (the platform pages' explorer, one feature per product) follows the sample calls.
     # Dec 7: the whole platform list (fullplat.py) sits near the end, after integrations and before the FAQ (moved down at Yaniv's request).
     from calls import section as calls
     from fullplat import section as fullplat
-    return (lhero() + built_with() + stack_html + oldway(mess_html) + newgrid(pgrid) + calls() + integrate() + f'<section class="lp lp-fp"><div class="frame">{fullplat(sec="fp")}</div></section>' + (faq(faq_html) if faq_html else "") + close())
+    return (lhero() + built_with() + stack_html + oldway(mess_html) + newgrid(pgrid) + calls() + tour() + integrate() + f'<section class="lp lp-fp"><div class="frame">{fullplat(sec="fp")}</div></section>' + (faq(faq_html) if faq_html else "") + close())
+
+# Home "feature by feature": one feature from each product, each swapping in the real app screen for it.
+TOUR = [("Ambient AI scribe", "Listens with consent and drafts the note in your template, with codes suggested and orders queued for you to sign.", "visit"),
+        ("Scheduling and online booking", "Provider calendars, rooms, waitlists and online booking, with reminders that go out on their own.", "schedule"),
+        ("Patient inbox", "Texts, email, calls, voicemail and portal messages on one timeline per patient, with replies drafted for you.", "inbox"),
+        ("Claims and billing", "Codes flow from the signed note into a scrubbed claim, tracked on one board from prior auth to paid.", "rcm"),
+        ("Prescribing and dispensing", "Send prescriptions from the note with interaction checks, and dispense supplements from the chart.", "pharmacy"),
+        ("Ask Anna", "Ask a plain-language question across patients, claims and payments, then turn the answer into a task.", "ask"),
+        ("Owner view", "Revenue, cash flow and payer mix next to every visit, so you see the business as it runs.", "owner")]
+
+def tour():
+    from devices import screen
+    import fsections as fs
+    head = ('<div class="lp-head split tour-head"><div><p class="eyebrow">See it in the app</p><h2>Arrow, feature by feature. '
+            '<span class="mute">From the first call to the deposit, on one patient record.</span></h2></div>'
+            f'<a class="fb fb-white" href="/platform">Explore the platform{ARROW}</a></div>')
+    ex = fs.explorer([(E(n), E(d), sh) for n, d, sh in TOUR], screen, "Arrow features")
+    return f'<section class="lp lp-tour" id="features"><div class="frame">{head}<div class="tour-panel">{ex}</div></div></section>'
 
 PATIENT_FACE = {"Mateo Reyes": "m-08", "Rafael Nakamura": "m-10", "Yolanda Okafor": "f-10", "Omar Murphy": "m-10", "Rajesh Jablonski": "m-02"}
 
