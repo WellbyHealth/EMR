@@ -1,5 +1,5 @@
 """The AI receptionist: five scripted sample calls in an Arrow-style call console. Pick a call and its transcript plays
-with captions (and the browser's own voices when sound is on), while "What Arrow did" ticks off each step and shows the
+with captions (and the browser's own voices when sound is on), while "What Anna did" ticks off each step and shows the
 outcome card at the moment the visit is booked. Used on the home page and on /platform/ai-receptionist.
 
 Arrow's voice agent isn't on real phone lines yet (see compare.py and the CRM FAQ), so these are labelled sample
@@ -14,7 +14,7 @@ ARROW = '<svg class="ar" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 4l4 
 PRACTICE = "Maple Family Health"
 
 STEPS = [
-    ("Arrow picks up", "On every call, day or night. It answers in your practice's name and checks who's calling against the record."),
+    ("Anna picks up", "On every call, day or night. It answers in your practice's name and checks who's calling against the record."),
     ("Takes care of it", "Books, moves or cancels visits on the live schedule, takes refill requests, and texts forms, confirmations and payment links."),
     ("Routes what's urgent", "Symptoms go to nursing as an urgent conversation, with the details attached and a callback timer running."),
     ("Files the call", "A summary and the transcript land on the patient's timeline in the inbox, next to their texts and visits."),
@@ -28,10 +28,10 @@ ICON = {
     "pill": '<rect x="2.6" y="7.2" width="14.8" height="5.6" rx="2.8" transform="rotate(-35 10 10)"/><path d="M8.3 7.6l3.4 4.8"/>',
 }
 
-# who: a = Arrow, p = caller, f = filed note. Second value = step index (0-3). A trailing "t" fires the toast on that line.
+# who: a = Anna (the AI assistant), p = caller, f = filed note. Second value = step index (0-3). A trailing "t" fires the toast on that line.
 CALLS = [
     dict(who="Dan Ruiz", time="11:48 pm", icon="cal", toast="Visit moved", cap="A patient moves Thursday's follow-up, just before midnight.", lines=[
-        ("a", 0, f"Thanks for calling {PRACTICE}. This is Arrow, the practice's AI assistant. How can I help?"),
+        ("a", 0, f"Thanks for calling {PRACTICE}. This is Anna, the practice's AI assistant. How can I help?"),
         ("p", 0, "Hi, it's Dan Ruiz. I need to move my follow-up on Thursday."),
         ("a", 0, "Sure, Dan. To make sure it's you, what's your date of birth?"),
         ("p", 0, "March 3rd, 1971."),
@@ -42,7 +42,7 @@ CALLS = [
         ("f", 3, "Summary and transcript filed on Dan Ruiz's timeline."),
     ]),
     dict(who="Priya Raman", time="7:12 am", icon="user", toast="New patient booked", cap="A first-time caller books a new patient visit.", lines=[
-        ("a", 0, f"Thanks for calling {PRACTICE}. This is Arrow, the practice's AI assistant. How can I help?"),
+        ("a", 0, f"Thanks for calling {PRACTICE}. This is Anna, the practice's AI assistant. How can I help?"),
         ("p", 0, "Hi, I'm new. I'd like to see someone about headaches I keep getting."),
         ("a", 0, "I can help with that. What's your full name and date of birth?"),
         ("p", 0, "Priya Raman, June 12th, 1990."),
@@ -54,7 +54,7 @@ CALLS = [
         ("f", 3, "New patient record, summary and transcript filed for Priya Raman."),
     ]),
     dict(who="Mateo Reyes", time="6:05 pm", icon="card", toast="Payment link sent", cap="A patient asks about a bill and pays it by text.", lines=[
-        ("a", 0, f"Thanks for calling {PRACTICE}. This is Arrow, the practice's AI assistant. How can I help?"),
+        ("a", 0, f"Thanks for calling {PRACTICE}. This is Anna, the practice's AI assistant. How can I help?"),
         ("p", 0, "I got a bill from you and I'm not sure what it's for."),
         ("a", 0, "Let's look. Can I have your name and date of birth?"),
         ("p", 0, "Mateo Reyes, August 9th, 1962."),
@@ -64,7 +64,7 @@ CALLS = [
         ("f", 3, "Summary and transcript filed on Mateo Reyes's timeline."),
     ]),
     dict(who="Grace Kim", time="9:37 pm", icon="alert", toast="Sent to nursing", cap="A caller with a new symptom goes straight to a nurse.", lines=[
-        ("a", 0, f"Thanks for calling {PRACTICE}. This is Arrow, the practice's AI assistant. How can I help?"),
+        ("a", 0, f"Thanks for calling {PRACTICE}. This is Anna, the practice's AI assistant. How can I help?"),
         ("p", 0, "Hi, it's Grace Kim. I started a new blood pressure pill and I feel really dizzy tonight."),
         ("a", 2, "I'm sorry you're feeling that way. If you faint, have chest pain or trouble speaking, hang up and call 911."),
         ("p", 2, "No, nothing like that. Just dizzy and tired."),
@@ -73,7 +73,7 @@ CALLS = [
         ("f", 3, "Urgent call summary filed on Grace Kim's timeline."),
     ]),
     dict(who="Rafael Nakamura", time="5:52 pm", icon="pill", toast="Refill request filed", cap="A patient asks for a refill before running out.", lines=[
-        ("a", 0, f"Thanks for calling {PRACTICE}. This is Arrow, the practice's AI assistant. How can I help?"),
+        ("a", 0, f"Thanks for calling {PRACTICE}. This is Anna, the practice's AI assistant. How can I help?"),
         ("p", 0, "Hi, I'm almost out of my lisinopril."),
         ("a", 0, "I can help. What's your name and date of birth?"),
         ("p", 0, "Rafael Nakamura, January 22nd, 1966."),
@@ -88,7 +88,7 @@ CALLS = [
 # One short sample call per specialty page (the top 8). Same rules: fictional practices and patients, and every step is
 # something the Voice agent card says it does. Shown with build.specialty() via spec_section().
 def _hi(practice):
-    return ("a", 0, f"Thanks for calling {practice}. This is Arrow, the practice's AI assistant. How can I help?")
+    return ("a", 0, f"Thanks for calling {practice}. This is Anna, the practice's AI assistant. How can I help?")
 
 SPEC_CALLS = {
     "primary-care": dict(who="Nora Bennett", time="6:40 am", icon="cal", toast="Physical booked", result="Annual physical booked Mon 8:20 with Dr. Lee. Fasting reminder texted.", lines=[
@@ -224,16 +224,16 @@ def section(eyebrow="AI receptionist", h2="Every call answered.", mute="Booked o
 <div class="ac-who"><span class="ac-av ac-av-l">{_initials(c0["who"])}</span><div><b data-who>{E(c0["who"])}</b><small><span data-st>Incoming call, {E(c0["time"])}</span> · <span data-tm>0:00</span></small></div>
 <span class="ac-pill" data-pill>Ready</span></div>
 <div class="ac-wave" aria-hidden="true">{bars}</div>
-<ol class="ac-tx" aria-live="polite"><li class="ac-hint">Press play to hear Arrow take this call.</li></ol>
+<ol class="ac-tx" aria-live="polite"><li class="ac-hint">Press play to hear Anna take this call.</li></ol>
 <div class="ac-ctl"><button type="button" class="ac-play" aria-label="Play call"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="pl" d="M8 5.5v13l10.5-6.5z"/><path class="ps" d="M8.5 6v12M15.5 6v12"/></svg><span>Play call</span></button>
 <button type="button" class="ac-snd" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path class="on" d="M15.5 9a4 4 0 010 6M18 6.5a7.5 7.5 0 010 11"/><path class="off" d="M16 9.5l5 5M21 9.5l-5 5"/></svg><span>Sound on</span></button>
 <button type="button" class="ac-rs" aria-label="Start over"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12a7 7 0 1 0 2.1-5M5 4.5V8h3.5"/></svg></button></div>
 </div>
-<div class="ac-did"><p class="ac-k">What Arrow did</p><ol>{steps}</ol>
+<div class="ac-did"><p class="ac-k">What Anna did</p><ol>{steps}</ol>
 <div class="ac-out" data-out><span data-oi></span><div><b data-ot></b><small data-od></small></div></div></div>
 </div></div></div>
 <script type="application/json" class="ac-data">{data}</script><script type="application/json" class="ac-icons">{icons}</script>
-<p class="ac-note">{"A sample call with a fictional practice and patient" if mini else "Sample calls with fictional patients"}, scripted and {"voiced with AI voices" if voiced else "voiced by your browser"}. In the preview, calls are simulated; Arrow's voice agent connects to your phone line at launch.</p>
+<p class="ac-note">{"A sample call with a fictional practice and patient" if mini else "Sample calls with fictional patients"}, scripted and {"voiced with AI voices" if voiced else "voiced by your browser"}. Arrow's voice agent isn't connected to live phone lines yet.</p>
 </section>'''
 
 
@@ -244,7 +244,7 @@ def spec_section(slug):
     c = SPEC_CALLS.get(slug)
     if not c:
         return ""
-    return section("AI receptionist", f"Hear Arrow answer the phone at {PLACE[slug]}.", "Booked before they hang up." if c["icon"] != "alert" else "Urgent calls go to a person.",
+    return section("AI receptionist", f"Hear Anna answer the phone at {PLACE[slug]}.", "Booked before they hang up." if c["icon"] != "alert" else "Urgent calls go to a person.",
                    calls=[dict(c, cap="")], results=[c["result"]], sid="call", aud=f"{slug}-")
 
 
@@ -253,7 +253,7 @@ def spec_section(slug):
 # routes urgent symptoms to nursing, and calls and transcripts land in the Inbox.
 FEATS = [
     ("Answers every call, day and night.",
-     "Turn the voice agent on when you set up Arrow, and it picks up your practice line around the clock in your practice's name. The Schedule shows how many calls it took this week, how many it booked and how many it handed to your team.",
+     "Turn on Anna, the voice agent, when you set up Arrow, and she picks up your practice line around the clock in your practice's name. The Schedule shows how many calls she took this week, how many she booked and how many she handed to your team.",
      ["Answers at 2 am the same way it answers at 2 pm", "Counts calls answered, booked and routed to staff", "Voice AI billed by usage, on top of the plan"],
      [("voice-agent", 900, "the Voice agent card: calls answered this week, booked or rescheduled, routed to staff"), ("voice-sources", 900, "where bookings come from, with the Arrow voice agent next to the front desk and online booking")]),
     ("Books on the live schedule.",
@@ -280,7 +280,7 @@ def page_body(screen, land, ctaband):
         feats += (f'<article class="rx-f{" rx-wide" if i == 0 else ""}"><div class="rx-art">{shots}</div>'
                   f'<div class="rx-tx"><p class="rx-n">{i + 1:02d}</p><h3>{E(h)}</h3><p>{E(d)}</p><ul>{lis}</ul></div></article>')
     faq = [
-        ("Is the AI receptionist answering real calls today?", "Not yet. Arrow is in preview, so calls in the demo are simulated with fictional patients, and the sample calls on this page are scripted. At launch the voice agent connects to your practice number through a phone carrier."),
+        ("Is the AI receptionist answering real calls today?", "Not yet. The voice agent isn't connected to a phone carrier yet, so calls in the demo are simulated with fictional patients, and the sample calls on this page are scripted. Once connected, it answers your practice number."),
         ("What does it cost?", "Voice AI is billed by usage. The voice agent uses credits, billed by usage on top of the $149 per practitioner a month. The text and chat agents are included."),
         ("Does it give medical advice?", "No. When a caller describes a symptom, the voice agent routes the call to nursing as an urgent conversation and tells callers with severe symptoms to call 911. It books, moves visits and takes messages; clinical decisions stay with your team."),
         ("Where do the calls end up?", "In the Arrow inbox, under Calls and voicemail, threaded on the patient's timeline next to their texts, emails and visits, with a summary and the transcript."),
@@ -291,12 +291,12 @@ def page_body(screen, land, ctaband):
 <section class="sx-hero rx-hero"><div class="sx-hc">
 <p class="sx-eye"><a href="/platform">Platform</a><span>/</span><a href="/platform/crm">Patient CRM</a><span>/</span>AI receptionist</p>
 <h1 class="sx-h1">An AI receptionist that books the visit before the caller hangs up.</h1>
-<p class="sx-sub">Arrow's voice agent answers your practice line around the clock, books and moves visits on your live schedule, sends urgent symptoms to nursing and files every call in the inbox.</p>
+<p class="sx-sub">Anna, Arrow's voice agent, answers your practice line around the clock, books and moves visits on your live schedule, sends urgent symptoms to nursing and files every call in the inbox.</p>
 <p class="sx-btns"><a class="lbtn" href="/demo">Book a demo{ARROW}</a><a class="sx-ghost" href="#calls">Hear a sample call</a></p></div>
 <div class="sx-stage sx-photo">{land("bluff", eager=True)}{screen("calls", "(max-width: 900px) 94vw, 1100px", "win")}</div>
 <p class="rx-note">Real Arrow screens with sample data. Patients shown are fictional.</p></section>
 {section("Sample calls", "Press play on five calls.", "Each one ends on your schedule or with your team.", ("See pricing", "/pricing"))}
-<section class="sx-sec rx-sec"><div class="sx-head"><h2>What it does</h2><p>Everything here is in the Arrow app today, on sample data. Live phone lines come at launch.</p></div>
+<section class="sx-sec rx-sec"><div class="sx-head"><h2>What it does</h2><p>Everything here is in the Arrow app today. Live phone lines are on the way.</p></div>
 <div class="rx-grid">{feats}</div></section>
 <section class="sx-sec sx-faq"><h2>AI receptionist questions</h2><div class="faq">{faq_html}</div></section>
-{ctaband("Hear Arrow answer your practice line.")}''')
+{ctaband("Hear Anna answer your practice line.")}''')

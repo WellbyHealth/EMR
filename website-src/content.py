@@ -2,11 +2,13 @@
 
 BRAND = "Arrow AI"
 
-HEADLINE = "Welcome to the new era of medical software"
-HEADLINE_LINES = ["Welcome to the new era", "of medical software"]
+HEADLINE = "One system for the whole practice."
+HEADLINE_LINES = ["One system for", "the whole practice."]
 KICKER = "Then bill it and text them from the same chart."
 TAGLINE = "The AI-native practice management platform. One system in place of your EHR, phone system, billing and patient tools."
-SUBHEAD = "Arrow is the AI operating system that writes notes, processes claims, and gives you hours back every day."
+SUBHEAD = "Arrow is the one AI-native system for your practice. It drafts the note, builds the claim and answers patients, so nothing gets typed twice."
+# Home hero: the value prop in one breath. Before: a vendor for everything plus paper. After: Arrow.
+HERO_SUB = "Arrow AI replaces the patchwork of vendors, logins and handwritten notes with one place to chart, bill and talk to patients."
 
 OFFERS = [
     ("Live walkthrough", "A product expert shows Arrow on your own workflows."),
@@ -95,7 +97,7 @@ CATEGORIES = [
     {
         "slug": "ai-assistant", "name": "AI assistant", "short": "Ask your practice anything",
         "menu": "Ask anything, agentic scheduling, automations",
-        "lead": "Because Arrow holds the clinical record and the money in one place, its assistant can answer questions no single tool can, and act on them.",
+        "lead": "Because Arrow holds the clinical record and the money in one place, Anna, its AI assistant, can answer questions no single tool can, and act on them.",
         "problem": "Answers about your practice are split across ten tools, so nobody asks the questions that would change the business.",
         "features": [
             ("Ask anything", "Plain-language questions across patients, schedule, claims, payments and spend."),
@@ -103,8 +105,8 @@ CATEGORIES = [
             ("Take action", "Turn an answer into a campaign, a task list or a batch of reminders."),
             ("Daily briefing", "Each morning: today's schedule, gaps to fill, balances to collect and claims at risk."),
             ("Automations", "Describe a workflow in words and Arrow sets it up."),
-            ("Permissions", "Planned for launch: the assistant only sees what each team member is allowed to see."),
-            ("Audit trail", "Planned for launch: every question and action logged for review."),
+            ("Permissions", "The assistant only sees what each team member is allowed to see."),
+            ("Audit trail", "Every question and action is logged for review."),
         ],
         "screen": "assistant",
     },
@@ -238,7 +240,7 @@ SPECIALTIES = [
          ("Time-out, anesthesia record and discharge checklist", "check"), ("Op note drafted from the card, signed in two clicks", "pen"),
          ("Facility claim built on signing: 837I or 837P", "dollar"), ("Family board for the lobby, codes only", "pulse")],
         [("Printable UB-04", "doc"), ("Credentialing and accreditation tasks", "check"), ("Questionnaire editing in the patient app", "msg")]),
-      faq_extra=[("Which ASC features work today?", "The preview runs on a sample eye surgery center. It has a case board by room and surgeon with block use, chart prep that finds missing documents and drafts the requests, preference cards with case costing, an implant log, a case record with time-out, anesthesia record and discharge, op notes drafted from the preference card, facility claims built when the note is signed, and a lobby family board. A printable UB-04, credentialing and accreditation tasks are planned. Claims and texts are simulated in the preview.")]),
+      faq_extra=[("Which ASC features work today?", "The demo runs on a sample eye surgery center. It has a case board by room and surgeon with block use, chart prep that finds missing documents and drafts the requests, preference cards with case costing, an implant log, a case record with time-out, anesthesia record and discharge, op notes drafted from the preference card, facility claims built when the note is signed, and a lobby family board. A printable UB-04, credentialing and accreditation tasks are planned. Claims and texts are simulated until a clearinghouse and phone carrier are connected.")]),
     # Cash-pay and wellness
     S("functional-medicine", "Functional and integrative medicine", "Cash-pay and wellness",
       "Specialty labs, supplement protocols and memberships without three extra logins.",

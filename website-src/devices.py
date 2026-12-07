@@ -30,7 +30,7 @@ ALT = {
     "finance": "bank balances, payroll and vendor bills waiting for approval",
     "owner": "the owner view with revenue, cash flow and payer mix",
     "surgery": "the surgery case board with rooms, surgeons, block use and each case's stage",
-    "ask": "Ask Arrow answering a question about denied claims",
+    "ask": "Ask Anna answering a question about denied claims",
     "results": "lab results waiting for review, with abnormal values flagged",
     "reminders": "the reminder sequence builder with a preview of each text on a phone",
     "book": "the patient app booking screen: pick a provider, then a day and time",

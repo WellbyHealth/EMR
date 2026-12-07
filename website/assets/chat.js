@@ -3,11 +3,11 @@
   let KB = null;
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const fab = document.createElement('button');
-  fab.className = 'chat-fab'; fab.type = 'button'; fab.setAttribute('aria-label', 'Ask Arrow');
-  fab.innerHTML = '<i>AI</i><span>Ask Arrow</span>';
+  fab.className = 'chat-fab'; fab.type = 'button'; fab.setAttribute('aria-label', 'Ask Anna');
+  fab.innerHTML = '<i>AI</i><span>Ask Anna</span>';
   const box = document.createElement('div');
-  box.className = 'aichat'; box.hidden = true; box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', 'Ask Arrow');
-  box.innerHTML = `<div class="chat-h"><i>AI</i><div><b>Ask Arrow</b><small>Automated assistant · answers from our site</small></div><button class="chat-x" type="button" aria-label="Close chat">×</button></div>
+  box.className = 'aichat'; box.hidden = true; box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', 'Ask Anna');
+  box.innerHTML = `<div class="chat-h"><i>AI</i><div><b>Ask Anna</b><small>Automated assistant · answers from our site</small></div><button class="chat-x" type="button" aria-label="Close chat">×</button></div>
 <div class="chat-log" aria-live="polite"></div><div class="chat-q"></div>
 <form class="chat-f"><input name="q" autocomplete="off" placeholder="Ask about features, pricing, switching…" aria-label="Your question"><button type="submit">Send</button></form>
 <div class="chat-note">Please don't share patient information here.</div>`;
@@ -27,7 +27,7 @@
   const open = async () => {
     box.hidden = false; fab.hidden = true; document.body.classList.add('chat-open');
     await load();
-    if (!started) { started = true; add('bot', "Hi! I can answer questions about Arrow, from features and pricing to switching and security, or book you a live walkthrough. What would you like to know?"); setQuick(['How much does it cost?', 'Book a demo', 'How does switching work?', 'Is it HIPAA compliant?']); }
+    if (!started) { started = true; add('bot', "Hi! I'm Anna, Arrow's AI assistant. I can answer questions about Arrow, from features and pricing to switching and security, or book you a live walkthrough. What would you like to know?"); setQuick(['How much does it cost?', 'Book a demo', 'How does switching work?', 'Is it HIPAA compliant?']); }
     setTimeout(() => input.focus(), 50);
   };
   const close = () => { box.hidden = true; fab.hidden = false; document.body.classList.remove('chat-open'); fab.focus(); };

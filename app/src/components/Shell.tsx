@@ -166,8 +166,8 @@ export function Shell({ children }: { children: React.ReactNode }) {
           </button>
           <div className="grow" />
           <span className="pill warn demo-pill" title="This is a demo with fictional sample data. Don't enter real patient information.">Demo<span className="demo-more"> · sample data</span></span>
-          <button className="btn peri" onClick={() => setAskOpen(true)} aria-label="Ask Arrow">
-            <Icon name="ask" /> <span className="ask-label">Ask Arrow</span>
+          <button className="btn peri" onClick={() => setAskOpen(true)} aria-label="Ask Anna">
+            <Icon name="ask" /> <span className="ask-label">Ask Anna</span>
           </button>
           <Avatar name={data.providers[0].name.replace("Dr. ", "")} />
         </header>
