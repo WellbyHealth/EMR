@@ -171,7 +171,7 @@ ORG_LD = {"@context": "https://schema.org", "@type": "Organization", "@id": SITE
 
 # Share cards show the phone Today screen; these pages show their own screen instead (file in /img/app, before -900.webp).
 OG_SHOT = {"/platform/ai-receptionist": "inbox-m"}
-OG_HOME = ("The operating system for your whole practice",
+OG_HOME = ("The AI operating system for medical practices",
            ["EHR", "AI scribe", "AI receptionist", "Scheduling", "Billing & RCM", "CRM", "Payments", "Owner view"])
 
 def og_card(path, headline, kicker):
