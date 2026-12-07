@@ -442,10 +442,11 @@ def lhero():
               + '<p class="hc-s">Written from the visit recording. Dr. Moreno reviewed and signed.</p>', "l", ai=True)),
         ("c3", "17.2,57.8", card("3 vitals charted", None, mateo
               + '<div class="hc-p"><span>BP <b>133/77</b></span><span>HR <b>61</b></span><span>BMI <b>31.1</b></span></div>', "l", ai=True)),
-        ("c2", "48,31.9", card("Claim ready", None, mateo
+        ("c2", "48,33.2", card("Claim ready", None, mateo
               + '<dl class="hc-dl">' + row("hash", "blue", "Codes", '<code>99204</code> <code>M54.50</code>') + row("shield", "ok", "Eligibility", "Active") + '</dl>', "r", ai=True)),
     ]
-    cs = "".join(f'<div class="lz-card {k}" data-to="{t}">{c}</div>' for k, t, c in cards) + '<svg class="lz-lines" aria-hidden="true"></svg>'
+    cs = ('<div class="lz-list" role="list" aria-label="What Arrow did on this visit"><p class="lz-what" aria-hidden="true">What Arrow did on this visit</p>'
+          + "".join(f'<div class="lz-card {k}" role="listitem" data-to="{t}">{c}</div>' for k, t, c in cards) + '</div><svg class="lz-lines" aria-hidden="true"></svg>')
     return f'''<section class="lh"><div class="lh-c">
 <h1 class="lh-h1">{lines}</h1>
 <p class="lh-sub">{E(SUBHEAD)}</p>
