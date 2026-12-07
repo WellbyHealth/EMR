@@ -11,8 +11,8 @@ from html import escape as E
 # capture viewport and the widths written to /img/app/<name>-<kind>-<w>.webp
 # composited image size and the widths written to /img/app/<name>-<kind>-<w>.webp
 # Bump when the app screens are recaptured: images are cached for a week, so new captures need new URLs.
-SHOTS_V = "20261207b"
-KIND = {"d": (3664, 2245, (1600, 960)), "t": (2936, 2249, (1200, 720)), "m": (1318, 2717, (600, 390)),
+SHOTS_V = "20261207c"
+KIND = {"d": (3664, 2245, (1600, 960)), "t": (2936, 2249, (1200, 720)), "m": (1318, 2717, (900, 600, 390)),
         "i": (4718, 3976, (1400, 900)), "s": (5357, 4115, (1400, 900)),
         "web": (3024, 1912, (2400, 1600, 960)), "mob": (1206, 2436, (900, 600, 390))}
 DEVICE = {"d": "MacBook Pro", "t": "iPad Pro", "m": "iPhone", "i": "iMac", "s": "Studio Display"}
@@ -76,7 +76,7 @@ def screen(name, sizes="(max-width: 900px) 92vw, 760px", cls=""):
 
 def mscreen(name, sizes="(max-width: 600px) 70vw, 260px", cls=""):
     """The Arrow phone screen on its own, no device."""
-    return f'<div class="shot shot-m {cls}">{screen_img(name, "mob", sizes)}</div>'
+    return f'<div class="shot shot-m {cls}">{screen_img(name, "m", sizes)}</div>'
 
 # California landscape photos behind product windows. Shown untouched: no tint, fade or color overlay.
 # "dusk" (Pacific coast at dusk) is kept out of the rotation: it belongs to the "Why we built Arrow" section.

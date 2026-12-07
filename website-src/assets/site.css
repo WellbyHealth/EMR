@@ -3839,3 +3839,9 @@ main .lbtn:hover,main .btn-cta:hover,.btn-cta:hover,.lbtn:hover,.fb-blue:hover{b
  .sc .mx-a{transform:rotate(var(--r));opacity:clamp(0,calc((.55 - var(--p)) * 5),1)}
  .cmp-new{opacity:clamp(0,calc((var(--p) - .45) * 5),1)}.cmp-new .shot{transform:none}
 }
+
+/* Phones in the real iPhone 18 Pro bezel (Dec 7): the image carries the frame, so drop the CSS ring and clipping */
+.lz-ph,.hf-mwin,.shot.shot-m{border-radius:0;overflow:visible;background:none;box-shadow:none;filter:drop-shadow(0 24px 30px rgba(26,40,90,.28))}
+.lz-ph{width:21%}
+.lz-ph img,.hf-mwin img,.shot.shot-m img{display:block;width:100%;height:auto;border-radius:0;box-shadow:none}
+@media(max-width:900px){.lz-ph{width:33%}}
