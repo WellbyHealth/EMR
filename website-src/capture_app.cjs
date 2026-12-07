@@ -15,6 +15,11 @@ const shots = {
   ask:['/', async p => { await p.keyboard.press('Control+j'); await p.waitForTimeout(600); await p.getByRole('button',{name:'Which claims were denied and how do we fix them?'}).click(); await p.waitForTimeout(6000); }],
   surgery:['/surgery?specialty=surgery-center', async p => { await p.waitForTimeout(1200); }],
 };
+// Capture mode: the site says Arrow is live, so hide the prototype's demo labels (the Demo pill, "Demo AI" tags, the sample-data footer).
+const hideDemo = p => p.evaluate(() => {
+  document.querySelectorAll('.demo-pill, .side .foot > span[title^="Prototype"], .side .foot > a[href="/settings"]').forEach(e => e.style.display = 'none');
+  document.querySelectorAll('.pill').forEach(e => { if (/^(Demo AI|Sample answer)$/.test(e.textContent.trim())) e.style.display = 'none'; });
+});
 const only = process.argv[2] && process.argv[2] !== 'all' ? process.argv[2] : null, kinds = process.argv[3];
 (async () => {
   const b = await chromium.launch();
@@ -26,7 +31,7 @@ const only = process.argv[2] && process.argv[2] !== 'all' ? process.argv[2] : nu
     for (const [name,[path,act]] of Object.entries(shots)) {
       if (only && name!==only) continue;
       if (name==='surgery') await p.clock.setFixedTime(new Date('2026-12-03T10:20:00'));
-      try { await p.goto(B+path+(SPEC && name!=='surgery' ? (path.includes('?')?'&':'?')+'specialty='+SPEC : ''),{waitUntil:'networkidle'}); await p.waitForTimeout(800); if (act) await act(p);
+      try { await p.goto(B+path+(SPEC && name!=='surgery' ? (path.includes('?')?'&':'?')+'specialty='+SPEC : ''),{waitUntil:'networkidle'}); await p.waitForTimeout(800); if (act) await act(p); await hideDemo(p);
         await p.screenshot({path:`${OUT}/${name}${SPEC?'--'+SPEC:''}-${k}.png`}); } catch(e){ console.log('err',name,k,e.message.slice(0,120)); }
     }
     await ctx.close();

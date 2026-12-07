@@ -16,7 +16,7 @@
   /* kit fills (light) */
   --fill-1: rgba(120, 120, 128, .20); --fill-2: rgba(120, 120, 128, .16); --fill-3: rgba(118, 118, 128, .12); --fill-4: rgba(116, 116, 128, .08);
   --sep: rgba(60, 60, 67, .18); --sep-strong: rgba(60, 60, 67, .29);
-  --mat: rgba(255, 255, 255, .72); --mat-thick: rgba(255, 255, 255, .86);
+  --mat: rgba(255, 255, 255, .72); --mat-thick: rgba(255, 255, 255, .86); --mat-bar: rgba(255, 255, 255, .96);
   /* surfaces */
   --bg: #F5F6F9; --bg-card: #FFFFFF; --bg-raised: #FFFFFF; --bg-side: rgba(246, 247, 250, .78);
   --hig-ink: #1A2035; --hig-ink2: #3D4259; --hig-mute: #676C7B;
@@ -70,7 +70,7 @@ h3, h4, .sec-h, .wq-h { font-weight: 600 }
 .top .search .ph { color: #5A5F6E }
 .top .search input { background: transparent; border: 0; box-shadow: none; border-radius: 999px }
 @media (max-width: 760px) {
-  .tabbar { background: var(--mat-thick); -webkit-backdrop-filter: blur(20px) saturate(180%); backdrop-filter: blur(20px) saturate(180%); border-top: 0; box-shadow: inset 0 .5px 0 var(--sep-strong) }
+  .tabbar { background: var(--mat-bar); -webkit-backdrop-filter: blur(20px) saturate(180%); backdrop-filter: blur(20px) saturate(180%); border-top: 0; box-shadow: inset 0 .5px 0 var(--sep-strong) }
   .tabbar .on, .tabbar .on .ti { color: var(--hig-tint); background: transparent }
 }
 .scribe-bar { background: var(--mat-thick); border-radius: 999px; box-shadow: var(--hig-float) }
@@ -117,7 +117,7 @@ input.in:focus, select.in:focus, textarea.in:focus, .top .search input:focus { o
   :root {
     --fill-1: rgba(120, 120, 128, .36); --fill-2: rgba(120, 120, 128, .32); --fill-3: rgba(118, 118, 128, .24); --fill-4: rgba(118, 118, 128, .18);
     --sep: rgba(84, 84, 88, .55); --sep-strong: rgba(84, 84, 88, .75);
-    --mat: rgba(28, 28, 30, .72); --mat-thick: rgba(28, 28, 30, .86);
+    --mat: rgba(28, 28, 30, .72); --mat-thick: rgba(28, 28, 30, .86); --mat-bar: rgba(28, 28, 30, .96);
     --bg: #000000; --bg-card: #1C1C1E; --bg-raised: #2C2C2E; --bg-side: rgba(28, 28, 30, .78);
     --hig-ink: #FFFFFF; --hig-ink2: rgba(235, 235, 245, .82); --hig-mute: rgba(235, 235, 245, .62);
     --hig-tint: #8FA6FF; --hig-tint-2: #A8BAFF; --hig-fill-tint: #4361E6; --hig-fill-tint-2: #5372F0; --hig-tint-soft: rgba(110, 139, 255, .18);
