@@ -80,6 +80,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
   ];
   const setup = [
     { href: "/settings", label: "Integrations", icon: "settings" },
+    { href: "/billing", label: "Plan and billing", icon: "finance" },
     { href: "/portal", label: "Patient app preview", icon: "phoneapp" },
     { href: "/onboarding", label: "New practice setup", icon: "spark" },
   ];
