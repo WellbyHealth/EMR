@@ -238,7 +238,7 @@ def oldway(mess_html):
         ws = para.split()
         words += "<p>" + " ".join(f'<span style="--i:{n + k}">{E(w)}</span>' for k, w in enumerate(ws)) + "</p>"
         n += len(ws)
-    body = mess_html[mess_html.index('<div class="cl"'):mess_html.rindex('</div></div></section>')] + "</div>"
+    body = mess_html[mess_html.index('<div class="cl'):mess_html.rindex('</div></div></section>')] + "</div>"
     return f'''<section class="lp lp-old"><div class="frame">
 <div class="lp-scrub" data-scrub style="--n:{n}">{words}</div>
 <div class="lp-head c late"><p class="eyebrow">The old way</p><h2>One patient. A dozen vendors. <span class="mute">Paper in between.</span></h2></div>

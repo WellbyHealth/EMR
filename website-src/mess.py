@@ -84,9 +84,15 @@ def mess(screen, shot="today"):
     return f'''<section class="fsec collapse-sec mess-sec center"><div class="wrap">
 <h2 class="mx-h" data-words>One patient, scattered across five systems.</h2>
 <p class="subtext">An old desktop EHR, a payer portal, the fax tray, three spreadsheets and a phone that never stops. Each one keeps its own copy of the patient.</p>
-<div class="cl" data-collapse data-wait="5200">
-<div class="cl-seg" role="group" aria-label="Compare"><button type="button" class="cl-b" data-s="0" aria-pressed="true">The old way</button><button type="button" class="cl-b" data-s="1" aria-pressed="false">With Arrow</button></div>
-<div class="cl-stage mx-stage">{lines}{"".join(parts)}<div class="cl-win mx-one">{screen(shot, "(max-width: 900px) 92vw, 760px")}</div></div>
+<div class="cl cmp" data-cmp style="--p:50%">
+<div class="cmp-labels" aria-hidden="true"><span class="cmp-tag l">The old way</span><span class="cmp-tag r">With Arrow</span></div>
+<div class="cl-stage mx-stage cmp-stage">
+<div class="cmp-old">{lines}{"".join(parts)}</div>
+<div class="cmp-new" aria-hidden="true">{screen(shot, "(max-width: 900px) 92vw, 900px")}</div>
+<div class="cmp-bar" aria-hidden="true"><span class="cmp-knob"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span></div>
+<input class="cmp-range" type="range" min="0" max="100" step="1" value="50" aria-label="Compare the old way with Arrow. Left shows the old way, right shows Arrow." aria-valuetext="Half the old way, half Arrow">
+</div>
+<p class="cmp-hint">Drag to compare</p>
 <p class="cl-pay">Now you only need one.</p>
 <ul class="cl-out" aria-label="With Arrow"><li>One login</li><li>One record per patient</li><li>Nothing typed twice</li></ul>
 </div></div></section>'''
