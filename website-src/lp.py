@@ -452,7 +452,7 @@ def lhero():
     mateo = who("mateo", "Mateo Reyes", "62 · New patient")
     cards = [
         # (class, target point on the app window in % of the stage, card): each card points at the part of the chart it changed
-        ("c1", "34.6,38.9", card("Visit note drafted", None, mateo
+        ("c1", "33.3,40", card("Visit note drafted", None, mateo
               + '<p class="hc-s">Written from the visit recording. Dr. Moreno reviewed and signed.</p>', "l", ai=True)),
         ("c3", "17.2,57.8", card("3 vitals charted", None, mateo
               + '<div class="hc-p"><span>BP <b>133/77</b></span><span>HR <b>61</b></span><span>BMI <b>31.1</b></span></div>', "l", ai=True)),
