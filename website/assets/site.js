@@ -864,31 +864,18 @@ document.querySelectorAll('[data-agents]').forEach(el => {
   });
 });
 {
-  // old way vs Arrow: drag-to-compare. Pointer drag (touch, pen, mouse) on the stage, plus a hidden range input
-  // for the keyboard and screen readers. Vertical swipes still scroll the page (touch-action: pan-y).
+  // old way vs Arrow: a native range above the picture crossfades the two views. The labels snap to either end.
+  // Touch, mouse and keyboard all come from the range input itself. No autoplay.
   document.querySelectorAll('[data-cmp]').forEach(root => {
-    const stage = root.querySelector('.cmp-stage'), range = root.querySelector('.cmp-range');
-    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const txt = v => v <= 5 ? 'All Arrow' : v >= 95 ? 'All the old way' : v < 40 ? 'Mostly Arrow' : v > 60 ? 'Mostly the old way' : 'Half the old way, half Arrow';
-    const set = v => { v = Math.max(0, Math.min(100, v)); root.style.setProperty('--p', v + '%'); range.value = Math.round(v); range.setAttribute('aria-valuetext', txt(v)); };
-    let drag = false, touched = false, x0 = 0, y0 = 0, decided = false;
-    const at = e => { const r = stage.getBoundingClientRect(); return (e.clientX - r.left) / r.width * 100; };
-    stage.addEventListener('pointerdown', e => { touched = true; root.classList.remove('intro'); drag = true; decided = e.pointerType === 'mouse'; x0 = e.clientX; y0 = e.clientY;
-      if (decided) { e.preventDefault(); set(at(e)); root.classList.add('drag'); stage.setPointerCapture(e.pointerId); } });
-    stage.addEventListener('pointermove', e => { if (!drag) return;
-      if (!decided) { const dx = Math.abs(e.clientX - x0), dy = Math.abs(e.clientY - y0); if (dx < 6 && dy < 6) return;
-        if (dy > dx) { drag = false; return; } decided = true; root.classList.add('drag'); try { stage.setPointerCapture(e.pointerId); } catch (_) {} }
-      set(at(e)); });
-    const end = e => { if (drag && !decided && e.type === 'pointerup') set(at(e)); drag = false; root.classList.remove('drag'); };
-    stage.addEventListener('dragstart', e => e.preventDefault());
-    stage.addEventListener('pointerup', end); stage.addEventListener('pointercancel', end);
-    range.addEventListener('input', () => { touched = true; root.classList.remove('intro'); set(+range.value); });
-    // a gentle hint the first time it scrolls into view: sweep to the old way, then over to Arrow, then rest in the middle
-    if (!reduce && 'IntersectionObserver' in window) {
-      const io = new IntersectionObserver(([en]) => { if (!en.isIntersecting || touched) return; io.disconnect();
-        root.classList.add('intro'); const seq = [[300, 78], [1500, 22], [2700, 50], [3700, null]];
-        seq.forEach(([t, v]) => setTimeout(() => { if (touched) return; v === null ? root.classList.remove('intro') : set(v); }, t)); }, { threshold: .55 });
-      io.observe(stage);
-    }
+    const range = root.querySelector('.cmp-range'), ends = root.querySelectorAll('.cmp-end'), newv = root.querySelector('.cmp-new');
+    const set = v => { v = Math.max(0, Math.min(100, +v)); root.style.setProperty('--t', v / 100); range.value = v;
+      range.setAttribute('aria-valuetext', v < 50 ? 'The old way' : 'With Arrow');
+      ends[0].classList.toggle('on', v < 50); ends[1].classList.toggle('on', v >= 50); newv.setAttribute('aria-hidden', String(v < 50)); };
+    range.addEventListener('input', () => { root.classList.remove('snap'); set(range.value); });
+    ends.forEach(b => b.addEventListener('click', () => { root.classList.add('snap'); set(b.dataset.to); }));
+    // letting go of the thumb settles on whichever side is closer, like an iOS switch
+    const settle = () => { const v = +range.value; if (v > 0 && v < 100) { root.classList.add('snap'); set(v < 50 ? 0 : 100); } };
+    range.addEventListener('pointerup', settle); range.addEventListener('touchend', settle);
+    set(range.value);
   });
 }
