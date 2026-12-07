@@ -166,6 +166,9 @@ def faq_ld(body):
 ORG_LD = {"@context": "https://schema.org", "@type": "Organization", "@id": SITE + "/#org", "name": BRAND, "url": SITE + "/",
           "logo": SITE + "/assets/logo.png", "description": TAGLINE}
 
+# Pages whose share card shows the product: path -> (app screen in /img/app, landscape photo in /img/land)
+OG_SHOT = {"/platform/ai-receptionist": ("calls", "bluff")}
+
 def og_card(path, headline, kicker):
     """Branded 1200x630 share card per page, for iMessage, WhatsApp, Slack, LinkedIn and X previews."""
     from PIL import Image, ImageDraw, ImageFont
@@ -180,6 +183,22 @@ def og_card(path, headline, kicker):
     for y in range(H):
         t = y / H; d.line([(0, y), (W, y)], fill=tuple(int(a * (1 - t) + b * t) for a, b in zip((221, 231, 253), (240, 246, 236))))
     d = ImageDraw.Draw(im)
+    shot = OG_SHOT.get(path)
+    if shot:  # the product on a landscape photo fills the right side, the words take the left
+        from PIL import ImageFilter
+        scr, photo = shot
+        ph = Image.open(os.path.join(OUT, "img", "land", photo + "-1800.webp")).convert("RGB")
+        pw = 560; ph = ph.resize((round(ph.width * H / ph.height), H), Image.LANCZOS)
+        ph = ph.crop(((ph.width - pw) // 2, 0, (ph.width - pw) // 2 + pw, H))
+        im.paste(ph, (W - pw, 0))
+        app = Image.open(os.path.join(OUT, "img", "app", scr + "-web-1600.webp")).convert("RGB")
+        aw = 780; app = app.resize((aw, round(app.height * aw / app.width)), Image.LANCZOS)
+        x0, y0 = W - pw + 56, 96
+        sh = Image.new("L", (W, H), 0); ImageDraw.Draw(sh).rounded_rectangle((x0 + 6, y0 + 22, x0 + aw + 40, y0 + app.height + 30), radius=18, fill=110)
+        im.paste((20, 26, 45), (0, 0), sh.filter(ImageFilter.GaussianBlur(22)))
+        m = Image.new("L", app.size, 0); ImageDraw.Draw(m).rounded_rectangle((0, 0, aw, app.height + 40), radius=14, fill=255)
+        im.paste(app, (x0, y0), m)
+        d = ImageDraw.Draw(im)
     draw_word(d, 80, 48, 56, "#1A2035")
     if kicker:
         kf = ImageFont.truetype(F + "Inter-SemiBold.otf", 22); kw = d.textlength(kicker.upper(), font=kf) + 36
@@ -189,15 +208,15 @@ def og_card(path, headline, kicker):
         f = ImageFont.truetype(F + "InterDisplay-Medium.otf", size); words, lines, cur = headline.split(), [], ""
         for w in words:
             tryl = (cur + " " + w).strip()
-            if d.textlength(tryl, font=f) > 1000: lines.append(cur); cur = w
+            if d.textlength(tryl, font=f) > (500 if shot else 1000): lines.append(cur); cur = w
             else: cur = tryl
         lines.append(cur)
-        if len(lines) <= 3 or size <= 48: break
+        if len(lines) <= (4 if shot else 3) or size <= 48: break
         size -= 6
     d.multiline_text((80, 214), "\n".join(lines[:4]), font=f, fill="#1A2035", spacing=int(size * .16))
     d.rounded_rectangle((80, 520, 330, 580), radius=30, fill="#1A2035")
     bf = ImageFont.truetype(F + "Inter-Medium.otf", 24); d.text((205 - d.textlength("Book a demo", font=bf) / 2, 535), "Book a demo", font=bf, fill="white")
-    d.text((360, 535), "EHR, billing and patient messaging in one system." if path != "/" else "AI EHR, billing, CRM, dispensing and finance in one.", font=ImageFont.truetype(F + "Inter-Regular.otf", 26), fill="#4A5272")
+    if not shot: d.text((360, 535), "EHR, billing and patient messaging in one system." if path != "/" else "AI EHR, billing, CRM, dispensing and finance in one.", font=ImageFont.truetype(F + "Inter-Regular.otf", 26), fill="#4A5272")
     im.save(fp, optimize=True)
     return f"{SITE}/og/{name}.png"
 
