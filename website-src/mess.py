@@ -3,10 +3,10 @@
 
 def _a(cls, x, y, w, inner, r=0, m=None, label=""):
     mx, my, mw = m if m else (None, None, None)
-    mob = f";--mx:{mx}%;--my:{my}%;--mw:{mw}%" if m else ""
+    mob = f";--mx:{mx}%;--my:{my}%;--mw:{mw}%;--mxn:{mx};--myn:{my};--mwn:{mw}" if m else ""
     hide = "" if m else " mx-dm"
     al = f' aria-label="{label}"' if label else ""
-    return f'<div class="mx-a {cls}{hide}" style="--x:{x}%;--y:{y}%;--w:{w}%;--r:{r}deg{mob}"{al}>{inner}</div>'
+    return f'<div class="mx-a {cls}{hide}" style="--x:{x}%;--y:{y}%;--w:{w}%;--xn:{x};--yn:{y};--wn:{w};--r:{r}deg{mob}"{al}>{inner}</div>'
 
 EHR = '''<div class="mx-win mx-ehr"><div class="mx-tb">MedLedger Pro 9.2 - [Patient Chart]<span><i></i><i></i><i></i></span></div>
 <div class="mx-menu"><span>File</span><span>Patient</span><span>Encounter</span><span>Billing</span><span>Reports</span><span>Window</span><span>Help</span></div>
@@ -77,6 +77,7 @@ def mess(screen, shot="today"):
         _a("a-l3", 34, 76.5, 0, _note("saved on the front desk PC"), -1, None),
         _a("a-l4", 7, 31, 0, _note("printed, signed, faxed"), 1, None),
     ]
+    parts = [p.replace(' style="', f' style="--o:{i / len(parts):.2f};', 1) for i, p in enumerate(parts)]
     lines = '''<svg class="mx-lines" viewBox="0 0 1200 760" preserveAspectRatio="none" aria-hidden="true">
 <path d="M430 120 C 470 170, 470 200, 500 236"/><path d="M880 150 C 840 200, 860 230, 840 260"/><path d="M900 440 C 860 450, 860 420, 840 400"/>
 <path d="M260 380 C 300 380, 330 360, 372 370"/><path d="M300 600 C 340 590, 400 560, 430 520"/><path d="M640 120 C 640 170, 640 200, 620 236"/>
@@ -84,16 +85,14 @@ def mess(screen, shot="today"):
     return f'''<section class="fsec collapse-sec mess-sec center"><div class="wrap">
 <h2 class="mx-h" data-words>One patient, scattered across five systems.</h2>
 <p class="subtext">An old desktop EHR, a payer portal, the fax tray, three spreadsheets and a phone that never stops. Each one keeps its own copy of the patient.</p>
-<div class="cl cmp" data-cmp style="--t:0">
-<div class="cmp-ctl">
-<button type="button" class="cmp-end l" data-to="0">The old way</button>
-<input class="cmp-range" type="range" min="0" max="100" step="1" value="0" aria-label="Compare the old way with Arrow" aria-valuetext="The old way">
-<button type="button" class="cmp-end r" data-to="100">With Arrow</button>
-</div>
+<div class="cl cmp sc" data-sc style="--p:0">
+<div class="sc-track"><div class="sc-pin">
+<p class="sc-lbl" aria-hidden="true"><span class="sc-l0">The old way</span><span class="sc-l1">With Arrow</span></p>
 <div class="cl-stage mx-stage cmp-stage">
 <div class="cmp-old">{lines}{"".join(parts)}</div>
 <div class="cmp-new">{screen(shot, "(max-width: 900px) 92vw, 900px")}</div>
 </div>
 <p class="cl-pay">Now you only need one.</p>
+</div></div>
 <ul class="cl-out" aria-label="With Arrow"><li>One login</li><li>One record per patient</li><li>Nothing typed twice</li></ul>
 </div></div></section>'''
