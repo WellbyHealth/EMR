@@ -442,7 +442,7 @@ def lhero():
     from devices import screen_img
     from content import TAGLINE
     chk = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg>'
-    badges = "".join(f'<li>{chk}{b}</li>' for b in ["One login for the whole practice", "Free data migration", "Built with clinicians"])
+    badges = "".join(f'<li>{chk}{b}</li>' for b in ["One login, one patient record", "Free data migration", "Built with clinicians"])
     lines = " ".join(f'<span class="ln">{E(l)}</span>' for l in HEADLINE_LINES)
     tag_main, tag_rest = TAGLINE.split(". ", 1)
     # A patient's photo must match the app exactly: these are the app's own demo headshots (app/public/faces, copied to

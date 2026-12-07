@@ -3684,3 +3684,4 @@ main .lbtn:hover,main .btn-cta:hover,.btn-cta:hover,.lbtn:hover,.fb-blue:hover{b
 .cl.one .cl-pay{opacity:1;transform:none}
 .lp-old .cl-out{display:flex;margin-top:16px}
 @media(prefers-reduced-motion:reduce){.cl-pay{transition:none}}
+.lh-sub,.lh-h1{text-wrap:balance}
