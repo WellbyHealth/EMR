@@ -169,60 +169,71 @@ def faq_ld(body):
 ORG_LD = {"@context": "https://schema.org", "@type": "Organization", "@id": SITE + "/#org", "name": BRAND, "url": SITE + "/",
           "logo": SITE + "/assets/logo.png", "description": TAGLINE}
 
-# Share cards show the chart screen; these pages show their own screen instead (file in /img/app, before -1600.webp).
-OG_SHOT = {"/platform/ai-receptionist": "calls-web"}
+# Share cards show the phone Today screen; these pages show their own screen instead (file in /img/app, before -900.webp).
+OG_SHOT = {"/platform/ai-receptionist": "inbox-m"}
+OG_HOME = ("The AI EHR that runs your whole practice", "Charting, scheduling, billing and phones in one app.")
 
 def og_card(path, headline, kicker):
-    """Branded 1200x630 share card per page, for iMessage, WhatsApp, Slack, LinkedIn and X previews."""
-    from PIL import Image, ImageDraw, ImageFont
-    F = "/usr/share/fonts/opentype/inter/"
+    """Branded 1200x630 share card per page, for iMessage, WhatsApp, Slack, LinkedIn and X previews:
+    headline on the left, one iPhone 18 Pro screen on the right, big enough to read on a phone.
+    Set in SF Pro when SF_FONTS points at its .otf files, Inter otherwise."""
+    from PIL import Image, ImageDraw, ImageFont, ImageFilter
+    sf = os.environ.get("SF_FONTS", "/Library/Fonts").rstrip("/") + "/"
+    inter = "/usr/share/fonts/opentype/inter/"
+    if os.path.exists(sf + "SF-Pro-Display-Semibold.otf"):
+        FH, FS, FM = sf + "SF-Pro-Display-Semibold.otf", sf + "SF-Pro-Text-Regular.otf", sf + "SF-Pro-Text-Medium.otf"
+    elif os.path.exists(inter + "Inter-Bold.otf"):
+        FH, FS, FM = inter + "InterDisplay-SemiBold.otf", inter + "Inter-Regular.otf", inter + "Inter-Medium.otf"
+        if not os.path.exists(FH): FH = inter + "Inter-SemiBold.otf"
+    else:
+        return SITE + "/assets/og.png"
     name = "home" if path == "/" else path.strip("/").replace("/", "-")
     fp = os.path.join(OUT, "og", name + ".png")
-    if not os.path.exists(F + "Inter-Bold.otf"):
-        return SITE + "/assets/og.png"
     os.makedirs(os.path.dirname(fp), exist_ok=True)
-    W, H = 1200, 630
+    sub = ""
+    if path == "/": headline, sub = OG_HOME
+    S = 2; W, H = 1200 * S, 630 * S  # drawn at 2x, then scaled down for crisp text
+    INK, MUTE = (26, 32, 53), (84, 94, 120)
     im = Image.new("RGB", (W, H)); d = ImageDraw.Draw(im)
     for y in range(H):
         t = y / H; d.line([(0, y), (W, y)], fill=tuple(int(a * (1 - t) + b * t) for a, b in zip((221, 231, 253), (240, 246, 236))))
-    d = ImageDraw.Draw(im)
-    # The product on the right: a window holding the real Arrow chart screen, running off the card's edges.
-    shot = os.path.join(OUT, "img", "app", OG_SHOT.get(path, "hero-chart") + "-1600.webp")
+    shot = os.path.join(OUT, "img", "app", OG_SHOT.get(path, "today-m") + "-900.webp")
     if os.path.exists(shot):
-        from PIL import ImageFilter
-        wx, wy, ww, wh, bar = 600, 112, 660, 560, 30
-        sh = Image.new("RGBA", (W, H), (0, 0, 0, 0)); ImageDraw.Draw(sh).rounded_rectangle((wx + 6, wy + 18, wx + ww, wy + wh), radius=18, fill=(26, 40, 90, 70))
-        im.paste(sh.filter(ImageFilter.GaussianBlur(22)), (0, 0), sh.filter(ImageFilter.GaussianBlur(22)))
-        win = Image.new("RGBA", (ww, wh), (0, 0, 0, 0)); wd = ImageDraw.Draw(win)
-        wd.rounded_rectangle((0, 0, ww - 1, wh - 1), radius=16, fill="#F4F6FB", outline=(26, 32, 53, 30))
-        for i, c in enumerate(((255, 95, 87), (254, 188, 46), (40, 200, 64))): wd.ellipse((16 + i * 20, 10, 27 + i * 20, 21), fill=c)
-        app = Image.open(shot).convert("RGB"); app = app.crop((0, 0, 1180, round(1180 * (wh - bar) / ww)))
-        app = app.resize((ww - 2, round((ww - 2) * app.size[1] / app.size[0])), Image.LANCZOS)
-        win.paste(app, (1, bar))
-        mask = Image.new("L", (ww, wh), 0); ImageDraw.Draw(mask).rounded_rectangle((0, 0, ww - 1, wh - 1), radius=16, fill=255)
-        im.paste(win, (wx, wy), mask)
-        d = ImageDraw.Draw(im)
-    draw_word(d, 72, 52, 48, "#1A2035")
-    top = 150
+        ph = Image.open(shot).convert("RGBA"); pw = 440 * S
+        ph = ph.resize((pw, round(ph.height * pw / ph.width)), Image.LANCZOS)
+        px, py = 700 * S, 64 * S
+        sh = Image.new("L", (W, H), 0); sh.paste(ph.getchannel("A").point(lambda v: 110 if v else 0), (px + 10 * S, py + 30 * S))
+        im.paste(Image.new("RGB", (W, H), (10, 16, 40)), (0, 0), sh.filter(ImageFilter.GaussianBlur(34 * S)))
+        im.paste(ph, (px, py), ph)
+    d = ImageDraw.Draw(im)
+    draw_word(d, 72 * S, 50 * S, 46 * S, INK)
+    def wrap(text, font, width):
+        lines, cur = [], ""
+        for w in text.split():
+            t = (cur + " " + w).strip()
+            if cur and d.textlength(t, font=font) > width: lines.append(cur); cur = w
+            else: cur = t
+        return lines + [cur]
+    top = 168
     if kicker:
-        kf = ImageFont.truetype(F + "Inter-SemiBold.otf", 20); kw = d.textlength(kicker.upper(), font=kf) + 32
-        d.rounded_rectangle((72, 146, 72 + kw, 184), radius=19, fill="#ECE6FB"); d.text((88, 153), kicker.upper(), font=kf, fill="#5B3FA8")
-        top = 206
-    size = 60
+        kf = ImageFont.truetype(FM, 19 * S); k = kicker.upper(); kw = d.textlength(k, font=kf) + 32 * S
+        d.rounded_rectangle((72 * S, 150 * S, 72 * S + kw, 186 * S), radius=18 * S, fill="#ECE6FB"); d.text((88 * S, 157 * S), k, font=kf, fill="#5B3FA8")
+        top = 210
+    room = (530 if not sub else 430) - top
+    size = 66
     while True:
-        f = ImageFont.truetype(F + "InterDisplay-Medium.otf", size); words, lines, cur = headline.split(), [], ""
-        for w in words:
-            tryl = (cur + " " + w).strip()
-            if d.textlength(tryl, font=f) > 480: lines.append(cur); cur = w
-            else: cur = tryl
-        lines.append(cur)
-        if len(lines) * size * 1.16 <= 500 - top or size <= 34: break
+        hf = ImageFont.truetype(FH, size * S); lines = wrap(headline, hf, 560 * S)
+        if len(lines) * size * 1.15 <= room or size <= 36: break
         size -= 4
-    d.multiline_text((72, top), "\n".join(lines[:6]), font=f, fill="#1A2035", spacing=int(size * .16))
-    d.rounded_rectangle((72, 528, 300, 584), radius=28, fill="#1A2035")
-    bf = ImageFont.truetype(F + "Inter-Medium.otf", 23); d.text((186 - d.textlength("Book a demo", font=bf) / 2, 542), "Book a demo", font=bf, fill="white")
-    im.save(fp, optimize=True)
-    return f"{SITE}/og/{name}.png?v=2"
+    y = top * S
+    for l in lines[:5]:
+        d.text((70 * S, y), l, font=hf, fill=INK); y += round(size * 1.15 * S)
+    if sub:
+        sf_ = ImageFont.truetype(FS, 27 * S); y += 30 * S
+        for l in wrap(sub, sf_, 520 * S): d.text((72 * S, y), l, font=sf_, fill=MUTE); y += 37 * S
+    d.text((72 * S, 560 * S), SITE.split("//")[-1], font=ImageFont.truetype(FM, 22 * S), fill=MUTE)
+    im.resize((W // S, H // S), Image.LANCZOS).save(fp, optimize=True)
+    return f"{SITE}/og/{name}.png?v=3"
 
 def page(path, title, body, desc=SUBHEAD, ld=None, crumbs=None, image=None, og_type="website", noindex=False, priority=0.6, lastmod=TODAY):
     url = SITE + (path if path != "/" else "/")
@@ -235,6 +246,7 @@ def page(path, title, body, desc=SUBHEAD, ld=None, crumbs=None, image=None, og_t
     headline = " ".join(html.unescape(re.sub(r"</span>|<br\s*/?>", " ", re.sub(r"<(?!/span|br)[^>]+>", "", h1.group(1)))).split()).replace(" .", ".").replace(" ,", ",") if h1 else title.split(" | ")[0]
     kicker = crumbs[0][0] if crumbs else ("" if path == "/" else "")
     image = og_card(path, headline, kicker) if not noindex else SITE + "/assets/og.png"
+    if path == "/": headline = OG_HOME[0]  # alt text matches what the home card says
     blocks = list(ld or [])
     if crumbs: blocks.append(crumbs_ld([("Home", "/")] + crumbs))
     f = faq_ld(body)
