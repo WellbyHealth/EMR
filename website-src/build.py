@@ -171,7 +171,8 @@ ORG_LD = {"@context": "https://schema.org", "@type": "Organization", "@id": SITE
 
 # Share cards show the phone Today screen; these pages show their own screen instead (file in /img/app, before -900.webp).
 OG_SHOT = {"/platform/ai-receptionist": "inbox-m"}
-OG_HOME = ("The AI EHR that runs your whole practice", "Charting, scheduling, billing and phones in one app.")
+OG_HOME = ("The operating system for your whole practice",
+           ["EHR", "AI scribe", "AI receptionist", "Scheduling", "Billing & RCM", "CRM", "Payments", "Owner view"])
 
 def og_card(path, headline, kicker):
     """Branded 1200x630 share card per page, for iMessage, WhatsApp, Slack, LinkedIn and X previews:
@@ -219,7 +220,7 @@ def og_card(path, headline, kicker):
         kf = ImageFont.truetype(FM, 19 * S); k = kicker.upper(); kw = d.textlength(k, font=kf) + 32 * S
         d.rounded_rectangle((72 * S, 150 * S, 72 * S + kw, 186 * S), radius=18 * S, fill="#ECE6FB"); d.text((88 * S, 157 * S), k, font=kf, fill="#5B3FA8")
         top = 210
-    room = (530 if not sub else 430) - top
+    room = (530 if not sub else 390) - top
     size = 66
     while True:
         hf = ImageFont.truetype(FH, size * S); lines = wrap(headline, hf, 560 * S)
@@ -228,12 +229,16 @@ def og_card(path, headline, kicker):
     y = top * S
     for l in lines[:5]:
         d.text((70 * S, y), l, font=hf, fill=INK); y += round(size * 1.15 * S)
-    if sub:
-        sf_ = ImageFont.truetype(FS, 27 * S); y += 30 * S
-        for l in wrap(sub, sf_, 520 * S): d.text((72 * S, y), l, font=sf_, fill=MUTE); y += 37 * S
+    if sub:  # the platform, as one row of pills per line: everything Arrow replaces, in one system
+        cf = ImageFont.truetype(FM, 21 * S); x, y = 72 * S, y + 22 * S
+        for c in sub:
+            w = d.textlength(c, font=cf) + 32 * S
+            if x + w > 640 * S: x, y = 72 * S, y + 50 * S
+            d.rounded_rectangle((x, y, x + w, y + 40 * S), radius=20 * S, fill="white", outline=(214, 221, 238), width=S)
+            d.text((x + 16 * S, y + 8 * S), c, font=cf, fill=INK); x += w + 10 * S
     d.text((72 * S, 560 * S), SITE.split("//")[-1], font=ImageFont.truetype(FM, 22 * S), fill=MUTE)
     im.resize((W // S, H // S), Image.LANCZOS).save(fp, optimize=True)
-    return f"{SITE}/og/{name}.png?v=3"
+    return f"{SITE}/og/{name}.png?v=4"
 
 def page(path, title, body, desc=SUBHEAD, ld=None, crumbs=None, image=None, og_type="website", noindex=False, priority=0.6, lastmod=TODAY):
     url = SITE + (path if path != "/" else "/")
