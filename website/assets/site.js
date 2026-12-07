@@ -849,3 +849,16 @@ document.querySelectorAll('[data-agents]').forEach(el => {
   document.addEventListener('visibilitychange', function(){ if (document.hidden) hold(); });
   reset();
 })();
+
+// The whole platform: the segmented control shows one part of the day, or all of it.
+[].forEach.call(document.querySelectorAll('[data-fp]'), function(root){
+  var segs = root.querySelectorAll('.fp-seg'), groups = root.querySelectorAll('.fp-g'), cols = root.querySelector('.fp-cols');
+  [].forEach.call(segs, function(b){
+    b.addEventListener('click', function(){
+      var g = b.getAttribute('data-g');
+      [].forEach.call(segs, function(s){ var on = s === b; s.classList.toggle('on', on); s.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+      [].forEach.call(groups, function(el){ el.hidden = g !== 'all' && el.getAttribute('data-g') !== g; });
+      cols.classList.toggle('one', g !== 'all');
+    });
+  });
+});
