@@ -3845,3 +3845,27 @@ main .lbtn:hover,main .btn-cta:hover,.btn-cta:hover,.lbtn:hover,.fb-blue:hover{b
 .lz-ph{width:21%}
 .lz-ph img,.hf-mwin img,.shot.shot-m img{display:block;width:100%;height:auto;border-radius:0;box-shadow:none}
 @media(max-width:900px){.lz-ph{width:33%}}
+/* Home: "Arrow, feature by feature" (Dec 7). The platform pages' explorer, sized up for the home page:
+   a list on the left (the picked one opens with its line), the real app screen on the right. */
+.lp-tour .frame{border:0}
+.lp-tour .tour-head{padding:120px 0 48px}
+.lp-tour .tour-head .fb{flex:none;min-height:44px}
+.tour-panel{padding:56px 56px 56px 40px;border-radius:24px;background:var(--f2-band,#F7F8FC);box-shadow:inset 0 0 0 1px var(--f2-line,#E6E9F0)}
+.tour-panel .ex{margin:0;gap:clamp(24px,4vw,64px)}
+.tour-panel .ex-list{gap:4px}
+.tour-panel .ex-i{min-height:44px;padding:16px 22px;border-radius:14px;transition:background .2s,box-shadow .2s}
+.tour-panel .ex-i b{font-size:19px;font-weight:500;letter-spacing:-.01em}
+.tour-panel .ex-i span{font-size:16px;line-height:1.5}
+.tour-panel .ex-i:hover{background:rgba(255,255,255,.6)}
+.tour-panel .ex-i[aria-pressed=true]{background:#fff;box-shadow:0 0 0 1px var(--f2-line,#E6E9F0),0 10px 24px -14px rgba(26,32,53,.22)}
+.tour-panel .ex-i:focus-visible{outline:2px solid var(--ariya-action);outline-offset:2px}
+.tour-panel .ex-prog{left:22px;right:22px;width:auto;transform:scaleX(0);transform-origin:left;background:var(--ariya-action);opacity:.35}
+.tour-panel .ex.auto .ex-i[aria-pressed=true] .ex-prog{animation:tourProg 5s linear forwards}
+@keyframes tourProg{to{transform:scaleX(1)}}
+.tour-panel .ex-s .shot{border-radius:12px;overflow:hidden}
+.tour-panel .ex-s img{border-radius:12px}
+@media (max-width:900px){.tour-panel{padding:20px;border-radius:18px}.tour-panel .ex-stage{margin-bottom:8px}}
+@media (max-width:760px){.lp-tour .tour-head{padding:72px 4px 32px}.lp-tour{padding:0 16px}.tour-panel .ex-i{padding:14px 16px}.tour-panel .ex-i b{font-size:17px}.tour-panel .ex-i span{font-size:15px}}
+@media (prefers-reduced-motion:reduce){.tour-panel .ex-i{transition:none}.tour-panel .ex.auto .ex-prog{animation:none}}
+/* Phones get the app's tall phone layout: give the explorer stage that shape (cropped, fading out) so it never covers the list */
+@media (max-width:600px){.ex-stage{aspect-ratio:auto;height:min(100vw,430px);width:78%;margin:0 auto}.tour-panel .ex-stage{position:sticky;top:76px;z-index:1;width:100%;padding:0 11%;background:var(--f2-band,#F7F8FC);box-shadow:0 12px 12px -6px var(--f2-band,#F7F8FC)}.tour-panel .ex-s{left:11%;right:11%}.ex-s{overflow:hidden;-webkit-mask-image:linear-gradient(#000 82%,transparent);mask-image:linear-gradient(#000 82%,transparent)}}
