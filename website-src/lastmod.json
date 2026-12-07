@@ -4,12 +4,16 @@
 "2026-12-04"
 ],
 "/blog": [
-"2573ecbaf162d366",
+"708b9c88b8769fed",
 "2026-12-07"
 ],
 "/blog/agentic-scheduling-ai-agents-book-appointments": [
 "16b778c6336c6ade",
 "2026-12-07"
+],
+"/blog/ai-scribe-rollout-plan-for-clinicians": [
+"9d8fb642c9f1c83a",
+"2026-12-04"
 ],
 "/blog/ambient-ai-scribe-buyers-guide": [
 "f55bdd44e552ce20",
@@ -19,6 +23,10 @@
 "20abaf8fabbbcbb6",
 "2026-12-07"
 ],
+"/blog/collect-patient-balances-without-awkward-conversations": [
+"424a7dba0c8e44d6",
+"2026-12-04"
+],
 "/blog/hipaa-compliant-patient-texting-reactivation": [
 "ecb46848698d0d62",
 "2026-12-07"
@@ -27,13 +35,33 @@
 "5ed4572011832a1d",
 "2026-12-07"
 ],
+"/blog/how-to-write-a-claim-denial-appeal": [
+"c3bd0af846b55d3b",
+"2026-12-04"
+],
 "/blog/practice-ai-last-mile-not-the-model": [
 "f7124045ca9e6956",
 "2026-12-07"
 ],
+"/blog/practice-owner-monthly-dashboard-kpis": [
+"2db3db907227b7db",
+"2026-12-04"
+],
+"/blog/prior-authorization-workflow-small-practice": [
+"9ea84902fc7d69b8",
+"2026-12-04"
+],
+"/blog/questions-to-ask-before-signing-an-ehr-contract": [
+"17ba6b6f14c0430c",
+"2026-12-04"
+],
 "/blog/reduce-claim-denials-checklist": [
 "b00b70362149efa3",
 "2026-12-07"
+],
+"/blog/reduce-patient-no-shows-playbook": [
+"5185da42d48f1a59",
+"2026-12-04"
 ],
 "/blog/switching-ehr-data-migration-plan": [
 "c5a9584f7b563065",
