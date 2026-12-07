@@ -90,7 +90,7 @@ export default function Billing() {
       ) : (
         <div className="card stack">
           <div className="b">Start your {trial}-day free trial</div>
-          <p className="small muted">Add a card now. You won&apos;t be charged until the trial ends, and you can cancel any time before then.</p>
+          <p className="small muted">A card is required to start the trial. Nothing is charged for {trial} days, and you can cancel any time before then.</p>
           <div className="grid g3">
             <label className="field"><span>Practitioners</span><input className="in" type="number" min={1} max={200} value={seats} onChange={(e) => setSeats(Math.max(1, Math.min(200, Math.floor(Number(e.target.value)) || 1)))} /></label>
             <label className="field"><span>Billing email</span><input className="in" type="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="billing@yourpractice.com" /></label>
