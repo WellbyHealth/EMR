@@ -435,17 +435,18 @@ def lhero():
     tag_main, tag_rest = TAGLINE.split(". ", 1)
     who = lambda n, name, meta: (f'<div class="lz-who"><img src="/img/people/{n}-96.webp" width="96" height="96" alt="" loading="lazy" decoding="async">'
                                  f'<p><b>{name}</b><small>{meta}</small></p></div>')
+    mateo = who("mateo", "Mateo Reyes", "62 · New patient")
     cards = [
-        ("c1", card("Visit note drafted", None, who("rafael", "Rafael Nakamura", "60 · Follow-up")
-              + '<p class="hc-s">SOAP note waits for Dr. Lee to review and sign.</p>', "l", ai=True)),
-        ("c2", card("Claim ready", None, who("mateo", "Mateo Reyes", "62 · Cigna Open Access")
+        # (class, target point on the app window in % of the stage, card): each card points at the part of the chart it changed
+        ("c1", "34.6,38.9", card("Visit note drafted", None, mateo
+              + '<p class="hc-s">Written from the visit recording. Dr. Moreno reviewed and signed.</p>', "l", ai=True)),
+        ("c3", "17.2,57.8", card("3 vitals charted", None, mateo
+              + '<div class="hc-p"><span>BP <b>133/77</b></span><span>HR <b>61</b></span><span>BMI <b>31.1</b></span></div>', "l", ai=True)),
+        ("c2", "48,33.2", card("Claim ready", None, mateo
               + '<dl class="hc-dl">' + row("hash", "blue", "Codes", '<code>99204</code> <code>M54.50</code>') + row("shield", "ok", "Eligibility", "Active") + '</dl>', "r", ai=True)),
-        ("c3", card("Booking text ready", None, who("priya", "Priya Raman", "New patient")
-              + '<div class="hc-sms">Hi Priya, a 2:15 spot opened up today. Tap to take it.</div>', "l", ai=True)),
-        ("c4", card("4 observations added", None, who("yolanda", "Yolanda Okafor", "Annual visit")
-              + '<div class="hc-p"><span>BP <b>128/80</b></span><span>Pulse <b>68</b></span><span>Weight <b>71.2</b></span></div>', "r", ai=True)),
     ]
-    cs = "".join(f'<div class="lz-card {k}">{c}</div>' for k, c in cards)
+    cs = ('<div class="lz-list" role="list" aria-label="What Arrow did on this visit"><p class="lz-what" aria-hidden="true">What Arrow did on this visit</p>'
+          + "".join(f'<div class="lz-card {k}" role="listitem" data-to="{t}">{c}</div>' for k, t, c in cards) + '</div><svg class="lz-lines" aria-hidden="true"></svg>')
     return f'''<section class="lh"><div class="lh-c">
 <h1 class="lh-h1">{lines}</h1>
 <p class="lh-sub">{E(SUBHEAD)}</p>
