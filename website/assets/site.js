@@ -620,16 +620,32 @@ document.querySelectorAll('[data-agents]').forEach(el => {
   var lz = document.querySelector('[data-lz]'); if (!lz) return;
   var st = lz.querySelector('.lz-pin'), tag = lz.querySelector('.lz-tag'), cards = [].slice.call(lz.querySelectorAll('.lz-card'));
   var mq = matchMedia('(min-width: 901px) and (prefers-reduced-motion: no-preference)');
-  var at = [.46, .6, .74, .88], ticking = false;
+  var at = [.46, .62, .78], ticking = false, svg = lz.querySelector('.lz-lines'), stage = lz.querySelector('.lz-stage'), NS = 'http://www.w3.org/2000/svg';
+  var links = cards.map(function(c){
+    var g = document.createElementNS(NS, 'g'), l = document.createElementNS(NS, 'line'), d = document.createElementNS(NS, 'circle'), r = document.createElementNS(NS, 'circle');
+    d.setAttribute('r', 4); r.setAttribute('r', 4); r.setAttribute('class', 'r'); g.appendChild(l); g.appendChild(r); g.appendChild(d); if (svg) svg.appendChild(g);
+    return {c: c, g: g, l: l, d: d, r: r, to: (c.getAttribute('data-to') || '50,50').split(',').map(Number)};
+  });
+  function draw(){
+    if (!svg) return; var W = stage.offsetWidth, H = stage.offsetHeight;
+    links.forEach(function(k){
+      var x = k.to[0] / 100 * W, y = k.to[1] / 100 * H, c = k.c, cx = c.offsetLeft, cy = c.offsetTop, cw = c.offsetWidth, ch = c.offsetHeight;
+      var ex = x > cx + cw ? cx + cw : (x < cx ? cx : x), ey = Math.min(Math.max(y, cy + 14), cy + ch - 14);
+      if (x >= cx && x <= cx + cw) ey = y > cy + ch ? cy + ch : cy;
+      k.l.setAttribute('x1', ex); k.l.setAttribute('y1', ey); k.l.setAttribute('x2', x); k.l.setAttribute('y2', y);
+      [k.d, k.r].forEach(function(e){ e.setAttribute('cx', x); e.setAttribute('cy', y); });
+    });
+  }
   function upd(){
     ticking = false;
-    if (!mq.matches) { st.style.setProperty('--p', 1); st.style.setProperty('--ph', 1); cards.forEach(function(c){ c.classList.add('on'); }); return; }
+    if (!mq.matches) { st.style.setProperty('--p', 1); st.style.setProperty('--ph', 1); cards.forEach(function(c){ c.classList.add('on'); }); links.forEach(function(k){ k.g.classList.add('on'); }); draw(); return; }
     var r = lz.getBoundingClientRect(), span = lz.offsetHeight - innerHeight;
     var t = Math.min(1, Math.max(0, (-r.top + innerHeight * .55) / (span + innerHeight * .55)));
     var p = Math.min(1, t / .45), e = 1 - Math.pow(1 - p, 3);
     st.style.setProperty('--p', e.toFixed(4)); st.style.setProperty('--th', (tag.offsetHeight + 40) + 'px');
     st.style.setProperty('--ph', Math.min(1, Math.max(0, (t - .3) / .2)).toFixed(3));
-    cards.forEach(function(c, i){ c.classList.toggle('on', t >= at[i]); });
+    cards.forEach(function(c, i){ c.classList.toggle('on', t >= at[i]); links[i].g.classList.toggle('on', t >= at[i]); });
+    draw();
   }
   function req(){ if (!ticking) { ticking = true; requestAnimationFrame(upd); } }
   addEventListener('scroll', req, {passive: true}); addEventListener('resize', req); upd();

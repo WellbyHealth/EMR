@@ -3490,3 +3490,12 @@ a,button,summary,label,select,[role=button],[role=tab]{-webkit-tap-highlight-col
   .rx-art{padding:20px}
   .rx-hero+.ac{padding-top:72px}
 }
+/* hero cards point at the part of the chart they changed: a thin line from the card to a pulsing dot on the app */
+.lz-lines{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:1}
+.lz-lines line{stroke:#3D5AFE;stroke-width:1.5;stroke-dasharray:3 4;opacity:0;transition:opacity .8s var(--ez) .5s}
+.lz-lines circle{fill:#3D5AFE;opacity:0;transition:opacity .6s var(--ez) .9s}
+.lz-lines circle.r{fill:none;stroke:#3D5AFE;stroke-width:1.5}
+.lz-lines .on line,.lz-lines .on circle{opacity:.85}
+@media(prefers-reduced-motion:no-preference){.lz-lines .on circle.r{animation:lzping 2.4s ease-out 1.2s infinite;transform-box:fill-box;transform-origin:center}}
+@keyframes lzping{0%{opacity:.7;transform:scale(1)}100%{opacity:0;transform:scale(3.2)}}
+@media(max-width:900px){.lz-lines{display:none}}
