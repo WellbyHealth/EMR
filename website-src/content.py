@@ -2,11 +2,13 @@
 
 BRAND = "Arrow AI"
 
-HEADLINE = "Welcome to the new era of medical software"
-HEADLINE_LINES = ["Welcome to the new era", "of medical software"]
+HEADLINE = "Too many systems. Now just one."
+HEADLINE_LINES = ["Too many systems.", "Now just one."]
 KICKER = "Then bill it and text them from the same chart."
 TAGLINE = "The AI-native practice management platform. One system in place of your EHR, phone system, billing and patient tools."
-SUBHEAD = "Arrow is the AI operating system that writes notes, processes claims, and gives you hours back every day."
+SUBHEAD = "Arrow is the one AI-native system for your practice. It drafts the note, builds the claim and answers patients, so nothing gets typed twice."
+# Home hero: the value prop in one breath. Before: a vendor for everything plus paper. After: Arrow.
+HERO_SUB = "The EHR, the billing service, the phone and texting apps, the payer portals, the spreadsheets and the sticky notes in between. Arrow AI puts it all in one system that drafts the note, builds the claim and answers patients."
 
 OFFERS = [
     ("Live walkthrough", "A product expert shows Arrow on your own workflows."),

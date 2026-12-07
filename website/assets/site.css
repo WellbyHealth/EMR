@@ -3670,3 +3670,17 @@ main .lbtn:hover,main .btn-cta:hover,.btn-cta:hover,.lbtn:hover,.fb-blue:hover{b
 .bw-l img:hover{filter:none;opacity:1}
 .bw-l .ph i{display:block;height:22px;border-radius:6px;background:#EEF0F5}
 @media(max-width:600px){.bw-l{gap:16px 28px}.bw-l .ph i{height:18px;transform:scale(.85)}}
+/* ---------- "one system" value prop (Dec 7): hero second button, vendor logins card, before/after payoff ---------- */
+.lh-btn{display:flex;justify-content:center;flex-wrap:wrap;gap:12px}
+.lh-btn .fb{min-height:48px}
+.mx-pw .mx-pwl{display:flex;flex-wrap:wrap;gap:.35em;padding:.7em}
+.mx-pw .mx-pwl span{display:inline-flex;align-items:center;gap:.35em;padding:.3em .6em;border-radius:.4em;background:#F3F4F7;color:#3A4054;font-size:.92em}
+.mx-pw .mx-pwl span::before{content:"";width:.55em;height:.55em;border-radius:50%;background:#C9CDD8}
+.mx-pw .mx-pwl span.more{background:none;color:#8A90A2}.mx-pw .mx-pwl span.more::before{display:none}
+.lp-old .cl{text-align:center}
+.lp-old .cl-seg{display:inline-flex;margin:0 auto 24px}
+.lp-old .cl-b{min-height:44px;padding:12px 20px}
+.cl-pay{margin:28px 0 0;font-size:clamp(26px,3vw,40px);font-weight:600;letter-spacing:-.025em;color:var(--lp-ink,#1A2035);opacity:0;transform:translateY(8px);transition:opacity .45s .8s,transform .45s .8s}
+.cl.one .cl-pay{opacity:1;transform:none}
+.lp-old .cl-out{display:flex;margin-top:16px}
+@media(prefers-reduced-motion:reduce){.cl-pay{transition:none}}
