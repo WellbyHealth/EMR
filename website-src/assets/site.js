@@ -682,7 +682,7 @@ document.querySelectorAll('[data-agents]').forEach(el => {
     cls();
   }
   function initials(n){ return n.split(' ').slice(0, 2).map(function(w){ return w[0]; }).join(''); }
-  function stopAudio(){ st.token++; clearTimeout(st.timer); if (synth) synth.cancel(); root.classList.remove('talk', 'who-a', 'who-p'); }
+  function stopAudio(){ st.token++; clearTimeout(st.timer); if (synth) synth.cancel(); if (st.audio) { st.audio.pause(); st.audio = null; } root.classList.remove('talk', 'who-a', 'who-p'); }
   function load(i){
     stopAudio(); clearInterval(st.tick);
     var c = CALLS[i]; st.sel = i; st.i = 0; st.sec = 0; st.reached = {}; st.state = 'ready';
@@ -708,6 +708,12 @@ document.querySelectorAll('[data-agents]').forEach(el => {
     var tok = st.token, text = line[2], ms = Math.max(1800, text.length * 60);
     var end = function(){ if (tok !== st.token) return; clearTimeout(st.timer); root.classList.remove('talk'); st.timer = setTimeout(done, 380); };
     root.classList.toggle('who-a', line[0] === 'a'); root.classList.toggle('who-p', line[0] === 'p');
+    if (line[4] && sound) { // a recorded voice for this line
+      var a = new Audio(line[4]); st.audio = a; a.onended = end; a.onerror = function(){ line[4] = ''; say(line, done); };
+      root.classList.add('talk'); a.play().catch(function(){ line[4] = ''; say(line, done); });
+      var nx = CALLS[st.sel].lines[st.i]; if (nx && nx[4]) { var pre = new Audio(); pre.preload = 'auto'; pre.src = nx[4]; }
+      st.timer = setTimeout(end, ms * 3 + 4000); return;
+    }
     if (line[0] === 'f' || !sound || !synth || !voices.length) { if (line[0] !== 'f') root.classList.add('talk'); st.timer = setTimeout(end, line[0] === 'f' ? 1300 : ms); return; }
     var u = new SpeechSynthesisUtterance(text), va = pick(['Samantha', 'Ava', 'Allison', 'Google US English', 'Microsoft Aria', 'Microsoft Jenny', 'Zira']);
     u.voice = line[0] === 'a' ? va : pick(['Alex', 'Tom', 'Nathan', 'Aaron', 'Microsoft Guy', 'Microsoft Davis', 'David', 'Fred'], va);
@@ -736,10 +742,10 @@ document.querySelectorAll('[data-agents]').forEach(el => {
   playB.addEventListener('click', play);
   q('.ac-rs').addEventListener('click', function(){ load(st.sel); play(); });
   items.forEach(function(b, k){ b.addEventListener('click', function(){ load(k); play(); }); });
-  if (!synth) { sndB.disabled = true; sndB.setAttribute('aria-pressed', 'false'); sndB.querySelector('span').textContent = 'Captions only'; }
+  if (!synth && !CALLS.some(function(c){ return c.lines.some(function(l){ return l[4]; }); })) { sndB.disabled = true; sndB.setAttribute('aria-pressed', 'false'); sndB.querySelector('span').textContent = 'Captions only'; }
   sndB.addEventListener('click', function(){
     sound = !sound; sndB.setAttribute('aria-pressed', String(sound)); sndB.querySelector('span').textContent = sound ? 'Sound on' : 'Sound off';
-    if (!sound && synth) synth.cancel(); // the line's own timer carries on with captions only
+    if (!sound) { if (synth) synth.cancel(); if (st.audio) st.audio.pause(); } // the line's own timer carries on with captions only
   });
   function hold(){ if (st.state === 'live') { st.state = 'paused'; stopAudio(); label(); } }
   if ('IntersectionObserver' in window) new IntersectionObserver(function(es){ es.forEach(function(e){ if (!e.isIntersecting) hold(); }); }).observe(root);

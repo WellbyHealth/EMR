@@ -777,7 +777,7 @@ def seo_files():
 def main():
     if os.path.isdir(OUT):
         for f in os.listdir(OUT):
-            if f in ("img", "api", "vercel.json", ".git", "README.md", "src", "package.json"):
+            if f in ("img", "audio", "api", "vercel.json", ".git", "README.md", "src", "package.json"):
                 continue
             p = os.path.join(OUT, f)
             shutil.rmtree(p) if os.path.isdir(p) else os.remove(p)

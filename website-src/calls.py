@@ -7,6 +7,7 @@ calls with fictional patients. Every step describes something the app's Voice ag
 (app/src/app/schedule/page.tsx); keep it that way.
 """
 import json
+import os
 from html import escape as E
 
 ARROW = '<svg class="ar" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 4l4 4-4 4"/></svg>'
@@ -93,6 +94,15 @@ def _ic(name, cls="ac-ic"):
     return f'<svg class="{cls}" viewBox="0 0 20 20" aria-hidden="true">{ICON[name]}</svg>'
 
 
+# Recorded voices (ElevenLabs), one mp3 per spoken line in website/audio/calls/. Lines without a file fall back to
+# the browser's own voices.
+_AUD = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "website", "audio", "calls")
+
+def _audio(i, k, who):
+    f = f"call{i + 1}-{k + 1:02d}.mp3"
+    return f"/audio/calls/{f}" if who != "f" and os.path.exists(os.path.join(_AUD, f)) else ""
+
+
 def _initials(n):
     return "".join(w[0] for w in n.split()[:2])
 
@@ -105,13 +115,14 @@ def section(eyebrow="AI receptionist", h2="Every call answered.", mute="Booked o
         f'<span class="ac-av">{_initials(c["who"])}</span><span class="ac-itx"><b>{E(c["who"])}</b><small>{E(c["cap"])}</small></span>'
         f'<span class="ac-chip">{_ic(c["icon"])}{E(c["toast"])}</span></button></li>' for i, c in enumerate(CALLS))
     data = json.dumps([dict(who=c["who"], time=c["time"], icon=c["icon"], toast=c["toast"], result=RESULT[i],
-                            lines=[[w, st, t, len(rest) > 0] for w, st, t, *rest in c["lines"]]) for i, c in enumerate(CALLS)],
+                            lines=[[w, st, t, len(rest) > 0, _audio(i, k, w)] for k, (w, st, t, *rest) in enumerate(c["lines"])]) for i, c in enumerate(CALLS)],
                       separators=(",", ":")).replace("</", "<\\/")
     icons = json.dumps({k: _ic(k) for k in ICON}, separators=(",", ":")).replace("</", "<\\/")
     steps = "".join(f'<li data-step="{i}"><i class="ac-dot" aria-hidden="true"></i><div><b>{E(t)}</b><span>{E(d)}</span><em class="ac-skip">Not needed on this call</em></div></li>'
                     for i, (t, d) in enumerate(STEPS))
     bars = "".join(f'<i style="--h:{h}"></i>' for h in (6, 10, 16, 9, 22, 14, 28, 18, 12, 24, 30, 16, 10, 20, 26, 14, 8, 18, 12, 22, 16, 9, 14, 6))
     c0 = CALLS[0]
+    voiced = os.path.isdir(_AUD) and any(f.endswith(".mp3") for f in os.listdir(_AUD))
     return f'''<section class="ac" id="calls" data-ac>
 <div class="ac-head"><div><p class="eyebrow">{E(eyebrow)}</p><h2>{E(h2)} <span class="mute">{E(mute)}</span></h2></div>
 <div class="ac-cta"><span class="ac-meta">Voice AI billed by usage</span><a class="fb fb-blue" href="/demo">Book a demo{ARROW}</a><a class="fb fb-white" href="{link[1]}">{E(link[0])}</a></div></div>
@@ -132,7 +143,7 @@ def section(eyebrow="AI receptionist", h2="Every call answered.", mute="Booked o
 <div class="ac-out" data-out><span data-oi></span><div><b data-ot></b><small data-od></small></div></div></div>
 </div></div></div>
 <script type="application/json" class="ac-data">{data}</script><script type="application/json" class="ac-icons">{icons}</script>
-<p class="ac-note">Sample calls with fictional patients, scripted and voiced by your browser. In the preview, calls are simulated; Arrow's voice agent connects to your phone line at launch.</p>
+<p class="ac-note">Sample calls with fictional patients, scripted and {"voiced with AI voices" if voiced else "voiced by your browser"}. In the preview, calls are simulated; Arrow's voice agent connects to your phone line at launch.</p>
 </section>'''
 
 
