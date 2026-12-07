@@ -178,26 +178,43 @@ def og_card(path, headline, kicker):
     for y in range(H):
         t = y / H; d.line([(0, y), (W, y)], fill=tuple(int(a * (1 - t) + b * t) for a, b in zip((221, 231, 253), (240, 246, 236))))
     d = ImageDraw.Draw(im)
-    draw_word(d, 80, 48, 56, "#1A2035")
+    # The product on the right: a window holding the real Arrow chart screen, running off the card's edges.
+    shot = os.path.join(OUT, "img", "app", "hero-chart-1600.webp")
+    if os.path.exists(shot):
+        from PIL import ImageFilter
+        wx, wy, ww, wh, bar = 600, 112, 660, 560, 30
+        sh = Image.new("RGBA", (W, H), (0, 0, 0, 0)); ImageDraw.Draw(sh).rounded_rectangle((wx + 6, wy + 18, wx + ww, wy + wh), radius=18, fill=(26, 40, 90, 70))
+        im.paste(sh.filter(ImageFilter.GaussianBlur(22)), (0, 0), sh.filter(ImageFilter.GaussianBlur(22)))
+        win = Image.new("RGBA", (ww, wh), (0, 0, 0, 0)); wd = ImageDraw.Draw(win)
+        wd.rounded_rectangle((0, 0, ww - 1, wh - 1), radius=16, fill="#F4F6FB", outline=(26, 32, 53, 30))
+        for i, c in enumerate(((255, 95, 87), (254, 188, 46), (40, 200, 64))): wd.ellipse((16 + i * 20, 10, 27 + i * 20, 21), fill=c)
+        app = Image.open(shot).convert("RGB"); app = app.crop((0, 0, 1180, round(1180 * (wh - bar) / ww)))
+        app = app.resize((ww - 2, round((ww - 2) * app.size[1] / app.size[0])), Image.LANCZOS)
+        win.paste(app, (1, bar))
+        mask = Image.new("L", (ww, wh), 0); ImageDraw.Draw(mask).rounded_rectangle((0, 0, ww - 1, wh - 1), radius=16, fill=255)
+        im.paste(win, (wx, wy), mask)
+        d = ImageDraw.Draw(im)
+    draw_word(d, 72, 52, 48, "#1A2035")
+    top = 150
     if kicker:
-        kf = ImageFont.truetype(F + "Inter-SemiBold.otf", 22); kw = d.textlength(kicker.upper(), font=kf) + 36
-        d.rounded_rectangle((80, 138, 80 + kw, 180), radius=21, fill="#ECE6FB"); d.text((98, 146), kicker.upper(), font=kf, fill="#5B3FA8")
-    size = 76
+        kf = ImageFont.truetype(F + "Inter-SemiBold.otf", 20); kw = d.textlength(kicker.upper(), font=kf) + 32
+        d.rounded_rectangle((72, 146, 72 + kw, 184), radius=19, fill="#ECE6FB"); d.text((88, 153), kicker.upper(), font=kf, fill="#5B3FA8")
+        top = 206
+    size = 60
     while True:
         f = ImageFont.truetype(F + "InterDisplay-Medium.otf", size); words, lines, cur = headline.split(), [], ""
         for w in words:
             tryl = (cur + " " + w).strip()
-            if d.textlength(tryl, font=f) > 1000: lines.append(cur); cur = w
+            if d.textlength(tryl, font=f) > 480: lines.append(cur); cur = w
             else: cur = tryl
         lines.append(cur)
-        if len(lines) <= 3 or size <= 48: break
-        size -= 6
-    d.multiline_text((80, 214), "\n".join(lines[:4]), font=f, fill="#1A2035", spacing=int(size * .16))
-    d.rounded_rectangle((80, 520, 330, 580), radius=30, fill="#1A2035")
-    bf = ImageFont.truetype(F + "Inter-Medium.otf", 24); d.text((205 - d.textlength("Book a demo", font=bf) / 2, 535), "Book a demo", font=bf, fill="white")
-    d.text((360, 535), "EHR, billing and patient messaging in one system." if path != "/" else "AI EHR, billing, CRM, dispensing and finance in one.", font=ImageFont.truetype(F + "Inter-Regular.otf", 26), fill="#4A5272")
+        if len(lines) * size * 1.16 <= 500 - top or size <= 34: break
+        size -= 4
+    d.multiline_text((72, top), "\n".join(lines[:6]), font=f, fill="#1A2035", spacing=int(size * .16))
+    d.rounded_rectangle((72, 528, 300, 584), radius=28, fill="#1A2035")
+    bf = ImageFont.truetype(F + "Inter-Medium.otf", 23); d.text((186 - d.textlength("Book a demo", font=bf) / 2, 542), "Book a demo", font=bf, fill="white")
     im.save(fp, optimize=True)
-    return f"{SITE}/og/{name}.png"
+    return f"{SITE}/og/{name}.png?v=2"
 
 def page(path, title, body, desc=SUBHEAD, ld=None, crumbs=None, image=None, og_type="website", noindex=False, priority=0.6, lastmod=TODAY):
     url = SITE + (path if path != "/" else "/")
