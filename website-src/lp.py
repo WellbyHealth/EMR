@@ -5,7 +5,7 @@ Patient messages are scheduling only."""
 import html
 from devices import screen_img
 from brand import word_svg
-from content import HEADLINE_LINES, SUBHEAD
+from content import HEADLINE_LINES, SUBHEAD, HERO_SUB
 
 E = html.escape
 
@@ -230,9 +230,9 @@ def hero_tour(headline):
 </div></section>'''
 
 def oldway(mess_html):
-    lead = ["Ask a front desk how many systems they open before 9 am.",
-            "The schedule is in one place, the chart in another and the claims portal in a third.",
-            "Every handoff between them is someone retyping a name, a code or a date."]
+    lead = ["Count the logins at your front desk before 9 am.",
+            "An EHR from one vendor, billing from another, a phone system, a texting app, a fax line and a portal for every payer.",
+            "And between them, sticky notes and paper, because none of it talks to the rest."]
     words, n = "", 0
     for para in lead:
         ws = para.split()
@@ -241,7 +241,7 @@ def oldway(mess_html):
     body = mess_html[mess_html.index('<div class="cl"'):mess_html.rindex('</div></div></section>')] + "</div>"
     return f'''<section class="lp lp-old"><div class="frame">
 <div class="lp-scrub" data-scrub style="--n:{n}">{words}</div>
-<div class="lp-head c late"><p class="eyebrow">The old way</p><h2>One patient, scattered across five systems.</h2></div>
+<div class="lp-head c late"><p class="eyebrow">The old way</p><h2>One patient. A dozen vendors. <span class="mute">Paper in between.</span></h2></div>
 <div class="lp-mess late">{body}</div>
 </div></section>'''
 
@@ -442,7 +442,7 @@ def lhero():
     from devices import screen_img
     from content import TAGLINE
     chk = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg>'
-    badges = "".join(f'<li>{chk}{b}</li>' for b in ["14-day free trial", "Free data migration", "Built with clinicians"])
+    badges = "".join(f'<li>{chk}{b}</li>' for b in ["One login for the whole practice", "Free data migration", "Built with clinicians"])
     lines = " ".join(f'<span class="ln">{E(l)}</span>' for l in HEADLINE_LINES)
     tag_main, tag_rest = TAGLINE.split(". ", 1)
     # A patient's photo must match the app exactly: these are the app's own demo headshots (app/public/faces, copied to
@@ -463,8 +463,8 @@ def lhero():
           + "".join(f'<div class="lz-card {k}" role="listitem" data-to="{t}">{c}</div>' for k, t, c in cards) + '</div><svg class="lz-lines" aria-hidden="true"></svg>')
     return f'''<section class="lh"><div class="lh-c">
 <h1 class="lh-h1">{lines}</h1>
-<p class="lh-sub">{E(SUBHEAD)}</p>
-<p class="lh-btn"><a class="fb fb-blue" href="/demo">Book a demo{ARROW}</a></p>
+<p class="lh-sub">{E(HERO_SUB)}</p>
+<p class="lh-btn"><a class="fb fb-blue" href="/demo">Book a demo{ARROW}</a><a class="fb fb-white" href="/trial">Start 14-day free trial</a></p>
 <ul class="lh-badges">{badges}</ul></div>
 <div class="lz" data-lz><div class="lz-pin">
 <h2 class="lz-tag">{E(tag_main)}. <span>{E(tag_rest)}</span></h2>
@@ -474,7 +474,7 @@ def lhero():
 
 def newgrid(pg):
     from pgrid import pgroups
-    h = ('<div class="lp-head"><p class="eyebrow">The new way</p><h2>Meet Arrow AI. <span class="mute">The chart, the patient inbox, the agents and the billing on one record.</span></h2></div>')
+    h = ('<div class="lp-head"><p class="eyebrow">The new way</p><h2>Meet Arrow AI. <span class="mute">The one system that replaces the stack: the chart, the patient inbox, the agents and the billing on one record.</span></h2></div>')
     return f'<section class="lp lp-new lp-new-fit"><div class="frame">{pgroups(head=h)}</div></section>'
 
 # "Everything moves into one system": feature chips start scattered, then fly into a ring around Arrow,
