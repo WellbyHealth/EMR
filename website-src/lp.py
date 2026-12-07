@@ -459,8 +459,9 @@ def lhero():
 </div></div><p class="lz-note">Real Arrow screens with sample data. Patients shown are fictional.</p></section>'''
 
 def newgrid(pg):
+    from pgrid import pgroups
     h = ('<div class="lp-head"><p class="eyebrow">The new way</p><h2>Meet Arrow AI. <span class="mute">The chart, the patient inbox, the agents and the billing on one record.</span></h2></div>')
-    return f'<section class="lp lp-new lp-new-fit"><div class="frame">{pg(head=h, sec="lp-pg", note=True)}</div></section>'
+    return f'<section class="lp lp-new lp-new-fit"><div class="frame">{pgroups(head=h)}</div></section>'
 
 # "Everything moves into one system": feature chips start scattered, then fly into a ring around Arrow,
 # their lines draw in and small pulses run along them to the centre. Every chip is a feature in the app today (pgrid.FEAT).

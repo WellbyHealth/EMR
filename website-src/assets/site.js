@@ -659,20 +659,6 @@ document.querySelectorAll('[data-agents]').forEach(el => {
   io.observe(ig.querySelector('.ig-stage'));
 })();
 
-/* new way grid: a soft ripple follows the pointer across the feature cells */
-(function(){
-  var g = document.querySelector('.lp-new-fit .pg'); if (!g || matchMedia('(hover: none)').matches) return;
-  var cells = [].slice.call(g.querySelectorAll('.pg-c'));
-  g.addEventListener('mousemove', function(ev){
-    cells.forEach(function(c){
-      var r = c.getBoundingClientRect(), dx = ev.clientX - (r.left + r.width / 2), dy = ev.clientY - (r.top + r.height / 2);
-      c.classList.toggle('rip', Math.hypot(dx, dy) < r.width * 1.1);
-    });
-  });
-  g.addEventListener('mouseleave', function(){ cells.forEach(function(c){ c.classList.remove('rip'); }); });
-})();
-
-
 /* AI receptionist sample call console (calls.py). Pick a call on the left; the transcript plays in the middle, spoken by
    the browser's own voices when sound is on, and "What Arrow did" ticks off on the right as the call reaches each step. */
 [].forEach.call(document.querySelectorAll('[data-ac]'), function(root){

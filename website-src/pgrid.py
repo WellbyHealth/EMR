@@ -94,3 +94,19 @@ def pgrid(head=None, sec='fsec pgrid-sec', note=True):
 <div class="pg" data-pgrid><ul class="pg-cells" aria-label="Features">{cells}</ul>{tiles}</div>
 {"<p class=pg-note>Every item on this grid is in the app today.</p>" if note else ""}
 </div></section>'''
+
+def pgroups(head=None, sec="lp-pg", note=True):
+    """The new way grid on the home page: four cards, one per part of the app, each with its live preview
+    shown in full and its eight features listed beside it (stacked on small screens)."""
+    cards = ""
+    for cat in ("ehr", "inbox", "ops", "rcm"):
+        name, ic, v, href = TILES[cat]
+        feats = "".join(f'<li>{_svg(k, "px-fi", 18)}<span>{n.replace("-", "\u2011")}</span></li>' for k, n in FEAT[cat])
+        cards += (f'<article class="px-card" data-cat="{cat}"><header class="px-hd"><span class="px-ic">{_svg(ic, "px-ti", 18)}</span>'
+                  f'<h3><a href="{href}">{name}</a></h3><span class="px-go" aria-hidden="true">Explore<svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5L10.5 8 6 12.5"/></svg></span></header>'
+                  f'<div class="px-bd"><div class="px-v" aria-hidden="true">{v}</div><ul class="px-f" aria-label="{name} features">{feats}</ul></div></article>')
+    return f'''<section class="{sec}"><div class="wrap">
+{head or ""}
+<div class="px">{cards}</div>
+{"<p class=pg-note>Every item here is in the app today.</p>" if note else ""}
+</div></section>'''
