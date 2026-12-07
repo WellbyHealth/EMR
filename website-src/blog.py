@@ -5,6 +5,139 @@ Bodies are plain HTML with h2/h3/p/ul/ol so the generator can build a table of c
 
 POSTS = [
 dict(
+slug="ehr-migration-checklist-group-practices",
+title="The EHR migration checklist for group practices",
+seo_title="EHR migration checklist for group practices (2026)",
+desc="Switching EHRs with several providers means more calendars, more billing setups and more habits to change. A phase-by-phase checklist for group practices, updated for 2026.",
+date="2026-12-07", updated="2026-12-07", tag="Switching", image="team", minutes=9,
+related=["ehr", "rcm", "crm"],
+body="""
+<p>Switching EHRs as a solo clinician is mostly a data project. Switching as a group is a people project too. Every provider has their own calendar, templates and shortcuts. Billing may run under one group NPI or several. The front desk is juggling five schedules, not one. And the cost of getting it wrong is multiplied by every provider who can't see patients on Monday morning.</p>
+<p>This checklist is written for practices with three or more providers. It follows the order the work actually happens, from the audit you do before you sign to the review you do a month after go-live. If you want the shorter, general version, start with our <a href="/blog/switching-ehr-data-migration-plan">step-by-step data migration plan</a>.</p>
+
+<h2>What's changed since you last looked at switching</h2>
+<p>If your practice last switched systems five or ten years ago, a few things work in your favor now.</p>
+<ul>
+<li><b>Certified EHRs must be able to export all of your data.</b> Since December 31, 2023, certified health IT that stores patient data has had to offer an <a href="https://healthit.gov/blog/getting-ready-for-ehi-export-a-quick-guide/" rel="noopener">electronic health information (EHI) export</a> for a single patient and for your whole patient population, in a computable format. Ask your current vendor for it by name.</li>
+<li><b>The data is more standardized.</b> Under the HTI-1 rule, certified health IT moved to <a href="https://healthit.gov/regulations/hti-rules/hti-1-final-rule/" rel="noopener">USCDI version 3 as the baseline as of January 1, 2026</a>, which means more of a patient's record travels in a common structure.</li>
+<li><b>Holding data hostage is riskier for vendors.</b> In 2025, HHS said it would <a href="https://www.ama-assn.org/practice-management/digital-health/hhs-steps-efforts-stop-health-information-blocking" rel="noopener">step up enforcement against information blocking</a>. EHR developers found to be blocking information can face civil penalties of up to $1 million per violation.</li>
+</ul>
+<p>What hasn't changed is the cost of staying put on a system that doesn't fit. In a July 2026 MGMA Stat poll, <a href="https://www.mgma.com/mgma-stat/ehr-and-pm-workarounds-reveal-the-hidden-cost-of-broken-workflows" rel="noopener">three out of four medical groups</a> said their clinicians frequently or sometimes use workarounds for EHR or practice management system issues.</p>
+
+<h2>Phase 1: Before you sign</h2>
+<h3>Audit your stack</h3>
+<ul>
+<li>List every tool the practice pays for: EHR, scribe, billing and clearinghouse, scheduling, texting, phones, fax, intake forms, patient portal, payments and any spreadsheets someone keeps on the side.</li>
+<li>For each one, note who uses it, what it costs per month and what data lives only there.</li>
+<li>Mark which tools the new platform replaces and which you'll keep. The replaced ones are the subscriptions you'll cancel after go-live, so note their renewal dates now.</li>
+<li>Estimate the weekly hours your team spends copying information between tools. That number is the honest cost of the current setup, and it's useful when you're comparing prices. Our <a href="/blog/how-many-software-tools-does-a-medical-practice-need">guide to practice software stacks</a> walks through the math.</li>
+</ul>
+<h3>Read the contracts you have</h3>
+<ul>
+<li>Find the renewal date and notice period for each tool you're replacing.</li>
+<li>Check what the vendor charges, if anything, for a full data export, and how long you keep read-only access after cancelling.</li>
+<li>Before you sign the new agreement, work through our <a href="/blog/questions-to-ask-before-signing-an-ehr-contract">questions to ask before signing an EHR contract</a>.</li>
+</ul>
+<h3>Name your owners</h3>
+<ul>
+<li><b>One migration owner</b>, usually the practice manager or administrator, who keeps the timeline and makes day-to-day calls.</li>
+<li><b>One clinical champion</b>, a provider who reviews templates and imported charts and speaks for the clinicians.</li>
+<li><b>One billing lead</b>, who owns payer setup, open claims and patient balances during the switch.</li>
+</ul>
+<h3>Decide what moves, and pick a date</h3>
+<ul>
+<li>Agree on what migrates as structured data, what comes across as documents, and what you'll rebuild. Our <a href="/blog/switching-ehr-data-migration-plan">migration plan</a> has a starting list.</li>
+<li>Check how long your state requires you to keep records. HIPAA itself <a href="https://www.hhs.gov/hipaa/for-professionals/faq/580/does-hipaa-require-covered-entities-to-keep-medical-records-for-any-period/index.html" rel="noopener">doesn't set a medical record retention period</a>; state law generally does. That decides how long you need access to the old system.</li>
+<li>Choose a go-live date in a quieter stretch, and avoid the first weeks of January, when deductibles reset and the front desk is already busy. Tell the whole team at least a few weeks ahead.</li>
+</ul>
+
+<h2>Phase 2: Get your data out</h2>
+<ul>
+<li>Confirm who has admin rights to run exports. On many systems only the account owner can request a bulk export, and that person may have left the practice.</li>
+<li>Request the full EHI export for your patient population, plus any vendor-specific exports for appointments, documents and ledgers.</li>
+<li>Export from every other tool too: open balances and payment history from billing, future appointments from scheduling, message history from texting, and completed forms and consents.</li>
+<li>Download every file as soon as it's ready. Export links often expire.</li>
+<li>List what won't move cleanly so nobody is surprised: claims already in flight, active payment plans, prepaid packages and memberships, and cards on file. Stored cards often can't move between payment processors, so ask both processors early and plan to collect cards again if needed.</li>
+<li>Store exports somewhere secure and access-controlled. They hold patient data and need the same protection as the EHR.</li>
+</ul>
+
+<h2>Phase 3: Set up the new system for a group</h2>
+<p>Don't import into an empty shell. The more of the group's structure is in place before the data arrives, the less cleanup afterwards.</p>
+<h3>People and permissions</h3>
+<ul>
+<li>Create a profile for every provider and staff member, with roles that match what each person should see and change.</li>
+<li>Decide which calendars are shared and which are private, and who can book into whose schedule.</li>
+<li>Set each provider's visit types, lengths and booking rules. This is a good time to standardize the ones that differ for no reason.</li>
+</ul>
+<h3>Templates and forms</h3>
+<ul>
+<li>Rebuild note templates rather than migrating them. Ask the clinical champion to agree a shared set, then let providers keep a few personal favorites.</li>
+<li>Rebuild intake forms, consents and the new-patient flow once, for the whole group.</li>
+</ul>
+<h3>Billing and payers</h3>
+<ul>
+<li>Map how the group bills today: group NPI, individual rendering NPIs, locations and tax IDs.</li>
+<li>Start clearinghouse, electronic remittance (ERA) and electronic funds transfer (EFT) enrollments early. Some payers take weeks to process them, and they can delay your first payments if they start late.</li>
+<li>Load fee schedules and set up how patient balances, payment plans, memberships and packages will be handled from day one.</li>
+</ul>
+<h3>Prescribing, phones and fax</h3>
+<ul>
+<li>Every prescriber needs e-prescribing set up in the new system. For controlled substances, DEA rules require each prescriber to complete identity proofing and set up two-factor credentials with the new application, so schedule this early rather than the week of go-live.</li>
+<li>Plan how phone numbers and fax lines move, so patients and referring offices can still reach you.</li>
+</ul>
+
+<h2>Phase 4: Import, then verify</h2>
+<ul>
+<li>Run a trial import before the final one.</li>
+<li>Compare counts: active patients, future appointments, documents and open balances should match the old system.</li>
+<li>Have each provider spot-check a sample of their own charts: problem list, medications, allergies, recent notes and lab results.</li>
+<li>Reconcile patient balances against the old system's aging report. Billing errors here turn into awkward patient calls later.</li>
+<li>Look for duplicate patients, especially families and patients seen by more than one provider.</li>
+<li>Run a test day for each role: book a visit, check a patient in, write and sign a note, send a message, submit a test claim and take a test payment.</li>
+<li>Do a final import of anything that changed since the trial, just before go-live.</li>
+</ul>
+
+<h2>Phase 5: Go live and make it stick</h2>
+<ul>
+<li>Train by role before day one. Providers, front desk, billing and managers each need their own short session on their own workflows.</li>
+<li>Lighten every provider's schedule for the first few days, and stagger the lighter days if you can't afford to slow everyone at once.</li>
+<li>Keep working old claims in the old system until they're paid or closed. Start every new claim in the new one.</li>
+<li>Hold a ten-minute huddle each morning in the first two weeks to collect problems and fix them quickly.</li>
+<li>Watch a few numbers for the first month: claim acceptance and denials, time to sign notes, no-shows and how many calls the front desk is fielding.</li>
+<li>Thirty days in, review what's working, cancel the tools you've replaced, and decide how long to keep read-only access to the old system.</li>
+</ul>
+
+<h2>How we handle this at Arrow</h2>
+<p>Most of this checklist exists because the average practice runs on a dozen disconnected tools, and each one has to be exported, rebuilt and retrained. Arrow keeps the chart, the patient inbox and the billing office on one patient record, so there's one system to set up, one login per person, and one place to look when something doesn't match.</p>
+<p>We also do the heavy lifting with you, at no cost:</p>
+<ul>
+<li><b>Free data migration.</b> Our team exports, maps and imports your patients, charts and notes, medications and allergies, lab results, documents, appointments, balances and ledgers, insurance details, memberships and packages, and templates and forms.</li>
+<li><b>Free template setup and training.</b> Role-based onboarding for providers, front desk, billing and owners, before you see patients on Arrow.</li>
+<li><b>No pause in patient care.</b> You keep working in your current systems while we migrate, and we check the imported data with you before go-live.</li>
+<li><b>Simple pricing for groups.</b> $149 per practitioner per month, with a signed BAA for every workspace. See <a href="/pricing">pricing</a>.</li>
+</ul>
+<p>Read more about <a href="/switch">how switching to Arrow works</a>, or <a href="/demo">book a 30-minute walkthrough</a> and we'll map your current stack and plan your go-live date together.</p>
+
+<h2>The checklist at a glance</h2>
+<ol>
+<li>List every tool, what it costs and what data it holds.</li>
+<li>Check contracts for renewal dates, notice periods and export fees.</li>
+<li>Name a migration owner, a clinical champion and a billing lead.</li>
+<li>Decide what migrates, what's rebuilt and how long you keep the old system.</li>
+<li>Pick a go-live date away from your busiest weeks.</li>
+<li>Request the full EHI export and export from every other tool.</li>
+<li>List what won't move cleanly: in-flight claims, payment plans, packages, cards on file.</li>
+<li>Set up roles, calendars, visit types and templates for every provider.</li>
+<li>Start clearinghouse, ERA and EFT enrollment early.</li>
+<li>Set up e-prescribing and EPCS credentials for every prescriber.</li>
+<li>Run a trial import and verify counts, charts and balances.</li>
+<li>Run a test day for each role.</li>
+<li>Train by role, lighten schedules and huddle daily for two weeks.</li>
+<li>Review at 30 days and cancel the tools you've replaced.</li>
+</ol>
+"""),
+
+dict(
 slug="practice-ai-last-mile-not-the-model",
 title="The last mile of practice AI isn't the model",
 seo_title="Why AI stalls in medical practices, and how to fix it",

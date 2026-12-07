@@ -657,7 +657,7 @@ POST_ART = {"how-many-software-tools-does-a-medical-practice-need": ("bigsur", "
             "reduce-claim-denials-checklist": ("napa", "rcm"), "switching-ehr-data-migration-plan": ("tahoe", "today"),
             "cash-pay-clinic-memberships-packages-dispensing": ("poppies", "pharmacy"), "agentic-scheduling-ai-agents-book-appointments": ("cypress", "schedule"),
             "hipaa-compliant-patient-texting-reactivation": ("yosemite", "inbox"),
-            "practice-ai-last-mile-not-the-model": ("ridge", "ask"),
+            "practice-ai-last-mile-not-the-model": ("ridge", "ask"), "ehr-migration-checklist-group-practices": ("clouds", "schedule"),
             "ai-scribe-rollout-plan-for-clinicians": ("meadow", "visit"), "how-to-write-a-claim-denial-appeal": ("bluff", "rcm"),
             "prior-authorization-workflow-small-practice": ("clouds", "chart"), "reduce-patient-no-shows-playbook": ("bloom", "reminders"),
             "questions-to-ask-before-signing-an-ehr-contract": ("ridge", "today"), "collect-patient-balances-without-awkward-conversations": ("meadow", "finance"),
