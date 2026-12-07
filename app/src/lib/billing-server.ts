@@ -18,8 +18,14 @@ export const PLAN = {
 
 export type BillingMode = "test" | "live" | "off";
 
-/** The Stripe secret key: STRIPE_SECRET_KEY, or STRIPE_API_KEY as it's named in the team's Vercel settings. */
-export const stripeSecretKey = () => process.env.STRIPE_SECRET_KEY || process.env.STRIPE_API_KEY || "";
+/**
+ * The Stripe secret key. STRIPE_TEST_SECRET_KEY (sk_test_) is used until ARROW_BILLING_LIVE=true; then the live key
+ * from STRIPE_SECRET_KEY, or STRIPE_API_KEY as it's named in the team's Vercel settings.
+ */
+export const stripeSecretKey = () => {
+  const main = process.env.STRIPE_SECRET_KEY || process.env.STRIPE_API_KEY || "";
+  return process.env.ARROW_BILLING_LIVE === "true" ? main : process.env.STRIPE_TEST_SECRET_KEY || main;
+};
 
 export function billingStatus(): { mode: BillingMode; reason: string; webhook: boolean } {
   const k = stripeSecretKey();
@@ -29,7 +35,7 @@ export function billingStatus(): { mode: BillingMode; reason: string; webhook: b
   if (/^(sk|rk)_live_/.test(k)) {
     return process.env.ARROW_BILLING_LIVE === "true"
       ? { mode: "live", webhook, reason: "Stripe live mode. Real cards are charged when the trial ends." }
-      : { mode: "off", webhook, reason: "A live Stripe key is set but ARROW_BILLING_LIVE isn't true, so billing stays off." };
+      : { mode: "off", webhook, reason: "Only a live Stripe key is set, and ARROW_BILLING_LIVE isn't true, so billing stays off. Add STRIPE_TEST_SECRET_KEY (sk_test_…) to test." };
   }
   return { mode: "off", webhook, reason: "STRIPE_SECRET_KEY doesn't look like a Stripe secret key." };
 }
