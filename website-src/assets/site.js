@@ -656,13 +656,15 @@ document.querySelectorAll('[data-agents]').forEach(el => {
   g.addEventListener('mouseleave', function(){ cells.forEach(function(c){ c.classList.remove('rip'); }); });
 })();
 
-/* Home: AI phone agent sample calls (calls.py). One call plays at a time: captions appear line by line,
-   spoken by the browser's own voices when sound is on, the matching step lights up, and the toast pops at the booking. */
+
+/* AI receptionist sample call console (calls.py). Pick a call on the left; the transcript plays in the middle, spoken by
+   the browser's own voices when sound is on, and "What Arrow did" ticks off on the right as the call reaches each step. */
 (function(){
   var root = document.querySelector('[data-ac]'); if (!root) return;
-  var calls = [].slice.call(root.querySelectorAll('.ac-call'));
-  var steps = [].slice.call(root.querySelectorAll('.ac-steps li'));
-  var track = root.querySelector('.ac-track'), prev = root.querySelector('.ac-prev'), next = root.querySelector('.ac-next');
+  var CALLS = JSON.parse(root.querySelector('.ac-data').textContent), ICONS = JSON.parse(root.querySelector('.ac-icons').textContent);
+  var items = [].slice.call(root.querySelectorAll('.ac-it')), steps = [].slice.call(root.querySelectorAll('.ac-did li'));
+  var q = function(s){ return root.querySelector(s); };
+  var tx = q('.ac-tx'), playB = q('.ac-play'), sndB = q('.ac-snd'), pill = q('[data-pill]');
   var synth = window.speechSynthesis, sound = !!synth, voices = [];
   function loadVoices(){ if (synth) voices = synth.getVoices().filter(function(v){ return /^en[-_]US/i.test(v.lang); }); }
   loadVoices(); if (synth && 'onvoiceschanged' in synth) synth.onvoiceschanged = loadVoices;
@@ -671,78 +673,76 @@ document.querySelectorAll('[data-agents]').forEach(el => {
     for (var k = 0; k < voices.length; k++) if (voices[k] !== avoid) return voices[k];
     return null;
   }
-  var cur = null; // {el, lines, i, timer, sec, tick, paused, token}
-  function setStep(s){ steps.forEach(function(li, i){ li.classList.toggle('on', i === s); }); }
-  setStep(0);
-  function fmt(s){ return Math.floor(s / 60) + ':' + ('0' + s % 60).slice(-2); }
-  function clearTimers(c){ clearTimeout(c.timer); clearInterval(c.tick); }
-  function stop(c, finished){
-    if (!c) return; c.token++; clearTimers(c); if (synth) synth.cancel();
-    c.el.classList.remove('live', 'paused', 'talk', 'who-a', 'who-p', 'on');
-    c.el.querySelector('.ac-play span').textContent = finished ? 'Play again' : 'Play call';
-    if (cur === c) { cur = null; setStep(0); }
+  var st = { sel: 0, i: 0, sec: 0, state: 'ready', token: 0, timer: 0, tick: 0, reached: {} };
+  function cls(){ root.classList.toggle('live', st.state === 'live' || st.state === 'paused'); root.classList.toggle('paused', st.state === 'paused'); }
+  function label(){
+    var t = { ready: 'Play call', live: 'Pause', paused: 'Resume', ended: 'Play again' }[st.state];
+    playB.querySelector('span').textContent = t; playB.setAttribute('aria-label', t);
+    pill.textContent = { ready: 'Ready', live: 'Live', paused: 'Paused', ended: 'Call ended' }[st.state];
+    cls();
   }
-  function say(c, line, done){
-    var tok = c.token, text = line[2], ms = Math.max(1800, text.length * 62);
-    var finish = function(){ if (tok !== c.token || c.paused) return; clearTimeout(c.timer); c.el.classList.remove('talk'); c.timer = setTimeout(done, 380); };
-    if (line[0] === 'f' || !sound || !synth || !voices.length) { if (line[0] !== 'f') c.el.classList.add('talk'); c.timer = setTimeout(finish, line[0] === 'f' ? 1400 : ms); return; }
-    var u = new SpeechSynthesisUtterance(text);
-    var va = pick(['Samantha', 'Ava', 'Allison', 'Google US English', 'Microsoft Aria', 'Microsoft Jenny', 'Zira']);
+  function initials(n){ return n.split(' ').slice(0, 2).map(function(w){ return w[0]; }).join(''); }
+  function stopAudio(){ st.token++; clearTimeout(st.timer); if (synth) synth.cancel(); root.classList.remove('talk', 'who-a', 'who-p'); }
+  function load(i){
+    stopAudio(); clearInterval(st.tick);
+    var c = CALLS[i]; st.sel = i; st.i = 0; st.sec = 0; st.reached = {}; st.state = 'ready';
+    items.forEach(function(b, k){ b.classList.toggle('on', k === i); b.setAttribute('aria-pressed', String(k === i)); });
+    q('[data-who]').textContent = c.who; q('.ac-av-l').textContent = initials(c.who);
+    q('[data-st]').textContent = 'Incoming call, ' + c.time; q('[data-tm]').textContent = '0:00';
+    tx.innerHTML = '<li class="ac-hint">Press play to hear Arrow take this call.</li>';
+    steps.forEach(function(li){ li.className = ''; });
+    root.classList.remove('booked');
+    q('[data-oi]').innerHTML = ICONS[c.icon]; q('[data-ot]').textContent = c.toast; q('[data-od]').textContent = c.result;
+    label();
+  }
+  function mark(s){
+    st.reached[s] = 1;
+    steps.forEach(function(li, k){ li.classList.toggle('act', k === s); li.classList.toggle('done', k < s && !!st.reached[k]); if (k < s && !st.reached[k]) li.classList.add('skp'); });
+  }
+  function finish(){
+    stopAudio(); clearInterval(st.tick); st.state = 'ended';
+    steps.forEach(function(li, k){ li.classList.remove('act'); if (st.reached[k]) li.classList.add('done'); else li.classList.add('skp'); });
+    label();
+  }
+  function say(line, done){
+    var tok = st.token, text = line[2], ms = Math.max(1800, text.length * 60);
+    var end = function(){ if (tok !== st.token) return; clearTimeout(st.timer); root.classList.remove('talk'); st.timer = setTimeout(done, 380); };
+    root.classList.toggle('who-a', line[0] === 'a'); root.classList.toggle('who-p', line[0] === 'p');
+    if (line[0] === 'f' || !sound || !synth || !voices.length) { if (line[0] !== 'f') root.classList.add('talk'); st.timer = setTimeout(end, line[0] === 'f' ? 1300 : ms); return; }
+    var u = new SpeechSynthesisUtterance(text), va = pick(['Samantha', 'Ava', 'Allison', 'Google US English', 'Microsoft Aria', 'Microsoft Jenny', 'Zira']);
     u.voice = line[0] === 'a' ? va : pick(['Alex', 'Tom', 'Nathan', 'Aaron', 'Microsoft Guy', 'Microsoft Davis', 'David', 'Fred'], va);
-    u.rate = line[0] === 'a' ? 1.04 : 1; u.pitch = 1;
-    u.onend = finish; u.onerror = finish;
-    c.el.classList.add('talk');
-    synth.speak(u);
-    c.timer = setTimeout(finish, ms * 2.2 + 1500); // safety net if a browser never fires onend
+    u.rate = line[0] === 'a' ? 1.04 : 1; u.onend = end; u.onerror = end;
+    root.classList.add('talk'); synth.speak(u);
+    st.timer = setTimeout(end, ms * 2.2 + 1500); // in case a browser never fires onend
   }
-  function stepLine(c){
-    if (c.i >= c.lines.length) { c.el.classList.add('done'); stop(c, true); return; }
-    var line = c.lines[c.i], li = document.createElement('li');
-    li.className = line[0]; li.textContent = line[2];
-    var tx = c.el.querySelector('.ac-tx'); tx.appendChild(li); while (tx.children.length > 5) tx.removeChild(tx.firstChild);
-    c.el.classList.toggle('who-a', line[0] === 'a'); c.el.classList.toggle('who-p', line[0] === 'p');
-    setStep(line[1]);
-    if (line[3]) c.el.classList.add('done');
-    c.i++;
-    say(c, line, function(){ stepLine(c); });
+  function next(){
+    var lines = CALLS[st.sel].lines;
+    if (st.i >= lines.length) { finish(); return; }
+    var line = lines[st.i], li = document.createElement('li');
+    var h = tx.querySelector('.ac-hint'); if (h) h.remove();
+    li.className = line[0]; li.textContent = line[2]; tx.appendChild(li); while (tx.children.length > 6) tx.removeChild(tx.firstChild);
+    mark(line[1]); if (line[3]) root.classList.add('booked');
+    st.i++; say(line, next);
   }
-  function start(el){
-    if (cur) stop(cur);
-    var c = { el: el, lines: JSON.parse(el.querySelector('.ac-data').textContent), i: 0, sec: 0, paused: false, token: 0 };
-    cur = c;
-    el.classList.remove('done'); el.querySelector('.ac-tx').innerHTML = ''; el.querySelector('[data-tm]').textContent = '0:00';
-    el.classList.add('live', 'on');
+  function play(){
+    if (st.state === 'live') { st.state = 'paused'; stopAudio(); label(); return; }
+    if (st.state === 'ended') load(st.sel);
+    if (st.state === 'paused') { st.i = Math.max(0, st.i - 1); if (tx.lastChild) tx.removeChild(tx.lastChild); }
     if (synth) synth.cancel();
-    c.tick = setInterval(function(){ if (!c.paused) el.querySelector('[data-tm]').textContent = fmt(++c.sec); }, 1000);
-    var r = el.getBoundingClientRect(), t = track.getBoundingClientRect();
-    if (r.left < t.left || r.right > t.right) track.scrollTo({ left: track.scrollLeft + r.left - t.left - parseFloat(getComputedStyle(track).scrollPaddingLeft || 0), behavior: 'smooth' });
-    stepLine(c);
+    st.state = 'live'; label();
+    clearInterval(st.tick); st.tick = setInterval(function(){ if (st.state === 'live') q('[data-tm]').textContent = Math.floor(++st.sec / 60) + ':' + ('0' + st.sec % 60).slice(-2); }, 1000);
+    next();
   }
-  function pause(c){
-    c.paused = !c.paused; c.el.classList.toggle('paused', c.paused);
-    var b = c.el.querySelector('.ac-pp'); b.setAttribute('aria-label', c.paused ? 'Resume' : 'Pause'); b.querySelector('span').textContent = c.paused ? 'Resume' : 'Pause';
-    if (c.paused) { c.token++; clearTimeout(c.timer); if (synth) synth.cancel(); c.el.classList.remove('talk'); }
-    else { c.i = Math.max(0, c.i - 1); var tx = c.el.querySelector('.ac-tx'); if (tx.lastChild) tx.removeChild(tx.lastChild); stepLine(c); }
-  }
-  calls.forEach(function(el){
-    el.querySelector('.ac-play').addEventListener('click', function(){ start(el); });
-    el.querySelector('.ac-end').addEventListener('click', function(){ if (cur && cur.el === el) stop(cur); });
-    el.querySelector('.ac-pp').addEventListener('click', function(){ if (cur && cur.el === el) pause(cur); });
-    var snd = el.querySelector('.ac-snd');
-    if (!synth) { snd.setAttribute('aria-pressed', 'false'); snd.disabled = true; }
-    snd.addEventListener('click', function(){
-      sound = !sound;
-      root.querySelectorAll('.ac-snd').forEach(function(b){ b.setAttribute('aria-pressed', String(sound)); });
-      if (!sound && synth) synth.cancel(); // the line's safety timer moves the call on, captions only
-    });
+  playB.addEventListener('click', play);
+  q('.ac-rs').addEventListener('click', function(){ load(st.sel); play(); });
+  items.forEach(function(b, k){ b.addEventListener('click', function(){ load(k); play(); }); });
+  if (!synth) { sndB.disabled = true; sndB.setAttribute('aria-pressed', 'false'); sndB.querySelector('span').textContent = 'Captions only'; }
+  sndB.addEventListener('click', function(){
+    sound = !sound; sndB.setAttribute('aria-pressed', String(sound)); sndB.querySelector('span').textContent = sound ? 'Sound on' : 'Sound off';
+    if (!sound && synth) synth.cancel(); // the line's own timer carries on with captions only
   });
-  // carousel arrows
-  function stepW(){ var a = calls[0], b = calls[1]; return b ? b.offsetLeft - a.offsetLeft : a.offsetWidth; }
-  function upd(){ prev.disabled = track.scrollLeft < 4; next.disabled = track.scrollLeft + track.clientWidth > track.scrollWidth - 4; }
-  prev.addEventListener('click', function(){ track.scrollBy({ left: -stepW(), behavior: 'smooth' }); });
-  next.addEventListener('click', function(){ track.scrollBy({ left: stepW(), behavior: 'smooth' }); });
-  track.addEventListener('scroll', upd, { passive: true }); window.addEventListener('resize', upd); upd();
-  // stop talking when the section leaves the screen or the tab is hidden
-  if ('IntersectionObserver' in window) new IntersectionObserver(function(es){ es.forEach(function(e){ if (!e.isIntersecting && cur) stop(cur); }); }, { threshold: 0 }).observe(root);
-  document.addEventListener('visibilitychange', function(){ if (document.hidden && cur) stop(cur); });
+  function hold(){ if (st.state === 'live') { st.state = 'paused'; stopAudio(); label(); } }
+  if ('IntersectionObserver' in window) new IntersectionObserver(function(es){ es.forEach(function(e){ if (!e.isIntersecting) hold(); }); }).observe(root);
+  document.addEventListener('visibilitychange', function(){ if (document.hidden) hold(); });
+  load(0);
 })();

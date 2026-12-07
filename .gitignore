@@ -2,3 +2,5 @@ __pycache__/
 *.pyc
 .DS_Store
 .vercel
+# Local secrets written by `elevenlabs onboard`
+/.env
