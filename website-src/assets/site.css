@@ -3490,3 +3490,45 @@ a,button,summary,label,select,[role=button],[role=tab]{-webkit-tap-highlight-col
   .rx-art{padding:20px}
   .rx-hero+.ac{padding-top:72px}
 }
+
+/* ===== One sample call on a specialty page (calls.spec_section) ===== */
+.ac-mini{padding-top:72px}
+.ac-mini .ac-grid{grid-template-columns:minmax(0,1fr) 300px;min-height:500px}
+.ac-mini .ac-win{max-width:1000px}
+@media (max-width:1100px){.ac-mini .ac-grid{grid-template-columns:minmax(0,1fr)}}
+
+/* ===== Ambient scribe demo on the AI EHR page (dictate.section) ===== */
+.sd{padding-top:72px}
+.sd-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:560px}
+.sd-room{display:flex;flex-direction:column;padding:22px 28px;min-width:0;border-right:1px solid var(--ariya-line)}
+.sd-rec{flex:0 0 44px;height:44px;border-radius:50%;background:#FDECEC;position:relative}
+.sd-rec::after{content:"";position:absolute;inset:15px;border-radius:50%;background:#D64545;opacity:.45}
+.sd.live:not(.paused) .sd-rec::after{opacity:1;animation:acBlink 1s infinite alternate}
+.sd .ac-tx .a::before{content:"Dr. Lee";color:var(--ariya-action)}
+.sd .ac-tx .p::before{content:"Patient"}
+.sd .ac-tx{min-height:280px;max-height:340px}
+.sd-note{display:flex;flex-direction:column;padding:20px 24px;background:#FBFCFE;min-width:0}
+.sd-nh{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding-bottom:14px;border-bottom:1px solid var(--ariya-line)}
+.sd-nh .ac-k{margin:0 0 4px}
+.sd-nh b{font-size:17px;font-weight:600;letter-spacing:-.01em}
+.sd-st{font-size:12.5px;font-weight:500;padding:5px 10px;border-radius:999px;background:#F1F3F8;color:var(--ariya-ink-2);white-space:nowrap}
+.sd.live .sd-st{background:var(--ariya-tint);color:var(--ariya-action)}
+.sd.signed .sd-st{background:var(--ariya-ok-100);color:var(--ariya-ok)}
+.sd-body{display:grid;gap:4px;padding:12px 0}
+.sd-s{padding:10px 12px;border-radius:10px;transition:background .3s,box-shadow .3s}
+.sd-s.on{background:#fff;box-shadow:0 0 0 1px var(--ariya-blue-100),0 8px 24px -16px rgba(26,40,90,.4)}
+.sd-s h4{display:flex;align-items:center;gap:8px;margin:0 0 6px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:500;color:var(--ariya-mute)}
+.sd-s h4 b{width:22px;height:22px;border-radius:6px;display:grid;place-items:center;background:var(--ariya-blue-100);color:var(--ariya-action);font-size:12px;letter-spacing:0}
+.sd-s ul{list-style:none;margin:0;padding:0 0 0 30px;display:grid;gap:4px}
+.sd-s li{font-size:14px;line-height:1.45;color:#1A2035;animation:acIn .35s ease-out both}
+.sd-s li.sd-sk{height:9px;border-radius:5px;background:#E9ECF3;width:78%;margin:4px 0;animation:none}
+.sd-s li.sd-sk.s2{width:52%}
+.sd-sign{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border-radius:12px;background:#fff;border:1px solid var(--ariya-line);font-size:13.5px;color:var(--ariya-ink-2);opacity:.45;transition:opacity .4s}
+.sd-sign i{font-style:normal;font-weight:500;font-size:13.5px;padding:7px 14px;border-radius:8px;background:var(--ariya-action);color:#fff}
+.sd.signed .sd-sign{opacity:1}
+@media (max-width:900px){
+  .sd-grid{grid-template-columns:minmax(0,1fr);min-height:0}
+  .sd-room{border-right:0;border-bottom:1px solid var(--ariya-line);padding:18px 16px}
+  .sd-note{padding:16px}
+}
+@media (prefers-reduced-motion:reduce){.sd.live .sd-rec::after,.sd-s li{animation:none}}

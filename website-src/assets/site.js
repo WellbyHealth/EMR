@@ -659,15 +659,14 @@ document.querySelectorAll('[data-agents]').forEach(el => {
 
 /* AI receptionist sample call console (calls.py). Pick a call on the left; the transcript plays in the middle, spoken by
    the browser's own voices when sound is on, and "What Arrow did" ticks off on the right as the call reaches each step. */
-(function(){
-  var root = document.querySelector('[data-ac]'); if (!root) return;
+[].forEach.call(document.querySelectorAll('[data-ac]'), function(root){
   var CALLS = JSON.parse(root.querySelector('.ac-data').textContent), ICONS = JSON.parse(root.querySelector('.ac-icons').textContent);
   var items = [].slice.call(root.querySelectorAll('.ac-it')), steps = [].slice.call(root.querySelectorAll('.ac-did li'));
   var q = function(s){ return root.querySelector(s); };
   var tx = q('.ac-tx'), playB = q('.ac-play'), sndB = q('.ac-snd'), pill = q('[data-pill]');
   var synth = window.speechSynthesis, sound = !!synth, voices = [];
   function loadVoices(){ if (synth) voices = synth.getVoices().filter(function(v){ return /^en[-_]US/i.test(v.lang); }); }
-  loadVoices(); if (synth && 'onvoiceschanged' in synth) synth.onvoiceschanged = loadVoices;
+  loadVoices(); if (synth && 'addEventListener' in synth) synth.addEventListener('voiceschanged', loadVoices);
   function pick(prefs, avoid){
     for (var i = 0; i < prefs.length; i++) for (var j = 0; j < voices.length; j++) if (voices[j].name.indexOf(prefs[i]) > -1 && voices[j] !== avoid) return voices[j];
     for (var k = 0; k < voices.length; k++) if (voices[k] !== avoid) return voices[k];
@@ -751,4 +750,100 @@ document.querySelectorAll('[data-agents]').forEach(el => {
   if ('IntersectionObserver' in window) new IntersectionObserver(function(es){ es.forEach(function(e){ if (!e.isIntersecting) hold(); }); }).observe(root);
   document.addEventListener('visibilitychange', function(){ if (document.hidden) hold(); });
   load(0);
+});
+
+
+/* Ambient scribe demo (dictate.py), on the AI EHR page. A scripted visit plays with captions (and the browser's voices
+   when sound is on), and the SOAP note on the right fills in as each point is said. */
+(function(){
+  var root = document.querySelector('[data-sd]'); if (!root) return;
+  var LINES = JSON.parse(root.querySelector('.sd-data').textContent);
+  var q = function(s){ return root.querySelector(s); };
+  var tx = q('.sd-tx'), playB = q('.ac-play'), sndB = q('.ac-snd'), pill = q('[data-pill]'), ns = q('[data-ns]');
+  var secs = [].slice.call(root.querySelectorAll('.sd-s'));
+  var synth = window.speechSynthesis, sound = !!synth, voices = [];
+  function loadVoices(){ if (synth) voices = synth.getVoices().filter(function(v){ return /^en[-_]US/i.test(v.lang); }); }
+  loadVoices(); if (synth && 'addEventListener' in synth) synth.addEventListener('voiceschanged', loadVoices);
+  function pick(prefs, avoid){
+    for (var i = 0; i < prefs.length; i++) for (var j = 0; j < voices.length; j++) if (voices[j].name.indexOf(prefs[i]) > -1 && voices[j] !== avoid) return voices[j];
+    for (var k = 0; k < voices.length; k++) if (voices[k] !== avoid) return voices[k];
+    return null;
+  }
+  var st = { i: 0, sec: 0, state: 'ready', token: 0, timer: 0, tick: 0, audio: null };
+  function label(){
+    var t = { ready: 'Play visit', live: 'Pause', paused: 'Resume', ended: 'Play again' }[st.state];
+    playB.querySelector('span').textContent = t; playB.setAttribute('aria-label', t);
+    pill.textContent = { ready: 'Ready', live: 'Listening', paused: 'Paused', ended: 'Visit ended' }[st.state];
+    root.classList.toggle('live', st.state === 'live' || st.state === 'paused'); root.classList.toggle('paused', st.state === 'paused');
+  }
+  function stopAudio(){ st.token++; clearTimeout(st.timer); if (synth) synth.cancel(); if (st.audio) { st.audio.pause(); st.audio = null; } root.classList.remove('talk', 'who-a', 'who-p'); }
+  function reset(){
+    stopAudio(); clearInterval(st.tick); st.i = 0; st.sec = 0; st.state = 'ready';
+    tx.innerHTML = '<li class="ac-hint">Press play to hear a two-minute visit, shortened.</li>';
+    secs.forEach(function(s){ s.classList.remove('on'); s.querySelector('ul').innerHTML = '<li class="sd-sk"></li><li class="sd-sk s2"></li>'; });
+    root.classList.remove('signed'); ns.textContent = 'Waiting for the visit'; q('[data-tm]').textContent = '0:00';
+    label();
+  }
+  function write(n){
+    var tok = st.token;
+    n.forEach(function(x, k){
+      setTimeout(function(){
+        if (tok !== st.token) return;
+        var s = secs[x[0]], ul = s.querySelector('ul');
+        [].slice.call(ul.querySelectorAll('.sd-sk')).forEach(function(e){ e.remove(); });
+        secs.forEach(function(o){ o.classList.toggle('on', o === s); });
+        var li = document.createElement('li'); li.textContent = x[1]; ul.appendChild(li);
+      }, 500 + k * 650);
+    });
+  }
+  function finish(){
+    stopAudio(); clearInterval(st.tick); st.state = 'ended';
+    secs.forEach(function(o){ o.classList.remove('on'); });
+    root.classList.add('signed'); ns.textContent = 'Draft ready';
+    label();
+  }
+  function say(line, done){
+    var tok = st.token, text = line[1], ms = Math.max(1800, text.length * 60);
+    var end = function(){ if (tok !== st.token) return; clearTimeout(st.timer); root.classList.remove('talk'); st.timer = setTimeout(done, 420); };
+    root.classList.toggle('who-a', line[0] === 'd'); root.classList.toggle('who-p', line[0] === 'p');
+    root.classList.add('talk');
+    if (line[3] && sound) {
+      var a = new Audio(line[3]); st.audio = a; a.onended = end; a.onerror = function(){ line[3] = ''; say(line, done); };
+      a.play().catch(function(){ line[3] = ''; say(line, done); });
+      st.timer = setTimeout(end, ms * 3 + 4000); return;
+    }
+    if (!sound || !synth || !voices.length) { st.timer = setTimeout(end, ms); return; }
+    var u = new SpeechSynthesisUtterance(text), vd = pick(['Samantha', 'Ava', 'Allison', 'Google US English', 'Microsoft Aria', 'Microsoft Jenny', 'Zira']);
+    u.voice = line[0] === 'd' ? vd : pick(['Alex', 'Tom', 'Nathan', 'Aaron', 'Microsoft Guy', 'Microsoft Davis', 'David', 'Fred'], vd);
+    u.onend = end; u.onerror = end; synth.speak(u);
+    st.timer = setTimeout(end, ms * 2.2 + 1500);
+  }
+  function next(){
+    if (st.i >= LINES.length) { finish(); return; }
+    var line = LINES[st.i], li = document.createElement('li');
+    var h = tx.querySelector('.ac-hint'); if (h) h.remove();
+    li.className = line[0] === 'd' ? 'a' : 'p'; li.textContent = line[1]; tx.appendChild(li); while (tx.children.length > 6) tx.removeChild(tx.firstChild);
+    if (line[2].length) { ns.textContent = 'Drafting'; write(line[2]); }
+    st.i++; say(line, next);
+  }
+  function play(){
+    if (st.state === 'live') { st.state = 'paused'; stopAudio(); label(); return; }
+    if (st.state === 'ended') reset();
+    if (st.state === 'paused') { st.i = Math.max(0, st.i - 1); if (tx.lastChild) tx.removeChild(tx.lastChild); var redo = LINES[st.i][2]; redo.forEach(function(x){ var ul = secs[x[0]].querySelector('ul'); [].slice.call(ul.children).forEach(function(e){ if (e.textContent === x[1]) e.remove(); }); }); }
+    if (synth) synth.cancel();
+    st.state = 'live'; label();
+    clearInterval(st.tick); st.tick = setInterval(function(){ if (st.state === 'live') q('[data-tm]').textContent = Math.floor(++st.sec / 60) + ':' + ('0' + st.sec % 60).slice(-2); }, 1000);
+    next();
+  }
+  playB.addEventListener('click', play);
+  q('.ac-rs').addEventListener('click', function(){ reset(); play(); });
+  if (!synth && !LINES.some(function(l){ return l[3]; })) { sndB.disabled = true; sndB.setAttribute('aria-pressed', 'false'); sndB.querySelector('span').textContent = 'Captions only'; }
+  sndB.addEventListener('click', function(){
+    sound = !sound; sndB.setAttribute('aria-pressed', String(sound)); sndB.querySelector('span').textContent = sound ? 'Sound on' : 'Sound off';
+    if (!sound) { if (synth) synth.cancel(); if (st.audio) st.audio.pause(); }
+  });
+  function hold(){ if (st.state === 'live') { st.state = 'paused'; stopAudio(); label(); } }
+  if ('IntersectionObserver' in window) new IntersectionObserver(function(es){ es.forEach(function(e){ if (!e.isIntersecting) hold(); }); }).observe(root);
+  document.addEventListener('visibilitychange', function(){ if (document.hidden) hold(); });
+  reset();
 })();

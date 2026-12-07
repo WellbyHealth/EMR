@@ -85,6 +85,94 @@ CALLS = [
 ]
 
 
+# One short sample call per specialty page (the top 8). Same rules: fictional practices and patients, and every step is
+# something the Voice agent card says it does. Shown with build.specialty() via spec_section().
+def _hi(practice):
+    return ("a", 0, f"Thanks for calling {practice}. This is Arrow, the practice's AI assistant. How can I help?")
+
+SPEC_CALLS = {
+    "primary-care": dict(who="Nora Bennett", time="6:40 am", icon="cal", toast="Physical booked", result="Annual physical booked Mon 8:20 with Dr. Lee. Fasting reminder texted.", lines=[
+        _hi("Elm Street Family Medicine"),
+        ("p", 0, "Hi, it's Nora Bennett. I'm due for my yearly physical."),
+        ("a", 0, "Happy to book that, Nora. What's your date of birth?"),
+        ("p", 0, "April 30th, 1979."),
+        ("a", 1, "Thanks. Dr. Lee has Monday at 8:20 in the morning. Does that work?"),
+        ("p", 1, "Early is perfect."),
+        ("a", 1, "You're booked. Since labs are part of the visit, I've texted you a reminder to skip breakfast that morning.", "t"),
+        ("f", 3, "Summary and transcript filed on Nora Bennett's timeline."),
+    ]),
+    "pediatrics": dict(who="Jess Moreno", time="7:55 am", icon="cal", toast="Sick visit booked", result="Same-day sick visit booked at 3:40 with Dr. Okafor. Confirmation texted.", lines=[
+        _hi("Little Oak Pediatrics"),
+        ("p", 0, "Hi, this is Jess Moreno. My daughter Lucia has had an earache since last night."),
+        ("a", 0, "I'm sorry to hear that. What's Lucia's date of birth?"),
+        ("p", 0, "September 14th, 2020."),
+        ("a", 1, "Thanks. Dr. Okafor has a sick visit today at 3:40. Would you like it?"),
+        ("p", 1, "Yes, please."),
+        ("a", 1, "You're booked for 3:40 today. If she has trouble breathing or seems very unwell before then, call 911.", "t"),
+        ("f", 3, "Summary and transcript filed on Lucia Moreno's timeline."),
+    ]),
+    "dermatology": dict(who="Owen Hart", time="10:22 pm", icon="cal", toast="Skin check booked", result="Spot check booked Tue 11:00 with Dr. Shah. Confirmation texted.", lines=[
+        _hi("Clearview Dermatology"),
+        ("p", 0, "Hi, I'm Owen Hart. A mole on my shoulder looks different and I'd like someone to check it."),
+        ("a", 0, "Of course. What's your date of birth, Owen?"),
+        ("p", 0, "November 2nd, 1985."),
+        ("a", 1, "Thanks. Dr. Shah has a spot check on Tuesday at 11. Shall I book it?"),
+        ("p", 1, "Please do."),
+        ("a", 1, "Booked for Tuesday at 11 with Dr. Shah. I've texted you the details.", "t"),
+        ("f", 3, "Summary and transcript filed on Owen Hart's timeline."),
+    ]),
+    "dental": dict(who="Lena Fischer", time="8:15 pm", icon="cal", toast="Cleaning moved", result="Cleaning moved to Sat 9:00 with Maria, hygienist. Confirmation texted.", lines=[
+        _hi("Harbor Dental"),
+        ("p", 0, "Hi, it's Lena Fischer. I need to move my cleaning on Wednesday."),
+        ("a", 0, "No problem, Lena. Can you confirm your date of birth?"),
+        ("p", 0, "July 8th, 1993."),
+        ("a", 1, "Thanks. Maria has Thursday at 4:30 or Saturday at 9. Which is better?"),
+        ("p", 1, "Saturday at 9."),
+        ("a", 1, "Done. Your cleaning is now Saturday at 9, and I've texted you the new time.", "t"),
+        ("f", 3, "Summary and transcript filed on Lena Fischer's timeline."),
+    ]),
+    "orthopedics": dict(who="Sam Whitaker", time="9:10 pm", icon="alert", toast="Sent to nursing", result="Urgent conversation assigned to nursing, with the surgery date attached.", lines=[
+        _hi("Summit Orthopedics"),
+        ("p", 0, "Hi, it's Sam Whitaker. I had knee surgery last week and the knee is warmer and more swollen tonight."),
+        ("a", 2, "Thanks for calling, Sam. If you have chest pain or trouble breathing, hang up and call 911."),
+        ("p", 2, "No, nothing like that. It's just the knee."),
+        ("a", 2, "Okay. I've sent this to the nurse on call with your surgery details, and they'll call you back shortly.", "t"),
+        ("p", 2, "Thank you."),
+        ("f", 3, "Urgent call summary filed on Sam Whitaker's timeline."),
+    ]),
+    "med-spa": dict(who="Chloe Adams", time="9:48 pm", icon="card", toast="Deposit link sent", result="Touch-up booked Fri 5:30 with Jordan. Deposit link texted.", lines=[
+        _hi("Lumen Aesthetics"),
+        ("p", 0, "Hi, it's Chloe Adams. I'd like to book a touch-up with Jordan."),
+        ("a", 0, "Of course, Chloe. Can you confirm your date of birth?"),
+        ("p", 0, "February 19th, 1991."),
+        ("a", 1, "Thanks. Jordan has Friday at 5:30. Want it?"),
+        ("p", 1, "Yes, Friday's great."),
+        ("a", 1, "You're booked. I've texted you a secure link for the deposit that holds the time.", "t"),
+        ("f", 3, "Summary and transcript filed on Chloe Adams's timeline."),
+    ]),
+    "functional-medicine": dict(who="Mark Ellison", time="6:30 pm", icon="pill", toast="Refill request filed", result="Refill request queued for Dr. Rivera to review.", lines=[
+        _hi("Rootwell Functional Medicine"),
+        ("p", 0, "Hi, it's Mark Ellison. I'm running low on my thyroid medication."),
+        ("a", 0, "I can help with that. What's your date of birth, Mark?"),
+        ("p", 0, "May 5th, 1974."),
+        ("a", 1, "Thanks. I see levothyroxine, 75 micrograms. Same pharmacy as last time?"),
+        ("p", 1, "Yes, same one."),
+        ("a", 1, "I've sent the refill request to Dr. Rivera to review. You'll get a text when it goes to the pharmacy.", "t"),
+        ("f", 3, "Refill request, summary and transcript filed on Mark Ellison's timeline."),
+    ]),
+    "behavioral-health": dict(who="Ava Brooks", time="11:05 pm", icon="cal", toast="Session moved", result="Session moved to Fri 5:00 with Dana Cole, LCSW. Confirmation texted.", lines=[
+        _hi("Northside Counseling"),
+        ("p", 0, "Hi, it's Ava Brooks. I can't make my session on Thursday."),
+        ("a", 0, "Thanks for letting us know, Ava. What's your date of birth?"),
+        ("p", 0, "December 1st, 1998."),
+        ("a", 1, "Thanks. Dana has Friday at 5 or Monday at noon. Which works?"),
+        ("p", 1, "Friday at 5, please."),
+        ("a", 1, "You're set for Friday at 5 with Dana, and I've texted you the new time.", "t"),
+        ("f", 3, "Summary and transcript filed on Ava Brooks's timeline."),
+    ]),
+}
+
+
 RESULT = ["Moved to Tue 9:30 with Dr. Lee. Confirmation texted.", "Booked Fri 10:15 with Dr. Patel. Intake forms texted.",
           "$45 copay. Secure payment link texted.", "Urgent conversation assigned to nursing, with the medication list.",
           "Refill request queued for Dr. Lee to review."]
@@ -98,8 +186,8 @@ def _ic(name, cls="ac-ic"):
 # the browser's own voices.
 _AUD = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "website", "audio", "calls")
 
-def _audio(i, k, who):
-    f = f"call{i + 1}-{k + 1:02d}.mp3"
+def _audio(i, k, who, aud="call"):
+    f = f"{aud}{i + 1}-{k + 1:02d}.mp3"
     return f"/audio/calls/{f}" if who != "f" and os.path.exists(os.path.join(_AUD, f)) else ""
 
 
@@ -107,29 +195,31 @@ def _initials(n):
     return "".join(w[0] for w in n.split()[:2])
 
 
-def section(eyebrow="AI receptionist", h2="Every call answered.", mute="Booked on the same record.", link=("Meet the AI receptionist", "/platform/ai-receptionist")):
+def section(eyebrow="AI receptionist", h2="Every call answered.", mute="Booked on the same record.", link=("Meet the AI receptionist", "/platform/ai-receptionist"), calls=None, results=None, sid="calls", aud="call"):
     """An Arrow-style call console: the five sample calls listed on the left, the live call in the middle, and what Arrow
     did on the right, ticking off as the call goes."""
+    calls = calls or CALLS; results = results or RESULT; mini = len(calls) == 1
     items = "".join(
         f'<li><button type="button" class="ac-it{" on" if i == 0 else ""}" data-i="{i}" aria-pressed="{"true" if i == 0 else "false"}">'
         f'<span class="ac-av">{_initials(c["who"])}</span><span class="ac-itx"><b>{E(c["who"])}</b><small>{E(c["cap"])}</small></span>'
-        f'<span class="ac-chip">{_ic(c["icon"])}{E(c["toast"])}</span></button></li>' for i, c in enumerate(CALLS))
-    data = json.dumps([dict(who=c["who"], time=c["time"], icon=c["icon"], toast=c["toast"], result=RESULT[i],
-                            lines=[[w, st, t, len(rest) > 0, _audio(i, k, w)] for k, (w, st, t, *rest) in enumerate(c["lines"])]) for i, c in enumerate(CALLS)],
+        f'<span class="ac-chip">{_ic(c["icon"])}{E(c["toast"])}</span></button></li>' for i, c in enumerate(calls))
+    data = json.dumps([dict(who=c["who"], time=c["time"], icon=c["icon"], toast=c["toast"], result=results[i],
+                            lines=[[w, st, t, len(rest) > 0, _audio(i, k, w, aud)] for k, (w, st, t, *rest) in enumerate(c["lines"])]) for i, c in enumerate(calls)],
                       separators=(",", ":")).replace("</", "<\\/")
     icons = json.dumps({k: _ic(k) for k in ICON}, separators=(",", ":")).replace("</", "<\\/")
     steps = "".join(f'<li data-step="{i}"><i class="ac-dot" aria-hidden="true"></i><div><b>{E(t)}</b><span>{E(d)}</span><em class="ac-skip">Not needed on this call</em></div></li>'
                     for i, (t, d) in enumerate(STEPS))
     bars = "".join(f'<i style="--h:{h}"></i>' for h in (6, 10, 16, 9, 22, 14, 28, 18, 12, 24, 30, 16, 10, 20, 26, 14, 8, 18, 12, 22, 16, 9, 14, 6))
-    c0 = CALLS[0]
-    voiced = os.path.isdir(_AUD) and any(f.endswith(".mp3") for f in os.listdir(_AUD))
-    return f'''<section class="ac" id="calls" data-ac>
+    c0 = calls[0]
+    lst = "" if mini else f'<div class="ac-list"><p class="ac-k">Sample calls</p><ul>{items}</ul></div>'
+    voiced = any(l[4] for c in json.loads(data) for l in c["lines"])
+    return f'''<section class="ac{" ac-mini" if mini else ""}" id="{sid}" data-ac>
 <div class="ac-head"><div><p class="eyebrow">{E(eyebrow)}</p><h2>{E(h2)} <span class="mute">{E(mute)}</span></h2></div>
 <div class="ac-cta"><span class="ac-meta">Voice AI billed by usage</span><a class="fb fb-blue" href="/demo">Book a demo{ARROW}</a><a class="fb fb-white" href="{link[1]}">{E(link[0])}</a></div></div>
 <div class="ac-stage"><div class="ac-win">
 <div class="ac-bar"><i></i><i></i><i></i><span>Arrow · Calls</span></div>
 <div class="ac-grid">
-<div class="ac-list"><p class="ac-k">Sample calls</p><ul>{items}</ul></div>
+{lst}
 <div class="ac-live">
 <div class="ac-who"><span class="ac-av ac-av-l">{_initials(c0["who"])}</span><div><b data-who>{E(c0["who"])}</b><small><span data-st>Incoming call, {E(c0["time"])}</span> · <span data-tm>0:00</span></small></div>
 <span class="ac-pill" data-pill>Ready</span></div>
@@ -143,8 +233,19 @@ def section(eyebrow="AI receptionist", h2="Every call answered.", mute="Booked o
 <div class="ac-out" data-out><span data-oi></span><div><b data-ot></b><small data-od></small></div></div></div>
 </div></div></div>
 <script type="application/json" class="ac-data">{data}</script><script type="application/json" class="ac-icons">{icons}</script>
-<p class="ac-note">Sample calls with fictional patients, scripted and {"voiced with AI voices" if voiced else "voiced by your browser"}. In the preview, calls are simulated; Arrow's voice agent connects to your phone line at launch.</p>
+<p class="ac-note">{"A sample call with a fictional practice and patient" if mini else "Sample calls with fictional patients"}, scripted and {"voiced with AI voices" if voiced else "voiced by your browser"}. In the preview, calls are simulated; Arrow's voice agent connects to your phone line at launch.</p>
 </section>'''
+
+
+PLACE = {'primary-care': 'a family practice', 'pediatrics': 'a pediatric office', 'dermatology': 'a dermatology clinic', 'dental': 'a dental office', 'orthopedics': 'an orthopedic practice', 'med-spa': 'a med spa', 'functional-medicine': 'a functional medicine clinic', 'behavioral-health': 'a counseling practice'}
+
+def spec_section(slug):
+    """The specialty page's one sample call, or "" for specialties without one."""
+    c = SPEC_CALLS.get(slug)
+    if not c:
+        return ""
+    return section("AI receptionist", f"Hear Arrow answer the phone at {PLACE[slug]}.", "Booked before they hang up." if c["icon"] != "alert" else "Urgent calls go to a person.",
+                   calls=[dict(c, cap="")], results=[c["result"]], sid="call", aud=f"{slug}-")
 
 
 # The AI receptionist page (/platform/ai-receptionist). Every claim matches the app's Voice agent card
