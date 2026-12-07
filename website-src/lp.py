@@ -119,7 +119,7 @@ def note_win(typing):
     chips = "".join(f'<span class="c-{c}" style="--c:{i}">{si(icn)}{x}</span>' for i, (x, icn, c) in enumerate([("Type 2 diabetes", "heart", "bad"), ("Fatigue", "alert", "warn"), ("Diabetic eye exam due", "eye", "warn")]))
     state = tag("Recording", "bad rec") if typing else tag("Ready to sign", "warn", "pen")
     return (f'<div class="hf-win nw{" typing" if typing else ""}">{APPBAR}<div class="nw-body"><div class="nw-h"><b>Visit note</b><small>Dec 3, 2026 · 10:30 · Dr. Sarah Lee</small>{state}</div>'
-            f'<div class="nw-pt"><span class="av">RN</span><p><b>Rafael Nakamura</b><small>60 · M · MRN 10482</small></p>{tag("Insured", "ok", "shield")}{tag("Chronic care", "blue")}{tag("Aetna Choice", "ink")}</div>'
+            f'<div class="nw-pt"><span class="av">RN</span><p><b>Rafael Nakamura</b><small>80 · M · MRN 10482</small></p>{tag("Insured", "ok", "shield")}{tag("Chronic care", "blue")}{tag("Aetna Choice", "ink")}</div>'
             '<div class="nw-tb"><span>↶</span><span>↷</span><span class="sel">Paragraph ⌄</span><span>−</span><span>13</span><span>+</span><span><b>A</b></span><span>≡</span><span>⌕</span></div>'
             f'<div class="nw-doc">{doc}{"<i class=caret></i>" if typing else ""}</div>'
             f'<div class="nw-hl"><p>{si("spark", "blue")}Suggested problem list</p><div>{chips}</div></div>'
@@ -147,7 +147,7 @@ def row(icn, tone, label, val):
 CHAPTERS = [
     ("The note writes itself while you talk", note_win(True), [
         (1.0, card("Chart summary ready", "Reading the chart",
-                   '<div class="hc-who"><span class="av">RN</span><b>Rafael Nakamura</b><small>60 · M · Aetna Choice</small></div>'
+                   '<div class="hc-who"><span class="av">RN</span><b>Rafael Nakamura</b><small>80 · M · Aetna Choice</small></div>'
                    '<dl class="hc-dl">' + row("heart", "bad", "Problem", 'Type 2 diabetes <span class="tg bad">Chronic</span>')
                    + row("pill", "med", "Medication", 'Metformin <b class="v">1000 mg</b> twice daily')
                    + row("drop", "lab", "Last A1c", '<b class="v">7.8%</b> · Sep 2026') + '</dl>', "l", ai=True)),
@@ -422,7 +422,19 @@ def home(pgrid, mess_html, n_spec, faq_html="", stack_html=""):
     # Order set by Yaniv (Dec 4): zoom hero, EHR/RCM/CRM scroll, the old way, the new way grid, everything moving into one system.
     # Dec 7: the AI phone agent's sample calls follow the new way grid.
     from calls import section as calls
-    return (lhero() + stack_html + oldway(mess_html) + newgrid(pgrid) + calls() + integrate() + (faq(faq_html) if faq_html else "") + close())
+    return (lhero() + built_with() + stack_html + oldway(mess_html) + newgrid(pgrid) + calls() + integrate() + (faq(faq_html) if faq_html else "") + close())
+
+PATIENT_FACE = {"Mateo Reyes": "m-08", "Rafael Nakamura": "m-10", "Yolanda Okafor": "f-10", "Omar Murphy": "m-10", "Rajesh Jablonski": "m-02"}
+
+BUILT_WITH = []  # (name, logo path under /img/partners/) once the logos arrive; while empty the ribbon is not shown
+
+def built_with():
+    """Ribbon under the hero: who builds Arrow, then a row of partner logos."""
+    if not BUILT_WITH:
+        return ""  # hidden until the partner logos arrive
+    row = "".join(f'<li><img src="{src}" alt="{E(n)}" loading="lazy" decoding="async"></li>' for n, src in BUILT_WITH)
+    return ('<section class="bw" aria-label="Who builds Arrow"><p class="bw-t">Built by a world-class team of technologists and medical professionals, '
+            f'in collaboration with</p><ul class="bw-l">{row}</ul></section>')
 
 def lhero():
     """Home hero: dotted page, a big centred headline, one button, then the product. Scrolling zooms the app window
@@ -433,7 +445,9 @@ def lhero():
     badges = "".join(f'<li>{chk}{b}</li>' for b in ["14-day free trial", "Free data migration", "Built with clinicians"])
     lines = " ".join(f'<span class="ln">{E(l)}</span>' for l in HEADLINE_LINES)
     tag_main, tag_rest = TAGLINE.split(". ", 1)
-    who = lambda n, name, meta: (f'<div class="lz-who"><img src="/img/people/{n}-96.webp" width="96" height="96" alt="" loading="lazy" decoding="async">'
+    # A patient's photo must match the app exactly: these are the app's own demo headshots (app/public/faces, copied to
+    # img/faces), picked by the app's facePhoto() for that patient. Look up the face in the running demo before adding a patient.
+    who = lambda n, name, meta: (f'<div class="lz-who"><img src="/img/faces/{PATIENT_FACE[name]}.webp" width="96" height="96" alt="" loading="lazy" decoding="async">'
                                  f'<p><b>{name}</b><small>{meta}</small></p></div>')
     mateo = who("mateo", "Mateo Reyes", "62 · New patient")
     cards = [
@@ -459,8 +473,9 @@ def lhero():
 </div></div><p class="lz-note">Real Arrow screens with sample data. Patients shown are fictional.</p></section>'''
 
 def newgrid(pg):
+    from pgrid import pgroups
     h = ('<div class="lp-head"><p class="eyebrow">The new way</p><h2>Meet Arrow AI. <span class="mute">The chart, the patient inbox, the agents and the billing on one record.</span></h2></div>')
-    return f'<section class="lp lp-new lp-new-fit"><div class="frame">{pg(head=h, sec="lp-pg", note=True)}</div></section>'
+    return f'<section class="lp lp-new lp-new-fit"><div class="frame">{pgroups(head=h)}</div></section>'
 
 # "Everything moves into one system": feature chips start scattered, then fly into a ring around Arrow,
 # their lines draw in and small pulses run along them to the centre. Every chip is a feature in the app today (pgrid.FEAT).
