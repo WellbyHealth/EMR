@@ -2,7 +2,7 @@ import { SPECIALTIES } from "./specialties";
 import { date, isToday, money, time } from "./format";
 import type { PracticeData } from "./types";
 
-/** Compact, plain-text view of the practice used as context for Ask Arrow. Sample data only. */
+/** Compact, plain-text view of the practice used as context for Ask Anna. Sample data only. */
 export function snapshot(d: PracticeData): string {
   const cfg = SPECIALTIES[d.specialty];
   const pname = (id: string) => d.patients.find((p) => p.id === id)?.name ?? "Unknown";

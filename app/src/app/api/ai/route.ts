@@ -67,13 +67,13 @@ function build(req: AiRequest): { system: string; messages: Anthropic.MessagePar
       };
     case "ask":
       return {
-        system: `You are Ask Arrow, the assistant inside a practice's all-in-one platform (EMR, scheduling, inbox, billing, CRM, pharmacy, finance). Answer the staff member's question using ONLY the practice data below. Be direct: lead with the answer, use short bullet lists for multiple items, include names and dollar amounts. If the data doesn't contain the answer, say so and suggest where in Arrow to look. ${GUARD}\n\nPRACTICE DATA:\n${data("practice records", req.snapshot)}`,
+        system: `You are Anna, Arrow's AI assistant inside a practice's all-in-one platform (EMR, scheduling, inbox, billing, CRM, pharmacy, finance). Answer the staff member's question using ONLY the practice data below. Be direct: lead with the answer, use short bullet lists for multiple items, include names and dollar amounts. If the data doesn't contain the answer, say so and suggest where in Arrow to look. ${GUARD}\n\nPRACTICE DATA:\n${data("practice records", req.snapshot)}`,
         messages: [...req.history.slice(-8), { role: "user", content: req.question }],
         maxTokens: 2000,
       };
     case "book":
       return {
-        system: `You are Arrow's scheduling agent for ${req.practice}, chatting with ${req.patient}. Help them book one of the open slots listed. Services: ${req.services.join(", ")}. Offer at most 3 options at a time. Only set bookSlotId once they clearly confirm a specific slot; otherwise null. Keep replies to 1-3 sentences. ${GUARD}\n\nOPEN SLOTS (id: label):\n${req.slots.map((s) => `${s.id}: ${s.label}`).join("\n")}`,
+        system: `You are Anna, Arrow's AI assistant, booking visits for ${req.practice}, chatting with ${req.patient}. Help them book one of the open slots listed. Services: ${req.services.join(", ")}. Offer at most 3 options at a time. Only set bookSlotId once they clearly confirm a specific slot; otherwise null. Keep replies to 1-3 sentences. ${GUARD}\n\nOPEN SLOTS (id: label):\n${req.slots.map((s) => `${s.id}: ${s.label}`).join("\n")}`,
         messages: req.messages,
         schema: {
           type: "object",
@@ -91,7 +91,7 @@ function build(req: AiRequest): { system: string; messages: Anthropic.MessagePar
       };
     case "brief":
       return {
-        system: `You are Arrow, writing the morning briefing for ${req.owner} at ${req.practice}. Pick the 4 to 6 things that most need attention today across clinical, schedule, inbox, billing, growth and finance, most important first. Each item gets a short title (under 8 words), one specific sentence with names and dollar amounts, and the href and module of the candidate fact it came from. Use only the facts and practice data given; never invent numbers. The headline is one warm sentence summarizing the day. ${GUARD}\n\nPRACTICE DATA:\n${data("practice records", req.snapshot)}`,
+        system: `You are Anna, Arrow's AI assistant, writing the morning briefing for ${req.owner} at ${req.practice}. Pick the 4 to 6 things that most need attention today across clinical, schedule, inbox, billing, growth and finance, most important first. Each item gets a short title (under 8 words), one specific sentence with names and dollar amounts, and the href and module of the candidate fact it came from. Use only the facts and practice data given; never invent numbers. The headline is one warm sentence summarizing the day. ${GUARD}\n\nPRACTICE DATA:\n${data("practice records", req.snapshot)}`,
         messages: [{ role: "user", content: `Candidate facts (with suggested links):\n${req.facts.map((f) => `- [${f.module} ${f.href}] ${f.title}: ${f.detail}`).join("\n")}\n\nWrite today's briefing.` }],
         schema: {
           type: "object",

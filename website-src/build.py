@@ -99,7 +99,7 @@ def header():
            '<p class="a"><i>a</i><span>3 patients haven’t confirmed. I drafted reminder texts for Josephine Rossi, Farah Bauer and Tamara Diaz.</span></p></div>')
     cats.insert(3, ("AI receptionist", "Answers calls and books visits, day and night", "/platform/ai-receptionist"))
     plat = mega("m-plat", col("Products", cats[:4]) + col("", cats[4:]),
-                feat(ask, "Ask Arrow", "Ask about your schedule, claims or inbox in plain words.", "See the assistant", "/platform/ai-assistant"))
+                feat(ask, "Ask Anna", "Ask about your schedule, claims or inbox in plain words.", "See the assistant", "/platform/ai-assistant"))
     sp = {s["slug"]: s["name"] for s in SPECIALTIES}
     med = [("primary-care", "Chronic care, refills and care gaps"), ("dermatology", "Photos, procedures and cosmetic checkout"),
            ("pediatrics", "Well visits, vaccines and family accounts"), ("behavioral-health", "Therapy notes, telehealth and recurring visits"),
@@ -354,7 +354,7 @@ CAT_FAQ = {
     "ops-finance": [("Does Arrow replace my accounting software?", "No. Arrow handles bills, approvals, cards, budgets and reporting next to your clinical and revenue data. Sync with QuickBooks and Xero is on the roadmap."),
             ("Can I see profit by provider or location?", "Yes. Revenue from visits and payments sits next to costs, so you can see margins by provider and location."),
             ("How does bill pay work?", "Forward a vendor bill and Arrow reads it, codes it, matches it to a purchase order and queues it for your approval.")],
-    "ai-assistant": [("What can I ask Arrow?", "Plain-language questions across patients, the schedule, claims, payments and spend, such as who owes a balance and is booked next week. Arrow answers and offers to take the next step."),
+    "ai-assistant": [("What can I ask Anna?", "Plain-language questions across patients, the schedule, claims, payments and spend, such as who owes a balance and is booked next week. Anna answers and offers to take the next step."),
             ("What is agentic scheduling?", "Arrow's voice and chat agents answer calls and texts, and book, move and confirm visits around the clock. Patients' own AI assistants can book through a secure booking API."),
             ("Does the assistant respect permissions?", "Yes. It only sees what each team member is allowed to see, and every question and action is logged in the audit log.")],
 }
@@ -383,7 +383,7 @@ CAT_ICON = {"ehr": ("pen", "note"), "rcm": ("dollar", "bill"), "crm": ("msg", "i
             "ops-finance": ("bank", "ok"), "ai-assistant": ("spark", "blue")}
 CAT_CLOSE = {"ehr": "See the scribe draft a note in your own template.", "rcm": "See a claim go out from a signed note.",
              "crm": "See every patient conversation in one inbox.", "dispensing": "See a prescription sent from the note.",
-             "ops-finance": "See your margins next to your visits.", "ai-assistant": "Ask Arrow about your own practice."}
+             "ops-finance": "See your margins next to your visits.", "ai-assistant": "Ask Anna about your own practice."}
 
 CAT_PHOTO = {"ehr": "ridge", "rcm": "meadow", "crm": "bloom", "dispensing": "bluff", "ops-finance": "clouds", "ai-assistant": "ridge"}
 
@@ -482,7 +482,7 @@ def specialty(s):
 <div class="sx-stage sx-stage-f sx-photo">{land(SPECIALTIES.index(s), eager=True)}{screen(spec_screen(s), "(max-width: 900px) 94vw, 1100px", "win")}</div></section>
 <section class="sx-sec sx-row sx-wf"><div><h2>{E(s.get("how") or "Built for how " + short + " works")}</h2><ul class="sx-list">{wf}<li>{lp.si("dollar", "ok")}<span><b>Getting paid:</b> {money}</span></li></ul>
 <p class="sx-more"><a href="/try">Try the {E(s.get("low") or s["name"].lower())} demo{lp.ARROW}</a></p></div>
-<div class="sx-tint">{player([("scribe","The scribe writes your " + note + " notes"),("timeline","Every visit, message and payment in one timeline"),("claims" if not s["cash"] else "payment","Getting paid, automatically"),("assistant","Ask Arrow about your practice")], s["name"] + " walkthrough", slug=s["slug"])}</div></section>
+<div class="sx-tint">{player([("scribe","The scribe writes your " + note + " notes"),("timeline","Every visit, message and payment in one timeline"),("claims" if not s["cash"] else "payment","Getting paid, automatically"),("assistant","Ask Anna about your practice")], s["name"] + " walkthrough", slug=s["slug"])}</div></section>
 {rm}{spec_call(s["slug"])}{frontdesk() if s["slug"] != "veterinary" else ""}
 <section class="sx-sec"><div class="sx-head"><h2>Guides for {E(s["name"].lower() if s["slug"]!="ent" else s["name"])} practices</h2></div><div class="pgrid">{"".join(post_card(p) for p in spec_posts(s))}</div></section>
 <section class="sx-sec sx-faq"><h2>{E(s["name"])} software FAQ</h2><div class="faq">{spec_faq(s)}</div></section>

@@ -58,7 +58,7 @@ function Palette({ onClose }: { onClose: () => void }) {
     }));
     const first = patients[0];
     const actions: Item[] = [
-      { id: "a-ask", group: "Actions", label: "Ask Arrow", icon: "ask", keys: "⌘J", run: () => { onClose(); setAskOpen(true); } },
+      { id: "a-ask", group: "Actions", label: "Ask Anna", icon: "ask", keys: "⌘J", run: () => { onClose(); setAskOpen(true); } },
       { id: "a-book", group: "Actions", label: "New appointment", icon: "plus", run: go(first ? `/schedule?book=${first.id}` : "/schedule") },
       { id: "a-msg", group: "Actions", label: "New message", icon: "send", run: go(first ? `/inbox?p=${first.id}` : "/inbox") },
       { id: "a-rx", group: "Actions", label: "New prescription", icon: "pill", run: go(first ? `/pharmacy?new=${first.id}` : "/pharmacy") },
@@ -67,7 +67,7 @@ function Palette({ onClose }: { onClose: () => void }) {
       { id: "a-setup", group: "Actions", label: "Integrations and settings", icon: "settings", run: go("/settings") },
     ].filter((a) => match(a.label));
     const screens: Item[] = GO.filter((g) => match(g.label)).map((g) => ({ id: `s-${g.key}`, group: "Go to", label: g.label, icon: g.icon, keys: `G ${g.key.toUpperCase()}`, run: go(g.href) }));
-    const asking: Item[] = s.length > 2 ? [{ id: "q", group: "Ask Arrow", label: `“${q.trim()}”`, sub: "Answer from your practice data", icon: "ask", run: () => { onClose(); ask(q.trim()); } }] : [];
+    const asking: Item[] = s.length > 2 ? [{ id: "q", group: "Ask Anna", label: `“${q.trim()}”`, sub: "Answer from your practice data", icon: "ask", run: () => { onClose(); ask(q.trim()); } }] : [];
     return [...out, ...(s ? [...screens, ...actions] : [...actions, ...screens]), ...asking];
   }, [q, data, pWord, router, onClose, ask, setAskOpen]);
 
@@ -85,7 +85,7 @@ function Palette({ onClose }: { onClose: () => void }) {
             autoFocus
             value={q}
             onChange={(e) => setQ(e.target.value)}
-            placeholder={`Search ${pWord}s, screens and actions, or ask Arrow…`}
+            placeholder={`Search ${pWord}s, screens and actions, or ask Anna…`}
             aria-label="Search or run a command"
             role="combobox"
             aria-expanded="true"
@@ -100,7 +100,7 @@ function Palette({ onClose }: { onClose: () => void }) {
           <span className="kbd">Esc</span>
         </div>
         <div className="cmdk-list" id="cmdk-list" role="listbox" ref={listRef}>
-          {items.length === 0 && <div className="cmdk-empty">No matches. Keep typing to ask Arrow.</div>}
+          {items.length === 0 && <div className="cmdk-empty">No matches. Keep typing to ask Anna.</div>}
           {items.map((it, i) => {
             const head = it.group !== lastGroup ? <div className="cmdk-g" role="presentation">{it.group}</div> : null;
             lastGroup = it.group;

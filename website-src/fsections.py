@@ -99,7 +99,7 @@ def ai_cards():
     items = [("Ambient scribe", "Records the visit with consent and drafts a structured note in your template, in seconds."),
              ("AI coding", "Suggests codes from the note and flags what a payer will reject before the claim goes out."),
              ("Booking agents", "Voice and chat agents answer every call and text and fill the schedule around the clock."),
-             ("Ask Arrow", "Answers questions across the chart and the money, then offers to act on them.")]
+             ("Ask Anna", "Answers questions across the chart and the money, then offers to act on them.")]
     return '<div class="crow">' + "".join(f'<div class="fcard"><h3>{t}</h3><p>{d}</p></div>' for t, d in items) + "</div>"
 
 def calm_cards():
@@ -111,7 +111,7 @@ def calm_cards():
              (prog, "Progress you can see", "Signed notes, sent claims and paid balances add up through the day, so the team knows where it stands.")]
     row = "".join(f'<div class="fcard c">{i}<h3>{t}</h3><p>{d}</p></div>' for i, t, d in cards)
     keys = f'''<div class="krow"><div class="fcard kbig"><div class="keys"><span class="key">⌘</span><span class="key">K</span></div><h3>Find any patient in a keystroke</h3><p>Search every chart, claim and conversation from anywhere in Arrow.</p></div>
-<div class="fcard ksmall"><div class="keys sm"><span class="kl">Press</span><span class="key">⌘</span><span class="key">J</span><span class="kl">to ask</span></div><h3>Ask Arrow from any screen</h3><p>Open the assistant over whatever you're working on, and keep your place.</p></div></div>'''
+<div class="fcard ksmall"><div class="keys sm"><span class="kl">Press</span><span class="key">⌘</span><span class="key">J</span><span class="kl">to ask</span></div><h3>Ask Anna from any screen</h3><p>Open the assistant over whatever you're working on, and keep your place.</p></div></div>'''
     return f'''<section class="fsec center"><div class="wrap">
 <h2><span class="u-block">Arrow is built to be calm.</span><span class="u-subtle">Fewer tabs, fewer clicks, nothing typed twice.</span></h2>
 <p class="subtext">The front desk, the exam room and the back office see the same record, so the day has fewer handoffs and fewer surprises.</p>

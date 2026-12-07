@@ -34,7 +34,7 @@ CASES = [
          lead="Vendor bills, cards and budgets live next to every visit and payment.",
          left=_card("<b>Approve bill</b><span class='muted'>Tri-County Medical Supply</span>",
                     '<p>Matches PO #1042 and the packing slip. <mark>2 items</mark> back-ordered and left off the bill.</p><div class="uc-btns"><span class="ghost">Hold</span><span class="go">Approve $1,284.10</span></div>')),
-    dict(key="ask", tab="Ask Arrow", t="#ECE6FB", a="#CDBDF6",
+    dict(key="ask", tab="Ask Anna", t="#ECE6FB", a="#CDBDF6",
          lead="Ask anything across the chart and the money, and let Arrow take the next step.",
          left=_card("<b>You asked</b>",
                     '<p class="out">Who is booked next week and has not confirmed?</p><p class="in"><b>11 patients, 4 of them new.</b> Want me to text each one a reminder to confirm their visit?</p><div class="uc-btns"><span class="go">Yes, send reminders</span></div>')),
@@ -66,7 +66,7 @@ LAYERS = [
     ("crm", "Patient CRM", "Inbox and outreach", "Texts, calls, voicemail and portal messages share one inbox, threaded by patient. Recall lists show who is due, and replies are drafted for staff to send."),
     ("dispensing", "Prescribing and dispensing", "eRx and dispensary", "Prescriptions, supplement protocols and retail products go out from the chart. Patients pay in the app, and refills ship on a schedule."),
     ("ops-finance", "Ops and finance", "Bills, cards and budgets", "Vendor bills, purchase orders and card spend sit beside visits and payments, so the owner sees margins without a spreadsheet."),
-    ("ai-assistant", "AI assistant", "Ask and act", "Ask a question across charts and money and get an answer with sources. Then let Arrow book the visit, send the link or follow up on the balance."),
+    ("ai-assistant", "AI assistant", "Ask and act", "Ask a question across charts and money and get an answer with sources. Then let Anna book the visit, send the link or follow up on the balance."),
 ]
 LAYER_TAB = {"ehr": "visit", "rcm": "rcm", "crm": "inbox", "dispensing": "pharmacy", "ops-finance": "finance", "ai-assistant": "ask"}
 LAYER_SCREEN = {"rcm": "claims", "crm": "crm", "dispensing": "dispensing", "ops-finance": "finance", "ai-assistant": "ask"}
@@ -76,7 +76,7 @@ FEATURES = [
     ("In the room", [("Patient record", "History, meds, results and visits on one timeline.", "ehr"), ("Ambient scribe", "Record the visit, review the drafted note.", "ehr"), ("Confirm before filing", "Nothing the AI finds is charted until you accept it.", "ehr"), ("Orders and lab results", "Send orders, see results land in the chart.", "ehr"), ("E-prescribing", "Prescriptions and refill requests from the chart.", "dispensing"), ("Video visits", "Telehealth run from the same visit screen.", "ehr")]),
     ("Between visits", [("Patient app", "Messages, forms, results and payments in one place.", "crm"), ("Recall campaigns", "Patients who are due, reached on their channel.", "crm"), ("Supplement protocols", "Plans sent from the chart, paid in the app.", "dispensing"), ("Refills on auto-ship", "Repeat orders that ship on a schedule.", "dispensing"), ("Drafted replies", "Arrow writes the answer, staff send it.", "crm")]),
     ("Getting paid", [("Coding from the note", "ICD-10 and CPT suggested from what was charted.", "rcm"), ("Claims and ERAs", "Scrubbed before sending, posted when paid.", "rcm"), ("Denials and appeals", "The fix and the appeal letter drafted for you.", "rcm"), ("Prior authorization", "Auths tracked and attached to the claim.", "rcm"), ("Patient payments", "Payment links, cards on file and superbills.", "rcm"), ("Memberships and packages", "Recurring plans billed every month.", "rcm")]),
-    ("Running the practice", [("Vendor bills", "Approved and paid next to your revenue.", "ops-finance"), ("Card spend", "Practice cards with spend tracked by category.", "ops-finance"), ("Purchasing and stock", "Reorders suggested from stock levels.", "ops-finance"), ("Owner view", "Revenue, A/R and margins on one screen.", "ops-finance"), ("Ask Arrow", "Questions about patients and money, answered.", "ai-assistant"), ("Surgery centers", "Case board, chart prep, preference cards and op notes.", "/specialties/asc")]),
+    ("Running the practice", [("Vendor bills", "Approved and paid next to your revenue.", "ops-finance"), ("Card spend", "Practice cards with spend tracked by category.", "ops-finance"), ("Purchasing and stock", "Reorders suggested from stock levels.", "ops-finance"), ("Owner view", "Revenue, A/R and margins on one screen.", "ops-finance"), ("Ask Anna", "Questions about patients and money, answered.", "ai-assistant"), ("Surgery centers", "Case board, chart prep, preference cards and op notes.", "/specialties/asc")]),
 ]
 
 def feature_index(cls="fx"):
@@ -91,7 +91,7 @@ LAYER_DESC = {
     "crm": ("CRM", "Patient relationship management", "Texts, calls, voicemails, emails, WhatsApp and portal messages land in one inbox, threaded under each patient. An AI receptionist answers after hours and books visits, staff send replies Arrow drafts, and recalls go out on their own."),
     "dispensing": ("Rx", "Prescribing and dispensing", "Prescriptions, supplement protocols and retail products go out from the chart. The patient pays in the app, the order ships to their door, and refills run on a schedule."),
     "ops-finance": ("Ops", "Operations and finance", "Vendor bills, purchase orders and card spend sit beside visits and payments. Bills are approved and paid in the same place, so the owner sees margins without a spreadsheet."),
-    "ai-assistant": ("AI", "Ask Arrow", "Ask a question across charts, claims and money and get an answer with its sources. Then let Arrow book the visit, send the payment link or follow up on the balance."),
+    "ai-assistant": ("AI", "Ask Anna", "Ask a question across charts, claims and money and get an answer with its sources. Then let Anna book the visit, send the payment link or follow up on the balance."),
 }
 
 def layers(h2, lead, keys=None, cls=""):
