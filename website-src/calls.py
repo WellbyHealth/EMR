@@ -233,7 +233,7 @@ def section(eyebrow="AI receptionist", h2="Every call answered.", mute="Booked o
 <div class="ac-out" data-out><span data-oi></span><div><b data-ot></b><small data-od></small></div></div></div>
 </div></div></div>
 <script type="application/json" class="ac-data">{data}</script><script type="application/json" class="ac-icons">{icons}</script>
-<p class="ac-note">{"A sample call with a fictional practice and patient" if mini else "Sample calls with fictional patients"}, scripted and {"voiced with AI voices" if voiced else "voiced by your browser"}. In the preview, calls are simulated; Arrow's voice agent connects to your phone line at launch.</p>
+<p class="ac-note">{"A sample call with a fictional practice and patient" if mini else "Sample calls with fictional patients"}, scripted and {"voiced with AI voices" if voiced else "voiced by your browser"}. Arrow's voice agent isn't connected to live phone lines yet.</p>
 </section>'''
 
 
@@ -280,7 +280,7 @@ def page_body(screen, land, ctaband):
         feats += (f'<article class="rx-f{" rx-wide" if i == 0 else ""}"><div class="rx-art">{shots}</div>'
                   f'<div class="rx-tx"><p class="rx-n">{i + 1:02d}</p><h3>{E(h)}</h3><p>{E(d)}</p><ul>{lis}</ul></div></article>')
     faq = [
-        ("Is the AI receptionist answering real calls today?", "Not yet. Arrow is in preview, so calls in the demo are simulated with fictional patients, and the sample calls on this page are scripted. At launch the voice agent connects to your practice number through a phone carrier."),
+        ("Is the AI receptionist answering real calls today?", "Not yet. The voice agent isn't connected to a phone carrier yet, so calls in the demo are simulated with fictional patients, and the sample calls on this page are scripted. Once connected, it answers your practice number."),
         ("What does it cost?", "Voice AI is billed by usage. The voice agent uses credits, billed by usage on top of the $149 per practitioner a month. The text and chat agents are included."),
         ("Does it give medical advice?", "No. When a caller describes a symptom, the voice agent routes the call to nursing as an urgent conversation and tells callers with severe symptoms to call 911. It books, moves visits and takes messages; clinical decisions stay with your team."),
         ("Where do the calls end up?", "In the Arrow inbox, under Calls and voicemail, threaded on the patient's timeline next to their texts, emails and visits, with a summary and the transcript."),
@@ -296,7 +296,7 @@ def page_body(screen, land, ctaband):
 <div class="sx-stage sx-photo">{land("bluff", eager=True)}{screen("calls", "(max-width: 900px) 94vw, 1100px", "win")}</div>
 <p class="rx-note">Real Arrow screens with sample data. Patients shown are fictional.</p></section>
 {section("Sample calls", "Press play on five calls.", "Each one ends on your schedule or with your team.", ("See pricing", "/pricing"))}
-<section class="sx-sec rx-sec"><div class="sx-head"><h2>What it does</h2><p>Everything here is in the Arrow app today, on sample data. Live phone lines come at launch.</p></div>
+<section class="sx-sec rx-sec"><div class="sx-head"><h2>What it does</h2><p>Everything here is in the Arrow app today. Live phone lines are on the way.</p></div>
 <div class="rx-grid">{feats}</div></section>
 <section class="sx-sec sx-faq"><h2>AI receptionist questions</h2><div class="faq">{faq_html}</div></section>
 {ctaband("Hear Arrow answer your practice line.")}''')
