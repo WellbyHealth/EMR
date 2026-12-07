@@ -655,3 +655,94 @@ document.querySelectorAll('[data-agents]').forEach(el => {
   });
   g.addEventListener('mouseleave', function(){ cells.forEach(function(c){ c.classList.remove('rip'); }); });
 })();
+
+/* Home: AI phone agent sample calls (calls.py). One call plays at a time: captions appear line by line,
+   spoken by the browser's own voices when sound is on, the matching step lights up, and the toast pops at the booking. */
+(function(){
+  var root = document.querySelector('[data-ac]'); if (!root) return;
+  var calls = [].slice.call(root.querySelectorAll('.ac-call'));
+  var steps = [].slice.call(root.querySelectorAll('.ac-steps li'));
+  var track = root.querySelector('.ac-track'), prev = root.querySelector('.ac-prev'), next = root.querySelector('.ac-next');
+  var synth = window.speechSynthesis, sound = !!synth, voices = [];
+  function loadVoices(){ if (synth) voices = synth.getVoices().filter(function(v){ return /^en[-_]US/i.test(v.lang); }); }
+  loadVoices(); if (synth && 'onvoiceschanged' in synth) synth.onvoiceschanged = loadVoices;
+  function pick(prefs, avoid){
+    for (var i = 0; i < prefs.length; i++) for (var j = 0; j < voices.length; j++) if (voices[j].name.indexOf(prefs[i]) > -1 && voices[j] !== avoid) return voices[j];
+    for (var k = 0; k < voices.length; k++) if (voices[k] !== avoid) return voices[k];
+    return null;
+  }
+  var cur = null; // {el, lines, i, timer, sec, tick, paused, token}
+  function setStep(s){ steps.forEach(function(li, i){ li.classList.toggle('on', i === s); }); }
+  setStep(0);
+  function fmt(s){ return Math.floor(s / 60) + ':' + ('0' + s % 60).slice(-2); }
+  function clearTimers(c){ clearTimeout(c.timer); clearInterval(c.tick); }
+  function stop(c, finished){
+    if (!c) return; c.token++; clearTimers(c); if (synth) synth.cancel();
+    c.el.classList.remove('live', 'paused', 'talk', 'who-a', 'who-p', 'on');
+    c.el.querySelector('.ac-play span').textContent = finished ? 'Play again' : 'Play call';
+    if (cur === c) { cur = null; setStep(0); }
+  }
+  function say(c, line, done){
+    var tok = c.token, text = line[2], ms = Math.max(1800, text.length * 62);
+    var finish = function(){ if (tok !== c.token || c.paused) return; clearTimeout(c.timer); c.el.classList.remove('talk'); c.timer = setTimeout(done, 380); };
+    if (line[0] === 'f' || !sound || !synth || !voices.length) { if (line[0] !== 'f') c.el.classList.add('talk'); c.timer = setTimeout(finish, line[0] === 'f' ? 1400 : ms); return; }
+    var u = new SpeechSynthesisUtterance(text);
+    var va = pick(['Samantha', 'Ava', 'Allison', 'Google US English', 'Microsoft Aria', 'Microsoft Jenny', 'Zira']);
+    u.voice = line[0] === 'a' ? va : pick(['Alex', 'Tom', 'Nathan', 'Aaron', 'Microsoft Guy', 'Microsoft Davis', 'David', 'Fred'], va);
+    u.rate = line[0] === 'a' ? 1.04 : 1; u.pitch = 1;
+    u.onend = finish; u.onerror = finish;
+    c.el.classList.add('talk');
+    synth.speak(u);
+    c.timer = setTimeout(finish, ms * 2.2 + 1500); // safety net if a browser never fires onend
+  }
+  function stepLine(c){
+    if (c.i >= c.lines.length) { c.el.classList.add('done'); stop(c, true); return; }
+    var line = c.lines[c.i], li = document.createElement('li');
+    li.className = line[0]; li.textContent = line[2];
+    var tx = c.el.querySelector('.ac-tx'); tx.appendChild(li); while (tx.children.length > 5) tx.removeChild(tx.firstChild);
+    c.el.classList.toggle('who-a', line[0] === 'a'); c.el.classList.toggle('who-p', line[0] === 'p');
+    setStep(line[1]);
+    if (line[3]) c.el.classList.add('done');
+    c.i++;
+    say(c, line, function(){ stepLine(c); });
+  }
+  function start(el){
+    if (cur) stop(cur);
+    var c = { el: el, lines: JSON.parse(el.querySelector('.ac-data').textContent), i: 0, sec: 0, paused: false, token: 0 };
+    cur = c;
+    el.classList.remove('done'); el.querySelector('.ac-tx').innerHTML = ''; el.querySelector('[data-tm]').textContent = '0:00';
+    el.classList.add('live', 'on');
+    if (synth) synth.cancel();
+    c.tick = setInterval(function(){ if (!c.paused) el.querySelector('[data-tm]').textContent = fmt(++c.sec); }, 1000);
+    var r = el.getBoundingClientRect(), t = track.getBoundingClientRect();
+    if (r.left < t.left || r.right > t.right) track.scrollTo({ left: track.scrollLeft + r.left - t.left - parseFloat(getComputedStyle(track).scrollPaddingLeft || 0), behavior: 'smooth' });
+    stepLine(c);
+  }
+  function pause(c){
+    c.paused = !c.paused; c.el.classList.toggle('paused', c.paused);
+    var b = c.el.querySelector('.ac-pp'); b.setAttribute('aria-label', c.paused ? 'Resume' : 'Pause'); b.querySelector('span').textContent = c.paused ? 'Resume' : 'Pause';
+    if (c.paused) { c.token++; clearTimeout(c.timer); if (synth) synth.cancel(); c.el.classList.remove('talk'); }
+    else { c.i = Math.max(0, c.i - 1); var tx = c.el.querySelector('.ac-tx'); if (tx.lastChild) tx.removeChild(tx.lastChild); stepLine(c); }
+  }
+  calls.forEach(function(el){
+    el.querySelector('.ac-play').addEventListener('click', function(){ start(el); });
+    el.querySelector('.ac-end').addEventListener('click', function(){ if (cur && cur.el === el) stop(cur); });
+    el.querySelector('.ac-pp').addEventListener('click', function(){ if (cur && cur.el === el) pause(cur); });
+    var snd = el.querySelector('.ac-snd');
+    if (!synth) { snd.setAttribute('aria-pressed', 'false'); snd.disabled = true; }
+    snd.addEventListener('click', function(){
+      sound = !sound;
+      root.querySelectorAll('.ac-snd').forEach(function(b){ b.setAttribute('aria-pressed', String(sound)); });
+      if (!sound && synth) synth.cancel(); // the line's safety timer moves the call on, captions only
+    });
+  });
+  // carousel arrows
+  function stepW(){ var a = calls[0], b = calls[1]; return b ? b.offsetLeft - a.offsetLeft : a.offsetWidth; }
+  function upd(){ prev.disabled = track.scrollLeft < 4; next.disabled = track.scrollLeft + track.clientWidth > track.scrollWidth - 4; }
+  prev.addEventListener('click', function(){ track.scrollBy({ left: -stepW(), behavior: 'smooth' }); });
+  next.addEventListener('click', function(){ track.scrollBy({ left: stepW(), behavior: 'smooth' }); });
+  track.addEventListener('scroll', upd, { passive: true }); window.addEventListener('resize', upd); upd();
+  // stop talking when the section leaves the screen or the tab is hidden
+  if ('IntersectionObserver' in window) new IntersectionObserver(function(es){ es.forEach(function(e){ if (!e.isIntersecting && cur) stop(cur); }); }, { threshold: 0 }).observe(root);
+  document.addEventListener('visibilitychange', function(){ if (document.hidden && cur) stop(cur); });
+})();
