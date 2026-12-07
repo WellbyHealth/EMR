@@ -3424,7 +3424,7 @@ a,button,summary,label,select,[role=button],[role=tab]{-webkit-tap-highlight-col
 .ac-tx .a{align-self:flex-start;background:#F4F6FB;border:1px solid var(--ariya-line)}
 .ac-tx .p{align-self:flex-end;background:#fff;border:1px solid var(--ariya-line)}
 .ac-tx .a::before,.ac-tx .p::before{display:flex;align-items:center;gap:6px;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ariya-mute);margin-bottom:3px}
-.ac-tx .a::before{content:"Arrow · AI";color:var(--ariya-action)}
+.ac-tx .a::before{content:"Anna · AI";color:var(--ariya-action)}
 .ac-tx .p::before{content:"Caller";justify-content:flex-end}
 .ac-tx .f{align-self:center;max-width:100%;background:var(--ariya-ok-100);color:var(--ariya-ok);font-size:13px;text-align:center}
 .ac-tx .ac-hint{align-self:center;color:var(--ariya-mute);font-size:14px;background:none;padding:0 0 40px}

@@ -21,7 +21,7 @@ A = {
     "cash": "Memberships, packages, deposits, retail and superbills in one checkout.",
     "dispense": "Supplement protocols sent from the chart, with checkout and autoship. Orders are simulated until a fulfillment partner is live.",
     "finance": "Vendor bills and approvals, card spend and inventory reorders next to revenue. No bank feeds or accounting sync yet.",
-    "ask": "Ask Arrow answers questions across the chart and the money, such as who owes over $200 and has a visit next week.",
+    "ask": "Ask Anna answers questions across the chart and the money, such as who owes over $200 and has a visit next week.",
     "labs": "No lab interfaces yet. Quest and Labcorp are planned.",
     "telehealth": "A telehealth visit note template. No video visits yet.",
     "apis": "No FHIR API yet. A booking API for patients' own AI assistants is in preview, simulated.",

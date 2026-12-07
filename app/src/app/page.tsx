@@ -95,7 +95,7 @@ export default function Today() {
         </div>
         <div className="row wrap">
           {next && <Link className="btn cta" href={`/visit/${next.id}`}><Icon name="mic" /> Start visit: {pt(next.patientId).name.split(" ")[0]}</Link>}
-          <button className="btn" onClick={() => ask("Give me a quick briefing for today: schedule, anything urgent, and money.")}>Ask Arrow</button>
+          <button className="btn" onClick={() => ask("Give me a quick briefing for today: schedule, anything urgent, and money.")}>Ask Anna</button>
         </div>
       </div>
 
