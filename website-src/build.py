@@ -53,6 +53,7 @@ CAT_SEO = {
     "ai-assistant": ("AI assistant and agentic scheduling", "An AI assistant that answers questions across the chart and the money, plus voice and chat agents that book, move and fill appointments around the clock."),
 }
 
+from spec_photos import SPEC_ALT
 IMG_EXT = {}  # slug -> ext, filled in main() from what exists in OUT/img
 
 REMOTE = {}
@@ -320,8 +321,15 @@ def spec_timeline(s):
     name = "Bella (Labrador)" if s["slug"] == "veterinary" else "Maya Patel"
     return ui.timeline(name=name, meta=s["name"] + " · sample patient", visit=s["workflows"][0], codes=codes or "99213", cash=s["cash"], vet=s["slug"] == "veterinary")
 
+def spec_photo(slug, sizes="(max-width: 900px) 92vw, 1152px", cls="sx-cph", w=1800):
+    """FLORA clinic photo for a specialty (img/spec/<slug>-<w>.webp), or '' when there is none yet."""
+    if not os.path.exists(os.path.join(OUT, "img", "spec", f"{slug}-960.webp")): return ""
+    alt = SPEC_ALT.get(slug, "")
+    return (f'<img class="{cls}" src="/img/spec/{slug}-960.webp" srcset="/img/spec/{slug}-640.webp 640w, /img/spec/{slug}-960.webp 960w, /img/spec/{slug}-1800.webp 1800w" '
+            f'sizes="{sizes}" width="{w}" height="{w*2//3}" alt="{E(alt)}" loading="lazy" decoding="async">')
+
 def spec_tiles(items):
-    return '<div class="sx-grid sx-grid4">' + "".join(f'<a class="sx-g" href="/specialties/{s["slug"]}"><b>{E(s["name"])}</b><span>{E(s["workflows"][0])}.</span><em>Learn more{lp.ARROW}</em></a>' for s in items) + "</div>"
+    return '<div class="sx-grid sx-grid4">' + "".join(f'<a class="sx-g{" sx-gp" if spec_photo(s["slug"]) else ""}" href="/specialties/{s["slug"]}">{spec_photo(s["slug"], "(max-width: 760px) 92vw, 300px", "sx-gph", 640)}<b>{E(s["name"])}</b><span>{E(s["workflows"][0])}.</span><em>Learn more{lp.ARROW}</em></a>' for s in items) + "</div>"
 
 TOOLS = ["EHR", "AI scribe", "Billing", "Clearinghouse", "Patient CRM", "Texting", "Phones and voicemail", "Fax", "Patient portal", "Online booking", "E-prescribing", "Supplement dispensary", "Bill pay", "Procurement", "Business banking", "Reporting"]
 
@@ -513,6 +521,7 @@ def specialty(s):
 <p class="sx-sub">{E(s["hero"])} The chart, billing, patient texts and prescribing share one record.</p>
 <p class="sx-btns"><a class="lbtn" href="/demo?specialty={s["slug"]}">Book a demo{lp.ARROW}</a><a class="sx-ghost" href="/trial">Start 14-day free trial</a></p></div>
 <div class="sx-stage sx-stage-f sx-photo">{land(SPECIALTIES.index(s), eager=True)}{screen(spec_screen(s), "(max-width: 900px) 94vw, 1100px", "win")}</div></section>
+{f'<section class="sx-sec sx-clinic"><figure>{spec_photo(s["slug"])}</figure></section>' if spec_photo(s["slug"]) else ""}
 <section class="sx-sec sx-row sx-wf"><div><h2>{E(s.get("how") or "Built for how " + short + " works")}</h2><ul class="sx-list">{wf}<li>{lp.si("dollar", "ok")}<span><b>Getting paid:</b> {money}</span></li></ul>
 <p class="sx-more"><a href="/try">Try the {E(s.get("low") or s["name"].lower())} demo{lp.ARROW}</a></p></div>
 <div class="sx-tint">{player([("scribe","The scribe writes your " + note + " notes"),("timeline","Every visit, message and payment in one timeline"),("claims" if not s["cash"] else "payment","Getting paid, automatically"),("assistant","Ask Anna about your practice")], s["name"] + " walkthrough", slug=s["slug"])}</div></section>

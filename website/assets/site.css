@@ -3869,3 +3869,13 @@ main .lbtn:hover,main .btn-cta:hover,.btn-cta:hover,.lbtn:hover,.fb-blue:hover{b
 @media (prefers-reduced-motion:reduce){.tour-panel .ex-i{transition:none}.tour-panel .ex.auto .ex-prog{animation:none}}
 /* Phones get the app's tall phone layout: give the explorer stage that shape (cropped, fading out) so it never covers the list */
 @media (max-width:600px){.ex-stage{aspect-ratio:auto;height:min(100vw,430px);width:78%;margin:0 auto}.tour-panel .ex-stage{position:sticky;top:76px;z-index:1;width:100%;padding:0 11%;background:var(--f2-band,#F7F8FC);box-shadow:0 12px 12px -6px var(--f2-band,#F7F8FC)}.tour-panel .ex-s{left:11%;right:11%}.ex-s{overflow:hidden;-webkit-mask-image:linear-gradient(#000 82%,transparent);mask-image:linear-gradient(#000 82%,transparent)}}
+/* Specialty clinic photos (FLORA) */
+.sx-clinic{padding-top:72px}
+.sx-clinic figure{margin:0;border-radius:22px;overflow:hidden;background:#EFE8DC;aspect-ratio:21/9}
+.sx-cph{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 45%}
+.sx-g.sx-gp{padding-top:0;overflow:hidden}
+.sx-gph{display:block;width:calc(100% + 44px);max-width:none;margin:0 -22px 16px;aspect-ratio:3/2;height:auto;object-fit:cover;background:#EFE8DC;transition:transform .5s var(--ez)}
+.sx-g.sx-gp:hover .sx-gph{transform:scale(1.03)}
+@media (max-width:760px){.sx-clinic{padding-top:40px}.sx-clinic figure{aspect-ratio:3/2;border-radius:16px}
+  .sx-g.sx-gp{display:flex;flex-direction:column;padding:0 18px 16px}.sx-gph{width:calc(100% + 36px);margin:0 -18px 12px}}
+@media (prefers-reduced-motion:reduce){.sx-gph{transition:none}.sx-g.sx-gp:hover .sx-gph{transform:none}}
