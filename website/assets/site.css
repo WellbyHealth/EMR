@@ -3399,6 +3399,8 @@ a,button,summary,label,select,[role=button],[role=tab]{-webkit-tap-highlight-col
 .ac-av{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--ariya-blue-100);color:var(--ariya-action);font-size:13px;font-weight:600}
 .ac-itx b{display:block;font-size:14.5px;font-weight:600}
 .ac-itx small{display:block;font-size:13px;line-height:1.4;color:var(--ariya-ink-2);margin-top:2px}
+.ac-av-k .ac-ic{width:18px;height:18px}
+.ac-by{display:block;font-style:normal;font-size:12px;color:var(--ariya-mute);margin-top:4px}
 .ac-chip{grid-column:2;justify-self:start;display:inline-flex;align-items:center;gap:5px;margin-top:6px;padding:3px 8px;border-radius:999px;background:var(--ariya-ok-100);color:var(--ariya-ok);font-size:12px;font-weight:500}
 .ac-chip .ac-ic{width:13px;height:13px}
 .ac-ic{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
