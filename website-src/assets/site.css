@@ -3803,3 +3803,25 @@ main .lbtn:hover,main .btn-cta:hover,.btn-cta:hover,.lbtn:hover,.fb-blue:hover{b
 @media (max-width:900px){.fp-w,.lp .fp-w{padding:72px 24px}.fp-cols{columns:1}.fp-head{flex-direction:column;align-items:flex-start;gap:20px}}
 @media (max-width:760px){.fp-segs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;width:auto}.fp-segs::-webkit-scrollbar{display:none}.fp-seg{white-space:nowrap;flex:none}}
 @media (prefers-reduced-motion:reduce){.fp-r,.fp-chev,.fp-seg{transition:none}.fp-r:hover .fp-chev{transform:none}}
+/* ---------- old way vs Arrow: drag-to-compare slider (Dec 7) ---------- */
+.cmp .cmp-stage{position:relative;overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:ew-resize;border-radius:24px;box-shadow:0 0 0 1px #E6E9F0}
+.cmp-old,.cmp-new{position:absolute;inset:0}
+.cmp-new{background:linear-gradient(180deg,#F4F7FE,#EEF2FB);display:grid;place-items:center;clip-path:inset(0 0 0 var(--p));z-index:4}
+.cmp-new .shot{width:84%;margin:0}
+.cmp-new .shot img{display:block;width:100%;height:auto;border-radius:10px;box-shadow:0 0 0 1px rgba(14,17,23,.06),0 24px 60px -24px rgba(27,53,65,.35)}
+.cmp-labels{display:flex;justify-content:space-between;max-width:1200px;margin:0 auto 12px}
+.cmp-tag{padding:8px 14px;border-radius:40px;font:600 13px/1 Inter,system-ui,sans-serif;letter-spacing:.01em;background:rgba(255,255,255,.92);color:#1A2035;box-shadow:0 0 0 1px #E1E5ED,0 6px 16px -10px rgba(20,25,40,.4);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.cmp-tag.r{background:var(--ariya-action,#3E5BD8);color:#fff;box-shadow:none}
+.cmp-bar{position:absolute;top:0;bottom:0;left:var(--p);width:0;z-index:7;pointer-events:none}
+.cmp-bar::before{content:"";position:absolute;top:0;bottom:0;left:-1.5px;width:3px;background:#fff;box-shadow:0 0 0 1px rgba(20,25,40,.12),0 0 18px rgba(20,25,40,.18)}
+.cmp-knob{position:absolute;top:50%;left:0;width:52px;height:52px;transform:translate(-50%,-50%);border-radius:50%;background:#fff;color:#1A2035;display:grid;place-items:center;box-shadow:0 0 0 1px rgba(20,25,40,.1),0 10px 24px -8px rgba(20,25,40,.45);transition:transform .2s}
+.cmp.drag .cmp-knob{transform:translate(-50%,-50%) scale(1.08)}
+.cmp-range{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;pointer-events:none;z-index:8}
+.cmp-range:focus-visible~.cmp-bar .cmp-knob,.cmp:has(.cmp-range:focus-visible) .cmp-knob{outline:3px solid var(--ariya-action,#3E5BD8);outline-offset:3px}
+.cmp-hint{margin:14px 0 0;font:500 13px/1 Inter,system-ui,sans-serif;color:#8A90A2;text-align:center}
+.lp-old .cmp .cl-pay{opacity:1;transform:none}
+.lp-old .cmp .cl-out{opacity:1;transform:none}
+.cmp.intro .cmp-new,.cmp.intro .cmp-bar{transition:clip-path .9s cubic-bezier(.6,0,.3,1),left .9s cubic-bezier(.6,0,.3,1)}
+@media (max-width:900px){.cmp-new .shot{width:auto;height:90%;display:flex;justify-content:center}.cmp-new .shot picture{height:100%}.cmp-new .shot img{height:100%;width:auto;border-radius:22px}.cmp-tag{font-size:12px;padding:7px 11px}.cmp-knob{width:48px;height:48px}}
+@media (prefers-reduced-motion:reduce){.cmp.intro .cmp-new,.cmp.intro .cmp-bar,.cmp-knob{transition:none}}
+.cmp-stage img{-webkit-user-drag:none;user-drag:none;pointer-events:none}
