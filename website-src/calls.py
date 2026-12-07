@@ -1,6 +1,6 @@
-"""The AI receptionist: five scripted sample calls, each in a phone, that play with captions (and the browser's own
-voices when sound is on). The steps beside them light up as each call reaches them, and a toast pops above the
-phone at the moment the visit is booked. Used on the home page and on /platform/ai-receptionist.
+"""The AI receptionist: five scripted sample calls in an Arrow-style call console. Pick a call and its transcript plays
+with captions (and the browser's own voices when sound is on), while "What Arrow did" ticks off each step and shows the
+outcome card at the moment the visit is booked. Used on the home page and on /platform/ai-receptionist.
 
 Arrow's voice agent isn't on real phone lines yet (see compare.py and the CRM FAQ), so these are labelled sample
 calls with fictional patients. Every step describes something the app's Voice agent card already says it does
@@ -29,7 +29,7 @@ ICON = {
 
 # who: a = Arrow, p = caller, f = filed note. Second value = step index (0-3). A trailing "t" fires the toast on that line.
 CALLS = [
-    dict(who="Dan Ruiz", time="11:48", icon="cal", toast="Visit moved", cap="A patient moves Thursday's follow-up, just before midnight.", lines=[
+    dict(who="Dan Ruiz", time="11:48 pm", icon="cal", toast="Visit moved", cap="A patient moves Thursday's follow-up, just before midnight.", lines=[
         ("a", 0, f"Thanks for calling {PRACTICE}. This is Arrow, the practice's AI assistant. How can I help?"),
         ("p", 0, "Hi, it's Dan Ruiz. I need to move my follow-up on Thursday."),
         ("a", 0, "Sure, Dan. To make sure it's you, what's your date of birth?"),
@@ -40,7 +40,7 @@ CALLS = [
         ("p", 1, "Perfect, thanks."),
         ("f", 3, "Summary and transcript filed on Dan Ruiz's timeline."),
     ]),
-    dict(who="Priya Raman", time="7:12", icon="user", toast="New patient booked", cap="A first-time caller books a new patient visit.", lines=[
+    dict(who="Priya Raman", time="7:12 am", icon="user", toast="New patient booked", cap="A first-time caller books a new patient visit.", lines=[
         ("a", 0, f"Thanks for calling {PRACTICE}. This is Arrow, the practice's AI assistant. How can I help?"),
         ("p", 0, "Hi, I'm new. I'd like to see someone about headaches I keep getting."),
         ("a", 0, "I can help with that. What's your full name and date of birth?"),
@@ -52,7 +52,7 @@ CALLS = [
         ("a", 1, "You're booked for Friday at 10:15. I'm texting you a link to your intake forms now.", "t"),
         ("f", 3, "New patient record, summary and transcript filed for Priya Raman."),
     ]),
-    dict(who="Mateo Reyes", time="6:05", icon="card", toast="Payment link sent", cap="A patient asks about a bill and pays it by text.", lines=[
+    dict(who="Mateo Reyes", time="6:05 pm", icon="card", toast="Payment link sent", cap="A patient asks about a bill and pays it by text.", lines=[
         ("a", 0, f"Thanks for calling {PRACTICE}. This is Arrow, the practice's AI assistant. How can I help?"),
         ("p", 0, "I got a bill from you and I'm not sure what it's for."),
         ("a", 0, "Let's look. Can I have your name and date of birth?"),
@@ -62,7 +62,7 @@ CALLS = [
         ("a", 1, "Yes. I've texted you a secure link to pay. It should arrive in a few seconds.", "t"),
         ("f", 3, "Summary and transcript filed on Mateo Reyes's timeline."),
     ]),
-    dict(who="Grace Kim", time="9:37", icon="alert", toast="Sent to nursing", cap="A caller with a new symptom goes straight to a nurse.", lines=[
+    dict(who="Grace Kim", time="9:37 pm", icon="alert", toast="Sent to nursing", cap="A caller with a new symptom goes straight to a nurse.", lines=[
         ("a", 0, f"Thanks for calling {PRACTICE}. This is Arrow, the practice's AI assistant. How can I help?"),
         ("p", 0, "Hi, it's Grace Kim. I started a new blood pressure pill and I feel really dizzy tonight."),
         ("a", 2, "I'm sorry you're feeling that way. If you faint, have chest pain or trouble speaking, hang up and call 911."),
@@ -71,7 +71,7 @@ CALLS = [
         ("p", 2, "Okay, thank you."),
         ("f", 3, "Urgent call summary filed on Grace Kim's timeline."),
     ]),
-    dict(who="Rafael Nakamura", time="5:52", icon="pill", toast="Refill request filed", cap="A patient asks for a refill before running out.", lines=[
+    dict(who="Rafael Nakamura", time="5:52 pm", icon="pill", toast="Refill request filed", cap="A patient asks for a refill before running out.", lines=[
         ("a", 0, f"Thanks for calling {PRACTICE}. This is Arrow, the practice's AI assistant. How can I help?"),
         ("p", 0, "Hi, I'm almost out of my lisinopril."),
         ("a", 0, "I can help. What's your name and date of birth?"),
@@ -84,47 +84,56 @@ CALLS = [
 ]
 
 
+RESULT = ["Moved to Tue 9:30 with Dr. Lee. Confirmation texted.", "Booked Fri 10:15 with Dr. Patel. Intake forms texted.",
+          "$45 copay. Secure payment link texted.", "Urgent conversation assigned to nursing, with the medication list.",
+          "Refill request queued for Dr. Lee to review."]
+
+
 def _ic(name, cls="ac-ic"):
     return f'<svg class="{cls}" viewBox="0 0 20 20" aria-hidden="true">{ICON[name]}</svg>'
 
 
-def _phone(i, c):
-    n = f"{i + 1:02d}"
-    data = json.dumps([[w, s, t, len(rest) > 0] for w, s, t, *rest in c["lines"]], separators=(",", ":")).replace("</", "<\\/")
-    return f'''<li class="ac-call" data-call="{i}">
-<div class="ac-toast" aria-hidden="true">{_ic(c["icon"])}<span>{E(c["toast"])}</span></div>
-<div class="ac-phone"><div class="ac-scr">
-<div class="ac-sb"><span>{c["time"]}</span><i class="ac-island"></i><span class="ac-sig" aria-hidden="true"><b></b><b></b><b></b><b></b></span></div>
-<div class="ac-top"><span class="ac-tm">Answered by Arrow · <b data-tm>0:00</b></span><strong>{E(c["who"])}</strong><small>calling {E(PRACTICE)}</small></div>
-<div class="ac-wave" aria-hidden="true">{"".join("<i></i>" for _ in range(15))}</div>
-<ol class="ac-tx" aria-live="polite"></ol>
-<button class="ac-play" type="button" aria-label="Play sample call {n}: {E(c["cap"])}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg><span>Play call</span></button>
-<div class="ac-ctl">
-<button type="button" class="ac-snd" aria-pressed="true" aria-label="Sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path class="on" d="M15.5 9a4 4 0 010 6M18 6.5a7.5 7.5 0 010 11"/><path class="off" d="M16 9.5l5 5M21 9.5l-5 5"/></svg><span>Sound</span></button>
-<button type="button" class="ac-pp" aria-label="Pause"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="ps" d="M8.5 6v12M15.5 6v12"/><path class="pl" d="M8 5.5v13l10.5-6.5z"/></svg><span>Pause</span></button>
-<button type="button" class="ac-end" aria-label="End call"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 13.5c4.7-4 12.3-4 17 0l-1.8 2.4-3.4-1.3v-2.2a10 10 0 00-6.6 0v2.2l-3.4 1.3z"/></svg><span>End</span></button>
-</div><i class="ac-home"></i></div></div>
-<div class="ac-cap"><p class="ac-k">Sample call · {n}</p><p>{E(c["cap"])}</p></div>
-<script type="application/json" class="ac-data">{data}</script>
-</li>'''
+def _initials(n):
+    return "".join(w[0] for w in n.split()[:2])
 
 
 def section(eyebrow="AI receptionist", h2="Every call answered.", mute="Booked on the same record.", link=("Meet the AI receptionist", "/platform/ai-receptionist")):
-    steps = "".join(f'<li data-step="{i}"><span class="ac-n">{i + 1:02d}</span><div><h3>{E(t)}</h3><p>{E(d)}</p></div><i class="ac-bar"></i></li>'
+    """An Arrow-style call console: the five sample calls listed on the left, the live call in the middle, and what Arrow
+    did on the right, ticking off as the call goes."""
+    items = "".join(
+        f'<li><button type="button" class="ac-it{" on" if i == 0 else ""}" data-i="{i}" aria-pressed="{"true" if i == 0 else "false"}">'
+        f'<span class="ac-av">{_initials(c["who"])}</span><span class="ac-itx"><b>{E(c["who"])}</b><small>{E(c["cap"])}</small></span>'
+        f'<span class="ac-chip">{_ic(c["icon"])}{E(c["toast"])}</span></button></li>' for i, c in enumerate(CALLS))
+    data = json.dumps([dict(who=c["who"], time=c["time"], icon=c["icon"], toast=c["toast"], result=RESULT[i],
+                            lines=[[w, st, t, len(rest) > 0] for w, st, t, *rest in c["lines"]]) for i, c in enumerate(CALLS)],
+                      separators=(",", ":")).replace("</", "<\\/")
+    icons = json.dumps({k: _ic(k) for k in ICON}, separators=(",", ":")).replace("</", "<\\/")
+    steps = "".join(f'<li data-step="{i}"><i class="ac-dot" aria-hidden="true"></i><div><b>{E(t)}</b><span>{E(d)}</span><em class="ac-skip">Not needed on this call</em></div></li>'
                     for i, (t, d) in enumerate(STEPS))
-    phones = "".join(_phone(i, c) for i, c in enumerate(CALLS))
-    photo = "/img/land/bluff"
+    bars = "".join(f'<i style="--h:{h}"></i>' for h in (6, 10, 16, 9, 22, 14, 28, 18, 12, 24, 30, 16, 10, 20, 26, 14, 8, 18, 12, 22, 16, 9, 14, 6))
+    c0 = CALLS[0]
     return f'''<section class="ac" id="calls" data-ac>
 <div class="ac-head"><div><p class="eyebrow">{E(eyebrow)}</p><h2>{E(h2)} <span class="mute">{E(mute)}</span></h2></div>
 <div class="ac-cta"><span class="ac-meta">Voice AI billed by usage</span><a class="fb fb-blue" href="/demo">Book a demo{ARROW}</a><a class="fb fb-white" href="{link[1]}">{E(link[0])}</a></div></div>
-<div class="ac-stage"><img class="ac-bg" src="{photo}-1800.webp" srcset="{photo}-960.webp 960w, {photo}-1800.webp 1800w, {photo}-2400.webp 2400w" sizes="100vw" alt="" loading="lazy" decoding="async">
-<div class="ac-steps"><p class="ac-k ac-how"><i></i>How a call goes</p><ol>{steps}</ol></div>
-<div class="ac-rail"><ul class="ac-track" aria-label="Sample calls">{phones}</ul>
-<div class="ac-nav"><span class="ac-k">{len(CALLS)} sample calls</span><button type="button" class="ac-prev" aria-label="Previous call"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 4L6 8l4 4"/></svg></button><button type="button" class="ac-next" aria-label="Next call"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 4l4 4-4 4"/></svg></button></div></div>
+<div class="ac-stage"><div class="ac-win">
+<div class="ac-bar"><i></i><i></i><i></i><span>Arrow · Calls</span></div>
+<div class="ac-grid">
+<div class="ac-list"><p class="ac-k">Sample calls</p><ul>{items}</ul></div>
+<div class="ac-live">
+<div class="ac-who"><span class="ac-av ac-av-l">{_initials(c0["who"])}</span><div><b data-who>{E(c0["who"])}</b><small><span data-st>Incoming call, {E(c0["time"])}</span> · <span data-tm>0:00</span></small></div>
+<span class="ac-pill" data-pill>Ready</span></div>
+<div class="ac-wave" aria-hidden="true">{bars}</div>
+<ol class="ac-tx" aria-live="polite"><li class="ac-hint">Press play to hear Arrow take this call.</li></ol>
+<div class="ac-ctl"><button type="button" class="ac-play" aria-label="Play call"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="pl" d="M8 5.5v13l10.5-6.5z"/><path class="ps" d="M8.5 6v12M15.5 6v12"/></svg><span>Play call</span></button>
+<button type="button" class="ac-snd" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path class="on" d="M15.5 9a4 4 0 010 6M18 6.5a7.5 7.5 0 010 11"/><path class="off" d="M16 9.5l5 5M21 9.5l-5 5"/></svg><span>Sound on</span></button>
+<button type="button" class="ac-rs" aria-label="Start over"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12a7 7 0 1 0 2.1-5M5 4.5V8h3.5"/></svg></button></div>
 </div>
+<div class="ac-did"><p class="ac-k">What Arrow did</p><ol>{steps}</ol>
+<div class="ac-out" data-out><span data-oi></span><div><b data-ot></b><small data-od></small></div></div></div>
+</div></div></div>
+<script type="application/json" class="ac-data">{data}</script><script type="application/json" class="ac-icons">{icons}</script>
 <p class="ac-note">Sample calls with fictional patients, scripted and voiced by your browser. In the preview, calls are simulated; Arrow's voice agent connects to your phone line at launch.</p>
 </section>'''
-
 
 
 # The AI receptionist page (/platform/ai-receptionist). Every claim matches the app's Voice agent card
@@ -156,7 +165,7 @@ def page_body(screen, land, ctaband):
     for i, (h, d, pts, imgs) in enumerate(FEATS):
         shots = "".join(f'<div class="rx-ui rx-ui{k}">{_img(n, w, a, "(max-width: 900px) 86vw, 560px")}</div>' for k, (n, w, a) in enumerate(imgs))
         lis = "".join(f"<li>{chk}{E(x)}</li>" for x in pts)
-        feats += (f'<article class="rx-f{" rx-wide" if i == 0 else ""}"><div class="rx-art">{land(["bloom", "clouds", "meadow"][i], "(max-width: 900px) 100vw, 700px")}{shots}</div>'
+        feats += (f'<article class="rx-f{" rx-wide" if i == 0 else ""}"><div class="rx-art">{shots}</div>'
                   f'<div class="rx-tx"><p class="rx-n">{i + 1:02d}</p><h3>{E(h)}</h3><p>{E(d)}</p><ul>{lis}</ul></div></article>')
     faq = [
         ("Is the AI receptionist answering real calls today?", "Not yet. Arrow is in preview, so calls in the demo are simulated with fictional patients, and the sample calls on this page are scripted. At launch the voice agent connects to your practice number through a phone carrier."),
