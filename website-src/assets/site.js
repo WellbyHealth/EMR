@@ -562,7 +562,7 @@ document.querySelectorAll('[data-agents]').forEach(el => {
   const c = document.getElementById('calc');
   if (!c) return;
   const price = +c.dataset.price, fmt = v => '$' + v.toLocaleString('en-US');
-  let k = 3;
+  let k = 1;
   const calc = () => {
     c.querySelector('#pc-n').textContent = k;
     c.querySelector('#pc-tot').textContent = c.querySelector('#pc-sub').textContent = fmt(k * price);
