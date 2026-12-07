@@ -30,7 +30,7 @@ ICON = {
 
 # who: a = Anna (the AI assistant), p = caller, f = filed note. Second value = step index (0-3). A trailing "t" fires the toast on that line.
 CALLS = [
-    dict(who="Dan Ruiz", time="11:48 pm", icon="cal", toast="Visit moved", cap="A patient moves Thursday's follow-up, just before midnight.", lines=[
+    dict(kind="Reschedule", who="Dan Ruiz", time="11:48 pm", icon="cal", toast="Visit moved", cap="A patient moves Thursday's follow-up, just before midnight.", lines=[
         ("a", 0, f"Thanks for calling {PRACTICE}. This is Anna, the practice's AI assistant. How can I help?"),
         ("p", 0, "Hi, it's Dan Ruiz. I need to move my follow-up on Thursday."),
         ("a", 0, "Sure, Dan. To make sure it's you, what's your date of birth?"),
@@ -41,7 +41,7 @@ CALLS = [
         ("p", 1, "Perfect, thanks."),
         ("f", 3, "Summary and transcript filed on Dan Ruiz's timeline."),
     ]),
-    dict(who="Priya Raman", time="7:12 am", icon="user", toast="New patient booked", cap="A first-time caller books a new patient visit.", lines=[
+    dict(kind="New patient booking", who="Priya Raman", time="7:12 am", icon="user", toast="New patient booked", cap="A first-time caller books a new patient visit.", lines=[
         ("a", 0, f"Thanks for calling {PRACTICE}. This is Anna, the practice's AI assistant. How can I help?"),
         ("p", 0, "Hi, I'm new. I'd like to see someone about headaches I keep getting."),
         ("a", 0, "I can help with that. What's your full name and date of birth?"),
@@ -53,7 +53,7 @@ CALLS = [
         ("a", 1, "You're booked for Friday at 10:15. I'm texting you a link to your intake forms now.", "t"),
         ("f", 3, "New patient record, summary and transcript filed for Priya Raman."),
     ]),
-    dict(who="Mateo Reyes", time="6:05 pm", icon="card", toast="Payment link sent", cap="A patient asks about a bill and pays it by text.", lines=[
+    dict(kind="Billing question and payment", who="Mateo Reyes", time="6:05 pm", icon="card", toast="Payment link sent", cap="A patient asks about a bill and pays it by text.", lines=[
         ("a", 0, f"Thanks for calling {PRACTICE}. This is Anna, the practice's AI assistant. How can I help?"),
         ("p", 0, "I got a bill from you and I'm not sure what it's for."),
         ("a", 0, "Let's look. Can I have your name and date of birth?"),
@@ -63,7 +63,7 @@ CALLS = [
         ("a", 1, "Yes. I've texted you a secure link to pay. It should arrive in a few seconds.", "t"),
         ("f", 3, "Summary and transcript filed on Mateo Reyes's timeline."),
     ]),
-    dict(who="Grace Kim", time="9:37 pm", icon="alert", toast="Sent to nursing", cap="A caller with a new symptom goes straight to a nurse.", lines=[
+    dict(kind="Symptom triage to a nurse", who="Grace Kim", time="9:37 pm", icon="alert", toast="Sent to nursing", cap="A caller with a new symptom goes straight to a nurse.", lines=[
         ("a", 0, f"Thanks for calling {PRACTICE}. This is Anna, the practice's AI assistant. How can I help?"),
         ("p", 0, "Hi, it's Grace Kim. I started a new blood pressure pill and I feel really dizzy tonight."),
         ("a", 2, "I'm sorry you're feeling that way. If you faint, have chest pain or trouble speaking, hang up and call 911."),
@@ -72,7 +72,7 @@ CALLS = [
         ("p", 2, "Okay, thank you."),
         ("f", 3, "Urgent call summary filed on Grace Kim's timeline."),
     ]),
-    dict(who="Rafael Nakamura", time="5:52 pm", icon="pill", toast="Refill request filed", cap="A patient asks for a refill before running out.", lines=[
+    dict(kind="Prescription refill", who="Rafael Nakamura", time="5:52 pm", icon="pill", toast="Refill request filed", cap="A patient asks for a refill before running out.", lines=[
         ("a", 0, f"Thanks for calling {PRACTICE}. This is Anna, the practice's AI assistant. How can I help?"),
         ("p", 0, "Hi, I'm almost out of my lisinopril."),
         ("a", 0, "I can help. What's your name and date of birth?"),
@@ -206,7 +206,7 @@ def section(eyebrow="AI receptionist", h2="Every call answered.", mute="Booked o
     calls = calls or CALLS; results = results or RESULT; mini = len(calls) == 1
     items = "".join(
         f'<li><button type="button" class="ac-it{" on" if i == 0 else ""}" data-i="{i}" aria-pressed="{"true" if i == 0 else "false"}">'
-        f'<span class="ac-av">{_initials(c["who"])}</span><span class="ac-itx"><b>{E(c["who"])}</b><small>{E(c["cap"])}</small></span>'
+        f'<span class="ac-av ac-av-k">{_ic(c["icon"])}</span><span class="ac-itx"><b>{E(c.get("kind", c["who"]))}</b><small>{E(c["cap"])}</small><em class="ac-by">{E(c["who"])} · {E(c["time"])}</em></span>'
         f'<span class="ac-chip">{_ic(c["icon"])}{E(c["toast"])}</span></button></li>' for i, c in enumerate(calls))
     data = json.dumps([dict(who=c["who"], time=c["time"], icon=c["icon"], toast=c["toast"], result=results[i],
                             lines=[[w, st, t, len(rest) > 0, _audio(i, k, w, aud)] for k, (w, st, t, *rest) in enumerate(c["lines"])]) for i, c in enumerate(calls)],
@@ -216,7 +216,7 @@ def section(eyebrow="AI receptionist", h2="Every call answered.", mute="Booked o
                     for i, (t, d) in enumerate(STEPS))
     bars = "".join(f'<i style="--h:{h}"></i>' for h in (6, 10, 16, 9, 22, 14, 28, 18, 12, 24, 30, 16, 10, 20, 26, 14, 8, 18, 12, 22, 16, 9, 14, 6))
     c0 = calls[0]
-    lst = "" if mini else f'<div class="ac-list"><p class="ac-k">Sample calls</p><ul>{items}</ul></div>'
+    lst = "" if mini else f'<div class="ac-list"><p class="ac-k">{len(calls)} kinds of calls</p><ul>{items}</ul></div>'
     voiced = any(l[4] for c in json.loads(data) for l in c["lines"])
     return f'''<section class="ac{" ac-mini" if mini else ""}" id="{sid}" data-ac>
 <div class="ac-head"><div><p class="eyebrow">{E(eyebrow)}</p><h2>{E(h2)} <span class="mute">{E(mute)}</span></h2></div>
