@@ -421,10 +421,10 @@ def faq(items):
 def home(pgrid, mess_html, n_spec, faq_html="", stack_html=""):
     # Order set by Yaniv (Dec 4): zoom hero, EHR/RCM/CRM scroll, the old way, the new way grid, everything moving into one system.
     # Dec 7: the AI phone agent's sample calls follow the new way grid.
-    # Dec 7: the whole platform list (fullplat.py) sits right under the hero, so every tool is clear at a glance.
+    # Dec 7: the whole platform list (fullplat.py) sits near the end, after integrations and before the FAQ (moved down at Yaniv's request).
     from calls import section as calls
     from fullplat import section as fullplat
-    return (lhero() + built_with() + f'<section class="lp lp-fp"><div class="frame">{fullplat(sec="fp")}</div></section>' + stack_html + oldway(mess_html) + newgrid(pgrid) + calls() + integrate() + (faq(faq_html) if faq_html else "") + close())
+    return (lhero() + built_with() + stack_html + oldway(mess_html) + newgrid(pgrid) + calls() + integrate() + f'<section class="lp lp-fp"><div class="frame">{fullplat(sec="fp")}</div></section>' + (faq(faq_html) if faq_html else "") + close())
 
 PATIENT_FACE = {"Mateo Reyes": "m-08", "Rafael Nakamura": "m-10", "Yolanda Okafor": "f-10", "Omar Murphy": "m-10", "Rajesh Jablonski": "m-02"}
 
