@@ -3685,3 +3685,5 @@ main .lbtn:hover,main .btn-cta:hover,.btn-cta:hover,.lbtn:hover,.fb-blue:hover{b
 .lp-old .cl-out{display:flex;margin-top:16px}
 @media(prefers-reduced-motion:reduce){.cl-pay{transition:none}}
 .lh-sub,.lh-h1{text-wrap:balance}
+/* visit note card sits under the app window, below the note, so it never covers the sidebar menu; its line runs up the gutter */
+@media(min-width:901px){.lz-card.c1{left:25.5%;top:86%}}
