@@ -5,6 +5,58 @@ Bodies are plain HTML with h2/h3/p/ul/ol so the generator can build a table of c
 
 POSTS = [
 dict(
+slug="practice-ai-last-mile-not-the-model",
+title="The last mile of practice AI isn't the model",
+seo_title="Why AI stalls in medical practices, and how to fix it",
+desc="AI models keep getting better, yet most practices still chart late and chase claims by hand. The gap is in the workflow, the data and the rollout. Here's how to close it.",
+date="2026-12-07", updated="2026-12-07", tag="Clinical AI", image="hero", minutes=7,
+related=["ai-assistant", "ehr", "rcm"],
+body="""
+<p>Every few months a new AI model arrives that writes better, reasons better and costs less than the last one. Practice owners hear about it at conferences, from vendors and from their own clinicians. And yet, walk into most independent practices on a Tuesday evening and the picture hasn't changed much. Notes are still being finished after dinner. Claims still bounce for a missing modifier. The front desk still spends the morning on the phone.</p>
+<p>That isn't because the models aren't good enough. It's because the hard part of AI in a practice was never the model. It's everything between the model and the work: the records it can't see, the steps it can't take, and the rollout nobody owns.</p>
+
+<h2>Better models, same Tuesday</h2>
+<p>This pattern isn't unique to healthcare. In 2025, MIT's NANDA initiative <a href="https://campustechnology.com/articles/2025/08/26/mit-report-most-organizations-see-no-business-return-on-gen-ai-investments.aspx" rel="noopener">reported</a> that around 95% of the enterprise generative AI pilots it studied had no measurable effect on the bottom line. The researchers didn't blame model quality. They pointed to tools that didn't fit into how work actually gets done.</p>
+<p>A practice feels the same gap at a smaller scale. A clinician can try a brilliant AI tool on Monday and be back to old habits by Friday, not because the tool was wrong, but because using it added a step instead of removing one.</p>
+
+<h2>Where AI stalls inside a practice</h2>
+<h3>The note stops at the edge of the app</h3>
+<p>A standalone scribe can write an excellent note. Then someone copies it into the EHR, re-enters the diagnosis codes in billing, and types the follow-up into the scheduling tool. The AI saved ten minutes of typing and created five minutes of copying. The clinician notices the copying.</p>
+<h3>The AI can't see what it needs to act</h3>
+<p>An AI agent answering the phone can only book the right visit if it knows your visit types, your provider preferences, the patient's balance and whether their insurance is active. When those facts live in four systems, the agent either guesses or hands the call back to a person. Either way, the front desk is still on the phone.</p>
+<h3>The rules live in people's heads</h3>
+<p>Every practice runs on unwritten rules: which patients need a deposit, which visits need a nurse call first, which payer always wants a specific modifier. A model can follow rules perfectly well. It just can't follow rules nobody has written down.</p>
+<h3>Nobody owns the change</h3>
+<p>Software vendors often hand over a login and a help center. The practice manager is expected to configure templates, train the team and fix what breaks, on top of running the practice. When the rollout stalls, the AI quietly becomes one more tool nobody uses.</p>
+
+<h2>Why we built Arrow around the work, not the model</h2>
+<p>Arrow uses strong, current AI models, and we'll keep upgrading them as better ones arrive. But the model is the part we worry about least. We built Arrow around the idea that AI only helps a practice when it lives where the work happens, and when someone takes responsibility for getting it there.</p>
+<h3>One record the AI can read and write</h3>
+<p>Arrow holds the chart, the schedule, patient messages, claims, payments and the practice's spending in one place. So when the scribe drafts a note, the codes flow to the claim without re-entry. When a patient texts to reschedule, the conversation sits on the same timeline as their visits and balance. And when you ask a plain-language question like "who owes over $200 and is coming in next week?", the assistant can answer it, because the answer isn't split across ten tools.</p>
+<h3>AI that finishes the task</h3>
+<p>Drafting text is the easy half. Arrow's AI is built to take the next step too: book and fill appointments through its voice and chat agents, turn an answer into a reminder campaign or a task list, and set up a workflow you describe in words. The clinician or staff member stays in charge of what gets signed, sent and billed.</p>
+<h3>We do the rollout with you</h3>
+<p>We migrate your patients, charts, documents, balances and appointments for you, at no cost. We train each role, from providers to the front desk to billing, before you see a patient on Arrow. You keep working in your current systems while we migrate, and your team checks the imported data with us before go-live. We also set up your visit types, templates and scheduling rules with you, so the AI works from the same rules your team does.</p>
+
+<h2>What closing the gap looks like on an ordinary day</h2>
+<p>Picture a three-provider family practice. Before, the AI scribe was a separate app. Notes were good, but codes were re-keyed, refills arrived by fax and phone, and the owner found out about denials weeks later. The problem wasn't the scribe. It was that the scribe's work stopped where the next tool began.</p>
+<p>On a single platform, the same visit plays out differently. The note is drafted during the visit and signed before the patient leaves. The codes are already on the claim. The follow-up is booked by text that afternoon. And the owner's morning briefing shows today's schedule gaps, balances to collect and claims at risk. None of that needed a better model. It needed the model to be connected to the rest of the practice.</p>
+
+<h2>Questions to ask before you buy any AI for your practice</h2>
+<ol>
+<li><b>Where does the output go?</b> If the answer involves copy and paste, count the minutes it costs per visit.</li>
+<li><b>What can the AI see?</b> Ask whether it has the schedule, the patient's balance and their coverage, or only the conversation in front of it.</li>
+<li><b>Can it take the next step?</b> A draft is useful. A booked appointment, a submitted claim or a sent reminder is better.</li>
+<li><b>Who does the rollout?</b> Ask who migrates your data, who trains your team and who you call when something doesn't fit.</li>
+<li><b>What happens when models improve?</b> You want a vendor that upgrades the AI underneath without making you change how you work.</li>
+</ol>
+
+<h2>The practices that pull ahead</h2>
+<p>AI models will keep getting better, and they'll be available to everyone. That makes the model the least defensible part of any practice's technology. The practices that pull ahead will be the ones whose AI is wired into the chart, the schedule and the revenue cycle, and whose teams were brought along properly when it arrived.</p>
+<p>If you want to see what that looks like on your own workflows, <a href="/try">try the interactive demo</a> or <a href="/demo">book a 30-minute walkthrough</a>, and we'll show you how we'd move your practice over.</p>
+"""),
+
+dict(
 slug="how-many-software-tools-does-a-medical-practice-need",
 title="How many software tools does a medical practice really need?",
 seo_title="How many software tools does a medical practice need?",
@@ -378,5 +430,405 @@ body="""
 <h2>Put every message in one place</h2>
 <p>Compliance gets much easier when texts, calls, portal messages and campaigns live on one patient timeline with consent tracked automatically. See how <a href="/platform/crm">Arrow's patient CRM</a> handles unified messaging and compliant campaigns, or <a href="/try">try the inbox in the demo</a>.</p>
 <p class="small muted">This article is general information, not legal advice. Consult qualified counsel about HIPAA, TCPA and state rules for your campaigns.</p>
+"""),
+dict(
+slug="ai-scribe-rollout-plan-for-clinicians",
+title="Rolling out an AI scribe: a 30-day plan for your clinicians",
+seo_title="AI scribe rollout plan: 30 days to clinician adoption",
+desc="Buying an AI scribe is the easy part. A week-by-week plan to get clinicians using it well: pilot group, consent scripts, note review habits, templates and what to measure.",
+date="2026-12-04", updated="2026-12-04", tag="Clinical AI", image="primary-care", minutes=7,
+related=["ehr", "ai-assistant"],
+body="""
+<p>Plenty of practices buy an AI scribe and find that, a month later, only one or two clinicians use it. The tool usually isn't the problem. Adoption is. Clinicians have charted the same way for years, and a new habit needs a plan, a little coaching and a reason to stick with it past the first awkward week.</p>
+<p>This is a simple 30-day plan for taking an ambient scribe from purchase to everyday use. If you're still choosing a tool, start with our <a href="/blog/ambient-ai-scribe-buyers-guide">AI scribe buyer's guide</a>.</p>
+
+<h2>Before day one: set the ground rules</h2>
+<ul>
+<li><b>Write down your consent approach.</b> Recording laws vary by state, and some require every person in the room to agree. Decide how consent is asked, where it's documented and what happens when a patient says no. Confirm the details with counsel.</li>
+<li><b>Agree that every note is reviewed before signing.</b> The clinician is the author of the record. The scribe drafts, the clinician decides.</li>
+<li><b>Check the paperwork.</b> Make sure a Business Associate Agreement covers the scribe, and that you know how long audio and transcripts are kept.</li>
+<li><b>Pick a baseline.</b> For two weeks before launch, note how long it takes each pilot clinician to sign notes after visits and how much charting happens after hours. Without a baseline you can't tell whether anything changed.</li>
+</ul>
+
+<h2>Week 1: start with a small pilot group</h2>
+<p>Choose two or three clinicians with different visit types. Include at least one enthusiast and at least one skeptic, because the skeptic's feedback is the most useful. Give them a short session covering how to start and pause recording, how to review the draft and how to fix common errors.</p>
+<p>Give the front desk and clinical staff a one-line consent script, for example: "Dr. Lee uses a tool that listens and writes the first draft of the visit note, so she can focus on you. Is that okay?" Most patients are comfortable when it's explained plainly.</p>
+
+<h2>Week 2: tune templates and review habits</h2>
+<ul>
+<li>Collect the edits clinicians make most often. Repeated fixes usually point to a template that needs changing, not a scribe that needs replacing.</li>
+<li>Set up specialty templates for the most common visit types so the draft lands in the format each clinician expects.</li>
+<li>Encourage review right after the visit, while it's fresh, rather than batching notes at the end of the day.</li>
+<li>Check that consent is being captured every time, and spot-check a few notes against the visit.</li>
+</ul>
+
+<h2>Week 3: connect the note to the rest of the visit</h2>
+<p>The biggest time savings come when the draft does more than fill in a text box. Look at what happens after the note is written:</p>
+<ul>
+<li>Do suggested diagnosis and procedure codes reach the claim without re-typing? Clinicians should confirm codes, not copy them.</li>
+<li>Are orders, prescriptions and patient instructions drafted from the same conversation?</li>
+<li>Does the after-visit summary go to the patient without a separate step?</li>
+</ul>
+<p>Every hand-off that still needs copy and paste is a place to simplify before you roll out to everyone.</p>
+
+<h2>Week 4: measure, then expand</h2>
+<p>Compare the pilot group against your baseline:</p>
+<ul>
+<li>Time from end of visit to signed note.</li>
+<li>After-hours charting time.</li>
+<li>How many edits a typical note needs.</li>
+<li>Clinician satisfaction, asked simply: would you keep using it?</li>
+</ul>
+<p>If the numbers and the feedback are good, roll out to the next group with your pilot clinicians as peer coaches. A colleague's "here's how I use it" persuades more than any vendor demo.</p>
+
+<h2>Common reasons rollouts stall</h2>
+<ul>
+<li><b>No time to learn.</b> Lighten the schedule slightly for the first few days of each clinician's start.</li>
+<li><b>Notes that are too long.</b> Most scribes can be tuned for shorter notes. Ask.</li>
+<li><b>Trust issues after one bad draft.</b> Treat errors as feedback to fix templates, and keep review mandatory so mistakes are caught.</li>
+<li><b>The scribe lives outside the EHR.</b> If clinicians have to paste notes into another system, the time saved shrinks and so does enthusiasm.</li>
+</ul>
+
+<h2>See it in practice</h2>
+<p>Arrow AI's ambient scribe drafts the note inside the chart and suggests codes that carry through to the claim after the clinician confirms them. <a href="/try">Record a sample visit in the interactive demo</a> or read about the <a href="/platform/ehr">AI EHR</a>.</p>
+<p class="small muted">This article is general information, not legal advice. Confirm recording-consent requirements for your state with qualified counsel.</p>
+"""),
+
+dict(
+slug="how-to-write-a-claim-denial-appeal",
+title="How to write a claim denial appeal that gets paid",
+seo_title="How to write a claim denial appeal letter that gets paid",
+desc="A step-by-step guide to appealing denied claims: reading the denial, choosing between a corrected claim and an appeal, what to attach, deadlines, and a simple letter structure.",
+date="2026-12-04", updated="2026-12-04", tag="Revenue cycle", image="internal-medicine", minutes=8,
+related=["rcm", "ehr"],
+body="""
+<p>Many practices write off denied claims that could have been paid, simply because appealing feels slow and uncertain. It doesn't have to be. Most successful appeals follow the same pattern: understand exactly why the claim was denied, answer that reason directly, attach the proof and send it before the deadline.</p>
+<p>Prevention matters more than appeals, so pair this guide with our <a href="/blog/reduce-claim-denials-checklist">checklist to reduce claim denials</a>. For the denials that still happen, here's how to work them.</p>
+
+<h2>Step 1: read the denial carefully</h2>
+<p>The remittance advice or denial letter includes reason codes. Claim adjustment reason codes (CARCs) explain why the claim or line was adjusted, and remittance advice remark codes (RARCs) add detail. Read both. "Not medically necessary," "missing information" and "non-covered service" each need a different response.</p>
+<p>Also check whether the denial is for the whole claim or a single line, and which payer policy the denial cites, if any.</p>
+
+<h2>Step 2: corrected claim, reconsideration or formal appeal?</h2>
+<ul>
+<li><b>Corrected claim:</b> if the denial came from your own error, such as a wrong modifier, an invalid code or a typo in the member ID, fix it and resubmit as a corrected claim. This is usually faster than an appeal.</li>
+<li><b>Reconsideration or reopening:</b> many payers offer an informal review for simple issues, sometimes by phone or portal.</li>
+<li><b>Formal appeal:</b> when you believe the claim was correct and the payer got it wrong, especially for medical necessity, authorization or coverage disputes.</li>
+</ul>
+
+<h2>Step 3: check the deadline</h2>
+<p>Every payer sets its own appeal window, and missing it usually ends the conversation. Medicare's first level of appeal, a redetermination, generally must be filed within 120 days of receiving the initial determination. Commercial payers set their own limits in their provider manuals and contracts. Log the deadline the day the denial arrives.</p>
+
+<h2>Step 4: gather the evidence</h2>
+<p>Attach what directly answers the denial reason, and nothing that distracts from it:</p>
+<ul>
+<li>The signed visit note and any procedure notes.</li>
+<li>The prior authorization number and approval, if one was required.</li>
+<li>Relevant test results, imaging reports or prior treatment history that show medical necessity.</li>
+<li>The payer's own coverage policy, with the criteria your patient meets highlighted.</li>
+<li>Eligibility verification from the date of service, for coverage denials.</li>
+</ul>
+
+<h2>Step 5: write a short, specific letter</h2>
+<p>Appeal letters work best when they're brief and easy to check. A simple structure:</p>
+<ol>
+<li><b>Header:</b> patient name, member ID, claim number, date of service, billed codes and the denial reason code.</li>
+<li><b>Request:</b> one sentence asking the payer to overturn the denial and pay the claim.</li>
+<li><b>Why the claim is correct:</b> two or three short paragraphs that answer the specific denial reason, quoting the payer's policy criteria where possible.</li>
+<li><b>Evidence list:</b> what's attached and which page supports each point.</li>
+<li><b>Contact:</b> who to call with questions.</li>
+</ol>
+<p>Avoid generic letters. A reviewer who sees their own policy language matched to your documentation can approve quickly.</p>
+
+<h2>Step 6: track it, and learn from it</h2>
+<ul>
+<li>Keep a log of every appeal with the date sent, the deadline for a response and the outcome.</li>
+<li>Follow up when the payer's response window passes.</li>
+<li>If the first level fails, check whether a second level is worth it. Many payers have several levels of review.</li>
+<li>Review appeal outcomes monthly. If the same denial keeps coming back, fix the cause upstream, whether that's at the front desk, in documentation or in coding.</li>
+</ul>
+
+<h2>Make appeals part of the workflow</h2>
+<p>Appeals are easier when the note, the authorization and the claim already live in one place. In Arrow AI, denials are sorted by reason and come back with the note attached and a drafted appeal for your biller to review and edit. See the <a href="/platform/rcm">revenue cycle</a> or <a href="/try">open the claims screen in the demo</a>.</p>
+<p class="small muted">This article is general information, not legal, coding or billing advice. Check each payer's manual for its appeal process and deadlines.</p>
+"""),
+
+dict(
+slug="prior-authorization-workflow-small-practice",
+title="Prior authorization: a workflow that keeps care moving",
+seo_title="Prior authorization workflow for small medical practices",
+desc="How small practices can organize prior authorizations: knowing what needs one, building the request from the chart, tracking status, handling denials and what the new federal rules change.",
+date="2026-12-04", updated="2026-12-04", tag="Revenue cycle", image="family-medicine", minutes=8,
+related=["rcm", "ehr"],
+body="""
+<p>Prior authorization is one of the most common complaints in independent practice. Requests stall in fax queues, patients wait for care, and a missed authorization turns into a denied claim weeks later. You can't remove prior auth, but you can make it predictable with a clear workflow and one owner.</p>
+
+<h2>Know what needs authorization</h2>
+<p>Most of the pain starts with not knowing a request was needed. Keep a short, living list for your top payers:</p>
+<ul>
+<li>Procedures, imaging and tests that commonly require authorization in your specialty.</li>
+<li>Specialty and high-cost medications.</li>
+<li>Durable medical equipment and therapy visits beyond a set number.</li>
+<li>How each payer accepts requests: portal, electronic submission, phone or fax.</li>
+</ul>
+<p>Payers update their lists often, so review them at least quarterly and whenever a payer sends a policy update.</p>
+
+<h2>Catch it at ordering, not at billing</h2>
+<p>The best moment to start an authorization is when the order is placed. Build the check into scheduling and ordering so that anything on your list is flagged before the patient leaves, and the visit or procedure isn't booked until the request is in motion.</p>
+
+<h2>Build the request from the chart</h2>
+<p>Payers decide based on documentation. A strong request includes:</p>
+<ul>
+<li>Diagnosis codes and the requested procedure or medication codes.</li>
+<li>The clinical history that meets the payer's criteria: symptoms, duration, prior treatments tried and why they failed.</li>
+<li>Relevant results, imaging and specialist notes.</li>
+<li>The ordering provider's details and the planned date of service.</li>
+</ul>
+<p>Pull this from the visit note rather than retyping it. If the note doesn't contain the details the payer asks for, that's a documentation gap to fix in your templates.</p>
+
+<h2>Track every request in one place</h2>
+<p>A spreadsheet beats sticky notes, and a queue in your practice software beats a spreadsheet. For each request, track:</p>
+<ul>
+<li>Patient, payer, service and the date submitted.</li>
+<li>Status: submitted, pending, more information requested, approved or denied.</li>
+<li>The authorization number, the approved units or visits, and the expiration date.</li>
+<li>Who owns the next step.</li>
+</ul>
+<p>Check pending requests daily, and set a reminder before approvals expire so ongoing care isn't interrupted.</p>
+
+<h2>When a request is denied</h2>
+<ol>
+<li>Read the reason. A request is often denied because information was missing, not because the care isn't covered.</li>
+<li>Ask for a peer-to-peer review when the decision is clinical. A short call between your clinician and the payer's reviewer can resolve it.</li>
+<li>Resubmit with the missing documentation, or file an appeal within the payer's deadline.</li>
+<li>Tell the patient what's happening and what their options are, including paying out of pocket or an alternative treatment.</li>
+</ol>
+
+<h2>What the new federal rules change</h2>
+<p>The CMS Interoperability and Prior Authorization Final Rule (CMS-0057-F) applies to Medicare Advantage plans, Medicaid and CHIP programs and plans on the federal exchanges. Starting in 2026, those payers must generally decide urgent requests within 72 hours and standard requests within seven calendar days, and give a specific reason when they deny. Electronic prior authorization APIs follow in 2027. Commercial employer plans aren't covered by this rule, and some states have their own prior authorization laws, so check what applies to each payer you work with.</p>
+
+<h2>Give it an owner</h2>
+<p>Prior auth works best when one person owns the queue, with a backup. Clinicians document and order, the owner submits and follows up, and the front desk knows not to schedule until there's an approval. Arrow AI drafts prior auth requests from the chart, so the clinical details payers ask for come straight from the note. See the <a href="/platform/rcm">revenue cycle</a> and <a href="/platform/ehr">AI EHR</a>.</p>
+<p class="small muted">This article is general information, not legal or billing advice. Rules and payer requirements change, so confirm current requirements with each payer.</p>
+"""),
+
+dict(
+slug="reduce-patient-no-shows-playbook",
+title="How to reduce patient no-shows: a practical playbook",
+seo_title="How to reduce patient no-shows: a practice playbook",
+desc="Practical ways to cut no-shows and late cancellations: smarter reminders, easy rescheduling, waitlists, deposits for long visits and a fair policy patients understand.",
+date="2026-12-04", updated="2026-12-04", tag="Patient engagement", image="dermatology", minutes=7,
+related=["crm", "ai-assistant"],
+body="""
+<p>Every empty slot is lost revenue and a patient who didn't get care. No-shows are rarely about patients not caring. More often they forgot, couldn't get through on the phone to reschedule, or booked so far ahead that life got in the way. That means most no-shows can be reduced with better systems, not stricter rules.</p>
+
+<h2>Start by measuring</h2>
+<p>Pull your no-show and late-cancellation rates for the last three months, then break them down by visit type, provider, day of the week, how far ahead the visit was booked, and new versus established patients. The pattern usually tells you where to focus. Long-lead appointments and first visits are common trouble spots.</p>
+
+<h2>Send reminders people actually read</h2>
+<ul>
+<li><b>Use text first.</b> Most patients read texts quickly. Keep email and calls as backups for patients who prefer them.</li>
+<li><b>Time them well.</b> A reminder a few days ahead gives time to reschedule, and one the day before catches the forgetful.</li>
+<li><b>Ask for a reply.</b> "Reply C to confirm or R to reschedule" turns a reminder into a two-way conversation and tells you who's at risk.</li>
+<li><b>Include what matters:</b> date, time, location, parking, what to bring and any prep instructions.</li>
+</ul>
+<p>Keep reminders free of clinical details beyond what's needed. Our guide to <a href="/blog/hipaa-compliant-patient-texting-reactivation">HIPAA-compliant patient texting</a> covers consent and content.</p>
+
+<h2>Make rescheduling easier than not showing up</h2>
+<p>Patients who can't make it often skip the appointment because cancelling feels like a hassle. Let them reschedule from the reminder itself, by link or by reply, and answer the phone after hours with an AI agent that can move appointments. A rescheduled visit is far better than an empty slot.</p>
+
+<h2>Fill the gaps you can't prevent</h2>
+<ul>
+<li>Keep a waitlist for each provider and visit type.</li>
+<li>When a slot opens, offer it to waitlisted patients by text automatically.</li>
+<li>For providers with chronic no-show patterns, consider a limited number of strategic double-bookings for short visits.</li>
+</ul>
+
+<h2>Use deposits where they make sense</h2>
+<p>For long or high-value appointments, such as procedures, cosmetic treatments or extended new-patient visits, a deposit at booking or a card on file with a clear late-cancellation policy reduces no-shows. Explain the policy when booking, get the patient's agreement in writing, and apply it consistently. Check payer contracts and state rules before charging fees to insured patients.</p>
+
+<h2>Lower the barriers</h2>
+<ul>
+<li>Offer telehealth for visits that don't need an exam.</li>
+<li>Book follow-ups closer in, or schedule recall reminders instead of booking months ahead.</li>
+<li>Send intake forms before the visit so the first appointment feels easier.</li>
+<li>Ask patients who no-show why, kindly. Transport, childcare and work schedules are common reasons, and some have practical fixes.</li>
+</ul>
+
+<h2>Have a policy, and lead with kindness</h2>
+<p>A written no-show policy sets expectations. Apply it fairly, follow up after every missed visit with an easy way to rebook, and reserve stricter steps for repeated patterns. Patients who feel welcomed back usually come back.</p>
+
+<h2>Put it on autopilot</h2>
+<p>Arrow AI sends automatic reminders, keeps waitlists, and its voice and chat agents book, move and fill appointments around the clock, with every message on the same patient timeline. See the <a href="/platform/crm">patient CRM</a> and <a href="/platform/ai-assistant">AI assistant</a>, or <a href="/try">try the schedule in the demo</a>.</p>
+"""),
+
+dict(
+slug="questions-to-ask-before-signing-an-ehr-contract",
+title="Questions to ask before you sign an EHR contract",
+seo_title="EHR contract questions to ask before you sign",
+desc="Before you sign with a new EHR or practice platform, ask about data export, term and renewal, true total cost, the BAA, uptime, support, migration and what happens when you leave.",
+date="2026-12-04", updated="2026-12-04", tag="Switching", image="manager", minutes=8,
+related=["ehr", "rcm", "ops-finance"],
+body="""
+<p>The demo shows you what software does. The contract decides what it costs, how long you're committed and whether you can take your data with you. Practices that feel stuck with their current system usually signed a contract that made leaving hard. These are the questions to ask before you sign, so the next switch, if there ever is one, is on your terms.</p>
+
+<h2>Your data</h2>
+<ul>
+<li><b>Can we export all of our data, at any time, at no extra cost?</b> Ask what's included: demographics, notes, documents, results, balances, appointments and messages.</li>
+<li><b>In what format?</b> Structured formats such as CSV or standards-based exports are far more useful than thousands of PDFs.</li>
+<li><b>Is there a full export when we leave?</b> Certified EHRs must support exporting a patient's electronic health information, and federal information blocking rules limit unreasonable barriers. Get the export process for the whole practice in writing anyway.</li>
+<li><b>How long do we keep read-only access after cancelling?</b> You'll need old records for audits, records requests and claims still in flight.</li>
+</ul>
+
+<h2>Term, renewal and exit</h2>
+<ul>
+<li>How long is the initial term, and does it renew automatically?</li>
+<li>How much notice is needed to cancel, and is there an early termination fee?</li>
+<li>Can prices rise at renewal, and by how much?</li>
+<li>What happens to the contract if the vendor is acquired or discontinues the product?</li>
+</ul>
+
+<h2>The real total cost</h2>
+<p>Subscription price is only part of it. Ask for a written quote that includes:</p>
+<ul>
+<li>Per-provider, per-location or per-user fees, and who counts as a user.</li>
+<li>Implementation, training and data migration fees.</li>
+<li>Add-ons you'll need: e-prescribing, patient messaging, telehealth, AI features, payments, reporting.</li>
+<li>Usage-based charges, such as text messages, phone minutes, claims or payment processing.</li>
+<li>Interface fees for labs, imaging or other systems.</li>
+<li>Percentage-of-collections fees if billing services are bundled.</li>
+</ul>
+<p>Then add the cost of the other tools you'll still need alongside it. Our guide on <a href="/blog/how-many-software-tools-does-a-medical-practice-need">how many software tools a practice really needs</a> can help you count.</p>
+
+<h2>Privacy and security</h2>
+<ul>
+<li>Will you sign a Business Associate Agreement before we add any patient data?</li>
+<li>How is data encrypted, and where is it hosted?</li>
+<li>How do you handle access controls, audit logs and two-factor sign-in?</li>
+<li>How and when will you notify us of a security incident?</li>
+<li>For AI features: is patient data used to train models, and how long are audio and transcripts kept?</li>
+</ul>
+
+<h2>Reliability and support</h2>
+<ul>
+<li>Is there an uptime commitment, and what happens if it's missed?</li>
+<li>How do we reach support, during which hours, and how fast do they respond?</li>
+<li>Is training included for new staff after go-live?</li>
+<li>How are new features and changes announced?</li>
+</ul>
+
+<h2>Migration and go-live</h2>
+<ul>
+<li>Who moves our data, what's included and what does it cost?</li>
+<li>Can we check a trial import before go-live?</li>
+<li>Who trains our team, and how?</li>
+</ul>
+<p>Our <a href="/blog/switching-ehr-data-migration-plan">EHR data migration plan</a> walks through the switch itself.</p>
+
+<h2>Get it in writing</h2>
+<p>Promises made in a sales call only count if they're in the agreement. Ask for the contract, the BAA and the pricing in writing before you commit, and have counsel review anything unusual. At Arrow AI, a BAA is signed with every workspace before patient data is added, and data migration and training are free. See <a href="/pricing">pricing</a> and <a href="/switch">how switching works</a>.</p>
+<p class="small muted">This article is general information, not legal advice. Have qualified counsel review software agreements before you sign.</p>
+"""),
+
+dict(
+slug="collect-patient-balances-without-awkward-conversations",
+title="Collecting patient balances without awkward conversations",
+seo_title="How to collect patient balances: a practice guide",
+desc="As deductibles rise, patient balances are a bigger share of revenue. How to estimate costs up front, collect at the visit, send text-to-pay links, offer payment plans and stay friendly.",
+date="2026-12-04", updated="2026-12-04", tag="Revenue cycle", image="med-spa", minutes=7,
+related=["rcm", "crm"],
+body="""
+<p>With high-deductible plans now common, a growing share of what practices earn comes directly from patients, not insurers. Patient balances are also the hardest money to collect. Paper statements get ignored, phone calls feel uncomfortable, and every month a balance sits, the chance of collecting it drops. The fix is to make paying easy, clear and early.</p>
+
+<h2>Set expectations before the visit</h2>
+<ul>
+<li><b>Verify eligibility and benefits</b> before every visit so you know the copay, the remaining deductible and the coinsurance.</li>
+<li><b>Give an estimate.</b> Patients are much more likely to pay a bill they expected. For uninsured and self-pay patients, the No Surprises Act requires a good faith estimate for scheduled services.</li>
+<li><b>Share your financial policy</b> at booking and on intake forms, in plain language.</li>
+</ul>
+
+<h2>Collect at the visit</h2>
+<p>The easiest balance to collect is the one paid at check-in or check-out. Collect copays and known balances while the patient is there, and ask whether they'd like to keep a card on file for what insurance doesn't cover. Train the front desk with a short script so it feels routine, not awkward: "Your copay today is $40, and there's a $65 balance from your last visit. Would you like to take care of both now?"</p>
+
+<h2>Bill clearly and quickly after insurance pays</h2>
+<ul>
+<li>Send the patient's bill soon after the insurer's payment posts, while the visit is still fresh.</li>
+<li>Show what was billed, what insurance paid and why the patient owes the rest.</li>
+<li>Lead with a text that includes a secure payment link, and keep email and paper as backups.</li>
+<li>Make the link work on a phone with no login, and accept cards and digital wallets.</li>
+</ul>
+
+<h2>Offer payment plans</h2>
+<p>A patient who can't pay $600 today may happily pay $100 a month. Offer simple plans with automatic payments, written terms and no surprises. A plan that's actually paid beats a balance that's sent to collections.</p>
+
+<h2>Follow up in a friendly sequence</h2>
+<ol>
+<li>First bill by text with a payment link.</li>
+<li>A friendly reminder after a couple of weeks.</li>
+<li>A personal message offering a payment plan.</li>
+<li>A phone call from someone who can answer billing questions.</li>
+<li>Only then, a final notice and your collections policy, applied consistently.</li>
+</ol>
+<p>Keep billing messages free of clinical detail, and honor any patient's opt-out from texts.</p>
+
+<h2>Watch the numbers</h2>
+<ul>
+<li><b>Point-of-service collection rate:</b> how much is collected at the visit.</li>
+<li><b>Patient balance collection rate:</b> how much of what patients owe is ever collected.</li>
+<li><b>Patient A/R by age:</b> balances over 90 days need attention.</li>
+</ul>
+
+<h2>One balance, one place</h2>
+<p>Collections get easier when the front desk, the biller and the patient all see the same balance. Arrow AI keeps claims, patient balances, payment links, cards on file and payment plans on one patient record, and balance reminders go out by text from the same inbox your team already uses. See the <a href="/platform/rcm">revenue cycle</a> and the <a href="/platform/crm">patient CRM</a>.</p>
+<p class="small muted">This article is general information, not legal or financial advice. Check federal and state rules, and your payer contracts, before changing billing or collection policies.</p>
+"""),
+
+dict(
+slug="practice-owner-monthly-dashboard-kpis",
+title="The practice owner's monthly dashboard: 10 numbers to watch",
+seo_title="Medical practice KPIs: 10 numbers owners should track",
+desc="The ten numbers that tell a practice owner how the business is really doing, from visits and collections to denials, no-shows, A/R and overhead, and how to review them each month.",
+date="2026-12-04", updated="2026-12-04", tag="Practice operations", image="manager", minutes=7,
+related=["ops-finance", "rcm", "ai-assistant"],
+body="""
+<p>Most practice owners know how busy they feel. Fewer know, month to month, how the business is actually doing. That's usually not for lack of interest. The numbers live in the EHR, the billing system, the bank and a spreadsheet, and pulling them together takes hours nobody has. A short, consistent dashboard fixes that.</p>
+<p>Here are ten numbers worth reviewing every month. You don't need all of them on day one. Start with five, and add the rest as the habit sticks.</p>
+
+<h2>Volume and access</h2>
+<h3>1. Visits per provider per day</h3>
+<p>The simplest measure of capacity. Track it by provider and visit type, and watch for drift.</p>
+<h3>2. New patients</h3>
+<p>New patients per month, and where they came from. A practice that stops adding new patients slowly shrinks.</p>
+<h3>3. No-show and late-cancellation rate</h3>
+<p>Empty slots are revenue you can't recover. See our <a href="/blog/reduce-patient-no-shows-playbook">no-show playbook</a> for ways to bring this down.</p>
+<h3>4. Time to next available appointment</h3>
+<p>If patients wait weeks for a visit, some go elsewhere. It's also an early sign you're ready to add a provider.</p>
+
+<h2>Revenue cycle</h2>
+<h3>5. Net collection rate</h3>
+<p>What you collected as a share of what you were contractually owed after adjustments. It shows how much of the money you earned actually arrives.</p>
+<h3>6. Days in accounts receivable</h3>
+<p>How long, on average, it takes to get paid. Rising days in A/R often signal a billing backlog or a payer problem.</p>
+<h3>7. Denial rate and clean claim rate</h3>
+<p>The share of claims denied, and the share accepted on first pass. Break denials down by reason so you know where to fix them. Our <a href="/blog/reduce-claim-denials-checklist">denials checklist</a> covers the usual culprits.</p>
+<h3>8. Patient balances collected</h3>
+<p>How much of what patients owe gets collected, and how much is collected at the visit. See our guide to <a href="/blog/collect-patient-balances-without-awkward-conversations">collecting patient balances</a>.</p>
+
+<h2>The business</h2>
+<h3>9. Overhead ratio</h3>
+<p>Operating expenses as a share of collections, with the biggest lines broken out: staff, rent, supplies and software. Watch the trend more than any single month.</p>
+<h3>10. Revenue per visit and per provider</h3>
+<p>Collections divided by visits, and by provider. For cash-pay clinics, include memberships, packages and product sales so you see the full picture of what each patient relationship is worth.</p>
+
+<h2>How to run the monthly review</h2>
+<ol>
+<li><b>Same day, same format.</b> Pick a day early in the month and look at the same numbers in the same order every time.</li>
+<li><b>Compare to trend, not perfection.</b> Look at this month against the last six to twelve. Benchmarks vary widely by specialty and payer mix.</li>
+<li><b>Pick one or two actions.</b> A dashboard is only useful if it changes something. Choose the number that worries you most and assign an owner to it.</li>
+<li><b>Share it with the team.</b> Front desk, billing and clinicians each move different numbers. Showing them the results builds ownership.</li>
+</ol>
+
+<h2>Stop building it by hand</h2>
+<p>When charting, billing, messaging and spending live in one system, the dashboard builds itself. Arrow AI shows a live P&L by provider and location, and its AI assistant answers plain-language questions across patients, schedule, claims, payments and spend, like "which visit types had the most denials last month?" See <a href="/platform/ops-finance">operations and finance</a> or <a href="/try">open the owner view in the demo</a>.</p>
 """),
 ]
