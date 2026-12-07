@@ -5,10 +5,11 @@ const { chromium } = require('playwright');
 // PNGs go to /tmp/ariya-cap; capture_app.py writes the WebP sizes into website/img/app/.
 const B = process.env.ARIYA_APP || 'http://localhost:3100';
 const OUT = '/tmp/ariya-cap';
+const SPEC = process.env.SPEC || '';  // practice type to capture (e.g. dermatology); its files are named <screen>--<type>
 require('fs').mkdirSync(OUT, { recursive: true });
 const sizes = {d:[1512,956,2], t:[1376,1008,2], m:[402,812,3], i:[1600,874,2.8], s:[1600,874,3.2]};  // device screen minus the menu or status bar capture_app.py draws
 const shots = {
-  today:['/'], chart:['/patients/pt9'], schedule:['/schedule'], inbox:['/inbox', async p => { const sp = p.locator('select.sort-pick').first(); if (await sp.count()) { await sp.selectOption('newest'); await p.waitForTimeout(400); } if (p.viewportSize().width < 500) return; const t = p.locator('text=Tamara Diaz').first(); if (await t.count()) { await t.scrollIntoViewIfNeeded(); }; const t2 = (await t.count()) ? t : p.locator('text=Josephine Rossi').first(); if (await t2.count()) { await t2.click(); await p.waitForTimeout(700); await p.evaluate(()=>document.querySelectorAll('*').forEach(e=>{if(e.scrollTop)e.scrollTop=0})); } }], rcm:['/rcm'], crm:['/crm'],
+  today:['/'], chart:['/patients/pt11', async p => { const t = p.getByRole('tab',{name:/Chart/}).first(); if (await t.count()) { await t.click(); await p.waitForTimeout(900); } const n = p.getByText(/New patient · Sep 30/).first(); if (await n.count()) { await n.click(); await p.waitForTimeout(900); } }], schedule:['/schedule'], inbox:['/inbox', async p => { const sp = p.locator('select.sort-pick').first(); if (await sp.count()) { await sp.selectOption('newest'); await p.waitForTimeout(400); } if (p.viewportSize().width < 500) return; const t = p.locator('text=Tamara Diaz').first(); if (await t.count()) { await t.scrollIntoViewIfNeeded(); }; const t2 = (await t.count()) ? t : p.locator('text=Josephine Rossi').first(); if (await t2.count()) { await t2.click(); await p.waitForTimeout(700); await p.evaluate(()=>document.querySelectorAll('*').forEach(e=>{if(e.scrollTop)e.scrollTop=0})); } }], rcm:['/rcm'], crm:['/crm'],
   pharmacy:['/pharmacy'], results:['/results'], reminders:['/schedule?tab=reminders'], book:['/portal?tab=book'], finance:['/finance'], owner:['/owner', async p => { await p.mouse.wheel(0, 400); await p.waitForTimeout(3200); await p.evaluate(()=>window.scrollTo(0,0)); await p.waitForTimeout(300); }],
   visit:['/', async p => { await p.locator('a[href^="/visit/"]').first().click(); await p.waitForURL(/visit/); await p.waitForTimeout(1500); await p.getByRole('button',{name:/^Start/}).first().click(); await p.waitForTimeout(11000); await p.getByRole('button',{name:/Finish/}).first().click(); await p.waitForTimeout(7000); await p.evaluate(()=>window.scrollTo(0,0)); }],
   ask:['/', async p => { await p.keyboard.press('Control+j'); await p.waitForTimeout(600); await p.getByRole('button',{name:'Which claims were denied and how do we fix them?'}).click(); await p.waitForTimeout(6000); }],
@@ -25,8 +26,8 @@ const only = process.argv[2] && process.argv[2] !== 'all' ? process.argv[2] : nu
     for (const [name,[path,act]] of Object.entries(shots)) {
       if (only && name!==only) continue;
       if (name==='surgery') await p.clock.setFixedTime(new Date('2026-12-03T10:20:00'));
-      try { await p.goto(B+path,{waitUntil:'networkidle'}); await p.waitForTimeout(800); if (act) await act(p);
-        await p.screenshot({path:`${OUT}/${name}-${k}.png`}); } catch(e){ console.log('err',name,k,e.message.slice(0,120)); }
+      try { await p.goto(B+path+(SPEC && name!=='surgery' ? (path.includes('?')?'&':'?')+'specialty='+SPEC : ''),{waitUntil:'networkidle'}); await p.waitForTimeout(800); if (act) await act(p);
+        await p.screenshot({path:`${OUT}/${name}${SPEC?'--'+SPEC:''}-${k}.png`}); } catch(e){ console.log('err',name,k,e.message.slice(0,120)); }
     }
     await ctx.close();
   }

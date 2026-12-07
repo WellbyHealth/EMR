@@ -2,13 +2,14 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import { useStore } from "@/lib/store";
 import { useDialog } from "@/lib/useDialog";
 import { SPECIALTY_LIST, SPECIALTIES } from "@/lib/specialties";
 import type { SpecialtyId } from "@/lib/types";
 import { Icon } from "./Icon";
 import { AskDrawer } from "./AskDrawer";
+import { CommandBar, GO, useRecentPatient } from "./CommandBar";
 import { Avatar } from "./ui";
 import { BrandIcon, BrandLogo } from "@/components/Brand";
 
@@ -19,8 +20,8 @@ export function Shell({ children }: { children: React.ReactNode }) {
   const [menu, setMenu] = useState(false);
   // On phones and tablets the menu opens as a drawer, so it behaves like a dialog while open.
   const menuRef = useDialog<HTMLElement>(() => setMenu(false), menu);
-  const [q, setQ] = useState("");
-  const [hl, setHl] = useState(0);
+  const [cmd, setCmd] = useState(false);
+  useRecentPatient();
   const cfg = SPECIALTIES[specialty];
   const unread = data.threads.filter((t) => t.status === "open" && t.unread).length;
   const denied = data.claims.filter((c) => c.status === "denied").length;
@@ -36,43 +37,63 @@ export function Shell({ children }: { children: React.ReactNode }) {
     });
   });
   useEffect(() => {
+    let gAt = 0;
     const onKey = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
         e.preventDefault();
-        document.getElementById("gsearch")?.focus();
+        setCmd((v) => !v);
+        return;
       }
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "j") {
         e.preventDefault();
         setAskOpen(true);
+        return;
+      }
+      // "g" then a letter jumps to a screen, outside text fields.
+      const t = e.target as HTMLElement;
+      if (e.metaKey || e.ctrlKey || e.altKey || t.closest("input, textarea, select, [contenteditable=true], [role=dialog]")) return;
+      if (e.key === "g") { gAt = Date.now(); return; }
+      if (Date.now() - gAt < 1200) {
+        const hit = GO.find((x) => x.key === e.key.toLowerCase());
+        gAt = 0;
+        if (hit) { e.preventDefault(); router.push(hit.href); }
       }
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [setAskOpen]);
+  }, [setAskOpen, router]);
 
-  const results = useMemo(() => {
-    const s = q.trim().toLowerCase();
-    if (!s) return [];
-    return data.patients.filter((p) => p.name.toLowerCase().includes(s) || p.pet?.owner.toLowerCase().includes(s) || p.phone.includes(s)).slice(0, 6);
-  }, [q, data.patients]);
-
-  // Grouped by the job someone is doing, in the order they reach for it during a day.
+  // Three groups in the order a day runs: the work that needs me, the people I care for, the practice as a business.
+  // Setup and demo tools live in the workspace menu at the top, not beside daily work.
   const nav: { href: string; label: string; icon: string; badge?: number; group?: string }[] = [
-    { href: "/", label: "Today", icon: "today", group: "Daily" },
+    { href: "/", label: "Today", icon: "today", group: "Work" },
     { href: "/inbox", label: "Inbox", icon: "inbox", badge: unread },
     { href: "/schedule", label: "Schedule", icon: "schedule" },
-    { href: "/patients", label: cfg.kind === "vet" ? "Patients & owners" : cfg.patientWord === "client" ? "Clients" : "Patients", icon: "patients", group: "Care" },
+    { href: "/patients", label: cfg.kind === "vet" ? "Patients & owners" : cfg.patientWord === "client" ? "Clients" : "Patients", icon: "patients", group: "Patients" },
     ...(data.asc ? [{ href: "/surgery", label: "Surgery", icon: "eye", badge: data.asc.cases.filter((c) => c.claim === "waiting" && !c.opNote?.signedAt && (c.stage === "pacu" || c.stage === "discharged")).length || undefined }] : []),
-    { href: "/results", label: "Lab results", icon: "lab", badge: (data.labs ?? []).filter((l) => l.status === "resulted").length || undefined },
+    { href: "/results", label: "Results", icon: "lab", badge: (data.labs ?? []).filter((l) => l.status === "resulted").length || undefined },
     { href: "/pharmacy", label: cfg.kind === "vet" ? "Pharmacy & store" : "Rx & dispensary", icon: "pharmacy" },
-    { href: "/rcm", label: isRcm ? "Billing & RCM" : "Payments", icon: "rcm", badge: isRcm ? denied : undefined, group: "Money" },
-    { href: "/finance", label: "Ops & finance", icon: "finance", badge: approve },
-    { href: "/crm", label: "Growth & CRM", icon: "crm", group: "Grow" },
+    { href: "/rcm", label: isRcm ? "Billing" : "Payments", icon: "rcm", badge: isRcm ? denied : undefined, group: "Practice" },
+    { href: "/finance", label: "Finance", icon: "finance", badge: approve },
+    { href: "/crm", label: "Growth", icon: "crm" },
     { href: "/owner", label: "Owner view", icon: "owner" },
-    { href: "/settings", label: "Integrations", icon: "settings", group: "Setup" },
+  ];
+  const setup = [
+    { href: "/settings", label: "Integrations", icon: "settings" },
     { href: "/portal", label: "Patient app preview", icon: "phoneapp" },
     { href: "/onboarding", label: "New practice setup", icon: "spark" },
   ];
+  const [ws, setWs] = useState(false);
+  useEffect(() => {
+    if (!ws) return;
+    const close = (e: MouseEvent | KeyboardEvent) => {
+      if (e instanceof KeyboardEvent ? e.key === "Escape" : !(e.target as Element).closest?.(".wsp")) setWs(false);
+    };
+    document.addEventListener("mousedown", close);
+    document.addEventListener("keydown", close);
+    return () => { document.removeEventListener("mousedown", close); document.removeEventListener("keydown", close); };
+  }, [ws]);
+  useEffect(() => { setWs(false); }, [path]);
 
   const on = (href: string) => (href === "/" ? path === "/" : path.startsWith(href));
   // The patient app and onboarding are full-screen experiences without the staff navigation.
@@ -98,17 +119,26 @@ export function Shell({ children }: { children: React.ReactNode }) {
           <button className="btn ghost sm menu-btn" onClick={() => setMenu(false)} aria-label="Close menu"><Icon name="close" /></button>
         </div>
         <button className="btn ghost sm rail-btn" onClick={() => setMenu(true)} aria-label="Expand menu" title="Practice type and full menu"><Icon name="menu" /></button>
-        <div className="spec">
-          <label htmlFor="spec">Practice type</label>
-          <select id="spec" value={specialty} onChange={(e) => { setSpecialty(e.target.value as SpecialtyId); router.push("/"); }}>
-            {SPECIALTY_LIST.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}
-          </select>
-          <div className="pr">{data.practice}</div>
+        <div className="wsp">
+          <button className="wsp-btn" onClick={() => setWs((v) => !v)} aria-expanded={ws} aria-haspopup="true">
+            <span className="wsp-txt"><span className="wsp-name">{data.practice}</span><span className="wsp-type">{cfg.name}</span></span>
+            <Icon name="chevron" size={14} />
+          </button>
+          {ws && (
+            <div className="wsp-menu" role="menu">
+              <div className="spec">
+                <label htmlFor="spec">Practice type</label>
+                <select id="spec" value={specialty} onChange={(e) => { setSpecialty(e.target.value as SpecialtyId); router.push("/"); }}>
+                  {SPECIALTY_LIST.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}
+                </select>
+              </div>
+              {setup.map((n) => (
+                <Link key={n.href} href={n.href} role="menuitem" onClick={() => { setWs(false); setMenu(false); }}><Icon name={n.icon} size={16} /> {n.label}</Link>
+              ))}
+            </div>
+          )}
         </div>
         <nav className="nav" aria-label="Modules">
-          <a href="#" role="button" className="ask-row" title="Ask Arrow" aria-label="Ask Arrow" onClick={(e) => { e.preventDefault(); setMenu(false); setAskOpen(true); }}>
-            <Icon name="ask" /> <span className="lbl">Ask Arrow</span> <span className="tiny muted kbd" style={{ marginLeft: "auto" }}>⌘J</span>
-          </a>
           {nav.map((n) => (
             <div key={n.href} className={n.group ? "grp" : undefined}>
               {n.group && <h5>{n.group}</h5>}
@@ -129,37 +159,11 @@ export function Shell({ children }: { children: React.ReactNode }) {
       <div className="main">
         <header className="top">
           <button className="btn ghost sm menu-btn" onClick={() => setMenu(true)} aria-label="Open menu"><Icon name="menu" /></button>
-          <div className="search">
+          <button className="search cmdk-open" onClick={() => setCmd(true)} aria-label="Search and commands" aria-keyshortcuts="Meta+K">
             <Icon name="search" />
-            <input
-              id="gsearch"
-              placeholder={`Search ${cfg.kind === "vet" ? "pets and owners" : cfg.patientWord + "s"}…`}
-              value={q}
-              onChange={(e) => { setQ(e.target.value); setHl(0); }}
-              onKeyDown={(e) => {
-                if (e.key === "ArrowDown") setHl((h) => Math.min(h + 1, results.length - 1));
-                if (e.key === "ArrowUp") setHl((h) => Math.max(h - 1, 0));
-                if (e.key === "Enter" && results[hl]) { router.push(`/patients/${results[hl].id}`); setQ(""); }
-                if (e.key === "Escape") setQ("");
-              }}
-              onBlur={() => setTimeout(() => setQ(""), 150)}
-              aria-label="Search"
-            />
+            <span className="ph">Search {cfg.kind === "vet" ? "pets and owners" : cfg.patientWord + "s"}, screens, actions…</span>
             <span className="kbd tiny muted">⌘K</span>
-            {results.length > 0 && (
-              <div className="results">
-                {results.map((p, i) => (
-                  <Link key={p.id} href={`/patients/${p.id}`} className={i === hl ? "hl" : ""} onClick={() => setQ("")}>
-                    <Avatar name={p.name} />
-                    <div>
-                      <div className="b">{p.name}</div>
-                      <div className="tiny muted">{p.pet ? `${p.pet.breed} · Owner ${p.pet.owner}` : `${p.age} · ${p.payer}`}</div>
-                    </div>
-                  </Link>
-                ))}
-              </div>
-            )}
-          </div>
+          </button>
           <div className="grow" />
           <span className="pill warn demo-pill" title="This is a demo with fictional sample data. Don't enter real patient information.">Demo<span className="demo-more"> · sample data</span></span>
           <button className="btn peri" onClick={() => setAskOpen(true)} aria-label="Ask Arrow">
@@ -181,6 +185,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
           <span>More</span>
         </button>
       </nav>
+      <CommandBar open={cmd} onClose={() => setCmd(false)} />
       <AskDrawer />
       <Toast />
     </div>

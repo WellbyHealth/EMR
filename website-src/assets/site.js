@@ -11,16 +11,18 @@ const alertBox = (form, text) => { let p = form.querySelector('.form-err'); if (
   // mega menus
   const hdr = document.querySelector('.hdr');
   const btns = [...document.querySelectorAll('[data-mega]')];
-  const closeAll = () => btns.forEach(b => { b.setAttribute('aria-expanded', 'false'); document.getElementById(b.dataset.mega).classList.remove('open'); });
+  const closeAll = () => btns.forEach(b => { b.dataset.hov = ''; b.setAttribute('aria-expanded', 'false'); document.getElementById(b.dataset.mega).classList.remove('open'); });
   btns.forEach(b => {
     b.addEventListener('click', e => {
       e.stopPropagation();
+      // a hover already opened it: the click that follows keeps it open instead of toggling it shut
+      if (b.dataset.hov === '1') { b.dataset.hov = ''; return; }
       const open = b.getAttribute('aria-expanded') === 'true';
       closeAll();
       if (!open) { b.setAttribute('aria-expanded', 'true'); document.getElementById(b.dataset.mega).classList.add('open'); }
     });
     if (matchMedia('(hover:hover) and (min-width:921px)').matches) {
-      b.addEventListener('mouseenter', () => { closeAll(); b.setAttribute('aria-expanded', 'true'); document.getElementById(b.dataset.mega).classList.add('open'); });
+      b.addEventListener('mouseenter', () => { closeAll(); b.dataset.hov = '1'; b.setAttribute('aria-expanded', 'true'); document.getElementById(b.dataset.mega).classList.add('open'); });
     }
   });
   document.querySelectorAll('.mega').forEach(m => m.addEventListener('click', e => e.stopPropagation()));
@@ -183,6 +185,23 @@ const alertBox = (form, text) => { let p = form.querySelector('.form-err'); if (
     root.style.setProperty('--stk-d', D / 1000 + 's');
     items.forEach((it, i) => it.querySelector('button').addEventListener('click', () => { auto = false; pick(i, false); }));
     new IntersectionObserver(([e]) => { vis = e.isIntersecting; if (vis) pick(cur, true); else { clearTimeout(t); items[cur].classList.remove('run'); } }, { threshold: .35 }).observe(root);
+    // sticky scroll version (home): the page scroll picks the layer, no timer
+    const sec = root.closest('.stk-scroll');
+    if (sec && !RMs) {
+      const wideS = matchMedia('(min-width:901px)');
+      const onScroll = () => {
+        if (!wideS.matches) return;
+        auto = false;
+        const r = sec.getBoundingClientRect(), span = r.height - innerHeight;
+        const p = Math.min(.999, Math.max(0, -r.top / span));
+        const i = Math.floor(p * items.length);
+        if (i !== cur) pick(i, false);
+      };
+      addEventListener('scroll', onScroll, { passive: true }); onScroll();
+      items.forEach((it, i) => it.querySelector('button').addEventListener('click', () => {
+        if (!wideS.matches) return; const r = sec.getBoundingClientRect();
+        scrollTo({ top: scrollY + r.top + (r.height - innerHeight) * (i + .5) / items.length, behavior: 'smooth' }); }));
+    }
   });
   document.querySelectorAll('[data-layers]').forEach(root => {
     const items = [...root.querySelectorAll('.lay-i')], screens = [...root.querySelectorAll('.lay-s')];
@@ -572,4 +591,67 @@ document.querySelectorAll('[data-agents]').forEach(el => {
   };
   addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(set); }, { passive: true });
   addEventListener('resize', set); set();
+})();
+// manifesto: each beat's statement lights up word by word as it crosses the viewport, then its paragraph fades in
+(() => {
+  const beats = [...document.querySelectorAll('[data-mf]')];
+  if (!beats.length) return;
+  const RMf = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const all = () => beats.forEach(b => { b.querySelectorAll('.mf-s span').forEach(w => w.style.setProperty('--o', 1)); b.style.setProperty('--pp', 1); });
+  if (RMf) return all();
+  const parts = beats.map(b => [b, [...b.querySelectorAll('.mf-s span')]]);
+  let raf = 0;
+  const tick = () => {
+    raf = 0; const vh = innerHeight;
+    parts.forEach(([b, ws]) => {
+      const s = b.querySelector('.mf-s').getBoundingClientRect(), n = ws.length;
+      const p = Math.min(1, Math.max(0, (vh * .9 - s.top) / (vh * .5)));
+      ws.forEach((w, i) => w.style.setProperty('--o', Math.min(1, Math.max(.14, (p * (n + 2) - i) / 2))));
+      b.style.setProperty('--pp', p >= .95 ? 1 : 0);
+    });
+  };
+  addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(tick); }, { passive: true });
+  addEventListener('resize', () => { if (!raf) raf = requestAnimationFrame(tick); });
+  tick();
+})();
+
+/* home hero zoom: scroll progress through .lz drives --p (window grows from tilted to full size), then cards arrive */
+(function(){
+  var lz = document.querySelector('[data-lz]'); if (!lz) return;
+  var st = lz.querySelector('.lz-pin'), tag = lz.querySelector('.lz-tag'), cards = [].slice.call(lz.querySelectorAll('.lz-card'));
+  var mq = matchMedia('(min-width: 901px) and (prefers-reduced-motion: no-preference)');
+  var at = [.42, .55, .68, .8], ticking = false;
+  function upd(){
+    ticking = false;
+    if (!mq.matches) { st.style.setProperty('--p', 1); st.style.setProperty('--ph', 1); cards.forEach(function(c){ c.classList.add('on'); }); return; }
+    var r = lz.getBoundingClientRect(), span = lz.offsetHeight - innerHeight;
+    var t = Math.min(1, Math.max(0, (-r.top + innerHeight * .55) / (span + innerHeight * .55)));
+    var p = Math.min(1, t / .45), e = 1 - Math.pow(1 - p, 3);
+    st.style.setProperty('--p', e.toFixed(4)); st.style.setProperty('--th', (tag.offsetHeight + 40) + 'px');
+    st.style.setProperty('--ph', Math.min(1, Math.max(0, (t - .3) / .2)).toFixed(3));
+    cards.forEach(function(c, i){ c.classList.toggle('on', t >= at[i]); });
+  }
+  function req(){ if (!ticking) { ticking = true; requestAnimationFrame(upd); } }
+  addEventListener('scroll', req, {passive: true}); addEventListener('resize', req); upd();
+})();
+
+/* everything moves into one system: chips fly into the ring once the stage is on screen */
+(function(){
+  var ig = document.querySelector('[data-ig]'); if (!ig) return;
+  if (!('IntersectionObserver' in window)) { ig.classList.add('on'); return; }
+  var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting) { ig.classList.add('on'); io.disconnect(); } }); }, {threshold: .35});
+  io.observe(ig.querySelector('.ig-stage'));
+})();
+
+/* new way grid: a soft ripple follows the pointer across the feature cells */
+(function(){
+  var g = document.querySelector('.lp-new-fit .pg'); if (!g || matchMedia('(hover: none)').matches) return;
+  var cells = [].slice.call(g.querySelectorAll('.pg-c'));
+  g.addEventListener('mousemove', function(ev){
+    cells.forEach(function(c){
+      var r = c.getBoundingClientRect(), dx = ev.clientX - (r.left + r.width / 2), dy = ev.clientY - (r.top + r.height / 2);
+      c.classList.toggle('rip', Math.hypot(dx, dy) < r.width * 1.1);
+    });
+  });
+  g.addEventListener('mouseleave', function(){ cells.forEach(function(c){ c.classList.remove('rip'); }); });
 })();

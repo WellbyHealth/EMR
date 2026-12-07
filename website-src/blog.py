@@ -5,6 +5,58 @@ Bodies are plain HTML with h2/h3/p/ul/ol so the generator can build a table of c
 
 POSTS = [
 dict(
+slug="practice-ai-last-mile-not-the-model",
+title="The last mile of practice AI isn't the model",
+seo_title="Why AI stalls in medical practices, and how to fix it",
+desc="AI models keep getting better, yet most practices still chart late and chase claims by hand. The gap is in the workflow, the data and the rollout. Here's how to close it.",
+date="2026-12-07", updated="2026-12-07", tag="Clinical AI", image="hero", minutes=7,
+related=["ai-assistant", "ehr", "rcm"],
+body="""
+<p>Every few months a new AI model arrives that writes better, reasons better and costs less than the last one. Practice owners hear about it at conferences, from vendors and from their own clinicians. And yet, walk into most independent practices on a Tuesday evening and the picture hasn't changed much. Notes are still being finished after dinner. Claims still bounce for a missing modifier. The front desk still spends the morning on the phone.</p>
+<p>That isn't because the models aren't good enough. It's because the hard part of AI in a practice was never the model. It's everything between the model and the work: the records it can't see, the steps it can't take, and the rollout nobody owns.</p>
+
+<h2>Better models, same Tuesday</h2>
+<p>This pattern isn't unique to healthcare. In 2025, MIT's NANDA initiative <a href="https://campustechnology.com/articles/2025/08/26/mit-report-most-organizations-see-no-business-return-on-gen-ai-investments.aspx" rel="noopener">reported</a> that around 95% of the enterprise generative AI pilots it studied had no measurable effect on the bottom line. The researchers didn't blame model quality. They pointed to tools that didn't fit into how work actually gets done.</p>
+<p>A practice feels the same gap at a smaller scale. A clinician can try a brilliant AI tool on Monday and be back to old habits by Friday, not because the tool was wrong, but because using it added a step instead of removing one.</p>
+
+<h2>Where AI stalls inside a practice</h2>
+<h3>The note stops at the edge of the app</h3>
+<p>A standalone scribe can write an excellent note. Then someone copies it into the EHR, re-enters the diagnosis codes in billing, and types the follow-up into the scheduling tool. The AI saved ten minutes of typing and created five minutes of copying. The clinician notices the copying.</p>
+<h3>The AI can't see what it needs to act</h3>
+<p>An AI agent answering the phone can only book the right visit if it knows your visit types, your provider preferences, the patient's balance and whether their insurance is active. When those facts live in four systems, the agent either guesses or hands the call back to a person. Either way, the front desk is still on the phone.</p>
+<h3>The rules live in people's heads</h3>
+<p>Every practice runs on unwritten rules: which patients need a deposit, which visits need a nurse call first, which payer always wants a specific modifier. A model can follow rules perfectly well. It just can't follow rules nobody has written down.</p>
+<h3>Nobody owns the change</h3>
+<p>Software vendors often hand over a login and a help center. The practice manager is expected to configure templates, train the team and fix what breaks, on top of running the practice. When the rollout stalls, the AI quietly becomes one more tool nobody uses.</p>
+
+<h2>Why we built Arrow around the work, not the model</h2>
+<p>Arrow uses strong, current AI models, and we'll keep upgrading them as better ones arrive. But the model is the part we worry about least. We built Arrow around the idea that AI only helps a practice when it lives where the work happens, and when someone takes responsibility for getting it there.</p>
+<h3>One record the AI can read and write</h3>
+<p>Arrow holds the chart, the schedule, patient messages, claims, payments and the practice's spending in one place. So when the scribe drafts a note, the codes flow to the claim without re-entry. When a patient texts to reschedule, the conversation sits on the same timeline as their visits and balance. And when you ask a plain-language question like "who owes over $200 and is coming in next week?", the assistant can answer it, because the answer isn't split across ten tools.</p>
+<h3>AI that finishes the task</h3>
+<p>Drafting text is the easy half. Arrow's AI is built to take the next step too: book and fill appointments through its voice and chat agents, turn an answer into a reminder campaign or a task list, and set up a workflow you describe in words. The clinician or staff member stays in charge of what gets signed, sent and billed.</p>
+<h3>We do the rollout with you</h3>
+<p>We migrate your patients, charts, documents, balances and appointments for you, at no cost. We train each role, from providers to the front desk to billing, before you see a patient on Arrow. You keep working in your current systems while we migrate, and your team checks the imported data with us before go-live. We also set up your visit types, templates and scheduling rules with you, so the AI works from the same rules your team does.</p>
+
+<h2>What closing the gap looks like on an ordinary day</h2>
+<p>Picture a three-provider family practice. Before, the AI scribe was a separate app. Notes were good, but codes were re-keyed, refills arrived by fax and phone, and the owner found out about denials weeks later. The problem wasn't the scribe. It was that the scribe's work stopped where the next tool began.</p>
+<p>On a single platform, the same visit plays out differently. The note is drafted during the visit and signed before the patient leaves. The codes are already on the claim. The follow-up is booked by text that afternoon. And the owner's morning briefing shows today's schedule gaps, balances to collect and claims at risk. None of that needed a better model. It needed the model to be connected to the rest of the practice.</p>
+
+<h2>Questions to ask before you buy any AI for your practice</h2>
+<ol>
+<li><b>Where does the output go?</b> If the answer involves copy and paste, count the minutes it costs per visit.</li>
+<li><b>What can the AI see?</b> Ask whether it has the schedule, the patient's balance and their coverage, or only the conversation in front of it.</li>
+<li><b>Can it take the next step?</b> A draft is useful. A booked appointment, a submitted claim or a sent reminder is better.</li>
+<li><b>Who does the rollout?</b> Ask who migrates your data, who trains your team and who you call when something doesn't fit.</li>
+<li><b>What happens when models improve?</b> You want a vendor that upgrades the AI underneath without making you change how you work.</li>
+</ol>
+
+<h2>The practices that pull ahead</h2>
+<p>AI models will keep getting better, and they'll be available to everyone. That makes the model the least defensible part of any practice's technology. The practices that pull ahead will be the ones whose AI is wired into the chart, the schedule and the revenue cycle, and whose teams were brought along properly when it arrived.</p>
+<p>If you want to see what that looks like on your own workflows, <a href="/try">try the interactive demo</a> or <a href="/demo">book a 30-minute walkthrough</a>, and we'll show you how we'd move your practice over.</p>
+"""),
+
+dict(
 slug="how-many-software-tools-does-a-medical-practice-need",
 title="How many software tools does a medical practice really need?",
 seo_title="How many software tools does a medical practice need?",

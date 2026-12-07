@@ -1,5 +1,7 @@
 import type { Metadata, Viewport } from "next";
+import { Inter, Inter_Tight } from "next/font/google";
 import "./brand-tokens.css";
+import "./tokens.css";
 import "./globals.css";
 import { StoreProvider } from "@/lib/store";
 import { Shell } from "@/components/Shell";
@@ -11,20 +13,23 @@ const host =
   (process.env.VERCEL_ENV === "production" && process.env.VERCEL_PROJECT_PRODUCTION_URL) ||
   process.env.VERCEL_BRANCH_URL ||
   process.env.VERCEL_URL;
+// Fonts are self-hosted at build time: no request to Google when the app loads.
+const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
+const interTight = Inter_Tight({ subsets: ["latin"], weight: ["500", "600"], variable: "--font-inter-tight", display: "swap" });
 const DESCRIPTION = "Charting with an AI scribe, scheduling, inbox, billing, payments and growth in one app. Prototype running on sample data.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(host ? `https://${host}` : "http://localhost:3000"),
-  title: { default: "Arrow", template: "%s · Arrow" },
+  title: { default: "Arrow AI", template: "%s · Arrow AI" },
   description: DESCRIPTION,
-  applicationName: "Arrow",
+  applicationName: "Arrow AI",
   robots: { index: false, follow: false },
-  openGraph: { type: "website", siteName: "Arrow", title: "Arrow: your whole practice, under one roof", description: DESCRIPTION },
-  twitter: { card: "summary_large_image", title: "Arrow: your whole practice, under one roof", description: DESCRIPTION },
+  openGraph: { type: "website", siteName: "Arrow AI", title: "Arrow AI: your whole practice, under one roof", description: DESCRIPTION },
+  twitter: { card: "summary_large_image", title: "Arrow AI: your whole practice, under one roof", description: DESCRIPTION },
   icons: {
-    apple: [{ url: "/icons/apple-touch-icon.png?v=arrow2", sizes: "180x180" }],
+    apple: [{ url: "/icons/apple-touch-icon.png?v=arrow5", sizes: "180x180" }],
   },
-  appleWebApp: { capable: true, title: "Arrow", statusBarStyle: "default" },
+  appleWebApp: { capable: true, title: "Arrow AI", statusBarStyle: "default" },
   formatDetection: { telephone: false, email: false, address: false },
 };
 
@@ -32,13 +37,7 @@ export const viewport: Viewport = { width: "device-width", initialScale: 1, view
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
-        {/* eslint-disable-next-line @next/next/no-page-custom-font */}
-        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@500;600&display=swap" rel="stylesheet" />
-      </head>
+    <html lang="en" className={`${inter.variable} ${interTight.variable}`}>
       <body>
         <StoreProvider>
           <Shell>{children}</Shell>

@@ -5,13 +5,14 @@ capture_app.cjs captures the screens from the Arrow app with its built-in fictio
 capture_app.py composites them into the bezels in website-src/bezels/ and writes website/img/app/.
 Each image is a finished device with the screen inside, on a transparent background.
 """
+import os
 from html import escape as E
 
 # capture viewport and the widths written to /img/app/<name>-<kind>-<w>.webp
 # composited image size and the widths written to /img/app/<name>-<kind>-<w>.webp
 KIND = {"d": (3664, 2245, (1600, 960)), "t": (2936, 2249, (1200, 720)), "m": (1318, 2717, (600, 390)),
         "i": (4718, 3976, (1400, 900)), "s": (5357, 4115, (1400, 900)),
-        "web": (3024, 1912, (1600, 960)), "mob": (1206, 2436, (600, 390))}
+        "web": (3024, 1912, (2400, 1600, 960)), "mob": (1206, 2436, (900, 600, 390))}
 DEVICE = {"d": "MacBook Pro", "t": "iPad Pro", "m": "iPhone", "i": "iMac", "s": "Studio Display"}
 
 ALT = {
@@ -32,12 +33,20 @@ ALT = {
     "book": "the patient app booking screen: pick a provider, then a day and time",
 }
 
+# Practice type of the page being built (set by build.py for specialty pages). When the app was captured in that
+# type (files named <screen>--<type>-<kind>-<w>.webp), those screens are used, so the sidebar and sample patients fit.
+PRACTICE = [None]
+_IMG = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "website", "img", "app")
+
 def screen_img(name, kind, sizes, eager=False):
     w, h, ws = KIND[kind]
+    base = name
+    if PRACTICE[0] and os.path.exists(os.path.join(_IMG, f"{name}--{PRACTICE[0]}-{kind}-{ws[0]}.webp")):
+        name = f"{name}--{PRACTICE[0]}"
     srcset = ", ".join(f"/img/app/{name}-{kind}-{x}.webp {x}w" for x in ws)
     load = 'fetchpriority="high"' if eager else 'loading="lazy"'
     return (f'<img src="/img/app/{name}-{kind}-{ws[0]}.webp" srcset="{srcset}" sizes="{sizes}" '
-            f'width="{w}" height="{h}" alt="Arrow{" on " + DEVICE[kind] if kind in DEVICE else ""}: {E(ALT[name])}" {load} decoding="async">')
+            f'width="{w}" height="{h}" alt="Arrow{" on " + DEVICE[kind] if kind in DEVICE else ""}: {E(ALT[base])}" {load} decoding="async">')
 
 def laptop(name, sizes="(max-width: 900px) 92vw, 760px", cls="", eager=False):
     return f'<div class="dv dv-lap {cls}">{screen_img(name, "d", sizes, eager)}</div>'
@@ -66,10 +75,15 @@ def mscreen(name, sizes="(max-width: 600px) 70vw, 260px", cls=""):
     """The Arrow phone screen on its own, no device."""
     return f'<div class="shot shot-m {cls}">{screen_img(name, "mob", sizes)}</div>'
 
-# Landscape photos (California hills, coast, Sierra, desert) behind product windows. Shown untouched: no tint or fade.
-LANDS = ["hills", "coast", "sierra", "desert"]
+# California landscape photos behind product windows. Shown untouched: no tint, fade or color overlay.
+# "dusk" (Pacific coast at dusk) is kept out of the rotation: it belongs to the "Why we built Arrow" section.
+LANDS = ["bloom", "ridge", "clouds", "meadow", "bluff"]
+# Older photo names map onto the pastel set so every photo panel matches the Fernand-style art.
+REMAP = {"bigsur": "bluff", "napa": "meadow", "redwoods": "ridge", "tahoe": "clouds", "poppies": "bloom", "cypress": "bluff", "yosemite": "ridge", "hills": "meadow", "coast": "bluff", "sierra": "ridge", "desert": "clouds", "dusk": "meadow"}
 def land(name, sizes="(max-width: 900px) 100vw, 1200px", eager=False):
     if isinstance(name, int): name = LANDS[name % len(LANDS)]
+    name = REMAP.get(name, name)
     load = 'fetchpriority="high"' if eager else 'loading="lazy"'
-    return (f'<img class="ph-bg" src="/img/land/{name}-960.webp" srcset="/img/land/{name}-960.webp 960w, /img/land/{name}-1800.webp 1800w" '
+    big = f", /img/land/{name}-2400.webp 2400w" if os.path.exists(os.path.join(_IMG, "..", "land", f"{name}-2400.webp")) else ""
+    return (f'<img class="ph-bg" src="/img/land/{name}-960.webp" srcset="/img/land/{name}-960.webp 960w, /img/land/{name}-1800.webp 1800w{big}" '
             f'sizes="{sizes}" width="1800" height="1237" alt="" {load} decoding="async">')

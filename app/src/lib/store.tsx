@@ -4,7 +4,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useRef, use
 import { generate } from "./generate";
 import { SPECIALTIES } from "./specialties";
 import type { PracticeData, SpecialtyId } from "./types";
-import { BrandIcon } from "@/components/Brand";
+import { Wordmark } from "@/components/Brand";
 
 const VERSION = 11;
 const keyFor = (s: SpecialtyId) => `ariya:v${VERSION}:${s}`;
@@ -155,7 +155,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   if (!value) {
     return (
       <div className="boot">
-        <BrandIcon size={56} title="Arrow" />
+        <span role="img" aria-label="Arrow"><Wordmark height={28} /></span>
       </div>
     );
   }

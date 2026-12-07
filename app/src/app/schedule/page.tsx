@@ -77,7 +77,7 @@ export default function Schedule() {
               <span className="lg-i"><i style={{ background: "var(--bad2)" }} />No-show</span>
             </div>
           </div>
-          <div className="cal" style={{ ["--cols" as string]: data.providers.length }}>
+          <div className="cal" tabIndex={0} role="region" aria-label="Day schedule by provider" style={{ ["--cols" as string]: data.providers.length }}>
             <div className="hd" style={{ borderLeft: 0 }} />
             {data.providers.map((p) => <div key={p.id} className="hd"><span style={{ color: p.color }}>●</span> {p.name}<div className="tiny muted" style={{ fontWeight: 400 }}>{p.role}</div></div>)}
             <div className="hrs" style={{ height: (END - START) * PX }}>
@@ -189,7 +189,7 @@ function BookModal({ init, onClose, onBooked }: { init: { patientId: string; slo
         <div className="field"><span>{data.kind === "vet" ? "Pet" : "Patient"}</span>
           {who ? (
             <div className="row sb picked">
-              <span className="row"><Avatar name={who.name} /><span><span className="b">{who.name}</span><span className="tiny muted" style={{ display: "block" }}>{who.pet ? `Owner ${who.pet.owner}` : `${who.age} ${who.sex}`} · {who.phone}</span></span></span>
+              <span className="row"><Avatar name={who.name} patient={who} /><span><span className="b">{who.name}</span><span className="tiny muted" style={{ display: "block" }}>{who.pet ? `Owner ${who.pet.owner}` : `${who.age} ${who.sex}`} · {who.phone}</span></span></span>
               <button className="btn sm ghost" onClick={() => { setPatientId(""); setQ(""); }}>Change</button>
             </div>
           ) : (
@@ -198,7 +198,7 @@ function BookModal({ init, onClose, onBooked }: { init: { patientId: string; slo
                 onKeyDown={(e) => { if (e.key === "Enter" && matches[0]) { e.preventDefault(); setPatientId(matches[0].id); } }} />
               {matches.length > 0 && (
                 <div className="pick-list" role="listbox" aria-label="Matches">
-                  {matches.map((p) => <button key={p.id} role="option" aria-selected="false" onClick={() => setPatientId(p.id)}><Avatar name={p.name} /><span><span className="b">{p.name}</span><span className="tiny muted" style={{ display: "block" }}>{p.pet ? `Owner ${p.pet.owner}` : `${p.age} ${p.sex}`} · {p.phone}</span></span></button>)}
+                  {matches.map((p) => <button key={p.id} role="option" aria-selected="false" onClick={() => setPatientId(p.id)}><Avatar name={p.name} patient={p} /><span><span className="b">{p.name}</span><span className="tiny muted" style={{ display: "block" }}>{p.pet ? `Owner ${p.pet.owner}` : `${p.age} ${p.sex}`} · {p.phone}</span></span></button>)}
                 </div>
               )}
               {q.trim() && matches.length === 0 && <p className="tiny muted" style={{ marginTop: 6 }}>No match. Check the spelling or search by phone number.</p>}

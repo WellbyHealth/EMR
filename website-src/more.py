@@ -2,7 +2,8 @@
 security, sample customer stories and integrations. Called from build.py with its globals."""
 import json, re
 
-AS_OF = "December 2026"
+import compare
+
 
 # --------------------------------------------------------------- the stack Arrow replaces
 # (tool category, what it usually is, Arrow module slug, typical monthly cost per practice in USD, editable in the ROI calculator)
@@ -26,67 +27,7 @@ STACK = [
     ("Reporting and spreadsheets", "Exports, merges and dashboards", "ai-assistant", 0),
 ]
 
-# --------------------------------------------------------------- comparisons (public information only, kept neutral)
-COMPARE = [
-dict(slug="athenahealth", name="athenahealth", product="athenaOne",
-  summary="athenahealth's athenaOne is an established cloud platform for ambulatory practices that combines an EHR, medical billing and practice management, and patient engagement, with services such as coding support and onboarding.",
-  fit_them="You're an insurance-based ambulatory practice that wants a long-established vendor, a large connected network and bundled billing services, and percentage-of-collections pricing suits you.",
-  fit_us="You want clinical, revenue, patient messaging, dispensing and the business side of the practice (vendor bills, cards and budgets) on one record, you run cash-pay services alongside insurance, or you want AI agents booking around the clock.",
-  rows=[
-    ("EHR and charting", "AI EHR with a built-in ambient scribe, specialty templates and orders.", "EHR with web, mobile and voice-driven documentation and network-informed insights."),
-    ("Billing and RCM", "Eligibility, AI-suggested codes, claim scrubbing, denials and online payments, built from the note.", "Medical billing and practice management with a claims rules engine, coding and authorization support."),
-    ("Patient engagement", "Unified inbox for texts, calls, voicemail and portal messages, plus compliant campaigns.", "Patient portal and app, messaging, reminders, payments and embedded telehealth."),
-    ("Cash-pay tools", "Memberships, packages, deposits, retail and superbills in one checkout.", "Check with the vendor for membership and package support."),
-    ("Supplement and product dispensing", "Built-in dispensary with protocols and auto-ship, sent from the chart.", "Check with the vendor."),
-    ("Ops and finance", "Vendor bills and AP, cards, budgets, inventory and banking next to revenue.", "Focused on clinical and revenue workflows; check with the vendor."),
-    ("Agentic scheduling", "Voice and chat agents, plus a booking API for patients' own AI assistants.", "Check with the vendor for current AI scheduling features."),
-    ("Pricing model", "$149 per practitioner, per month.", "Publicly described as a percentage of collections."),
-  ],
-  sources=["athenahealth.com/solutions/athenaone"]),
-dict(slug="tebra", name="Tebra", product="Tebra (formerly Kareo and PatientPop)",
-  summary="Tebra was formed from Kareo and PatientPop and serves independent practices with an EHR, billing and payments, patient engagement such as online scheduling and intake, telehealth, and practice marketing tools such as websites and reviews.",
-  fit_them="You're an independent practice that wants billing and EHR together with practice marketing tools such as a website, listings and review management from the same vendor.",
-  fit_us="You want an ambient scribe, dispensing and the business side of the practice (AP, cards, budgets, inventory) on the same patient record, or you want AI agents booking and filling your schedule.",
-  rows=[
-    ("EHR and charting", "AI EHR with a built-in ambient scribe and specialty templates.", "Cloud EHR with templates, including for behavioral health."),
-    ("Billing and RCM", "Eligibility, AI-suggested codes, claim scrubbing, denials and online payments, built from the note.", "Medical billing with claim scrubbing and submission, and payment collection."),
-    ("Patient engagement", "Unified inbox for texts, calls, voicemail and portal messages, plus compliant campaigns.", "Patient portal, online intake, scheduling and communications."),
-    ("Marketing", "Recall and reactivation campaigns with consent tracking.", "Practice websites, listings, reviews and campaign tools."),
-    ("Supplement and product dispensing", "Built-in dispensary with protocols and auto-ship.", "Check with the vendor."),
-    ("Ops and finance", "Vendor bills and AP, cards, budgets and inventory next to revenue.", "Check with the vendor."),
-    ("Agentic scheduling", "Voice and chat agents, plus a booking API for patients' own AI assistants.", "Check with the vendor for current AI scheduling features."),
-    ("Telehealth", "Built in.", "Built in."),
-  ],
-  sources=["g2.com feature listing for Tebra", "tebra.com"]),
-dict(slug="ona", name="Ona", product="Ona",
-  summary="Ona is a newer practice platform that, like Arrow, puts the EHR, billing and patient relationship management on one patient record, with an AI receptionist, online booking and payment, call transcripts and eligibility checks. It serves cash-pay and insured practices across several specialties.",
-  fit_them="You want a one-record practice platform with an AI receptionist and your needs center on clinical, billing and patient communication workflows.",
-  fit_us="You also want supplement and product dispensing, the business side of the practice (vendor bills, cards, budgets and inventory), an AI assistant that answers questions across the chart and the money, and a booking API for patients' own AI assistants.",
-  rows=[
-    ("One patient record", "Yes. EHR, billing, CRM, dispensing and finance share one record.", "Yes. EHR, billing and CRM share one record."),
-    ("AI scribe", "Built-in ambient scribe with code suggestions.", "AI-assisted documentation and coding support."),
-    ("AI phone and booking", "Voice and chat agents that book, move and fill visits.", "AI receptionist that answers calls and books, reschedules or cancels visits."),
-    ("Patients' own AI assistants", "Secure booking API for patients' AI assistants.", "Check with the vendor."),
-    ("Supplement and product dispensing", "Built-in dispensary with protocols and auto-ship.", "Check with the vendor."),
-    ("Ops and finance", "Vendor bills and AP, cards, budgets, inventory and banking.", "Staff timesheets for payroll export; check with the vendor for AP and spend."),
-    ("Cash-pay tools", "Memberships, packages, deposits and retail in one checkout.", "Serves cash-pay practices with online booking and payment."),
-  ],
-  sources=["Public product listings for Ona (ona.health)"]),
-dict(slug="practice-better", name="Practice Better", product="Practice Better",
-  summary="Practice Better is a platform for wellness and integrative practitioners such as nutritionists and functional medicine providers, with charting and AI notes, scheduling, telehealth, programs and courses, payments, a client portal and app, and supplement recommendations through its Fullscript integration.",
-  fit_them="You run a nutrition, coaching or wellness practice built around programs, courses and group sessions, and you're happy to dispense through a separate supplement partner.",
-  fit_us="You're a licensed or hybrid practice that also needs full insurance billing and revenue cycle, a built-in dispensary rather than a separate store, the business side of the practice, and AI agents for scheduling.",
-  rows=[
-    ("Charting", "AI EHR with ambient scribe, orders, labs and e-prescribing.", "Clinical notes with AI-drafted visit notes."),
-    ("Insurance billing and RCM", "Eligibility, coding, claim scrubbing, denials and appeals.", "Insurance claims and billing support."),
-    ("Programs and courses", "Memberships and packages; programs on the roadmap.", "Programs, courses and group sessions."),
-    ("Supplement dispensing", "Built-in dispensary with protocols and auto-ship from the chart.", "Through the Fullscript integration."),
-    ("Client app", "Patient portal with messages, forms and payments.", "Client portal and mobile app."),
-    ("Ops and finance", "Vendor bills and AP, cards, budgets and inventory.", "Check with the vendor."),
-    ("Agentic scheduling", "Voice and chat agents, plus a booking API for patients' AI assistants.", "Online booking; check with the vendor for AI scheduling."),
-  ],
-  sources=["practicebetter.io"]),
-]
+# Comparisons live in compare.py.
 
 # --------------------------------------------------------------- integrations (status is honest: built in vs planned)
 INTEGRATIONS = [
@@ -171,28 +112,14 @@ def build(g):
 <section class="band"><div class="wrap"><div class="rs">
 <div><h2 class="rs-h">Today: {len(STACK)} tools</h2><ul class="rs-tools">{tiles}</ul></div>
 <div class="rs-arrow" aria-hidden="true"><span></span></div>
-<div><h2 class="rs-h">With {BRAND}: one platform</h2><div class="rs-roof"><div class="rs-top">{BRAND}<small>One login for the team</small></div><div class="rs-mods">{mods}</div></div></div>
+<div><h2 class="rs-h">With {BRAND}: one platform</h2><div class="rs-roof"><div class="rs-top">{BRAND}<small>One record for the whole team</small></div><div class="rs-mods">{mods}</div></div></div>
 </div></div></section>
 <section class="band cream"><div class="wrap"><div class="shead"><h2>Why one record matters more than one invoice</h2><p class="lead">Bundling separate products behind one bill doesn't remove the re-keying. These are the things to test in any all-in-one demo.</p></div>
 <div class="grid g3">{"".join(f'<div class="wcard"><span class="ico">{i+1}</span><h3 class="h4">{E(t)}</h3><p>{E(d)}</p></div>' for i, (t, d) in enumerate([("Codes flow from note to claim", "Sign the note and the claim is already built, with no copy and paste."), ("One timeline per patient", "Visits, texts, calls, payments and orders appear in one place."), ("One login and permission model", "Planned for launch: one login, roles and one audit log for the whole team."), ("Products dispensed from the chart", "Protocols go straight to checkout and auto-ship."), ("Money next to the medicine", "Vendor bills, cards and budgets sit beside revenue."), ("Questions across everything", "Ask about the chart and the money in one sentence.")]))}</div></div></section>{ctaband()}'''
     page("/replace-your-stack", f"Replace 15+ practice tools with one platform | {BRAND}", body, "See the 15+ tools a typical medical practice runs, from the EHR and clearinghouse to texting, dispensing and bill pay, and how Arrow replaces them with one platform.", crumbs=[("Replace your stack", "/replace-your-stack")], priority=0.8)
 
-    # ---------------- comparisons
-    disc = f'<p class="note">Competitor information is based on public materials as of {AS_OF} and may have changed. Check each vendor for current features and pricing. All trademarks belong to their owners; {BRAND} is not affiliated with them.</p>'
-    cards = "".join(f'<a class="catcard" href="/compare/{c["slug"]}"><span class="ptag">Comparison</span><h3>{BRAND} vs {E(c["name"])}</h3><p>{E(c["summary"].split(". ")[0].rstrip("."))}.</p><span class="arrow">Compare</span></a>' for c in COMPARE)
-    body = head(f"How {BRAND} compares", "Honest, side-by-side comparisons with other practice platforms, so you can decide what fits your practice.", [("Compare", "/compare")]) + f'<section class="band"><div class="wrap"><div class="grid g2">{cards}<a class="catcard" href="/replace-your-stack"><span class="ptag">Comparison</span><h3>{BRAND} vs a stack of separate tools</h3><p>The 15+ tools most practices run today, and what changes on one platform.</p><span class="arrow">See the stack</span></a></div>{disc}</div></section>{ctaband()}'
-    page("/compare", f"Compare practice platforms | {BRAND}", body, f"Fair, side-by-side comparisons of {BRAND} with athenahealth, Tebra, Ona and Practice Better, plus the cost of running separate tools.", crumbs=[("Compare", "/compare")], priority=0.7)
-    for c in COMPARE:
-        rows = "".join(f'<div class="rw"><div class="cap">{E(a)}</div><div><span class="ok"></span>{E(b)}</div><div>{E(x)}</div></div>' for a, b, x in c["rows"])
-        others = "".join(f'<a class="chip" href="/compare/{o["slug"]}">{BRAND} vs {E(o["name"])}</a>' for o in COMPARE if o is not c)
-        body = head(f"{BRAND} vs {E(c['name'])}", E(c["summary"]), [("Compare", "/compare"), (f"vs {c['name']}", f"/compare/{c['slug']}")],
-                    '<div class="btn-row"><a class="btn btn-cta" href="/demo">Book a demo</a><a class="btn btn-ghost" href="/trial">Start 14-day free trial</a></div>') + f'''
-<section class="band"><div class="wrap"><div class="grid g2"><div class="wcard"><h3>{E(c["name"])} may be a better fit if</h3><p>{E(c["fit_them"])}</p></div><div class="wcard" style="background:var(--peri3)"><h3>{BRAND} may be a better fit if</h3><p>{E(c["fit_us"])}</p></div></div></div></section>
-<section class="band cream"><div class="wrap"><div class="shead"><h2>Side by side</h2></div>
-<div class="ctable c3"><div class="hd"><div>&nbsp;</div><div>{BRAND}</div><div>{E(c["product"])}</div></div>{rows}</div>
-{disc}<p class="note">Sources: {", ".join(E(s) for s in c["sources"])}.</p></div></section>
-<section class="band"><div class="wrap"><h3>More comparisons</h3><div class="chips" style="margin-top:16px">{others}<a class="chip" href="/replace-your-stack">{BRAND} vs separate tools</a></div></div></section>{ctaband()}'''
-        page(f"/compare/{c['slug']}", f"{BRAND} vs {c['name']} comparison | {BRAND}", body, f"Compare {BRAND} and {c['name']} on EHR, billing, patient engagement, dispensing, finance and AI scheduling, and see which fits your practice.", crumbs=[("Compare", "/compare"), (f"vs {c['name']}", f"/compare/{c['slug']}")], priority=0.7)
+    # ---------------- comparisons (compare.py)
+    compare.build(g)
 
     # ---------------- security and HIPAA
     sec = [("BAA with every workspace", "At launch, a Business Associate Agreement is signed when your workspace is created, before any patient data is added."),
@@ -246,7 +173,7 @@ def chat_kb(BRAND, CATEGORIES, SPECIALTIES, POSTS):
         (["assistant", "ask ariya", "question", "report", "analytics", "dashboard"], "Ask Arrow answers questions across the chart and the money, like who owes over $200 and has a visit next week, and can act on the answer.", [("AI assistant", "/platform/ai-assistant")]),
         (["cash", "membership", "package", "med spa", "medspa", "deposit", "superbill", "self-pay"], "Cash-pay practices get memberships, packages, deposits, retail and superbills in one checkout, with remaining sessions on the patient record.", [("Med spa", "/specialties/med-spa"), ("Cash-pay guide", "/blog/cash-pay-clinic-memberships-packages-dispensing")]),
         (["integrat", "lab", "quest", "labcorp", "quickbooks", "stripe", "api", "fhir"], "Much of what other platforms integrate is built in. Lab, eRx network, payments and accounting integrations are on the roadmap, and each one is labeled built in or planned.", [("Integrations", "/integrations")]),
-        (["athena", "tebra", "kareo", "ona", "practice better", "compare", "vs", "versus", "competitor", "alternative"], "Here are side-by-side comparisons with athenahealth, Tebra, Ona and Practice Better, based on public information.", [("Compare", "/compare")]),
+        (["athena", "tebra", "kareo", "modmed", "drchrono", "elation", "simplepractice", "jane", "ona", "practice better", "sis", "compare", "vs", "versus", "competitor", "alternative"], "Here are side-by-side comparisons with athenahealth, Tebra, ModMed, DrChrono, Elation, SimplePractice, Jane, Practice Better, Ona and SIS, from their own public pages, including where they are ahead today.", [("Compare", "/compare")]),
         (["save", "roi", "return", "worth it", "tools", "stack", "replace"], "Most practices run 15 or more tools. The ROI calculator adds up your current tools and time, and estimates what changes on one platform.", [("ROI calculator", "/roi"), ("Replace your stack", "/replace-your-stack")]),
         (["telehealth", "video", "virtual"], "Telehealth video is built in, from the schedule and the patient portal.", [("Platform", "/platform")]),
         (["mobile", "ipad", "app", "phone app", "tablet"], f"{BRAND} works on desktop, iPad and phone, so you can chart, message and approve bills from anywhere.", [("Try the demo", "/try")]),

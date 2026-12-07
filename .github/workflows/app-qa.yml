@@ -1,0 +1,63 @@
+# Blocks app changes that break a screen, scroll sideways on phones, leave a control unlabeled,
+# or fail the axe WCAG 2.2 AA scan. Runs scripts/qa.mjs: 6 practice types x 23 screens, in Chrome at phone, iPad portrait,
+# iPad landscape, laptop and desktop sizes, and in Safari's engine (WebKit) at phone and iPad sizes.
+name: App QA
+on:
+  pull_request:
+    paths: ["app/**", ".github/workflows/app-qa.yml"]
+  push:
+    branches: [main]
+    paths: ["app/**"]
+jobs:
+  qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: app
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run build
+        env:
+          ARIYA_AI: "off"
+      - run: npm install --no-save playwright && npx playwright install --with-deps chromium
+      - name: Start the app
+        run: |
+          npx next start -p 3100 &
+          npx --yes wait-on http://localhost:3100 --timeout 60000
+        env:
+          ARIYA_AI: "off"
+      - run: node scripts/qa.mjs http://localhost:3100
+  qa-safari:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: app
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run build
+        env:
+          ARIYA_AI: "off"
+      - run: npm install --no-save playwright && npx playwright install --with-deps webkit
+      - name: Start the app
+        run: |
+          npx next start -p 3100 &
+          npx --yes wait-on http://localhost:3100 --timeout 60000
+        env:
+          ARIYA_AI: "off"
+      - run: node scripts/qa.mjs http://localhost:3100 --browser webkit

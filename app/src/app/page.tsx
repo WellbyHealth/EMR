@@ -64,7 +64,7 @@ export default function Today() {
       <div className={`appt ${a.status === "in-room" ? "is-now" : ""}`} key={a.id}>
         <span className="tm">{time(a.start)}{isNext && <span className="tiny next-in">{ago(a.start)}</span>}</span>
         <Link href={`/patients/${p.id}`} className="row appt-who">
-          <Avatar name={p.name} />
+          <Avatar name={p.name} patient={p} />
           <div>
             <div className="b">{p.name} {p.tags.includes("New") && <span className="pill notec"><Icon name="plus" size={12} /> New</span>}{p.allergies.length > 0 && a.status !== "done" && <span className="pill bad" title={`Allergies: ${p.allergies.join(", ")}`}><Icon name="alert" size={12} /> Allergy</span>}</div>
             <div className="tiny muted appt-meta"><span className="dot" style={{ background: prov(a.providerId).color }} aria-hidden="true" /> {a.type} · {prov(a.providerId).name} · {a.room}{a.source !== "Front desk" ? ` · via ${a.source}` : ""}</div>
