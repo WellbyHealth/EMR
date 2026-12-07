@@ -3687,3 +3687,40 @@ main .lbtn:hover,main .btn-cta:hover,.btn-cta:hover,.lbtn:hover,.fb-blue:hover{b
 .lh-sub,.lh-h1{text-wrap:balance}
 /* visit note card sits under the app window, below the note, so it never covers the sidebar menu; its line runs up the gutter */
 @media(min-width:901px){.lz-card.c1{left:25.5%;top:86%}}
+
+/* ---------- /platform/payments: patient payments, powered by Stripe (payments.py) */
+.pw-by{margin:22px 0 0}.pw-stripe{display:inline-block;width:150px;height:auto;vertical-align:middle}
+.pw-stage{position:relative}
+.pw-card{position:absolute;right:48px;bottom:48px;z-index:2;width:300px;padding:18px;border-radius:18px;background:rgba(255,255,255,.96);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);box-shadow:0 0 0 1px rgba(28,37,54,.06),0 30px 70px -20px rgba(28,37,54,.45);text-align:left;font-size:14px;color:#1C2536}
+.pw-top{display:flex;align-items:center;gap:10px}.pw-top small{display:block;color:#5B6478;font-size:12px}
+.pw-av{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--ariya-tint);color:var(--ariya-action);font-size:12px;font-weight:600}
+.pw-amt{display:flex;justify-content:space-between;align-items:baseline;margin:16px 0 12px;padding:12px 0;border-top:1px solid var(--ariya-line);border-bottom:1px solid var(--ariya-line)}
+.pw-amt small{color:#5B6478}.pw-amt b{font-size:26px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.pw-paid{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:var(--ariya-ok-100)}
+.pw-paid b{display:block;color:var(--ariya-ok)}.pw-paid small{color:#3C5A4A;font-size:12px}
+.pw-dot{flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--ariya-ok-500)}
+.pw-dot svg{width:14px;height:14px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.pw-res{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}
+.pw-res li{display:flex;align-items:center;gap:8px;font-size:13px;color:#2B3346}
+.js .pw-res li{opacity:0;transform:translateY(6px);animation:pwin .5s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(.9s + var(--i) * .35s)}
+.js .pw-paid{animation:pwpop .5s cubic-bezier(.2,.8,.2,1) .5s both}
+@keyframes pwin{to{opacity:1;transform:none}}
+@keyframes pwpop{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
+.pw-flow{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:16px;counter-reset:pw}
+.pw-flow li{position:relative;padding:22px;border-radius:16px;background:var(--ariya-band);border:1px solid var(--ariya-line)}
+.pw-flow li b{display:block;margin:14px 0 6px;font-size:17px;color:#1C2536}.pw-flow li span{color:#5B6478;font-size:15px;line-height:1.5}
+.pw-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.pw-f{padding:24px;border-radius:16px;border:1px solid var(--ariya-line);background:#fff}
+.pw-f h3{margin:14px 0 8px;font-size:17px;line-height:1.35;color:#1C2536}.pw-f h3 .tg{margin-left:6px}
+.pw-f p{margin:0;color:#5B6478;font-size:15px;line-height:1.55}
+.pw-trust{display:grid;grid-template-columns:1.1fr 1fr;gap:56px;align-items:center;padding:48px;border-radius:22px;background:var(--ariya-ink);color:var(--ariya-on-ink)}
+.pw-trust h2{margin:0 0 14px;font-size:clamp(26px,2.4vw,34px);line-height:1.15;font-weight:500;color:#fff}
+.pw-trust p{margin:0 0 22px;color:var(--ariya-on-ink-2);font-size:17px;line-height:1.55}
+.pw-trust .pw-stripe{filter:brightness(0) invert(1)}
+.pw-trust ul{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.pw-trust li{display:flex;gap:10px;font-size:16px;line-height:1.45}
+.pw-trust li svg{flex:none;width:18px;height:18px;margin-top:2px;fill:none;stroke:var(--ariya-ok-500);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.pc-stripe{display:flex;align-items:center;gap:10px;margin:12px 0 0;font-size:13px;color:#5B6478}.pc-stripe img{width:120px;height:auto}
+@media(max-width:1000px){.pw-grid{grid-template-columns:repeat(2,1fr)}.pw-flow{grid-template-columns:repeat(2,1fr)}.pw-trust{grid-template-columns:1fr;gap:28px;padding:32px}}
+@media(max-width:640px){.pw-grid,.pw-flow{grid-template-columns:1fr}.pw-card{right:12px;left:12px;bottom:12px;width:auto;padding:14px}.pw-amt{margin:10px 0 8px;padding:8px 0}.pw-amt b{font-size:22px}}
+@media(prefers-reduced-motion:reduce){.js .pw-res li,.js .pw-paid{animation:none;opacity:1;transform:none}}
