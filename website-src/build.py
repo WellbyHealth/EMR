@@ -98,6 +98,7 @@ def header():
     ask = ('<div class="dd-ask" aria-hidden="true"><p class="q">Who still needs a reminder for tomorrow?</p>'
            '<p class="a"><i>a</i><span>3 patients haven’t confirmed. I drafted reminder texts for Josephine Rossi, Farah Bauer and Tamara Diaz.</span></p></div>')
     cats.insert(3, ("AI receptionist", "Answers calls and books visits, day and night", "/platform/ai-receptionist"))
+    cats.insert(2, ("Patient payments", "Copays, cards on file and payment links, on Stripe", "/platform/payments"))
     plat = mega("m-plat", col("Products", cats[:4]) + col("", cats[4:]),
                 feat(ask, "Ask Anna", "Ask about your schedule, claims or inbox in plain words.", "See the assistant", "/platform/ai-assistant"))
     sp = {s["slug"]: s["name"] for s in SPECIALTIES}
@@ -132,6 +133,7 @@ def header():
 def footer():
     plat = "".join(f'<li><a href="/platform/{c["slug"]}">{E(c["name"])}</a></li>' for c in CATEGORIES)
     plat = plat.replace('<li><a href="/platform/dispensing">', '<li><a href="/platform/ai-receptionist">AI receptionist</a></li><li><a href="/platform/dispensing">', 1)
+    plat = plat.replace('<li><a href="/platform/crm">', '<li><a href="/platform/payments">Patient payments</a></li><li><a href="/platform/crm">', 1)
     top = ["primary-care", "dental", "asc", "dermatology", "med-spa", "functional-medicine", "behavioral-health"]
     sp = "".join(f'<li><a href="/specialties/{s}">{E(next(x["name"] for x in SPECIALTIES if x["slug"] == s))}</a></li>' for s in top)
     return f'''<footer class="ftr"><div class="wrap">
@@ -425,6 +427,12 @@ def receptionist_page():
          "Arrow's AI receptionist answers your practice line around the clock, books and moves visits on the live schedule, routes urgent symptoms to nursing and files every call in the inbox.",
          crumbs=[("Platform", "/platform"), ("Patient CRM", "/platform/crm"), ("AI receptionist", "/platform/ai-receptionist")], priority=0.9)
 
+def payments_page():
+    import payments
+    page("/platform/payments", f"Patient payments powered by Stripe | {BRAND}", payments.page_body(screen, land, ctaband),
+         "Collect copays at check-in, keep cards on file, send payment links and run memberships in Arrow, with every payment posted to the visit. Powered by Stripe.",
+         crumbs=[("Platform", "/platform"), ("Revenue cycle", "/platform/rcm"), ("Patient payments", "/platform/payments")], priority=0.9)
+
 def platform_index():
     body = f'''<section class="sx-hero"><div class="sx-hc"><p class="sx-eye">Platform</p><h1 class="sx-h1">One platform for the whole practice</h1><p class="sx-sub">Six products that would each be a company on their own, built as one.</p><p class="sx-btns"><a class="lbtn" href="/demo">Book a demo{lp.ARROW}</a><a class="sx-ghost" href="/trial">Start 14-day free trial</a></p></div><div class="sx-stage sx-photo">{land("bigsur", eager=True)}{screen("owner", "(max-width: 900px) 94vw, 1100px", "win")}</div></section>
 {layers("Six products, one patient record.", "Each one could stand alone. Here they share the chart, so a visit, its claim and the follow-up text are never typed twice.")}<section class="band cream fx-band"><div class="wrap"><div class="shead"><h2>Everything Arrow does</h2></div>{feature_index()}</div></section>
@@ -571,7 +579,7 @@ def pricing_page():
 <div class="pc-r"><p class="pc-k">Monthly total</p><p class="pc-tot"><span id="pc-tot">${PRICE:,}</span><small>/mo</small></p>
 <dl class="pc-li"><dt id="pc-line">${PRICE} × 1 practitioner</dt><dd id="pc-sub">${PRICE:,}</dd><dt>Data migration</dt><dd>$0</dd><dt>Onboarding and training</dt><dd>$0</dd><dt>Signed BAA</dt><dd>Included</dd><dt>Revenue cycle (RCM)</dt><dd>% of collections</dd><dt>Voice AI calls</dt><dd>Usage credits</dd></dl>
 <p class="sx-btns pc-b"><a class="lbtn" href="/demo">Book a demo{lp.ARROW}</a><a class="sx-ghost" href="/trial">Start 14-day free trial</a></p>
-<p class="pc-note">Revenue cycle management is billed as a percentage of collections. Voice AI is billed by usage in credits. Payment processing is billed separately.</p></div></div></section>
+<p class="pc-note">Revenue cycle management is billed as a percentage of collections. Voice AI is billed by usage in credits. Payment processing is billed separately.</p><p class="pc-stripe"><img src="/assets/powered-by-stripe.svg" width="120" height="27" alt="Powered by Stripe"><span>Subscriptions and patient payments run on Stripe.</span></p></div></div></section>
 <section class="sx-sec"><div class="sx-head"><h2>What the ${PRICE} covers</h2><p>One plan. Every part of Arrow works on the same patient record.</p></div><div class="rps rps3">{areas}</div><p class="pc-x">{lp.si("dollar", "bill tile")}<span><b>Revenue cycle is billed on collections.</b> Revenue cycle management, including claims and billing, is billed as a percentage of collections, on top of the ${PRICE}.</span></p><p class="pc-x">{lp.si("vm", "info tile")}<span><b>Voice AI is billed by usage.</b> The voice agent that answers and places phone calls uses credits, billed by usage on top of the ${PRICE}.</span></p></section>
 <section class="sx-sec"><div class="sx-head"><h2>One bill instead of these</h2><p>Add up what you pay for these today, then compare. <a href="/roi">Use the calculator</a>.</p></div><div class="rps">{rep}</div></section>
 <section class="sx-sec sx-faq"><h2>Pricing questions</h2><div class="faq">
@@ -579,7 +587,7 @@ def pricing_page():
 <details><summary>Is {BRAND} HIPAA compliant?</summary><p>Yes. {BRAND} is live and HIPAA compliant. We sign a BAA with every practice, and every workspace gets encrypted HIPAA-eligible hosting, role-based access with audit logs, and two-step sign-in.</p></details>
 <details><summary>How does the free data migration work?</summary><p>Our team exports your patients, charts, documents, balances and appointments from your current systems, maps them and imports them before go-live. There is no charge.</p></details>
 <details><summary>How is revenue cycle management billed?</summary><p>Revenue cycle management, including claims and billing, isn't part of the ${PRICE}. It is billed as a percentage of your collections.</p></details>
-<details><summary>How do payments and processing work?</summary><p>Patient payments, claims and vendor payments run through {BRAND}. Card processing is billed separately, per transaction.</p></details>
+<details><summary>How do payments and processing work?</summary><p>Patient payments, claims and vendor payments run through {BRAND}. Card payments are powered by Stripe, and card processing is billed separately, per transaction. See <a href="/platform/payments">patient payments</a>.</p></details>
 <details><summary>Do I pay extra for the AI?</summary><p>Only for voice AI. The ambient scribe, AI coding suggestions, the assistant and the text and chat agents are part of the ${PRICE}. The voice agent that answers and places phone calls uses credits, billed by usage.</p></details>
 <details><summary>{E(HOME_FAQ[-1][0])}</summary><p>{E(HOME_FAQ[-1][1])}</p></details>
 </div></section>{ctaband("See what Arrow would cost your practice.")}'''
@@ -806,7 +814,7 @@ def main():
     home(); platform_index(); specialties_index(); demo_page(); trial_page(); pricing_page(); switch_page(); company_page(); try_page()
     legal("/privacy", "Privacy policy"); legal("/terms", "Terms of service"); releases_page()
     for c in CATEGORIES: category(c)
-    receptionist_page()
+    receptionist_page(); payments_page()
     import devices
     for s in SPECIALTIES:
         devices.PRACTICE[0] = PRACTICE_TYPE.get(s["slug"], "primary-care")
