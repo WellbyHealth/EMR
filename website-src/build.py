@@ -387,6 +387,10 @@ CAT_CLOSE = {"ehr": "See the scribe draft a note in your own template.", "rcm": 
 
 CAT_PHOTO = {"ehr": "ridge", "rcm": "meadow", "crm": "bloom", "dispensing": "bluff", "ops-finance": "clouds", "ai-assistant": "ridge"}
 
+def scribe_demo():
+    import dictate
+    return dictate.section()
+
 def category(c):
     # The study's light "Sections" template: centred hero and stage, then head + UI, a label/UI row, an icon grid, FAQ, shared close.
     slug, name = c["slug"], c["name"]
@@ -406,7 +410,7 @@ def category(c):
 <p class="sx-sub">{E(lead)}</p>
 <p class="sx-btns"><a class="lbtn" href="/demo">Book a demo{lp.ARROW}</a><a class="sx-ghost" href="/trial">Start 14-day free trial</a></p></div>
 <div class="sx-stage sx-photo">{land(CAT_PHOTO[slug], eager=True)}{screen(CAT_SHOT[slug][0], "(max-width: 900px) 94vw, 1100px", "win")}</div></section>
-<section class="sx-sec"><div class="sx-head"><h2>{E(name)}, feature by feature</h2><p>{E(rest) if rest else "Pick a feature to see it in the app."}</p></div>
+{scribe_demo() if slug == "ehr" else ""}<section class="sx-sec"><div class="sx-head"><h2>{E(name)}, feature by feature</h2><p>{E(rest) if rest else "Pick a feature to see it in the app."}</p></div>
 <div class="sx-tint">{fs.explorer([(E(n), E(d), FEAT_SHOT[slug][k]) for k, (n, d) in enumerate(c["features"])], screen, name + " features")}</div></section>
 <section class="sx-sec"><div class="sx-head"><h2>On the same patient record</h2><p>{E(name)} shares one chart with the rest of Arrow, so nothing is typed twice.</p></div>
 <div class="sx-grid">{others}</div></section>
@@ -445,6 +449,10 @@ def spec_faq(s):
     qa[1:1] = s.get("faq_extra", [])
     return "".join(f"<details><summary>{E(q)}</summary><p>{E(a)}</p></details>" for q, a in qa)
 
+def spec_call(slug):
+    import calls
+    return calls.spec_section(slug)
+
 def specialty(s):
     rel = [x for x in SPECIALTIES if x["group"] == s["group"] and x is not s][:4]
     cats = ["ehr", "rcm", "crm", "dispensing", "ops-finance", "ai-assistant"]
@@ -475,7 +483,7 @@ def specialty(s):
 <section class="sx-sec sx-row sx-wf"><div><h2>{E(s.get("how") or "Built for how " + short + " works")}</h2><ul class="sx-list">{wf}<li>{lp.si("dollar", "ok")}<span><b>Getting paid:</b> {money}</span></li></ul>
 <p class="sx-more"><a href="/try">Try the {E(s.get("low") or s["name"].lower())} demo{lp.ARROW}</a></p></div>
 <div class="sx-tint">{player([("scribe","The scribe writes your " + note + " notes"),("timeline","Every visit, message and payment in one timeline"),("claims" if not s["cash"] else "payment","Getting paid, automatically"),("assistant","Ask Arrow about your practice")], s["name"] + " walkthrough", slug=s["slug"])}</div></section>
-{rm}{frontdesk() if s["slug"] != "veterinary" else ""}
+{rm}{spec_call(s["slug"])}{frontdesk() if s["slug"] != "veterinary" else ""}
 <section class="sx-sec"><div class="sx-head"><h2>Guides for {E(s["name"].lower() if s["slug"]!="ent" else s["name"])} practices</h2></div><div class="pgrid">{"".join(post_card(p) for p in spec_posts(s))}</div></section>
 <section class="sx-sec sx-faq"><h2>{E(s["name"])} software FAQ</h2><div class="faq">{spec_faq(s)}</div></section>
 {ctaband(f"See {BRAND} for {s['name'].lower()}.")}'''
@@ -778,7 +786,7 @@ def seo_files():
 def main():
     if os.path.isdir(OUT):
         for f in os.listdir(OUT):
-            if f in ("img", "api", "vercel.json", ".git", "README.md", "src", "package.json"):
+            if f in ("img", "audio", "api", "vercel.json", ".git", "README.md", "src", "package.json"):
                 continue
             p = os.path.join(OUT, f)
             shutil.rmtree(p) if os.path.isdir(p) else os.remove(p)
