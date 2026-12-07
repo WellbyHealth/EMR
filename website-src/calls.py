@@ -31,7 +31,7 @@ ICON = {
 # who: a = Arrow, p = caller, f = filed note. Second value = step index (0-3). A trailing "t" fires the toast on that line.
 CALLS = [
     dict(who="Dan Ruiz", time="11:48 pm", icon="cal", toast="Visit moved", cap="A patient moves Thursday's follow-up, just before midnight.", lines=[
-        ("a", 0, f"Thanks for calling {PRACTICE}. This is Arrow, the practice's AI assistant. How can I help?"),
+        ("a", 0, f"Thanks for calling {PRACTICE}. This is Anna, the practice's AI assistant. How can I help?"),
         ("p", 0, "Hi, it's Dan Ruiz. I need to move my follow-up on Thursday."),
         ("a", 0, "Sure, Dan. To make sure it's you, what's your date of birth?"),
         ("p", 0, "March 3rd, 1971."),
@@ -42,7 +42,7 @@ CALLS = [
         ("f", 3, "Summary and transcript filed on Dan Ruiz's timeline."),
     ]),
     dict(who="Priya Raman", time="7:12 am", icon="user", toast="New patient booked", cap="A first-time caller books a new patient visit.", lines=[
-        ("a", 0, f"Thanks for calling {PRACTICE}. This is Arrow, the practice's AI assistant. How can I help?"),
+        ("a", 0, f"Thanks for calling {PRACTICE}. This is Anna, the practice's AI assistant. How can I help?"),
         ("p", 0, "Hi, I'm new. I'd like to see someone about headaches I keep getting."),
         ("a", 0, "I can help with that. What's your full name and date of birth?"),
         ("p", 0, "Priya Raman, June 12th, 1990."),
@@ -54,7 +54,7 @@ CALLS = [
         ("f", 3, "New patient record, summary and transcript filed for Priya Raman."),
     ]),
     dict(who="Mateo Reyes", time="6:05 pm", icon="card", toast="Payment link sent", cap="A patient asks about a bill and pays it by text.", lines=[
-        ("a", 0, f"Thanks for calling {PRACTICE}. This is Arrow, the practice's AI assistant. How can I help?"),
+        ("a", 0, f"Thanks for calling {PRACTICE}. This is Anna, the practice's AI assistant. How can I help?"),
         ("p", 0, "I got a bill from you and I'm not sure what it's for."),
         ("a", 0, "Let's look. Can I have your name and date of birth?"),
         ("p", 0, "Mateo Reyes, August 9th, 1962."),
@@ -64,7 +64,7 @@ CALLS = [
         ("f", 3, "Summary and transcript filed on Mateo Reyes's timeline."),
     ]),
     dict(who="Grace Kim", time="9:37 pm", icon="alert", toast="Sent to nursing", cap="A caller with a new symptom goes straight to a nurse.", lines=[
-        ("a", 0, f"Thanks for calling {PRACTICE}. This is Arrow, the practice's AI assistant. How can I help?"),
+        ("a", 0, f"Thanks for calling {PRACTICE}. This is Anna, the practice's AI assistant. How can I help?"),
         ("p", 0, "Hi, it's Grace Kim. I started a new blood pressure pill and I feel really dizzy tonight."),
         ("a", 2, "I'm sorry you're feeling that way. If you faint, have chest pain or trouble speaking, hang up and call 911."),
         ("p", 2, "No, nothing like that. Just dizzy and tired."),
@@ -73,7 +73,7 @@ CALLS = [
         ("f", 3, "Urgent call summary filed on Grace Kim's timeline."),
     ]),
     dict(who="Rafael Nakamura", time="5:52 pm", icon="pill", toast="Refill request filed", cap="A patient asks for a refill before running out.", lines=[
-        ("a", 0, f"Thanks for calling {PRACTICE}. This is Arrow, the practice's AI assistant. How can I help?"),
+        ("a", 0, f"Thanks for calling {PRACTICE}. This is Anna, the practice's AI assistant. How can I help?"),
         ("p", 0, "Hi, I'm almost out of my lisinopril."),
         ("a", 0, "I can help. What's your name and date of birth?"),
         ("p", 0, "Rafael Nakamura, January 22nd, 1966."),
@@ -88,7 +88,7 @@ CALLS = [
 # One short sample call per specialty page (the top 8). Same rules: fictional practices and patients, and every step is
 # something the Voice agent card says it does. Shown with build.specialty() via spec_section().
 def _hi(practice):
-    return ("a", 0, f"Thanks for calling {practice}. This is Arrow, the practice's AI assistant. How can I help?")
+    return ("a", 0, f"Thanks for calling {practice}. This is Anna, the practice's AI assistant. How can I help?")
 
 SPEC_CALLS = {
     "primary-care": dict(who="Nora Bennett", time="6:40 am", icon="cal", toast="Physical booked", result="Annual physical booked Mon 8:20 with Dr. Lee. Fasting reminder texted.", lines=[
