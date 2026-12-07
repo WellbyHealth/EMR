@@ -468,7 +468,7 @@ def lhero():
 <ul class="lh-badges">{badges}</ul></div>
 <div class="lz" data-lz><div class="lz-pin">
 <h2 class="lz-tag">{E(tag_main)}. <span>{E(tag_rest)}</span></h2>
-<div class="lz-stage"><div class="lz-win"><div class="lz-bar"><i></i><i></i><i></i><span>app.runonarrow.com</span></div><img src="/img/app/hero-chart-1600.webp?v=20261207" srcset="/img/app/hero-chart-1600.webp?v=20261207 1600w, /img/app/hero-chart-2400.webp?v=20261207 2400w, /img/app/hero-chart-3200.webp?v=20261207 3200w" sizes="(max-width: 900px) 94vw, 1080px" width="3200" height="1936" alt="Arrow AI: a patient's chart with the full app menu, a signed visit note, the problem list, medications, vitals and an abnormal lab" fetchpriority="high" decoding="async"></div>
+<div class="lz-stage"><div class="lz-win"><div class="lz-bar"><i></i><i></i><i></i><span>app.runonarrow.com</span></div><img src="/img/app/hero-chart-1600.webp?v=20261207b" srcset="/img/app/hero-chart-1600.webp?v=20261207b 1600w, /img/app/hero-chart-2400.webp?v=20261207b 2400w, /img/app/hero-chart-3200.webp?v=20261207b 3200w" sizes="(max-width: 900px) 94vw, 1080px" width="3200" height="1936" alt="Arrow AI: a patient's chart with the full app menu, a signed visit note, the problem list, medications, vitals and an abnormal lab" fetchpriority="high" decoding="async"></div>
 <div class="lz-ph">{screen_img("today", "mob", "(max-width: 900px) 40vw, 230px")}</div>{cs}</div>
 </div></div><p class="lz-note">Real Arrow screens with sample data. Patients shown are fictional.</p></section>'''
 
