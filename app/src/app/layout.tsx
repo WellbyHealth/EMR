@@ -3,6 +3,7 @@ import { Inter, Inter_Tight } from "next/font/google";
 import "./brand-tokens.css";
 import "./tokens.css";
 import "./globals.css";
+import "./apple-hig.css";
 import { StoreProvider } from "@/lib/store";
 import { Shell } from "@/components/Shell";
 
@@ -33,7 +34,7 @@ export const metadata: Metadata = {
   formatDetection: { telephone: false, email: false, address: false },
 };
 
-export const viewport: Viewport = { width: "device-width", initialScale: 1, viewportFit: "cover", themeColor: "#FFFFFF" };
+export const viewport: Viewport = { width: "device-width", initialScale: 1, viewportFit: "cover", themeColor: [{ media: "(prefers-color-scheme: light)", color: "#FFFFFF" }, { media: "(prefers-color-scheme: dark)", color: "#000000" }] };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
