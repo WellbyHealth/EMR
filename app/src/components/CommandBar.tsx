@@ -65,6 +65,7 @@ function Palette({ onClose }: { onClose: () => void }) {
       { id: "a-results", group: "Actions", label: "Review lab results", icon: "lab", run: go("/results") },
       ...(data.kind === "insurance" ? [{ id: "a-denials", group: "Actions", label: "Fix denied claims", icon: "claim", run: go("/rcm") }] : []),
       { id: "a-setup", group: "Actions", label: "Integrations and settings", icon: "settings", run: go("/settings") },
+      { id: "a-billing", group: "Actions", label: "Plan and billing", icon: "finance", run: go("/billing") },
     ].filter((a) => match(a.label));
     const screens: Item[] = GO.filter((g) => match(g.label)).map((g) => ({ id: `s-${g.key}`, group: "Go to", label: g.label, icon: g.icon, keys: `G ${g.key.toUpperCase()}`, run: go(g.href) }));
     const asking: Item[] = s.length > 2 ? [{ id: "q", group: "Ask Anna", label: `“${q.trim()}”`, sub: "Answer from your practice data", icon: "ask", run: () => { onClose(); ask(q.trim()); } }] : [];
