@@ -169,9 +169,10 @@ def faq_ld(body):
 ORG_LD = {"@context": "https://schema.org", "@type": "Organization", "@id": SITE + "/#org", "name": BRAND, "url": SITE + "/",
           "logo": SITE + "/assets/logo.png", "description": TAGLINE}
 
-# Share cards show the phone Today screen; these pages show their own screen instead (file in /img/app, before -900.webp).
-OG_SHOT = {"/platform/ai-receptionist": "inbox-m"}
-OG_HOME = ("The AI EHR that runs your whole practice", "Charting, scheduling, billing and phones in one app.")
+# Share cards show the Today screen; these pages show their own screen instead (file in /img/app, before -2400.webp).
+OG_SHOT = {"/platform/ai-receptionist": "calls-web"}
+OG_HOME = {"headline": "The AI operating system for medical practices", "sub": "One vendor for your whole practice.",
+           "pills": ["EHR", "AI scribe", "AI receptionist", "Scheduling", "Billing & RCM", "CRM", "Payments", "Owner view"]}
 
 def og_card(path, headline, kicker):
     """Branded 1200x630 share card per page, for iMessage, WhatsApp, Slack, LinkedIn and X previews:
@@ -190,21 +191,25 @@ def og_card(path, headline, kicker):
     name = "home" if path == "/" else path.strip("/").replace("/", "-")
     fp = os.path.join(OUT, "og", name + ".png")
     os.makedirs(os.path.dirname(fp), exist_ok=True)
-    sub = ""
-    if path == "/": headline, sub = OG_HOME
+    home = path == "/"; sub, pills = "", []
+    if home: headline, sub, pills = OG_HOME["headline"], OG_HOME["sub"], OG_HOME["pills"]
     S = 2; W, H = 1200 * S, 630 * S  # drawn at 2x, then scaled down for crisp text
     INK, MUTE = (26, 32, 53), (84, 94, 120)
     im = Image.new("RGB", (W, H)); d = ImageDraw.Draw(im)
     for y in range(H):
         t = y / H; d.line([(0, y), (W, y)], fill=tuple(int(a * (1 - t) + b * t) for a, b in zip((221, 231, 253), (240, 246, 236))))
-    shot = os.path.join(OUT, "img", "app", OG_SHOT.get(path, "today-m") + "-900.webp")
+    # The Arrow app itself in a plain window, sidebar and all, running off the card's right and bottom edges.
+    shot = os.path.join(OUT, "img", "app", OG_SHOT.get(path, "today-web") + "-2400.webp")
     if os.path.exists(shot):
-        ph = Image.open(shot).convert("RGBA"); pw = 440 * S
-        ph = ph.resize((pw, round(ph.height * pw / ph.width)), Image.LANCZOS)
-        px, py = 700 * S, 64 * S
-        sh = Image.new("L", (W, H), 0); sh.paste(ph.getchannel("A").point(lambda v: 110 if v else 0), (px + 10 * S, py + 30 * S))
-        im.paste(Image.new("RGB", (W, H), (10, 16, 40)), (0, 0), sh.filter(ImageFilter.GaussianBlur(34 * S)))
-        im.paste(ph, (px, py), ph)
+        app = Image.open(shot).convert("RGB"); k = app.width / 1600
+        app = app.crop((0, 0, round(1010 * k), round(830 * k)))
+        ww = 660 * S; app = app.resize((ww, round(app.height * ww / app.width)), Image.LANCZOS)
+        wx, wy, wh = 588 * S, 96 * S, app.height
+        sh = Image.new("L", (W, H), 0); ImageDraw.Draw(sh).rounded_rectangle((wx + 8 * S, wy + 24 * S, wx + ww, wy + wh), radius=20 * S, fill=90)
+        im.paste(Image.new("RGB", (W, H), (10, 16, 40)), (0, 0), sh.filter(ImageFilter.GaussianBlur(30 * S)))
+        mask = Image.new("L", app.size, 0); ImageDraw.Draw(mask).rounded_rectangle((0, 0, ww - 1, wh - 1), radius=18 * S, fill=255)
+        im.paste(app, (wx, wy), mask)
+        ImageDraw.Draw(im).rounded_rectangle((wx, wy, wx + ww - 1, wy + wh - 1), radius=18 * S, outline=(205, 213, 232), width=S)
     d = ImageDraw.Draw(im)
     draw_word(d, 72 * S, 50 * S, 46 * S, INK)
     def wrap(text, font, width):
@@ -219,21 +224,28 @@ def og_card(path, headline, kicker):
         kf = ImageFont.truetype(FM, 19 * S); k = kicker.upper(); kw = d.textlength(k, font=kf) + 32 * S
         d.rounded_rectangle((72 * S, 150 * S, 72 * S + kw, 186 * S), radius=18 * S, fill="#ECE6FB"); d.text((88 * S, 157 * S), k, font=kf, fill="#5B3FA8")
         top = 210
-    room = (530 if not sub else 430) - top
-    size = 66
+    room = (530 if not home else 330) - top
+    size = 62
     while True:
-        hf = ImageFont.truetype(FH, size * S); lines = wrap(headline, hf, 560 * S)
-        if len(lines) * size * 1.15 <= room or size <= 36: break
+        hf = ImageFont.truetype(FH, size * S); lines = wrap(headline, hf, 470 * S)
+        if len(lines) * size * 1.15 <= room or size <= 34: break
         size -= 4
     y = top * S
     for l in lines[:5]:
         d.text((70 * S, y), l, font=hf, fill=INK); y += round(size * 1.15 * S)
     if sub:
-        sf_ = ImageFont.truetype(FS, 27 * S); y += 30 * S
-        for l in wrap(sub, sf_, 520 * S): d.text((72 * S, y), l, font=sf_, fill=MUTE); y += 37 * S
+        sf_ = ImageFont.truetype(FS, 26 * S); y += 16 * S
+        for l in wrap(sub, sf_, 470 * S): d.text((72 * S, y), l, font=sf_, fill=MUTE); y += 36 * S
+    if pills:  # the platform, as rows of pills: everything one vendor replaces
+        cf = ImageFont.truetype(FM, 18 * S); x, y = 72 * S, y + 22 * S
+        for c in pills:
+            w = d.textlength(c, font=cf) + 26 * S
+            if x + w > 572 * S: x, y = 72 * S, y + 44 * S
+            d.rounded_rectangle((x, y, x + w, y + 34 * S), radius=17 * S, fill="white", outline=(214, 221, 238), width=S)
+            d.text((x + 13 * S, y + 7 * S), c, font=cf, fill=INK); x += w + 8 * S
     d.text((72 * S, 560 * S), SITE.split("//")[-1], font=ImageFont.truetype(FM, 22 * S), fill=MUTE)
     im.resize((W // S, H // S), Image.LANCZOS).save(fp, optimize=True)
-    return f"{SITE}/og/{name}.png?v=3"
+    return f"{SITE}/og/{name}.png?v=5"
 
 def page(path, title, body, desc=SUBHEAD, ld=None, crumbs=None, image=None, og_type="website", noindex=False, priority=0.6, lastmod=TODAY):
     url = SITE + (path if path != "/" else "/")
@@ -246,7 +258,7 @@ def page(path, title, body, desc=SUBHEAD, ld=None, crumbs=None, image=None, og_t
     headline = " ".join(html.unescape(re.sub(r"</span>|<br\s*/?>", " ", re.sub(r"<(?!/span|br)[^>]+>", "", h1.group(1)))).split()).replace(" .", ".").replace(" ,", ",") if h1 else title.split(" | ")[0]
     kicker = crumbs[0][0] if crumbs else ("" if path == "/" else "")
     image = og_card(path, headline, kicker) if not noindex else SITE + "/assets/og.png"
-    if path == "/": headline = OG_HOME[0]  # alt text matches what the home card says
+    if path == "/": headline = OG_HOME["headline"]  # alt text matches what the home card says
     blocks = list(ld or [])
     if crumbs: blocks.append(crumbs_ld([("Home", "/")] + crumbs))
     f = faq_ld(body)
