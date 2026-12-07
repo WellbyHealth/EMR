@@ -95,7 +95,7 @@ CATEGORIES = [
     {
         "slug": "ai-assistant", "name": "AI assistant", "short": "Ask your practice anything",
         "menu": "Ask anything, agentic scheduling, automations",
-        "lead": "Because Arrow holds the clinical record and the money in one place, its assistant can answer questions no single tool can, and act on them.",
+        "lead": "Because Arrow holds the clinical record and the money in one place, Anna, its AI assistant, can answer questions no single tool can, and act on them.",
         "problem": "Answers about your practice are split across ten tools, so nobody asks the questions that would change the business.",
         "features": [
             ("Ask anything", "Plain-language questions across patients, schedule, claims, payments and spend."),

@@ -30,7 +30,7 @@
   const app = document.getElementById('app'), sel = document.getElementById('dspec');
   if (!app) return;
   sel.innerHTML = Object.entries(PRESETS).map(([k, v]) => `<option value="${k}">${esc(v.name)}</option>`).join('');
-  const NAV = [['today', 'Today'], ['patients', 'Patient timeline'], ['scribe', 'AI scribe'], ['claims', 'Claims and payments'], ['inbox', 'Inbox', 3], ['dispense', 'Dispensary'], ['spend', 'Bills and spend', 1], ['ask', 'Ask Arrow']];
+  const NAV = [['today', 'Today'], ['patients', 'Patient timeline'], ['scribe', 'AI scribe'], ['claims', 'Claims and payments'], ['inbox', 'Inbox', 3], ['dispense', 'Dispensary'], ['spend', 'Bills and spend', 1], ['ask', 'Ask Anna']];
   let P, view = 'today', st;
   const fresh = () => ({
     pat: 0,
@@ -53,7 +53,7 @@
     today: () => `<h2>Good morning, ${esc(P.dr)}</h2><p class="sub">${esc(P.practice)} · everything under one roof</p>
 <div class="kpis"><div class="kpi"><span>Visits today</span><b>18</b></div><div class="kpi"><span>Booked by AI agents</span><b>6</b></div><div class="kpi"><span>Collected today</span><b>${money(st.collected)}</b></div><div class="kpi"><span>Claims at risk</span><b>${st.claims.filter(c => c[3] === 'r' || c[3] === 'y').length}</b></div></div>
 <div class="cols"><div class="card"><h3>Schedule<span class="pill g">Fully booked</span></h3>${P.patients.map((p, i) => `<button class="rowi" data-pat="${i}"><div class="av">${esc(ini(p[0]))}</div><div><b>${['9:00', '9:30', '10:00', '10:30'][i]} · ${esc(p[0])}</b><small>${esc(p[1])}${i === 2 ? ' · booked by patient\'s AI assistant' : i === 1 ? ' · moved by Arrow voice agent' : ''}</small></div></button>`).join('')}</div>
-<div class="card"><h3>Daily briefing<span class="pill t">AI</span></h3><div class="ui-b" style="display:grid;gap:10px"><p>1. <b>2 claims</b> need attention before end of day.</p><p>2. <b>4 patients</b> owe over $200 and visit this week.</p><p>3. <b>1 bill</b> waiting for your approval.</p><p>4. A <b>2:30 pm</b> cancellation was filled from the waitlist.</p><button class="sbtn p" data-go="ask">Ask Arrow about it</button></div></div></div>`,
+<div class="card"><h3>Daily briefing<span class="pill t">AI</span></h3><div class="ui-b" style="display:grid;gap:10px"><p>1. <b>2 claims</b> need attention before end of day.</p><p>2. <b>4 patients</b> owe over $200 and visit this week.</p><p>3. <b>1 bill</b> waiting for your approval.</p><p>4. A <b>2:30 pm</b> cancellation was filled from the waitlist.</p><button class="sbtn p" data-go="ask">Ask Anna about it</button></div></div></div>`,
     patients: () => { const p = P.patients[st.pat]; return `<h2>${esc(p[0])}</h2><p class="sub">${esc(p[1])} · one timeline for notes, messages, claims, orders and payments</p>
 <div class="cols"><div class="card"><h3>Timeline<span class="pill t">Balance $0</span></h3><ul class="tl">${st.timeline.map(t => `<li><span class="ic ${t[0]}">${t[1]}</span><div><b>${esc(t[2])}</b><small>${esc(t[3])}</small></div><time>${t[4]}</time></li>`).join('')}</ul></div>
 <div class="card"><h3>Patients</h3>${P.patients.map((x, i) => `<button class="rowi" data-pat="${i}" aria-current="${i === st.pat}"><div class="av">${esc(ini(x[0]))}</div><div><b>${esc(x[0])}</b><small>${esc(x[1])}</small></div></button>`).join('')}<div class="ui-b" style="display:flex;gap:8px;flex-wrap:wrap"><button class="sbtn p" data-go="scribe">Start visit</button><button class="sbtn" data-go="dispense">Send protocol</button></div></div></div>`; },
@@ -73,7 +73,7 @@
     spend: () => `<h2>Bills and spend</h2><p class="sub">Pay vendors from the same place you get paid</p>
 <div class="kpis"><div class="kpi"><span>Cash on hand</span><b>$84,210</b></div><div class="kpi"><span>Bills due this week</span><b>${money(st.bills.reduce((a, b) => a + (b[3] === 'Approve' ? b[2] : 0), 0))}</b></div><div class="kpi"><span>Card spend MTD</span><b>$6,412</b></div><div class="kpi"><span>Margin MTD</span><b>31%</b></div></div>
 <div class="card"><table class="tbl" role="presentation"><tbody>${st.bills.map((b, i) => `<tr><td>${esc(b[0])}<div class="muted" style="font-size:11px">${esc(b[1])}</div></td><td class="n">${money(b[2])}</td><td>${b[3] === 'Approve' ? `<button class="sbtn p" data-bill="${i}">Approve and pay</button>` : `<span class="pill g">${esc(b[3])}</span>`}</td></tr>`).join('')}</tbody></table></div>`,
-    ask: () => `<h2>Ask Arrow</h2><p class="sub">One AI across the chart, the schedule and the money</p><div class="qs">${QS.map((q, i) => `<button class="chip" data-q="${i}">${esc(q[0])}</button>`).join('')}</div><div class="card"><div class="chat" id="chat"><div class="bub ai">Hi ${esc(P.dr)}. Ask me anything about ${esc(P.practice)}.</div></div><div class="compose"><input id="askin" aria-label="Question" placeholder="Ask a question…"><button class="sbtn p" id="askgo">Ask</button></div></div>`
+    ask: () => `<h2>Ask Anna</h2><p class="sub">One AI across the chart, the schedule and the money</p><div class="qs">${QS.map((q, i) => `<button class="chip" data-q="${i}">${esc(q[0])}</button>`).join('')}</div><div class="card"><div class="chat" id="chat"><div class="bub ai">Hi ${esc(P.dr)}. Ask me anything about ${esc(P.practice)}.</div></div><div class="compose"><input id="askin" aria-label="Question" placeholder="Ask a question…"><button class="sbtn p" id="askgo">Ask</button></div></div>`
   };
   const QS = [
     ['Who owes over $200 and visits this week?', '<b>4 patients, $1,382 total.</b> L. Brooks $480 (Tue), R. Okafor $356 (Wed), J. Diaz $312 (Thu), A. Grant $234 (Fri). Want me to text each a payment link?'],
@@ -118,7 +118,7 @@
     step();
   };
   // tour
-  const TOUR = [['today', 'Your day, under one roof', 'Schedule, collections and an AI briefing. Some visits were booked overnight by AI agents.'], ['scribe', 'The scribe writes the note', 'Press Record visit and watch the note and codes appear.'], ['claims', 'Claims from the note', 'Fix a claim or send an AI appeal in one click.'], ['inbox', 'One inbox', 'Every text, call and portal message, threaded per patient. Try AI draft.'], ['dispense', 'Prescribe and dispense', 'Send a supplement protocol. The patient checks out by text.'], ['spend', 'Run the business', 'Approve vendor bills from the same platform.'], ['ask', 'Ask Arrow anything', 'One AI that sees the chart and the money.']];
+  const TOUR = [['today', 'Your day, under one roof', 'Schedule, collections and an AI briefing. Some visits were booked overnight by AI agents.'], ['scribe', 'The scribe writes the note', 'Press Record visit and watch the note and codes appear.'], ['claims', 'Claims from the note', 'Fix a claim or send an AI appeal in one click.'], ['inbox', 'One inbox', 'Every text, call and portal message, threaded per patient. Try AI draft.'], ['dispense', 'Prescribe and dispense', 'Send a supplement protocol. The patient checks out by text.'], ['spend', 'Run the business', 'Approve vendor bills from the same platform.'], ['ask', 'Ask Anna anything', 'One AI that sees the chart and the money.']];
   let tk = -1, tip = null;
   const tour = k => {
     tk = k; if (tip) tip.remove(); app.querySelectorAll('.glow').forEach(x => x.classList.remove('glow'));

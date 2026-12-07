@@ -674,7 +674,7 @@ document.querySelectorAll('[data-agents]').forEach(el => {
 
 
 /* AI receptionist sample call console (calls.py). Pick a call on the left; the transcript plays in the middle, spoken by
-   the browser's own voices when sound is on, and "What Arrow did" ticks off on the right as the call reaches each step. */
+   the browser's own voices when sound is on, and "What Anna did" ticks off on the right as the call reaches each step. */
 [].forEach.call(document.querySelectorAll('[data-ac]'), function(root){
   var CALLS = JSON.parse(root.querySelector('.ac-data').textContent), ICONS = JSON.parse(root.querySelector('.ac-icons').textContent);
   var items = [].slice.call(root.querySelectorAll('.ac-it')), steps = [].slice.call(root.querySelectorAll('.ac-did li'));
