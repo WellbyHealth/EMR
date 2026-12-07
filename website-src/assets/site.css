@@ -3662,3 +3662,11 @@ main .lbtn:hover,main .btn-cta:hover,.btn-cta:hover,.lbtn:hover,.fb-blue:hover{b
   .mega li a{min-height:44px;display:flex;align-items:center}
   .pc-step button{min-height:44px}
 }
+/* "built by" ribbon under the home hero: one line of text, then a row of partner logos (grey placeholders until they arrive) */
+.bw{max-width:1180px;margin:clamp(40px,6vw,72px) auto 0;padding:28px 24px;border-top:1px solid #E6E9F0;text-align:center}
+.bw-t{font-size:15px;color:#717583;max-width:640px;margin:0 auto;line-height:1.5}
+.bw-l{list-style:none;margin:20px 0 0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:20px 48px}
+.bw-l img{height:28px;width:auto;filter:grayscale(1);opacity:.7;transition:opacity .3s,filter .3s}
+.bw-l img:hover{filter:none;opacity:1}
+.bw-l .ph i{display:block;height:22px;border-radius:6px;background:#EEF0F5}
+@media(max-width:600px){.bw-l{gap:16px 28px}.bw-l .ph i{height:18px;transform:scale(.85)}}
