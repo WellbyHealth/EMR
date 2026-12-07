@@ -690,7 +690,8 @@ document.querySelectorAll('[data-agents]').forEach(el => {
     items.forEach(function(b, k){ b.classList.toggle('on', k === i); b.setAttribute('aria-pressed', String(k === i)); });
     q('[data-who]').textContent = c.who; q('.ac-av-l').textContent = initials(c.who);
     q('[data-st]').textContent = 'Incoming call, ' + c.time; q('[data-tm]').textContent = '0:00';
-    tx.innerHTML = '<li class="ac-hint">Press play to hear Arrow take this call.</li>';
+    var sbt = q('[data-sbt]'); if (sbt) sbt.textContent = c.time.split(' ')[0];
+    tx.innerHTML = '<li class="ac-hint">Press play to hear Anna take this call.</li>';
     steps.forEach(function(li){ li.className = ''; });
     root.classList.remove('booked');
     q('[data-oi]').innerHTML = ICONS[c.icon]; q('[data-ot]').textContent = c.toast; q('[data-od]').textContent = c.result;

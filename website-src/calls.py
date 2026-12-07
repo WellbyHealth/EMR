@@ -191,13 +191,18 @@ def _audio(i, k, who, aud="call"):
     return f"/audio/calls/{f}" if who != "f" and os.path.exists(os.path.join(_AUD, f)) else ""
 
 
+def _clock(t):
+    """"6:40 am" -> "6:40", for the phone's status bar."""
+    return t.split()[0]
+
+
 def _initials(n):
     return "".join(w[0] for w in n.split()[:2])
 
 
 def section(eyebrow="AI receptionist", h2="Every call answered.", mute="Booked on the same record.", link=("Meet the AI receptionist", "/platform/ai-receptionist"), calls=None, results=None, sid="calls", aud="call"):
-    """An Arrow-style call console: the five sample calls listed on the left, the live call in the middle, and what Arrow
-    did on the right, ticking off as the call goes."""
+    """The sample calls listed on the left, the live call on an iPhone in the middle, and what Anna did on the right,
+    ticking off as the call goes."""
     calls = calls or CALLS; results = results or RESULT; mini = len(calls) == 1
     items = "".join(
         f'<li><button type="button" class="ac-it{" on" if i == 0 else ""}" data-i="{i}" aria-pressed="{"true" if i == 0 else "false"}">'
@@ -216,10 +221,10 @@ def section(eyebrow="AI receptionist", h2="Every call answered.", mute="Booked o
     return f'''<section class="ac{" ac-mini" if mini else ""}" id="{sid}" data-ac>
 <div class="ac-head"><div><p class="eyebrow">{E(eyebrow)}</p><h2>{E(h2)} <span class="mute">{E(mute)}</span></h2></div>
 <div class="ac-cta"><span class="ac-meta">Voice AI billed by usage</span><a class="fb fb-blue" href="/demo">Book a demo{ARROW}</a><a class="fb fb-white" href="{link[1]}">{E(link[0])}</a></div></div>
-<div class="ac-stage"><div class="ac-win">
-<div class="ac-bar"><i></i><i></i><i></i><span>Arrow · Calls</span></div>
-<div class="ac-grid">
+<div class="ac-stage"><div class="ac-grid">
 {lst}
+<div class="ac-phone"><div class="ac-scr">
+<div class="ac-sb" aria-hidden="true"><b data-sbt>{E(_clock(c0["time"]))}</b><span class="ac-sig"><i></i><i></i><i></i><i></i></span></div>
 <div class="ac-live">
 <div class="ac-who"><span class="ac-av ac-av-l">{_initials(c0["who"])}</span><div><b data-who>{E(c0["who"])}</b><small><span data-st>Incoming call, {E(c0["time"])}</span> · <span data-tm>0:00</span></small></div>
 <span class="ac-pill" data-pill>Ready</span></div>
@@ -228,10 +233,11 @@ def section(eyebrow="AI receptionist", h2="Every call answered.", mute="Booked o
 <div class="ac-ctl"><button type="button" class="ac-play" aria-label="Play call"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="pl" d="M8 5.5v13l10.5-6.5z"/><path class="ps" d="M8.5 6v12M15.5 6v12"/></svg><span>Play call</span></button>
 <button type="button" class="ac-snd" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path class="on" d="M15.5 9a4 4 0 010 6M18 6.5a7.5 7.5 0 010 11"/><path class="off" d="M16 9.5l5 5M21 9.5l-5 5"/></svg><span>Sound on</span></button>
 <button type="button" class="ac-rs" aria-label="Start over"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12a7 7 0 1 0 2.1-5M5 4.5V8h3.5"/></svg></button></div>
-</div>
+</div><i class="ac-home" aria-hidden="true"></i></div>
+<img class="ac-bez" src="/img/app/iphone-frame-760.webp" alt="" width="380" height="777" decoding="async"></div>
 <div class="ac-did"><p class="ac-k">What Anna did</p><ol>{steps}</ol>
 <div class="ac-out" data-out><span data-oi></span><div><b data-ot></b><small data-od></small></div></div></div>
-</div></div></div>
+</div></div>
 <script type="application/json" class="ac-data">{data}</script><script type="application/json" class="ac-icons">{icons}</script>
 <p class="ac-note">{"A sample call with a fictional practice and patient" if mini else "Sample calls with fictional patients"}, scripted and {"voiced with AI voices" if voiced else "voiced by your browser"}. Arrow's voice agent isn't connected to live phone lines yet.</p>
 </section>'''
