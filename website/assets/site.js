@@ -620,7 +620,7 @@ document.querySelectorAll('[data-agents]').forEach(el => {
   var lz = document.querySelector('[data-lz]'); if (!lz) return;
   var st = lz.querySelector('.lz-pin'), tag = lz.querySelector('.lz-tag'), cards = [].slice.call(lz.querySelectorAll('.lz-card'));
   var mq = matchMedia('(min-width: 901px) and (prefers-reduced-motion: no-preference)');
-  var at = [.42, .55, .68, .8], ticking = false;
+  var at = [.46, .6, .74, .88], ticking = false;
   function upd(){
     ticking = false;
     if (!mq.matches) { st.style.setProperty('--p', 1); st.style.setProperty('--ph', 1); cards.forEach(function(c){ c.classList.add('on'); }); return; }
