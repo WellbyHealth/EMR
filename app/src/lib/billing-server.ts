@@ -18,10 +18,13 @@ export const PLAN = {
 
 export type BillingMode = "test" | "live" | "off";
 
+/** The Stripe secret key: STRIPE_SECRET_KEY, or STRIPE_API_KEY as it's named in the team's Vercel settings. */
+export const stripeSecretKey = () => process.env.STRIPE_SECRET_KEY || process.env.STRIPE_API_KEY || "";
+
 export function billingStatus(): { mode: BillingMode; reason: string; webhook: boolean } {
-  const k = process.env.STRIPE_SECRET_KEY ?? "";
+  const k = stripeSecretKey();
   const webhook = !!process.env.STRIPE_WEBHOOK_SECRET;
-  if (!k) return { mode: "off", webhook, reason: "No STRIPE_SECRET_KEY is set, so subscriptions can't start yet." };
+  if (!k) return { mode: "off", webhook, reason: "No Stripe secret key (STRIPE_SECRET_KEY or STRIPE_API_KEY) is set, so subscriptions can't start yet." };
   if (/^(sk|rk)_test_/.test(k)) return { mode: "test", webhook, reason: "No real cards are charged. Use card 4242 4242 4242 4242, any future date, any CVC." };
   if (/^(sk|rk)_live_/.test(k)) {
     return process.env.ARROW_BILLING_LIVE === "true"
@@ -34,7 +37,7 @@ export function billingStatus(): { mode: BillingMode; reason: string; webhook: b
 let client: Stripe | null = null;
 export function billingStripe(): Stripe | null {
   if (billingStatus().mode === "off") return null;
-  client ??= new Stripe(process.env.STRIPE_SECRET_KEY!, { maxNetworkRetries: 1, appInfo: { name: "Arrow" } });
+  client ??= new Stripe(stripeSecretKey(), { maxNetworkRetries: 1, appInfo: { name: "Arrow" } });
   return client;
 }
 
@@ -86,7 +89,7 @@ export async function portalConfiguration(s: Stripe): Promise<string> {
 // token naming its Stripe customer. Only the server can mint one, so a guessed customer id opens nothing.
 
 function signingKey(): string {
-  return process.env.ARROW_BILLING_SECRET || process.env.STRIPE_WEBHOOK_SECRET || process.env.STRIPE_SECRET_KEY || "";
+  return process.env.ARROW_BILLING_SECRET || process.env.STRIPE_WEBHOOK_SECRET || stripeSecretKey();
 }
 export function signAccount(customerId: string): string {
   const mac = createHmac("sha256", signingKey()).update(`arrow-billing:${customerId}`).digest("base64url");
