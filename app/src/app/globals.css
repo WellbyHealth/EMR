@@ -1398,3 +1398,72 @@ a.linkish, .linkish { color: var(--act) }
 .sort-pick { flex: 1 1 auto; min-width: 0; width: auto }
 /* KPI labels: one quiet icon tone, like section titles */
 .kpi .tico { background: var(--fn-band); color: var(--fn-ink2); box-shadow: inset 0 0 0 1px var(--fn-line) }
+
+/* ── Apple devices: iPhone, iPad and Mac ─────────────────────────────────────────────
+   Safari's collapsing toolbars, the notch and home indicator in every orientation,
+   44pt touch targets, no zoom-on-focus, and no grey flash on tap. */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100% }
+a, button, summary, label, select, [role="button"], [role="tab"] { -webkit-tap-highlight-color: transparent; touch-action: manipulation }
+.drawer, .modal, .side, .results, .msgs { overscroll-behavior: contain }
+
+/* Dynamic viewport height: content is never hidden behind Safari's toolbars on iPhone and iPad. */
+@supports (height: 100dvh) {
+  .boot { height: 100dvh }
+  .shell { min-height: 100dvh }
+  .portal, .ob, .tracker { min-height: 100dvh }
+  @media (min-width: 761px) {
+    .side { height: 100dvh }
+    .inbox, .inbox-page { height: calc(100dvh - 65px) }
+    .note-panel { max-height: calc(100dvh - 96px) }
+    .modal { max-height: calc(100dvh - 40px) }
+  }
+}
+
+/* Notch and home indicator. iPhone in landscape lands in the icon-rail layout, so the rail
+   grows by the left inset and the page keeps clear of the right inset and the home bar. */
+@media (min-width: 761px) and (max-width: 1279px) {
+  :root { --side: calc(76px + env(safe-area-inset-left)) }
+  .side:not(.open) { padding-left: calc(10px + env(safe-area-inset-left)); padding-bottom: calc(16px + env(safe-area-inset-bottom)) }
+  .side.open { padding-left: calc(14px + env(safe-area-inset-left)) }
+}
+@media (min-width: 761px) and (max-width: 1279px) {
+  .top { padding-right: max(22px, calc(12px + env(safe-area-inset-right))) }
+  .page { padding-right: max(22px, calc(12px + env(safe-area-inset-right))); padding-bottom: calc(56px + env(safe-area-inset-bottom)) }
+  .drawer { padding-right: env(safe-area-inset-right); padding-bottom: env(safe-area-inset-bottom) }
+}
+@media (max-width: 760px) {
+  .side { padding-top: calc(18px + env(safe-area-inset-top)) }
+  .drawer { padding-top: env(safe-area-inset-top) }
+  .tabbar { padding-left: max(4px, env(safe-area-inset-left)); padding-right: max(4px, env(safe-area-inset-right)) }
+  .top { padding-left: max(14px, env(safe-area-inset-left)); padding-right: max(14px, env(safe-area-inset-right)) }
+  .page { padding-left: max(14px, env(safe-area-inset-left)); padding-right: max(14px, env(safe-area-inset-right)) }
+}
+/* Short landscape phones: the icon rail scrolls rather than clipping its last items. */
+@media (min-width: 761px) and (max-height: 520px) {
+  .side:not(.open) { overflow-y: auto; gap: 8px }
+  .side:not(.open) .nav { gap: 2px }
+  .side:not(.open) .nav a { height: 44px }
+  .top { padding-top: 6px; padding-bottom: 6px }
+  /* the inbox's fixed-height panes leave no room for the conversation: let the page scroll instead */
+  .inbox, .inbox-page { height: auto !important; min-height: 0 }
+  .inbox .col { max-height: none }
+  .note-panel { position: static; max-height: none }
+}
+
+/* Touch screens (iPhone, iPad): 44pt targets per Apple's guidelines, and 16px form text so
+   Safari doesn't zoom the page when a field is focused. Mouse and trackpad keep the dense sizes. */
+@media (pointer: coarse) {
+  .btn { min-height: 44px }
+  .btn.sm { min-height: 36px }
+  .tabs button { min-height: 44px }
+  .seg button { min-height: 38px }
+  .nav a { min-height: 44px }
+  .results a { min-height: 44px }
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), select, textarea { font-size: max(16px, 1em) }
+  .top .search input { height: 44px }
+}
+/* Hover styles only where a pointer can hover, so a tap on iPhone or iPad doesn't leave a row lit. */
+@media (hover: none) {
+  .nav a:hover:not(.on), .results a:hover:not(.hl) { background: transparent }
+  .brief-list a:hover .b { text-decoration: none }
+}

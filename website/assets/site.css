@@ -3304,3 +3304,30 @@ main .stack>h1,main h1.stack{font-weight:400!important;font-size:clamp(34px,3.4v
 @media (max-width:900px){.sx-stage.sx-photo{height:auto;max-height:520px;aspect-ratio:auto;padding:28px 0 0 22px}.sx-stage.sx-photo .shot.win{width:auto;margin-right:-40px}}
 @media (max-width:600px){.sx-stage.sx-photo{height:460px}.sx-stage.sx-photo .shot.win{width:300px;margin-right:0}}
 html{touch-action:manipulation}.lz-who img{object-position:50% 50%}
+
+/* ── Apple devices: iPhone, iPad and Mac ──────────────────────────────────────────────
+   viewport-fit=cover lets the page paint edge to edge; these keep content clear of the notch
+   in landscape and the home indicator, size pinned sections to Safari's visible area,
+   and stop hover-only effects from sticking after a tap. */
+body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
+a,button,summary,label,select,[role=button],[role=tab]{-webkit-tap-highlight-color:transparent}
+.chat-fab{right:max(14px,calc(8px + env(safe-area-inset-right)));bottom:max(14px,calc(8px + env(safe-area-inset-bottom)))}
+@media(min-width:601px){.chat-fab{right:max(20px,calc(8px + env(safe-area-inset-right)));bottom:max(20px,calc(8px + env(safe-area-inset-bottom)))}}
+.mcta{left:max(12px,env(safe-area-inset-left));right:max(12px,env(safe-area-inset-right))}
+.hdr.mopen .nav{padding-left:max(24px,env(safe-area-inset-left));padding-right:max(24px,env(safe-area-inset-right))}
+.mega{max-height:calc(100dvh - 84px)}
+@media(max-width:600px){.aichat{padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}}
+@supports(height:100svh){
+  .sq-pin{height:100svh}
+  @media(min-width:901px) and (prefers-reduced-motion:no-preference){.stk-scroll .stk-w{height:100svh}.stk-scroll .stk-stage{max-height:calc(100svh - 190px)}.lz-pin{height:calc(100svh - 64px)}}
+}
+/* 44pt touch targets for the small links Apple's guidelines flag */
+@media(pointer:coarse){
+  .hdr .logo{display:inline-flex;align-items:center;min-height:44px}
+  .legal a{display:inline-flex;align-items:center;min-height:44px;padding:0 4px}
+  input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea{font-size:max(16px,1em)}
+}
+/* Touch screens can't hover: keep lifted cards and zoomed images from sticking after a tap */
+@media(hover:none){
+  .pcard-b:hover,.clay-bento .bx:hover,.spec:hover,.f3-card:hover,.f3-card:hover .f3-ui,.spec:hover img,a:hover .pa-shot img,.hd-frame:hover .hd-btn{transform:none}
+}
