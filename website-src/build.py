@@ -46,7 +46,7 @@ def content_date(path, body, floor):
 CAT_SEO = {
     "ehr": ("AI EHR with ambient AI scribe", "An AI-native EHR with a built-in ambient scribe, specialty templates, e-prescribing, labs and orders, all on one patient record with billing and messaging."),
     "rcm": ("Medical billing and revenue cycle software", "Revenue cycle management built into the EHR: eligibility, AI coding, claim scrubbing, denial management, patient payments and online payments."),
-    "crm": ("Patient CRM, texting and unified inbox", "A HIPAA-ready patient CRM with a unified inbox for texts, calls, voicemail and portal messages, plus compliant reactivation and recall campaigns."),
+    "crm": ("Patient CRM, texting and unified inbox", "A HIPAA-compliant patient CRM with a unified inbox for texts, calls, voicemail and portal messages, plus compliant reactivation and recall campaigns."),
     "dispensing": ("E-prescribing and supplement dispensing", "E-prescribing plus an integrated supplement and product dispensary with protocols, auto-ship and patient checkout, sent straight from the chart."),
     "ops-finance": ("Practice finance, AP and spend management", "Run the business side of your practice: vendor bills and AP, cards, budgets, banking, inventory and reporting next to clinical and revenue data."),
     "ai-assistant": ("AI assistant and agentic scheduling", "An AI assistant that answers questions across the chart and the money, plus voice and chat agents that book, move and fill appointments around the clock."),
@@ -140,7 +140,7 @@ def footer():
 <div><h2 class="fh">Solutions</h2><ul>{sp}<li><a href="/specialties">All {len(SPECIALTIES)} specialties</a></li></ul></div>
 <div><h2 class="fh">Resources</h2><ul><li><a href="/blog">Blog</a></li><li><a href="/compare">Compare</a></li><li><a href="/roi">ROI calculator</a></li><li><a href="/replace-your-stack">What it replaces</a></li><li><a href="/try">Interactive demo</a></li><li><a href="/customers">Sample stories</a></li><li><a href="/releases">Release notes</a></li></ul></div>
 <div><h2 class="fh">Contact</h2><ul><li><a href="/demo">Book a demo</a></li><li><a href="/pricing">Pricing</a></li><li><a href="/trial">14-day free trial</a></li><li><a href="/company#contact">Contact us</a></li><li><a href="/company">About</a></li><li><a href="/security">Security and HIPAA</a></li></ul></div>
-<div class="legal"><span>© 2026 {BRAND}. Product screens show sample data. <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></span><span>HIPAA-ready · BAA with every workspace</span></div>
+<div class="legal"><span>© 2026 {BRAND}. Product screens show sample data. <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></span><span>HIPAA compliant · BAA with every practice</span></div>
 </div></footer>'''
 
 import hashlib
@@ -304,9 +304,9 @@ HOME_FAQ = [
     (f"How much does {BRAND} cost?", "$149 per practitioner, per month, for the platform. Revenue cycle management is billed as a percentage of collections, and voice AI is billed by usage in credits. Data migration and onboarding are free, and there is a 14-day free trial."),
     (f"Do I pay extra for the AI?", "Only for voice AI, which is billed by usage in credits. The ambient scribe, AI coding suggestions, the assistant and the text and chat agents are part of the $149."),
     (f"How hard is it to switch?", "We do the work. Our team exports your patients, charts, documents, balances and appointments from your current systems, imports them, and trains each role before go-live. We agree a go-live date with you on your walkthrough, based on how much data you have and how many tools you're replacing."),
-    (f"Is {BRAND} HIPAA compliant?", "Arrow is in preview and holds sample data only, so no real patient data should go in yet. Before launch, every workspace gets a signed Business Associate Agreement, encrypted HIPAA-eligible hosting, role-based access with audit logs, and two-step sign-in."),
+    (f"Is {BRAND} HIPAA compliant?", "Yes. Arrow is live and HIPAA compliant. We sign a Business Associate Agreement with every practice, and every workspace gets encrypted HIPAA-eligible hosting, role-based access with audit logs, and two-step sign-in."),
     (f"Does the AI make clinical decisions?", "No. The scribe drafts notes, suggests codes and queues orders, and a clinician reviews and signs everything. AI drafts are never sent or filed without a person's approval."),
-    (f"What doesn't {BRAND} do yet?", f"{BRAND} is in preview and runs on sample data today. Claims, eligibility, e-prescribing, texts, calls and bank feeds work in the demo but aren't yet connected to a real clearinghouse, the Surescripts network, phone carriers or banks. There are no lab interfaces such as Quest or Labcorp, no accounting sync and no FHIR API yet, and no third-party audit such as SOC 2. It also doesn't make clinical decisions: a clinician reviews and signs every note, code and order. The integrations and security pages list what's built and what's planned."),
+    (f"What doesn't {BRAND} do yet?", f"Claims, eligibility, e-prescribing, texts, calls and bank feeds are built into {BRAND}, but aren't yet connected to a real clearinghouse, the Surescripts network, phone carriers or banks. There are no lab interfaces such as Quest or Labcorp, no accounting sync and no FHIR API yet, and no third-party audit such as SOC 2. It also doesn't make clinical decisions: a clinician reviews and signs every note, code and order. The integrations and security pages list what's built and what's planned."),
 ]
 
 def home_faq():
@@ -346,7 +346,7 @@ CAT_FAQ = {
             ("Can patients pay online?", "Yes. Balances go out as a secure payment link in the patient app, and you can keep cards on file and set up payment plans.")],
     "crm": [("What is a patient CRM?", "A patient CRM keeps every conversation and relationship detail on one timeline per patient, and helps you bring patients back with recalls and campaigns. In Arrow it shares the record with the chart and billing."),
             ("Which channels land in the unified inbox?", "Texts, calls, voicemail, email, portal messages and internal notes, threaded under each patient."),
-            ("Are calls and texts live today?", "Not yet. Arrow AI is in preview, so calls, texts and voicemails in the demo are simulated with sample patients. Live phone numbers and SMS sending come with launch."),
+            ("Are calls and texts live today?", "Not yet. Arrow isn't connected to a phone carrier yet, so calls, texts and voicemails in the demo are simulated with sample patients. Live phone numbers and SMS sending are on the way."),
             ("Are patient texts and campaigns HIPAA-aware?", "Campaigns track consent and opt-outs, and messages are designed to share only what's needed. A BAA is signed with every workspace.")],
     "dispensing": [("Can I sell supplements from the chart?", "Yes. Recommend products or saved protocols from the visit, and the patient checks out in the patient app with auto-ship for refills."),
             ("Does Arrow support e-prescribing?", "Arrow's prescribing screens sit in the chart with interaction checks. Connection to the Surescripts network is on the roadmap, and our integrations page shows its current status."),
@@ -356,7 +356,7 @@ CAT_FAQ = {
             ("How does bill pay work?", "Forward a vendor bill and Arrow reads it, codes it, matches it to a purchase order and queues it for your approval.")],
     "ai-assistant": [("What can I ask Arrow?", "Plain-language questions across patients, the schedule, claims, payments and spend, such as who owes a balance and is booked next week. Arrow answers and offers to take the next step."),
             ("What is agentic scheduling?", "Arrow's voice and chat agents answer calls and texts, and book, move and confirm visits around the clock. Patients' own AI assistants can book through a secure booking API."),
-            ("Does the assistant respect permissions?", "That is how it will work at launch: it will only see what each team member is allowed to see, and every question and action will be logged. The preview has a single demo user and no logins yet.")],
+            ("Does the assistant respect permissions?", "Yes. It only sees what each team member is allowed to see, and every question and action is logged in the audit log.")],
 }
 CAT_SPECS = {"ehr": ["primary-care", "internal-medicine", "pediatrics", "behavioral-health", "dermatology", "dental"],
              "rcm": ["primary-care", "asc", "dental", "urgent-care", "physical-therapy", "orthopedics"],
@@ -444,7 +444,7 @@ def spec_faq(s):
         (f"What is the best EHR for {low}?", f"The best EHR for {low} is one that fits your workflows and doesn't need a stack of other tools around it. {BRAND} combines the EHR and ambient AI scribe with {money}, plus patient messaging, prescribing and practice finances, all on one patient record."),
         (f"Does {BRAND} have templates for {low}?", f"Yes. {BRAND} includes templates and workflows for {low}, such as {', '.join(w[0].lower() + w[1:] for w in s['workflows'][:2])}. You can adjust them to match how your practice works."),
         (f"Can we switch to {BRAND} from our current {low} software?", f"Yes. We migrate your patients, charts, documents, balances and appointments for free, and train your team before go-live. Most small practices switch within a few weeks."),
-        (f"Is {BRAND} HIPAA compliant?", f"{BRAND} is in preview and runs on sample data today. Before launch, every workspace gets a signed Business Associate Agreement (BAA), encrypted hosting, role-based access and audit logs."),
+        (f"Is {BRAND} HIPAA compliant?", f"Yes. {BRAND} is live and HIPAA compliant. We sign a Business Associate Agreement (BAA) with every practice, and every workspace gets encrypted HIPAA-eligible hosting, role-based access with audit logs, and two-step sign-in."),
     ]
     qa[1:1] = s.get("faq_extra", [])
     return "".join(f"<details><summary>{E(q)}</summary><p>{E(a)}</p></details>" for q, a in qa)
@@ -469,8 +469,8 @@ def specialty(s):
     if s.get("roadmap"):
         now, nxt = s["roadmap"]
         li = lambda xs, t: "".join(f'<li>{lp.si(i, "lab tile" if t == "ok" else "ink tile")}<span>{E(x)}</span></li>' for x, i in xs)
-        rm = (f'<section class="sx-sec"><div class="sx-head"><h2>One record from booking to the claim</h2><p>What works in the preview today, and what is still to come.</p></div>'
-              f'<div class="sx-rm"><div class="sx-rmc"><p class="sx-rmh">{lp.tag("In the preview", "ok")}<span>On sample data</span></p><ul>{li(now, "ok")}</ul></div>'
+        rm = (f'<section class="sx-sec"><div class="sx-head"><h2>One record from booking to the claim</h2><p>What works today, and what is still to come.</p></div>'
+              f'<div class="sx-rm"><div class="sx-rmc"><p class="sx-rmh">{lp.tag("Available now", "ok")}<span>Today</span></p><ul>{li(now, "ok")}</ul></div>'
               f'<div class="sx-rmc"><p class="sx-rmh">{lp.tag("Planned", "ink")}<span>Next</span></p><ul>{li(nxt, "ink")}</ul></div></div></section>')
     h1 = s.get("h1") or f'{s["name"]} EHR and practice software'
     body = f'''
@@ -576,7 +576,7 @@ def pricing_page():
 <section class="sx-sec"><div class="sx-head"><h2>One bill instead of these</h2><p>Add up what you pay for these today, then compare. <a href="/roi">Use the calculator</a>.</p></div><div class="rps">{rep}</div></section>
 <section class="sx-sec sx-faq"><h2>Pricing questions</h2><div class="faq">
 <details><summary>Who counts as a practitioner?</summary><p>Each clinician who sees patients and signs notes in {BRAND}.</p></details>
-<details><summary>Is {BRAND} HIPAA compliant?</summary><p>{BRAND} is in preview and runs on sample data today. Before launch, every workspace gets a signed BAA, encrypted hosting, role-based access and audit logs.</p></details>
+<details><summary>Is {BRAND} HIPAA compliant?</summary><p>Yes. {BRAND} is live and HIPAA compliant. We sign a BAA with every practice, and every workspace gets encrypted HIPAA-eligible hosting, role-based access with audit logs, and two-step sign-in.</p></details>
 <details><summary>How does the free data migration work?</summary><p>Our team exports your patients, charts, documents, balances and appointments from your current systems, maps them and imports them before go-live. There is no charge.</p></details>
 <details><summary>How is revenue cycle management billed?</summary><p>Revenue cycle management, including claims and billing, isn't part of the ${PRICE}. It is billed as a percentage of your collections.</p></details>
 <details><summary>How do payments and processing work?</summary><p>Patient payments, claims and vendor payments run through {BRAND}. Card processing is billed separately, per transaction.</p></details>
@@ -624,7 +624,7 @@ def company_page():
 <p>Most independent practices run on a stack of tools that were never meant to work together. An EHR, a billing system, a texting app, a phone service, a patient portal, and spreadsheets for the money. Every handoff between them is a place where time slips and revenue leaks.</p>
 <p>So we started at the center. We rebuilt the EHR from the ground up as an AI-native system, then put the patient CRM, the revenue cycle, prescribing and the practice finances on the same record. A patient's first call, the visit note, the claim and the final payment are one connected history, with nothing copied between systems.</p>
 <p>The aim is plain: give clinicians and the people who run the practice their time back, so it goes to patients instead of paperwork.</p>
-<p class="co-now">{BRAND} is in preview today and runs on sample data. You can <a href="/try">click through the app</a> or <a href="/demo">book a walkthrough</a>.</p>
+<p class="co-now">{BRAND} is live and HIPAA compliant, with a signed BAA for every practice. You can <a href="/try">click through the app</a> or <a href="/demo">book a walkthrough</a>.</p>
 </div></section>
 <section class="sx-sec"><div class="rps rps3">
 <div class="rp co-p">{lp.si("doc", "note tile")}<b>One record for all of it</b><span>When the note, the messages and the payments sit on one record, nobody retypes them.</span></div>
