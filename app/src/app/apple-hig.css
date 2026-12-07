@@ -1,0 +1,169 @@
+/* =====================================================================================================
+   APPLE HIG LAYER (Dec 7). Loaded after globals.css. Values come from Apple's iOS and iPadOS 27 and
+   macOS 27 UI kits in Figma; Arrow's brand stays on top (Arrow blue is the tint, Arrow ink the label).
+   - Type: SF Pro everywhere through the system stack. Desktop follows the macOS text styles
+     (Body 13, Title 3 15, Title 2 17, Title 1 22, Large Title 26); touch screens follow iOS
+     (Subheadline 15, Body 17, Title 3 20, Title 2 22, Large Title 34 on phones).
+   - Controls: capsule buttons (filled tint, gray fill, plain), capsule segmented controls and search
+     fields on the kit's gray fill, 44pt targets on touch.
+   - Surfaces: grouped backgrounds, cards on the secondary grouped colour, hairline separators,
+     larger continuous corners (12 desktop, 16 to 22 touch).
+   - Dark mode: the kit's dark palette (base #000, elevated #1C1C1E / #2C2C2E, labels in white with the
+     kit's opacities) follows the system setting. Clinical status colours keep their meaning in both.
+   ===================================================================================================== */
+:root {
+  --sys: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Helvetica Neue", var(--font-inter), "Segoe UI", Roboto, sans-serif;
+  /* kit fills (light) */
+  --fill-1: rgba(120, 120, 128, .20); --fill-2: rgba(120, 120, 128, .16); --fill-3: rgba(118, 118, 128, .12); --fill-4: rgba(116, 116, 128, .08);
+  --sep: rgba(60, 60, 67, .18); --sep-strong: rgba(60, 60, 67, .29);
+  --mat: rgba(255, 255, 255, .72); --mat-thick: rgba(255, 255, 255, .86);
+  /* surfaces */
+  --bg: #F5F6F9; --bg-card: #FFFFFF; --bg-raised: #FFFFFF; --bg-side: rgba(246, 247, 250, .78);
+  --hig-ink: #1A2035; --hig-ink2: #3D4259; --hig-mute: #676C7B;
+  --hig-tint: var(--ariya-action); --hig-tint-2: var(--ariya-action-hover); --hig-fill-tint: #3E5BD8; --hig-fill-tint-2: #334DC0; --hig-tint-soft: rgba(62, 91, 216, .10);
+  --r-sm: 6px; --r-md: 8px; --r-lg: 12px; --r-xl: 18px; --r: 12px;
+  --ease-ios: cubic-bezier(.25, .1, .25, 1); --ease-spring: cubic-bezier(.32, .72, 0, 1);
+  --hig-ring: 0 0 0 .5px rgba(0, 0, 0, .06), 0 1px 3px rgba(0, 0, 0, .05);
+  --hig-float: 0 0 0 .5px rgba(0, 0, 0, .08), 0 12px 40px -12px rgba(0, 0, 0, .25);
+  --ring: var(--hig-ring); --shadow: var(--hig-ring); --fn-ring: var(--hig-ring);
+  --fn-ring-hover: 0 0 0 .5px rgba(0, 0, 0, .1), 0 4px 12px rgba(0, 0, 0, .08);
+  color-scheme: light dark;
+}
+/* macOS text styles on desktop */
+:root { --fs-xs: 11px; --fs-sm: 12px; --fs-base: 13px; --fs-md: 14px; --fs-lg: 15px; --fs-xl: 22px; --fs-2xl: 24px; --fs-3xl: 26px }
+/* iOS text styles on touch screens */
+@media (max-width: 1023px), (pointer: coarse) {
+  :root { --fs-xs: 12px; --fs-sm: 13px; --fs-base: 15px; --fs-md: 17px; --fs-lg: 20px; --fs-xl: 22px; --fs-2xl: 28px; --fs-3xl: 34px; --r-lg: 16px; --r-xl: 22px; --r: 16px }
+}
+
+/* ── type: SF Pro, semibold titles, regular body ────────────────────────────────────── */
+body, button, input, select, textarea, h1, h2, h3, h4, h5, .kpi .v, .brief-h, .donut span, .pbig, .lc-last { font-family: var(--sys) }
+body { background: var(--bg); color: var(--hig-ink); letter-spacing: -.006em }
+h1, h2, h3, h4 { color: var(--hig-ink); letter-spacing: -.012em }
+.hero h1, .phead h1, .inbox-title h1 { font-size: var(--fs-3xl); font-weight: 700; letter-spacing: -.018em; line-height: 1.15 }
+.card > h2, .ch h2, .card h2 { font-size: var(--fs-lg); font-weight: 600; letter-spacing: -.012em }
+h3, h4, .sec-h, .wq-h { font-weight: 600 }
+.b, b, strong { font-weight: 600 }
+.kpi .v { font-weight: 600; letter-spacing: -.02em; font-variant-numeric: tabular-nums }
+.nav h5 { font: 600 var(--fs-xs)/1 var(--sys); text-transform: none; letter-spacing: 0; color: var(--hig-mute) }
+.muted, .sub, .phead .sub, .tiny.muted, .small.muted, .kpi .l, .t th { color: var(--hig-mute) }
+.mono, code.code, .code { font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, monospace }
+
+/* ── surfaces ───────────────────────────────────────────────────────────────────────── */
+.main { background: var(--bg) }
+.card, .brief { background: var(--bg-card); border: 0; border-radius: var(--r-lg); box-shadow: var(--hig-ring) }
+.modal, .drawer, .results, .phone { background: var(--bg-raised); box-shadow: var(--hig-float) }
+.modal { border-radius: var(--r-xl) }
+
+/* sidebar: the kit's translucent source list; the current item is a tinted rounded row */
+.side { background: var(--bg-side); -webkit-backdrop-filter: blur(30px) saturate(180%); backdrop-filter: blur(30px) saturate(180%); border-right: .5px solid var(--sep) }
+.nav a { border-radius: var(--r-md); color: var(--hig-ink); font-weight: 400 }
+.nav a:hover { background: var(--fill-4); color: var(--hig-ink) }
+.nav a.on { background: var(--fill-2); color: var(--hig-ink); font-weight: 600; box-shadow: none }
+.nav a .ico { color: var(--hig-tint); opacity: 1 }
+.nav .badge, .nav a .badge { background: transparent; color: var(--hig-mute); font-weight: 400; font-variant-numeric: tabular-nums }
+.spec, .nav .ask-row { background: var(--fill-4); box-shadow: none }
+
+/* toolbar and tab bar: regular material with a hairline */
+.top, .side + .main .top { background: var(--mat); -webkit-backdrop-filter: blur(20px) saturate(180%); backdrop-filter: blur(20px) saturate(180%); border-bottom: 0; box-shadow: inset 0 -.5px 0 var(--sep-strong) }
+.top .search, .top .search.cmdk-open { background: var(--fill-3); box-shadow: none; border-radius: 999px; color: var(--hig-mute) }
+.top .search .ph { color: #5A5F6E }
+.top .search input { background: transparent; border: 0; box-shadow: none; border-radius: 999px }
+@media (max-width: 760px) {
+  .tabbar { background: var(--mat-thick); -webkit-backdrop-filter: blur(20px) saturate(180%); backdrop-filter: blur(20px) saturate(180%); border-top: 0; box-shadow: inset 0 .5px 0 var(--sep-strong) }
+  .tabbar .on, .tabbar .on .ti { color: var(--hig-tint); background: transparent }
+}
+.scribe-bar { background: var(--mat-thick); border-radius: 999px; box-shadow: var(--hig-float) }
+
+/* ── controls: kit capsules ─────────────────────────────────────────────────────────── */
+.btn { border-radius: 999px; border: 0; background: var(--fill-3); color: var(--hig-ink); box-shadow: none; font-weight: 500 }
+.btn:hover { background: var(--fill-2); box-shadow: none }
+.btn.ghost { background: transparent } .btn.ghost:hover { background: var(--fill-4) }
+.hero .btn { background: var(--fill-3); color: var(--hig-ink); box-shadow: none }
+/* prominent: filled Arrow blue (the kit's tint). Ink stays Arrow navy for the second strongest action. */
+.btn.cta, .hero .btn.cta, .top .btn.peri { background: var(--hig-fill-tint); color: #fff; box-shadow: none; font-weight: 600 }
+.btn.cta:hover, .top .btn.peri:hover { background: var(--hig-fill-tint-2); box-shadow: none }
+.btn.ink { background: var(--hig-ink); color: var(--bg-card); box-shadow: none; font-weight: 600 }
+.btn.ink:hover { background: var(--hig-ink2); box-shadow: none }
+.btn.peri { background: var(--hig-tint-soft); color: var(--hig-tint); border: 0 }
+.btn.ink:disabled, .btn.cta:disabled, .btn:disabled { background: var(--fill-3); color: var(--hig-mute); opacity: 1 }
+@media (prefers-reduced-motion: no-preference) {
+  .btn, .seg button, .nav a { transition: background-color .2s var(--ease-ios), color .2s var(--ease-ios), transform .2s var(--ease-spring) }
+  .btn:active:not(:disabled) { transform: scale(.97) }
+}
+/* segmented control: capsule track on the gray fill, white thumb */
+.seg { background: var(--fill-3); border: 0; border-radius: 999px; padding: 2px }
+.seg button { border-radius: 999px; color: var(--hig-ink); font-weight: 500 }
+.seg button.on, .seg button[aria-pressed=true], .seg .on { background: var(--bg-raised); color: var(--hig-ink); font-weight: 600; border-radius: 999px; box-shadow: 0 3px 8px rgba(0, 0, 0, .12), 0 0 0 .5px rgba(0, 0, 0, .04) }
+/* tabs: the tint marks the current tab */
+.tabs { border-bottom: .5px solid var(--sep-strong) }
+.tabs button.on { color: var(--hig-ink); border-color: var(--hig-tint) }
+/* fields: kit text fields */
+input.in, select.in, textarea.in, .picked { background: var(--bg-card); border: .5px solid var(--sep-strong); border-radius: var(--r-md); box-shadow: none }
+input.in:focus, select.in:focus, textarea.in:focus, .top .search input:focus { outline: 0; box-shadow: 0 0 0 3.5px rgba(62, 91, 216, .35); border-color: var(--hig-tint) }
+.pill { border-radius: 999px }
+:focus-visible { outline: 3px solid rgba(62, 91, 216, .5); outline-offset: 2px }
+.switch span { border-radius: 999px }
+
+/* touch: 44pt everywhere a finger lands */
+@media (pointer: coarse) {
+  .btn { min-height: 44px; padding-inline: 18px }
+  .btn.sm { min-height: 36px }
+  .seg button { min-height: 36px }
+}
+
+/* ── dark mode: the kit's dark palette ──────────────────────────────────────────────── */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fill-1: rgba(120, 120, 128, .36); --fill-2: rgba(120, 120, 128, .32); --fill-3: rgba(118, 118, 128, .24); --fill-4: rgba(118, 118, 128, .18);
+    --sep: rgba(84, 84, 88, .55); --sep-strong: rgba(84, 84, 88, .75);
+    --mat: rgba(28, 28, 30, .72); --mat-thick: rgba(28, 28, 30, .86);
+    --bg: #000000; --bg-card: #1C1C1E; --bg-raised: #2C2C2E; --bg-side: rgba(28, 28, 30, .78);
+    --hig-ink: #FFFFFF; --hig-ink2: rgba(235, 235, 245, .82); --hig-mute: rgba(235, 235, 245, .62);
+    --hig-tint: #8FA6FF; --hig-tint-2: #A8BAFF; --hig-fill-tint: #4361E6; --hig-fill-tint-2: #5372F0; --hig-tint-soft: rgba(110, 139, 255, .18);
+    --hig-ring: 0 0 0 .5px rgba(255, 255, 255, .06); --hig-float: 0 0 0 .5px rgba(255, 255, 255, .1), 0 18px 50px -12px rgba(0, 0, 0, .7);
+    /* brand and app tokens re-pointed at the dark surfaces */
+    --ariya-ink: #FFFFFF; --ariya-ink-2: rgba(235, 235, 245, .82); --ariya-mute: rgba(235, 235, 245, .62);
+    --ariya-line: #38383A; --ariya-bg: #1C1C1E; --ariya-band: #000000; --ariya-tint: rgba(110, 139, 255, .18); --ariya-blue-100: rgba(110, 139, 255, .28);
+    --ariya-action: #8FA6FF; --ariya-action-hover: #A8BAFF;
+    --ariya-ok: #4CD97B; --ariya-ok-bg: rgba(48, 209, 88, .16);
+    --ariya-warn: #FFC15E; --ariya-warn-bg: rgba(255, 159, 10, .16);
+    --ariya-bad: #FF7A70; --ariya-bad-bg: rgba(255, 69, 58, .16);
+    --ariya-ok-100: rgba(48, 209, 88, .16); --ariya-warn-100: rgba(255, 159, 10, .16); --ariya-bad-100: rgba(255, 69, 58, .16); --ariya-info-100: rgba(100, 210, 255, .16);
+    --ariya-cond: #FF7A70; --ariya-cond-bg: rgba(255, 69, 58, .16); --ariya-alert: #FF7A70; --ariya-alert-bg: rgba(255, 69, 58, .16);
+    --ariya-med: #8FA6FF; --ariya-med-bg: rgba(110, 139, 255, .18); --ariya-lab: #5FD3E6; --ariya-lab-bg: rgba(64, 200, 224, .16);
+    --ariya-note: #B9A4FF; --ariya-note-bg: rgba(155, 120, 255, .18); --ariya-bill: #FF8CC8; --ariya-bill-bg: rgba(255, 100, 180, .16);
+    --white: #1C1C1E; --paper: #1C1C1E; --cream: #000000; --sand: #2C2C2E; --ink: #FFFFFF; --ink2: rgba(235, 235, 245, .82); --mute: rgba(235, 235, 245, .62);
+    --line: #38383A; --line2: #48484A; --tint: rgba(110, 139, 255, .18); --act: #8FA6FF; --act2: #A8BAFF; --peri: #8FA6FF; --peri2: rgba(110, 139, 255, .28); --peri3: rgba(110, 139, 255, .16); --violet: #8FA6FF;
+    --sky: rgba(110, 139, 255, .16); --sky-ink: #8FA6FF; --lav: rgba(155, 120, 255, .18); --lav-ink: #B9A4FF; --blush: rgba(255, 100, 180, .16); --plum: #FF8CC8;
+    --mint2: rgba(48, 209, 88, .14); --teal: #4CD97B; --meadow: rgba(48, 209, 88, .14); --butter: rgba(255, 214, 10, .14); --peach: rgba(255, 146, 48, .16);
+    --ok: #4CD97B; --ok2: rgba(48, 209, 88, .16); --warn: #FFC15E; --warn2: rgba(255, 159, 10, .16); --bad: #FF7A70; --bad2: rgba(255, 69, 58, .16);
+    --cond: #FF7A70; --cond-bg: rgba(255, 69, 58, .16); --alert: #FF7A70; --alert-bg: rgba(255, 69, 58, .16); --med: #8FA6FF; --med-bg: rgba(110, 139, 255, .18);
+    --lab: #5FD3E6; --lab-bg: rgba(64, 200, 224, .16); --notec: #B9A4FF; --notec-bg: rgba(155, 120, 255, .18); --bill: #FF8CC8; --bill-bg: rgba(255, 100, 180, .16);
+    --fn-ink: #FFFFFF; --fn-ink2: rgba(235, 235, 245, .82); --fn-mute: rgba(235, 235, 245, .62); --fn-faint: rgba(235, 235, 245, .45);
+    --fn-canvas: #000000; --fn-band: #1C1C1E; --fn-line: #38383A;
+    --night: #2C2C2E; --night2: #3A3A3C; --on-night: #FFFFFF; --on-night2: rgba(235, 235, 245, .62);
+  }
+  body { background: var(--bg); color: var(--hig-ink) }
+  /* everything that was hard-coded white in the light layers moves to the dark surfaces */
+  .card, .brief, .inbox-top, .pick-list, .slot-grid button, .wq-i, .vchip, .lc-last, .ph-tabs, .nav .ask-row:hover, .hero .btn, .sd-s.on { background: var(--bg-card) }
+  .brief { background: var(--bg-card) }
+  .modal, .drawer, .results, .phone, .seg button.on, .seg button[aria-pressed=true], .seg .on { background: var(--bg-raised) }
+  .t tr.picked td, .thr.on, .thr[aria-current=true] { background: rgba(110, 139, 255, .16) }
+  .btn.ink { background: #FFFFFF; color: #000000 }
+  .btn.ink:hover { background: rgba(255, 255, 255, .85) }
+  .btn.ink:disabled, .btn.cta:disabled { background: var(--fill-3); color: var(--hig-mute) }
+  .slot-grid button.on, .slots button.on, .day-chips button.on { background: var(--hig-fill-tint); border-color: var(--hig-fill-tint); color: #fff }
+  .badge, .chbar .cnt.new { background: var(--hig-fill-tint); color: #fff }
+  .msg.out, .bubble.me { background: rgba(110, 139, 255, .22); color: var(--hig-ink) }
+  .msg.out .meta { color: var(--hig-ink2) }
+  .logo path[fill="#1C2340"] { fill: #FFFFFF }
+  .kpi .tico { background: var(--fill-3); box-shadow: none; color: var(--hig-ink2) }
+  .muted, .sub, .phead .sub, .tiny.muted, .small.muted, .wsp-type, .t th, .kpi .l, .hero .muted, .top .search .ph { color: var(--hig-mute) }
+  .lc-end, .lc-pen, .lc-dot { fill: var(--bg-card); background: var(--bg-card) }
+  img.logo-img, .logo svg { color: #fff }
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .side, .top, .tabbar, .scribe-bar { background: #1C1C1E } }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .side, .top, .tabbar, .scribe-bar { background: var(--bg-card); -webkit-backdrop-filter: none; backdrop-filter: none }
+}
