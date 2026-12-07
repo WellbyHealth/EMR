@@ -863,3 +863,19 @@ document.querySelectorAll('[data-agents]').forEach(el => {
     });
   });
 });
+{
+  // old way vs Arrow: a native range above the picture crossfades the two views. The labels snap to either end.
+  // Touch, mouse and keyboard all come from the range input itself. No autoplay.
+  document.querySelectorAll('[data-cmp]').forEach(root => {
+    const range = root.querySelector('.cmp-range'), ends = root.querySelectorAll('.cmp-end'), newv = root.querySelector('.cmp-new');
+    const set = v => { v = Math.max(0, Math.min(100, +v)); root.style.setProperty('--t', v / 100); range.value = v;
+      range.setAttribute('aria-valuetext', v < 50 ? 'The old way' : 'With Arrow');
+      ends[0].classList.toggle('on', v < 50); ends[1].classList.toggle('on', v >= 50); newv.setAttribute('aria-hidden', String(v < 50)); };
+    range.addEventListener('input', () => { root.classList.remove('snap'); set(range.value); });
+    ends.forEach(b => b.addEventListener('click', () => { root.classList.add('snap'); set(b.dataset.to); }));
+    // letting go of the thumb settles on whichever side is closer, like an iOS switch
+    const settle = () => { const v = +range.value; if (v > 0 && v < 100) { root.classList.add('snap'); set(v < 50 ? 0 : 100); } };
+    range.addEventListener('pointerup', settle); range.addEventListener('touchend', settle);
+    set(range.value);
+  });
+}
