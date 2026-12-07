@@ -420,7 +420,9 @@ def faq(items):
 
 def home(pgrid, mess_html, n_spec, faq_html="", stack_html=""):
     # Order set by Yaniv (Dec 4): zoom hero, EHR/RCM/CRM scroll, the old way, the new way grid, everything moving into one system.
-    return (lhero() + stack_html + oldway(mess_html) + newgrid(pgrid) + integrate() + (faq(faq_html) if faq_html else "") + close())
+    # Dec 7: the AI phone agent's sample calls follow the new way grid.
+    from calls import section as calls
+    return (lhero() + stack_html + oldway(mess_html) + newgrid(pgrid) + calls() + integrate() + (faq(faq_html) if faq_html else "") + close())
 
 def lhero():
     """Home hero: dotted page, a big centred headline, one button, then the product. Scrolling zooms the app window

@@ -1,6 +1,6 @@
 {
 "/": [
-"2805c5b52bbd0e1c",
+"a7f46601097f3725",
 "2026-12-07"
 ],
 "/blog": [
@@ -134,6 +134,10 @@
 "/platform/ai-assistant": [
 "2d97eb6e83acafee",
 "2026-12-07"
+],
+"/platform/ai-receptionist": [
+"794a5911a8202d49",
+"2026-12-02"
 ],
 "/platform/crm": [
 "1c8d1c59bf90cea8",

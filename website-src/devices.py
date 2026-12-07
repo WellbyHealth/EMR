@@ -22,6 +22,7 @@ ALT = {
     "chart": "a patient record with the visit, message and payment timeline",
     "visit": "the visit workspace with the drafted note and the items the scribe found, each waiting to be confirmed",
     "schedule": "the provider schedule with visits booked by staff and AI agents",
+    "calls": "the inbox's Calls and voicemail tab with an urgent call routed to nursing",
     "inbox": "the unified inbox with patient and internal tabs, templates and a drafted reply",
     "rcm": "the claims board, from prior auth to paid, with AI fixes for denials",
     "crm": "patient campaigns with smart segments and results",

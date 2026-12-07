@@ -97,7 +97,8 @@ def header():
     cats = [(c["name"], c["short"], f'/platform/{c["slug"]}') for c in CATEGORIES]
     ask = ('<div class="dd-ask" aria-hidden="true"><p class="q">Who still needs a reminder for tomorrow?</p>'
            '<p class="a"><i>a</i><span>3 patients haven’t confirmed. I drafted reminder texts for Josephine Rossi, Farah Bauer and Tamara Diaz.</span></p></div>')
-    plat = mega("m-plat", col("Products", cats[:3]) + col("", cats[3:]),
+    cats.insert(3, ("AI receptionist", "Answers calls and books visits, day and night", "/platform/ai-receptionist"))
+    plat = mega("m-plat", col("Products", cats[:4]) + col("", cats[4:]),
                 feat(ask, "Ask Arrow", "Ask about your schedule, claims or inbox in plain words.", "See the assistant", "/platform/ai-assistant"))
     sp = {s["slug"]: s["name"] for s in SPECIALTIES}
     med = [("primary-care", "Chronic care, refills and care gaps"), ("dermatology", "Photos, procedures and cosmetic checkout"),
@@ -130,6 +131,7 @@ def header():
 
 def footer():
     plat = "".join(f'<li><a href="/platform/{c["slug"]}">{E(c["name"])}</a></li>' for c in CATEGORIES)
+    plat = plat.replace('<li><a href="/platform/dispensing">', '<li><a href="/platform/ai-receptionist">AI receptionist</a></li><li><a href="/platform/dispensing">', 1)
     top = ["primary-care", "dental", "asc", "dermatology", "med-spa", "functional-medicine", "behavioral-health"]
     sp = "".join(f'<li><a href="/specialties/{s}">{E(next(x["name"] for x in SPECIALTIES if x["slug"] == s))}</a></li>' for s in top)
     return f'''<footer class="ftr"><div class="wrap">
@@ -392,6 +394,12 @@ def category(c):
 {ctaband(CAT_CLOSE[slug])}'''
     t, d = CAT_SEO[slug]
     page(f"/platform/{slug}", f"{t} | {BRAND}", body, d, crumbs=[("Platform", "/platform"), (name, f"/platform/{slug}")], priority=0.9)
+
+def receptionist_page():
+    import calls
+    page("/platform/ai-receptionist", f"AI receptionist for medical practices | {BRAND}", calls.page_body(screen, land, ctaband),
+         "Arrow's AI receptionist answers your practice line around the clock, books and moves visits on the live schedule, routes urgent symptoms to nursing and files every call in the inbox.",
+         crumbs=[("Platform", "/platform"), ("Patient CRM", "/platform/crm"), ("AI receptionist", "/platform/ai-receptionist")], priority=0.9)
 
 def platform_index():
     body = f'''<section class="sx-hero"><div class="sx-hc"><p class="sx-eye">Platform</p><h1 class="sx-h1">One platform for the whole practice</h1><p class="sx-sub">Six products that would each be a company on their own, built as one.</p><p class="sx-btns"><a class="lbtn" href="/demo">Book a demo{lp.ARROW}</a><a class="sx-ghost" href="/trial">Start 14-day free trial</a></p></div><div class="sx-stage sx-photo">{land("bigsur", eager=True)}{screen("owner", "(max-width: 900px) 94vw, 1100px", "win")}</div></section>
@@ -769,6 +777,7 @@ def main():
     home(); platform_index(); specialties_index(); demo_page(); trial_page(); pricing_page(); switch_page(); company_page(); try_page()
     legal("/privacy", "Privacy policy"); legal("/terms", "Terms of service"); releases_page()
     for c in CATEGORIES: category(c)
+    receptionist_page()
     import devices
     for s in SPECIALTIES:
         devices.PRACTICE[0] = PRACTICE_TYPE.get(s["slug"], "primary-care")
