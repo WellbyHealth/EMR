@@ -3855,3 +3855,16 @@ opacity:calc(1 - var(--e) * var(--e))}
 .hz-tabs button{flex:none;font-size:14px;padding:0 14px}
 .hz-cap{font-size:14px}
 }
+@media (min-width:1100px){
+.ft{padding:clamp(32px,5vh,56px) 0}
+.ft-hd{margin-bottom:22px}
+.ft-hd h2{font-size:clamp(26px,2.4vw,34px)}
+.ft-eye{margin-bottom:8px}
+.ft-c,.ft-w .ft-c{min-height:0;height:calc((100vh - 64px - 2 * clamp(32px,5vh,56px) - 120px - 12px) / 2);max-height:420px;min-height:320px}
+.ft-v{padding:14px 22px 10px;overflow:hidden}
+.ft-v .tm{zoom:.74}
+.ft-t{padding:0 24px 16px}
+.ft-t h3{font-size:18px;margin-bottom:4px}
+.ft-t p{font-size:14px;line-height:1.45}
+.ft-t a{margin-top:2px;min-height:36px}
+}
