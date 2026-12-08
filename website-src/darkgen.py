@@ -144,6 +144,20 @@ def generate(*sheets):
 
 
 DARK_EXTRA = """
+/* hero sky: a deeper night version of the same mesh, text stays white */
+.hz{background:#131419}
+.hz-sky{--sk-base:linear-gradient(165deg,#121A4A 0%,#18225E 50%,#1C2A72 100%);--sk-1:#3550CC;--sk-2:#4B36A8;--sk-3:#1B6A9A;--sk-4:#5B7BF0;--sk-5:#9A4C88;--sk-o4:.35;--sk-o5:.32}
+.hz-sky::after{background:radial-gradient(ellipse 46% 44% at 50% 36%,rgba(8,10,40,.45),transparent 100%)}
+.hz .hz-h1{color:#fff}.hz .hz-cat,.hz .hz-sub{color:#DDE3F7}
+.hz .hz-btn .fb-blue{background:#fff!important;border-color:#fff!important;color:#1A2035!important}
+.hz .hz-btn .fb-white{background:rgba(255,255,255,.1);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.4)}
+.hz .hz-cat .hz-trio span{background:rgba(255,255,255,.12);color:#fff}
+.hz-sky-b .hz-sky{--sk-base:linear-gradient(165deg,#161A2C 0%,#1A1A30 55%,#14202C 100%);--sk-1:#3E5BD8;--sk-2:#6A55C8;--sk-3:#2B7FA8;--sk-4:#B0638E;--sk-5:#A8704E;--sk-o4:.32;--sk-o5:.26}
+.hz-sky-b .hz-h1{color:#F2F3F7}.hz-sky-b .hz-cat,.hz-sky-b .hz-sub{color:#D6D9E4}
+.hz-sky-b .hz-cat .hz-trio span{background:rgba(255,255,255,.1);color:#C9D4FB;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
+.hz-sky-b .hz-btn .fb-white{background:rgba(255,255,255,.1);color:#F2F3F7;box-shadow:inset 0 0 0 1px rgba(255,255,255,.2)}
+.hz-sky-b .hz-sky::after{background:radial-gradient(ellipse 46% 44% at 50% 36%,rgba(10,12,24,.5),transparent 100%)}
+.hz-sky-b .hz-btn .fb-blue{background:#3E5BD8!important;border-color:#3E5BD8!important;color:#fff!important}
 html,body{background:#131419}
 img{color-scheme:light}
 .ftr-word{opacity:.35}
