@@ -3,7 +3,7 @@ import Stripe from "stripe";
 
 // Arrow's own subscription billing: what a practice pays Arrow. (Patient payments are separate, see stripe-server.ts.)
 //
-// Plan: $149 per practitioner per month, 14-day free trial. RCM is billed separately as a % of collections.
+// Plan: $149 per practitioner per month, 14-day free trial. RCM is billed separately at 5% of collections (not shown on the marketing site yet).
 //
 // Keys come only from env vars (STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET). Test keys work out of the box.
 // A live key is used only when ARROW_BILLING_LIVE=true is also set, so switching to live is a deliberate step.
