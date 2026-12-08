@@ -3264,6 +3264,8 @@ html{-webkit-tap-highlight-color:transparent}
 }
 .lp-old .lp-head .eyebrow{display:none}
 .js .ft .ch-bars i{min-height:8px}
+@media (min-width:1920px){html{zoom:1.15}}
+@media (min-width:2400px){html{zoom:1.3}}
 @media (max-width:760px){
 .fp-segs{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent);padding-right:36px;scroll-padding-right:36px}
 }
