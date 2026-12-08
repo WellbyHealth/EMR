@@ -172,7 +172,7 @@ ORG_LD = {"@context": "https://schema.org", "@type": "Organization", "@id": SITE
 
 # Share cards show the Today screen; these pages show their own screen instead (file in /img/app, before -2400.webp).
 OG_SHOT = {"/platform/ai-receptionist": "calls-web"}
-OG_HOME = {"headline": "The AI operating system for medical practices", "sub": "One vendor for your whole practice.",
+OG_HOME = {"headline": "Practice medicine. Arrow handles the rest.", "sub": "The AI operating system for your practice.",
            "pills": ["EHR", "AI scribe", "AI receptionist", "Scheduling", "Billing & RCM", "CRM", "Payments", "Owner view"]}
 
 def og_card(path, headline, kicker):
@@ -306,7 +306,7 @@ def player(scenes, label="Product walkthrough", real=False, device=False, slug=N
     sc = "".join(f'<div class="scene" data-cap="{E(cap)}">{scr(k)}</div>' for k, cap in scenes)
     return f'''<div class="player" aria-label="{E(label)}"><div class="screen">{sc}</div><div class="pbar"><button type="button" aria-label="Play walkthrough"></button><span class="pcap"></span><span class="ptrack"><i></i></span></div></div>'''
 
-def ctaband(h="Run tomorrow's clinic day on Arrow.", p=None):
+def ctaband(h="Spend tomorrow on your patients.", p=None):
     return lp.close(h)
 
 def spec_screen(s):
@@ -335,7 +335,7 @@ TOOLS = ["EHR", "AI scribe", "Billing", "Clearinghouse", "Patient CRM", "Texting
 
 HOME_FAQ = [
     (f"What is {BRAND}?", f"{BRAND} is an AI-native platform that runs a medical practice on one patient record: the EHR with an ambient AI scribe, billing and claims, a patient CRM with a unified inbox, e-prescribing and dispensing, practice finances, and AI agents that answer and book."),
-    (f"Who is {BRAND} for?", f"Independent practices, from a solo provider to multi-location groups, across {len(SPECIALTIES)} specialties. It works for insurance-based practices, cash-pay clinics and hybrids, with memberships, packages and retail alongside claims."),
+    (f"Who is {BRAND} for?", f"Independent practices, from a solo clinician to multi-location groups, across {len(SPECIALTIES)} specialties. It works for insurance-based practices, cash-pay clinics and hybrids, with memberships, packages and retail alongside claims."),
     (f"How much does {BRAND} cost?", "$149 per practitioner, per month, for the platform. Revenue cycle management is billed as a percentage of collections, and voice AI is billed by usage in credits. Data migration and onboarding are free, and there is a 14-day free trial."),
     (f"Do I pay extra for the AI?", "Only for voice AI, which is billed by usage in credits. The ambient scribe, AI coding suggestions, the assistant and the text and chat agents are part of the $149."),
     (f"How hard is it to switch?", "We do the work. Our team exports your patients, charts, documents, balances and appointments from your current systems, imports them, and trains each role before go-live. We agree a go-live date with you on your walkthrough, based on how much data you have and how many tools you're replacing."),
@@ -370,7 +370,7 @@ def home():
     soft = {"@context": "https://schema.org", "@type": "SoftwareApplication", "name": BRAND, "applicationCategory": "BusinessApplication", "applicationSubCategory": "Medical practice management and EHR software", "operatingSystem": "Web, iOS, Android", "url": SITE + "/", "description": TAGLINE, "publisher": {"@id": SITE + "/#org"},
             "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD", "description": "14-day free trial"}, "featureList": [c["name"] for c in CATEGORIES] + ["Agentic scheduling", "Free data migration"]}
     site_ld = {"@context": "https://schema.org", "@type": "WebSite", "name": BRAND, "url": SITE + "/", "publisher": {"@id": SITE + "/#org"}}
-    page("/", f"{BRAND} | AI-native EHR, RCM and patient CRM", body, TAGLINE, ld=[ORG_LD, site_ld, soft], priority=1.0)
+    page("/", f"{BRAND} | The AI operating system for medical practices", body, TAGLINE, ld=[ORG_LD, site_ld, soft], priority=1.0)
 
 CAT_FAQ = {
     "ehr": [("What is an ambient AI scribe?", "An ambient scribe listens to the visit, with the patient's consent, and drafts a structured note in your template. In Arrow it also suggests codes and queues orders, and the clinician reviews and signs everything."),
@@ -467,7 +467,7 @@ def payments_page():
          crumbs=[("Platform", "/platform"), ("Revenue cycle", "/platform/rcm"), ("Patient payments", "/platform/payments")], priority=0.9)
 
 def platform_index():
-    body = f'''<section class="sx-hero"><div class="sx-hc"><p class="sx-eye">Platform</p><h1 class="sx-h1">One platform for the whole practice</h1><p class="sx-sub">Six products that would each be a company on their own, built as one.</p><p class="sx-btns"><a class="lbtn" href="/demo">Book a demo{lp.ARROW}</a><a class="sx-ghost" href="/trial">Start 14-day free trial</a></p></div><div class="sx-stage sx-photo">{land("bigsur", eager=True)}{screen("owner", "(max-width: 900px) 94vw, 1100px", "win")}</div></section>
+    body = f'''<section class="sx-hero"><div class="sx-hc"><p class="sx-eye">Platform</p><h1 class="sx-h1">The operating system behind your practice</h1><p class="sx-sub">Six products that each take a job off the clinician’s plate, built as one on a single record. Arrow drafts the work, and you approve every step.</p><p class="sx-btns"><a class="lbtn" href="/demo">Book a demo{lp.ARROW}</a><a class="sx-ghost" href="/trial">Start 14-day free trial</a></p></div><div class="sx-stage sx-photo">{land("bigsur", eager=True)}{screen("owner", "(max-width: 900px) 94vw, 1100px", "win")}</div></section>
 {layers("Six products, one patient record.", "Each one could stand alone. Here they share the chart, so a visit, its claim and the follow-up text are never typed twice.")}{fullplat.section(sec="fp fp-band")}
 <section class="band"><div class="wrap"><div class="grid g3">{"".join(f'<a class="catcard c-{c["slug"]}" href="/platform/{c["slug"]}"><h3>{E(c["name"])}</h3><p>{E(c["short"])}</p><ul class="small" style="margin:0;padding-left:18px;color:var(--ink2)">{"".join(f"<li>{E(f[0])}</li>" for f in c["features"])}</ul><span class="arrow">See features</span></a>' for c in CATEGORIES)}</div></div></section>{ctaband()}'''
     page("/platform", f"All-in-one medical practice software platform | {BRAND}", body, "One platform for the whole medical practice: AI EHR and scribe, billing and RCM, patient CRM, e-prescribing and dispensing, ops and finance, and an AI assistant.", crumbs=[("Platform", "/platform")], priority=0.9)
@@ -518,7 +518,7 @@ def specialty(s):
 <section class="sx-hero"><div class="sx-hc">
 <p class="sx-eye"><a href="/specialties">Specialties</a><span>/</span>{E(s["group"])}</p>
 <h1 class="sx-h1">{E(h1)}</h1>
-<p class="sx-sub">{E(s["hero"])} The chart, billing, patient texts and prescribing share one record.</p>
+<p class="sx-sub">{E(s["hero"])} The chart, billing, patient texts and prescribing share one record, so your day goes to patients.</p>
 <p class="sx-btns"><a class="lbtn" href="/demo?specialty={s["slug"]}">Book a demo{lp.ARROW}</a><a class="sx-ghost" href="/trial">Start 14-day free trial</a></p></div>
 <div class="sx-stage sx-stage-f sx-photo">{land(SPECIALTIES.index(s), eager=True)}{screen(spec_screen(s), "(max-width: 900px) 94vw, 1100px", "win")}</div></section>
 {f'<section class="sx-sec sx-clinic"><figure>{spec_photo(s["slug"])}</figure></section>' if spec_photo(s["slug"]) else ""}
@@ -557,7 +557,7 @@ def demo_page():
 <div class="field"><label for="b-phone">Phone</label><input id="b-phone" name="phone" type="tel" autocomplete="tel"></div>
 <div class="field"><label for="b-practice">Practice name</label><input id="b-practice" name="practice" required></div>
 <div class="field"><label for="b-spec">Specialty</label><select id="b-spec" name="specialty">{opts}</select></div>
-<div class="field"><label for="b-prov">Providers</label><select id="b-prov" name="providers"><option>1</option><option>2–5</option><option>6–15</option><option>16–50</option><option>50+</option></select></div>
+<div class="field"><label for="b-prov">Clinicians</label><select id="b-prov" name="providers"><option>1</option><option>2–5</option><option>6–15</option><option>16–50</option><option>50+</option></select></div>
 <div class="field full"><label for="b-ehr">Current EHR or systems</label><input id="b-ehr" name="current" placeholder="e.g. athenahealth, Practice Better, spreadsheets"></div>
 </div>
 <div class="field"><label>Pick a day</label><div class="days" id="days"></div></div>
@@ -633,7 +633,7 @@ def switch_page():
 <section class="band"><div class="wrap"><div class="steps">
 <div class="step"><div class="n">1</div><h3 class="h4">Map your stack</h3><p>On your walkthrough we list every tool you use today and what moves where.</p></div>
 <div class="step"><div class="n">2</div><h3 class="h4">We migrate your data</h3><p>Patients, charts, documents, medications, balances, appointments, vendors and templates.</p></div>
-<div class="step"><div class="n">3</div><h3 class="h4">Train and go live</h3><p>Role-based training for providers, front desk, billing and owners. Then one login.</p></div>
+<div class="step"><div class="n">3</div><h3 class="h4">Train and go live</h3><p>Role-based training for clinicians, front desk, billing and owners. Then one login.</p></div>
 </div></div></section>
 <section class="band cream"><div class="wrap"><h2>What we move for you</h2><div class="chips" style="margin-top:24px">{"".join(f'<span class="chip">{t}</span>' for t in ["Demographics","Charts and notes","Problem lists","Medications and allergies","Lab results","Documents and images","Appointments","Balances and ledgers","Insurance details","Memberships and packages","Supplement protocols","Vendors and bills","Templates and forms"])}</div></div></section>
 <section class="band"><div class="wrap" style="max-width:900px"><h2>Switching FAQ</h2><div class="faq" style="margin-top:20px">
@@ -660,8 +660,8 @@ def company_page():
     body = f'''
 <section class="sx-hero"><div class="sx-hc">
 <p class="sx-eye">About {BRAND}</p>
-<h1 class="sx-h1">We started at the center: the chart.</h1>
-<p class="sx-sub">Then we built the rest of the practice around it, on one record.</p></div></section>
+<h1 class="sx-h1">We build for the clinician.</h1>
+<p class="sx-sub">Arrow handles the practice so you can practice medicine. We started at the center, the chart, and built the rest of the practice around it on one record.</p></div></section>
 <section class="sx-sec co-story"><div class="co-txt">
 <p>Most independent practices run on a stack of tools that were never meant to work together. An EHR, a billing system, a texting app, a phone service, a patient portal, and spreadsheets for the money. Every handoff between them is a place where time slips and revenue leaks.</p>
 <p>So we started at the center. We rebuilt the EHR from the ground up as an AI-native system, then put the patient CRM, the revenue cycle, prescribing and the practice finances on the same record. A patient's first call, the visit note, the claim and the final payment are one connected history, with nothing copied between systems.</p>
