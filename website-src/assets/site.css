@@ -3648,6 +3648,27 @@ a,button,summary,label,select,[role=button],[role=tab]{-webkit-tap-highlight-col
   --r-card:18px;--r-panel:22px;
 }
 html{-webkit-tap-highlight-color:transparent}
+/* Touch targets: every control is at least 44pt on touch screens (iPhone, iPad). Mac layout unchanged. */
+@media (pointer:coarse){
+  .hdr .burger,body.is-dark .hdr .burger{min-width:44px;min-height:44px;margin-right:-6px}
+  .hdr .nav>a,.hdr .nav>button,.hdr-cta .btn,.hdr-cta .signin{min-height:44px}
+  .hdr-cta .signin{display:inline-flex;align-items:center}
+  .fp-segs .fp-seg,.cl-seg .cl-b,.cl-b,a.chip,.chips .chip{min-height:44px}
+  .chip{display:inline-flex;align-items:center}
+  .ac-ctl button,.ac-phone .ac-ctl button{min-height:44px;min-width:44px;justify-content:center}
+  .pbar button{width:44px;height:44px}
+  .faq summary{min-height:44px;align-items:center}
+  .toc li a{padding-top:12px;padding-bottom:12px}
+  .rt-cost input{min-height:44px}
+  .roi-tool{min-height:44px}
+  .phead .crumbs a,.post-head .crumbs a{min-width:44px}
+  .ftr .logo{min-height:44px;display:inline-flex;align-items:center}
+  .legal a{display:inline-flex;align-items:center;min-height:44px;padding:0 4px}
+}
+/* Platform filter on phones: show that the row scrolls instead of clipping the last segment. */
+@media (max-width:760px){
+  .fp-segs{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent);padding-right:36px;scroll-padding-right:36px}
+}
 body,body :where(*):not(code):not(pre):not(kbd):not(samp):not(.mono):not([class*="mono"]){font-family:var(--sys)!important}
 body{font-feature-settings:normal;letter-spacing:-.022em;text-rendering:optimizeLegibility}
 code,pre,kbd,samp,.mono{font-family:var(--sys-mono)!important}
