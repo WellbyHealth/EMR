@@ -2,13 +2,13 @@
 
 BRAND = "Arrow AI"
 
-HEADLINE = "Practice medicine. Arrow handles the rest."
-HEADLINE_LINES = ["Practice medicine.", "Arrow handles the rest."]
+HEADLINE = "One system for the whole practice."
+HEADLINE_LINES = ["One system for", "the whole practice."]
 KICKER = "Then bill it and text them from the same chart."
-TAGLINE = "The AI operating system for your practice. Your chart, billing, phones and patient messages on one record, run for you."
-SUBHEAD = "Arrow handles the practice so you can practice medicine. The AI operating system that drafts the note, builds the claim and answers patients, with you approving every step."
-# Home hero: the clinician-first promise (brand guide, Dec 8). Never abbreviate "operating system".
-HERO_SUB = "Arrow drafts the note, builds the claim and answers patients, and you approve every step. One vendor, one record, and your evenings back."
+TAGLINE = "The AI-native practice management platform. One system in place of your EHR, phone system, billing and patient tools."
+SUBHEAD = "Arrow is the one AI-native system for your practice. It drafts the note, builds the claim and answers patients, so nothing gets typed twice."
+# Home hero: the value prop in one breath. Before: a vendor for everything plus paper. After: Arrow.
+HERO_SUB = "Arrow AI replaces the patchwork of vendors, logins and handwritten notes with one place to chart, bill and talk to patients."
 
 OFFERS = [
     ("Live walkthrough", "A product expert shows Arrow on your own workflows."),
@@ -20,9 +20,9 @@ OFFERS = [
 # ---------------------------------------------------------------- categories
 CATEGORIES = [
     {
-        "slug": "ehr", "name": "AI EHR", "short": "Finish the note before the patient leaves",
+        "slug": "ehr", "name": "AI EHR", "short": "Notes drafted in the room",
         "menu": "Ambient scribe, charting, scheduling, portal",
-        "lead": "An EHR built around AI from the first line of code. The scribe listens, drafts the note, suggests codes and queues the orders, so you finish the visit with the chart done and sign it before the patient leaves.",
+        "lead": "An EHR built around AI from the first line of code. The scribe listens, drafts the note, suggests codes and queues the orders, so your providers finish the visit with the chart done.",
         "problem": "Providers finish their notes after dinner, in EHRs that were designed around billing rather than the visit. Orders get typed twice and results hide in tabs and fax queues.",
         "features": [
             ("Ambient AI scribe", "Records the visit with consent and drafts a structured note in your template, in seconds."),
@@ -35,7 +35,7 @@ CATEGORIES = [
         "screen": "scribe",
     },
     {
-        "slug": "rcm", "name": "Revenue cycle", "short": "Get paid for the care you gave",
+        "slug": "rcm", "name": "Revenue cycle", "short": "Get paid for every visit",
         "menu": "Eligibility, claims, denials, patient billing",
         "lead": "Billing that starts in the exam room. Because Arrow owns the chart, codes, claims and patient balances come straight from the visit, with no re-keying and no separate billing system.",
         "problem": "Codes are re-keyed from the chart into a separate billing system, denials surface weeks later, and patient balances sit until someone has time to chase them.",
@@ -50,7 +50,7 @@ CATEGORIES = [
         "screen": "claims",
     },
     {
-        "slug": "crm", "name": "Patient CRM", "short": "Every patient conversation in one place",
+        "slug": "crm", "name": "Patient CRM", "short": "Every conversation, one timeline",
         "menu": "Unified inbox, re-engagement, compliant marketing",
         "lead": "Texts, emails, calls, voicemails, portal messages and internal notes land in one inbox, threaded under each patient. Then Arrow helps you bring patients back.",
         "problem": "Front desks juggle five inboxes, and patients who miss a follow-up quietly never come back.",
@@ -65,7 +65,7 @@ CATEGORIES = [
         "screen": "inbox",
     },
     {
-        "slug": "dispensing", "name": "Prescribing and dispensing", "short": "Prescribe and dispense from the note",
+        "slug": "dispensing", "name": "Prescribing and dispensing", "short": "Prescribe and dispense in one click",
         "menu": "E-prescribing, supplements, storefront, refills",
         "lead": "Send prescriptions, recommend supplements and sell products from the same screen as the note. Patients order in one tap, and refills run themselves.",
         "problem": "Prescribing lives in one tool, supplements in another and retail in a third, so revenue and adherence leak between them.",
@@ -80,7 +80,7 @@ CATEGORIES = [
         "screen": "dispense",
     },
     {
-        "slug": "ops-finance", "name": "Ops and finance", "short": "Run the business without becoming a bookkeeper",
+        "slug": "ops-finance", "name": "Ops and finance", "short": "Run the business side, too",
         "menu": "Vendors, AP, bank accounts, spend, procurement",
         "lead": "Pay vendors, control spend, reorder supplies and see your real margins, in the same platform that knows every visit and every payment.",
         "problem": "Practice owners run finance on spreadsheets, three bank portals and a bookkeeper who sees the numbers a month late.",
@@ -95,7 +95,7 @@ CATEGORIES = [
         "screen": "spend",
     },
     {
-        "slug": "ai-assistant", "name": "AI assistant", "short": "Ask Anna. She works for you.",
+        "slug": "ai-assistant", "name": "AI assistant", "short": "Ask your practice anything",
         "menu": "Ask anything, agentic scheduling, automations",
         "lead": "Because Arrow holds the clinical record and the money in one place, Anna, its AI assistant, can answer questions no single tool can, and act on them.",
         "problem": "Answers about your practice are split across ten tools, so nobody asks the questions that would change the business.",

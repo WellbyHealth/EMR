@@ -302,7 +302,7 @@ REASONS = [
     ("paid", "Gets you paid", "Claims are built from the signed note and scrubbed before they leave.", "rcm",
      [("Denials with fixes ready", "Each denial comes with the appeal or correction drafted.", "rcm"), ("Money in and out", "Deposits, payroll and vendor bills next to revenue.", "finance")]),
     ("switch", "Easy to switch to", "We move your data and train your team before you see a patient on Arrow.", None,
-     [("Your history comes with you", "Past visits, documents and balances arrive before go-live.", None), ("Training for each role", "Front desk, clinicians and billing each learn their own day.", None)]),
+     [("Your history comes with you", "Past visits, documents and balances arrive before go-live.", None), ("Training for each role", "Front desk, providers and billing each learn their own day.", None)]),
 ]
 
 # Live product visuals for the Why rows (DESIGN-STYLE-DIFF P4-B): an Arrow pill sends an S-curve beam
@@ -409,7 +409,7 @@ def proof():
             '<span class="mute">Every visit, claim and bill lands on the same ledger, so the numbers are current.</span></h2></div>'
             f'<div class="lp-vcell">{chart()}</div><p class="lp-cta"><a class="lbtn ol" href="/demo">Book a demo{ARROW}</a></p></div></section>')
 
-def close(h="Spend tomorrow on your patients."):
+def close(h="Run tomorrow's clinic day on Arrow."):
     # Fernand-style closing band: centred two-tone head, two buttons, a painted golden-hour landscape fading up from white.
     return f'''<section class="lp lp-close"><div class="frame"><h2>{E(h)}<span class="mute u-block">See it with your own schedule, payers and templates.</span></h2>
 <p class="lc-btns"><a class="fb fb-dark" href="/demo">Book a demo{ARROW}</a><a class="fb fb-white" href="/trial">Start 14-day free trial</a></p></div>
@@ -423,10 +423,9 @@ def home(pgrid, mess_html, n_spec, faq_html="", stack_html=""):
     # Dec 7: the AI phone agent's sample calls follow the new way grid.
     # Dec 7: "Arrow, feature by feature" (the platform pages' explorer, one feature per product) follows the sample calls.
     # Dec 7: the whole platform list (fullplat.py) sits near the end, after integrations and before the FAQ (moved down at Yaniv's request).
-    # Dec 8: clinician-first brand. The "Why we built Arrow" manifesto follows the platform list, before the FAQ.
     from calls import section as calls
     from fullplat import section as fullplat
-    return (lhero() + built_with() + stack_html + oldway(mess_html) + newgrid(pgrid) + calls() + tour() + integrate() + f'<section class="lp lp-fp"><div class="frame">{fullplat(sec="fp")}</div></section>' + manifesto() + (faq(faq_html) if faq_html else "") + close())
+    return (lhero() + built_with() + stack_html + oldway(mess_html) + newgrid(pgrid) + calls() + tour() + integrate() + f'<section class="lp lp-fp"><div class="frame">{fullplat(sec="fp")}</div></section>' + (faq(faq_html) if faq_html else "") + close())
 
 # Home "feature by feature": one feature from each product, each swapping in the real app screen for it.
 TOUR = [("Ambient AI scribe", "Listens with consent and drafts the note in your template, with codes suggested and orders queued for you to sign.", "visit"),
@@ -441,7 +440,7 @@ def tour():
     from devices import screen
     import fsections as fs
     head = ('<div class="lp-head split tour-head"><div><p class="eyebrow">See it in the app</p><h2>Arrow, feature by feature. '
-            '<span class="mute">Each one takes a job off your plate. You review and sign the result.</span></h2></div>'
+            '<span class="mute">From the first call to the deposit, on one patient record.</span></h2></div>'
             f'<a class="fb fb-white" href="/platform">Explore the platform{ARROW}</a></div>')
     ex = fs.explorer([(E(n), E(d), sh) for n, d, sh in TOUR], screen, "Arrow features")
     return f'<section class="lp lp-tour" id="features"><div class="frame">{head}<div class="tour-panel">{ex}</div></div></section>'
@@ -464,7 +463,7 @@ def lhero():
     from devices import screen_img
     from content import TAGLINE
     chk = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg>'
-    badges = "".join(f'<li>{chk}{b}</li>' for b in ["You approve every step", "One vendor, one patient record", "Built with clinicians"])
+    badges = "".join(f'<li>{chk}{b}</li>' for b in ["One login, one patient record", "Free data migration", "Built with clinicians"])
     lines = " ".join(f'<span class="ln">{E(l)}</span>' for l in HEADLINE_LINES)
     tag_main, tag_rest = TAGLINE.split(". ", 1)
     # A patient's photo must match the app exactly: these are the app's own demo headshots (app/public/faces, copied to
@@ -496,7 +495,7 @@ def lhero():
 
 def newgrid(pg):
     from pgrid import pgroups
-    h = ('<div class="lp-head"><p class="eyebrow">The new way</p><h2>Meet Arrow AI, the operating system behind your practice. <span class="mute">The chart, the patient inbox, the agents and the billing on one record, so the busywork stops landing on you.</span></h2></div>')
+    h = ('<div class="lp-head"><p class="eyebrow">The new way</p><h2>Meet Arrow AI. <span class="mute">The one system that replaces the stack: the chart, the patient inbox, the agents and the billing on one record.</span></h2></div>')
     return f'<section class="lp lp-new lp-new-fit"><div class="frame">{pgroups(head=h)}</div></section>'
 
 # "Everything moves into one system": feature chips start scattered, then fly into a ring around Arrow,
