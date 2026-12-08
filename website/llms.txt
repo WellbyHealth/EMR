@@ -2,7 +2,7 @@
 
 > The AI-powered operating system for medical clinics. One system in place of your EHR, phone system, billing and patient tools.
 
-Arrow AI (formerly ARIYA) is one system for independent medical practices: an AI-native EHR with an ambient AI scribe, billing and revenue cycle, a patient CRM with a unified inbox and AI receptionist, e-prescribing and dispensing, patient payments, practice finances and an AI assistant, all on one patient record. It serves 42 specialties, from solo clinicians to multi-location groups, insurance-based and cash-pay. It costs $149 per practitioner per month, with free data migration and a 14-day free trial.'
+Arrow AI (formerly ARIYA) is one system for independent medical practices: an AI-native EHR with an ambient AI scribe, billing and revenue cycle, a patient CRM with a unified inbox and AI receptionist, e-prescribing and dispensing, patient payments, practice finances and an AI assistant, all on one patient record. It serves 42 specialties, from solo clinicians to multi-location groups, insurance-based and cash-pay. It costs $149 per practitioner per month, with free data migration and a 14-day free trial.
 
 ## Key facts
 
