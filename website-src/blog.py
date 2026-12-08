@@ -3,7 +3,286 @@ Each post: slug, title, seo_title, desc, date (ISO), updated, tag, image (slug f
 Bodies are plain HTML with h2/h3/p/ul/ol so the generator can build a table of contents from the h2s.
 """
 
+# McKinsey, "The AI operating system: A new way for CEOs to run the enterprise" (October 13, 2026), cited by the AI operating system series.
+MCK = "https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-ai-operating-system-a-new-way-for-ceos-to-run-the-enterprise"
+
 POSTS = [
+dict(
+slug="what-an-ai-operating-system-means-for-a-medical-clinic",
+title="What an AI operating system means for a medical clinic",
+seo_title="What is an AI operating system for a medical clinic?",
+desc="McKinsey calls the AI operating system a company's second brain. What that means for a medical clinic, what it isn't, and how to tell if your practice has one.",
+date="2026-12-08", updated="2026-12-08", tag="Clinical AI", image="hero", minutes=8,
+related=["ai-assistant", "ehr", "ops-finance"],
+body=f"""
+<p>In October 2026, McKinsey published <a href="{MCK}" rel="noopener">The AI operating system: A new way for CEOs to run the enterprise</a>. Its argument is simple. Most large companies now use AI, but few are getting real value from it, and the ones that do have stopped adding AI tools and started building one layer that knows the whole business. McKinsey calls that layer an AI operating system, and describes it as a "second brain" for the enterprise.</p>
+<p>The article is written for the CEOs of insurers, banks and manufacturers. But the idea fits a medical clinic surprisingly well, maybe better, because a clinic's knowledge is already scattered across so many places. This post explains what an AI operating system is, what it would mean for a practice, and how to tell whether you have one.</p>
+
+<h2>The short answer</h2>
+<p>An AI operating system for a medical clinic is one system that holds the practice's clinical, scheduling, patient and financial records together, understands how the practice works, and uses AI to answer questions and take the next step across all of it. The clinicians and staff stay in charge of what gets signed, sent and billed. It replaces a stack of separate tools, each with its own AI, rather than adding another one.</p>
+
+<h2>What McKinsey means by an AI operating system</h2>
+<p>McKinsey defines the AI operating system as "a continuously operating layer that maintains enterprise context." In plain terms, it keeps track of what the business knows and what the numbers mean, reasons across departments, recommends or carries out decisions, and learns from what happens next.</p>
+<p>The article opens with a reason this matters now. In McKinsey's 2026 State of AI survey, 40 percent of respondents at large companies report scaling AI agents, yet only 6 percent say AI generates at least 5 percent of EBIT. McKinsey's reading is that the challenge is no longer getting people to use AI. It's changing how the organization itself works.</p>
+<p>A few other points from the article are worth knowing:</p>
+<ul>
+<li><b>It isn't a dashboard.</b> McKinsey is direct about this: an AI operating system "is not an executive dashboard, which reports on what has happened." It works more like a cockpit, where leaders make decisions and act.</li>
+<li><b>People decide, the system executes within guardrails.</b> In McKinsey's example, leaders agree on rules for a decision, and the system records those decisions as guardrails that later work has to respect.</li>
+<li><b>Fewer systems, not more.</b> McKinsey warns that if every function or use case gets its own stack, it becomes difficult to provide an integrated view.</li>
+<li><b>It gets better as it grows.</b> Each new area brought onto the system can reuse what's already there, which is why McKinsey reports time to value falling as the system extends to new domains.</li>
+</ul>
+
+<h2>Why the idea fits a clinic</h2>
+<p>A large company's knowledge is spread across thousands of systems. A clinic's is spread across fewer, but the effect is the same. The patient's story is in the EHR. Whether they'll pay is in the billing system. Whether they called back is in the phone log or a sticky note. Whether the practice can afford a new hire is in the bank portal and the bookkeeper's spreadsheet. And the rules that hold it together, like which visits need a deposit or which payer wants a specific modifier, live in a few people's heads.</p>
+<p>That's why a practice can have an excellent AI scribe and still feel no lighter. The scribe only knows the visit. It doesn't know the schedule, the balance or the claim that bounced last week. We've written before about how <a href="/blog/practice-ai-last-mile-not-the-model">the last mile of practice AI isn't the model</a>. McKinsey's framing gives the fix a name: the AI needs one layer of context to work from.</p>
+
+<h2>What a clinic's second brain knows</h2>
+<p>For a practice, the second brain is the combined record of everything that makes the business run:</p>
+<ul>
+<li><b>The clinical record:</b> notes, problems, medications, orders and results.</li>
+<li><b>The schedule:</b> providers, rooms, visit types, gaps and no-shows.</li>
+<li><b>Every conversation:</b> texts, calls, voicemails, emails and portal messages, threaded under each patient.</li>
+<li><b>The revenue cycle:</b> coverage, codes, claims, denials and patient balances.</li>
+<li><b>The business:</b> vendors, bills, spend and margins by provider and location.</li>
+<li><b>The practice's own rules:</b> templates, visit types, booking rules and who is allowed to see what.</li>
+</ul>
+<p>When those live together, the questions an owner actually wants answered become easy. Which patients owe over $200 and are coming in next week? Which visit types had the most denials last month? Which provider's schedule has gaps on Thursday? No single tool in a typical stack can answer any of them.</p>
+
+<h2>What it isn't</h2>
+<ul>
+<li><b>It isn't a chatbot bolted onto your EHR.</b> If the AI can only see one system, it can only help with one system.</li>
+<li><b>It isn't an integration project.</b> Connecting ten tools with syncs and exports gives you ten copies of the truth that drift apart. A second brain needs one record.</li>
+<li><b>It isn't autopilot.</b> The point is to give clinicians and staff better information and fewer clicks, not to take decisions away from them.</li>
+<li><b>It isn't only for big systems.</b> A three-provider practice has the same problem as a hospital, just with fewer people to absorb it.</li>
+</ul>
+
+<h2>How to tell if your practice has one</h2>
+<ol>
+<li><b>Can you ask a question that crosses the chart and the money, and get an answer in seconds?</b></li>
+<li><b>Does work flow forward on its own?</b> When a note is signed, are the codes already on the claim, without re-keying?</li>
+<li><b>Does everyone see the same patient?</b> Front desk, clinicians and billing should be looking at one timeline, not three.</li>
+<li><b>Are your rules written into the system?</b> If the AI books a visit, does it know your visit types and deposit rules?</li>
+<li><b>Does the owner see what's happening now?</b> A report about last month is useful. An alert about the claims at risk this week is better.</li>
+</ol>
+<p>If most of the answers are no, the practice has tools, not an operating system.</p>
+
+<h2>How Arrow approaches it</h2>
+<p>Arrow is built as the AI-powered operating system for medical clinics. The EHR and AI scribe, scheduling, the patient inbox and AI receptionist, billing and payments, and the owner's view of spend and margins all share one patient record. Anna, Arrow's AI assistant, works across all of it: it can answer plain-language questions about patients, the schedule, claims, payments and spend, and turn an answer into a campaign, a task list or a batch of reminders. Each morning it puts together a briefing with today's schedule, the gaps to fill, the balances to collect and the claims at risk.</p>
+<p>The AI only sees what each team member is allowed to see, and every question and action is logged. Clinicians sign the note. Staff approve what goes out. We also migrate your data and set up your templates and booking rules with you, at no cost, so the system starts out knowing how your practice already works.</p>
+<p>The rest of this series looks at the other ideas in McKinsey's article through a clinic's eyes: <a href="/blog/one-ai-system-vs-ai-tool-sprawl-medical-practice">one system versus AI tool sprawl</a>, <a href="/blog/practice-owner-cockpit-not-dashboard">why owners need a cockpit, not a dashboard</a>, and <a href="/blog/clinicians-decide-ai-agents-execute-guardrails">how clinicians stay in charge while AI does the work</a>.</p>
+
+<h2>Frequently asked questions</h2>
+<div class="faq">
+<details><summary>What is an AI operating system for a medical clinic?</summary><p>It is one system that holds a practice's clinical, scheduling, patient communication and financial records together and uses AI to answer questions and take the next step across all of them. Clinicians and staff stay in charge of what gets signed, sent and billed.</p></details>
+<details><summary>Where does the term AI operating system come from?</summary><p>McKinsey used it in an October 2026 article, The AI operating system: A new way for CEOs to run the enterprise, describing a continuously operating layer that maintains enterprise context and acts as a second brain for the business.</p></details>
+<details><summary>How is an AI operating system different from an EHR with AI features?</summary><p>An EHR with AI features can only see the chart. An AI operating system also sees the schedule, patient messages, claims, payments and spend, so it can answer questions and finish tasks that cross those areas without re-keying.</p></details>
+<details><summary>Does an AI operating system make clinical decisions?</summary><p>No. In a well-designed system the AI drafts, suggests and handles routine steps within rules the practice sets. Clinicians review and sign notes, and staff approve what is sent and billed.</p></details>
+<details><summary>Is an AI operating system only for large health systems?</summary><p>No. Small and mid-sized practices often benefit most, because they run on many separate tools and have fewer people to move information between them.</p></details>
+</div>
+"""),
+
+dict(
+slug="one-ai-system-vs-ai-tool-sprawl-medical-practice",
+title="One system, not ten AI tools: avoiding AI sprawl in your practice",
+seo_title="AI tool sprawl in medical practices: why one system wins",
+desc="An AI scribe here, a phone bot there, a billing AI on top. Why buying AI tool by tool recreates the mess it promised to fix, and what to look for instead.",
+date="2026-12-08", updated="2026-12-08", tag="Practice operations", image="manager", minutes=7,
+related=["ai-assistant", "crm", "rcm"],
+body=f"""
+<p>Most practices didn't decide to buy ten AI tools. It happened one reasonable purchase at a time. An AI scribe because the clinicians were charting at night. An AI phone agent because the front desk couldn't keep up. A coding tool because denials were climbing. A texting platform with its own AI replies. Each one solved a real problem. Together they recreated the original one: information split across systems that don't know about each other.</p>
+
+<h2>The short answer</h2>
+<p>AI tool sprawl is what happens when every job in a practice gets its own AI product. Each tool only sees its own slice of the patient, so staff spend their time copying between them and nobody gets a complete picture. One system with a shared patient record lets the AI see the whole picture and finish the work, instead of handing it off to the next tool.</p>
+
+<h2>McKinsey's warning about sprawl</h2>
+<p>In <a href="{MCK}" rel="noopener">The AI operating system: A new way for CEOs to run the enterprise</a>, McKinsey points out that AI adoption is outpacing AI value: in its 2026 State of AI survey, 40 percent of respondents at large companies report scaling AI agents, yet only 6 percent say AI generates at least 5 percent of EBIT. Part of the reason, the authors argue, is fragmentation. If each function has its own AI operating system, or each use case its own stack, it becomes difficult to provide an integrated view of the business. Their advice to large companies is to keep the number of such systems to a small handful.</p>
+<p>A clinic doesn't need a handful. It needs one.</p>
+
+<h2>What sprawl costs a practice</h2>
+<h3>Every handoff is manual</h3>
+<p>The scribe drafts the note, but someone copies the codes into billing. The phone agent takes a message, but someone retypes it into the chart. Each tool saves time inside its own box and adds time at its edges. Staff feel the edges.</p>
+<h3>Each AI works from a partial picture</h3>
+<p>A phone agent that can't see the patient's balance, coverage or last visit can only take a message. A billing AI that can't see the note can only guess why a claim was coded the way it was. Better models don't fix that. Better context does.</p>
+<h3>The practice's rules get split up</h3>
+<p>Visit types are set up in the scheduler, deposit rules in the payment tool, templates in the EHR and reply scripts in the texting tool. When a rule changes, someone has to change it in four places, and usually one gets missed.</p>
+<h3>More vendors, more risk</h3>
+<p>Every tool that touches patient information needs a business associate agreement, a security review and an offboarding plan. Every login is one more thing to manage when staff join or leave. And every renewal date is one more contract to track.</p>
+<h3>Nobody can answer the big questions</h3>
+<p>Which patients are overdue for a visit and owe nothing? Which payer's denials cost us the most this quarter? When the answer is spread across five systems, the question usually goes unasked.</p>
+
+<h2>Count your stack</h2>
+<p>A quick exercise: list every tool the practice pays for, then mark which ones have their own AI. For each AI tool, write down what it can see and where its output goes. If the answer to "where does the output go?" involves copying and pasting, that's a handoff your team is doing by hand. Our guide to <a href="/blog/how-many-software-tools-does-a-medical-practice-need">how many software tools a practice needs</a> walks through the full stack audit.</p>
+
+<h2>What one system looks like</h2>
+<p>The alternative isn't fewer features. It's the same features on one record. In practice that means:</p>
+<ul>
+<li><b>The visit flows forward.</b> The note is drafted, the clinician signs it, and the codes are already on the claim.</li>
+<li><b>The phone agent knows the patient.</b> It can see visit types, availability and the patient's history, so it can book the right appointment instead of taking a message.</li>
+<li><b>One inbox, one timeline.</b> Calls, texts, emails and portal messages sit under the patient alongside their visits and balance.</li>
+<li><b>Rules live in one place.</b> Change a visit type or a deposit rule once, and every part of the system follows it.</li>
+<li><b>One agreement, one login.</b> One vendor, one BAA and one set of permissions to manage.</li>
+</ul>
+
+<h2>Questions to ask any AI vendor</h2>
+<ol>
+<li><b>What can your AI see besides its own data?</b></li>
+<li><b>Where does its output go, and does anyone have to re-enter it?</b></li>
+<li><b>Which of our existing tools does this replace, not just connect to?</b></li>
+<li><b>Where do our rules live, and how many places do we update when they change?</b></li>
+<li><b>Who moves our data and trains our team?</b></li>
+</ol>
+
+<h2>How Arrow approaches it</h2>
+<p>Arrow is one system in place of the EHR, AI scribe, phone system, scheduling, billing, patient texting and the owner's finance tools. Because they share one patient record, Arrow's AI works across all of them: the scribe's codes reach the claim, the AI receptionist books into the real schedule, and Anna, Arrow's AI assistant, can answer questions that cross the chart and the money. Every workspace comes with a signed BAA, and pricing is $149 per practitioner per month. See <a href="/replace-your-stack">what Arrow replaces</a>, or read the first post in this series, <a href="/blog/what-an-ai-operating-system-means-for-a-medical-clinic">what an AI operating system means for a medical clinic</a>.</p>
+
+<h2>Frequently asked questions</h2>
+<div class="faq">
+<details><summary>What is AI tool sprawl in a medical practice?</summary><p>It is when a practice buys a separate AI product for each job, such as charting, phones, coding and texting. Each tool only sees part of the patient, so staff copy information between them and the practice has no single view.</p></details>
+<details><summary>Why not just integrate the AI tools we already have?</summary><p>Integrations copy data between systems, and the copies drift apart. They also leave the practice's rules split across tools. A single system with one patient record avoids both problems.</p></details>
+<details><summary>Does one system mean giving up best-in-class features?</summary><p>Not necessarily. Compare features side by side, but also count the time spent at the handoffs between tools. A connected scribe, phone agent and billing system often save more time than slightly better separate ones.</p></details>
+<details><summary>How many AI tools should a small practice have?</summary><p>Ideally one platform whose AI can see the chart, schedule, messages and billing together. McKinsey advises even large companies to keep the number of AI operating systems to a small handful.</p></details>
+</div>
+"""),
+
+dict(
+slug="practice-owner-cockpit-not-dashboard",
+title="From dashboard to cockpit: how practice owners can run the business in real time",
+seo_title="Practice owner cockpit vs dashboard: run your clinic live",
+desc="A dashboard tells you what happened last month. A cockpit tells you what's happening now and what to do about it. How practice owners can make the switch.",
+date="2026-12-08", updated="2026-12-08", tag="Practice operations", image="manager", minutes=7,
+related=["ops-finance", "ai-assistant", "rcm"],
+body=f"""
+<p>Most practice owners review the business the way large companies used to: once a month, from a report someone put together. By the time the numbers arrive, the denied claims are weeks old, the empty slots have passed, and the balance that should have been collected at check-in is now a mailed statement. The review is accurate. It just arrives too late to change anything.</p>
+
+<h2>The short answer</h2>
+<p>A dashboard reports what already happened. A cockpit shows what's happening now, flags what needs attention, and lets you act on it in the same place. For a practice owner, that means seeing today's schedule gaps, claims at risk and balances to collect each morning, and being able to fix them before they become next month's bad numbers.</p>
+
+<h2>McKinsey's case against the dashboard</h2>
+<p>In <a href="{MCK}" rel="noopener">The AI operating system: A new way for CEOs to run the enterprise</a>, McKinsey draws the line clearly. An AI operating system "is not an executive dashboard, which reports on what has happened." Instead, "the interface operates as a cockpit so executives can make decisions and act quickly."</p>
+<p>The article goes further than the interface. It suggests leaders redesign the management calendar around decision points instead of standing reviews, and move from periodic checkpoints toward what it calls an always-on business plan. The goal is to spend less time moving information around and more time on judgment.</p>
+<p>A practice owner doesn't have a management calendar in the corporate sense. But most have a version of it: the monthly numbers meeting, the quarterly call with the billing company, the year-end conversation with the accountant. Each is a checkpoint, and problems wait for the next one.</p>
+
+<h2>Dashboard versus cockpit, in a practice</h2>
+<ul>
+<li><b>A dashboard says</b> denials were up last month. <b>A cockpit says</b> three claims went out this week missing a modifier, here they are, and here's the corrected version.</li>
+<li><b>A dashboard says</b> no-shows ran at a certain rate in October. <b>A cockpit says</b> Thursday afternoon has four open slots, and here are patients on the waitlist who could fill them.</li>
+<li><b>A dashboard says</b> patient A/R is growing. <b>A cockpit says</b> these patients with open balances are coming in this week, so collect at check-in.</li>
+<li><b>A dashboard says</b> supply spend rose. <b>A cockpit says</b> this vendor's price went up on the last order, before you approve the next one.</li>
+</ul>
+
+<h2>What a practice owner's cockpit shows</h2>
+<h3>Each morning</h3>
+<ul>
+<li>Today's schedule by provider, with gaps and likely no-shows.</li>
+<li>Claims at risk: missing information, eligibility problems and recent denials.</li>
+<li>Balances to collect from patients who are coming in.</li>
+<li>Messages and calls that still need a reply.</li>
+</ul>
+<h3>Each week</h3>
+<ul>
+<li>Collections against what was billed.</li>
+<li>New patients, and where they came from.</li>
+<li>Bills waiting for approval, and spend against budget.</li>
+</ul>
+<h3>Each month</h3>
+<p>The monthly review doesn't go away, it just changes job. Instead of discovering problems, it confirms trends and sets priorities. Our list of <a href="/blog/practice-owner-monthly-dashboard-kpis">ten numbers every practice owner should watch</a> is still the right scorecard. The cockpit is what keeps those numbers moving in the right direction between reviews.</p>
+
+<h2>Three habits that make the switch</h2>
+<ol>
+<li><b>Replace one standing review with a trigger.</b> Instead of reviewing denials monthly, decide what should trigger a look, such as any denial over a set amount or a payer's denials rising, and act on it when it happens.</li>
+<li><b>Ask questions, not for reports.</b> "Which visit types had the most denials last month?" is faster to answer and more useful than a 20-page report, if your system can answer it.</li>
+<li><b>Push decisions to the people closest to the work.</b> McKinsey describes information moving up, down and across the organization. In a practice, that means the front desk sees the balances to collect and the biller sees the claims at risk, without waiting for the owner to forward them.</li>
+</ol>
+
+<h2>Why most practices can't do this yet</h2>
+<p>A cockpit needs live data from the chart, the schedule, the billing system and the bank, in one place. Most practices have those in four systems and a spreadsheet, so the only way to see them together is to export and combine them by hand, which is exactly why the review happens once a month. The fix isn't a better reporting tool on top. It's having the work happen in one system to begin with.</p>
+
+<h2>How Arrow approaches it</h2>
+<p>Arrow's owner view is built on the same record as the chart, the schedule, the inbox and billing. Each morning, Anna, Arrow's AI assistant, prepares a briefing with today's schedule, gaps to fill, balances to collect and claims at risk. Owners can see a live P&L by provider and location, approve bills and track spend against budgets. And they can ask plain-language questions across patients, the schedule, claims, payments and spend, then turn the answer into a task list or a batch of reminders. See <a href="/platform/ops-finance">operations and finance</a>, or <a href="/try">open the owner view in the demo</a>.</p>
+<p>This post is part of a series on McKinsey's AI operating system idea for clinics. Start with <a href="/blog/what-an-ai-operating-system-means-for-a-medical-clinic">what an AI operating system means for a medical clinic</a>.</p>
+
+<h2>Frequently asked questions</h2>
+<div class="faq">
+<details><summary>What is the difference between a dashboard and a cockpit for a medical practice?</summary><p>A dashboard reports on what already happened, usually last month. A cockpit shows what is happening now, highlights what needs attention, such as schedule gaps or claims at risk, and lets the owner act on it in the same place.</p></details>
+<details><summary>What should a practice owner review every morning?</summary><p>Today's schedule and gaps, claims at risk, balances to collect from patients coming in, and messages that still need a reply. These are the items that can still be fixed today.</p></details>
+<details><summary>Do I still need a monthly KPI review?</summary><p>Yes. The monthly review confirms trends and sets priorities. A real-time view handles the day-to-day problems so the monthly meeting is not the first time anyone sees them.</p></details>
+<details><summary>What does a practice need to run on real-time data?</summary><p>Its chart, schedule, patient messages, billing and spending need to live in one system, or at least share one record. Otherwise the data has to be exported and combined by hand, which forces a monthly rhythm.</p></details>
+</div>
+"""),
+
+dict(
+slug="clinicians-decide-ai-agents-execute-guardrails",
+title="Clinicians decide, AI executes: guardrails for AI agents in a medical practice",
+seo_title="AI agent guardrails for medical practices",
+desc="AI agents can draft notes, book visits and prepare claims. Here's how to set the guardrails so clinicians and staff stay in charge of every decision that matters.",
+date="2026-12-08", updated="2026-12-08", tag="Clinical AI", image="primary-care", minutes=8,
+related=["ehr", "ai-assistant", "crm"],
+body=f"""
+<p>AI in a practice is moving from writing to doing. Scribes draft notes. Phone agents book visits. Billing tools prepare claims and appeals. That's useful, and it raises a fair question from every clinician and practice owner: who is in charge? The answer that works, in a practice as in a large company, is that people decide and AI carries out the work within guardrails the people set.</p>
+
+<h2>The short answer</h2>
+<p>Guardrails are the rules that decide what an AI agent may do on its own, what it must hand to a person, and what it may never do. In a medical practice, clinicians make clinical decisions and sign the record. Staff approve what is sent and billed. AI agents handle the routine steps in between, inside written rules, with every action logged.</p>
+
+<h2>Guardrails in McKinsey's AI operating system</h2>
+<p>McKinsey's <a href="{MCK}" rel="noopener">The AI operating system: A new way for CEOs to run the enterprise</a> opens with a scenario. An insurer learns of new regulations. Its AI operating system identifies the products at risk and models the options. Then the leaders meet, test scenarios and agree on a plan, including the rule that no product is withdrawn without the CEO's approval. The system records those decisions as guardrails. In the days that follow, AI agents draft new product designs and partner communications, specialists refine them, compliance reviews them, and the business leaders decide. Agents draft; people sign off.</p>
+<p>The same article argues that as AI takes over moving information around, leaders should spend more of their time on judgment, coaching and handling exceptions. That's a good description of what clinicians want from AI too: less typing and chasing, more time on the decisions only they can make.</p>
+
+<h2>Three kinds of work in a practice</h2>
+<p>A simple way to set guardrails is to sort the work into three groups.</p>
+<h3>1. Clinicians decide</h3>
+<ul>
+<li>Diagnoses, treatment plans and orders.</li>
+<li>What the signed note says. The AI drafts; the clinician reviews, edits and signs.</li>
+<li>Prescriptions, including refills.</li>
+<li>Anything a patient raises that sounds urgent or clinical.</li>
+</ul>
+<h3>2. AI prepares, staff approve</h3>
+<ul>
+<li>Code suggestions on a claim, with the reasoning shown.</li>
+<li>Denial appeals, drafted and ready to review.</li>
+<li>Bills from vendors, read and coded, waiting for payment approval.</li>
+<li>Campaigns and bulk messages to patients.</li>
+</ul>
+<h3>3. AI handles, within rules</h3>
+<ul>
+<li>Booking, moving and confirming appointments, using the practice's own visit types and booking rules.</li>
+<li>Appointment reminders and routine follow-ups.</li>
+<li>Eligibility checks before a visit.</li>
+<li>Answering common questions like hours, directions and how to prepare for a visit.</li>
+</ul>
+<p>Where each task sits is the practice's choice, and it can change as trust grows. Many practices start with more in the middle group and move routine tasks into the third as they see the results.</p>
+
+<h2>Guardrails worth writing down</h2>
+<ul>
+<li><b>Escalation rules.</b> Which words or situations send a call or message straight to a person, such as chest pain, a medication reaction or an upset patient.</li>
+<li><b>Booking rules.</b> Which visit types the AI can book, with which providers, and which need a nurse call or a deposit first.</li>
+<li><b>Money rules.</b> Spending limits and approval steps for bills, refunds and discounts.</li>
+<li><b>Communication rules.</b> What can be sent automatically, and what needs a person to press send.</li>
+<li><b>Access rules.</b> The AI should only see what the person using it is allowed to see.</li>
+</ul>
+
+<h2>What makes guardrails trustworthy</h2>
+<ol>
+<li><b>They live in the system, not in a policy binder.</b> A rule the AI can't read is a rule it can't follow.</li>
+<li><b>They're the same everywhere.</b> If the phone agent and the online booking follow different rules, patients will notice. One system means one set of rules.</li>
+<li><b>Every action is logged.</b> You should be able to see what the AI did, when and why.</li>
+<li><b>The AI shows its reasoning.</b> A suggested code or a drafted appeal should come with the evidence behind it, so the reviewer can check it quickly.</li>
+<li><b>Clinicians help write them.</b> The rules for clinical escalation should come from the clinicians, not the vendor. Our <a href="/blog/ai-scribe-rollout-plan-for-clinicians">AI scribe rollout plan</a> covers how to bring them in early.</li>
+</ol>
+
+<h2>How Arrow approaches it</h2>
+<p>Arrow was built clinician-first. The AI scribe drafts the note in your template, and the clinician reviews and signs it. Code suggestions on claims come with the reasoning shown, and every denial gets a drafted appeal for staff to review. The AI receptionist books into your real schedule using the visit types and rules you set up with us, and routes urgent questions to your team. Anna, Arrow's AI assistant, only sees what each team member is allowed to see, and every question and action is logged for review.</p>
+<p>Because all of it runs on one patient record, the guardrails are written once and followed everywhere. Read more about <a href="/platform/ehr">the AI EHR and scribe</a> and <a href="/platform/ai-assistant">the AI assistant</a>, or start the series with <a href="/blog/what-an-ai-operating-system-means-for-a-medical-clinic">what an AI operating system means for a medical clinic</a>.</p>
+
+<h2>Frequently asked questions</h2>
+<div class="faq">
+<details><summary>What are guardrails for AI agents in a medical practice?</summary><p>They are written rules that decide what an AI agent may do on its own, what it must hand to a person, and what it may never do, such as booking only certain visit types or escalating any mention of urgent symptoms to staff.</p></details>
+<details><summary>Can an AI agent make clinical decisions?</summary><p>It should not. AI can draft notes and suggest codes, but clinicians make diagnoses, treatment decisions and prescriptions, and they review and sign the note.</p></details>
+<details><summary>What tasks can AI safely handle on its own in a clinic?</summary><p>Routine, rule-based work such as booking and confirming appointments within the practice's booking rules, sending reminders, checking eligibility and answering common questions about hours and preparation.</p></details>
+<details><summary>How do I know what an AI agent did?</summary><p>Choose a system that logs every AI question and action and shows its reasoning for suggestions like codes or appeals, so staff can review and audit them.</p></details>
+</div>
+"""),
+
 dict(
 slug="ehr-migration-checklist-group-practices",
 title="The EHR migration checklist for group practices",
