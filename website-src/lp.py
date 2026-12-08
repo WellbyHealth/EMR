@@ -431,7 +431,10 @@ def home(pgrid, mess_html, n_spec, faq_html="", stack_html=""):
     # Dec 8: the animated "With Arrow" demo follows the old way; the new way becomes the Lupa-style feature grid (pgrid.pgrid).
     # The four new-way cards (pgrid.pgroups) and the 17-job hub (integrate) moved to /platform at Yaniv's request.
     from demo_scenes import section as demo
-    return (lhero() + built_with() + stack_html + oldway(mess_html) + demo() + newgrid(pgrid) + calls() + tour() + f'<section class="lp lp-fp"><div class="frame">{fullplat(sec="fp")}</div></section>' + (faq(faq_html) if faq_html else "") + close())
+    # Dec 8 (later): Cortea-style reformat. A left-aligned hero with the app panel and a clinician portrait, then the
+    # "one patient, one day" scroll, a "Built for" photo row, and tinted feature tiles in place of "feature by feature".
+    import homeparts as hp
+    return (hp.hero() + hp.day() + hp.built_for() + built_with() + stack_html + oldway(mess_html) + demo() + newgrid(pgrid) + calls() + hp.tiles() + f'<section class="lp lp-fp"><div class="frame">{fullplat(sec="fp")}</div></section>' + (faq(faq_html) if faq_html else "") + close())
 
 # Home "feature by feature": one feature from each product, each swapping in the real app screen for it.
 TOUR = [("Ambient AI scribe", "Listens with consent and drafts the note in your template, with codes suggested and orders queued for you to sign.", "visit"),
@@ -463,7 +466,7 @@ def built_with():
     return ('<section class="bw" aria-label="Who builds Arrow"><p class="bw-t">Built by a world-class team of technologists and medical professionals, '
             f'in collaboration with</p><ul class="bw-l">{row}</ul></section>')
 
-def lhero():
+def lhero(top=True):
     """Home hero: dotted page, a big centred headline, one button, then the product. Scrolling zooms the app window
     up to full size while Arrow's result cards rise in around it."""
     from devices import screen_img
@@ -491,12 +494,13 @@ def lhero():
     ]
     cs = ('<div class="lz-list" role="list" aria-label="One patient, one day: the admin Arrow handled around the visit"><p class="lz-what" aria-hidden="true">One patient, one day</p>'
           + "".join(f'<div class="lz-card {k}" role="listitem" data-to="{t}">{c}</div>' for k, t, c in cards) + '</div><svg class="lz-lines" aria-hidden="true"></svg>')
-    return f'''<section class="lh"><div class="lh-c">
+    top_html = f'''<div class="lh-c">
 <p class="lh-eye">{si("spark")}{E(tag_main)}</p>
 <h1 class="lh-h1">{lines}</h1>
 <p class="lh-sub">{E(HERO_SUB)}</p>
 <p class="lh-btn"><a class="fb fb-blue" href="/demo">Book a demo{ARROW}</a><a class="fb fb-white" href="/trial">Start 14-day free trial</a></p>
-<ul class="lh-badges">{badges}</ul></div>
+<ul class="lh-badges">{badges}</ul></div>'''
+    return f'''<section class="lh{"" if top else " lh-solo"}">{top_html if top else ""}
 <div class="lz" data-lz><div class="lz-pin">
 <h2 class="lz-tag">One patient, one day. <span>Dr. Moreno saw Mateo. Arrow handled the admin around the visit.</span></h2>
 <div class="lz-stage"><div class="lz-win"><div class="lz-bar"><i></i><i></i><i></i><span>app.runonarrow.com</span></div><img src="/img/app/hero-chart-1600.webp?v=20261207c" srcset="/img/app/hero-chart-1600.webp?v=20261207c 1600w, /img/app/hero-chart-2400.webp?v=20261207c 2400w, /img/app/hero-chart-3200.webp?v=20261207c 3200w" sizes="(max-width: 900px) 94vw, 1080px" width="3200" height="1936" alt="Arrow AI: a patient's chart with the full app menu, a signed visit note, the problem list, medications, vitals and an abnormal lab" fetchpriority="high" decoding="async"></div>

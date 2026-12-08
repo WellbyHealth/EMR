@@ -919,3 +919,12 @@ document.querySelectorAll('[data-agents]').forEach(el => {
     wide.addEventListener('change', mode); mode();
   }
 }
+
+/* home feature tiles: each tile plays its small UI moment once it is on screen */
+(function(){
+  var ft = document.querySelector('[data-ft]'); if (!ft) return;
+  var cs = [].slice.call(ft.querySelectorAll('.ft-c'));
+  if (!('IntersectionObserver' in window)) { cs.forEach(function(c){ c.classList.add('on'); }); return; }
+  var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); } }); }, {threshold: .35});
+  cs.forEach(function(c){ io.observe(c); });
+})();
