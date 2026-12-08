@@ -382,7 +382,7 @@ def home_faq():
 def home():
     plat_steps = "".join(f'<div class="st{" on" if i==0 else ""}"><h3>{E(t)}</h3><p>{E(d)}</p></div>' for i,(t,d) in enumerate([
         ("Your AI agents fill the schedule", "Voice and chat agents answer every call and text, and patients' own AI assistants can book through a secure API."),
-        ("The scribe writes the note", "Ambient AI drafts the chart, suggests codes and queues orders while you talk."),
+        ("You review and sign the note", "The ambient scribe drafts it, suggests codes and queues orders while you talk. Nothing is filed until you sign."),
         ("Claims built from the note", "Codes flow from the note into a scrubbed claim. Patients pay their balance online."),
         ("The business runs in the same place", "Vendor bills, cards, budgets and supplies sit next to every visit and payment.")]))
     bento = ""
@@ -565,7 +565,7 @@ def specialty(s):
 
 <section class="sx-sec sx-row sx-wf"><div><h2>{E(s.get("how") or "Built for how " + short + " works")}</h2><ul class="sx-list">{wf}<li>{lp.si("dollar", "ok")}<span><b>Getting paid:</b> {money}</span></li></ul>
 <p class="sx-more"><a href="/try">Try the {E(s.get("low") or s["name"].lower())} demo{lp.ARROW}</a></p></div>
-<div class="sx-tint">{player([("scribe","The scribe writes your " + note + " notes"),("timeline","Every visit, message and payment in one timeline"),("claims" if not s["cash"] else "payment","Getting paid, automatically"),("assistant","Ask Anna about your practice")], s["name"] + " walkthrough", slug=s["slug"])}</div></section>
+<div class="sx-tint">{player([("scribe","Your " + note + " note draft, ready to review"),("timeline","Every visit, message and payment in one timeline"),("claims" if not s["cash"] else "payment","Getting paid, automatically"),("assistant","Ask Anna about your practice")], s["name"] + " walkthrough", slug=s["slug"])}</div></section>
 {rm}{spec_call(s["slug"])}{frontdesk() if s["slug"] != "veterinary" else ""}
 <section class="sx-sec"><div class="sx-head"><h2>Guides for {E(s["name"].lower() if s["slug"]!="ent" else s["name"])} practices</h2></div><div class="pgrid">{"".join(post_card(p) for p in spec_posts(s))}</div></section>
 <section class="sx-sec sx-faq"><h2>{E(s["name"])} software FAQ</h2><div class="faq">{spec_faq(s)}</div></section>
