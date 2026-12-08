@@ -4347,3 +4347,11 @@ main .lbtn:hover,main .btn-cta:hover,.btn-cta:hover,.lbtn:hover,.fb-blue:hover{b
   .ft-t p{font-size:14px;line-height:1.45}
   .ft-t a{margin-top:2px;min-height:36px}
 }
+/* Admin tiles: FLORA watercolor washes (Nano Banana Pro), tint stays as fallback */
+.ft-c.t-sky{background:#DCE5EF url(/img/home/tile-sky.webp) center/cover no-repeat}
+.ft-c.t-stone{background:#F1F0ED url(/img/home/tile-stone.webp) center/cover no-repeat}
+.ft-c.t-sand{background:#EFE8D6 url(/img/home/tile-sand.webp) center/cover no-repeat}
+.ft-c.t-sage{background:#DCE8D8 url(/img/home/tile-sage.webp) center/cover no-repeat}
+.ft-c.t-stone:nth-child(4){background-position:left bottom}
+.ft-c.t-stone:nth-child(6){background-position:right top;background-size:140% auto}
+.ft-c{box-shadow:inset 0 0 0 1px rgba(26,32,53,.06)}
