@@ -81,7 +81,7 @@
     ['Which patients are overdue for a follow-up?', '<b>37 patients</b> have no visit booked past their recall date. I can send a re-engagement text with a booking link. Want me to?'],
     ['Where can we cut spend?', 'Supplies are at <b>72% of budget</b> with 9 days left. Two vendors charge 14% more for the same gloves; switching saves about <b>$310/month</b>.']
   ];
-  const noteHtml = () => P.note.map(n => `<div class="sh">${esc(n[0])}</div><p>${esc(n[1])}</p>`).join('') + `<div style="margin-top:10px;display:flex;gap:6px;flex-wrap:wrap">${P.codes.map(c => `<span class="pill b">${esc(c)}</span>`).join('')}<span class="pill g">Orders queued</span></div><div style="margin-top:12px"><button class="sbtn p" id="sign">Sign and send claim</button></div>`;
+  const noteHtml = () => P.note.map(n => `<div class="soap-h">${esc(n[0])}</div><p>${esc(n[1])}</p>`).join('') + `<div style="margin-top:10px;display:flex;gap:6px;flex-wrap:wrap">${P.codes.map(c => `<span class="pill b">${esc(c)}</span>`).join('')}<span class="pill g">Orders queued</span></div><div style="margin-top:12px"><button class="sbtn p" id="sign">Sign and send claim</button></div>`;
   const render = () => { const m = document.getElementById('main'); m.innerHTML = V[view](); m.scrollTop = 0; };
   app.addEventListener('click', e => {
     const t = e.target;
@@ -111,7 +111,7 @@
       if (view !== 'scribe') return;
       if (i < P.transcript.length) {
         tx.insertAdjacentHTML('beforeend', `<div class="bub ${i % 2 ? 'me' : 'ai'}">${esc(P.transcript[i])}</div>`);
-        if (i >= 1 && P.note[i - 1]) note.insertAdjacentHTML('beforeend', `<div class="sh">${esc(P.note[i - 1][0])}</div><p>${esc(P.note[i - 1][1])}</p>`);
+        if (i >= 1 && P.note[i - 1]) note.insertAdjacentHTML('beforeend', `<div class="soap-h">${esc(P.note[i - 1][0])}</div><p>${esc(P.note[i - 1][1])}</p>`);
         i++; setTimeout(step, 900);
       } else { st.scribed = true; note.innerHTML = noteHtml(); rec.className = 'pill g'; rec.textContent = 'Done'; toast('Note drafted, codes suggested, orders queued.'); }
     };
