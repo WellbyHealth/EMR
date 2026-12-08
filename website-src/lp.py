@@ -412,7 +412,7 @@ CLOSE_ART = "bigsur"
 
 def close(h="Run tomorrow's clinic day on Arrow.", a=CLOSE_ART):
     # Fernand-style closing band: centred two-tone head, two buttons, a painted golden-hour landscape fading up from white.
-    return f'''<section class="lp lp-close"><div class="frame"><h2>{E(h)}<span class="mute u-block">See it with your own schedule, payers and templates.</span></h2>
+    return f'''<section class="lp lp-close"><div class="frame"><h2>{E(h)}</h2>
 <p class="lc-btns"><a class="fb fb-dark" href="/demo">Book a demo{ARROW}</a><a class="fb fb-white" href="/trial">Start 14-day free trial</a></p></div>
 <div class="lc-art" aria-hidden="true"><img src="/img/land/{a}-1200.webp" srcset="/img/land/{a}-1200.webp 1200w, /img/land/{a}-2400.webp 2400w, /img/land/{a}-3168.webp 3168w" sizes="100vw" width="3168" height="1344" alt="" loading="lazy" decoding="async"></div></section>'''
 
