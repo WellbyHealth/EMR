@@ -409,11 +409,14 @@ def proof():
             '<span class="mute">Every visit, claim and bill lands on the same ledger, so the numbers are current.</span></h2></div>'
             f'<div class="lp-vcell">{chart()}</div><p class="lp-cta"><a class="lbtn ol" href="/demo">Book a demo{ARROW}</a></p></div></section>')
 
-def close(h="Run tomorrow's clinic day on Arrow."):
+# Closing band painting (FLORA, same golden-hour style as the old lake valley). Dec 8: Big Sur, California, at Yaniv's request.
+CLOSE_ART = "bigsur"
+
+def close(h="Run tomorrow's clinic day on Arrow.", a=CLOSE_ART):
     # Fernand-style closing band: centred two-tone head, two buttons, a painted golden-hour landscape fading up from white.
     return f'''<section class="lp lp-close"><div class="frame"><h2>{E(h)}<span class="mute u-block">See it with your own schedule, payers and templates.</span></h2>
 <p class="lc-btns"><a class="fb fb-dark" href="/demo">Book a demo{ARROW}</a><a class="fb fb-white" href="/trial">Start 14-day free trial</a></p></div>
-<div class="lc-art" aria-hidden="true"><img src="/img/land/valley-1200.webp" srcset="/img/land/valley-1200.webp 1200w, /img/land/valley-2400.webp 2400w, /img/land/valley-3168.webp 3168w" sizes="100vw" width="3168" height="1344" alt="" loading="lazy" decoding="async"></div></section>'''
+<div class="lc-art" aria-hidden="true"><img src="/img/land/{a}-1200.webp" srcset="/img/land/{a}-1200.webp 1200w, /img/land/{a}-2400.webp 2400w, /img/land/{a}-3168.webp 3168w" sizes="100vw" width="3168" height="1344" alt="" loading="lazy" decoding="async"></div></section>'''
 
 def faq(items):
     return f'''<section class="lp lp-faq"><div class="sx-sec sx-faq"><h2>Questions</h2><div class="faq">{items}</div></div></section>'''
