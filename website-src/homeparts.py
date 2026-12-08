@@ -128,19 +128,44 @@ def day():
             f'<p class="od-note">Real Arrow screens with sample data. Patients shown are fictional.</p></div></section>')
 
 
+_DLN_IC = {
+    "inbox": '<rect x="4" y="4" width="16" height="16" rx="2.5"/><path d="M4 13h4l2 3h4l2-3h4"/>',
+    "scribe": '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
+    "rx": '<path d="M10.5 20.5a5 5 0 0 1-7-7l6-6a5 5 0 0 1 7 7z"/><path d="M8.5 8.5l7 7"/>',
+    "sched": '<rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+    "bill": '<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/>',
+    "anna": '<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>',
+    "ben": '<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>',
+    "claims": '<path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 5v6h-6"/>',
+    "pay": '<rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 10h18M7 15h3"/>',
+    "owner": '<path d="M5 20v-8M11 20V5M17 20v-5M3 20h18"/>',
+}
+_DLN_TIMES = ["7:45 AM", "9:30 AM", "11:15 AM", "1:00 PM", "2:45 PM", "4:30 PM", "6:15 PM"]
+_DLN_ROWS = [
+    ("The clinician", "Sees patients and makes every clinical call.", "/img/home/day-clinician.webp", [
+        ("inbox", "Overnight messages sorted"), ("scribe", "Note drafted during the visit"),
+        ("rx", "Refills queued for one-tap sign"), ("inbox", "Patient questions drafted for review"),
+        ("sched", "Follow-up booked before checkout"), ("bill", "Visits coded from the note"),
+        ("scribe", "Charts closed before heading home")]),
+    ("The front office", "Runs the desk, the phones and the money.", "/img/home/day-front-office.webp", [
+        ("anna", "Anna answered the early calls"), ("ben", "Coverage checked for every visit"),
+        ("sched", "A no-show slot refilled"), ("bill", "Morning claims submitted"),
+        ("claims", "A denial fixed and resubmitted"), ("pay", "Balances collected by text"),
+        ("owner", "Day closed, numbers ready")]),
+]
+
+
 def shared_day():
-    """The whole clinic day (Dec 8, Yaniv): the clinician's day on the top arc, the front office's on the bottom, 7 AM to 7 PM,
-    with Arrow between them. Ported from the C2 design (parts/c2-*.html); the iPhone layout takes over below 1000px."""
-    import os
-    here = os.path.dirname(os.path.abspath(__file__))
-    rd = lambda n: open(os.path.join(here, "parts", n)).read()
-    return (f'<section class="sd" aria-labelledby="sd-h"><style>{rd("c2-vars.css")}</style>'
-            '<div class="sd-hd"><p class="sd-eye">One system, two days</p><h2 id="sd-h">The whole clinic day, handled.</h2>'
-            '<p>The clinician’s day across the top, the front office’s across the bottom. Clinicians make every clinical call, '
-            'and Arrow keeps the admin moving in both.</p></div>'
-            f'<div class="sd-d" aria-hidden="true"><div class="sd-in">{rd("c2-desktop.html")}</div></div>'
-            f'<div class="sd-m" aria-hidden="true"><div class="sd-in">{rd("c2-iphone.html")}</div></div>'
-            '<ul class="sr-only">'
-            '<li>Clinician: overnight messages sorted, notes drafted during the visit, refills queued for one-tap sign, patient questions drafted for review, follow-ups booked before checkout, visits coded from the note, charts closed before heading home.</li>'
-            '<li>Front office: early calls answered by Anna, coverage checked for every visit, no-show slots refilled, morning claims submitted, denials fixed and resubmitted, balances collected by text, the day closed with numbers ready.</li>'
-            '</ul></section>')
+    """The whole clinic day (Dec 8, Yaniv): two straight timelines, the clinician's and the front office's, 7 AM to 7 PM,
+    with a clear gap between them. Replaces the C2 circle, which read as crowded. Clinicians do the clinical work; AI supercharges the admin."""
+    rows = []
+    for who, role, img, items in _DLN_ROWS:
+        stops = "".join(
+            f'<li class="dln-s"><time>{t}</time><span class="dln-i i-{k}" aria-hidden="true"><svg viewBox="0 0 24 24">{_DLN_IC[k]}</svg></span>'
+            f'<span class="dln-l">{E(l)}</span></li>' for t, (k, l) in zip(_DLN_TIMES, items))
+        rows.append(f'<div class="dln-r"><div class="dln-who"><img src="{img}" alt="" width="88" height="88" loading="lazy" decoding="async">'
+                    f'<p><b>{who}</b><span>{role}</span></p></div><ol class="dln-t" aria-label="{who}’s day">{stops}</ol></div>')
+    return ('<section class="dln" aria-labelledby="dln-h"><div class="dln-c">'
+            '<div class="dln-hd"><p class="dln-eye">One clinic, one day</p><h2 id="dln-h">AI supercharges the admin. Your team does the medicine.</h2>'
+            '<p>Two days at the same clinic, 7 AM to 7 PM. Arrow takes the admin off both, and every clinical decision stays with the clinician.</p></div>'
+            + "".join(rows) + '</div></section>')
