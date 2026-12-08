@@ -148,6 +148,13 @@ def footer():
 </div><div class="ftr-word" aria-hidden="true">{logo_html()}</div></footer>'''
 
 import hashlib
+def _write_dark():
+    """Regenerate assets/dark.css from the light stylesheets (darkgen.py) so dark mode never drifts from them."""
+    import darkgen
+    rd = lambda n: open(os.path.join(SRC, "assets", n)).read()
+    open(os.path.join(SRC, "assets", "dark.css"), "w").write(darkgen.generate(rd("tokens.css"), rd("site.css"), rd("system.css")))
+_write_dark()
+
 def V(name):
     """Cache-busting version for an asset, from its content."""
     return hashlib.md5(open(os.path.join(SRC, "assets", name), "rb").read()).hexdigest()[:8]
@@ -288,7 +295,7 @@ def page(path, title, body, desc=SUBHEAD, ld=None, crumbs=None, image=None, og_t
 <meta name="theme-color" content="#F6F8FC"><link rel="alternate" type="application/rss+xml" title="{BRAND} blog" href="/blog/rss.xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
-<link rel="stylesheet" href="/assets/tokens.css?v={V('tokens.css')}"><link rel="stylesheet" href="/assets/site.css?v={V('site.css')}"><link rel="stylesheet" href="/assets/system.css?v={V('system.css')}"><link rel="icon" href="/favicon.ico?v=arrow5" sizes="32x32"><link rel="icon" href="/assets/favicon.svg?v=arrow5" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=arrow5"><link rel="manifest" href="/site.webmanifest?v=arrow5"><meta name="apple-mobile-web-app-title" content="{BRAND}"><meta name="application-name" content="{BRAND}"><meta name="format-detection" content="telephone=no">{ldtags}</head><body{' class="home v3"' if path == "/" else ""}>
+<link rel="stylesheet" href="/assets/tokens.css?v={V('tokens.css')}"><link rel="stylesheet" href="/assets/site.css?v={V('site.css')}"><link rel="stylesheet" href="/assets/system.css?v={V('system.css')}"><link rel="stylesheet" href="/assets/dark.css?v={V('dark.css')}"><meta name="color-scheme" content="light dark"><link rel="icon" href="/favicon.ico?v=arrow5" sizes="32x32"><link rel="icon" href="/assets/favicon.svg?v=arrow5" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=arrow5"><link rel="manifest" href="/site.webmanifest?v=arrow5"><meta name="apple-mobile-web-app-title" content="{BRAND}"><meta name="application-name" content="{BRAND}"><meta name="format-detection" content="telephone=no">{ldtags}</head><body{' class="home v3"' if path == "/" else ""}>
 <a class="skip" href="#content">Skip to content</a>{header()}<main id="content">{body}</main>{footer()}<div class="mcta"><a class="btn btn-ghost" href="/trial">14-day free trial</a><a class="btn btn-cta" href="/demo">Book a demo</a></div><script src="/assets/site.js?v={V('site.js')}" defer></script><script src="/assets/chat.js?v={V('chat.js')}" defer></script></body></html>'''
     fp = os.path.join(OUT, path.strip("/"), "index.html") if path != "/" else os.path.join(OUT, "index.html")
     if path == "/404": fp = os.path.join(OUT, "404.html")
