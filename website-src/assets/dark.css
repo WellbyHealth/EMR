@@ -1312,6 +1312,15 @@ main .lbtn,main .btn-cta,.sx-btns .lbtn,.btn-cta,.lbtn,.fb-blue{color:#ffffff}
 @media(min-width:1024px) and (min-height:620px){.ft-list li:last-child .ft-it{border-bottom:1px solid #1b1b22}}
 .hz-cat{color:#b2b5c2}
 .hb{background:#131313}
+.vs-stage{box-shadow:0 0 0 1px var(--ariya-line),0 30px 70px -40px rgba(255,255,255,0.405);background:#11141c}
+.vs-old.cl-stage.mx-stage{background-color:#11141c}
+.vs-new{background:#131313}
+.vs-bar{background:#131313;box-shadow:0 0 0 1px rgba(255,255,255,0.072),0 0 18px rgba(255,255,255,0.162)}
+.vs-knob{background:rgba(19,19,19,0.92);box-shadow:0 0 0 1px rgba(255,255,255,0.09),0 6px 20px rgba(255,255,255,0.198)}
+.vs-in:focus-visible~.vs-bar .vs-knob{box-shadow:0 0 0 3px var(--ariya-action),0 6px 20px rgba(255,255,255,0.198)}
+.vs-tag.a{color:color-mix(in srgb,var(--ariya-ink) calc(var(--vx) * 1%),#a5aabb)}
+.vs-tag.b{color:color-mix(in srgb,var(--ariya-action) calc((100 - var(--vx)) * 1%),#a5aabb)}
+.vs-out s{text-decoration-color:rgba(168,50,31,0.6)}
 .hz{background:#131313}
 .hz-sky{--sk-base:linear-gradient(165deg,#2c3fb4 0%,#3550cc 45%,#3e5bd8 100%);--sk-1:#5574ee;--sk-2:#7a55ea;--sk-3:#2fa8e0;--sk-4:#272d41;--sk-5:#e58fc0}
 .hz .hz-h1{color:#ffffff}

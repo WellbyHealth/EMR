@@ -55,7 +55,8 @@ LOGINS = ('<div class="mx-win mx-pw"><div class="mx-tb grey">Practice logins (14
 def _note(text):
     return f'<span class="mx-lbl">{text}</span>'
 
-def mess(screen, shot="today"):
+def collage():
+    """The old-way collage on its own: the dashed lines plus every artifact, positioned for .mx-stage."""
     parts = [
         _a("a-ehr", 31, 31, 39, EHR, 0, (3, 31, 94), "An old desktop EHR with unsigned notes"),
         _a("a-portal", 73, 3, 26, PORTAL, 1, (40, 2, 58), "A payer portal with a rejected claim"),
@@ -82,6 +83,9 @@ def mess(screen, shot="today"):
 <path d="M430 120 C 470 170, 470 200, 500 236"/><path d="M880 150 C 840 200, 860 230, 840 260"/><path d="M900 440 C 860 450, 860 420, 840 400"/>
 <path d="M260 380 C 300 380, 330 360, 372 370"/><path d="M300 600 C 340 590, 400 560, 430 520"/><path d="M640 120 C 640 170, 640 200, 620 236"/>
 <path d="M240 200 C 290 230, 330 250, 372 270"/><path d="M920 330 C 900 320, 880 300, 846 300"/></svg>'''
+    return lines + "".join(parts)
+
+def mess(screen, shot="today"):
     return f'''<section class="fsec collapse-sec mess-sec center"><div class="wrap">
 <h2 class="mx-h" data-words>One patient, scattered across five systems.</h2>
 <p class="subtext">An old desktop EHR, a payer portal, the fax tray, three spreadsheets and a phone that never stops. Each one keeps its own copy of the patient.</p>
@@ -89,7 +93,7 @@ def mess(screen, shot="today"):
 <div class="sc-track"><div class="sc-pin">
 <p class="sc-lbl" aria-hidden="true"><span class="sc-l0">The old way</span><span class="sc-l1">With Arrow</span></p>
 <div class="cl-stage mx-stage cmp-stage">
-<div class="cmp-old">{lines}{"".join(parts)}</div>
+<div class="cmp-old">{collage()}</div>
 <div class="cmp-new">{screen(shot, "(max-width: 900px) 92vw, 900px")}</div>
 </div>
 <p class="cl-pay">Now you only need one.</p>

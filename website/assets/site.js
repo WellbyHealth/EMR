@@ -1012,5 +1012,27 @@ document.querySelectorAll('[data-agents]').forEach(el => {
 })();
 
 
+// Old way vs Arrow wipe (Dec 8): drag anywhere on the picture, or arrow-key the hidden range, to move the divider.
+// When it first comes into view the divider sweeps from the old way to the middle once; reduced motion skips that.
+(function(){document.querySelectorAll('[data-vs]').forEach(function(root){
+  var st=root.querySelector('.vs-stage'),r=root.querySelector('.vs-in'),nw=root.querySelector('.vs-new');if(!st||!r)return;
+  var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches,anim=0,touched=false,cur=50,drag=null;
+  function txt(v){return v>85?'Mostly the old way':v<15?'Mostly Arrow':'Half the old way, half Arrow';}
+  function set(v){cur=Math.max(0,Math.min(100,v));root.style.setProperty('--vx',cur.toFixed(2));r.value=Math.round(cur);r.setAttribute('aria-valuetext',txt(cur));}
+  function go(to,ms){cancelAnimationFrame(anim);if(rm){set(to);return;}var from=cur,t0=performance.now();
+    (function step(t){var k=Math.min(1,(t-t0)/ms),e=1-Math.pow(1-k,3);set(from+(to-from)*e);if(k<1)anim=requestAnimationFrame(step);})(t0);}
+  function at(e){var b=st.getBoundingClientRect();return (e.clientX-b.left)/b.width*100;}
+  st.addEventListener('pointerdown',function(e){if(e.button>0)return;touched=true;cancelAnimationFrame(anim);drag={x:e.clientX,y:e.clientY,on:e.pointerType==='mouse'};
+    if(drag.on){st.setPointerCapture(e.pointerId);root.classList.add('drag');set(at(e));}});
+  st.addEventListener('pointermove',function(e){if(!drag)return;
+    if(!drag.on){if(Math.abs(e.clientX-drag.x)>6&&Math.abs(e.clientX-drag.x)>Math.abs(e.clientY-drag.y)){drag.on=true;st.setPointerCapture(e.pointerId);root.classList.add('drag');}else return;}
+    set(at(e));});
+  function end(e){if(drag&&!drag.on&&e.type==='pointerup')go(at(e),300);drag=null;root.classList.remove('drag');}
+  st.addEventListener('pointerup',end);st.addEventListener('pointercancel',end);
+  r.addEventListener('input',function(){touched=true;cancelAnimationFrame(anim);set(+r.value);});
+  set(50);
+  if(!rm&&'IntersectionObserver' in window){set(96);var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){io.disconnect();
+    setTimeout(function(){if(!touched)go(50,1800);},500);}},{threshold:.55});io.observe(st);}
+});})();
 // Hero sky option preview (Dec 8): the light watercolor is live; ?sky=a previews the deep blue mesh.
 (function(){var hz=document.querySelector('.hz');if(hz&&/[?&]sky=a\b/.test(location.search))hz.classList.remove('hz-sky-b');})();
