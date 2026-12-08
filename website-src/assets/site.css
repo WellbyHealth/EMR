@@ -4598,7 +4598,6 @@ main .lbtn:hover,main .btn-cta:hover,.btn-cta:hover,.lbtn:hover,.fb-blue:hover{b
 .hz-wash{opacity:.8}
 @media (min-width:901px){.hb-stage{width:min(1120px,calc((100svh - 360px) * 1.5),calc(100% - 120px))}}
 
-<<<<<<< HEAD
 /* ---- home: old way vs Arrow, a full-width before/after wipe (Dec 8) ---- */
 .lp-vs{padding:clamp(56px,9vh,112px) 0}
 .lp-vs .frame{max-width:1280px}
@@ -4642,7 +4641,6 @@ main .lbtn:hover,main .btn-cta:hover,.btn-cta:hover,.lbtn:hover,.fb-blue:hover{b
  .vs-new img{object-position:top center}
  .vs{--vw:100%}.vs-tag{font-size:14px}
 }
-=======
 /* Home hero (Dec 8 fix): the scroll zoom grows the stage past its own box, so reserve that room below it,
    and seat the iPhone on the window's bottom edge instead of hanging into the hubs heading. */
 .hz > .hz-stage .hz-ph{bottom:max(0px,calc(clamp(24px,4vw,56px) - 16px))}
@@ -4711,4 +4709,3 @@ main .lbtn:hover,main .btn-cta:hover,.btn-cta:hover,.lbtn:hover,.fb-blue:hover{b
 .hz-sky-b .hz-sky::after{background:radial-gradient(ellipse 46% 44% at 50% 36%,rgba(255,255,255,.45),transparent 100%)}
 .hz{padding-top:clamp(152px,11.5vw,176px)}
 @media (max-width:700px){.hz{padding-top:128px}}
->>>>>>> origin/main

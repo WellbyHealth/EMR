@@ -1012,7 +1012,6 @@ document.querySelectorAll('[data-agents]').forEach(el => {
 })();
 
 
-<<<<<<< HEAD
 // Old way vs Arrow wipe (Dec 8): drag anywhere on the picture, or arrow-key the hidden range, to move the divider.
 // When it first comes into view the divider sweeps from the old way to the middle once; reduced motion skips that.
 (function(){document.querySelectorAll('[data-vs]').forEach(function(root){
@@ -1035,7 +1034,5 @@ document.querySelectorAll('[data-agents]').forEach(el => {
   if(!rm&&'IntersectionObserver' in window){set(96);var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){io.disconnect();
     setTimeout(function(){if(!touched)go(50,1800);},500);}},{threshold:.55});io.observe(st);}
 });})();
-=======
 // Hero sky option preview (Dec 8): the light watercolor is live; ?sky=a previews the deep blue mesh.
 (function(){var hz=document.querySelector('.hz');if(hz&&/[?&]sky=a\b/.test(location.search))hz.classList.remove('hz-sky-b');})();
->>>>>>> origin/main

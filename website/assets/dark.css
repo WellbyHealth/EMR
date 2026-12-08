@@ -1343,7 +1343,6 @@ main .lbtn,main .btn-cta,.sx-btns .lbtn,.btn-cta,.lbtn,.fb-blue{color:#ffffff}
 .hz-sky-b .hz-btn .fb:focus-visible{outline-color:#3e5bd8}
 .hz-sky::after{background:radial-gradient(ellipse 46% 44% at 50% 36%,rgba(255,255,255,0.45),transparent 100%)}
 .hz-sky-b .hz-sky::after{background:radial-gradient(ellipse 46% 44% at 50% 36%,rgba(19,19,19,0.45),transparent 100%)}
->>>>>>> origin/main
 :root{--c-ink:var(--ariya-ink,#d9dce5);--c-mute:var(--ariya-mute,#aeb2be);--c-line:var(--ariya-line,#171b26);--c-action:var(--ariya-action,#3e5bd8);--c-action-hover:var(--ariya-action-hover,#334dc0);--c-tint:var(--ariya-tint,#12151e)}
 .btn-cta,.fb-blue,.fb-dark,.hdr-cta .btn-cta{color:#ffffff!important}
 .sx-jump a:hover{background:var(--ariya-blue-100,#161924)}
