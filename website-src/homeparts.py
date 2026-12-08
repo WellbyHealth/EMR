@@ -149,7 +149,7 @@ def day():
     return (f'<section class="od"><div class="od-w"><div class="ch-split od-hd"><h2>One patient, one day.</h2>'
             f'<p>Dr. Moreno saw Mateo. Arrow handled the admin around the visit, and every step is on his record.</p></div>'
             f'<div class="od-p"><ol class="od-l">{rows}</ol>'
-            f'<div class="od-ph">{land("meadow", "(max-width: 900px) 100vw, 480px")}<div class="od-phone">{screen_img("today", "m", "(max-width: 900px) 60vw, 260px")}</div></div></div>'
+            f'<div class="od-ph">{land("ca-poppies", "(max-width: 900px) 100vw, 480px")}<div class="od-phone">{screen_img("today", "m", "(max-width: 900px) 60vw, 260px")}</div></div></div>'
             f'<p class="od-note">Real Arrow screens with sample data. Patients shown are fictional.</p></div></section>')
 
 
