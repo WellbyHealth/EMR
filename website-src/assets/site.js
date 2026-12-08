@@ -1012,5 +1012,5 @@ document.querySelectorAll('[data-agents]').forEach(el => {
 })();
 
 
-// Hero sky option preview (Dec 8): ?sky=b swaps the deep blue mesh for the light watercolor one.
-(function(){var hz=document.querySelector('.hz');if(hz&&/[?&]sky=b\b/.test(location.search))hz.classList.add('hz-sky-b');})();
+// Hero sky option preview (Dec 8): the light watercolor is live; ?sky=a previews the deep blue mesh.
+(function(){var hz=document.querySelector('.hz');if(hz&&/[?&]sky=a\b/.test(location.search))hz.classList.remove('hz-sky-b');})();

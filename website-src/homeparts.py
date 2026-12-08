@@ -17,10 +17,10 @@ def hero():
     then the Clinical hub chart with the iPhone beside it. The hub switcher lives in hubs(), the next section.
     Preview only: ?h=2 shows the second headline, ?bg=0 hides the watercolor (site.js).
     The hero sits on a rounded panel with a slow, drifting mesh of Arrow colors (Dec 8, Yaniv: dynamic coloring like ona.health,
-    in Arrow's own palette). Still under reduced motion. ?sky=b previews the light watercolor option."""
+    in Arrow's own palette). Still under reduced motion. Yaniv picked the light watercolor (hz-sky-b); ?sky=a previews the deep blue option."""
     h1, sub = HZ_HEAD
     trio = '<span class="hz-trio" aria-label="EMR, RCM and CRM in one system"><span>EMR</span><i aria-hidden="true">+</i><span>RCM</span><i aria-hidden="true">+</i><span>CRM</span></span>'
-    return f'''<section class="hz"><div class="hz-sky" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><div class="hz-c">
+    return f'''<section class="hz hz-sky-b"><div class="hz-sky" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><div class="hz-c">
 <h1 class="hz-h1">{E(h1)}</h1>
 <p class="hz-cat"><span>{E(POSITIONING)}</span>{trio}</p>
 <p class="hz-sub">{E(sub)}</p>
