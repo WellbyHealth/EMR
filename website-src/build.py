@@ -407,7 +407,7 @@ CAT_FAQ = {
             ("Can I see profit by provider or location?", "Yes. Revenue from visits and payments sits next to costs, so you can see margins by provider and location."),
             ("How does bill pay work?", "Forward a vendor bill and Arrow reads it, codes it, matches it to a purchase order and queues it for your approval.")],
     "ai-assistant": [("What can I ask Anna?", "Plain-language questions across patients, the schedule, claims, payments and spend, such as who owes a balance and is booked next week. Anna answers and offers to take the next step."),
-            ("What is agentic scheduling?", "Arrow's voice and chat agents answer calls and texts, and book, move and confirm visits around the clock. Patients' own AI assistants can book through a secure booking API."),
+            ("What is agentic scheduling?", "Arrow's voice and chat agents answer calls and texts, and book, move and confirm visits around the clock. Bookings from Zocdoc and similar marketplaces land on the same calendar, and patients' own AI assistants can book through a secure booking API."),
             ("Does the assistant respect permissions?", "Yes. It only sees what each team member is allowed to see, and every question and action is logged in the audit log.")],
 }
 CAT_SPECS = {"ehr": ["primary-care", "internal-medicine", "pediatrics", "behavioral-health", "dermatology", "dental"],

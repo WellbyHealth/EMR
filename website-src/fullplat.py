@@ -44,6 +44,7 @@ TOOLS = {
   ("AI receptionist", "Answers the phone, books the visit, flags what's urgent.", "agent", "/platform/ai-receptionist", False),
   ("Chat agent", "Answers website chats and books on the spot.", "chat", "/platform/ai-assistant", False),
   ("Online booking", "Patients pick a time from your live calendar.", "booking", "/platform/ehr", False),
+  ("Zocdoc and marketplaces", "Bookings from Zocdoc land on your calendar.", "booking", "/integrations", False),
   ("Scheduling", "Calendars for every provider and room, with a waitlist.", "cal", "/platform/ehr", False),
   ("Reminders", "Visits confirmed ahead and no-shows followed up.", "noshow", "/platform/crm", False),
   ("One inbox", "Texts, WhatsApp, email, calls and portal, per patient.", "inbox", "/platform/crm", False),
@@ -65,7 +66,7 @@ TOOLS = {
   ("Drafted replies", "Arrow writes the answer, your team sends it.", "spark", "/platform/crm", False),
   ("Supplement protocols", "Plans sent from the chart and paid in the app.", "leaf", "/platform/dispensing", False),
   ("Auto-ship refills", "Repeat orders that ship on their own schedule.", "autoship", "/platform/dispensing", False),
-  ("Reviews", "Happy patients asked for a review at the right time.", "star", "/platform/crm", True),
+  ("Reviews", "Happy patients asked for a review at the right time.", "star", "/platform/crm", False),
  ],
  "paid": [
   ("Coding from the note", "CPT and ICD-10 suggested, with the reason shown.", "hash", "/platform/rcm", False),
@@ -76,7 +77,7 @@ TOOLS = {
   ("Memberships and packages", "Recurring plans billed every month.", "repeat", "/platform/payments", False),
   ("Superbills", "Itemized receipts for out-of-network patients.", "superbill", "/platform/rcm", False),
   ("Payment plans", "A large balance split into scheduled payments.", "split", "/platform/payments", True),
-  ("Tap to pay", "Cards, phones and watches at the front desk.", "tap", "/platform/payments", True),
+  ("Tap to Pay", "Cards, phones and watches on an iPhone at the desk.", "tap", "/platform/payments", False),
  ],
  "ops": [
   ("Ask Anna", "Ask about patients and money, then let Anna act.", "ask", "/platform/ai-assistant", False),

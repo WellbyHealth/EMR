@@ -2,6 +2,7 @@
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import { generate } from "./generate";
+import { sampleFeed } from "./bankfeed";
 import { SPECIALTIES } from "./specialties";
 import type { PracticeData, SpecialtyId } from "./types";
 import { Wordmark } from "@/components/Brand";
@@ -45,6 +46,12 @@ function shiftDates<T>(v: T, ms: number): T {
   return v;
 }
 
+/** Practices saved before bank feeds existed get the sample statement lines that tie out to their data. */
+function withBank(d: PracticeData): PracticeData {
+  if (!d.bankTxns) d.bankTxns = sampleFeed(d);
+  return d;
+}
+
 function load(s: SpecialtyId): PracticeData {
   try {
     const raw = localStorage.getItem(keyFor(s));
@@ -54,14 +61,14 @@ function load(s: SpecialtyId): PracticeData {
       // Provider colors follow the current brand palette even in practices saved before it changed.
       const cfgProv = SPECIALTIES[s].providers;
       saved.data.providers.forEach((p) => { const c = cfgProv.find((x) => x.id === p.id)?.color; if (c) p.color = c; });
-      if (saved.day === today) return saved.data;
+      if (saved.day === today) return withBank(saved.data);
       // Sample data is built around "today". On a new day, slide the saved practice forward instead of
       // regenerating it, so changes people made (bookings, payments, setup) survive. Reset in Settings starts fresh.
       const days = Math.round((new Date(today).getTime() - new Date(saved.day).getTime()) / 86400000);
       if (days > 0 && days <= 60) {
         const data = shiftDates(saved.data, days * 86400000);
         data.briefing = undefined;
-        return data;
+        return withBank(data);
       }
     }
   } catch {}

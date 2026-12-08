@@ -4,12 +4,20 @@ import { useState } from "react";
 import { useStore } from "@/lib/store";
 import { expensesLast, revenueLast } from "@/lib/metrics";
 import { date, money } from "@/lib/format";
-import { BarList } from "@/components/charts";
+import { BarList, Columns } from "@/components/charts";
+import { BankFeed, BankSync, ConnectBank, ReconSummary, sourcePill, usePlaidStatus, useRecon } from "@/components/Bank";
+import { weeklyFlow } from "@/lib/bankfeed";
 import { AiChip, Kpi, PageHead, label } from "@/components/ui";
 
 export default function Finance() {
   const { data, update, toast, ask } = useStore();
-  const [tab, setTab] = useState<"bills" | "spend" | "procurement">("bills");
+  const [tab, setTab] = useState<"bank" | "bills" | "spend" | "procurement">("bank");
+  const [feedFilter, setFeedFilter] = useState<"all" | "review">("all");
+  const plaid = usePlaidStatus();
+  const recon = useRecon();
+  const toReview = [...recon.values()].filter((r) => r.status === "review").length;
+  const flow = weeklyFlow(data.bankTxns ?? [], recon);
+  const viaPlaid = data.accounts.filter((a) => a.source === "plaid").length;
   const now = Date.now();
   const cash = data.accounts.reduce((s, a) => s + a.balance, 0);
   const due14 = data.bills.filter((b) => b.status !== "paid" && new Date(b.due).getTime() - now < 14 * 86400000);
@@ -30,6 +38,8 @@ export default function Finance() {
       const b = d.bills.find((x) => x.id === id)!;
       b.status = "paid";
       d.accounts[0].balance -= b.amount;
+      // The payment shows up on the operating account's statement and ties back to this bill.
+      d.bankTxns?.unshift({ id: `btx-${b.id}-${Date.now()}`, accountId: d.accounts[0].id, date: new Date().toISOString(), amount: -b.amount, name: b.vendor.replace(/ \(.*\)/, ""), description: `ACH DEBIT ${b.vendor.toUpperCase().slice(0, 22)} ${b.id}`, pending: true, source: "sample" });
     });
     toast("Paid from Operating (simulated)");
   }
@@ -45,23 +55,35 @@ export default function Finance() {
 
   return (
     <div className="page stack s16">
-      <PageHead title="Ops & finance" sub="Bank accounts, bills, card spend, and purchasing, next to the revenue that pays for them.">
+      <PageHead title="Ops & finance" sub="Bank accounts connected through Plaid, bills, card spend, and purchasing, next to the revenue that pays for them.">
+        <ConnectBank status={plaid} />
         <button className="btn peri" onClick={() => ask("Give me a cash summary: balances, bills due in the next two weeks, and anything unusual in spending.")}>Cash summary</button>
       </PageHead>
       <div className="grid g4">
-        <Kpi label="Cash on hand" value={money(cash)} delta={`${data.accounts.length} accounts`} />
+        <Kpi label="Cash on hand" value={money(cash)} delta={`${data.accounts.length} accounts${viaPlaid ? `, ${viaPlaid} live from Plaid` : ""}`} />
         <Kpi label="Bills due in 14 days" value={money(due14.reduce((s, b) => s + b.amount, 0))} delta={`${data.bills.filter((b) => b.status === "needs approval").length} need approval`} />
         <Kpi label="Revenue, 30 days" value={money(revenue30)} delta="From Payments and RCM" up />
         <Kpi label="Net, 30 days" value={money(revenue30 - expenses30)} delta={`Expenses ${money(expenses30)}`} up={revenue30 > expenses30} />
       </div>
 
+      <div className="row sb wrap"><h2 className="q-h" style={{ margin: 0 }}>Bank accounts</h2><BankSync /></div>
       <div className="grid g3">
         {data.accounts.map((a) => (
           <div key={a.id} className="card">
             <div className="row sb"><span className="b">{a.name}</span><span className="tiny muted">··{a.last4}</span></div>
             <div className="kpi" style={{ marginTop: 8 }}><span className="v">{money(a.balance)}</span><span className="l">{a.bank}</span></div>
+            <div className="row sb" style={{ marginTop: 8 }}>{sourcePill(a.source, data.bankLinks?.find((l) => l.id === a.linkId)?.mode)}{a.available != null && a.available !== a.balance && <span className="tiny muted">{money(a.available)} available</span>}</div>
           </div>
         ))}
+      </div>
+
+      <div className="grid g2">
+        <div className="card">
+          <div className="ch"><h2>Cash flow at the bank</h2><span className="tiny muted">Money in and out by week, transfers left out</span></div>
+          <Columns label="Bank money in and out by week" series={[{ name: "In", color: "var(--ariya-blue)" }, { name: "Out", color: "var(--ariya-pastel-peach)" }]} data={flow.map((w) => ({ label: w.label, values: [w.inn, w.out] }))} height={190} />
+          <div className="cols-x net-row">{flow.map((w) => <span key={w.label} className={w.inn - w.out >= 0 ? "up" : "down"}>{w.inn - w.out >= 0 ? "+" : "−"}{money(Math.abs(w.inn - w.out))}</span>)}</div>
+        </div>
+        <ReconSummary recon={recon} onReview={() => { setTab("bank"); setFeedFilter("review"); requestAnimationFrame(() => document.getElementById("bank-feed")?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" })); }} />
       </div>
 
       <div className="grid g2">
@@ -85,11 +107,14 @@ export default function Finance() {
         </div>
       </div>
 
-      <div className="tabs">
+      <div className="tabs" id="bank-feed" style={{ scrollMarginTop: 72 }}>
+        <button className={tab === "bank" ? "on" : ""} onClick={() => setTab("bank")}>Bank feed {toReview > 0 && <span className="badge">{toReview}</span>}</button>
         <button className={tab === "bills" ? "on" : ""} onClick={() => setTab("bills")}>Bills ({data.bills.filter((b) => b.status !== "paid").length})</button>
         <button className={tab === "spend" ? "on" : ""} onClick={() => setTab("spend")}>Card spend</button>
         <button className={tab === "procurement" ? "on" : ""} onClick={() => setTab("procurement")}>Purchasing {low.length > 0 && <span className="badge">{low.length}</span>}</button>
       </div>
+
+      {tab === "bank" && <BankFeed recon={recon} filter={feedFilter} setFilter={setFeedFilter} />}
 
       {tab === "bills" && (
         <div className="card pad0 tw" tabIndex={0} role="region" aria-label="Bills">
