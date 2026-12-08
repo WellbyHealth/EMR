@@ -86,7 +86,7 @@ def feature_index(cls="fx"):
 
 # Short name, full name and what the layer concretely does, for the stacked layers section.
 LAYER_DESC = {
-    "ehr": ("EHR", "Electronic health record", "The ambient scribe records the visit with consent, drafts the note in your template and suggests diagnoses and codes. Nothing it adds is filed until a clinician signs, and signing sends the charges to billing."),
+    "ehr": ("EHR", "Electronic health record", "The ambient scribe records the visit with consent, drafts the note in your template and suggests billing codes for the clinician to confirm. Nothing it adds is filed until a clinician signs, and signing sends the charges to billing."),
     "rcm": ("RCM", "Revenue cycle management", "Eligibility is checked at booking and again before the visit. Codes come from the signed note, claims are scrubbed and tracked in one queue, payments post from the ERA, and each denial arrives with an appeal drafted."),
     "crm": ("CRM", "Patient relationship management", "Texts, calls, voicemails, emails, WhatsApp and portal messages land in one inbox, threaded under each patient. An AI receptionist answers after hours and books visits, staff send replies Arrow drafts, and recalls go out on their own."),
     "dispensing": ("Rx", "Prescribing and dispensing", "Prescriptions, supplement protocols and retail products go out from the chart. The patient pays in the app, the order ships to their door, and refills run on a schedule."),

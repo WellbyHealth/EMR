@@ -1,0 +1,53 @@
+/* Arrow design system: the one type scale, header pattern, colors and buttons for the marketing site.
+   Loaded after site.css, so it settles the values that site.css set many times over.
+   Product mockups (pictures of the app) keep their own sizes; this file only touches marketing chrome.
+   Scale (Mac / iPhone): display 56-64/40, title 44/30, subhead 24/20, lead 19/17, body 17/16, UI 14, eyebrow 13, fine 12.
+   Weights: 400, 500, 600. Spacing: 8, 16, 24, 32, 48, 64, 96, 128. Radii: 8, 12, 16, full. */
+:root{
+  --font:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display",Inter,system-ui,"Segoe UI",sans-serif;
+  --t-display:clamp(40px,4.6vw,64px);
+  --t-hero:clamp(36px,3.9vw,56px);
+  --t-title:clamp(30px,3vw,44px);
+  --t-sub:clamp(20px,1.7vw,24px);
+  --t-lead:clamp(17px,1.3vw,19px);
+  --t-body:17px;--t-ui:14px;--t-eye:13px;--t-fine:12px;
+  --s1:8px;--s2:16px;--s3:24px;--s4:32px;--s5:48px;--s6:64px;--s7:96px;--s8:128px;
+  --r-s:8px;--r-m:12px;--r-l:16px;--r-full:999px;
+  --c-ink:var(--ariya-ink,#1A2035);--c-ink2:var(--ariya-ink-2,#4A5068);--c-mute:var(--ariya-mute,#666B7E);
+  --c-line:var(--ariya-line,#E6E9F0);--c-bg:#fff;--c-band:var(--ariya-band,#F7FAFC);
+  --c-action:var(--ariya-action,#3E5BD8);--c-action-hover:var(--ariya-action-hover,#334DC0);--c-tint:var(--ariya-tint,#EEF2FE);
+}
+
+/* Section titles: one size, one weight, one color. The second sentence is no longer greyed out. */
+main h2:not(.fh),body>section h2:not(.fh){font-family:var(--font);font-size:var(--t-title)!important;font-weight:600!important;letter-spacing:-.022em!important;line-height:1.1;text-wrap:balance}
+/* card titles that happen to be h2 stay card-sized */
+.pbody h2,.band .pbody h2{font-size:var(--t-sub)!important;letter-spacing:-.015em!important}
+main h2 .mute,body>section h2 .mute{color:inherit!important;opacity:1!important}
+.lp-close h2 .mute{display:block}
+.lp-close h2 .mute,.lp-close h2 .u-block{font-weight:500;color:inherit!important;opacity:.72!important}
+
+/* Interior page heroes (the home hero is owned separately) */
+.sx-h1{font-size:var(--t-hero);font-weight:600;letter-spacing:-.025em;line-height:1.05}
+
+/* Eyebrows: sentence case, Arrow blue, never uppercase tracking */
+.eyebrow,.sx-eye,.dln-eye,.ft-eye,.cfo-eye,.ds-ey{font-family:var(--font);font-size:var(--t-eye)!important;font-weight:600!important;letter-spacing:0!important;text-transform:none!important;color:var(--c-action)!important}
+
+/* The lead sentence under a section title */
+.lp-head h2+p,.ig-head h2+p,.ft-head h2+p,.sx-head h2+p,.dln-hd h2+p,.cfo-hd h2+p,.ds-h h2+p,.lyr-h h2+p,.sx-hc h1+p,.lp-close-s{font-size:var(--t-lead);line-height:1.45}
+
+/* Buttons: one primary (Arrow blue), one secondary (tinted). Book a demo is always the blue one. */
+.btn-cta,.fb-blue,.fb-dark,.hdr-cta .btn-cta{background:var(--c-action)!important;border-color:var(--c-action)!important;color:#fff!important;box-shadow:none!important}
+.btn-cta:hover,.fb-blue:hover,.fb-dark:hover,.hdr-cta .btn-cta:hover{background:var(--c-action-hover)!important;border-color:var(--c-action-hover)!important}
+.fb,main .btn,main .lbtn,.sx-ghost{font-weight:600;letter-spacing:-.01em;min-height:44px;border-radius:var(--r-full)!important}
+
+/* Small print beside calls to action is retired; pricing notes live on /pricing */
+.ac-meta{display:none}
+
+@media (max-width:640px){
+  main h2:not(.fh),body>section h2:not(.fh){letter-spacing:-.018em}
+}
+
+/* /platform feature tour: less scroll per feature, so the pinned tour ends sooner */
+@media(min-width:1024px) and (min-height:620px){
+  .ft-run{height:calc(var(--n) * 42svh + 100svh - 72px)!important}
+}
