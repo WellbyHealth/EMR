@@ -443,7 +443,9 @@ def home(pgrid, mess_html, n_spec, faq_html="", stack_html=""):
     # Dec 8 (design pass, approved by Yaniv): one section per idea. The hubs switcher carries the product tour, so the
     # chart/claim/conversation scroll, the CFO block and the Inbox/Billing/Growth/Ask Anna demo are no longer repeated here
     # (all three still live on /platform and the product pages). The 36-tool list stays.
-    return (hp.hero() + hp.hubs() + hp.shared_day() + oldway(mess_html) + calls(order=NEW_PATIENT_FIRST) + hp.tiles()
+    # Dec 8 (late), Yaniv: the "admin, handled" six-card watercolor grid is gone; every card's page is still linked
+    # from the hubs switcher and the 36-tool list below.
+    return (hp.hero() + hp.hubs() + hp.shared_day() + oldway(mess_html) + calls(order=NEW_PATIENT_FIRST)
             + built_with() + f'<section class="lp lp-fp"><div class="frame">{fullplat(sec="fp")}</div></section>'
             + (faq(faq_html) if faq_html else "") + close())
 
