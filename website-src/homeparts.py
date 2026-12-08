@@ -28,10 +28,9 @@ def hero():
 <p class="hz-trio" aria-label="EMR, RCM and CRM in one system"><span>EMR</span><i aria-hidden="true">+</i><span>RCM</span><i aria-hidden="true">+</i><span>CRM</span></p>
 <p class="hz-sub">{E(HX_SUB)}</p>
 <p class="hz-btn"><a class="fb fb-blue" href="/demo">Book a demo{ARROW}</a><a class="fb fb-white" href="/trial">Start 14-day free trial</a></p>
-<ul class="hz-badges">{badges}</ul></div>
-<p class="hz-pick" id="hz-pick">Explore the platform. Pick a hub to see it live.</p>
+</div>
+<p class="hz-pick" id="hz-pick">Explore the hubs</p>
 <div class="hz-tabs" role="tablist" aria-labelledby="hz-pick" data-hz>{tabs}</div>
-<p class="hz-cap" aria-live="polite">{E(HZ_VIEWS[0][2])}</p>
 <div class="hz-stage">
 <div class="hz-win"><div class="hz-bar"><i></i><i></i><i></i><span>app.runonarrow.com</span></div>{panels}</div>
 <div class="hz-ph" aria-hidden="true">{phones}</div>{HZ_INSIGHTS}</div>
@@ -40,8 +39,8 @@ def hero():
 
 # The hero's view tabs (Dec 8, Yaniv): switch the app window between the platform's real screens.
 HZ_VIEWS = [
+    ("visit", "Clinical hub", "Clinical hub: the SOAP note drafted from the visit, with diagnoses, orders and charges waiting for the clinician to confirm."),
     ("today", "Today", "Today: the morning briefing, what needs you, collections and the day’s schedule."),
-    ("visit", "Clinical hub", "Clinical hub: the note drafted from the conversation, with each finding waiting for the clinician to confirm."),
     ("schedule", "Front desk hub", "Front desk hub: provider calendars with visits booked by your staff and by AI agents."),
     ("inbox", "Patient inbox", "Patient inbox: calls, texts and portal messages on one timeline, with replies drafted for review."),
     ("rcm", "Billing hub", "Billing hub: every claim from prior auth to paid, with fixes drafted for denials."),
@@ -60,8 +59,7 @@ HZ_INSIGHTS = ('<ul class="hz-ins" data-for="finance" hidden aria-label="CFO hub
                f'<li class="up">{_CHK}<span>Days in A/R</span><b>−4 days</b></li></ul>')
 
 
-HX_SUB = ("Arrow answers the phones, drafts your notes and files the claims, so the admin is done before you leave the clinic. "
-          "Every clinical decision stays yours.")
+HX_SUB = "Charts, phones, claims and payments for your practice, in one app."
 
 
 BUILT_FOR = [
@@ -178,8 +176,8 @@ def shared_day():
         rows.append(f'<div class="dln-r"><div class="dln-who"><img src="{img}" alt="" width="88" height="88" loading="lazy" decoding="async">'
                     f'<p><b>{who}</b><span>{role}</span></p></div><ol class="dln-t" aria-label="{who}’s day">{stops}</ol></div>')
     return ('<section class="dln" aria-labelledby="dln-h"><div class="dln-c">'
-            '<div class="dln-hd"><p class="dln-eye">One clinic, one day</p><h2 id="dln-h">AI supercharges the admin. Your team does the medicine.</h2>'
-            '<p>Two days at the same clinic, 7 AM to 7 PM. Arrow takes the admin off both, and every clinical decision stays with the clinician.</p></div>'
+            '<div class="dln-hd"><p class="dln-eye">7 AM to 7 PM</p><h2 id="dln-h">A day at the clinic, with Arrow</h2>'
+            '<p>What Arrow takes care of for a clinician and for the front office. The clinical decisions stay with the clinician.</p></div>'
             + "".join(rows) + '</div></section>')
 
 
@@ -217,7 +215,7 @@ def cfo():
     acc = "".join(f'<details class="cfo-r"{" open" if i == 0 else ""}><summary><span class="cfo-pl" aria-hidden="true"></span>{t}'
                   f'{f"<em>{tag}</em>" if tag else ""}</summary><p>{d}</p></details>' for i, (t, d, tag) in enumerate(rows))
     return ('<section class="cfo" aria-labelledby="cfo-h"><div class="cfo-c">'
-            '<div class="cfo-hd"><p class="cfo-eye">CFO hub</p><h2 id="cfo-h">Know where the money is going, before it gets there.</h2>'
-            '<p>Plaid bank feeds, payments and claims on one record, so the forecast is built from what’s really booked and billed.</p></div>'
+            '<div class="cfo-hd"><p class="cfo-eye">CFO hub</p><h2 id="cfo-h">Cash flow, payers and providers in one view</h2>'
+            '<p>Bank feeds through Plaid, payments and claims sit on the same record, so the forecast uses what is actually booked and billed.</p></div>'
             '<div class="cfo-g"><figure class="cfo-card"><figcaption><b>Cash flow forecast</b><span>Sample data</span></figcaption>'
             f'<ul class="cfo-lg">{legend}</ul>{svg}</figure><div class="cfo-acc">{acc}</div></div></div></section>')
