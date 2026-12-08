@@ -152,7 +152,7 @@ DARK_EXTRA = """
 .hz .hz-btn .fb-blue{background:#fff!important;border-color:#fff!important;color:#1A2035!important}
 .hz .hz-btn .fb-white{background:rgba(255,255,255,.1);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.4)}
 .hz .hz-cat .hz-trio span{background:rgba(255,255,255,.12);color:#fff}
-.hz-sky-b .hz-sky{--sk-base:linear-gradient(165deg,#161A2C 0%,#1A1A30 55%,#14202C 100%);--sk-1:#3E5BD8;--sk-2:#6A55C8;--sk-3:#2B7FA8;--sk-4:#B0638E;--sk-5:#A8704E;--sk-o4:.32;--sk-o5:.26}
+.hz-sky-b .hz-sky{--sk-base:linear-gradient(180deg,#171B2E 0%,#16182A 60%,#131419 100%);--sk-1:#3E5BD8;--sk-2:#6A55C8;--sk-3:#2B7FA8;--sk-4:#B0638E;--sk-5:#A8704E;--sk-o4:.32;--sk-o5:.26}
 .hz-sky-b .hz-h1{color:#F2F3F7}.hz-sky-b .hz-cat,.hz-sky-b .hz-sub{color:#D6D9E4}
 .hz-sky-b .hz-cat .hz-trio span{background:rgba(255,255,255,.1);color:#C9D4FB;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
 .hz-sky-b .hz-btn .fb-white{background:rgba(255,255,255,.1);color:#F2F3F7;box-shadow:inset 0 0 0 1px rgba(255,255,255,.2)}

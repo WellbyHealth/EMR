@@ -4666,3 +4666,12 @@ main .lbtn:hover,main .btn-cta:hover,.btn-cta:hover,.lbtn:hover,.fb-blue:hover{b
 .hz-sky-b .hz-sky::after{background:radial-gradient(ellipse 46% 44% at 50% 36%,rgba(255,255,255,.45),transparent 100%)}
 .hz{padding-top:clamp(152px,11.5vw,176px)}
 @media (max-width:700px){.hz{padding-top:128px}}
+/* Blend pass (Dec 8, Yaniv: the boxed hero didn't sit with the rest of the site). No card edge any more:
+   the color runs full width from under the header and fades into the page behind the app window,
+   with the fields toned down toward the site's other soft watercolors. */
+.hz-sky{left:0;right:0;top:0;border-radius:0;bottom:calc(34px + clamp(24px,4vw,56px) + .12 * min(1120px,100vw - 40px));
+  -webkit-mask-image:linear-gradient(180deg,#000 0,#000 48%,rgba(0,0,0,.55) 72%,transparent 100%);mask-image:linear-gradient(180deg,#000 0,#000 48%,rgba(0,0,0,.55) 72%,transparent 100%)}
+.hz-sky-b .hz-sky{--sk-base:linear-gradient(180deg,#F1F4FE 0%,#F6F4FD 60%,#FFFFFF 100%);--sk-o4:.42;--sk-o5:.34}
+.hz-sky-b .hz-sky i{opacity:.78}
+.hz-sky-b .hz-sky i:nth-child(4){opacity:var(--sk-o4)}.hz-sky-b .hz-sky i:nth-child(5){opacity:var(--sk-o5)}
+@media (max-width:700px){.hz-sky{left:0;right:0;top:0;border-radius:0;bottom:calc(34px + clamp(24px,4vw,56px) + .1 * (100vw - 40px))}}
