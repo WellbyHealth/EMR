@@ -1,6 +1,6 @@
 {
 "/": [
-"c4b713528d7ffd87",
+"a8c5896d4a24731b",
 "2026-12-08"
 ],
 "/blog": [
@@ -124,15 +124,15 @@
 "2026-12-07"
 ],
 "/integrations": [
-"24b045b9fad73297",
+"e42069382e907dd0",
 "2026-12-08"
 ],
 "/platform": [
-"61674c7c8a9f55b5",
+"7aac0d7fe9c0301e",
 "2026-12-08"
 ],
 "/platform/ai-assistant": [
-"6b280636ae49ac8f",
+"f76f1ca9c97721ec",
 "2026-12-08"
 ],
 "/platform/ai-receptionist": [
@@ -140,7 +140,7 @@
 "2026-12-08"
 ],
 "/platform/crm": [
-"ad8b8e378a9a7f66",
+"217d7a4c4adef0ea",
 "2026-12-08"
 ],
 "/platform/dispensing": [
@@ -148,19 +148,19 @@
 "2026-12-08"
 ],
 "/platform/ehr": [
-"5a42657eb2d70ff0",
+"a5e35dd8df7121be",
 "2026-12-08"
 ],
 "/platform/ops-finance": [
-"25d71d9f95454489",
+"90db3fd719b981bd",
 "2026-12-08"
 ],
 "/platform/payments": [
-"d2ff7fdef1909407",
-"2026-12-07"
+"f1b7c1454d29c867",
+"2026-12-08"
 ],
 "/platform/rcm": [
-"89968bf70760a324",
+"6962adb010ec631e",
 "2026-12-08"
 ],
 "/pricing": [
