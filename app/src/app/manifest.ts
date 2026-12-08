@@ -5,7 +5,7 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: "Arrow AI",
     short_name: "Arrow",
-    description: "Your whole practice, under one roof. Prototype running on sample data.",
+    description: "Your whole practice, under one roof.",
     start_url: "/",
     scope: "/",
     display: "standalone",

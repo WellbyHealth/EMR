@@ -86,7 +86,7 @@ export default function Portal() {
   return (
     <div className="portal">
       <div className="pv-bar">
-        <span><b>Patient app preview</b> · sample data</span>
+        <span><b>Patient app preview</b></span>
         {!viaLink && (
           <>
             <select value={p.id} onChange={(e) => switchTo(e.target.value)} aria-label="View as">

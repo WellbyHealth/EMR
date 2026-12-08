@@ -83,7 +83,7 @@ export function CallCompanion({ id, embedded = false, autoplay = false }: { id: 
         {l.step === "intake" && <IntakeStep l={l} d={data} autoplay={autoplay} />}
         {l.step === "done" && <Done l={l} d={data} />}
       </main>
-      <footer className="cc-foot">Secure link from {data.practice}, sent to {callerName(p).split(" ")[0]}&apos;s phone on this call. Sample data.</footer>
+      <footer className="cc-foot">Secure link from {data.practice}, sent to {callerName(p).split(" ")[0]}&apos;s phone on this call.</footer>
     </div>
   );
 }

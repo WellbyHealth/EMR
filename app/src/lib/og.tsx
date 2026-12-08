@@ -18,7 +18,7 @@ export function ogImage({ eyebrow, title, sub, cta }: { eyebrow: string; title: 
         </div>
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
           {cta ? <div style={{ display: "flex", background: BRAND.ink, color: "#fff", fontSize: 30, fontWeight: 600, padding: "18px 34px", borderRadius: 999 }}>{cta}</div> : <div style={{ display: "flex" }} />}
-          <div style={{ fontSize: 22, color: "#6B7390" }}>Prototype · sample data only</div>
+          <div style={{ fontSize: 22, color: "#6B7390" }}>HIPAA compliant · BAA with every practice</div>
         </div>
       </div>
     ),
