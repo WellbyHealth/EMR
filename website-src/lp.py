@@ -437,7 +437,8 @@ def home(pgrid, mess_html, n_spec, faq_html="", stack_html=""):
     # hero (the OS, opening straight into the Today dashboard) -> the whole clinic day (clinician and front office) ->
     # the old way -> meet Arrow AI -> one record (chart, claim, conversation) -> the inbox demo -> sample calls ->
     # the admin, handled (tiles) -> built for -> the full platform list -> FAQ -> close.
-    return (hp.hero() + hp.shared_day() + oldway(mess_html) + stack_html + calls() + hp.tiles() + hp.cfo()
+    # Dec 8 (night), Yaniv: the chart, the claim and the conversation comes straight after the hero; the hub switcher follows it.
+    return (hp.hero() + stack_html + hp.hubs() + hp.shared_day() + oldway(mess_html) + calls() + hp.tiles() + hp.cfo()
             + built_with() + f'<section class="lp lp-fp"><div class="frame">{fullplat(sec="fp")}</div></section>'
             + demo() + (faq(faq_html) if faq_html else "") + close())
 
