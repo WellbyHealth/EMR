@@ -13,7 +13,7 @@ import { checkRx } from "@/lib/safety";
 import { charges as deriveCharges, observations, risks as deriveRisks } from "@/lib/visitInsights";
 import type { ScribeResult } from "@/lib/ai-types";
 import type { LabOrder, VisitNote } from "@/lib/types";
-import { Avatar, EmptyState, LiveTag, StatusPill } from "@/components/ui";
+import { Avatar, ClinicianAvatar, EmptyState, LiveTag, StatusPill } from "@/components/ui";
 import { Icon } from "@/components/Icon";
 import { HlText, TH, TIco } from "@/components/Tone";
 import { Wave } from "@/components/Wave";
@@ -251,7 +251,7 @@ export default function Visit({ params }: { params: Promise<{ id: string }> }) {
             <h1>{appt.type}{reason ? <span className="muted">: {reason}</span> : null}</h1>
             <div className="row wrap ws-meta">
               <span className="chip"><Icon name="today" size={14} /> {date(appt.start, { weekday: "short", month: "short", day: "numeric" })}, {time(appt.start)} to {time(end)}</span>
-              <span className="chip"><span className="dot" style={{ background: prov.color }} /> {prov.name}</span>
+              <span className="chip"><ClinicianAvatar name={prov.name} color={prov.color} size="sm" /> {prov.name}</span>
               {appt.room && <span className="chip"><Icon name="door" size={14} /> {appt.room}</span>}
               <span className="chip"><Icon name="dollar" size={14} /> {data.kind === "insurance" ? "Est. " : ""}{money(vt.price)}</span>
               <StatusPill s={appt.status} />

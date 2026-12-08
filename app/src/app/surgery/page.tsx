@@ -9,7 +9,7 @@ import { useQuery } from "@/lib/useQuery";
 import { date, money, time, uid } from "@/lib/format";
 import { blankDocs, cardFor, caseCost, freeSlot, isActive, isCataract, missingDocs, } from "@/lib/asc";
 import type { CaseDoc, PracticeData, SurgCase } from "@/lib/types";
-import { EmptyState, Kpi, Modal, PageHead } from "@/components/ui";
+import { ClinicianAvatar, EmptyState, Kpi, Modal, PageHead } from "@/components/ui";
 import { Icon } from "@/components/Icon";
 import { TH, TIco } from "@/components/Tone";
 import { DocChip, StagePill } from "@/components/Surgery";
@@ -221,7 +221,7 @@ function Cards() {
       <p className="small muted">A preference card rides along with every case it matches: the op note template, supplies, implant and drugs. Costs are sample numbers so you can see the margin on each case.</p>
       {data.providers.map((s) => (
         <div key={s.id} className="stack s12">
-          <h2 className="sec-h">{s.name}</h2>
+          <h2 className="sec-h row" style={{ gap: 10 }}><ClinicianAvatar name={s.name} color={s.color} />{s.name}</h2>
           <div className="grid g2">
             {asc.cards.filter((c) => c.surgeonId === s.id).sort((a, b) => data.visitTypes.findIndex((v) => v.name === a.procedure) - data.visitTypes.findIndex((v) => v.name === b.procedure)).map((card) => {
               const cost = caseCost(card);
