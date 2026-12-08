@@ -308,7 +308,14 @@ FEATS = [
 def _img(name, w, alt, sizes):
     ws = [w, 600 if w == 900 else 700]
     srcset = ", ".join(f"/img/app/{name}-{x}.webp {x}w" for x in ws)
-    return f'<img src="/img/app/{name}-{w}.webp" srcset="{srcset}" sizes="{sizes}" alt="Arrow showing {E(alt)}" loading="lazy" decoding="async">'
+    dim = ""
+    try:  # intrinsic size, so the page doesn't shift while screenshots load
+        from PIL import Image
+        iw, ih = Image.open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "website", "img", "app", f"{name}-{w}.webp")).size
+        dim = f' width="{iw}" height="{ih}"'
+    except Exception:
+        pass
+    return f'<img src="/img/app/{name}-{w}.webp" srcset="{srcset}" sizes="{sizes}"{dim} alt="Arrow showing {E(alt)}" loading="lazy" decoding="async">'
 
 def page_body(screen, land, ctaband):
     chk = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg>'

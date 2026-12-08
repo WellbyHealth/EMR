@@ -302,7 +302,7 @@ REASONS = [
     ("paid", "Gets you paid", "Claims are built from the signed note and scrubbed before they leave.", "rcm",
      [("Denials with fixes ready", "Each denial comes with the appeal or correction drafted.", "rcm"), ("Money in and out", "Deposits, payroll and vendor bills next to revenue.", "finance")]),
     ("switch", "Easy to switch to", "We move your data and train your team before you see a patient on Arrow.", None,
-     [("Your history comes with you", "Past visits, documents and balances arrive before go-live.", None), ("Training for each role", "Front desk, providers and billing each learn their own day.", None)]),
+     [("Your history comes with you", "Past visits, documents and balances arrive before go-live.", None), ("Training for each role", "Front desk, clinicians and billing each learn their own day.", None)]),
 ]
 
 # Live product visuals for the Why rows (DESIGN-STYLE-DIFF P4-B): an Arrow pill sends an S-curve beam

@@ -5,7 +5,7 @@ BRAND = "Arrow AI"
 HEADLINE = "One system for the whole practice."
 HEADLINE_LINES = ["One system for", "the whole practice."]
 KICKER = "Then bill it and text them from the same chart."
-TAGLINE = "The AI-native practice management platform. One system in place of your EHR, phone system, billing and patient tools."
+TAGLINE = "The AI-powered operating system for medical clinics. One system in place of your EHR, phone system, billing and patient tools."
 SUBHEAD = "Arrow is the one AI-native system for your practice. It drafts the note, builds the claim and answers patients, so nothing gets typed twice."
 # Home hero: the value prop in one breath. Before: a vendor for everything plus paper. After: Arrow.
 HERO_SUB = "Arrow AI replaces the patchwork of vendors, logins and handwritten notes with one place to chart, bill and talk to patients."
@@ -22,7 +22,7 @@ CATEGORIES = [
     {
         "slug": "ehr", "name": "AI EHR", "short": "Notes drafted in the room",
         "menu": "Ambient scribe, charting, scheduling, portal",
-        "lead": "An EHR built around AI from the first line of code. The scribe listens, drafts the note, suggests codes and queues the orders, so your providers finish the visit with the chart done.",
+        "lead": "An EHR built around AI from the first line of code. The scribe listens, drafts the note, suggests codes and queues the orders, so clinicians finish the visit with the chart done.",
         "problem": "Providers finish their notes after dinner, in EHRs that were designed around billing rather than the visit. Orders get typed twice and results hide in tabs and fax queues.",
         "features": [
             ("Ambient AI scribe", "Records the visit with consent and drafts a structured note in your template, in seconds."),
