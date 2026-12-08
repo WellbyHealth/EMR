@@ -25,27 +25,39 @@ def hero():
                      for i, (k, t, c) in enumerate(HZ_VIEWS))
     return f'''<section class="hz"><div class="hz-c">
 <h1 class="hz-h1">{E(POSITIONING)}</h1>
+<p class="hz-trio" aria-label="EMR, RCM and CRM in one system"><span>EMR</span><i aria-hidden="true">+</i><span>RCM</span><i aria-hidden="true">+</i><span>CRM</span></p>
 <p class="hz-sub">{E(HX_SUB)}</p>
 <p class="hz-btn"><a class="fb fb-blue" href="/demo">Book a demo{ARROW}</a><a class="fb fb-white" href="/trial">Start 14-day free trial</a></p>
 <ul class="hz-badges">{badges}</ul></div>
-<div class="hz-tabs" role="tablist" aria-label="Views of the Arrow platform" data-hz>{tabs}</div>
+<p class="hz-pick" id="hz-pick">Explore the platform. Pick a hub to see it live.</p>
+<div class="hz-tabs" role="tablist" aria-labelledby="hz-pick" data-hz>{tabs}</div>
 <p class="hz-cap" aria-live="polite">{E(HZ_VIEWS[0][2])}</p>
 <div class="hz-stage">
 <div class="hz-win"><div class="hz-bar"><i></i><i></i><i></i><span>app.runonarrow.com</span></div>{panels}</div>
-<div class="hz-ph" aria-hidden="true">{phones}</div></div>
+<div class="hz-ph" aria-hidden="true">{phones}</div>{HZ_INSIGHTS}</div>
 <p class="hz-note">Real Arrow screens with sample data. Patients shown are fictional.</p></section>'''
 
 
 # The hero's view tabs (Dec 8, Yaniv): switch the app window between the platform's real screens.
 HZ_VIEWS = [
-    ("today", "Today", "Today: the morning briefing, what needs you, collections and the day's schedule."),
-    ("schedule", "Schedule", "Schedule: provider calendars with visits booked by your staff and by AI agents."),
-    ("visit", "Visit", "Visit: the note drafted from the conversation, with each finding waiting for you to confirm."),
-    ("inbox", "Inbox", "Inbox: calls, texts and portal messages on one timeline, with replies drafted for review."),
-    ("chart", "Chart", "Chart: the patient record with visits, messages and payments in one place."),
-    ("rcm", "Billing", "Billing: every claim from prior auth to paid, with fixes drafted for denials."),
-    ("owner", "Owner view", "Owner view: revenue, cash flow and payer mix for the whole practice."),
+    ("today", "Today", "Today: the morning briefing, what needs you, collections and the day’s schedule."),
+    ("visit", "Clinical hub", "Clinical hub: the note drafted from the conversation, with each finding waiting for the clinician to confirm."),
+    ("schedule", "Front desk hub", "Front desk hub: provider calendars with visits booked by your staff and by AI agents."),
+    ("inbox", "Patient inbox", "Patient inbox: calls, texts and portal messages on one timeline, with replies drafted for review."),
+    ("rcm", "Billing hub", "Billing hub: every claim from prior auth to paid, with fixes drafted for denials."),
+    ("crm", "Marketing hub", "Marketing hub: recall campaigns and smart patient segments, with results for each."),
+    ("finance", "CFO hub", "CFO hub: bank balances through Plaid, payroll and vendor bills waiting for approval."),
+    ("owner", "Owner hub", "Owner hub: revenue, cash flow and payer mix for the whole practice."),
 ]
+
+
+# CFO hub insights (Dec 8, Yaniv): soft callouts over the finance screen, sample data like the screen itself.
+_CHK = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.5l3 3 6-6.5"/></svg>'
+_WARN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l9.5 16.5h-19z"/><path d="M12 10v4.5M12 17.4v.1"/></svg>'
+HZ_INSIGHTS = ('<ul class="hz-ins" data-for="finance" hidden aria-label="CFO hub insights">'
+               f'<li class="up">{_CHK}<span>Net profit margin</span><b>+5%</b></li>'
+               f'<li class="dn">{_WARN}<span>Aetna revenue</span><b>−10%</b></li>'
+               f'<li class="up">{_CHK}<span>Days in A/R</span><b>−4 days</b></li></ul>')
 
 
 HX_SUB = ("Arrow answers the phones, drafts your notes and files the claims, so the admin is done before you leave the clinic. "
@@ -161,11 +173,51 @@ def shared_day():
     rows = []
     for who, role, img, items in _DLN_ROWS:
         stops = "".join(
-            f'<li class="dln-s"><time>{t}</time><span class="dln-i i-{k}" aria-hidden="true"><svg viewBox="0 0 24 24">{_DLN_IC[k]}</svg></span>'
-            f'<span class="dln-l">{E(l)}</span></li>' for t, (k, l) in zip(_DLN_TIMES, items))
+            f'<li class="dln-s" style="--i:{n}"><time>{t}</time><span class="dln-i i-{k}" aria-hidden="true"><svg viewBox="0 0 24 24">{_DLN_IC[k]}</svg></span>'
+            f'<span class="dln-l">{E(l)}</span></li>' for n, (t, (k, l)) in enumerate(zip(_DLN_TIMES, items)))
         rows.append(f'<div class="dln-r"><div class="dln-who"><img src="{img}" alt="" width="88" height="88" loading="lazy" decoding="async">'
                     f'<p><b>{who}</b><span>{role}</span></p></div><ol class="dln-t" aria-label="{who}’s day">{stops}</ol></div>')
     return ('<section class="dln" aria-labelledby="dln-h"><div class="dln-c">'
             '<div class="dln-hd"><p class="dln-eye">One clinic, one day</p><h2 id="dln-h">AI supercharges the admin. Your team does the medicine.</h2>'
             '<p>Two days at the same clinic, 7 AM to 7 PM. Arrow takes the admin off both, and every clinical decision stays with the clinician.</p></div>'
             + "".join(rows) + '</div></section>')
+
+
+def cfo():
+    """CFO hub (Dec 8, Yaniv): a cash flow forecast with scenarios next to the business intelligence the hub gives an owner.
+    Light Apple style, sample data. Profitability by CPT code isn't built yet, so it says so."""
+    mo = ["Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+    act = [182, 196, 214]                       # actual monthly cash in, $K (Jul to Sep)
+    base = [214, 221, 232, 246]                 # from Sep
+    tgt = [214, 230, 248, 268]
+    worst = [214, 203, 196, 201]
+    W, H, L, B, T = 640, 300, 48, 262, 18
+    x = lambda i: L + i * (W - L - 16) / 5
+    y = lambda v: B - (v - 150) / (290 - 150) * (B - T)
+    pts = lambda vals, o: " ".join(f"{x(i + o):.0f},{y(v):.0f}" for i, v in enumerate(vals))
+    area = lambda vals, o: f"M{x(o):.0f},{B} L" + " L".join(f"{x(i + o):.0f},{y(v):.0f}" for i, v in enumerate(vals)) + f" L{x(o + len(vals) - 1):.0f},{B} Z"
+    grid = "".join(f'<line x1="{L}" x2="{W - 16}" y1="{y(v):.0f}" y2="{y(v):.0f}"/><text x="{L - 10}" y="{y(v) + 4:.0f}" text-anchor="end">${v}K</text>' for v in (150, 185, 220, 255, 290))
+    xs = "".join(f'<text x="{x(i):.0f}" y="{B + 24}" text-anchor="middle">{m}</text>' for i, m in enumerate(mo))
+    dots = lambda vals, o, c: "".join(f'<circle class="{c}" cx="{x(i + o):.0f}" cy="{y(v):.0f}" r="4"/>' for i, v in enumerate(vals))
+    svg = (f'<svg class="cfo-ch" viewBox="0 0 {W} {H}" role="img" aria-label="Cash flow forecast, sample data: actual cash in rose from $182K in July to $214K in September. '
+           f'By December the base case reaches $246K, the target $268K and the worst case $201K.">'
+           f'<defs><linearGradient id="cfoA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5B7BF0" stop-opacity=".22"/><stop offset="1" stop-color="#5B7BF0" stop-opacity="0"/></linearGradient>'
+           f'<linearGradient id="cfoB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2BA88A" stop-opacity=".16"/><stop offset="1" stop-color="#2BA88A" stop-opacity="0"/></linearGradient></defs>'
+           f'<g class="g">{grid}</g><g class="x">{xs}</g>'
+           f'<path d="{area(act, 0)}" fill="url(#cfoA)"/><path d="{area(tgt, 2)}" fill="url(#cfoB)"/>'
+           f'<polyline class="l-t" points="{pts(tgt, 2)}"/><polyline class="l-b" points="{pts(base, 2)}"/><polyline class="l-w" points="{pts(worst, 2)}"/>'
+           f'<polyline class="l-a" points="{pts(act, 0)}"/>'
+           f'{dots(tgt[1:], 3, "d-t")}{dots(base[1:], 3, "d-b")}{dots(worst[1:], 3, "d-w")}{dots(act, 0, "d-a")}</svg>')
+    legend = "".join(f'<li><i class="k-{k}"></i>{t}</li>' for k, t in [("a", "Actuals"), ("b", "Base case"), ("t", "Target"), ("w", "Worst case")])
+    rows = [("Cash flow forecasting", "Booked visits, memberships and bills due roll into a 30, 60 and 90 day forecast, with a base case, a target and a worst case.", ""),
+            ("Revenue cycle intelligence", "Clean claim rate, days in A/R and denials by reason, with the claims that need a fix today.", ""),
+            ("Revenue by payer", "What each payer pays, how fast, and how that changed, so a drop like Aetna’s shows up the week it starts.", ""),
+            ("Revenue by provider", "Visits, revenue and revenue per visit for each provider, next to the schedule that drives them.", ""),
+            ("Profitability by CPT code", "Margin for each code after payer rates, supplies and time.", "Coming soon")]
+    acc = "".join(f'<details class="cfo-r"{" open" if i == 0 else ""}><summary><span class="cfo-pl" aria-hidden="true"></span>{t}'
+                  f'{f"<em>{tag}</em>" if tag else ""}</summary><p>{d}</p></details>' for i, (t, d, tag) in enumerate(rows))
+    return ('<section class="cfo" aria-labelledby="cfo-h"><div class="cfo-c">'
+            '<div class="cfo-hd"><p class="cfo-eye">CFO hub</p><h2 id="cfo-h">Know where the money is going, before it gets there.</h2>'
+            '<p>Plaid bank feeds, payments and claims on one record, so the forecast is built from what’s really booked and billed.</p></div>'
+            '<div class="cfo-g"><figure class="cfo-card"><figcaption><b>Cash flow forecast</b><span>Sample data</span></figcaption>'
+            f'<ul class="cfo-lg">{legend}</ul>{svg}</figure><div class="cfo-acc">{acc}</div></div></div></section>')

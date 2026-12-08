@@ -4395,3 +4395,110 @@ main .lbtn:hover,main .btn-cta:hover,.btn-cta:hover,.lbtn:hover,.fb-blue:hover{b
   .dln-r+.dln-r{margin-top:0}
   .dln-l{font-size:15px}
 }
+/* Clinic day timelines: line draws 7 AM to 7 PM, moments appear as it passes (JS adds .dlnj only without reduced motion) */
+@media (prefers-reduced-motion:no-preference){
+  .dlnj .dln-s{z-index:1;opacity:0;transform:translateY(10px)}
+  .dlnj .dln-i{transform:scale(.6)}
+  .dlnj .dln-r.in .dln-s{opacity:1;transform:none;transition:opacity .55s ease,transform .6s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--d,0s) + var(--i) * var(--st,.4s))}
+  .dlnj .dln-r.in .dln-i{transform:none;transition:transform .55s cubic-bezier(.34,1.56,.64,1);transition-delay:calc(var(--d,0s) + var(--i) * var(--st,.4s))}
+  .dlnj .dln-r+.dln-r{--d:.5s}
+  @media (min-width:1000px){
+    .dlnj .dln-t::after{content:"";position:absolute;left:calc(100%/14);right:calc(100%/14);top:47px;height:2px;border-radius:2px;background:linear-gradient(90deg,#5B7BF0,#2E9BD6);transform-origin:left center;transform:scaleX(0)}
+    .dlnj .dln-r.in .dln-t::after{transform:scaleX(1);transition:transform 2.4s linear var(--d,0s)}
+  }
+  @media (max-width:999px){.dlnj .dln-r{--st:.16s}.dlnj .dln-r+.dln-r{--d:0s}}
+}
+/* Old way vs Arrow as a slider (Dec 8): no pin, the slider drives --p; the whole section fits one Mac screen */
+.lp-sl{padding:clamp(48px,7vh,88px) 0}
+.lp-sl .lp-head{margin-bottom:20px}
+.lp-sl .lp-mess{padding:0 24px}
+.sl .sc-pin{position:static;height:auto;padding:0;gap:18px}
+.sl .sc-track{height:auto}
+.sl .sc-lbl,.sl .cl-pay,.sl .cl-out{display:none}
+.sl .cmp-stage{width:min(100%,calc((100svh - 64px - 320px) * 1200 / 760));min-width:min(100%,560px)}
+.sl-ctl{display:flex;align-items:center;gap:14px}
+.sl-ctl button{min-height:44px;padding:0 6px;border:0;background:none;font:600 15px/1 Inter,system-ui,-apple-system,sans-serif;color:#9AA0B2;cursor:pointer;transition:color .3s}
+.sl-ctl button:focus-visible{outline:2px solid #3E5BD8;outline-offset:2px;border-radius:8px}
+.sl[data-side="0"] .sl-a{color:#1A2035}.sl[data-side="1"] .sl-b{color:#3E5BD8}
+.sl-ctl input{-webkit-appearance:none;appearance:none;width:clamp(180px,24vw,300px);height:44px;margin:0;background:transparent;cursor:grab;--v:0%}
+.sl-ctl input:active{cursor:grabbing}
+.sl-ctl input::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(90deg,#5B7BF0 var(--v),#E3E7F0 var(--v))}
+.sl-ctl input::-moz-range-track{height:6px;border-radius:3px;background:linear-gradient(90deg,#5B7BF0 var(--v),#E3E7F0 var(--v))}
+.sl-ctl input::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-11px;border-radius:50%;background:#fff;border:0;box-shadow:0 0 0 1px rgba(26,32,53,.08),0 3px 10px rgba(26,32,53,.22)}
+.sl-ctl input::-moz-range-thumb{width:28px;height:28px;border-radius:50%;background:#fff;border:0;box-shadow:0 0 0 1px rgba(26,32,53,.08),0 3px 10px rgba(26,32,53,.22)}
+.sl-ctl input:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 3px #3E5BD8,0 3px 10px rgba(26,32,53,.22)}
+@media (max-width:900px){.sl .cmp-stage{width:min(100%,calc((100svh - 64px - 300px) * 3 / 5));min-width:0}.sl-ctl{gap:6px}.sl-ctl input{width:clamp(140px,40vw,220px)}}
+.lp-sl{padding:clamp(32px,5vh,56px) 0}.lp-sl .lp-head{text-align:center;margin:0 auto 16px}
+.sl .cmp-stage{width:min(100%,calc((100svh - 64px - 300px) * 1200 / 760))}
+/* Hero (Dec 8): EMR + RCM + CRM under the headline, and the view picker as a clear segmented control of hubs */
+.hz-trio{display:flex;justify-content:center;align-items:center;gap:10px;margin:20px 0 0;font:600 15px/1 var(--sys);letter-spacing:.06em}
+.hz-trio span{padding:8px 14px;border-radius:999px;background:#EEF2FE;color:#3E5BD8}
+.hz-trio i{font-style:normal;color:#9AA0B2;font-weight:500}
+.hz-pick{margin:clamp(40px,5vw,60px) auto 12px;text-align:center;font-size:15px;font-weight:600;color:#1A2035}
+.hz-tabs{margin-top:0;width:fit-content;max-width:min(1120px,100%);padding:4px;border-radius:999px;background:#F1F3F8;box-shadow:inset 0 0 0 1px #E6E9F0;gap:2px}
+.hz-tabs button{padding:0 16px}
+.hz-tabs button:hover{background:rgba(255,255,255,.7)}
+.hz-tabs button[aria-selected=true]{background:#fff;color:#1A2035;font-weight:600;box-shadow:0 1px 2px rgba(26,32,53,.1),0 2px 8px rgba(26,32,53,.08)}
+@media (max-width:1180px){.hz-tabs{border-radius:22px}}
+@media (max-width:700px){.hz-tabs{width:auto;border-radius:0;background:none;box-shadow:none;padding:0 20px}.hz-tabs button{background:#F1F3F8}.hz-tabs button[aria-selected=true]{background:#1A2035;color:#fff}.hz-trio{gap:6px;font-size:13px}.hz-trio span{padding:7px 11px}}
+.sl .cmp-stage{width:min(100%,calc((100svh - 64px - 330px) * 1200 / 760))}
+@media (max-width:900px){.sl .cmp-stage{width:min(100%,calc((100svh - 200px) * 3 / 5));min-width:0}.lp-sl .lp-head h2{font-size:28px}}
+@media (max-width:900px){.lp.lp-sl{padding-top:24px;padding-bottom:40px}.lp-sl .lp-head{margin-bottom:12px}}
+/* CFO hub insights over the finance screen (Dec 8) */
+.hz-stage{position:relative}
+.hz-ins{position:absolute;z-index:3;top:16%;right:-28px;margin:0;padding:0;list-style:none;display:flex;flex-direction:column;align-items:flex-end;gap:12px}
+.hz-ins[hidden]{display:none}
+.hz-ins li{display:flex;align-items:center;gap:12px;padding:12px 14px 12px 16px;border-radius:14px;color:#fff;font:500 17px/1 var(--sys);letter-spacing:-.01em;
+  box-shadow:0 1px 0 rgba(255,255,255,.25) inset,0 14px 34px -12px rgba(26,32,53,.35);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.hz-ins li.up{background:linear-gradient(110deg,rgba(124,104,240,.94),rgba(91,123,240,.94))}
+.hz-ins li.dn{background:linear-gradient(110deg,rgba(226,160,96,.95),rgba(222,142,128,.95));margin-right:56px}
+.hz-ins li:nth-child(3){margin-right:20px}
+.hz-ins svg{width:22px;height:22px;flex:none;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.hz-ins li.up svg circle{fill:#fff;stroke:none}.hz-ins li.up svg path{stroke:#6A6FEA;stroke-width:2.4}
+.hz-ins b{padding:6px 9px;border-radius:8px;background:#fff;font-weight:700;font-size:17px;font-variant-numeric:tabular-nums}
+.hz-ins li.up b{color:#5B5FE0}.hz-ins li.dn b{color:#D98A4A}
+@media (prefers-reduced-motion:no-preference){
+  .hz-ins li{animation:hzIns .6s cubic-bezier(.2,.8,.2,1) both}
+  .hz-ins li:nth-child(2){animation-delay:.12s}.hz-ins li:nth-child(3){animation-delay:.24s}
+  @keyframes hzIns{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:none}}
+}
+@media (max-width:900px){.hz-ins{top:8%;right:8px;gap:8px}.hz-ins li{font-size:13px;padding:8px 10px;gap:8px;border-radius:11px}.hz-ins b{font-size:13px;padding:4px 6px}.hz-ins svg{width:16px;height:16px}.hz-ins li.dn{margin-right:24px}.hz-ins li:nth-child(3){display:none}}
+/* CFO hub section (Dec 8): forecast chart + business intelligence list, light style, one Mac screen */
+.cfo{padding:clamp(48px,7vh,88px) 0;background:#fff}
+.cfo-c{max-width:1180px;margin:0 auto;padding:0 24px}
+.cfo-hd{max-width:720px;margin:0 0 32px}
+.cfo-hd .cfo-eye{font-size:15px;font-weight:600;color:#3E5BD8;margin:0 0 10px}
+.cfo-hd h2{font-size:clamp(28px,3.2vw,42px);line-height:1.1;letter-spacing:-.02em;color:#1A2035;margin:0 0 12px}
+.cfo-hd p{font-size:17px;line-height:1.5;color:#4A5068;margin:0}
+.cfo-g{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:24px;align-items:start}
+.cfo-card{margin:0;padding:22px 24px 14px;border-radius:20px;background:#F7FAFC;box-shadow:inset 0 0 0 1px #E6E9F0}
+.cfo-card figcaption{display:flex;justify-content:space-between;align-items:baseline}
+.cfo-card figcaption b{font-size:18px;color:#1A2035}.cfo-card figcaption span{font-size:12.5px;color:#8A90A2}
+.cfo-lg{display:flex;flex-wrap:wrap;gap:6px 18px;list-style:none;margin:10px 0 4px;padding:0;font-size:13px;font-weight:500;color:#4A5068}
+.cfo-lg li{display:flex;align-items:center;gap:7px}.cfo-lg i{width:10px;height:10px;border-radius:50%}
+.k-a{background:#5B7BF0}.k-b{background:#E0A14E}.k-t{background:#2BA88A}.k-w{background:#E2777A}
+.cfo-ch{display:block;width:100%;height:auto;font:500 11px var(--sys,system-ui)}
+.cfo-ch .g line{stroke:#E3E7F0;stroke-width:1}.cfo-ch text{fill:#8A90A2}
+.cfo-ch polyline{fill:none;stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}
+.cfo-ch .l-a{stroke:#5B7BF0}.cfo-ch .l-b{stroke:#E0A14E}.cfo-ch .l-t{stroke:#2BA88A}.cfo-ch .l-w{stroke:#E2777A;stroke-dasharray:5 5}
+.cfo-ch circle{stroke:#fff;stroke-width:2}.d-a{fill:#5B7BF0}.d-b{fill:#E0A14E}.d-t{fill:#2BA88A}.d-w{fill:#E2777A}
+.cfo-acc{display:flex;flex-direction:column;gap:10px}
+.cfo-r{border-radius:16px;background:#fff;box-shadow:inset 0 0 0 1px #E6E9F0;transition:box-shadow .2s}
+.cfo-r[open]{box-shadow:inset 0 0 0 1px #C9D3F7,0 6px 18px rgba(26,32,53,.06)}
+.cfo-r summary{list-style:none;display:flex;align-items:center;gap:14px;min-height:56px;padding:0 18px;font-size:16px;font-weight:600;color:#1A2035;cursor:pointer}
+.cfo-r summary::-webkit-details-marker{display:none}
+.cfo-r summary:focus-visible{outline:2px solid #3E5BD8;outline-offset:2px;border-radius:16px}
+.cfo-r .cfo-pl{position:relative;width:24px;height:24px;border-radius:50%;background:#EEF2FE;flex:none}
+.cfo-r .cfo-pl::before,.cfo-r .cfo-pl::after{content:"";position:absolute;left:7px;right:7px;top:11px;height:2px;border-radius:1px;background:#3E5BD8;transition:transform .25s}
+.cfo-r .cfo-pl::after{transform:rotate(90deg)}.cfo-r[open] .pl::after{transform:rotate(0)}
+.cfo-r em{margin-left:auto;font-style:normal;font-size:12px;font-weight:600;color:#8A90A2;background:#F1F3F8;padding:4px 9px;border-radius:999px}
+.cfo-r p{margin:-4px 0 0;padding:0 18px 16px 56px;font-size:15px;line-height:1.5;color:#4A5068}
+@media (prefers-reduced-motion:reduce){.cfo-r .cfo-pl::after,.cfo-r{transition:none}}
+@media (max-width:900px){.cfo-g{grid-template-columns:1fr}.cfo-card{padding:18px 14px 10px}}
+/* Hero: the platform takes centre stage as you scroll (Dec 8). --hp 0..1 from site.js; reduced motion keeps it still */
+@media (prefers-reduced-motion:no-preference){
+  .hzj .hz-stage{transform:translateY(calc((1 - var(--hp,0)) * 48px)) scale(calc(.9 + .18 * var(--hp,0)));transform-origin:50% 0;will-change:transform}
+  .hzj .hz-c{opacity:calc(1 - var(--hp,0) * .55)}
+  @media (max-width:900px){.hzj .hz-stage{transform:translateY(calc((1 - var(--hp,0)) * 24px)) scale(calc(.94 + .06 * var(--hp,0)))}}
+}
+.hz{overflow-x:clip}

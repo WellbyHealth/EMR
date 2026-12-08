@@ -230,19 +230,17 @@ def hero_tour(headline):
 </div></section>'''
 
 def oldway(mess_html):
-    lead = ["Count the logins at your front desk before 9 am.",
-            "An EHR from one vendor, billing from another, a phone system, a texting app, a fax line and a portal for every payer.",
-            "And between them, sticky notes and paper, because none of it talks to the rest."]
-    words, n = "", 0
-    for para in lead:
-        ws = para.split()
-        words += "<p>" + " ".join(f'<span style="--i:{n + k}">{E(w)}</span>' for k, w in enumerate(ws)) + "</p>"
-        n += len(ws)
+    """Old way vs Arrow as a slider (Dec 8, Yaniv: a slider instead of a scroller, not too busy, one Mac screen).
+    The same collage collapses into one Arrow window; --p comes from the slider instead of scroll. It plays once on view."""
     body = mess_html[mess_html.index('<div class="cl'):mess_html.rindex('</div></div></section>')] + "</div>"
-    return f'''<section class="lp lp-old"><div class="frame">
-<div class="lp-scrub" data-scrub style="--n:{n}">{words}</div>
-<div class="lp-head c late"><p class="eyebrow">The old way</p><h2>One patient. A dozen vendors. <span class="mute">Paper in between.</span></h2></div>
-<div class="lp-mess late">{body}</div>
+    body = body.replace('class="cl cmp sc" data-sc', 'class="cl cmp sc sl" data-sl', 1)
+    ctl = ('<div class="sl-ctl"><button type="button" class="sl-a" data-to="0">The old way</button>'
+           '<input type="range" min="0" max="100" step="1" value="0" aria-label="Slide from the old way to Arrow" aria-valuetext="The old way">'
+           '<button type="button" class="sl-b" data-to="100">With Arrow</button></div>')
+    body = body.replace('<p class="cl-pay">', ctl + '<p class="cl-pay">', 1)
+    return f'''<section class="lp lp-old lp-sl"><div class="frame">
+<div class="lp-head c"><p class="eyebrow">The old way, and the new one</p><h2>One patient. A dozen vendors. <span class="mute">Or one system.</span></h2></div>
+<div class="lp-mess">{body}</div>
 </div></section>'''
 
 # the "but open" beat: an integrations panel whose switches turn on one by one, ending on the API row.
@@ -439,9 +437,9 @@ def home(pgrid, mess_html, n_spec, faq_html="", stack_html=""):
     # hero (the OS, opening straight into the Today dashboard) -> the whole clinic day (clinician and front office) ->
     # the old way -> meet Arrow AI -> one record (chart, claim, conversation) -> the inbox demo -> sample calls ->
     # the admin, handled (tiles) -> built for -> the full platform list -> FAQ -> close.
-    return (hp.hero() + hp.shared_day() + oldway(mess_html) + newgrid(pgrid) + stack_html + demo() + calls() + hp.tiles()
+    return (hp.hero() + hp.shared_day() + oldway(mess_html) + stack_html + calls() + hp.tiles() + hp.cfo()
             + built_with() + f'<section class="lp lp-fp"><div class="frame">{fullplat(sec="fp")}</div></section>'
-            + (faq(faq_html) if faq_html else "") + close())
+            + demo() + (faq(faq_html) if faq_html else "") + close())
 
 # Home "feature by feature": one feature from each product, each swapping in the real app screen for it.
 TOUR = [("Ambient AI scribe", "Listens with consent and drafts the note in your template, with codes suggested and orders queued for you to sign.", "visit"),
