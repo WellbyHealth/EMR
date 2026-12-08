@@ -440,7 +440,7 @@ def home(pgrid, mess_html, n_spec, faq_html="", stack_html=""):
     # the old way -> meet Arrow AI -> one record (chart, claim, conversation) -> the inbox demo -> sample calls ->
     # the admin, handled (tiles) -> built for -> the full platform list -> FAQ -> close.
     return (hp.hero() + hp.shared_day() + oldway(mess_html) + newgrid(pgrid) + stack_html + demo() + calls() + hp.tiles()
-            + hp.built_for() + built_with() + f'<section class="lp lp-fp"><div class="frame">{fullplat(sec="fp")}</div></section>'
+            + built_with() + f'<section class="lp lp-fp"><div class="frame">{fullplat(sec="fp")}</div></section>'
             + (faq(faq_html) if faq_html else "") + close())
 
 # Home "feature by feature": one feature from each product, each swapping in the real app screen for it.

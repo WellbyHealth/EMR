@@ -143,8 +143,7 @@ def shared_day():
         f'<li class="dy-r" style="--i:{k}">{cell(d, sd, "l", "Clinician")}'
         f'<span class="dy-t">{E(d["t"])}</span>{cell(f, sf, "r", "Front office")}</li>'
         for k, (d, f, sd, sf) in enumerate(zip(doc, desk, sub_doc, sub_desk)))
-    head = lambda img, t, s, side: (f'<div class="dy-h {side}"><img src="/img/home/day-{img}.webp" width="240" height="240" alt="" loading="lazy" decoding="async">'
-                                    f'<p><b>{t}</b><span>{s}</span></p></div>')
+    head = lambda t, s, side: f'<div class="dy-h {side}"><p><b>{t}</b><span>{s}</span></p></div>'
     vars_css = open(os.path.join(here, "parts", "c2-vars.css")).read()
     return (f'<section class="dy" aria-labelledby="dy-h"><style>{vars_css}</style>'
             '<div class="dy-hd"><p class="dy-eye">One system, two days</p><h2 id="dy-h">The whole clinic day, handled.</h2>'
@@ -153,6 +152,6 @@ def shared_day():
             '<div class="dy-w" data-dy>'
             '<div class="dy-seg" role="group" aria-label="Show whose day"><button type="button" data-side="l" aria-pressed="true">Your day</button>'
             '<button type="button" data-side="r" aria-pressed="false">Front office</button></div>'
-            '<div class="dy-heads">' + head("clinician", "Your day", "The clinician", "l") + '<span class="dy-clock" aria-hidden="true">7 AM</span>'
-            + head("front-office", "Your front office\u2019s day", "Front desk and billing", "r") + '</div>'
+            '<div class="dy-heads">' + head("Your day", "The clinician", "l") + '<span class="dy-clock" aria-hidden="true">7 AM</span>'
+            + head("Your front office\u2019s day", "Front desk and billing", "r") + '</div>'
             f'<ol class="dy-l">{rows}</ol><p class="dy-end" aria-hidden="true"><span>7 PM</span></p></div></section>')
