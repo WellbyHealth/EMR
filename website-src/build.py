@@ -139,7 +139,7 @@ def footer():
     top = ["primary-care", "dental", "asc", "dermatology", "med-spa", "functional-medicine", "behavioral-health"]
     sp = "".join(f'<li><a href="/specialties/{s}">{E(next(x["name"] for x in SPECIALTIES if x["slug"] == s))}</a></li>' for s in top)
     return f'''<footer class="ftr"><div class="wrap">
-<div class="stack"><a class="logo" href="/" aria-label="{BRAND} home">{logo_html()}<span class="sr">{BRAND}</span></a><p class="ftr-tag">One system for the chart, the inbox and the billing office.</p></div>
+<div class="stack"><a class="logo" href="/" aria-label="{BRAND} home">{logo_html()}<span class="sr">{BRAND}</span></a><p class="ftr-tag">The AI-powered operating system for medical clinics. One system for the chart, the inbox and the billing office.</p></div>
 <div><h2 class="fh">Platform</h2><ul>{plat}<li><a href="/platform#features">All features</a></li><li><a href="/integrations">Integrations</a></li><li><a href="/switch">Switch to Arrow AI</a></li></ul></div>
 <div><h2 class="fh">Solutions</h2><ul>{sp}<li><a href="/specialties">All {len(SPECIALTIES)} specialties</a></li></ul></div>
 <div><h2 class="fh">Resources</h2><ul><li><a href="/blog">Blog</a></li><li><a href="/compare">Compare</a></li><li><a href="/roi">ROI calculator</a></li><li><a href="/replace-your-stack">What it replaces</a></li><li><a href="/try">Interactive demo</a></li><li><a href="/customers">Sample stories</a></li><li><a href="/releases">Release notes</a></li></ul></div>
@@ -172,7 +172,7 @@ ORG_LD = {"@context": "https://schema.org", "@type": "Organization", "@id": SITE
 
 # Share cards show the Today screen; these pages show their own screen instead (file in /img/app, before -2400.webp).
 OG_SHOT = {"/platform/ai-receptionist": "calls-web"}
-OG_HOME = {"headline": "The AI operating system for medical practices", "sub": "One vendor for your whole practice.",
+OG_HOME = {"headline": "The AI-powered operating system for medical clinics", "sub": "One vendor for your whole practice.",
            "pills": ["EHR", "AI scribe", "AI receptionist", "Scheduling", "Billing & RCM", "CRM", "Payments", "Owner view"]}
 
 def og_card(path, headline, kicker):
@@ -370,7 +370,7 @@ def home():
     soft = {"@context": "https://schema.org", "@type": "SoftwareApplication", "name": BRAND, "applicationCategory": "BusinessApplication", "applicationSubCategory": "Medical practice management and EHR software", "operatingSystem": "Web, iOS, Android", "url": SITE + "/", "description": TAGLINE, "publisher": {"@id": SITE + "/#org"},
             "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD", "description": "14-day free trial"}, "featureList": [c["name"] for c in CATEGORIES] + ["Agentic scheduling", "Free data migration"]}
     site_ld = {"@context": "https://schema.org", "@type": "WebSite", "name": BRAND, "url": SITE + "/", "publisher": {"@id": SITE + "/#org"}}
-    page("/", f"{BRAND} | AI-native EHR, RCM and patient CRM", body, TAGLINE, ld=[ORG_LD, site_ld, soft], priority=1.0)
+    page("/", f"{BRAND} | The AI-powered operating system for medical clinics", body, TAGLINE, ld=[ORG_LD, site_ld, soft], priority=1.0)
 
 CAT_FAQ = {
     "ehr": [("What is an ambient AI scribe?", "An ambient scribe listens to the visit, with the patient's consent, and drafts a structured note in your template. In Arrow it also suggests codes and queues orders, and the clinician reviews and signs everything."),
