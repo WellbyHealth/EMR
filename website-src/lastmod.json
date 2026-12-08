@@ -1,11 +1,11 @@
 {
 "/": [
-"a8c5896d4a24731b",
+"57a08ad39ae0ee2a",
 "2026-12-08"
 ],
 "/blog": [
-"fdabca9297d624a0",
-"2026-12-07"
+"181769a2eb35b7d2",
+"2026-12-08"
 ],
 "/blog/agentic-scheduling-ai-agents-book-appointments": [
 "1ad92e8e872fb90c",
@@ -22,6 +22,10 @@
 "/blog/cash-pay-clinic-memberships-packages-dispensing": [
 "182f2c5fe270604a",
 "2026-12-07"
+],
+"/blog/clinicians-decide-ai-agents-execute-guardrails": [
+"73e18e921b857022",
+"2026-12-08"
 ],
 "/blog/collect-patient-balances-without-awkward-conversations": [
 "7223cedd19ad5f84",
@@ -43,9 +47,17 @@
 "56a12fb2678f065e",
 "2026-12-07"
 ],
+"/blog/one-ai-system-vs-ai-tool-sprawl-medical-practice": [
+"8aa90f8dade8562b",
+"2026-12-08"
+],
 "/blog/practice-ai-last-mile-not-the-model": [
 "d5971f3137cd103f",
 "2026-12-07"
+],
+"/blog/practice-owner-cockpit-not-dashboard": [
+"f41eb470e27ca8d5",
+"2026-12-08"
 ],
 "/blog/practice-owner-monthly-dashboard-kpis": [
 "e6e55064bf1e2486",
@@ -70,6 +82,10 @@
 "/blog/switching-ehr-data-migration-plan": [
 "cdb25d05a7cd1296",
 "2026-12-07"
+],
+"/blog/what-an-ai-operating-system-means-for-a-medical-clinic": [
+"78f99c8e7d273f10",
+"2026-12-08"
 ],
 "/company": [
 "5d6f61b2b03c7121",
@@ -132,7 +148,7 @@
 "2026-12-08"
 ],
 "/platform/ai-assistant": [
-"f76f1ca9c97721ec",
+"a271939397033bed",
 "2026-12-08"
 ],
 "/platform/ai-receptionist": [
@@ -140,7 +156,7 @@
 "2026-12-08"
 ],
 "/platform/crm": [
-"217d7a4c4adef0ea",
+"aa20977b67a755f2",
 "2026-12-08"
 ],
 "/platform/dispensing": [
@@ -148,11 +164,11 @@
 "2026-12-08"
 ],
 "/platform/ehr": [
-"a5e35dd8df7121be",
+"311edacc0af390a8",
 "2026-12-08"
 ],
 "/platform/ops-finance": [
-"25d71d9f95454489",
+"932e9b1938f0a89a",
 "2026-12-08"
 ],
 "/platform/payments": [

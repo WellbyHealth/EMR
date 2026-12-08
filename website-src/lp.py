@@ -502,7 +502,7 @@ def newgrid(pg):
 # their lines draw in and small pulses run along them to the centre. Every chip is a feature in the app today (pgrid.FEAT).
 # An optional third item names the icon when the chip isn't in pgrid.FEAT.
 IG = [("Ambient scribe", "ehr"), ("E-prescribing", "ehr"), ("Lab results", "ehr"), ("Problem list", "ehr"), ("Zocdoc booking", "ehr", "booking"),
-      ("Eligibility checks", "rcm"), ("Claims and ERAs", "rcm"), ("Prior auth", "rcm"), ("Online payments", "rcm"), ("Tap to Pay", "rcm", "tap"),
+      ("Eligibility checks", "rcm"), ("Claims and ERAs", "rcm"), ("Prior auth", "rcm"), ("Online payments", "rcm"), ("Tap to Pay", "rcm", "tap"), ("Plaid bank feeds", "rcm", "bank"),
       ("Text messages", "crm"), ("Calls and voicemail", "crm"), ("Online booking", "crm"), ("AI booking agent", "crm", "agent"), ("Recall campaigns", "crm"), ("Reviews", "crm", "star")]
 
 def integrate():
@@ -526,7 +526,7 @@ def integrate():
     core = (f'<div class="ig-core">{icon_svg("ig-mk")}<b>Arrow</b>'
             '<ul class="ig-rings"><li class="g-ehr">EHR</li><li class="g-rcm">RCM</li><li class="g-crm">CRM</li></ul></div>')
     return (f'<section class="ig" data-ig><div class="ig-w"><div class="ig-head"><p class="eyebrow">Everything in one system</p>'
-            '<h2>Sixteen jobs that usually need their own software. <span class="mute">One record in Arrow.</span></h2>'
+            '<h2>Seventeen jobs that usually need their own software. <span class="mute">One record in Arrow.</span></h2>'
             '<p class="ig-sub">Scheduling, charting, billing and patient messages usually live in different products. In Arrow they are features of the same app, so a call, a note and a claim all land on one patient.</p></div>'
             f'<div class="ig-stage"><svg class="ig-lines" viewBox="0 0 1000 700" preserveAspectRatio="none" aria-hidden="true">{paths}</svg>'
             f'<ul class="ig-chips" aria-label="Features in Arrow">{chips}</ul>{core}</div>'

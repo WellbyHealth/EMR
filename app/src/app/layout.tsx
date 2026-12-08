@@ -4,6 +4,7 @@ import "./brand-tokens.css";
 import "./tokens.css";
 import "./globals.css";
 import "./apple-hig.css";
+import "./companion.css";
 import { StoreProvider } from "@/lib/store";
 import { Shell } from "@/components/Shell";
 

@@ -1,0 +1,138 @@
+/* In-call link page (what Anna texts mid-call) and the staff live-call console. Apple HIG: SF Pro, grouped
+   surfaces, 44pt targets, capsule buttons in Arrow blue, light and dark, reduced motion. */
+.cc-page { min-height: 100dvh; background: var(--bg); display: flex; justify-content: center }
+.cc { --cc-pad: 20px; width: 100%; max-width: 480px; min-height: 100dvh; display: flex; flex-direction: column; background: var(--bg); color: var(--hig-ink); font-family: var(--sys); -webkit-font-smoothing: antialiased }
+.cc.cc-embed { min-height: 100%; height: 100%; max-width: none; --cc-pad: 16px; font-size: 15px; overflow: hidden }
+.cc-empty { display: grid; place-items: center; padding: 40px; text-align: center; color: var(--hig-mute) }
+.cc-top { display: flex; align-items: center; gap: 10px; padding: calc(12px + env(safe-area-inset-top)) var(--cc-pad) 12px; background: var(--mat-thick); -webkit-backdrop-filter: blur(20px) saturate(180%); backdrop-filter: blur(20px) saturate(180%); border-bottom: .5px solid var(--sep); position: sticky; top: 0; z-index: 2 }
+.cc-embed .cc-top { padding-top: 12px; position: static }
+.cc-mark { width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center; background: var(--hig-fill-tint); color: #fff; font: 700 11px/1 var(--sys); letter-spacing: .02em; flex: none }
+.cc-org { display: flex; flex-direction: column; min-width: 0; flex: 1 }
+.cc-org b { font-size: 15px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+.cc-org small { font-size: 12px; color: var(--hig-mute) }
+.cc-live { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; color: var(--ariya-ok); background: var(--ariya-ok-bg); padding: 5px 10px; border-radius: 999px; white-space: nowrap }
+.cc-live.off { color: var(--hig-mute); background: var(--fill-3) }
+.cc-live i { width: 7px; height: 7px; border-radius: 50%; background: var(--ariya-ok-500); animation: cc-pulse 1.6s var(--ease-ios) infinite }
+@keyframes cc-pulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(45, 179, 111, .5) } 60% { box-shadow: 0 0 0 6px rgba(45, 179, 111, 0) } }
+.cc-prog { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px var(--cc-pad) 0; font-size: 12px; font-weight: 600; color: var(--hig-mute); text-transform: uppercase; letter-spacing: .04em }
+.cc-bars { display: flex; gap: 4px }
+.cc-bars i { width: 22px; height: 4px; border-radius: 2px; background: var(--fill-2); transition: background .3s var(--ease-ios) }
+.cc-bars i.on { background: var(--hig-fill-tint) }
+.cc-body { flex: 1; padding: 16px var(--cc-pad) 20px; animation: cc-in .38s var(--ease-spring) both; overflow-y: auto }
+@keyframes cc-in { from { opacity: 0; transform: translateY(10px) } to { opacity: 1; transform: none } }
+.cc h1 { font-size: 28px; line-height: 1.15; font-weight: 700; letter-spacing: -.02em; margin: 0 }
+.cc-embed h1 { font-size: 24px }
+.cc-sub { color: var(--hig-mute); font-size: 15px; margin: 6px 0 0 }
+.cc-stack { display: flex; flex-direction: column; gap: 16px }
+.cc-k { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; color: var(--hig-mute); margin: 0 0 8px }
+.cc-hello { min-height: 52vh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 10px }
+.cc-embed .cc-hello { min-height: 360px }
+.cc-hello h1 { font-size: 22px }
+.cc-hello p { color: var(--hig-mute); max-width: 260px; margin: 0 }
+.cc-ring { width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; background: var(--hig-tint-soft); color: var(--hig-tint); animation: cc-pulse-b 2s var(--ease-ios) infinite }
+.cc-ring svg { width: 26px; height: 26px; fill: currentColor }
+@keyframes cc-pulse-b { 0%, 100% { box-shadow: 0 0 0 0 rgba(62, 91, 216, .28) } 60% { box-shadow: 0 0 0 14px rgba(62, 91, 216, 0) } }
+.cc-card { border-radius: 16px; padding: 16px; color: #fff; background: linear-gradient(135deg, #3E5BD8, #1A2035 85%); box-shadow: 0 14px 30px -18px rgba(26, 32, 53, .8); aspect-ratio: 1.75; max-height: 190px; display: flex; flex-direction: column; justify-content: space-between }
+.cc-card b { font-size: 15px }
+.cc-chip { width: 30px; height: 22px; border-radius: 5px; background: linear-gradient(135deg, #f6e7b0, #c9a95a); opacity: .9 }
+.cc-card-id { display: flex; flex-direction: column; gap: 2px }
+.cc-card-id small { font-size: 10px; text-transform: uppercase; letter-spacing: .08em; opacity: .7 }
+.cc-card-id span { font: 600 20px/1.2 ui-monospace, "SF Mono", Menlo, monospace; letter-spacing: .06em }
+.cc-field { display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 500; color: var(--hig-mute) }
+.cc-field input, .cc-field select, .cc-field textarea { font: 400 17px/1.3 var(--sys); color: var(--hig-ink); background: var(--bg-card); border: 0; box-shadow: var(--hig-ring); border-radius: 12px; min-height: 44px; padding: 10px 14px; -webkit-appearance: none; appearance: none }
+.cc-field select { background-image: linear-gradient(45deg, transparent 50%, var(--hig-mute) 50%), linear-gradient(135deg, var(--hig-mute) 50%, transparent 50%); background-position: calc(100% - 20px) 50%, calc(100% - 15px) 50%; background-size: 5px 5px; background-repeat: no-repeat }
+.cc-field textarea { resize: vertical }
+.cc-check { display: flex; gap: 10px; align-items: flex-start; font-size: 15px; background: var(--bg-card); box-shadow: var(--hig-ring); border-radius: 12px; padding: 12px 14px; min-height: 44px }
+.cc-check input { width: 20px; height: 20px; margin-top: 1px; accent-color: var(--hig-fill-tint); flex: none }
+.cc-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; width: 100%; min-height: 50px; border-radius: 999px; border: 0; background: var(--hig-fill-tint); color: #fff; font: 600 17px/1 var(--sys); cursor: pointer; transition: transform .16s var(--ease-spring), opacity .2s, background .2s; text-decoration: none }
+.cc-btn:hover { background: var(--hig-fill-tint-2) }
+.cc-btn:active { transform: scale(.97) }
+.cc-btn:disabled { background: var(--fill-2); color: var(--hig-mute); cursor: default; transform: none }
+.cc-btn.alt { background: var(--fill-3); color: var(--hig-tint) }
+.cc-btn.alt:hover { background: var(--fill-2) }
+.cc-btn.apple { background: #000; color: #fff }
+.cc-btn.apple svg { width: 15px; height: 18px; fill: currentColor; margin-top: -2px }
+@media (prefers-color-scheme: dark) { .cc-btn.apple { background: #fff; color: #000 } }
+.cc-btns { display: flex; flex-direction: column; gap: 10px; margin-top: 4px }
+.cc-fine { font-size: 12px; color: var(--hig-mute); text-align: center; margin: 0 }
+.cc-err { font-size: 13px; color: var(--ariya-bad); text-align: center; margin: 0 }
+.cc-spin::before { content: ""; display: inline-block; width: 14px; height: 14px; margin-right: 8px; vertical-align: -2px; border-radius: 50%; border: 2px solid currentColor; border-right-color: transparent; animation: cc-rot .8s linear infinite }
+@keyframes cc-rot { to { transform: rotate(360deg) } }
+.cc-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px }
+.cc-tags span { font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px; background: var(--fill-3); color: var(--hig-ink2) }
+.cc-tags .ok { background: var(--ariya-ok-bg); color: var(--ariya-ok) }
+.cc-tags .warn { background: var(--ariya-warn-bg); color: var(--ariya-warn) }
+.cc-list { display: flex; flex-direction: column; gap: 10px }
+.cc-opt { display: flex; align-items: center; gap: 12px; text-align: left; width: 100%; min-height: 64px; padding: 12px 14px; border-radius: 14px; border: 0; background: var(--bg-card); box-shadow: var(--hig-ring); color: inherit; font: inherit; cursor: pointer; transition: box-shadow .2s }
+.cc-opt.on { box-shadow: 0 0 0 2px var(--hig-fill-tint) }
+.cc-av { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; font: 600 13px/1 var(--sys); flex: none }
+.cc-av.sm { width: 34px; height: 34px; font-size: 12px }
+.cc-opt-t { display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0 }
+.cc-opt-t b { font-size: 16px; display: flex; align-items: center; gap: 6px }
+.cc-opt-t small { font-size: 13px; color: var(--hig-mute) }
+.cc-badge { font-style: normal; font-size: 11px; font-weight: 600; color: #fff; background: var(--hig-fill-tint); border-radius: 999px; padding: 2px 7px }
+.cc-radio { width: 22px; height: 22px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--sep-strong); flex: none; transition: box-shadow .2s }
+.cc-opt.on .cc-radio { box-shadow: inset 0 0 0 7px var(--hig-fill-tint) }
+.cc-who { display: flex; align-items: center; gap: 10px; margin-top: 10px }
+.cc-who > span:nth-child(2) { display: flex; flex-direction: column; flex: 1 }
+.cc-who b { font-size: 15px } .cc-who small { font-size: 13px; color: var(--hig-mute) }
+.cc-link { border: 0; background: none; color: var(--hig-tint); font: 500 15px var(--sys); min-height: 44px; padding: 0 4px; cursor: pointer }
+.cc-days { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px }
+.cc-days button { display: flex; flex-direction: column; align-items: center; gap: 2px; min-height: 58px; border-radius: 12px; border: 0; background: var(--bg-card); box-shadow: var(--hig-ring); color: inherit; font-family: var(--sys); cursor: pointer }
+.cc-days small { font-size: 12px; color: var(--hig-mute) } .cc-days b { font-size: 18px }
+.cc-days .on { background: var(--hig-fill-tint); color: #fff; box-shadow: none } .cc-days .on small { color: rgba(255, 255, 255, .8) }
+.cc-times { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px }
+.cc-times button { min-height: 44px; border-radius: 12px; border: 0; background: var(--bg-card); box-shadow: var(--hig-ring); color: var(--hig-ink); font: 500 15px var(--sys); cursor: pointer }
+.cc-times .on { box-shadow: 0 0 0 2px var(--hig-fill-tint); color: var(--hig-tint); font-weight: 600 }
+.cc-sum { background: var(--bg-card); box-shadow: var(--hig-ring); border-radius: 16px; padding: 4px 16px }
+.cc-sum > div { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: .5px solid var(--sep); font-size: 15px }
+.cc-sum > div:last-child { border-bottom: 0 }
+.cc-sum small { color: var(--hig-mute); font-size: 15px; flex: none } .cc-sum b { text-align: right; font-weight: 500 }
+.cc-sum .cc-due b { font-size: 20px; font-weight: 700 }
+.cc-sum .cc-due.big { flex-direction: column; align-items: flex-start; gap: 4px } .cc-sum .cc-due.big b { font-size: 34px; letter-spacing: -.02em }
+.cc-ok { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px; padding: 8px 0 4px }
+.cc-ok h1 { font-size: 26px } .cc-ok > small { color: var(--hig-mute); font: 500 12px ui-monospace, "SF Mono", Menlo, monospace; letter-spacing: .04em }
+.cc-ok p { margin: 4px 0 0; font-size: 15px; color: var(--ariya-ok); font-weight: 600 }
+.cc-tick { width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; background: var(--ariya-ok-500); color: #fff; margin-bottom: 6px; animation: cc-pop .5s var(--ease-spring) both }
+.cc-tick svg { width: 30px; height: 30px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round }
+@keyframes cc-pop { from { transform: scale(.6); opacity: 0 } to { transform: none; opacity: 1 } }
+.cc-ok-card { width: 100%; margin-top: 12px; text-align: left; border-radius: 16px; padding: 16px; background: linear-gradient(135deg, #3E5BD8, #1A2035 90%); color: #fff; display: flex; flex-direction: column; gap: 4px }
+.cc-ok-card b { font-size: 20px } .cc-ok-card > span { opacity: .85; font-size: 15px }
+.cc-ok-who { display: flex; align-items: center; gap: 10px; margin-top: 10px; padding-top: 10px; border-top: .5px solid rgba(255, 255, 255, .2); font-size: 13px; line-height: 1.35 }
+.cc-ok-who i { width: 30px; height: 30px; border-radius: 50%; background: rgba(255, 255, 255, .18); display: grid; place-items: center; font: 600 11px var(--sys); flex: none }
+.cc-foot { padding: 12px var(--cc-pad) calc(16px + env(safe-area-inset-bottom)); font-size: 11px; color: var(--hig-mute); text-align: center }
+@media (prefers-reduced-motion: reduce) { .cc-body, .cc-tick { animation: none } .cc-live i, .cc-ring { animation: none } .cc-btn { transition: none } }
+
+/* Staff console: the call transcript beside the caller's phone */
+.lc { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 24px; align-items: start }
+.lc-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 14px }
+.lc-scen { display: flex; gap: 8px; flex-wrap: wrap }
+.lc-tx { display: flex; flex-direction: column; gap: 10px; max-height: 560px; overflow-y: auto; padding: 4px 2px 8px }
+.lc-l { display: grid; grid-template-columns: 74px 1fr; gap: 10px; font-size: 14px; line-height: 1.45; animation: cc-in .3s var(--ease-ios) both }
+.lc-l > span { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .05em; color: var(--hig-mute); padding-top: 2px }
+.lc-l.anna > span { color: var(--hig-tint) }
+.lc-l.screen { font-size: 12.5px; color: var(--hig-mute) }
+.lc-l.screen p { background: var(--fill-4); border-radius: 8px; padding: 4px 10px; margin: 0; justify-self: start }
+.lc-l p { margin: 0 }
+.lc-phone { --pw: 340px; position: relative; width: var(--pw); aspect-ratio: 1350 / 2760; justify-self: center; filter: drop-shadow(0 30px 40px rgba(26, 40, 90, .22)) }
+.lc-scr { position: absolute; left: 5.33%; top: 2.5%; width: 89.34%; height: 95%; border-radius: calc(var(--pw) * .135); overflow: hidden; background: var(--bg); display: flex; flex-direction: column }
+.lc-sb { display: flex; justify-content: space-between; align-items: center; padding: 14px 26px 4px; font: 600 13px var(--sys); color: var(--hig-ink); flex: none }
+.lc-sb .pill { background: #2DB36F; color: #fff; border-radius: 999px; padding: 2px 9px; font: 600 12px var(--sys); font-variant-numeric: tabular-nums }
+.lc-scr > .cc { flex: 1; min-height: 0; overflow-y: auto }
+.lc-bez { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none }
+.lc-sms { position: absolute; left: 7%; right: 7%; top: 7%; z-index: 3; background: var(--mat-thick); -webkit-backdrop-filter: blur(24px); backdrop-filter: blur(24px); border-radius: 18px; padding: 10px 12px; box-shadow: 0 10px 30px -10px rgba(0, 0, 0, .35); font-size: 12.5px; line-height: 1.35; animation: lc-drop .5s var(--ease-spring) both; cursor: pointer; text-align: left; border: 0; color: var(--hig-ink); font-family: var(--sys) }
+.lc-sms b { display: block; font-size: 13px }
+.lc-sms u { color: var(--hig-tint); text-decoration: none }
+@keyframes lc-drop { from { transform: translateY(-30px); opacity: 0 } to { transform: none; opacity: 1 } }
+.lc-call { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; background: linear-gradient(180deg, #2a3150, #10131f); color: #fff; text-align: center }
+.lc-call b { font-size: 22px; font-weight: 600 } .lc-call small { opacity: .7 }
+.lc-out { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px }
+@media (max-width: 1100px) { .lc { grid-template-columns: 1fr } .lc-phone { --pw: min(320px, 86vw) } }
+@media (prefers-reduced-motion: reduce) { .lc-l, .lc-sms { animation: none } }
+/* the screen's main action stays in reach at the bottom */
+.cc-stack > .cc-btn:last-child, .cc-btns { position: sticky; bottom: 0; z-index: 1; box-shadow: 0 -18px 18px -4px var(--bg) }
+.cc-btns { background: var(--bg); padding-top: 6px; margin-bottom: -4px }
+.cc-embed .cc-foot { display: none }
+.cc-opt-t b { flex-wrap: wrap }
+.lc-sb .lc-sig { display: inline-flex; gap: 2px; align-items: flex-end; height: 11px } .lc-sb .lc-sig i { width: 3px; background: currentColor; border-radius: 1px }
+.lc-sb .lc-bat { width: 22px; height: 11px; border-radius: 3px; border: 1.2px solid currentColor; opacity: .9; position: relative } .lc-sb .lc-bat::after { content: ""; position: absolute; inset: 1.5px 5px 1.5px 1.5px; background: currentColor; border-radius: 1px }

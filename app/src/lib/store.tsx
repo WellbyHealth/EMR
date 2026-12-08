@@ -115,6 +115,18 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     return () => { window.clearTimeout(t); window.removeEventListener("pagehide", flush); };
   }, [data, specialty]);
 
+  // Another tab changed this practice (a caller's page from a link Anna texted, open next to the staff app):
+  // pick up its copy so both stay in step. Writing the same value back doesn't fire another event.
+  useEffect(() => {
+    if (!specialty) return;
+    const on = (e: StorageEvent) => {
+      if (e.key !== keyFor(specialty) || !e.newValue) return;
+      try { setData((JSON.parse(e.newValue) as { data: PracticeData }).data); } catch {}
+    };
+    window.addEventListener("storage", on);
+    return () => window.removeEventListener("storage", on);
+  }, [specialty]);
+
   const setSpecialty = useCallback((s: SpecialtyId) => {
     const { data: d, specialty: cur } = latest.current;
     if (d && cur) try { localStorage.setItem(keyFor(cur), JSON.stringify({ day: new Date().toDateString(), data: d })); } catch {}
