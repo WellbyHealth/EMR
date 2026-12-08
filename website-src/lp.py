@@ -424,13 +424,13 @@ def proof():
             f'<div class="lp-vcell">{chart()}</div><p class="lp-cta"><a class="lbtn ol" href="/demo">Book a demo{ARROW}</a></p></div></section>')
 
 # Closing band painting (FLORA, same golden-hour style as the old lake valley). Dec 8: Big Sur, California, at Yaniv's request.
-CLOSE_ART = "bigsur"
+CLOSE_ART = "ca-malibu"  # Dec 8: pastel Malibu watercolor (was the golden-hour Big Sur)
 
 def close(h="Run tomorrow's clinic day on Arrow.", a=CLOSE_ART):
     # Fernand-style closing band: centred two-tone head, two buttons, a painted golden-hour landscape fading up from white.
     return f'''<section class="lp lp-close"><div class="frame"><h2>{E(h)}</h2>
 <p class="lc-btns"><a class="fb fb-dark" href="/demo">Book a demo{ARROW}</a><a class="fb fb-white" href="/trial">Start 14-day free trial</a></p></div>
-<div class="lc-art" aria-hidden="true"><img src="/img/land/{a}-1200.webp" srcset="/img/land/{a}-1200.webp 1200w, /img/land/{a}-2400.webp 2400w, /img/land/{a}-3168.webp 3168w" sizes="100vw" width="3168" height="1344" alt="" loading="lazy" decoding="async"></div></section>'''
+<div class="lc-art" aria-hidden="true"><img src="/img/land/{a}-1800.webp" srcset="/img/land/{a}-960.webp 960w, /img/land/{a}-1800.webp 1800w, /img/land/{a}-2400.webp 2400w" sizes="100vw" width="2400" height="1600" alt="" loading="lazy" decoding="async"></div></section>'''
 
 def faq(items):
     return f'''<section class="lp lp-faq"><div class="sx-sec sx-faq"><h2>Questions</h2><div class="faq">{items}</div></div></section>'''
@@ -603,8 +603,8 @@ def manifesto():
         ws = big.split()
         words = " ".join(f'<span style="--i:{k}">{E(w)}</span>' for k, w in enumerate(ws))
         beats += f'<div class="mf-b" data-mf style="--n:{len(ws)}"><h2 class="mf-s">{words}</h2><p class="mf-p">{E(para)}</p></div>'
-    ph = ('<figure class="mf-ph"><img src="/img/land/meadow-960.webp" srcset="/img/land/meadow-960.webp 960w, /img/land/meadow-1800.webp 1800w" '
-          'sizes="(max-width: 900px) 100vw, 880px" width="1800" height="1237" alt="A soft meadow of wildflowers in morning light" loading="lazy" decoding="async"></figure>')
+    ph = ('<figure class="mf-ph"><img src="/img/land/il-galilee-960.webp" srcset="/img/land/il-galilee-960.webp 960w, /img/land/il-galilee-1800.webp 1800w" '
+          'sizes="(max-width: 900px) 100vw, 880px" width="1800" height="1200" alt="A watercolor of the Sea of Galilee with spring wildflowers" loading="lazy" decoding="async"></figure>')
     return (f'<section class="mf" aria-label="Why we built Arrow"><div class="mf-w"><p class="mf-eye">Why we built Arrow</p>{ph}{beats}'
             '<p class="mf-sig">The Arrow AI team</p>'
             '<div class="mf-cta"><p>See Arrow on your own workflows in a short live walkthrough.</p>'
