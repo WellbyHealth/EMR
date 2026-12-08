@@ -178,7 +178,7 @@ def chat_kb(BRAND, CATEGORIES, SPECIALTIES, POSTS):
         (["save", "roi", "return", "worth it", "tools", "stack", "replace"], "Most practices run 15 or more tools. The ROI calculator adds up your current tools and time, and estimates what changes on one platform.", [("ROI calculator", "/roi"), ("Replace your stack", "/replace-your-stack")]),
         (["telehealth", "video", "virtual"], "Telehealth video is built in, from the schedule and the patient portal.", [("Platform", "/platform")]),
         (["mobile", "ipad", "app", "phone app", "tablet"], f"{BRAND} works on desktop, iPad and phone, so you can chart, message and approve bills from anywhere.", [("Try the demo", "/try")]),
-        (["who are you", "company", "founder", "about"], f"{BRAND} is building one AI-native platform to replace the 15-tool stack practices run on today.", [("Company", "/company")]),
+        (["who are you", "company", "founder", "about"], f"{BRAND} is the AI operating system for medical practices: one platform in place of the 15-tool stack practices run on today.", [("Company", "/company")]),
     ]
     spec = [s for s in SPECIALTIES]
     return {"kb": [{"k": k, "a": a, "l": l} for k, a, l in kb],
