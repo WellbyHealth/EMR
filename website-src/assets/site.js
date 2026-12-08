@@ -937,10 +937,15 @@ document.querySelectorAll('[data-agents]').forEach(el => {
   cs.forEach(function(c){ io.observe(c); });
 })();
 
-// The whole clinic day: reveal the matched rows once the timeline scrolls into view.
-(function(){var w=document.querySelector('[data-dy]');if(!w)return;
-  if(!('IntersectionObserver' in window)){w.classList.add('on');return;}
-  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){w.classList.add('on');io.disconnect();}});},{threshold:.12});io.observe(w);})();
-(function(){var w=document.querySelector('[data-dy]');if(!w)return;w.classList.add('dj');w.dataset.side='l';
-  w.querySelectorAll('.dy-seg button').forEach(function(b){b.addEventListener('click',function(){w.dataset.side=b.dataset.side;
-    w.querySelectorAll('.dy-seg button').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});});});})();
+// Hero view tabs: switch the app window (and the phone) between the platform's real screens.
+(function(){var t=document.querySelector('[data-hz]');if(!t)return;
+  var tabs=[].slice.call(t.querySelectorAll('[role=tab]')),cap=document.querySelector('.hz-cap');
+  function pick(b,focus){tabs.forEach(function(x){var on=x===b,k=x.id.slice(4);x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;
+      document.getElementById('hzp-'+k).hidden=!on;var m=document.querySelector('.hz-pm[data-for="'+k+'"]');if(m)m.hidden=!on;});
+    if(cap)cap.textContent=b.dataset.cap;if(focus)b.focus();
+    if(b.scrollIntoView&&t.scrollWidth>t.clientWidth)b.scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'});}
+  tabs.forEach(function(b,i){b.addEventListener('click',function(){pick(b);});
+    b.addEventListener('keydown',function(e){var j=e.key==='ArrowRight'?i+1:e.key==='ArrowLeft'?i-1:e.key==='Home'?0:e.key==='End'?tabs.length-1:null;
+      if(j===null)return;e.preventDefault();pick(tabs[(j+tabs.length)%tabs.length],true);});});
+  // warm the other views once the page has loaded so switching is instant
+  window.addEventListener('load',function(){setTimeout(function(){document.querySelectorAll('.hz-p img,.hz-pm img').forEach(function(i){i.loading='eager';});},1200);});})();
