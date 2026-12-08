@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { PageHead } from "@/components/ui";
 import { useStore } from "@/lib/store";
+import { usePlaidStatus } from "@/components/Bank";
 
 const ROWS: { area: string; now: string; live: string; needs: string }[] = [
   { area: "AI scribe, Ask Anna, inbox drafts, booking agent", now: "Live Claude calls when an API key is set, canned answers otherwise", live: "Same, with a BAA-covered AI provider and audit logging", needs: "Anthropic or Vercel AI Gateway key; BAA for PHI" },
@@ -14,7 +15,8 @@ const ROWS: { area: string; now: string; live: string; needs: string }[] = [
   { area: "Supplement dispensing", now: "Simulated orders, autoship, margin", live: "Drop-ship catalog with practitioner pricing", needs: "Fullscript or Wellevate partnership, or own fulfillment" },
   { area: "Texts, email, calls, voicemail", now: "Simulated; nothing leaves the app", live: "Two-way SMS, email, VoIP numbers, voice agent", needs: "Twilio (or Telnyx) with 10DLC registration, email domain setup" },
   { area: "Partner booking API", now: "Simulated request and response", live: "Public API with keys, rate limits, and partner terms", needs: "API design review, partner agreements" },
-  { area: "Bank accounts, bills, cards", now: "Sample balances, bills, and card spend", live: "Bank feeds, bill pay, corporate cards", needs: "Banking partner or Ramp/Plaid integration; Ramp sign-in expired" },
+  { area: "Bank accounts and bank feeds", now: "Plaid: Connect a bank in Ops & finance opens Plaid Link (sandbox) when keys are set, then balances and transactions sync and reconcile against Stripe payouts, insurance deposits and bills. Sample accounts otherwise", live: "Same, on Plaid production, with transactions kept in Arrow's database and a webhook for new transactions", needs: "PLAID_CLIENT_ID and PLAID_SECRET (sandbox) in Vercel; production access from Plaid, then PLAID_ENV=production and ARROW_PLAID_LIVE=true" },
+  { area: "Bill pay and cards", now: "Sample bills and card spend", live: "Bill pay, corporate cards", needs: "Bill pay partner, card program (for example Ramp)" },
   { area: "Users and security", now: "No login, single demo user", live: "SSO, roles, MFA, audit trail, break-glass access", needs: "Auth provider choice (e.g. WorkOS, Clerk)" },
 ];
 
@@ -23,6 +25,7 @@ export default function Settings() {
   const [pay, setPay] = useState<{ mode: string; reason: string } | null>(null);
   const { reset, toast, data } = useStore();
   const [confirmReset, setConfirmReset] = useState(false);
+  const plaid = usePlaidStatus();
   useEffect(() => {
     fetch("/api/ai").then((r) => r.json()).then(setAi).catch(() => setAi({ live: false, model: null }));
     fetch("/api/stripe").then((r) => r.json()).then(setPay).catch(() => setPay({ mode: "off", reason: "Couldn't reach the payments service." }));
@@ -37,6 +40,10 @@ export default function Settings() {
       <div className="card row sb wrap">
         <div><div className="b">Payments status</div><div className="small muted">{pay ? pay.reason : "Checking…"}</div></div>
         <span className={`pill ${pay?.mode === "test" ? "ok" : ""}`}>{pay?.mode === "test" ? "Stripe test mode" : "Simulated"}</span>
+      </div>
+      <div className="card row sb wrap">
+        <div><div className="b">Bank feeds status</div><div className="small muted">{plaid ? plaid.reason : "Checking…"}</div></div>
+        <span className={`pill ${plaid && plaid.mode !== "off" ? "ok" : ""}`}>{plaid?.mode === "sandbox" ? "Plaid sandbox" : plaid?.mode === "production" ? "Plaid live" : "Sample banks"}</span>
       </div>
       <div className="card row sb wrap">
         <div><div className="b">Sample data</div><div className="small muted">{data.practice} is fictional. Your changes are kept in this browser and roll forward each day. Reset to start the demo fresh.</div></div>

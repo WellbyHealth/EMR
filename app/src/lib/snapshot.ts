@@ -1,3 +1,4 @@
+import { reconcile } from "./bankfeed";
 import { SPECIALTIES } from "./specialties";
 import { date, isToday, money, time } from "./format";
 import type { PracticeData } from "./types";
@@ -62,6 +63,11 @@ export function snapshot(d: PracticeData): string {
   lines.push(`DISPENSARY: ${d.orders.length} orders, ${money(sum(d.orders.filter((o) => o.status !== "recommended").map((o) => o.total)))} sold. Low stock: ${d.products.filter((p) => p.stock < 10).map((p) => `${p.name} (${p.stock})`).join(", ") || "none"}`);
 
   lines.push(`\nFINANCE: bank ${d.accounts.map((a) => `${a.name} ${money(a.balance)}`).join(", ")}.`);
+  {
+    const r = [...reconcile(d).entries()];
+    const review = r.filter(([, x]) => x.status === "review").map(([id, x]) => { const t = d.bankTxns!.find((y) => y.id === id)!; return `${t.name} ${t.amount > 0 ? "+" : "-"}${money(Math.abs(t.amount), true)} (${x.hint})`; });
+    if (r.length) lines.push(`Bank feed (Plaid): ${r.length} lines in 30 days, ${r.filter(([, x]) => x.status !== "review").length} reconciled to payouts, remits and bills. Needs review: ${review.join("; ") || "none"}.`);
+  }
   lines.push(`Bills: ${d.bills.map((b) => `${b.vendor} ${money(b.amount, true)} due ${date(b.due)} (${b.status})`).join("; ")}`);
   lines.push(`Card spend last 12 txns ${money(sum(d.spend.map((s) => s.amount)), true)}, ${d.spend.filter((s) => !s.receipt).length} missing receipts.`);
   return lines.join("\n");
