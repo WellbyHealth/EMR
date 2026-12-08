@@ -145,7 +145,7 @@ def footer():
 <div><h2 class="fh">Resources</h2><ul><li><a href="/blog">Blog</a></li><li><a href="/compare">Compare</a></li><li><a href="/roi">ROI calculator</a></li><li><a href="/replace-your-stack">What it replaces</a></li><li><a href="/try">Interactive demo</a></li><li><a href="/customers">Sample stories</a></li><li><a href="/releases">Release notes</a></li></ul></div>
 <div><h2 class="fh">Contact</h2><ul><li><a href="/demo">Book a demo</a></li><li><a href="/pricing">Pricing</a></li><li><a href="/trial">14-day free trial</a></li><li><a href="/company#contact">Contact us</a></li><li><a href="/company">About</a></li><li><a href="/security">Security and HIPAA</a></li></ul></div>
 <div class="legal"><span>© 2026 {BRAND}. Product screens show sample data. <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></span><span>HIPAA compliant · BAA with every practice</span></div>
-</div></footer>'''
+</div><div class="ftr-word" aria-hidden="true">{logo_html()}</div></footer>'''
 
 import hashlib
 def V(name):
@@ -324,8 +324,12 @@ def player(scenes, label="Product walkthrough", real=False, device=False, slug=N
     sc = "".join(f'<div class="scene" data-cap="{E(cap)}">{scr(k)}</div>' for k, cap in scenes)
     return f'''<div class="player" aria-label="{E(label)}"><div class="screen">{sc}</div><div class="pbar"><button type="button" aria-label="Play walkthrough"></button><span class="pcap"></span><span class="ptrack"><i></i></span></div></div>'''
 
-def ctaband(h="Run tomorrow's clinic day on Arrow.", p=None):
-    return lp.close(h)
+# Closing-band paintings by section (Dec 8, Yaniv: "use them all in different places").
+# Home: Big Sur. Platform: Yosemite. Specialties: wine country. Blog: Judean Hills. Compare: Carmel coast. Everything else: Sea of Galilee.
+CLOSE_ART = {"platform": "yosemite", "specialties": "wine", "blog": "judean", "compare": "carmel", "page": "galilee"}
+
+def ctaband(h="Run tomorrow's clinic day on Arrow.", p=None, art="page"):
+    return lp.close(h, CLOSE_ART.get(art, art))
 
 def spec_screen(s):
     if s["slug"] == "asc": return "surgery"
@@ -467,7 +471,7 @@ def category(c):
 <section class="sx-sec"><div class="sx-head"><h2>On the same patient record</h2><p>{E(name)} shares one chart with the rest of Arrow, so nothing is typed twice.</p></div>
 <div class="sx-grid">{others}</div></section>
 {cat_guides(slug)}<section class="sx-sec sx-faq"><h2>{E(name)} questions</h2><div class="faq">{faq}</div></section>
-{ctaband(CAT_CLOSE[slug])}'''
+{ctaband(CAT_CLOSE[slug], art="platform")}'''
     t, d = CAT_SEO[slug]
     page(f"/platform/{slug}", f"{t} | {BRAND}", body, d, ld=[app_ld(f"{BRAND} {name}", d, f"/platform/{slug}", [f[0] for f in c["features"]], t)],
          crumbs=[("Platform", "/platform"), (name, f"/platform/{slug}")], priority=0.9)
@@ -496,7 +500,7 @@ def platform_index():
     body = f'''<section class="sx-hero"><div class="sx-hc"><p class="sx-eye">Platform</p><h1 class="sx-h1">One platform for the whole practice</h1><p class="sx-sub">Six products that would each be a company on their own, built as one.</p><p class="sx-btns"><a class="lbtn" href="/demo">Book a demo{lp.ARROW}</a><a class="sx-ghost" href="/trial">Start 14-day free trial</a></p></div><div class="sx-stage sx-photo">{land("bigsur", eager=True)}{screen("owner", "(max-width: 900px) 94vw, 1100px", "win")}</div></section>
 {lp.newgrid("cards")}{lp.integrate()}
 {layers("Six products, one patient record.", "Each one could stand alone. Here they share the chart, so a visit, its claim and the follow-up text are never typed twice.")}{fullplat.section(sec="fp fp-band")}
-<section class="band"><div class="wrap"><div class="grid g3">{"".join(f'<a class="catcard c-{c["slug"]}" href="/platform/{c["slug"]}"><h3>{E(c["name"])}</h3><p>{E(c["short"])}</p><ul class="small" style="margin:0;padding-left:18px;color:var(--ink2)">{"".join(f"<li>{E(f[0])}</li>" for f in c["features"])}</ul><span class="arrow">See features</span></a>' for c in CATEGORIES)}</div></div></section>{ctaband()}'''
+<section class="band"><div class="wrap"><div class="grid g3">{"".join(f'<a class="catcard c-{c["slug"]}" href="/platform/{c["slug"]}"><h3>{E(c["name"])}</h3><p>{E(c["short"])}</p><ul class="small" style="margin:0;padding-left:18px;color:var(--ink2)">{"".join(f"<li>{E(f[0])}</li>" for f in c["features"])}</ul><span class="arrow">See features</span></a>' for c in CATEGORIES)}</div></div></section>{ctaband(art="platform")}'''
     page("/platform", f"All-in-one medical practice software platform | {BRAND}", body, "One platform for the whole medical practice: AI EHR and scribe, billing and RCM, patient CRM, e-prescribing and dispensing, ops and finance, and an AI assistant.",
          ld=[app_ld(BRAND, TAGLINE, "/platform", [c["name"] for c in CATEGORIES])], crumbs=[("Platform", "/platform")], priority=0.9)
 
@@ -557,7 +561,7 @@ def specialty(s):
 <section class="sx-sec"><div class="sx-head"><h2>Guides for {E(s["name"].lower() if s["slug"]!="ent" else s["name"])} practices</h2></div><div class="pgrid">{"".join(post_card(p) for p in spec_posts(s))}</div></section>
 <section class="sx-sec sx-faq"><h2>{E(s["name"])} software FAQ</h2><div class="faq">{spec_faq(s)}</div></section>
 <section class="sx-sec"><div class="sx-head"><h2>Related specialties</h2></div><div class="chips">{"".join(f'<a class="chip" href="/specialties/{x["slug"]}">{E(x["name"])}</a>' for x in rel)}<a class="chip more" href="/specialties">All {len(SPECIALTIES)} specialties</a></div></section>
-{ctaband(f"See {BRAND} for {s['name'].lower()}.")}'''
+{ctaband(f"See {BRAND} for {s['name'].lower()}.", art="specialties")}'''
     nm = s["name"]
     ttl = f"{s['h1'] if s.get('h1') else nm + ' EHR and practice software'} | {BRAND}"
     if len(ttl) > 60: ttl = f"{nm} EHR software | {BRAND}"
@@ -570,7 +574,7 @@ def specialties_index():
     for g in GROUPS:
         items = [s for s in SPECIALTIES if s["group"] == g]
         secs += f'<section class="band {"cream" if GROUPS.index(g)%2 else ""}"><div class="wrap"><h2 style="font-size:clamp(28px,3vw,40px)">{E(g)}</h2><div style="margin-top:24px">{spec_tiles(items)}</div></div></section>'
-    body = f'''<section class="sx-hero sx-hero-solo"><div class="sx-hc"><p class="sx-eye">Specialties</p><h1 class="sx-h1">Software for {len(SPECIALTIES)} specialties</h1><p class="sx-sub">From primary care and cardiology to dental offices, surgery centers, med spas, functional medicine and veterinary clinics. Licensed and cash-pay practices run on the same platform, with templates and workflows for each.</p><p class="sx-btns"><a class="lbtn" href="/demo">Book a demo{lp.ARROW}</a><a class="sx-ghost" href="/trial">Start 14-day free trial</a></p></div></section>{secs}{ctaband()}'''
+    body = f'''<section class="sx-hero sx-hero-solo"><div class="sx-hc"><p class="sx-eye">Specialties</p><h1 class="sx-h1">Software for {len(SPECIALTIES)} specialties</h1><p class="sx-sub">From primary care and cardiology to dental offices, surgery centers, med spas, functional medicine and veterinary clinics. Licensed and cash-pay practices run on the same platform, with templates and workflows for each.</p><p class="sx-btns"><a class="lbtn" href="/demo">Book a demo{lp.ARROW}</a><a class="sx-ghost" href="/trial">Start 14-day free trial</a></p></div></section>{secs}{ctaband(art="specialties")}'''
     page("/specialties", f"EHR and practice software for every specialty | {BRAND}", body, f"Practice management and EHR software for {len(SPECIALTIES)} specialties, from primary care, cardiology, dental and surgery centers to med spas, functional medicine and veterinary clinics.", crumbs=[("Specialties", "/specialties")], priority=0.9)
 
 def demo_page():
@@ -790,7 +794,7 @@ def blog_index():
     feat, rest = posts[0], posts[1:]
     body = f'''<section class="sx-hero sx-hero-solo"><div class="sx-hc"><p class="sx-eye">Blog</p><h1 class="sx-h1">The {BRAND} blog</h1><p class="sx-sub">Practical guides for practice owners and managers on running a modern medical practice: clinical AI, billing, patient engagement, cash-pay revenue and switching software.</p></div></section>
 <section class="band"><div class="wrap"><a class="pfeat" href="/blog/{feat["slug"]}"><div class="pimg">{post_art(feat, "(max-width: 760px) 92vw, 640px")}</div><div class="pbody"><span class="ptag">{E(feat["tag"])}</span><h2>{E(feat["title"])}</h2><p class="lead">{E(feat["desc"])}</p><span class="pmeta">{_d(feat["date"])} · {feat["minutes"]} min read</span></div></a>
-<div class="pgrid" style="margin-top:28px">{"".join(post_card(p) for p in rest)}</div></div></section>{ctaband()}'''
+<div class="pgrid" style="margin-top:28px">{"".join(post_card(p) for p in rest)}</div></div></section>{ctaband(art="blog")}'''
     ld = {"@context": "https://schema.org", "@type": "Blog", "name": f"{BRAND} blog", "url": SITE + "/blog", "publisher": {"@id": SITE + "/#org"},
           "blogPost": [{"@type": "BlogPosting", "headline": p["title"], "url": f"{SITE}/blog/{p['slug']}", "datePublished": p["date"]} for p in posts]}
     page("/blog", f"Blog: guides for running a modern medical practice | {BRAND}", body, "Practical guides for practice owners on clinical AI, AI scribes, billing and denials, patient texting, cash-pay revenue, agentic scheduling and switching EHRs.", ld=[ld], crumbs=[("Blog", "/blog")], priority=0.8, lastmod=posts[0]["updated"])
@@ -813,7 +817,7 @@ def blog_post(p):
 <div class="wrap post-grid"><aside class="toc" aria-label="On this page"><b>On this page</b><ol>{"".join(f'<li><a href="#{a}">{E(t)}</a></li>' for a, t in toc)}</ol>
 <div class="toc-cta"><b>See it on your workflows</b><p>Book a 30-minute live walkthrough.</p><a class="btn btn-cta" href="/demo">Book a demo</a></div></aside>
 <div class="prose">{content}<div class="post-foot"><b>Related products</b><div class="chips" style="margin-top:12px">{prods}</div></div></div></div></article>
-<section class="band cream"><div class="wrap"><h2>Keep reading</h2><div class="pgrid" style="margin-top:28px">{"".join(post_card(q) for q in rel_posts)}</div></div></section>{ctaband()}'''
+<section class="band cream"><div class="wrap"><h2>Keep reading</h2><div class="pgrid" style="margin-top:28px">{"".join(post_card(q) for q in rel_posts)}</div></div></section>{ctaband(art="blog")}'''
     ld = {"@context": "https://schema.org", "@type": "BlogPosting", "headline": p["title"], "description": p["desc"], "image": [hero],
           "datePublished": p["date"], "dateModified": p["updated"], "wordCount": words, "articleSection": p["tag"],
           "author": {"@type": "Organization", "name": f"{BRAND} team", "url": SITE + "/company"}, "publisher": {"@id": SITE + "/#org"},

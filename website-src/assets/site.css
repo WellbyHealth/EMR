@@ -4061,3 +4061,10 @@ main .lbtn:hover,main .btn-cta:hover,.btn-cta:hover,.lbtn:hover,.fb-blue:hover{b
   .lz-card.c1{top:3%}.lz-card.c2{top:27%}.lz-card.c3{top:50%}.lz-card.c4{top:72%}
 }
 @media(max-width:900px){.lh-h1 .ln{display:block}}
+
+/* Footer sign-off: the ARROW wordmark, edge to edge at the very bottom (Dec 8). */
+.ftr-word{max-width:1248px;margin:0 auto;padding:8px 24px 0;line-height:0;color:#1A2035;overflow:hidden;
+  -webkit-mask-image:linear-gradient(180deg,#000 30%,rgba(0,0,0,.12));mask-image:linear-gradient(180deg,#000 30%,rgba(0,0,0,.12))}
+.ftr-word svg{display:block;width:100%;height:auto;margin-bottom:-2.2%}
+.ftr .legal{padding-bottom:32px}
+@media (max-width:760px){.ftr-word{padding:4px 20px 0}}

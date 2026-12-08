@@ -345,4 +345,4 @@ def page_body(screen, land, ctaband):
 <section class="sx-sec rx-sec"><div class="sx-head"><h2>What it does</h2><p>Everything here is in the Arrow app today. Live phone lines are on the way.</p></div>
 <div class="rx-grid">{feats}</div></section>
 <section class="sx-sec sx-faq"><h2>AI receptionist questions</h2><div class="faq">{faq_html}</div></section>
-{ctaband("Hear Anna answer your practice line.")}''')
+{ctaband("Hear Anna answer your practice line.", art="platform")}''')
