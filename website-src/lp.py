@@ -476,12 +476,12 @@ def lhero():
     cards = [
         # One patient, one day: five jobs Arrow did for Mateo, in order. (class, target point on the stage in %, card):
         # each card points at the part of the chart or phone it changed.
-        ("c1", "23.5,25.9", job("7:52 AM", "Anna, AI receptionist", "Call answered, visit booked", "Checked his Cigna plan and booked a new patient visit for 1:40 PM.",
+        ("c1", "2,27.5", job("7:52 AM", "Anna, AI receptionist", "Call answered, visit booked", "Checked his Cigna plan and booked a new patient visit for 1:40 PM.",
               who("mateo", "Mateo Reyes", "62 · New patient"))),
-        ("c2", "33.3,40", job("1:52 PM", "AI scribe", "Visit note drafted", "Written from the visit recording. Dr. Moreno reviewed and signed.")),
-        ("c3", "39.3,44.7", job("1:58 PM", "Claims agent", "Claim sent", '<code>99204</code> <code>M54.50</code> Eligibility active.')),
-        ("c4", "53.1,32.3", job("2:01 PM", "Payments", "$40 copay collected", "Tap to Pay at checkout, posted to his account.")),
-        ("c5", "91.1,54.6", job("6:00 PM", "Owner brief", "Day closed", "38 visits, $12,480 collected, 2 denials fixed. Bank feed reconciled.")),
+        ("c2", "34.6,39.2", job("1:52 PM", "AI scribe", "Visit note drafted", "Written from the visit recording. Dr. Moreno reviewed and signed.")),
+        ("c3", "2,46.9", job("1:58 PM", "Claims agent", "Claim sent", '<code>99204</code> <code>M54.50</code> Eligibility active.')),
+        ("c4", "2,50.2", job("2:01 PM", "Payments", "$40 copay collected", "Tap to Pay at checkout, posted to the practice's books.")),
+        ("c5", "100.1,51.4", job("6:00 PM", "Owner brief", "Day closed", "38 visits, $12,480 collected, 2 denials fixed. Bank feed reconciled.")),
     ]
     cs = ('<div class="lz-list" role="list" aria-label="One patient, one day: five jobs Arrow did"><p class="lz-what" aria-hidden="true">One patient, one day</p>'
           + "".join(f'<div class="lz-card {k}" role="listitem" data-to="{t}">{c}</div>' for k, t, c in cards) + '</div><svg class="lz-lines" aria-hidden="true"></svg>')
