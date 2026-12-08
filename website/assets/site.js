@@ -693,7 +693,7 @@ document.querySelectorAll('[data-agents]').forEach(el => {
     var sbt = q('[data-sbt]'); if (sbt) sbt.textContent = c.time.split(' ')[0];
     tx.innerHTML = '<li class="ac-hint">Press play to hear Anna take this call.</li>';
     steps.forEach(function(li){ li.className = ''; });
-    root.classList.remove('booked');
+    root.classList.remove('booked', 'cap-on'); root.removeAttribute('data-cc');
     q('[data-oi]').innerHTML = ICONS[c.icon]; q('[data-ot]').textContent = c.toast; q('[data-od]').textContent = c.result;
     label();
   }
@@ -729,6 +729,9 @@ document.querySelectorAll('[data-agents]').forEach(el => {
     var line = lines[st.i], li = document.createElement('li');
     var h = tx.querySelector('.ac-hint'); if (h) h.remove();
     li.className = line[0]; li.textContent = line[2]; tx.appendChild(li); while (tx.children.length > 6) tx.removeChild(tx.firstChild);
+    // A call where Anna texts a link: the phone shows the page the caller opened, with the call as captions over it.
+    if (line[5]) root.setAttribute('data-cc', line[5]);
+    if (line[0] !== 'f' && q('[data-capt]')) { q('[data-capw]').textContent = line[0] === 'a' ? 'Anna' : CALLS[st.sel].who.split(' ')[0]; q('[data-capt]').textContent = line[2]; root.classList.add('cap-on'); }
     mark(line[1]); if (line[3]) root.classList.add('booked');
     st.i++; say(line, next);
   }

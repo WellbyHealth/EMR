@@ -41,18 +41,24 @@ CALLS = [
         ("p", 1, "Perfect, thanks."),
         ("f", 3, "Summary and transcript filed on Dan Ruiz's timeline."),
     ]),
-    dict(kind="New patient booking", who="Priya Raman", time="7:12 am", icon="user", toast="New patient booked", cap="A first-time caller books a new patient visit.", lines=[
+    dict(kind="New patient booking", who="Priya Raman", time="7:12 am", icon="user", toast="New patient booked", cap="Anna texts a link, and the caller books on her phone mid-call.", lines=[
         ("a", 0, f"Thanks for calling {PRACTICE}. This is Anna, the practice's AI assistant. How can I help?"),
         ("p", 0, "Hi, I'm new. I'd like to see someone about headaches I keep getting."),
-        ("a", 0, "I can help with that. What's your full name and date of birth?"),
-        ("p", 0, "Priya Raman, June 12th, 1990."),
-        ("a", 1, "Thanks, Priya. Which insurance do you have?"),
-        ("p", 1, "Aetna, through work."),
-        ("a", 1, "Dr. Patel has a new patient visit this Friday at 10:15. Would you like it?"),
-        ("p", 1, "Yes, please."),
-        ("a", 1, "You're booked for Friday at 10:15. I'm texting you a link to your intake forms now.", "t"),
-        ("f", 3, "New patient record, summary and transcript filed for Priya Raman."),
-    ]),
+        ("a", 1, "I can help with that. I just texted you a secure link, so you can follow along on your phone while we talk."),
+        ("p", 1, "Oh, okay. Got it, I'm opening it now."),
+        ("a", 1, "Great, you're connected. Pop in your insurance on screen, and I'll check your coverage as soon as it's in."),
+        ("p", 1, "Okay. Aetna, through work. That's in."),
+        ("a", 1, "Good news. You're in network, and a new patient visit is a $25 copay. Dr. Patel has the earliest opening, this Friday morning."),
+        ("p", 1, "Dr. Patel sounds good."),
+        ("a", 1, "Dr. Patel has Friday at 9:30, 10:15 or 11:00."),
+        ("p", 1, "10:15 works."),
+        ("a", 1, "Here's your visit: Friday at 10:15 with Dr. Patel, and a $25 copay. Tap Book appointment when it looks right."),
+        ("p", 1, "Okay, done.", "t"),
+        ("a", 1, "You're booked, Priya. Your confirmation is on screen, and I've texted it to you too. Please bring your insurance card on Friday."),
+        ("f", 3, "New patient record, booking and transcript filed for Priya Raman."),
+    ],
+        # What Priya's phone shows from each line on: the page Anna texted, stepping along with the call.
+        cc=[None, None, "sms", "connected", "insurance", "insurance-fill", "provider", "provider-pick", "time", "time-pick", "review", "booked", "booked", None]),
     dict(kind="Billing question and payment", who="Mateo Reyes", time="6:05 pm", icon="card", toast="Payment link sent", cap="A patient asks about a bill and pays it by text.", lines=[
         ("a", 0, f"Thanks for calling {PRACTICE}. This is Anna, the practice's AI assistant. How can I help?"),
         ("p", 0, "I got a bill from you and I'm not sure what it's for."),
@@ -173,7 +179,7 @@ SPEC_CALLS = {
 }
 
 
-RESULT = ["Moved to Tue 9:30 with Dr. Lee. Confirmation texted.", "Booked Fri 10:15 with Dr. Patel. Intake forms texted.",
+RESULT = ["Moved to Tue 9:30 with Dr. Lee. Confirmation texted.", "Booked Fri 10:15 with Dr. Patel from a link Anna texted mid-call. Coverage checked, $25 copay.",
           "$45 copay. Secure payment link texted.", "Urgent conversation assigned to nursing, with the medication list.",
           "Refill request queued for Dr. Lee to review."]
 
@@ -209,7 +215,7 @@ def section(eyebrow="AI receptionist", h2="Every call answered.", mute="Booked o
         f'<span class="ac-av ac-av-k">{_ic(c["icon"])}</span><span class="ac-itx"><b>{E(c.get("kind", c["who"]))}</b><small>{E(c["cap"])}</small><em class="ac-by">{E(c["who"])} · {E(c["time"])}</em></span>'
         f'<span class="ac-chip">{_ic(c["icon"])}{E(c["toast"])}</span></button></li>' for i, c in enumerate(calls))
     data = json.dumps([dict(who=c["who"], time=c["time"], icon=c["icon"], toast=c["toast"], result=results[i],
-                            lines=[[w, st, t, len(rest) > 0, _audio(i, k, w, aud)] for k, (w, st, t, *rest) in enumerate(c["lines"])]) for i, c in enumerate(calls)],
+                            lines=[[w, st, t, len(rest) > 0, _audio(i, k, w, aud), (c.get("cc") or [None] * 99)[k]] for k, (w, st, t, *rest) in enumerate(c["lines"])]) for i, c in enumerate(calls)],
                       separators=(",", ":")).replace("</", "<\\/")
     icons = json.dumps({k: _ic(k) for k in ICON}, separators=(",", ":")).replace("</", "<\\/")
     steps = "".join(f'<li data-step="{i}"><i class="ac-dot" aria-hidden="true"></i><div><b>{E(t)}</b><span>{E(d)}</span><em class="ac-skip">Not needed on this call</em></div></li>'
@@ -233,7 +239,7 @@ def section(eyebrow="AI receptionist", h2="Every call answered.", mute="Booked o
 <div class="ac-ctl"><button type="button" class="ac-play" aria-label="Play call"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="pl" d="M8 5.5v13l10.5-6.5z"/><path class="ps" d="M8.5 6v12M15.5 6v12"/></svg><span>Play call</span></button>
 <button type="button" class="ac-snd" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path class="on" d="M15.5 9a4 4 0 010 6M18 6.5a7.5 7.5 0 010 11"/><path class="off" d="M16 9.5l5 5M21 9.5l-5 5"/></svg><span>Sound on</span></button>
 <button type="button" class="ac-rs" aria-label="Start over"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12a7 7 0 1 0 2.1-5M5 4.5V8h3.5"/></svg></button></div>
-</div><i class="ac-home" aria-hidden="true"></i></div>
+</div>{_companion() if any(c.get("cc") for c in calls) else ""}<p class="ac-cap" aria-hidden="true"><b data-capw></b><span data-capt></span></p><i class="ac-home" aria-hidden="true"></i></div>
 <img class="ac-bez" src="/img/app/iphone-frame-760.webp" alt="" width="380" height="777" decoding="async"></div>
 <div class="ac-did"><p class="ac-k">What Anna did</p><ol>{steps}</ol>
 <div class="ac-out" data-out><span data-oi></span><div><b data-ot></b><small data-od></small></div></div></div>
@@ -241,6 +247,33 @@ def section(eyebrow="AI receptionist", h2="Every call answered.", mute="Booked o
 <script type="application/json" class="ac-data">{data}</script><script type="application/json" class="ac-icons">{icons}</script>
 <p class="ac-note">{"A sample call with a fictional practice and patient" if mini else "Sample calls with fictional patients"}, scripted and {"voiced with AI voices" if voiced else "voiced by your browser"}. Arrow's voice agent isn't connected to live phone lines yet.</p>
 </section>'''
+
+
+def _companion():
+    """Priya's phone during the call: the text from the practice, then the page Anna texted, one screen per step
+    (connected, insurance and coverage, clinician, time, review, booked). Mirrors the app's in-call link page
+    (app/src/components/CallCompanion.tsx) with this call's sample details. Visual only: the transcript is the text."""
+    chk = '<svg viewBox="0 0 24 24"><path d="M6 12.5l4 4 8-9"/></svg>'
+    head = ('<div class="acc-top"><span class="acc-mark">MF</span><span class="acc-org"><b>Maple Family Health</b><small>Book a visit</small></span>'
+            '<span class="acc-live"><i></i>On a call with Anna</span></div>')
+    def prog(n):
+        bars = "".join(f'<i class="on"></i>' if k < n else "<i></i>" for k in range(4))
+        return f'<div class="acc-prog"><span>Step {n} of 4</span><span class="acc-bars">{bars}</span></div>'
+    provs = [("AP", "Dr. Patel", "MD, Family medicine", "Friday · 9:30 AM", True), ("SL", "Dr. Lee", "MD, Family medicine", "Friday · 2:00 PM", False), ("JM", "Jess Moreno", "NP-C", "Monday · 8:40 AM", False)]
+    plist = "".join(f'<div class="acc-opt{" acc-p1" if i == 0 else ""}"><span class="acc-av">{a}</span><span class="acc-ot"><b>{n}{"<em>Earliest</em>" if e else ""}</b><small>{r}</small><small>Next opening: {t}</small></span><span class="acc-radio"></span></div>' for i, (a, n, r, t, e) in enumerate(provs))
+    days = "".join(f'<span class="{"on" if w == "Fri" else ""}"><b>{w}</b><small>{n} open</small></span>' for w, n in (("Fri", 3), ("Mon", 5), ("Tue", 4), ("Wed", 6), ("Thu", 2)))
+    times = "".join(f'<span class="{"acc-t2" if t == "10:15 AM" else ""}">{t}</span>' for t in ("9:30 AM", "10:15 AM", "11:00 AM"))
+    return f'''<div class="acc" aria-hidden="true">
+<div class="acc-sms"><b>Maple Family Health</b><span>Here's the secure link Anna mentioned: <u>app.runonarrow.com/c/pr8k2.pc</u></span><small>now</small></div>
+<div class="acc-pg" data-s="connected">{head}<div class="acc-hello"><span class="acc-ring"><svg viewBox="0 0 24 24"><path d="M6.6 3.5h2.6l1.4 4-2 1.3a11 11 0 0 0 6.6 6.6l1.3-2 4 1.4v2.6A2.1 2.1 0 0 1 18.4 19.5 15 15 0 0 1 4.5 5.6 2.1 2.1 0 0 1 6.6 3.5z"/></svg></span><h4>You're connected</h4><p>As you talk, Anna shares details here for you to review.</p></div></div>
+<div class="acc-pg" data-s="insurance">{head}{prog(1)}<div class="acc-b"><h4>Your insurance</h4><p class="acc-sub">Anna checks your coverage before you choose who to see.</p>
+<div class="acc-card"><b>Aetna Choice POS II</b><span><small>Member ID</small><i class="acc-mid"><span class="acc-type">W2846 1193</span></i><small>Priya Raman</small></span></div>
+<span class="acc-f"><small>Insurance plan</small><i>Aetna Choice POS II</i></span><span class="acc-f"><small>Member ID</small><i><span class="acc-type">W2846 1193</span></i></span><span class="acc-btn">Check coverage</span></div></div>
+<div class="acc-pg" data-s="provider">{head}{prog(2)}<div class="acc-b"><h4>Choose who to see</h4><p class="acc-tags"><span class="acc-in">✓ In network · $25 copay</span><span>Taking new patients</span></p>{plist}<span class="acc-btn">Choose Dr. Patel</span></div></div>
+<div class="acc-pg" data-s="time">{head}{prog(3)}<div class="acc-b"><h4>Choose a time</h4><p class="acc-who"><span class="acc-av">AP</span><span><b>Dr. Patel</b><small>New patient · 40 min</small></span></p><p class="acc-k">This week</p><div class="acc-days">{days}</div><p class="acc-k">Morning</p><div class="acc-times">{times}</div><span class="acc-btn">Choose 10:15 AM</span></div></div>
+<div class="acc-pg" data-s="review">{head}{prog(4)}<div class="acc-b"><h4>Review your visit</h4><div class="acc-sum"><span><small>Visit</small><b>New patient</b></span><span><small>With</small><b>Dr. Patel</b></span><span><small>When</small><b>Friday · 10:15 AM</b></span><span><small>Insurance</small><b>Aetna · in network</b></span><span class="acc-due"><small>Estimated copay</small><b>$25</b></span></div><span class="acc-btn">Book appointment</span></div></div>
+<div class="acc-pg" data-s="booked">{head}<div class="acc-b acc-okb"><span class="acc-tick">{chk}</span><h4>You're booked, Priya</h4><small class="acc-code">Confirmation MF-PR8K2</small><div class="acc-okc"><b>Friday</b><span>10:15 AM · New patient</span><span class="acc-okw"><i>AP</i>Dr. Patel<br>Maple Family Health</span></div><span class="acc-btn alt">Add to Calendar</span></div></div>
+</div>'''
 
 
 PLACE = {'primary-care': 'a family practice', 'pediatrics': 'a pediatric office', 'dermatology': 'a dermatology clinic', 'dental': 'a dental office', 'orthopedics': 'an orthopedic practice', 'med-spa': 'a med spa', 'functional-medicine': 'a functional medicine clinic', 'behavioral-health': 'a counseling practice'}
