@@ -159,7 +159,7 @@ export function startCall(d: PracticeData, kind: CallLinkKind, id = uid("cl")): 
     plan: kind === "book" && d.kind === "insurance" ? p.payer : undefined, memberId: kind === "book" ? p.memberId : undefined,
     visitType: kind === "book" ? firstVisit(d).name : undefined,
     log: [
-      { at: now, who: "anna", text: `Thanks for calling ${d.practice}. This is Anna, the practice's AI assistant. How can I help?` },
+      { at: now, who: "anna", text: `Hi, thanks for calling ${d.practice}! This is Anna, the AI assistant here. What can I do for you?` },
       { at: now, who: "caller", text: opener },
     ],
   };
