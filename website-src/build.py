@@ -471,11 +471,11 @@ def category(c):
     body = f'''
 <section class="sx-hero"><div class="sx-hc">
 <p class="sx-eye"><a href="/platform">Platform</a><span>/</span>{lp.si(ic, tn)}{E(name)}</p>
-<h1 class="sx-h1">{E(c["short"])}</h1>
-<p class="sx-sub">{E(lead)}</p>
+<h1 class="sx-h1">{E(c.get("h1") or c["short"])}</h1>
+<p class="sx-sub">{E(c.get("intro") or lead)}</p>
 <p class="sx-btns"><a class="lbtn" href="/demo">Book a demo{lp.ARROW}</a><a class="sx-ghost" href="/trial">Start 14-day free trial</a></p></div>
 <div class="sx-stage sx-photo">{land(CAT_PHOTO[slug], eager=True)}{screen(CAT_SHOT[slug][0], "(max-width: 900px) 94vw, 1100px", "win")}</div></section>
-{scribe_demo() if slug == "ehr" else ""}<section class="sx-sec"><div class="sx-head"><h2>{E(name)}, feature by feature</h2><p>{E(rest) if rest else "Pick a feature to see it in the app."}</p></div>
+{scribe_demo() if slug == "ehr" else ""}{cat_story(c)}<section class="sx-sec"><div class="sx-head"><h2>{E(name)}, feature by feature</h2><p>{E(rest) if rest else "Pick a feature to see it in the app."}</p></div>
 <div class="sx-tint">{fs.explorer([(E(n), E(d), FEAT_SHOT[slug][k]) for k, (n, d) in enumerate(c["features"])], screen, name + " features")}</div></section>
 <section class="sx-sec"><div class="sx-head"><h2>On the same patient record</h2><p>{E(name)} shares one chart with the rest of Arrow, so nothing is typed twice.</p></div>
 <div class="sx-grid">{others}</div></section>
@@ -484,6 +484,17 @@ def category(c):
     t, d = CAT_SEO[slug]
     page(f"/platform/{slug}", f"{t} | {BRAND}", body, d, ld=[app_ld(f"{BRAND} {name}", d, f"/platform/{slug}", [f[0] for f in c["features"]], t)],
          crumbs=[("Platform", "/platform"), (name, f"/platform/{slug}")], priority=0.9)
+
+def cat_story(c):
+    """Optional pain-first cards and end-to-end stages for a product page (used on /platform/rcm)."""
+    out = ""
+    if c.get("pains"):
+        cards = "".join(f'<div class="sx-g sx-pn">{lp.si(i, "bill tile")}<small>{E(k)}</small><b>{E(h)}</b><span>{E(t)}</span></div>' for i, k, h, t in c["pains"])
+        out += f'<section class="sx-sec"><div class="sx-head"><h2>Where billing breaks, and how Arrow fixes it</h2><p>The problems practices bring us most, and what changes on day one.</p></div><div class="sx-grid sx-grid4">{cards}</div></section>'
+    if c.get("stages"):
+        cards = "".join(f'<li class="sx-g sx-st">{lp.si(i, "bill tile")}<small>Step {n}</small><b>{E(h)}</b><span>{E(t)}</span></li>' for n, (i, h, t) in enumerate(c["stages"], 1))
+        out += f'<section class="sx-sec"><div class="sx-head"><h2>{E(c["stages_h"])}</h2><p>{E(c["stages_p"])}</p></div><ol class="sx-grid sx-stages">{cards}</ol></section>'
+    return out
 
 def cat_guides(slug):
     """Blog guides about this product, so each product page links to its long-form reading."""
