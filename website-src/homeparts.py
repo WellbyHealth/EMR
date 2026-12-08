@@ -4,7 +4,7 @@ a "Built for" photo row, and soft tinted feature tiles that each play one small 
 Messaging rule: clinicians do the clinical work; Arrow's AI takes the admin around it. Never "AI does the work"."""
 import html
 from devices import screen_img, land
-from content import HEADLINE_LINES, HERO_SUB, TAGLINE
+from content import HEADLINE_LINES, HERO_SUB, TAGLINE, POSITIONING
 
 E = html.escape
 ARROW = '<svg class="ar" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 4l4 4-4 4"/></svg>'
@@ -24,7 +24,7 @@ def hero():
     phones = "".join(f'<div class="hz-pm" data-for="{k}"{"" if i == 0 else " hidden"}>{screen_img(k, "m", "(max-width: 900px) 24vw, 220px")}</div>'
                      for i, (k, t, c) in enumerate(HZ_VIEWS))
     return f'''<section class="hz"><div class="hz-c">
-<h1 class="hz-h1">The AI-powered operating system for medical clinics</h1>
+<h1 class="hz-h1">{E(POSITIONING)}</h1>
 <p class="hz-sub">{E(HX_SUB)}</p>
 <p class="hz-btn"><a class="fb fb-blue" href="/demo">Book a demo{ARROW}</a><a class="fb fb-white" href="/trial">Start 14-day free trial</a></p>
 <ul class="hz-badges">{badges}</ul></div>

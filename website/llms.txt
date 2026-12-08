@@ -1,12 +1,12 @@
 # Arrow AI
 
-> The AI-powered operating system for medical clinics. One system in place of your EHR, phone system, billing and patient tools.
+> The AI operating system for medical practices. One system in place of your EHR, phone system, billing and patient tools.
 
-Arrow AI (formerly ARIYA) is one system for independent medical practices: an AI-native EHR with an ambient AI scribe, billing and revenue cycle, a patient CRM with a unified inbox and AI receptionist, e-prescribing and dispensing, patient payments, practice finances and an AI assistant, all on one patient record. It serves 42 specialties, from solo clinicians to multi-location groups, insurance-based and cash-pay. It costs $149 per practitioner per month, with free data migration and a 14-day free trial.
+Arrow AI (formerly ARIYA) is the AI operating system for independent medical practices: an AI-native EHR with an ambient AI scribe, billing and revenue cycle, a patient CRM with a unified inbox and AI receptionist, e-prescribing and dispensing, patient payments, practice finances and an AI assistant, all on one patient record. It serves 42 specialties, from solo clinicians to multi-location groups, insurance-based and cash-pay. It costs $149 per practitioner per month, with free data migration and a 14-day free trial.
 
 ## Key facts
 
-- **What is Arrow AI?** Arrow AI is the AI-powered operating system for medical clinics. It runs the whole practice on one patient record: the EHR with an ambient AI scribe, billing and claims, a patient CRM with a unified inbox, e-prescribing and dispensing, practice finances, and AI agents that answer and book.
+- **What is Arrow AI?** Arrow AI is the AI operating system for medical practices. It runs the whole practice on one patient record: the EHR with an ambient AI scribe, billing and claims, a patient CRM with a unified inbox, e-prescribing and dispensing, practice finances, and AI agents that answer and book.
 - **Who is Arrow AI for?** Independent practices, from a solo clinician to multi-location groups, across 42 specialties. It works for insurance-based practices, cash-pay clinics and hybrids, with memberships, packages and retail alongside claims.
 - **How much does Arrow AI cost?** $149 per practitioner, per month, for the platform. Revenue cycle management is billed as a percentage of collections, and voice AI is billed by usage in credits. Data migration and onboarding are free, and there is a 14-day free trial.
 - **Do I pay extra for the AI?** Only for voice AI, which is billed by usage in credits. The ambient scribe, AI coding suggestions, the assistant and the text and chat agents are part of the $149.
@@ -28,21 +28,21 @@ Arrow AI (formerly ARIYA) is one system for independent medical practices: an AI
 
 ## Pricing, switching and trust
 
-- [All-in-one medical practice software platform](https://runonarrow.com/platform): One platform for the whole medical practice: AI EHR and scribe, billing and RCM, patient CRM, e-prescribing and dispensing, ops and finance, and an AI assistant.
-- [EHR and practice software pricing](https://runonarrow.com/pricing): $149 per practitioner per month for the practice platform: EHR and scribe, CRM, dispensing, finance and AI assistant. Revenue cycle billed as a percentage of collections. Free migration and a 14-day trial.
+- [All-in-one medical practice software platform](https://runonarrow.com/platform): The AI operating system for medical practices, in one platform: AI EHR and scribe, billing and RCM, patient CRM, e-prescribing and dispensing, ops and finance, and an AI assistant.
+- [EHR and practice software pricing](https://runonarrow.com/pricing): The AI operating system for medical practices, $149 per practitioner per month: EHR and scribe, CRM, dispensing, finance and AI assistant. Revenue cycle billed as a percentage of collections. Free migration and a 14-day trial.
 - [Switch EHRs with free data migration](https://runonarrow.com/switch): Switching EHRs is free with Arrow. We migrate your patients, charts, documents, balances and schedules, and train your team before go-live.
 - [Security and HIPAA compliance](https://runonarrow.com/security): How Arrow AI protects patient data: BAAs, encryption, access controls, audit logs, backups and how AI uses your data. Plus our honest certification status.
 - [EHR integrations: labs, eRx, payments and more](https://runonarrow.com/integrations): See what's built into Arrow AI and which lab, e-prescribing, clearinghouse, payments, accounting and calendar integrations are planned.
 - [Medical practice software ROI calculator](https://runonarrow.com/roi): Estimate what your practice could save by replacing 10 to 20 separate tools with one platform: software costs, after-hours charting and staff time spent re-keying data.
 - [Replace 15+ practice tools with one platform](https://runonarrow.com/replace-your-stack): See the 15+ tools a typical medical practice runs, from the EHR and clearinghouse to texting, dispensing and bill pay, and how Arrow replaces them with one platform.
-- [About Arrow AI, the AI-powered operating system for clinics](https://runonarrow.com/company): Why we're building Arrow: we started with the EHR, rebuilt it AI-native, and put the CRM, revenue cycle and practice finances on the same record.
+- [About Arrow AI, the AI operating system for practices](https://runonarrow.com/company): Why we're building Arrow: we started with the EHR, rebuilt it AI-native, and put the CRM, revenue cycle and practice finances on the same record.
 - [Book a demo](https://runonarrow.com/demo): Book a 30-minute live walkthrough of Arrow on your own workflows, and plan your free data migration with a product expert.
-- [Start a 14-day free trial](https://runonarrow.com/trial): Try the AI-native practice platform free for 14 days. Self-serve, with sample patients pre-loaded so you can explore every feature.
+- [Start a 14-day free trial](https://runonarrow.com/trial): Try the AI operating system for medical practices free for 14 days. Self-serve, with sample patients pre-loaded so you can explore every feature.
 - [Release notes](https://runonarrow.com/releases): What changed in Arrow, newest first. 60 releases since December 2; the notable ones are listed here.
 
 ## Specialties
 
-- [EHR and practice software for every specialty](https://runonarrow.com/specialties): Practice management and EHR software for 42 specialties, from primary care, cardiology, dental and surgery centers to med spas, functional medicine and veterinary clinics.
+- [EHR and practice software for every specialty](https://runonarrow.com/specialties): The AI operating system for medical practices, with EHR and practice software for 42 specialties, from primary care, cardiology, dental and surgery centers to med spas, functional medicine and veterinary clinics.
 - [Primary care EHR and practice software](https://runonarrow.com/specialties/primary-care): Run a full panel without drowning in notes, refills and inbox messages. Arrow AI brings the EHR, AI scribe, billing, patient messaging and finances for primary care in one system.
 - [Family medicine EHR and practice software](https://runonarrow.com/specialties/family-medicine): One chart for the whole family, from well-child visits to Medicare wellness. Arrow AI brings the EHR, AI scribe, billing, patient messaging and finances for family medicine in one system.
 - [Internal medicine EHR and practice software](https://runonarrow.com/specialties/internal-medicine): Complex patients, long problem lists, and a scribe that keeps up. Arrow AI brings the EHR, AI scribe, billing, patient messaging and finances for internal medicine in one system.
