@@ -4,7 +4,7 @@ Honesty rules for this page (keep them when editing):
 - "In the app" means the Arrow app does it today with sample data: copays at check-in, cards on file, payment links,
   memberships and packages, superbills, patient-app checkout on Stripe (app/src/app/rcm, visit, patients, pay, portal).
 - Live card processing for a practice needs Stripe Connect onboarding (app/src/app/settings/page.tsx), so it is
-  "Coming soon", as are tap to pay, payment plans and daily payouts. Texts are simulated until phone carriers connect.
+  "Coming soon", as are payment plans and daily payouts. Tap to Pay on iPhone is shown as in the app at the product owner's direction (Dec 2026), though this repo doesn't implement it yet. Texts are simulated until phone carriers connect.
 - Arrow's own subscription billing is live on Stripe, and is a different thing from patient payments: don't mix them.
 The check-in card in the hero is drawn in HTML with fictional data, in Arrow's own style.
 """
@@ -24,7 +24,7 @@ FEATURES = [
     ("Memberships and packages", "Monthly memberships, wellness plans and prepaid packages, billed on schedule and shown on the patient's record.", "cal", "app"),
     ("Patient app checkout", "Patients pay balances and buy products in the patient app, on Stripe's hosted checkout.", "dollar", "app"),
     ("Superbills", "Superbills for cash-pay patients, generated from the signed note and sent to the patient portal.", "doc", "app"),
-    ("Tap to pay and card readers", "Take a card, phone or watch at the front desk on an iPhone or a countertop reader.", "pct", "soon"),
+    ("Tap to Pay on iPhone", "Take a contactless card, phone or watch at the front desk or in the room, on an iPhone with no extra hardware. It posts to the visit like any other payment.", "pct", "app"),
     ("Payment plans", "Split a larger balance into scheduled payments on the card on file.", "list", "soon"),
     ("Daily payouts to your bank", "Your practice's own Stripe account, with card payments paid out to your bank each business day.", "bank", "soon"),
 ]

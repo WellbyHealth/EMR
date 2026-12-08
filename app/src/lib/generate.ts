@@ -1,3 +1,4 @@
+import { sampleFeed } from "./bankfeed";
 import { NAMES, PET_NAMES, SPECIALTIES } from "./specialties";
 import { buildAsc } from "./asc";
 import type {
@@ -474,5 +475,6 @@ export function generate(specialty: SpecialtyId): PracticeData {
     threads, claims, payments, campaigns, prescriptions, labs, orders, bills, accounts, spend, tasks, activity,
   };
   if (specialty === "surgery-center") out.asc = buildAsc(out, r);
+  out.bankTxns = sampleFeed(out);
   return out;
 }

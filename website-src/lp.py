@@ -500,9 +500,10 @@ def newgrid(pg):
 
 # "Everything moves into one system": feature chips start scattered, then fly into a ring around Arrow,
 # their lines draw in and small pulses run along them to the centre. Every chip is a feature in the app today (pgrid.FEAT).
-IG = [("Ambient scribe", "ehr"), ("E-prescribing", "ehr"), ("Lab results", "ehr"), ("Problem list", "ehr"),
-      ("Eligibility checks", "rcm"), ("Claims and ERAs", "rcm"), ("Prior auth", "rcm"), ("Online payments", "rcm"),
-      ("Text messages", "crm"), ("Calls and voicemail", "crm"), ("Online booking", "crm"), ("Recall campaigns", "crm")]
+# An optional third item names the icon when the chip isn't in pgrid.FEAT.
+IG = [("Ambient scribe", "ehr"), ("E-prescribing", "ehr"), ("Lab results", "ehr"), ("Problem list", "ehr"), ("Zocdoc booking", "ehr", "booking"),
+      ("Eligibility checks", "rcm"), ("Claims and ERAs", "rcm"), ("Prior auth", "rcm"), ("Online payments", "rcm"), ("Tap to Pay", "rcm", "tap"),
+      ("Text messages", "crm"), ("Calls and voicemail", "crm"), ("Online booking", "crm"), ("AI booking agent", "crm", "agent"), ("Recall campaigns", "crm"), ("Reviews", "crm", "star")]
 
 def integrate():
     import math
@@ -511,21 +512,21 @@ def integrate():
     ic = {name: k for v in FEAT.values() for k, name in v}
     chips, paths = "", ""
     n = len(IG)
-    for i, (name, grp) in enumerate(IG):
+    for i, (name, grp, *icn) in enumerate(IG):
         a = -math.pi / 2 + (i + .5) * 2 * math.pi / n
         x, y = 50 + 41 * math.cos(a), 50 + 40 * math.sin(a)   # % of the stage
         # where it starts: pushed further out and turned, as if it came from another system
         dx, dy = round(math.cos(a) * 160 + (i % 3 - 1) * 60), round(math.sin(a) * 140 + (i % 2) * 50 - 25)
         rot = (i * 37 % 24) - 12
         chips += (f'<li class="ig-chip g-{grp}" style="left:{x:.1f}%;top:{y:.1f}%;--dx:{dx}px;--dy:{dy}px;--r:{rot}deg;--i:{i}">'
-                  f'{_svg(ic[name], "ig-ic", 18)}<span>{E(name)}</span></li>')
+                  f'{_svg(icn[0] if icn else ic[name], "ig-ic", 18)}<span>{E(name)}</span></li>')
         px, py = x * 10, y * 7
         paths += f'<path class="g-{grp}" style="--i:{i}" d="M{px:.0f} {py:.0f} Q{(px + 500) / 2 + (py - 350) * .18:.0f} {(py + 350) / 2 - (px - 500) * .18:.0f} 500 350"/>'
         paths += f'<circle class="ig-dot g-{grp}" r="4" style="--i:{i}"><animateMotion dur="{2.6 + (i % 4) * .4:.1f}s" begin="{(i * .37) % 2.4:.2f}s" repeatCount="indefinite" path="M{px:.0f} {py:.0f} Q{(px + 500) / 2 + (py - 350) * .18:.0f} {(py + 350) / 2 - (px - 500) * .18:.0f} 500 350"/></circle>'
     core = (f'<div class="ig-core">{icon_svg("ig-mk")}<b>Arrow</b>'
             '<ul class="ig-rings"><li class="g-ehr">EHR</li><li class="g-rcm">RCM</li><li class="g-crm">CRM</li></ul></div>')
     return (f'<section class="ig" data-ig><div class="ig-w"><div class="ig-head"><p class="eyebrow">Everything in one system</p>'
-            '<h2>Twelve jobs that usually need their own software. <span class="mute">One record in Arrow.</span></h2>'
+            '<h2>Sixteen jobs that usually need their own software. <span class="mute">One record in Arrow.</span></h2>'
             '<p class="ig-sub">Scheduling, charting, billing and patient messages usually live in different products. In Arrow they are features of the same app, so a call, a note and a claim all land on one patient.</p></div>'
             f'<div class="ig-stage"><svg class="ig-lines" viewBox="0 0 1000 700" preserveAspectRatio="none" aria-hidden="true">{paths}</svg>'
             f'<ul class="ig-chips" aria-label="Features in Arrow">{chips}</ul>{core}</div>'

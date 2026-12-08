@@ -215,6 +215,41 @@ export interface BankAccount {
   bank: string;
   balance: number;
   last4: string;
+  /** Where the balance comes from: sample data, or a bank connected through Plaid. */
+  source?: "sample" | "plaid" | "simulated";
+  /** The bank connection (BankLink id) this account belongs to. */
+  linkId?: string;
+  /** Plaid's account_id, for matching synced transactions. */
+  plaidId?: string;
+  available?: number | null;
+}
+
+/** A bank connected through Plaid Link (or the built-in simulation when Plaid isn't configured). */
+export interface BankLink {
+  id: string;
+  institution: string;
+  mode: "sandbox" | "production" | "simulated";
+  /** Sealed Plaid access token from /api/plaid/exchange. Never the raw token. */
+  token: string;
+  cursor?: string;
+  syncedAt: string;
+  error?: string;
+}
+
+/** One line on a bank statement. Amount is signed the way a practice reads it: positive is money in. */
+export interface BankTxn {
+  id: string;
+  accountId: string;
+  date: string;
+  amount: number;
+  name: string;
+  description?: string;
+  /** Plaid personal finance category, primary/detailed, when it came from Plaid. */
+  pfc?: string;
+  pending?: boolean;
+  source: "sample" | "plaid" | "simulated";
+  /** Set when someone in the practice reviewed it: the category they chose. */
+  reviewed?: string;
 }
 
 export interface SpendTxn {
@@ -286,6 +321,9 @@ export interface PracticeData {
   orders: DispenseOrder[];
   bills: Bill[];
   accounts: BankAccount[];
+  /** Bank statement lines, reconciled against payments, claims, payouts and bills (see bankfeed.ts). */
+  bankTxns?: BankTxn[];
+  bankLinks?: BankLink[];
   spend: SpendTxn[];
   tasks: Task[];
   activity: { at: string; text: string; module: string }[];
