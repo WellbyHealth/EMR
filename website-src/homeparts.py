@@ -31,11 +31,11 @@ def hero():
 <div class="hq-side"><p class="hq-cat">{E(POSITIONING)}{trio}</p><p class="hq-sub">{E(sub)}</p>
 <p class="hq-btn"><a class="fb fb-blue" href="/demo">Book a demo{ARROW}</a><a class="hq-link" href="/trial">Start 14-day free trial{ARROW}</a></p></div></div>
 <div class="hq-stage"><div class="hq-row">
-<div class="hq-panel">{land("clouds", "(max-width: 900px) 100vw, 1240px", eager=True)}
+<div class="hq-panel">
 <div class="hq-app"><div class="hq-bar"><i></i><i></i><i></i><span>app.runonarrow.com</span></div>
 <div class="hq-scr">{screens}<nav class="hq-nav" aria-label="Try the Arrow app: switch screens">{spots}</nav></div></div>
 <div class="hq-ph" aria-hidden="true">{phones}</div></div>
-<figure class="hq-pt"><img src="/img/home/clinician-680.webp" srcset="/img/home/clinician-420.webp 420w, /img/home/clinician-680.webp 680w" sizes="(max-width: 700px) 92vw, 400px" width="680" height="800" alt="A doctor at her desk with a stethoscope, reviewing a patient's notes" fetchpriority="high"></figure>
+<figure class="hq-pt"><img src="/img/home/doctor-800.webp" srcset="/img/home/doctor-480.webp 480w, /img/home/doctor-800.webp 800w, /img/home/doctor-1200.webp 1200w" sizes="(max-width: 900px) 92vw, 420px" width="800" height="1067" alt="A doctor in a navy sweater and glasses, looking off to the side" fetchpriority="high"></figure>
 <p class="hq-hint" aria-hidden="true"><span></span>Try it: click the sidebar</p></div></div>
 <p class="hz-note">Real Arrow screens with sample data. Patients shown are fictional.</p></div></section>'''
 

@@ -144,6 +144,9 @@ def generate(*sheets):
 
 
 DARK_EXTRA = """
+/* hero app panel: a quiet slate wash instead of the light grey-blue */
+.hq-panel{background:linear-gradient(160deg,#2A3038 0%,#20252C 55%,#1A1E24 100%)}
+.hq-pt{background:#1F2329}
 /* hero sky: a deeper night version of the same mesh, text stays white */
 .hz{background:#131419}
 .hz-sky{--sk-base:linear-gradient(165deg,#121A4A 0%,#18225E 50%,#1C2A72 100%);--sk-1:#3550CC;--sk-2:#4B36A8;--sk-3:#1B6A9A;--sk-4:#5B7BF0;--sk-5:#9A4C88;--sk-o4:.35;--sk-o5:.32}
