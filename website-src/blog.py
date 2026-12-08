@@ -9,17 +9,17 @@ MCK = "https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-ai-op
 POSTS = [
 dict(
 slug="what-an-ai-operating-system-means-for-a-medical-clinic",
-title="What an AI operating system means for a medical clinic",
-seo_title="What is an AI operating system for a medical clinic?",
-desc="McKinsey calls the AI operating system a company's second brain. What that means for a medical clinic, what it isn't, and how to tell if your practice has one.",
+title="What an AI operating system means for a medical practice",
+seo_title="What is an AI operating system for a medical practice?",
+desc="McKinsey calls the AI operating system a company's second brain. What that means for a medical practice, what it isn't, and how to tell if your practice has one.",
 date="2026-12-08", updated="2026-12-08", tag="Clinical AI", image="hero", minutes=8,
 related=["ai-assistant", "ehr", "ops-finance"],
 body=f"""
 <p>In October 2026, McKinsey published <a href="{MCK}" rel="noopener">The AI operating system: A new way for CEOs to run the enterprise</a>. Its argument is simple. Most large companies now use AI, but few are getting real value from it, and the ones that do have stopped adding AI tools and started building one layer that knows the whole business. McKinsey calls that layer an AI operating system, and describes it as a "second brain" for the enterprise.</p>
-<p>The article is written for the CEOs of insurers, banks and manufacturers. But the idea fits a medical clinic surprisingly well, maybe better, because a clinic's knowledge is already scattered across so many places. This post explains what an AI operating system is, what it would mean for a practice, and how to tell whether you have one.</p>
+<p>The article is written for the CEOs of insurers, banks and manufacturers. But the idea fits a medical practice surprisingly well, maybe better, because a practice's knowledge is already scattered across so many places. This post explains what an AI operating system is, what it would mean for a practice, and how to tell whether you have one.</p>
 
 <h2>The short answer</h2>
-<p>An AI operating system for a medical clinic is one system that holds the practice's clinical, scheduling, patient and financial records together, understands how the practice works, and uses AI to answer questions and take the next step across all of it. The clinicians and staff stay in charge of what gets signed, sent and billed. It replaces a stack of separate tools, each with its own AI, rather than adding another one.</p>
+<p>An AI operating system for a medical practice is one system that holds the practice's clinical, scheduling, patient and financial records together, understands how the practice works, and uses AI to answer questions and take the next step across all of it. The clinicians and staff stay in charge of what gets signed, sent and billed. It replaces a stack of separate tools, each with its own AI, rather than adding another one.</p>
 
 <h2>What McKinsey means by an AI operating system</h2>
 <p>McKinsey defines the AI operating system as "a continuously operating layer that maintains enterprise context." In plain terms, it keeps track of what the business knows and what the numbers mean, reasons across departments, recommends or carries out decisions, and learns from what happens next.</p>
@@ -67,13 +67,13 @@ body=f"""
 <p>If most of the answers are no, the practice has tools, not an operating system.</p>
 
 <h2>How Arrow approaches it</h2>
-<p>Arrow is built as the AI-powered operating system for medical clinics. The EHR and AI scribe, scheduling, the patient inbox and AI receptionist, billing and payments, and the owner's view of spend and margins all share one patient record. Anna, Arrow's AI assistant, works across all of it: it can answer plain-language questions about patients, the schedule, claims, payments and spend, and turn an answer into a campaign, a task list or a batch of reminders. Each morning it puts together a briefing with today's schedule, the gaps to fill, the balances to collect and the claims at risk.</p>
+<p>Arrow is built as the AI operating system for medical practices. The EHR and AI scribe, scheduling, the patient inbox and AI receptionist, billing and payments, and the owner's view of spend and margins all share one patient record. Anna, Arrow's AI assistant, works across all of it: it can answer plain-language questions about patients, the schedule, claims, payments and spend, and turn an answer into a campaign, a task list or a batch of reminders. Each morning it puts together a briefing with today's schedule, the gaps to fill, the balances to collect and the claims at risk.</p>
 <p>The AI only sees what each team member is allowed to see, and every question and action is logged. Clinicians sign the note. Staff approve what goes out. We also migrate your data and set up your templates and booking rules with you, at no cost, so the system starts out knowing how your practice already works.</p>
 <p>The rest of this series looks at the other ideas in McKinsey's article through a clinic's eyes: <a href="/blog/one-ai-system-vs-ai-tool-sprawl-medical-practice">one system versus AI tool sprawl</a>, <a href="/blog/practice-owner-cockpit-not-dashboard">why owners need a cockpit, not a dashboard</a>, and <a href="/blog/clinicians-decide-ai-agents-execute-guardrails">how clinicians stay in charge while AI takes on the admin</a>.</p>
 
 <h2>Frequently asked questions</h2>
 <div class="faq">
-<details><summary>What is an AI operating system for a medical clinic?</summary><p>It is one system that holds a practice's clinical, scheduling, patient communication and financial records together and uses AI to answer questions and take the next step across all of them. Clinicians and staff stay in charge of what gets signed, sent and billed.</p></details>
+<details><summary>What is an AI operating system for a medical practice?</summary><p>It is one system that holds a practice's clinical, scheduling, patient communication and financial records together and uses AI to answer questions and take the next step across all of them. Clinicians and staff stay in charge of what gets signed, sent and billed.</p></details>
 <details><summary>Where does the term AI operating system come from?</summary><p>McKinsey used it in an October 2026 article, The AI operating system: A new way for CEOs to run the enterprise, describing a continuously operating layer that maintains enterprise context and acts as a second brain for the business.</p></details>
 <details><summary>How is an AI operating system different from an EHR with AI features?</summary><p>An EHR with AI features can only see the chart. An AI operating system also sees the schedule, patient messages, claims, payments and spend, so it can answer questions and finish tasks that cross those areas without re-keying.</p></details>
 <details><summary>Does an AI operating system make clinical decisions?</summary><p>No. In a well-designed system the AI drafts, suggests and handles routine steps within rules the practice sets. Clinicians review and sign notes, and staff approve what is sent and billed.</p></details>
@@ -133,7 +133,7 @@ body=f"""
 </ol>
 
 <h2>How Arrow approaches it</h2>
-<p>Arrow is one system in place of the EHR, AI scribe, phone system, scheduling, billing, patient texting and the owner's finance tools. Because they share one patient record, Arrow's AI works across all of them: the scribe's codes reach the claim, the AI receptionist books into the real schedule, and Anna, Arrow's AI assistant, can answer questions that cross the chart and the money. Every workspace comes with a signed BAA, and pricing is $149 per practitioner per month. See <a href="/replace-your-stack">what Arrow replaces</a>, or read the first post in this series, <a href="/blog/what-an-ai-operating-system-means-for-a-medical-clinic">what an AI operating system means for a medical clinic</a>.</p>
+<p>Arrow is one system in place of the EHR, AI scribe, phone system, scheduling, billing, patient texting and the owner's finance tools. Because they share one patient record, Arrow's AI works across all of them: the scribe's codes reach the claim, the AI receptionist books into the real schedule, and Anna, Arrow's AI assistant, can answer questions that cross the chart and the money. Every workspace comes with a signed BAA, and pricing is $149 per practitioner per month. See <a href="/replace-your-stack">what Arrow replaces</a>, or read the first post in this series, <a href="/blog/what-an-ai-operating-system-means-for-a-medical-clinic">what an AI operating system means for a medical practice</a>.</p>
 
 <h2>Frequently asked questions</h2>
 <div class="faq">
@@ -199,7 +199,7 @@ body=f"""
 
 <h2>How Arrow approaches it</h2>
 <p>Arrow's owner view is built on the same record as the chart, the schedule, the inbox and billing. Each morning, Anna, Arrow's AI assistant, prepares a briefing with today's schedule, gaps to fill, balances to collect and claims at risk. Owners can see a live P&L by provider and location, approve bills and track spend against budgets. And they can ask plain-language questions across patients, the schedule, claims, payments and spend, then turn the answer into a task list or a batch of reminders. See <a href="/platform/ops-finance">operations and finance</a>, or <a href="/try">open the owner view in the demo</a>.</p>
-<p>This post is part of a series on McKinsey's AI operating system idea for clinics. Start with <a href="/blog/what-an-ai-operating-system-means-for-a-medical-clinic">what an AI operating system means for a medical clinic</a>.</p>
+<p>This post is part of a series on McKinsey's AI operating system idea for medical practices. Start with <a href="/blog/what-an-ai-operating-system-means-for-a-medical-clinic">what an AI operating system means for a medical practice</a>.</p>
 
 <h2>Frequently asked questions</h2>
 <div class="faq">
@@ -272,7 +272,7 @@ body=f"""
 
 <h2>How Arrow approaches it</h2>
 <p>Arrow was built clinician-first. The AI scribe drafts the note in your template, and the clinician reviews and signs it. Code suggestions on claims come with the reasoning shown, and every denial gets a drafted appeal for staff to review. The AI receptionist books into your real schedule using the visit types and rules you set up with us, and routes urgent questions to your team. Anna, Arrow's AI assistant, only sees what each team member is allowed to see, and every question and action is logged for review.</p>
-<p>Because all of it runs on one patient record, the guardrails are written once and followed everywhere. Read more about <a href="/platform/ehr">the AI EHR and scribe</a> and <a href="/platform/ai-assistant">the AI assistant</a>, or start the series with <a href="/blog/what-an-ai-operating-system-means-for-a-medical-clinic">what an AI operating system means for a medical clinic</a>.</p>
+<p>Because all of it runs on one patient record, the guardrails are written once and followed everywhere. Read more about <a href="/platform/ehr">the AI EHR and scribe</a> and <a href="/platform/ai-assistant">the AI assistant</a>, or start the series with <a href="/blog/what-an-ai-operating-system-means-for-a-medical-clinic">what an AI operating system means for a medical practice</a>.</p>
 
 <h2>Frequently asked questions</h2>
 <div class="faq">

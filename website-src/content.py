@@ -5,8 +5,11 @@ BRAND = "Arrow AI"
 HEADLINE = "You see the patients. Arrow handles the admin."
 HEADLINE_LINES = ["You see the patients.", "Arrow handles the admin."]
 KICKER = "Then bill it and text them from the same chart."
-TAGLINE = "The AI-powered operating system for medical clinics. One system in place of your EHR, phone system, billing and patient tools."
-SUBHEAD = "Arrow is the one AI-native system for your practice. It drafts the note, builds the claim and answers patients, so nothing gets typed twice."
+# Positioning line (Dec 8, Yaniv): used wherever the site says what Arrow is. Doctors do the clinical work; the AI
+# supercharges the admin, or takes it over where a practice has no admin staff. Never "AI does the work".
+POSITIONING = "The AI operating system for medical practices"
+TAGLINE = f"{POSITIONING}. One system in place of your EHR, phone system, billing and patient tools."
+SUBHEAD = "Arrow is the AI operating system for medical practices. It drafts the note for your review, builds the claim and answers patients, so nothing gets typed twice."
 # Home hero: clinicians do the clinical work; Arrow's AI takes the admin around it (never "AI does the work").
 HERO_SUB = "Arrow's AI answers the phone, drafts the note for your review, files the claim and collects the payment, all on one patient record. Every clinical decision stays with you."
 
