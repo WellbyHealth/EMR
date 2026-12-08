@@ -14,6 +14,7 @@ import fullplat
 from mess import mess
 from seq import hero_seq
 import lp
+import ftour
 from agents import agents
 from frontdesk import frontdesk
 from scribes import S as SCRIBES
@@ -497,7 +498,7 @@ def payments_page():
 
 def platform_index():
     body = f'''<section class="sx-hero"><div class="sx-hc"><p class="sx-eye">Platform</p><h1 class="sx-h1">One platform for the whole practice</h1><p class="sx-sub">The AI operating system for medical practices: six products that would each be a company on their own, built as one.</p><p class="sx-btns"><a class="lbtn" href="/demo">Book a demo{lp.ARROW}</a><a class="sx-ghost" href="/trial">Start 14-day free trial</a></p></div><div class="sx-stage sx-photo">{land("bigsur", eager=True)}{screen("owner", "(max-width: 900px) 94vw, 1100px", "win")}</div></section>
-{lp.newgrid("cards")}{lp.integrate()}
+{lp.newgrid("cards")}{lp.integrate()}{ftour.section()}
 {layers("Six products, one patient record.", "Each one could stand alone. Here they share the chart, so a visit, its claim and the follow-up text are never typed twice.")}{fullplat.section(sec="fp fp-band")}
 <section class="band"><div class="wrap"><div class="grid g3">{"".join(f'<a class="catcard c-{c["slug"]}" href="/platform/{c["slug"]}"><h3>{E(c["name"])}</h3><p>{E(c["short"])}</p><ul class="small" style="margin:0;padding-left:18px;color:var(--ink2)">{"".join(f"<li>{E(f[0])}</li>" for f in c["features"])}</ul><span class="arrow">See features</span></a>' for c in CATEGORIES)}</div></div></section>{ctaband(art="platform")}'''
     page("/platform", f"All-in-one medical practice software platform | {BRAND}", body, "The AI operating system for medical practices, in one platform: AI EHR and scribe, billing and RCM, patient CRM, e-prescribing and dispensing, ops and finance, and an AI assistant.",
@@ -643,10 +644,10 @@ def pricing_page():
 <div class="pc-l"><p class="pc-k">Practitioners</p><div class="pc-step"><button type="button" data-d="-1" aria-label="Fewer practitioners">−</button><output id="pc-n" aria-live="polite">1</output><button type="button" data-d="1" aria-label="More practitioners">+</button></div>
 <p class="pc-k">Every workspace gets</p><ul class="pc-inc">{inc}</ul></div>
 <div class="pc-r"><p class="pc-k">Monthly total</p><p class="pc-tot"><span id="pc-tot">${PRICE:,}</span><small>/mo</small></p>
-<dl class="pc-li"><dt id="pc-line">${PRICE} × 1 practitioner</dt><dd id="pc-sub">${PRICE:,}</dd><dt>Data migration</dt><dd>$0</dd><dt>Onboarding and training</dt><dd>$0</dd><dt>Signed BAA</dt><dd>Included</dd><dt>Revenue cycle (RCM)</dt><dd>% of collections</dd><dt>Voice AI calls</dt><dd>Usage credits</dd></dl>
+<dl class="pc-li"><dt id="pc-line">${PRICE} × 1 practitioner</dt><dd id="pc-sub">${PRICE:,}</dd><dt>Data migration</dt><dd>$0</dd><dt>Onboarding and training</dt><dd>$0</dd><dt>Signed BAA</dt><dd>Included</dd><dt>Add-on: Billing (RCM)</dt><dd>% of collections</dd><dt>Add-on: AI receptionist</dt><dd>By usage</dd></dl>
 <p class="sx-btns pc-b"><a class="lbtn" href="/demo">Book a demo{lp.ARROW}</a><a class="sx-ghost" href="/trial">Start 14-day free trial</a></p>
-<p class="pc-note">Revenue cycle management is billed as a percentage of collections. Voice AI is billed by usage in credits. Payment processing is billed separately.</p><p class="pc-stripe"><img src="/assets/powered-by-stripe.svg" width="120" height="27" alt="Powered by Stripe"><span>Subscriptions and patient payments run on Stripe.</span></p></div></div></section>
-<section class="sx-sec"><div class="sx-head"><h2>What the ${PRICE} covers</h2><p>One plan. Every part of Arrow works on the same patient record.</p></div><div class="rps rps3">{areas}</div><p class="pc-x">{lp.si("dollar", "bill tile")}<span><b>Revenue cycle is billed on collections.</b> Revenue cycle management, including claims and billing, is billed as a percentage of collections, on top of the ${PRICE}.</span></p><p class="pc-x">{lp.si("vm", "info tile")}<span><b>Voice AI is billed by usage.</b> The voice agent that answers and places phone calls uses credits, billed by usage on top of the ${PRICE}.</span></p></section>
+<p class="pc-note">Two optional add-ons: billing and revenue cycle management, billed as a percentage of collections, and the AI receptionist, billed by usage in credits. Payment processing is billed separately.</p><p class="pc-stripe"><img src="/assets/powered-by-stripe.svg" width="120" height="27" alt="Powered by Stripe"><span>Subscriptions and patient payments run on Stripe.</span></p></div></div></section>
+<section class="sx-sec"><div class="sx-head"><h2>What the ${PRICE} covers</h2><p>One plan. Every part of Arrow works on the same patient record.</p></div><div class="rps rps3">{areas}</div><p class="pc-x">{lp.si("dollar", "bill tile")}<span><b>Billing add-on, priced on collections.</b> Revenue cycle management, including claims and billing, is billed as a percentage of collections, on top of the ${PRICE}.</span></p><p class="pc-x">{lp.si("vm", "info tile")}<span><b>AI receptionist add-on, priced by usage.</b> Anna, the voice agent that answers and places phone calls, uses credits, billed by usage on top of the ${PRICE}.</span></p></section>
 <section class="sx-sec"><div class="sx-head"><h2>One bill instead of these</h2><p>Add up what you pay for these today, then compare. <a href="/roi">Use the calculator</a>.</p></div><div class="rps">{rep}</div></section>
 <section class="sx-sec sx-faq"><h2>Pricing questions</h2><div class="faq">
 <details><summary>Who counts as a practitioner?</summary><p>Each clinician who sees patients and signs notes in {BRAND}.</p></details>

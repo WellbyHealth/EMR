@@ -981,3 +981,30 @@ document.querySelectorAll('[data-agents]').forEach(el => {
     if(Math.abs(p-last)<.002)return;last=p;hz.style.setProperty('--hp',p.toFixed(3));}
   function req(){if(!raf)raf=requestAnimationFrame(tick);}
   addEventListener('scroll',req,{passive:true});addEventListener('resize',req);tick();})();
+
+/* /platform feature tour (ftour.py): while pinned, scroll position picks the feature and fills its progress bar;
+   clicking a feature scrolls to it. In the stacked layout (narrow or short screens) nothing here runs. */
+(function(){
+  var ft = document.querySelector('[data-ft]'); if (!ft) return;
+  var run = ft.querySelector('.ft-run'), pin = ft.querySelector('.ft-pin');
+  var its = [].slice.call(ft.querySelectorAll('.ft-it')), ps = [].slice.call(ft.querySelectorAll('.ft-p')), n = its.length, cur = 0, ticking = false;
+  var mq = matchMedia('(min-width:1024px) and (min-height:620px)');
+  function set(i, f){
+    if (i !== cur) { its[cur].classList.remove('on'); its[cur].removeAttribute('aria-current'); its[cur].style.removeProperty('--p'); ps[cur].classList.remove('on');
+      its[i].classList.add('on'); its[i].setAttribute('aria-current', 'true'); ps[i].classList.add('on'); cur = i; }
+    its[i].style.setProperty('--p', f.toFixed(3));
+  }
+  function span(){ return run.offsetHeight - pin.offsetHeight; }
+  function upd(){ ticking = false; if (!mq.matches) return;
+    var r = run.getBoundingClientRect(), top = parseFloat(getComputedStyle(pin).top) || 0, s = span();
+    var p = Math.min(Math.max((top - r.top) / s, 0), .9999) * n, i = Math.floor(p);
+    set(i, p - i);
+  }
+  function req(){ if (!ticking) { ticking = true; requestAnimationFrame(upd); } }
+  addEventListener('scroll', req, {passive: true}); addEventListener('resize', req); upd();
+  its.forEach(function(b, i){ b.addEventListener('click', function(){
+    if (!mq.matches) return;
+    var top = parseFloat(getComputedStyle(pin).top) || 0, y = run.getBoundingClientRect().top + scrollY - top + span() * (i + .02) / n;
+    scrollTo({top: y, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+  }); });
+})();
