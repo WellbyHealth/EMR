@@ -30,6 +30,29 @@ export function facePhoto(p: FaceOf): string | null {
   return `/faces/${p.sex === "F" ? "f" : "m"}-${String(band + 1).padStart(2, "0")}.webp`;
 }
 
+// Clinician headshots (fictional people, generated for the sample practices in the same studio style as the patient set):
+// one per provider in lib/specialties.ts, keyed by name. A clinician without a portrait falls back to initials.
+const CLINICIAN_FACES = new Set([
+  "sarah-lee", "omar-haddad", "jess-moreno", "elena-ortiz", "james-whitfield", "kara-benson", "kayla-brooks", "priya-nair", "mia-torres",
+  "anjali-shah", "ben-lindqvist", "talia-green", "carmen-reyes", "will-archer", "jamie-lin", "miriam-kessler", "paul-okonjo", "ines-albrecht",
+]);
+export function clinicianPhoto(name: string): string | null {
+  const slug = name.replace(/^(Dr\.?|Coach)\s+/i, "").toLowerCase().replace(/[^a-z]+/g, "-").replace(/^-|-$/g, "");
+  return CLINICIAN_FACES.has(slug) ? `/clinicians/${slug}.webp` : null;
+}
+/** Initials for a clinician, ignoring the title ("Dr. Sarah Lee" → "SL"). */
+export const clinicianInitials = (name: string) => initials(name.replace(/^(Dr\.?|Coach)\s+/i, ""));
+
+/** Circular clinician portrait for any list of providers; initials in the provider's color when there is no photo. */
+export function ClinicianAvatar({ name, color, size, className = "av" }: { name: string; color?: string; size?: "lg" | "sm"; className?: string }) {
+  const [broken, setBroken] = useState(false);
+  const src = broken ? null : clinicianPhoto(name);
+  const cls = `${className} ${size ?? ""}`.trim();
+  if (src) return <span className={`${cls} photo`}><img src={src} alt="" width={64} height={64} loading="lazy" decoding="async" onError={() => setBroken(true)} /></span>;
+  const style = color ? { background: `color-mix(in srgb, ${color} 18%, var(--bg-card, #fff))`, color: `color-mix(in srgb, ${color} 85%, var(--ink, #000))` } : undefined;
+  return <span className={cls} style={style}>{clinicianInitials(name)}</span>;
+}
+
 export function Avatar({ name, size, patient }: { name: string; size?: "lg"; patient?: FaceOf }) {
   const h = [...name].reduce((s, c) => s + c.charCodeAt(0), 0) % AV_COLORS.length;
   const [bg, fg] = AV_COLORS[h];
