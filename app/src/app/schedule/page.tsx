@@ -14,6 +14,7 @@ import { Icon } from "@/components/Icon";
 import { RoomingDrawer } from "@/components/RoomingDrawer";
 import { Reminders } from "@/components/Reminders";
 import { checkIn } from "@/lib/workflow";
+import { CallConsole } from "@/components/CallConsole";
 
 const START = 8 * 60, END = 17 * 60, PX = 1.6;
 
@@ -287,6 +288,8 @@ function Agents({ slots, sources, total }: { slots: Slot[]; sources: [string, nu
   }
 
   return (
+    <>
+    <CallConsole />
     <div className="split">
       <div className="card">
         <div className="ch"><h2>Try the chat booking agent</h2><LiveTag live={live} /></div>
@@ -330,9 +333,12 @@ function Agents({ slots, sources, total }: { slots: Slot[]; sources: [string, nu
             <div className="row sb"><span>Calls answered this week</span><span className="b">148</span></div>
             <div className="row sb"><span>Booked or rescheduled</span><span className="b">61</span></div>
             <div className="row sb"><span>Routed to staff</span><span className="b">19</span></div>
+            <div className="row sb"><span>Links texted mid-call</span><span className="b">{27 + (data.calls?.length ?? 0)}</span></div>
           </div>
+          <a className="btn sm" style={{ marginTop: 12 }} href="#live-call">Watch Anna text a link on a call</a>
         </div>
       </div>
     </div>
+    </>
   );
 }

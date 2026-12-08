@@ -159,7 +159,7 @@ export interface Payment {
   patientId: string;
   amount: number;
   at: string;
-  method: "Card on file" | "Tap to pay" | "Text-to-pay" | "Insurance (ERA)" | "HSA card" | "Membership" | "Online (Stripe test)" | "Online (simulated)";
+  method: "Card on file" | "Tap to pay" | "Text-to-pay" | "Insurance (ERA)" | "HSA card" | "Membership" | "Online (Stripe test)" | "Online (simulated)" | "Apple Pay (simulated)";
   ref?: string;
   kind: string;
 }
@@ -297,6 +297,37 @@ export interface PracticeData {
   briefing?: Briefing;
   /** Surgery center (ASC) workflows: cases, preference cards and implants. */
   asc?: AscData;
+  /** In-call links: pages Anna (the voice agent) texts to a caller mid-call, kept in step with the call. */
+  calls?: CallLink[];
+}
+
+export type CallLinkKind = "book" | "pay" | "intake";
+export type CallStep = "sent" | "connected" | "insurance" | "provider" | "time" | "review" | "pay" | "intake" | "done";
+
+export interface CallLine { at: string; who: "anna" | "caller" | "screen"; text: string }
+
+/** One link Anna texted during a call, and everything the caller did on it. Booking and payment land in Schedule and Billing. */
+export interface CallLink {
+  id: string;
+  kind: CallLinkKind;
+  patientId: string;
+  /** A first-time caller: the record was opened on this call. */
+  newPatient?: boolean;
+  at: string;
+  step: CallStep;
+  ended?: boolean;
+  plan?: string;
+  memberId?: string;
+  coverage?: { inNetwork: boolean; copay: number; at: string };
+  visitType?: string;
+  providerId?: string;
+  start?: string;
+  apptId?: string;
+  /** Appointment for an intake link. */
+  forAppt?: string;
+  amount?: number;
+  paid?: { amount: number; method: string; ref?: string };
+  log: CallLine[];
 }
 
 /* ---------- Surgery center ---------- */

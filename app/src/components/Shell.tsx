@@ -98,7 +98,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
 
   const on = (href: string) => (href === "/" ? path === "/" : path.startsWith(href));
   // The patient app and onboarding are full-screen experiences without the staff navigation.
-  const bare = /^\/(portal|onboarding|book|tracker|pay\/|intake\/|msg\/|p\/)/.test(path);
+  const bare = /^\/(portal|onboarding|book|tracker|pay\/|intake\/|msg\/|p\/|c\/)/.test(path);
 
   if (bare) {
     return (
