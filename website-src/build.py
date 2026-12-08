@@ -178,7 +178,7 @@ def app_ld(name, desc, path, features=None, sub="Medical practice management and
     """SoftwareApplication for a product page: what it is, who sells it, and the list price."""
     d = {"@context": "https://schema.org", "@type": "SoftwareApplication", "name": name, "applicationCategory": "BusinessApplication",
          "applicationSubCategory": sub, "operatingSystem": "Web, iOS, Android", "url": SITE + (path if path != "/" else "/"), "description": desc,
-         "publisher": {"@id": SITE + "/#org"}, "provider": {"@id": SITE + "/#org"}, "audience": {"@type": "BusinessAudience", "audienceType": "Medical clinics and independent practices"},
+         "publisher": {"@id": SITE + "/#org"}, "provider": {"@id": SITE + "/#org"}, "audience": {"@type": "BusinessAudience", "audienceType": "Independent medical practices"},
          "offers": {"@type": "Offer", "price": str(PRICE), "priceCurrency": "USD", "url": SITE + "/pricing",
                     "description": f"${PRICE} per practitioner, per month. Free data migration and a 14-day free trial.",
                     "priceSpecification": {"@type": "UnitPriceSpecification", "price": str(PRICE), "priceCurrency": "USD", "unitText": "per practitioner per month"}}}
