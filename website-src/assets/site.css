@@ -4613,3 +4613,56 @@ main .lbtn:hover,main .btn-cta:hover,.btn-cta:hover,.lbtn:hover,.fb-blue:hover{b
 .sx-stages{list-style:none;margin:0;padding:0}
 @media (max-width:760px){.sx-grid4 .sx-pn{display:flex;flex-direction:column;gap:4px}
   .sx-st{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:14px}.sx-st .si.tile{grid-row:span 3}}
+
+/* Hero sky (Dec 8, Yaniv: dynamic coloring like ona.health, in Arrow's own colors).
+   A rounded panel behind the headline with five soft color fields drifting slowly over Arrow blue.
+   The panel runs down behind the top of the app window. Colors are variables so the light watercolor option
+   (?sky=b, .hz-sky-b) and dark mode only swap values. Text over the deepest part of the mesh keeps AA contrast. */
+.hz{position:relative;isolation:isolate;background:#fff}
+.hz-sky{--sk-base:linear-gradient(165deg,#2C3FB4 0%,#3550CC 45%,#3E5BD8 100%);
+  --sk-1:#5574EE;--sk-2:#7A55EA;--sk-3:#2FA8E0;--sk-4:#8FA9F8;--sk-5:#E58FC0;--sk-o4:.42;--sk-o5:.6;
+  position:absolute;z-index:-1;left:12px;right:12px;top:100px;
+  bottom:calc(34px + clamp(24px,4vw,56px) + .36 * min(1120px,100vw - 40px));
+  border-radius:28px;overflow:hidden;background:var(--sk-base);pointer-events:none}
+.hz-sky i{position:absolute;display:block;border-radius:50%;will-change:transform}
+.hz-sky i:nth-child(1){left:-18%;top:-30%;width:62%;aspect-ratio:1;background:radial-gradient(closest-side,var(--sk-1),transparent);animation:hzs1 26s ease-in-out infinite alternate}
+.hz-sky i:nth-child(2){right:-20%;top:-14%;width:58%;aspect-ratio:1;background:radial-gradient(closest-side,var(--sk-2),transparent);animation:hzs2 32s ease-in-out infinite alternate}
+.hz-sky i:nth-child(3){left:-10%;bottom:-46%;width:56%;aspect-ratio:1;background:radial-gradient(closest-side,var(--sk-3),transparent);animation:hzs3 29s ease-in-out infinite alternate}
+.hz-sky i:nth-child(4){left:30%;top:-48%;width:44%;aspect-ratio:1;opacity:var(--sk-o4);background:radial-gradient(closest-side,var(--sk-4),transparent);animation:hzs4 36s ease-in-out infinite alternate}
+.hz-sky i:nth-child(5){right:-6%;bottom:-40%;width:42%;aspect-ratio:1;opacity:var(--sk-o5);background:radial-gradient(closest-side,var(--sk-5),transparent);animation:hzs5 34s ease-in-out infinite alternate}
+@keyframes hzs1{to{transform:translate3d(22%,16%,0) scale(1.12)}}
+@keyframes hzs2{to{transform:translate3d(-24%,18%,0) scale(.9)}}
+@keyframes hzs3{to{transform:translate3d(30%,-14%,0) scale(1.15)}}
+@keyframes hzs4{to{transform:translate3d(-40%,14%,0) scale(1.2)}}
+@keyframes hzs5{to{transform:translate3d(-30%,-20%,0) scale(1.1)}}
+@media (prefers-reduced-motion:reduce){.hz-sky i{animation:none}}
+/* text and buttons on the blue panel */
+.hz .hz-h1{color:#fff}
+.hz .hz-cat{color:#EEF2FE}
+.hz .hz-cat .hz-trio span{background:rgba(255,255,255,.16);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.28)}
+.hz .hz-cat .hz-trio i{color:rgba(255,255,255,.75)}
+.hz .hz-sub{color:#EEF2FE}
+.hz .hz-btn .fb-blue{background:#fff!important;border-color:#fff!important;color:#1A2035!important}
+.hz .hz-btn .fb-blue:hover{background:#EEF2FE!important;border-color:#EEF2FE!important}
+.hz .hz-btn .fb-white{background:rgba(255,255,255,.12);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.55)}
+.hz .hz-btn .fb-white:hover{background:rgba(255,255,255,.2)}
+.hz .hz-btn .fb:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.hz .hz-wash{display:none}
+@media (max-width:700px){.hz-sky{left:8px;right:8px;top:var(--sk-top-m,92px);border-radius:22px;bottom:calc(34px + clamp(24px,4vw,56px) + .3 * (100vw - 40px))}}
+/* option B: light watercolor with ink text */
+.hz-sky-b .hz-sky{--sk-base:linear-gradient(165deg,#EEF2FE 0%,#F4F1FD 55%,#EAF6FD 100%);
+  --sk-1:#AFC6FB;--sk-2:#CDBDF6;--sk-3:#CAF1FE;--sk-4:#F7B6D2;--sk-5:#F8C2A2;--sk-o4:.6;--sk-o5:.5}
+.hz-sky-b .hz-h1{color:#1A2035}
+.hz-sky-b .hz-cat,.hz-sky-b .hz-sub{color:#3D4259}
+.hz-sky-b .hz-cat .hz-trio span{background:rgba(255,255,255,.7);color:#3E5BD8;box-shadow:inset 0 0 0 1px rgba(62,91,216,.18)}
+.hz-sky-b .hz-cat .hz-trio i{color:#666B7E}
+.hz-sky-b .hz-btn .fb-blue{background:var(--ariya-action)!important;border-color:var(--ariya-action)!important;color:#fff!important}
+.hz-sky-b .hz-btn .fb-blue:hover{background:var(--ariya-action-hover)!important;border-color:var(--ariya-action-hover)!important}
+.hz-sky-b .hz-btn .fb-white{background:rgba(255,255,255,.8);color:#1A2035;box-shadow:inset 0 0 0 1px rgba(26,32,53,.08)}
+.hz-sky-b .hz-btn .fb-white:hover{background:#fff}
+.hz-sky-b .hz-btn .fb:focus-visible{outline-color:#3E5BD8}
+/* a soft shade behind the copy so white text keeps AA contrast wherever the color fields drift */
+.hz-sky::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 46% 44% at 50% 36%,rgba(30,38,130,.5),transparent 100%)}
+.hz-sky-b .hz-sky::after{background:radial-gradient(ellipse 46% 44% at 50% 36%,rgba(255,255,255,.45),transparent 100%)}
+.hz{padding-top:clamp(152px,11.5vw,176px)}
+@media (max-width:700px){.hz{padding-top:128px}}
