@@ -234,7 +234,9 @@ def section(eyebrow="AI receptionist", h2="Every call answered.", mute="Booked o
                             lines=[[w, st, _say(t), len(rest) > 0, _audio(src[i], k, w, aud), (c.get("cc") or [None] * 99)[k]] for k, (w, st, t, *rest) in enumerate(c["lines"])]) for i, c in enumerate(calls)],
                       separators=(",", ":")).replace("</", "<\\/")
     icons = json.dumps({k: _ic(k) for k in ICON}, separators=(",", ":")).replace("</", "<\\/")
-    steps = "".join(f'<li data-step="{i}"><i class="ac-dot" aria-hidden="true"></i><div><b>{E(t)}</b><span>{E(d)}</span><em class="ac-skip">Not needed on this call</em></div></li>'
+    used = {l[1] for l in calls[0]["lines"]}  # only the steps the first call goes through; site.js redoes this per call
+    sc = lambda i: ' class="lst"' if i == max(used) else ("" if i in used else ' class="off"')
+    steps = "".join(f'<li data-step="{i}"{sc(i)}><i class="ac-dot" aria-hidden="true"></i><div><b>{E(t)}</b><span>{E(d)}</span><em class="ac-skip">Not needed on this call</em></div></li>'
                     for i, (t, d) in enumerate(STEPS))
     bars = "".join(f'<i style="--h:{h}"></i>' for h in (6, 10, 16, 9, 22, 14, 28, 18, 12, 24, 30, 16, 10, 20, 26, 14, 8, 18, 12, 22, 16, 9, 14, 6))
     c0 = calls[0]

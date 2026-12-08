@@ -692,7 +692,9 @@ document.querySelectorAll('[data-agents]').forEach(el => {
     q('[data-st]').textContent = 'Incoming call, ' + c.time; q('[data-tm]').textContent = '0:00';
     var sbt = q('[data-sbt]'); if (sbt) sbt.textContent = c.time.split(' ')[0];
     tx.innerHTML = '<li class="ac-hint">Press play to hear Anna take this call.</li>';
-    steps.forEach(function(li){ li.className = ''; });
+    // Only the steps this call actually goes through are listed (Yaniv, Dec 8).
+    var used = {}, lastUsed = -1; c.lines.forEach(function(l){ used[l[1]] = 1; if (l[1] > lastUsed) lastUsed = l[1]; });
+    steps.forEach(function(li, k){ li.className = used[k] ? (k === lastUsed ? 'lst' : '') : 'off'; });
     root.classList.remove('booked', 'cap-on'); root.removeAttribute('data-cc');
     q('[data-oi]').innerHTML = ICONS[c.icon]; q('[data-ot]').textContent = c.toast; q('[data-od]').textContent = c.result;
     label();
