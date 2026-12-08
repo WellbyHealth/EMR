@@ -519,52 +519,43 @@ def newgrid(pg):
         return f'<section class="lp lp-new lp-new-fit"><div class="frame">{pgroups(head=h)}</div></section>'
     return f'<section class="lp lp-new lp-new-grid"><div class="frame">{grid(head=h, sec="pgrid-sec lp-pgrid")}</div></section>'
 
-# "Everything moves into one system": feature chips start scattered, then fly into a ring around Arrow,
-# their lines draw in and small pulses run along them to the centre. Every chip is a feature in the app today (pgrid.FEAT).
-# An optional third item names the icon when the chip isn't in pgrid.FEAT.
-# "Everything in one system": the practice's business functions sit on a ring around Arrow, each with the smaller jobs it
-# covers fanned out beside it (Dec 8, Yaniv: group the hub by function). Chips start scattered, fly in, their lines draw
-# in and pulses run to the centre. Every job is a feature in the app today; icons are pgrid.I keys.
-IG = [("Clinical", "ehr", [("Ambient scribe", "scribe"), ("E-prescribing", "erx"), ("Lab results", "labs"), ("Problem list", "problems")]),
-      ("Front desk", "crm", [("Online booking", "booking"), ("Zocdoc booking", "booking"), ("AI booking agent", "agent"), ("Calls and voicemail", "voicemail"), ("Text messages", "sms")]),
-      ("Billing", "rcm", [("Eligibility checks", "elig"), ("Prior auth", "pa"), ("Claims and ERAs", "claims"), ("Denial queue", "denials")]),
-      ("Finance", "fin", [("Online payments", "pay"), ("Tap to Pay", "tap"), ("Plaid bank feeds", "bank"), ("Owner view", "owner")]),
-      ("Marketing", "mkt", [("Recall campaigns", "recall"), ("Reviews", "star"), ("Smart segments", "waitlist"), ("Booking sources", "noshow")])]
-# where each function sits (degrees around the centre) and how far its jobs fan out
-IG_ANG = [-90, -5, 60, 130, 205]
+# "Everything in one system": the practice's six hubs sit in two calm columns around Arrow, joined to it by hairlines
+# (Dec 8, Yaniv: name each function a hub, e.g. a CFO hub for Plaid, an Owner hub; keep it clean and on one screen).
+# Hub names match the home hero tabs. Every feature listed is in the app today; icons are pgrid.I keys.
+IG = [("Clinical hub", "ehr", "scribe", "The scribe drafts the note. The clinician signs it.",
+       [("Ambient scribe", "scribe"), ("E-prescribing", "erx"), ("Lab results", "labs")]),
+      ("Front desk hub", "crm", "agent", "Calls answered and visits booked, day and night.",
+       [("AI receptionist", "agent"), ("Online booking", "booking"), ("Texts", "sms")]),
+      ("Marketing hub", "mkt", "recall", "Recalls, reviews and the patients worth a nudge.",
+       [("Recall campaigns", "recall"), ("Reviews", "star"), ("Smart segments", "waitlist")]),
+      ("Billing hub", "rcm", "claims", "Claims built from the signed note. Denials worked for you.",
+       [("Eligibility", "elig"), ("Claims and ERAs", "claims"), ("Denial queue", "denials")]),
+      ("CFO hub", "fin", "bank", "Bank feeds, payments and cash in one place.",
+       [("Plaid bank feeds", "bank"), ("Online payments", "pay"), ("Tap to Pay", "tap")]),
+      ("Owner hub", "own", "owner", "The whole practice at a glance, with answers on request.",
+       [("Owner view", "owner"), ("Ask Anna", "ask"), ("Booking sources", "noshow")])]
 
 def integrate():
-    import math
     from brand import icon_svg
     from pgrid import _svg
-    groups, paths, i = "", "", 0
-    for g, ((fn, grp, jobs), ang) in enumerate(zip(IG, IG_ANG)):
-        a = math.radians(ang)
-        hx, hy = 500 + 255 * math.cos(a), 350 + 185 * math.sin(a)        # function node, in 1000 x 700 stage units
-        hub = f'M500 350 Q{(hx + 500) / 2 + (hy - 350) * .12:.0f} {(hy + 350) / 2 - (hx - 500) * .12:.0f} {hx:.0f} {hy:.0f}'
-        paths += f'<path class="hub g-{grp}" style="--i:{i}" d="{hub}"/>'
-        paths += f'<circle class="ig-dot g-{grp}" r="4.5" style="--i:{i}"><animateMotion dur="{2.4 + g * .3:.1f}s" begin="{g * .45:.2f}s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear" path="{hub}"/></circle>'
-        n, chips = len(jobs), ""
-        spread = 30 if n > 4 else 40
-        for k, (name, icn) in enumerate(jobs):
-            b = math.radians(ang + (k - (n - 1) / 2) * spread)
-            cx, cy = hx + 175 * math.cos(b), hy + 118 * math.sin(b)
-            cx, cy = min(max(cx, 85), 915), min(max(cy, 30), 670)
-            dx, dy = round(math.cos(b) * 120), round(math.sin(b) * 100)
-            rot = (i * 37 % 20) - 10
-            chips += (f'<li class="ig-chip g-{grp}" style="left:{cx / 10:.1f}%;top:{cy / 7:.1f}%;--dx:{dx}px;--dy:{dy}px;--r:{rot}deg;--i:{i}">'
-                      f'{_svg(icn, "ig-ic", 18)}<span>{E(name)}</span></li>')
-            paths += f'<path class="leaf g-{grp}" style="--i:{i}" d="M{hx:.0f} {hy:.0f} L{cx:.0f} {cy:.0f}"/>'
-            i += 1
-        groups += (f'<li class="ig-grp g-{grp}"><b class="ig-fn g-{grp}" style="left:{hx / 10:.1f}%;top:{hy / 7:.1f}%;--i:{g}">{E(fn)}</b>'
-                   f'<ul aria-label="{E(fn)}">{chips}</ul></li>')
-    core = (f'<div class="ig-core">{icon_svg("ig-mk")}<b>Arrow</b>'
-            '<ul class="ig-rings"><li class="g-ehr">EHR</li><li class="g-rcm">RCM</li><li class="g-crm">CRM</li></ul></div>')
+    def hub(i, name, g, icn, line, feats):
+        fs = "".join(f'<li>{_svg(k, "ig-fi", 15)}{E(t)}</li>' for t, k in feats)
+        return (f'<li class="ig-hub g-{g}" style="--i:{i}"><div class="ig-ht"><span class="ig-hi">{_svg(icn, "ig-ic", 20)}</span>'
+                f'<h3>{E(name)}</h3></div><p>{E(line)}</p><ul class="ig-fs">{fs}</ul></li>')
+    left = "".join(hub(i, *h) for i, h in enumerate(IG[:3]))
+    right = "".join(hub(i + 3, *h) for i, h in enumerate(IG[3:]))
+    # hairlines from each card's inner edge to the core; y at the centre of rows 1-3 (rows are equal height)
+    def wires(side):
+        x0, x1 = (0, 100) if side == "l" else (100, 0)
+        d = "".join(f'<path d="M{x0} {y:.3f} H50 V50 H{x1}"/>' for y in (16.667, 50, 83.333))
+        return f'<svg class="ig-wire ig-w{side}" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">{d}</svg>'
+    core = (f'<div class="ig-core">{icon_svg("ig-mk")}<b>Arrow</b><span>One patient record</span>'
+            '<ul class="ig-rings"><li>EHR</li><li>RCM</li><li>CRM</li></ul></div>')
     return (f'<section class="ig" data-ig><div class="ig-w"><div class="ig-head"><p class="eyebrow">Everything in one system</p>'
-            '<h2>Clinical, front desk, billing, finance and marketing. <span class="mute">One record in Arrow.</span></h2>'
-            '<p class="ig-sub">Each part of the practice usually runs on its own software. In Arrow they are features of the same app, so a call, a note, a claim and a payment all land on one patient.</p></div>'
-            f'<div class="ig-stage"><svg class="ig-lines" viewBox="0 0 1000 700" preserveAspectRatio="none" aria-hidden="true">{paths}</svg>'
-            f'<ul class="ig-chips" aria-label="What Arrow covers, by function">{groups}</ul>{core}</div>'
+            '<h2>Six hubs. <span class="mute">One record.</span></h2>'
+            '<p class="ig-sub">Each part of the practice gets its own hub in the same app. AI takes on the admin in every one of them, and clinicians keep the clinical decisions.</p></div>'
+            f'<div class="ig-stage"><ul class="ig-col ig-l" aria-label="Hubs">{left}</ul>{wires("l")}{core}{wires("r")}'
+            f'<ul class="ig-col ig-r" aria-label="More hubs">{right}</ul></div>'
             f'<p class="ig-cta"><a class="fb fb-dark" href="/platform">Explore the platform{ARROW}</a></p></div></section>')
 
 # Manifesto: five beats, each a large statement revealed word by word on scroll, then a normal paragraph.
