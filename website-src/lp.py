@@ -145,7 +145,7 @@ def row(icn, tone, label, val):
 # (caption, window html, [(delay s, card)]); cards keep their column order top to bottom.
 # ai=True puts the gradient edge on cards Arrow wrote or drafted; a person confirms them.
 CHAPTERS = [
-    ("The note writes itself while you talk", note_win(True), [
+    ("The note is drafted while you talk", note_win(True), [
         (1.0, card("Chart summary ready", "Reading the chart",
                    '<div class="hc-who"><span class="av">RN</span><b>Rafael Nakamura</b><small>80 · M · Aetna Choice</small></div>'
                    '<dl class="hc-dl">' + row("heart", "bad", "Problem", 'Type 2 diabetes <span class="tg bad">Chronic</span>')
@@ -294,7 +294,7 @@ def migr():
 
 REASONS = [
     ("one", "One chart for everything", "Visits, messages, results and payments land on the same patient record.", "chart",
-     [("Results where you chart", "Abnormal values flagged and filed to the right visit.", "results"), ("A schedule that fills itself", "Staff and AI agents book into the same calendar.", "schedule")]),
+     [("Results where you chart", "Abnormal values flagged and filed to the right visit.", "results"), ("One shared schedule", "Staff and AI agents book into the same calendar.", "schedule")]),
     ("ai", "AI that does the admin", "The scribe drafts the note and lines up orders, codes and follow-ups for you to confirm.", "visit",
      [("Ask your practice anything", "Questions across charts, claims and money, answered with sources.", "ask"), ("Replies drafted in the inbox", "Scheduling texts go out after one tap.", "inbox")]),
     ("paid", "Gets you paid", "Claims are built from the signed note and scrubbed before they leave.", "rcm",
@@ -438,9 +438,12 @@ def home(pgrid, mess_html, n_spec, faq_html="", stack_html=""):
     # the old way -> meet Arrow AI -> one record (chart, claim, conversation) -> the inbox demo -> sample calls ->
     # the admin, handled (tiles) -> built for -> the full platform list -> FAQ -> close.
     # Dec 8 (night), Yaniv: the chart, the claim and the conversation comes straight after the hero; the hub switcher follows it.
-    return (hp.hero() + stack_html + hp.hubs() + hp.shared_day() + oldway(mess_html) + calls() + hp.tiles() + hp.cfo()
+    # Dec 8 (design pass, approved by Yaniv): one section per idea. The hubs switcher carries the product tour, so the
+    # chart/claim/conversation scroll, the CFO block and the Inbox/Billing/Growth/Ask Anna demo are no longer repeated here
+    # (all three still live on /platform and the product pages). The 36-tool list stays.
+    return (hp.hero() + hp.hubs() + hp.shared_day() + oldway(mess_html) + calls() + hp.tiles()
             + built_with() + f'<section class="lp lp-fp"><div class="frame">{fullplat(sec="fp")}</div></section>'
-            + demo() + (faq(faq_html) if faq_html else "") + close())
+            + (faq(faq_html) if faq_html else "") + close())
 
 # Home "feature by feature": one feature from each product, each swapping in the real app screen for it.
 TOUR = [("Ambient AI scribe", "Listens with consent and drafts the note in your template, with codes suggested and orders queued for you to sign.", "visit"),

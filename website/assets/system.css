@@ -27,3 +27,6 @@ main h2 .mute,body>section h2 .mute{color:inherit!important;opacity:1!important}
 @media (max-width:640px){
 main h2:not(.fh),body>section h2:not(.fh){letter-spacing:-.018em}
 }
+@media(min-width:1024px) and (min-height:620px){
+.ft-run{height:calc(var(--n) * 42svh + 100svh - 72px)!important}
+}

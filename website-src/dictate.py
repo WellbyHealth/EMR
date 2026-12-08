@@ -39,7 +39,7 @@ def section():
     secs = "".join(f'<div class="sd-s" data-s="{i}"><p class="sd-h"><b>{k}</b>{E(n)}</p><ul><li class="sd-sk"></li><li class="sd-sk s2"></li></ul></div>'
                    for i, (k, n) in enumerate(SECTIONS))
     return f'''<section class="ac sd" id="scribe" data-sd>
-<div class="ac-head"><div><p class="eyebrow">Ambient AI scribe</p><h2>Talk to your patient. <span class="mute">The note writes itself.</span></h2></div>
+<div class="ac-head"><div><p class="eyebrow">Ambient AI scribe</p><h2>Talk to your patient. <span class="mute">Arrow drafts the note for you to sign.</span></h2></div>
 <div class="ac-cta"><a class="fb fb-blue" href="/demo">Book a demo{ARROW}</a><a class="fb fb-white" href="/try">Try the demo</a></div></div>
 <div class="ac-stage"><div class="ac-win">
 <div class="ac-bar"><i></i><i></i><i></i><span>Arrow · Visit · Rafael Nakamura</span></div>

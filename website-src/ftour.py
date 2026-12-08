@@ -10,7 +10,7 @@ from pgrid import _svg
 
 # (hub, icon, name, short line for the list, headline, paragraph, app screen, watercolor)
 FT = [
-    ("Clinical hub", "scribe", "Ambient scribe", "The note drafts itself while you see the patient.",
+    ("Clinical hub", "scribe", "Ambient scribe", "Arrow drafts the note. You review and sign.",
      "A scribe that drafts the note while you see the patient",
      "Arrow listens to the visit and drafts the note, the orders and the codes. Each item waits for the clinician to confirm it, and nothing is filed until they sign.",
      "visit", "bloom"),
@@ -23,7 +23,7 @@ FT = [
      "Anna picks up day and night, books and moves visits on the real schedule, and routes anything urgent to your nurse with a summary and the recording.",
      "calls", "clouds"),
     ("Front desk hub", "booking", "Scheduling", "One calendar for staff, patients and agents.",
-     "Scheduling that fills itself",
+     "One schedule for staff, patients and agents",
      "Staff, patients and AI agents book into the same schedule. Cancellations are offered to the waitlist, and no-shows get a follow-up text automatically.",
      "schedule", "meadow"),
     ("Front desk hub", "chat", "Patient inbox", "Texts, calls and portal messages in one place.",
