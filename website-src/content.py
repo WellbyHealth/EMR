@@ -22,7 +22,7 @@ CATEGORIES = [
     {
         "slug": "ehr", "name": "AI EHR", "short": "Notes drafted in the room",
         "menu": "Ambient scribe, charting, scheduling, portal",
-        "lead": "An EHR built around AI from the first line of code. The scribe listens, drafts the note, suggests codes and queues the orders, so your providers finish the visit with the chart done.",
+        "lead": "An EHR built around AI from the first line of code. The scribe listens, drafts the note, suggests codes and queues the orders, so clinicians finish the visit with the chart done.",
         "problem": "Providers finish their notes after dinner, in EHRs that were designed around billing rather than the visit. Orders get typed twice and results hide in tabs and fax queues.",
         "features": [
             ("Ambient AI scribe", "Records the visit with consent and drafts a structured note in your template, in seconds."),
