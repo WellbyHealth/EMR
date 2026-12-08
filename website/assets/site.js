@@ -941,7 +941,7 @@ document.querySelectorAll('[data-agents]').forEach(el => {
 (function(){var t=document.querySelector('[data-hz]');if(!t)return;
   var tabs=[].slice.call(t.querySelectorAll('[role=tab]')),cap=document.querySelector('.hz-cap');
   function pick(b,focus){tabs.forEach(function(x){var on=x===b,k=x.id.slice(4);x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;
-      document.getElementById('hzp-'+k).hidden=!on;var m=document.querySelector('.hz-pm[data-for="'+k+'"]');if(m)m.hidden=!on;});
+      document.getElementById('hzp-'+k).hidden=!on;document.querySelectorAll('.hz-pm[data-for="'+k+'"],.hz-ins[data-for="'+k+'"]').forEach(function(m){m.hidden=!on;});});
     if(cap)cap.textContent=b.dataset.cap;if(focus)b.focus();
     if(b.scrollIntoView&&t.scrollWidth>t.clientWidth)b.scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'});}
   tabs.forEach(function(b,i){b.addEventListener('click',function(){pick(b);});
@@ -972,3 +972,12 @@ document.querySelectorAll('[data-agents]').forEach(el => {
   if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){io.disconnect();
     setTimeout(function(){if(!touched)go(100,2600);},700);}},{threshold:.6});io.observe(root.querySelector('.cmp-stage'));}
 });})();
+
+// Hero: as you scroll, the app window rises and grows until it fills the stage (Dec 8). Skipped with reduced motion.
+(function(){var hz=document.querySelector('.hz'),st=hz&&hz.querySelector('.hz-stage');if(!st)return;
+  if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  document.documentElement.classList.add('hzj');var raf=0,last=-1;
+  function tick(){raf=0;var top=st.offsetTop,span=Math.max(240,top-90),p=Math.min(1,Math.max(0,scrollY/span));
+    if(Math.abs(p-last)<.002)return;last=p;hz.style.setProperty('--hp',p.toFixed(3));}
+  function req(){if(!raf)raf=requestAnimationFrame(tick);}
+  addEventListener('scroll',req,{passive:true});addEventListener('resize',req);tick();})();
