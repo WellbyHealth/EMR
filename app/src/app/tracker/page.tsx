@@ -61,7 +61,7 @@ export default function Tracker() {
           </tbody>
         </table>
       )}
-      <footer className="tr-foot">Updates every 30 seconds. Sample data. <Link href="/surgery" className="ul">Staff view</Link></footer>
+      <footer className="tr-foot">Updates every 30 seconds. <Link href="/surgery" className="ul">Staff view</Link></footer>
     </div>
   );
 }

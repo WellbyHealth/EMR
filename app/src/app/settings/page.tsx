@@ -32,7 +32,7 @@ export default function Settings() {
   }, []);
   return (
     <div className="page stack s16">
-      <PageHead title="Integrations" sub="What is real in this prototype, and what each piece needs to go live." />
+      <PageHead title="Integrations" sub="What is connected today, and what each piece needs." />
       <div className="card row sb wrap">
         <div><div className="b">AI status</div><div className="small muted">{ai ? (ai.live ? `Live: ${ai.model}` : "Demo mode: canned responses. Add an API key to turn on live AI.") : "Checking…"}</div></div>
         <span className={`pill ${ai?.live ? "ok" : ""}`}>{ai?.live ? "Live AI" : "Demo AI"}</span>
@@ -53,11 +53,10 @@ export default function Settings() {
       </div>
       <div className="card pad0 tw" tabIndex={0} role="region" aria-label="Integrations">
         <table className="t resp">
-          <thead><tr><th>Area</th><th>In this prototype</th><th>Production version</th><th>Needs from you</th></tr></thead>
+          <thead><tr><th>Area</th><th>Today</th><th>Production version</th><th>Needs from you</th></tr></thead>
           <tbody>{ROWS.map((r) => <tr key={r.area}><td className="b">{r.area}</td><td className="small">{r.now}</td><td className="small">{r.live}</td><td className="small">{r.needs}</td></tr>)}</tbody>
         </table>
       </div>
-      <p className="small muted">All data here is fictional. Do not enter real patient information into this prototype.</p>
     </div>
   );
 }
