@@ -39,7 +39,7 @@ INTEGRATIONS = [
     ("Labs and diagnostics", "planned", [("Quest Diagnostics", "Orders and results"), ("Labcorp", "Orders and results"), ("Specialty labs", "Functional and specialty panels"), ("Imaging centers", "Orders and reports")]),
     ("Prescribing and pharmacy", "planned", [("Surescripts network", "eRx, refills and medication history"), ("EPCS", "Electronic prescribing of controlled substances"), ("Compounding pharmacies", "Orders and status")]),
     ("Claims and payers", "planned", [("Clearinghouse connectivity", "Claims, eligibility and remittances"), ("Payer portals", "Authorizations and status")]),
-    ("Payments and banking", "planned", [("Stripe", "Card payments and Arrow subscription billing. Practice payouts coming soon", "built"), ("Bank feeds", "Balances and reconciliation")]),
+    ("Payments and banking", "planned", [("Stripe", "Card payments and Arrow subscription billing. Practice payouts coming soon", "built"), ("Plaid", "Bank connections: live balances and transactions, matched to payouts, insurance deposits and bills. In testing")]),
     ("Accounting", "planned", [("QuickBooks", "Journal entries and sync"), ("Xero", "Journal entries and sync")]),
     ("Calendars and communication", "planned", [("Google Calendar", "Provider calendar sync"), ("Microsoft 365", "Calendar and email"), ("Fax", "Inbound and outbound eFax")]),
     ("Devices and wearables", "planned", [("Apple Health", "Patient-shared data"), ("Continuous glucose monitors", "Patient-shared data"), ("Smart scales and BP cuffs", "Remote monitoring")]),

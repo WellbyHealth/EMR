@@ -113,7 +113,7 @@ export default function Owner() {
         <Kpi label="Revenue" value={money(m.revenue)} delta={`${money(m.revenue / range)} per day`} up />
         <Kpi label="Expenses" value={money(m.expenses)} delta="Payroll, bills and card spend" />
         <Kpi label="Net" value={money(net)} delta={`${margin}% margin`} up={net > 0} />
-        <Kpi label="Cash on hand" value={money(m.cash)} delta={`${data.accounts.length} accounts`} />
+        <Kpi label="Cash on hand" value={money(m.cash)} delta={`${data.accounts.length} accounts${data.accounts.some((a) => a.source === "plaid") ? ", live from Plaid" : ""}`} />
       </div>
       <div className="card">
         <div className="ch"><h2>Collections per day</h2><span className="tiny muted">7-day average, last {range} days</span></div>

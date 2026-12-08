@@ -44,3 +44,13 @@ Env vars (set in Vercel, never in code):
 The product, the $149 monthly price (lookup key `arrow_practitioner_monthly`) and the Billing portal settings are created in Stripe on first use. Subscription status is stored as a snapshot on the Stripe customer's metadata, kept current by the webhook, until the app has a database.
 
 Local webhook testing: `stripe listen --forward-to localhost:3000/api/billing/webhook`.
+
+## Bank feeds (Plaid)
+Ops & finance connects the practice's bank accounts through Plaid: **Connect a bank** opens Plaid Link, the server swaps the public token for an access token, and **Sync** pulls balances (`/accounts/balance/get`) and transactions (`/transactions/sync`, cursor based). Every statement line is then reconciled in the browser against what Arrow already knows: Stripe payouts of patient payments (net of fees), insurance EFTs against posted ERAs, bills, the card statement and transfers between the practice's own accounts. Anything that doesn't tie out goes to **Needs review**. Code: `src/lib/plaid-server.ts`, `src/app/api/plaid/*`, `src/lib/bankfeed.ts`, `src/lib/bank-client.ts`, `src/components/Bank.tsx`.
+
+Env vars (set in Vercel, never in code):
+- `PLAID_CLIENT_ID` and `PLAID_SECRET`: from the Plaid dashboard (Developers, Keys). Use the **sandbox** secret first. In Link, pick any bank and sign in with `user_good` / `pass_good`.
+- `PLAID_ENV`: `sandbox` (default) or `production`. Production is used only when `ARROW_PLAID_LIVE=true` is also set.
+- Optional `PLAID_TOKEN_KEY`: seals access tokens. Defaults to a key derived from `PLAID_SECRET`.
+
+Without keys, the page uses sample accounts and statement lines that tie out to the sample practice, and Connect a bank adds a sample bank. Until Arrow has a database, the Plaid access token is sealed (AES-256-GCM) on the server and kept in the browser only in that form; production should store it server side and add Plaid's `SYNC_UPDATES_AVAILABLE` webhook.
