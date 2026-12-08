@@ -2,8 +2,8 @@
 
 BRAND = "Arrow AI"
 
-HEADLINE = "Practice medicine. Arrow handles the rest."
-HEADLINE_LINES = ["Practice medicine.", "Arrow handles the rest."]
+HEADLINE = "One system for the whole practice."
+HEADLINE_LINES = ["One system for", "the whole practice."]
 KICKER = "Then bill it and text them from the same chart."
 TAGLINE = "The AI-native practice management platform. One system in place of your EHR, phone system, billing and patient tools."
 SUBHEAD = "Arrow is the one AI-native system for your practice. It drafts the note, builds the claim and answers patients, so nothing gets typed twice."

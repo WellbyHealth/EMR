@@ -423,10 +423,9 @@ def home(pgrid, mess_html, n_spec, faq_html="", stack_html=""):
     # Dec 7: the AI phone agent's sample calls follow the new way grid.
     # Dec 7: "Arrow, feature by feature" (the platform pages' explorer, one feature per product) follows the sample calls.
     # Dec 7: the whole platform list (fullplat.py) sits near the end, after integrations and before the FAQ (moved down at Yaniv's request).
-    # Dec 8: new hero line, and the "Why we built Arrow" manifesto after the platform list, before the FAQ. The rest of the copy stays as it was (Yaniv).
     from calls import section as calls
     from fullplat import section as fullplat
-    return (lhero() + built_with() + stack_html + oldway(mess_html) + newgrid(pgrid) + calls() + tour() + integrate() + f'<section class="lp lp-fp"><div class="frame">{fullplat(sec="fp")}</div></section>' + manifesto() + (faq(faq_html) if faq_html else "") + close())
+    return (lhero() + built_with() + stack_html + oldway(mess_html) + newgrid(pgrid) + calls() + tour() + integrate() + f'<section class="lp lp-fp"><div class="frame">{fullplat(sec="fp")}</div></section>' + (faq(faq_html) if faq_html else "") + close())
 
 # Home "feature by feature": one feature from each product, each swapping in the real app screen for it.
 TOUR = [("Ambient AI scribe", "Listens with consent and drafts the note in your template, with codes suggested and orders queued for you to sign.", "visit"),
