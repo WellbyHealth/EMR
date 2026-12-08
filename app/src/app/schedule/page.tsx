@@ -328,7 +328,7 @@ function Agents({ slots, sources, total }: { slots: Slot[]; sources: [string, nu
         </div>
         <div className="card">
           <h2>Voice agent</h2>
-          <p className="muted small" style={{ margin: "6px 0 10px" }}>Answers every call 24/7, books and reschedules, takes refill requests, and routes urgent symptoms to nursing. Calls and transcripts land in the Inbox.</p>
+          <p className="muted small" style={{ margin: "6px 0 10px" }}>Answers every call 24/7, books and reschedules, takes refill requests, and routes urgent symptoms to nursing. Mid-call it can text a secure link to book, pay or check in. Calls and transcripts land in the Inbox.</p>
           <div className="list small">
             <div className="row sb"><span>Calls answered this week</span><span className="b">148</span></div>
             <div className="row sb"><span>Booked or rescheduled</span><span className="b">61</span></div>
