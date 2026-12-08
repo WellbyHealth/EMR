@@ -425,7 +425,10 @@ def home(pgrid, mess_html, n_spec, faq_html="", stack_html=""):
     # Dec 7: the whole platform list (fullplat.py) sits near the end, after integrations and before the FAQ (moved down at Yaniv's request).
     from calls import section as calls
     from fullplat import section as fullplat
-    return (lhero() + built_with() + stack_html + oldway(mess_html) + newgrid(pgrid) + calls() + tour() + integrate() + f'<section class="lp lp-fp"><div class="frame">{fullplat(sec="fp")}</div></section>' + (faq(faq_html) if faq_html else "") + close())
+    # Dec 8: the animated "With Arrow" demo follows the old way; the new way becomes the Lupa-style feature grid (pgrid.pgrid).
+    # The four new-way cards (pgrid.pgroups) and the 17-job hub (integrate) moved to /platform at Yaniv's request.
+    from demo_scenes import section as demo
+    return (lhero() + built_with() + stack_html + oldway(mess_html) + demo() + newgrid(pgrid) + calls() + tour() + f'<section class="lp lp-fp"><div class="frame">{fullplat(sec="fp")}</div></section>' + (faq(faq_html) if faq_html else "") + close())
 
 # Home "feature by feature": one feature from each product, each swapping in the real app screen for it.
 TOUR = [("Ambient AI scribe", "Listens with consent and drafts the note in your template, with codes suggested and orders queued for you to sign.", "visit"),
@@ -494,9 +497,11 @@ def lhero():
 </div></div><p class="lz-note">Real Arrow screens with sample data. Patients shown are fictional.</p></section>'''
 
 def newgrid(pg):
-    from pgrid import pgroups
+    from pgrid import pgrid as grid, pgroups
     h = ('<div class="lp-head"><p class="eyebrow">The new way</p><h2>Meet Arrow AI. <span class="mute">The one system that replaces the stack: the chart, the patient inbox, the agents and the billing on one record.</span></h2></div>')
-    return f'<section class="lp lp-new lp-new-fit"><div class="frame">{pgroups(head=h)}</div></section>'
+    if pg == "cards":  # the four cards with their feature lists, now on /platform
+        return f'<section class="lp lp-new lp-new-fit"><div class="frame">{pgroups(head=h)}</div></section>'
+    return f'<section class="lp lp-new lp-new-grid"><div class="frame">{grid(head=h, sec="pgrid-sec lp-pgrid")}</div></section>'
 
 # "Everything moves into one system": feature chips start scattered, then fly into a ring around Arrow,
 # their lines draw in and small pulses run along them to the centre. Every chip is a feature in the app today (pgrid.FEAT).
