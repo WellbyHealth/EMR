@@ -425,8 +425,8 @@ def home(pgrid, mess_html, n_spec, faq_html="", stack_html=""):
     # Dec 7: "Arrow, feature by feature" (the platform pages' explorer, one feature per product) follows the sample calls.
     # Dec 7: the whole platform list (fullplat.py) sits near the end, after integrations and before the FAQ (moved down at Yaniv's request).
     from calls import section as calls
-    # Dec 8, Yaniv: new patient booking is the first (default) sample call on the home page. Same audio, just reordered.
-    NEW_PATIENT_FIRST = (1, 0, 2, 3, 4)
+    # Dec 8, Yaniv: new patient booking is the first (default) sample call on the home page, prescription refill second. Same audio, just reordered.
+    NEW_PATIENT_FIRST = (1, 4, 0, 2, 3)
     from fullplat import section as fullplat
     # Dec 8: the animated "With Arrow" demo follows the old way; the new way becomes the Lupa-style feature grid (pgrid.pgrid).
     # The four new-way cards (pgrid.pgroups) and the 17-job hub (integrate) moved to /platform at Yaniv's request.
