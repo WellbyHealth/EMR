@@ -4355,3 +4355,46 @@ main .lbtn:hover,main .btn-cta:hover,.btn-cta:hover,.lbtn:hover,.fb-blue:hover{b
 .ft-c.t-stone:nth-child(4){background-position:left bottom}
 .ft-c.t-stone:nth-child(6){background-position:right top;background-size:140% auto}
 .ft-c{box-shadow:inset 0 0 0 1px rgba(26,32,53,.06)}
+/* Clinic day on straight lines (Dec 8): replaces the C2 circle */
+.dln{padding:clamp(64px,8vw,104px) 0;background:#F7FAFC}
+.dln-c{max-width:1180px;margin:0 auto;padding:0 24px}
+.dln-hd{max-width:720px;margin:0 auto 48px;text-align:center}
+.dln-hd .dln-eye{font-size:15px;font-weight:600;color:#3E5BD8;margin:0 0 10px}
+.dln-hd h2{font-size:clamp(28px,3.4vw,44px);line-height:1.1;letter-spacing:-.02em;color:#1A2035;margin:0 0 14px}
+.dln-hd p{font-size:17px;line-height:1.5;color:#4A5068;margin:0}
+.dln-r{display:grid;grid-template-columns:200px minmax(0,1fr);gap:32px;align-items:center;background:#fff;border-radius:20px;padding:28px 32px;box-shadow:0 1px 2px rgba(26,32,53,.05),0 8px 24px rgba(26,32,53,.06)}
+.dln-r+.dln-r{margin-top:28px}
+.dln-who{display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+.dln-who img{width:88px;height:88px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 4px #EEF2FE}
+.dln-who p{margin:0;display:flex;flex-direction:column;gap:4px}
+.dln-who b{font-size:18px;color:#1A2035}
+.dln-who span{font-size:14px;line-height:1.4;color:#666B7E}
+.dln-t{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));position:relative}
+.dln-t::before{content:"";position:absolute;left:calc(100%/14);right:calc(100%/14);top:47px;height:2px;background:#DDE5FD;border-radius:2px}
+.dln-s{display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 6px;position:relative}
+.dln-s time{font-size:12.5px;font-weight:600;color:#666B7E;height:20px;margin-bottom:10px;font-variant-numeric:tabular-nums}
+.dln-i{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 5px #fff}
+.dln-i svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.dln-l{margin-top:14px;font-size:14px;line-height:1.35;color:#1A2035;max-width:130px}
+.i-inbox{background:#EEF2FE;color:#3E5BD8}.i-scribe{background:#F1ECFD;color:#5E45C2}.i-rx{background:#EAF0FE;color:#2B4FB0}
+.i-sched{background:#E1F4F7;color:#0E6E80}.i-bill{background:#FDEBF3;color:#A23E7E}.i-anna{background:#DDF0FA;color:#14668F}
+.i-ben,.i-pay{background:#E5F4EC;color:#1F7A4D}.i-claims{background:#FDF5D2;color:#94590A}.i-owner{background:#EEF2FE;color:#1A2035}
+@media (max-width:999px){
+  .dln-r{grid-template-columns:1fr;gap:20px;padding:24px 20px}
+  .dln-who{flex-direction:row;align-items:center;gap:14px}
+  .dln-who img{width:64px;height:64px}
+  .dln-t{grid-template-columns:1fr;gap:0}
+  .dln-t::before{display:none}
+  .dln-s:not(:last-child)::after{content:"";position:absolute;left:17px;top:36px;bottom:0;width:2px;background:#DDE5FD}
+  .dln-s{display:grid;grid-template-columns:36px 1fr;grid-template-rows:auto auto;column-gap:16px;align-items:start;text-align:left;padding:0 0 18px}
+  .dln-s:last-child{padding-bottom:0}
+  .dln-i{grid-column:1;grid-row:1 / span 2}
+  .dln-s time{grid-column:2;grid-row:1;height:auto;margin:0 0 2px}
+  .dln-l{grid-column:2;grid-row:2;margin:0;max-width:none;font-size:16px}
+}
+@media (min-width:700px) and (max-width:999px){
+  .dln-c{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+  .dln-hd{grid-column:1/-1;margin-bottom:24px}
+  .dln-r+.dln-r{margin-top:0}
+  .dln-l{font-size:15px}
+}
