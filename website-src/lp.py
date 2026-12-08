@@ -428,7 +428,10 @@ def home(pgrid, mess_html, n_spec, faq_html="", stack_html=""):
     # Dec 7: the whole platform list (fullplat.py) sits near the end, after integrations and before the FAQ (moved down at Yaniv's request).
     from calls import section as calls
     from fullplat import section as fullplat
-    return (lhero() + built_with() + stack_html + oldway(mess_html) + newgrid(pgrid) + calls() + tour() + integrate() + f'<section class="lp lp-fp"><div class="frame">{fullplat(sec="fp")}</div></section>' + (faq(faq_html) if faq_html else "") + close())
+    # Dec 8: the animated "With Arrow" demo follows the old way; the new way becomes the Lupa-style feature grid (pgrid.pgrid).
+    # The four new-way cards (pgrid.pgroups) and the 17-job hub (integrate) moved to /platform at Yaniv's request.
+    from demo_scenes import section as demo
+    return (lhero() + built_with() + stack_html + oldway(mess_html) + demo() + newgrid(pgrid) + calls() + tour() + f'<section class="lp lp-fp"><div class="frame">{fullplat(sec="fp")}</div></section>' + (faq(faq_html) if faq_html else "") + close())
 
 # Home "feature by feature": one feature from each product, each swapping in the real app screen for it.
 TOUR = [("Ambient AI scribe", "Listens with consent and drafts the note in your template, with codes suggested and orders queued for you to sign.", "visit"),
@@ -501,42 +504,58 @@ def lhero():
 </div></div><p class="lz-note">Real Arrow screens with sample data. Patients shown are fictional.</p></section>'''
 
 def newgrid(pg):
-    from pgrid import pgroups
+    from pgrid import pgrid as grid, pgroups
     h = ('<div class="lp-head"><p class="eyebrow">The new way</p><h2>Meet Arrow AI. <span class="mute">The one system that replaces the stack: the chart, the patient inbox, the agents and the billing on one record.</span></h2></div>')
-    return f'<section class="lp lp-new lp-new-fit"><div class="frame">{pgroups(head=h)}</div></section>'
+    if pg == "cards":  # the four cards with their feature lists, now on /platform
+        return f'<section class="lp lp-new lp-new-fit"><div class="frame">{pgroups(head=h)}</div></section>'
+    return f'<section class="lp lp-new lp-new-grid"><div class="frame">{grid(head=h, sec="pgrid-sec lp-pgrid")}</div></section>'
 
 # "Everything moves into one system": feature chips start scattered, then fly into a ring around Arrow,
 # their lines draw in and small pulses run along them to the centre. Every chip is a feature in the app today (pgrid.FEAT).
 # An optional third item names the icon when the chip isn't in pgrid.FEAT.
-IG = [("Ambient scribe", "ehr"), ("E-prescribing", "ehr"), ("Lab results", "ehr"), ("Problem list", "ehr"), ("Zocdoc booking", "ehr", "booking"),
-      ("Eligibility checks", "rcm"), ("Claims and ERAs", "rcm"), ("Prior auth", "rcm"), ("Online payments", "rcm"), ("Tap to Pay", "rcm", "tap"), ("Plaid bank feeds", "rcm", "bank"),
-      ("Text messages", "crm"), ("Calls and voicemail", "crm"), ("Online booking", "crm"), ("AI booking agent", "crm", "agent"), ("Recall campaigns", "crm"), ("Reviews", "crm", "star")]
+# "Everything in one system": the practice's business functions sit on a ring around Arrow, each with the smaller jobs it
+# covers fanned out beside it (Dec 8, Yaniv: group the hub by function). Chips start scattered, fly in, their lines draw
+# in and pulses run to the centre. Every job is a feature in the app today; icons are pgrid.I keys.
+IG = [("Clinical", "ehr", [("Ambient scribe", "scribe"), ("E-prescribing", "erx"), ("Lab results", "labs"), ("Problem list", "problems")]),
+      ("Front desk", "crm", [("Online booking", "booking"), ("Zocdoc booking", "booking"), ("AI booking agent", "agent"), ("Calls and voicemail", "voicemail"), ("Text messages", "sms")]),
+      ("Billing", "rcm", [("Eligibility checks", "elig"), ("Prior auth", "pa"), ("Claims and ERAs", "claims"), ("Denial queue", "denials")]),
+      ("Finance", "fin", [("Online payments", "pay"), ("Tap to Pay", "tap"), ("Plaid bank feeds", "bank"), ("Owner view", "owner")]),
+      ("Marketing", "mkt", [("Recall campaigns", "recall"), ("Reviews", "star"), ("Smart segments", "waitlist"), ("Booking sources", "noshow")])]
+# where each function sits (degrees around the centre) and how far its jobs fan out
+IG_ANG = [-90, -5, 60, 130, 205]
 
 def integrate():
     import math
     from brand import icon_svg
-    from pgrid import _svg, FEAT
-    ic = {name: k for v in FEAT.values() for k, name in v}
-    chips, paths = "", ""
-    n = len(IG)
-    for i, (name, grp, *icn) in enumerate(IG):
-        a = -math.pi / 2 + (i + .5) * 2 * math.pi / n
-        x, y = 50 + 41 * math.cos(a), 50 + 40 * math.sin(a)   # % of the stage
-        # where it starts: pushed further out and turned, as if it came from another system
-        dx, dy = round(math.cos(a) * 160 + (i % 3 - 1) * 60), round(math.sin(a) * 140 + (i % 2) * 50 - 25)
-        rot = (i * 37 % 24) - 12
-        chips += (f'<li class="ig-chip g-{grp}" style="left:{x:.1f}%;top:{y:.1f}%;--dx:{dx}px;--dy:{dy}px;--r:{rot}deg;--i:{i}">'
-                  f'{_svg(icn[0] if icn else ic[name], "ig-ic", 18)}<span>{E(name)}</span></li>')
-        px, py = x * 10, y * 7
-        paths += f'<path class="g-{grp}" style="--i:{i}" d="M{px:.0f} {py:.0f} Q{(px + 500) / 2 + (py - 350) * .18:.0f} {(py + 350) / 2 - (px - 500) * .18:.0f} 500 350"/>'
-        paths += f'<circle class="ig-dot g-{grp}" r="4" style="--i:{i}"><animateMotion dur="{2.6 + (i % 4) * .4:.1f}s" begin="{(i * .37) % 2.4:.2f}s" repeatCount="indefinite" path="M{px:.0f} {py:.0f} Q{(px + 500) / 2 + (py - 350) * .18:.0f} {(py + 350) / 2 - (px - 500) * .18:.0f} 500 350"/></circle>'
+    from pgrid import _svg
+    groups, paths, i = "", "", 0
+    for g, ((fn, grp, jobs), ang) in enumerate(zip(IG, IG_ANG)):
+        a = math.radians(ang)
+        hx, hy = 500 + 255 * math.cos(a), 350 + 185 * math.sin(a)        # function node, in 1000 x 700 stage units
+        hub = f'M500 350 Q{(hx + 500) / 2 + (hy - 350) * .12:.0f} {(hy + 350) / 2 - (hx - 500) * .12:.0f} {hx:.0f} {hy:.0f}'
+        paths += f'<path class="hub g-{grp}" style="--i:{i}" d="{hub}"/>'
+        paths += f'<circle class="ig-dot g-{grp}" r="4.5" style="--i:{i}"><animateMotion dur="{2.4 + g * .3:.1f}s" begin="{g * .45:.2f}s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear" path="{hub}"/></circle>'
+        n, chips = len(jobs), ""
+        spread = 30 if n > 4 else 40
+        for k, (name, icn) in enumerate(jobs):
+            b = math.radians(ang + (k - (n - 1) / 2) * spread)
+            cx, cy = hx + 175 * math.cos(b), hy + 118 * math.sin(b)
+            cx, cy = min(max(cx, 85), 915), min(max(cy, 30), 670)
+            dx, dy = round(math.cos(b) * 120), round(math.sin(b) * 100)
+            rot = (i * 37 % 20) - 10
+            chips += (f'<li class="ig-chip g-{grp}" style="left:{cx / 10:.1f}%;top:{cy / 7:.1f}%;--dx:{dx}px;--dy:{dy}px;--r:{rot}deg;--i:{i}">'
+                      f'{_svg(icn, "ig-ic", 18)}<span>{E(name)}</span></li>')
+            paths += f'<path class="leaf g-{grp}" style="--i:{i}" d="M{hx:.0f} {hy:.0f} L{cx:.0f} {cy:.0f}"/>'
+            i += 1
+        groups += (f'<li class="ig-grp g-{grp}"><b class="ig-fn g-{grp}" style="left:{hx / 10:.1f}%;top:{hy / 7:.1f}%;--i:{g}">{E(fn)}</b>'
+                   f'<ul aria-label="{E(fn)}">{chips}</ul></li>')
     core = (f'<div class="ig-core">{icon_svg("ig-mk")}<b>Arrow</b>'
             '<ul class="ig-rings"><li class="g-ehr">EHR</li><li class="g-rcm">RCM</li><li class="g-crm">CRM</li></ul></div>')
     return (f'<section class="ig" data-ig><div class="ig-w"><div class="ig-head"><p class="eyebrow">Everything in one system</p>'
-            '<h2>Seventeen jobs that usually need their own software. <span class="mute">One record in Arrow.</span></h2>'
-            '<p class="ig-sub">Scheduling, charting, billing and patient messages usually live in different products. In Arrow they are features of the same app, so a call, a note and a claim all land on one patient.</p></div>'
+            '<h2>Clinical, front desk, billing, finance and marketing. <span class="mute">One record in Arrow.</span></h2>'
+            '<p class="ig-sub">Each part of the practice usually runs on its own software. In Arrow they are features of the same app, so a call, a note, a claim and a payment all land on one patient.</p></div>'
             f'<div class="ig-stage"><svg class="ig-lines" viewBox="0 0 1000 700" preserveAspectRatio="none" aria-hidden="true">{paths}</svg>'
-            f'<ul class="ig-chips" aria-label="Features in Arrow">{chips}</ul>{core}</div>'
+            f'<ul class="ig-chips" aria-label="What Arrow covers, by function">{groups}</ul>{core}</div>'
             f'<p class="ig-cta"><a class="fb fb-dark" href="/platform">Explore the platform{ARROW}</a></p></div></section>')
 
 # Manifesto: five beats, each a large statement revealed word by word on scroll, then a normal paragraph.
