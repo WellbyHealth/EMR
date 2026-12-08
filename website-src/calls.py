@@ -8,6 +8,7 @@ calls with fictional patients. Every step describes something the app's Voice ag
 """
 import json
 import os
+import re
 from html import escape as E
 
 ARROW = '<svg class="ar" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 4l4 4-4 4"/></svg>'
@@ -29,63 +30,70 @@ ICON = {
 }
 
 # who: a = Anna (the AI assistant), p = caller, f = filed note. Second value = step index (0-3). A trailing "t" fires the toast on that line.
+def _hi(practice, when=""):
+    """Anna's opener: friendly and quick, the way a good front desk answers, and still says up front that she's an AI."""
+    return ("a", 0, f"[warmly] Hi, thanks for calling {practice}! This is Anna, the AI assistant here. What can I do for you{when}?")
+
 CALLS = [
     dict(kind="Reschedule", who="Dan Ruiz", time="11:48 pm", icon="cal", toast="Visit moved", cap="A patient moves Thursday's follow-up, just before midnight.", lines=[
-        ("a", 0, f"Thanks for calling {PRACTICE}. This is Anna, the practice's AI assistant. How can I help?"),
-        ("p", 0, "Hi, it's Dan Ruiz. I need to move my follow-up on Thursday."),
-        ("a", 0, "Sure, Dan. To make sure it's you, what's your date of birth?"),
+        _hi(PRACTICE, " tonight"),
+        ("p", 0, "Hey, yeah, it's Dan Ruiz. I need to move my follow-up on Thursday. Something came up at work."),
+        ("a", 0, "Oh, no problem, Dan. Let me just make sure it's you. What's your date of birth?"),
         ("p", 0, "March 3rd, 1971."),
-        ("a", 1, "Thanks. Dr. Lee has Tuesday at 9:30 or Wednesday at 2. Which works better?"),
-        ("p", 1, "Tuesday at 9:30."),
-        ("a", 1, "Done. You're on Tuesday at 9:30 with Dr. Lee, and I've texted you the new time.", "t"),
-        ("p", 1, "Perfect, thanks."),
+        ("a", 1, "Perfect, thanks. Okay, so Dr. Lee has Tuesday at 9:30, or Wednesday at 2. Either of those work?"),
+        ("p", 1, "Uh, Tuesday at 9:30 is good."),
+        ("a", 1, "Great, you're all set for Tuesday at 9:30 with Dr. Lee. I just texted you the new time, too.", "t"),
+        ("p", 1, "Awesome. Thanks so much."),
+        ("a", 1, "You got it. Have a good night, Dan!"),
         ("f", 3, "Summary and transcript filed on Dan Ruiz's timeline."),
     ]),
     dict(kind="New patient booking", who="Priya Raman", time="7:12 am", icon="user", toast="New patient booked", cap="Anna texts a link, and the caller books on her phone mid-call.", lines=[
-        ("a", 0, f"Thanks for calling {PRACTICE}. This is Anna, the practice's AI assistant. How can I help?"),
-        ("p", 0, "Hi, I'm new. I'd like to see someone about headaches I keep getting."),
-        ("a", 1, "I can help with that. I just texted you a secure link, so you can follow along on your phone while we talk."),
-        ("p", 1, "Oh, okay. Got it, I'm opening it now."),
-        ("a", 1, "Great, you're connected. Pop in your insurance on screen, and I'll check your coverage as soon as it's in."),
-        ("p", 1, "Okay. Aetna, through work. That's in."),
-        ("a", 1, "Good news. You're in network, and a new patient visit is a $25 copay. Dr. Patel has the earliest opening, this Friday morning."),
+        _hi(PRACTICE, " this morning"),
+        ("p", 0, "Hi! Um, I'm a new patient, and I'd like to see someone about these headaches I keep getting."),
+        ("a", 1, "[sympathetic] Oh, I'm sorry, that sounds rough. [warmly] I can definitely help. I just texted you a secure link, so you can follow along on your phone while we talk."),
+        ("p", 1, "Oh, okay. Yep, got it. I'm opening it now."),
+        ("a", 1, "Great, I can see you're connected. Go ahead and pop your insurance in on the screen, and I'll check your coverage as soon as it's in."),
+        ("p", 1, "Okay... it's Aetna, through work. Okay, that's in."),
+        ("a", 1, "Good news, you're in network, and a new patient visit is a $25 copay. Dr. Patel has the earliest opening, this Friday morning."),
         ("p", 1, "Dr. Patel sounds good."),
-        ("a", 1, "Dr. Patel has Friday at 9:30, 10:15 or 11:00."),
-        ("p", 1, "10:15 works."),
-        ("a", 1, "Here's your visit: Friday at 10:15 with Dr. Patel, and a $25 copay. Tap Book appointment when it looks right."),
-        ("p", 1, "Okay, done.", "t"),
-        ("a", 1, "You're booked, Priya. Your confirmation is on screen, and I've texted it to you too. Please bring your insurance card on Friday."),
+        ("a", 1, "Okay. Dr. Patel has Friday at 9:30, 10:15 or 11. Any of those work?"),
+        ("p", 1, "Um... 10:15 works."),
+        ("a", 1, "Perfect. So that's Friday at 10:15 with Dr. Patel, and a $25 copay. Just tap Book appointment if it all looks right."),
+        ("p", 1, "Okay... done.", "t"),
+        ("a", 1, "And you're booked, Priya! Your confirmation is on the screen, and I texted it to you too. Just bring your insurance card on Friday. I hope you feel better!"),
         ("f", 3, "New patient record, booking and transcript filed for Priya Raman."),
     ],
         # What Priya's phone shows from each line on: the page Anna texted, stepping along with the call.
         cc=[None, None, "sms", "connected", "insurance", "insurance-fill", "provider", "provider-pick", "time", "time-pick", "review", "booked", "booked", None]),
     dict(kind="Billing question and payment", who="Mateo Reyes", time="6:05 pm", icon="card", toast="Payment link sent", cap="A patient asks about a bill and pays it by text.", lines=[
-        ("a", 0, f"Thanks for calling {PRACTICE}. This is Anna, the practice's AI assistant. How can I help?"),
-        ("p", 0, "I got a bill from you and I'm not sure what it's for."),
-        ("a", 0, "Let's look. Can I have your name and date of birth?"),
-        ("p", 0, "Mateo Reyes, August 9th, 1962."),
-        ("a", 1, "Thanks, Mateo. It's a $45 balance, the copay from your visit on November 18th."),
-        ("p", 1, "Oh, right. Can I pay it now?"),
-        ("a", 1, "Yes. I've texted you a secure link to pay. It should arrive in a few seconds.", "t"),
+        _hi(PRACTICE, " this evening"),
+        ("p", 0, "[puzzled] Hi, yeah. I got a bill from you guys, and I'm honestly not sure what it's for."),
+        ("a", 0, "Sure, let's take a look. Can I get your name and date of birth?"),
+        ("p", 0, "Mateo Reyes. August 9th, 1962."),
+        ("a", 1, "Thanks, Mateo. Okay, so it's a $45 balance. That's the copay from your visit on November 18th."),
+        ("p", 1, "Oh, right, right. Can I just pay it now?"),
+        ("a", 1, "Yep! I just texted you a secure link to pay. It should pop up in a few seconds.", "t"),
+        ("p", 1, "Got it. Thanks!"),
         ("f", 3, "Summary and transcript filed on Mateo Reyes's timeline."),
     ]),
     dict(kind="Symptom triage to a nurse", who="Grace Kim", time="9:37 pm", icon="alert", toast="Sent to nursing", cap="A caller with a new symptom goes straight to a nurse.", lines=[
-        ("a", 0, f"Thanks for calling {PRACTICE}. This is Anna, the practice's AI assistant. How can I help?"),
-        ("p", 0, "Hi, it's Grace Kim. I started a new blood pressure pill and I feel really dizzy tonight."),
-        ("a", 2, "I'm sorry you're feeling that way. If you faint, have chest pain or trouble speaking, hang up and call 911."),
-        ("p", 2, "No, nothing like that. Just dizzy and tired."),
-        ("a", 2, "Thanks, Grace. I've sent this to the nurse on call with your medication list, and they'll call you back shortly.", "t"),
-        ("p", 2, "Okay, thank you."),
+        _hi(PRACTICE, " tonight"),
+        ("p", 0, "[worried] Hi, it's Grace Kim. I just started a new blood pressure pill, and I'm feeling really dizzy tonight."),
+        ("a", 2, "[sympathetic] Oh, I'm sorry, Grace. That doesn't feel good. First, if you faint, or have chest pain or trouble speaking, hang up and call 911, okay?"),
+        ("p", 2, "No, no, nothing like that. Just dizzy, and kind of tired."),
+        ("a", 2, "[softly] Okay, thanks for telling me. I've sent this to the nurse on call with your medication list, and they'll call you back shortly.", "t"),
+        ("p", 2, "Okay. Thank you."),
         ("f", 3, "Urgent call summary filed on Grace Kim's timeline."),
     ]),
     dict(kind="Prescription refill", who="Rafael Nakamura", time="5:52 pm", icon="pill", toast="Refill request filed", cap="A patient asks for a refill before running out.", lines=[
-        ("a", 0, f"Thanks for calling {PRACTICE}. This is Anna, the practice's AI assistant. How can I help?"),
-        ("p", 0, "Hi, I'm almost out of my lisinopril."),
-        ("a", 0, "I can help. What's your name and date of birth?"),
-        ("p", 0, "Rafael Nakamura, January 22nd, 1966."),
-        ("a", 1, "Thanks, Rafael. I see lisinopril 10 milligrams. Same pharmacy, the CVS on Pine Street?"),
-        ("p", 1, "Yes, that one."),
-        ("a", 1, "I've sent the refill request to Dr. Lee to review. You'll get a text when it goes to the pharmacy.", "t"),
+        _hi(PRACTICE),
+        ("p", 0, "Hi, yeah. I'm almost out of my lisinopril."),
+        ("a", 0, "Okay, I can help with that. What's your name and date of birth?"),
+        ("p", 0, "Rafael Nakamura. January 22nd, 1966."),
+        ("a", 1, "Thanks, Rafael. I see lisinopril, 10 milligrams. Same pharmacy as usual, the CVS on Pine Street?"),
+        ("p", 1, "Yep, that's the one."),
+        ("a", 1, "Great. I've sent the refill request to Dr. Lee to review, and you'll get a text when it goes to the pharmacy.", "t"),
+        ("p", 1, "Perfect. Thanks, Anna."),
         ("f", 3, "Refill request, summary and transcript filed on Rafael Nakamura's timeline."),
     ]),
 ]
@@ -93,87 +101,85 @@ CALLS = [
 
 # One short sample call per specialty page (the top 8). Same rules: fictional practices and patients, and every step is
 # something the Voice agent card says it does. Shown with build.specialty() via spec_section().
-def _hi(practice):
-    return ("a", 0, f"Thanks for calling {practice}. This is Anna, the practice's AI assistant. How can I help?")
-
+# Lines may start with an ElevenLabs delivery tag like "[warmly]"; it shapes the recording and is never shown.
 SPEC_CALLS = {
     "primary-care": dict(who="Nora Bennett", time="6:40 am", icon="cal", toast="Physical booked", result="Annual physical booked Mon 8:20 with Dr. Lee. Fasting reminder texted.", lines=[
-        _hi("Elm Street Family Medicine"),
-        ("p", 0, "Hi, it's Nora Bennett. I'm due for my yearly physical."),
-        ("a", 0, "Happy to book that, Nora. What's your date of birth?"),
+        _hi("Elm Street Family Medicine", " this morning"),
+        ("p", 0, "Hi, it's Nora Bennett. I'm due for my yearly physical, so I figured I'd call early."),
+        ("a", 0, "Oh, good idea. Happy to book that, Nora. What's your date of birth?"),
         ("p", 0, "April 30th, 1979."),
-        ("a", 1, "Thanks. Dr. Lee has Monday at 8:20 in the morning. Does that work?"),
-        ("p", 1, "Early is perfect."),
-        ("a", 1, "You're booked. Since labs are part of the visit, I've texted you a reminder to skip breakfast that morning.", "t"),
+        ("a", 1, "Thanks. Okay, Dr. Lee has Monday at 8:20 in the morning. Does that work for you?"),
+        ("p", 1, "Oh, early is perfect."),
+        ("a", 1, "Great, you're booked. And since labs are part of the visit, I texted you a reminder to skip breakfast that morning.", "t"),
         ("f", 3, "Summary and transcript filed on Nora Bennett's timeline."),
     ]),
     "pediatrics": dict(who="Jess Moreno", time="7:55 am", icon="cal", toast="Sick visit booked", result="Same-day sick visit booked at 3:40 with Dr. Okafor. Confirmation texted.", lines=[
-        _hi("Little Oak Pediatrics"),
-        ("p", 0, "Hi, this is Jess Moreno. My daughter Lucia has had an earache since last night."),
-        ("a", 0, "I'm sorry to hear that. What's Lucia's date of birth?"),
+        _hi("Little Oak Pediatrics", " this morning"),
+        ("p", 0, "[worried] Hi, this is Jess Moreno. Um, my daughter Lucia has had an earache since last night."),
+        ("a", 0, "[sympathetic] Oh, poor thing. I'm sorry. What's Lucia's date of birth?"),
         ("p", 0, "September 14th, 2020."),
-        ("a", 1, "Thanks. Dr. Okafor has a sick visit today at 3:40. Would you like it?"),
+        ("a", 1, "Thanks. Dr. Okafor has a sick visit today at 3:40. Do you want it?"),
         ("p", 1, "Yes, please."),
-        ("a", 1, "You're booked for 3:40 today. If she has trouble breathing or seems very unwell before then, call 911.", "t"),
+        ("a", 1, "Okay, you're booked for 3:40 today. And if she has trouble breathing, or seems really unwell before then, call 911.", "t"),
         ("f", 3, "Summary and transcript filed on Lucia Moreno's timeline."),
     ]),
     "dermatology": dict(who="Owen Hart", time="10:22 pm", icon="cal", toast="Skin check booked", result="Spot check booked Tue 11:00 with Dr. Shah. Confirmation texted.", lines=[
-        _hi("Clearview Dermatology"),
-        ("p", 0, "Hi, I'm Owen Hart. A mole on my shoulder looks different and I'd like someone to check it."),
-        ("a", 0, "Of course. What's your date of birth, Owen?"),
+        _hi("Clearview Dermatology", " tonight"),
+        ("p", 0, "[a little worried] Hi, I'm Owen Hart. So, there's a mole on my shoulder that looks kind of different, and I'd like someone to check it out."),
+        ("a", 0, "Of course. That's smart to get looked at. What's your date of birth, Owen?"),
         ("p", 0, "November 2nd, 1985."),
-        ("a", 1, "Thanks. Dr. Shah has a spot check on Tuesday at 11. Shall I book it?"),
-        ("p", 1, "Please do."),
-        ("a", 1, "Booked for Tuesday at 11 with Dr. Shah. I've texted you the details.", "t"),
+        ("a", 1, "Thanks. Dr. Shah has a spot check on Tuesday at 11. Want me to grab it?"),
+        ("p", 1, "Yeah, please do."),
+        ("a", 1, "Done. You're booked for Tuesday at 11 with Dr. Shah, and I texted you the details.", "t"),
         ("f", 3, "Summary and transcript filed on Owen Hart's timeline."),
     ]),
     "dental": dict(who="Lena Fischer", time="8:15 pm", icon="cal", toast="Cleaning moved", result="Cleaning moved to Sat 9:00 with Maria, hygienist. Confirmation texted.", lines=[
-        _hi("Harbor Dental"),
+        _hi("Harbor Dental", " this evening"),
         ("p", 0, "Hi, it's Lena Fischer. I need to move my cleaning on Wednesday."),
-        ("a", 0, "No problem, Lena. Can you confirm your date of birth?"),
+        ("a", 0, "Sure, no problem, Lena. Can you confirm your date of birth for me?"),
         ("p", 0, "July 8th, 1993."),
-        ("a", 1, "Thanks. Maria has Thursday at 4:30 or Saturday at 9. Which is better?"),
-        ("p", 1, "Saturday at 9."),
-        ("a", 1, "Done. Your cleaning is now Saturday at 9, and I've texted you the new time.", "t"),
+        ("a", 1, "Thanks. So Maria has Thursday at 4:30, or Saturday at 9. Which one's better?"),
+        ("p", 1, "Ooh, Saturday at 9."),
+        ("a", 1, "Done! Your cleaning is now Saturday at 9, and I texted you the new time.", "t"),
         ("f", 3, "Summary and transcript filed on Lena Fischer's timeline."),
     ]),
     "orthopedics": dict(who="Sam Whitaker", time="9:10 pm", icon="alert", toast="Sent to nursing", result="Urgent conversation assigned to nursing, with the surgery date attached.", lines=[
-        _hi("Summit Orthopedics"),
-        ("p", 0, "Hi, it's Sam Whitaker. I had knee surgery last week and the knee is warmer and more swollen tonight."),
-        ("a", 2, "Thanks for calling, Sam. If you have chest pain or trouble breathing, hang up and call 911."),
+        _hi("Summit Orthopedics", " tonight"),
+        ("p", 0, "[worried] Hi, it's Sam Whitaker. I had knee surgery last week, and tonight the knee is warmer and more swollen."),
+        ("a", 2, "[sympathetic] Okay, thanks for calling, Sam. Just so you know, if you have chest pain or trouble breathing, hang up and call 911."),
         ("p", 2, "No, nothing like that. It's just the knee."),
-        ("a", 2, "Okay. I've sent this to the nurse on call with your surgery details, and they'll call you back shortly.", "t"),
-        ("p", 2, "Thank you."),
+        ("a", 2, "Got it. I've sent this to the nurse on call with your surgery details, and they'll call you back shortly.", "t"),
+        ("p", 2, "Okay. Thanks."),
         ("f", 3, "Urgent call summary filed on Sam Whitaker's timeline."),
     ]),
     "med-spa": dict(who="Chloe Adams", time="9:48 pm", icon="card", toast="Deposit link sent", result="Touch-up booked Fri 5:30 with Jordan. Deposit link texted.", lines=[
-        _hi("Lumen Aesthetics"),
-        ("p", 0, "Hi, it's Chloe Adams. I'd like to book a touch-up with Jordan."),
-        ("a", 0, "Of course, Chloe. Can you confirm your date of birth?"),
+        _hi("Lumen Aesthetics", " tonight"),
+        ("p", 0, "Hi, it's Chloe Adams! I'd love to book a touch-up with Jordan."),
+        ("a", 0, "Oh, of course, Chloe. Can you confirm your date of birth?"),
         ("p", 0, "February 19th, 1991."),
-        ("a", 1, "Thanks. Jordan has Friday at 5:30. Want it?"),
+        ("a", 1, "Thanks! Jordan has Friday at 5:30. Want it?"),
         ("p", 1, "Yes, Friday's great."),
-        ("a", 1, "You're booked. I've texted you a secure link for the deposit that holds the time.", "t"),
+        ("a", 1, "You're booked! I just texted you a secure link for the deposit that holds the time.", "t"),
         ("f", 3, "Summary and transcript filed on Chloe Adams's timeline."),
     ]),
     "functional-medicine": dict(who="Mark Ellison", time="6:30 pm", icon="pill", toast="Refill request filed", result="Refill request queued for Dr. Rivera to review.", lines=[
-        _hi("Rootwell Functional Medicine"),
-        ("p", 0, "Hi, it's Mark Ellison. I'm running low on my thyroid medication."),
-        ("a", 0, "I can help with that. What's your date of birth, Mark?"),
+        _hi("Rootwell Functional Medicine", " this evening"),
+        ("p", 0, "Hi, it's Mark Ellison. I'm running kind of low on my thyroid medication."),
+        ("a", 0, "Sure, I can help with that. What's your date of birth, Mark?"),
         ("p", 0, "May 5th, 1974."),
-        ("a", 1, "Thanks. I see levothyroxine, 75 micrograms. Same pharmacy as last time?"),
-        ("p", 1, "Yes, same one."),
-        ("a", 1, "I've sent the refill request to Dr. Rivera to review. You'll get a text when it goes to the pharmacy.", "t"),
+        ("a", 1, "Thanks. Okay, I see levothyroxine, 75 micrograms. Same pharmacy as last time?"),
+        ("p", 1, "Yep, same one."),
+        ("a", 1, "Great. I've sent the refill request to Dr. Rivera to review, and you'll get a text when it goes to the pharmacy.", "t"),
         ("f", 3, "Refill request, summary and transcript filed on Mark Ellison's timeline."),
     ]),
     "behavioral-health": dict(who="Ava Brooks", time="11:05 pm", icon="cal", toast="Session moved", result="Session moved to Fri 5:00 with Dana Cole, LCSW. Confirmation texted.", lines=[
-        _hi("Northside Counseling"),
-        ("p", 0, "Hi, it's Ava Brooks. I can't make my session on Thursday."),
-        ("a", 0, "Thanks for letting us know, Ava. What's your date of birth?"),
+        _hi("Northside Counseling", " tonight"),
+        ("p", 0, "Hi, it's Ava Brooks. Um, I can't make my session on Thursday."),
+        ("a", 0, "[softly] That's okay, thanks for letting us know, Ava. What's your date of birth?"),
         ("p", 0, "December 1st, 1998."),
-        ("a", 1, "Thanks. Dana has Friday at 5 or Monday at noon. Which works?"),
+        ("a", 1, "Thanks. Dana has Friday at 5, or Monday at noon. Which works better for you?"),
         ("p", 1, "Friday at 5, please."),
-        ("a", 1, "You're set for Friday at 5 with Dana, and I've texted you the new time.", "t"),
+        ("a", 1, "You're all set for Friday at 5 with Dana, and I texted you the new time.", "t"),
         ("f", 3, "Summary and transcript filed on Ava Brooks's timeline."),
     ]),
 }
@@ -182,6 +188,13 @@ SPEC_CALLS = {
 RESULT = ["Moved to Tue 9:30 with Dr. Lee. Confirmation texted.", "Booked Fri 10:15 with Dr. Patel from a link Anna texted mid-call. Coverage checked, $25 copay.",
           "$45 copay. Secure payment link texted.", "Urgent conversation assigned to nursing, with the medication list.",
           "Refill request queued for Dr. Lee to review."]
+
+
+_TAG = re.compile(r"\[[^\]]*\]\s*")
+
+def _say(t):
+    """A line as shown in captions: without its ElevenLabs delivery tags."""
+    return _TAG.sub("", t)
 
 
 def _ic(name, cls="ac-ic"):
@@ -215,7 +228,7 @@ def section(eyebrow="AI receptionist", h2="Every call answered.", mute="Booked o
         f'<span class="ac-av ac-av-k">{_ic(c["icon"])}</span><span class="ac-itx"><b>{E(c.get("kind", c["who"]))}</b><small>{E(c["cap"])}</small><em class="ac-by">{E(c["who"])} · {E(c["time"])}</em></span>'
         f'<span class="ac-chip">{_ic(c["icon"])}{E(c["toast"])}</span></button></li>' for i, c in enumerate(calls))
     data = json.dumps([dict(who=c["who"], time=c["time"], icon=c["icon"], toast=c["toast"], result=results[i],
-                            lines=[[w, st, t, len(rest) > 0, _audio(i, k, w, aud), (c.get("cc") or [None] * 99)[k]] for k, (w, st, t, *rest) in enumerate(c["lines"])]) for i, c in enumerate(calls)],
+                            lines=[[w, st, _say(t), len(rest) > 0, _audio(i, k, w, aud), (c.get("cc") or [None] * 99)[k]] for k, (w, st, t, *rest) in enumerate(c["lines"])]) for i, c in enumerate(calls)],
                       separators=(",", ":")).replace("</", "<\\/")
     icons = json.dumps({k: _ic(k) for k in ICON}, separators=(",", ":")).replace("</", "<\\/")
     steps = "".join(f'<li data-step="{i}"><i class="ac-dot" aria-hidden="true"></i><div><b>{E(t)}</b><span>{E(d)}</span><em class="ac-skip">Not needed on this call</em></div></li>'
