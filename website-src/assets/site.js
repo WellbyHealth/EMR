@@ -977,7 +977,7 @@ document.querySelectorAll('[data-agents]').forEach(el => {
 (function(){var hz=document.querySelector('.hz'),st=hz&&hz.querySelector('.hz-stage');if(!st)return;
   if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
   document.documentElement.classList.add('hzj');var raf=0,last=-1;
-  function tick(){raf=0;var top=st.offsetTop,span=Math.max(240,top-90),p=Math.min(1,Math.max(0,scrollY/span));
+  function tick(){raf=0;var mx=Math.min(1.2,Math.max(1,(innerWidth-48)/((st.offsetWidth||1)*1.1)));hz.style.setProperty('--hmax',mx.toFixed(3));var top=st.offsetTop,span=Math.max(240,top-90),p=Math.min(1,Math.max(0,scrollY/span));
     if(Math.abs(p-last)<.002)return;last=p;hz.style.setProperty('--hp',p.toFixed(3));}
   function req(){if(!raf)raf=requestAnimationFrame(tick);}
   addEventListener('scroll',req,{passive:true});addEventListener('resize',req);tick();})();

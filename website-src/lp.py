@@ -239,7 +239,7 @@ def oldway(mess_html):
            '<button type="button" class="sl-b" data-to="100">With Arrow</button></div>')
     body = body.replace('<p class="cl-pay">', ctl + '<p class="cl-pay">', 1)
     return f'''<section class="lp lp-old lp-sl"><div class="frame">
-<div class="lp-head c"><p class="eyebrow">The old way, and the new one</p><h2>One patient. A dozen vendors. <span class="mute">Or one system.</span></h2></div>
+<div class="lp-head c"><p class="eyebrow">Before and after</p><h2>From a dozen vendors to one system</h2></div>
 <div class="lp-mess">{body}</div>
 </div></section>'''
 

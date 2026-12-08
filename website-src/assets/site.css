@@ -4399,14 +4399,14 @@ main .lbtn:hover,main .btn-cta:hover,.btn-cta:hover,.lbtn:hover,.fb-blue:hover{b
 @media (prefers-reduced-motion:no-preference){
   .dlnj .dln-s{z-index:1;opacity:0;transform:translateY(10px)}
   .dlnj .dln-i{transform:scale(.6)}
-  .dlnj .dln-r.in .dln-s{opacity:1;transform:none;transition:opacity .55s ease,transform .6s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--d,0s) + var(--i) * var(--st,.4s))}
-  .dlnj .dln-r.in .dln-i{transform:none;transition:transform .55s cubic-bezier(.34,1.56,.64,1);transition-delay:calc(var(--d,0s) + var(--i) * var(--st,.4s))}
-  .dlnj .dln-r+.dln-r{--d:.5s}
+  .dlnj .dln-r.in .dln-s{opacity:1;transform:none;transition:opacity .8s ease,transform .9s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--d,0s) + var(--i) * var(--st,1.08s))}
+  .dlnj .dln-r.in .dln-i{transform:none;transition:transform .55s cubic-bezier(.34,1.56,.64,1);transition-delay:calc(var(--d,0s) + var(--i) * var(--st,1.08s))}
+  .dlnj .dln-r+.dln-r{--d:1s}
   @media (min-width:1000px){
     .dlnj .dln-t::after{content:"";position:absolute;left:calc(100%/14);right:calc(100%/14);top:47px;height:2px;border-radius:2px;background:linear-gradient(90deg,#5B7BF0,#2E9BD6);transform-origin:left center;transform:scaleX(0)}
-    .dlnj .dln-r.in .dln-t::after{transform:scaleX(1);transition:transform 2.4s linear var(--d,0s)}
+    .dlnj .dln-r.in .dln-t::after{transform:scaleX(1);transition:transform 6.5s linear var(--d,0s)}
   }
-  @media (max-width:999px){.dlnj .dln-r{--st:.16s}.dlnj .dln-r+.dln-r{--d:0s}}
+  @media (max-width:999px){.dlnj .dln-r{--st:.45s}.dlnj .dln-r+.dln-r{--d:0s}}
 }
 /* Old way vs Arrow as a slider (Dec 8): no pin, the slider drives --p; the whole section fits one Mac screen */
 .lp-sl{padding:clamp(48px,7vh,88px) 0}
@@ -4497,8 +4497,23 @@ main .lbtn:hover,main .btn-cta:hover,.btn-cta:hover,.lbtn:hover,.fb-blue:hover{b
 @media (max-width:900px){.cfo-g{grid-template-columns:1fr}.cfo-card{padding:18px 14px 10px}}
 /* Hero: the platform takes centre stage as you scroll (Dec 8). --hp 0..1 from site.js; reduced motion keeps it still */
 @media (prefers-reduced-motion:no-preference){
-  .hzj .hz-stage{transform:translateY(calc((1 - var(--hp,0)) * 48px)) scale(calc(.9 + .18 * var(--hp,0)));transform-origin:50% 0;will-change:transform}
+  .hzj .hz-stage{transform:translateY(calc((1 - var(--hp,0)) * 36px)) scale(calc(.86 + (var(--hmax,1.08) - .86) * var(--hp,0)));transform-origin:50% 0;will-change:transform}
   .hzj .hz-c{opacity:calc(1 - var(--hp,0) * .55)}
   @media (max-width:900px){.hzj .hz-stage{transform:translateY(calc((1 - var(--hp,0)) * 24px)) scale(calc(.94 + .06 * var(--hp,0)))}}
 }
 .hz{overflow-x:clip}
+
+/* iPad mini (Dec 8): one scrolling row of hubs, and the slider keeps the desktop screen's shape between phone and desktop sizes */
+@media (min-width:701px) and (max-width:1000px){
+  .hz-tabs{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;width:auto;max-width:100%;border-radius:999px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .hz-tabs::-webkit-scrollbar{display:none}
+  .hz-tabs button{flex:none}
+}
+@media (min-width:601px) and (max-width:900px){
+  .cmp-new .shot{width:88%;height:auto;display:block}
+  .cmp-new .shot picture{height:auto}
+  .cmp-new .shot img{width:100%;height:auto;border-radius:10px}
+  .sl .cmp-stage{width:min(100%,calc((100svh - 64px - 330px) * 3 / 5))}
+}
+.hzj .hz-win{transition:box-shadow .3s}
+@media (min-width:601px) and (max-width:900px){.cmp-new .shot{width:96%}}
