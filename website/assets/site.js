@@ -711,8 +711,11 @@ document.querySelectorAll('[data-agents]').forEach(el => {
     var end = function(){ if (tok !== st.token) return; clearTimeout(st.timer); root.classList.remove('talk'); st.timer = setTimeout(done, 380); };
     root.classList.toggle('who-a', line[0] === 'a'); root.classList.toggle('who-p', line[0] === 'p');
     if (line[4] && sound) { // a recorded voice for this line
-      var a = new Audio(line[4]); st.audio = a; a.onended = end; a.onerror = function(){ line[4] = ''; say(line, done); };
-      root.classList.add('talk'); a.play().catch(function(){ line[4] = ''; say(line, done); });
+      // A failed or interrupted play only falls back to the browser's voice if this line is still the one playing:
+      // pausing it (another call picked, Pause, Start over) rejects play(), and that must not start it again.
+      var a = new Audio(line[4]), fail = function(){ if (tok !== st.token) return; line[4] = ''; say(line, done); };
+      st.audio = a; a.onended = end; a.onerror = fail;
+      root.classList.add('talk'); a.play().catch(fail);
       var nx = CALLS[st.sel].lines[st.i]; if (nx && nx[4]) { var pre = new Audio(); pre.preload = 'auto'; pre.src = nx[4]; }
       st.timer = setTimeout(end, ms * 3 + 4000); return;
     }
@@ -740,6 +743,7 @@ document.querySelectorAll('[data-agents]').forEach(el => {
     if (st.state === 'ended') load(st.sel);
     if (st.state === 'paused') { st.i = Math.max(0, st.i - 1); if (tx.lastChild) tx.removeChild(tx.lastChild); }
     if (synth) synth.cancel();
+    document.dispatchEvent(new CustomEvent('arrow:play', { detail: root })); // only one sample plays at a time
     st.state = 'live'; label();
     clearInterval(st.tick); st.tick = setInterval(function(){ if (st.state === 'live') q('[data-tm]').textContent = Math.floor(++st.sec / 60) + ':' + ('0' + st.sec % 60).slice(-2); }, 1000);
     next();
@@ -755,6 +759,7 @@ document.querySelectorAll('[data-agents]').forEach(el => {
   function hold(){ if (st.state === 'live') { st.state = 'paused'; stopAudio(); label(); } }
   if ('IntersectionObserver' in window) new IntersectionObserver(function(es){ es.forEach(function(e){ if (!e.isIntersecting) hold(); }); }).observe(root);
   document.addEventListener('visibilitychange', function(){ if (document.hidden) hold(); });
+  document.addEventListener('arrow:play', function(e){ if (e.detail !== root) hold(); });
   load(0);
 });
 
@@ -814,8 +819,9 @@ document.querySelectorAll('[data-agents]').forEach(el => {
     root.classList.toggle('who-a', line[0] === 'd'); root.classList.toggle('who-p', line[0] === 'p');
     root.classList.add('talk');
     if (line[3] && sound) {
-      var a = new Audio(line[3]); st.audio = a; a.onended = end; a.onerror = function(){ line[3] = ''; say(line, done); };
-      a.play().catch(function(){ line[3] = ''; say(line, done); });
+      var a = new Audio(line[3]), fail = function(){ if (tok !== st.token) return; line[3] = ''; say(line, done); };
+      st.audio = a; a.onended = end; a.onerror = fail;
+      a.play().catch(fail);
       st.timer = setTimeout(end, ms * 3 + 4000); return;
     }
     if (!sound || !synth || !voices.length) { st.timer = setTimeout(end, ms); return; }
@@ -837,6 +843,7 @@ document.querySelectorAll('[data-agents]').forEach(el => {
     if (st.state === 'ended') reset();
     if (st.state === 'paused') { st.i = Math.max(0, st.i - 1); if (tx.lastChild) tx.removeChild(tx.lastChild); var redo = LINES[st.i][2]; redo.forEach(function(x){ var ul = secs[x[0]].querySelector('ul'); [].slice.call(ul.children).forEach(function(e){ if (e.textContent === x[1]) e.remove(); }); }); }
     if (synth) synth.cancel();
+    document.dispatchEvent(new CustomEvent('arrow:play', { detail: root })); // only one sample plays at a time
     st.state = 'live'; label();
     clearInterval(st.tick); st.tick = setInterval(function(){ if (st.state === 'live') q('[data-tm]').textContent = Math.floor(++st.sec / 60) + ':' + ('0' + st.sec % 60).slice(-2); }, 1000);
     next();
@@ -851,6 +858,7 @@ document.querySelectorAll('[data-agents]').forEach(el => {
   function hold(){ if (st.state === 'live') { st.state = 'paused'; stopAudio(); label(); } }
   if ('IntersectionObserver' in window) new IntersectionObserver(function(es){ es.forEach(function(e){ if (!e.isIntersecting) hold(); }); }).observe(root);
   document.addEventListener('visibilitychange', function(){ if (document.hidden) hold(); });
+  document.addEventListener('arrow:play', function(e){ if (e.detail !== root) hold(); });
   reset();
 })();
 
