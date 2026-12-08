@@ -36,7 +36,7 @@ def section():
     data = json.dumps([[w, t, n, _audio(k)] for k, (w, t, n) in enumerate(VISIT)], separators=(",", ":")).replace("</", "<\\/")
     voiced = any(_audio(k) for k in range(len(VISIT)))
     bars = "".join(f'<i style="--h:{h}"></i>' for h in (6, 12, 18, 10, 24, 15, 28, 18, 11, 22, 30, 15, 9, 20, 26, 13, 8, 17, 12, 21))
-    secs = "".join(f'<div class="sd-s" data-s="{i}"><h4><b>{k}</b>{E(n)}</h4><ul><li class="sd-sk"></li><li class="sd-sk s2"></li></ul></div>'
+    secs = "".join(f'<div class="sd-s" data-s="{i}"><p class="sd-h"><b>{k}</b>{E(n)}</p><ul><li class="sd-sk"></li><li class="sd-sk s2"></li></ul></div>'
                    for i, (k, n) in enumerate(SECTIONS))
     return f'''<section class="ac sd" id="scribe" data-sd>
 <div class="ac-head"><div><p class="eyebrow">Ambient AI scribe</p><h2>Talk to your patient. <span class="mute">The note writes itself.</span></h2></div>

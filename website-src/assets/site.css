@@ -3600,8 +3600,8 @@ a,button,summary,label,select,[role=button],[role=tab]{-webkit-tap-highlight-col
 .sd-body{display:grid;gap:4px;padding:12px 0}
 .sd-s{padding:10px 12px;border-radius:10px;transition:background .3s,box-shadow .3s}
 .sd-s.on{background:#fff;box-shadow:0 0 0 1px var(--ariya-blue-100),0 8px 24px -16px rgba(26,40,90,.4)}
-.sd-s h4{display:flex;align-items:center;gap:8px;margin:0 0 6px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:500;color:var(--ariya-mute)}
-.sd-s h4 b{width:22px;height:22px;border-radius:6px;display:grid;place-items:center;background:var(--ariya-blue-100);color:var(--ariya-action);font-size:12px;letter-spacing:0}
+.sd-s .sd-h{display:flex;align-items:center;gap:8px;margin:0 0 6px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:500;color:var(--ariya-mute)}
+.sd-s .sd-h b{width:22px;height:22px;border-radius:6px;display:grid;place-items:center;background:var(--ariya-blue-100);color:var(--ariya-action);font-size:12px;letter-spacing:0}
 .sd-s ul{list-style:none;margin:0;padding:0 0 0 30px;display:grid;gap:4px}
 .sd-s li{font-size:14px;line-height:1.45;color:#1A2035;animation:acIn .35s ease-out both}
 .sd-s li.sd-sk{height:9px;border-radius:5px;background:#E9ECF3;width:78%;margin:4px 0;animation:none}
