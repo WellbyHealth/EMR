@@ -229,19 +229,35 @@ def hero_tour(headline):
 <button type="button" class="hf-pp" aria-label="Pause the product tour"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="pa" d="M5 3.5v9M11 3.5v9"/><path class="pl" d="M5 3l8 5-8 5z"/></svg></button></div>
 </div></section>'''
 
-def oldway(mess_html):
-    """Old way vs Arrow as a slider (Dec 8, Yaniv: a slider instead of a scroller, not too busy, one Mac screen).
-    The same collage collapses into one Arrow window; --p comes from the slider instead of scroll. It plays once on view."""
-    body = mess_html[mess_html.index('<div class="cl'):mess_html.rindex('</div></div></section>')] + "</div>"
-    body = body.replace('class="cl cmp sc" data-sc', 'class="cl cmp sc sl" data-sl', 1)
-    ctl = ('<div class="sl-ctl"><button type="button" class="sl-a" data-to="0">The old way</button>'
-           '<input type="range" min="0" max="100" step="1" value="0" aria-label="Slide from the old way to Arrow" aria-valuetext="The old way">'
-           '<button type="button" class="sl-b" data-to="100">With Arrow</button></div>')
-    body = body.replace('<p class="cl-pay">', ctl + '<p class="cl-pay">', 1)
-    return f'''<section class="lp lp-old lp-sl"><div class="frame">
-<div class="lp-head c"><p class="eyebrow">Before and after</p><h2>From a dozen vendors to one system</h2></div>
-<div class="lp-mess">{body}</div>
-</div></section>'''
+# Old way vs Arrow (Dec 8, Yaniv: "find a better way to display this"). Replaces the small screenshot in a pale box
+# and its slider with a full-width before/after wipe: the old-way collage and the Arrow Today screen fill the same
+# frame, and a divider you drag (or arrow-key) reveals one over the other. Three outcomes underneath say what changed.
+VS_OUT = [("14 logins", "One login", "for the whole team"),
+          ("5 copies of each patient", "One record", "from first call to final payment"),
+          ("Re-keyed by hand", "Nothing typed twice", "the note becomes the claim")]
+
+def oldway(mess_html=None):
+    from mess import collage
+    from devices import KIND, SHOTS_V
+    w, h, ws = KIND["mob"]
+    mob = ", ".join(f"/img/app/today-mob-{x}.webp?v={SHOTS_V} {x}w" for x in ws)
+    shot = (f'<picture><source media="(max-width: 600px)" srcset="{mob}" sizes="92vw" width="{w}" height="{h}">'
+            + screen_img("today", "web", "(max-width: 1240px) 96vw, 1200px") + '</picture>')
+    chev = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 7 4.5 12l5 5M14.5 7l5 5-5 5"/></svg>'
+    outs = "".join(f'<li><s>{E(a)}</s><b>{E(b)}</b><small>{E(c)}</small></li>' for a, b, c in VS_OUT)
+    return f'''<section class="lp lp-vs"><div class="frame">
+<div class="vs-head"><h2>From a dozen vendors to one system</h2>
+<p>An old desktop EHR, a payer portal, the fax tray, spreadsheets and a phone that never stops. Drag across to see the same practice on Arrow.</p></div>
+<div class="vs" data-vs style="--vx:50">
+<p class="vs-tags" aria-hidden="true"><span class="vs-tag a">The old way</span><span class="vs-tag b">With Arrow</span></p>
+<div class="vs-stage">
+<div class="vs-old cl-stage mx-stage" aria-hidden="true">{collage()}</div>
+<div class="vs-new">{shot}</div>
+<div class="vs-bar" aria-hidden="true"><span class="vs-knob">{chev}</span></div>
+<input class="vs-in" type="range" min="0" max="100" step="1" value="50" aria-label="Compare the old way with Arrow" aria-valuetext="Half the old way, half Arrow">
+</div>
+<ul class="vs-out" aria-label="What changes with Arrow">{outs}</ul>
+</div></div></section>'''
 
 # the "but open" beat: an integrations panel whose switches turn on one by one, ending on the API row.
 # Status is honest and matches /integrations: built-in rows switch on, planned rows say Planned.
