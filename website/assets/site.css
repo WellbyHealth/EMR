@@ -4097,3 +4097,45 @@ box-shadow:0 1px 0 rgba(255,255,255,.25) inset,0 14px 34px -12px rgba(26,32,53,.
 .hz-wash{opacity:.55;-webkit-mask-image:radial-gradient(ellipse 72% 66% at 50% 50%,#000 45%,transparent 78%);mask-image:radial-gradient(ellipse 72% 66% at 50% 50%,#000 45%,transparent 78%)}
 .hz-wash{opacity:.8}
 @media (min-width:901px){.hb-stage{width:min(1120px,calc((100svh - 360px) * 1.5),calc(100% - 120px))}}
+.lp-vs{padding:clamp(56px,9vh,112px) 0}
+.lp-vs .frame{max-width:1280px}
+.vs-head{max-width:1200px;margin:0 auto 28px;padding:0 24px}
+.vs-head h2{font-size:clamp(32px,4.4vw,56px);letter-spacing:-.02em;margin:0}
+.vs-head p{max-width:640px;margin:14px 0 0;font-size:clamp(17px,1.5vw,21px);line-height:1.45;color:var(--ariya-ink-2)}
+.vs{padding:0 24px;--vw:min(1200px,calc((100svh - 150px) * 3024 / 1912))}
+.vs-stage{position:relative;max-width:var(--vw);margin:0 auto;aspect-ratio:3024/1912;border-radius:22px;overflow:hidden;isolation:isolate;
+box-shadow:0 0 0 1px var(--ariya-line),0 30px 70px -40px rgba(26,32,53,.45);background:#F7F8FB;touch-action:pan-y;cursor:ew-resize;-webkit-user-select:none;user-select:none}
+.vs-old.cl-stage.mx-stage{position:absolute;inset:0;max-width:none;margin:0;aspect-ratio:auto;border-radius:0;background-color:#F7F8FB}
+.vs-old .mx-a{transition:none}
+.vs-new{position:absolute;inset:0;z-index:5;clip-path:inset(0 0 0 calc(var(--vx) * 1%));background:#fff}
+.vs-new picture,.vs-new img{display:block;width:100%;height:100%}
+.vs-new img{object-fit:cover;object-position:top left;-webkit-user-drag:none}
+.vs-bar{position:absolute;top:0;bottom:0;left:calc(var(--vx) * 1%);width:2px;margin-left:-1px;z-index:7;background:#fff;box-shadow:0 0 0 1px rgba(26,32,53,.08),0 0 18px rgba(26,32,53,.18);pointer-events:none}
+.vs-knob{position:absolute;top:50%;left:50%;width:48px;height:48px;margin:-24px 0 0 -24px;border-radius:50%;display:grid;place-items:center;
+background:rgba(255,255,255,.92);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 0 0 1px rgba(26,32,53,.1),0 6px 20px rgba(26,32,53,.22);color:var(--ariya-ink);transition:transform .2s}
+.vs-knob svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.vs.drag .vs-knob{transform:scale(1.08)}
+.vs-in{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;left:50%;top:50%}
+.vs-in:focus-visible~.vs-bar .vs-knob{box-shadow:0 0 0 3px var(--ariya-action),0 6px 20px rgba(26,32,53,.22)}
+.vs-tags{display:flex;justify-content:space-between;align-items:center;max-width:var(--vw);margin:0 auto 12px;padding:0 4px}
+.vs-tag{display:inline-flex;align-items:center;gap:8px;font:600 15px/1 Inter,system-ui,-apple-system,sans-serif;color:var(--ariya-mute);transition:color .25s}
+.vs-tag::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+.vs-tag.a{color:color-mix(in srgb,var(--ariya-ink) calc(var(--vx) * 1%),#A5AABB)}
+.vs-tag.b{color:color-mix(in srgb,var(--ariya-action) calc((100 - var(--vx)) * 1%),#A5AABB)}
+.vs-out{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;max-width:var(--vw);margin:20px auto 0;padding:0}
+.vs-out li{padding:22px 24px;border-radius:18px;background:var(--ariya-band);box-shadow:0 0 0 1px var(--ariya-line)}
+.vs-out s{display:block;font-size:15px;color:var(--ariya-mute);text-decoration-color:rgba(168,50,31,.6);text-decoration-thickness:1.5px}
+.vs-out b{display:block;margin-top:6px;font:600 clamp(22px,2.2vw,28px)/1.15 Inter,system-ui,-apple-system,sans-serif;letter-spacing:-.01em;color:var(--ariya-ink)}
+.vs-out small{display:block;margin-top:4px;font-size:15px;color:var(--ariya-ink-2)}
+@media (min-width:601px) and (max-width:900px){
+.vs-old.cl-stage.mx-stage{--fs:1.02cqw;background-size:22px 22px}
+.vs-old .mx-a{left:var(--x);top:var(--y);width:var(--w)}
+.vs-old .mx-dm{display:block}.vs-old .mx-lines{display:block}
+}
+@media (max-width:760px){.vs-out{grid-template-columns:1fr;gap:10px}.vs-out li{padding:16px 18px}}
+@media (max-width:600px){
+.vs{padding:0 12px}.vs-head{padding:0 16px;margin-bottom:22px}
+.vs-stage{aspect-ratio:3/5;border-radius:20px}
+.vs-new img{object-position:top center}
+.vs{--vw:100%}.vs-tag{font-size:14px}
+}
