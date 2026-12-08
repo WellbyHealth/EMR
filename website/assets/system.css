@@ -30,3 +30,29 @@ main h2:not(.fh),body>section h2:not(.fh){letter-spacing:-.018em}
 @media(min-width:1024px) and (min-height:620px){
 .ft-run{height:calc(var(--n) * 42svh + 100svh - 72px)!important}
 }
+.sx-jump{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:32px auto 0;max-width:900px;padding:0 20px}
+.sx-jump a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:var(--r-full);background:var(--c-tint);color:var(--c-action);font-size:15px;font-weight:500;text-decoration:none}
+.sx-jump a:hover{background:var(--ariya-blue-100,#DDE5FD)}
+.sx-grp{padding:var(--s7) 0;border-top:1px solid var(--c-line);scroll-margin-top:72px}
+.sx-grp-w{max-width:1120px;margin:0 auto;padding:0 max(4vw,20px);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--s6);align-items:start}
+.sx-grp-art{margin:0;position:sticky;top:96px;border-radius:var(--r-l);overflow:hidden;aspect-ratio:4/5}
+.sx-grp-art img{width:100%;height:100%;object-fit:cover;position:static}
+.sx-grp-l h2{margin:0}
+.sx-grp-n{margin:8px 0 var(--s4);color:var(--c-mute);font-size:15px}
+.sx-sl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 var(--s4)}
+.sx-si{display:flex;flex-direction:column;gap:2px;padding:14px 0;border-top:1px solid var(--c-line);text-decoration:none;color:var(--c-ink);min-height:44px}
+.sx-si b{font-size:17px;font-weight:600;letter-spacing:-.01em}
+.sx-si span{font-size:14px;color:var(--c-mute);line-height:1.4}
+.sx-si:hover b{color:var(--c-action)}
+@media (max-width:900px){
+.sx-grp{padding:var(--s6) 0}
+.sx-grp-w{grid-template-columns:1fr;gap:var(--s4)}
+.sx-grp-art{position:static;aspect-ratio:16/7}
+}
+@media (max-width:560px){.sx-sl{grid-template-columns:1fr}}
+.bl-f{display:flex;flex-wrap:wrap;gap:8px;margin-top:var(--s6)}
+.bl-f button{font:inherit;font-size:15px;font-weight:500;min-height:44px;padding:0 18px;border-radius:var(--r-full);border:0;background:var(--c-tint);color:var(--c-action);cursor:pointer}
+.bl-f button.on{background:var(--c-action);color:#fff}
+.pcard-b[hidden]{display:none!important}
+.pimg-wc{aspect-ratio:16/9;overflow:hidden;border-radius:var(--r-m)}
+.pimg-wc img{width:100%;height:100%;object-fit:cover;position:static}

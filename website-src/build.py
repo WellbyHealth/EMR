@@ -351,7 +351,10 @@ def spec_photo(slug, sizes="(max-width: 900px) 92vw, 1152px", cls="sx-cph", w=18
             f'sizes="{sizes}" width="{w}" height="{w*2//3}" alt="{E(alt)}" loading="lazy" decoding="async">')
 
 def spec_tiles(items):
-    return '<div class="sx-grid sx-grid4">' + "".join(f'<a class="sx-g{" sx-gp" if spec_photo(s["slug"]) else ""}" href="/specialties/{s["slug"]}">{spec_photo(s["slug"], "(max-width: 760px) 92vw, 300px", "sx-gph", 640)}<b>{E(s["name"])}</b><span>{E(s["workflows"][0])}.</span><em>Learn more{lp.ARROW}</em></a>' for s in items) + "</div>"
+    """Compact specialty list: name and one line each. Dec 8 design pass: watercolors replace the staged clinic photos."""
+    return '<div class="sx-sl">' + "".join(f'<a class="sx-si" href="/specialties/{s["slug"]}"><b>{E(s["name"])}</b><span>{E(s["workflows"][0])}.</span></a>' for s in items) + "</div>"
+
+GROUP_ART = {"Primary care": "meadow", "Specialty medicine": "bluff", "Surgical and procedural": "ridge", "Cash-pay and wellness": "bloom", "Allied and other": "clouds"}
 
 TOOLS = ["EHR", "AI scribe", "Billing", "Clearinghouse", "Patient CRM", "Texting", "Phones and voicemail", "Fax", "Patient portal", "Online booking", "E-prescribing", "Supplement dispensary", "Bill pay", "Procurement", "Business banking", "Reporting"]
 
@@ -553,7 +556,7 @@ def specialty(s):
 <p class="sx-sub">{E(s["hero"])} The chart, billing, patient texts and prescribing share one record, so your day goes to patients.</p>
 <p class="sx-btns"><a class="lbtn" href="/demo?specialty={s["slug"]}">Book a demo{lp.ARROW}</a><a class="sx-ghost" href="/trial">Start 14-day free trial</a></p></div>
 <div class="sx-stage sx-stage-f sx-photo">{land(SPECIALTIES.index(s), eager=True)}{screen(spec_screen(s), "(max-width: 900px) 94vw, 1100px", "win")}</div></section>
-{f'<section class="sx-sec sx-clinic"><figure>{spec_photo(s["slug"])}</figure></section>' if spec_photo(s["slug"]) else ""}
+
 <section class="sx-sec sx-row sx-wf"><div><h2>{E(s.get("how") or "Built for how " + short + " works")}</h2><ul class="sx-list">{wf}<li>{lp.si("dollar", "ok")}<span><b>Getting paid:</b> {money}</span></li></ul>
 <p class="sx-more"><a href="/try">Try the {E(s.get("low") or s["name"].lower())} demo{lp.ARROW}</a></p></div>
 <div class="sx-tint">{player([("scribe","The scribe writes your " + note + " notes"),("timeline","Every visit, message and payment in one timeline"),("claims" if not s["cash"] else "payment","Getting paid, automatically"),("assistant","Ask Anna about your practice")], s["name"] + " walkthrough", slug=s["slug"])}</div></section>
@@ -573,8 +576,11 @@ def specialties_index():
     secs = ""
     for g in GROUPS:
         items = [s for s in SPECIALTIES if s["group"] == g]
-        secs += f'<section class="band {"cream" if GROUPS.index(g)%2 else ""}"><div class="wrap"><h2 style="font-size:clamp(28px,3vw,40px)">{E(g)}</h2><div style="margin-top:24px">{spec_tiles(items)}</div></div></section>'
-    body = f'''<section class="sx-hero sx-hero-solo"><div class="sx-hc"><p class="sx-eye">Specialties</p><h1 class="sx-h1">Software for {len(SPECIALTIES)} specialties</h1><p class="sx-sub">The AI operating system for medical practices, from primary care and cardiology to dental offices, surgery centers, med spas, functional medicine and veterinary clinics. Licensed and cash-pay practices run on the same platform, with templates and workflows for each.</p><p class="sx-btns"><a class="lbtn" href="/demo">Book a demo{lp.ARROW}</a><a class="sx-ghost" href="/trial">Start 14-day free trial</a></p></div></section>{secs}{ctaband(art="specialties")}'''
+        gid = "g-" + re.sub(r"[^a-z]+", "-", g.lower()).strip("-")
+        secs += (f'<section class="sx-grp" id="{gid}"><div class="sx-grp-w"><figure class="sx-grp-art">{land(GROUP_ART.get(g, "meadow"), "(max-width: 900px) 92vw, 420px")}</figure>'
+                 f'<div class="sx-grp-l"><h2>{E(g)}</h2><p class="sx-grp-n">{len(items)} specialties</p>{spec_tiles(items)}</div></div></section>')
+    jump = '<nav class="sx-jump" aria-label="Specialty groups">' + "".join(f'<a href="#g-{re.sub(r"[^a-z]+", "-", g.lower()).strip("-")}">{E(g)}</a>' for g in GROUPS) + "</nav>"
+    body = f'''<section class="sx-hero sx-hero-solo"><div class="sx-hc"><p class="sx-eye">Specialties</p><h1 class="sx-h1">Software for {len(SPECIALTIES)} specialties</h1><p class="sx-sub">The AI operating system for medical practices, from primary care and cardiology to dental offices, surgery centers, med spas, functional medicine and veterinary clinics. Licensed and cash-pay practices run on the same platform, with templates and workflows for each.</p><p class="sx-btns"><a class="lbtn" href="/demo">Book a demo{lp.ARROW}</a><a class="sx-ghost" href="/trial">Start 14-day free trial</a></p></div>{jump}</section>{secs}{ctaband(art="specialties")}'''
     page("/specialties", f"EHR and practice software for every specialty | {BRAND}", body, f"The AI operating system for medical practices, with EHR and practice software for {len(SPECIALTIES)} specialties, from primary care, cardiology, dental and surgery centers to med spas, functional medicine and veterinary clinics.", crumbs=[("Specialties", "/specialties")], priority=0.9)
 
 def demo_page():
@@ -785,8 +791,11 @@ def post_art(p, sizes="(max-width: 900px) 92vw, 600px", eager=False):
     n, sh = POST_ART.get(p["slug"], ("hills", "today"))
     return painted(n, sh, sizes, eager)
 
+# Dec 8 design pass: blog cards carry a watercolor per topic instead of near-identical app screenshots
+TAG_ART = {"Clinical AI": "bloom", "Practice operations": "meadow", "Revenue cycle": "ridge", "Switching": "clouds", "Patient engagement": "bluff", "Cash-pay": "bloom"}
+
 def post_card(p):
-    return f'''<a class="pcard-b" href="/blog/{p["slug"]}"><div class="pimg">{post_art(p, "(max-width: 760px) 92vw, 380px")}</div><div class="pbody"><span class="ptag">{E(p["tag"])}</span><h3>{E(p["title"])}</h3><p>{E(p["desc"])}</p><span class="pmeta">{_d(p["date"])} · {p["minutes"]} min read</span></div></a>'''
+    return f'''<a class="pcard-b" href="/blog/{p["slug"]}" data-tag="{E(p["tag"])}"><div class="pimg pimg-wc">{land(TAG_ART.get(p["tag"], "meadow"), "(max-width: 760px) 92vw, 380px")}</div><div class="pbody"><span class="ptag">{E(p["tag"])}</span><h3>{E(p["title"])}</h3><p>{E(p["desc"])}</p><span class="pmeta">{_d(p["date"])} · {p["minutes"]} min read</span></div></a>'''
 
 def blog_index():
     posts = sorted(POSTS, key=lambda p: p["date"], reverse=True)
@@ -794,7 +803,9 @@ def blog_index():
     feat, rest = posts[0], posts[1:]
     body = f'''<section class="sx-hero sx-hero-solo"><div class="sx-hc"><p class="sx-eye">Blog</p><h1 class="sx-h1">The {BRAND} blog</h1><p class="sx-sub">Practical guides for practice owners and managers on running a modern medical practice: clinical AI, billing, patient engagement, cash-pay revenue and switching software.</p></div></section>
 <section class="band"><div class="wrap"><a class="pfeat" href="/blog/{feat["slug"]}"><div class="pimg">{post_art(feat, "(max-width: 760px) 92vw, 640px")}</div><div class="pbody"><span class="ptag">{E(feat["tag"])}</span><h2>{E(feat["title"])}</h2><p class="lead">{E(feat["desc"])}</p><span class="pmeta">{_d(feat["date"])} · {feat["minutes"]} min read</span></div></a>
-<div class="pgrid" style="margin-top:28px">{"".join(post_card(p) for p in rest)}</div></div></section>{ctaband(art="blog")}'''
+<div class="bl-f" role="group" aria-label="Filter by topic"><button type="button" class="on" data-f="">All</button>{"".join(f'<button type="button" data-f="{E(t)}">{E(t)}</button>' for t in tags)}</div>
+<div class="pgrid" id="bl-g" style="margin-top:24px">{"".join(post_card(p) for p in rest)}</div></div></section>{ctaband(art="blog")}
+<script>(function(){{var f=document.querySelector('.bl-f'),g=document.getElementById('bl-g');if(!f||!g)return;f.addEventListener('click',function(e){{var b=e.target.closest('button');if(!b)return;f.querySelectorAll('button').forEach(function(x){{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b)}});var t=b.dataset.f;g.querySelectorAll('.pcard-b').forEach(function(c){{c.hidden=!!t&&c.dataset.tag!==t}})}})}})();</script>'''
     ld = {"@context": "https://schema.org", "@type": "Blog", "name": f"{BRAND} blog", "url": SITE + "/blog", "publisher": {"@id": SITE + "/#org"},
           "blogPost": [{"@type": "BlogPosting", "headline": p["title"], "url": f"{SITE}/blog/{p['slug']}", "datePublished": p["date"]} for p in posts]}
     page("/blog", f"Blog: guides for running a modern medical practice | {BRAND}", body, "Practical guides for practice owners on clinical AI, AI scribes, billing and denials, patient texting, cash-pay revenue, agentic scheduling and switching EHRs.", ld=[ld], crumbs=[("Blog", "/blog")], priority=0.8, lastmod=posts[0]["updated"])
