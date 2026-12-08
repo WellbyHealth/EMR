@@ -936,3 +936,11 @@ document.querySelectorAll('[data-agents]').forEach(el => {
   var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); } }); }, {threshold: .35});
   cs.forEach(function(c){ io.observe(c); });
 })();
+
+// The whole clinic day: reveal the matched rows once the timeline scrolls into view.
+(function(){var w=document.querySelector('[data-dy]');if(!w)return;
+  if(!('IntersectionObserver' in window)){w.classList.add('on');return;}
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){w.classList.add('on');io.disconnect();}});},{threshold:.12});io.observe(w);})();
+(function(){var w=document.querySelector('[data-dy]');if(!w)return;w.classList.add('dj');w.dataset.side='l';
+  w.querySelectorAll('.dy-seg button').forEach(function(b){b.addEventListener('click',function(){w.dataset.side=b.dataset.side;
+    w.querySelectorAll('.dy-seg button').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});});});})();
