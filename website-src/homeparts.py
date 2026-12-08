@@ -31,7 +31,7 @@ def hero():
 <div class="hq-side"><p class="hq-cat">{E(POSITIONING)}{trio}</p><p class="hq-sub">{E(sub)}</p>
 <p class="hq-btn"><a class="fb fb-blue" href="/demo">Book a demo{ARROW}</a><a class="hq-link" href="/trial">Start 14-day free trial{ARROW}</a></p></div></div>
 <div class="hq-stage"><div class="hq-row">
-<div class="hq-panel">{land("ca-santabarbara", "(max-width: 900px) 100vw, 1240px", eager=True)}
+<div class="hq-panel">{land("clouds", "(max-width: 900px) 100vw, 1240px", eager=True)}
 <div class="hq-app"><div class="hq-bar"><i></i><i></i><i></i><span>app.runonarrow.com</span></div>
 <div class="hq-scr">{screens}<nav class="hq-nav" aria-label="Try the Arrow app: switch screens">{spots}</nav></div></div>
 <div class="hq-ph" aria-hidden="true">{phones}</div></div>
@@ -172,7 +172,7 @@ def day():
     return (f'<section class="od"><div class="od-w"><div class="ch-split od-hd"><h2>One patient, one day.</h2>'
             f'<p>Dr. Moreno saw Mateo. Arrow handled the admin around the visit, and every step is on his record.</p></div>'
             f'<div class="od-p"><ol class="od-l">{rows}</ol>'
-            f'<div class="od-ph">{land("ca-poppies", "(max-width: 900px) 100vw, 480px")}<div class="od-phone">{screen_img("today", "m", "(max-width: 900px) 60vw, 260px")}</div></div></div>'
+            f'<div class="od-ph">{land("meadow", "(max-width: 900px) 100vw, 480px")}<div class="od-phone">{screen_img("today", "m", "(max-width: 900px) 60vw, 260px")}</div></div></div>'
             f'<p class="od-note">Real Arrow screens with sample data. Patients shown are fictional.</p></div></section>')
 
 

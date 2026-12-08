@@ -330,9 +330,9 @@ def player(scenes, label="Product walkthrough", real=False, device=False, slug=N
     sc = "".join(f'<div class="scene" data-cap="{E(cap)}">{scr(k)}</div>' for k, cap in scenes)
     return f'''<div class="player" aria-label="{E(label)}"><div class="screen">{sc}</div><div class="pbar"><button type="button" aria-label="Play walkthrough"></button><span class="pcap"></span><span class="ptrack"><i></i></span></div></div>'''
 
-# Closing-band watercolors by section (Dec 8, Yaniv: pastel Israel and SoCal set, a different one per section).
-# Home: Malibu. Platform: Sea of Galilee. Specialties: Santa Barbara. Blog: almond blossom in the Judean Hills. Compare: Laguna Beach. Everything else: Jaffa coast.
-CLOSE_ART = {"platform": "il-galilee", "specialties": "ca-santabarbara", "blog": "il-almond", "compare": "ca-laguna", "page": "il-jaffa"}
+# Closing-band paintings by section (Dec 8, Yaniv: "use them all in different places").
+# Home: Big Sur. Platform: Yosemite. Specialties: wine country. Blog: Judean Hills. Compare: Carmel coast. Everything else: Sea of Galilee.
+CLOSE_ART = {"platform": "yosemite", "specialties": "wine", "blog": "judean", "compare": "carmel", "page": "galilee"}
 
 def ctaband(h="Run tomorrow's clinic day on Arrow.", p=None, art="page"):
     return lp.close(h, CLOSE_ART.get(art, art))
@@ -360,7 +360,7 @@ def spec_tiles(items):
     """Compact specialty list: name and one line each. Dec 8 design pass: watercolors replace the staged clinic photos."""
     return '<div class="sx-sl">' + "".join(f'<a class="sx-si" href="/specialties/{s["slug"]}"><b>{E(s["name"])}</b><span>{E(s["workflows"][0])}.</span></a>' for s in items) + "</div>"
 
-GROUP_ART = {"Primary care": "il-galilee", "Specialty medicine": "ca-lajolla", "Surgical and procedural": "il-roshhanikra", "Cash-pay and wellness": "ca-palmsprings", "Allied and other": "il-carmel"}
+GROUP_ART = {"Primary care": "meadow", "Specialty medicine": "bluff", "Surgical and procedural": "ridge", "Cash-pay and wellness": "bloom", "Allied and other": "clouds"}
 
 TOOLS = ["EHR", "AI scribe", "Billing", "Clearinghouse", "Patient CRM", "Texting", "Phones and voicemail", "Fax", "Patient portal", "Online booking", "E-prescribing", "Supplement dispensary", "Bill pay", "Procurement", "Business banking", "Reporting"]
 
@@ -450,7 +450,7 @@ CAT_CLOSE = {"ehr": "See the scribe draft a note in your own template.", "rcm": 
              "crm": "See every patient conversation in one inbox.", "dispensing": "See a prescription sent from the note.",
              "ops-finance": "See your margins next to your visits.", "ai-assistant": "Ask Anna about your own practice."}
 
-CAT_PHOTO = {"ehr": "il-almond", "rcm": "ca-poppies", "crm": "ca-laguna", "dispensing": "il-hula", "ops-finance": "ca-santabarbara", "ai-assistant": "il-ramon"}
+CAT_PHOTO = {"ehr": "ridge", "rcm": "meadow", "crm": "bloom", "dispensing": "bluff", "ops-finance": "clouds", "ai-assistant": "ridge"}
 
 def scribe_demo():
     import dictate
@@ -517,7 +517,7 @@ def payments_page():
          crumbs=[("Platform", "/platform"), ("Revenue cycle", "/platform/rcm"), ("Patient payments", "/platform/payments")], priority=0.9)
 
 def platform_index():
-    body = f'''<section class="sx-hero"><div class="sx-hc"><p class="sx-eye">Platform</p><h1 class="sx-h1">One platform for the whole practice</h1><p class="sx-sub">The AI operating system for medical practices: six products that would each be a company on their own, built as one.</p><p class="sx-btns"><a class="lbtn" href="/demo">Book a demo{lp.ARROW}</a><a class="sx-ghost" href="/trial">Start 14-day free trial</a></p></div><div class="sx-stage sx-photo">{land("ca-lajolla", eager=True)}{screen("owner", "(max-width: 900px) 94vw, 1100px", "win")}</div></section>
+    body = f'''<section class="sx-hero"><div class="sx-hc"><p class="sx-eye">Platform</p><h1 class="sx-h1">One platform for the whole practice</h1><p class="sx-sub">The AI operating system for medical practices: six products that would each be a company on their own, built as one.</p><p class="sx-btns"><a class="lbtn" href="/demo">Book a demo{lp.ARROW}</a><a class="sx-ghost" href="/trial">Start 14-day free trial</a></p></div><div class="sx-stage sx-photo">{land("bigsur", eager=True)}{screen("owner", "(max-width: 900px) 94vw, 1100px", "win")}</div></section>
 {lp.integrate()}{ftour.section()}
 {fullplat.section(sec="fp fp-band")}
 <section class="band"><div class="wrap"><div class="grid g3">{"".join(f'<a class="catcard c-{c["slug"]}" href="/platform/{c["slug"]}"><h3>{E(c["name"])}</h3><p>{E(c["short"])}</p><ul class="small" style="margin:0;padding-left:18px;color:var(--ink2)">{"".join(f"<li>{E(f[0])}</li>" for f in c["features"])}</ul><span class="arrow">See features</span></a>' for c in CATEGORIES)}</div></div></section>{ctaband(art="platform")}'''
@@ -594,7 +594,7 @@ def specialties_index():
     for g in GROUPS:
         items = [s for s in SPECIALTIES if s["group"] == g]
         gid = "g-" + re.sub(r"[^a-z]+", "-", g.lower()).strip("-")
-        secs += (f'<section class="sx-grp" id="{gid}"><div class="sx-grp-w"><figure class="sx-grp-art">{land(GROUP_ART.get(g, "il-galilee"), "(max-width: 900px) 92vw, 420px")}</figure>'
+        secs += (f'<section class="sx-grp" id="{gid}"><div class="sx-grp-w"><figure class="sx-grp-art">{land(GROUP_ART.get(g, "meadow"), "(max-width: 900px) 92vw, 420px")}</figure>'
                  f'<div class="sx-grp-l"><h2>{E(g)}</h2><p class="sx-grp-n">{len(items)} specialties</p>{spec_tiles(items)}</div></div></section>')
     jump = '<nav class="sx-jump" aria-label="Specialty groups">' + "".join(f'<a href="#g-{re.sub(r"[^a-z]+", "-", g.lower()).strip("-")}">{E(g)}</a>' for g in GROUPS) + "</nav>"
     body = f'''<section class="sx-hero sx-hero-solo"><div class="sx-hc"><p class="sx-eye">Specialties</p><h1 class="sx-h1">Software for {len(SPECIALTIES)} specialties</h1><p class="sx-sub">The AI operating system for medical practices, from primary care and cardiology to dental offices, surgery centers, med spas, functional medicine and veterinary clinics. Licensed and cash-pay practices run on the same platform, with templates and workflows for each.</p><p class="sx-btns"><a class="lbtn" href="/demo">Book a demo{lp.ARROW}</a><a class="sx-ghost" href="/trial">Start 14-day free trial</a></p></div>{jump}</section>{secs}{ctaband(art="specialties")}'''
@@ -802,20 +802,17 @@ POST_ART = {"how-many-software-tools-does-a-medical-practice-need": ("bigsur", "
             "practice-owner-cockpit-not-dashboard": ("meadow", "owner"), "clinicians-decide-ai-agents-execute-guardrails": ("bloom", "visit")}
 def painted(name, shot, sizes="(max-width: 900px) 92vw, 600px", eager=False):
     from devices import LANDS
-    if name not in LANDS: name = LANDS[sum(map(ord, name)) % len(LANDS)]  # older art names map onto the pastel watercolors
+    if name not in LANDS: name = LANDS[sum(map(ord, name)) % len(LANDS)]  # older art names map onto the approved photos
     return f'<div class="pa pa-photo">{land(name)}<div class="pa-shot win">{screen_img(shot, "web", sizes)}</div></div>'
 def post_art(p, sizes="(max-width: 900px) 92vw, 600px", eager=False):
     n, sh = POST_ART.get(p["slug"], ("hills", "today"))
     return painted(n, sh, sizes, eager)
 
-# Dec 8 design pass: blog cards carry a watercolor instead of near-identical app screenshots (later Dec 8: one per guide, rotating through the pastel set)
-def _card_art(p):
-    """Each guide gets its own watercolor from the pastel Israel and SoCal set, so neighbouring cards never repeat."""
-    from devices import LANDS
-    return LANDS[sorted(POSTS, key=lambda q: q["date"] + q["slug"]).index(p) % len(LANDS)]
+# Dec 8 design pass: blog cards carry a watercolor per topic instead of near-identical app screenshots
+TAG_ART = {"Clinical AI": "bloom", "Practice operations": "meadow", "Revenue cycle": "ridge", "Switching": "clouds", "Patient engagement": "bluff", "Cash-pay": "bloom"}
 
 def post_card(p):
-    return f'''<a class="pcard-b" href="/blog/{p["slug"]}" data-tag="{E(p["tag"])}"><div class="pimg pimg-wc">{land(_card_art(p), "(max-width: 760px) 92vw, 380px")}</div><div class="pbody"><span class="ptag">{E(p["tag"])}</span><h3>{E(p["title"])}</h3><p>{E(p["desc"])}</p><span class="pmeta">{_d(p["date"])} · {p["minutes"]} min read</span></div></a>'''
+    return f'''<a class="pcard-b" href="/blog/{p["slug"]}" data-tag="{E(p["tag"])}"><div class="pimg pimg-wc">{land(TAG_ART.get(p["tag"], "meadow"), "(max-width: 760px) 92vw, 380px")}</div><div class="pbody"><span class="ptag">{E(p["tag"])}</span><h3>{E(p["title"])}</h3><p>{E(p["desc"])}</p><span class="pmeta">{_d(p["date"])} · {p["minutes"]} min read</span></div></a>'''
 
 def blog_index():
     posts = sorted(POSTS, key=lambda p: p["date"], reverse=True)
