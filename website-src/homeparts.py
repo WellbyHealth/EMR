@@ -108,19 +108,51 @@ def day():
             f'<p class="od-note">Real Arrow screens with sample data. Patients shown are fictional.</p></div></section>')
 
 
+SD_SUB = [
+    # The clinician's day: what's waiting for them, ready to review, decide and sign.
+    "Urgent ones flagged first, the rest with replies drafted.",
+    "You edit and sign it. Codes are suggested from what you wrote.",
+    "Checked against the chart and waiting for your OK.",
+    "Answers drafted from the chart. You send or edit them.",
+    "Booked from the plan in your note, before the patient leaves.",
+    "Codes match what you documented, ready to bill.",
+    "Every note signed by you, with no charting at night.",
+    # The front office's day: the admin Arrow handles alongside the team.
+    "Booked, rescheduled, and anything clinical routed to your team.",
+    "Eligibility and copays known before patients arrive.",
+    "The waitlist got a text and the slot was taken.",
+    "Scrubbed against payer rules before they went out.",
+    "The reason found, the claim corrected and sent back.",
+    "Text-to-pay links, posted to the right balance.",
+    "Collections, denials and tomorrow's schedule in one brief.",
+]
+
+
 def shared_day():
-    """The whole clinic day (Dec 8, Yaniv): the clinician's day on the top arc, the front office's on the bottom, 7 AM to 7 PM,
-    with Arrow between them. Ported from the C2 design (parts/c2-*.html); the iPhone layout takes over below 1000px."""
-    import os
+    """The whole clinic day (Dec 8, Yaniv): the clinician's day and the front office's day as two timelines on one
+    shared clock, matched row by row. Replaces the C2 circle, whose two arcs read as confusing together."""
+    import json, os
     here = os.path.dirname(os.path.abspath(__file__))
-    rd = lambda n: open(os.path.join(here, "parts", n)).read()
-    return (f'<section class="sd" aria-labelledby="sd-h"><style>{rd("c2-vars.css")}</style>'
-            '<div class="sd-hd"><p class="sd-eye">One system, two days</p><h2 id="sd-h">The whole clinic day, handled.</h2>'
-            '<p>The clinician’s day across the top, the front office’s across the bottom. Clinicians make every clinical call, '
-            'and Arrow keeps the admin moving in both.</p></div>'
-            f'<div class="sd-d" aria-hidden="true"><div class="sd-in">{rd("c2-desktop.html")}</div></div>'
-            f'<div class="sd-m" aria-hidden="true"><div class="sd-in">{rd("c2-iphone.html")}</div></div>'
-            '<ul class="sr-only">'
-            '<li>Clinician: overnight messages sorted, notes drafted during the visit, refills queued for one-tap sign, patient questions drafted for review, follow-ups booked before checkout, visits coded from the note, charts closed before heading home.</li>'
-            '<li>Front office: early calls answered by Anna, coverage checked for every visit, no-show slots refilled, morning claims submitted, denials fixed and resubmitted, balances collected by text, the day closed with numbers ready.</li>'
-            '</ul></section>')
+    items = json.load(open(os.path.join(here, "parts", "c2-items.json")))
+    doc, desk = items[:7], items[7:]
+    sub_doc, sub_desk = SD_SUB[:7], SD_SUB[7:]
+    def cell(it, sub, side, who):
+        return (f'<div class="dy-cell {side}"><span class="dy-who">{who}</span>{it["icon"]}'
+                f'<p><b>{E(it["x"])}</b><span>{E(sub)}</span></p></div>')
+    rows = "".join(
+        f'<li class="dy-r" style="--i:{k}">{cell(d, sd, "l", "Clinician")}'
+        f'<span class="dy-t">{E(d["t"])}</span>{cell(f, sf, "r", "Front office")}</li>'
+        for k, (d, f, sd, sf) in enumerate(zip(doc, desk, sub_doc, sub_desk)))
+    head = lambda img, t, s, side: (f'<div class="dy-h {side}"><img src="/img/home/day-{img}.webp" width="240" height="240" alt="" loading="lazy" decoding="async">'
+                                    f'<p><b>{t}</b><span>{s}</span></p></div>')
+    vars_css = open(os.path.join(here, "parts", "c2-vars.css")).read()
+    return (f'<section class="dy" aria-labelledby="dy-h"><style>{vars_css}</style>'
+            '<div class="dy-hd"><p class="dy-eye">One system, two days</p><h2 id="dy-h">The whole clinic day, handled.</h2>'
+            '<p>Your day and your front office\u2019s day, side by side on the same clock. You make every clinical call. '
+            'Arrow keeps the admin moving in both.</p></div>'
+            '<div class="dy-w" data-dy>'
+            '<div class="dy-seg" role="group" aria-label="Show whose day"><button type="button" data-side="l" aria-pressed="true">Your day</button>'
+            '<button type="button" data-side="r" aria-pressed="false">Front office</button></div>'
+            '<div class="dy-heads">' + head("clinician", "Your day", "The clinician", "l") + '<span class="dy-clock" aria-hidden="true">7 AM</span>'
+            + head("front-office", "Your front office\u2019s day", "Front desk and billing", "r") + '</div>'
+            f'<ol class="dy-l">{rows}</ol><p class="dy-end" aria-hidden="true"><span>7 PM</span></p></div></section>')
