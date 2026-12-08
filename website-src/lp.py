@@ -324,7 +324,7 @@ LIVE_WHY = {
                 + row("doc", "bill", "Claim", "<code>99214</code> <code>83036</code>")),
     ]),
     "ai": (f'{si("spark", "blue tile")}<span><b>Arrow scribe</b><small>Listening · 04:12</small></span>{LV_WAVE}', [
-        lv_card("pen", "note", "Visit note drafted", row("doc", "note", "Subjective", "Sugars better, tired in the afternoons")
+        lv_card("pen", "note", "Note drafted for review", row("doc", "note", "Subjective", "Sugars better, tired in the afternoons")
                 + row("list", "note", "Plan", 'Metformin <b class="v">1000 mg</b>, A1c in 3 months'), ai=True),
         lv_card("flask", "lab", "Orders lined up", row("flask", "lab", "Labs", "CBC, TSH, B12 " + tag("To confirm", "warn"))
                 + row("eye", "lab", "Referral", "Retinal exam · Ophthalmology"), ai=True),
@@ -465,30 +465,34 @@ def lhero():
     chk = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg>'
     badges = "".join(f'<li>{chk}{b}</li>' for b in ["One login, one patient record", "Free data migration", "Built with clinicians"])
     lines = " ".join(f'<span class="ln">{E(l)}</span>' for l in HEADLINE_LINES)
-    tag_main, tag_rest = TAGLINE.split(". ", 1)
+    tag_main = TAGLINE.split(". ", 1)[0]
     # A patient's photo must match the app exactly: these are the app's own demo headshots (app/public/faces, copied to
     # img/faces), picked by the app's facePhoto() for that patient. Look up the face in the running demo before adding a patient.
     who = lambda n, name, meta: (f'<div class="lz-who"><img src="/img/faces/{PATIENT_FACE[name]}.webp" width="96" height="96" alt="" loading="lazy" decoding="async">'
                                  f'<p><b>{name}</b><small>{meta}</small></p></div>')
     mateo = who("mateo", "Mateo Reyes", "62 · New patient")
+    def job(when, agent, done, body, face=""):
+        return card(done, None, f'<p class="lz-when"><span>{when}</span><b>{agent}</b></p>' + face + f'<p class="hc-s">{body}</p>', "l", ai=True)
     cards = [
-        # (class, target point on the app window in % of the stage, card): each card points at the part of the chart it changed
-        ("c1", "33.3,40", card("Visit note drafted", None, mateo
-              + '<p class="hc-s">Written from the visit recording. Dr. Moreno reviewed and signed.</p>', "l", ai=True)),
-        ("c3", "17.2,57.8", card("3 vitals charted", None, mateo
-              + '<div class="hc-p"><span>BP <b>133/77</b></span><span>HR <b>61</b></span><span>BMI <b>31.1</b></span></div>', "l", ai=True)),
-        ("c2", "48,33.2", card("Claim ready", None, mateo
-              + '<dl class="hc-dl">' + row("hash", "blue", "Codes", '<code>99204</code> <code>M54.50</code>') + row("shield", "ok", "Eligibility", "Active") + '</dl>', "r", ai=True)),
+        # One patient, one day: five jobs Arrow did for Mateo, in order. (class, target point on the stage in %, card):
+        # each card points at the part of the chart or phone it changed.
+        ("c1", "2,27.5", job("7:52 AM", "Anna, AI receptionist", "Call answered, visit booked", "Checked his Cigna plan and booked a new patient visit for 1:40 PM.",
+              who("mateo", "Mateo Reyes", "62 · New patient"))),
+        ("c2", "34.6,39.2", job("1:52 PM", "AI scribe", "Note drafted for review", "Drafted from the visit recording for Dr. Moreno, who edited and signed it.")),
+        ("c3", "2,46.9", job("1:58 PM", "Claims agent", "Claim sent", '<code>99204</code> <code>M54.50</code> Eligibility active.')),
+        ("c4", "2,50.2", job("2:01 PM", "Payments", "$40 copay collected", "Tap to Pay at checkout, posted to the practice's books.")),
+        ("c5", "100.1,51.4", job("6:00 PM", "Owner brief", "Day closed", "38 visits, $12,480 collected, 2 denials fixed. Bank feed reconciled.")),
     ]
-    cs = ('<div class="lz-list" role="list" aria-label="What Arrow did on this visit"><p class="lz-what" aria-hidden="true">What Arrow did on this visit</p>'
+    cs = ('<div class="lz-list" role="list" aria-label="One patient, one day: the admin Arrow handled around the visit"><p class="lz-what" aria-hidden="true">One patient, one day</p>'
           + "".join(f'<div class="lz-card {k}" role="listitem" data-to="{t}">{c}</div>' for k, t, c in cards) + '</div><svg class="lz-lines" aria-hidden="true"></svg>')
     return f'''<section class="lh"><div class="lh-c">
+<p class="lh-eye">{si("spark")}{E(tag_main)}</p>
 <h1 class="lh-h1">{lines}</h1>
 <p class="lh-sub">{E(HERO_SUB)}</p>
 <p class="lh-btn"><a class="fb fb-blue" href="/demo">Book a demo{ARROW}</a><a class="fb fb-white" href="/trial">Start 14-day free trial</a></p>
 <ul class="lh-badges">{badges}</ul></div>
 <div class="lz" data-lz><div class="lz-pin">
-<h2 class="lz-tag">{E(tag_main)}. <span>{E(tag_rest)}</span></h2>
+<h2 class="lz-tag">One patient, one day. <span>Dr. Moreno saw Mateo. Arrow handled the admin around the visit.</span></h2>
 <div class="lz-stage"><div class="lz-win"><div class="lz-bar"><i></i><i></i><i></i><span>app.runonarrow.com</span></div><img src="/img/app/hero-chart-1600.webp?v=20261207c" srcset="/img/app/hero-chart-1600.webp?v=20261207c 1600w, /img/app/hero-chart-2400.webp?v=20261207c 2400w, /img/app/hero-chart-3200.webp?v=20261207c 3200w" sizes="(max-width: 900px) 94vw, 1080px" width="3200" height="1936" alt="Arrow AI: a patient's chart with the full app menu, a signed visit note, the problem list, medications, vitals and an abnormal lab" fetchpriority="high" decoding="async"></div>
 <div class="lz-ph">{screen_img("today", "m", "(max-width: 900px) 40vw, 250px")}</div>{cs}</div>
 </div></div><p class="lz-note">Real Arrow screens with sample data. Patients shown are fictional.</p></section>'''
