@@ -219,19 +219,24 @@ def _initials(n):
     return "".join(w[0] for w in n.split()[:2])
 
 
-def section(eyebrow="AI receptionist", h2="Every call answered.", mute="Booked on the same record.", link=("Meet the AI receptionist", "/platform/ai-receptionist"), calls=None, results=None, sid="calls", aud="call"):
+def section(eyebrow="AI receptionist", h2="Every call answered.", mute="Booked on the same record.", link=("Meet the AI receptionist", "/platform/ai-receptionist"), calls=None, results=None, sid="calls", aud="call", order=None):
     """The sample calls listed on the left, the live call on an iPhone in the middle, and what Anna did on the right,
-    ticking off as the call goes."""
+    ticking off as the call goes. `order` lists the calls by their index in `calls` to show them in another order
+    (the first one is the default call); each call keeps its own recordings and outcome."""
     calls = calls or CALLS; results = results or RESULT; mini = len(calls) == 1
+    src = list(order) if order else list(range(len(calls)))
+    calls = [calls[j] for j in src]; results = [results[j] for j in src]
     items = "".join(
         f'<li><button type="button" class="ac-it{" on" if i == 0 else ""}" data-i="{i}" aria-pressed="{"true" if i == 0 else "false"}">'
         f'<span class="ac-av ac-av-k">{_ic(c["icon"])}</span><span class="ac-itx"><b>{E(c.get("kind", c["who"]))}</b><small>{E(c["cap"])}</small><em class="ac-by">{E(c["who"])} · {E(c["time"])}</em></span>'
         f'<span class="ac-chip">{_ic(c["icon"])}{E(c["toast"])}</span></button></li>' for i, c in enumerate(calls))
     data = json.dumps([dict(who=c["who"], time=c["time"], icon=c["icon"], toast=c["toast"], result=results[i],
-                            lines=[[w, st, _say(t), len(rest) > 0, _audio(i, k, w, aud), (c.get("cc") or [None] * 99)[k]] for k, (w, st, t, *rest) in enumerate(c["lines"])]) for i, c in enumerate(calls)],
+                            lines=[[w, st, _say(t), len(rest) > 0, _audio(src[i], k, w, aud), (c.get("cc") or [None] * 99)[k]] for k, (w, st, t, *rest) in enumerate(c["lines"])]) for i, c in enumerate(calls)],
                       separators=(",", ":")).replace("</", "<\\/")
     icons = json.dumps({k: _ic(k) for k in ICON}, separators=(",", ":")).replace("</", "<\\/")
-    steps = "".join(f'<li data-step="{i}"><i class="ac-dot" aria-hidden="true"></i><div><b>{E(t)}</b><span>{E(d)}</span><em class="ac-skip">Not needed on this call</em></div></li>'
+    used = {l[1] for l in calls[0]["lines"]}  # only the steps the first call goes through; site.js redoes this per call
+    sc = lambda i: ' class="lst"' if i == max(used) else ("" if i in used else ' class="off"')
+    steps = "".join(f'<li data-step="{i}"{sc(i)}><i class="ac-dot" aria-hidden="true"></i><div><b>{E(t)}</b><span>{E(d)}</span><em class="ac-skip">Not needed on this call</em></div></li>'
                     for i, (t, d) in enumerate(STEPS))
     bars = "".join(f'<i style="--h:{h}"></i>' for h in (6, 10, 16, 9, 22, 14, 28, 18, 12, 24, 30, 16, 10, 20, 26, 14, 8, 18, 12, 22, 16, 9, 14, 6))
     c0 = calls[0]

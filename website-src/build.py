@@ -367,7 +367,7 @@ TOOLS = ["EHR", "AI scribe", "Billing", "Clearinghouse", "Patient CRM", "Texting
 HOME_FAQ = [
     (f"What is {BRAND}?", f"{BRAND} is the AI operating system for medical practices. It runs the whole practice on one patient record: the EHR with an ambient AI scribe, billing and claims, a patient CRM with a unified inbox, e-prescribing and dispensing, practice finances, and AI agents that answer and book."),
     (f"Who is {BRAND} for?", f"Independent practices, from a solo clinician to multi-location groups, across {len(SPECIALTIES)} specialties. It works for insurance-based practices, cash-pay clinics and hybrids, with memberships, packages and retail alongside claims."),
-    (f"How much does {BRAND} cost?", "$149 per practitioner, per month, for the platform. Revenue cycle management is billed as a percentage of collections, and voice AI is billed by usage in credits. Data migration and onboarding are free, and there is a 14-day free trial."),
+    (f"How much does {BRAND} cost?", "$149 per practitioner, per month, for the platform. Billing and revenue cycle management is an optional add-on, and voice AI is billed by usage in credits. Data migration and onboarding are free, and there is a 14-day free trial."),
     (f"Do I pay extra for the AI?", "Only for voice AI, which is billed by usage in credits. The ambient scribe, AI coding suggestions, the assistant and the text and chat agents are part of the $149."),
     (f"How hard is it to switch?", "We do the work. Our team exports your patients, charts, documents, balances and appointments from your current systems, imports them, and trains each role before go-live. We agree a go-live date with you on your walkthrough, based on how much data you have and how many tools you're replacing."),
     (f"Is {BRAND} HIPAA compliant?", "Yes. Arrow is live and HIPAA compliant. We sign a Business Associate Agreement with every practice, and every workspace gets encrypted HIPAA-eligible hosting, role-based access with audit logs, and two-step sign-in."),
@@ -382,7 +382,7 @@ def home_faq():
 def home():
     plat_steps = "".join(f'<div class="st{" on" if i==0 else ""}"><h3>{E(t)}</h3><p>{E(d)}</p></div>' for i,(t,d) in enumerate([
         ("Your AI agents fill the schedule", "Voice and chat agents answer every call and text, and patients' own AI assistants can book through a secure API."),
-        ("The scribe writes the note", "Ambient AI drafts the chart, suggests codes and queues orders while you talk."),
+        ("You review and sign the note", "The ambient scribe drafts it, suggests codes and queues orders while you talk. Nothing is filed until you sign."),
         ("Claims built from the note", "Codes flow from the note into a scrubbed claim. Patients pay their balance online."),
         ("The business runs in the same place", "Vendor bills, cards, budgets and supplies sit next to every visit and payment.")]))
     bento = ""
@@ -471,11 +471,11 @@ def category(c):
     body = f'''
 <section class="sx-hero"><div class="sx-hc">
 <p class="sx-eye"><a href="/platform">Platform</a><span>/</span>{lp.si(ic, tn)}{E(name)}</p>
-<h1 class="sx-h1">{E(c["short"])}</h1>
-<p class="sx-sub">{E(lead)}</p>
+<h1 class="sx-h1">{E(c.get("h1") or c["short"])}</h1>
+<p class="sx-sub">{E(c.get("intro") or lead)}</p>
 <p class="sx-btns"><a class="lbtn" href="/demo">Book a demo{lp.ARROW}</a><a class="sx-ghost" href="/trial">Start 14-day free trial</a></p></div>
 <div class="sx-stage sx-photo">{land(CAT_PHOTO[slug], eager=True)}{screen(CAT_SHOT[slug][0], "(max-width: 900px) 94vw, 1100px", "win")}</div></section>
-{scribe_demo() if slug == "ehr" else ""}<section class="sx-sec"><div class="sx-head"><h2>{E(name)}, feature by feature</h2><p>{E(rest) if rest else "Pick a feature to see it in the app."}</p></div>
+{scribe_demo() if slug == "ehr" else ""}{cat_story(c)}<section class="sx-sec"><div class="sx-head"><h2>{E(name)}, feature by feature</h2><p>{E(rest) if rest else "Pick a feature to see it in the app."}</p></div>
 <div class="sx-tint">{fs.explorer([(E(n), E(d), FEAT_SHOT[slug][k]) for k, (n, d) in enumerate(c["features"])], screen, name + " features")}</div></section>
 <section class="sx-sec"><div class="sx-head"><h2>On the same patient record</h2><p>{E(name)} shares one chart with the rest of Arrow, so nothing is typed twice.</p></div>
 <div class="sx-grid">{others}</div></section>
@@ -484,6 +484,17 @@ def category(c):
     t, d = CAT_SEO[slug]
     page(f"/platform/{slug}", f"{t} | {BRAND}", body, d, ld=[app_ld(f"{BRAND} {name}", d, f"/platform/{slug}", [f[0] for f in c["features"]], t)],
          crumbs=[("Platform", "/platform"), (name, f"/platform/{slug}")], priority=0.9)
+
+def cat_story(c):
+    """Optional pain-first cards and end-to-end stages for a product page (used on /platform/rcm)."""
+    out = ""
+    if c.get("pains"):
+        cards = "".join(f'<div class="sx-g sx-pn">{lp.si(i, "bill tile")}<small>{E(k)}</small><b>{E(h)}</b><span>{E(t)}</span></div>' for i, k, h, t in c["pains"])
+        out += f'<section class="sx-sec"><div class="sx-head"><h2>Where billing breaks, and how Arrow fixes it</h2><p>The problems practices bring us most, and what changes on day one.</p></div><div class="sx-grid sx-grid4">{cards}</div></section>'
+    if c.get("stages"):
+        cards = "".join(f'<li class="sx-g sx-st">{lp.si(i, "bill tile")}<small>Step {n}</small><b>{E(h)}</b><span>{E(t)}</span></li>' for n, (i, h, t) in enumerate(c["stages"], 1))
+        out += f'<section class="sx-sec"><div class="sx-head"><h2>{E(c["stages_h"])}</h2><p>{E(c["stages_p"])}</p></div><ol class="sx-grid sx-stages">{cards}</ol></section>'
+    return out
 
 def cat_guides(slug):
     """Blog guides about this product, so each product page links to its long-form reading."""
@@ -565,7 +576,7 @@ def specialty(s):
 
 <section class="sx-sec sx-row sx-wf"><div><h2>{E(s.get("how") or "Built for how " + short + " works")}</h2><ul class="sx-list">{wf}<li>{lp.si("dollar", "ok")}<span><b>Getting paid:</b> {money}</span></li></ul>
 <p class="sx-more"><a href="/try">Try the {E(s.get("low") or s["name"].lower())} demo{lp.ARROW}</a></p></div>
-<div class="sx-tint">{player([("scribe","The scribe writes your " + note + " notes"),("timeline","Every visit, message and payment in one timeline"),("claims" if not s["cash"] else "payment","Getting paid, automatically"),("assistant","Ask Anna about your practice")], s["name"] + " walkthrough", slug=s["slug"])}</div></section>
+<div class="sx-tint">{player([("scribe","Your " + note + " note draft, ready to review"),("timeline","Every visit, message and payment in one timeline"),("claims" if not s["cash"] else "payment","Getting paid, automatically"),("assistant","Ask Anna about your practice")], s["name"] + " walkthrough", slug=s["slug"])}</div></section>
 {rm}{spec_call(s["slug"])}{frontdesk() if s["slug"] != "veterinary" else ""}
 <section class="sx-sec"><div class="sx-head"><h2>Guides for {E(s["name"].lower() if s["slug"]!="ent" else s["name"])} practices</h2></div><div class="pgrid">{"".join(post_card(p) for p in spec_posts(s))}</div></section>
 <section class="sx-sec sx-faq"><h2>{E(s["name"])} software FAQ</h2><div class="faq">{spec_faq(s)}</div></section>
@@ -651,26 +662,26 @@ def pricing_page():
 <section class="sx-hero"><div class="sx-hc">
 <p class="sx-eye">Pricing</p>
 <h1 class="sx-h1">${PRICE} per practitioner, per month</h1>
-<p class="sx-sub">One price for the AI operating system for your practice, instead of a dozen separate subscriptions. Revenue cycle is billed as a percentage of collections.</p></div>
+<p class="sx-sub">One price for the AI operating system for your practice, instead of a dozen separate subscriptions. Billing and the AI receptionist are optional add-ons.</p></div>
 <div class="pc" id="calc" data-price="{PRICE}">
 <div class="pc-l"><p class="pc-k">Practitioners</p><div class="pc-step"><button type="button" data-d="-1" aria-label="Fewer practitioners">−</button><output id="pc-n" aria-live="polite">1</output><button type="button" data-d="1" aria-label="More practitioners">+</button></div>
 <p class="pc-k">Every workspace gets</p><ul class="pc-inc">{inc}</ul></div>
 <div class="pc-r"><p class="pc-k">Monthly total</p><p class="pc-tot"><span id="pc-tot">${PRICE:,}</span><small>/mo</small></p>
-<dl class="pc-li"><dt id="pc-line">${PRICE} × 1 practitioner</dt><dd id="pc-sub">${PRICE:,}</dd><dt>Data migration</dt><dd>$0</dd><dt>Onboarding and training</dt><dd>$0</dd><dt>Signed BAA</dt><dd>Included</dd><dt>Add-on: Billing (RCM)</dt><dd>% of collections</dd><dt>Add-on: AI receptionist</dt><dd>By usage</dd></dl>
+<dl class="pc-li"><dt id="pc-line">${PRICE} × 1 practitioner</dt><dd id="pc-sub">${PRICE:,}</dd><dt>Data migration</dt><dd>$0</dd><dt>Onboarding and training</dt><dd>$0</dd><dt>Signed BAA</dt><dd>Included</dd><dt>Add-on: Billing (RCM)</dt><dd>Ask us</dd><dt>Add-on: AI receptionist</dt><dd>By usage</dd></dl>
 <p class="sx-btns pc-b"><a class="lbtn" href="/demo">Book a demo{lp.ARROW}</a><a class="sx-ghost" href="/trial">Start 14-day free trial</a></p>
-<p class="pc-note">Two optional add-ons: billing and revenue cycle management, billed as a percentage of collections, and the AI receptionist, billed by usage in credits. Payment processing is billed separately.</p><p class="pc-stripe"><img src="/assets/powered-by-stripe.svg" width="120" height="27" alt="Powered by Stripe"><span>Subscriptions and patient payments run on Stripe.</span></p></div></div></section>
-<section class="sx-sec"><div class="sx-head"><h2>What the ${PRICE} covers</h2><p>One plan. Every part of Arrow works on the same patient record.</p></div><div class="rps rps3">{areas}</div><p class="pc-x">{lp.si("dollar", "bill tile")}<span><b>Billing add-on, priced on collections.</b> Revenue cycle management, including claims and billing, is billed as a percentage of collections, on top of the ${PRICE}.</span></p><p class="pc-x">{lp.si("vm", "info tile")}<span><b>AI receptionist add-on, priced by usage.</b> Anna, the voice agent that answers and places phone calls, uses credits, billed by usage on top of the ${PRICE}.</span></p></section>
+<p class="pc-note">Two optional add-ons: billing and revenue cycle management, priced on request, and the AI receptionist, billed by usage in credits. Payment processing is billed separately.</p><p class="pc-stripe"><img src="/assets/powered-by-stripe.svg" width="120" height="27" alt="Powered by Stripe"><span>Subscriptions and patient payments run on Stripe.</span></p></div></div></section>
+<section class="sx-sec"><div class="sx-head"><h2>What the ${PRICE} covers</h2><p>One plan. Every part of Arrow works on the same patient record.</p></div><div class="rps rps3">{areas}</div><p class="pc-x">{lp.si("dollar", "bill tile")}<span><b>Billing add-on, priced on request.</b> Revenue cycle management, including claims and billing, is an optional add-on on top of the ${PRICE}. Ask us for pricing.</span></p><p class="pc-x">{lp.si("vm", "info tile")}<span><b>AI receptionist add-on, priced by usage.</b> Anna, the voice agent that answers and places phone calls, uses credits, billed by usage on top of the ${PRICE}.</span></p></section>
 <section class="sx-sec"><div class="sx-head"><h2>One bill instead of these</h2><p>Add up what you pay for these today, then compare. <a href="/roi">Use the calculator</a>.</p></div><div class="rps">{rep}</div></section>
 <section class="sx-sec sx-faq"><h2>Pricing questions</h2><div class="faq">
 <details><summary>Who counts as a practitioner?</summary><p>Each clinician who sees patients and signs notes in {BRAND}.</p></details>
 <details><summary>Is {BRAND} HIPAA compliant?</summary><p>Yes. {BRAND} is live and HIPAA compliant. We sign a BAA with every practice, and every workspace gets encrypted HIPAA-eligible hosting, role-based access with audit logs, and two-step sign-in.</p></details>
 <details><summary>How does the free data migration work?</summary><p>Our team exports your patients, charts, documents, balances and appointments from your current systems, maps them and imports them before go-live. There is no charge.</p></details>
-<details><summary>How is revenue cycle management billed?</summary><p>Revenue cycle management, including claims and billing, isn't part of the ${PRICE}. It is billed as a percentage of your collections.</p></details>
+<details><summary>How is revenue cycle management billed?</summary><p>Revenue cycle management, including claims and billing, isn't part of the ${PRICE}. It is an optional add-on. Ask us for pricing.</p></details>
 <details><summary>How do payments and processing work?</summary><p>Patient payments, claims and vendor payments run through {BRAND}. Card payments are powered by Stripe, and card processing is billed separately, per transaction. See <a href="/platform/payments">patient payments</a>.</p></details>
 <details><summary>Do I pay extra for the AI?</summary><p>Only for voice AI. The ambient scribe, AI coding suggestions, the assistant and the text and chat agents are part of the ${PRICE}. The voice agent that answers and places phone calls uses credits, billed by usage.</p></details>
 <details><summary>{E(HOME_FAQ[-1][0])}</summary><p>{E(HOME_FAQ[-1][1])}</p></details>
 </div></section>{ctaband("See what Arrow would cost your practice.")}'''
-    page("/pricing", f"EHR and practice software pricing | {BRAND}", body, f"The AI operating system for medical practices, ${PRICE} per practitioner per month: EHR and scribe, CRM, dispensing, finance and AI assistant. Revenue cycle billed as a percentage of collections. Free migration and a 14-day trial.", ld=[app_ld(BRAND, TAGLINE, "/pricing")], crumbs=[("Pricing", "/pricing")], priority=0.8)
+    page("/pricing", f"EHR and practice software pricing | {BRAND}", body, f"The AI operating system for medical practices, ${PRICE} per practitioner per month: EHR and scribe, CRM, dispensing, finance and AI assistant. Billing available as an add-on. Free migration and a 14-day trial.", ld=[app_ld(BRAND, TAGLINE, "/pricing")], crumbs=[("Pricing", "/pricing")], priority=0.8)
 
 def switch_page():
     body = f'''<section class="sx-hero sx-hero-solo"><div class="sx-hc"><p class="sx-eye">Switching</p><h1 class="sx-h1">Switch EHRs for free. We do the work.</h1><p class="sx-sub">Our team moves your data and trains every role, at no cost.</p><p class="sx-btns"><a class="lbtn" href="/demo">Plan my migration{lp.ARROW}</a></p></div></section>

@@ -39,6 +39,29 @@ CATEGORIES = [
     },
     {
         "slug": "rcm", "name": "Revenue cycle", "short": "Get paid for every visit",
+        # Hero copy from Yaniv (Dec 8): shown as the /platform/rcm headline and intro.
+        "h1": "AI-powered revenue cycle management",
+        # Pain-first cards and the end-to-end stages (Dec 8, Yaniv: buyer language, in Arrow's own words).
+        "pains": [
+            ("shield", "Eligibility and intake", "An eligibility miss today is a denial next month.",
+             "Arrow checks coverage, benefits and prior auth at booking and again the day before, and flags missing intake before the claim is built. Fewer denials, less aging."),
+            ("eye", "Visibility", "Nobody can say where AR stands today.",
+             "When claims are split between an outside biller, an inbox and a spreadsheet, no one knows what's submitted, pending or denied. Arrow puts every claim on one live board."),
+            ("alert", "Payer follow-up", "Denials get worked when someone remembers.",
+             "Every denial is tracked to resolution, sorted by reason and paired with a drafted appeal, so follow-up happens on schedule instead of by chasing."),
+            ("check", "Follow-through", "Your biller files the claim and moves on.",
+             "Submit-only billing leaves the denials to you. Arrow and our billing team work each claim until it's paid, with its status visible to you the whole way."),
+        ],
+        "stages_h": "Truly end to end, in one system",
+        "stages_p": "Eligibility, authorization, claims, denials, appeals, payments and reconciliation all run on the same record as the visit. Nothing is handed off and nothing is typed twice.",
+        "stages": [
+            ("shield", "Eligibility and authorization", "Coverage and prior auth confirmed before the visit, not after the denial."),
+            ("doc", "Claim build and validation", "Codes come from the signed note, and every claim is scrubbed before it goes out."),
+            ("alert", "Denial recovery and appeals", "Appeals drafted for you, and the patterns caught so the same denial doesn't come back."),
+            ("bank", "Payments and reconciliation", "Payer and patient payments posted to the right visit and matched to your deposits."),
+            ("pct", "Reporting and analytics", "Collections, open claims and payer mix, live. No more building the numbers by hand."),
+        ],
+        "intro": "Our RCM runs your full claims cycle in one place, from eligibility through denial management, appeals, and reconciliation. Our AI flags issues upfront and learns from every denial, while our team of experts handles the complex exceptions, giving you full visibility into every claim, no spreadsheets.",
         "menu": "Eligibility, claims, denials, patient billing",
         "lead": "Billing that starts in the exam room. Because Arrow owns the chart, codes, claims and patient balances come straight from the visit, with no re-keying and no separate billing system.",
         "problem": "Codes are re-keyed from the chart into a separate billing system, denials surface weeks later, and patient balances sit until someone has time to chase them.",

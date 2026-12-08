@@ -441,6 +441,8 @@ def home(pgrid, mess_html, n_spec, faq_html="", stack_html=""):
     # Dec 7: "Arrow, feature by feature" (the platform pages' explorer, one feature per product) follows the sample calls.
     # Dec 7: the whole platform list (fullplat.py) sits near the end, after integrations and before the FAQ (moved down at Yaniv's request).
     from calls import section as calls
+    # Dec 8, Yaniv: new patient booking is the first (default) sample call on the home page, prescription refill second. Same audio, just reordered.
+    NEW_PATIENT_FIRST = (1, 4, 0, 2, 3)
     from fullplat import section as fullplat
     # Dec 8: the animated "With Arrow" demo follows the old way; the new way becomes the Lupa-style feature grid (pgrid.pgrid).
     # The four new-way cards (pgrid.pgroups) and the 17-job hub (integrate) moved to /platform at Yaniv's request.
@@ -457,7 +459,9 @@ def home(pgrid, mess_html, n_spec, faq_html="", stack_html=""):
     # Dec 8 (design pass, approved by Yaniv): one section per idea. The hubs switcher carries the product tour, so the
     # chart/claim/conversation scroll, the CFO block and the Inbox/Billing/Growth/Ask Anna demo are no longer repeated here
     # (all three still live on /platform and the product pages). The 36-tool list stays.
-    return (hp.hero() + hp.hubs() + hp.shared_day() + oldway(mess_html) + calls() + hp.tiles()
+    # Dec 8 (late), Yaniv: the "admin, handled" six-card watercolor grid is gone; every card's page is still linked
+    # from the hubs switcher and the 36-tool list below.
+    return (hp.hero() + hp.hubs() + hp.shared_day() + oldway(mess_html) + calls(order=NEW_PATIENT_FIRST)
             + built_with() + f'<section class="lp lp-fp"><div class="frame">{fullplat(sec="fp")}</div></section>'
             + (faq(faq_html) if faq_html else "") + close())
 

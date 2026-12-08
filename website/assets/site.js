@@ -692,7 +692,9 @@ document.querySelectorAll('[data-agents]').forEach(el => {
     q('[data-st]').textContent = 'Incoming call, ' + c.time; q('[data-tm]').textContent = '0:00';
     var sbt = q('[data-sbt]'); if (sbt) sbt.textContent = c.time.split(' ')[0];
     tx.innerHTML = '<li class="ac-hint">Press play to hear Anna take this call.</li>';
-    steps.forEach(function(li){ li.className = ''; });
+    // Only the steps this call actually goes through are listed (Yaniv, Dec 8).
+    var used = {}, lastUsed = -1; c.lines.forEach(function(l){ used[l[1]] = 1; if (l[1] > lastUsed) lastUsed = l[1]; });
+    steps.forEach(function(li, k){ li.className = used[k] ? (k === lastUsed ? 'lst' : '') : 'off'; });
     root.classList.remove('booked', 'cap-on'); root.removeAttribute('data-cc');
     q('[data-oi]').innerHTML = ICONS[c.icon]; q('[data-ot]').textContent = c.toast; q('[data-od]').textContent = c.result;
     label();
@@ -977,7 +979,7 @@ document.querySelectorAll('[data-agents]').forEach(el => {
 (function(){var hz=document.querySelector('.hz'),st=hz&&hz.querySelector('.hz-stage');if(!st)return;
   if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
   document.documentElement.classList.add('hzj');var raf=0,last=-1;
-  function tick(){raf=0;var mx=Math.min(1.2,Math.max(1,(innerWidth-48)/((st.offsetWidth||1)*1.1)));hz.style.setProperty('--hmax',mx.toFixed(3));var top=st.offsetTop,span=Math.max(240,top-90),p=Math.min(1,Math.max(0,scrollY/span));
+  function tick(){raf=0;var mx=Math.min(1.2,Math.max(1,(innerWidth-48)/((st.offsetWidth||1)*1.1)));hz.style.setProperty('--hmax',mx.toFixed(3));hz.style.setProperty('--hgrow',Math.ceil((mx-1)*st.offsetHeight)+'px');var top=st.offsetTop,span=Math.max(240,top-90),p=Math.min(1,Math.max(0,scrollY/span));
     if(Math.abs(p-last)<.002)return;last=p;hz.style.setProperty('--hp',p.toFixed(3));}
   function req(){if(!raf)raf=requestAnimationFrame(tick);}
   addEventListener('scroll',req,{passive:true});addEventListener('resize',req);tick();})();
@@ -1010,6 +1012,7 @@ document.querySelectorAll('[data-agents]').forEach(el => {
 })();
 
 
+<<<<<<< HEAD
 // Old way vs Arrow wipe (Dec 8): drag anywhere on the picture, or arrow-key the hidden range, to move the divider.
 // When it first comes into view the divider sweeps from the old way to the middle once; reduced motion skips that.
 (function(){document.querySelectorAll('[data-vs]').forEach(function(root){
@@ -1032,3 +1035,7 @@ document.querySelectorAll('[data-agents]').forEach(el => {
   if(!rm&&'IntersectionObserver' in window){set(96);var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){io.disconnect();
     setTimeout(function(){if(!touched)go(50,1800);},500);}},{threshold:.55});io.observe(st);}
 });})();
+=======
+// Hero sky option preview (Dec 8): the light watercolor is live; ?sky=a previews the deep blue mesh.
+(function(){var hz=document.querySelector('.hz');if(hz&&/[?&]sky=a\b/.test(location.search))hz.classList.remove('hz-sky-b');})();
+>>>>>>> origin/main

@@ -15,10 +15,12 @@ CHK = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/><
 def hero():
     """Home hero (Dec 8, later): one strong product moment. A plain benefit headline, the category line under it,
     then the Clinical hub chart with the iPhone beside it. The hub switcher lives in hubs(), the next section.
-    Preview only: ?h=2 shows the second headline, ?bg=0 hides the watercolor (site.js)."""
+    Preview only: ?h=2 shows the second headline, ?bg=0 hides the watercolor (site.js).
+    The hero sits on a rounded panel with a slow, drifting mesh of Arrow colors (Dec 8, Yaniv: dynamic coloring like ona.health,
+    in Arrow's own palette). Still under reduced motion. Yaniv picked the light watercolor (hz-sky-b); ?sky=a previews the deep blue option."""
     h1, sub = HZ_HEAD
     trio = '<span class="hz-trio" aria-label="EMR, RCM and CRM in one system"><span>EMR</span><i aria-hidden="true">+</i><span>RCM</span><i aria-hidden="true">+</i><span>CRM</span></span>'
-    return f'''<section class="hz"><div class="hz-c">
+    return f'''<section class="hz hz-sky-b"><div class="hz-sky" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><div class="hz-c">
 <h1 class="hz-h1">{E(h1)}</h1>
 <p class="hz-cat"><span>{E(POSITIONING)}</span>{trio}</p>
 <p class="hz-sub">{E(sub)}</p>
@@ -104,7 +106,7 @@ TILES = [
     ("t-stone", "Anna, the AI receptionist", "Answers every call in a natural voice, books and reschedules, and hands anything clinical to your team.", "/platform/ai-receptionist",
      '<div class="tm tm-call"><p class="b in">Hi, I need to move my Thursday visit.</p><p class="b out">Sure. Dr. Moreno has Friday at 9:20 or 2:40.</p>'
      '<p class="b in">9:20 works.</p><p class="tm-pill pos">' + CHK + 'Moved to Fri 9:20 AM · Reminder sent</p></div>'),
-    ("t-sand", "Claims and billing", "Codes come from the signed note. Arrow checks eligibility, scrubs the claim and chases denials.", "/platform/rcm",
+    ("t-sand", "AI-powered revenue cycle management", "Our RCM runs your full claims cycle in one place, from eligibility through denial management, appeals, and reconciliation.", "/platform/rcm",
      '<div class="tm tm-claims"><p class="hd">Claims ready to send</p>'
      + "".join(f'<p class="r" style="--i:{i}"><span>{n}</span><code>{c}</code><i>{CHK}</i></p>' for i, (n, c) in enumerate([("Mateo Reyes", "99204"), ("Yolanda Okafor", "99214"), ("Omar Murphy", "99213"), ("Rajesh Jablonski", "99395")]))
      + '<p class="tm-pill pos">4 clean · Sent</p></div>'),

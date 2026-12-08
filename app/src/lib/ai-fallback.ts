@@ -102,7 +102,7 @@ const CANNED: { key: string; note: { sections: { title: string; body: string }[]
     note: {
       sections: [
         { title: "Subjective", body: "Follow-up for type 2 diabetes after metformin adjustment. Reports improved control with fasting glucose mostly in the 120s. New afternoon fatigue. Denies dizziness, chest pain, or shortness of breath. Sleeping about 6 hours. Walking after dinner most nights." },
-        { title: "Objective", body: "A1c 7.1% (previously 7.8%). BP 134/84." },
+        { title: "Objective", body: "A1c 7.1% (previously 7.8%). BP 134/84. HR 72. Weight 196 lb, down 4 lb. Temp 98.2." },
         { title: "Assessment", body: "1. Type 2 diabetes mellitus without complications (E11.9), improving.\n2. Fatigue (R53.83); consider B12 deficiency on metformin, anemia, thyroid." },
         { title: "Plan", body: "CBC, TSH, vitamin B12 drawn today. Switch metformin to extended release once daily for GI tolerance. Continue evening walks. Follow up in 3 months with repeat A1c." },
       ],
