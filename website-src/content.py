@@ -2,13 +2,13 @@
 
 BRAND = "Arrow AI"
 
-HEADLINE = "One system for the whole practice."
-HEADLINE_LINES = ["One system for", "the whole practice."]
+HEADLINE = "You see the patients. Arrow handles the admin."
+HEADLINE_LINES = ["You see the patients.", "Arrow handles the admin."]
 KICKER = "Then bill it and text them from the same chart."
 TAGLINE = "The AI-powered operating system for medical clinics. One system in place of your EHR, phone system, billing and patient tools."
 SUBHEAD = "Arrow is the one AI-native system for your practice. It drafts the note, builds the claim and answers patients, so nothing gets typed twice."
-# Home hero: the value prop in one breath. Before: a vendor for everything plus paper. After: Arrow.
-HERO_SUB = "Arrow AI replaces the patchwork of vendors, logins and handwritten notes with one place to chart, bill and talk to patients."
+# Home hero: clinicians do the clinical work; Arrow's AI takes the admin around it (never "AI does the work").
+HERO_SUB = "Arrow's AI answers the phone, drafts the note for your review, files the claim and collects the payment, all on one patient record. Every clinical decision stays with you."
 
 OFFERS = [
     ("Live walkthrough", "A product expert shows Arrow on your own workflows."),
@@ -240,7 +240,7 @@ SPECIALTIES = [
          ("Time-out, anesthesia record and discharge checklist", "check"), ("Op note drafted from the card, signed in two clicks", "pen"),
          ("Facility claim built on signing: 837I or 837P", "dollar"), ("Family board for the lobby, codes only", "pulse")],
         [("Printable UB-04", "doc"), ("Credentialing and accreditation tasks", "check"), ("Questionnaire editing in the patient app", "msg")]),
-      faq_extra=[("Which ASC features work today?", "The demo runs on a sample eye surgery center. It has a case board by room and surgeon with block use, chart prep that finds missing documents and drafts the requests, preference cards with case costing, an implant log, a case record with time-out, anesthesia record and discharge, op notes drafted from the preference card, facility claims built when the note is signed, and a lobby family board. A printable UB-04, credentialing and accreditation tasks are planned. Claims and texts are simulated until a clearinghouse and phone carrier are connected.")]),
+      faq_extra=[("Which ASC features work today?", "The demo runs on a sample eye surgery center. It has a case board by room and surgeon with block use, chart prep that finds missing documents and drafts the requests, preference cards with case costing, an implant log, a case record with time-out, anesthesia record and discharge, op notes drafted from the preference card, facility claims built when the note is signed, and a lobby family board. A printable UB-04, credentialing and accreditation tasks are planned. Texts go to real phones. Claims are simulated until a clearinghouse is connected.")]),
     # Cash-pay and wellness
     S("functional-medicine", "Functional and integrative medicine", "Cash-pay and wellness",
       "Specialty labs, supplement protocols and memberships without three extra logins.",

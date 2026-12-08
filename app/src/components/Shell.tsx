@@ -10,7 +10,7 @@ import type { SpecialtyId } from "@/lib/types";
 import { Icon } from "./Icon";
 import { AskDrawer } from "./AskDrawer";
 import { CommandBar, GO, useRecentPatient } from "./CommandBar";
-import { Avatar } from "./ui";
+import { ClinicianAvatar } from "./ui";
 import { BrandIcon, BrandLogo } from "@/components/Brand";
 
 export function Shell({ children }: { children: React.ReactNode }) {
@@ -152,9 +152,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
           ))}
         </nav>
         <div className="foot">
-          <div className="me row"><Avatar name={data.providers[0].name.replace("Dr. ", "")} /><span><span className="b">{data.providers[0].name}</span><span className="tiny muted" style={{ display: "block" }}>{data.practice}</span></span></div>
-          <span title="Prototype with fictional sample data. No real patient information.">Fictional sample data · </span>
-          <Link href="/settings" className="ul" onClick={() => setMenu(false)}>Reset</Link>
+          <div className="me row"><ClinicianAvatar name={data.providers[0].name} color={data.providers[0].color} /><span><span className="b">{data.providers[0].name}</span><span className="tiny muted" style={{ display: "block" }}>{data.practice}</span></span></div>
         </div>
       </aside>
       <div className="main">
@@ -166,11 +164,10 @@ export function Shell({ children }: { children: React.ReactNode }) {
             <span className="kbd tiny muted">⌘K</span>
           </button>
           <div className="grow" />
-          <span className="pill warn demo-pill" title="This is a demo with fictional sample data. Don't enter real patient information.">Demo<span className="demo-more"> · sample data</span></span>
           <button className="btn peri" onClick={() => setAskOpen(true)} aria-label="Ask Anna">
             <Icon name="ask" /> <span className="ask-label">Ask Anna</span>
           </button>
-          <Avatar name={data.providers[0].name.replace("Dr. ", "")} />
+          <ClinicianAvatar name={data.providers[0].name} color={data.providers[0].color} />
         </header>
         <main id="main" tabIndex={-1}>{children}</main>
       </div>

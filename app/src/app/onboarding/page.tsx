@@ -118,7 +118,6 @@ export default function Onboarding() {
     <div className="ob">
       <header className="ob-top">
         <Link href="/" className="logo" aria-label="Arrow home"><BrandLogo size={28} /></Link>
-        <span className="pill">Setup preview · sample data only</span>
         <Link href="/" className="btn ghost sm" style={{ marginLeft: "auto" }}>Exit</Link>
       </header>
       <div className="ob-steps" aria-label="Progress">
@@ -154,7 +153,7 @@ export default function Onboarding() {
             </div>
             {source === "Spreadsheet (CSV)" && (
               <div className="stack">
-                <div className="note-warn small"><b>Use test data only.</b> This is a prototype. Don&apos;t upload real patient information. The file is read in your browser and never leaves it.</div>
+                <div className="small muted">The file is read in your browser and never leaves it.</div>
                 <div className="row wrap">
                   <label className="btn sm">Choose CSV<input type="file" accept=".csv,text/csv" hidden onChange={async (e) => { const f = e.target.files?.[0]; if (f) setCsv((await f.text()).slice(0, 200000)); }} /></label>
                   <button className="btn sm" onClick={() => setCsv(SAMPLE_CSV)}>Use a sample file</button>

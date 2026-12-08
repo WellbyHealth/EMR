@@ -12,6 +12,7 @@ import { startCheckout, stripeStatus, verifySession, type StripeStatus } from "@
 import type { Appointment, Patient } from "@/lib/types";
 import { Icon } from "@/components/Icon";
 import { Wordmark } from "@/components/Brand";
+import { ClinicianAvatar } from "@/components/ui";
 
 type Tab = "home" | "book" | "messages" | "pay";
 
@@ -85,7 +86,7 @@ export default function Portal() {
   return (
     <div className="portal">
       <div className="pv-bar">
-        <span><b>Patient app preview</b> · sample data</span>
+        <span><b>Patient app preview</b></span>
         {!viaLink && (
           <>
             <select value={p.id} onChange={(e) => switchTo(e.target.value)} aria-label="View as">
@@ -218,7 +219,7 @@ function Book({ patient, onDone }: { patient: Patient; onDone: () => void }) {
           </button>
           {data.providers.map((x) => { const n = nextFor(x.id); return (
             <button key={x.id} role="radio" aria-checked={prov === x.id} className={prov === x.id ? "on" : ""} onClick={() => { setProv(x.id); setSlotId(null); }}>
-              <span className="pp-av" style={{ background: `color-mix(in srgb, ${x.color} 72%, #000)` }}>{x.name.replace("Dr. ", "").split(" ").map((w) => w[0]).join("").slice(0, 2)}</span>
+              <ClinicianAvatar className="pp-av" name={x.name} color={x.color} />
               <span><span className="b small d-block">{x.name}</span><span className="tiny muted d-block">{x.role}</span><span className="tiny muted">{n ? `Next: ${date(n.start, { weekday: "short" })} ${time(n.start)}` : "No openings"}</span></span>
             </button>
           ); })}

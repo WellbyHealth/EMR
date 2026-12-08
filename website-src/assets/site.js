@@ -620,7 +620,7 @@ document.querySelectorAll('[data-agents]').forEach(el => {
   var lz = document.querySelector('[data-lz]'); if (!lz) return;
   var st = lz.querySelector('.lz-pin'), tag = lz.querySelector('.lz-tag'), cards = [].slice.call(lz.querySelectorAll('.lz-card'));
   var mq = matchMedia('(min-width: 901px) and (prefers-reduced-motion: no-preference)');
-  var at = [.46, .62, .78], ticking = false, svg = lz.querySelector('.lz-lines'), stage = lz.querySelector('.lz-stage'), NS = 'http://www.w3.org/2000/svg';
+  var at = cards.map(function(c, i){ return .4 + i * .44 / Math.max(1, cards.length - 1); }), ticking = false, svg = lz.querySelector('.lz-lines'), stage = lz.querySelector('.lz-stage'), NS = 'http://www.w3.org/2000/svg';
   var links = cards.map(function(c){
     var g = document.createElementNS(NS, 'g'), l = document.createElementNS(NS, 'line'), d = document.createElementNS(NS, 'circle'), r = document.createElementNS(NS, 'circle');
     d.setAttribute('r', 4); r.setAttribute('r', 4); r.setAttribute('class', 'r'); g.appendChild(l); g.appendChild(r); g.appendChild(d); if (svg) svg.appendChild(g);
@@ -888,4 +888,42 @@ document.querySelectorAll('[data-agents]').forEach(el => {
     const req = () => { if (!raf) raf = requestAnimationFrame(tick); };
     addEventListener('scroll', req, { passive: true }); addEventListener('resize', req); tick();
   });
+}
+
+// Home "With Arrow" demo (demo_scenes.py). Wide screens: the stage is pinned and scrolling steps through the scenes;
+// the tabs jump to a scene. Narrow screens: each scene plays as it scrolls into view. Reduced motion: everything shows at once.
+{
+  const ds = document.querySelector('[data-ds]');
+  if (ds && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    ds.classList.add('js');
+    const scenes = [...ds.querySelectorAll('.ds-s')], tabs = [...ds.querySelectorAll('.ds-tabs button')], track = ds.querySelector('.ds-track');
+    const wide = matchMedia('(min-width: 901px)');
+    let cur = -1, raf = 0, io = null;
+    const show = i => {
+      if (i === cur) return; cur = i;
+      scenes.forEach((s, k) => { s.classList.toggle('on', k === i); s.toggleAttribute('inert', k !== i); });
+      tabs.forEach((t, k) => t.setAttribute('aria-current', String(k === i)));
+    };
+    const tick = () => {
+      raf = 0; if (!wide.matches) return;
+      const r = track.getBoundingClientRect(), span = r.height - innerHeight;
+      const p = Math.min(.999, Math.max(0, -r.top / span));
+      show(Math.floor(p * scenes.length));
+    };
+    const req = () => { if (!raf) raf = requestAnimationFrame(tick); };
+    tabs.forEach((t, k) => t.addEventListener('click', () => {
+      const span = track.offsetHeight - innerHeight, top = track.getBoundingClientRect().top + scrollY;
+      scrollTo({ top: top + span * (k + .5) / scenes.length, behavior: 'smooth' });
+    }));
+    const mode = () => {
+      if (io) { io.disconnect(); io = null; }
+      cur = -1;
+      if (wide.matches) { tick(); return; }
+      scenes.forEach(s => { s.classList.remove('on'); s.removeAttribute('inert'); });
+      io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); } }), { threshold: .25 });
+      scenes.forEach(s => io.observe(s));
+    };
+    addEventListener('scroll', req, { passive: true }); addEventListener('resize', req);
+    wide.addEventListener('change', mode); mode();
+  }
 }

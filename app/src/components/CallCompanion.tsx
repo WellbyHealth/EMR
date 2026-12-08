@@ -7,6 +7,7 @@ import { date, money, time } from "@/lib/format";
 import { startCheckout, stripeStatus, verifySession, type StripeStatus } from "@/lib/pay-client";
 import { STEP_TITLE, back, book, callerName, checkCoverage, chooseProvider, chooseTime, companionPath, dueFor, finishIntake, findCall, goTo, opened, payBalance, slotsFor, stepsFor, visitFor } from "@/lib/companion";
 import type { CallLink, CallStep, PracticeData } from "@/lib/types";
+import { ClinicianAvatar } from "./ui";
 
 const initials = (n: string) => n.replace(/^Dr\. /, "").split(" ").map((w) => w[0]).join("").slice(0, 2).toUpperCase();
 const drShort = (n: string) => (n.startsWith("Dr. ") ? `Dr. ${n.split(" ").slice(-1)[0]}` : n.split(" ")[0]);
@@ -82,7 +83,7 @@ export function CallCompanion({ id, embedded = false, autoplay = false }: { id: 
         {l.step === "intake" && <IntakeStep l={l} d={data} autoplay={autoplay} />}
         {l.step === "done" && <Done l={l} d={data} />}
       </main>
-      <footer className="cc-foot">Secure link from {data.practice}, sent to {callerName(p).split(" ")[0]}&apos;s phone on this call. Sample data.</footer>
+      <footer className="cc-foot">Secure link from {data.practice}, sent to {callerName(p).split(" ")[0]}&apos;s phone on this call.</footer>
     </div>
   );
 }
@@ -170,7 +171,7 @@ function Provider({ l, d, autoplay }: { l: CallLink; d: PracticeData; autoplay: 
       <div className="cc-list" role="radiogroup" aria-label="Clinician">
         {rows.map(({ x, s }, i) => (
           <button key={x.id} role="radio" aria-checked={pick === x.id} className={`cc-opt${pick === x.id ? " on" : ""}`} onClick={() => setPick(x.id)}>
-            <span className="cc-av" style={{ background: `color-mix(in srgb, ${x.color} 20%, transparent)`, color: `color-mix(in srgb, ${x.color} 80%, #000)` }}>{initials(x.name)}</span>
+            <ClinicianAvatar className="cc-av" name={x.name} color={x.color} />
             <span className="cc-opt-t"><b>{x.name}{i === 0 && <em className="cc-badge">Earliest</em>}</b><small>{x.role}</small><small>Next opening: {date(s!.start, { weekday: "short", month: "short", day: "numeric" })} · {time(s!.start)}</small></span>
             <span className="cc-radio" aria-hidden />
           </button>
@@ -197,7 +198,7 @@ function Time({ l, d, autoplay }: { l: CallLink; d: PracticeData; autoplay: bool
   return (
     <div className="cc-stack">
       <div><h1>Choose a time</h1>
-        <div className="cc-who"><span className="cc-av sm" style={{ background: `color-mix(in srgb, ${pr.color} 20%, transparent)`, color: `color-mix(in srgb, ${pr.color} 80%, #000)` }}>{initials(pr.name)}</span><span><b>{pr.name}</b><small>{vt.name} · {vt.minutes} min</small></span><button className="cc-link" onClick={() => update((dd) => back(dd, l.id))}>Change</button></div>
+        <div className="cc-who"><ClinicianAvatar className="cc-av" size="sm" name={pr.name} color={pr.color} /><span><b>{pr.name}</b><small>{vt.name} · {vt.minutes} min</small></span><button className="cc-link" onClick={() => update((dd) => back(dd, l.id))}>Change</button></div>
       </div>
       <div>
         <p className="cc-k">{day ? new Date(day).toLocaleDateString("en-US", { month: "long" }) : ""}</p>
@@ -334,7 +335,7 @@ function Done({ l, d }: { l: CallLink; d: PracticeData }) {
           <div className="cc-ok-card">
             <b>{date(l.start, { weekday: "long", month: "short", day: "numeric" })}</b>
             <span>{time(l.start)} · {vt.name}</span>
-            <span className="cc-ok-who"><i>{pr ? initials(pr.name) : ""}</i>{pr?.name}<br />{d.practice}</span>
+            <span className="cc-ok-who">{pr ? <ClinicianAvatar className="cc-av" size="sm" name={pr.name} color={pr.color} /> : null}{pr?.name}<br />{d.practice}</span>
           </div>
         )}
         {l.paid && <p>{money(l.paid.amount, true)} paid · receipt texted</p>}

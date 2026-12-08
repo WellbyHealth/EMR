@@ -4,7 +4,7 @@ Honesty rules for this page (keep them when editing):
 - "In the app" means the Arrow app does it today with sample data: copays at check-in, cards on file, payment links,
   memberships and packages, superbills, patient-app checkout on Stripe (app/src/app/rcm, visit, patients, pay, portal).
 - Live card processing for a practice needs Stripe Connect onboarding (app/src/app/settings/page.tsx), so it is
-  "Coming soon", as are payment plans and daily payouts. Tap to Pay on iPhone is shown as in the app at the product owner's direction (Dec 2026), though this repo doesn't implement it yet. Texts are simulated until phone carriers connect.
+  "Coming soon", as are payment plans and daily payouts. Tap to Pay on iPhone is shown as in the app at the product owner's direction (Dec 2026), though this repo doesn't implement it yet. Texts and calls are live on real phone lines (Dec 8, 2026).
 - Arrow's own subscription billing is live on Stripe, and is a different thing from patient payments: don't mix them.
 The check-in card in the hero is drawn in HTML with fictional data, in Arrow's own style.
 """
@@ -87,4 +87,4 @@ def page_body(screen, land, ctaband):
 <p>Arrow runs payments on Stripe, the same infrastructure behind many of the world's largest online businesses. Arrow's own subscription billing already runs live on Stripe.</p>{STRIPE}</div>
 <ul>{trust}</ul></div></section>
 <section class="sx-sec sx-faq"><h2>Patient payment questions</h2><div class="faq">{faq}</div></section>
-{ctaband("Collect copays and balances without a second system.")}'''
+{ctaband("Collect copays and balances without a second system.", art="platform")}'''

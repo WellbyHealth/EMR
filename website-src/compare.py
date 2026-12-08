@@ -16,8 +16,8 @@ A = {
     "scribe": "Ambient AI scribe drafts the note in your template, suggests codes and queues orders. The clinician reviews and signs. Included in the price.",
     "claims": "Eligibility, claim scrubbing, denials and draft appeals, built from the signed note. No clearinghouse is connected yet.",
     "erx": "E-prescribing with safety checks. Not yet connected to Surescripts, and no EPCS for controlled substances yet.",
-    "inbox": "One inbox for texts, calls, voicemail and portal messages, threaded per patient. Not yet connected to a phone carrier, so nothing goes to real phones yet.",
-    "booking": "Online booking, plus voice and chat agents that book visits and fill cancellations from the waitlist. Not yet connected to real phone lines.",
+    "inbox": "One inbox for texts, calls, voicemail and portal messages, threaded per patient. Live on real phone numbers, with two-way SMS.",
+    "booking": "Online booking, plus voice and chat agents that book visits and fill cancellations from the waitlist. The voice agent answers your real practice number.",
     "cash": "Memberships, packages, deposits, retail and superbills in one checkout.",
     "dispense": "Supplement protocols sent from the chart, with checkout and autoship. Orders are simulated until a fulfillment partner is live.",
     "finance": "Vendor bills and approvals, card spend and inventory reorders next to revenue. No bank feeds or accounting sync yet.",
@@ -42,7 +42,7 @@ dict(slug="athenahealth", name="athenahealth", group="medical",
   ahead=["It's long established and widely used. Arrow is newer.",
          "athenahealth says athenaOne has 277K+ direct clinical integrations, including labs and pharmacies. Arrow has no lab interfaces yet.",
          "Its billing includes a claims rules engine, certified medical coders and an authorization determination engine with specialists behind it.",
-         "Patient portal and app, payments, reminders and embedded telehealth are live. Arrow's messaging is simulated and it has no video visits yet.",
+         "Patient portal and app, payments, reminders and embedded telehealth are live. Arrow has no video visits yet.",
          "Onboarding teams, a customer success manager and 24/7 technical support."],
   rows=[("Price", A["price"], "A percentage of collections, quoted per practice. athenahealth says there are no long-term contracts and you can take your data with you."),
         ("Charting", A["scribe"], "EHR with web, mobile and voice-driven documentation, and network-informed diagnosis and care-gap insights during the visit."),
@@ -240,13 +240,12 @@ dict(slug="ona", name="Ona", group="ai",
   lead="Ona is an AI-first practice platform that, like Arrow, puts the front desk, chart, billing and patient engagement on one patient record. It publishes its prices and lists what it doesn't do. Arrow adds the business side of the practice.",
   card="An AI-first practice platform on one record, live today.",
   them_if=["You want an AI-first, one-record platform you can run your practice on today.",
-           "You want an AI receptionist, phone system and live e-prescribing with EPCS now.",
+           "You want live e-prescribing with EPCS through DoseSpot now.",
            "Your specialty is one Ona lists, such as primary care, behavioral health, functional medicine or med spa."],
   us_if=["You want vendor bills, card spend and inventory next to revenue in the same system.",
          "You want an assistant that answers questions across the chart and the money.",
          "You want patients' own AI assistants to book through an API, and you're comfortable with a newer product."],
   ahead=["It has a longer track record. Arrow is newer.",
-         "An AI receptionist and phone system that answer real calls. Arrow's voice agent isn't connected to phone lines yet.",
          "Live e-prescribing with EPCS through DoseSpot, labs and imaging. Arrow has neither yet.",
          "Video visits, care plans and chronic care management.",
          "A clinician app on iPhone, and claims through its clearinghouse or a Claim.MD account."],
@@ -281,7 +280,7 @@ dict(slug="sis", name="SIS", group="asc",
         ("Clinical record", "Case record with time-out, anesthesia record and discharge. The op note is drafted from the preference card for the surgeon to sign.", "SIS Charts, an ASC EHR, with preference cards and SIS Scribe."),
         ("Preference cards and supplies", "Preference cards with case costing, and implant stock with a lot and serial log. Supplier orders are simulated.", "Preference cards in the EHR, and inventory management that creates and sends purchase orders to suppliers."),
         ("Billing", "Facility claim (837I or 837P) built when the note is signed. Simulated until a clearinghouse is connected, and no printable UB-04 yet.", "Revenue Cycle Services: tech-enabled billing, coding and transcription."),
-        ("Patients and families", "Pre-op forms in the patient app and a lobby family board. Texts are simulated; questionnaire editing is planned.", "SIS Exchange patient portal for pre- and post-op questionnaires, instructions and reminders."),
+        ("Patients and families", "Pre-op forms in the patient app and a lobby family board. Texts go to real phones; questionnaire editing is planned.", "SIS Exchange patient portal for pre- and post-op questionnaires, instructions and reminders."),
         ("Reporting", A["ask"], "SIS Insights self-service reporting with templates and visualizations."),
         ("Status", A["status"], "Live, with 150+ third-party interfaces.")],
   sources=[("SIS ASC software page", "https://www.sisfirst.com/sis-asc")],
@@ -323,7 +322,7 @@ def build(g):
 <li>{chk}<span>Competitor facts and prices come only from their own public pages, linked on each comparison, and the date we checked them.</span></li>
 <li>{chk}<span>Where {BRAND} isn't connected yet, is simulated or is missing a feature, the table says so.</span></li>
 <li>{chk}<span>Every page lists where the other product is ahead, and who should pick it.</span></li>
-<li>{chk}<span>If something here is wrong or out of date, tell us at <a href="/demo">the demo page</a> and we'll fix it.</span></li></ul>{honesty}</div></section>{ctaband()}'''
+<li>{chk}<span>If something here is wrong or out of date, tell us at <a href="/demo">the demo page</a> and we'll fix it.</span></li></ul>{honesty}</div></section>{ctaband(art="compare")}'''
     page("/compare", f"Compare practice platforms | {BRAND}", body,
          f"Honest comparisons of {BRAND} with athenahealth, Tebra, ModMed, DrChrono, Elation, SimplePractice, Jane, Practice Better, Ona and SIS, with prices from their own pages.",
          crumbs=[("Compare", "/compare")], priority=0.7)
@@ -351,7 +350,7 @@ def build(g):
 <p class="sx-note">Sources for {n}: {src}, checked on {CHECKED}.{' See the <a href="/specialties/asc">surgery center page</a> for what Arrow covers today and what is planned.' if c['slug'] == 'sis' else ''} {BRAND}: the <a href="/integrations">integrations</a> and <a href="/security">security</a> pages list what's built and what's planned.</p>{honesty}</section>
 <section class="sx-sec sx-faq"><h2>{BRAND} vs {n} questions</h2><div class="faq">{faqh}</div></section>
 <section class="sx-sec sx-row"><div><h3>More comparisons</h3></div><div class="chips">{others}<a class="chip" href="/replace-your-stack">{BRAND} vs separate tools</a><a class="chip more" href="/compare">All comparisons</a></div></section>
-{ctaband(f"See {BRAND} next to {c['name']} on your own workflows.")}'''
+{ctaband(f"See {BRAND} next to {c['name']} on your own workflows.", art="compare")}'''
         title = f"{BRAND} vs {c['name']}: {c['name']} alternative | {BRAND}"
         if len(title) > 60: title = f"{BRAND} vs {c['name']} comparison | {BRAND}"
         page(f"/compare/{c['slug']}", title, body,

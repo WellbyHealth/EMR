@@ -18,7 +18,7 @@ const host =
 // Fonts are self-hosted at build time: no request to Google when the app loads.
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
 const interTight = Inter_Tight({ subsets: ["latin"], weight: ["500", "600"], variable: "--font-inter-tight", display: "swap" });
-const DESCRIPTION = "Charting with an AI scribe, scheduling, inbox, billing, payments and growth in one app. Prototype running on sample data.";
+const DESCRIPTION = "Charting with an AI scribe, scheduling, inbox, billing, payments and growth in one app.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(host ? `https://${host}` : "http://localhost:3000"),

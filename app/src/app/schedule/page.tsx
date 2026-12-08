@@ -9,7 +9,7 @@ import { openSlots, mins, sameDay, type Slot } from "@/lib/slots";
 import { ago, date, time, uid } from "@/lib/format";
 import { callAi } from "@/lib/ai-client";
 import type { Appointment, BookingSource } from "@/lib/types";
-import { Avatar, Drawer, LiveTag, Modal, PageHead, StatusPill } from "@/components/ui";
+import { Avatar, ClinicianAvatar, Drawer, LiveTag, Modal, PageHead, StatusPill } from "@/components/ui";
 import { Icon } from "@/components/Icon";
 import { RoomingDrawer } from "@/components/RoomingDrawer";
 import { Reminders } from "@/components/Reminders";
@@ -80,7 +80,7 @@ export default function Schedule() {
           </div>
           <div className="cal" tabIndex={0} role="region" aria-label="Day schedule by provider" style={{ ["--cols" as string]: data.providers.length }}>
             <div className="hd" style={{ borderLeft: 0 }} />
-            {data.providers.map((p) => <div key={p.id} className="hd"><span style={{ color: p.color }}>●</span> {p.name}<div className="tiny muted" style={{ fontWeight: 400 }}>{p.role}</div></div>)}
+            {data.providers.map((p) => <div key={p.id} className="hd hd-prov"><ClinicianAvatar name={p.name} color={p.color} /><span><span className="d-block">{p.name}</span><span className="tiny muted d-block" style={{ fontWeight: 400 }}>{p.role}</span></span></div>)}
             <div className="hrs" style={{ height: (END - START) * PX }}>
               {Array.from({ length: (END - START) / 60 }, (_, i) => <div key={i} className="hl" style={{ top: i * 60 * PX, borderTop: 0, paddingLeft: 8 }}>{((8 + i - 1) % 12) + 1}{8 + i < 12 ? "a" : "p"}</div>)}
             </div>
@@ -112,7 +112,7 @@ export default function Schedule() {
             <div className="list small">
               <div className="row sb"><span className="muted">When</span><span>{date(sel.start, { weekday: "long", month: "short", day: "numeric" })}, {time(sel.start)} ({sel.minutes} min)</span></div>
               <div className="row sb"><span className="muted">Visit</span><span>{sel.type}</span></div>
-              <div className="row sb"><span className="muted">Provider</span><span>{data.providers.find((x) => x.id === sel.providerId)?.name}</span></div>
+              <div className="row sb"><span className="muted">Provider</span>{(() => { const pr = data.providers.find((x) => x.id === sel.providerId); return pr ? <span className="row" style={{ gap: 8 }}><ClinicianAvatar name={pr.name} color={pr.color} size="sm" />{pr.name}</span> : null; })()}</div>
               <div className="row sb"><span className="muted">Room</span><span>{sel.room}</span></div>
               <div className="row sb"><span className="muted">Booked via</span><span>{sel.source}</span></div>
               <div className="row sb"><span className="muted">Status</span><StatusPill s={sel.status} /></div>
