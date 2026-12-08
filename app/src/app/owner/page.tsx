@@ -5,7 +5,7 @@ import { useMemo, useState } from "react";
 import { useStore } from "@/lib/store";
 import { expensesLast, processingFee } from "@/lib/metrics";
 import { money } from "@/lib/format";
-import { Kpi, PageHead } from "@/components/ui";
+import { ClinicianAvatar, Kpi, PageHead } from "@/components/ui";
 import { BarList, Columns, LineChart, StackBar, Waterfall } from "@/components/charts";
 
 const DAY = 86400000;
@@ -181,7 +181,7 @@ export default function Owner() {
           <tbody>
             {m.prov.map((p) => (
               <tr key={p.id}>
-                <td><div className="b">{p.name}</div><div className="tiny muted">{p.role}</div></td>
+                <td><div className="row" style={{ gap: 10, flexWrap: "nowrap" }}><ClinicianAvatar name={p.name} color={p.color} /><div><div className="b">{p.name}</div><div className="tiny muted">{p.role}</div></div></div></td>
                 <td className="right">{p.visits}</td>
                 <td className="right">{money(p.rev)}</td>
                 <td className="right">{money(p.per)}</td>

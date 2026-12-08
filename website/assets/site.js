@@ -620,7 +620,7 @@ document.querySelectorAll('[data-agents]').forEach(el => {
   var lz = document.querySelector('[data-lz]'); if (!lz) return;
   var st = lz.querySelector('.lz-pin'), tag = lz.querySelector('.lz-tag'), cards = [].slice.call(lz.querySelectorAll('.lz-card'));
   var mq = matchMedia('(min-width: 901px) and (prefers-reduced-motion: no-preference)');
-  var at = [.46, .62, .78], ticking = false, svg = lz.querySelector('.lz-lines'), stage = lz.querySelector('.lz-stage'), NS = 'http://www.w3.org/2000/svg';
+  var at = cards.map(function(c, i){ return .4 + i * .44 / Math.max(1, cards.length - 1); }), ticking = false, svg = lz.querySelector('.lz-lines'), stage = lz.querySelector('.lz-stage'), NS = 'http://www.w3.org/2000/svg';
   var links = cards.map(function(c){
     var g = document.createElementNS(NS, 'g'), l = document.createElementNS(NS, 'line'), d = document.createElementNS(NS, 'circle'), r = document.createElementNS(NS, 'circle');
     d.setAttribute('r', 4); r.setAttribute('r', 4); r.setAttribute('class', 'r'); g.appendChild(l); g.appendChild(r); g.appendChild(d); if (svg) svg.appendChild(g);
