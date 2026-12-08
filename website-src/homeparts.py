@@ -13,28 +13,44 @@ CHK = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/><
 
 
 def hero():
-    """Home hero (Dec 8, Yaniv): say what Arrow is, then open straight into the platform. The Today dashboard
-    rises in big and clear, with the iPhone beside it. No floating cards or lines."""
-    chk = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg>'
-    badges = "".join(f'<li>{chk}{E(b)}</li>' for b in ["One login, one patient record", "Free data migration", "Built with clinicians"])
-    tabs = "".join(f'<button type="button" role="tab" id="hzt-{k}" aria-controls="hzp-{k}" aria-selected="{str(i == 0).lower()}"'
-                   f'{"" if i == 0 else " tabindex=\"-1\""} data-cap="{E(c)}">{E(t)}</button>' for i, (k, t, c) in enumerate(HZ_VIEWS))
-    panels = "".join(f'<div class="hz-p" role="tabpanel" id="hzp-{k}" aria-labelledby="hzt-{k}"{"" if i == 0 else " hidden"}>'
-                     f'{screen_img(k, "web", "(max-width: 900px) 94vw, 1120px", eager=i == 0)}</div>' for i, (k, t, c) in enumerate(HZ_VIEWS))
-    phones = "".join(f'<div class="hz-pm" data-for="{k}"{"" if i == 0 else " hidden"}>{screen_img(k, "m", "(max-width: 900px) 24vw, 220px")}</div>'
-                     for i, (k, t, c) in enumerate(HZ_VIEWS))
+    """Home hero (Dec 8, later): one strong product moment. A plain benefit headline, the category line under it,
+    then the Clinical hub chart with the iPhone beside it. The hub switcher lives in hubs(), the next section.
+    Preview only: ?h=2 shows the second headline, ?bg=0 hides the watercolor (site.js)."""
+    (h1, sub), (h2, sub2) = HZ_HEADS
+    trio = '<span class="hz-trio" aria-label="EMR, RCM and CRM in one system"><span>EMR</span><i aria-hidden="true">+</i><span>RCM</span><i aria-hidden="true">+</i><span>CRM</span></span>'
     return f'''<section class="hz"><div class="hz-c">
-<h1 class="hz-h1">{E(POSITIONING)}</h1>
-<p class="hz-trio" aria-label="EMR, RCM and CRM in one system"><span>EMR</span><i aria-hidden="true">+</i><span>RCM</span><i aria-hidden="true">+</i><span>CRM</span></p>
-<p class="hz-sub">{E(HX_SUB)}</p>
+<h1 class="hz-h1" data-alt="{E(h2)}">{E(h1)}</h1>
+<p class="hz-cat"><span>{E(POSITIONING)}</span>{trio}</p>
+<p class="hz-sub" data-alt="{E(sub2)}">{E(sub)}</p>
 <p class="hz-btn"><a class="fb fb-blue" href="/demo">Book a demo{ARROW}</a><a class="fb fb-white" href="/trial">Start 14-day free trial</a></p>
 </div>
-<p class="hz-pick" id="hz-pick">Explore the hubs</p>
-<div class="hz-tabs" role="tablist" aria-labelledby="hz-pick" data-hz>{tabs}</div>
-<div class="hz-stage">
-<div class="hz-win"><div class="hz-bar"><i></i><i></i><i></i><span>app.runonarrow.com</span></div>{panels}</div>
-<div class="hz-ph" aria-hidden="true">{phones}</div>{HZ_INSIGHTS}</div>
+<div class="hz-stage"><img class="hz-wash" src="/img/home/tile-sand.webp" alt="" aria-hidden="true" decoding="async">
+<div class="hz-win"><div class="hz-bar"><i></i><i></i><i></i><span>app.runonarrow.com</span></div>{screen_img("visit", "web", "(max-width: 900px) 94vw, 1120px", eager=True)}</div>
+<div class="hz-ph" aria-hidden="true">{screen_img("visit", "m", "(max-width: 900px) 24vw, 220px")}</div></div>
 <p class="hz-note">Real Arrow screens with sample data. Patients shown are fictional.</p></section>'''
+
+
+# Two headline options for Yaniv to compare (Dec 8). Plain and specific, no slogans.
+HZ_HEADS = [
+    ("Run your whole practice from one place", "Charts, phones, claims and payments for your practice, in one app."),
+    ("One system for the exam room, the front desk and the billing office", "Notes, calls, claims and payments share one patient record."),
+]
+
+
+def hubs():
+    """The hub switcher (moved out of the hero, Dec 8): one tab per role, each showing the real screen and the phone."""
+    views = [v for v in HZ_VIEWS if v[0] == "today"] + [v for v in HZ_VIEWS if v[0] != "today"]
+    tabs = "".join(f'<button type="button" role="tab" id="hzt-{k}" aria-controls="hzp-{k}" aria-selected="{str(i == 0).lower()}"'
+                   f'{"" if i == 0 else " tabindex=\"-1\""}>{E(t)}</button>' for i, (k, t, c) in enumerate(views))
+    panels = "".join(f'<div class="hz-p" role="tabpanel" id="hzp-{k}" aria-labelledby="hzt-{k}"{"" if i == 0 else " hidden"}>'
+                     f'{screen_img(k, "web", "(max-width: 900px) 94vw, 1120px")}</div>' for i, (k, t, c) in enumerate(views))
+    phones = "".join(f'<div class="hz-pm" data-for="{k}"{"" if i == 0 else " hidden"}>{screen_img(k, "m", "(max-width: 900px) 24vw, 220px")}</div>'
+                     for i, (k, t, c) in enumerate(views))
+    return f'''<section class="hb" aria-labelledby="hb-h"><div class="dln-hd"><p class="dln-eye">One app, a hub for each role</p><h2 id="hb-h">Explore the hubs</h2></div>
+<div class="hz-tabs" role="tablist" aria-labelledby="hb-h" data-hz>{tabs}</div>
+<div class="hb-stage">
+<div class="hz-win"><div class="hz-bar"><i></i><i></i><i></i><span>app.runonarrow.com</span></div>{panels}</div>
+<div class="hz-ph" aria-hidden="true">{phones}</div>{HZ_INSIGHTS}</div></section>'''
 
 
 # The hero's view tabs (Dec 8, Yaniv): switch the app window between the platform's real screens.

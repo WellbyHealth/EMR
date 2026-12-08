@@ -930,7 +930,7 @@ document.querySelectorAll('[data-agents]').forEach(el => {
 
 /* home feature tiles: each tile plays its small UI moment once it is on screen */
 (function(){
-  var ft = document.querySelector('[data-ft]'); if (!ft) return;
+  var ft = document.querySelector('[data-ft]'); if (!ft || !ft.querySelector('.ft-run')) return; // home tiles also use data-ft
   var cs = [].slice.call(ft.querySelectorAll('.ft-c'));
   if (!('IntersectionObserver' in window)) { cs.forEach(function(c){ c.classList.add('on'); }); return; }
   var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); } }); }, {threshold: .35});
@@ -985,7 +985,7 @@ document.querySelectorAll('[data-agents]').forEach(el => {
 /* /platform feature tour (ftour.py): while pinned, scroll position picks the feature and fills its progress bar;
    clicking a feature scrolls to it. In the stacked layout (narrow or short screens) nothing here runs. */
 (function(){
-  var ft = document.querySelector('[data-ft]'); if (!ft) return;
+  var ft = document.querySelector('[data-ft]'); if (!ft || !ft.querySelector('.ft-run')) return; // home tiles also use data-ft
   var run = ft.querySelector('.ft-run'), pin = ft.querySelector('.ft-pin');
   var its = [].slice.call(ft.querySelectorAll('.ft-it')), ps = [].slice.call(ft.querySelectorAll('.ft-p')), n = its.length, cur = 0, ticking = false;
   var mq = matchMedia('(min-width:1024px) and (min-height:620px)');
@@ -1008,3 +1008,8 @@ document.querySelectorAll('[data-agents]').forEach(el => {
     scrollTo({top: y, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
   }); });
 })();
+
+// Hero preview switches (Dec 8): ?h=2 shows the second headline, ?bg=0 hides the watercolor. Remove once Yaniv picks.
+(function(){var q=location.search;if(!q)return;var h=document.querySelector('.hz-h1'),s=document.querySelector('.hz-sub');
+  if(/[?&]h=2\b/.test(q)&&h&&h.dataset.alt){h.textContent=h.dataset.alt;if(s&&s.dataset.alt)s.textContent=s.dataset.alt;}
+  if(/[?&]bg=0\b/.test(q)){var z=document.querySelector('.hz');if(z)z.classList.add('hz-nobg');}})();
