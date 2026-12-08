@@ -4604,3 +4604,12 @@ main .lbtn:hover,main .btn-cta:hover,.btn-cta:hover,.lbtn:hover,.fb-blue:hover{b
 @media (prefers-reduced-motion:no-preference){.hzj .hz > .hz-stage{margin-bottom:var(--hgrow,0px)}}
 .sx-row .soap p,.player .soap p{font-size:13px;line-height:1.45;margin:0}
 .pcap{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.3}
+
+/* Product-page story cards (Dec 8): pain-first cards and numbered end-to-end stages. Not links, so no hover lift. */
+.sx-pn,.sx-st{cursor:default}
+.sx-pn:hover,.sx-st:hover{border-color:var(--ariya-line);box-shadow:none;transform:none}
+.sx-pn small,.sx-st small{font-size:13px;font-weight:600;letter-spacing:.01em;color:var(--ariya-action)}
+.sx-pn b{font-size:19px;line-height:1.3;letter-spacing:-.01em}
+.sx-stages{list-style:none;margin:0;padding:0}
+@media (max-width:760px){.sx-grid4 .sx-pn{display:flex;flex-direction:column;gap:4px}
+  .sx-st{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:14px}.sx-st .si.tile{grid-row:span 3}}
