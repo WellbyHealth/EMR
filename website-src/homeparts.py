@@ -13,30 +13,23 @@ CHK = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/><
 
 
 def hero():
-    lines = "".join(f'<span class="ln">{E(l)}</span>' for l in HEADLINE_LINES)
-    eyebrow = TAGLINE.split(". ", 1)[0]
-    # One admin AI card on the screen: the claim, built from the note the clinician signed.
-    agent = ('<div class="ch-card" aria-label="Claims agent on Mateo Reyes\'s visit">'
-             '<p class="ch-ct">Claims agent</p>'
-             f'<p class="ch-row"><i class="ck">{CHK}</i>Claim built from the signed note</p>'
-             '<p class="ch-row sub"><code>99204</code> <code>M54.50</code> · Eligibility active</p>'
-             f'<p class="ch-row"><i class="ck">{CHK}</i>Scrubbed against Cigna rules · 0 issues</p>'
-             '<div class="ch-who"><img src="/img/home/jess-moreno.webp" alt="" width="40" height="40" loading="lazy"><p><b>Dr. Jess Moreno</b><span>Reviewed and signed the note</span></p></div>'
-             f'<p class="ch-row done"><i class="ck">{CHK}</i>Sent to Cigna · 1:58 PM</p></div>')
-    return f'''<section class="ch"><div class="ch-w">
-<div class="ch-top"><div class="ch-txt">
-<p class="ch-eye">{SPARK}{E(eyebrow)}</p>
-<h1 class="ch-h1">{lines}</h1>
-<p class="ch-sub">{E(HERO_SUB)}</p>
-<p class="ch-btn"><a class="fb fb-blue" href="/demo">Book a demo{ARROW}</a><a class="fb fb-white" href="/trial">Start 14-day free trial</a></p>
-</div></div>
-<div class="ch-row2">
-<div class="ch-panel">{land("clouds", "(max-width: 900px) 100vw, 840px", eager=True)}
-<div class="ch-app"><div class="ch-bar"><i></i><i></i><i></i><span>app.runonarrow.com</span></div>{screen_img("rcm", "web", "(max-width: 900px) 90vw, 640px", eager=True)}</div>{agent}</div>
-<figure class="ch-pt"><img src="/img/home/clinician-680.webp" srcset="/img/home/clinician-420.webp 420w, /img/home/clinician-680.webp 680w" sizes="(max-width: 900px) 0px, 400px" width="680" height="800" alt="A clinician at a desk with a stethoscope, reviewing notes" fetchpriority="high"></figure>
-</div>
-<div class="ch-split"><h2>Built with clinicians, for the admin around the visit.</h2><p>Arrow drafts, books, bills and follows up. Your clinicians review, decide and sign, and every action is logged on the patient record.</p></div>
-</div></section>'''
+    """Home hero (Dec 8, Yaniv): say what Arrow is, then open straight into the platform. The Today dashboard
+    rises in big and clear, with the iPhone beside it. No floating cards or lines."""
+    chk = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg>'
+    badges = "".join(f'<li>{chk}{E(b)}</li>' for b in ["One login, one patient record", "Free data migration", "Built with clinicians"])
+    return f'''<section class="hz"><div class="hz-c">
+<h1 class="hz-h1">The AI-powered operating system for medical clinics</h1>
+<p class="hz-sub">{E(HX_SUB)}</p>
+<p class="hz-btn"><a class="fb fb-blue" href="/demo">Book a demo{ARROW}</a><a class="fb fb-white" href="/trial">Start 14-day free trial</a></p>
+<ul class="hz-badges">{badges}</ul></div>
+<div class="hz-stage">{land("clouds", "100vw", eager=True)}
+<div class="hz-win"><div class="hz-bar"><i></i><i></i><i></i><span>app.runonarrow.com</span></div>{screen_img("today", "web", "(max-width: 900px) 94vw, 1120px", eager=True)}</div>
+<div class="hz-ph">{screen_img("today", "m", "(max-width: 900px) 30vw, 230px")}</div></div>
+<p class="hz-note">Real Arrow screens with sample data. Patients shown are fictional.</p></section>'''
+
+
+HX_SUB = ("Arrow answers the phones, drafts your notes and files the claims, so the admin is done before you leave the clinic. "
+          "Every clinical decision stays yours.")
 
 
 BUILT_FOR = [
@@ -113,3 +106,21 @@ def day():
             f'<div class="od-p"><ol class="od-l">{rows}</ol>'
             f'<div class="od-ph">{land("meadow", "(max-width: 900px) 100vw, 480px")}<div class="od-phone">{screen_img("today", "m", "(max-width: 900px) 60vw, 260px")}</div></div></div>'
             f'<p class="od-note">Real Arrow screens with sample data. Patients shown are fictional.</p></div></section>')
+
+
+def shared_day():
+    """The whole clinic day (Dec 8, Yaniv): the clinician's day on the top arc, the front office's on the bottom, 7 AM to 7 PM,
+    with Arrow between them. Ported from the C2 design (parts/c2-*.html); the iPhone layout takes over below 1000px."""
+    import os
+    here = os.path.dirname(os.path.abspath(__file__))
+    rd = lambda n: open(os.path.join(here, "parts", n)).read()
+    return (f'<section class="sd" aria-labelledby="sd-h"><style>{rd("c2-vars.css")}</style>'
+            '<div class="sd-hd"><p class="sd-eye">One system, two days</p><h2 id="sd-h">The whole clinic day, handled.</h2>'
+            '<p>The clinician’s day across the top, the front office’s across the bottom. Clinicians make every clinical call, '
+            'and Arrow keeps the admin moving in both.</p></div>'
+            f'<div class="sd-d" aria-hidden="true"><div class="sd-in">{rd("c2-desktop.html")}</div></div>'
+            f'<div class="sd-m" aria-hidden="true"><div class="sd-in">{rd("c2-iphone.html")}</div></div>'
+            '<ul class="sr-only">'
+            '<li>Clinician: overnight messages sorted, notes drafted during the visit, refills queued for one-tap sign, patient questions drafted for review, follow-ups booked before checkout, visits coded from the note, charts closed before heading home.</li>'
+            '<li>Front office: early calls answered by Anna, coverage checked for every visit, no-show slots refilled, morning claims submitted, denials fixed and resubmitted, balances collected by text, the day closed with numbers ready.</li>'
+            '</ul></section>')
