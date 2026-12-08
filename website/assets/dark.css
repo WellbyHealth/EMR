@@ -40,7 +40,7 @@
 .player{background:linear-gradient(160deg,#191a2a,#26263f)}
 .player .screen{background:#131313}
 .pbar button{background:#131313}
-.ptrack{background:rgba(19,19,19,0.45)}
+.ptrack{background:rgba(255,255,255,0.108)}
 .formcard{background:#131313}
 .slot{background:#131313}
 .slot[aria-pressed=true]{color:#ffffff}

@@ -13,9 +13,9 @@ def scribe(lines=None, note=None, pills=None):
     lines = lines or ['"Any chest pain or shortness of breath?"', '"No, just tired in the afternoons."', '"Let\'s check a CBC and a thyroid panel."']
     note = note or [("Subjective", "Afternoon fatigue x 3 weeks. Denies chest pain, SOB."), ("Assessment", "Fatigue, unspecified (R53.83)."), ("Plan", "CBC, TSH. Follow up in 2 weeks by portal.")]
     l = "".join(f'<div class="bub ai">{x}</div>' for x in lines)
-    n = "".join(f"<div class='sh'>{h}</div><p>{p}</p>" for h, p in note)
+    n = "".join(f"<div class='soap-h'>{h}</div><p>{p}</p>" for h, p in note)
     return f'''<div class="ui"><div class="ui-h"><span class="ic i-ai" style="width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font-size:10px;font-weight:700">AI</span><b>Ambient scribe</b><span class="sp wave"><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
-<div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)"><div class="chat" style="border-right:1px solid #efeae3">{l}</div><div class="ui-b soap">{n}<div style="margin-top:10px;display:flex;gap:6px;flex-wrap:wrap">{"".join(f'<span class="pill {c}">{x}</span>' for x, c in zip(pills or ["99214", "R53.83", "Orders queued"], ["b", "b", "g"]))}</div></div></div></div>'''
+<div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)"><div class="chat" style="border-right:1px solid var(--line)">{l}</div><div class="ui-b soap">{n}<div style="margin-top:10px;display:flex;gap:6px;flex-wrap:wrap">{"".join(f'<span class="pill {c}">{x}</span>' for x, c in zip(pills or ["99214", "R53.83", "Orders queued"], ["b", "b", "g"]))}</div></div></div></div>'''
 
 def claims():
     rows = [("J. Alvarez", "BCBS", "$212.00", "g", "Paid"), ("M. Chen", "Aetna", "$148.00", "b", "Submitted"), ("R. Okafor", "UHC", "$96.00", "y", "Needs info"), ("L. Brooks", "Cigna", "$310.00", "r", "Denied · appeal drafted"), ("S. Kim", "Medicare", "$184.50", "g", "Paid")]
