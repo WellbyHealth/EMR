@@ -25,10 +25,12 @@ def hero():
                      for i, (k, t, c) in enumerate(HZ_VIEWS))
     return f'''<section class="hz"><div class="hz-c">
 <h1 class="hz-h1">{E(POSITIONING)}</h1>
+<p class="hz-trio" aria-label="EMR, RCM and CRM in one system"><span>EMR</span><i aria-hidden="true">+</i><span>RCM</span><i aria-hidden="true">+</i><span>CRM</span></p>
 <p class="hz-sub">{E(HX_SUB)}</p>
 <p class="hz-btn"><a class="fb fb-blue" href="/demo">Book a demo{ARROW}</a><a class="fb fb-white" href="/trial">Start 14-day free trial</a></p>
 <ul class="hz-badges">{badges}</ul></div>
-<div class="hz-tabs" role="tablist" aria-label="Views of the Arrow platform" data-hz>{tabs}</div>
+<p class="hz-pick" id="hz-pick">Explore the platform. Pick a hub to see it live.</p>
+<div class="hz-tabs" role="tablist" aria-labelledby="hz-pick" data-hz>{tabs}</div>
 <p class="hz-cap" aria-live="polite">{E(HZ_VIEWS[0][2])}</p>
 <div class="hz-stage">
 <div class="hz-win"><div class="hz-bar"><i></i><i></i><i></i><span>app.runonarrow.com</span></div>{panels}</div>
@@ -38,13 +40,14 @@ def hero():
 
 # The hero's view tabs (Dec 8, Yaniv): switch the app window between the platform's real screens.
 HZ_VIEWS = [
-    ("today", "Today", "Today: the morning briefing, what needs you, collections and the day's schedule."),
-    ("schedule", "Schedule", "Schedule: provider calendars with visits booked by your staff and by AI agents."),
-    ("visit", "Visit", "Visit: the note drafted from the conversation, with each finding waiting for you to confirm."),
-    ("inbox", "Inbox", "Inbox: calls, texts and portal messages on one timeline, with replies drafted for review."),
-    ("chart", "Chart", "Chart: the patient record with visits, messages and payments in one place."),
-    ("rcm", "Billing", "Billing: every claim from prior auth to paid, with fixes drafted for denials."),
-    ("owner", "Owner view", "Owner view: revenue, cash flow and payer mix for the whole practice."),
+    ("today", "Today", "Today: the morning briefing, what needs you, collections and the day’s schedule."),
+    ("visit", "Clinical hub", "Clinical hub: the note drafted from the conversation, with each finding waiting for the clinician to confirm."),
+    ("schedule", "Front desk hub", "Front desk hub: provider calendars with visits booked by your staff and by AI agents."),
+    ("inbox", "Patient inbox", "Patient inbox: calls, texts and portal messages on one timeline, with replies drafted for review."),
+    ("rcm", "Billing hub", "Billing hub: every claim from prior auth to paid, with fixes drafted for denials."),
+    ("crm", "Marketing hub", "Marketing hub: recall campaigns and smart patient segments, with results for each."),
+    ("finance", "CFO hub", "CFO hub: bank balances through Plaid, payroll and vendor bills waiting for approval."),
+    ("owner", "Owner hub", "Owner hub: revenue, cash flow and payer mix for the whole practice."),
 ]
 
 
@@ -161,8 +164,8 @@ def shared_day():
     rows = []
     for who, role, img, items in _DLN_ROWS:
         stops = "".join(
-            f'<li class="dln-s"><time>{t}</time><span class="dln-i i-{k}" aria-hidden="true"><svg viewBox="0 0 24 24">{_DLN_IC[k]}</svg></span>'
-            f'<span class="dln-l">{E(l)}</span></li>' for t, (k, l) in zip(_DLN_TIMES, items))
+            f'<li class="dln-s" style="--i:{n}"><time>{t}</time><span class="dln-i i-{k}" aria-hidden="true"><svg viewBox="0 0 24 24">{_DLN_IC[k]}</svg></span>'
+            f'<span class="dln-l">{E(l)}</span></li>' for n, (t, (k, l)) in enumerate(zip(_DLN_TIMES, items)))
         rows.append(f'<div class="dln-r"><div class="dln-who"><img src="{img}" alt="" width="88" height="88" loading="lazy" decoding="async">'
                     f'<p><b>{who}</b><span>{role}</span></p></div><ol class="dln-t" aria-label="{who}’s day">{stops}</ol></div>')
     return ('<section class="dln" aria-labelledby="dln-h"><div class="dln-c">'

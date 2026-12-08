@@ -4398,3 +4398,52 @@ main .lbtn:hover,main .btn-cta:hover,.btn-cta:hover,.lbtn:hover,.fb-blue:hover{b
   .dln-r+.dln-r{margin-top:0}
   .dln-l{font-size:15px}
 }
+/* Clinic day timelines: line draws 7 AM to 7 PM, moments appear as it passes (JS adds .dlnj only without reduced motion) */
+@media (prefers-reduced-motion:no-preference){
+  .dlnj .dln-s{z-index:1;opacity:0;transform:translateY(10px)}
+  .dlnj .dln-i{transform:scale(.6)}
+  .dlnj .dln-r.in .dln-s{opacity:1;transform:none;transition:opacity .55s ease,transform .6s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--d,0s) + var(--i) * var(--st,.4s))}
+  .dlnj .dln-r.in .dln-i{transform:none;transition:transform .55s cubic-bezier(.34,1.56,.64,1);transition-delay:calc(var(--d,0s) + var(--i) * var(--st,.4s))}
+  .dlnj .dln-r+.dln-r{--d:.5s}
+  @media (min-width:1000px){
+    .dlnj .dln-t::after{content:"";position:absolute;left:calc(100%/14);right:calc(100%/14);top:47px;height:2px;border-radius:2px;background:linear-gradient(90deg,#5B7BF0,#2E9BD6);transform-origin:left center;transform:scaleX(0)}
+    .dlnj .dln-r.in .dln-t::after{transform:scaleX(1);transition:transform 2.4s linear var(--d,0s)}
+  }
+  @media (max-width:999px){.dlnj .dln-r{--st:.16s}.dlnj .dln-r+.dln-r{--d:0s}}
+}
+/* Old way vs Arrow as a slider (Dec 8): no pin, the slider drives --p; the whole section fits one Mac screen */
+.lp-sl{padding:clamp(48px,7vh,88px) 0}
+.lp-sl .lp-head{margin-bottom:20px}
+.lp-sl .lp-mess{padding:0 24px}
+.sl .sc-pin{position:static;height:auto;padding:0;gap:18px}
+.sl .sc-track{height:auto}
+.sl .sc-lbl,.sl .cl-pay,.sl .cl-out{display:none}
+.sl .cmp-stage{width:min(100%,calc((100svh - 64px - 320px) * 1200 / 760));min-width:min(100%,560px)}
+.sl-ctl{display:flex;align-items:center;gap:14px}
+.sl-ctl button{min-height:44px;padding:0 6px;border:0;background:none;font:600 15px/1 Inter,system-ui,-apple-system,sans-serif;color:#9AA0B2;cursor:pointer;transition:color .3s}
+.sl-ctl button:focus-visible{outline:2px solid #3E5BD8;outline-offset:2px;border-radius:8px}
+.sl[data-side="0"] .sl-a{color:#1A2035}.sl[data-side="1"] .sl-b{color:#3E5BD8}
+.sl-ctl input{-webkit-appearance:none;appearance:none;width:clamp(180px,24vw,300px);height:44px;margin:0;background:transparent;cursor:grab;--v:0%}
+.sl-ctl input:active{cursor:grabbing}
+.sl-ctl input::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(90deg,#5B7BF0 var(--v),#E3E7F0 var(--v))}
+.sl-ctl input::-moz-range-track{height:6px;border-radius:3px;background:linear-gradient(90deg,#5B7BF0 var(--v),#E3E7F0 var(--v))}
+.sl-ctl input::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-11px;border-radius:50%;background:#fff;border:0;box-shadow:0 0 0 1px rgba(26,32,53,.08),0 3px 10px rgba(26,32,53,.22)}
+.sl-ctl input::-moz-range-thumb{width:28px;height:28px;border-radius:50%;background:#fff;border:0;box-shadow:0 0 0 1px rgba(26,32,53,.08),0 3px 10px rgba(26,32,53,.22)}
+.sl-ctl input:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 3px #3E5BD8,0 3px 10px rgba(26,32,53,.22)}
+@media (max-width:900px){.sl .cmp-stage{width:min(100%,calc((100svh - 64px - 300px) * 3 / 5));min-width:0}.sl-ctl{gap:6px}.sl-ctl input{width:clamp(140px,40vw,220px)}}
+.lp-sl{padding:clamp(32px,5vh,56px) 0}.lp-sl .lp-head{text-align:center;margin:0 auto 16px}
+.sl .cmp-stage{width:min(100%,calc((100svh - 64px - 300px) * 1200 / 760))}
+/* Hero (Dec 8): EMR + RCM + CRM under the headline, and the view picker as a clear segmented control of hubs */
+.hz-trio{display:flex;justify-content:center;align-items:center;gap:10px;margin:20px 0 0;font:600 15px/1 var(--sys);letter-spacing:.06em}
+.hz-trio span{padding:8px 14px;border-radius:999px;background:#EEF2FE;color:#3E5BD8}
+.hz-trio i{font-style:normal;color:#9AA0B2;font-weight:500}
+.hz-pick{margin:clamp(40px,5vw,60px) auto 12px;text-align:center;font-size:15px;font-weight:600;color:#1A2035}
+.hz-tabs{margin-top:0;width:fit-content;max-width:min(1120px,100%);padding:4px;border-radius:999px;background:#F1F3F8;box-shadow:inset 0 0 0 1px #E6E9F0;gap:2px}
+.hz-tabs button{padding:0 16px}
+.hz-tabs button:hover{background:rgba(255,255,255,.7)}
+.hz-tabs button[aria-selected=true]{background:#fff;color:#1A2035;font-weight:600;box-shadow:0 1px 2px rgba(26,32,53,.1),0 2px 8px rgba(26,32,53,.08)}
+@media (max-width:1180px){.hz-tabs{border-radius:22px}}
+@media (max-width:700px){.hz-tabs{width:auto;border-radius:0;background:none;box-shadow:none;padding:0 20px}.hz-tabs button{background:#F1F3F8}.hz-tabs button[aria-selected=true]{background:#1A2035;color:#fff}.hz-trio{gap:6px;font-size:13px}.hz-trio span{padding:7px 11px}}
+.sl .cmp-stage{width:min(100%,calc((100svh - 64px - 330px) * 1200 / 760))}
+@media (max-width:900px){.sl .cmp-stage{width:min(100%,calc((100svh - 200px) * 3 / 5));min-width:0}.lp-sl .lp-head h2{font-size:28px}}
+@media (max-width:900px){.lp.lp-sl{padding-top:24px;padding-bottom:40px}.lp-sl .lp-head{margin-bottom:12px}}

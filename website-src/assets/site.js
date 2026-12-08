@@ -949,3 +949,26 @@ document.querySelectorAll('[data-agents]').forEach(el => {
       if(j===null)return;e.preventDefault();pick(tabs[(j+tabs.length)%tabs.length],true);});});
   // warm the other views once the page has loaded so switching is instant
   window.addEventListener('load',function(){setTimeout(function(){document.querySelectorAll('.hz-p img,.hz-pm img').forEach(function(i){i.loading='eager';});},1200);});})();
+
+// Clinic day timelines: draw each 7 AM to 7 PM line as it scrolls into view, each moment appearing as the line reaches it.
+(function(){var rows=document.querySelectorAll('.dln-r');if(!rows.length||!('IntersectionObserver' in window))return;
+  if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  document.documentElement.classList.add('dlnj');
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.35});
+  rows.forEach(function(r){io.observe(r);});})();
+
+// Old way vs Arrow slider (Dec 8): the slider sets --p, which drives the same collapse the scroller used.
+// Plays once from the old way to Arrow when it comes into view, and stops as soon as someone touches it.
+(function(){document.querySelectorAll('[data-sl]').forEach(function(root){
+  var r=root.querySelector('.sl-ctl input'),nw=root.querySelector('.cmp-new');if(!r)return;
+  var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches,anim=0,touched=false,cur=0;
+  function set(v){cur=v;root.style.setProperty('--p',(v/100).toFixed(3));r.value=Math.round(v);r.style.setProperty('--v',v+'%');
+    var side=v<50?'0':'1';root.setAttribute('data-side',side);r.setAttribute('aria-valuetext',side==='0'?'The old way':'With Arrow');if(nw)nw.setAttribute('aria-hidden',String(side==='0'));}
+  function go(to,ms){cancelAnimationFrame(anim);if(rm){set(to);return;}var from=cur,t0=performance.now();ms=ms||1100;
+    (function step(t){var k=Math.min(1,(t-t0)/ms),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;set(from+(to-from)*e);if(k<1)anim=requestAnimationFrame(step);})(t0);}
+  set(0);
+  r.addEventListener('input',function(){touched=true;cancelAnimationFrame(anim);set(+r.value);});
+  root.querySelectorAll('[data-to]').forEach(function(b){b.addEventListener('click',function(){touched=true;go(+b.getAttribute('data-to'));});});
+  if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){io.disconnect();
+    setTimeout(function(){if(!touched)go(100,2600);},700);}},{threshold:.6});io.observe(root.querySelector('.cmp-stage'));}
+});})();
