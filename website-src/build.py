@@ -135,16 +135,15 @@ def header():
 
 def footer():
     plat = "".join(f'<li><a href="/platform/{c["slug"]}">{E(c["name"])}</a></li>' for c in CATEGORIES)
-    plat = plat.replace('<li><a href="/platform/dispensing">', '<li><a href="/platform/ai-receptionist">AI receptionist</a></li><li><a href="/platform/dispensing">', 1)
-    plat = plat.replace('<li><a href="/platform/crm">', '<li><a href="/platform/payments">Patient payments</a></li><li><a href="/platform/crm">', 1)
-    top = ["primary-care", "dental", "asc", "dermatology", "med-spa", "functional-medicine", "behavioral-health"]
+    # Dec 8 design pass: about 20 links instead of 35; everything else stays one click away in the menus
+    top = ["primary-care", "dental", "dermatology", "med-spa"]
     sp = "".join(f'<li><a href="/specialties/{s}">{E(next(x["name"] for x in SPECIALTIES if x["slug"] == s))}</a></li>' for s in top)
     return f'''<footer class="ftr"><div class="wrap">
 <div class="stack"><a class="logo" href="/" aria-label="{BRAND} home">{logo_html()}<span class="sr">{BRAND}</span></a><p class="ftr-tag">{POSITIONING}. One system for the chart, the inbox and the billing office.</p></div>
-<div><h2 class="fh">Platform</h2><ul>{plat}<li><a href="/platform#features">All features</a></li><li><a href="/integrations">Integrations</a></li><li><a href="/switch">Switch to Arrow AI</a></li></ul></div>
+<div><h2 class="fh">Platform</h2><ul>{plat}<li><a href="/platform#features">All features</a></li></ul></div>
 <div><h2 class="fh">Solutions</h2><ul>{sp}<li><a href="/specialties">All {len(SPECIALTIES)} specialties</a></li></ul></div>
-<div><h2 class="fh">Resources</h2><ul><li><a href="/blog">Blog</a></li><li><a href="/compare">Compare</a></li><li><a href="/roi">ROI calculator</a></li><li><a href="/replace-your-stack">What it replaces</a></li><li><a href="/try">Interactive demo</a></li><li><a href="/customers">Sample stories</a></li><li><a href="/releases">Release notes</a></li></ul></div>
-<div><h2 class="fh">Contact</h2><ul><li><a href="/demo">Book a demo</a></li><li><a href="/pricing">Pricing</a></li><li><a href="/trial">14-day free trial</a></li><li><a href="/company#contact">Contact us</a></li><li><a href="/company">About</a></li><li><a href="/security">Security and HIPAA</a></li></ul></div>
+<div><h2 class="fh">Resources</h2><ul><li><a href="/blog">Blog</a></li><li><a href="/compare">Compare</a></li><li><a href="/roi">ROI calculator</a></li><li><a href="/try">Interactive demo</a></li><li><a href="/releases">Release notes</a></li></ul></div>
+<div><h2 class="fh">Contact</h2><ul><li><a href="/demo">Book a demo</a></li><li><a href="/pricing">Pricing</a></li><li><a href="/trial">14-day free trial</a></li><li><a href="/company">About and contact</a></li><li><a href="/security">Security and HIPAA</a></li></ul></div>
 <div class="legal"><span>© 2026 {BRAND}. Product screens show sample data. <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></span><span>HIPAA compliant · BAA with every practice</span></div>
 </div><div class="ftr-word" aria-hidden="true">{logo_html()}</div></footer>'''
 
@@ -804,8 +803,8 @@ def blog_index():
     body = f'''<section class="sx-hero sx-hero-solo"><div class="sx-hc"><p class="sx-eye">Blog</p><h1 class="sx-h1">The {BRAND} blog</h1><p class="sx-sub">Practical guides for practice owners and managers on running a modern medical practice: clinical AI, billing, patient engagement, cash-pay revenue and switching software.</p></div></section>
 <section class="band"><div class="wrap"><a class="pfeat" href="/blog/{feat["slug"]}"><div class="pimg">{post_art(feat, "(max-width: 760px) 92vw, 640px")}</div><div class="pbody"><span class="ptag">{E(feat["tag"])}</span><h2>{E(feat["title"])}</h2><p class="lead">{E(feat["desc"])}</p><span class="pmeta">{_d(feat["date"])} · {feat["minutes"]} min read</span></div></a>
 <div class="bl-f" role="group" aria-label="Filter by topic"><button type="button" class="on" data-f="">All</button>{"".join(f'<button type="button" data-f="{E(t)}">{E(t)}</button>' for t in tags)}</div>
-<div class="pgrid" id="bl-g" style="margin-top:24px">{"".join(post_card(p) for p in rest)}</div></div></section>{ctaband(art="blog")}
-<script>(function(){{var f=document.querySelector('.bl-f'),g=document.getElementById('bl-g');if(!f||!g)return;f.addEventListener('click',function(e){{var b=e.target.closest('button');if(!b)return;f.querySelectorAll('button').forEach(function(x){{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b)}});var t=b.dataset.f;g.querySelectorAll('.pcard-b').forEach(function(c){{c.hidden=!!t&&c.dataset.tag!==t}})}})}})();</script>'''
+<div class="pgrid" id="bl-g" style="margin-top:24px">{"".join(post_card(p).replace('class="pcard-b"', 'class="pcard-b bl-x"' if i >= 9 else 'class="pcard-b"', 1) for i, p in enumerate(rest))}</div>{'<p class="bl-m"><button type="button" class="fb fb-white">Show all ' + str(len(rest)) + ' guides</button></p>' if len(rest) > 9 else ''}</div></section>{ctaband(art="blog")}
+<script>(function(){{var f=document.querySelector('.bl-f'),g=document.getElementById('bl-g');if(!f||!g)return;f.addEventListener('click',function(e){{var b=e.target.closest('button');if(!b)return;f.querySelectorAll('button').forEach(function(x){{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b)}});var t=b.dataset.f;g.classList.add('all');var mb=document.querySelector('.bl-m');if(mb)mb.remove();g.querySelectorAll('.pcard-b').forEach(function(c){{c.hidden=!!t&&c.dataset.tag!==t}})}});var m=document.querySelector('.bl-m button');if(m)m.addEventListener('click',function(){{g.classList.add('all');m.parentNode.remove()}})}})();</script>'''
     ld = {"@context": "https://schema.org", "@type": "Blog", "name": f"{BRAND} blog", "url": SITE + "/blog", "publisher": {"@id": SITE + "/#org"},
           "blogPost": [{"@type": "BlogPosting", "headline": p["title"], "url": f"{SITE}/blog/{p['slug']}", "datePublished": p["date"]} for p in posts]}
     page("/blog", f"Blog: guides for running a modern medical practice | {BRAND}", body, "Practical guides for practice owners on clinical AI, AI scribes, billing and denials, patient texting, cash-pay revenue, agentic scheduling and switching EHRs.", ld=[ld], crumbs=[("Blog", "/blog")], priority=0.8, lastmod=posts[0]["updated"])
