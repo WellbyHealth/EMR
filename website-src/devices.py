@@ -78,23 +78,15 @@ def mscreen(name, sizes="(max-width: 600px) 70vw, 260px", cls=""):
     """The Arrow phone screen on its own, no device."""
     return f'<div class="shot shot-m {cls}">{screen_img(name, "m", sizes)}</div>'
 
-# Watercolors behind product windows (Dec 8, Yaniv: "more Israel and SoCal watercolors, brighter/pastel").
-# Sixteen FLORA paintings in one high-key pastel watercolor style, eight from Israel and eight from Southern California.
-# Shown untouched: no tint, fade or color overlay. 3:2 originals at website/img/land/<name>-{960,1800,2400}.webp.
-ISRAEL = ["il-galilee", "il-almond", "il-jaffa", "il-ramon", "il-deadsea", "il-hula", "il-roshhanikra", "il-carmel"]
-SOCAL = ["ca-malibu", "ca-laguna", "ca-lajolla", "ca-santabarbara", "ca-joshua", "ca-palmsprings", "ca-poppies", "ca-torrey"]
-# Rotation alternates Israel and SoCal so neighbouring panels never repeat a region.
-LANDS = [x for pair in zip(ISRAEL, SOCAL) for x in pair]
-# Older art names (the soft-focus photo set and the golden-hour paintings) map onto the pastel watercolors.
-REMAP = {"bloom": "il-galilee", "ridge": "il-almond", "clouds": "ca-santabarbara", "meadow": "ca-poppies", "bluff": "ca-malibu",
-         "bigsur": "ca-malibu", "carmel": "il-carmel", "galilee": "il-galilee", "judean": "il-almond", "valley": "il-hula",
-         "wine": "ca-santabarbara", "yosemite": "ca-joshua", "napa": "ca-santabarbara", "redwoods": "il-carmel", "tahoe": "il-hula",
-         "poppies": "ca-poppies", "cypress": "ca-lajolla", "hills": "il-almond", "coast": "il-jaffa", "sierra": "il-ramon",
-         "desert": "ca-joshua", "dusk": "ca-torrey"}
+# California landscape photos behind product windows. Shown untouched: no tint, fade or color overlay.
+# "dusk" (Pacific coast at dusk) is kept out of the rotation: it belongs to the "Why we built Arrow" section.
+LANDS = ["bloom", "ridge", "clouds", "meadow", "bluff"]
+# Older photo names map onto the pastel set so every photo panel matches the Fernand-style art.
+REMAP = {"bigsur": "bluff", "napa": "meadow", "redwoods": "ridge", "tahoe": "clouds", "poppies": "bloom", "cypress": "bluff", "yosemite": "ridge", "hills": "meadow", "coast": "bluff", "sierra": "ridge", "desert": "clouds", "dusk": "meadow"}
 def land(name, sizes="(max-width: 900px) 100vw, 1200px", eager=False):
     if isinstance(name, int): name = LANDS[name % len(LANDS)]
     name = REMAP.get(name, name)
     load = 'fetchpriority="high"' if eager else 'loading="lazy"'
     big = f", /img/land/{name}-2400.webp 2400w" if os.path.exists(os.path.join(_IMG, "..", "land", f"{name}-2400.webp")) else ""
     return (f'<img class="ph-bg" src="/img/land/{name}-960.webp" srcset="/img/land/{name}-960.webp 960w, /img/land/{name}-1800.webp 1800w{big}" '
-            f'sizes="{sizes}" width="1800" height="{1200 if name in LANDS else 1237}" alt="" {load} decoding="async">')
+            f'sizes="{sizes}" width="1800" height="1237" alt="" {load} decoding="async">')
