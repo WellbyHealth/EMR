@@ -1009,7 +1009,3 @@ document.querySelectorAll('[data-agents]').forEach(el => {
   }); });
 })();
 
-// Hero preview switches (Dec 8): ?h=2 shows the second headline, ?bg=0 hides the watercolor. Remove once Yaniv picks.
-(function(){var q=location.search;if(!q)return;var h=document.querySelector('.hz-h1'),s=document.querySelector('.hz-sub');
-  if(/[?&]h=2\b/.test(q)&&h&&h.dataset.alt){h.textContent=h.dataset.alt;if(s&&s.dataset.alt)s.textContent=s.dataset.alt;}
-  if(/[?&]bg=0\b/.test(q)){var z=document.querySelector('.hz');if(z)z.classList.add('hz-nobg');}})();

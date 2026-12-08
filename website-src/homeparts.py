@@ -16,12 +16,12 @@ def hero():
     """Home hero (Dec 8, later): one strong product moment. A plain benefit headline, the category line under it,
     then the Clinical hub chart with the iPhone beside it. The hub switcher lives in hubs(), the next section.
     Preview only: ?h=2 shows the second headline, ?bg=0 hides the watercolor (site.js)."""
-    (h1, sub), (h2, sub2) = HZ_HEADS
+    h1, sub = HZ_HEAD
     trio = '<span class="hz-trio" aria-label="EMR, RCM and CRM in one system"><span>EMR</span><i aria-hidden="true">+</i><span>RCM</span><i aria-hidden="true">+</i><span>CRM</span></span>'
     return f'''<section class="hz"><div class="hz-c">
-<h1 class="hz-h1" data-alt="{E(h2)}">{E(h1)}</h1>
+<h1 class="hz-h1">{E(h1)}</h1>
 <p class="hz-cat"><span>{E(POSITIONING)}</span>{trio}</p>
-<p class="hz-sub" data-alt="{E(sub2)}">{E(sub)}</p>
+<p class="hz-sub">{E(sub)}</p>
 <p class="hz-btn"><a class="fb fb-blue" href="/demo">Book a demo{ARROW}</a><a class="fb fb-white" href="/trial">Start 14-day free trial</a></p>
 </div>
 <div class="hz-stage"><img class="hz-wash" src="/img/home/tile-sand.webp" alt="" aria-hidden="true" decoding="async">
@@ -30,11 +30,8 @@ def hero():
 <p class="hz-note">Real Arrow screens with sample data. Patients shown are fictional.</p></section>'''
 
 
-# Two headline options for Yaniv to compare (Dec 8). Plain and specific, no slogans.
-HZ_HEADS = [
-    ("Run your whole practice from one place", "Charts, phones, claims and payments for your practice, in one app."),
-    ("One system for the exam room, the front desk and the billing office", "Notes, calls, claims and payments share one patient record."),
-]
+# Hero headline (Dec 8, Yaniv picked): lead with one unified platform. Plain, no slogans.
+HZ_HEAD = ("One unified platform for your entire practice", "Charts, calls, claims and payments share one patient record.")
 
 
 def hubs():
