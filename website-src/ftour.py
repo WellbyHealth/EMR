@@ -9,7 +9,6 @@ from devices import screen, land
 from pgrid import _svg
 
 # (hub, icon, name, short line for the list, headline, paragraph, app screen, watercolor)
-# Dec 8: each feature now takes the next painting in devices.LANDS (pastel Israel and SoCal set); the last field is kept for reference.
 FT = [
     ("Clinical hub", "scribe", "Ambient scribe", "Arrow drafts the note. You review and sign.",
      "A scribe that drafts the note while you see the patient",
@@ -61,7 +60,7 @@ def section():
                   f'{_svg(icn, "ft-ic", 18)}<span class="ft-nm">{E(name)}</span><span class="ft-hub">{E(hub)}</span>'
                   f'<span class="ft-sh">{E(short)}</span><i class="ft-bar" aria-hidden="true"><b></b></i></button></li>')
         panes += (f'<article class="ft-p{on}" id="ft-p{i}"><p class="ft-eye">{_svg(icn, "ft-ic", 16)}{E(hub)}</p><h3>{E(h)}</h3><p class="ft-tx">{E(p)}</p>'
-                  f'<div class="ft-fr">{land(i, "(max-width: 1023px) 96vw, 820px")}{screen(scr, "(max-width: 1023px) 88vw, 760px", "ft-shot")}</div></article>')
+                  f'<div class="ft-fr">{land(bg, "(max-width: 1023px) 96vw, 820px")}{screen(scr, "(max-width: 1023px) 88vw, 760px", "ft-shot")}</div></article>')
     return (f'<section class="ft" data-ft style="--n:{len(FT)}"><div class="ft-w"><div class="ft-head"><p class="eyebrow">Every feature, one app</p>'
             '<h2>A closer look at each hub. <span class="mute">Real Arrow screens.</span></h2></div>'
             f'<div class="ft-run"><div class="ft-pin"><ol class="ft-list" aria-label="Features">{items}</ol><div class="ft-panes">{panes}</div></div></div>'
