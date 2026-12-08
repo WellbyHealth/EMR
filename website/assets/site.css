@@ -3500,3 +3500,8 @@ opacity:calc(1 - var(--e) * var(--e))}
 .ac-cap b{display:block;font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:#AFC6FB;margin-bottom:1px}
 .ac[data-cc]:not([data-cc="sms"]).cap-on .ac-cap{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.acc-pg,.acc-tick,.acc-btn,.acc-live i{animation:none!important}.acc-sms,.ac-cap,.acc-type{transition:none!important}}
+.ftr-word{max-width:1248px;margin:0 auto;padding:8px 24px 0;line-height:0;color:#1A2035;overflow:hidden;
+-webkit-mask-image:linear-gradient(180deg,#000 30%,rgba(0,0,0,.12));mask-image:linear-gradient(180deg,#000 30%,rgba(0,0,0,.12))}
+.ftr-word svg{display:block;width:100%;height:auto;margin-bottom:-2.2%}
+.ftr .legal{padding-bottom:32px}
+@media (max-width:760px){.ftr-word{padding:4px 20px 0}}

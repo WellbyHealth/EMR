@@ -323,7 +323,7 @@ def build(g):
 <li>{chk}<span>Competitor facts and prices come only from their own public pages, linked on each comparison, and the date we checked them.</span></li>
 <li>{chk}<span>Where {BRAND} isn't connected yet, is simulated or is missing a feature, the table says so.</span></li>
 <li>{chk}<span>Every page lists where the other product is ahead, and who should pick it.</span></li>
-<li>{chk}<span>If something here is wrong or out of date, tell us at <a href="/demo">the demo page</a> and we'll fix it.</span></li></ul>{honesty}</div></section>{ctaband()}'''
+<li>{chk}<span>If something here is wrong or out of date, tell us at <a href="/demo">the demo page</a> and we'll fix it.</span></li></ul>{honesty}</div></section>{ctaband(art="compare")}'''
     page("/compare", f"Compare practice platforms | {BRAND}", body,
          f"Honest comparisons of {BRAND} with athenahealth, Tebra, ModMed, DrChrono, Elation, SimplePractice, Jane, Practice Better, Ona and SIS, with prices from their own pages.",
          crumbs=[("Compare", "/compare")], priority=0.7)
@@ -351,7 +351,7 @@ def build(g):
 <p class="sx-note">Sources for {n}: {src}, checked on {CHECKED}.{' See the <a href="/specialties/asc">surgery center page</a> for what Arrow covers today and what is planned.' if c['slug'] == 'sis' else ''} {BRAND}: the <a href="/integrations">integrations</a> and <a href="/security">security</a> pages list what's built and what's planned.</p>{honesty}</section>
 <section class="sx-sec sx-faq"><h2>{BRAND} vs {n} questions</h2><div class="faq">{faqh}</div></section>
 <section class="sx-sec sx-row"><div><h3>More comparisons</h3></div><div class="chips">{others}<a class="chip" href="/replace-your-stack">{BRAND} vs separate tools</a><a class="chip more" href="/compare">All comparisons</a></div></section>
-{ctaband(f"See {BRAND} next to {c['name']} on your own workflows.")}'''
+{ctaband(f"See {BRAND} next to {c['name']} on your own workflows.", art="compare")}'''
         title = f"{BRAND} vs {c['name']}: {c['name']} alternative | {BRAND}"
         if len(title) > 60: title = f"{BRAND} vs {c['name']} comparison | {BRAND}"
         page(f"/compare/{c['slug']}", title, body,

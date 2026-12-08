@@ -87,4 +87,4 @@ def page_body(screen, land, ctaband):
 <p>Arrow runs payments on Stripe, the same infrastructure behind many of the world's largest online businesses. Arrow's own subscription billing already runs live on Stripe.</p>{STRIPE}</div>
 <ul>{trust}</ul></div></section>
 <section class="sx-sec sx-faq"><h2>Patient payment questions</h2><div class="faq">{faq}</div></section>
-{ctaband("Collect copays and balances without a second system.")}'''
+{ctaband("Collect copays and balances without a second system.", art="platform")}'''
