@@ -138,7 +138,7 @@ export default function Visit({ params }: { params: Promise<{ id: string }> }) {
   const riskOrders = risk.filter((r) => riskOk[r.key]).flatMap((r) => r.suggest);
   const allOrders = Array.from(new Set([...labPick, ...riskOrders]));
   const emptySec = note?.sections.filter((s) => !s.body.trim()).map((s) => s.title) ?? [];
-  const hasPlan = !!note?.sections.some((s) => /plan|treatment|discussion/i.test(s.title) && s.body.trim());
+  const hasPlan = !!note?.sections.some((s) => /plan|treatment|discussion|recommendation/i.test(s.title) && s.body.trim());
   const undecided = obs.filter((o) => obsOk[o.key] === undefined).length + risk.filter((r) => riskOk[r.key] === undefined).length + (note?.followUp && follow === null && !saved ? 1 : 0) + (note && !saved && !applied ? 1 : 0);
   const consentNeeded = cfg.id === "med-spa" || tpl === "procedure";
   const consentOk = !!appt.intake?.consent;
