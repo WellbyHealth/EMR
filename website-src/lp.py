@@ -253,27 +253,17 @@ def oldway(mess_html=None):
     """Dec 9 (later), Yaniv: "combine the vendor consolidation with The whole platform". The twelve tiles fold into
     Arrow, then the whole platform opens underneath, grouped by part of the day (fullplat.TOOLS)."""
     from brand import icon_svg
-    import fullplat as fp
     n = len(VX_TOOLS); total = sum(c for _, c, _, _ in VX_TOOLS if c)
     tiles = "".join(
         f'<li class="vd-t" style="--c:{col};--i:{i}"><span class="vd-ic"><svg viewBox="0 0 24 24" aria-hidden="true">{g}</svg></span>'
-        f'<b>{E(name)}</b><small>{f"${cost}/mo" if cost else "4–10% of collections"}</small></li>' for i, (name, cost, col, g) in enumerate(VX_TOOLS))
+        f'<b>{E(name)}</b><small>{f"${cost}/mo" if cost else "4–10% fee"}</small></li>' for i, (name, cost, col, g) in enumerate(VX_TOOLS))
     stats = [("Vendors and bills", str(n), "1"), ("Logins to manage", str(n), "1"),
              ("Software each month", f"${total:,}<small>/mo</small>", "$249<small>/clinician</small>"),
              ("Revenue cycle", "Outsourced", "Run in Arrow")]
     st = "".join(f'<div class="vd-s{" vd-s-txt" if k == "Revenue cycle" else ""}"><dt>{E(k)}</dt><dd><span class="vd-was">{a}</span><span class="vd-now">{b}</span></dd></div>' for k, a, b in stats)
-    tones = {"sky": "#AFC6FB", "note": "#CDBDF6", "ok": "#A9D69B", "bill": "#F7B6D2", "warn": "#F8C2A2"}
-    groups = ""
-    for k, name, tone in fp.GROUPS:
-        rows = "".join(
-            f'<li><a class="vd-r" href="{href}" title="{E(line)}"><span class="vd-ri">{fp._svg(ic)}</span><span class="vd-rn">{E(t)}</span>'
-            f'{"<em>Soon</em>" if soon else ""}</a></li>' for t, line, ic, href, soon in fp.TOOLS[k])
-        live = sum(1 for t in fp.TOOLS[k] if not t[4])
-        groups += (f'<div class="vd-g" style="--c:{tones[tone]}"><h4><span>{E(name)}</span><small>{live}</small></h4>'
-                   f'<ul>{rows}</ul></div>')
     return f'''<section class="lp lp-vs" id="all-features"><div class="frame">
 <div class="vs-head hq-top"><h2 class="vs-h">From a dozen vendors to one system</h2>
-<div class="hq-side"><p class="hq-cat">The whole platform</p><p class="hq-sub">{fp.LIVE} tools you’d otherwise buy one by one. One login, one patient record, one bill, and Arrow runs your revenue cycle too, from the claim to the payment.</p></div></div>
+<div class="hq-side"><p class="hq-cat">The old way, then Arrow</p><p class="hq-sub">An EHR, a scribe, a clearinghouse, texting, phones and booking, each with its own login and its own bill. Arrow runs all of it on one patient record, and runs your revenue cycle too, from the claim to the payment.</p></div></div>
 <div class="vd" data-vd data-on="0">
 <div class="vd-seg" role="group" aria-label="Compare"><button type="button" aria-pressed="true" data-go="0">Today</button><button type="button" aria-pressed="false" data-go="1">With Arrow</button><i aria-hidden="true"></i></div>
 <div class="vd-panel">
@@ -282,9 +272,6 @@ def oldway(mess_html=None):
 <dl class="vd-stats" aria-live="polite">{st}</dl>
 </div>
 <p class="vd-note">Typical monthly costs for a small practice, from our <a href="/roi">ROI calculator</a>. Outside billing services usually take 4 to 10% of collections. Arrow is $249 per clinician, per month, and its revenue cycle service is an add-on, <a href="/pricing">priced on request</a>.</p>
-<div class="vd-in"><div class="vd-in-h"><span class="vd-in-mk">{icon_svg("vd-in-a")}</span><h3>Inside Arrow: {fp.LIVE} tools, one record</h3><a class="hq-link" href="/platform">Explore the platform{ARROW}</a></div>
-<div class="vd-gs">{groups}</div>
-<p class="vd-note">{fp.LIVE} tools are in the Arrow app today, several on sample data until their partner connection goes live. Those marked Soon are coming. <a href="/integrations">See what is live</a></p></div>
 </div></div></section>'''
 
 # the "but open" beat: an integrations panel whose switches turn on one by one, ending on the API row.
@@ -481,6 +468,7 @@ def home(pgrid, mess_html, n_spec, faq_html="", stack_html=""):
     # Dec 7: "Arrow, feature by feature" (the platform pages' explorer, one feature per product) follows the sample calls.
     # Dec 7: the whole platform list (fullplat.py) sits near the end, after integrations and before the FAQ (moved down at Yaniv's request).
     from calls import strip as calls, HOME_PICK
+    from fullplat import section as fp_section
     # Dec 9 (later), Yaniv: only four calls on the home page (calls.HOME_PICK); the AI receptionist page keeps all thirteen.
     # Dec 8, Yaniv: new patient booking is the first (default) sample call on the home page, prescription refill second. Same audio, just reordered.
     # Dec 9, Yaniv: the calls slide sideways on iPhones as you scroll (calls.strip), all thirteen, same order and audio.
@@ -508,9 +496,11 @@ def home(pgrid, mess_html, n_spec, faq_html="", stack_html=""):
     # Dec 9 (evening), Yaniv: the whole platform list is folded into the vendors section at the end (one section).
     # Dec 9 (later), Yaniv: "update slider section to same feel as hero, and move to very end". The slider now uses the
     # hero's layout and type and is the last section before the closing call to action.
+    # Dec 9 (night), Yaniv: "for some reason i liked the previous list of features much more". The whole platform list
+    # (fullplat.section) is back as its own section after integrations, as before the vendors fold-in.
     # Dec 9 (night), Yaniv: "Questions, move to bottom". The FAQ is the last section before the closing call to action.
     return (hp.hero() + stack_html + hp.shared_day() + calls(pick=HOME_PICK)
-            + built_with()
+            + built_with() + f'<section class="lp lp-fp"><div class="frame">{fp_section(sec="fp")}</div></section>'
             + hp.hubs() + oldway(mess_html) + (faq(faq_html) if faq_html else "") + close())
 
 # Home "feature by feature": one feature from each product, each swapping in the real app screen for it.

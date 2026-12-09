@@ -5472,5 +5472,73 @@ img.acc-mark{background:none;padding:0;object-fit:cover}
 .cm-fig{margin:28px 0;padding:20px 22px;border-radius:18px;background:#F4F6FB}
 .cm-fig .cm{margin:0}
 .cm-fig figcaption{margin:10px 0 0;font-size:14px;line-height:1.5;color:#5A6275}
+/* Dec 9 (later), Yaniv: "make sure things here are aligned". The vendors section sits on the hero's grid: same heading
+   columns (so "The whole platform" starts where the hero copy does), copy bottom-aligned to the headline, a tighter gap
+   above, the stats column starting on the same top line as the first row of tiles, and one-line prices on every tile. */
+.lp-vs{padding-top:clamp(64px,7vw,112px)}
+@media (min-width:901px){.lp-vs .vs-head.hq-top{grid-template-columns:minmax(0,1.75fr) minmax(300px,1fr);align-items:end}}
+.vd-stats{align-content:start;padding-top:clamp(32px,4vw,64px)}
+@media (min-width:601px){.vd-t small{white-space:nowrap}}
+/* Dec 9 (later), Yaniv on the hubs: "alignment is off and window is too small to see what the dashboard is". Same
+   rhythm as the hero: the heading sits on the 1280px grid with the copy bottom-aligned, and the switcher below gets the
+   wider 1480px stage, a slimmer list and a thin backdrop so the dashboard is large enough to read. */
+.hb{--hq-max:1480px}
+.hb .hb-head{max-width:calc(1280px - 2 * clamp(24px,4vw,64px));margin-left:auto;margin-right:auto}
+@media (min-width:901px){
+  .hb .hb-head.hq-top{grid-template-columns:minmax(0,1.75fr) minmax(300px,1fr);align-items:end}
+  .hb-grid{grid-template-columns:minmax(220px,260px) minmax(0,1fr);gap:clamp(20px,2.4vw,40px)}
+  .hb .hb-stage{padding:clamp(14px,1.6vw,24px);padding-right:clamp(56px,7vw,112px);border-radius:24px}
+  .hb-ph{right:clamp(10px,1.4vw,20px);bottom:clamp(10px,1.4vw,20px);width:clamp(84px,15%,180px)}
+}
+/* Dec 9 (later), Yaniv: "I don't like these icons". Settings-style tiles: a solid tile in the group's colour with one
+   distinct white filled glyph per tool (homeicons.py); equal-height cards; roomier Soon pills. */
+.vd-gs{align-items:stretch}
+.vd-g{display:flex;flex-direction:column}
+.vd-g h4{align-items:center}
+.vd-g h4 span{display:inline-flex;align-items:center;gap:8px}
+.vd-g h4 span::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--c)}
+.vd-ri{width:30px;height:30px;border-radius:8px;color:#fff;background:linear-gradient(180deg,color-mix(in srgb,var(--c) 82%,#fff),var(--c));box-shadow:inset 0 0 0 .5px rgba(0,0,0,.08),0 1px 2px rgba(20,30,60,.12)}
+.vd-ri svg{width:18px;height:18px;display:block}
+.vd-rn{flex:1 1 auto;min-width:0}
+.vd-r em{flex:none;white-space:nowrap;margin-left:8px;font-size:11px;line-height:1;letter-spacing:.01em;padding:5px 9px;color:#6B7186;background:#E9ECF3}
+@media (prefers-color-scheme:dark){.vd-ri{box-shadow:inset 0 0 0 .5px rgba(255,255,255,.12)}}
+/* Dec 9 (later), Yaniv: "this should fit in centered, as should all other sections". Emily's visit uses the same
+   centered container as the hero, vendors and hubs, and her record shows only the rows filled in so far plus a count
+   of what is still to come, so the pinned stage fits one Mac screen. */
+.vh .dln-c{max-width:var(--hq-max,1280px);padding:0 var(--hq-pad,clamp(24px,4vw,64px))}
+.vh{--hq-max:1280px;--hq-pad:clamp(24px,4vw,64px)}
+.vh-w{max-width:none}
+@media (min-width:1000px){.vh-st{grid-template-columns:minmax(0,1fr) minmax(340px,400px);gap:clamp(32px,4vw,64px)}}
+.vhj .vh .vj-rl li:not(.in){display:none}
+.vh .vj-ft{display:flex;justify-content:space-between;gap:12px}
+.vh .vj-more{color:#3E5BD8;font-weight:600}
+.vh .vj-more[hidden]{display:none}
+.vhj .vh .vj-rl li.old{display:none}
+.vh .vj-earl{display:flex;align-items:center;gap:8px;margin:6px 0 0;padding:4px 6px;font-size:12.5px;line-height:18px;color:#8A90A2}
+.vh .vj-earl[hidden]{display:none}
+.vd-g h4{letter-spacing:.03em}.vd-g h4 span{white-space:nowrap}
+/* The AI receptionist panel lines up with the hero's app window (same 1480px stage and side margins). */
+@media (min-width:901px){.cs{padding-left:0;padding-right:0}.cs-pin{max-width:1480px;margin:0 auto;padding-left:clamp(24px,4vw,64px)!important;padding-right:clamp(24px,4vw,64px)!important;box-sizing:border-box}}
+/* Dec 9 (night), Yaniv: the vendors section "should fit into one window". Tighter head gap, a stats column sized to
+   the tiles (no empty space under them), smaller stat figures, and even section padding. */
+.lp-vs{padding:clamp(56px,6vw,96px) 0}
+.lp-vs .vs-head{margin-bottom:clamp(24px,2.6vw,40px)}
+.vd-seg{margin-bottom:16px}
+@media (min-width:1101px){
+  .vd-stage{padding:clamp(28px,2.6vw,40px) clamp(24px,3vw,48px);display:grid;align-content:center}
+  .vd-grid{row-gap:clamp(20px,2.2vw,32px)}
+  .vd-stats{align-content:center;padding:clamp(24px,2.4vw,36px) clamp(24px,2.6vw,40px);gap:clamp(14px,1.5vw,22px)}
+  .vd-s dd{font-size:clamp(30px,2.6vw,40px);margin-top:4px}
+  .vd-s-txt dd{font-size:clamp(22px,1.8vw,28px)}
+}
+/* Dec 9 (night), Yaniv: the vendor tiles look "very childish". Neutral, Apple-style tiles: white, hairline edge, soft
+   shadow, one ink glyph; no pastel colours. */
+.vd-ic{width:56px;height:56px;border-radius:14px;background:#fff;box-shadow:0 0 0 1px #E3E7EF,0 1px 2px rgba(26,32,53,.06),0 8px 18px -12px rgba(26,32,53,.28)}
+.vd-ic svg{width:26px;height:26px;stroke:#1A2035;stroke-width:1.5}
+@media (max-width:600px){.vd-ic{width:48px;height:48px;border-radius:12px}.vd-ic svg{width:23px;height:23px}}
+/* The restored whole-platform list on the home page sits in the same centered container as the other sections. */
+.lp.lp-fp .frame{max-width:none;padding:0;border:0;margin:0 auto}
+.lp.lp-fp .fp-w{max-width:1280px;padding:clamp(56px,6vw,96px) clamp(24px,4vw,64px);box-sizing:border-box}
+.lp.lp-fp{padding-left:0;padding-right:0}
 /* Partner artwork on /integrations (more.PARTNER_MARKS): official files, resized only */
 .ig-mark{display:block;align-self:flex-start;height:30px;width:auto;margin:2px 0 4px}.ig-mark.ig-sq{height:40px;margin:-3px 0 -1px -3px}
