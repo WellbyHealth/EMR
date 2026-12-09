@@ -1073,24 +1073,43 @@ document.querySelectorAll('[data-agents]').forEach(el => {
     setTimeout(function(){if(!touched)go(50,1800);},500);}},{threshold:.55});io.observe(st);}
 });})();
 
-// Home hero (Dec 8, latest): the app's sidebar switches the real screens, and on wide screens the panel
-// grows over the portrait and zooms in while the stage is pinned. Reduced motion keeps it still, still clickable.
+// Home hero (Dec 8, latest): on wide screens the panel grows over the portrait and zooms in while the stage is pinned.
+// Dec 9, Yaniv: then it stays pinned and the scroll walks through one visit. Each step moves the view to one part of the
+// app screen, rings it, and shows its caption beside it. It opens on the patient's overview (the iPhone shows the day's
+// schedule), then steps into the visit. Narrow screens and reduced motion keep the app still, with
+// the same steps as a row of cards under it.
 (function(){var hq=document.querySelector('[data-hq]');if(!hq)return;
-  var hits=[].slice.call(hq.querySelectorAll('.hq-hit')),hint=hq.querySelector('.hq-hint');
-  function show(v){hq.querySelectorAll('.hq-s,.hq-m').forEach(function(el){var on=el.getAttribute('data-v')===v;el.hidden=!on;
-      if(on){var im=el.querySelector('img');if(im)im.loading='eager';}});
-    hits.forEach(function(b){if(b.getAttribute('data-v')===v)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');});
-    if(hint)hint.style.display='none';}
-  hits.forEach(function(b){b.addEventListener('click',function(){show(b.getAttribute('data-v'));});});
-  window.addEventListener('load',function(){setTimeout(function(){hq.querySelectorAll('.hq-s img,.hq-m img').forEach(function(i){i.loading='eager';});},1500);});
   var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;if(rm)return;
-  var st=hq.querySelector('.hq-stage'),row=hq.querySelector('.hq-row'),pan=hq.querySelector('.hq-panel'),hdr=document.querySelector('.hdr'),raf=0,on=false,geo={};
+  var st=hq.querySelector('.hq-stage'),row=hq.querySelector('.hq-row'),pan=hq.querySelector('.hq-panel'),app=hq.querySelector('.hq-app'),
+    scr=hq.querySelector('.hq-scr'),z=hq.querySelector('.hq-z'),spot=hq.querySelector('.hq-spot'),ol=hq.querySelector('.hq-steps'),
+    items=[].slice.call(ol.children),hdr=document.querySelector('.hdr'),raf=0,on=false,geo={},cur=-2,STEP=.7,LEAD=.5,scs=[].slice.call(hq.querySelectorAll('.hq-s'));
   function measure(){var wide=innerWidth>900&&innerWidth>innerHeight*1.15;if(wide!==on){on=wide;document.documentElement.classList.toggle('hqj',on);}
-    if(!on){hq.style.removeProperty('--p');return;}
+    if(!on){hq.style.removeProperty('--p');focus(-1,true);return;}
     var rh=row.offsetHeight,s=Math.min(row.offsetWidth/pan.offsetWidth,(innerHeight-(hdr?hdr.offsetHeight:72)-40)/rh);s=Math.max(1,s);
     hq.style.setProperty('--rh',rh+'px');hq.style.setProperty('--s',s.toFixed(3));hq.style.setProperty('--tx',Math.max(0,(row.offsetWidth-pan.offsetWidth*s)/2).toFixed(1)+'px');hq.style.setProperty('--hdr',(hdr?hdr.offsetHeight:72)+'px');
-    geo={run:innerHeight*.45};tick();}
-  function tick(){raf=0;if(!on)return;var r=st.getBoundingClientRect(),top=(hdr?hdr.offsetHeight:72)+12;
-    var p=Math.min(1,Math.max(0,(top-r.top)/geo.run));hq.style.setProperty('--p',p.toFixed(3));}
+    geo={run:innerHeight*.45,step:innerHeight*STEP};
+    hq.style.setProperty('--run',Math.round(geo.run+geo.step*(items.length+LEAD+.4))+'px');
+    cur=-2;tick();}
+  function focus(i,force){if(i===cur&&!force)return;cur=i;
+    items.forEach(function(li,j){li.classList.toggle('on',j===i);});hq.classList.toggle('hq-walk',i>=0);
+    var v=i<0?scs[0].getAttribute('data-v'):items[i].getAttribute('data-v');scs.forEach(function(el){el.classList.toggle('on',el.getAttribute('data-v')===v);});
+    if(i<0){z.style.transform='';return;}
+    var r=items[i].getAttribute('data-r').split(' ').map(Number),W=scr.offsetWidth,H=scr.offsetHeight,
+      V=Math.min(H,pan.offsetHeight-app.offsetTop-scr.offsetTop),
+      x0=r[0]/100*W,y0=r[1]/100*H,rw=(r[2]-r[0])/100*W,rhh=(r[3]-r[1])/100*H,cx=x0+rw/2,cy=y0+rhh/2,
+      right=cx<W/2,k=Math.max(1,Math.min(.52*W/rw,.82*V/rhh,2.4)),
+      tx=(right?.37:.63)*W-k*cx,ty=V/2-k*cy;
+    tx=Math.min(0,Math.max(W-k*W,tx));ty=Math.min(0,Math.max(Math.min(0,V-k*H),ty));
+    z.style.transform='translate('+tx.toFixed(1)+'px,'+ty.toFixed(1)+'px) scale('+k.toFixed(3)+')';
+    var pad=8;spot.style.left=(tx+k*x0-pad)+'px';spot.style.top=(ty+k*y0-pad)+'px';spot.style.width=(k*rw+pad*2)+'px';spot.style.height=(k*rhh+pad*2)+'px';
+    // the caption sits on the open side of the app, in the row's own (unscaled) coordinates
+    var sc=pan.getBoundingClientRect().width/pan.offsetWidth||1,ow=row.getBoundingClientRect(),aw=app.getBoundingClientRect(),
+      pb=pan.getBoundingClientRect().bottom,vis=Math.min(aw.bottom,pb,innerHeight-16),top=aw.top+scr.offsetTop*sc,
+      cw=Math.min(360,aw.width*.3),gap=aw.width*.035,left=right?aw.right-gap-cw:aw.left+gap;
+    hq.style.setProperty('--cx',(left-ow.left).toFixed(1)+'px');hq.style.setProperty('--cw',cw.toFixed(0)+'px');
+    hq.style.setProperty('--cy',((top+vis)/2-ow.top).toFixed(1)+'px');}
+  function tick(){raf=0;if(!on)return;var r=st.getBoundingClientRect(),top=(hdr?hdr.offsetHeight:72)+12,d=top-r.top;
+    var p=Math.min(1,Math.max(0,d/geo.run));hq.style.setProperty('--p',p.toFixed(3));
+    var w=(d-geo.run)/geo.step-LEAD;focus(p<1||w<0?-1:Math.min(items.length-1,Math.floor(w)));}
   addEventListener('scroll',function(){if(!raf)raf=requestAnimationFrame(tick);},{passive:true});
   addEventListener('resize',function(){requestAnimationFrame(measure);});measure();})();
