@@ -46,7 +46,7 @@ def hero():
 <div class="hm-side"><ol class="hm-groups" aria-label="Arrow's modules">{"".join(groups)}</ol></div>
 <div class="hm-win"><div class="hm-bar"><i></i><i></i><i></i><span>app.runonarrow.com</span></div>
 <div class="hm-scr">{screens}</div></div>
-<figure class="hm-pt"><img src="/img/home/doctor-800.webp" srcset="/img/home/doctor-480.webp 480w, /img/home/doctor-800.webp 800w, /img/home/doctor-1200.webp 1200w" sizes="(max-width: 900px) 92vw, 300px" width="800" height="1067" alt="A doctor in a navy sweater and glasses, looking off to the side" fetchpriority="high"></figure>
+<figure class="hm-pt"><img src="/img/home/doctor-800.webp?v=20261209p" srcset="/img/home/doctor-480.webp?v=20261209p 480w, /img/home/doctor-800.webp?v=20261209p 800w, /img/home/doctor-1200.webp?v=20261209p 1200w" sizes="(max-width: 900px) 92vw, 300px" width="800" height="1067" alt="A doctor in a navy sweater and glasses, looking off to the side" fetchpriority="high"></figure>
 </div></div>
 </section>"""
 
