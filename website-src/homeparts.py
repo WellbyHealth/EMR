@@ -203,20 +203,45 @@ _DLN_ROWS = [
 ]
 
 
+# One patient through her whole visit (Dec 9, Yaniv): replaces the separate clinician and front office days.
+# Priya is the new patient from the sample calls (Aetna, $25 copay, Friday 10:15 with Dr. Patel).
+# Each step says what Dr. Patel, the front desk and Arrow do; clinicians decide, review and sign.
+_PJ_LANES = [("p", "Dr. Patel"), ("d", "Front desk"), ("a", "Arrow")]
+_PJ = [
+    ("Tue 7:12 AM", "She calls about headaches",
+     {"a": "Anna answers, checks her Aetna coverage and books Friday 10:15", "d": "Sees her on Friday’s schedule, nothing to chase"}),
+    ("Thu 9:00 AM", "Before the visit",
+     {"p": "Reads her history in a minute", "d": "Opens a chart that’s already complete", "a": "Texts her intake forms and a reminder"}),
+    ("Fri 10:05 AM", "Check-in",
+     {"d": "Greets her by name", "a": "Rechecks coverage and collects the $25 copay"}),
+    ("Fri 10:15 AM", "The exam",
+     {"p": "Examines her, makes the diagnosis and decides the plan", "a": "The scribe drafts the note as they talk"}),
+    ("Fri 10:40 AM", "Note and checkout",
+     {"p": "Reviews, edits and signs the note and prescription", "d": "Nothing left to key in", "a": "Suggests codes, books her follow-up, texts a summary"}),
+    ("Fri 2:00 PM", "The claim",
+     {"d": "Reviews it and submits in one click", "a": "Builds the claim from the signed note and checks it"}),
+    ("Two weeks later", "Follow-up",
+     {"p": "Reads her reply and decides next steps", "a": "Checks in on her headaches by text"}),
+]
+
+
 def shared_day():
-    """The whole clinic day (Dec 8, Yaniv): two straight timelines, the clinician's and the front office's, 7 AM to 7 PM,
-    with a clear gap between them. Replaces the C2 circle, which read as crowded. Clinicians do the clinical work; AI supercharges the admin."""
-    rows = []
-    for who, role, img, items in _DLN_ROWS:
-        stops = "".join(
-            f'<li class="dln-s" style="--i:{n}"><time>{t}</time><span class="dln-i i-{k}" aria-hidden="true"><svg viewBox="0 0 24 24">{_DLN_IC[k]}</svg></span>'
-            f'<span class="dln-l">{E(l)}</span></li>' for n, (t, (k, l)) in enumerate(zip(_DLN_TIMES, items)))
-        rows.append(f'<div class="dln-r"><div class="dln-who"><img src="{img}" alt="" width="88" height="88" loading="lazy" decoding="async">'
-                    f'<p><b>{who}</b><span>{role}</span></p></div><ol class="dln-t" aria-label="{who}’s day">{stops}</ol></div>')
-    return ('<section class="dln" aria-labelledby="dln-h"><div class="dln-c">'
-            '<div class="dln-hd"><p class="dln-eye">7 AM to 7 PM</p><h2 id="dln-h">A day at the clinic, with Arrow</h2>'
-            '<p>What Arrow takes care of for a clinician and for the front office. The clinical decisions stay with the clinician.</p></div>'
-            + "".join(rows) + '</div></section>')
+    """One patient, start to finish: Priya's visit as a scroll-driven timeline with a lane each for the provider,
+    the front desk and Arrow. Swimlanes on wide screens, a vertical list on iPad and iPhone."""
+    lanes = "".join(f'<span class="pj-lb ln-{k}" aria-hidden="true">{E(n)}</span><span class="pj-band ln-{k}" aria-hidden="true"></span>'
+                    for k, n in _PJ_LANES)
+    steps = "".join(
+        f'<li class="pj-s" style="--i:{i};grid-column:{i + 2}"><time>{E(t)}</time><span class="pj-dot" aria-hidden="true"></span><h3>{E(h)}</h3>'
+        + "".join(f'<p class="ln-{k}"><b>{E(n)}</b>{E(d[k])}</p>' for k, n in _PJ_LANES if k in d)
+        + '</li>' for i, (t, h, d) in enumerate(_PJ))
+    return ('<section class="dln pj" aria-labelledby="dln-h"><div class="dln-c">'
+            '<div class="dln-hd"><p class="dln-eye">One patient, start to finish</p><h2 id="dln-h">Priya’s visit, from first call to follow-up</h2>'
+            '<p>What Dr. Patel, the front desk and Arrow each do along the way. The clinical decisions stay with Dr. Patel, '
+            'who reviews and signs everything Arrow drafts.</p></div>'
+            '<div class="pj-card"><div class="pj-who"><img src="/img/faces/f-05.webp" alt="" width="64" height="64" loading="lazy" decoding="async">'
+            '<p><b>Priya Raman</b><span>New patient with headaches, Aetna</span></p></div>'
+            f'<ol class="pj-t" aria-label="Priya’s visit">{lanes}<span class="pj-line" aria-hidden="true"><i></i></span>{steps}</ol></div>'
+            '<p class="pj-note">Priya is a fictional patient.</p></div></section>')
 
 
 def cfo():
