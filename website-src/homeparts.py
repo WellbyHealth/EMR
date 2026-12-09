@@ -86,7 +86,7 @@ HZ_VIEWS = [
     ("visit", "Clinical hub", "Clinical hub: the SOAP note drafted from the visit, with diagnoses, orders and charges waiting for the clinician to confirm."),
     ("today", "Today", "Today: the morning briefing, what needs you, collections and the day’s schedule."),
     ("schedule", "Front desk hub", "Front desk hub: provider calendars with visits booked by your staff and by AI agents."),
-    ("inbox", "Patient inbox", "Patient inbox: calls, texts and portal messages on one timeline, with replies drafted for review."),
+    ("inbox", "Patient inbox", "Patient inbox: calls, texts and secure messages on one timeline, with replies drafted for review."),
     ("rcm", "Billing hub", "Billing hub: every claim from prior auth to paid, with fixes drafted for denials."),
     ("crm", "Marketing hub", "Marketing hub: recall campaigns and smart patient segments, with results for each."),
     ("finance", "CFO hub", "CFO hub: bank balances through Plaid, bills waiting for approval, and what moved since last month, from margin to the payer that paid less."),
@@ -130,9 +130,9 @@ TILES = [
      '<div class="tm tm-claims"><p class="hd">Claims ready to send</p>'
      + "".join(f'<p class="r" style="--i:{i}"><span>{n}</span><code>{c}</code><i>{CHK}</i></p>' for i, (n, c) in enumerate([("Mateo Reyes", "99204"), ("Yolanda Okafor", "99214"), ("Omar Murphy", "99213"), ("Rajesh Jablonski", "99395")]))
      + '<p class="tm-pill pos">4 clean · Sent</p></div>'),
-    ("t-stone", "Patient inbox", "Texts, calls, voicemail and portal messages on one timeline, with replies drafted for you to send.", "/platform/crm",
+    ("t-stone", "Patient inbox", "Texts, calls, voicemail and secure messages on one timeline, with replies drafted for you to send.", "/platform/crm",
      '<div class="tm tm-inbox"><p class="b in">Can I get a copy of my lab results?</p><div class="tm-draft"><p class="k">' + SPARK + 'Draft reply</p>'
-     '<p>Hi Rafael, your results are in the portal now. Dr. Lee added a note for you.</p><p class="tm-send">Send</p></div></div>'),
+     '<p>Hi Rafael, your results are ready. Tap the secure link to read Dr. Lee&rsquo;s note.</p><p class="tm-send">Send</p></div></div>'),
     ("t-sage", "Payments", "Tap to Pay on any phone at the front desk, card on file and text-to-pay links, posted to the right balance.", "/platform/payments",
      '<div class="tm tm-pay"><p class="amt">$40.00</p><p class="lbl">Copay · Mateo Reyes</p><p class="tap"><span></span>Hold near reader</p>'
      '<p class="tm-pill pos">' + CHK + 'Paid · Posted to his balance</p></div>'),

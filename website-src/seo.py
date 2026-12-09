@@ -201,7 +201,7 @@ def page_faq(brand, price):
         ],
         "/integrations": [
             (f"What does {brand} integrate with today?",
-             f"Stripe is connected for card payments. The scribe, patient portal, online and AI booking, Zocdoc bookings, supplement dispensary, payment links, reviews and bill pay are built into {brand} rather than integrated."),
+             f"Stripe is connected for card payments. The scribe, patient links, online and AI booking, Zocdoc bookings, supplement dispensary, payment links, reviews and bill pay are built into {brand} rather than integrated."),
             (f"Does {brand} connect to Quest, Labcorp or a clearinghouse?",
              "Not yet. Lab orders and results with Quest and Labcorp, and clearinghouse connectivity for claims, eligibility and remittances, are planned and not available today."),
             (f"Does {brand} support Surescripts and EPCS?",

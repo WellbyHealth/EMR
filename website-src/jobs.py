@@ -177,7 +177,7 @@ MODS = {  # module label, icon, link
     "payments": ("Payments", "dollar", "/platform/rcm"), "crm": ("Patient CRM", "send", "/platform/crm"),
     "schedule": ("Scheduling", "cal", "/platform/crm"), "charting": ("Charting", "pen", "/platform/ehr"),
     "results": ("Labs and results", "flask", "/platform/ehr"), "inventory": ("Inventory", "list", "/platform/ops-finance"),
-    "portal": ("Patient app", "msg", "/platform/crm"),
+    "portal": ("Patient links", "msg", "/platform/crm"),
 }
 
 def section(s):
@@ -233,7 +233,7 @@ JOBS["primary-care"] = dict(
                          [("b", "Tom Owens", "Seen Jan 22"), ("b", "Metformin 500 mg", "Filled Nov 27"), ("pill", "bad", "A1c 11 mo ago"), ("btn", "Needs visit")]])],
                      side=[("draft", "Text to Dan Ruiz", "Hi Dan, your atorvastatin refill is approved for 30 days. Your cholesterol check is due, so please book a quick visit this month. Reply BOOK and we'll send times.", ("Send with refill", "Edit"))])),
         dict(t="Chronic care minutes add up to a claim you review.", mod="billing",
-             p="For patients enrolled in chronic care management, every call, portal message and care plan update logs its minutes. When a patient passes 20 clinical staff minutes in the month, 99490 is queued on a claim for your review. Patients still short of the threshold show how many minutes they need.",
+             p="For patients enrolled in chronic care management, every call, secure message and care plan update logs its minutes. When a patient passes 20 clinical staff minutes in the month, 99490 is queued on a claim for your review. Patients still short of the threshold show how many minutes they need.",
              alt="Arrow's chronic care management list: minutes logged this month per patient, with 99490 ready for review when a patient reaches 20 minutes",
              ui=dict(nav="billing", title="Chronic care management", sub="December", tags=[("42 enrolled", "info"), ("31 at 20+ min", "ok")],
                      main=[("table", "", "", ["Patient", "Minutes this month", "Claim"], [
@@ -243,7 +243,7 @@ JOBS["primary-care"] = dict(
                          [("b", "Leonard Brooks", "J44.9, I10"), ("meter", 22, 20, "ok", "22 min"), ("pill", "ok", "99490 ready")],
                          [("b", "Grace Park", "I50.9, E11.9"), ("meter", 8, 20, "warn", "8 min · 12 to go"), ("pill", "warn", "Not yet")]], (), "ok")],
                      side=[("stats", [("Ready to bill", "31", "of 42 enrolled"), ("Est. this month", "$1,950", "99490 and 99439")]),
-                           ("rows", "Logged for Margaret Chen", "", [("Dec 2 · Care plan update", "6 min"), ("Dec 4 · Phone call", "5 min"), ("Dec 7 · Portal message", "3 min")])])),
+                           ("rows", "Logged for Margaret Chen", "", [("Dec 2 · Care plan update", "6 min"), ("Dec 4 · Phone call", "5 min"), ("Dec 7 · Secure message", "3 min")])])),
     ])
 
 JOBS["med-spa"] = dict(
@@ -337,16 +337,16 @@ JOBS["physical-therapy"] = dict(
                          [("b", "Caleb Murphy", "BCBS · plan-year limit"), ("meter", 18, 20, "warn", "18 of 20"), ("pill", "warn", "2 left")],
                          [("b", "Ingrid Rossi", "Medicare · KX tracked"), ("meter", 6, 12, "", "6 of 12"), ("pill", "ok", "On track")]])],
                      side=[("draft", "Auth request · Deborah Cohen", "Requesting 8 more visits after right TKA (Z47.1, Z96.651). LEFS improved from 22 to 49 over 11 visits; goals for stairs and community walking not yet met. Plan of care and visit 11 note attached.", ("Review and send", "Edit"))])),
-        dict(t="Home exercises in the patient's app, with what they did.", mod="portal",
+        dict(t="Home exercises by text link, with what they did.", mod="portal",
              p="Build the home program from your exercise library with sets, reps and a short video for each. Patients check exercises off in the Arrow app, and you see the week's completion on the chart before the next visit. Patients who stop coming get a text to rebook.",
              alt="A home exercise program in Arrow: exercises with sets and reps, and how many days this week the patient completed them",
-             ui=dict(nav="patients", crumb="Andre Silva's chart", title="Home exercise program", sub="Week 7", tags=[("Shared to patient app", "ok")],
+             ui=dict(nav="patients", crumb="Andre Silva's chart", title="Home exercise program", sub="Week 7", tags=[("Sent as a link", "ok")],
                      main=[("table", "", "", ["Exercise", "Dose", "This week"], [
                          [("b", "Quad sets"), "3 × 10, hold 5 s", ("meter", 6, 7, "ok", "6 of 7 days")],
                          [("b", "Heel slides"), "3 × 15", ("meter", 6, 7, "ok", "6 of 7 days")],
                          [("b", "Step-ups, 6 in"), "3 × 12", ("meter", 4, 7, "warn", "4 of 7 days")],
                          [("b", "Single-leg balance"), "3 × 30 s", ("meter", 5, 7, "", "5 of 7 days")]])],
-                     side=[("thread", "Andre Silva", [("in", "Step-ups still sting a bit on the way down. Normal?", "Mon 7:42 PM"), ("out", "Some soreness is expected. Keep the step at 6 inches and we'll look at it Thursday.", "Mon 8:05 PM · Jordan, PT")], "Patient app")])),
+                     side=[("thread", "Andre Silva", [("in", "Step-ups still sting a bit on the way down. Normal?", "Mon 7:42 PM"), ("out", "Some soreness is expected. Keep the step at 6 inches and we'll look at it Thursday.", "Mon 8:05 PM · Jordan, PT")], "Text")])),
     ])
 
 import jobs_more  # noqa: E402,F401  (adds the other specialties to JOBS)

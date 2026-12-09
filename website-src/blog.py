@@ -41,7 +41,7 @@ body=f"""
 <ul>
 <li><b>The clinical record:</b> notes, problems, medications, orders and results.</li>
 <li><b>The schedule:</b> providers, rooms, visit types, gaps and no-shows.</li>
-<li><b>Every conversation:</b> texts, calls, voicemails, emails and portal messages, threaded under each patient.</li>
+<li><b>Every conversation:</b> texts, calls, voicemails, emails and secure messages, threaded under each patient.</li>
 <li><b>The revenue cycle:</b> coverage, codes, claims, denials and patient balances.</li>
 <li><b>The business:</b> vendors, bills, spend, and revenue by provider and location.</li>
 <li><b>The practice's own rules:</b> templates, visit types, booking rules and who is allowed to see what.</li>
@@ -118,7 +118,7 @@ body=f"""
 <ul>
 <li><b>The visit flows forward.</b> The note is drafted, the clinician signs it, and the codes are already on the claim.</li>
 <li><b>The phone agent knows the patient.</b> It can see visit types, availability and the patient's history, so it can book the right appointment instead of taking a message.</li>
-<li><b>One inbox, one timeline.</b> Calls, texts, emails and portal messages sit under the patient alongside their visits and balance.</li>
+<li><b>One inbox, one timeline.</b> Calls, texts, emails and secure messages sit under the patient alongside their visits and balance.</li>
 <li><b>Rules live in one place.</b> Change a visit type or a deposit rule once, and every part of the system follows it.</li>
 <li><b>One agreement, one login.</b> One vendor, one BAA and one set of permissions to manage.</li>
 </ul>
@@ -514,7 +514,7 @@ body="""
 <li>One patient record that every part of the product reads and writes.</li>
 <li>One login and one permission model for the whole team.</li>
 <li>Codes from the note appear in the claim without re-entry.</li>
-<li>Texts, calls, portal messages and payments show up on the same patient timeline.</li>
+<li>Texts, calls, secure messages and payments show up on the same patient timeline.</li>
 <li>Financial data (bills, cards, payouts) sits next to clinical and revenue data, so you can ask questions across both.</li>
 </ul>
 
@@ -756,7 +756,7 @@ body="""
 <p>"Agentic" means the AI doesn't just answer questions. It takes actions within limits you set. In scheduling, that means three kinds of agents:</p>
 <ul>
 <li><b>Voice agents</b> that answer the practice phone line, around the clock, and can book, move or cancel appointments.</li>
-<li><b>Chat and text agents</b> that do the same over SMS, web chat and the patient portal.</li>
+<li><b>Chat and text agents</b> that do the same over SMS, web chat and secure patient links.</li>
 <li><b>Patients' own AI assistants.</b> More patients now ask a personal AI assistant to "book me a physical next week." Those assistants need a secure way to request and confirm appointments with your practice.</li>
 </ul>
 
@@ -840,7 +840,7 @@ body="""
 </ul>
 
 <h2>Put every message in one place</h2>
-<p>Compliance gets much easier when texts, calls, portal messages and campaigns live on one patient timeline with consent tracked automatically. See how <a href="/platform/crm">Arrow's patient CRM</a> handles unified messaging and compliant campaigns, or <a href="/try">try the inbox in the demo</a>.</p>
+<p>Compliance gets much easier when texts, calls, secure messages and campaigns live on one patient timeline with consent tracked automatically. See how <a href="/platform/crm">Arrow's patient CRM</a> handles unified messaging and compliant campaigns, or <a href="/try">try the inbox in the demo</a>.</p>
 <p class="small muted">This article is general information, not legal advice. Consult qualified counsel about HIPAA, TCPA and state rules for your campaigns.</p>
 """),
 dict(

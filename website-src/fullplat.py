@@ -72,10 +72,10 @@ TOOLS = {
   ("Referrals and faxes", "Faxes filed to the chart, referrals tracked to the consult note.", "fax", "/platform/ehr", False),
  ],
  "between": [
-  ("Patient app", "Messages, forms, results and payments in one place.", "portal", "/platform/crm", False),
+  ("Patient links", "Booking, intake, notes and payments by text. Nothing to download.", "portal", "/platform/crm", False),
   ("Recalls", "Patients who are due, reached on the channel they use.", "recall", "/platform/crm", False),
   ("Drafted replies", "Arrow writes the answer, your team sends it.", "spark", "/platform/crm", False),
-  ("Supplement protocols", "Plans sent from the chart and paid in the app.", "leaf", "/platform/dispensing", False),
+  ("Supplement protocols", "Plans sent from the chart and paid from a link.", "leaf", "/platform/dispensing", False),
   ("Auto-ship refills", "Repeat orders that ship on their own schedule.", "autoship", "/platform/dispensing", False),
   ("Reviews", "Happy patients asked for a review at the right time.", "star", "/platform/crm", False),
   ("Care plans and CCM", "Goals shared with the patient, care time counted toward CCM.", "careplan", "/platform/ehr", False),

@@ -54,7 +54,7 @@ def content_date(path, body, floor):
 CAT_SEO = {
     "ehr": ("AI EHR with ambient AI scribe", "An AI-native EHR with a built-in ambient scribe, specialty templates, e-prescribing, labs and orders, all on one patient record with billing and messaging."),
     "rcm": ("Medical billing and revenue cycle software", "Revenue cycle management built into the EHR: eligibility, AI coding, claim scrubbing, denial management, patient payments and online payments."),
-    "crm": ("Patient CRM, texting and unified inbox", "A HIPAA-compliant patient CRM with a unified inbox for texts, calls, voicemail and portal messages, plus compliant reactivation and recall campaigns."),
+    "crm": ("Patient CRM, texting and unified inbox", "A HIPAA-compliant patient CRM with a unified inbox for texts, calls, voicemail and secure messages, plus compliant reactivation and recall campaigns."),
     "dispensing": ("E-prescribing and supplement dispensing", "E-prescribing plus an integrated supplement and product dispensary with protocols, auto-ship and patient checkout, sent straight from the chart."),
     "ops-finance": ("Practice finance, AP and spend management", "Run the business side of your practice: vendor bills and AP, cards, banking, purchasing and reporting next to clinical and revenue data."),
     "ai-assistant": ("AI assistant and agentic scheduling", "An AI assistant that answers questions across the chart and the money, plus voice and chat agents that book, move and fill appointments around the clock."),
@@ -427,19 +427,19 @@ def home():
 CAT_FAQ = {
     "ehr": [("What is an ambient AI scribe?", "An ambient scribe listens to the visit, with the patient's consent, and drafts a structured note in your template. In Arrow it also suggests codes and queues orders, and the clinician reviews and signs everything."),
             ("Can I use my own templates?", "Yes. Arrow comes with templates for each specialty, and you can edit them or build your own. The scribe writes into whichever template the visit uses."),
-            ("Can I correct a note after I sign it?", "Yes, with an addendum. Signed notes are locked, so the original stays exactly as signed. The addendum is dated, carries your name, and shows in the patient app with the note."),
-            ("Can patients read their notes?", "Yes. Signed notes appear in the patient app as soon as you sign them. Notes you mark as psychotherapy notes are kept out of the app and out of record releases."),
+            ("Can I correct a note after I sign it?", "Yes, with an addendum. Signed notes are locked, so the original stays exactly as signed. The addendum is dated, carries your name, and reaches the patient with the note, through the same secure link."),
+            ("Can patients read their notes?", "Yes. As soon as you sign a note, the patient gets a secure link to read it on their phone, with nothing to download or log in to. Notes you mark as psychotherapy notes are never shared and stay out of record releases."),
             ("Which note formats does Arrow support?", "SOAP, APSO, annual physical, procedure, phone, telehealth, BIRP and DAP for therapy, and SBAR for handoffs. Switch formats on the draft and the scribe's content moves into the new sections."),
             ("Does Arrow use standard codes and FHIR?", "Diagnoses carry ICD-10 codes and services carry CPT codes on every note and claim. A FHIR API for sharing records with other systems is not available yet."),
-            ("Does the EHR include scheduling and a patient portal?", "Yes. Multi-provider scheduling, online booking, reminders and a patient portal are part of the EHR, on the same record as billing and messages.")],
+            ("Does the EHR include scheduling and patient self-service?", "Yes. Multi-provider scheduling, online booking and reminders are part of the EHR. Patients book, fill in intake, pay and read their notes from secure links sent by text or email, with no app to download, all on the same record as billing and messages.")],
     "rcm": [("Do I need separate billing software?", "No. Arrow builds the claim from the signed note, checks eligibility, scrubs the claim and tracks it to payment, so codes are never re-keyed into a second system."),
             ("How does Arrow handle denials?", "Each denial is sorted by reason with the note and claim side by side, and Arrow drafts the correction or appeal for your biller to review and send."),
-            ("Can patients pay online?", "Yes. Balances go out as a secure payment link in the patient app, and you can keep cards on file. Payment plans are coming soon.")],
+            ("Can patients pay online?", "Yes. Balances go out by text or email as a secure checkout link that opens in one tap and takes Apple Pay, Google Pay or a card. You can also keep cards on file. Payment plans are coming soon.")],
     "crm": [("What is a patient CRM?", "A patient CRM keeps every conversation and relationship detail on one timeline per patient, and helps you bring patients back with recalls and campaigns. In Arrow it shares the record with the chart and billing."),
-            ("Which channels land in the unified inbox?", "Texts, calls, voicemail, email, portal messages and internal notes, threaded under each patient."),
+            ("Which channels land in the unified inbox?", "Texts, calls, voicemail, email, secure messages and internal notes, threaded under each patient."),
             ("Are calls and texts live today?", "Yes. Calls, texts and voicemails run on real phone numbers, with two-way SMS, all threaded per patient in one inbox. The public demo still uses sample patients."),
             ("Are patient texts and campaigns HIPAA-aware?", "Campaigns track consent and opt-outs, and messages are designed to share only what's needed. A BAA is signed with every workspace.")],
-    "dispensing": [("Can I sell supplements from the chart?", "Yes. Recommend products or saved protocols from the visit, and the patient checks out in the patient app with auto-ship for refills."),
+    "dispensing": [("Can I sell supplements from the chart?", "Yes. Recommend products or saved protocols from the visit, and the patient checks out from a secure link with auto-ship for refills."),
             ("Does Arrow support e-prescribing?", "Arrow's prescribing screens sit in the chart with interaction checks. Connection to the Surescripts network is on the roadmap, and our integrations page shows its current status."),
             ("Are prescriptions checked before they are sent?", "Yes. Allergy and interaction checks run on every prescription before it leaves the practice, and an allergy conflict stops it from being sent.")],
     "ops-finance": [("Does Arrow replace my accounting software?", "No. Arrow handles bills, approvals, cards, budgets and reporting next to your clinical and revenue data. Sync with QuickBooks and Xero is on the roadmap."),
@@ -548,7 +548,7 @@ def features_page():
     from devices import laptop, phone
     def dev(kind, name):
         return laptop(name, "(max-width: 900px) 92vw, 680px") if kind == "lap" else phone(name, "(max-width: 600px) 46vw, 240px")
-    d = f"Every Arrow feature in one list: AI receptionist, inbox, scheduling, intake, ambient scribe, e-prescribing, labs, imaging, video visits, referrals and faxes, care plans and CCM, patient app, claims, payments, memberships, inventory, team and payroll, and practice finance."
+    d = f"Every Arrow feature in one list: AI receptionist, inbox, scheduling, intake, ambient scribe, e-prescribing, labs, imaging, video visits, referrals and faxes, care plans and CCM, secure patient links, claims, payments, memberships, inventory, team and payroll, and practice finance."
     page("/features", f"Medical practice software features | {BRAND}", features.page_body(dev, land, ctaband, lp), d,
          ld=[app_ld(BRAND, d, "/features", [i[1] for g in features.GROUPS for i in g[5]])], crumbs=[("Features", "/features")], priority=0.9)
 
@@ -695,8 +695,8 @@ def trial_page():
 PRICE = 249
 CHK = lp.si("check", "ok")
 INCLUDED = [("AI EHR and ambient scribe", "pen", "note", "Notes drafted while you talk. You review and sign."),
-            ("Patient CRM and inbox", "msg", "info", "Calls, texts and portal messages in one inbox, per patient."),
-            ("Patient portal and online booking", "person", "blue", "Patients book and message you without a phone call."),
+            ("Patient CRM and inbox", "msg", "info", "Calls, texts and secure messages in one inbox, per patient."),
+            ("Patient links and online booking", "person", "blue", "Patients book, pay and fill in intake from a text. No app to download."),
             ("Prescribing and dispensing", "pill", "med", "Prescribe from the chart and dispense from the same record."),
             ("Ops and finance", "bank", "ok", "Vendor bills, cards and budgets next to every visit."),
             ("AI assistant and chat agents", "spark", "blue", "Text and chat agents answer and book. You approve what they draft.")]

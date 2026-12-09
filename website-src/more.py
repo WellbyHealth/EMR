@@ -33,7 +33,7 @@ STACK = [
 INTEGRATIONS = [
     ("Built into Arrow", "built", [
         ("Ambient AI scribe", "Part of the EHR. No separate tool."), 
-        ("Patient portal", "Messages, forms, payments and records."), ("Online and AI booking", "Booking page, voice and chat agents."), ("Zocdoc and booking marketplaces", "Marketplace bookings land on your Arrow calendar."),
+        ("Patient links", "Booking, intake, payments and notes by text or email."), ("Online and AI booking", "Booking page, voice and chat agents."), ("Zocdoc and booking marketplaces", "Marketplace bookings land on your Arrow calendar."),
         ("Supplement dispensary", "Protocols, checkout and auto-ship."), ("Payments and payment links", "Cards on file, links and Tap to Pay on any phone."), ("Reviews and reputation", "Review requests after the visit, with your rating tracked."),
         ("Bill pay and cards", "AP, approvals, cards and budgets."), ("Booking API for AI assistants", "Authenticated booking for patients' own AI assistants (preview).")]),
     ("Labs and diagnostics", "planned", [("Quest Diagnostics", "Orders and results"), ("Labcorp", "Orders and results"), ("Specialty labs", "Functional and specialty panels"), ("Imaging centers", "Orders and reports")]),
@@ -57,7 +57,7 @@ STORIES = [
          after=["Deposits taken at booking by the AI agent", "Packages and remaining sessions on the patient record", "Inventory and vendor bills in the same place as sales"],
          quote="The front desk spends its time with clients instead of the phone.", who="Practice owner (illustrative)"),
     dict(slug="primary-care", practice="An eight-provider primary care group", where="Sample story", img="primary-care",
-         before=["Charting after hours", "Codes re-keyed into a separate billing system", "Five inboxes for calls, texts and portal messages"],
+         before=["Charting after hours", "Codes re-keyed into a separate billing system", "Five inboxes for calls, texts and secure messages"],
          after=["Notes drafted by the ambient scribe in the room", "Claims built from the signed note", "One inbox, threaded per patient"],
          quote="Our providers sign notes before they leave the room now.", who="Medical director (illustrative)"),
 ]
@@ -207,7 +207,7 @@ def chat_kb(BRAND, CATEGORIES, SPECIALTIES, POSTS):
         (["hipaa", "secure", "security", "baa", "privacy", "soc", "hitrust", "encrypt"], f"Yes. {BRAND} is live and HIPAA compliant. We sign a BAA with every practice, and every workspace gets encrypted HIPAA-eligible hosting, role-based access with audit logs, and two-step sign-in. It doesn't yet hold SOC 2 or HITRUST certification.", [("Security and HIPAA", "/security")]),
         (["scribe", "ambient", "note", "charting", "documentation", "dictation"], "The ambient AI scribe listens to the visit with consent, drafts the note in your specialty's format, suggests codes and queues orders. The clinician reviews and signs, and codes flow into the claim.", [("AI EHR", "/platform/ehr"), ("Scribe buyer's guide", "/blog/ambient-ai-scribe-buyers-guide")]),
         (["billing", "claim", "denial", "rcm", "insurance", "coding", "clearinghouse", "eligibility"], "Revenue cycle is built in: eligibility checks, AI-suggested codes from the note, claim scrubbing, denial management with draft appeals, and online payments for patient balances.", [("Revenue cycle", "/platform/rcm"), ("Denials checklist", "/blog/reduce-claim-denials-checklist")]),
-        (["text", "sms", "inbox", "message", "crm", "marketing", "campaign", "reactivat", "recall", "voicemail"], "Every text, call, voicemail and portal message lands in one inbox, threaded per patient. You can run compliant recall and reactivation campaigns with consent tracked.", [("Patient CRM", "/platform/crm")]),
+        (["text", "sms", "inbox", "message", "crm", "marketing", "campaign", "reactivat", "recall", "voicemail"], "Every text, call, voicemail and secure message lands in one inbox, threaded per patient. You can run compliant recall and reactivation campaigns with consent tracked.", [("Patient CRM", "/platform/crm")]),
         (["supplement", "fullscript", "dispens", "protocol", "retail", "product"], "You can send supplement protocols straight from the chart. Patients check out and can get auto-ship, all on the same record. No separate store needed.", [("Prescribing and dispensing", "/platform/dispensing")]),
         (["prescri", "erx", "e-prescrib", "pharmacy", "refill"], "E-prescribing is part of the platform, alongside dispensing, so refills and protocols live on the patient record.", [("Prescribing and dispensing", "/platform/dispensing")]),
         (["finance", "vendor", "bill pay", "ap", "accounts payable", "card", "expense", "budget", "inventory", "bank"], "The business side runs in the same place: vendor bills and approvals, cards and budgets, inventory and banking, next to your revenue.", [("Ops and finance", "/platform/ops-finance")]),
@@ -218,8 +218,8 @@ def chat_kb(BRAND, CATEGORIES, SPECIALTIES, POSTS):
         (["integrat", "lab", "quest", "labcorp", "quickbooks", "stripe", "api", "fhir"], "Much of what other platforms integrate is built in. Card payments run on Stripe. Lab, eRx network and accounting integrations are on the roadmap, and each one is labeled built in or planned.", [("Integrations", "/integrations")]),
         (["athena", "tebra", "kareo", "modmed", "drchrono", "elation", "simplepractice", "jane", "practice better", "sis", "eclinicalworks", "ecw", "epic", "nextgen", "practice fusion", "compare", "vs", "versus", "competitor", "alternative"], "Here are side-by-side comparisons with ModMed, athenahealth, eClinicalWorks, Epic, NextGen, Tebra, DrChrono, Elation, Practice Fusion, Jane, SimplePractice, Practice Better and SIS, from their own public pages, including where they are ahead today.", [("Versus", "/versus")]),
         (["save", "roi", "return", "worth it", "tools", "stack", "replace"], "Most practices run 15 or more tools. The ROI calculator adds up your current tools and time, and estimates what changes on one platform.", [("ROI calculator", "/roi"), ("Replace your stack", "/replace-your-stack")]),
-        (["telehealth", "video", "virtual"], "Telehealth video is built in, from the schedule and the patient portal.", [("Platform", "/platform")]),
-        (["mobile", "ipad", "app", "phone app", "tablet"], f"{BRAND} works on desktop, iPad and phone, so you can chart, message and approve bills from anywhere.", [("Try the demo", "/try")]),
+        (["telehealth", "video", "virtual"], "Telehealth video is built in. You start it from the schedule, and the patient joins from a text link in their browser, with no app to install.", [("Platform", "/platform")]),
+        (["mobile", "ipad", "app", "phone app", "tablet", "patient app", "portal"], f"{BRAND} works on desktop, iPad and phone, so you can chart, message and approve bills from anywhere. Patients don't need an app at all: booking, intake, payments and visit notes reach them as secure links by text or email.", [("Try the demo", "/try")]),
         (["who are you", "company", "founder", "about"], f"{BRAND} is the AI operating system for medical practices: one platform in place of the 15-tool stack practices run on today.", [("Company", "/company")]),
     ]
     spec = [s for s in SPECIALTIES]
