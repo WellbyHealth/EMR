@@ -1,6 +1,6 @@
 {
 "/": [
-"54e7374fbb402a46",
+"2158939c80d715d6",
 "2026-12-09"
 ],
 "/blog": [
@@ -260,7 +260,7 @@
 "2026-12-09"
 ],
 "/specialties/behavioral-health": [
-"ad4ddefc2c6f88bd",
+"484a07a95332fac1",
 "2026-12-09"
 ],
 "/specialties/cardiology": [
@@ -308,7 +308,7 @@
 "2026-12-09"
 ],
 "/specialties/geriatrics": [
-"7b9928bea57f38fb",
+"4476463f4ba04223",
 "2026-12-09"
 ],
 "/specialties/hormone-longevity": [
@@ -328,7 +328,7 @@
 "2026-12-09"
 ],
 "/specialties/naturopathy": [
-"4dd46b3fd0f7b6a7",
+"aacccf055a3d15a0",
 "2026-12-09"
 ],
 "/specialties/nephrology": [
@@ -336,15 +336,15 @@
 "2026-12-09"
 ],
 "/specialties/neurology": [
-"d21ef7d9bed7a920",
+"074992e82919d58b",
 "2026-12-09"
 ],
 "/specialties/nutrition": [
-"0f72a054bf3626d0",
+"1e3be958fd3fb081",
 "2026-12-09"
 ],
 "/specialties/oncology": [
-"aeed83b51a0eceb8",
+"153dee579b42dd93",
 "2026-12-09"
 ],
 "/specialties/ophthalmology": [
@@ -360,15 +360,15 @@
 "2026-12-09"
 ],
 "/specialties/pediatrics": [
-"330af442ca5daae3",
+"8b4e7d2388734a91",
 "2026-12-09"
 ],
 "/specialties/physical-therapy": [
-"d085201b19a072a6",
+"d4a149452ae364f2",
 "2026-12-09"
 ],
 "/specialties/plastic-surgery": [
-"59ce4925f8738353",
+"d605943f5a1bfb2b",
 "2026-12-09"
 ],
 "/specialties/podiatry": [
@@ -376,7 +376,7 @@
 "2026-12-09"
 ],
 "/specialties/primary-care": [
-"680fb053e4297e30",
+"e014e2b2980c4325",
 "2026-12-09"
 ],
 "/specialties/pulmonology": [
@@ -392,7 +392,7 @@
 "2026-12-09"
 ],
 "/specialties/speech-therapy": [
-"affc42895479f2fd",
+"28e605c5a10bfd6d",
 "2026-12-09"
 ],
 "/specialties/urgent-care": [
@@ -408,11 +408,11 @@
 "2026-12-09"
 ],
 "/specialties/weight-loss": [
-"a1d6fbfd49d54a35",
+"7f7d9deb96802590",
 "2026-12-09"
 ],
 "/specialties/womens-health": [
-"ea5a16412338b164",
+"0f0755d78500baac",
 "2026-12-09"
 ],
 "/switch": [
