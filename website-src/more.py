@@ -2,7 +2,7 @@
 security, sample customer stories and integrations. Called from build.py with its globals."""
 import json, re
 
-import compare
+import versus
 
 
 # --------------------------------------------------------------- the stack Arrow replaces
@@ -27,7 +27,7 @@ STACK = [
     ("Reporting and spreadsheets", "Exports, merges and dashboards", "ai-assistant", 0),
 ]
 
-# Comparisons live in compare.py.
+# Comparisons live in versus.py (data in compare.py). Old /compare URLs redirect to /versus.
 
 # --------------------------------------------------------------- integrations (status is honest: built in vs planned)
 INTEGRATIONS = [
@@ -119,7 +119,7 @@ def build(g):
     page("/replace-your-stack", f"Replace 15+ practice tools with one platform | {BRAND}", body, "See the 15+ tools a typical medical practice runs, from the EHR and clearinghouse to texting, dispensing and bill pay, and how Arrow replaces them with one platform.", crumbs=[("Replace your stack", "/replace-your-stack")], priority=0.8)
 
     # ---------------- comparisons (compare.py)
-    compare.build(g)
+    versus.build(g)
 
     # ---------------- security and HIPAA
     sec = [("BAA with every workspace", "We sign a Business Associate Agreement with every practice when its workspace is created, before any patient data is added."),
@@ -174,7 +174,7 @@ def chat_kb(BRAND, CATEGORIES, SPECIALTIES, POSTS):
         (["cash", "membership", "package", "med spa", "medspa", "deposit", "superbill", "self-pay"], "Cash-pay practices get memberships, packages, deposits, retail and superbills in one checkout, with remaining sessions on the patient record.", [("Med spa", "/specialties/med-spa"), ("Cash-pay guide", "/blog/cash-pay-clinic-memberships-packages-dispensing")]),
         (["stripe", "copay", "card on file", "payment link", "text to pay", "text-to-pay", "tap to pay", "contactless", "take payments", "patient payment", "credit card"], f"Patient payments in {BRAND} are powered by Stripe: copays at check-in, cards on file, payment links, memberships and packages, all posted to the visit. Tap to Pay on iPhone takes contactless payments at the desk. Live card processing for your practice and payment plans are coming soon.", [("Patient payments", "/platform/payments"), ("See pricing", "/pricing")]),
         (["integrat", "lab", "quest", "labcorp", "quickbooks", "stripe", "api", "fhir"], "Much of what other platforms integrate is built in. Card payments run on Stripe. Lab, eRx network and accounting integrations are on the roadmap, and each one is labeled built in or planned.", [("Integrations", "/integrations")]),
-        (["athena", "tebra", "kareo", "modmed", "drchrono", "elation", "simplepractice", "jane", "ona", "practice better", "sis", "compare", "vs", "versus", "competitor", "alternative"], "Here are side-by-side comparisons with athenahealth, Tebra, ModMed, DrChrono, Elation, SimplePractice, Jane, Practice Better, Ona and SIS, from their own public pages, including where they are ahead today.", [("Compare", "/compare")]),
+        (["athena", "tebra", "kareo", "modmed", "drchrono", "elation", "simplepractice", "jane", "ona", "practice better", "sis", "eclinicalworks", "ecw", "epic", "nextgen", "practice fusion", "compare", "vs", "versus", "competitor", "alternative"], "Here are side-by-side comparisons with ModMed, athenahealth, eClinicalWorks, Epic, NextGen, Tebra, DrChrono, Elation, Practice Fusion, Jane, SimplePractice, Practice Better, Ona and SIS, from their own public pages, including where they are ahead today.", [("Versus", "/versus")]),
         (["save", "roi", "return", "worth it", "tools", "stack", "replace"], "Most practices run 15 or more tools. The ROI calculator adds up your current tools and time, and estimates what changes on one platform.", [("ROI calculator", "/roi"), ("Replace your stack", "/replace-your-stack")]),
         (["telehealth", "video", "virtual"], "Telehealth video is built in, from the schedule and the patient portal.", [("Platform", "/platform")]),
         (["mobile", "ipad", "app", "phone app", "tablet"], f"{BRAND} works on desktop, iPad and phone, so you can chart, message and approve bills from anywhere.", [("Try the demo", "/try")]),

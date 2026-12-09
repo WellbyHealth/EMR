@@ -414,5 +414,65 @@
 "/trial": [
 "a18a6fd2264e2f4d",
 "2026-12-02"
+],
+"/versus": [
+"fad62ab6918544a3",
+"2026-12-09"
+],
+"/versus/athenahealth": [
+"aee7b659c4947359",
+"2026-12-09"
+],
+"/versus/drchrono": [
+"0e9486cef83066d7",
+"2026-12-09"
+],
+"/versus/eclinicalworks": [
+"fdbf311f4e2999da",
+"2026-12-09"
+],
+"/versus/elation": [
+"e57043497d959094",
+"2026-12-09"
+],
+"/versus/epic": [
+"fd1088424d5df5ee",
+"2026-12-09"
+],
+"/versus/jane": [
+"d16c14e0f9c33b1a",
+"2026-12-09"
+],
+"/versus/modmed": [
+"00ea36f9f56d6069",
+"2026-12-09"
+],
+"/versus/nextgen": [
+"50d33cb2d14ca71e",
+"2026-12-09"
+],
+"/versus/ona": [
+"fa3e3ef6937ceb4a",
+"2026-12-09"
+],
+"/versus/practice-better": [
+"dcd89cfdf2fe7766",
+"2026-12-09"
+],
+"/versus/practice-fusion": [
+"839328c655c4b187",
+"2026-12-09"
+],
+"/versus/simplepractice": [
+"539b024e751932be",
+"2026-12-09"
+],
+"/versus/sis": [
+"0a707a3b5607e36a",
+"2026-12-09"
+],
+"/versus/tebra": [
+"977c7c14f499e86e",
+"2026-12-09"
 ]
 }
