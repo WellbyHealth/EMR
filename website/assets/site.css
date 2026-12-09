@@ -2508,8 +2508,12 @@ background:radial-gradient(rgba(255,255,255,.22) 1px,transparent 1.3px) 0 0/22px
 .lyr-i{padding-top:56px}
 .lyr-t h3 b{font-size:32px}.lyr-t h3 span{font-size:19px}
 .lyr-t p{font-size:17px;margin-top:14px}
-.lyr-ph{aspect-ratio:auto;height:480px;margin-top:28px;border-radius:18px}
-.lyr-ph .shot.win{left:12%;top:28px;width:300px;max-height:none}
+.lyr-ph{aspect-ratio:16/11;margin-top:28px;border-radius:18px}
+.lyr-ph .shot.win{left:8%;top:9%;width:120%;max-height:none}
+}
+@media (max-width:600px){
+.lyr-ph{aspect-ratio:auto;height:480px}
+.lyr-ph .shot.win{left:12%;top:28px;width:300px}
 }
 .hx{padding:84px 16px 0;background:#fff}
 .hx-ann{margin:0 0 14px;text-align:center;font-size:15px}
@@ -4316,8 +4320,6 @@ font-family:inherit;color:#7A8094;transition:color .25s,border-color .25s}
 .hm{grid-template-columns:1fr}
 .hm-side{order:2}
 .hm-win{margin-top:0}
-.hm-pt{display:block;order:-1;margin:0;aspect-ratio:4/3}
-.hm-pt img{object-position:50% 24%}
 }
 @media (max-width:560px){.hq-btn .fb{flex:1 1 100%;justify-content:center}}
 .lyr-mob{display:none}
@@ -4434,6 +4436,13 @@ font-family:inherit;color:#7A8094;transition:color .25s,border-color .25s}
 .cs-note{padding:12px 14px}
 }
 @media (prefers-reduced-motion:reduce){.cs-play,.cs-out,.cs-steps li,.cs-steps li::after,.cs-wave{transition:none}.cs-c.on.talk .cs-wave i,.cs-c.got .cs-ok{animation:none}.cs-wave i{transform:none}}
+.cs-mid{overflow:hidden;gap:8px;padding-top:calc(var(--pw) * .03);padding-bottom:calc(var(--pw) * .03)}
+.cs-c:not(.on):not(.paused) .cs-wave,.cs-c:not(.on):not(.paused) .cs-cap{display:none}
+.cs-c.on .cs-mid,.cs-c.paused .cs-mid{justify-content:flex-start}
+.cs-wave{flex:0 0 auto;height:22px}
+.cs-play{flex:0 0 auto}
+.cs-cap{min-height:0;flex:0 1 auto}
+@media (max-width:900px),(max-height:960px){.cs-mid{gap:6px}.cs-wave{height:16px}.cs-wave i{height:calc(var(--h) * .6px)}.cs-cap span{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}}
 .cs-cta{flex-wrap:nowrap}.cs-cta .fb{white-space:nowrap;font-size:15px;padding:0 16px}
 @media (min-width:901px) and (max-height:860px){.cs-steps span{display:none}.cs-side{padding:26px 26px}.cs-kk{margin-top:20px}}
 @media (min-width:901px){.cs-panel{grid-template-columns:minmax(300px,400px) minmax(0,1fr)}}
