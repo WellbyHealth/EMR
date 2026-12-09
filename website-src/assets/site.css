@@ -5542,3 +5542,11 @@ img.acc-mark{background:none;padding:0;object-fit:cover}
 .lp.lp-fp{padding-left:0;padding-right:0}
 /* Partner artwork on /integrations (more.PARTNER_MARKS): official files, resized only */
 .ig-mark{display:block;align-self:flex-start;height:30px;width:auto;margin:2px 0 4px}.ig-mark.ig-sq{height:40px;margin:-3px 0 -1px -3px}
+/* Dec 9 (night), Yaniv: the play button "bumps up" when a call starts. The phone screen keeps one layout in every
+   state: the button sits in the same place, the wave and caption have their room reserved below it, and before a call
+   starts that room shows a quiet "Tap to listen". */
+.cs-mid,.cs-c.on .cs-mid,.cs-c.paused .cs-mid{justify-content:flex-start;padding-top:calc(var(--pw) * .05)}
+.cs-c:not(.on):not(.paused) .cs-wave{display:flex;visibility:hidden}
+.cs-c:not(.on):not(.paused) .cs-cap{display:block;text-align:center}
+.cs-c:not(.on):not(.paused) .cs-cap b{display:none}
+.cs-c:not(.on):not(.paused) .cs-cap::after{content:"Tap to listen";font-size:max(11.5px,calc(var(--pw) * .047));color:var(--ariya-mute)}
