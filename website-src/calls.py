@@ -350,8 +350,9 @@ SPEC_STRIP = {
     "behavioral-health": ("Session moved", "A client moves Thursday's session to Friday.", "Mon"),
 }
 # Dec 9, Yaniv: the home page shows four calls, one per kind of job: new patient booking (first), the refill, the
-# symptom that goes to a nurse, and the bill paid by text. /platform/ai-receptionist keeps all thirteen.
-HOME_PICK = (0, 1, 4, 3)
+# dental cleaning moved, and the bill paid by text. No symptom triage here (too clinical for the home page).
+# /platform/ai-receptionist keeps all thirteen.
+HOME_PICK = (0, 1, 8, 3)
 _PRAC = re.compile(r"^(.*?), this is Anna")
 
 def _strip_calls():
