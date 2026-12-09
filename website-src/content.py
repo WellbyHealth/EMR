@@ -78,12 +78,12 @@ CATEGORIES = [
     {
         "slug": "crm", "name": "Patient CRM", "short": "Every conversation, one timeline",
         "menu": "Unified inbox, re-engagement, compliant marketing",
-        "lead": "Texts, emails, calls, voicemails, portal messages and internal notes land in one inbox, threaded under each patient. Then Arrow helps you bring patients back.",
+        "lead": "Texts, emails, calls, voicemails, portal messages and internal notes land in one inbox, threaded under each patient. Then Arrow finds the patients who are due back, like a missed follow-up or a lapsed annual visit, and texts them open times.",
         "problem": "Front desks juggle five inboxes, and patients who miss a follow-up quietly never come back.",
         "features": [
             ("Unified inbox", "Text, email, calls, voicemail, portal messages and internal notes in one timeline per patient."),
             ("AI receptionist", "Answers calls and texts after hours, books visits and routes urgent questions."),
-            ("Patient re-engagement", "Recalls, lapsed-patient campaigns and care-gap reminders, sent automatically."),
+            ("Patient re-engagement", "Patients overdue for a follow-up, a screening or a refill get a text with open times, and the visit they pick lands on your schedule."),
             ("Compliant marketing", "HIPAA-aware email and SMS campaigns with consent tracking and opt-outs built in."),
             ("Reviews and reputation", "Ask happy patients for a review right after a good visit, and track your rating and replies in one place."),
             ("Intake and forms", "Digital intake, consents and questionnaires that write straight into the chart."),

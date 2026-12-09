@@ -208,20 +208,21 @@ _DLN_ROWS = [
 # Each step says what Dr. Patel, the front desk and Arrow do; clinicians decide, review and sign.
 _PJ_LANES = [("p", "Dr. Patel"), ("d", "Front desk"), ("a", "Arrow")]
 _PJ = [
-    ("Tue 7:12 AM", "She calls about headaches",
-     {"a": "Anna answers, checks her Aetna coverage and books Friday 10:15", "d": "Sees her on Friday’s schedule, nothing to chase"}),
+    ("Tue 7:12 AM", "She calls before the office opens",
+     {"a": "Anna answers, checks her Aetna benefits and books Friday 10:15", "d": "Finds her on Friday’s schedule, no voicemail to return"}),
     ("Thu 9:00 AM", "Before the visit",
      {"p": "Reads her history in a minute", "d": "Opens a chart that’s already complete", "a": "Texts her intake forms and a reminder"}),
     ("Fri 10:05 AM", "Check-in",
-     {"d": "Greets her by name", "a": "Rechecks coverage and collects the $25 copay"}),
+     {"d": "Greets her by name", "a": "Rechecks coverage, collects the $25 copay and saves her card"}),
     ("Fri 10:15 AM", "The exam",
      {"p": "Examines her, makes the diagnosis and decides the plan", "a": "The scribe drafts the note as they talk"}),
     ("Fri 10:40 AM", "Note and checkout",
      {"p": "Reviews, edits and signs the note and prescription", "d": "Nothing left to key in", "a": "Suggests codes, books her follow-up, texts a summary"}),
     ("Fri 2:00 PM", "The claim",
-     {"d": "Reviews it and submits in one click", "a": "Builds the claim from the signed note and checks it"}),
-    ("Two weeks later", "Follow-up",
-     {"p": "Reads her reply and decides next steps", "a": "Checks in on her headaches by text"}),
+     {"d": "Reviews it and submits in one click", "a": "Builds the claim from the signed note and scrubs it before it goes"}),
+    ("Two weeks later", "Paid and followed up",
+     {"p": "Reads her reply and decides next steps", "d": "Sees the visit paid in full",
+      "a": "Posts Aetna’s payment, charges her $18 balance to her card and checks in on her headaches"}),
 ]
 
 
