@@ -1493,3 +1493,9 @@ a, button, summary, label, select, [role="button"], [role="tab"] { -webkit-tap-h
   .fin-chg-i:first-child { padding-top: 2px }
   .fin-chg-i + .fin-chg-i { border-left: 0; border-top: 1px solid var(--line) }
 }
+
+/* Sample practice logos (PracticeLogo.tsx): the tile's rounded corners are in the SVG; a hairline lifts it off white */
+.pr-logo { display: block; flex: none; border-radius: 22.5%; box-shadow: 0 0 0 .5px rgba(26, 32, 53, .08) }
+.pp-top .pr-logo { margin-bottom: 4px }
+.lc-call .pr-logo { box-shadow: 0 6px 20px rgba(0, 0, 0, .35) }
+img.cc-mark { background: none }

@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useStore } from "@/lib/store";
 import { SPECIALTIES } from "@/lib/specialties";
+import { PracticeLogo } from "./PracticeLogo";
 import { date, money, time } from "@/lib/format";
 import { startCheckout, stripeStatus, verifySession, type StripeStatus } from "@/lib/pay-client";
 import { STEP_TITLE, back, book, callerName, checkCoverage, chooseProvider, chooseTime, companionPath, dueFor, finishIntake, findCall, goTo, opened, payBalance, slotsFor, stepsFor, visitFor } from "@/lib/companion";
@@ -63,7 +64,7 @@ export function CallCompanion({ id, embedded = false, autoplay = false }: { id: 
   return (
     <div className={`cc${embedded ? " cc-embed" : ""}`}>
       <header className="cc-top">
-        <span className="cc-mark" aria-hidden>{initials(data.practice)}</span>
+        <PracticeLogo name={data.practice} size={30} className="cc-mark" />
         <div className="cc-org"><b>{data.practice}</b><small>{l.kind === "pay" ? "Pay a balance" : l.kind === "intake" ? "Check in" : "Book a visit"}</small></div>
         <span className={`cc-live${live ? "" : " off"}`}>{live ? <><i aria-hidden />On a call with Anna</> : "Call ended"}</span>
       </header>

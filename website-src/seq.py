@@ -2,12 +2,13 @@
 then one product scene that turns into the next as you scroll. Each scene's title blurs in word by word.
 Phones and reduced motion get the scenes stacked, without the sticky scroll."""
 from html import escape as E
+import practices
 
 def words(t):
     return " ".join(f'<span class="w" style="--i:{i}">{E(x)}</span>' for i, x in enumerate(t.split()))
 
 def _phone_pay():
-    return '''<div class="sq-pay"><div class="sq-phone"><div class="sq-ph-top"><b>Maple Family Health</b><small>Text message · 11:48 pm</small></div>
+    return f'''<div class="sq-pay"><div class="sq-phone"><div class="sq-ph-top"><img class="sq-pmk" src="{practices.src("Maple Family Health")}" alt="" width="40" height="40"><b>Maple Family Health</b><small>Text message · 11:48 pm</small></div>
 <div class="sq-bub in">Can I move Thursday to earlier in the week?</div>
 <div class="sq-bub out">Tuesday at 9:40 am with Dr. Lee is open. Want it?</div>
 <div class="sq-bub in">Yes please</div>

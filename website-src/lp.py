@@ -5,6 +5,7 @@ Patient messages are scheduling only."""
 import html
 from devices import screen_img
 from brand import word_svg
+import practices
 from content import HEADLINE_LINES, SUBHEAD, HERO_SUB
 
 E = html.escape
@@ -88,7 +89,7 @@ IC = {  # small stroke icons for the app bar in the film
 def ic(n, on=False):
     return f'<i class="ni{" on" if on else ""}"><svg viewBox="0 0 20 20" aria-hidden="true">{IC[n]}</svg></i>'
 
-APPBAR = ('<div class="nw-bar"><span class="nw-logo">a</span><span class="nw-org"><b>Maple Family Health</b><small>Primary care</small></span>'
+APPBAR = ('<div class="nw-bar"><span class="nw-logo">a</span>' + practices.mark("Maple Family Health", "nw-pmk", 26) + '<span class="nw-org"><b>Maple Family Health</b><small>Primary care</small></span>'
           '<span class="nw-ics">' + ic("cal") + ic("doc", True) + ic("ppl") + ic("msg") + ic("grid") + '</span>'
           '<span class="nw-r">' + ic("bell") + '<span class="nw-av">SL</span></span></div>')
 

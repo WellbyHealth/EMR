@@ -1,5 +1,7 @@
 """'A quieter front desk': three bordered columns. Every patient message here is about scheduling."""
 
+import practices
+
 INBOX = '''<div class="fd-inbox">
 <div class="fd-m"><span class="fd-ch sms">Text</span><b>Maya Patel</b><p>Running about 15 minutes late, sorry!</p><em>Moved to 2:45 · sent</em></div>
 <div class="fd-m"><span class="fd-ch wa">WhatsApp</span><b>Luis Ortega</b><p>Can I bring my son to the same visit on Friday?</p><em>Draft ready for you</em></div>
@@ -25,7 +27,7 @@ STEPS = [("When booked", "Text", "Confirmation with time, address and parking"),
 def reminders():
     s = "".join(f'<li><small>{w}</small><span class="fd-tag">{c}</span><p>{t}</p></li>' for w, c, t in STEPS)
     return f'''<div class="fd-rem"><ol class="fd-seq">{s}</ol>
-<div class="fd-ph"><div class="fd-phs"><small>Elm Street Family Medicine</small>
+<div class="fd-ph"><div class="fd-phs"><small class="fd-who"><img src="{practices.src("Elm Street Family Medicine")}" alt="" width="28" height="28">Elm Street Family Medicine</small>
 <div class="fd-bb">Hi Dan, reminder: your visit with Dr. Lee is Tue Dec 8 at 9:40 am. Reply C to confirm or R to reschedule.</div>
 <div class="fd-bb me">C</div><div class="fd-bb">Thanks, you're confirmed. See you Tuesday.</div></div></div></div>'''
 

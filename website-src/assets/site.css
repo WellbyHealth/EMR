@@ -4946,3 +4946,10 @@ main .lbtn:hover,main .btn-cta:hover,.btn-cta:hover,.lbtn:hover,.fb-blue:hover{b
 .cs-nav{right:auto;left:calc(50% + 200px);transform:translateX(-50%)}
 .cs:not(.pin){--pw:260px}
 @media (max-width:900px){.cs-nav{left:50%}.cs:not(.pin){--pw:232px}}
+/* Sample practice logos (practices.py): the practice's own mark wherever its name is the caller ID, sender or workspace */
+.pmk{display:block;flex:none}
+.cs-pmk{width:calc(var(--pw) * .2);height:auto;margin:calc(var(--pw) * .03) 0 calc(var(--pw) * .02);box-shadow:0 4px 14px rgba(20,24,40,.14);border-radius:22.5%}
+img.acc-mark{background:none;padding:0;object-fit:cover}
+.nw-pmk{width:26px;height:26px;margin-left:2px}
+.sq-pmk{display:block;width:40px;height:40px;margin:0 auto 6px;border-radius:22.5%}
+.fd-who{display:flex;flex-direction:column;align-items:center;gap:4px}.fd-who img{width:28px;height:28px;border-radius:22.5%}
