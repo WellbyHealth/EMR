@@ -301,7 +301,7 @@ def shared_day():
             '<div class="vj-hd"><img src="/img/faces/f-04.webp" alt="" width="44" height="44" loading="lazy" decoding="async">'
             '<p><b>Emily Carter</b><span>New patient, headaches, Aetna</span></p></div>'
             f'<p class="vj-st"><span class="vj-lv">{_A_MARK}</span><span class="vj-sx">{status}</span></p>'
-            f'<ul class="vj-rl">{rows}</ul><p class="vj-ft">Every row filled in by Arrow</p></div></aside></div></div>'
+            f'<p class="vj-earl" hidden>{_CHK}<span></span></p><ul class="vj-rl">{rows}</ul><p class="vj-ft"><span>Every row filled in by Arrow</span><span class="vj-more" hidden></span></p></div></aside></div></div>'
             '</div></div></section>')
 
 
