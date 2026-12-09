@@ -1,7 +1,7 @@
 import { TAKE_FIXED_DEFAULT, TAKE_RATE_DEFAULT } from "./fees";
 import type { BankTxn, PracticeData } from "./types";
 
-// The bank side of Ops & finance. Statement lines come from Plaid (or sample data shaped like Plaid's), and each one is
+// The bank side of Finance. Statement lines come from Plaid (or sample data shaped like Plaid's), and each one is
 // reconciled against what Arrow already knows: Stripe payouts of patient payments, insurance deposits (ERA/EFT) of paid
 // claims, bills paid, card statements, and transfers between the practice's own accounts.
 
@@ -120,7 +120,8 @@ export function reconcile(d: PracticeData, txns = d.bankTxns ?? [], now = Date.n
   const payouts = expectedPayouts(d, now), eras = expectedEra(d, now);
   const usedP = new Set<Payout>(), usedE = new Set<EraDeposit>(), usedB = new Set<string>();
   const since = now - 45 * DAY;
-  const cardTotal = round(d.spend.filter((s) => new Date(s.at).getTime() > now - 30 * DAY).reduce((s, x) => s + x.amount, 0));
+  // The sample autopay pays off the Amex statement; Ramp and Brex settle from their own accounts.
+  const cardTotal = round(d.spend.filter((s) => (s.source ?? "amex") === "amex" && new Date(s.at).getTime() > now - 30 * DAY).reduce((s, x) => s + x.amount, 0));
   const out = new Map<string, Recon>();
   for (const t of txns) {
     const text = `${t.name} ${t.description ?? ""}`;
@@ -135,7 +136,7 @@ export function reconcile(d: PracticeData, txns = d.bankTxns ?? [], now = Date.n
       if (e) { usedE.add(e); r = { status: "matched", category: "Insurance deposits", match: `${e.payer === "Insurance" ? "Insurance" : e.payer} remit, ${e.claims} claim${e.claims === 1 ? "" : "s"} posted`, href: "/rcm" }; }
       else r = { status: "review", category: "Insurance deposits", hint: "Insurance money with no matching remit (ERA) yet" };
     } else if (t.amount < 0 && /card (auto)?pay|CREDIT_CARD_PAYMENT/i.test(`${text} ${t.pfc}`) && cardTotal > 0 && close(-t.amount, cardTotal)) {
-      r = { status: "matched", category: "Card payment", match: "Card statement, every charge in Card spend" };
+      r = { status: "matched", category: "Card payment", match: "Card statement, every Amex charge in Card spend" };
     } else if (t.amount < 0) {
       const b = d.bills.find((x) => !usedB.has(x.id) && x.status !== "needs approval" && new Date(x.due).getTime() > since && close(-t.amount, x.amount) && near(t.date, x.due, 4, 4) && (words(x.vendor).some((w) => text.toLowerCase().includes(w)) || text.includes(x.id)));
       if (b) { usedB.add(b.id); r = { status: "matched", category: b.category, match: `Bill ${b.id}${b.status === "scheduled" ? ", cleared the bank (mark paid)" : ""}`, href: "/finance" }; }

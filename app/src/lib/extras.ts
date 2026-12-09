@@ -5,6 +5,7 @@ import type {
   AuditEvent, CarePlan, CareTimeEntry, CcmEnrollment, Fax, ImagingOrder, JournalEntry, PracticeData, Referral, Role,
   StaffMember, StockLot, StockUse, TimeEntry,
 } from "./types";
+import { addFinanceConnections } from "./finconnect";
 
 const DAY = 86400000;
 
@@ -290,6 +291,8 @@ export function addExtras(d: PracticeData): PracticeData {
     ];
     d.audit = ev.map(([min, who, action, target], i): AuditEvent => ({ id: `au${i}`, at: iso(Date.now() - min * 60000), who, action, target, device: i % 3 ? "Mac · Safari" : "iPhone · Arrow app" }));
   }
+  // Finance: the payroll provider and card program behind the sample payroll bills and card spend.
+  addFinanceConnections(d);
   return d;
 }
 

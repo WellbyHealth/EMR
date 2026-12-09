@@ -1,4 +1,5 @@
 import { reconcile } from "./bankfeed";
+import { cardConnections, finProvider, nextPayroll, payrollConnection, pnl } from "./finconnect";
 import { SPECIALTIES } from "./specialties";
 import { date, isToday, money, time } from "./format";
 import type { PracticeData } from "./types";
@@ -69,6 +70,11 @@ export function snapshot(d: PracticeData): string {
     if (r.length) lines.push(`Bank feed (Plaid): ${r.length} lines in 30 days, ${r.filter(([, x]) => x.status !== "review").length} reconciled to payouts, remits and bills. Needs review: ${review.join("; ") || "none"}.`);
   }
   lines.push(`Bills: ${d.bills.map((b) => `${b.vendor} ${money(b.amount, true)} due ${date(b.due)} (${b.status})`).join("; ")}`);
-  lines.push(`Card spend last 12 txns ${money(sum(d.spend.map((s) => s.amount)), true)}, ${d.spend.filter((s) => !s.receipt).length} missing receipts.`);
+  const pl = pnl(d, 30);
+  const cards = cardConnections(d).map((c) => `${finProvider(c.provider).name}${c.mode === "sample" ? " (sample)" : ""}`).join(", ") || "none";
+  lines.push(`Card spend, 30 days: ${money(pl.cardTotal, true)} across ${cards}; by category ${pl.cards.map((c) => `${c.category} ${money(c.amount)}`).join(", ")}. ${d.spend.filter((s) => !s.receipt).length} charges missing receipts.`);
+  const pc = payrollConnection(d), np = nextPayroll(d);
+  lines.push(`Payroll (${pc ? `${finProvider(pc.provider).name}${pc.mode === "sample" ? ", sample" : ""}` : "not connected"}), 30 days: ${money(pl.payroll.total)} (wages ${money(pl.payroll.gross)}, employer taxes ${money(pl.payroll.employerTaxes)}, benefits ${money(pl.payroll.benefits)})${np ? `; next run ${date(np.checkDate)} ${money(np.gross + np.employerTaxes + np.benefits)}` : ""}.`);
+  lines.push(`P&L, 30 days: revenue ${money(pl.revenue)}, expenses ${money(pl.expenses)}, net ${money(pl.net)} (${pl.margin.toFixed(1)}% margin).`);
   return lines.join("\n");
 }
