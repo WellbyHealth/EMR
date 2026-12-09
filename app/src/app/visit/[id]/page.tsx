@@ -208,7 +208,7 @@ export default function Visit({ params }: { params: Promise<{ id: string }> }) {
     const history = [...(saved?.history ?? [{ at: draftedAt ? now : appt!.start, by: "Arrow scribe", what: `Drafted a ${FORMAT[tpl]} note from the visit conversation` }])];
     if (edited) history.push({ at: now, by: writerName, what: "Edited the draft" });
     if (signed && writer) history.push({ at: now, by: writerName, what: `Signed and sent to ${prov.name} for attestation and cosign` });
-    else if (signed) history.push({ at: now, by: prov.name, what: `Reviewed and signed${priv ? " as a private psychotherapy note" : ""}. The note is now locked.` });
+    else if (signed) history.push({ at: now, by: signatureName(prov), what: `Reviewed and signed${priv ? " as a private psychotherapy note" : ""}. The note is now locked.` });
     if (signed && handoffProblems.length) {
       const n = (st: ProblemStatus) => handoffProblems.filter((x) => probPick[x.code] === st).length;
       history.push({ at: now, by: writerName, what: `Reconciled the problem list for the handoff: ${n("active")} active, ${n("chronic")} chronic, ${n("resolved")} resolved` });
