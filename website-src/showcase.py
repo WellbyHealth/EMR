@@ -56,7 +56,7 @@ def showcase():
 <div class="uc-copy"><h3 class="uc-name">{c["tab"]}</h3><p class="uc-lead">{c["lead"]}</p></div><div class="uc-stage"><div class="uc-dev">{screen(UC_SHOT[c["key"]][0], "(max-width: 600px) 1px, (max-width: 900px) 92vw, 1000px")}</div><div class="uc-ph">{mscreen(UC_SHOT[c["key"]][1], "(max-width: 600px) 72vw, 1px")}</div><div class="uc-fl l">{c["left"]}</div></div></div>''' for c in cases)
     return f'''<section class="fsec usecases fuc ux-sec"><div class="wrap">
 <div class="uc ux" data-uc><div class="ux-head"><p class="tagpill"><span>See it work</span></p><h2 data-words>Eight jobs from a normal clinic day.</h2></div><div class="uc-tabs-wrap"><div class="uc-tabs" role="tablist" aria-label="Arrow workflows">{tabs}</div></div>{panels}</div>
-<p class="ux-note">Real Arrow screens with fictional sample data.</p>
+
 </div></section>'''
 
 # ---------------------------------------------------------------- platform layers + feature index
@@ -106,7 +106,7 @@ def layers(h2, lead, keys=None, cls="", photos=False):
                 f'<a href="/platform/{slug}">{more}<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 4l4 4-4 4"/></svg></a></div>'
                 + (f'<div class="lyr-ph">{land(i)}' if i == 0 or photos else '<div class="lyr-ph plain">') + f'{screen(LAYER_TAB[slug], "(max-width: 900px) 92vw, 1200px", "win")}</div></article>')
     return (f'<section class="lyr {cls}"><div class="lyr-w"><div class="lyr-h"><h2>{h2}</h2><p>{lead}</p></div>{out}'
-            f'<p class="lyr-note">Real Arrow screens with sample data.</p></div></section>')
+            f'</div></section>')
 
 def stack(h2, lead, keys=None, cls=""):
     """Product layers: a list on the left, the real screen for the chosen layer large on the right."""
@@ -122,4 +122,4 @@ def stack(h2, lead, keys=None, cls=""):
         shots += f'<div class="stk-s{" on" if on else ""}" data-i="{i}" aria-hidden="{"false" if on else "true"}">{screen(LAYER_TAB[slug], "(max-width: 900px) 92vw, 1100px", "win")}</div>'
     return (f'<section class="stk {cls}"><div class="stk-w" data-stack><div class="stk-l"><h2>{h2}</h2><p class="stk-lead">{lead}</p>'
             f'<div class="stk-list">{items}</div></div><div class="stk-r"><div class="stk-stage">{land(0)}{shots}</div>'
-            f'<p class="stk-note">Real Arrow screens with sample data.</p></div></div></section>')
+            f'</div></div></section>')
