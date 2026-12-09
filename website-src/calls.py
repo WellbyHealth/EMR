@@ -349,6 +349,9 @@ SPEC_STRIP = {
     "functional-medicine": ("Thyroid refill", "A patient asks for a refill before running low.", "Sun"),
     "behavioral-health": ("Session moved", "A client moves Thursday's session to Friday.", "Mon"),
 }
+# Dec 9, Yaniv: the home page shows four calls, one per kind of job: new patient booking (first), the refill, the
+# symptom that goes to a nurse, and the bill paid by text. /platform/ai-receptionist keeps all thirteen.
+HOME_PICK = (0, 1, 4, 3)
 _PRAC = re.compile(r"^(.*?), this is Anna")
 
 def _strip_calls():
@@ -367,10 +370,12 @@ def _strip_calls():
 SIG = '<svg viewBox="0 0 18 12" aria-hidden="true"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>'
 BAT = '<svg viewBox="0 0 27 13" aria-hidden="true"><rect x=".5" y=".5" width="23" height="12" rx="3.5" fill="none" stroke="currentColor" opacity=".4"/><rect x="2.5" y="2.5" width="19" height="8" rx="2"/><path d="M25 4.5v4a2 2 0 000-4z" opacity=".5"/></svg>'
 
-def strip(eyebrow="AI receptionist", h2="Every call answered.", mute="Booked on the same record.", link=("Meet the AI receptionist", "/platform/ai-receptionist"), sid="calls"):
+def strip(eyebrow="AI receptionist", h2="Every call answered.", mute="Booked on the same record.", link=("Meet the AI receptionist", "/platform/ai-receptionist"), sid="calls", pick=None):
     """All thirteen sample calls on a row of iPhones that slides sideways as the page scrolls (site.js pins it).
-    With reduced motion, or without script, it is a plain row you swipe or step through with the arrows."""
+    With reduced motion, or without script, it is a plain row you swipe or step through with the arrows.
+    `pick` lists which calls to show, by their place on the full strip (see HOME_PICK)."""
     calls = _strip_calls()
+    if pick: calls = [calls[k] for k in pick]
     data = json.dumps([dict(who=c["who"], mix=c["mix"], lines=[[w, st, _say(t), len(rest) > 0, c["cues"][k]] for k, (w, st, t, *rest) in enumerate(c["lines"])])
                        for c in calls], separators=(",", ":")).replace("</", "<\\/")
     steps = "".join(f'<li data-step="{i}"><b>{E(t)}</b><span>{E(d)}</span></li>' for i, (t, d) in enumerate(STEPS))
