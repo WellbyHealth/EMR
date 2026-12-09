@@ -7,7 +7,7 @@ import { useStore } from "@/lib/store";
 import { recordPayment } from "@/lib/ledger";
 import { shortLink } from "@/lib/links";
 import { SPECIALTIES } from "@/lib/specialties";
-import { date, money, time, uid } from "@/lib/format";
+import { date, money, signatureLine, signatureName, time, uid } from "@/lib/format";
 import { callAi } from "@/lib/ai-client";
 import { checkRx } from "@/lib/safety";
 import { charges as deriveCharges, observations, risks as deriveRisks } from "@/lib/visitInsights";
@@ -191,8 +191,8 @@ export default function Visit({ params }: { params: Promise<{ id: string }> }) {
     const sections = note!.sections.filter((s) => s.title !== "Orders").concat(orders.length ? [{ title: "Orders", body: orders.join("\n") }] : []);
     const history = [...(saved?.history ?? [{ at: draftedAt ? now : appt!.start, by: "Arrow scribe", what: `Drafted a ${FORMAT[tpl]} note from the visit conversation` }])];
     if (edited) history.push({ at: now, by: prov.name, what: "Edited the draft" });
-    if (signed) history.push({ at: now, by: prov.name, what: `Reviewed and signed${priv ? " as a private psychotherapy note" : ""}. The note is now locked.` });
-    return { id: saved?.id ?? uid("note"), date: appt!.start, providerId: appt!.providerId, visitType: appt!.type, apptId: appt!.id, sections, codes: note!.codes, signed, aiDrafted: true, format: FORMAT[tpl], ...(priv ? { private: true } : {}), history, ...(signed ? { signedAt: now, signedBy: prov.name } : {}) };
+    if (signed) history.push({ at: now, by: signatureName(prov), what: `Reviewed and signed${priv ? " as a private psychotherapy note" : ""}. The note is now locked.` });
+    return { id: saved?.id ?? uid("note"), date: appt!.start, providerId: appt!.providerId, visitType: appt!.type, apptId: appt!.id, sections, codes: note!.codes, signed, aiDrafted: true, format: FORMAT[tpl], ...(priv ? { private: true } : {}), history, ...(signed ? { signedAt: now, signedBy: signatureName(prov) } : {}) };
   }
 
   function saveDraft() {
@@ -602,7 +602,7 @@ export default function Visit({ params }: { params: Promise<{ id: string }> }) {
               </div>
             )}
             <div className="note-foot">
-              <span className="tiny muted">{locked ? `Signed by ${signedNote?.signedBy ?? prov.name}. Corrections go in an addendum on the chart.` : note ? "Changes are kept as you type" : ""}</span>
+              <span className="tiny muted">{locked ? `${signatureLine(signedNote?.signedBy ?? signatureName(prov), signedNote?.signedAt)}. Corrections go in an addendum on the chart.` : note ? "Changes are kept as you type" : ""}</span>
               {note && !locked && <button className="btn sm cta" onClick={sign}><Icon name="check" size={15} /> {canSign ? "Sign" : "Review and sign"}</button>}
             </div>
           </section>

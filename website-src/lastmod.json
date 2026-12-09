@@ -1,10 +1,10 @@
 {
 "/": [
-"11cebd9bd749f48a",
+"5a45718aa5e3b76f",
 "2026-12-09"
 ],
 "/blog": [
-"0cbe289465c8d9cb",
+"3c6cac44b4981f89",
 "2026-12-09"
 ],
 "/blog/agentic-scheduling-ai-agents-book-appointments": [
@@ -45,6 +45,10 @@
 ],
 "/blog/get-more-google-reviews-medical-practice-hipaa": [
 "ce6c08f25c33f23c",
+"2026-12-09"
+],
+"/blog/healthcare-payment-processing-inside-the-emr": [
+"1aa095b5d22bae7a",
 "2026-12-09"
 ],
 "/blog/hipaa-compliant-patient-texting-reactivation": [
@@ -171,6 +175,10 @@
 "7ba63d364f076164",
 "2026-12-02"
 ],
+"/documentation-standards": [
+"01dc7acbb41514cf",
+"2026-12-02"
+],
 "/features": [
 "7c6f3e3a6d2f4c59",
 "2026-12-09"
@@ -232,8 +240,8 @@
 "2026-12-02"
 ],
 "/security": [
-"6fb73cc79bf26097",
-"2026-12-02"
+"94140007b3948105",
+"2026-12-09"
 ],
 "/specialties": [
 "3253e5df192ba0dd",
