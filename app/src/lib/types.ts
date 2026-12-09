@@ -55,6 +55,12 @@ export interface VisitNote {
   signedBy?: string;
   /** Corrections after signing. A signed note is never edited in place. */
   addenda?: { at: string; by: string; text: string }[];
+  /** Note format, such as SOAP, APSO, BIRP, DAP or SBAR. */
+  format?: string;
+  /** Psychotherapy note: kept apart from the chart and never shown in the patient app. */
+  private?: boolean;
+  /** Who drafted, edited, signed and addended the note, in order. */
+  history?: { at: string; by: string; what: string }[];
 }
 
 export interface Rooming {
@@ -96,6 +102,8 @@ export interface Patient {
   lastVisit?: string;
   notes: VisitNote[];
   consentMarketing: boolean;
+  /** Structured chart: problem status, allergy reactions, med rec, immunizations, directives, consents. See chart.ts. */
+  chart?: import("./chart").ChartRecord;
 }
 
 export type ApptStatus = "scheduled" | "checked-in" | "in-room" | "done" | "no-show" | "cancelled";

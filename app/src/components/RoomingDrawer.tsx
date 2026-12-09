@@ -5,6 +5,7 @@ import { useStore } from "@/lib/store";
 import { room, vitalFields } from "@/lib/workflow";
 import type { Appointment } from "@/lib/types";
 import { Drawer } from "./ui";
+import { ensureChart } from "@/lib/chart";
 
 /** The MA's rooming step: room, reason for visit, vitals, and the med and allergy check, before the provider walks in. */
 export function RoomingDrawer({ appt, onClose, onDone }: { appt: Appointment; onClose: () => void; onDone?: () => void }) {
@@ -27,6 +28,8 @@ export function RoomingDrawer({ appt, onClose, onDone }: { appt: Appointment; on
       vitals: fields.map((l) => ({ label: l, value: vitals[l] ?? "" })).filter((v) => v.value.trim()),
       medsReviewed: meds, allergiesReviewed: allergies,
     }, roomName));
+    // The MA's med review counts as a reconciliation on the chart.
+    if (meds) update((d) => { const c = ensureChart(d, p.id); c.medRec = { at: new Date().toISOString(), by: `${ma} at rooming`, items: c.medRec.items.map((x) => (x.status === "unconfirmed" ? { ...x, status: "taking" } : x)) }; });
     toast(`${p.name} roomed in ${roomName}`);
     onDone?.();
     onClose();

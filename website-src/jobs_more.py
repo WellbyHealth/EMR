@@ -766,10 +766,10 @@ JOBS["acupuncture"] = dict(short="acupuncture", practice="Jade Acupuncture", kin
 
 JOBS["behavioral-health"] = dict(short="behavioral health", practice="Clearpath Behavioral Health", kind="Behavioral health", land=1, jobs=[
     job("Psychotherapy notes kept separate.", "ehr",
-        "Psychotherapy notes are stored apart from the medical record, with access limited to the clinician who wrote them. Progress notes, diagnoses and billing stay in the chart as usual.",
+        "Write the session in BIRP or DAP, and mark it as a psychotherapy note when it holds what was said in session. Arrow keeps it apart from the medical record, out of the patient app and out of record releases. Progress notes, diagnoses and billing stay in the chart as usual.",
         "A behavioral health chart in Arrow with psychotherapy notes kept separate from progress notes",
-        nav="patients", crumb="Olivia Stone's chart", title="Session notes", tags=[("Psychotherapy notes: you only", "ink")],
-        main=[("table", "", "", ["Note", "Date", "Who can see"], [[B("Progress note"), "Dec 4", "Care team"], [B("Psychotherapy note"), "Dec 4", P("ink", "Only you")], [B("Treatment plan"), "Nov 6", "Care team"]])]),
+        nav="patients", crumb="Olivia Stone's chart", title="Session notes", tags=[("Psychotherapy notes: private", "ink")],
+        main=[("table", "", "", ["Note", "Date", "In patient app"], [[B("Progress note, BIRP"), "Dec 4", "Yes, once signed"], [B("Psychotherapy note"), "Dec 4", P("ink", "Never")], [B("Treatment plan"), "Nov 6", "Yes"]])]),
     job("Recurring sessions, booked in a series.", "schedule",
         "Book weekly or every-other-week sessions as a series. Reminders go out before each, telehealth links are included, and a cancellation offers the slot to your waitlist.",
         "A recurring therapy session series in Arrow with reminders and telehealth links",

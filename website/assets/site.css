@@ -4688,3 +4688,4 @@ img.acc-mark{background:none;padding:0;object-fit:cover}
 .ds-g{display:flex;flex-direction:column;gap:8px;align-items:flex-start}.ds-g .pill{font-size:12px;padding:3px 10px}
 .ds-says{font-size:15px;color:var(--ink2)}.ds-arrow{font-size:16px;align-self:center}
 @media (max-width:760px){.ds-row{grid-template-columns:1fr;gap:12px;padding:18px}.ds-arrow{align-self:start}}
+.sx-grid4.cx3{grid-template-columns:repeat(3,minmax(0,1fr))}@media (max-width:900px){.sx-grid4.cx3{grid-template-columns:minmax(0,1fr)}}@media (max-width:760px){.sx-grid4.cx3 .sx-g{display:flex;flex-direction:column;gap:4px}}
