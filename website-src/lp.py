@@ -550,7 +550,7 @@ def newgrid(pg):
 # Hub names match the home hero tabs. Every feature listed is in the app today; icons are pgrid.I keys.
 IG = [("Clinical hub", "ehr", "scribe", "The scribe drafts the note. The clinician signs it.",
        [("Ambient scribe", "scribe"), ("E-prescribing", "erx"), ("Lab results", "labs")]),
-      ("Front desk hub", "crm", "agent", "Calls answered and visits booked, day and night.",
+      ("Front desk hub", "crm", "agent", "Calls answered and visits booked, nights and weekends too.",
        [("AI receptionist", "agent"), ("Online booking", "booking"), ("Texts", "sms")]),
       ("Marketing hub", "mkt", "recall", "Recalls, reviews and the patients worth a nudge.",
        [("Recall campaigns", "recall"), ("Reviews", "star"), ("Smart segments", "waitlist")]),
