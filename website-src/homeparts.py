@@ -19,45 +19,56 @@ def hero():
     tour: Arrow's modules listed on the left, the real app screen on the right. On wide screens the pair stays pinned and the
     scroll steps down the list, swapping the screen (a crossfade, no zoom or scaling, so screens stay sharp and Safari has
     nothing heavy to composite). Tapping a module jumps to it. Narrow screens get the screen with the list under it, tap to
-    switch; without JavaScript the first screen and the whole list still show."""
+    switch; without JavaScript the first screen and the whole list still show.
+    Then (Yaniv): group the modules ("like 3x3") and bring back the physician portrait. Three groups of three on the left, the
+    app in the middle and the portrait on the right; the row is wider than the headline (up to 1440px) to make room."""
     h1, sub = HZ_HEAD
     trio = '<span class="hz-trio" aria-label="EMR, RCM and CRM in one system"><span>EMR</span><i aria-hidden="true">+</i><span>RCM</span><i aria-hidden="true">+</i><span>CRM</span></span>'
-    n = len(HQ_MODULES)
-    items = "".join(
-        f'<li><button type="button" class="hm-i{" on" if i == 0 else ""}" data-i="{i}" aria-pressed="{"true" if i == 0 else "false"}">'
-        f'<span class="hm-n">{E(name)}</span><span class="hm-d"><span>{E(line)}</span></span></button></li>'
-        for i, (name, line, scr, phone) in enumerate(HQ_MODULES))
+    flat = [(g, m) for g, mods in HQ_MODULES for m in mods]
+    n = len(flat)
+    groups, i = [], 0
+    for g, mods in HQ_MODULES:
+        items = ""
+        for name, line, scr in mods:
+            items += (f'<li><button type="button" class="hm-i{" on" if i == 0 else ""}" data-i="{i}" aria-pressed="{"true" if i == 0 else "false"}">'
+                      f'<span class="hm-n">{E(name)}</span><span class="hm-d"><span>{E(line)}</span></span></button></li>')
+            i += 1
+        groups.append(f'<li class="hm-g"><p class="hm-gh">{E(g)}</p><ol class="hm-list">{items}</ol></li>')
     screens = "".join(
-        f'<div class="hm-s{" on" if i == 0 else ""}" data-i="{i}">'
-        f'{screen_img(scr, "web", "(max-width: 900px) 100vw, 1000px", eager=(i == 0))}</div>'
-        for i, (name, line, scr, phone) in enumerate(HQ_MODULES))
-    ph = next(i for i, m in enumerate(HQ_MODULES) if m[3])
-    phone = f'<div class="hm-ph" data-for="{ph}" aria-hidden="true">{screen_img(HQ_MODULES[ph][3], "m", "(max-width: 900px) 30vw, 240px")}</div>'
+        f'<div class="hm-s{" on" if j == 0 else ""}" data-i="{j}">'
+        f'{screen_img(scr, "web", "(max-width: 900px) 100vw, 900px", eager=(j == 0))}</div>'
+        for j, (g, (name, line, scr)) in enumerate(flat))
     return f"""<section class="hq" data-hq><div class="hq-w">
 <div class="hq-top"><h1 class="hq-h1">{E(h1)}</h1>
 <div class="hq-side"><p class="hq-cat">{E(POSITIONING)}{trio}</p><p class="hq-sub">{E(sub)}</p>
-<p class="hq-btn"><a class="fb fb-blue" href="/demo">Book a demo{ARROW}</a><a class="hq-link" href="/trial">Start 14-day free trial{ARROW}</a></p></div></div>
+<p class="hq-btn"><a class="fb fb-blue" href="/demo">Book a demo{ARROW}</a><a class="hq-link" href="/trial">Start 14-day free trial{ARROW}</a></p></div></div></div>
 <div class="hq-stage" data-hm style="--n:{n}"><div class="hm">
-<div class="hm-side"><p class="hm-k">Every module, one system</p><ol class="hm-list" aria-label="Arrow's modules">{items}</ol></div>
+<div class="hm-side"><ol class="hm-groups" aria-label="Arrow's modules">{"".join(groups)}</ol></div>
 <div class="hm-win"><div class="hm-bar"><i></i><i></i><i></i><span>app.runonarrow.com</span></div>
-<div class="hm-scr">{screens}</div>{phone}</div>
+<div class="hm-scr">{screens}</div></div>
+<figure class="hm-pt"><img src="/img/home/doctor-800.webp" srcset="/img/home/doctor-480.webp 480w, /img/home/doctor-800.webp 800w, /img/home/doctor-1200.webp 1200w" sizes="(max-width: 900px) 92vw, 300px" width="800" height="1067" alt="A doctor in a navy sweater and glasses, looking off to the side" fetchpriority="high"></figure>
 </div></div>
-</div></section>"""
+</section>"""
 
 
-# The module tour (Dec 9): name, one line, the desktop screen, and a phone screen for the patient app. Every line is
-# something the screen itself shows.
+# The module tour (Dec 9): three groups of three (Yaniv: "categorize those modules ... like 3x3"). Name, one line, and the
+# app screen. Every line is something the screen itself shows. The patient app is left out: patient experiences are links.
 HQ_MODULES = [
-    ("Charts", "Problems, allergies, medications and every visit, message and claim on one patient record.", "patient", None),
-    ("AI scribe", "The note drafts while you talk. You confirm each item and sign.", "visit", None),
-    ("Scheduling", "Staff, AI agents and online booking fill one calendar.", "schedule", None),
-    ("Inbox and AI receptionist", "Calls, texts, WhatsApp, email and portal messages in one inbox.", "inbox", None),
-    ("Billing and RCM", "Claims checked and submitted, with a fix drafted for every denial.", "rcm", None),
-    ("CRM and growth", "Campaigns that bring patients back, tied to the visits they book.", "crm", None),
-    ("Finance", "Bank accounts, bills and cash flow next to the revenue that pays for them.", "finance", None),
-    ("Owner view", "Revenue, margin and collections, one question at a time.", "owner", None),
-    ("Ask Anna", "Ask about patients, claims or the schedule and get answers from your own data.", "ask", None),
-    ("Patient app", "Patients book, message, pay and fill in intake from their phone.", "today", "portal"),
+    ("Clinical", [
+        ("Charts", "Problems, allergies, medications and every visit, message and claim on one patient record.", "patient"),
+        ("AI scribe", "The note drafts while you talk. You confirm each item and sign.", "visit"),
+        ("Ask Anna", "Ask about patients, claims or the schedule and get answers from your own data.", "ask"),
+    ]),
+    ("Front office", [
+        ("Scheduling", "Staff, AI agents and online booking fill one calendar.", "schedule"),
+        ("Inbox and AI receptionist", "Calls, texts, WhatsApp, email and portal messages in one inbox.", "inbox"),
+        ("CRM and growth", "Campaigns that bring patients back, tied to the visits they book.", "crm"),
+    ]),
+    ("Business", [
+        ("Billing and RCM", "Claims checked and submitted, with a fix drafted for every denial.", "rcm"),
+        ("Finance", "Bank accounts, card spend and bills next to the revenue that pays for them.", "finance"),
+        ("Owner view", "Revenue, margin and collections, one question at a time.", "owner"),
+    ]),
 ]
 
 
@@ -223,22 +234,48 @@ _PJ = [
 ]
 
 
+# What Arrow writes onto Emily's record at each step (Dec 9, Yaniv: make Arrow the visible hero).
+# (label, value) rows; the record fills in as the visitor scrolls, with a status line per step.
+_PJ_REC = [
+    [("Booked", "Fri 10:15 with Dr. Patel"), ("Benefits", "Aetna, in network, $25 copay")],
+    [("Intake forms", "Complete"), ("Reminder", "Texted")],
+    [("Eligibility", "Rechecked at check-in"), ("Copay", "$25 paid, card saved")],
+    [("Visit note", "Drafted by the scribe")],
+    [("Note and Rx", "Signed by Dr. Patel"), ("Follow-up", "Booked in two weeks")],
+    [("Claim", "Scrubbed and sent to Aetna")],
+    [("Aetna payment", "Posted"), ("Balance", "$18 charged to her card"), ("Check-in", "Her reply sent to Dr. Patel")],
+]
+_PJ_STATUS = ["Booked", "Ready for Friday", "Checked in", "In the exam room", "Signed and checked out", "Claim sent", "Paid in full"]
+_A_MARK = '<svg class="vj-a" viewBox="-1 -717 734 734" aria-hidden="true"><path fill="currentColor" d="M-1 0L316 -700L415 -700L733 0L628 0L345 -644L385 -644L102 0Z"/></svg>'
+_CHK = '<svg class="vj-ck" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 8.4l2.6 2.6L12 5.6"/></svg>'
+
+
 def shared_day():
-    """One patient, start to finish: Emily's visit as a scroll-driven timeline with a lane each for the provider,
-    the front desk and Arrow. Swimlanes on wide screens, a vertical list on iPad and iPhone."""
-    lanes = "".join(f'<span class="pj-lb ln-{k}" aria-hidden="true">{E(n)}</span><span class="pj-band ln-{k}" aria-hidden="true"></span>'
-                    for k, n in _PJ_LANES)
-    steps = "".join(
-        f'<li class="pj-s" style="--i:{i};grid-column:{i + 2}"><time>{E(t)}</time><span class="pj-dot" aria-hidden="true"></span><h3>{E(h)}</h3>'
-        + "".join(f'<p class="ln-{k}"><b>{E(n)}</b>{E(d[k])}</p>' for k, n in _PJ_LANES if k in d)
-        + '</li>' for i, (t, h, d) in enumerate(_PJ))
-    return ('<section class="dln pj" aria-labelledby="dln-h"><div class="dln-c">'
+    """Emily's visit (Dec 9, second pass): Arrow is the hero. Each step leads with what Arrow did, on a brand-blue card;
+    Dr. Patel and the front desk sit underneath in quiet type. On wide screens Emily's record sits beside the steps and
+    fills in as you scroll; on iPad and iPhone each step carries its own record rows. Clinicians decide and sign."""
+    people = {"p": "Dr. Patel", "d": "Front desk"}
+    steps = []
+    for i, (t, h, d) in enumerate(_PJ):
+        rec = "".join(f'<li>{_CHK}<span>{E(l)}</span><b>{E(v)}</b></li>' for l, v in _PJ_REC[i])
+        ppl = "".join(f'<li><b>{people[k]}</b>{E(d[k])}</li>' for k in ("p", "d") if k in d)
+        steps.append(
+            f'<li class="vj-s" data-i="{i}"><span class="vj-dot" aria-hidden="true"></span>'
+            f'<p class="vj-when"><time>{E(t)}</time></p><h3>{E(h)}</h3>'
+            f'<div class="vj-ar"><p class="vj-tag">{_A_MARK}Arrow</p><p class="vj-do">{E(d["a"])}</p><ul class="vj-rm">{rec}</ul></div>'
+            + (f'<ul class="vj-ppl">{ppl}</ul>' if ppl else '') + '</li>')
+    rows = "".join(f'<li data-s="{i}">{_CHK}<span>{E(l)}</span><b>{E(v)}</b></li>' for i, r in enumerate(_PJ_REC) for l, v in r)
+    status = "".join(f'<span data-s="{i}">{E(x)}</span>' for i, x in enumerate(_PJ_STATUS))
+    return ('<section class="dln vj" aria-labelledby="dln-h"><div class="dln-c">'
             '<div class="dln-hd"><p class="dln-eye">One patient, start to finish</p><h2 id="dln-h">Emily’s visit, from first call to follow-up</h2>'
-            '<p>What Dr. Patel, the front desk and Arrow each do along the way. The clinical decisions stay with Dr. Patel, '
-            'who reviews and signs everything Arrow drafts.</p></div>'
-            '<div class="pj-card"><div class="pj-who"><img src="/img/faces/f-04.webp" alt="" width="64" height="64" loading="lazy" decoding="async">'
-            '<p><b>Emily Carter</b><span>New patient with headaches, Aetna</span></p></div>'
-            f'<ol class="pj-t" aria-label="Emily’s visit">{lanes}<span class="pj-line" aria-hidden="true"><i></i></span>{steps}</ol></div>'
+            '<p>Everything in blue is Arrow. Dr. Patel makes every clinical decision and signs what Arrow drafts, '
+            'and the front desk gets its day back.</p></div>'
+            f'<div class="vj-w"><ol class="vj-t" aria-label="Emily’s visit">{"".join(steps)}</ol>'
+            '<aside class="vj-rec" aria-hidden="true"><div class="vj-card">'
+            '<div class="vj-hd"><img src="/img/faces/f-04.webp" alt="" width="52" height="52" loading="lazy" decoding="async">'
+            '<p><b>Emily Carter</b><span>New patient, headaches, Aetna</span></p></div>'
+            f'<p class="vj-st"><span class="vj-lv">{_A_MARK}</span><span class="vj-sx">{status}</span></p>'
+            f'<ul class="vj-rl">{rows}</ul><p class="vj-ft">Every row filled in by Arrow</p></div></aside></div>'
             '</div></section>')
 
 
