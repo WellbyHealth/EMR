@@ -179,3 +179,26 @@ input.in:focus, select.in:focus, textarea.in:focus, .top .search input:focus { o
 @media (prefers-reduced-transparency: reduce) {
   .side, .top, .tabbar, .scribe-bar { background: var(--bg-card); -webkit-backdrop-filter: none; backdrop-filter: none }
 }
+
+/* ── control alignment ───────────────────────────────────────────────────────────────
+   One height for every control that can sit in a row: buttons, pop-up buttons, text fields,
+   the toolbar search and the location picker. Small buttons have their own height, and a
+   field that shares a row with small buttons takes that height too, so a row never mixes
+   sizes. Mouse and trackpad: 34 / 30. Touch: 44 / 36 (44pt targets, per Apple's HIG). */
+:root { --ctl-h: 34px; --ctl-h-sm: 30px; --ctl-gap: 8px }
+@media (pointer: coarse) { :root { --ctl-h: 44px; --ctl-h-sm: 36px } }
+.btn { min-height: var(--ctl-h); gap: var(--ctl-gap); vertical-align: middle; line-height: 1.2 }
+.btn.sm { min-height: var(--ctl-h-sm) }
+.btn > svg { flex: none }
+input.in:not(textarea), select.in { min-height: var(--ctl-h) }
+/* a field in a row of small buttons matches them */
+.row:has(> .btn.sm) > select.in, .row:has(> .btn.sm) > input.in { min-height: var(--ctl-h-sm); padding-block: 4px }
+/* buttons that sit inline (in a table cell, a paragraph or a stack) keep a real gap and share a centre line */
+.stack > .btn + .btn { margin-top: 0; margin-inline-start: var(--ctl-gap) }
+td > .btn + .btn, p > .btn + .btn { margin-inline-start: 4px } /* plus the space between them in the markup: 8 */
+/* the toolbar: search, location and Ask Anna line up at one height */
+.top .search.cmdk-open, .top .site-pick, .top > .btn:not(.menu-btn) { height: var(--ctl-h); min-height: var(--ctl-h) }
+.top .site-pick { border: 0; background: var(--fill-3); color: var(--hig-ink2) }
+.top .site-pick select { min-height: 0; height: 100% }
+/* iPhone: the location name fits without the store glyph */
+@media (max-width: 640px) { .top .site-pick svg { display: none } .top .site-pick select { max-width: 136px } }

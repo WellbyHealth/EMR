@@ -3707,7 +3707,8 @@ h4,h3.h4{font-weight:600;letter-spacing:-.012em}
 .btn,.lbtn,.fb,main .btn,main .lbtn,.sx-ghost{border-radius:999px!important;font-weight:600;letter-spacing:-.016em;min-height:44px}
 main .lbtn,main .btn-cta,.sx-btns .lbtn,.btn-cta,.lbtn,.fb-blue{background:var(--ariya-action);border-color:var(--ariya-action);color:#fff;box-shadow:none}
 main .lbtn:hover,main .btn-cta:hover,.btn-cta:hover,.lbtn:hover,.fb-blue:hover{background:var(--ariya-action-hover);border-color:var(--ariya-action-hover)}
-.btn-ghost,.fb-white,main .btn-ghost,.sx-ghost,.lp-close .btn-ghost,.lp-close .lbtn.ol{background:var(--fill-3);border:0;box-shadow:none;color:var(--ariya-action)}
+/* ghost buttons keep a clear 1px border so they are exactly as tall as the filled button beside them */
+.btn-ghost,.fb-white,main .btn-ghost,.sx-ghost,.lp-close .btn-ghost,.lp-close .lbtn.ol{background:var(--fill-3);border:1px solid transparent;box-shadow:none;color:var(--ariya-action)}
 .btn-ghost:hover,.fb-white:hover,main .btn-ghost:hover,.sx-ghost:hover,.lp-close .btn-ghost:hover{background:var(--fill-2);box-shadow:none;color:var(--ariya-action)}
 .dark .btn-ghost,.ink .btn-ghost{background:rgba(255,255,255,.14);border:0;color:#fff}
 .hdr-cta .btn,.hdr-cta .btn-cta,.hdr-cta .signin{border-radius:999px!important;font-weight:600}
@@ -5025,9 +5026,10 @@ main .lbtn:hover,main .btn-cta:hover,.btn-cta:hover,.lbtn:hover,.fb-blue:hover{b
 .vx-h1{margin:0;font-family:var(--sys);font-size:clamp(44px,6vw,76px);line-height:1.02;letter-spacing:-.035em;font-weight:700;color:var(--ariya-ink)}
 .vx-pitch{margin:22px 0 0;max-width:560px;font-size:21px;line-height:1.45;color:var(--ariya-ink-2);text-wrap:pretty}
 .vx-pitch.c{margin-left:auto;margin-right:auto;max-width:660px}
-.vx-btns{display:flex;flex-wrap:wrap;align-items:center;gap:22px;margin:32px 0 0}
+.vx-btns{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:32px 0 0}
 .vx-hero-i .vx-btns{justify-content:center}
-.vx-btns .lbtn{border-radius:999px;height:48px;padding:0 22px 0 26px}
+.vx-btns .lbtn,.vx-btns .sx-ghost{border-radius:999px;height:48px;padding:0 22px 0 26px}
+.vx-btns .sx-ghost{padding:0 24px}
 .vx-card{position:relative;display:grid;grid-template-columns:1fr 1fr;border-radius:var(--r-panel,22px);background:#fff;box-shadow:0 0 0 1px var(--ariya-line),0 24px 60px -28px rgba(26,32,53,.28);overflow:hidden}
 .vx-side{padding:30px 28px 28px;display:flex;flex-direction:column;gap:14px}
 .vx-side.us{background:linear-gradient(170deg,var(--ariya-tint),#fff 85%)}
