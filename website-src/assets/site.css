@@ -4396,18 +4396,17 @@ main .lbtn:hover,main .btn-cta:hover,.btn-cta:hover,.lbtn:hover,.fb-blue:hover{b
   .dln-r+.dln-r{margin-top:0}
   .dln-l{font-size:15px}
 }
-/* Clinic day timelines: line draws 7 AM to 7 PM, moments appear as it passes (JS adds .dlnj only without reduced motion) */
+/* Clinic day timelines (Dec 9): scroll drives them. JS sets --L (line drawn) on the list, --k (shown) and --f (link to the
+   next moment drawn, stacked layout) on each moment. JS adds .dlnj only without reduced motion, so reduced motion stays static. */
 @media (prefers-reduced-motion:no-preference){
-  .dlnj .dln-s{z-index:1;opacity:0;transform:translateY(10px)}
-  .dlnj .dln-i{transform:scale(.6)}
-  .dlnj .dln-r.in .dln-s{opacity:1;transform:none;transition:opacity .8s ease,transform .9s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--d,0s) + var(--i) * var(--st,1.08s))}
-  .dlnj .dln-r.in .dln-i{transform:none;transition:transform .55s cubic-bezier(.34,1.56,.64,1);transition-delay:calc(var(--d,0s) + var(--i) * var(--st,1.08s))}
-  .dlnj .dln-r+.dln-r{--d:1s}
+  .dlnj .dln-s{z-index:1;opacity:var(--k,0);transform:translateY(calc((1 - var(--k,0)) * 12px))}
+  .dlnj .dln-i{transform:scale(calc(.6 + .4 * var(--k,0)))}
   @media (min-width:1000px){
-    .dlnj .dln-t::after{content:"";position:absolute;left:calc(100%/14);right:calc(100%/14);top:47px;height:2px;border-radius:2px;background:linear-gradient(90deg,#5B7BF0,#2E9BD6);transform-origin:left center;transform:scaleX(0)}
-    .dlnj .dln-r.in .dln-t::after{transform:scaleX(1);transition:transform 6.5s linear var(--d,0s)}
+    .dlnj .dln-t::after{content:"";position:absolute;left:calc(100%/14);right:calc(100%/14);top:47px;height:2px;border-radius:2px;background:linear-gradient(90deg,#5B7BF0,#2E9BD6);transform-origin:left center;transform:scaleX(var(--L,0))}
   }
-  @media (max-width:999px){.dlnj .dln-r{--st:.45s}.dlnj .dln-r+.dln-r{--d:0s}}
+  @media (max-width:999px){
+    .dlnj .dln-s:not(:last-child)::before{content:"";position:absolute;z-index:1;left:17px;top:36px;bottom:0;width:2px;background:linear-gradient(180deg,#5B7BF0,#2E9BD6);transform-origin:top center;transform:scaleY(var(--f,0))}
+  }
 }
 /* Old way vs Arrow as a slider (Dec 8): no pin, the slider drives --p; the whole section fits one Mac screen */
 .lp-sl{padding:clamp(48px,7vh,88px) 0}
