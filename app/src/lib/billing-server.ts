@@ -55,9 +55,9 @@ export async function planPrice(s: Stripe): Promise<string> {
   const found = await s.prices.list({ lookup_keys: [PLAN.lookupKey], active: true, limit: 1 });
   const existing = found.data[0];
   if (existing && existing.unit_amount === PLAN.perPractitioner * 100) return (priceId = existing.id);
-  // A price under the lookup key at an older amount (e.g. $149) is replaced automatically in test mode only.
-  // In live mode the existing price is kept until someone switches it on purpose (set STRIPE_PRICE_ID, or create the new price in Stripe).
-  if (existing && billingStatus().mode === "live") return (priceId = existing.id);
+  // A price under the lookup key at an older amount (e.g. $149) is replaced: a new price is created on the same product
+  // and the lookup key moves to it, so new signups pay the current price. Stripe prices can't change, so the old one
+  // stays active and existing subscriptions keep paying what they signed up at until someone moves them on purpose.
   const product = typeof existing?.product === "string" ? existing.product
     : (await s.products.create({ name: PLAN.name, description: "Arrow practice platform, per clinician", metadata: { arrow: "plan" } })).id;
   const price = await s.prices.create({
@@ -78,9 +78,19 @@ export async function portalConfiguration(s: Stripe): Promise<string> {
   if (portalConfig) return portalConfig;
   const list = await s.billingPortal.configurations.list({ active: true, limit: 20 });
   const mine = list.data.find((c) => c.metadata?.arrow === "portal");
-  if (mine) return (portalConfig = mine.id);
   const price = await planPrice(s);
   const product = (await s.prices.retrieve(price)).product as string;
+  if (mine) {
+    // Keep every plan price in the portal, so customers on an older price can still change seats.
+    const listed = mine.features.subscription_update.products ?? [];
+    const prices = listed.find((x) => x.product === product)?.prices ?? [];
+    if (!prices.includes(price)) {
+      await s.billingPortal.configurations.update(mine.id, {
+        features: { subscription_update: { enabled: true, default_allowed_updates: ["quantity"], proration_behavior: "create_prorations", products: [...listed.filter((x) => x.product !== product).map((x) => ({ product: x.product, prices: x.prices })), { product, prices: [...prices, price] }] } },
+      });
+    }
+    return (portalConfig = mine.id);
+  }
   const cfg = await s.billingPortal.configurations.create({
     metadata: { arrow: "portal" },
     business_profile: { headline: "Manage your Arrow subscription" },
