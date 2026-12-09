@@ -1,6 +1,6 @@
 {
 "/": [
-"88ed426666e8a83a",
+"5ffba01ee2dd28a1",
 "2026-12-09"
 ],
 "/blog": [
@@ -176,7 +176,7 @@
 "2026-12-08"
 ],
 "/platform": [
-"6efdaaecfd7599bb",
+"450d4f18ed856f82",
 "2026-12-09"
 ],
 "/platform/ai-assistant": [
@@ -184,7 +184,7 @@
 "2026-12-09"
 ],
 "/platform/ai-receptionist": [
-"e1ebefb005e2bb25",
+"2bfdb95ec1b879bd",
 "2026-12-09"
 ],
 "/platform/crm": [
@@ -196,7 +196,7 @@
 "2026-12-09"
 ],
 "/platform/ehr": [
-"47325ff5114191d3",
+"1018b0a781203b5f",
 "2026-12-09"
 ],
 "/platform/ops-finance": [
@@ -204,11 +204,11 @@
 "2026-12-09"
 ],
 "/platform/payments": [
-"ea4bad5a2b263dc6",
+"3c87227d17957810",
 "2026-12-09"
 ],
 "/platform/rcm": [
-"3698673540102480",
+"171debee963cb561",
 "2026-12-09"
 ],
 "/pricing": [
@@ -248,7 +248,7 @@
 "2026-12-09"
 ],
 "/specialties/behavioral-health": [
-"58f56a643a4d3577",
+"9e5cfc2fea4edb00",
 "2026-12-09"
 ],
 "/specialties/cardiology": [
@@ -264,11 +264,11 @@
 "2026-12-09"
 ],
 "/specialties/dental": [
-"6bde86227b992914",
+"f731d65dcc27a172",
 "2026-12-09"
 ],
 "/specialties/dermatology": [
-"5ef9f06a2678ebd9",
+"583daf052392555b",
 "2026-12-09"
 ],
 "/specialties/endocrinology": [
@@ -288,7 +288,7 @@
 "2026-12-09"
 ],
 "/specialties/functional-medicine": [
-"02f5e405acb826bb",
+"0a5be6f48c212f15",
 "2026-12-09"
 ],
 "/specialties/gastroenterology": [
@@ -312,7 +312,7 @@
 "2026-12-09"
 ],
 "/specialties/med-spa": [
-"7a2c538a1da030ef",
+"a17eaf30564c2559",
 "2026-12-09"
 ],
 "/specialties/naturopathy": [
@@ -340,7 +340,7 @@
 "2026-12-09"
 ],
 "/specialties/orthopedics": [
-"efc0c9e6ae65163d",
+"91f941944853396c",
 "2026-12-09"
 ],
 "/specialties/pain-management": [
@@ -348,7 +348,7 @@
 "2026-12-09"
 ],
 "/specialties/pediatrics": [
-"c1e6fb33f508074f",
+"7d6b5ef89e60140e",
 "2026-12-09"
 ],
 "/specialties/physical-therapy": [
@@ -364,7 +364,7 @@
 "2026-12-09"
 ],
 "/specialties/primary-care": [
-"1a83a83bff15e146",
+"dcf678be94e9d80f",
 "2026-12-09"
 ],
 "/specialties/pulmonology": [
