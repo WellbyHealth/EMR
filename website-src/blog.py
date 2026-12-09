@@ -1244,3 +1244,7 @@ body="""
 <p>When charting, billing, messaging and spending live in one system, the dashboard builds itself. Arrow AI shows a live P&L by provider and location, and its AI assistant answers plain-language questions across patients, schedule, claims, payments and spend, like "which visit types had the most denials last month?" See <a href="/platform/ops-finance">operations and finance</a> or <a href="/try">open the owner view in the demo</a>.</p>
 """),
 ]
+
+# Dec 9 batch: eligibility, A/R, scribes, AI receptionist, missed calls, reviews, overhead, credentialing
+from blog_dec9 import POSTS as _DEC9
+POSTS += _DEC9
