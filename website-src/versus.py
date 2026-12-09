@@ -107,12 +107,14 @@ PITCH = {
  "sis": "SIS runs the surgery center. Arrow runs the clinic and the surgery center on one record.",
 }
 
+HIDDEN = {"ona"}  # Dec 9, Yaniv: Ona page off for now. Its data stays in compare.py and M below.
 ALL = []
 for c in OLD:
+    if c["slug"] in HIDDEN: continue
     ALL.append(dict(c, checked=compare.CHECKED, pitch=PITCH[c["slug"]]))
 ALL += NEW
 ORDER = ["modmed", "athenahealth", "eclinicalworks", "epic", "nextgen", "tebra", "drchrono", "elation", "practice-fusion", "jane",
-         "simplepractice", "practice-better", "ona", "sis"]
+         "simplepractice", "practice-better", "sis"]
 ALL.sort(key=lambda c: ORDER.index(c["slug"]))
 BY = {c["slug"]: c for c in ALL}
 

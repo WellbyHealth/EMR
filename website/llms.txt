@@ -88,7 +88,7 @@ Arrow AI (formerly ARIYA) is the AI operating system for independent medical pra
 
 ## Comparisons
 
-- [Arrow AI vs ModMed, athenahealth, Epic and more](https://runonarrow.com/versus): Arrow AI compared with ModMed, athenahealth, eClinicalWorks, Epic, NextGen, Tebra, DrChrono, Elation Health, Practice Fusion, Jane, SimplePractice, Practice Better, Ona and SIS: price, AI scribe, AI receptionist and billing, from each vendor's own pages.
+- [Arrow AI vs ModMed, athenahealth, Epic and more](https://runonarrow.com/versus): Arrow AI compared with ModMed, athenahealth, eClinicalWorks, Epic, NextGen, Tebra, DrChrono, Elation Health, Practice Fusion, Jane, SimplePractice, Practice Better and SIS: price, AI scribe, AI receptionist and billing, from each vendor's own pages.
 - [Arrow AI vs ModMed: the ModMed alternative](https://runonarrow.com/versus/modmed): Arrow AI vs ModMed: price, AI scribe, AI receptionist, payments and billing side by side, from ModMed's own pages. Plus where ModMed is ahead today.
 - [Arrow AI vs athenahealth: the athenahealth alternative](https://runonarrow.com/versus/athenahealth): Arrow AI vs athenahealth: price, AI scribe, AI receptionist, payments and billing side by side, from athenahealth's own pages. Plus where athenahealth is ahead today.
 - [Arrow AI vs eClinicalWorks: the eClinicalWorks alternative](https://runonarrow.com/versus/eclinicalworks): Arrow AI vs eClinicalWorks: price, AI scribe, AI receptionist, payments and billing side by side, from eClinicalWorks's own pages. Plus where eClinicalWorks is ahead today.
@@ -101,7 +101,6 @@ Arrow AI (formerly ARIYA) is the AI operating system for independent medical pra
 - [Arrow AI vs Jane: the Jane alternative](https://runonarrow.com/versus/jane): Arrow AI vs Jane: price, AI scribe, AI receptionist, payments and billing side by side, from Jane's own pages. Plus where Jane is ahead today.
 - [Arrow AI vs SimplePractice: the SimplePractice alternative](https://runonarrow.com/versus/simplepractice): Arrow AI vs SimplePractice: price, AI scribe, AI receptionist, payments and billing side by side, from SimplePractice's own pages. Plus where SimplePractice is ahead today.
 - [Arrow AI vs Practice Better: the Practice Better alternative](https://runonarrow.com/versus/practice-better): Arrow AI vs Practice Better: price, AI scribe, AI receptionist, payments and billing side by side, from Practice Better's own pages. Plus where Practice Better is ahead today.
-- [Arrow AI vs Ona: the Ona alternative](https://runonarrow.com/versus/ona): Arrow AI vs Ona: price, AI scribe, AI receptionist, payments and billing side by side, from Ona's own pages. Plus where Ona is ahead today.
 - [Arrow AI vs SIS: the SIS alternative](https://runonarrow.com/versus/sis): Arrow AI vs SIS: price, AI scribe, AI receptionist, payments and billing side by side, from SIS's own pages. Plus where SIS is ahead today.
 
 ## Guides
