@@ -180,8 +180,8 @@
 "2026-12-02"
 ],
 "/platform": [
-"9bf98fa052ff97a4",
-"2026-12-02"
+"c3278c43d0fe09d1",
+"2026-12-09"
 ],
 "/platform/ai-assistant": [
 "16ad4d05c3bd669a",
@@ -420,35 +420,35 @@
 "2026-12-09"
 ],
 "/versus/athenahealth": [
-"e7446802a5f5b436",
+"8a65a97312f03b66",
 "2026-12-09"
 ],
 "/versus/drchrono": [
-"f8fa69740b887124",
+"26d5e278006101aa",
 "2026-12-09"
 ],
 "/versus/eclinicalworks": [
-"0cf33448f80ab438",
+"dd6e3220388a4646",
 "2026-12-09"
 ],
 "/versus/elation": [
-"3472e9874a0b4ab6",
+"67c449b5e6d5dc15",
 "2026-12-09"
 ],
 "/versus/epic": [
-"ddf3d4dfd046fff6",
+"467a3e4fe8248093",
 "2026-12-09"
 ],
 "/versus/jane": [
-"70c5c898f6f40d28",
+"2184f0b012882fc2",
 "2026-12-09"
 ],
 "/versus/modmed": [
-"b8b2487011127a1b",
+"ed2a6b2e9ae389e0",
 "2026-12-09"
 ],
 "/versus/nextgen": [
-"39261677853658ef",
+"c29492d670bd1c47",
 "2026-12-09"
 ],
 "/versus/ona": [
@@ -456,23 +456,23 @@
 "2026-12-09"
 ],
 "/versus/practice-better": [
-"c6d8b8917bf4a1bd",
+"ee08bbfeb2f39ccd",
 "2026-12-09"
 ],
 "/versus/practice-fusion": [
-"32fc4c3e581e72d0",
+"99d9d9bfe94df575",
 "2026-12-09"
 ],
 "/versus/simplepractice": [
-"c750756ff8f7d537",
+"2ccddcc76a6a9aac",
 "2026-12-09"
 ],
 "/versus/sis": [
-"6a98d4aa4da3076f",
+"ba6405433fb922d2",
 "2026-12-09"
 ],
 "/versus/tebra": [
-"1d60547328fe8c24",
+"e7f2f7932f0e9279",
 "2026-12-09"
 ]
 }

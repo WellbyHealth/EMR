@@ -224,7 +224,7 @@ def build(g):
         hero = f'''<section class="vx-hero"><div class="vx-hw">
 <div class="vx-hl"><p class="sx-eye"><a href="/versus">Versus</a><span>/</span>{BRAND} vs {n}</p>
 <h1 class="vx-h1">{BRAND} vs {n}</h1><p class="vx-pitch">{E(c["pitch"])}</p>{btns()}</div>
-<div class="vx-card" aria-label="Price at a glance"><div class="vx-side us"><p class="vx-who"><img src="/assets/favicon.svg" width="28" height="28" alt="">{BRAND}</p>
+<div class="vx-card" aria-label="Price at a glance"><div class="vx-side us"><p class="vx-who"><img src="/assets/mark-a.svg" width="28" height="28" alt="">{BRAND}</p>
 <p class="vx-big">$149<small>per practitioner a month</small></p><ul><li>{chk}AI scribe included</li><li>{chk}Staff who don't sign notes are free</li><li>{chk}Free migration, 14-day trial</li></ul></div>
 <span class="vx-vs" aria-hidden="true">vs</span>
 <div class="vx-side"><p class="vx-who"><span class="vx-av" aria-hidden="true">{E(c["name"][0])}</span>{n}</p>

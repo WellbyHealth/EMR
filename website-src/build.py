@@ -4,6 +4,7 @@ Usage: python3 build.py OUT_DIR
 import html, json, os, re, shutil, sys, datetime
 from content import BRAND, HEADLINE, KICKER, SUBHEAD, TAGLINE, POSITIONING, OFFERS, CATEGORIES, SPECIALTIES, GROUPS
 import ui
+import brand
 from brand import logo_html, icon_svg, draw_icon, draw_word, FAVICON_SVG, LOGO_SVG, word_svg
 from blog import POSTS
 import blog_art
@@ -295,7 +296,7 @@ def page(path, title, body, desc=SUBHEAD, ld=None, crumbs=None, image=None, og_t
 <meta name="theme-color" content="#F6F8FC"><link rel="alternate" type="application/rss+xml" title="{BRAND} blog" href="/blog/rss.xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
-<link rel="stylesheet" href="/assets/tokens.css?v={V('tokens.css')}"><link rel="stylesheet" href="/assets/site.css?v={V('site.css')}"><link rel="stylesheet" href="/assets/system.css?v={V('system.css')}"><link rel="stylesheet" href="/assets/book.css?v={V('book.css')}"><meta name="color-scheme" content="light only"><link rel="icon" href="/favicon.ico?v=arrow5" sizes="32x32"><link rel="icon" href="/assets/favicon.svg?v=arrow5" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=arrow5"><link rel="manifest" href="/site.webmanifest?v=arrow5"><meta name="apple-mobile-web-app-title" content="{BRAND}"><meta name="application-name" content="{BRAND}"><meta name="format-detection" content="telephone=no">{ldtags}</head><body{' class="home v3"' if path == "/" else ""}>
+<link rel="stylesheet" href="/assets/tokens.css?v={V('tokens.css')}"><link rel="stylesheet" href="/assets/site.css?v={V('site.css')}"><link rel="stylesheet" href="/assets/system.css?v={V('system.css')}"><link rel="stylesheet" href="/assets/book.css?v={V('book.css')}"><meta name="color-scheme" content="light only"><link rel="icon" href="/favicon.ico?v=arrow6" sizes="32x32"><link rel="icon" href="/assets/favicon.svg?v=arrow6" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=arrow6"><link rel="manifest" href="/site.webmanifest?v=arrow6"><meta name="apple-mobile-web-app-title" content="{BRAND}"><meta name="application-name" content="{BRAND}"><meta name="format-detection" content="telephone=no">{ldtags}</head><body{' class="home v3"' if path == "/" else ""}>
 <a class="skip" href="#content">Skip to content</a>{header()}<main id="content">{body}</main>{footer()}<div class="mcta"><a class="btn btn-ghost" href="/trial">14-day free trial</a><a class="btn btn-cta" href="/demo">Book a demo</a></div><script src="/assets/site.js?v={V('site.js')}" defer></script><script src="/assets/chat.js?v={V('chat.js')}" defer></script>{book_modal()}<script src="/assets/book.js?v={V('book.js')}" defer></script></body></html>'''
     fp = os.path.join(OUT, path.strip("/"), "index.html") if path != "/" else os.path.join(OUT, "index.html")
     if path == "/404": fp = os.path.join(OUT, "404.html")
@@ -909,7 +910,7 @@ def icons():
     mk(512, 15, WHITE).convert("RGB").save(os.path.join(OUT, "assets", "icon-maskable-512.png"))  # arrow kept inside the safe zone
     mk(64, 1).save(os.path.join(OUT, "favicon.ico"), sizes=[(16, 16), (32, 32), (48, 48)])
     open(os.path.join(OUT, "site.webmanifest"), "w").write(json.dumps({"name": f"{BRAND}: your whole practice, under one roof", "short_name": BRAND, "start_url": "/", "display": "browser", "background_color": "#F6F8FC", "theme_color": "#F6F8FC",
-        "icons": [{"src": "/assets/icon-192.png?v=arrow5", "sizes": "192x192", "type": "image/png"}, {"src": "/assets/icon-512.png?v=arrow5", "sizes": "512x512", "type": "image/png"}, {"src": "/assets/icon-maskable-512.png?v=arrow5", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}]}, indent=1))
+        "icons": [{"src": "/assets/icon-192.png?v=arrow6", "sizes": "192x192", "type": "image/png"}, {"src": "/assets/icon-512.png?v=arrow6", "sizes": "512x512", "type": "image/png"}, {"src": "/assets/icon-maskable-512.png?v=arrow6", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}]}, indent=1))
 
 def seo_files():
     urls = "".join(f"<url><loc>{SITE}{p if p != '/' else '/'}</loc><lastmod>{m}</lastmod><priority>{pr:.1f}</priority></url>" for p, m, pr in PAGES)
@@ -966,6 +967,7 @@ def main():
         else:
             shutil.copy(os.path.join(SRC, "assets", f), os.path.join(OUT, "assets", f))
     open(os.path.join(OUT, "assets", "favicon.svg"), "w").write(FAVICON_SVG)
+    open(os.path.join(OUT, "assets", "mark-a.svg"), "w").write(brand.A_SVG)
     open(os.path.join(OUT, "assets", "logo.svg"), "w").write(LOGO_SVG)
     home(); platform_index(); features_page(); specialties_index(); demo_page(); trial_page(); pricing_page(); switch_page(); company_page(); try_page()
     legal("/privacy", "Privacy policy"); legal("/terms", "Terms of service"); releases_page()
