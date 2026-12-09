@@ -5,10 +5,15 @@ simple white glyph for its specialty, drawn on a 24-point grid like an SF Symbol
 set lives in Figma ("Arrow · Sample practice logos"). The practices are fictional, so the marks only need to look real,
 distinct and calm. Arrow's own mark stays the brand: these sit inside product screens, never in the site chrome.
 
-build.py writes each mark to /img/practices/<slug>.svg; mark() returns the <img> for a name.
+Dec 9 (later): the marks are now FLORA-generated app-icon-style logos (FLORA project "Arrow · Sample practice logos",
+Gemini Nano Banana 3), one per practice in the same colour and idea as the drawn glyph below, so the set stays
+consistent. practice_art/<slug>.webp holds each one at 192 px with the 22.5% corner baked in; build.py copies them to
+/img/practices/<slug>.webp and app/public/practices. The drawn SVGs are still written as the fallback for any name
+without art. mark() returns the <img> for a name.
 """
 import os
 import re
+import shutil
 
 # name: (colour, glyph). Glyph is SVG inside a 24x24 box; "F" stands for the glyph colour (white, or gold for Atelier).
 P = {
@@ -97,8 +102,15 @@ def has(name):
     return ALIAS.get(name, name) in P
 
 
+ART = os.path.join(os.path.dirname(os.path.abspath(__file__)), "practice_art")
+
+
+def has_art(name):
+    return os.path.exists(os.path.join(ART, slug(name) + ".webp"))
+
+
 def src(name):
-    return f"/img/practices/{slug(name)}.svg"
+    return f"/img/practices/{slug(name)}.{'webp' if has_art(name) else 'svg'}"
 
 
 def mark(name, cls="", size=32):
@@ -115,3 +127,5 @@ def write_all(out):
         os.makedirs(d, exist_ok=True)
         for n in P:
             open(os.path.join(d, slug(n) + ".svg"), "w").write(svg(n))
+            if has_art(n):
+                shutil.copyfile(os.path.join(ART, slug(n) + ".webp"), os.path.join(d, slug(n) + ".webp"))
