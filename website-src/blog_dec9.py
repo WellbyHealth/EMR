@@ -72,7 +72,7 @@ title="How to reduce days in accounts receivable at a small practice",
 seo_title="How to reduce days in A/R in a medical practice",
 desc="What days in A/R measures, how to calculate it, and the specific changes that shorten the time between a visit and the money arriving.",
 date="2026-12-09", updated="2026-12-09", tag="Revenue cycle", minutes=8,
-related=["rcm", "ops-finance", "ai-assistant"],
+related=["rcm", "finance", "ai-assistant"],
 body="""
 <p>Days in accounts receivable is the number most practice owners hear about and few look at closely. It tells you, on average, how long it takes to get paid for the work you've already done. When it creeps up, cash gets tight even if the schedule is full.</p>
 
@@ -234,7 +234,7 @@ title="Missed calls at a medical practice: what they cost and how to answer ever
 seo_title="Missed calls at a medical practice: cost and fixes",
 desc="How to measure missed calls, estimate what they cost in lost visits, and the staffing, phone and follow-up changes that get the number close to zero.",
 date="2026-12-09", updated="2026-12-09", tag="Patient engagement", minutes=7,
-related=["crm", "ai-assistant", "ops-finance"],
+related=["crm", "ai-assistant", "finance"],
 body="""
 <p>Most practices don't know how many calls they miss. The phone system knows, but nobody looks. When someone does, the number is usually higher than expected, and it's concentrated in the same few hours every week.</p>
 
@@ -335,7 +335,7 @@ title="Medical practice overhead: what to measure and where to cut",
 seo_title="Medical practice overhead: how to measure it and where to cut",
 desc="How to calculate your overhead ratio, the cost categories that matter most, and practical places to cut without hurting patient care.",
 date="2026-12-09", updated="2026-12-09", tag="Practice operations", minutes=8,
-related=["ops-finance", "ai-assistant", "rcm"],
+related=["finance", "ai-assistant", "rcm"],
 body="""
 <p>Overhead is everything it costs to run the practice before the owners are paid. For most independent practices it eats more than half of collections, and it rarely goes down on its own. Each new tool, hire or lease renewal makes sense in isolation. Together they add up.</p>
 
@@ -376,7 +376,7 @@ body="""
 <p>Cuts that make patients wait longer on the phone, push clinicians into more admin work, or delay claims tend to cost more than they save. Look for work to remove before people to remove.</p>
 
 <h2>How Arrow helps</h2>
-<p>Arrow puts the EHR and scribe, scheduling, patient messaging, billing and practice finances on one record, which replaces a stack of separate subscriptions and the re-keying between them. Bills, cards and spend sit next to collections, so owners can see overhead by category and provider in one place and ask Anna questions such as "what did we spend on software this year?" See <a href="/platform/ops-finance">Arrow's ops and finance</a> or estimate savings with the <a href="/roi">ROI calculator</a>.</p>
+<p>Arrow puts the EHR and scribe, scheduling, patient messaging, billing and practice finances on one record, which replaces a stack of separate subscriptions and the re-keying between them. Bills, cards and spend sit next to collections, so owners can see overhead by category and provider in one place and ask Anna questions such as "what did we spend on software this year?" See <a href="/platform/finance">Arrow's finance tools</a> or estimate savings with the <a href="/roi">ROI calculator</a>.</p>
 
 <h2>Frequently asked questions</h2>
 <div class="faq">
@@ -393,7 +393,7 @@ title="Credentialing a new provider: a timeline so they can bill from day one",
 seo_title="Provider credentialing timeline: how to get a new provider billing",
 desc="A month-by-month credentialing and payer enrollment plan for a new hire, the documents to gather, and how to avoid weeks of visits you can't bill.",
 date="2026-12-09", updated="2026-12-09", tag="Revenue cycle", minutes=8,
-related=["rcm", "ops-finance"],
+related=["rcm", "finance"],
 body=f"""
 <p>You've hired a new clinician, their schedule is open, and patients are booking. Then the first claims come back denied because the provider isn't enrolled with the payer yet. Credentialing is slow, paper-heavy and easy to start too late. Planned well, it runs in the background while the new hire is still finishing their notice period.</p>
 

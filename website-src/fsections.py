@@ -7,7 +7,7 @@ ICON = {
     "rcm": '<rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18M7 15h3"/>',
     "crm": '<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/>',
     "dispensing": '<rect x="7" y="3" width="10" height="4" rx="1"/><path d="M8 7h8v13a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1z"/><path d="M10 13h4M12 11v4"/>',
-    "ops-finance": '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+    "finance": '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
     "ai-assistant": '<path d="M4 5h16v11h-7l-5 4v-4H4z"/><path d="M10 9.2a2 2 0 1 1 2.6 1.9c-.4.2-.6.5-.6.9v.4M12 14h.01"/>',
 }
 

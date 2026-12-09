@@ -1,6 +1,6 @@
 {
 "/": [
-"12de4eac86fdb2b8",
+"54e7374fbb402a46",
 "2026-12-09"
 ],
 "/blog": [
@@ -64,7 +64,7 @@
 "2026-12-09"
 ],
 "/blog/medical-practice-overhead-benchmarks-where-to-cut": [
-"7cd91f49433affe6",
+"167605a8e2ea355e",
 "2026-12-09"
 ],
 "/blog/missed-calls-medical-practice-cost": [
@@ -80,11 +80,11 @@
 "2026-12-09"
 ],
 "/blog/practice-owner-cockpit-not-dashboard": [
-"e62085598b4785c0",
+"13e419ad87722889",
 "2026-12-09"
 ],
 "/blog/practice-owner-monthly-dashboard-kpis": [
-"ff4b16154871ad90",
+"ca7543b04f603e0d",
 "2026-12-09"
 ],
 "/blog/prior-authorization-workflow-small-practice": [
@@ -180,19 +180,19 @@
 "2026-12-09"
 ],
 "/features": [
-"6059325e5e541273",
+"fe541fbc86743667",
 "2026-12-09"
 ],
 "/integrations": [
-"0ed92371e27ce684",
+"daf08fa23fdf15da",
 "2026-12-09"
 ],
 "/platform": [
-"734a3aaf609aabc4",
+"a8c1ef71d04e40d8",
 "2026-12-09"
 ],
 "/platform/ai-assistant": [
-"31da08ca8eb53898",
+"8e30163047189934",
 "2026-12-09"
 ],
 "/platform/ai-receptionist": [
@@ -200,19 +200,19 @@
 "2026-12-09"
 ],
 "/platform/crm": [
-"337aea267ddff693",
+"d4f51365a3810b78",
 "2026-12-09"
 ],
 "/platform/dispensing": [
-"de9a01aefb7b07da",
+"abffa167859c0658",
 "2026-12-09"
 ],
 "/platform/ehr": [
-"636ddc54b53f9f3e",
+"e0e50387c7786835",
 "2026-12-09"
 ],
-"/platform/ops-finance": [
-"b96c4987d16d733a",
+"/platform/finance": [
+"0dbb58c3b16c180e",
 "2026-12-09"
 ],
 "/platform/payments": [
@@ -220,11 +220,11 @@
 "2026-12-09"
 ],
 "/platform/rcm": [
-"89b0eaeb7fd47c42",
+"5182b17d9ce409b9",
 "2026-12-09"
 ],
 "/pricing": [
-"923e6b73dd9fa0cf",
+"b1dee4075cdff897",
 "2026-12-09"
 ],
 "/releases": [
@@ -232,7 +232,7 @@
 "2026-12-02"
 ],
 "/replace-your-stack": [
-"ce0f3f2d76cadbf7",
+"56c71d76e63f82a3",
 "2026-12-09"
 ],
 "/roi": [
@@ -260,7 +260,7 @@
 "2026-12-09"
 ],
 "/specialties/behavioral-health": [
-"484a07a95332fac1",
+"ad4ddefc2c6f88bd",
 "2026-12-09"
 ],
 "/specialties/cardiology": [
@@ -308,11 +308,11 @@
 "2026-12-09"
 ],
 "/specialties/geriatrics": [
-"4476463f4ba04223",
+"7b9928bea57f38fb",
 "2026-12-09"
 ],
 "/specialties/hormone-longevity": [
-"f74909adac90b459",
+"5734869d26fda81b",
 "2026-12-09"
 ],
 "/specialties/internal-medicine": [
@@ -320,7 +320,7 @@
 "2026-12-09"
 ],
 "/specialties/iv-therapy": [
-"7f1adda637f05914",
+"636da96421fc1e5e",
 "2026-12-09"
 ],
 "/specialties/med-spa": [
@@ -328,7 +328,7 @@
 "2026-12-09"
 ],
 "/specialties/naturopathy": [
-"aacccf055a3d15a0",
+"4dd46b3fd0f7b6a7",
 "2026-12-09"
 ],
 "/specialties/nephrology": [
@@ -336,15 +336,15 @@
 "2026-12-09"
 ],
 "/specialties/neurology": [
-"074992e82919d58b",
+"d21ef7d9bed7a920",
 "2026-12-09"
 ],
 "/specialties/nutrition": [
-"1e3be958fd3fb081",
+"0f72a054bf3626d0",
 "2026-12-09"
 ],
 "/specialties/oncology": [
-"153dee579b42dd93",
+"aeed83b51a0eceb8",
 "2026-12-09"
 ],
 "/specialties/ophthalmology": [
@@ -360,15 +360,15 @@
 "2026-12-09"
 ],
 "/specialties/pediatrics": [
-"69b6045ea971ba9f",
+"330af442ca5daae3",
 "2026-12-09"
 ],
 "/specialties/physical-therapy": [
-"d4a149452ae364f2",
+"d085201b19a072a6",
 "2026-12-09"
 ],
 "/specialties/plastic-surgery": [
-"d605943f5a1bfb2b",
+"59ce4925f8738353",
 "2026-12-09"
 ],
 "/specialties/podiatry": [
@@ -376,7 +376,7 @@
 "2026-12-09"
 ],
 "/specialties/primary-care": [
-"e014e2b2980c4325",
+"680fb053e4297e30",
 "2026-12-09"
 ],
 "/specialties/pulmonology": [
@@ -392,7 +392,7 @@
 "2026-12-09"
 ],
 "/specialties/speech-therapy": [
-"28e605c5a10bfd6d",
+"affc42895479f2fd",
 "2026-12-09"
 ],
 "/specialties/urgent-care": [
@@ -408,11 +408,11 @@
 "2026-12-09"
 ],
 "/specialties/weight-loss": [
-"7f7d9deb96802590",
+"a1d6fbfd49d54a35",
 "2026-12-09"
 ],
 "/specialties/womens-health": [
-"0f0755d78500baac",
+"ea5a16412338b164",
 "2026-12-09"
 ],
 "/switch": [

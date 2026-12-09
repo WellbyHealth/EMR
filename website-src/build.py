@@ -34,7 +34,7 @@ SRC = os.path.dirname(os.path.abspath(__file__))
 E = html.escape
 CAT = {c["slug"]: c for c in CATEGORIES}
 DOT = {"ehr": ("var(--ariya-tint)", "var(--ariya-action)", "EH"), "rcm": ("var(--ariya-blue-100)", "var(--ariya-action)", "$"), "crm": ("#FDE7F1", "var(--ariya-ink)", "CR"),
-       "dispensing": ("#E6F3E0", "var(--ariya-ok)", "RX"), "ops-finance": ("#FDF5D2", "var(--ariya-warn)", "OP"), "ai-assistant": ("var(--ariya-ink)", "#fff", "AI")}
+       "dispensing": ("#E6F3E0", "var(--ariya-ok)", "RX"), "finance": ("#FDF5D2", "var(--ariya-warn)", "OP"), "ai-assistant": ("var(--ariya-ink)", "#fff", "AI")}
 
 SITE = os.environ.get("SITE_URL", "https://runonarrow.com").rstrip("/")
 TODAY = "2026-12-02"
@@ -56,7 +56,7 @@ CAT_SEO = {
     "rcm": ("Medical billing and revenue cycle software", "Revenue cycle management built into the EHR: eligibility, AI coding, claim scrubbing, denial management, patient payments and online payments."),
     "crm": ("Patient CRM, texting and unified inbox", "A HIPAA-compliant patient CRM with a unified inbox for texts, calls, voicemail and secure messages, plus compliant reactivation and recall campaigns."),
     "dispensing": ("E-prescribing and supplement dispensing", "E-prescribing plus an integrated supplement and product dispensary with protocols, auto-ship and patient checkout, sent straight from the chart."),
-    "ops-finance": ("Practice finance, AP and spend management", "Run the business side of your practice: vendor bills and AP, cards, banking, purchasing and reporting next to clinical and revenue data."),
+    "finance": ("Practice finance, AP and spend management", "Run the business side of your practice: vendor bills and AP, cards, banking, purchasing and reporting next to clinical and revenue data."),
     "ai-assistant": ("AI assistant and agentic scheduling", "An AI assistant that answers questions across the chart and the money, plus voice and chat agents that book, move and fill appointments around the clock."),
 }
 
@@ -442,7 +442,9 @@ CAT_FAQ = {
     "dispensing": [("Can I sell supplements from the chart?", "Yes. Recommend products or saved protocols from the visit, and the patient checks out from a secure link with auto-ship for refills."),
             ("Does Arrow support e-prescribing?", "Arrow's prescribing screens sit in the chart with interaction checks. Connection to the Surescripts network is on the roadmap, and our integrations page shows its current status."),
             ("Are prescriptions checked before they are sent?", "Yes. Allergy and interaction checks run on every prescription before it leaves the practice, and an allergy conflict stops it from being sent.")],
-    "ops-finance": [("Does Arrow replace my accounting software?", "No. Arrow handles bills, approvals, cards, budgets and reporting next to your clinical and revenue data. Sync with QuickBooks and Xero is on the roadmap."),
+    "finance": [("Does Arrow replace my accounting software?", "No. Arrow handles bills, approvals, card spend and reporting next to your clinical and revenue data. Sync with QuickBooks and Xero is on the roadmap."),
+            ("Does Arrow run payroll?", "Not yet. Keep running payroll in your provider. Arrow reads each payroll run, with wages, employer taxes and benefits, into your P&L and cash forecast. The Gusto connection is in testing, and ADP, Rippling and Paychex are planned."),
+            ("Which cards can I connect?", "Ramp and Brex connect through their APIs, and American Express and bank-issued business cards connect through Plaid with your bank accounts. Each charge comes in with merchant, category and cardholder. These connections are in testing."),
             ("Can I see profit by provider or location?", "Yes. The owner view shows revenue and visits by provider and by location side by side, next to the practice's costs and cash."),
             ("How does bill pay work?", "Forward a vendor bill and Arrow reads it, codes it, matches it to a purchase order and queues it for your approval.")],
     "ai-assistant": [("What can I ask Anna?", "Plain-language questions across patients, the schedule, claims, payments and spend, such as who owes a balance and is booked next week. Anna answers and offers to take the next step."),
@@ -453,30 +455,30 @@ CAT_SPECS = {"ehr": ["primary-care", "internal-medicine", "pediatrics", "behavio
              "rcm": ["primary-care", "asc", "dental", "urgent-care", "physical-therapy", "orthopedics"],
              "crm": ["med-spa", "dental", "chiropractic", "weight-loss", "primary-care", "womens-health"],
              "dispensing": ["functional-medicine", "naturopathy", "concierge-dpc", "med-spa", "hormone-longevity", "weight-loss"],
-             "ops-finance": ["med-spa", "dental", "urgent-care", "veterinary", "orthopedics", "plastic-surgery"],
+             "finance": ["med-spa", "dental", "urgent-care", "veterinary", "orthopedics", "plastic-surgery"],
              "ai-assistant": ["primary-care", "urgent-care", "med-spa", "pediatrics", "dental", "behavioral-health"]}
 
-CAT_PAINT = {'ehr': 'feat-sky', 'rcm': 'feat-sunset', 'crm': 'feat-valley', 'dispensing': 'card-olive', 'ops-finance': 'feat-valley', 'ai-assistant': 'feat-sky'}
+CAT_PAINT = {'ehr': 'feat-sky', 'rcm': 'feat-sunset', 'crm': 'feat-valley', 'dispensing': 'card-olive', 'finance': 'feat-valley', 'ai-assistant': 'feat-sky'}
 
 # product screen for each feature in the explorer, in the order of CATEGORIES[...]["features"]
 FEAT_SHOT = {"ehr": ["visit", "chart", "results", "reminders", "book", "book"],
              "rcm": ["schedule", "rcm", "rcm", "rcm", "inbox", "owner"],
              "crm": ["inbox", "inbox", "crm", "crm", "crm", "chart"],
              "dispensing": ["pharmacy", "pharmacy", "pharmacy", "chart", "pharmacy", "pharmacy"],
-             "ops-finance": ["finance", "finance", "finance", "finance", "owner", "owner"],
+             "finance": ["finance", "finance", "finance", "finance", "finance", "finance", "owner"],
              "ai-assistant": ["ask", "schedule", "ask", "today", "ask", "owner", "owner"]}
 
 # app screens per platform page: (laptop, phone)
 CAT_SHOT = {"ehr": ("visit", "chart"), "rcm": ("rcm", "rcm"), "crm": ("inbox", "crm"), "dispensing": ("pharmacy", "pharmacy"),
-            "ops-finance": ("finance", "owner"), "ai-assistant": ("ask", "ask")}
+            "finance": ("finance", "owner"), "ai-assistant": ("ask", "ask")}
 
 CAT_ICON = {"ehr": ("pen", "note"), "rcm": ("dollar", "bill"), "crm": ("msg", "info"), "dispensing": ("pill", "med"),
-            "ops-finance": ("bank", "ok"), "ai-assistant": ("spark", "blue")}
+            "finance": ("bank", "ok"), "ai-assistant": ("spark", "blue")}
 CAT_CLOSE = {"ehr": "See the scribe draft a note in your own template.", "rcm": "See a claim go out from a signed note.",
              "crm": "See every patient conversation in one inbox.", "dispensing": "See a prescription sent from the note.",
-             "ops-finance": "See your margins next to your visits.", "ai-assistant": "Ask Anna about your own practice."}
+             "finance": "See your margins next to your visits.", "ai-assistant": "Ask Anna about your own practice."}
 
-CAT_PHOTO = {"ehr": "ridge", "rcm": "meadow", "crm": "bloom", "dispensing": "bluff", "ops-finance": "clouds", "ai-assistant": "ridge"}
+CAT_PHOTO = {"ehr": "ridge", "rcm": "meadow", "crm": "bloom", "dispensing": "bluff", "finance": "clouds", "ai-assistant": "ridge"}
 
 def scribe_demo():
     import dictate
@@ -593,9 +595,9 @@ def spec_call(slug):
 
 def specialty(s):
     rel = [x for x in SPECIALTIES if x["group"] == s["group"] and x is not s]
-    cats = ["ehr", "rcm", "crm", "dispensing", "ops-finance", "ai-assistant"]
+    cats = ["ehr", "rcm", "crm", "dispensing", "finance", "ai-assistant"]
     if s["cash"]:
-        cats = ["crm", "dispensing", "rcm", "ehr", "ai-assistant", "ops-finance"]
+        cats = ["crm", "dispensing", "rcm", "ehr", "ai-assistant", "finance"]
     cards = "".join(f'<a class="catcard c-{k}" href="/platform/{k}"><h3 class="h4">{E(CAT[k]["name"])}</h3><p>{E(CAT[k]["short"])}</p><span class="arrow">Learn more<span class="sr"> about {E(CAT[k]["name"])}</span></span></a>' for k in cats)
     money = "Memberships, packages, deposits, superbills and retail, all in one checkout." if s["cash"] else "Eligibility, coding, claims, denials and patient balances, handled from the visit."
     pains = "".join(f'<div class="sx-pain">{lp.si("alert", "warn tile")}<b>{E(p)}</b></div>' for p in s["pains"])
@@ -698,7 +700,7 @@ INCLUDED = [("AI EHR and ambient scribe", "pen", "note", "Notes drafted while yo
             ("Patient CRM and inbox", "msg", "info", "Calls, texts and secure messages in one inbox, per patient."),
             ("Patient links and online booking", "person", "blue", "Patients book, pay and fill in intake from a text. No app to download."),
             ("Prescribing and dispensing", "pill", "med", "Prescribe from the chart and dispense from the same record."),
-            ("Ops and finance", "bank", "ok", "Vendor bills, cards and budgets next to every visit."),
+            ("Finance", "bank", "ok", "Payroll, card spend and vendor bills next to every visit."),
             ("AI assistant and chat agents", "spark", "blue", "Text and chat agents answer and book. You approve what they draft.")]
 REPLACES = [("EHR and scribe", "pen", "note"), ("Billing and clearinghouse", "dollar", "bill"), ("Texting and phones", "msg", "info"), ("Online booking", "cal", "blue"),
             ("Patient portal", "person", "blue"), ("E-prescribing", "pill", "med"), ("Bill pay and cards", "bank", "ok"), ("Reporting", "pct", "ok")]

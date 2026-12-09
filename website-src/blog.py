@@ -13,7 +13,7 @@ title="What an AI operating system means for a medical practice",
 seo_title="What is an AI operating system for a medical practice?",
 desc="McKinsey calls the AI operating system a company's second brain. What that means for a medical practice, what it isn't, and how to tell if your practice has one.",
 date="2026-12-08", updated="2026-12-08", tag="Clinical AI", image="hero", minutes=8,
-related=["ai-assistant", "ehr", "ops-finance"],
+related=["ai-assistant", "ehr", "finance"],
 body=f"""
 <p>In October 2026, McKinsey published <a href="{MCK}" rel="noopener">The AI operating system: A new way for CEOs to run the enterprise</a>. Its argument is simple. Most large companies now use AI, but few are getting real value from it, and the ones that do have stopped adding AI tools and started building one layer that knows the whole business. McKinsey calls that layer an AI operating system, and describes it as a "second brain" for the enterprise.</p>
 <p>The article is written for the CEOs of insurers, banks and manufacturers. But the idea fits a medical practice surprisingly well, maybe better, because a practice's knowledge is already scattered across so many places. This post explains what an AI operating system is, what it would mean for a practice, and how to tell whether you have one.</p>
@@ -150,7 +150,7 @@ title="From dashboard to cockpit: how practice owners can run the business in re
 seo_title="Practice owner cockpit vs dashboard: run your clinic live",
 desc="A dashboard tells you what happened last month. A cockpit tells you what's happening now and what to do about it. How practice owners can make the switch.",
 date="2026-12-08", updated="2026-12-08", tag="Practice operations", image="manager", minutes=7,
-related=["ops-finance", "ai-assistant", "rcm"],
+related=["finance", "ai-assistant", "rcm"],
 body=f"""
 <p>Most practice owners review the business the way large companies used to: once a month, from a report someone put together. By the time the numbers arrive, the denied claims are weeks old, the empty slots have passed, and the balance that should have been collected at check-in is now a mailed statement. The review is accurate. It just arrives too late to change anything.</p>
 
@@ -198,7 +198,7 @@ body=f"""
 <p>A cockpit needs live data from the chart, the schedule, the billing system and the bank, in one place. Most practices have those in four systems and a spreadsheet, so the only way to see them together is to export and combine them by hand, which is exactly why the review happens once a month. The fix isn't a better reporting tool on top. It's having the work happen in one system to begin with.</p>
 
 <h2>How Arrow approaches it</h2>
-<p>Arrow's owner view is built on the same record as the chart, the schedule, the inbox and billing. Each morning, Anna, Arrow's AI assistant, prepares a briefing with today's schedule, gaps to fill, balances to collect and claims at risk. Owners can see a live P&L, revenue by provider and location, approve bills and track spend against budgets. And they can ask plain-language questions across patients, the schedule, claims, payments and spend, then turn the answer into a task list or a batch of reminders. See <a href="/platform/ops-finance">operations and finance</a>, or <a href="/try">open the owner view in the demo</a>.</p>
+<p>Arrow's owner view is built on the same record as the chart, the schedule, the inbox and billing. Each morning, Anna, Arrow's AI assistant, prepares a briefing with today's schedule, gaps to fill, balances to collect and claims at risk. Owners can see a live P&L, revenue by provider and location, approve bills and track spend against budgets. And they can ask plain-language questions across patients, the schedule, claims, payments and spend, then turn the answer into a task list or a batch of reminders. See <a href="/platform/finance">operations and finance</a>, or <a href="/try">open the owner view in the demo</a>.</p>
 <p>This post is part of a series on McKinsey's AI operating system idea for medical practices. Start with <a href="/blog/what-an-ai-operating-system-means-for-a-medical-clinic">what an AI operating system means for a medical practice</a>.</p>
 
 <h2>Frequently asked questions</h2>
@@ -474,7 +474,7 @@ title="How many software tools does a medical practice really need?",
 seo_title="How many software tools does a medical practice need?",
 desc="Most practices run 10 to 20 separate tools for charting, billing, messaging and finance. Here's what that sprawl really costs, and how to decide what to consolidate.",
 date="2026-11-04", updated="2026-12-02", tag="Practice operations", image="manager", minutes=7,
-related=["ehr", "ops-finance", "ai-assistant"],
+related=["ehr", "finance", "ai-assistant"],
 body="""
 <p>Ask a practice manager to list every login they use in a week and the answer is rarely under ten. An EHR, a clearinghouse, a billing service portal, a texting app, a phone system, an online booking widget, a patient intake form tool, an e-prescribing add-on, a supplement storefront, a payment terminal, a bill-pay tool, a corporate card, a bank portal or three, and a spreadsheet that ties it all together.</p>
 <p>Each tool was a reasonable decision when it was bought. Together they create a hidden tax on every visit. This guide walks through where the cost of tool sprawl actually shows up, and a simple way to decide what your practice should consolidate.</p>
@@ -1080,7 +1080,7 @@ title="Questions to ask before you sign an EHR contract",
 seo_title="EHR contract questions to ask before you sign",
 desc="Before you sign with a new EHR or practice platform, ask about data export, term and renewal, true total cost, the BAA, uptime, support, migration and what happens when you leave.",
 date="2026-12-04", updated="2026-12-04", tag="Switching", image="manager", minutes=8,
-related=["ehr", "rcm", "ops-finance"],
+related=["ehr", "rcm", "finance"],
 body="""
 <p>The demo shows you what software does. The contract decides what it costs, how long you're committed and whether you can take your data with you. Practices that feel stuck with their current system usually signed a contract that made leaving hard. These are the questions to ask before you sign, so the next switch, if there ever is one, is on your terms.</p>
 
@@ -1201,7 +1201,7 @@ title="The practice owner's monthly dashboard: 10 numbers to watch",
 seo_title="Medical practice KPIs: 10 numbers owners should track",
 desc="The ten numbers that tell a practice owner how the business is really doing, from visits and collections to denials, no-shows, A/R and overhead, and how to review them each month.",
 date="2026-12-04", updated="2026-12-04", tag="Practice operations", image="manager", minutes=7,
-related=["ops-finance", "rcm", "ai-assistant"],
+related=["finance", "rcm", "ai-assistant"],
 body="""
 <p>Most practice owners know how busy they feel. Fewer know, month to month, how the business is actually doing. That's usually not for lack of interest. The numbers live in the EHR, the billing system, the bank and a spreadsheet, and pulling them together takes hours nobody has. A short, consistent dashboard fixes that.</p>
 <p>Here are ten numbers worth reviewing every month. You don't need all of them on day one. Start with five, and add the rest as the habit sticks.</p>
@@ -1241,7 +1241,7 @@ body="""
 </ol>
 
 <h2>Stop building it by hand</h2>
-<p>When charting, billing, messaging and spending live in one system, the dashboard builds itself. Arrow AI shows a live P&L, revenue by provider and location, and its AI assistant answers plain-language questions across patients, schedule, claims, payments and spend, like "which visit types had the most denials last month?" See <a href="/platform/ops-finance">operations and finance</a> or <a href="/try">open the owner view in the demo</a>.</p>
+<p>When charting, billing, messaging and spending live in one system, the dashboard builds itself. Arrow AI shows a live P&L, revenue by provider and location, and its AI assistant answers plain-language questions across patients, schedule, claims, payments and spend, like "which visit types had the most denials last month?" See <a href="/platform/finance">operations and finance</a> or <a href="/try">open the owner view in the demo</a>.</p>
 """),
 ]
 

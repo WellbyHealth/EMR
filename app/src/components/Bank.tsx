@@ -19,7 +19,7 @@ export function usePlaidStatus() {
 }
 
 /** "Connect a bank": Plaid Link when Plaid is configured (sandbox by default), a built-in simulation when it isn't. */
-export function ConnectBank({ status, className = "btn ink" }: { status: PlaidStatus | null; className?: string }) {
+export function ConnectBank({ status, className = "btn ink", label = "Connect a bank", onDone }: { status: PlaidStatus | null; className?: string; label?: string; onDone?: () => void }) {
   const { update, toast } = useStore();
   const [busy, setBusy] = useState(false);
   const [sim, setSim] = useState(false);
@@ -36,18 +36,19 @@ export function ConnectBank({ status, className = "btn ink" }: { status: PlaidSt
     const s = await syncLink(link);
     setBusy(false);
     if (!s.ok) { update((d) => { const l = d.bankLinks?.find((x) => x.id === linkId); if (l) l.error = s.reason; }); toast(`${r.institution} connected. ${s.reason}`); return; }
-    const cash = new Set(s.accounts.filter((a) => a.type === "depository").map((a) => a.id));
+    const cash = new Set(s.accounts.filter((a) => a.type === "depository" || a.type === "credit").map((a) => a.id));
     const n = s.added.filter((t) => cash.has(t.accountId)).length;
     update((d) => {
       applySync(d, linkId, s);
       d.activity.unshift({ at: new Date().toISOString(), text: `Connected ${s.institution ?? r.institution} through Plaid: ${cash.size} accounts, ${n} transactions`, module: "Finance" });
     });
     toast(n ? `${r.institution} connected, ${n} transactions in` : `${r.institution} connected. Transactions arrive in a minute; press Sync.`);
+    onDone?.();
   }
 
   return (
     <>
-      <button className={className} onClick={connect} disabled={busy} aria-busy={busy}>{busy ? "Connecting…" : "Connect a bank"}</button>
+      <button className={className} onClick={connect} disabled={busy} aria-busy={busy}>{busy ? "Connecting…" : label}</button>
       {sim && (
         <Modal title="Connect a bank" onClose={() => setSim(false)}>
           <p className="small muted" style={{ marginTop: 0 }}>Plaid isn&apos;t set up on this copy of Arrow yet, so this connects a sample bank. Once Plaid keys are added, this button opens Plaid and connects any US bank, read-only.</p>

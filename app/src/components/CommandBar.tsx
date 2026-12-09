@@ -20,7 +20,7 @@ export const GO: { key: string; href: string; label: string; icon: string }[] = 
   { key: "s", href: "/schedule", label: "Schedule", icon: "schedule" },
   { key: "p", href: "/patients", label: "Patients", icon: "patients" },
   { key: "r", href: "/results", label: "Results", icon: "lab" },
-  { key: "x", href: "/pharmacy", label: "Rx & dispensary", icon: "pharmacy" },
+  { key: "x", href: "/pharmacy", label: "Prescriptions and dispensary", icon: "pharmacy" },
   { key: "b", href: "/rcm", label: "Billing", icon: "rcm" },
   { key: "f", href: "/finance", label: "Finance", icon: "finance" },
   { key: "g", href: "/crm", label: "Growth", icon: "crm" },

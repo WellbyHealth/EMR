@@ -210,7 +210,7 @@ body.menu-open{overflow:hidden}
 .catcard:hover{box-shadow:var(--shadow)}
 .catcard p{color:var(--ink2);font-size:16px}
 .catcard .mini{margin-top:auto;border-radius:16px;overflow:hidden;pointer-events:none}
-.c-ehr .mini,.c-rcm .mini,.c-crm .mini,.c-dispensing .mini,.c-ops-finance .mini,.c-ai-assistant .mini{padding:14px;background:linear-gradient(160deg,#c9cbff,#8f8dff)}
+.c-ehr .mini,.c-rcm .mini,.c-crm .mini,.c-dispensing .mini,.c-finance .mini,.c-ai-assistant .mini{padding:14px;background:linear-gradient(160deg,#c9cbff,#8f8dff)}
 
 /* stats */
 .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
@@ -491,7 +491,7 @@ img{max-width:100%}
 .ig-item{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:6px}
 .ig-item b{font-weight:500}.ig-item small{color:var(--mute);font-size:14px;flex:1}
 .st{align-self:flex-start;font-size:12px;font-weight:600;border-radius:999px;padding:3px 9px;margin-top:6px}
-.st.built{background:#E5F4EC;color:#1F7A4D}.st.planned{background:var(--sand);color:#94590A}
+.st.built{background:#E5F4EC;color:#1F7A4D}.st.planned{background:var(--sand);color:#94590A}.st.testing{background:#E8ECFD;color:#3341B5}
 @media(max-width:960px){.ig-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:480px){.ig-grid{grid-template-columns:minmax(0,1fr)}}
 
@@ -559,7 +559,7 @@ body.menu-open .chat-fab{display:none}
    and stacked-pill section tags.
    ===================================================================== */
 :root{--sky:#e9eefc;--floor:#f8f4ee;--soft:0 1px 0 rgba(38,23,3,.04),0 18px 44px -28px rgba(38,23,3,.42);--soft-lg:0 1px 0 rgba(38,23,3,.04),0 30px 70px -40px rgba(38,23,3,.5);
-  --t-ehr:#dcebe8;--t-rcm:#e4e5ff;--t-crm:#fde7f1;--t-dispensing:#fdf5d2;--t-ops-finance:#fde8dc;--t-ai-assistant:#ece6fb}
+  --t-ehr:#dcebe8;--t-rcm:#e4e5ff;--t-crm:#fde7f1;--t-dispensing:#fdf5d2;--t-finance:#fde8dc;--t-ai-assistant:#ece6fb}
 body{background:var(--paper)}
 
 /* header: a floating rounded white bar */
@@ -629,7 +629,7 @@ body{background:var(--paper)}
 .clay-bento .bx.wide .art,.clay-bento .bx.full .art{max-width:200px;align-self:flex-start;margin:0}
 .clay-bento .bx .mini{border-radius:18px;box-shadow:var(--soft)}
 .clay-bento .bx .mini .ui{border-color:transparent}
-.t-ehr{--t:var(--t-ehr)}.t-rcm{--t:var(--t-rcm)}.t-crm{--t:var(--t-crm)}.t-dispensing{--t:var(--t-dispensing)}.t-ops-finance{--t:var(--t-ops-finance)}.t-ai-assistant{--t:var(--t-ai-assistant)}
+.t-ehr{--t:var(--t-ehr)}.t-rcm{--t:var(--t-rcm)}.t-crm{--t:var(--t-crm)}.t-dispensing{--t:var(--t-dispensing)}.t-finance{--t:var(--t-finance)}.t-ai-assistant{--t:var(--t-ai-assistant)}
 @media(prefers-reduced-motion:reduce){.btn:hover,.clay-bento .bx:hover{transform:none}}
 
 /* page heads: sky-to-cream wash; module pages put the product on a tinted stage with its clay object */
@@ -653,7 +653,7 @@ body{background:var(--paper)}
   --g-logo:linear-gradient(135deg,#9DB8FF 0%,#C9B6F5 55%,#FFB8D2 100%);
   --shadow:0 1px 2px rgba(28,35,64,.05),0 16px 40px -16px rgba(28,35,64,.22);
   --soft:0 1px 0 rgba(28,35,64,.04),0 18px 44px -28px rgba(28,35,64,.40);--soft-lg:0 1px 0 rgba(28,35,64,.04),0 30px 70px -40px rgba(28,35,64,.48);
-  --t-ehr:#DCEFD3;--t-rcm:#ECE6FB;--t-crm:#FDE7F1;--t-dispensing:#FDF5D2;--t-ops-finance:#FDE8DC;--t-ai-assistant:#DCE7FD;
+  --t-ehr:#DCEFD3;--t-rcm:#ECE6FB;--t-crm:#FDE7F1;--t-dispensing:#FDF5D2;--t-finance:#FDE8DC;--t-ai-assistant:#DCE7FD;
 }
 .btn-cta{color:#fff;box-shadow:0 10px 24px -14px rgba(28,35,64,.75)}
 .hdr-cta .btn-cta:hover{background:var(--cta2);border-color:var(--cta2)}
@@ -932,7 +932,7 @@ body{background:var(--paper)}
   --ring-lg:0 0 0 1px rgba(28,35,64,.08),0 2px 4px rgba(28,35,64,.06),0 24px 48px -24px rgba(28,35,64,.22);
   --shadow:var(--ring);--soft:var(--ring);--soft-lg:var(--ring-lg);
   --ease-out:cubic-bezier(.23,1,.32,1);--ease-slow:cubic-bezier(.19,1,.22,1);
-  --t-ehr:#F7FAFC;--t-rcm:#F7FAFC;--t-crm:#F7FAFC;--t-dispensing:#F7FAFC;--t-ops-finance:#F7FAFC;--t-ai-assistant:#F7FAFC;
+  --t-ehr:#F7FAFC;--t-rcm:#F7FAFC;--t-crm:#F7FAFC;--t-dispensing:#F7FAFC;--t-finance:#F7FAFC;--t-ai-assistant:#F7FAFC;
 }
 body{background:#fff;color:var(--ink);font:400 17px/1.65 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;font-feature-settings:"cv11","ss01"}
 h1,h2,h3,h4,h3.h4{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;font-weight:400;letter-spacing:-.012em;line-height:1.22;color:var(--ink)}
