@@ -4268,6 +4268,11 @@ border-radius:28px;overflow:hidden;background:var(--sk-base);pointer-events:none
 .hz{padding-top:clamp(152px,11.5vw,176px)}
 @media (max-width:700px){.hz{padding-top:128px}}
 .hq,.lp-vs,.hb{--hq-max:1280px;--hq-pad:clamp(24px,4vw,64px);--hq-gap:clamp(56px,5vw,88px)}
+@media (min-width:901px){
+.hq .hq-top{grid-template-columns:minmax(0,1.75fr) minmax(300px,1fr);align-items:center}
+.hq .hq-h1{font-size:clamp(40px,calc((min(100vw,var(--hq-max)) - 2 * var(--hq-pad)) * .052),64px);text-wrap:wrap}
+}
+@media (max-width:900px){.hq-br{display:none}}
 .hq{background:#fff;font-family:var(--sys);overflow-x:clip}
 .hq-w{max-width:var(--hq-max);margin:0 auto;padding:clamp(124px,10vw,150px) var(--hq-pad) 0;box-sizing:border-box}
 .hq-top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:end}
