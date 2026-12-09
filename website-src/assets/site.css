@@ -4953,3 +4953,22 @@ img.acc-mark{background:none;padding:0;object-fit:cover}
 .nw-pmk{width:26px;height:26px;margin-left:2px}
 .sq-pmk{display:block;width:40px;height:40px;margin:0 auto 6px;border-radius:22.5%}
 .fd-who{display:flex;flex-direction:column;align-items:center;gap:4px}.fd-who img{width:28px;height:28px;border-radius:22.5%}
+
+/* ---------- pricing: Figma pricing-page practices (tap tooltip, trust near CTA, benefit tiles) ---------- */
+.sx-h1,.sx-head h2,.sx-faq h2{text-wrap:balance}.sx-sub,.sx-head p,.pc-note,.rp-d small{text-wrap:pretty}
+.pc-l{display:flex;flex-direction:column}
+.pc-l .pc-k{display:flex;align-items:center;gap:2px}
+.pc-i{position:relative;display:inline-grid;place-items:center;width:18px;height:18px;margin-left:4px;padding:0;border:1.5px solid currentColor;border-radius:50%;background:transparent;color:#6A7186;font:600 11px/1 Inter,system-ui,sans-serif;font-style:italic;cursor:pointer}
+.pc-i::after{content:"";position:absolute;inset:-13px}
+.pc-i:hover,.pc-i[aria-expanded=true]{color:var(--ariya-action);background:#fff}
+.pc-i:focus-visible{outline:2px solid var(--ariya-action);outline-offset:3px}
+.pc-tip{margin:-2px 0 14px;max-width:320px;padding:10px 14px;border-radius:12px;background:#fff;box-shadow:0 0 0 1px var(--ariya-line),0 8px 24px -12px rgba(28,37,54,.25);font-size:14px;line-height:1.45;color:#3A4256}
+.pc-roi{margin:auto 0 0;padding-top:28px;font-size:14px;line-height:1.5;color:#5B6478}.pc-roi a{color:var(--ariya-action);font-weight:500}
+.pc-note{font-size:13.5px;line-height:1.5;color:#5B6478}
+.pc-trust{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;list-style:none;margin:14px 0 0;padding:14px 0 0;border-top:1px solid var(--ariya-line);font-size:13.5px;font-weight:500;color:#3A4256}
+.pc-trust li{display:inline-flex;align-items:center;gap:6px}.pc-trust img{display:block;width:104px;height:auto}
+.rp-d{align-items:flex-start}.rp-d>span{display:flex;flex-direction:column;gap:4px}.rp-d small{font-size:14px;line-height:1.45;color:#5B6478}
+@media (max-width:760px){.pc-roi{padding-top:20px}}
+.pc-l .pc-step{align-self:flex-start}
+/* phones: the line items already list migration, onboarding and the BAA, so drop the duplicate list and bring the CTA up */
+@media (max-width:760px){.pc-l .pc-k+.pc-inc,.pc-l .pc-k:has(+.pc-inc){display:none}.pc-l .pc-step{margin-bottom:0}}
