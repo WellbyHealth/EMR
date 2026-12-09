@@ -40,7 +40,11 @@ GROUPS = [
   ("lap", "visit"), None, [
   ("chart", "Patient record", "Visits, notes, medicines, results, messages and payments on one timeline for each patient.", "chart", "/platform/ehr"),
   ("rooming", "Rooming and vitals", "Vitals and the reason for the visit are taken at rooming and are waiting in the note.", "vitals", "/platform/ehr"),
-  ("templates", "Note templates", "SOAP, annual physical, procedure, phone and telehealth templates, set up for your specialty.", "template", "/platform/ehr"),
+  ("templates", "Note templates", "SOAP, APSO, annual physical, procedure, phone, telehealth, BIRP, DAP and SBAR. Switch formats on the draft and the content follows.", "template", "/platform/ehr"),
+  ("problem-list", "Problem list and allergies", "Problems with ICD-10 code, onset and status, and allergies with the reaction and how severe it was.", "chart", "/platform/ehr#chart"),
+  ("med-rec", "Medication reconciliation", "Taking, changed or stopped, one tap per drug, with over-the-counter drugs and supplements. The chart shows when it was last done.", "erx", "/platform/ehr#chart"),
+  ("code-status", "Code status and consent", "Code status, advance directive and healthcare proxy on the chart, with procedure consents and informed refusals dated and signed.", "consent", "/platform/ehr#chart"),
+  ("signed-notes", "Signed notes and addenda", "Signed notes lock. Corrections go in a dated addendum, and each note keeps its history.", "check", "/platform/ehr#chart"),
   ("scribe", "Ambient scribe", "With the patient's consent, Arrow listens to the visit and drafts the note in your template. You edit and sign it.", "scribe", "/platform/ehr"),
   ("procedures", "Procedure notes", "A procedure template whose codes carry through to the claim or the charge when the note is signed.", "procedure", "/platform/ehr"),
   ("e-prescribing", "Prescriptions and refills", "Prescribe from the note with allergy and interaction checks before it is sent, and answer refill requests from the inbox.", "erx", "/platform/dispensing"),
@@ -53,7 +57,7 @@ GROUPS = [
  ]),
  ("engagement", "Between visits", "What patients see on their phone, and how they come back when they're due.",
   ("ph", "careplan"), ("ph", "portal"), [
-  ("patient-app", "Patient app", "Patients book, complete intake, message the practice, read their visit summary and pay, all from their phone.", "portal", "/platform/crm"),
+  ("patient-app", "Patient app", "Patients book, complete intake, message the practice, read their signed visit notes and pay, all from their phone.", "portal", "/platform/crm"),
   ("care-plans", "Care plans", "Goals, targets and next steps for each chronic condition, written with the patient and shared in their app, where they check off their own steps.", "careplan", "/platform/ehr"),
   ("ccm", "Chronic care time", "Log or time the minutes your team spends on enrolled patients between visits. Consent is on file, and Arrow shows when a patient reaches 99490, 99439 or the PCM codes and builds the claim for review.", "caretime", "/platform/rcm"),
   ("journal", "Patient journal", "Patients log sleep, symptoms, mood, meals and activity in the app. The entries and trends sit on the chart for the next visit.", "journal", "/platform/crm"),

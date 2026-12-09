@@ -298,7 +298,7 @@ export function generate(specialty: SpecialtyId): PracticeData {
     p.notes.unshift({
       id: id("note"), date: unsignedFor.start, providerId: unsignedFor.providerId, visitType: unsignedFor.type, apptId: unsignedFor.id,
       sections: [
-        { title: isVet ? "History" : "Subjective", body: `Here for ${unsignedFor.type.toLowerCase()}. ${p.problems[0] ? `${p.problems[0].label} is about the same since the last visit.` : "No new concerns."} No new medications.` },
+        { title: isVet ? "History" : "Subjective", body: `Here for ${unsignedFor.type.toLowerCase()}. ${p.problems[0] ? `${p.problems[0].label} is about the same since the last visit.` : "No new concerns."} No new medications.${!isVet && p.meds[0] && p.meds[0] !== "None" ? ` Patient claims ${p.meds[0].split(" ")[0].toLowerCase()} upsets the stomach. Noncompliant on weekends.` : ""}` },
         { title: isVet ? "Exam" : "Objective", body: p.vitals.filter((v) => v.value).map((v) => `${v.label} ${v.value}`).join(", ") + ". Exam otherwise unremarkable." },
         { title: "Assessment", body: p.problems.slice(0, 2).map((d) => `${d.label} (${d.code})`).join("; ") || "Well visit" },
         { title: "Plan", body: "Continue current plan. Recheck at the next visit." },

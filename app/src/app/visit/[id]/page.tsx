@@ -19,12 +19,17 @@ import { HlText, TH, TIco } from "@/components/Tone";
 import { Wave } from "@/components/Wave";
 import { useStagger } from "@/lib/motion";
 import { RoomingDrawer } from "@/components/RoomingDrawer";
+import { DirectiveChips, MedRecDrawer } from "@/components/ChartData";
+import { chartFor, loadedWords, neutralize, recAge } from "@/lib/chart";
 import { ReviewDrawer } from "@/components/ReviewDrawer";
 
 type Phase = "ready" | "listening" | "paused" | "drafting" | "review" | "signed";
 type Tab = "summary" | "confirm" | "orders" | "results" | "billing";
-type Template = "soap" | "physical" | "phone" | "procedure" | "telehealth";
-const TEMPLATES: [Template, string][] = [["soap", "SOAP visit"], ["physical", "Annual physical"], ["phone", "Phone call"], ["procedure", "Procedure note"], ["telehealth", "Telehealth visit"]];
+type Template = "soap" | "apso" | "physical" | "phone" | "procedure" | "telehealth" | "birp" | "dap" | "sbar";
+const TEMPLATES: [Template, string][] = [["soap", "SOAP visit"], ["apso", "APSO: assessment and plan first"], ["physical", "Annual physical"], ["phone", "Phone call"], ["procedure", "Procedure note"], ["telehealth", "Telehealth visit"], ["birp", "BIRP: therapy session"], ["dap", "DAP: therapy or counseling"], ["sbar", "SBAR: handoff or transfer"]];
+/** The format name saved on the note and shown on the chart. */
+const FORMAT: Record<Template, string> = { soap: "SOAP", apso: "APSO", physical: "Annual physical", phone: "Phone", procedure: "Procedure", telehealth: "Telehealth", birp: "BIRP", dap: "DAP", sbar: "SBAR" };
+const fromFormat = (f?: string): Template => (Object.entries(FORMAT).find(([, v]) => v === f)?.[0] as Template) ?? "soap";
 
 /** Orders given during the visit (vaccines, injections) go in the note; everything else goes out to a lab. */
 const inVisit = (o: string) => /vaccine|injection|units|administered|cytology|given today/i.test(o);
@@ -39,6 +44,13 @@ function applyTemplate(n: ScribeResult, t: Template): ScribeResult {
     case "phone": return { ...n, sections: [{ title: "Reason for call", body: S }, { title: "Discussion", body: [O, A].filter(Boolean).join(" ") }, { title: "Plan", body: P }] };
     case "procedure": return { ...n, sections: [{ title: "Indication", body: A || S }, { title: "Consent", body: "Risks, benefits and alternatives discussed. Written consent signed." }, { title: "Procedure", body: O }, { title: "Post-procedure plan", body: P }] };
     case "telehealth": return { ...n, sections: [{ title: "Telehealth", body: "Video visit. Patient at home, identity confirmed, consented to telehealth." }, ...n.sections] };
+    // Assessment and plan on top, for the colleague who opens the note between patients.
+    case "apso": return { ...n, sections: [{ title: "Assessment", body: A }, { title: "Plan", body: P }, { title: "Subjective", body: S }, { title: "Objective", body: O }] };
+    // Behavioral health: what the patient showed, what the clinician did, how they responded, what's next.
+    case "birp": return { ...n, sections: [{ title: "Behavior", body: [S, O].filter(Boolean).join(" ") }, { title: "Intervention", body: "Supportive therapy and psychoeducation. Reviewed coping skills and goals from the last session." }, { title: "Response", body: "Engaged throughout. Able to name one skill to practice before the next session." }, { title: "Plan", body: P }] };
+    case "dap": return { ...n, sections: [{ title: "Data", body: [S, O].filter(Boolean).join(" ") }, { title: "Assessment", body: A }, { title: "Plan", body: P }] };
+    // Handoff: what's happening, the background, what I think, what I need from you.
+    case "sbar": return { ...n, sections: [{ title: "Situation", body: S }, { title: "Background", body: O }, { title: "Assessment", body: A }, { title: "Recommendation", body: P }] };
     default: return n;
   }
 }
@@ -59,7 +71,10 @@ export default function Visit({ params }: { params: Promise<{ id: string }> }) {
   const [base, setBase] = useState<ScribeResult | null>(saved ? { sections: saved.sections, codes: saved.codes, orders: [], followUp: "", patientSummary: "" } : null);
   const [note, setNote] = useState<ScribeResult | null>(base);
   const [draftedAt, setDraftedAt] = useState<number | null>(null);
-  const [tpl, setTpl] = useState<Template>("soap");
+  const [tpl, setTpl] = useState<Template>(fromFormat(saved?.format));
+  const [priv, setPriv] = useState(!!saved?.private);
+  const [medRec, setMedRec] = useState(false);
+  const [edited, setEdited] = useState(false);
   const [live, setLive] = useState<boolean | null>(null);
   const [rxPick, setRxPick] = useState<number | null>(null);
   const [labPick, setLabPick] = useState<string[]>([]);
@@ -108,7 +123,12 @@ export default function Visit({ params }: { params: Promise<{ id: string }> }) {
   const end = new Date(new Date(appt.start).getTime() + appt.minutes * 60000).toISOString();
 
   // Prescribing safety for each option, shown before the provider picks.
-  const rxChecks = cfg.rx.map((r) => checkRx(r.drug, p));
+  const allergyDetail = chartFor(p, specialty).allergies;
+  const rxChecks = cfg.rx.map((r) => {
+    const c = checkRx(r.drug, p);
+    const a = c.allergy ? allergyDetail.find((x) => c.allergy!.includes(x.substance)) : undefined;
+    return a ? { ...c, allergy: `${c.allergy} Recorded reaction: ${a.reaction.toLowerCase()}, ${a.severity}.` } : c;
+  });
   const rx = rxPick !== null ? cfg.rx[rxPick] : null;
   const chk = rxPick !== null ? rxChecks[rxPick] : null;
   const isDx = (c: string) => /^[A-Z]\d/.test(c);
@@ -118,10 +138,13 @@ export default function Visit({ params }: { params: Promise<{ id: string }> }) {
   const riskOrders = risk.filter((r) => riskOk[r.key]).flatMap((r) => r.suggest);
   const allOrders = Array.from(new Set([...labPick, ...riskOrders]));
   const emptySec = note?.sections.filter((s) => !s.body.trim()).map((s) => s.title) ?? [];
-  const hasPlan = !!note?.sections.some((s) => /plan|treatment|discussion/i.test(s.title) && s.body.trim());
+  const hasPlan = !!note?.sections.some((s) => /plan|treatment|discussion|recommendation/i.test(s.title) && s.body.trim());
   const undecided = obs.filter((o) => obsOk[o.key] === undefined).length + risk.filter((r) => riskOk[r.key] === undefined).length + (note?.followUp && follow === null && !saved ? 1 : 0) + (note && !saved && !applied ? 1 : 0);
   const consentNeeded = cfg.id === "med-spa" || tpl === "procedure";
   const consentOk = !!appt.intake?.consent;
+  const recDays = isVet ? 0 : recAge(chartFor(p, specialty).medRec);
+  const recOk = recDays !== null && recDays <= 90;
+  const loaded = note && !locked && !priv ? loadedWords(note.sections.map((x) => x.body).join("\n")) : [];
 
   const checks = [
     { ok: !!appt.rooming || tpl === "telehealth" || tpl === "phone", soft: true, text: appt.rooming ? "Vitals taken at rooming" : "No vitals from rooming. Fine for telehealth or a call." },
@@ -132,6 +155,8 @@ export default function Visit({ params }: { params: Promise<{ id: string }> }) {
     { ok: !chk?.allergy, text: chk?.allergy ? "Allergy conflict: pick another drug or no prescription" : "Prescription clears the allergy check" },
     { ok: !chk?.interactions.length || ack, text: chk?.interactions.length ? "Interaction reviewed" : "No drug interactions" },
     { ok: !consentNeeded || consentOk, soft: true, text: !consentNeeded ? "No consent form needed" : consentOk ? "Consent signed in the patient app" : "Consent not on file yet" },
+    { ok: recOk || !!appt.rooming?.medsReviewed, soft: true, text: recOk ? "Medications reconciled" : appt.rooming?.medsReviewed ? "Medications reviewed at rooming" : "Medications not reconciled in 90 days" },
+    { ok: !loaded.length, soft: true, text: priv ? "Private note: not shared with the patient" : loaded.length ? `${loaded.length} phrase${loaded.length === 1 ? "" : "s"} may read as judgment in the patient app` : "Reads well when the patient opens it" },
     { ok: attest, text: "I reviewed the draft note, codes and orders" },
   ];
   const blockers = checks.filter((c) => !c.ok && !c.soft);
@@ -164,7 +189,10 @@ export default function Visit({ params }: { params: Promise<{ id: string }> }) {
     const now = new Date().toISOString();
     const orders = [...allOrders, ...(rx ? [`${rx.drug}, ${rx.sig}, qty ${rx.qty}`] : [])];
     const sections = note!.sections.filter((s) => s.title !== "Orders").concat(orders.length ? [{ title: "Orders", body: orders.join("\n") }] : []);
-    return { id: saved?.id ?? uid("note"), date: appt!.start, providerId: appt!.providerId, visitType: appt!.type, apptId: appt!.id, sections, codes: note!.codes, signed, aiDrafted: true, ...(signed ? { signedAt: now, signedBy: signatureName(prov) } : {}) };
+    const history = [...(saved?.history ?? [{ at: draftedAt ? now : appt!.start, by: "Arrow scribe", what: `Drafted a ${FORMAT[tpl]} note from the visit conversation` }])];
+    if (edited) history.push({ at: now, by: prov.name, what: "Edited the draft" });
+    if (signed) history.push({ at: now, by: signatureName(prov), what: `Reviewed and signed${priv ? " as a private psychotherapy note" : ""}. The note is now locked.` });
+    return { id: saved?.id ?? uid("note"), date: appt!.start, providerId: appt!.providerId, visitType: appt!.type, apptId: appt!.id, sections, codes: note!.codes, signed, aiDrafted: true, format: FORMAT[tpl], ...(priv ? { private: true } : {}), history, ...(signed ? { signedAt: now, signedBy: signatureName(prov) } : {}) };
   }
 
   function saveDraft() {
@@ -234,7 +262,8 @@ export default function Visit({ params }: { params: Promise<{ id: string }> }) {
 
   const phaseLabel = { ready: "Not started", listening: "Recording", paused: "Paused", drafting: "Writing note", review: saved && !saved.signed ? "Draft, not signed" : "In review", signed: "Signed" }[phase];
   const mm = `${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, "0")}`;
-  const setSecBody = (i: number, body: string) => note && setNote({ ...note, sections: note.sections.map((x, j) => (j === i ? { ...x, body } : x)) });
+  const setSecBody = (i: number, body: string) => { if (!note) return; setEdited(true); setNote({ ...note, sections: note.sections.map((x, j) => (j === i ? { ...x, body } : x)) }); };
+  const fixWords = () => { if (!note) return; setEdited(true); setNote({ ...note, sections: note.sections.map((x) => ({ ...x, body: neutralize(x.body) })) }); setBase((b) => b && { ...b, sections: b.sections.map((x) => ({ ...x, body: neutralize(x.body) })) }); toast("Wording updated"); };
   const dropCode = (c: string) => note && setNote({ ...note, codes: note.codes.filter((x) => x !== c) });
   const history = p.notes.filter((n) => n.apptId !== appt.id).filter((n) => !hq.trim() || [n.visitType, ...n.sections.map((s) => s.body), data.providers.find((x) => x.id === n.providerId)?.name ?? ""].join(" ").toLowerCase().includes(hq.toLowerCase()));
   const upcoming = data.appointments.filter((a) => a.patientId === p.id && a.id !== appt.id && new Date(a.start).getTime() > Date.now() && a.status === "scheduled").length;
@@ -268,6 +297,7 @@ export default function Visit({ params }: { params: Promise<{ id: string }> }) {
         <div className="ws-strip">
           <span className="row ws-who"><Avatar name={p.name} patient={p} /><span><span className="b">{p.name}</span> <span className="muted small">{isVet ? `${p.pet!.species}, ${p.pet!.breed}, ${p.age}y, ${p.pet!.weightLb} lb` : `${p.age}${p.sex}`}</span></span></span>
           {p.allergies.length ? p.allergies.map((a) => <span key={a} className="pill bad"><Icon name="alert" size={13} /> {a}</span>) : <span className="pill ok"><Icon name="shield" size={13} /> No known allergies</span>}
+          <DirectiveChips p={p} />
           {p.tags.filter((t) => t !== "New").map((t) => <span key={t} className="pill notec"><Icon name="tag" size={13} /> {t}</span>)}
           <span className="grow" />
           <span className="small muted ws-contact">{isVet ? `Owner ${p.pet!.owner} · ` : ""}{p.phone}</span>
@@ -337,7 +367,7 @@ export default function Visit({ params }: { params: Promise<{ id: string }> }) {
                 <div>
                   <TH tone="med">Medications</TH>
                   <ul className="irows">{meds.length ? meds.map((m) => <li key={m} className="irow"><span className="tico sm t-med" aria-hidden="true"><Icon name="pill" size={11} /></span><span className="grow small"><HlText text={m} /></span></li>) : <li className="muted small">None</li>}</ul>
-                  {appt.rooming?.medsReviewed && <p className="tiny muted">Reconciled at rooming today</p>}
+                  {appt.rooming?.medsReviewed ? <p className="tiny muted">Reconciled at rooming today</p> : !isVet && <button className="linkish tiny" onClick={() => setMedRec(true)}>{recDays === null ? "Never reconciled. Reconcile now" : `Reconciled ${recDays} days ago. Reconcile`}</button>}
                 </div>
                 <div>
                   <TH tone="lab">Results and documents</TH>
@@ -554,6 +584,18 @@ export default function Visit({ params }: { params: Promise<{ id: string }> }) {
                   </div>
                 )))}
                 {locked && signedNote?.addenda?.map((a, k) => <div key={k} className="note-sec addendum"><h4>Addendum · {a.by}</h4><p className="small">{a.text}</p></div>)}
+                {loaded.length > 0 && (
+                  <div className="nx-words" role="note">
+                    <div className="row sb"><span className="b small">The {isVet ? "owner" : "patient"} will read this note</span><button className="btn sm" onClick={fixWords}>Use plainer words</button></div>
+                    {loaded.map((w) => <div key={w.word} className="row"><s>{w.word}</s><Icon name="arrow" size={12} /><span>{w.say}</span><span className="tiny muted">{w.why}</span></div>)}
+                  </div>
+                )}
+                {!isVet && (tpl === "birp" || tpl === "dap" || priv) && (
+                  <label className="nx-private row">
+                    <input type="checkbox" checked={priv} disabled={locked} onChange={() => setPriv(!priv)} />
+                    <span><b>Private psychotherapy note.</b> Kept apart from the medical record, left out of the patient app and record releases. Use it for process notes, not for meds, diagnoses or the treatment plan.</span>
+                  </label>
+                )}
                 {!locked && obs.length > 0 && (
                   <div className="hl-chips"><span className="tiny muted">Highlights</span>{obs.slice(0, 4).map((o) => <span key={o.key} className={`vchip ${obsOk[o.key] ? "ok" : ""}`}><span className="muted">{o.label}</span> <span className="v">{o.value}</span>{o.unit && <span className="u">{o.unit}</span>}{obsOk[o.key] && <Icon name="check" size={12} />}</span>)}</div>
                 )}
@@ -568,6 +610,7 @@ export default function Visit({ params }: { params: Promise<{ id: string }> }) {
       </div>
 
       {rooming && <RoomingDrawer appt={appt} onClose={() => setRooming(false)} />}
+      {medRec && <MedRecDrawer p={p} by={prov.name} onClose={() => setMedRec(false)} />}
       {review && <ReviewDrawer lab={(data.labs ?? []).find((l) => l.id === review.id) ?? review} onClose={() => setReview(null)} />}
     </div>
   );
