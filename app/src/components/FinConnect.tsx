@@ -12,6 +12,7 @@ import type { PlaidStatus } from "@/lib/bank-client";
 import { inLast } from "@/lib/metrics";
 import { ConnectBank } from "./Bank";
 import { Modal } from "./ui";
+import { Icon } from "./Icon";
 import { BarList } from "./charts";
 
 type Live = Record<"gusto" | "ramp" | "brex", { live: boolean; reason: string }>;
@@ -208,14 +209,19 @@ export function PayrollTable() {
   );
 }
 
-/* Official partner artwork (brand/marks/), resized only. Gusto: the full logotype in Guava, at least 30px high, in place of
-   the name (its guide keeps the "g" alone for favicons). American Express: its blue box logo in the tile. Others keep a
-   lettered tile until their owners' files are in hand. */
-function FinLogo({ id, name }: { id: FinProviderId; name: string }) {
+/* Official partner artwork (brand/marks/, from each owner's files via Brandfetch), resized only. Gusto: the full logotype
+   in Guava, at least 30px high, in place of the name (its guide keeps the "g" alone for favicons). American Express: its
+   blue box logo. Ramp, Brex, ADP, Rippling and Paychex: each one's own app icon in the tile. Bank cards aren't one brand,
+   so they get a plain card glyph. */
+const FIN_ICON: Partial<Record<FinProviderId, string>> = { ramp: "/partners/ramp.jpg", brex: "/partners/brex.jpg", adp: "/partners/adp.jpg", rippling: "/partners/rippling.jpg", paychex: "/partners/paychex.jpg" };
+
+function FinLogo({ id }: { id: FinProviderId; name: string }) {
   // eslint-disable-next-line @next/next/no-img-element
   if (id === "amex") return <img className="fin-logo fin-mark" src="/partners/amex.svg" width={36} height={36} alt="" aria-hidden="true" />;
   if (id === "gusto") return null;
-  return <span className={`fin-logo fl-${id}`} aria-hidden="true">{name.slice(0, 1)}</span>;
+  // eslint-disable-next-line @next/next/no-img-element
+  if (FIN_ICON[id]) return <img className="fin-logo fin-icon" src={FIN_ICON[id]} width={36} height={36} alt="" aria-hidden="true" />;
+  return <span className="fin-logo fl-bank-card" aria-hidden="true"><Icon name="card" size={20} /></span>;
 }
 
 function FinName({ id, name }: { id: FinProviderId; name: string }) {

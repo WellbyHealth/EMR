@@ -1619,8 +1619,7 @@ img.cc-mark { background: none }
 .fin-src-t{flex:1;min-width:0}
 .fin-src .btn{min-height:36px}
 .fin-logo{flex:none;width:36px;height:36px;border-radius:10px;display:grid;place-items:center;font-weight:700;font-size:15px;color:#fff;background:var(--ariya-ink)}
-.fl-gusto{background:#F45D48}.fl-adp{background:#D0271D}.fl-rippling{background:#502D3C}.fl-paychex{background:#004B8D}
-.fl-ramp{background:#1A1A1A;color:#E4F222}.fl-brex{background:#171717;color:#F46A35}.fl-amex{background:#006FCF}.fl-bank-card{background:#3B4A6B}
+.fl-bank-card{background:#3B4A6B}
 .pnl .pnl-l{padding:7px 0;border-top:1px solid var(--line);font-size:14px}
 .pnl .pnl-l.sub{border-top:0;padding:3px 0 3px 14px;font-size:13px;color:var(--muted, #6b7280)}
 .pnl .pnl-l.tot{font-weight:700;border-top:2px solid var(--ariya-ink);margin-top:6px;padding-top:10px}
@@ -1637,5 +1636,6 @@ img.cc-mark { background: none }
 .card-marks img { display: block; height: 40px; width: auto; border-radius: 8px; background: #fff }
 /* Partner artwork in finance connections (FinConnect): official files, resized only */
 .fin-logo.fin-mark{background:none;border-radius:0;padding:0;object-fit:contain}
+.fin-logo.fin-icon{background:none;padding:0;object-fit:cover;box-shadow:0 0 0 .5px rgba(0,0,0,.12)}
 .fin-word{display:block;height:30px;width:auto;margin:2px 6px 2px 0}
 .ico-wa{display:inline-block;flex:none;vertical-align:middle;stroke:none}
