@@ -4935,3 +4935,8 @@ margin:0 calc(-1 * var(--hq-pad));padding:2px var(--hq-pad) 6px}
 .lp.lp-fp .fp-w{max-width:1280px;padding:clamp(56px,6vw,96px) clamp(24px,4vw,64px);box-sizing:border-box}
 .lp.lp-fp{padding-left:0;padding-right:0}
 .ig-mark{display:block;align-self:flex-start;height:30px;width:auto;margin:2px 0 4px}.ig-mark.ig-sq{height:40px;margin:-3px 0 -1px -3px}
+.cs-mid,.cs-c.on .cs-mid,.cs-c.paused .cs-mid{justify-content:flex-start;padding-top:calc(var(--pw) * .05)}
+.cs-c:not(.on):not(.paused) .cs-wave{display:flex;visibility:hidden}
+.cs-c:not(.on):not(.paused) .cs-cap{display:block;text-align:center}
+.cs-c:not(.on):not(.paused) .cs-cap b{display:none}
+.cs-c:not(.on):not(.paused) .cs-cap::after{content:"Tap to listen";font-size:max(11.5px,calc(var(--pw) * .047));color:var(--ariya-mute)}
