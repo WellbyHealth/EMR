@@ -3,7 +3,7 @@ a left-aligned hero over a wide panel (a real Arrow screen with one admin AI car
 a "Built for" photo row, and soft tinted feature tiles that each play one small UI moment.
 Messaging rule: clinicians do the clinical work; Arrow's AI takes the admin around it. Never "AI does the work"."""
 import html
-from devices import screen_img, land
+from devices import screen_img, land, SHOTS_V
 from content import HEADLINE_LINES, HERO_SUB, TAGLINE, POSITIONING
 
 E = html.escape
@@ -31,7 +31,7 @@ def hero():
         + "".join(f'<i{" class=on" if j <= i else ""}></i>' for j in range(n)) + '</span></li>'
         for i, (v, lbl, t, body, r) in enumerate(HQ_STEPS))
     screens = "".join(f'<div class="hq-s{" on" if k == "patient" else ""}" data-v="{k}">'
-                      f'{screen_img(k, "web", "(max-width: 900px) 120vw, 2400px", eager=(k == "patient"))}</div>' for k in ("patient", "visit"))
+                      f'{screen_img(k, "web", "(max-width: 900px) 120vw, 2400px", eager=(k == "patient")).replace("<img ", f'<img data-hi="/img/app/{k}-web-4800.webp?v={SHOTS_V}" ', 1)}</div>' for k in ("patient", "visit"))
     return f'''<section class="hq" data-hq><div class="hq-w">
 <div class="hq-top"><h1 class="hq-h1">{E(h1)}</h1>
 <div class="hq-side"><p class="hq-cat">{E(POSITIONING)}{trio}</p><p class="hq-sub">{E(sub)}</p>
@@ -51,8 +51,8 @@ def hero():
 # confirms and signs. Every detail here is on the screen itself.
 HQ_STEPS = [
     ("patient", "Patient overview", "The whole patient, on one page.",
-     "Problems, medications, allergies, vitals and labs sit beside every visit, message and claim. The visit starts from here.",
-     (16.4, 26.6, 34.4, 79.2)),
+     "Problems, allergies, medications and preventive care sit beside every visit, message and claim. The visit starts from here.",
+     (16.4, 31.1, 34.4, 100)),
     ("visit", "Visit note", "The note is drafted while you talk.",
      "Subjective, objective, assessment and plan fill in from the conversation. Edit any line before you sign.",
      (71.6, 37.2, 98.8, 100)),

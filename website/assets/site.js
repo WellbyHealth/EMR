@@ -1255,6 +1255,9 @@ document.querySelectorAll('[data-agents]').forEach(el => {
     geo={run:innerHeight*.45,step:innerHeight*STEP};
     hq.style.setProperty('--run',Math.round(geo.run+geo.step*(items.length+LEAD+.4))+'px');
     cur=-2;tick();}
+  // the zoomed steps need more pixels than the page load does: swap in the 4800px screens once the walkthrough starts
+  var hi=false;function sharpen(){if(hi)return;hi=true;[].forEach.call(hq.querySelectorAll('.hq-z img[data-hi]'),function(im){var n=new Image();n.decoding='async';
+    n.onload=function(){im.removeAttribute('srcset');im.removeAttribute('sizes');im.src=n.src;};n.src=im.getAttribute('data-hi');});}
   function focus(i,force){if(i===cur&&!force)return;cur=i;
     items.forEach(function(li,j){li.classList.toggle('on',j===i);});hq.classList.toggle('hq-walk',i>=0);
     var v=i<0?scs[0].getAttribute('data-v'):items[i].getAttribute('data-v');scs.forEach(function(el){el.classList.toggle('on',el.getAttribute('data-v')===v);});
@@ -1262,7 +1265,7 @@ document.querySelectorAll('[data-agents]').forEach(el => {
     var r=items[i].getAttribute('data-r').split(' ').map(Number),W=scr.offsetWidth,H=scr.offsetHeight,
       V=Math.min(H,pan.offsetHeight-app.offsetTop-scr.offsetTop),
       x0=r[0]/100*W,y0=r[1]/100*H,rw=(r[2]-r[0])/100*W,rhh=(r[3]-r[1])/100*H,cx=x0+rw/2,cy=y0+rhh/2,
-      right=cx<W/2,k=Math.max(1,Math.min(.52*W/rw,.82*V/rhh,2.4)),
+      right=cx<W/2,k=Math.max(1,Math.min(.52*W/rw,.82*V/rhh,2)),
       tx=(right?.37:.63)*W-k*cx,ty=V/2-k*cy;
     tx=Math.min(0,Math.max(W-k*W,tx));ty=Math.min(0,Math.max(Math.min(0,V-k*H),ty));
     z.style.transform='translate('+tx.toFixed(1)+'px,'+ty.toFixed(1)+'px) scale('+k.toFixed(3)+')';
@@ -1275,7 +1278,7 @@ document.querySelectorAll('[data-agents]').forEach(el => {
     hq.style.setProperty('--cy',((top+vis)/2-ow.top).toFixed(1)+'px');}
   function tick(){raf=0;if(!on)return;try{tick1();}catch(e){off();}}
   function tick1(){var r=st.getBoundingClientRect(),top=(hdr?hdr.offsetHeight:72)+12,d=top-r.top;
-    var p=geo.run>0?Math.min(1,Math.max(0,d/geo.run)):0;if(!ok(p))p=0;hq.style.setProperty('--p',p.toFixed(3));
+    var p=geo.run>0?Math.min(1,Math.max(0,d/geo.run)):0;if(!ok(p))p=0;if(p>0)sharpen();hq.style.setProperty('--p',p.toFixed(3));
     var w=geo.step>0?(d-geo.run)/geo.step-LEAD:-1;if(!ok(w))w=-1;focus(p<1||w<0?-1:Math.min(items.length-1,Math.floor(w)));}
   addEventListener('scroll',function(){if(!raf)raf=requestAnimationFrame(tick);},{passive:true});
   addEventListener('resize',function(){requestAnimationFrame(measure);});
