@@ -346,7 +346,8 @@ def player(scenes, label="Product walkthrough", real=False, device=False, slug=N
 
 # Closing-band paintings by section (Dec 8, Yaniv: "use them all in different places").
 # Home: Big Sur. Platform: Yosemite. Specialties: wine country. Blog: Judean Hills. Compare: Carmel coast. Everything else: Sea of Galilee.
-CLOSE_ART = {"platform": "yosemite", "specialties": "wine", "blog": "judean", "compare": "carmel", "page": "galilee"}
+# Dec 9, Yaniv: Company: the Tel Aviv seafront.
+CLOSE_ART = {"platform": "yosemite", "specialties": "wine", "blog": "judean", "compare": "carmel", "page": "galilee", "company": "telaviv"}
 
 def ctaband(h="Run tomorrow's clinic day on Arrow.", p=None, art="page"):
     return lp.close(h, CLOSE_ART.get(art, art))
@@ -807,7 +808,7 @@ def company_page():
 {founder}
 <section class="sx-sec co-c" id="contact"><div class="sx-head"><h2>Get in touch</h2><p>Sales, support, partnerships and security reports all go to one inbox.</p></div>
 <dl class="co-dl"><dt>Email</dt><dd>{mail}</dd>{addr}<dt>Demo</dt><dd><a href="/demo">Book a walkthrough</a></dd></dl></section>
-{ctaband()}'''
+{ctaband(art="company")}'''
     about = {"@context": "https://schema.org", "@type": "AboutPage", "url": SITE + "/company", "name": f"About {BRAND}", "about": {"@id": SITE + "/#org"}, "mainEntity": {"@id": SITE + "/#org"}}
     page("/company", f"About {BRAND}, the AI operating system for practices", body, ld=[ORG_LD, about], desc= "Why we're building Arrow: we started with the EHR, rebuilt it AI-native, and put the CRM, revenue cycle and practice finances on the same record.", crumbs=[("Company", "/company")], priority=0.5)
 
