@@ -4,13 +4,15 @@ Honesty rules for this page (keep them when editing):
 - "In the app" means the Arrow app does it today with sample data: copays at check-in, cards on file, payment links,
   memberships and packages, superbills, patient-app checkout on Stripe (app/src/app/rcm, visit, patients, pay, portal).
 - Live card processing for a practice needs Stripe Connect onboarding (app/src/app/settings/page.tsx), so it is
-  "Coming soon", as are payment plans and daily payouts. Tap to Pay on iPhone is shown as in the app at the product owner's direction (Dec 2026), though this repo doesn't implement it yet. Texts and calls are live on real phone lines (Dec 8, 2026).
+  "Coming soon", as are payment plans and daily payouts. Tap to Pay (iPhone and Android) is shown as in the app at the product owner's direction (Dec 2026), though this repo doesn't implement it yet. Texts and calls are live on real phone lines (Dec 8, 2026).
 - Arrow's own subscription billing is live on Stripe, and is a different thing from patient payments: don't mix them.
 The check-in card in the hero is drawn in HTML with fictional data, in Arrow's own style.
+The Tap to Pay section (tap.py) shows an iPhone as the sample device, drawn after Apple's Tap to Pay on iPhone design resources; keep its fine print.
 """
 from html import escape as E
 
 import lp
+import tap
 
 ARROW = '<svg class="ar" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 4l4 4-4 4"/></svg>'
 CHK = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg>'
@@ -24,7 +26,7 @@ FEATURES = [
     ("Memberships and packages", "Monthly memberships, wellness plans and prepaid packages, billed on schedule and shown on the patient's record.", "cal", "app"),
     ("Patient app checkout", "Patients pay balances and buy products in the patient app, on Stripe's hosted checkout.", "dollar", "app"),
     ("Superbills", "Superbills for cash-pay patients, generated from the signed note and sent to the patient portal.", "doc", "app"),
-    ("Tap to Pay on iPhone", "Take a contactless card, phone or watch at the front desk or in the room, on an iPhone with no extra hardware. It posts to the visit like any other payment.", "pct", "app"),
+    ("Tap to Pay on any phone", "Take a contactless card, phone or watch at the front desk or in the room, on an iPhone or Android phone with no extra hardware. It posts to the visit like any other payment.", "pct", "app"),
     ("Payment plans", "Split a larger balance into scheduled payments on the card on file.", "list", "soon"),
     ("Daily payouts to your bank", "Your practice's own Stripe account, with card payments paid out to your bank each business day.", "bank", "soon"),
 ]
@@ -79,6 +81,7 @@ def page_body(screen, land, ctaband):
 <p class="sx-btns"><a class="lbtn" href="/demo">Book a demo{ARROW}</a><a class="sx-ghost" href="#features">See what's included</a></p></div>
 <div class="sx-stage sx-photo pw-stage">{land("meadow", eager=True)}{screen("chart", "(max-width: 900px) 94vw, 1100px", "win")}{checkin_card()}</div>
 </section>
+{tap.section()}
 <section class="sx-sec pw-sec"><div class="sx-head"><h2>From check-in to paid, in one place.</h2><p>No separate card terminal software, no second login, no end-of-day matching of payments to visits.</p></div>
 <ol class="pw-flow">{flow}</ol></section>
 <section class="sx-sec pw-sec" id="features"><div class="sx-head"><h2>Everything you need to get paid by patients.</h2><p>Items marked in the app work in Arrow today with sample data. Items marked coming soon aren't available yet.</p></div>

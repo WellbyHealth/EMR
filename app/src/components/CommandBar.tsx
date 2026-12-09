@@ -25,6 +25,10 @@ export const GO: { key: string; href: string; label: string; icon: string }[] = 
   { key: "f", href: "/finance", label: "Finance", icon: "finance" },
   { key: "g", href: "/crm", label: "Growth", icon: "crm" },
   { key: "o", href: "/owner", label: "Owner view", icon: "owner" },
+  { key: "c", href: "/care", label: "Care management", icon: "heart" },
+  { key: "e", href: "/referrals", label: "Referrals and faxes", icon: "fax" },
+  { key: "v", href: "/inventory", label: "Inventory", icon: "box" },
+  { key: "m", href: "/team", label: "Team", icon: "team" },
 ];
 
 /** One box for patients, screens, actions and questions for Arrow. Opens with ⌘K. */
@@ -63,6 +67,11 @@ function Palette({ onClose }: { onClose: () => void }) {
       { id: "a-msg", group: "Actions", label: "New message", icon: "send", run: go(first ? `/inbox?p=${first.id}` : "/inbox") },
       { id: "a-rx", group: "Actions", label: "New prescription", icon: "pill", run: go(first ? `/pharmacy?new=${first.id}` : "/pharmacy") },
       { id: "a-results", group: "Actions", label: "Review lab results", icon: "lab", run: go("/results") },
+      { id: "a-imaging", group: "Actions", label: "Order imaging", icon: "image", run: go(first ? `/results?tab=imaging&new=${first.id}` : "/results?tab=imaging") },
+      { id: "a-referral", group: "Actions", label: "New referral", icon: "fax", run: go(first ? `/referrals?new=${first.id}` : "/referrals") },
+      { id: "a-faxes", group: "Actions", label: "File faxes", icon: "fax", run: go("/referrals") },
+      { id: "a-clock", group: "Actions", label: "Clock in or out", icon: "clock", run: go("/team?tab=pay") },
+      { id: "a-invite", group: "Actions", label: "Invite a team member", icon: "team", run: go("/team") },
       ...(data.kind === "insurance" ? [{ id: "a-denials", group: "Actions", label: "Fix denied claims", icon: "claim", run: go("/rcm") }] : []),
       { id: "a-setup", group: "Actions", label: "Integrations and settings", icon: "settings", run: go("/settings") },
       { id: "a-billing", group: "Actions", label: "Plan and billing", icon: "finance", run: go("/billing") },

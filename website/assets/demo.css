@@ -40,3 +40,4 @@
 .typing::after{content:"▍";animation:bl 1s steps(1) infinite}@keyframes bl{50%{opacity:0}}
 @media(max-width:900px){.app{grid-template-columns:minmax(0,1fr);min-height:0;overflow:clip}.main{max-height:none;overflow:visible;padding:18px}.side{flex-direction:row;overflow-x:auto;padding:8px;scrollbar-width:none;position:sticky;top:72px;z-index:5;-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent)}.side::-webkit-scrollbar{display:none}.side .logo,.side .pr{display:none}.side button{flex:none;width:auto}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.cols{grid-template-columns:minmax(0,1fr)}.tour{width:min(280px,86vw)}}
 @media(max-width:560px){.main h2{font-size:22px}.kpis b,.kpis strong{font-size:22px}}
+.main .sub-pr{display:flex;align-items:center;gap:8px}.sub-pr .pmk{width:20px;height:20px;border-radius:22.5%}

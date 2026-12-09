@@ -22,11 +22,20 @@ ICON.update({
  "hash": '<path d="M9 3L7 21M17 3l-2 18M4 8.5h16M3.5 15.5h16"/>',
  "repeat": '<path d="M4 11V9a3 3 0 0 1 3-3h12l-3-3M20 13v2a3 3 0 0 1-3 3H5l3 3"/>',
  "split": '<rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M9 5.5v13M15 5.5v13"/>',
- "tap": '<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M19.5 8.5a5 5 0 0 1 0 7M21.8 6.5a8.5 8.5 0 0 1 0 11"/>',
+ "tap": '<circle cx="12" cy="12" r="9.5"/><path d="M8.8 10.2a2.6 2.6 0 0 1 0 3.6M11.6 8.3a5.6 5.6 0 0 1 0 7.4M14.4 6.6a8.4 8.4 0 0 1 0 10.8"/>',
  "bill": '<path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 12h6M9 16h6"/>',
  "sun": '<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/>',
  "sync": '<path d="M20 11a8 8 0 0 0-14.3-4.9M4 13a8 8 0 0 0 14.3 4.9"/><path d="M5 3v4h4M19 21v-4h-4"/>',
  "inbox": '<path d="M3 13l3-8h12l3 8v6H3z"/><path d="M3 13h5l1.5 2.5h5L16 13h5"/>',
+ "image": '<rect x="3.5" y="4" width="17" height="16" rx="2"/><path d="M3.5 16l5-5 4 4 2.5-2.5 5.5 5.5"/><circle cx="15.5" cy="8.5" r="1.3"/>',
+ "careplan": '<path d="M8 4h8v3H8z"/><path d="M16 5.5h2a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V6.5a1 1 0 0 1 1-1h2"/><path d="M8.5 13l2.2 2.2 4.8-4.7"/>',
+ "caretime": '<circle cx="12" cy="13" r="7.5"/><path d="M12 9v4l2.5 2M10 3h4"/>',
+ "journal": '<path d="M6 3h11a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H6z"/><path d="M6 3v18M9.5 8h5M9.5 11.5h5"/>',
+ "fax": '<path d="M7 9V3h10v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 14h10v7H7z"/>',
+ "referral": '<path d="M4 12h12M12 7l5 5-5 5"/><path d="M20 4v16"/>',
+ "team": '<circle cx="9" cy="8" r="3.2"/><path d="M3 20c.5-3.6 3-5.6 6-5.6s5.5 2 6 5.6"/><path d="M16 5a3 3 0 0 1 0 6M18 14.6c1.7.7 2.8 2.6 3 5.4"/>',
+ "lock": '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11M12 15v2"/>',
+ "timesheet": '<rect x="3.5" y="4" width="17" height="17" rx="2"/><path d="M3.5 9h17M8 2.5v3M16 2.5v3"/><path d="M12 12.5v3l2 1.2"/>',
 })
 
 # (key, group name, tone) tone picks the icon tile colour from the brand's item-kind palette
@@ -58,7 +67,9 @@ TOOLS = {
   ("Orders and labs", "Send orders and see results flagged in the chart.", "labs", "/platform/ehr", False),
   ("E-prescribing", "Prescriptions and refill requests from the note.", "erx", "/platform/dispensing", False),
   ("Surgery centers", "Case board, chart prep and preference cards.", "or", "/specialties/asc", False),
-  ("Video visits", "Telehealth that starts from the calendar.", "video", "/platform/ehr", True),
+  ("Video visits", "Telehealth that starts from the calendar.", "video", "/platform/ehr", False),
+  ("Imaging orders", "Sent to the imaging center, read when the report is back.", "image", "/platform/ehr", False),
+  ("Referrals and faxes", "Faxes filed to the chart, referrals tracked to the consult note.", "fax", "/platform/ehr", False),
  ],
  "between": [
   ("Patient app", "Messages, forms, results and payments in one place.", "portal", "/platform/crm", False),
@@ -67,6 +78,7 @@ TOOLS = {
   ("Supplement protocols", "Plans sent from the chart and paid in the app.", "leaf", "/platform/dispensing", False),
   ("Auto-ship refills", "Repeat orders that ship on their own schedule.", "autoship", "/platform/dispensing", False),
   ("Reviews", "Happy patients asked for a review at the right time.", "star", "/platform/crm", False),
+  ("Care plans and CCM", "Goals shared with the patient, care time counted toward CCM.", "careplan", "/platform/ehr", False),
  ],
  "paid": [
   ("Coding from the note", "CPT and ICD-10 suggested, with the reason shown.", "hash", "/platform/rcm", False),
@@ -77,7 +89,7 @@ TOOLS = {
   ("Memberships and packages", "Recurring plans billed every month.", "repeat", "/platform/payments", False),
   ("Superbills", "Itemized receipts for out-of-network patients.", "superbill", "/platform/rcm", False),
   ("Payment plans", "A large balance split into scheduled payments.", "split", "/platform/payments", True),
-  ("Tap to Pay", "Cards, phones and watches on an iPhone at the desk.", "tap", "/platform/payments", False),
+  ("Tap to Pay", "Contactless cards, phones and watches, on any iPhone or Android phone.", "tap", "/platform/payments", False),
  ],
  "ops": [
   ("Ask Anna", "Ask about patients and money, then let Anna act.", "ask", "/platform/ai-assistant", False),
@@ -85,9 +97,10 @@ TOOLS = {
   ("Owner view", "Revenue, A/R and margins on one screen.", "owner", "/platform/ops-finance", False),
   ("Vendor bills", "Read, coded and approved next to your revenue.", "bill", "/platform/ops-finance", False),
   ("Practice cards", "Card spend tracked by person and category.", "card", "/platform/ops-finance", False),
-  ("Stock and lots", "On-site inventory with lots and expiry dates.", "inventory", "/platform/dispensing", True),
+  ("Stock and lots", "On-site inventory with lots and expiry dates.", "inventory", "/platform/dispensing", False),
   ("Purchase orders", "Reorders suggested when stock runs low.", "po", "/platform/ops-finance", False),
   ("Accounting sync", "QuickBooks and Xero, kept up to date.", "sync", "/platform/ops-finance", True),
+  ("Team and timesheets", "Roles, two-step sign-in, hours, overtime and commissions.", "team", "/platform/ops-finance", False),
  ],
 }
 

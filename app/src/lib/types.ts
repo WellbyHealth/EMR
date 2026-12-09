@@ -115,6 +115,8 @@ export interface Appointment {
   rooming?: Rooming;
   /** Copay taken at check-in (insurance practices). */
   copay?: number;
+  /** A video visit: the clinician starts it from the schedule and the patient joins from a link. */
+  video?: boolean;
 }
 
 export interface Message {
@@ -345,6 +347,19 @@ export interface PracticeData {
   asc?: AscData;
   /** In-call links: pages Anna (the voice agent) texts to a caller mid-call, kept in step with the call. */
   calls?: CallLink[];
+  imaging?: ImagingOrder[];
+  carePlans?: CarePlan[];
+  ccm?: CcmEnrollment[];
+  careTime?: CareTimeEntry[];
+  journals?: JournalEntry[];
+  stock?: StockLot[];
+  stockUse?: StockUse[];
+  faxes?: Fax[];
+  referrals?: Referral[];
+  team?: StaffMember[];
+  timesheets?: TimeEntry[];
+  audit?: AuditEvent[];
+  security?: { requireTwoStep: boolean; sessionMinutes: number };
 }
 
 export type CallLinkKind = "book" | "pay" | "intake";
@@ -454,3 +469,121 @@ export interface Briefing {
   items: { title: string; detail: string; href: string; module: string }[];
   live: boolean;
 }
+
+// ---------- Added Dec 9: imaging, care plans, care time (CCM), journals, inventory, faxes and referrals, team, time and pay, activity log.
+
+export interface ImagingOrder {
+  id: string;
+  patientId: string;
+  providerId: string;
+  study: string;
+  reason: string;
+  facility: string;
+  orderedAt: string;
+  status: "ordered" | "scheduled" | "resulted" | "reviewed";
+  scheduledFor?: string;
+  resultAt?: string;
+  report?: string;
+  impression?: string;
+  abnormal?: boolean;
+  reviewedAt?: string;
+  reviewedBy?: string;
+  /** What the clinician decided to do next, written when the report is reviewed. */
+  followUp?: string;
+}
+
+export interface CareGoal { id: string; text: string; target: string; status: "on track" | "needs attention" | "met" }
+export interface CareAction { id: string; text: string; owner: "Patient" | "Care team" | "Provider"; done: boolean }
+
+export interface CarePlan {
+  id: string;
+  patientId: string;
+  title: string;
+  conditions: string[];
+  goals: CareGoal[];
+  actions: CareAction[];
+  reviewBy: string;
+  updatedAt: string;
+  updatedBy: string;
+  /** Shared with the patient in the patient app. */
+  shared: boolean;
+}
+
+/** A patient enrolled in chronic care management, with the consent the program needs. */
+export interface CcmEnrollment { patientId: string; consentAt: string; consentBy: string; program: "CCM" | "PCM" }
+export interface CareTimeEntry { id: string; patientId: string; at: string; minutes: number; by: string; activity: string }
+
+export interface JournalEntry {
+  id: string;
+  patientId: string;
+  at: string;
+  kind: "food" | "sleep" | "symptom" | "mood" | "activity";
+  text: string;
+  /** Hours for sleep, 0-10 severity for symptoms, 1-5 for mood, minutes for activity. */
+  value?: number;
+}
+
+export interface StockLot {
+  id: string;
+  item: string;
+  category: string;
+  unit: string;
+  lot: string;
+  expires: string;
+  qty: number;
+  location: string;
+  costPerUnit: number;
+  /** Reorder when on-hand for the item falls to this many units. */
+  reorderAt: number;
+  vendor: string;
+}
+
+export interface StockUse { id: string; at: string; item: string; lot: string; qty: number; unit: string; patientId?: string; by: string; note: string }
+
+export interface Fax {
+  id: string;
+  from: string;
+  fromNumber: string;
+  pages: number;
+  receivedAt: string;
+  /** Arrow's suggestion of what the document is and whose chart it belongs to; staff confirm before it is filed. */
+  docType: string;
+  patientId?: string;
+  summary: string;
+  status: "new" | "filed";
+  filedAt?: string;
+  filedBy?: string;
+  dir?: "in" | "out";
+}
+
+export interface Referral {
+  id: string;
+  patientId: string;
+  dir: "out" | "in";
+  party: string;
+  specialty: string;
+  reason: string;
+  status: "draft" | "sent" | "scheduled" | "seen" | "closed" | "received" | "booked";
+  at: string;
+  via: "fax" | "direct";
+  urgency: "routine" | "urgent";
+  history: { at: string; text: string }[];
+}
+
+export type Role = "Owner" | "Clinician" | "Medical assistant" | "Front desk" | "Billing";
+
+export interface StaffMember {
+  id: string;
+  name: string;
+  email: string;
+  role: Role;
+  providerId?: string;
+  twoStep: boolean;
+  status: "active" | "invited" | "removed";
+  lastActive?: string;
+  pay: { type: "hourly"; rate: number } | { type: "production"; percent: number; base?: number } | { type: "salary"; annual: number };
+}
+
+export interface TimeEntry { id: string; staffId: string; in: string; out?: string; breakMin: number; note?: string }
+
+export interface AuditEvent { id: string; at: string; who: string; action: string; target: string; device: string }

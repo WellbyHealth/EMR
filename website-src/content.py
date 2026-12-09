@@ -70,7 +70,7 @@ CATEGORIES = [
             ("AI coding assist", "Suggests CPT and ICD-10 codes from the note, with the reasoning shown."),
             ("Claims and clearinghouse", "Scrub, submit and track claims from one queue, with ERAs posted automatically."),
             ("Denials and appeals", "Every denial is sorted by reason, with a drafted appeal ready to send."),
-            ("Patient billing and payments", "Copays at check-in, Tap to Pay on iPhone, cards on file, payment links and superbills, powered by Stripe. Payment plans are coming soon."),
+            ("Patient billing and payments", "Copays at check-in, Tap to Pay on iPhone and Android, cards on file, payment links and superbills, powered by Stripe. Payment plans are coming soon."),
             ("Collections", "Automatic reminders that escalate politely until balances are paid."),
         ],
         "screen": "claims",
