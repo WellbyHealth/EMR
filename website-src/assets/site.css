@@ -5636,3 +5636,14 @@ img.acc-mark{background:none;padding:0;object-fit:cover}
   .hm-live .hm-pt{pointer-events:none}
 }
 @media (prefers-reduced-motion:reduce){.hq .hm{transition:none}}
+/* Dec 9 (night), Yaniv: "make sure things are centered and aligned". With the portrait gone, the window leaves room on
+   its right for the iPhone to hang into, so the list's left edge and the iPhone's right edge sit on the page margins
+   (the tour is centred, and the iPhone never runs off the screen). The iPhone hangs 14.4% of the window's width past
+   it, so the window gives up 1 - 1/1.144 of its column, less the column gap the iPhone already hangs into. */
+@media (min-width:1101px){
+  .hq .hm{--hmg:clamp(20px,2.6vw,48px);column-gap:var(--hmg)}
+  .hq .hm-dev{transition:margin .7s var(--ez,cubic-bezier(.2,.8,.2,1))}
+  .hq .hm-dev{width:auto;justify-self:stretch}
+  .hq .hm.hm-live .hm-dev{margin-right:calc(12.59% - var(--hmg) * .874)}
+}
+@media (prefers-reduced-motion:reduce){.hq .hm-dev{transition:none}}
