@@ -13,23 +13,46 @@ CHK = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/><
 
 
 def hero():
-    """Home hero (Dec 8, later): one strong product moment. A plain benefit headline, the category line under it,
-    then the Clinical hub chart with the iPhone beside it. The hub switcher lives in hubs(), the next section.
-    Preview only: ?h=2 shows the second headline, ?bg=0 hides the watercolor (site.js).
-    The hero sits on a rounded panel with a slow, drifting mesh of Arrow colors (Dec 8, Yaniv: dynamic coloring like ona.health,
-    in Arrow's own palette). Still under reduced motion. Yaniv picked the light watercolor (hz-sky-b); ?sky=a previews the deep blue option."""
+    """Home hero (Dec 8, latest, Yaniv: "like how everything is organized" on cortea.ai, with a picture of a doctor).
+    Calm editorial layout: headline left, the line and the button right, then a wide watercolor panel holding the real
+    Arrow app beside a clinician portrait. As you scroll, the panel grows to the full width (the portrait slides away)
+    and the app zooms in. The app is live: the sidebar switches between the real screens. Reduced motion keeps the
+    layout still and the app clickable."""
     h1, sub = HZ_HEAD
     trio = '<span class="hz-trio" aria-label="EMR, RCM and CRM in one system"><span>EMR</span><i aria-hidden="true">+</i><span>RCM</span><i aria-hidden="true">+</i><span>CRM</span></span>'
-    return f'''<section class="hz hz-sky-b"><div class="hz-sky" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><div class="hz-c">
-<h1 class="hz-h1">{E(h1)}</h1>
-<p class="hz-cat"><span>{E(POSITIONING)}</span>{trio}</p>
-<p class="hz-sub">{E(sub)}</p>
-<p class="hz-btn"><a class="fb fb-blue" href="/demo">Book a demo{ARROW}</a><a class="fb fb-white" href="/trial">Start 14-day free trial</a></p>
-</div>
-<div class="hz-stage"><img class="hz-wash" src="/img/home/tile-sand.webp" alt="" aria-hidden="true" decoding="async">
-<div class="hz-win"><div class="hz-bar"><i></i><i></i><i></i><span>app.runonarrow.com</span></div>{screen_img("visit", "web", "(max-width: 900px) 94vw, 1120px", eager=True)}</div>
-<div class="hz-ph" aria-hidden="true">{screen_img("visit", "m", "(max-width: 900px) 24vw, 220px")}</div></div>
-<p class="hz-note">Real Arrow screens with sample data. Patients shown are fictional.</p></section>'''
+    screens = "".join(f'<div class="hq-s" data-v="{k}"{"" if k == "visit" else " hidden"}>'
+                      f'{screen_img(k, "web", "(max-width: 900px) 120vw, 1700px", eager=(k == "visit"))}</div>' for k, _, _, _ in HQ_NAV)
+    phones = "".join(f'<div class="hq-m" data-v="{k}"{"" if k == "visit" else " hidden"}>{screen_img(k, "m", "(max-width: 900px) 22vw, 200px")}</div>'
+                     for k, _, _, _ in HQ_NAV)
+    spots = "".join(f'<button type="button" class="hq-hit" data-v="{k}" style="--y:{y}%" aria-label="{E(lbl)}"'
+                    f'{" aria-current=\"page\"" if k == "visit" else ""}></button>' for k, lbl, y, _ in HQ_NAV)
+    return f'''<section class="hq" data-hq><div class="hq-w">
+<div class="hq-top"><h1 class="hq-h1">{E(h1)}</h1>
+<div class="hq-side"><p class="hq-cat">{E(POSITIONING)}{trio}</p><p class="hq-sub">{E(sub)}</p>
+<p class="hq-btn"><a class="fb fb-blue" href="/demo">Book a demo{ARROW}</a><a class="hq-link" href="/trial">Start 14-day free trial{ARROW}</a></p></div></div>
+<div class="hq-stage"><div class="hq-row">
+<div class="hq-panel">
+<div class="hq-app"><div class="hq-bar"><i></i><i></i><i></i><span>app.runonarrow.com</span></div>
+<div class="hq-scr">{screens}<nav class="hq-nav" aria-label="Try the Arrow app: switch screens">{spots}</nav></div></div>
+<div class="hq-ph" aria-hidden="true">{phones}</div></div>
+<figure class="hq-pt"><img src="/img/home/doctor-800.webp" srcset="/img/home/doctor-480.webp 480w, /img/home/doctor-800.webp 800w, /img/home/doctor-1200.webp 1200w" sizes="(max-width: 900px) 92vw, 420px" width="800" height="1067" alt="A doctor in a navy sweater and glasses, looking off to the side" fetchpriority="high"></figure>
+<p class="hq-hint" aria-hidden="true"><span></span>Try it: click the sidebar</p></div></div>
+<p class="hz-note">Real Arrow screens with sample data. Patients shown are fictional.</p></div></section>'''
+
+
+# The hero app's sidebar, made clickable (Dec 8): screen, label, the item's height down the screenshot (%), sidebar word.
+HQ_NAV = [
+    ("today", "Today", 16.8, "Today"),
+    ("inbox", "Patient inbox", 20.35, "Inbox"),
+    ("schedule", "Schedule", 23.97, "Schedule"),
+    ("visit", "Patients: Rafael Nakamura's visit", 30.64, "Patients"),
+    ("results", "Results", 34.27, "Results"),
+    ("pharmacy", "Rx and dispensary", 37.97, "Rx & dispensary"),
+    ("rcm", "Billing", 44.65, "Billing"),
+    ("finance", "Finance", 48.27, "Finance"),
+    ("crm", "Growth", 51.9, "Growth"),
+    ("owner", "Owner view", 55.52, "Owner view"),
+]
 
 
 # Hero headline (Dec 8, Yaniv picked): lead with one unified platform. Plain, no slogans.
