@@ -39,7 +39,7 @@ def hero():
         f'{screen_img(scr, "web", "(max-width: 900px) 100vw, 900px", eager=(j == 0))}</div>'
         for j, (g, (name, line, scr)) in enumerate(flat))
     return f"""<section class="hq" data-hq><div class="hq-w">
-<div class="hq-top"><h1 class="hq-h1">{E(h1)}</h1>
+<div class="hq-top"><h1 class="hq-h1">{E(h1).replace(" for your ", "<br class=\"hq-br\"> for your ", 1)}</h1>
 <div class="hq-side"><p class="hq-cat">{E(POSITIONING)}{trio}</p><p class="hq-sub">{E(sub)}</p>
 <p class="hq-btn"><a class="fb fb-blue" href="/demo">Book a demo{ARROW}</a><a class="hq-link" href="/trial">Start 14-day free trial{ARROW}</a></p></div></div></div>
 <div class="hq-stage" data-hm style="--n:{n}"><div class="hm">
