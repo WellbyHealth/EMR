@@ -199,11 +199,11 @@ def app_ld(name, desc, path, features=None, sub="Medical practice management and
 OG_SHOT = {"/platform/ai-receptionist": "calls-web"}
 # Home share card (Dec 9, Yaniv: "update this with latest design language from hero"): the hero's headline, the EMR + RCM + CRM
 # chips and the patient chart the module tour opens on, on white. Title and description follow the hero too.
-OG_HOME = {"headline": "One unified platform for your entire practice", "trio": ["EMR", "RCM", "CRM"], "shot": "chart-web",
+OG_HOME = {"headline": "One unified platform for your entire practice", "sub": "The AI-powered operating system for your practice", "trio": ["EMR", "RCM", "CRM"], "shot": "chart-web",
            "title": f"One unified platform for your entire practice | {BRAND}",
-           "desc": f"{POSITIONING}. Charts, calls, claims and payments share one patient record, with EMR, RCM and CRM in one system."}
+           "desc": "The AI-powered operating system for your practice. Charts, calls, claims and payments share one patient record, with EMR, RCM and CRM in one system."}
 
-def og_home(fp, FH, FM):
+def og_home(fp, FH, FS, FM):
     """The home page's share card, set like the hero: big tight headline on white, the EMR + RCM + CRM chips, and the
     real app in a browser window running off the right and bottom edges. Everything that has to read sits inside
     x 64-1136, so X, Slack and iMessage, which show the full 1.91:1 card, never cut it."""
@@ -240,17 +240,23 @@ def og_home(fp, FH, FM):
             d.text((x + d.textlength(text[:i], font=font) + i * track, y), ch, font=font, fill=fill)
         return d.textlength(text, font=font) + (len(text) - 1) * track
     # headline: SF Pro Display Semibold, tracked -0.038em and leaded 1.02 like .hq-h1, three lines
-    size = 74
+    size = 70
     while True:
         hf = ImageFont.truetype(FH, size * S); tr = -0.038 * size * S
         lines = ["One unified", "platform for your", "entire practice"]
         if max(d.textlength(l, font=hf) + len(l) * tr for l in lines) <= 500 * S or size <= 48: break
         size -= 2
-    y = 150 * S
+    y = 138 * S
     for l in lines:
         tracked(64 * S, y, l, hf, INK, tr); y += round(size * 1.04 * S)
-    # EMR + RCM + CRM, the hero's chips
-    cf = ImageFont.truetype(FH, 19 * S); x, y = 64 * S, y + 34 * S; h = 40 * S
+    # the subtext (Yaniv, Dec 9), then EMR + RCM + CRM, the hero's chips
+    sf_ = ImageFont.truetype(FS, 24 * S); words, cur, sl = OG_HOME["sub"].split(), "", []
+    for w in words:  # wrap inside the left column, clear of the app window
+        if cur and d.textlength(cur + " " + w, font=sf_) > 470 * S: sl.append(cur); cur = w
+        else: cur = (cur + " " + w).strip()
+    y += 12 * S
+    for l in sl + [cur]: d.text((66 * S, y), l, font=sf_, fill=MUTE); y += 32 * S
+    cf = ImageFont.truetype(FH, 19 * S); x, y = 64 * S, y + 20 * S; h = 40 * S
     for i, c in enumerate(OG_HOME["trio"]):
         w = tracked(0, -999 * S, c, cf, CHIP, 0.06 * 19 * S) + 32 * S
         d.rounded_rectangle((x, y, x + w, y + h), radius=h // 2, fill=CHIP)
@@ -277,7 +283,7 @@ def og_card(path, headline, kicker):
     fp = os.path.join(OUT, "og", name + ".png")
     os.makedirs(os.path.dirname(fp), exist_ok=True)
     if path == "/":  # cache-busted file name, so iMessage, Slack and X fetch the new card instead of a cached one
-        og_home(fp, FH, FM)
+        og_home(fp, FH, FS, FM)
         import hashlib
         tag = hashlib.md5(open(fp, "rb").read()).hexdigest()[:8]
         for old in os.listdir(os.path.dirname(fp)):
