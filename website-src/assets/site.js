@@ -1240,56 +1240,38 @@ document.querySelectorAll('[data-agents]').forEach(el => {
     setTimeout(function(){if(!touched)go(50,1800);},500);}},{threshold:.55});io.observe(st);}
 });})();
 
-// Home hero (Dec 8, latest): on wide screens the panel grows over the portrait and zooms in while the stage is pinned.
-// Dec 9, Yaniv: then it stays pinned and the scroll walks through one visit. Each step moves the view to one part of the
-// app screen, rings it, and shows its caption beside it. It opens on the patient's overview (the iPhone shows the day's
-// schedule), then steps into the visit. Narrow screens and reduced motion keep the app still, with
-// the same steps as a row of cards under it.
-(function(){var hq=document.querySelector('[data-hq]');if(!hq)return;
-  var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;if(rm)return;
-  var st=hq.querySelector('.hq-stage'),row=hq.querySelector('.hq-row'),pan=hq.querySelector('.hq-panel'),app=hq.querySelector('.hq-app'),
-    scr=hq.querySelector('.hq-scr'),z=hq.querySelector('.hq-z'),spot=hq.querySelector('.hq-spot'),ol=hq.querySelector('.hq-steps'),
-    items=[].slice.call(ol.children),hdr=document.querySelector('.hdr'),raf=0,on=false,geo={},cur=-2,STEP=.7,LEAD=.5,scs=[].slice.call(hq.querySelectorAll('.hq-s'));
-  function off(){on=false;document.documentElement.classList.remove('hqj');hq.classList.remove('hq-walk');['--p','--s','--tx','--rh','--run','--cx','--cy','--cw'].forEach(function(k){hq.style.removeProperty(k);});z.style.transform='';}
-  function ok(n){return typeof n==='number'&&isFinite(n);}
-  function measure(){try{measure1();}catch(e){off();}}
-  function measure1(){var wide=innerWidth>900&&innerHeight>300&&innerWidth>innerHeight*1.15&&row.offsetHeight>0&&pan.offsetWidth>0;if(wide!==on){on=wide;document.documentElement.classList.toggle('hqj',on);}
-    if(!on){hq.style.removeProperty('--p');focus(-1,true);return;}
-    var rh=row.offsetHeight,s=Math.min(row.offsetWidth/pan.offsetWidth,(innerHeight-(hdr?hdr.offsetHeight:72)-40)/rh);s=Math.max(1,s);if(!ok(s)||!ok(rh)){off();return;}
-    hq.style.setProperty('--rh',rh+'px');hq.style.setProperty('--s',s.toFixed(3));hq.style.setProperty('--tx',Math.max(0,(row.offsetWidth-pan.offsetWidth*s)/2).toFixed(1)+'px');hq.style.setProperty('--hdr',(hdr?hdr.offsetHeight:72)+'px');
-    geo={run:innerHeight*.45,step:innerHeight*STEP};
-    hq.style.setProperty('--run',Math.round(geo.run+geo.step*(items.length+LEAD+.4))+'px');
-    cur=-2;tick();}
-  // the zoomed steps need more pixels than the page load does: swap in the 4800px screens once the walkthrough starts
-  var hi=false;function sharpen(){if(hi)return;hi=true;[].forEach.call(hq.querySelectorAll('.hq-z img[data-hi]'),function(im){var n=new Image();n.decoding='async';
-    n.onload=function(){im.removeAttribute('srcset');im.removeAttribute('sizes');im.src=n.src;};n.src=im.getAttribute('data-hi');});}
-  function focus(i,force){if(i===cur&&!force)return;cur=i;
-    items.forEach(function(li,j){li.classList.toggle('on',j===i);});hq.classList.toggle('hq-walk',i>=0);
-    var v=i<0?scs[0].getAttribute('data-v'):items[i].getAttribute('data-v');scs.forEach(function(el){el.classList.toggle('on',el.getAttribute('data-v')===v);});
-    if(i<0){z.style.transform='';return;}
-    var r=items[i].getAttribute('data-r').split(' ').map(Number),W=scr.offsetWidth,H=scr.offsetHeight,
-      V=Math.min(H,pan.offsetHeight-app.offsetTop-scr.offsetTop),
-      x0=r[0]/100*W,y0=r[1]/100*H,rw=(r[2]-r[0])/100*W,rhh=(r[3]-r[1])/100*H,cx=x0+rw/2,cy=y0+rhh/2,
-      right=cx<W/2,k=Math.max(1,Math.min(.52*W/rw,.82*V/rhh,2)),
-      tx=(right?.37:.63)*W-k*cx,ty=V/2-k*cy;
-    tx=Math.min(0,Math.max(W-k*W,tx));ty=Math.min(0,Math.max(Math.min(0,V-k*H),ty));
-    z.style.transform='translate('+tx.toFixed(1)+'px,'+ty.toFixed(1)+'px) scale('+k.toFixed(3)+')';
-    var pad=8;spot.style.left=(tx+k*x0-pad)+'px';spot.style.top=(ty+k*y0-pad)+'px';spot.style.width=(k*rw+pad*2)+'px';spot.style.height=(k*rhh+pad*2)+'px';
-    // the caption sits on the open side of the app, in the row's own (unscaled) coordinates
-    var sc=pan.getBoundingClientRect().width/pan.offsetWidth||1,ow=row.getBoundingClientRect(),aw=app.getBoundingClientRect(),
-      pb=pan.getBoundingClientRect().bottom,vis=Math.min(aw.bottom,pb,innerHeight-16),top=aw.top+scr.offsetTop*sc,
-      cw=Math.min(360,aw.width*.3),gap=aw.width*.035,left=right?aw.right-gap-cw:aw.left+gap;
-    hq.style.setProperty('--cx',(left-ow.left).toFixed(1)+'px');hq.style.setProperty('--cw',cw.toFixed(0)+'px');
-    hq.style.setProperty('--cy',((top+vis)/2-ow.top).toFixed(1)+'px');}
-  function tick(){raf=0;if(!on)return;try{tick1();}catch(e){off();}}
-  function tick1(){var r=st.getBoundingClientRect(),top=(hdr?hdr.offsetHeight:72)+12,d=top-r.top;
-    var p=geo.run>0?Math.min(1,Math.max(0,d/geo.run)):0;if(!ok(p))p=0;if(p>0)sharpen();hq.style.setProperty('--p',p.toFixed(3));
-    var w=geo.step>0?(d-geo.run)/geo.step-LEAD:-1;if(!ok(w))w=-1;focus(p<1||w<0?-1:Math.min(items.length-1,Math.floor(w)));}
+// Home module tour (Dec 9, Yaniv: no zoom, show all the modules, a vertical list on the left as you scroll).
+// Tapping a module shows its screen. On wide screens (.hmj) the list and screen stay pinned and the scroll steps down the
+// list. Measurements are guarded so an early or odd window size (Safari's preloaded or restored tabs) can't leave it
+// broken, and any error drops back to the plain tap-to-switch layout.
+(function(){var st=document.querySelector('[data-hm]');if(!st)return;
+  var hm=st.querySelector('.hm'),btns=[].slice.call(st.querySelectorAll('.hm-i')),scs=[].slice.call(st.querySelectorAll('.hm-s')),
+    ph=st.querySelector('.hm-ph'),phi=ph?+ph.getAttribute('data-for'):-1,hdr=document.querySelector('.hdr'),root=document.documentElement,
+    n=btns.length,cur=-1,on=false,raf=0,step=0,warm={};
+  function warmUp(i){if(i<0||i>=n||warm[i])return;warm[i]=1;var im=scs[i].querySelector('img');if(im&&im.loading==='lazy')im.loading='eager';}
+  function show(i){if(i===cur)return;cur=i;
+    btns.forEach(function(b,j){var o=j===i;b.classList.toggle('on',o);b.setAttribute('aria-pressed',o?'true':'false');});
+    scs.forEach(function(el,j){el.classList.toggle('on',j===i);});hm.classList.toggle('ph',i===phi);warmUp(i);warmUp(i+1);}
+  function ok(x){return typeof x==='number'&&isFinite(x);}
+  function off(){on=false;root.classList.remove('hmj');['--hh','--step','--hdr'].forEach(function(k){st.style.removeProperty(k);});}
+  function measure(){try{
+    var wide=innerWidth>900&&innerHeight>500&&innerWidth>innerHeight*1.15&&!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
+    if(!wide){off();return;}
+    var hh=hm.offsetHeight,hd=hdr?hdr.offsetHeight:72;step=Math.round(innerHeight*.42);
+    if(!ok(hh)||hh<=0||!ok(step)||step<=0){off();return;}
+    st.style.setProperty('--hh',hh+'px');st.style.setProperty('--step',step+'px');st.style.setProperty('--hdr',hd+'px');
+    if(!on){on=true;root.classList.add('hmj');}tick();}catch(e){off();}}
+  function tick(){raf=0;if(!on)return;try{var top=(hdr?hdr.offsetHeight:72)+24,d=top-st.getBoundingClientRect().top;
+    var i=Math.floor(d/step+.35);if(!ok(i))i=0;show(Math.max(0,Math.min(n-1,i)));}catch(e){off();}}
+  btns.forEach(function(b,j){b.addEventListener('click',function(){
+    if(on){var y=st.getBoundingClientRect().top+scrollY-((hdr?hdr.offsetHeight:72)+24)+j*step+2;
+      scrollTo({top:y,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});}
+    show(j);});});
   addEventListener('scroll',function(){if(!raf)raf=requestAnimationFrame(tick);},{passive:true});
   addEventListener('resize',function(){requestAnimationFrame(measure);});
-  // Safari can run this before the window has its real size (a preloaded or restored tab), so measure again once it does
-  addEventListener('load',measure);addEventListener('pageshow',measure);document.addEventListener('visibilitychange',function(){if(!document.hidden)measure();});
-  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(measure);measure();})();
+  addEventListener('load',measure);addEventListener('pageshow',measure);
+  document.addEventListener('visibilitychange',function(){if(!document.hidden)measure();});
+  show(0);measure();})();
 
 /* Tap to Pay on iPhone (tap.py): the four screens play in turn while the section is on screen; the steps jump to one.
    With reduced motion nothing plays by itself and the screens switch without animation. */
