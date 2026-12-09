@@ -440,9 +440,9 @@ def home(pgrid, mess_html, n_spec, faq_html="", stack_html=""):
     # Dec 7: the AI phone agent's sample calls follow the new way grid.
     # Dec 7: "Arrow, feature by feature" (the platform pages' explorer, one feature per product) follows the sample calls.
     # Dec 7: the whole platform list (fullplat.py) sits near the end, after integrations and before the FAQ (moved down at Yaniv's request).
-    from calls import section as calls
+    from calls import strip as calls
     # Dec 8, Yaniv: new patient booking is the first (default) sample call on the home page, prescription refill second. Same audio, just reordered.
-    NEW_PATIENT_FIRST = (1, 4, 0, 2, 3)
+    # Dec 9, Yaniv: the calls slide sideways on iPhones as you scroll (calls.strip), all thirteen, same order and audio.
     from fullplat import section as fullplat
     # Dec 8: the animated "With Arrow" demo follows the old way; the new way becomes the Lupa-style feature grid (pgrid.pgrid).
     # The four new-way cards (pgrid.pgroups) and the 17-job hub (integrate) moved to /platform at Yaniv's request.
@@ -463,7 +463,7 @@ def home(pgrid, mess_html, n_spec, faq_html="", stack_html=""):
     # from the hubs switcher and the 36-tool list below.
     # Dec 8 (late night), Yaniv: "move explore the hubs to the bottom of the page", so the hub switcher sits just above the close.
     # Dec 9, Yaniv: the chart, the claim and the conversation is back, straight after the hero (stack_html, built in build.py).
-    return (hp.hero() + stack_html + hp.shared_day() + oldway(mess_html) + calls(order=NEW_PATIENT_FIRST)
+    return (hp.hero() + stack_html + hp.shared_day() + oldway(mess_html) + calls()
             + built_with() + f'<section class="lp lp-fp"><div class="frame">{fullplat(sec="fp")}</div></section>'
             + (faq(faq_html) if faq_html else "") + hp.hubs() + close())
 

@@ -796,6 +796,161 @@ document.querySelectorAll('[data-agents]').forEach(el => {
 });
 
 
+/* Sample calls on a sideways row of iPhones (calls.strip). Scrolling the page slides the row left while the panel stays
+   pinned; with reduced motion it is a plain swipeable row with arrow buttons. Each phone plays its own recorded call
+   (one mp3, with a cue per line), shows the line being said, and the steps on the left follow along. */
+[].forEach.call(document.querySelectorAll('[data-cs]'), function(root){
+  var CALLS = JSON.parse(root.querySelector('.cs-data').textContent);
+  var cards = [].slice.call(root.querySelectorAll('.cs-c')), steps = [].slice.call(root.querySelectorAll('.cs-steps li'));
+  var vp = root.querySelector('.cs-vp'), track = root.querySelector('.cs-track');
+  var rm = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var sound = true, st = { i: -1, a: null, token: 0, line: 0, timer: 0, tick: 0, focus: 0, reached: {} };
+  function q(c, s){ return c.querySelector(s); }
+
+  // Steps on the left: only the ones the focused call goes through; while it plays, the one it is on lights up.
+  function showSteps(i){
+    var used = (cards[i].getAttribute('data-steps') || '').split(' ');
+    steps.forEach(function(li, k){
+      li.classList.toggle('off', used.indexOf(String(k)) < 0);
+      li.classList.toggle('act', st.i === i && st.step === k);
+      li.classList.toggle('done', st.i === i && k < st.step && !!st.reached[k]);
+    });
+  }
+  function setFocus(i){ if (i !== st.focus || st.i === i) { st.focus = i; showSteps(i); } }
+
+  function caption(c, line){
+    var cap = q(c, '.cs-cap');
+    if (!line) { q(cap, 'b').textContent = ''; q(cap, 'span').textContent = ''; return; }
+    q(cap, 'b').textContent = line[0] === 'a' ? 'Anna' : line[0] === 'p' ? CALLS[+c.getAttribute('data-i')].who.split(' ')[0] : 'Filed';
+    q(cap, 'span').textContent = line[2];
+    c.classList.toggle('p', line[0] === 'p'); c.classList.toggle('talk', line[0] !== 'f');
+  }
+  function show(k){
+    var c = cards[st.i], line = CALLS[st.i].lines[k];
+    caption(c, line); st.step = line[1]; st.reached[line[1]] = 1;
+    if (line[3]) c.classList.add('got');
+    showSteps(st.i);
+  }
+  function label(c, on){
+    var b = q(c, '.cs-play'), l = b.getAttribute('data-lbl');
+    b.setAttribute('aria-label', (on ? 'Pause call: ' : 'Play call: ') + l);
+    q(c, '.cs-end').disabled = !on && !c.classList.contains('paused');
+  }
+  function halt(){ st.token++; clearInterval(st.tick); clearTimeout(st.timer); if (st.a) { st.a.pause(); } }
+  function stop(reset){
+    if (st.i < 0) return;
+    var c = cards[st.i]; halt();
+    c.classList.remove('on', 'talk');
+    if (reset) { st.a = null; st.line = 0; c.classList.remove('paused', 'got', 'p'); caption(c, null); q(c, '.cs-tm').textContent = q(c, '.cs-tm').getAttribute('data-when'); }
+    else c.classList.add('paused');
+    label(c, false); root.classList.remove('live');
+    if (reset) { var was = st.i; st.i = -1; st.step = -1; st.reached = {}; showSteps(was); }
+  }
+  function clock(c){
+    var a = st.a, s = Math.floor(a ? a.currentTime : 0);
+    q(c, '.cs-tm').textContent = Math.floor(s / 60) + ':' + ('0' + s % 60).slice(-2);
+  }
+  function play(i){
+    if (st.i === i && cards[i].classList.contains('on')) { stop(false); return; }
+    if (st.i !== i) { stop(true); st.i = i; st.line = 0; st.reached = {}; st.step = -1; }
+    document.dispatchEvent(new CustomEvent('arrow:play', { detail: root })); // only one sample plays at a time
+    var c = cards[i], call = CALLS[i], tok = ++st.token;
+    c.classList.add('on'); c.classList.remove('paused'); root.classList.add('live'); label(c, true); setFocus(i);
+    if (!st.a) { st.a = new Audio(call.mix); st.a.preload = 'auto'; }
+    var a = st.a; a.muted = !sound;
+    var lines = call.lines;
+    // Lines without a recording (or a file that won't play) step along on a timer, captions only.
+    function walk(){
+      if (tok !== st.token) return;
+      if (st.line >= lines.length) { done(); return; }
+      show(st.line); var t = lines[st.line][2]; st.line++;
+      st.timer = setTimeout(walk, lines[st.line - 1][0] === 'f' ? 1600 : Math.max(1800, t.length * 60));
+    }
+    function done(){ if (tok !== st.token) return; halt(); c.classList.remove('on', 'talk'); c.classList.add('paused'); root.classList.remove('live'); st.step = 99; showSteps(i); label(c, false); q(c, '.cs-end').disabled = false; st.a = null; st.line = 0; }
+    function fail(){ if (tok !== st.token) return; clearInterval(st.tick); st.a = null; walk(); }
+    if (!call.mix) { walk(); return; }
+    a.onerror = fail;
+    a.onended = function(){ if (tok !== st.token) return; clearInterval(st.tick); c.classList.remove('talk'); // then the filed note
+      st.timer = setTimeout(function(){ while (st.line < lines.length) { show(st.line); st.line++; } st.timer = setTimeout(done, 1800); }, 400); };
+    a.play().catch(fail);
+    st.tick = setInterval(function(){
+      if (tok !== st.token) return;
+      var t = a.currentTime;
+      while (st.line < lines.length && lines[st.line][0] !== 'f' && lines[st.line][4] != null && t >= lines[st.line][4] - 0.08) { show(st.line); st.line++; }
+      clock(c);
+    }, 100);
+  }
+  cards.forEach(function(c, i){
+    var tm = q(c, '.cs-tm'); tm.setAttribute('data-when', tm.textContent);
+    q(c, '.cs-play').addEventListener('click', function(){ play(i); });
+    q(c, '.cs-end').addEventListener('click', function(){ if (st.i === i) stop(true); });
+    q(c, '.cs-snd').addEventListener('click', function(){
+      sound = !sound; if (st.a) st.a.muted = !sound;
+      root.querySelectorAll('.cs-snd').forEach(function(b){ b.setAttribute('aria-pressed', String(sound)); });
+    });
+  });
+  function hold(){ if (st.i > -1 && cards[st.i].classList.contains('on')) stop(false); }
+  document.addEventListener('visibilitychange', function(){ if (document.hidden) hold(); });
+  document.addEventListener('arrow:play', function(e){ if (e.detail !== root) hold(); });
+  if ('IntersectionObserver' in window) new IntersectionObserver(function(es){ es.forEach(function(e){ if (!e.isIntersecting) hold(); }); }).observe(root);
+
+  // Pinned, scroll-driven row: the section is as tall as the row is wide, so each pixel scrolled slides it one pixel.
+  var max = 0, pinned = false, raf = 0;
+  function hdr(){ var h = document.querySelector('.hdr'); return h ? h.getBoundingClientRect().height : 72; }
+  function measure(){
+    pinned = !rm.matches && window.innerHeight >= 700; // short screens (small or landscape phones) get the swipeable row
+    root.classList.toggle('pin', pinned);
+    if (!pinned) { root.style.height = ''; track.style.transform = ''; return; }
+    root.style.setProperty('--hdr', hdr() + 'px');
+    max = Math.max(0, track.scrollWidth - vp.clientWidth);
+    root.style.height = (root.querySelector('.cs-pin').offsetHeight + max + 88) + 'px';
+    update();
+  }
+  function centerCard(){
+    var mid = vp.getBoundingClientRect(), cx = mid.left + mid.width / 2, best = 0, bd = 1e9;
+    cards.forEach(function(c, i){ var r = c.getBoundingClientRect(), d = Math.abs(r.left + r.width / 2 - cx); if (d < bd) { bd = d; best = i; } });
+    return best;
+  }
+  function update(){
+    raf = 0;
+    if (pinned) {
+      var top = root.getBoundingClientRect().top - parseFloat(getComputedStyle(root).paddingTop) - hdr() + 12;
+      var x = Math.min(max, Math.max(0, -top));
+      track.style.transform = 'translate3d(' + (-x) + 'px,0,0)';
+    }
+    if (st.i < 0 || !cards[st.i].classList.contains('on')) setFocus(centerCard());
+    navState();
+  }
+  function onScroll(){ if (!raf) raf = requestAnimationFrame(update); }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  vp.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', measure);
+  if (rm.addEventListener) rm.addEventListener('change', measure);
+
+  // Keyboard: tabbing to a phone that is off to the side scrolls the page (or the row) so it is in view.
+  function goTo(i){
+    var c = cards[i]; if (!c) return;
+    var want = c.offsetLeft - (vp.clientWidth - c.offsetWidth) / 2;
+    if (pinned) {
+      var base = window.scrollY + root.getBoundingClientRect().top - hdr() + parseFloat(getComputedStyle(root).paddingTop) - 12;
+      window.scrollTo({ top: base + Math.min(max, Math.max(0, want)), behavior: rm.matches ? 'auto' : 'smooth' });
+    } else vp.scrollTo({ left: c.offsetLeft - parseFloat(getComputedStyle(track).paddingLeft), behavior: rm.matches ? 'auto' : 'smooth' });
+  }
+  track.addEventListener('focusin', function(e){
+    var c = e.target.closest('.cs-c'); if (!c) return;
+    if (pinned) vp.scrollLeft = 0; // focus can nudge the clipped row; the transform does the moving
+    var r = c.getBoundingClientRect(), v = vp.getBoundingClientRect();
+    if (r.left < v.left || r.right > v.right) goTo(+c.getAttribute('data-i'));
+  });
+  var prev = root.querySelector('.cs-prev'), next = root.querySelector('.cs-next');
+  function first(){ var v = vp.getBoundingClientRect().left + 30; for (var i = 0; i < cards.length; i++) if (cards[i].getBoundingClientRect().left >= v) return i; return cards.length - 1; }
+  function navState(){ if (pinned) return; prev.disabled = vp.scrollLeft < 4; next.disabled = vp.scrollLeft > vp.scrollWidth - vp.clientWidth - 4; }
+  prev.addEventListener('click', function(){ goTo(Math.max(0, first() - 1)); });
+  next.addEventListener('click', function(){ goTo(Math.min(cards.length - 1, first() + 1)); });
+  measure(); showSteps(0);
+  window.addEventListener('load', measure);
+});
+
 /* Ambient scribe demo (dictate.py), on the AI EHR page. A scripted visit plays with captions (and the browser's voices
    when sound is on), and the SOAP note on the right fills in as each point is said. */
 (function(){
