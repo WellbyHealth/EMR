@@ -76,20 +76,34 @@ HQ_MODULES = [
 HZ_HEAD = ("One unified platform for your entire practice", "Charts, calls, claims and payments share one patient record.")
 
 
+# Dec 9 (evening), Yaniv: "modernize this section too". The hub list sits left like the hero's module tour (icon, name,
+# one line), the real screen and phone sit right on a soft panel. Same tab mechanics as before (site.js [data-hz]).
+HUB_META = {"today": ("sun", "Your morning briefing and the day ahead"), "visit": ("scribe", "Notes drafted in the room"),
+            "schedule": ("cal", "Calendars, bookings and the waitlist"), "inbox": ("inbox", "Calls, texts and messages on one timeline"),
+            "rcm": ("claims", "Every claim from prior auth to paid"), "crm": ("recall", "Campaigns, recalls and reviews"),
+            "finance": ("bill", "Cash, bills and margins"), "owner": ("owner", "The whole practice at a glance")}
+
 def hubs():
-    """The hub switcher (moved out of the hero, Dec 8): one tab per role, each showing the real screen and the phone."""
+    """The hub switcher: one tab per role, each showing the real screen and the phone."""
+    import fullplat as fp
     views = [v for v in HZ_VIEWS if v[0] == "today"] + [v for v in HZ_VIEWS if v[0] != "today"]
-    tabs = "".join(f'<button type="button" role="tab" id="hzt-{k}" aria-controls="hzp-{k}" aria-selected="{str(i == 0).lower()}"'
-                   f'{"" if i == 0 else " tabindex=\"-1\""}>{E(t)}</button>' for i, (k, t, c) in enumerate(views))
+    tabs = "".join(
+        f'<button type="button" role="tab" class="hb-t" id="hzt-{k}" aria-controls="hzp-{k}" aria-selected="{str(i == 0).lower()}"'
+        f' data-cap="{E(c)}"{"" if i == 0 else " tabindex=\"-1\""}><span class="hb-ti">{fp._svg(HUB_META[k][0])}</span>'
+        f'<span class="hb-tt"><b>{E(t)}</b><small>{E(HUB_META[k][1])}</small></span></button>' for i, (k, t, c) in enumerate(views))
     panels = "".join(f'<div class="hz-p" role="tabpanel" id="hzp-{k}" aria-labelledby="hzt-{k}"{"" if i == 0 else " hidden"}>'
-                     f'{screen_img(k, "web", "(max-width: 900px) 94vw, 1120px")}</div>' for i, (k, t, c) in enumerate(views))
-    phones = "".join(f'<div class="hz-pm" data-for="{k}"{"" if i == 0 else " hidden"}>{screen_img(k, "m", "(max-width: 900px) 24vw, 220px")}</div>'
+                     f'{screen_img(k, "web", "(max-width: 900px) 94vw, 960px")}</div>' for i, (k, t, c) in enumerate(views))
+    phones = "".join(f'<div class="hz-pm" data-for="{k}"{"" if i == 0 else " hidden"}>{screen_img(k, "m", "(max-width: 900px) 24vw, 200px")}</div>'
                      for i, (k, t, c) in enumerate(views))
-    return f'''<section class="hb" aria-labelledby="hb-h"><div class="dln-hd"><p class="dln-eye">One app, a hub for each role</p><h2 id="hb-h">Explore the hubs</h2></div>
-<div class="hz-tabs" role="tablist" aria-labelledby="hb-h" data-hz>{tabs}</div>
-<div class="hb-stage">
-<div class="hz-win"><div class="hz-bar"><i></i><i></i><i></i><span>app.runonarrow.com</span></div>{panels}</div>
-<div class="hz-ph" aria-hidden="true">{phones}</div></div></section>'''
+    return f'''<section class="hb" aria-labelledby="hb-h"><div class="hb-w">
+<div class="hq-top hb-head"><h2 id="hb-h" class="hb-h">Explore the hubs</h2>
+<div class="hq-side"><p class="hq-cat">One app, a hub for each role</p><p class="hq-sub">Clinicians, the front desk, billing and the owner each open Arrow to their own home screen, all on the same patient record.</p></div></div>
+<div class="hb-grid"><div class="hb-tabs" role="tablist" aria-label="Arrow hubs" aria-orientation="vertical" data-hz>{tabs}</div>
+<div class="hb-main"><div class="hb-stage">
+<div class="hb-win"><div class="hb-bar"><i></i><i></i><i></i><span>app.runonarrow.com</span></div>{panels}</div>
+<div class="hb-ph" aria-hidden="true">{phones}</div></div>
+<p class="hz-cap hb-cap" aria-live="polite">{E(views[0][2])}</p></div></div>
+</div></section>'''
 
 
 # The hero's view tabs (Dec 8, Yaniv): switch the app window between the platform's real screens.
