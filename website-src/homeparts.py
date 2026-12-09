@@ -61,7 +61,7 @@ HQ_MODULES = [
     ]),
     ("Front office", [
         ("Scheduling", "Staff, AI agents and online booking fill one calendar.", "schedule"),
-        ("Inbox and AI receptionist", "Calls, texts, WhatsApp, email and portal messages in one inbox.", "inbox"),
+        ("Inbox and AI receptionist", "Calls, texts, WhatsApp, email and secure messages in one inbox.", "inbox"),
         ("CRM and growth", "Campaigns that bring patients back, tied to the visits they book.", "crm"),
     ]),
     ("Business", [

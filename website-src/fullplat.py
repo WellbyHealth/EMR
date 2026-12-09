@@ -56,7 +56,7 @@ TOOLS = {
   ("Zocdoc and marketplaces", "Bookings from Zocdoc land on your calendar.", "booking", "/integrations", False),
   ("Scheduling", "Calendars for every provider and room, with a waitlist.", "cal", "/platform/ehr", False),
   ("Reminders", "Visits confirmed ahead and no-shows followed up.", "noshow", "/platform/crm", False),
-  ("One inbox", "Texts, WhatsApp, email, calls and portal, per patient.", "inbox", "/platform/crm", False),
+  ("One inbox", "Texts, WhatsApp, email, calls and secure messages, per patient.", "inbox", "/platform/crm", False),
   ("Intake and consent", "Forms and signatures done on the patient's phone.", "consent", "/platform/crm", False),
   ("Eligibility checks", "Coverage confirmed before the patient walks in.", "elig", "/platform/rcm", False),
  ],
