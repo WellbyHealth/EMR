@@ -12,6 +12,7 @@ import re
 from html import escape as E
 
 from devices import land
+import practices
 
 ARROW = '<svg class="ar" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 4l4 4-4 4"/></svg>'
 PRACTICE = "Maple Family Health"
@@ -311,7 +312,7 @@ def _companion():
     (connected, insurance and coverage, clinician, time, review, booked). Mirrors the app's in-call link page
     (app/src/components/CallCompanion.tsx) with this call's sample details. Visual only: the transcript is the text."""
     chk = '<svg viewBox="0 0 24 24"><path d="M6 12.5l4 4 8-9"/></svg>'
-    head = ('<div class="acc-top"><span class="acc-mark">MF</span><span class="acc-org"><b>Maple Family Health</b><small>Book a visit</small></span>'
+    head = (f'<div class="acc-top"><img class="acc-mark" src="{practices.src(PRACTICE)}" alt="" width="26" height="26"><span class="acc-org"><b>Maple Family Health</b><small>Book a visit</small></span>'
             '<span class="acc-live"><i></i>On a call with Anna</span></div>')
     def prog(n):
         bars = "".join(f'<i class="on"></i>' if k < n else "<i></i>" for k in range(4))
@@ -393,7 +394,7 @@ def strip(eyebrow="AI receptionist", h2="Every call answered.", mute="Booked on 
                   f'<p class="cs-out">{_ic(c["icon"], "cs-oi")}<svg class="cs-ok" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg>{E(c["toast"])}</p>'
                   f'<div class="cs-ph"><div class="cs-scr">'
                   f'<div class="cs-sb" aria-hidden="true"><b>{E(_clock(c["time"]))}</b><span>{SIG}{BAT}</span></div>'
-                  f'<div class="cs-top"><small class="cs-tm" aria-hidden="true">{E(when)}</small><b>{E(c["practice"])}</b><span>Anna, AI receptionist</span></div>'
+                  f'<div class="cs-top"><small class="cs-tm" aria-hidden="true">{E(when)}</small>{practices.mark(c["practice"], "cs-pmk", 64)}<b>{E(c["practice"])}</b><span>Anna, AI receptionist</span></div>'
                   f'<div class="cs-mid"><button type="button" class="cs-play" aria-label="Play call: {E(lbl)}" data-lbl="{E(lbl)}">{play}</button>'
                   f'<span class="cs-wave" aria-hidden="true">{bars}</span>'
                   f'<p class="cs-cap" aria-live="polite"><b></b><span></span></p></div>'

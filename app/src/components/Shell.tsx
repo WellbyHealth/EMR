@@ -11,6 +11,7 @@ import { Icon } from "./Icon";
 import { AskDrawer } from "./AskDrawer";
 import { CommandBar, GO, useRecentPatient } from "./CommandBar";
 import { ClinicianAvatar } from "./ui";
+import { PracticeLogo } from "./PracticeLogo";
 import { BrandIcon, BrandLogo } from "@/components/Brand";
 
 export function Shell({ children }: { children: React.ReactNode }) {
@@ -122,6 +123,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
         <button className="btn ghost sm rail-btn" onClick={() => setMenu(true)} aria-label="Expand menu" title="Practice type and full menu"><Icon name="menu" /></button>
         <div className="wsp">
           <button className="wsp-btn" onClick={() => setWs((v) => !v)} aria-expanded={ws} aria-haspopup="true">
+            <PracticeLogo name={data.practice} size={32} />
             <span className="wsp-txt"><span className="wsp-name">{data.practice}</span><span className="wsp-type">{cfg.name}</span></span>
             <Icon name="chevron" size={14} />
           </button>

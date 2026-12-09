@@ -168,3 +168,5 @@
   .sj-xl,.sj-foot{font-size:11.5px}
   .sj-mg{grid-template-columns:minmax(0,1fr)}.sj-dia{max-height:200px}
 }
+/* Sample practice logos (practices.py) */
+.sj-pr:has(.sj-pmk){display:grid;grid-template-columns:28px 1fr;column-gap:8px;align-items:center}.sj-pmk{grid-row:1/3;display:block;width:28px;height:28px}
