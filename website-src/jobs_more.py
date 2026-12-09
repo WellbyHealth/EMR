@@ -776,7 +776,7 @@ JOBS["behavioral-health"] = dict(short="behavioral health", practice="Clearpath 
         nav="schedule", crumb="Olivia Stone", title="Weekly sessions", sub="Thursdays 4 PM", tags=[("12 booked", "info")],
         main=[("table", "", "", ["Date", "Type", "Status"], [["Dec 11", "Telehealth", P("ok", "Confirmed")], ["Dec 18", "In person", P("info", "Reminder Dec 17")], ["Dec 25", "—", P("warn", "Office closed · moved to Dec 23")]])]),
     job("PHQ-9 and GAD-7 tracked over time.", "portal",
-        "Patients complete the PHQ-9 and GAD-7 in the app before sessions. Scores plot over time, and an answer on the self-harm question alerts you right away.",
+        "Patients complete the PHQ-9 and GAD-7 in the app before sessions. Scores plot over time beside your session notes, so you can see the change with the patient.",
         "PHQ-9 scores in Arrow across sessions, completed by the patient before each visit",
         nav="patients", crumb="Olivia Stone's chart", title="Outcomes", tags=[("From patient app", "info")],
         main=[("trend", "PHQ-9", "score", [("Aug", 18), ("Sep", 15), ("Oct", 12), ("Nov", 9), ("Dec", 7)], None, 4, 20, "", "Moderately severe to mild since August.")],
