@@ -233,22 +233,48 @@ _PJ = [
 ]
 
 
+# What Arrow writes onto Emily's record at each step (Dec 9, Yaniv: make Arrow the visible hero).
+# (label, value) rows; the record fills in as the visitor scrolls, with a status line per step.
+_PJ_REC = [
+    [("Booked", "Fri 10:15 with Dr. Patel"), ("Benefits", "Aetna, in network, $25 copay")],
+    [("Intake forms", "Complete"), ("Reminder", "Texted")],
+    [("Eligibility", "Rechecked at check-in"), ("Copay", "$25 paid, card saved")],
+    [("Visit note", "Drafted by the scribe")],
+    [("Note and Rx", "Signed by Dr. Patel"), ("Follow-up", "Booked in two weeks")],
+    [("Claim", "Scrubbed and sent to Aetna")],
+    [("Aetna payment", "Posted"), ("Balance", "$18 charged to her card"), ("Check-in", "Her reply sent to Dr. Patel")],
+]
+_PJ_STATUS = ["Booked", "Ready for Friday", "Checked in", "In the exam room", "Signed and checked out", "Claim sent", "Paid in full"]
+_A_MARK = '<svg class="vj-a" viewBox="-1 -717 734 734" aria-hidden="true"><path fill="currentColor" d="M-1 0L316 -700L415 -700L733 0L628 0L345 -644L385 -644L102 0Z"/></svg>'
+_CHK = '<svg class="vj-ck" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 8.4l2.6 2.6L12 5.6"/></svg>'
+
+
 def shared_day():
-    """One patient, start to finish: Emily's visit as a scroll-driven timeline with a lane each for the provider,
-    the front desk and Arrow. Swimlanes on wide screens, a vertical list on iPad and iPhone."""
-    lanes = "".join(f'<span class="pj-lb ln-{k}" aria-hidden="true">{E(n)}</span><span class="pj-band ln-{k}" aria-hidden="true"></span>'
-                    for k, n in _PJ_LANES)
-    steps = "".join(
-        f'<li class="pj-s" style="--i:{i};grid-column:{i + 2}"><time>{E(t)}</time><span class="pj-dot" aria-hidden="true"></span><h3>{E(h)}</h3>'
-        + "".join(f'<p class="ln-{k}"><b>{E(n)}</b>{E(d[k])}</p>' for k, n in _PJ_LANES if k in d)
-        + '</li>' for i, (t, h, d) in enumerate(_PJ))
-    return ('<section class="dln pj" aria-labelledby="dln-h"><div class="dln-c">'
+    """Emily's visit (Dec 9, second pass): Arrow is the hero. Each step leads with what Arrow did, on a brand-blue card;
+    Dr. Patel and the front desk sit underneath in quiet type. On wide screens Emily's record sits beside the steps and
+    fills in as you scroll; on iPad and iPhone each step carries its own record rows. Clinicians decide and sign."""
+    people = {"p": "Dr. Patel", "d": "Front desk"}
+    steps = []
+    for i, (t, h, d) in enumerate(_PJ):
+        rec = "".join(f'<li>{_CHK}<span>{E(l)}</span><b>{E(v)}</b></li>' for l, v in _PJ_REC[i])
+        ppl = "".join(f'<li><b>{people[k]}</b>{E(d[k])}</li>' for k in ("p", "d") if k in d)
+        steps.append(
+            f'<li class="vj-s" data-i="{i}"><span class="vj-dot" aria-hidden="true"></span>'
+            f'<p class="vj-when"><time>{E(t)}</time></p><h3>{E(h)}</h3>'
+            f'<div class="vj-ar"><p class="vj-tag">{_A_MARK}Arrow</p><p class="vj-do">{E(d["a"])}</p><ul class="vj-rm">{rec}</ul></div>'
+            + (f'<ul class="vj-ppl">{ppl}</ul>' if ppl else '') + '</li>')
+    rows = "".join(f'<li data-s="{i}">{_CHK}<span>{E(l)}</span><b>{E(v)}</b></li>' for i, r in enumerate(_PJ_REC) for l, v in r)
+    status = "".join(f'<span data-s="{i}">{E(x)}</span>' for i, x in enumerate(_PJ_STATUS))
+    return ('<section class="dln vj" aria-labelledby="dln-h"><div class="dln-c">'
             '<div class="dln-hd"><p class="dln-eye">One patient, start to finish</p><h2 id="dln-h">Emily’s visit, from first call to follow-up</h2>'
-            '<p>What Dr. Patel, the front desk and Arrow each do along the way. The clinical decisions stay with Dr. Patel, '
-            'who reviews and signs everything Arrow drafts.</p></div>'
-            '<div class="pj-card"><div class="pj-who"><img src="/img/faces/f-04.webp" alt="" width="64" height="64" loading="lazy" decoding="async">'
-            '<p><b>Emily Carter</b><span>New patient with headaches, Aetna</span></p></div>'
-            f'<ol class="pj-t" aria-label="Emily’s visit">{lanes}<span class="pj-line" aria-hidden="true"><i></i></span>{steps}</ol></div>'
+            '<p>Everything in blue is Arrow. Dr. Patel makes every clinical decision and signs what Arrow drafts, '
+            'and the front desk gets its day back.</p></div>'
+            f'<div class="vj-w"><ol class="vj-t" aria-label="Emily’s visit">{"".join(steps)}</ol>'
+            '<aside class="vj-rec" aria-hidden="true"><div class="vj-card">'
+            '<div class="vj-hd"><img src="/img/faces/f-04.webp" alt="" width="52" height="52" loading="lazy" decoding="async">'
+            '<p><b>Emily Carter</b><span>New patient, headaches, Aetna</span></p></div>'
+            f'<p class="vj-st"><span class="vj-lv">{_A_MARK}</span><span class="vj-sx">{status}</span></p>'
+            f'<ul class="vj-rl">{rows}</ul><p class="vj-ft">Every row filled in by Arrow</p></div></aside></div>'
             '</div></section>')
 
 
