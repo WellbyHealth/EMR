@@ -105,7 +105,7 @@ def b_sched(cols, times, events, title="", badge=""):
     tl = "".join(f'<span style="grid-row:{i+2}">{E(t)}</span>' for i, t in enumerate(times))
     ev = "".join(f'<div class="sj-ev k-{tone}" style="grid-column:{c+2};grid-row:{r+2}/span {s}"><b>{E(l)}</b><small>{E(sub)}</small></div>' for c, r, s, l, sub, tone in events)
     hd = f'<div class="sj-ch"><b>{E(title)}</b>{pill(badge, "ok") if badge else ""}</div>' if title else ""
-    return (f'<div class="sj-card sj-tc">{hd}<div class="sj-cal" style="grid-template-columns:44px repeat({len(cols)},minmax(0,1fr));grid-template-rows:26px repeat({n},30px)">'
+    return (f'<div class="sj-card sj-tc">{hd}<div class="sj-cal" style="grid-template-columns:44px repeat({len(cols)},minmax(0,1fr));grid-template-rows:26px repeat({n},36px)">'
             f'<div class="sj-calh" style="grid-column:2/-1">{head}</div>{tl}{ev}</div></div>')
 
 def b_note(title, secs, badge="Draft · not signed"):
@@ -119,6 +119,9 @@ FACE = ('<ellipse cx="100" cy="112" rx="66" ry="88" class="ol"/>'
         '<path d="M100 104v34q-4 6-10 6M100 138q4 6 10 6" class="ft"/>'
         '<path d="M80 166q20 10 40 0q-20 -6 -40 0z" class="ft"/>'
         '<path d="M48 60q52-34 104 0" class="ft d"/>')
+
+BODY = ('<circle cx="100" cy="26" r="17" class="ol"/>'
+        '<path d="M92 42h16l2 8 24 6q8 2 9 12l6 58q1 6-4 6t-6-6l-7-50-2 24 2 72q0 8-7 8t-8-8l-6-62h-2l-6 62q-1 8-8 8t-7-8l2-72-2-24-7 50q-1 6-6 6t-4-6l6-58q1-10 9-12l24-6z" class="ol"/>')
 
 def _teeth(states):
     """Adult chart, teeth 1-32. states: {num: tone}."""
@@ -136,8 +139,8 @@ def b_map(kind, pts, rows, head, foot="", title="Injection map"):
     if kind == "teeth":
         svg = f'<svg class="sj-dia teeth" viewBox="0 0 200 66" aria-hidden="true">{_teeth(pts)}</svg>'
     else:
-        dots = "".join(f'<circle cx="{x}" cy="{y}" r="4.2" class="pt"/>' for x, y in pts)
-        svg = f'<svg class="sj-dia" viewBox="0 0 200 220" aria-hidden="true">{FACE}{dots}</svg>'
+        dots = "".join(f'<circle cx="{p[0]}" cy="{p[1]}" r="4.2" class="pt{" k-" + p[2] if len(p) > 2 else ""}"/>' for p in pts)
+        svg = f'<svg class="sj-dia" viewBox="0 0 200 220" aria-hidden="true">{BODY if kind == "body" else FACE}{dots}</svg>'
     tr = "".join(f'<tr><td>{_cell(a)}</td><td>{_cell(b)}</td><td class="n">{_cell(c)}</td></tr>' for a, b, c in rows)
     hk = "".join(f'<span>{E(a)} <b>{E(b)}</b></span>' for a, b in head)
     return (f'<div class="sj-card sj-map {kind}"><div class="sj-ch"><b>{E(title)}</b></div><div class="sj-mh">{hk}</div>'
@@ -338,3 +341,5 @@ JOBS["physical-therapy"] = dict(
                          [("b", "Single-leg balance"), "3 × 30 s", ("meter", 5, 7, "", "5 of 7 days")]])],
                      side=[("thread", "Andre Silva", [("in", "Step-ups still sting a bit on the way down. Normal?", "Mon 7:42 PM"), ("out", "Some soreness is expected. Keep the step at 6 inches and we'll look at it Thursday.", "Mon 8:05 PM · Jordan, PT")], "Patient app")])),
     ])
+
+import jobs_more  # noqa: E402,F401  (adds the other specialties to JOBS)

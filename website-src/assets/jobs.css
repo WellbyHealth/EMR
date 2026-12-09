@@ -124,7 +124,7 @@
 .sj-dia{width:100%;height:auto;max-height:240px}
 .sj-dia .ol{fill:#FBF3EE;stroke:#D9C3B5;stroke-width:1.4}
 .sj-dia .ft{fill:none;stroke:#C9AE9E;stroke-width:1.4;stroke-linecap:round}.sj-dia .ft.d{stroke-dasharray:2 4}
-.sj-dia .pt{fill:#3E5BD8;stroke:#fff;stroke-width:1.6}
+.sj-dia .pt{fill:#3E5BD8;stroke:#fff;stroke-width:1.6}.sj-dia .pt.k-bad{fill:#E5484D}.sj-dia .pt.k-warn{fill:#E9A23B}.sj-dia .pt.k-ok{fill:#2DB36F}
 .sj-dia.teeth{max-height:none;padding:2px 0 6px}
 .sj-dia.teeth .th{fill:#fff;stroke:#C7CCD8;stroke-width:1}
 .sj-dia.teeth .th.k-plan{fill:#FDE7E4;stroke:#E5484D}.sj-dia.teeth .th.k-done{fill:#DDF3E6;stroke:#2DB36F}.sj-dia.teeth .th.k-watch{fill:#FBEBD3;stroke:#E9A23B}
