@@ -462,7 +462,8 @@ def home(pgrid, mess_html, n_spec, faq_html="", stack_html=""):
     # Dec 8 (late), Yaniv: the "admin, handled" six-card watercolor grid is gone; every card's page is still linked
     # from the hubs switcher and the 36-tool list below.
     # Dec 8 (late night), Yaniv: "move explore the hubs to the bottom of the page", so the hub switcher sits just above the close.
-    return (hp.hero() + hp.shared_day() + oldway(mess_html) + calls(order=NEW_PATIENT_FIRST)
+    # Dec 9, Yaniv: the chart, the claim and the conversation is back, straight after the hero (stack_html, built in build.py).
+    return (hp.hero() + stack_html + hp.shared_day() + oldway(mess_html) + calls(order=NEW_PATIENT_FIRST)
             + built_with() + f'<section class="lp lp-fp"><div class="frame">{fullplat(sec="fp")}</div></section>'
             + (faq(faq_html) if faq_html else "") + hp.hubs() + close())
 

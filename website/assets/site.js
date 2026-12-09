@@ -982,12 +982,20 @@ document.querySelectorAll('[data-agents]').forEach(el => {
   // warm the other views once the page has loaded so switching is instant
   window.addEventListener('load',function(){setTimeout(function(){document.querySelectorAll('.hz-p img,.hz-pm img').forEach(function(i){i.loading='eager';});},1200);});})();
 
-// Clinic day timelines: draw each 7 AM to 7 PM line as it scrolls into view, each moment appearing as the line reaches it.
-(function(){var rows=document.querySelectorAll('.dln-r');if(!rows.length||!('IntersectionObserver' in window))return;
+// Clinic day timelines (Dec 9): scroll drives each 7 AM to 7 PM line. As a row moves up the screen the line draws
+// and each moment appears as the line reaches it; scrolling back up runs it in reverse. Reduced motion: static, fully shown.
+(function(){var rows=[].slice.call(document.querySelectorAll('.dln-r'));if(!rows.length)return;
   if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-  document.documentElement.classList.add('dlnj');
-  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.35});
-  rows.forEach(function(r){io.observe(r);});})();
+  document.documentElement.classList.add('dlnj');var A=.6,raf=0;
+  var R=rows.map(function(r){return {r:r,t:r.querySelector('.dln-t'),s:[].slice.call(r.querySelectorAll('.dln-s')),p:-1};});
+  function c(v){return v<0?0:v>1?1:v;}
+  function tick(){raf=0;var vh=innerHeight;R.forEach(function(o){var b=o.r.getBoundingClientRect();
+      // starts when the row's top is 85% down the screen, done when its bottom reaches 60%
+      var a=vh*.85,e=vh*.6-b.height,p=c((a-b.top)/Math.max(1,a-e));if(Math.abs(p-o.p)<.001)return;o.p=p;
+      var n=o.s.length,x=p*(n-1+A);o.t.style.setProperty('--L',c(x/(n-1)).toFixed(3));
+      o.s.forEach(function(s,i){s.style.setProperty('--k',c((x-i)/A).toFixed(3));s.style.setProperty('--f',c(x-i).toFixed(3));});});}
+  function req(){if(!raf)raf=requestAnimationFrame(tick);}
+  addEventListener('scroll',req,{passive:true});addEventListener('resize',req);addEventListener('load',req);tick();})();
 
 // Old way vs Arrow slider (Dec 8): the slider sets --p, which drives the same collapse the scroller used.
 // Plays once from the old way to Arrow when it comes into view, and stops as soon as someone touches it.
