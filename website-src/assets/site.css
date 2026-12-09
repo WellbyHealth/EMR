@@ -4801,22 +4801,11 @@ main .lbtn:hover,main .btn-cta:hover,.btn-cta:hover,.lbtn:hover,.fb-blue:hover{b
   .hq .hq-h1{font-size:clamp(40px,calc((min(100vw,var(--hq-max)) - 2 * var(--hq-pad)) * .052),64px);text-wrap:wrap}/* sized to its column so it stays on two lines */
 }
 @media (max-width:900px){.hq-br{display:none}}
-/* Dec 9 (Yaniv: "wait but now the portrait is gone"): the doctor portrait is back, beside the headline as a third column,
-   since the tour's third column is the iPhone now. The headline shrinks a step so it stays on two lines. Below 900px the
-   hero stacks and the portrait is left out, as before (the product leads on phones). */
-.hq-pt{display:none;margin:0;border-radius:14px;overflow:hidden;background:#E9E3DC}
-.hq-pt img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
-@media (min-width:901px){
-  .hq .hq-w{--hq-max:1480px}/* same width as the tour below, so the headline lines up with the module list and the portrait with the iPhone */
-  .hq .hq-top{grid-template-columns:minmax(0,1.75fr) minmax(260px,1fr) clamp(150px,15vw,220px);gap:clamp(24px,3.4vw,52px)}
-  .hq .hq-h1{font-size:clamp(36px,calc((min(100vw,var(--hq-max)) - 2 * var(--hq-pad)) * .044),56px)}
-  .hq-pt{display:block;aspect-ratio:4/5;align-self:center}
-}
 /* Dec 9 (later), Yaniv: "the OS looks small now". The headline keeps the 1280px margins; the module tour under it gets a
    wider stage (Apple-style: narrow type, wide product) and a slimmer portrait column, so the app window is back to at
    least its earlier size. */
 .hq .hq-stage{--hq-max:1480px}
-@media (min-width:1101px){.hq .hm{grid-template-columns:minmax(210px,250px) minmax(0,1fr)}}
+@media (min-width:1101px){.hq .hm{grid-template-columns:minmax(210px,250px) minmax(0,1fr) minmax(180px,18%)}}
 .hq{background:#fff;font-family:var(--sys);overflow-x:clip}
 /* Dec 9 spacing pass: the hero and the module tour share one container (same max width and side padding), so the
    headline, the module list and the portrait line up on one grid, and the gap between them is a single --hq-gap. */
@@ -4880,7 +4869,24 @@ main .lbtn:hover,main .btn-cta:hover,.btn-cta:hover,.lbtn:hover,.fb-blue:hover{b
    hero. site.js measures that empty space (--lift) and the stage moves up by it: the gap stays --hq-gap. */
 .hmj .hq-stage{margin-top:calc(var(--hq-gap) - var(--lift,0px))}
 .hmj .hm-dev{margin-top:0;width:100%;max-width:calc(var(--ww,9999px) / .912);justify-self:center;align-self:center}
-@media (prefers-reduced-motion:reduce){.hm-s,.hm-m,.hm-d,.hm-i{transition:none}}
+/* Dec 9 (Yaniv: "i thought the portrait was going to be where it used to be and then it would transition to the phone").
+   Wide screens: the doctor portrait opens the tour in its old column right of the window. When the tour starts (site.js
+   adds .hm-live once you scroll into it or pick a module) the portrait fades back and the iPhone rises into place,
+   overlapping the window's corner at true scale (24% of its width, 40% of the phone over the window). Scrolling back
+   above the tour brings the portrait back. Reduced motion swaps them with no animation. */
+.hm-pt{display:none;margin:24px 0 0;align-self:stretch;border-radius:14px;overflow:hidden;background:#E9E3DC;min-height:0}
+.hm-pt img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+@media (min-width:1101px){
+  .hm-dev{padding-right:0}
+  .hm-ph{width:24%;right:-14.4%;z-index:2}
+  .hm-pt{display:block;transition:opacity .6s var(--ez,cubic-bezier(.2,.8,.2,1)),transform .6s var(--ez,cubic-bezier(.2,.8,.2,1)),visibility 0s}
+  .hm-ph{opacity:0;transform:translateY(28px) scale(.96);visibility:hidden;
+    transition:opacity .6s var(--ez,cubic-bezier(.2,.8,.2,1)),transform .7s var(--ez,cubic-bezier(.2,.8,.2,1)),visibility 0s .7s}
+  .hm-live .hm-ph{opacity:1;transform:none;visibility:visible;transition-delay:.12s,.12s,0s}
+  .hm-live .hm-pt{opacity:0;transform:scale(.96);visibility:hidden;transition-delay:0s,0s,.6s}
+  .hmj .hm-pt{margin-top:0;align-self:center;height:var(--wh,auto)}
+}
+@media (prefers-reduced-motion:reduce){.hm-s,.hm-m,.hm-d,.hm-i,.hm-pt,.hm-ph,.hm-live .hm-ph,.hm-live .hm-pt{transition:none!important}}
 @media (max-width:1100px){.hm{grid-template-columns:minmax(210px,240px) minmax(0,1fr)}}
 @media (max-width:900px){
   .hq-top{grid-template-columns:1fr;gap:18px}
