@@ -1145,38 +1145,50 @@ document.querySelectorAll('[data-agents]').forEach(el => {
   // warm the other views once the page has loaded so switching is instant
   window.addEventListener('load',function(){setTimeout(function(){document.querySelectorAll('.hz-p img,.hz-pm img').forEach(function(i){i.loading='eager';});},1200);});})();
 
-// Emily's visit (Dec 9, third pass, horizontal): tabs across the top pick the step; the stage shows that step and
-// Emily's record fills in up to it. It plays through once when it scrolls into view (not with reduced motion); any
-// tap, key or swipe hands control to the visitor. Arrow keys, Home and End move between tabs.
+// Emily's visit (Dec 9, horizontal, scroll-driven): the section pins and page scroll walks the seven steps; Emily's
+// record fills in up to the current step. Tapping a step, the arrows or the arrow keys scroll the page to that step.
+// The section's height is set here: the pinned block plus one step length (half a screen) per step. If the block is
+// taller than the screen it pins with its bottom on the screen's bottom, so the rail and stage stay in view.
+// Reduced motion: no pin; the steps change only on tap, swipe or keys.
 (function(){var w=document.querySelector('.vh-w');if(!w)return;
-  document.documentElement.classList.add('vhj');
-  var rail=w.querySelector('.vh-rail'),tabs=[].slice.call(rail.querySelectorAll('[role=tab]')),
-      ps=[].slice.call(w.querySelectorAll('.vh-p')),rows=[].slice.call(w.querySelectorAll('.vj-rl li')),
-      sts=[].slice.call(w.querySelectorAll('.vj-sx span')),pv=w.querySelector('.vh-pv'),nx=w.querySelector('.vh-nx'),
-      n=tabs.length,cur=-1,timer=0,user=false,still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var de=document.documentElement;de.classList.add('vhj');
+  var sec=w.closest('.vh'),pin=sec.querySelector('.vh-pin'),rail=w.querySelector('.vh-rail'),
+      tabs=[].slice.call(rail.querySelectorAll('[role=tab]')),ps=[].slice.call(w.querySelectorAll('.vh-p')),
+      rows=[].slice.call(w.querySelectorAll('.vj-rl li')),sts=[].slice.call(w.querySelectorAll('.vj-sx span')),
+      pv=w.querySelector('.vh-pv'),nx=w.querySelector('.vh-nx'),n=tabs.length,cur=-1,
+      still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches,S=0,top=0,raf=0;
   function set(k,focus){k=Math.max(0,Math.min(n-1,k));if(k===cur)return;cur=k;
     tabs.forEach(function(t,i){var on=i===k;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;t.classList.toggle('past',i<k);});
     ps.forEach(function(p,i){p.classList.toggle('on',i===k);});
     rows.forEach(function(r){var i=+r.getAttribute('data-s');r.classList.toggle('in',i<=k);r.classList.toggle('new',i===k);});
     sts.forEach(function(s,i){s.classList.toggle('cur',i===k);});
     w.style.setProperty('--k',k);pv.disabled=k===0;nx.disabled=k===n-1;
-    var t=tabs[k],li=t.parentNode;if(rail.scrollWidth>rail.clientWidth+2){
+    var li=tabs[k].parentNode;if(rail.scrollWidth>rail.clientWidth+2){
       var x=li.offsetLeft-rail.offsetLeft-(rail.clientWidth-li.offsetWidth)/2;rail.scrollTo({left:Math.max(0,x),behavior:still?'auto':'smooth'});}
-    if(focus)t.focus({preventScroll:true});}
-  function take(){user=true;stop();}
-  function stop(){if(timer){clearInterval(timer);timer=0;}}
-  function play(){if(user||still||timer||cur>=n-1)return;timer=setInterval(function(){if(cur>=n-1)return stop();set(cur+1);},4200);}
-  tabs.forEach(function(t,i){t.addEventListener('click',function(){take();set(i);});});
-  pv.addEventListener('click',function(){take();set(cur-1);});nx.addEventListener('click',function(){take();set(cur+1);});
+    if(focus)tabs[k].focus({preventScroll:true});}
+  var pinned=!still;
+  function navH(){var h=document.querySelector('header');if(!h)return 0;var p=getComputedStyle(h).position;return p==='sticky'||p==='fixed'?h.offsetHeight:0;}
+  function layout(){if(!pinned)return;S=Math.round(innerHeight*.5);var h=pin.offsetHeight;
+    top=Math.min(navH(),innerHeight-h);pin.style.setProperty('--vht',top+'px');sec.style.height=(h+(n-1)*S+Math.round(S*.6))+'px';}
+  function tick(){raf=0;var d=top-sec.getBoundingClientRect().top,f=Math.max(0,Math.min(n-1,d/S));
+    set(Math.floor(d/S+.35));w.style.setProperty('--kf',f.toFixed(3));
+    var t=Math.min(navH(),innerHeight-pin.offsetHeight);if(t!==top){top=t;pin.style.setProperty('--vht',top+'px');}}
+  function req(){if(!raf)raf=requestAnimationFrame(tick);}
+  function go(k,focus){k=Math.max(0,Math.min(n-1,k));
+    if(!pinned)return set(k,focus);
+    var y=scrollY+sec.getBoundingClientRect().top-top+k*S+2;set(k,focus);scrollTo({top:y,behavior:'smooth'});}
+  tabs.forEach(function(t,i){t.addEventListener('click',function(){go(i);});});
+  pv.addEventListener('click',function(){go(cur-1);});nx.addEventListener('click',function(){go(cur+1);});
   rail.addEventListener('keydown',function(e){var k={ArrowRight:cur+1,ArrowLeft:cur-1,Home:0,End:n-1}[e.key];
-    if(k===undefined)return;e.preventDefault();take();set(k,true);});
-  var st=w.querySelector('.vh-st'),x0=null,y0=0;
-  st.addEventListener('touchstart',function(e){x0=e.touches[0].clientX;y0=e.touches[0].clientY;},{passive:true});
-  st.addEventListener('touchend',function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;x0=null;
-    if(Math.abs(dx)>44&&Math.abs(dx)>Math.abs(dy)*1.5){take();set(cur+(dx<0?1:-1));}},{passive:true});
-  rail.addEventListener('touchstart',function(){take();},{passive:true});
+    if(k===undefined)return;e.preventDefault();go(k,true);});
+  if(!pinned){var st=w.querySelector('.vh-st'),x0=null,y0=0;
+    st.addEventListener('touchstart',function(e){x0=e.touches[0].clientX;y0=e.touches[0].clientY;},{passive:true});
+    st.addEventListener('touchend',function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;x0=null;
+      if(Math.abs(dx)>44&&Math.abs(dx)>Math.abs(dy)*1.5)set(cur+(dx<0?1:-1));},{passive:true});}
   set(0);
-  if('IntersectionObserver' in window)new IntersectionObserver(function(es){es.forEach(function(e){e.isIntersecting?play():stop();});},{threshold:.55}).observe(st);})();
+  if(pinned){de.classList.add('vhp');layout();tick();
+    addEventListener('scroll',req,{passive:true});
+    addEventListener('resize',function(){layout();req();});addEventListener('load',function(){layout();req();});}})();
 
 // Old way vs Arrow slider (Dec 8): the slider sets --p, which drives the same collapse the scroller used.
 // Plays once from the old way to Arrow when it comes into view, and stops as soon as someone touches it.
