@@ -93,7 +93,7 @@ export default function Schedule() {
                 {appts.filter((a) => a.providerId === p.id).map((a) => (
                   <button key={a.id} className="slot" style={{ top: (mins(a.start) - START) * PX + 1, height: a.minutes * PX - 2, borderColor: p.color, background: a.status === "done" ? "var(--paper)" : a.status === "no-show" ? "var(--bad2)" : "var(--cream)", textAlign: "left", border: 0, borderLeft: `3px solid ${p.color}` }} onClick={() => setSel(a)}>
                     <div className="b">{a.status === "done" && <span aria-label="Done">✓ </span>}{pt(a.patientId).name}</div>
-                    <div className="muted">{time(a.start)} · {a.type}{a.source !== "Front desk" ? ` · ${a.source.includes("Partner") ? "Partner AI" : a.source.startsWith("Arrow") ? "" + a.source.replace("Arrow ", "") : a.source}` : ""}</div>
+                    <div className="muted">{a.video && <Icon name="video" size={12} />} {time(a.start)} · {a.type}{a.source !== "Front desk" ? ` · ${a.source.includes("Partner") ? "Partner AI" : a.source.startsWith("Arrow") ? "" + a.source.replace("Arrow ", "") : a.source}` : ""}</div>
                   </button>
                 ))}
                 {isTodayView && nowM > START && nowM < END && <div className="now" style={{ top: (nowM - START) * PX }} />}
@@ -111,7 +111,7 @@ export default function Schedule() {
           <div className="stack s16">
             <div className="list small">
               <div className="row sb"><span className="muted">When</span><span>{date(sel.start, { weekday: "long", month: "short", day: "numeric" })}, {time(sel.start)} ({sel.minutes} min)</span></div>
-              <div className="row sb"><span className="muted">Visit</span><span>{sel.type}</span></div>
+              <div className="row sb"><span className="muted">Visit</span><span>{sel.type}{sel.video ? " (video)" : ""}</span></div>
               <div className="row sb"><span className="muted">Provider</span>{(() => { const pr = data.providers.find((x) => x.id === sel.providerId); return pr ? <span className="row" style={{ gap: 8 }}><ClinicianAvatar name={pr.name} color={pr.color} size="sm" />{pr.name}</span> : null; })()}</div>
               <div className="row sb"><span className="muted">Room</span><span>{sel.room}</span></div>
               <div className="row sb"><span className="muted">Booked via</span><span>{sel.source}</span></div>
@@ -131,7 +131,7 @@ export default function Schedule() {
             <div className="row wrap">
               {sel.status === "scheduled" && <button className="btn" onClick={() => { const id = sel.id; update((d) => checkIn(d, id)); setSel({ ...sel, status: "checked-in" }); toast(`Checked in${data.kind === "insurance" ? ", copay collected" : ""}`); }}>Check in</button>}
               {sel.status === "checked-in" && <button className="btn" onClick={() => { setRoomingFor(sel); setSel(null); }}>Room patient</button>}
-              {(sel.status === "in-room" || sel.status === "checked-in" || sel.status === "scheduled") && <Link className="btn cta" href={`/visit/${sel.id}`}><Icon name="mic" /> Start visit</Link>}
+              {(sel.status === "in-room" || sel.status === "checked-in" || sel.status === "scheduled") && (sel.video ? <Link className="btn cta" href={`/video/${sel.id}`}><Icon name="video" /> Start video visit</Link> : <Link className="btn cta" href={`/visit/${sel.id}`}><Icon name="mic" /> Start visit</Link>)}
               {sel.status === "scheduled" && <button className="btn" onClick={() => { setStatus(sel, "no-show"); toast("Marked no-show. Arrow will text a reschedule link."); }}>No-show</button>}
               {sel.status === "scheduled" && <button className="btn" onClick={() => { const id = sel.id; update((d) => { d.appointments.find((x) => x.id === id)!.status = "cancelled"; }); setSel(null); toast("Cancelled. Waitlist offered the slot to 3 patients (simulated).", { label: "Undo", run: () => update((d) => { d.appointments.find((x) => x.id === id)!.status = "scheduled"; }) }); }}>Cancel visit</button>}
               <Link className="btn" href={`/patients/${sel.patientId}`}>Open chart</Link>

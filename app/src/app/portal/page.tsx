@@ -13,6 +13,7 @@ import type { Appointment, Patient } from "@/lib/types";
 import { Icon } from "@/components/Icon";
 import { Wordmark } from "@/components/Brand";
 import { ClinicianAvatar } from "@/components/ui";
+import { PortalCare } from "@/components/PortalCare";
 
 type Tab = "home" | "book" | "messages" | "pay";
 
@@ -35,7 +36,7 @@ export default function Portal() {
   useEffect(() => {
     const q = new URLSearchParams(window.location.search);
     const fromUrl = q.get("p");
-    const fallback = data.patients.find((p) => p.balance > 0 && upcomingFor(p.id).length) ?? data.patients.find((p) => upcomingFor(p.id).length) ?? data.patients[0];
+    const fallback = data.patients.find((p) => upcomingFor(p.id)[0]?.video && data.carePlans?.some((c) => c.patientId === p.id && c.shared)) ?? data.patients.find((p) => p.balance > 0 && upcomingFor(p.id).length) ?? data.patients.find((p) => upcomingFor(p.id).length) ?? data.patients[0];
     setViaLink(q.get("via") === "link");
     const intakeAppt = data.appointments.find((a) => a.id === q.get("intake") && a.status === "scheduled");
     setPid(intakeAppt ? intakeAppt.patientId : fromUrl && data.patients.some((p) => p.id === fromUrl) ? fromUrl : fallback.id);
@@ -113,8 +114,9 @@ export default function Portal() {
                 <div className="pcard dark">
                   <div className="tiny" style={{ opacity: .7 }}>Next visit{isVet ? ` for ${p.name}` : ""}</div>
                   <div className="pbig">{date(upcoming[0].start, { weekday: "long", month: "short", day: "numeric" })}, {time(upcoming[0].start)}</div>
-                  <div className="small" style={{ opacity: .8 }}>{upcoming[0].type} with {data.providers.find((x) => x.id === upcoming[0].providerId)?.name}</div>
+                  <div className="small" style={{ opacity: .8 }}>{upcoming[0].video ? "Video visit · " : ""}{upcoming[0].type} with {data.providers.find((x) => x.id === upcoming[0].providerId)?.name}</div>
                   <div className="row wrap" style={{ marginTop: 12 }}>
+                    {upcoming[0].video && <Link className="btn cta sm" href={`/video/${upcoming[0].id}?as=patient`}><Icon name="video" size={14} /> Join video visit</Link>}
                     {upcoming[0].intake ? <span className="pill ok">Intake done ✓</span> : <button className="btn cta sm" onClick={() => setIntakeFor(upcoming[0].id)}>Complete intake</button>}
                     <button className="btn sm" onClick={() => cancel(upcoming[0])}>Cancel</button>
                   </div>
@@ -134,6 +136,7 @@ export default function Portal() {
                 <button className="pcard tile" onClick={() => setTab("pay")}><Icon name="rcm" /><span>Pay</span></button>
                 {upcoming[0] && !upcoming[0].intake ? <button className="pcard tile" onClick={() => setIntakeFor(upcoming[0].id)}><Icon name="check" /><span>Intake</span></button> : <a className="pcard tile" href="#records"><Icon name="patients" /><span>Records</span></a>}
               </div>
+              <PortalCare patient={p} />
               <div className="pcard" id="records">
                 <div className="b" style={{ marginBottom: 6 }}>Your last visit</div>
                 {p.notes[0] ? (
