@@ -10,7 +10,7 @@ require('fs').mkdirSync(OUT, { recursive: true });
 const sizes = {d:[1512,956,2], t:[1376,1008,2], m:[402,812,3], i:[1600,874,2.8], s:[1600,874,3.2]};  // device screen minus the menu or status bar capture_app.py draws
 const shots = {
   today:['/'], chart:['/patients/pt11', async p => { const t = p.getByRole('tab',{name:/Chart/}).first(); if (await t.count()) { await t.click(); await p.waitForTimeout(900); } const n = p.getByText(/New patient · Sep 30/).first(); if (await n.count()) { await n.click(); await p.waitForTimeout(900); } }], schedule:['/schedule'], inbox:['/inbox', async p => { const sp = p.locator('select.sort-pick').first(); if (await sp.count()) { await sp.selectOption('newest'); await p.waitForTimeout(400); } if (p.viewportSize().width < 500) return; const t = p.locator('text=Tamara Diaz').first(); if (await t.count()) { await t.scrollIntoViewIfNeeded(); }; const t2 = (await t.count()) ? t : p.locator('text=Josephine Rossi').first(); if (await t2.count()) { await t2.click(); await p.waitForTimeout(700); await p.evaluate(()=>document.querySelectorAll('*').forEach(e=>{if(e.scrollTop)e.scrollTop=0})); } }], rcm:['/rcm'], crm:['/crm'],
-  pharmacy:['/pharmacy'], results:['/results'], reminders:['/schedule?tab=reminders'], book:['/portal?tab=book'], finance:['/finance'], owner:['/owner', async p => { await p.mouse.wheel(0, 400); await p.waitForTimeout(3200); await p.evaluate(()=>window.scrollTo(0,0)); await p.waitForTimeout(300); }],
+  pharmacy:['/pharmacy'], results:['/results'], reminders:['/schedule?tab=reminders'], book:['/portal?tab=book'], finance:['/finance', async p => { await p.evaluate(()=>document.querySelector('.cols-x')?.scrollIntoView({block:'center'})); await p.waitForTimeout(1800); await p.evaluate(()=>window.scrollTo(0,0)); await p.waitForTimeout(400); }], owner:['/owner', async p => { await p.mouse.wheel(0, 400); await p.waitForTimeout(3200); await p.evaluate(()=>window.scrollTo(0,0)); await p.waitForTimeout(300); }],
   visit:['/', async p => { await p.locator('a[href^="/visit/"]').first().click(); await p.waitForURL(/visit/); await p.waitForTimeout(1500); await p.getByRole('button',{name:/^Start/}).first().click(); await p.waitForTimeout(11000); await p.getByRole('button',{name:/Finish/}).first().click(); await p.waitForTimeout(7000); await p.evaluate(()=>window.scrollTo(0,0)); }],
   ask:['/', async p => { await p.keyboard.press('Control+j'); await p.waitForTimeout(600); await p.getByRole('button',{name:'Which claims were denied and how do we fix them?'}).click(); await p.waitForTimeout(6000); }],
   // Dec 9: the hero walkthrough opens on the visit's patient (Rafael Nakamura): reach the chart from the same visit.
@@ -20,7 +20,8 @@ const shots = {
 // Capture mode: the site says Arrow is live, so hide the prototype's demo labels (the Demo pill, "Demo AI" tags, the sample-data footer).
 const hideDemo = p => p.evaluate(() => {
   document.querySelectorAll('.demo-pill, .side .foot > span[title^="Prototype"], .side .foot > a[href="/settings"]').forEach(e => e.style.display = 'none');
-  document.querySelectorAll('.pill').forEach(e => { if (/^(Demo AI|Sample answer)$/.test(e.textContent.trim())) e.style.display = 'none'; });
+  document.querySelectorAll('.pill').forEach(e => { if (/^(Demo AI|Sample answer|Sample)$/.test(e.textContent.trim())) e.style.display = 'none'; });
+  document.querySelectorAll('.tiny.muted').forEach(e => { if (/^Sample accounts\./.test(e.textContent.trim())) e.style.visibility = 'hidden'; });
 });
 const only = process.argv[2] && process.argv[2] !== 'all' ? process.argv[2] : null, kinds = process.argv[3];
 (async () => {

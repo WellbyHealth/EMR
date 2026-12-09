@@ -973,7 +973,7 @@ document.querySelectorAll('[data-agents]').forEach(el => {
 (function(){var t=document.querySelector('[data-hz]');if(!t)return;
   var tabs=[].slice.call(t.querySelectorAll('[role=tab]')),cap=document.querySelector('.hz-cap');
   function pick(b,focus){tabs.forEach(function(x){var on=x===b,k=x.id.slice(4);x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;
-      document.getElementById('hzp-'+k).hidden=!on;document.querySelectorAll('.hz-pm[data-for="'+k+'"],.hz-ins[data-for="'+k+'"]').forEach(function(m){m.hidden=!on;});});
+      document.getElementById('hzp-'+k).hidden=!on;document.querySelectorAll('.hz-pm[data-for="'+k+'"]').forEach(function(m){m.hidden=!on;});});
     if(cap)cap.textContent=b.dataset.cap;if(focus)b.focus();
     if(b.scrollIntoView&&t.scrollWidth>t.clientWidth)b.scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'});}
   tabs.forEach(function(b,i){b.addEventListener('click',function(){pick(b);});

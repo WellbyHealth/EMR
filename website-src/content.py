@@ -59,7 +59,7 @@ CATEGORIES = [
             ("doc", "Claim build and validation", "Codes come from the signed note, and every claim is scrubbed before it goes out."),
             ("alert", "Denial recovery and appeals", "Appeals drafted for you, and the patterns caught so the same denial doesn't come back."),
             ("bank", "Payments and reconciliation", "Payer and patient payments posted to the right visit and matched to your deposits."),
-            ("pct", "Reporting and analytics", "Collections, open claims and payer mix, live. No more building the numbers by hand."),
+            ("pct", "Reporting and analytics", "Collections, open claims and payer mix, with each month's changes traced back to the claims and bills behind them."),
         ],
         "intro": "Our RCM runs your full claims cycle in one place, from eligibility through denial management, appeals, and reconciliation. Our AI flags issues upfront and learns from every denial, while our team of experts handles the complex exceptions, giving you full visibility into every claim, no spreadsheets.",
         "menu": "Eligibility, claims, denials, patient billing",

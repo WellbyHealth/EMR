@@ -101,7 +101,7 @@ def header():
     cats = [(c["name"], c["short"], f'/platform/{c["slug"]}') for c in CATEGORIES]
     ask = ('<div class="dd-ask" aria-hidden="true"><p class="q">Who still needs a reminder for tomorrow?</p>'
            '<p class="a"><i>a</i><span>3 patients haven’t confirmed. I drafted reminder texts for Josephine Rossi, Farah Bauer and Tamara Diaz.</span></p></div>')
-    cats.insert(3, ("AI receptionist", "Answers calls and books visits, day and night", "/platform/ai-receptionist"))
+    cats.insert(3, ("AI receptionist", "Answers calls and books visits, nights and weekends too", "/platform/ai-receptionist"))
     cats.insert(2, ("Patient payments", "Copays, cards on file and payment links, on Stripe", "/platform/payments"))
     plat = mega("m-plat", col("Products", cats[:4]) + col("", cats[4:]),
                 feat(ask, "Ask Anna", "Ask about your schedule, claims or inbox in plain words.", "See the assistant", "/platform/ai-assistant"))

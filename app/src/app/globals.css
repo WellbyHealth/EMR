@@ -1476,3 +1476,20 @@ a, button, summary, label, select, [role="button"], [role="tab"] { -webkit-tap-h
 .cal .hd.hd-prov { display: flex; align-items: center; gap: 10px; min-width: 0 }
 .cal .hd.hd-prov .av { width: 32px; height: 32px }
 .chip .av.sm { margin-left: -4px }
+
+/* Ops & finance: what changed since last month, inside the page (Dec 9) */
+.fin-chg-g { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 }
+.fin-chg-i { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding: 4px 20px 2px }
+.fin-chg-i:first-child { padding-left: 0 } .fin-chg-i:last-child { padding-right: 0 }
+.fin-chg-i + .fin-chg-i { border-left: 1px solid var(--line) }
+.fin-chg-i .l { font-size: var(--fs-base); color: var(--mute) }
+.fin-chg-i .v { display: flex; align-items: baseline; gap: 10px; font: 600 var(--fs-2xl)/1.1 -apple-system, BlinkMacSystemFont, system-ui, var(--font-inter), sans-serif; letter-spacing: -.02em; font-variant-numeric: tabular-nums }
+.fin-d { font-size: var(--fs-sm); font-weight: 600; letter-spacing: 0; padding: 3px 8px; border-radius: 999px }
+.fin-d.up { color: var(--ok); background: var(--ok2) } .fin-d.down { color: var(--warn); background: var(--warn2) }
+.fin-chg-i p { margin: 2px 0 6px; font-size: var(--fs-sm); line-height: 1.45; color: var(--ink2); flex: 1 }
+@media (max-width: 900px) {
+  .fin-chg-g { grid-template-columns: minmax(0, 1fr) }
+  .fin-chg-i, .fin-chg-i:first-child, .fin-chg-i:last-child { padding: 14px 0 }
+  .fin-chg-i:first-child { padding-top: 2px }
+  .fin-chg-i + .fin-chg-i { border-left: 0; border-top: 1px solid var(--line) }
+}
