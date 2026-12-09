@@ -556,6 +556,15 @@ def spec_faq(s):
     qa[1:1] = s.get("faq_extra", [])
     return "".join(f"<details><summary>{E(q)}</summary><p>{E(a)}</p></details>" for q, a in qa)
 
+def spec_jobs(s):
+    """The "Three workflows" section (jobs.py), with its own stylesheet and script so it stays out of site.css/site.js."""
+    import jobs
+    sec = jobs.section(s)
+    if not sec:
+        return ""
+    return (f'<link rel="stylesheet" href="/assets/jobs.css?v={V("jobs.css")}">' + sec +
+            f'<script src="/assets/jobs.js?v={V("jobs.js")}" defer></script>\n')
+
 def spec_call(slug):
     import calls
     return calls.spec_section(slug)
@@ -587,7 +596,7 @@ def specialty(s):
 <p class="sx-sub">{E(s["hero"])} The chart, billing, patient texts and prescribing share one record, so your day goes to patients.</p>
 <p class="sx-btns"><a class="lbtn" href="/demo?specialty={s["slug"]}">Book a demo{lp.ARROW}</a><a class="sx-ghost" href="/trial">Start 14-day free trial</a></p></div>
 <div class="sx-stage sx-stage-f sx-photo">{land(SPECIALTIES.index(s), eager=True)}{screen(spec_screen(s), "(max-width: 900px) 94vw, 1100px", "win")}</div></section>
-
+{spec_jobs(s)}
 <section class="sx-sec sx-row sx-wf"><div><h2>{E(s.get("how") or "Built for how " + short + " works")}</h2><ul class="sx-list">{wf}<li>{lp.si("dollar", "ok")}<span><b>Getting paid:</b> {money}</span></li></ul>
 <p class="sx-more"><a href="/try">Try the {E(s.get("low") or s["name"].lower())} demo{lp.ARROW}</a></p></div>
 <div class="sx-tint">{player([("scribe","Your " + note + " note draft, ready to review"),("timeline","Every visit, message and payment in one timeline"),("claims" if not s["cash"] else "payment","Getting paid, automatically"),("assistant","Ask Anna about your practice")], s["name"] + " walkthrough", slug=s["slug"])}</div></section>
