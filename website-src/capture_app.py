@@ -19,7 +19,7 @@ INK = (20, 24, 38, 255)
 DEV = {
     "d": ("macbook-pro-14-space-black.png", (418, 277, 3024, 1986), 74, (1600, 960)),
     "t": ("ipad-pro-13-space-black-landscape.png", (124, 118, 2752, 2064), 48, (1200, 720)),
-    "m": ("iphone-18-pro-black.png", (72, 69, 1206, 2622), 186, (900, 600, 390)),
+    "m": ("iphone-18-pro-black.png", (72, 69, 1206, 2622), 186, (1318, 900, 600, 390)),  # 1318: full size, for retina (home tour)
     "i": ("imac-24-blue.png", (140, 150, 4480, 2520), 73, (1400, 900)),
     "s": ("studio-display.png", (140, 140, 5120, 2880), 83, (1400, 900)),
 }
@@ -120,5 +120,5 @@ for f in sorted(sys.argv[1:] or glob.glob("/tmp/ariya-cap/*.png")):  # pass PNGs
     SIZES[kind] = canvas.size
     for ow in widths:
         canvas.resize((ow, round(canvas.size[1] * ow / canvas.size[0])), Image.LANCZOS).save(
-            os.path.join(OUT, f"{name}-{kind}-{ow}.webp"), "WEBP", quality=84, method=6)
+            os.path.join(OUT, f"{name}-{kind}-{ow}.webp"), "WEBP", quality=90 if kind == "m" else 84, method=6)
 print(SIZES)

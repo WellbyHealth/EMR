@@ -43,7 +43,7 @@ def hero():
     # "AI scribe" shows the scribe on the Mac window and the iPhone together. Decorative (the window carries the alt text).
     phones = "".join(
         f'<div class="hm-m{" on" if j == 0 else ""}" data-i="{j}">'
-        f'{screen_img(scr, "m", "(max-width: 900px) 30vw, 260px", eager=(j == 0))}</div>'
+        f'{screen_img(scr, "mh", "(max-width: 900px) 24vw, 320px", eager=(j == 0))}</div>'
         for j, (g, (name, line, scr)) in enumerate(flat))
     return f"""<section class="hq" data-hq><div class="hq-w">
 <div class="hq-top"><h1 class="hq-h1">{E(h1).replace(" for your ", "<br class=\"hq-br\"> for your ", 1)}</h1>

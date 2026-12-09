@@ -11,11 +11,13 @@ from html import escape as E
 # capture viewport and the widths written to /img/app/<name>-<kind>-<w>.webp
 # composited image size and the widths written to /img/app/<name>-<kind>-<w>.webp
 # Bump when the app screens are recaptured: images are cached for a week, so new captures need new URLs.
-SHOTS_V = "20261209w"
+SHOTS_V = "20261209x"
 KIND = {"d": (3664, 2245, (1600, 960)), "t": (2936, 2249, (1200, 720)), "m": (1318, 2717, (900, 600, 390)),
         "i": (4718, 3976, (1400, 900)), "s": (5357, 4115, (1400, 900)),
-        "web": (3024, 1912, (2400, 1600, 960)), "mob": (1206, 2436, (900, 600, 390))}
-DEVICE = {"d": "MacBook Pro", "t": "iPad Pro", "m": "iPhone", "i": "iMac", "s": "Studio Display"}
+        "web": (3024, 1912, (2400, 1600, 960)), "mob": (1206, 2436, (900, 600, 390)),
+        "mh": (1318, 2717, (1318, 900, 600))}  # iPhone at full size for retina (home tour screens only); files are <name>-m-<w>
+FILE_KIND = {"mh": "m"}
+DEVICE = {"d": "MacBook Pro", "t": "iPad Pro", "m": "iPhone", "mh": "iPhone", "i": "iMac", "s": "Studio Display"}
 
 ALT = {
     "today": "the Today dashboard with the morning briefing, collections and the day's schedule",
@@ -60,9 +62,10 @@ def screen_img(name, kind, sizes, eager=False):
     base = name
     if PRACTICE[0] and os.path.exists(os.path.join(_IMG, f"{name}--{PRACTICE[0]}-{kind}-{ws[0]}.webp")):
         name = f"{name}--{PRACTICE[0]}"
-    srcset = ", ".join(f"/img/app/{name}-{kind}-{x}.webp?v={SHOTS_V} {x}w" for x in ws)
+    fk = FILE_KIND.get(kind, kind)
+    srcset = ", ".join(f"/img/app/{name}-{fk}-{x}.webp?v={SHOTS_V} {x}w" for x in ws)
     load = 'fetchpriority="high"' if eager else 'loading="lazy"'
-    return (f'<img src="/img/app/{name}-{kind}-{ws[0]}.webp?v={SHOTS_V}" srcset="{srcset}" sizes="{sizes}" '
+    return (f'<img src="/img/app/{name}-{fk}-{ws[0]}.webp?v={SHOTS_V}" srcset="{srcset}" sizes="{sizes}" '
             f'width="{w}" height="{h}" alt="Arrow{" on " + DEVICE[kind] if kind in DEVICE else ""}: {E(ALT[base])}" {load} decoding="async">')
 
 def laptop(name, sizes="(max-width: 900px) 92vw, 760px", cls="", eager=False):
