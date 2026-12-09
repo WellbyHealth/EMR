@@ -51,7 +51,7 @@
 .cc-btn.alt { background: var(--fill-3); color: var(--hig-tint) }
 .cc-btn.alt:hover { background: var(--fill-2) }
 .cc-btn.apple { background: #000; color: #fff }
-.cc-btn.apple svg { width: 15px; height: 18px; fill: currentColor; margin-top: -2px }
+.cc-btn.apple .cc-apple, .cc-btn.apple .cc-apple img { display: inline-block; width: 15px; height: 18px; margin-top: -2px; vertical-align: middle }
 @media (prefers-color-scheme: dark) { .cc-btn.apple { background: #fff; color: #000 } }
 .cc-btns { display: flex; flex-direction: column; gap: 10px; margin-top: 4px }
 .cc-fine { font-size: 12px; color: var(--hig-mute); text-align: center; margin: 0 }

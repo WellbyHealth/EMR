@@ -226,6 +226,6 @@ function FinLogo({ id }: { id: FinProviderId; name: string }) {
 
 function FinName({ id, name }: { id: FinProviderId; name: string }) {
   // eslint-disable-next-line @next/next/no-img-element
-  if (id === "gusto") return <img className="fin-word" src="/partners/gusto.svg" width={78} height={30} alt={name} />;
+  if (id === "gusto") return <img className="fin-word" src="/partners/gusto.svg" width={79} height={30} alt={name} />;
   return <span className="b">{name}</span>;
 }
