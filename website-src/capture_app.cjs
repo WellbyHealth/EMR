@@ -13,6 +13,8 @@ const shots = {
   pharmacy:['/pharmacy'], results:['/results'], reminders:['/schedule?tab=reminders'], book:['/portal?tab=book'], finance:['/finance'], owner:['/owner', async p => { await p.mouse.wheel(0, 400); await p.waitForTimeout(3200); await p.evaluate(()=>window.scrollTo(0,0)); await p.waitForTimeout(300); }],
   visit:['/', async p => { await p.locator('a[href^="/visit/"]').first().click(); await p.waitForURL(/visit/); await p.waitForTimeout(1500); await p.getByRole('button',{name:/^Start/}).first().click(); await p.waitForTimeout(11000); await p.getByRole('button',{name:/Finish/}).first().click(); await p.waitForTimeout(7000); await p.evaluate(()=>window.scrollTo(0,0)); }],
   ask:['/', async p => { await p.keyboard.press('Control+j'); await p.waitForTimeout(600); await p.getByRole('button',{name:'Which claims were denied and how do we fix them?'}).click(); await p.waitForTimeout(6000); }],
+  // Dec 9: the hero walkthrough opens on the visit's patient (Rafael Nakamura): reach the chart from the same visit.
+  patient:['/', async p => { await p.locator('a[href^="/visit/"]').first().click(); await p.waitForURL(/visit/); await p.waitForTimeout(1200); await p.getByText(/'s chart/).first().click(); await p.waitForURL(/patients/); await p.waitForTimeout(1500); }],
   surgery:['/surgery?specialty=surgery-center', async p => { await p.waitForTimeout(1200); }],
 };
 // Capture mode: the site says Arrow is live, so hide the prototype's demo labels (the Demo pill, "Demo AI" tags, the sample-data footer).
