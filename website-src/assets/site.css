@@ -5577,3 +5577,62 @@ img.acc-mark{background:none;padding:0;object-fit:cover}
 .cs-c:not(.on):not(.paused) .cs-cap{display:block;text-align:center}
 .cs-c:not(.on):not(.paused) .cs-cap b{display:none}
 .cs-c:not(.on):not(.paused) .cs-cap::after{content:"Tap to listen";font-size:max(11.5px,calc(var(--pw) * .047));color:var(--ariya-mute)}
+/* Dec 9 (night), Yaniv: layout pass on the home page ("should be centered", "a bit too tall", "awkward spacing post
+   fade from portrait"). --z is the page zoom set above for very wide screens: viewport units are zoomed with the page,
+   so anything sized from 100svh divides by it to still fit the window. */
+:root{--z:1}
+@media (min-width:1920px){:root{--z:1.15}}
+@media (min-width:2400px){:root{--z:1.3}}
+/* Emily's visit: the rail and the stage share one centred column, the step and Emily's record sit side by side in it,
+   vertically centred on each other (site.js also centres the pinned block in the window). */
+@media (min-width:1000px){
+  .vh .vh-w{max-width:1100px;margin:0 auto}
+  .vh-st{grid-template-columns:minmax(0,1fr) minmax(340px,400px);gap:clamp(32px,3.6vw,56px);align-items:center}
+}
+/* AI receptionist: the panel is capped so the whole section (header to captions) fits a laptop window with room
+   around it, and centred in the pinned screen. Smaller phones, a tighter headline and step list. */
+@media (min-width:901px){
+  .cs{--cs-h:min(calc((100svh - var(--hdr)) / var(--z) - 40px),700px);--pw:clamp(180px,calc((var(--cs-h) - 236px) * .489),232px)}
+  .cs.pin .cs-pin{height:calc((100svh - var(--hdr)) / var(--z));display:flex;flex-direction:column;justify-content:center;padding:20px 0}
+  .cs.pin .cs-panel{height:var(--cs-h);flex:none}
+  .cs-panel{grid-template-columns:minmax(320px,420px) minmax(0,1fr)}
+  .cs-side{margin:20px 0 20px 20px;padding:26px 28px}
+  .cs .cs-side h2{font-size:clamp(28px,2.3vw,36px)!important;line-height:1.08}
+  .cs-kk{margin:18px 0 6px}
+  .cs-steps li{padding:5px 0 5px 12px}
+  .cs-steps li::before{font-size:22px}
+  .cs-steps b{font-size:15px}
+  .cs-steps span{font-size:13px;line-height:1.4}
+  .cs-cta{margin-top:18px}
+  .cs-out{margin-bottom:10px}
+  .cs-note{margin-top:12px;padding:12px 14px}
+  .cs-note span{font-size:13px}
+}
+@media (min-width:901px) and (max-height:820px){.cs-steps span{display:none}}
+/* Explore the hubs: the whole section fits one window. Tighter padding and heading, one-line hub tabs (the selected one
+   keeps its line of detail), and the app window sized from the window height, centred with the tabs as one group. */
+@media (min-width:901px){
+  .hb{--hbw:min(1120px,max(560px,calc((100svh / var(--z) - 64px - 440px) * 1.582 + 120px)));
+    padding:clamp(48px,4.4vw,80px) 0 clamp(40px,3.6vw,64px)}
+  .hb-head{margin-bottom:clamp(24px,2.4vw,40px)}
+  .hb .hb-h{font-size:clamp(34px,3.4vw,52px)!important}
+  .hb .hb-head .hq-sub{font-size:17px;line-height:1.45}
+  .hb .hb-head{max-width:calc(260px + clamp(20px,2.4vw,40px) + var(--hbw))}
+  .hb-grid{grid-template-columns:minmax(220px,260px) minmax(0,var(--hbw));justify-content:center;align-items:center}
+  .hb-tabs{gap:2px}
+  .hb-t{min-height:44px;padding:6px 12px 6px 6px;gap:12px;border-radius:14px}
+  .hb-ti{width:32px;height:32px;border-radius:9px}
+  .hb-ti svg{width:17px;height:17px}
+  .hb-tt b{font-size:15px}
+  .hb-t:not([aria-selected=true]) .hb-tt small{display:none}
+  .hb .hb-stage{padding:clamp(14px,1.4vw,22px);padding-right:clamp(56px,6.4vw,104px)}
+  .hb .hb-cap{margin-top:12px;min-height:0}
+}
+/* Feature tour: once the portrait has faded (.hm-live), its column folds away and the app window grows into the space,
+   so the tour fills the pinned screen instead of floating in it. The iPhone hangs into the freed column. */
+@media (min-width:1101px){
+  .hq .hm{transition:grid-template-columns .7s var(--ez,cubic-bezier(.2,.8,.2,1))}
+  .hq .hm.hm-live{grid-template-columns:minmax(210px,250px) minmax(0,1fr) minmax(0px,0%)}
+  .hm-live .hm-pt{pointer-events:none}
+}
+@media (prefers-reduced-motion:reduce){.hq .hm{transition:none}}

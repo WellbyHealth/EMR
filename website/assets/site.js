@@ -1173,11 +1173,14 @@ document.querySelectorAll('[data-agents]').forEach(el => {
     if(focus)tabs[k].focus({preventScroll:true});}
   var pinned=!still;
   function navH(){var h=document.querySelector('header');if(!h)return 0;var p=getComputedStyle(h).position;return p==='sticky'||p==='fixed'?h.offsetHeight:0;}
+  // Dec 9 (night), Yaniv: the pinned block sits centred in the space under the header, not stuck to the top with the
+  // empty space all below it. Taller than the screen, it pins with its bottom on the screen's bottom, as before.
+  function pinTop(h){var nh=navH(),room=innerHeight-nh-h;return room>=0?nh+Math.round(room/2):innerHeight-h;}
   function layout(){if(!pinned)return;S=Math.round(innerHeight*.5);var h=pin.offsetHeight;
-    top=Math.min(navH(),innerHeight-h);pin.style.setProperty('--vht',top+'px');sec.style.height=(h+(n-1)*S+Math.round(S*.6))+'px';}
+    top=pinTop(h);pin.style.setProperty('--vht',top+'px');sec.style.height=(h+(n-1)*S+Math.round(S*.6))+'px';}
   function tick(){raf=0;var d=top-sec.getBoundingClientRect().top,f=Math.max(0,Math.min(n-1,d/S));
     set(Math.floor(d/S+.35));w.style.setProperty('--kf',f.toFixed(3));
-    var t=Math.min(navH(),innerHeight-pin.offsetHeight);if(t!==top){top=t;pin.style.setProperty('--vht',top+'px');}}
+    var t=pinTop(pin.offsetHeight);if(t!==top){top=t;pin.style.setProperty('--vht',top+'px');}}
   function req(){if(!raf)raf=requestAnimationFrame(tick);}
   function go(k,focus){k=Math.max(0,Math.min(n-1,k));
     if(!pinned)return set(k,focus);
