@@ -43,7 +43,6 @@ ALT = {
     "team": "time and pay: who is clocked in, hours and overtime, commissions on collections, and the payroll export",
     "inventory": "inventory by lot: stock value, lots expiring soon, and the lot to use next for each item",
     "referrals": "the fax inbox with a discharge summary matched to a patient for staff to check and file",
-    "journal": "the patient app journal: logging sleep, symptoms, mood, food and activity for the care team",
     "careplan": "the patient app care plan with goals, targets and the patient's own steps to check off",
     "members": "the payments screen with memberships, packages and each member's next charge",
 }
