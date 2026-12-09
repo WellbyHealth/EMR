@@ -71,12 +71,16 @@ export function Shell({ children }: { children: React.ReactNode }) {
     { href: "/schedule", label: "Schedule", icon: "schedule" },
     { href: "/patients", label: cfg.kind === "vet" ? "Patients & owners" : cfg.patientWord === "client" ? "Clients" : "Patients", icon: "patients", group: "Patients" },
     ...(data.asc ? [{ href: "/surgery", label: "Surgery", icon: "eye", badge: data.asc.cases.filter((c) => c.claim === "waiting" && !c.opNote?.signedAt && (c.stage === "pacu" || c.stage === "discharged")).length || undefined }] : []),
-    { href: "/results", label: "Results", icon: "lab", badge: (data.labs ?? []).filter((l) => l.status === "resulted").length || undefined },
+    { href: "/results", label: "Results", icon: "lab", badge: ((data.labs ?? []).filter((l) => l.status === "resulted").length + (data.imaging ?? []).filter((x) => x.status === "resulted").length) || undefined },
+    ...(cfg.kind === "vet" ? [] : [{ href: "/care", label: "Care management", icon: "heart" }]),
+    { href: "/referrals", label: "Referrals and faxes", icon: "fax", badge: (data.faxes ?? []).filter((f) => f.status === "new").length || undefined },
     { href: "/pharmacy", label: cfg.kind === "vet" ? "Pharmacy & store" : "Rx & dispensary", icon: "pharmacy" },
     { href: "/rcm", label: isRcm ? "Billing" : "Payments", icon: "rcm", badge: isRcm ? denied : undefined, group: "Practice" },
     { href: "/finance", label: "Finance", icon: "finance", badge: approve },
     { href: "/crm", label: "Growth", icon: "crm" },
     { href: "/owner", label: "Owner view", icon: "owner" },
+    { href: "/inventory", label: "Inventory", icon: "box" },
+    { href: "/team", label: "Team", icon: "team" },
   ];
   const setup = [
     { href: "/settings", label: "Integrations", icon: "settings" },
@@ -98,7 +102,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
 
   const on = (href: string) => (href === "/" ? path === "/" : path.startsWith(href));
   // The patient app and onboarding are full-screen experiences without the staff navigation.
-  const bare = /^\/(portal|onboarding|book|tracker|pay\/|intake\/|msg\/|p\/|c\/)/.test(path);
+  const bare = /^\/(portal|video\/|signin|onboarding|book|tracker|pay\/|intake\/|msg\/|p\/|c\/)/.test(path);
 
   if (bare) {
     return (

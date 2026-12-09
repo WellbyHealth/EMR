@@ -17,7 +17,11 @@ const ROWS: { area: string; now: string; live: string; needs: string }[] = [
   { area: "Partner booking API", now: "Simulated request and response", live: "Public API with keys, rate limits, and partner terms", needs: "API design review, partner agreements" },
   { area: "Bank accounts and bank feeds", now: "Plaid: Connect a bank in Ops & finance opens Plaid Link (sandbox) when keys are set, then balances and transactions sync and reconcile against Stripe payouts, insurance deposits and bills. Sample accounts otherwise", live: "Same, on Plaid production, with transactions kept in Arrow's database and a webhook for new transactions", needs: "PLAID_CLIENT_ID and PLAID_SECRET (sandbox) in Vercel; production access from Plaid, then PLAID_ENV=production and ARROW_PLAID_LIVE=true" },
   { area: "Bill pay and cards", now: "Sample bills and card spend", live: "Bill pay, corporate cards", needs: "Bill pay partner, card program (for example Ramp)" },
-  { area: "Users and security", now: "No login, single demo user", live: "SSO, roles, MFA, audit trail, break-glass access", needs: "Auth provider choice (e.g. WorkOS, Clerk)" },
+  { area: "Users and security", now: "Team page with roles, invites, two-step sign-in settings and an activity log on sample data; the sign-in screen is a preview and the app does not require a login yet", live: "Enforced sign-in, SSO, passkeys, role permissions on every screen, break-glass access", needs: "Auth provider choice (e.g. WorkOS, Clerk)" },
+  { area: "Video visits", now: "Video room uses this device's camera and microphone; the other side is simulated", live: "Two-way encrypted video with a waiting room and a link texted to the patient", needs: "Video provider with a BAA (e.g. Daily, Twilio Video, Zoom Video SDK)" },
+  { area: "Faxes", now: "Sample fax inbox and sending", live: "Dedicated fax number, inbound faxes read and matched to charts, outbound referrals", needs: "Fax provider with a BAA (e.g. Documo, Phaxio, SRFax)" },
+  { area: "Imaging orders", now: "Simulated orders and reports", live: "Orders sent to imaging centers, reports returned to the chart", needs: "Radiology interfaces (HL7) or a fax workflow per imaging center" },
+  { area: "Payroll", now: "Timesheets, overtime and commissions calculated on sample data; CSV export", live: "Hours and commissions sent straight to payroll", needs: "Payroll partner API (e.g. Gusto, Check)" },
 ];
 
 export default function Settings() {

@@ -1,10 +1,10 @@
 {
 "/": [
-"eaf36fb5caaea921",
+"13d974dbed22e21a",
 "2026-12-09"
 ],
 "/blog": [
-"e3bcc7838141ce70",
+"0cbe289465c8d9cb",
 "2026-12-09"
 ],
 "/blog/agentic-scheduling-ai-agents-book-appointments": [
@@ -172,48 +172,48 @@
 "2026-12-02"
 ],
 "/features": [
-"223f8562ae9b62b1",
-"2026-12-02"
+"9bed0e52de300417",
+"2026-12-09"
 ],
 "/integrations": [
 "4575923003ad76b5",
 "2026-12-02"
 ],
 "/platform": [
-"9bf98fa052ff97a4",
-"2026-12-02"
+"cde128183b89756b",
+"2026-12-09"
 ],
 "/platform/ai-assistant": [
-"16ad4d05c3bd669a",
-"2026-12-02"
+"776721c2d0df6d23",
+"2026-12-09"
 ],
 "/platform/ai-receptionist": [
-"55d418182108db33",
+"22a4e8bae6721775",
 "2026-12-09"
 ],
 "/platform/crm": [
-"754a96fcb298d454",
-"2026-12-02"
+"9c0351eb4acd71c0",
+"2026-12-09"
 ],
 "/platform/dispensing": [
-"20739f2da2373e86",
-"2026-12-02"
+"cce83046af7fda11",
+"2026-12-09"
 ],
 "/platform/ehr": [
-"083230dc064f0695",
-"2026-12-02"
+"631345e018dd11ba",
+"2026-12-09"
 ],
 "/platform/ops-finance": [
-"b9cd58575a3a7e6b",
-"2026-12-02"
+"aea2cb888a058ec8",
+"2026-12-09"
 ],
 "/platform/payments": [
-"5fe565d4a14eb238",
-"2026-12-02"
+"940c7d2636bbd381",
+"2026-12-09"
 ],
 "/platform/rcm": [
-"5ebd2a615bc18fb8",
-"2026-12-02"
+"b017630118f7a105",
+"2026-12-09"
 ],
 "/pricing": [
 "2a40a09ab0ac9a37",
@@ -240,176 +240,176 @@
 "2026-12-02"
 ],
 "/specialties/acupuncture": [
-"928e8c8bb501200a",
+"dccf18383e71bbf9",
 "2026-12-09"
 ],
 "/specialties/allergy-immunology": [
-"52f468eeb02d59b7",
+"ee8540f38ff77aef",
 "2026-12-09"
 ],
 "/specialties/asc": [
-"a5778a3a601fffff",
+"af8b2e0cb795a53b",
 "2026-12-09"
 ],
 "/specialties/behavioral-health": [
-"9a165b05a202a766",
+"fb303f7c1c75ac2b",
 "2026-12-09"
 ],
 "/specialties/cardiology": [
-"1aadbb141370f915",
+"086b98bdafb18202",
 "2026-12-09"
 ],
 "/specialties/chiropractic": [
-"912da909fb936111",
+"3814d21086b4df3c",
 "2026-12-09"
 ],
 "/specialties/concierge-dpc": [
-"1f18a16ca6a56cb8",
+"8a1eb82c0725b376",
 "2026-12-09"
 ],
 "/specialties/dental": [
-"4e7028b19220e4f2",
+"b3cbd4a13b42fbb4",
 "2026-12-09"
 ],
 "/specialties/dermatology": [
-"bfb3b43e28a64549",
+"f29ea84d0e87706c",
 "2026-12-09"
 ],
 "/specialties/endocrinology": [
-"5e1eb6ddea601517",
+"30a05d3647157ce7",
 "2026-12-09"
 ],
 "/specialties/ent": [
-"66c8ef9223088c47",
+"7ed7d719d69fcbb9",
 "2026-12-09"
 ],
 "/specialties/family-medicine": [
-"d6f6dea63ad98d8a",
+"adc9336a4248bc61",
 "2026-12-09"
 ],
 "/specialties/fertility": [
-"78e0e31c3f446741",
+"d8e7937bb264b3ed",
 "2026-12-09"
 ],
 "/specialties/functional-medicine": [
-"aada9bde0d730eef",
+"22119f6aadd0e7f5",
 "2026-12-09"
 ],
 "/specialties/gastroenterology": [
-"b86d987f92241c63",
+"34b9d0db3d56f905",
 "2026-12-09"
 ],
 "/specialties/geriatrics": [
-"07b59343791cfe1f",
+"4280eda072044f67",
 "2026-12-09"
 ],
 "/specialties/hormone-longevity": [
-"4766fbb66fa4c5db",
+"77cd9a73d2bd9ed9",
 "2026-12-09"
 ],
 "/specialties/internal-medicine": [
-"3f8e089338ca23d5",
+"8e63e1bbe5c02a7a",
 "2026-12-09"
 ],
 "/specialties/iv-therapy": [
-"5cc269883b208a0a",
+"e7807d5b505a1ee5",
 "2026-12-09"
 ],
 "/specialties/med-spa": [
-"9ba87c7fad48a3da",
+"66f67158171c44ce",
 "2026-12-09"
 ],
 "/specialties/naturopathy": [
-"85aee3af09d5db8f",
+"a99657be686b0b52",
 "2026-12-09"
 ],
 "/specialties/nephrology": [
-"19455b97529b6a25",
+"15b665721f574a0f",
 "2026-12-09"
 ],
 "/specialties/neurology": [
-"c5745b229ca6356c",
+"41c6979a75a6db48",
 "2026-12-09"
 ],
 "/specialties/nutrition": [
-"91ac2ddd6217f8d6",
+"cdbab2752b675eba",
 "2026-12-09"
 ],
 "/specialties/oncology": [
-"74feb59c2eeb1b6c",
+"c2e6334a9ae85565",
 "2026-12-09"
 ],
 "/specialties/ophthalmology": [
-"998f91158c225835",
+"e88888a940ad173c",
 "2026-12-09"
 ],
 "/specialties/orthopedics": [
-"9ad98bd357f4e679",
+"782aa8b83c7aa34a",
 "2026-12-09"
 ],
 "/specialties/pain-management": [
-"b4340bdbf92c3f1e",
+"a4955f14c4a35bc4",
 "2026-12-09"
 ],
 "/specialties/pediatrics": [
-"8bfb0219c9932b84",
+"f3250351c4081136",
 "2026-12-09"
 ],
 "/specialties/physical-therapy": [
-"49e2ff959ed080f2",
+"33240f186d4635a2",
 "2026-12-09"
 ],
 "/specialties/plastic-surgery": [
-"122df5e3edb73340",
+"49e8b7280522c559",
 "2026-12-09"
 ],
 "/specialties/podiatry": [
-"77f887f7bbd19338",
+"4420547bf3d6daac",
 "2026-12-09"
 ],
 "/specialties/primary-care": [
-"ad17c3d5e3b5bf37",
+"708837611ceb03fb",
 "2026-12-09"
 ],
 "/specialties/pulmonology": [
-"544b525bc7b1618c",
+"885527633f6ed8a6",
 "2026-12-09"
 ],
 "/specialties/rheumatology": [
-"c63c7add7c1450f5",
+"d2b90f13d283ed53",
 "2026-12-09"
 ],
 "/specialties/sleep-medicine": [
-"18a733b499e47510",
+"9d0b8bb5bb8fa48f",
 "2026-12-09"
 ],
 "/specialties/speech-therapy": [
-"62e5ffc098e7cf2b",
+"93ffc8d8c1e901f3",
 "2026-12-09"
 ],
 "/specialties/urgent-care": [
-"c1a32c971a6f2d0a",
+"92c5dacf8ab0c400",
 "2026-12-09"
 ],
 "/specialties/urology": [
-"ce98474ab839d5aa",
+"297a02e18a768e8b",
 "2026-12-09"
 ],
 "/specialties/veterinary": [
-"8e8e425233e86e50",
+"e7f8c162913ca481",
 "2026-12-09"
 ],
 "/specialties/weight-loss": [
-"41f522e18d1bc90c",
+"1316fa809e153624",
 "2026-12-09"
 ],
 "/specialties/womens-health": [
-"5ab166857de300da",
+"acd4b8e6c95c8598",
 "2026-12-09"
 ],
 "/switch": [
-"a9345865f3ef4407",
-"2026-12-02"
+"6657b59ae216b4fc",
+"2026-12-09"
 ],
 "/trial": [
 "a18a6fd2264e2f4d",
