@@ -271,6 +271,7 @@ def build(g):
         body = hero + reasons + table + fit + f'''
 <section class="vx-sec vx-faq"><div class="vx-head"><h2>{BRAND} vs {n}: questions</h2></div><div class="faq">{faqh}</div></section>
 <section class="vx-sec vx-more"><h2>More comparisons</h2><div class="chips">{others}<a class="chip" href="/replace-your-stack">{BRAND} vs separate tools</a><a class="chip more" href="/versus">All comparisons</a></div></section>
+<section class="vx-sec vx-more"><h2>Planning a switch from {n}</h2><div class="chips"><a class="chip" href="/switch">How switching to {BRAND} works</a><a class="chip" href="/blog/switching-ehr-data-migration-plan">EHR data migration plan</a><a class="chip" href="/blog/ehr-migration-checklist-group-practices">Migration checklist for groups</a><a class="chip" href="/blog/questions-to-ask-before-signing-an-ehr-contract">Questions to ask before you sign</a><a class="chip" href="/pricing">Pricing</a></div></section>
 {ctaband(f"Make the switch from {c['name']}.", art="compare")}'''
         devices.PRACTICE[0] = None
         title = f"{BRAND} vs {c['name']}: the {c['name']} alternative"
@@ -298,6 +299,6 @@ def build(g):
 <p class="vx-fine">Competitor details come from each vendor's own public pages, linked on each comparison with the date we checked them, and may have changed since. If something here is wrong or out of date, tell us on <a href="/demo">the demo page</a> and we'll fix it. Trademarks belong to their owners, and {BRAND} isn't affiliated with them.</p></section>
 {ctaband("See Arrow next to your EMR, on your own workflows.", art="compare")}'''
     names = ", ".join(c["name"] for c in ALL[:-1]) + " and " + ALL[-1]["name"]
-    page("/versus", f"{BRAND} vs ModMed, athenahealth, Epic and more | {BRAND}", body,
+    page("/versus", f"{BRAND} vs ModMed, athenahealth, Epic and other EHRs", body,
          f"{BRAND} compared with {names}: price, AI scribe, AI receptionist and billing, from each vendor's own pages.",
          crumbs=[("Versus", "/versus")], priority=0.8)
