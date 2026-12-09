@@ -4662,12 +4662,17 @@ main .lbtn:hover,main .btn-cta:hover,.btn-cta:hover,.lbtn:hover,.fb-blue:hover{b
 @media (min-width:901px){.hb-stage{width:min(1120px,calc((100svh - 360px) * 1.5),calc(100% - 120px))}}
 
 /* ---- home: old way vs Arrow, a full-width before/after wipe (Dec 8) ---- */
-.lp-vs{padding:clamp(56px,9vh,112px) 0}
-.lp-vs .frame{max-width:1280px}
-.vs-head{max-width:1200px;margin:0 auto 28px;padding:0 24px}
-.vs-head h2{font-size:clamp(32px,4.4vw,56px);letter-spacing:-.02em;margin:0}
-.vs-head p{max-width:640px;margin:14px 0 0;font-size:clamp(17px,1.5vw,21px);line-height:1.45;color:var(--ariya-ink-2)}
-.vs{padding:0 24px;--vw:min(1200px,calc((100svh - 150px) * 3024 / 1912))}
+/* Dec 9 (later): the slider takes the hero's feel. Same container, white page, headline left and the line right
+   (.hq-top/.hq-side/.hq-cat/.hq-sub), and the same --hq-gap between the heading and the stage. */
+.lp-vs{padding:clamp(96px,10vw,160px) 0;background:#fff;font-family:var(--sys)}
+.lp-vs .frame{max-width:var(--hq-max);padding:0;border:0;box-sizing:border-box}
+.lp-vs{--vw:min(calc(min(100vw,var(--hq-max)) - 2 * var(--hq-pad)),calc((100svh - 150px) * 3024 / 1912))}
+/* the heading spans the stage's own width, so its left edge lines up with the slider's */
+.vs-head{max-width:var(--vw);margin:0 auto var(--hq-gap);padding:0;box-sizing:border-box}
+/* system.css sets every section h2 to the site title size with !important; this one is a hero-sized headline */
+.lp-vs .vs-head .vs-h{margin:0;font-size:clamp(36px,4.4vw,64px)!important;font-weight:600!important;letter-spacing:-.036em!important;line-height:1.04;color:#1A2035;text-wrap:balance}
+.vs-head .hq-sub{max-width:none}
+.vs{padding:0 var(--hq-pad)}
 .vs-stage{position:relative;max-width:var(--vw);margin:0 auto;aspect-ratio:3024/1912;border-radius:22px;overflow:hidden;isolation:isolate;
   box-shadow:0 0 0 1px var(--ariya-line),0 30px 70px -40px rgba(26,32,53,.45);background:#F7F8FB;touch-action:pan-y;cursor:ew-resize;-webkit-user-select:none;user-select:none}
 .vs-old.cl-stage.mx-stage{position:absolute;inset:0;max-width:none;margin:0;aspect-ratio:auto;border-radius:0;background-color:#F7F8FB}
@@ -4699,10 +4704,10 @@ main .lbtn:hover,main .btn-cta:hover,.btn-cta:hover,.lbtn:hover,.fb-blue:hover{b
 }
 @media (max-width:760px){.vs-out{grid-template-columns:1fr;gap:10px}.vs-out li{padding:16px 18px}}
 @media (max-width:600px){
- .vs{padding:0 12px}.vs-head{padding:0 16px;margin-bottom:22px}
+ .vs-head{margin-bottom:32px}
  .vs-stage{aspect-ratio:3/5;border-radius:20px}
  .vs-new img{object-position:top center}
- .vs{--vw:100%}.vs-tag{font-size:14px}
+ .lp-vs{--vw:calc(100vw - 2 * var(--hq-pad))}.vs-tag{font-size:14px}
 }
 /* Home hero (Dec 8 fix): the scroll zoom grows the stage past its own box, so reserve that room below it,
    and seat the iPhone on the window's bottom edge instead of hanging into the hubs heading. */
@@ -4776,11 +4781,14 @@ main .lbtn:hover,main .btn-cta:hover,.btn-cta:hover,.lbtn:hover,.fb-blue:hover{b
 /* Home hero, editorial layout (Dec 8, latest; cortea.ai as the layout reference, Arrow's own words, type and art).
    Headline left, line and button right, then a watercolor panel with the live Arrow app beside a doctor's portrait.
    site.js sets --p (0 to 1) while the stage is pinned: the panel grows over the portrait's space and the app zooms in. */
+.hq,.lp-vs{--hq-max:1600px;--hq-pad:clamp(24px,3vw,48px);--hq-gap:clamp(56px,5vw,88px)}
 .hq{background:#fff;font-family:var(--sys);overflow-x:clip}
-.hq-w{max-width:1240px;margin:0 auto;padding:clamp(124px,10vw,150px) 24px 0}
+/* Dec 9 spacing pass: the hero and the module tour share one container (same max width and side padding), so the
+   headline, the module list and the portrait line up on one grid, and the gap between them is a single --hq-gap. */
+.hq-w{max-width:var(--hq-max);margin:0 auto;padding:clamp(124px,10vw,150px) var(--hq-pad) 0;box-sizing:border-box}
 .hq-top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:end}
 .hq-h1{margin:0;font-size:clamp(40px,5.2vw,74px);font-weight:600;letter-spacing:-.038em;line-height:1.02;color:#1A2035;text-wrap:balance}
-.hq-side{padding-bottom:6px}
+.hq-side{padding-bottom:6px;max-width:560px}
 .hq-cat{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:0;font-size:14px;font-weight:500;color:#5E6478}
 .hq-cat .hz-trio{margin:0;font-size:11px;gap:5px}.hq-cat .hz-trio span{padding:5px 9px}
 .hq-sub{margin:14px 0 0;font-size:clamp(17px,1.4vw,20px);line-height:1.5;color:#4A5068;text-wrap:pretty}
@@ -4792,7 +4800,7 @@ main .lbtn:hover,main .btn-cta:hover,.btn-cta:hover,.lbtn:hover,.fb-blue:hover{b
 /* Dec 9: the module tour under the hero (homeparts.hero). Modules on the left, the real app screen on the right. No zoom,
    no scaling and no backdrop blur: screens swap with a plain crossfade so they stay sharp, and Safari has nothing heavy to
    composite. site.js adds .hmj on wide screens to pin the pair and step down the list as you scroll. */
-.hq-stage{position:relative;max-width:1720px;margin:clamp(40px,5vw,64px) auto 0;padding:0 24px;box-sizing:border-box}
+.hq-stage{position:relative;max-width:var(--hq-max);margin:var(--hq-gap) auto 0;padding:0 var(--hq-pad);box-sizing:border-box}
 .hm{display:grid;grid-template-columns:minmax(220px,270px) minmax(0,1fr) minmax(200px,22%);gap:clamp(20px,2.6vw,48px);align-items:start}
 .hm-groups,.hm-list{list-style:none;margin:0;padding:0}
 .hm-groups{display:grid;gap:18px}
@@ -4820,9 +4828,14 @@ main .lbtn:hover,main .btn-cta:hover,.btn-cta:hover,.lbtn:hover,.fb-blue:hover{b
 /* pinned and scroll-driven (wide screens) */
 .hmj .hq-stage{height:calc(var(--hh,640px) + var(--n,9) * var(--step,360px))}
 /* Pinned, the tour fills the screen under the header and sits centred in it (Yaniv, Dec 9: "should fill the screen or be centered"). */
-.hmj .hm{position:sticky;top:var(--hdr,72px);box-sizing:border-box;height:var(--fill,640px);padding:32px 0;align-content:center;align-items:center}
+.hmj .hm{position:sticky;top:var(--hdr,72px);box-sizing:border-box;height:var(--fill,640px);padding:32px 0;align-content:center;align-items:start}
+.hmj .hq-stage,.hmj .hm{pointer-events:none}
+.hmj .hm>*{pointer-events:auto}
+/* The pinned box is a full screen tall with the tour centred in it, so its empty top would open a big gap under the
+   hero. site.js measures that empty space (--lift) and the stage moves up by it: the gap stays --hq-gap. */
+.hmj .hq-stage{margin-top:calc(var(--hq-gap) - var(--lift,0px))}
 .hmj .hm-win{margin-top:0;width:100%;max-width:var(--ww,none);justify-self:center}
-.hmj .hm-pt{margin-top:0;align-self:center;height:var(--wh,auto)}
+.hmj .hm-pt{margin-top:0;align-self:start;height:var(--wh,auto)}
 @media (prefers-reduced-motion:reduce){.hm-s,.hm-d,.hm-i{transition:none}}
 @media (max-width:1100px){.hm{grid-template-columns:minmax(210px,240px) minmax(0,1fr)}.hm-pt{display:none}}
 @media (max-width:900px){
