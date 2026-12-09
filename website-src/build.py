@@ -199,9 +199,9 @@ def app_ld(name, desc, path, features=None, sub="Medical practice management and
 OG_SHOT = {"/platform/ai-receptionist": "calls-web"}
 # Home share card (Dec 9, Yaniv: "update this with latest design language from hero"): the hero's headline, the EMR + RCM + CRM
 # chips and the patient chart the module tour opens on, on white. Title and description follow the hero too.
-OG_HOME = {"headline": "One unified platform for your entire practice", "sub": "The AI-powered operating system for your practice", "trio": ["EMR", "RCM", "CRM"], "shot": "chart-web",
+OG_HOME = {"headline": "One unified platform for your entire practice", "sub": "The AI-powered operating system for healthcare", "trio": ["EMR", "RCM", "CRM"], "shot": "chart-web",
            "title": f"One unified platform for your entire practice | {BRAND}",
-           "desc": "The AI-powered operating system for your practice. Charts, calls, claims and payments share one patient record, with EMR, RCM and CRM in one system."}
+           "desc": "The AI-powered operating system for healthcare. Charts, calls, claims and payments share one patient record, with EMR, RCM and CRM in one system."}
 
 def og_home(fp, FH, FS, FM):
     """The home page's share card, set like the hero: big tight headline on white, the EMR + RCM + CRM chips, and the
@@ -250,9 +250,9 @@ def og_home(fp, FH, FS, FM):
     for l in lines:
         tracked(64 * S, y, l, hf, INK, tr); y += round(size * 1.04 * S)
     # the subtext (Yaniv, Dec 9), then EMR + RCM + CRM, the hero's chips
-    sf_ = ImageFont.truetype(FS, 24 * S); words, cur, sl = OG_HOME["sub"].split(), "", []
+    sf_ = ImageFont.truetype(FS, 22 * S); words, cur, sl = OG_HOME["sub"].split(), "", []
     for w in words:  # wrap inside the left column, clear of the app window
-        if cur and d.textlength(cur + " " + w, font=sf_) > 470 * S: sl.append(cur); cur = w
+        if cur and d.textlength(cur + " " + w, font=sf_) > 520 * S: sl.append(cur); cur = w
         else: cur = (cur + " " + w).strip()
     y += 12 * S
     for l in sl + [cur]: d.text((66 * S, y), l, font=sf_, fill=MUTE); y += 32 * S
