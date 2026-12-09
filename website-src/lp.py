@@ -477,7 +477,8 @@ def home(pgrid, mess_html, n_spec, faq_html="", stack_html=""):
     # from the hubs switcher and the 36-tool list below.
     # Dec 8 (late night), Yaniv: "move explore the hubs to the bottom of the page", so the hub switcher sits just above the close.
     # Dec 9, Yaniv: the chart, the claim and the conversation is back, straight after the hero (stack_html, built in build.py).
-    return (hp.hero() + stack_html + hp.shared_day() + oldway(mess_html) + calls(pick=HOME_PICK)
+    # Dec 9 (afternoon), Yaniv: "From a dozen vendors to one system" moves up to sit right after the module tour in the hero.
+    return (hp.hero() + oldway(mess_html) + stack_html + hp.shared_day() + calls(pick=HOME_PICK)
             + built_with() + f'<section class="lp lp-fp"><div class="frame">{fullplat(sec="fp")}</div></section>'
             + (faq(faq_html) if faq_html else "") + hp.hubs() + close())
 
