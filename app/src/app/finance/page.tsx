@@ -2,16 +2,18 @@
 
 import { useState } from "react";
 import { useStore } from "@/lib/store";
-import { expensesLast, revenueLast } from "@/lib/metrics";
 import { date, money } from "@/lib/format";
 import { BarList, Columns } from "@/components/charts";
 import { BankFeed, BankSync, ConnectBank, ReconSummary, sourcePill, usePlaidStatus, useRecon } from "@/components/Bank";
 import { weeklyFlow } from "@/lib/bankfeed";
 import { AiChip, Kpi, PageHead, label } from "@/components/ui";
+import { Connections, CostMix, PayrollTable, PnLCard } from "@/components/FinConnect";
+import { finProvider, nextPayroll, pnl } from "@/lib/finconnect";
+import { inLast } from "@/lib/metrics";
 
 export default function Finance() {
   const { data, update, toast, ask } = useStore();
-  const [tab, setTab] = useState<"bank" | "bills" | "spend" | "procurement">("bank");
+  const [tab, setTab] = useState<"bank" | "payroll" | "bills" | "spend" | "procurement">("bank");
   const [feedFilter, setFeedFilter] = useState<"all" | "review">("all");
   const plaid = usePlaidStatus();
   const recon = useRecon();
@@ -21,8 +23,10 @@ export default function Finance() {
   const now = Date.now();
   const cash = data.accounts.reduce((s, a) => s + a.balance, 0);
   const due14 = data.bills.filter((b) => b.status !== "paid" && new Date(b.due).getTime() - now < 14 * 86400000);
-  const revenue30 = revenueLast(data, 30, now);
-  const expenses30 = expensesLast(data, 30, now);
+  const p30 = pnl(data, 30, now);
+  const revenue30 = p30.revenue;
+  const expenses30 = p30.expenses;
+  const nextPay = nextPayroll(data, now);
   const low = data.products.filter((p) => p.stock < 10);
   const margin = revenue30 > 0 ? ((revenue30 - expenses30) / revenue30) * 100 : 0;
   const insured = data.kind === "insurance";
@@ -61,15 +65,15 @@ export default function Finance() {
 
   return (
     <div className="page stack s16">
-      <PageHead title="Ops & finance" sub="Bank accounts connected through Plaid, bills, card spend, and purchasing, next to the revenue that pays for them.">
+      <PageHead title="Finance" sub="Bank accounts, payroll, card spend, bills and purchasing, next to the revenue that pays for them.">
         <ConnectBank status={plaid} />
-        <button className="btn peri" onClick={() => ask("Give me a cash summary: balances, bills due in the next two weeks, and anything unusual in spending.")}>Cash summary</button>
+        <button className="btn peri" onClick={() => ask("Give me a cash summary: balances, the next payroll, bills due in the next two weeks, and anything unusual in card spending.")}>Cash summary</button>
       </PageHead>
       <div className="grid g4">
         <Kpi label="Cash on hand" value={money(cash)} delta={`${data.accounts.length} accounts${viaPlaid ? `, ${viaPlaid} live from Plaid` : ""}`} />
-        <Kpi label="Bills due in 14 days" value={money(due14.reduce((s, b) => s + b.amount, 0))} delta={`${data.bills.filter((b) => b.status === "needs approval").length} need approval`} />
+        <Kpi label="Next payroll" value={nextPay ? money(nextPay.gross + nextPay.employerTaxes + nextPay.benefits) : "None scheduled"} delta={nextPay ? `${date(nextPay.checkDate)} · ${finProvider(nextPay.provider).name}` : "Connect payroll below"} />
         <Kpi label="Revenue, 30 days" value={money(revenue30)} delta="From Payments and RCM" up />
-        <Kpi label="Net, 30 days" value={money(revenue30 - expenses30)} delta={`${margin.toFixed(1)}% margin · expenses ${money(expenses30)}`} up={revenue30 > expenses30} />
+        <Kpi label="Net, 30 days" value={money(revenue30 - expenses30)} delta={`${margin.toFixed(1)}% margin after payroll and cards`} up={revenue30 > expenses30} />
       </div>
 
       <section className="card fin-chg" aria-labelledby="fin-chg-h">
@@ -111,6 +115,16 @@ export default function Finance() {
         ))}
       </div>
 
+      <Connections plaid={plaid} />
+
+      <div className="grid g2">
+        <PnLCard />
+        <div className="card">
+          <div className="ch"><h2>Where the money goes</h2><span className="tiny muted">Payroll, bills and card spend, 30 days</span></div>
+          <CostMix />
+        </div>
+      </div>
+
       <div className="grid g2">
         <div className="card">
           <div className="ch"><h2>Cash flow at the bank</h2><span className="tiny muted">Money in and out by week, transfers left out</span></div>
@@ -122,33 +136,34 @@ export default function Finance() {
 
       <div className="grid g2">
         <div className="card">
-          <div className="ch"><h2>Where the money goes</h2><span className="tiny muted">Bills and card spend, 30 days</span></div>
-          <BarList share rows={(() => {
-            const m: Record<string, number> = {};
-            const since = Date.now() - 30 * 86400000;
-            data.spend.filter((x) => new Date(x.at).getTime() > since).forEach((x) => (m[x.category] = (m[x.category] ?? 0) + x.amount));
-            data.bills.filter((b) => new Date(b.due).getTime() > since).forEach((b) => (m[b.category] = (m[b.category] ?? 0) + b.amount));
-            return Object.entries(m).sort((a, b) => b[1] - a[1]).slice(0, 6).map(([k, v]) => ({ label: k, value: v }));
-          })()} />
-        </div>
-        <div className="card">
-          <div className="ch"><h2>Bills coming due</h2><span className="tiny muted">Unpaid, by week</span></div>
+          <div className="ch"><h2>Bills and payroll coming due</h2><span className="tiny muted">Unpaid, by week · {money(due14.reduce((s, b) => s + b.amount, 0))} in 14 days</span></div>
           <BarList rows={[0, 1, 2, 3].map((w) => {
             const a = Date.now() + w * 7 * 86400000, b = a + 7 * 86400000;
             const due = data.bills.filter((x) => x.status !== "paid" && (w === 0 ? new Date(x.due).getTime() < b : new Date(x.due).getTime() >= a && new Date(x.due).getTime() < b));
             return { label: w === 0 ? "This week" : w === 1 ? "Next week" : `In ${w} weeks`, value: due.reduce((s, x) => s + x.amount, 0), note: `${due.length} bill${due.length === 1 ? "" : "s"}`, color: w === 0 ? "var(--ariya-pastel-peach)" : "var(--ariya-pastel-butter)" };
           })} />
         </div>
+        <div className="card">
+          <div className="ch"><h2>Card spend by person</h2><span className="tiny muted">30 days, every connected card</span></div>
+          <BarList rows={(() => {
+            const m: Record<string, number> = {};
+            data.spend.filter((x) => inLast(x.at, 30, now)).forEach((x) => { const k = x.cardholder ?? x.card; m[k] = (m[k] ?? 0) + x.amount; });
+            return Object.entries(m).sort((a, b) => b[1] - a[1]).slice(0, 5).map(([k, v]) => ({ label: k, value: v }));
+          })()} />
+        </div>
       </div>
 
       <div className="tabs" id="bank-feed" style={{ scrollMarginTop: 72 }}>
         <button className={tab === "bank" ? "on" : ""} onClick={() => setTab("bank")}>Bank feed {toReview > 0 && <span className="badge">{toReview}</span>}</button>
+        <button className={tab === "payroll" ? "on" : ""} onClick={() => setTab("payroll")}>Payroll</button>
         <button className={tab === "bills" ? "on" : ""} onClick={() => setTab("bills")}>Bills ({data.bills.filter((b) => b.status !== "paid").length})</button>
         <button className={tab === "spend" ? "on" : ""} onClick={() => setTab("spend")}>Card spend</button>
         <button className={tab === "procurement" ? "on" : ""} onClick={() => setTab("procurement")}>Purchasing {low.length > 0 && <span className="badge">{low.length}</span>}</button>
       </div>
 
       {tab === "bank" && <BankFeed recon={recon} filter={feedFilter} setFilter={setFeedFilter} />}
+
+      {tab === "payroll" && <PayrollTable />}
 
       {tab === "bills" && (
         <div className="card pad0 tw" tabIndex={0} role="region" aria-label="Bills">
@@ -178,11 +193,11 @@ export default function Finance() {
       {tab === "spend" && (
         <div className="card pad0 tw" tabIndex={0} role="region" aria-label="Card spend">
           <table className="t resp">
-            <thead><tr><th>Date</th><th>Merchant</th><th>Category</th><th>Card</th><th>Receipt</th><th className="right">Amount</th></tr></thead>
+            <thead><tr><th>Date</th><th>Merchant</th><th>Category</th><th>Card</th><th>Source</th><th>Receipt</th><th className="right">Amount</th></tr></thead>
             <tbody>
               {data.spend.map((s) => (
                 <tr key={s.id}>
-                  <td>{date(s.at)}</td><td className="b">{s.merchant}</td><td>{s.category}</td><td className="small">{s.card}</td>
+                  <td>{date(s.at)}</td><td className="b">{s.merchant}</td><td>{s.category}</td><td className="small">{s.card}{s.cardholder && <div className="tiny muted">{s.cardholder}</div>}</td><td className="small">{s.source ? finProvider(s.source).name : "Sample"}</td>
                   <td>{s.receipt ? <span className="pill ok">Attached</span> : <button className="btn sm" onClick={() => { update((d) => { d.spend.find((x) => x.id === s.id)!.receipt = true; }); toast("Receipt request texted to cardholder (simulated)"); }}>Request</button>}</td>
                   <td className="right">{money(s.amount, true)}</td>
                 </tr>

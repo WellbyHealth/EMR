@@ -32,7 +32,7 @@ export default function Crm() {
 
   return (
     <div className="page stack s16">
-      <PageHead title="Growth & CRM" sub="Find patients who should come back, reach them on the right channel, and see what it earned. Consent and opt-outs are enforced automatically.">
+      <PageHead title="Growth and marketing" sub="Find patients who should come back, reach them on the right channel, and see what it earned. Consent and opt-outs are enforced automatically.">
         <button className="btn cta" onClick={() => setOpen("new")}>New campaign</button>
       </PageHead>
       <div className="grid g4">

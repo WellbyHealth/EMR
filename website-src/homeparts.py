@@ -136,7 +136,7 @@ TILES = [
     ("t-sage", "Payments", "Tap to Pay on any phone at the front desk, card on file and text-to-pay links, posted to the right balance.", "/platform/payments",
      '<div class="tm tm-pay"><p class="amt">$40.00</p><p class="lbl">Copay · Mateo Reyes</p><p class="tap"><span></span>Hold near reader</p>'
      '<p class="tm-pill pos">' + CHK + 'Paid · Posted to his balance</p></div>'),
-    ("t-stone", "Owner view", "Margin, payer mix and days in A/R next to every visit. When Aetna pays 10% less, the claims behind it are one click away.", "/platform/ops-finance",
+    ("t-stone", "Owner view", "Margin, payer mix and days in A/R next to every visit. When Aetna pays 10% less, the claims behind it are one click away.", "/platform/finance",
      '<div class="tm tm-own"><p class="hd">Collected this week</p><p class="n">$48,210</p><div class="ch-bars">' + _bars([42, 55, 48, 66, 72, 61, 84]) + '</div>'
      '<p class="ft"><span>Mon</span><span>Sun</span></p></div>'),
 ]

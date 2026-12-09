@@ -65,18 +65,18 @@ LAYERS = [
     ("rcm", "Revenue cycle", "Claims and payments", "Coverage is checked when the visit is booked. The claim is built from the signed note, checked before it leaves, and a denial comes back with the fix drafted."),
     ("crm", "Patient CRM", "Inbox and outreach", "Texts, calls, voicemail and portal messages share one inbox, threaded by patient. Recall lists show who is due, and replies are drafted for staff to send."),
     ("dispensing", "Prescribing and dispensing", "eRx and dispensary", "Prescriptions, supplement protocols and retail products go out from the chart. Patients pay in the app, and refills ship on a schedule."),
-    ("ops-finance", "Ops and finance", "Bills, cards and budgets", "Vendor bills, purchase orders and card spend sit beside visits and payments, so the owner sees margins without a spreadsheet."),
+    ("finance", "Finance", "Payroll, cards and bills", "Payroll, card spend, vendor bills and purchase orders sit beside visits and payments, so the owner sees margins without a spreadsheet."),
     ("ai-assistant", "AI assistant", "Ask and act", "Ask a question across charts and money and get an answer with sources. Then let Anna book the visit, send the link or follow up on the balance."),
 ]
-LAYER_TAB = {"ehr": "visit", "rcm": "rcm", "crm": "inbox", "dispensing": "pharmacy", "ops-finance": "finance", "ai-assistant": "ask"}
-LAYER_SCREEN = {"rcm": "claims", "crm": "crm", "dispensing": "dispensing", "ops-finance": "finance", "ai-assistant": "ask"}
+LAYER_TAB = {"ehr": "visit", "rcm": "rcm", "crm": "inbox", "dispensing": "pharmacy", "finance": "finance", "ai-assistant": "ask"}
+LAYER_SCREEN = {"rcm": "claims", "crm": "crm", "dispensing": "dispensing", "finance": "finance", "ai-assistant": "ask"}
 
 FEATURES = [
     ("Before the visit", [("Voice and chat agents", "Pick up calls and web chats, and book the visit.", "ai-assistant"), ("Online booking", "Patients pick a time from your live calendar.", "ai-assistant"), ("One inbox", "Texts, WhatsApp, email, calls and portal, per patient.", "crm"), ("Reminders and waitlist", "Visits confirmed by text, cancellations refilled.", "crm"), ("Intake and consent", "Forms and signatures done on the patient's phone.", "crm"), ("Coverage checks", "Eligibility verified before the patient arrives.", "rcm")]),
     ("In the room", [("Patient record", "History, meds, results and visits on one timeline.", "ehr"), ("Ambient scribe", "Record the visit, review the drafted note.", "ehr"), ("Confirm before filing", "Nothing the AI finds is charted until you accept it.", "ehr"), ("Orders and lab results", "Send orders, see results land in the chart.", "ehr"), ("E-prescribing", "Prescriptions and refill requests from the chart.", "dispensing"), ("Video visits", "Telehealth run from the same visit screen.", "ehr")]),
     ("Between visits", [("Patient app", "Messages, forms, results and payments in one place.", "crm"), ("Recall campaigns", "Patients who are due, reached on their channel.", "crm"), ("Supplement protocols", "Plans sent from the chart, paid in the app.", "dispensing"), ("Refills on auto-ship", "Repeat orders that ship on a schedule.", "dispensing"), ("Drafted replies", "Arrow writes the answer, staff send it.", "crm")]),
     ("Getting paid", [("Coding from the note", "ICD-10 and CPT suggested from what was charted.", "rcm"), ("Claims and ERAs", "Scrubbed before sending, posted when paid.", "rcm"), ("Denials and appeals", "The fix and the appeal letter drafted for you.", "rcm"), ("Prior authorization", "Auths tracked and attached to the claim.", "rcm"), ("Patient payments", "Payment links, cards on file and superbills.", "rcm"), ("Memberships and packages", "Recurring plans billed every month.", "rcm")]),
-    ("Running the practice", [("Vendor bills", "Approved and paid next to your revenue.", "ops-finance"), ("Card spend", "Practice cards with spend tracked by category.", "ops-finance"), ("Purchasing and stock", "Reorders suggested from stock levels.", "ops-finance"), ("Owner view", "Revenue, A/R and margins on one screen.", "ops-finance"), ("Ask Anna", "Questions about patients and money, answered.", "ai-assistant"), ("Surgery centers", "Case board, chart prep, preference cards and op notes.", "/specialties/asc")]),
+    ("Running the practice", [("Vendor bills", "Approved and paid next to your revenue.", "finance"), ("Card spend", "Practice cards with spend tracked by category.", "finance"), ("Purchasing and stock", "Reorders suggested from stock levels.", "finance"), ("Owner view", "Revenue, A/R and margins on one screen.", "finance"), ("Ask Anna", "Questions about patients and money, answered.", "ai-assistant"), ("Surgery centers", "Case board, chart prep, preference cards and op notes.", "/specialties/asc")]),
 ]
 
 def feature_index(cls="fx"):
@@ -90,7 +90,7 @@ LAYER_DESC = {
     "rcm": ("RCM", "Revenue cycle management", "Eligibility is checked at booking and again before the visit. Codes come from the signed note, claims are scrubbed and tracked in one queue, payments post from the ERA, and each denial arrives with an appeal drafted."),
     "crm": ("CRM", "Patient relationship management", "Texts, calls, voicemails, emails, WhatsApp and portal messages land in one inbox, threaded under each patient. An AI receptionist answers after hours and books visits, staff send replies Arrow drafts, and recalls go out on their own."),
     "dispensing": ("Rx", "Prescribing and dispensing", "Prescriptions, supplement protocols and retail products go out from the chart. The patient pays in the app, the order ships to their door, and refills run on a schedule."),
-    "ops-finance": ("Ops", "Operations and finance", "Vendor bills, purchase orders and card spend sit beside visits and payments. Bills are approved and paid in the same place, so the owner sees margins without a spreadsheet."),
+    "finance": ("Finance", "Practice finance", "Payroll from your payroll provider, card spend, vendor bills and purchase orders sit beside visits and payments. Bills are approved and paid in the same place, so the owner sees margins without a spreadsheet."),
     "ai-assistant": ("AI", "Ask Anna", "Ask a question across charts, claims and money and get an answer with its sources. Then let Anna book the visit, send the payment link or follow up on the balance."),
 }
 
@@ -101,7 +101,7 @@ def layers(h2, lead, keys=None, cls="", photos=False):
     for i, (slug, name, sub, para) in enumerate(rows):
         ab, full, desc = LAYER_DESC[slug]
         more = {"ehr": "See the EHR", "rcm": "See billing and RCM", "crm": "See the patient CRM", "dispensing": "See prescribing and dispensing",
-                "ops-finance": "See ops and finance", "ai-assistant": "See the AI assistant"}[slug]
+                "finance": "See finance", "ai-assistant": "See the AI assistant"}[slug]
         out += (f'<article class="lyr-i" id="layer-{slug}"><div class="lyr-t"><h3><b>{ab}</b><span>{full}</span></h3><p>{desc}</p>'
                 f'<a href="/platform/{slug}">{more}<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 4l4 4-4 4"/></svg></a></div>'
                 + (f'<div class="lyr-ph">{land(i)}' if i == 0 or photos else '<div class="lyr-ph plain">') + f'{screen(LAYER_TAB[slug], "(max-width: 900px) 92vw, 1200px", "win")}</div></article>')

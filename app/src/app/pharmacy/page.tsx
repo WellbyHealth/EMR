@@ -35,7 +35,7 @@ export default function Pharmacy() {
 
   return (
     <div className="page stack s16">
-      <PageHead title={cfg.kind === "vet" ? "Pharmacy & store" : "Rx & dispensary"} sub={`E-prescribing plus ${cfg.kind === "vet" ? "an online store for preventives, food, and home care" : "practitioner-grade products shipped to the patient's door"}, recommended right from the visit.`}>
+      <PageHead title={cfg.kind === "vet" ? "Pharmacy and store" : "Prescriptions and dispensary"} sub={`E-prescribing plus ${cfg.kind === "vet" ? "an online store for preventives, food, and home care" : "practitioner-grade products shipped to the patient's door"}, recommended right from the visit.`}>
         <div className="seg"><button className={tab === "rx" ? "on" : ""} onClick={() => setTab("rx")}>Prescriptions</button><button className={tab === "store" ? "on" : ""} onClick={() => setTab("store")}>{cfg.kind === "vet" ? "Store" : "Dispensary"}</button></div>
         {tab === "rx" ? <button className="btn cta" onClick={() => setRxFor(data.patients[0].id)}>New prescription</button> : <button className="btn cta" onClick={() => setRecFor(data.patients[0].id)}>Recommend products</button>}
       </PageHead>
