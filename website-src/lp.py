@@ -536,7 +536,7 @@ def lhero(top=True):
 <h2 class="lz-tag">One patient, one day. <span>Dr. Moreno saw Mateo. Arrow handled the admin around the visit.</span></h2>
 <div class="lz-stage"><div class="lz-win"><div class="lz-bar"><i></i><i></i><i></i><span>app.runonarrow.com</span></div><img src="/img/app/hero-chart-1600.webp?v=20261207c" srcset="/img/app/hero-chart-1600.webp?v=20261207c 1600w, /img/app/hero-chart-2400.webp?v=20261207c 2400w, /img/app/hero-chart-3200.webp?v=20261207c 3200w" sizes="(max-width: 900px) 94vw, 1080px" width="3200" height="1936" alt="Arrow AI: a patient's chart with the full app menu, a signed visit note, the problem list, medications, vitals and an abnormal lab" fetchpriority="high" decoding="async"></div>
 <div class="lz-ph">{screen_img("today", "m", "(max-width: 900px) 40vw, 250px")}</div>{cs}</div>
-</div></div><p class="lz-note">Real Arrow screens with sample data. Patients shown are fictional.</p></section>'''
+</div></div></section>'''
 
 def newgrid(pg):
     from pgrid import pgrid as grid, pgroups
@@ -550,7 +550,7 @@ def newgrid(pg):
 # Hub names match the home hero tabs. Every feature listed is in the app today; icons are pgrid.I keys.
 IG = [("Clinical hub", "ehr", "scribe", "The scribe drafts the note. The clinician signs it.",
        [("Ambient scribe", "scribe"), ("E-prescribing", "erx"), ("Lab results", "labs")]),
-      ("Front desk hub", "crm", "agent", "Calls answered and visits booked, day and night.",
+      ("Front desk hub", "crm", "agent", "Calls answered and visits booked, nights and weekends too.",
        [("AI receptionist", "agent"), ("Online booking", "booking"), ("Texts", "sms")]),
       ("Marketing hub", "mkt", "recall", "Recalls, reviews and the patients worth a nudge.",
        [("Recall campaigns", "recall"), ("Reviews", "star"), ("Smart segments", "waitlist")]),

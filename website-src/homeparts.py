@@ -37,7 +37,7 @@ def hero():
 <div class="hq-ph" aria-hidden="true">{phones}</div></div>
 <figure class="hq-pt"><img src="/img/home/doctor-800.webp" srcset="/img/home/doctor-480.webp 480w, /img/home/doctor-800.webp 800w, /img/home/doctor-1200.webp 1200w" sizes="(max-width: 900px) 92vw, 420px" width="800" height="1067" alt="A doctor in a navy sweater and glasses, looking off to the side" fetchpriority="high"></figure>
 <p class="hq-hint" aria-hidden="true"><span></span>Try it: click the sidebar</p></div></div>
-<p class="hz-note">Real Arrow screens with sample data. Patients shown are fictional.</p></div></section>'''
+</div></section>'''
 
 
 # The hero app's sidebar, made clickable (Dec 8): screen, label, the item's height down the screenshot (%), sidebar word.
@@ -164,7 +164,7 @@ def day():
             f'<p>Dr. Moreno saw Mateo. Arrow handled the admin around the visit, and every step is on his record.</p></div>'
             f'<div class="od-p"><ol class="od-l">{rows}</ol>'
             f'<div class="od-ph">{land("meadow", "(max-width: 900px) 100vw, 480px")}<div class="od-phone">{screen_img("today", "m", "(max-width: 900px) 60vw, 260px")}</div></div></div>'
-            f'<p class="od-note">Real Arrow screens with sample data. Patients shown are fictional.</p></div></section>')
+            f'</div></section>')
 
 
 _DLN_IC = {
