@@ -32,3 +32,14 @@ export const initials = (name: string) =>
   name.split(" ").filter(Boolean).slice(0, 2).map((w) => w[0]).join("").toUpperCase();
 
 export const uid = (p: string) => `${p}${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`;
+
+/** CMS-style signature name: printed name plus professional designation, e.g. "Sarah Lee, MD". */
+export const signatureName = (p: { name: string; role: string }) => {
+  const cred = p.role.split(",")[0].trim();
+  const name = p.name.replace(/^Dr\.?\s+/, "");
+  return /^[A-Z]{2,5}$/.test(cred) ? `${name}, ${cred}` : p.name;
+};
+
+/** The printed line CMS asks for on an electronic signature: "Electronically signed by", name, designation, date and time. */
+export const signatureLine = (by: string, at?: string) =>
+  `Electronically signed by ${by}${at ? ` on ${date(at, { month: "short", day: "numeric", year: "numeric" })} at ${time(at)}` : ""}`;

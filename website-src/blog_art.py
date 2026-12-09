@@ -30,6 +30,7 @@ ART = {
     "missed-calls-medical-practice-cost": ("m172h432axaxjnke3v8rs0jyrd8ksz66", "the coral beach at Eilat"),
     "get-more-google-reviews-medical-practice-hipaa": ("m17a5djf8vn4jn9b1wfz7akte58ksmbp", "a desert fan palm oasis near Palm Springs"),
     "medical-practice-overhead-benchmarks-where-to-cut": ("m17bd8z6vskqck8x0p94cdsetd8ksx0e", "a field of sunflowers in the Jezreel Valley"),
+    "healthcare-payment-processing-inside-the-emr": ("m1730zgm0fnd8zyx2j1fmafka98krp2n", "the Golden Gate Bridge from the grassy Marin Headlands"),
     "provider-credentialing-timeline-new-providers": ("m17crmxpq9g78dsya3nt0mj74n8ksv7h", "the limestone tufa towers of Mono Lake"),
 }
 WIDTHS = (640, 960, 1440, 1920)
