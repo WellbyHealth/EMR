@@ -234,41 +234,57 @@ def hero_tour(headline):
 # practice pays for today, each with its typical monthly cost (the ROI calculator's numbers, more.STACK). A segmented
 # control (and, once, scrolling it into view) folds every tile into the Arrow icon while the three numbers change.
 # With reduced motion nothing plays by itself and the switch is a plain crossfade.
-VX_TOOLS = [  # (name, typical $/month from more.STACK, tile colour, glyph)
+VX_TOOLS = [  # (name, typical $/month from more.STACK or None for the outside biller's share of collections, tile colour, glyph)
     ("EHR", 450, "#9DB4FA", '<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h4"/>'),
     ("AI scribe", 300, "#F7B6D2", '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/>'),
     ("Scheduling", 200, "#CDBDF6", '<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>'),
+    ("Billing service", None, "#DDE5FD", '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>'),
     ("Clearinghouse", 100, "#AFC6FB", '<path d="M5 8h13l-3-3M19 16H6l3 3"/>'),
     ("Card payments", 80, "#A9D69B", '<rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18M7 15h3"/>'),
     ("Texting", 150, "#F8C2A2", '<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/>'),
     ("Phones", 120, "#F3DE74", '<path d="M6 3h3l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 4 5a2 2 0 0 1 2-2z"/>'),
     ("Online booking", 80, "#CAF1FE", '<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 15l2 2 4-4"/>'),
-    ("Intake forms", 60, "#DDE5FD", '<rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4V3h6v1M9 10h6M9 14h6M9 18h3"/>'),
     ("Reviews", 150, "#F7B6D2", '<path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/>'),
     ("E\u2011prescribing", 60, "#CDBDF6", '<rect x="4" y="9" width="16" height="6" rx="3" transform="rotate(-45 12 12)"/><path d="M9.5 9.5l5 5"/>'),
     ("Bill pay", 50, "#F8C2A2", '<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h3"/>'),
 ]
 
 def oldway(mess_html=None):
+    """Dec 9 (later), Yaniv: "combine the vendor consolidation with The whole platform". The twelve tiles fold into
+    Arrow, then the whole platform opens underneath, grouped by part of the day (fullplat.TOOLS)."""
     from brand import icon_svg
-    n = len(VX_TOOLS); total = sum(c for _, c, _, _ in VX_TOOLS)
+    import fullplat as fp
+    n = len(VX_TOOLS); total = sum(c for _, c, _, _ in VX_TOOLS if c)
     tiles = "".join(
-        f'<li class="vx-t" style="--c:{col};--i:{i}"><span class="vx-ic"><svg viewBox="0 0 24 24" aria-hidden="true">{g}</svg></span>'
-        f'<b>{E(name)}</b><small>${cost}/mo</small></li>' for i, (name, cost, col, g) in enumerate(VX_TOOLS))
+        f'<li class="vd-t" style="--c:{col};--i:{i}"><span class="vd-ic"><svg viewBox="0 0 24 24" aria-hidden="true">{g}</svg></span>'
+        f'<b>{E(name)}</b><small>{f"${cost}/mo" if cost else "4–10% of collections"}</small></li>' for i, (name, cost, col, g) in enumerate(VX_TOOLS))
     stats = [("Vendors and bills", str(n), "1"), ("Logins to manage", str(n), "1"),
-             ("Software each month", f"${total:,}<small>/mo</small>", "$249<small>/clinician</small>")]
-    st = "".join(f'<div class="vx-s"><dt>{E(k)}</dt><dd><span class="vx-a">{a}</span><span class="vx-b">{b}</span></dd></div>' for k, a, b in stats)
-    return f'''<section class="lp lp-vs"><div class="frame">
+             ("Software each month", f"${total:,}<small>/mo</small>", "$249<small>/clinician</small>"),
+             ("Revenue cycle", "Outsourced", "Run in Arrow")]
+    st = "".join(f'<div class="vd-s{" vd-s-txt" if k == "Revenue cycle" else ""}"><dt>{E(k)}</dt><dd><span class="vd-was">{a}</span><span class="vd-now">{b}</span></dd></div>' for k, a, b in stats)
+    tones = {"sky": "#AFC6FB", "note": "#CDBDF6", "ok": "#A9D69B", "bill": "#F7B6D2", "warn": "#F8C2A2"}
+    groups = ""
+    for k, name, tone in fp.GROUPS:
+        rows = "".join(
+            f'<li><a class="vd-r" href="{href}" title="{E(line)}"><span class="vd-ri">{fp._svg(ic)}</span><span class="vd-rn">{E(t)}</span>'
+            f'{"<em>Soon</em>" if soon else ""}</a></li>' for t, line, ic, href, soon in fp.TOOLS[k])
+        live = sum(1 for t in fp.TOOLS[k] if not t[4])
+        groups += (f'<div class="vd-g" style="--c:{tones[tone]}"><h4><span>{E(name)}</span><small>{live}</small></h4>'
+                   f'<ul>{rows}</ul></div>')
+    return f'''<section class="lp lp-vs" id="all-features"><div class="frame">
 <div class="vs-head hq-top"><h2 class="vs-h">From a dozen vendors to one system</h2>
-<div class="hq-side"><p class="hq-cat">The old way, then Arrow</p><p class="hq-sub">An EHR, a scribe, a clearinghouse, texting, phones and booking, each with its own login, its own copy of the patient and its own monthly bill. Arrow runs all of it on one record.</p></div></div>
-<div class="vx" data-vx data-on="0">
-<div class="vx-seg" role="group" aria-label="Compare"><button type="button" aria-pressed="true" data-go="0">Today</button><button type="button" aria-pressed="false" data-go="1">With Arrow</button><i aria-hidden="true"></i></div>
-<div class="vx-panel">
-<div class="vx-stage"><ul class="vx-grid" aria-label="Tools a practice typically pays for">{tiles}</ul>
-<div class="vx-arrow" aria-hidden="true"><span class="vx-mk">{icon_svg("vx-a-mk")}</span><b>Arrow</b><small>Everything above, one login</small></div></div>
-<dl class="vx-stats" aria-live="polite">{st}</dl>
+<div class="hq-side"><p class="hq-cat">The whole platform</p><p class="hq-sub">{fp.LIVE} tools you’d otherwise buy one by one. One login, one patient record, one bill, and Arrow runs your revenue cycle too, from the claim to the payment.</p></div></div>
+<div class="vd" data-vd data-on="0">
+<div class="vd-seg" role="group" aria-label="Compare"><button type="button" aria-pressed="true" data-go="0">Today</button><button type="button" aria-pressed="false" data-go="1">With Arrow</button><i aria-hidden="true"></i></div>
+<div class="vd-panel">
+<div class="vd-stage"><ul class="vd-grid" aria-label="Tools a practice typically pays for">{tiles}</ul>
+<div class="vd-arrow" aria-hidden="true"><span class="vd-mk">{icon_svg("vd-a-mk")}</span><b>Arrow</b><small>Everything above, one login</small></div></div>
+<dl class="vd-stats" aria-live="polite">{st}</dl>
 </div>
-<p class="vx-note">Typical monthly costs for a small practice, from our <a href="/roi">ROI calculator</a>. Arrow is $249 per clinician, per month. <a href="/replace-your-stack">See the full stack</a></p>
+<p class="vd-note">Typical monthly costs for a small practice, from our <a href="/roi">ROI calculator</a>. Outside billing services usually take 4 to 10% of collections. Arrow is $249 per clinician, per month, and its revenue cycle service is an add-on, <a href="/pricing">priced on request</a>.</p>
+<div class="vd-in"><div class="vd-in-h"><span class="vd-in-mk">{icon_svg("vd-in-a")}</span><h3>Inside Arrow: {fp.LIVE} tools, one record</h3><a class="hq-link" href="/platform">Explore the platform{ARROW}</a></div>
+<div class="vd-gs">{groups}</div>
+<p class="vd-note">{fp.LIVE} tools are in the Arrow app today, several on sample data until their partner connection goes live. Those marked Soon are coming. <a href="/integrations">See what is live</a></p></div>
 </div></div></section>'''
 
 # the "but open" beat: an integrations panel whose switches turn on one by one, ending on the API row.
@@ -489,10 +505,11 @@ def home(pgrid, mess_html, n_spec, faq_html="", stack_html=""):
     # Dec 8 (late night), Yaniv: "move explore the hubs to the bottom of the page", so the hub switcher sits just above the close.
     # Dec 9, Yaniv: the chart, the claim and the conversation is back, straight after the hero (stack_html, built in build.py).
     # Dec 9 (afternoon), Yaniv: "From a dozen vendors to one system" moves up to sit right after the module tour in the hero.
+    # Dec 9 (evening), Yaniv: the whole platform list is folded into the vendors section at the end (one section).
     # Dec 9 (later), Yaniv: "update slider section to same feel as hero, and move to very end". The slider now uses the
     # hero's layout and type and is the last section before the closing call to action.
     return (hp.hero() + stack_html + hp.shared_day() + calls(pick=HOME_PICK)
-            + built_with() + f'<section class="lp lp-fp"><div class="frame">{fullplat(sec="fp")}</div></section>'
+            + built_with()
             + (faq(faq_html) if faq_html else "") + hp.hubs() + oldway(mess_html) + close())
 
 # Home "feature by feature": one feature from each product, each swapping in the real app screen for it.

@@ -1140,7 +1140,7 @@ document.querySelectorAll('[data-agents]').forEach(el => {
     if(cap)cap.textContent=b.dataset.cap;if(focus)b.focus();
     if(b.scrollIntoView&&t.scrollWidth>t.clientWidth)b.scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'});}
   tabs.forEach(function(b,i){b.addEventListener('click',function(){pick(b);});
-    b.addEventListener('keydown',function(e){var j=e.key==='ArrowRight'?i+1:e.key==='ArrowLeft'?i-1:e.key==='Home'?0:e.key==='End'?tabs.length-1:null;
+    b.addEventListener('keydown',function(e){var j=(e.key==='ArrowRight'||e.key==='ArrowDown')?i+1:(e.key==='ArrowLeft'||e.key==='ArrowUp')?i-1:e.key==='Home'?0:e.key==='End'?tabs.length-1:null;
       if(j===null)return;e.preventDefault();pick(tabs[(j+tabs.length)%tabs.length],true);});});
   // warm the other views once the page has loaded so switching is instant
   window.addEventListener('load',function(){setTimeout(function(){document.querySelectorAll('.hz-p img,.hz-pm img').forEach(function(i){i.loading='eager';});},1200);});})();
@@ -1328,8 +1328,8 @@ document.querySelectorAll('[data-agents]').forEach(el => {
 /* Home "From a dozen vendors to one system" (lp.oldway): Today / With Arrow. Each tile gets the offset to the stage's
    centre so it can fold into the Arrow icon. Scrolling it into view plays it once, unless motion is reduced or the
    visitor already chose. */
-(function(){var root=document.querySelector('[data-vx]');if(!root)return;
-  var stage=root.querySelector('.vx-stage'),tiles=[].slice.call(root.querySelectorAll('.vx-t')),btns=[].slice.call(root.querySelectorAll('[data-go]')),
+(function(){var root=document.querySelector('[data-vd]');if(!root)return;
+  var stage=root.querySelector('.vd-stage'),tiles=[].slice.call(root.querySelectorAll('.vd-t')),btns=[].slice.call(root.querySelectorAll('[data-go]')),
     touched=false,reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
   function place(){var cx=stage.offsetWidth/2,cy=stage.offsetHeight/2;
     tiles.forEach(function(t){var x=t.offsetLeft+t.offsetWidth/2,y=t.offsetTop+t.offsetHeight/2;
@@ -1340,3 +1340,8 @@ document.querySelectorAll('[data-agents]').forEach(el => {
   if(reduce||!('IntersectionObserver' in window))return;
   var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){io.disconnect();
     setTimeout(function(){if(!touched)set(1);},900);}},{threshold:.6});io.observe(stage);})();
+
+// Inside Arrow (the whole platform under the vendors panel): the five groups rise in once. Not with reduced motion.
+(function(){var g=document.querySelector('.vd-gs');if(!g||!('IntersectionObserver' in window))return;
+  if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  g.classList.add('rise');var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){io.disconnect();g.classList.add('in');}},{threshold:.15});io.observe(g);})();
