@@ -23,14 +23,14 @@ def _btn(*b):
 # (tab, headline, sub, screen, cursor target "x,y" in % of the window, button label pressed,
 #  [(x%, y%, width%, card)] around the window; the last card is the result of the click)
 SCENES = [
-    ("Inbox", "Your inbox, sorted before you open it.", "Arrow reads texts, calls, voicemail and portal messages, routes each one and drafts the reply. Your team checks it and sends.",
+    ("Inbox", "Your inbox, sorted before you open it.", "Arrow reads texts, calls, voicemail and secure messages, routes each one and drafts the reply. Your team checks it and sends.",
      "inbox", "76.8,81.5", "Draft reply", [
-        (0, 6, 24, _c("Refill ready to sign", _who("WT", "Whitney Thibodeaux", "Portal · Rx refill")
+        (0, 6, 24, _c("Refill ready to sign", _who("WT", "Whitney Thibodeaux", "Secure message · Rx refill")
                      + _dl(("Medication", "Lisinopril <b>10 mg</b> · 90 days"), ("Last BP", "128/80 · Nov 12")) + _btn("Review", "Sign"))),
         (0, 55, 24, _c("Reschedule ready", _who("FB", "Farah Bauer", "Voicemail · 0:38")
                       + '<p class="ds-q">“Hi, this is Farah, I need to move my Thursday appointment…”</p>'
                       + '<p class="ds-sm"><b>Thu 3:40 PM</b> held. Confirm to move it and text her.</p>')),
-        (76, 2, 23, _c("Message routed", _who("GH", "Gwen Hargrove", "Portal · Results question")
+        (76, 2, 23, _c("Message routed", _who("GH", "Gwen Hargrove", "Secure message · Results question")
                       + '<p class="ds-sm">Sent to <b>Dr. Sarah Lee</b> with her CMP attached. Due today.</p>', tone="warn")),
         (77, 52, 23, _c("Reply drafted", _who("JR", "Josephine Rossi", "WhatsApp · Travel visit")
                        + '<p class="ds-bub">Hi Josephine, we have Dec 4 at 9:50 AM with Dr. Lee. Want it?</p>' + _btn("Edit", "Send"), cls="res")),
