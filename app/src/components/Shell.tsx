@@ -15,7 +15,7 @@ import { PracticeLogo } from "./PracticeLogo";
 import { BrandIcon, BrandLogo } from "@/components/Brand";
 
 export function Shell({ children }: { children: React.ReactNode }) {
-  const { data, specialty, setSpecialty, setAskOpen } = useStore();
+  const { data, specialty, setSpecialty, setAskOpen, site, setSite } = useStore();
   const path = usePathname();
   const router = useRouter();
   const [menu, setMenu] = useState(false);
@@ -170,6 +170,16 @@ export function Shell({ children }: { children: React.ReactNode }) {
             <span className="kbd tiny muted">⌘K</span>
           </button>
           <div className="grow" />
+          {(data.locations?.length ?? 0) > 1 && (
+            <label className="site-pick" title="Location">
+              <Icon name="store" size={16} />
+              <span className="sr">Location</span>
+              <select value={site} onChange={(e) => setSite(e.target.value)}>
+                <option value="all">All {data.locations!.length} locations</option>
+                {data.locations!.map((l) => <option key={l.id} value={l.id}>{l.name}</option>)}
+              </select>
+            </label>
+          )}
           <button className="btn peri" onClick={() => setAskOpen(true)} aria-label="Ask Anna">
             <Icon name="ask" /> <span className="ask-label">Ask Anna</span>
           </button>

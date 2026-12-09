@@ -13,7 +13,7 @@ const auth = (): HeadersInit => { const t = billingToken(); return t ? { "x-arro
 
 export async function billingStatus(): Promise<BillingStatus> {
   try { return await (await fetch("/api/billing")).json(); }
-  catch { return { mode: "off", reason: "Couldn't reach the billing service.", webhook: false, plan: { perPractitioner: 149, trialDays: 14 } }; }
+  catch { return { mode: "off", reason: "Couldn't reach the billing service.", webhook: false, plan: { perPractitioner: 249, trialDays: 14 } }; }
 }
 
 /** Returns an error message, or redirects to Stripe Checkout. */

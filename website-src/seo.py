@@ -153,7 +153,7 @@ POST_FAQ = {
 
 # ------------------------------------------------------------------ FAQs for pages that had none
 def page_faq(brand, price):
-    p = f"${price} per practitioner per month"
+    p = f"${price} per clinician per month"
     return {
         "/platform": [
             (f"What is included in the {brand} platform?",

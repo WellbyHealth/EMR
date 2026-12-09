@@ -17,9 +17,9 @@ The AI operating system for medical practices. One system in place of your EHR, 
 
 **Who is Arrow AI for?** Independent practices, from a solo clinician to multi-location groups, across 42 specialties. It works for insurance-based practices, cash-pay clinics and hybrids, with memberships, packages and retail alongside claims.
 
-**How much does Arrow AI cost?** $149 per practitioner, per month, for the platform. Billing and revenue cycle management is an optional add-on, and voice AI is billed by usage in credits. Data migration and onboarding are free, and there is a 14-day free trial.
+**How much does Arrow AI cost?** $249 per clinician, per month, for the platform, the same price for a solo practice or a multi-site group, with custom Enterprise pricing for large organizations. Billing and revenue cycle management is an optional add-on, and voice AI is billed by usage in credits. Data migration and onboarding are free, and there is a 14-day free trial.
 
-**Do I pay extra for the AI?** Only for voice AI, which is billed by usage in credits. The ambient scribe, AI coding suggestions, the assistant and the text and chat agents are part of the $149.
+**Do I pay extra for the AI?** Only for voice AI, which is billed by usage in credits. The ambient scribe, AI coding suggestions, the assistant and the text and chat agents are part of the $249.
 
 **How hard is it to switch?** We do the work. Our team exports your patients, charts, documents, balances and appointments from your current systems, imports them, and trains each role before go-live. We agree a go-live date with you on your walkthrough, based on how much data you have and how many tools you're replacing.
 
@@ -46,7 +46,7 @@ The AI operating system for medical practices, in one platform: AI EHR and scrib
 
 **Does the AI in Arrow AI make clinical decisions?** No. Arrow AI's AI drafts notes, orders, codes and messages, and handles admin such as booking. Clinicians confirm each item and nothing is filed until they sign.
 
-**How much does Arrow AI cost?** $149 per practitioner per month for the platform, with free data migration and a 14-day free trial. Billing and revenue cycle management is an optional add-on and voice AI is billed by usage.
+**How much does Arrow AI cost?** $249 per clinician per month for the platform, with free data migration and a 14-day free trial. Billing and revenue cycle management is an optional add-on and voice AI is billed by usage.
 
 ---
 
@@ -100,12 +100,16 @@ Try the AI operating system for medical practices free for 14 days. Self-serve, 
 
 URL: https://runonarrow.com/pricing
 
-The AI operating system for medical practices, $149 per practitioner per month: EHR and scribe, CRM, dispensing, finance and AI assistant. Billing available as an add-on. Free migration and a 14-day trial.
+The AI operating system for medical practices, $249 per clinician per month: EHR and scribe, CRM, dispensing, finance and AI assistant. Billing available as an add-on. Free migration and a 14-day trial. Independent, Multi-site and Enterprise plans.
 
 
-**Who counts as a practitioner?** Each clinician who sees patients and signs notes in Arrow AI.
+**Who counts as a clinician?** Each clinician who sees patients and signs notes in Arrow AI.
 
-**Are there any hidden fees?** No. There are no setup, migration or onboarding fees. Beyond the $149 per practitioner, you only pay for what you choose to add: the billing and revenue cycle management add-on, priced on request, voice AI credits, billed by usage, and card processing, billed per transaction through Stripe. See patient payments.
+**Which plan is right for my practice?** Independent is for 1 to 5 clinicians at one location. Multi-site is for 6 or more clinicians or 2 or more locations, at the same $249 per clinician with no cap, so there is no penalty for adding sites. Enterprise is for health systems and large groups that need a custom contract and BAA, a dedicated success manager, an uptime SLA and integrations. Talk to us about Enterprise pricing.
+
+**Can we run several locations in one account?** Yes. Every location works in the same Arrow AI account, on one shared patient record, inbox and billing. Staff switch between locations or see all of them at once, each site's schedule shows its own clinicians, team members are assigned to the sites they work at, and the owner view puts every location's visits, revenue, no-shows and upcoming bookings side by side.
+
+**Are there any hidden fees?** No. There are no setup, migration or onboarding fees. Beyond the $249 per clinician, you only pay for what you choose to add: the billing and revenue cycle management add-on, priced on request, voice AI credits, billed by usage, and card processing, billed per transaction through Stripe. See patient payments.
 
 **What happens after the free trial?** You add a card to start, and nothing is charged until day 15. Cancel any time before then and you pay nothing.
 
@@ -113,7 +117,7 @@ The AI operating system for medical practices, $149 per practitioner per month: 
 
 **Is Arrow AI HIPAA compliant?** Yes. Arrow AI is live and HIPAA compliant. We sign a BAA with every practice, and every workspace gets encrypted HIPAA-eligible hosting, role-based access with audit logs, and two-step sign-in.
 
-**Do I pay extra for the AI?** Only for voice AI. The ambient scribe, AI coding suggestions, the assistant and the text and chat agents are part of the $149. The voice agent that answers and places phone calls uses credits, billed by usage.
+**Do I pay extra for the AI?** Only for voice AI. The ambient scribe, AI coding suggestions, the assistant and the text and chat agents are part of the $249. The voice agent that answers and places phone calls uses credits, billed by usage.
 
 **What doesn't Arrow AI do yet?** Calls, texts and the voice agent run on real phone lines. Claims, eligibility, e-prescribing and bank feeds are built into Arrow AI, but aren't yet connected to a real clearinghouse, the Surescripts network or banks. There are no lab interfaces such as Quest or Labcorp, no accounting sync and no FHIR API yet, and no third-party audit such as SOC 2. It also doesn't make clinical decisions: a clinician reviews and signs every note, code and order. The integrations and security pages list what's built and what's planned.
 
@@ -231,7 +235,7 @@ Run the business side of your practice: vendor bills and AP, cards, banking, pur
 
 **Does Arrow replace my accounting software?** No. Arrow handles bills, approvals, cards, budgets and reporting next to your clinical and revenue data. Sync with QuickBooks and Xero is on the roadmap.
 
-**Can I see profit by provider or location?** Yes. Revenue from visits and payments sits next to costs, so you can see margins by provider and location.
+**Can I see profit by provider or location?** Yes. The owner view shows revenue and visits by provider and by location side by side, next to the practice's costs and cash.
 
 **How does bill pay work?** Forward a vendor bill and Arrow reads it, codes it, matches it to a purchase order and queues it for your approval.
 
@@ -261,7 +265,7 @@ Arrow's AI receptionist answers your practice line around the clock, books and m
 
 **Is the AI receptionist answering real calls today?** Yes. Arrow's voice agent answers your practice number on a real phone line. The sample calls on this page are scripted, with fictional patients, so you can hear how it works.
 
-**What does it cost?** Voice AI is billed by usage. The voice agent uses credits, billed by usage on top of the $149 per practitioner a month. The text and chat agents are included.
+**What does it cost?** Voice AI is billed by usage. The voice agent uses credits, billed by usage on top of the $249 per clinician a month. The text and chat agents are included.
 
 **Does it give medical advice?** No. When a caller describes a symptom, the voice agent routes the call to nursing as an urgent conversation and tells callers with severe symptoms to call 911. It books, moves visits and takes messages; clinical decisions stay with your team.
 
@@ -282,7 +286,7 @@ Collect copays at check-in, keep cards on file, send payment links and run membe
 
 **Why Stripe?** Stripe processes payments for millions of businesses and is certified to PCI Service Provider Level 1, the highest level in the card industry. Card numbers go straight to Stripe and are never stored on Arrow's servers.
 
-**What does processing cost?** Card processing is billed per transaction, separately from the $149 per practitioner a month. There's no separate payment processor to sign up with.
+**What does processing cost?** Card processing is billed per transaction, separately from the $249 per clinician a month. There's no separate payment processor to sign up with.
 
 **Is this the same as paying for Arrow?** No. This page is about your patients paying your practice. Your Arrow subscription is billed to the practice through Stripe as well, with a 14-day free trial, but the two are kept apart.
 
@@ -1041,7 +1045,7 @@ Arrow AI vs ModMed: price, AI scribe, AI receptionist, payments and billing side
 
 **Is Arrow AI a good ModMed alternative?** For many independent practices, yes. Arrow AI gives you one record and one published price for the chart, the AI scribe, the phone and inbox, payments and the back office. It's live and HIPAA compliant, but a clearinghouse, lab interfaces and the Surescripts network aren't connected yet. If you're a dermatology, ophthalmology, orthopedics, GI, ENT, plastics, podiatry or urology practice that wants deep specialty content today, ModMed is the safer choice today.
 
-**How does Arrow AI pricing compare with ModMed?** ModMed doesn't publish prices; you get a quote after a demo. Arrow is $149 per practitioner a month for the platform, with revenue cycle management as an optional add-on and voice AI billed by usage.
+**How does Arrow AI pricing compare with ModMed?** ModMed doesn't publish prices; you get a quote after a demo. Arrow is $249 per clinician a month for the platform, with revenue cycle management as an optional add-on and voice AI billed by usage.
 
 **Does Arrow AI have an AI receptionist?** Yes. Anna answers your practice line day and night, books and moves visits on the live calendar, and routes urgent symptoms to a nurse. Calls are filed under the patient with a summary. Anna is an optional add-on billed by usage.
 
@@ -1060,7 +1064,7 @@ Arrow AI vs athenahealth: price, AI scribe, AI receptionist, payments and billin
 
 **Is Arrow AI a good athenahealth alternative?** For many independent practices, yes. Arrow AI gives you one record and one published price for the chart, the AI scribe, the phone and inbox, payments and the back office. It's live and HIPAA compliant, but a clearinghouse, lab interfaces and the Surescripts network aren't connected yet. If you bill insurance today and need a live claims network and lab and pharmacy connections from day one, athenahealth is the safer choice today.
 
-**How does Arrow AI pricing compare with athenahealth?** athenahealth doesn't publish prices. It describes athenaOne as priced on a percentage of your collections, with a custom quote. Arrow is $149 per practitioner a month for the platform, with revenue cycle management as an optional add-on and voice AI billed by usage.
+**How does Arrow AI pricing compare with athenahealth?** athenahealth doesn't publish prices. It describes athenaOne as priced on a percentage of your collections, with a custom quote. Arrow is $249 per clinician a month for the platform, with revenue cycle management as an optional add-on and voice AI billed by usage.
 
 **Does Arrow AI have an AI receptionist?** Yes. Anna answers your practice line day and night, books and moves visits on the live calendar, and routes urgent symptoms to a nurse. Calls are filed under the patient with a summary. Anna is an optional add-on billed by usage.
 
@@ -1079,7 +1083,7 @@ Arrow AI vs eClinicalWorks: price, AI scribe, AI receptionist, payments and bill
 
 **Is Arrow AI a good eClinicalWorks alternative?** For many independent practices, yes. Arrow AI gives you one record and one published price for the chart, the AI scribe, the phone and inbox, payments and the back office. It's live and HIPAA compliant, but a clearinghouse, lab interfaces and the Surescripts network aren't connected yet. If you need live claims, labs and e-prescribing on a long-established EHR today, eClinicalWorks is the safer choice today.
 
-**How does Arrow AI pricing compare with eClinicalWorks?** eClinicalWorks publishes $499 a month per provider for the EHR and $599 with practice management, and RCM as a service at 2.9% of collections. Its Sunoh.ai scribe is listed separately at $149 per user a month on a limited-time offer, and it says additional charges may apply. Arrow is $149 per practitioner a month with the AI scribe included, revenue cycle management as an optional add-on and voice AI billed by usage.
+**How does Arrow AI pricing compare with eClinicalWorks?** eClinicalWorks publishes $499 a month per provider for the EHR and $599 with practice management, and RCM as a service at 2.9% of collections. Its Sunoh.ai scribe is listed separately at $149 per user a month on a limited-time offer, and it says additional charges may apply. Arrow is $249 per clinician a month with the AI scribe included, revenue cycle management as an optional add-on and voice AI billed by usage.
 
 **Does Arrow AI have an AI receptionist?** Yes. Anna answers your practice line day and night, books and moves visits on the live calendar, and routes urgent symptoms to a nurse. Calls are filed under the patient with a summary. Anna is an optional add-on billed by usage.
 
@@ -1098,7 +1102,7 @@ Arrow AI vs Epic: price, AI scribe, AI receptionist, payments and billing side b
 
 **Is Arrow AI a good Epic alternative?** For many independent practices, yes. Arrow AI gives you one record and one published price for the chart, the AI scribe, the phone and inbox, payments and the back office. It's live and HIPAA compliant, but a clearinghouse, lab interfaces and the Surescripts network aren't connected yet. If you're affiliated with a health system that offers Epic through Community Connect, Epic is the safer choice today.
 
-**How does Arrow AI pricing compare with Epic?** Epic doesn't publish prices. When it launched Garden Plot in 2022, Epic said it was for groups with more than 40 providers; smaller practices usually get Epic through a hospital's Community Connect program, on that hospital's terms. Arrow is $149 per practitioner a month for the platform, with revenue cycle management as an optional add-on and voice AI billed by usage.
+**How does Arrow AI pricing compare with Epic?** Epic doesn't publish prices. When it launched Garden Plot in 2022, Epic said it was for groups with more than 40 providers; smaller practices usually get Epic through a hospital's Community Connect program, on that hospital's terms. Arrow is $249 per clinician a month for the platform, with revenue cycle management as an optional add-on and voice AI billed by usage.
 
 **Does Arrow AI have an AI receptionist?** Yes. Anna answers your practice line day and night, books and moves visits on the live calendar, and routes urgent symptoms to a nurse. Calls are filed under the patient with a summary. Anna is an optional add-on billed by usage.
 
@@ -1117,7 +1121,7 @@ Arrow AI vs NextGen: price, AI scribe, AI receptionist, payments and billing sid
 
 **Is Arrow AI a good NextGen alternative?** For many independent practices, yes. Arrow AI gives you one record and one published price for the chart, the AI scribe, the phone and inbox, payments and the back office. It's live and HIPAA compliant, but a clearinghouse, lab interfaces and the Surescripts network aren't connected yet. If you want a long-established, ONC-certified EHR with live claims, labs and e-prescribing now, NextGen is the safer choice today.
 
-**How does Arrow AI pricing compare with NextGen?** NextGen doesn't publish prices for NextGen Office; its page offers a demo and an ROI calculator. Arrow is $149 per practitioner a month for the platform, with revenue cycle management as an optional add-on and voice AI billed by usage.
+**How does Arrow AI pricing compare with NextGen?** NextGen doesn't publish prices for NextGen Office; its page offers a demo and an ROI calculator. Arrow is $249 per clinician a month for the platform, with revenue cycle management as an optional add-on and voice AI billed by usage.
 
 **Does Arrow AI have an AI receptionist?** Yes. Anna answers your practice line day and night, books and moves visits on the live calendar, and routes urgent symptoms to a nurse. Calls are filed under the patient with a summary. Anna is an optional add-on billed by usage.
 
@@ -1136,7 +1140,7 @@ Arrow AI vs Tebra: price, AI scribe, AI receptionist, payments and billing side 
 
 **Is Arrow AI a good Tebra alternative?** For many independent practices, yes. Arrow AI gives you one record and one published price for the chart, the AI scribe, the phone and inbox, payments and the back office. It's live and HIPAA compliant, but a clearinghouse, lab interfaces and the Surescripts network aren't connected yet. If you want practice websites, SEO, online listings and review management from the same vendor as your EHR, Tebra is the safer choice today.
 
-**How does Arrow AI pricing compare with Tebra?** Tebra doesn't publish monthly prices. Its pricing page says the price depends on the number of providers, the features and implementation, and offers a custom quote for each bundle. Arrow is $149 per practitioner a month for the platform, with revenue cycle management as an optional add-on and voice AI billed by usage.
+**How does Arrow AI pricing compare with Tebra?** Tebra doesn't publish monthly prices. Its pricing page says the price depends on the number of providers, the features and implementation, and offers a custom quote for each bundle. Arrow is $249 per clinician a month for the platform, with revenue cycle management as an optional add-on and voice AI billed by usage.
 
 **Does Arrow AI have an AI receptionist?** Yes. Anna answers your practice line day and night, books and moves visits on the live calendar, and routes urgent symptoms to a nurse. Calls are filed under the patient with a summary. Anna is an optional add-on billed by usage.
 
@@ -1155,7 +1159,7 @@ Arrow AI vs DrChrono: price, AI scribe, AI receptionist, payments and billing si
 
 **Is Arrow AI a good DrChrono alternative?** For many independent practices, yes. Arrow AI gives you one record and one published price for the chart, the AI scribe, the phone and inbox, payments and the back office. It's live and HIPAA compliant, but a clearinghouse, lab interfaces and the Surescripts network aren't connected yet. If you need live claims, labs and patient payments today, DrChrono is the safer choice today.
 
-**How does Arrow AI pricing compare with DrChrono?** DrChrono doesn't publish plan prices; Foundation, Growth and Premium are quoted. Its published fees include card processing at 3.25% + $0.30 and $30 per provider a month for extended lab integration. Arrow is $149 per practitioner a month for the platform, with revenue cycle management as an optional add-on, voice AI billed by usage and card processing billed separately.
+**How does Arrow AI pricing compare with DrChrono?** DrChrono doesn't publish plan prices; Foundation, Growth and Premium are quoted. Its published fees include card processing at 3.25% + $0.30 and $30 per provider a month for extended lab integration. Arrow is $249 per clinician a month for the platform, with revenue cycle management as an optional add-on, voice AI billed by usage and card processing billed separately.
 
 **Does Arrow AI have an AI receptionist?** Yes. Anna answers your practice line day and night, books and moves visits on the live calendar, and routes urgent symptoms to a nurse. Calls are filed under the patient with a summary. Anna is an optional add-on billed by usage.
 
@@ -1174,7 +1178,7 @@ Arrow AI vs Elation Health: price, AI scribe, AI receptionist, payments and bill
 
 **Is Arrow AI a good Elation Health alternative?** For many independent practices, yes. Arrow AI gives you one record and one published price for the chart, the AI scribe, the phone and inbox, payments and the back office. It's live and HIPAA compliant, but a clearinghouse, lab interfaces and the Surescripts network aren't connected yet. If you're an independent primary care practice and want an EHR built around primary care, Elation Health is the safer choice today.
 
-**How does Arrow AI pricing compare with Elation Health?** Elation doesn't publish prices; a practice specialist sends personalized pricing, and Elation says its native AI tools are included. Arrow is $149 per practitioner a month for the platform, with revenue cycle management as an optional add-on and voice AI billed by usage.
+**How does Arrow AI pricing compare with Elation Health?** Elation doesn't publish prices; a practice specialist sends personalized pricing, and Elation says its native AI tools are included. Arrow is $249 per clinician a month for the platform, with revenue cycle management as an optional add-on and voice AI billed by usage.
 
 **Does Arrow AI have an AI receptionist?** Yes. Anna answers your practice line day and night, books and moves visits on the live calendar, and routes urgent symptoms to a nurse. Calls are filed under the patient with a summary. Anna is an optional add-on billed by usage.
 
@@ -1193,7 +1197,7 @@ Arrow AI vs Practice Fusion: price, AI scribe, AI receptionist, payments and bil
 
 **Is Arrow AI a good Practice Fusion alternative?** For many independent practices, yes. Arrow AI gives you one record and one published price for the chart, the AI scribe, the phone and inbox, payments and the back office. It's live and HIPAA compliant, but a clearinghouse, lab interfaces and the Surescripts network aren't connected yet. If you want a familiar, low-cost EHR with live e-prescribing, EPCS and lab connections today, Practice Fusion is the safer choice today.
 
-**How does Arrow AI pricing compare with Practice Fusion?** Practice Fusion publishes $199 a month per provider with an annual commitment, including three signing staff and unlimited non-signing staff. Billing services are priced separately. Arrow is $149 per practitioner a month with the AI scribe included, staff who don't sign notes not charged, revenue cycle management as an optional add-on and voice AI billed by usage.
+**How does Arrow AI pricing compare with Practice Fusion?** Practice Fusion publishes $199 a month per provider with an annual commitment, including three signing staff and unlimited non-signing staff. Billing services are priced separately. Arrow is $249 per clinician a month with the AI scribe included, staff who don't sign notes not charged, revenue cycle management as an optional add-on and voice AI billed by usage.
 
 **Does Arrow AI have an AI receptionist?** Yes. Anna answers your practice line day and night, books and moves visits on the live calendar, and routes urgent symptoms to a nurse. Calls are filed under the patient with a summary. Anna is an optional add-on billed by usage.
 
@@ -1212,7 +1216,7 @@ Arrow AI vs Jane: price, AI scribe, AI receptionist, payments and billing side b
 
 **Is Arrow AI a good Jane alternative?** For many independent practices, yes. Arrow AI gives you one record and one published price for the chart, the AI scribe, the phone and inbox, payments and the back office. It's live and HIPAA compliant, but a clearinghouse, lab interfaces and the Surescripts network aren't connected yet. If you run a physio, chiropractic, massage, counselling or similar clinic where online booking is the center of the day, Jane is the safer choice today.
 
-**How does Arrow AI pricing compare with Jane?** Jane's plans are $59, $79 and $99 a month, with add-ons such as AI Scribe at $15 per practitioner and Insurance Billing from $20 a month. Arrow is $149 per practitioner a month with the AI scribe included and revenue cycle as an optional add-on, so a small wellness clinic will usually pay less with Jane.
+**How does Arrow AI pricing compare with Jane?** Jane's plans are $59, $79 and $99 a month, with add-ons such as AI Scribe at $15 per practitioner and Insurance Billing from $20 a month. Arrow is $249 per clinician a month with the AI scribe included and revenue cycle as an optional add-on, so a small wellness clinic will usually pay less with Jane.
 
 **Does Arrow AI have an AI receptionist?** Yes. Anna answers your practice line day and night, books and moves visits on the live calendar, and routes urgent symptoms to a nurse. Calls are filed under the patient with a summary. Anna is an optional add-on billed by usage.
 
@@ -1231,7 +1235,7 @@ Arrow AI vs SimplePractice: price, AI scribe, AI receptionist, payments and bill
 
 **Is Arrow AI a good SimplePractice alternative?** For many independent practices, yes. Arrow AI gives you one record and one published price for the chart, the AI scribe, the phone and inbox, payments and the back office. It's live and HIPAA compliant, but a clearinghouse, lab interfaces and the Surescripts network aren't connected yet. If you're a therapist or a small behavioral health practice and want the lowest monthly cost, SimplePractice is the safer choice today.
 
-**How does Arrow AI pricing compare with SimplePractice?** SimplePractice's plans are $49, $79 and $99 a month, with additional practitioners at $74 a month on Plus. AI notes, e-prescribing and insurance claims cost extra. Arrow is $149 per practitioner a month with the AI scribe included, so a solo therapist will usually pay less with SimplePractice.
+**How does Arrow AI pricing compare with SimplePractice?** SimplePractice's plans are $49, $79 and $99 a month, with additional practitioners at $74 a month on Plus. AI notes, e-prescribing and insurance claims cost extra. Arrow is $249 per clinician a month with the AI scribe included, so a solo therapist will usually pay less with SimplePractice.
 
 **Does Arrow AI have an AI receptionist?** Yes. Anna answers your practice line day and night, books and moves visits on the live calendar, and routes urgent symptoms to a nurse. Calls are filed under the patient with a summary. Anna is an optional add-on billed by usage.
 
@@ -1250,7 +1254,7 @@ Arrow AI vs Practice Better: price, AI scribe, AI receptionist, payments and bil
 
 **Is Arrow AI a good Practice Better alternative?** For many independent practices, yes. Arrow AI gives you one record and one published price for the chart, the AI scribe, the phone and inbox, payments and the back office. It's live and HIPAA compliant, but a clearinghouse, lab interfaces and the Surescripts network aren't connected yet. If you run a nutrition, coaching or wellness practice built around programs, courses and group sessions, Practice Better is the safer choice today.
 
-**How does Arrow AI pricing compare with Practice Better?** Practice Better's plans start at $35 a month, with add-ons such as the AI Charting Assistant from $10 and ePrescribe at $49. Its pricing page shows two different sets of plan prices, so confirm before you buy. Arrow is $149 per practitioner a month with the AI scribe and e-prescribing included, and voice AI billed by usage.
+**How does Arrow AI pricing compare with Practice Better?** Practice Better's plans start at $35 a month, with add-ons such as the AI Charting Assistant from $10 and ePrescribe at $49. Its pricing page shows two different sets of plan prices, so confirm before you buy. Arrow is $249 per clinician a month with the AI scribe and e-prescribing included, and voice AI billed by usage.
 
 **Does Arrow AI have an AI receptionist?** Yes. Anna answers your practice line day and night, books and moves visits on the live calendar, and routes urgent symptoms to a nurse. Calls are filed under the patient with a summary. Anna is an optional add-on billed by usage.
 
@@ -1269,7 +1273,7 @@ Arrow AI vs SIS: price, AI scribe, AI receptionist, payments and billing side by
 
 **Is Arrow AI a good SIS alternative?** For many independent practices, yes. Arrow AI gives you one record and one published price for the chart, the AI scribe, the phone and inbox, payments and the back office. It's live and HIPAA compliant, but a clearinghouse, lab interfaces and the Surescripts network aren't connected yet. If you run an ambulatory surgery center and need real claims, supplier orders and interfaces today, SIS is the safer choice today.
 
-**How does Arrow AI pricing compare with SIS?** SIS doesn't publish prices; it offers a demo and an ROI calculator. Arrow is $149 per practitioner a month for the platform, including the surgery center workflows, with revenue cycle management as an optional add-on.
+**How does Arrow AI pricing compare with SIS?** SIS doesn't publish prices; it offers a demo and an ROI calculator. Arrow is $249 per clinician a month for the platform, including the surgery center workflows, with revenue cycle management as an optional add-on.
 
 **Does Arrow AI have an AI receptionist?** Yes. Anna answers your practice line day and night, books and moves visits on the live calendar, and routes urgent symptoms to a nurse. Calls are filed under the patient with a summary. Anna is an optional add-on billed by usage.
 
@@ -1286,7 +1290,7 @@ URL: https://runonarrow.com/versus
 Arrow AI compared with ModMed, athenahealth, eClinicalWorks, Epic, NextGen, Tebra, DrChrono, Elation Health, Practice Fusion, Jane, SimplePractice, Practice Better and SIS: price, AI scribe, AI receptionist and billing, from each vendor's own pages.
 
 
-**How is Arrow AI different from other EHRs?** Arrow AI keeps the chart, the phone, patient payments and the back office on one patient record, includes the AI scribe and publishes its price: $149 per practitioner per month.
+**How is Arrow AI different from other EHRs?** Arrow AI keeps the chart, the phone, patient payments and the back office on one patient record, includes the AI scribe and publishes its price: $249 per clinician per month.
 
 **Where are other EHRs ahead of Arrow AI?** Arrow AI isn't connected to a clearinghouse, lab interfaces or the Surescripts network yet, and established vendors have longer track records. Each comparison page lists where that competitor is ahead today.
 
@@ -1403,7 +1407,7 @@ For a practice, the second brain is the combined record of everything that makes
 
 - The revenue cycle: coverage, codes, claims, denials and patient balances.
 
-- The business: vendors, bills, spend and margins by provider and location.
+- The business: vendors, bills, spend, and revenue by provider and location.
 
 - The practice's own rules: templates, visit types, booking rules and who is allowed to see what.
 
@@ -1529,7 +1533,7 @@ The alternative isn't fewer features. It's the same features on one record. In p
 
 ## How Arrow approaches it
 
-Arrow is one system in place of the EHR, AI scribe, phone system, scheduling, billing, patient texting and the owner's finance tools. Because they share one patient record, Arrow's AI works across all of them: the scribe's codes reach the claim, the AI receptionist books into the real schedule, and Anna, Arrow's AI assistant, can answer questions that cross the chart and the money. Every workspace comes with a signed BAA, and pricing is $149 per practitioner per month. See what Arrow replaces, or read the first post in this series, what an AI operating system means for a medical practice.
+Arrow is one system in place of the EHR, AI scribe, phone system, scheduling, billing, patient texting and the owner's finance tools. Because they share one patient record, Arrow's AI works across all of them: the scribe's codes reach the claim, the AI receptionist books into the real schedule, and Anna, Arrow's AI assistant, can answer questions that cross the chart and the money. Every workspace comes with a signed BAA, and pricing is $249 per clinician per month. See what Arrow replaces, or read the first post in this series, what an AI operating system means for a medical practice.
 
 ## Frequently asked questions
 
@@ -1613,7 +1617,7 @@ A cockpit needs live data from the chart, the schedule, the billing system and t
 
 ## How Arrow approaches it
 
-Arrow's owner view is built on the same record as the chart, the schedule, the inbox and billing. Each morning, Anna, Arrow's AI assistant, prepares a briefing with today's schedule, gaps to fill, balances to collect and claims at risk. Owners can see a live P&L by provider and location, approve bills and track spend against budgets. And they can ask plain-language questions across patients, the schedule, claims, payments and spend, then turn the answer into a task list or a batch of reminders. See operations and finance, or open the owner view in the demo.
+Arrow's owner view is built on the same record as the chart, the schedule, the inbox and billing. Each morning, Anna, Arrow's AI assistant, prepares a briefing with today's schedule, gaps to fill, balances to collect and claims at risk. Owners can see a live P&L, revenue by provider and location, approve bills and track spend against budgets. And they can ask plain-language questions across patients, the schedule, claims, payments and spend, then turn the answer into a task list or a batch of reminders. See operations and finance, or open the owner view in the demo.
 
 This post is part of a series on McKinsey's AI operating system idea for medical practices. Start with what an AI operating system means for a medical practice.
 
@@ -1875,7 +1879,7 @@ We also do the heavy lifting with you, at no cost:
 
 - No pause in patient care. You keep working in your current systems while we migrate, and we check the imported data with you before go-live.
 
-- Simple pricing for groups. $149 per practitioner per month, with a signed BAA for every workspace. See pricing.
+- Simple pricing for groups. $249 per clinician per month, with a signed BAA for every workspace. See pricing.
 
 Read more about how switching to Arrow works, or book a 30-minute walkthrough and we'll map your current stack and plan your go-live date together.
 
@@ -3139,7 +3143,7 @@ Collections divided by visits, and by provider. For cash-pay clinics, include me
 
 ## Stop building it by hand
 
-When charting, billing, messaging and spending live in one system, the dashboard builds itself. Arrow AI shows a live P&L by provider and location, and its AI assistant answers plain-language questions across patients, schedule, claims, payments and spend, like "which visit types had the most denials last month?" See operations and finance or open the owner view in the demo.
+When charting, billing, messaging and spending live in one system, the dashboard builds itself. Arrow AI shows a live P&L, revenue by provider and location, and its AI assistant answers plain-language questions across patients, schedule, claims, payments and spend, like "which visit types had the most denials last month?" See operations and finance or open the owner view in the demo.
 
 ## Frequently asked questions
 
@@ -3441,7 +3445,7 @@ Whoever drafts the note, the billing clinician signs it and is accountable for i
 
 ## How Arrow approaches it
 
-The ambient scribe is built into the Arrow EHR and included in the $149 per practitioner price. It drafts the note in your specialty template, suggests codes and queues orders, and nothing is filed until the clinician reviews and signs. Because the note sits on the same record as the claim and the patient's messages, the signed note flows straight to billing. Read our rollout plan for clinicians, or see the Arrow EHR.
+The ambient scribe is built into the Arrow EHR and included in the $249 per clinician price. It drafts the note in your specialty template, suggests codes and queues orders, and nothing is filed until the clinician reviews and signs. Because the note sits on the same record as the claim and the patient's messages, the signed note flows straight to billing. Read our rollout plan for clinicians, or see the Arrow EHR.
 
 ## Frequently asked questions
 

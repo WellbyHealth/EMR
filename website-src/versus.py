@@ -22,7 +22,7 @@ NEW = [
 dict(slug="eclinicalworks", name="eClinicalWorks", group="medical", checked=CHECKED,
   lead="eClinicalWorks is one of the largest ambulatory EHR vendors, with published per-provider prices, the Sunoh.ai scribe sold separately and the healow patient apps. Arrow is a newer, AI-first platform with the scribe included and the business side of the practice built in.",
   card="A large ambulatory EHR with published per-provider prices.",
-  pitch="eClinicalWorks starts at $499 a provider for the EHR, and the AI scribe is extra. Arrow is $149 a practitioner with the scribe included.",
+  pitch="eClinicalWorks starts at $499 a provider for the EHR, and the AI scribe is extra. Arrow is $249 a clinician with the scribe included.",
   them_if=["You need live claims, labs and e-prescribing on a long-established EHR today.",
            "You want to outsource billing to a service priced on collections.",
            "You want 24/7 phone support and a large vendor behind the product."],
@@ -36,7 +36,7 @@ dict(slug="eclinicalworks", name="eClinicalWorks", group="medical", checked=CHEC
          "healow Genie, an AI contact center that answers patient calls around the clock."],
   sources=[("eClinicalWorks pricing", "https://www.eclinicalworks.com/products-services/pricing/"), ("eClinicalWorks home page", "https://www.eclinicalworks.com/"),
            ("Sunoh.ai on eClinicalWorks", "https://www.eclinicalworks.com/sunoh-ai-medical-scribe-technology-for-clinical-documentation/")],
-  price_q="eClinicalWorks publishes $499 a month per provider for the EHR and $599 with practice management, and RCM as a service at 2.9% of collections. Its Sunoh.ai scribe is listed separately at $149 per user a month on a limited-time offer, and it says additional charges may apply. Arrow is $149 per practitioner a month with the AI scribe included, revenue cycle management as an optional add-on and voice AI billed by usage."),
+  price_q="eClinicalWorks publishes $499 a month per provider for the EHR and $599 with practice management, and RCM as a service at 2.9% of collections. Its Sunoh.ai scribe is listed separately at $149 per user a month on a limited-time offer, and it says additional charges may apply. Arrow is $249 per clinician a month with the AI scribe included, revenue cycle management as an optional add-on and voice AI billed by usage."),
 
 dict(slug="epic", name="Epic", group="medical", checked=CHECKED,
   lead="Epic is the EHR most large health systems run. Independent practices usually reach it through a hospital's Community Connect program or Epic's Garden Plot hosting for larger groups. Arrow is built for independent practices of any size, with a published price.",
@@ -55,7 +55,7 @@ dict(slug="epic", name="Epic", group="medical", checked=CHECKED,
          "Deep hospital, lab and specialty content built over decades."],
   sources=[("Epic: Garden Plot launch", "https://epic.com/epic/post/epic-launches-garden-plot-a-shared-environment-where-independent-medical-groups-can-grow"),
            ("Epic: AI Charting rollout", "https://www.epic.com/epic/post/epic-ai-charting-rolls-out-alongside-an-expanding-set-of-built-in-ai-capabilities/")],
-  price_q="Epic doesn't publish prices. When it launched Garden Plot in 2022, Epic said it was for groups with more than 40 providers; smaller practices usually get Epic through a hospital's Community Connect program, on that hospital's terms. Arrow is $149 per practitioner a month for the platform, with revenue cycle management as an optional add-on and voice AI billed by usage."),
+  price_q="Epic doesn't publish prices. When it launched Garden Plot in 2022, Epic said it was for groups with more than 40 providers; smaller practices usually get Epic through a hospital's Community Connect program, on that hospital's terms. Arrow is $249 per clinician a month for the platform, with revenue cycle management as an optional add-on and voice AI billed by usage."),
 
 dict(slug="nextgen", name="NextGen", group="medical", checked=CHECKED,
   lead="NextGen Office is NextGen Healthcare's cloud EHR and practice management system for independent practices with fewer than 10 providers, with ambient AI notes and optional billing services. Arrow is a newer, AI-first platform that adds the phone, payments and the business side, at a published price.",
@@ -73,30 +73,30 @@ dict(slug="nextgen", name="NextGen", group="medical", checked=CHECKED,
          "Telehealth visits through the patient portal. Arrow's video visits aren't on a live two-way video service yet.",
          "NextGen says training and support come with no hidden charges."],
   sources=[("NextGen Office", "https://www.nextgen.com/products-and-services/nextgen-office"), ("NextGen Office Clinical AI", "https://www.nextgen.com/solutions/provider-experience/office-ambient-assist")],
-  price_q="NextGen doesn't publish prices for NextGen Office; its page offers a demo and an ROI calculator. Arrow is $149 per practitioner a month for the platform, with revenue cycle management as an optional add-on and voice AI billed by usage."),
+  price_q="NextGen doesn't publish prices for NextGen Office; its page offers a demo and an ROI calculator. Arrow is $249 per clinician a month for the platform, with revenue cycle management as an optional add-on and voice AI billed by usage."),
 
 dict(slug="practice-fusion", name="Practice Fusion", group="medical", checked=CHECKED,
   lead="Practice Fusion, a Veradigm company, is a cloud EHR for small practices at a published $199 per provider a month on an annual commitment, with e-prescribing and lab connections. Arrow is a newer, AI-first platform with an ambient scribe, an AI receptionist and the business side included.",
   card="A cloud EHR at $199 per provider, from Veradigm.",
-  pitch="Practice Fusion is a charting tool. Arrow runs the whole practice, with an AI scribe and an AI receptionist, for $50 less a practitioner each month.",
+  pitch="Practice Fusion is a charting tool. Arrow runs the whole practice, with an AI scribe and an AI receptionist, with the scribe and front desk tools on one record.",
   them_if=["You want a familiar, low-cost EHR with live e-prescribing, EPCS and lab connections today.",
            "You only need charting and prescribing, not the front desk or the back office.",
            "You're happy with an annual commitment."],
   us_if=["You want an ambient AI scribe drafting every note, included in the price.",
          "You want the phone, texts, payments and memberships on the same record as the chart.",
-         "You'd rather pay $149 a month per practitioner than $199, and are comfortable with a newer product."],
+         "You'd rather pay $249 a month per clinician for the whole practice than $199 for charting plus separate tools, and are comfortable with a newer product."],
   ahead=["Practice Fusion has been used by small practices for years. Arrow is newer.",
          "EPCS is included in the provider license. Arrow isn't on Surescripts yet and has no EPCS.",
          "Access to hundreds of lab and imaging centers. Arrow has no lab interfaces yet.",
          "Three signing staff licenses and unlimited non-signing staff come with each provider license.",
          "Billing services and billing software are available now."],
   sources=[("Practice Fusion pricing", "https://www.practicefusion.com/pricing/"), ("Practice Fusion home page", "https://www.practicefusion.com/")],
-  price_q="Practice Fusion publishes $199 a month per provider with an annual commitment, including three signing staff and unlimited non-signing staff. Billing services are priced separately. Arrow is $149 per practitioner a month with the AI scribe included, staff who don't sign notes not charged, revenue cycle management as an optional add-on and voice AI billed by usage."),
+  price_q="Practice Fusion publishes $199 a month per provider with an annual commitment, including three signing staff and unlimited non-signing staff. Billing services are priced separately. Arrow is $249 per clinician a month with the AI scribe included, staff who don't sign notes not charged, revenue cycle management as an optional add-on and voice AI billed by usage."),
 ]
 
 PITCH = {
  "modmed": "ModMed built an EHR for each specialty. Arrow runs the whole practice, from the phone line to the bank account, at a price you can see before the demo.",
- "athenahealth": "athenahealth takes a percentage of your collections. Arrow is a flat $149 a practitioner, with the AI scribe included.",
+ "athenahealth": "athenahealth takes a percentage of your collections. Arrow is a flat $249 a clinician, with the AI scribe included.",
  "tebra": "Tebra sells bundles you get a quote for. Arrow is one plan, one price, with the scribe, the inbox and the back office included.",
  "drchrono": "DrChrono sells its scribe as an add-on on most plans. Arrow includes it, with one published price.",
  "elation": "Elation is built for primary care. Arrow runs any practice, front desk to back office, at a price on our website.",
@@ -128,7 +128,7 @@ GAPS = [("claims", "Live claims through a clearinghouse"), ("erx", "E-prescribin
 
 # Y yes · A costs extra · P partly · N no (only when their own page shows it) · X not yet (Arrow) · missing key = not listed
 ARROW = dict(
- price=("Y", "$149 per practitioner a month"), scribe=("Y", "Included in the $149"), phone=("Y", "Anna answers day and night. Billed by usage"),
+ price=("Y", "$249 per clinician a month"), scribe=("Y", "Included in the $249"), phone=("Y", "Anna answers day and night. Billed by usage"),
  inbox=("Y", "Calls, texts, voicemail and portal messages"), pay=("Y", "Tap to Pay on iPhone, cards on file, text-to-pay links"),
  members=("Y", "Monthly plans and prepaid packages"), dispense=("P", "Protocols, checkout and autoship. Orders simulated until a fulfillment partner is live"),
  money=("Y", "Vendor bills, approvals and card spend. Bank feeds not live yet"), ask=("Y", "Ask Anna, from your own records"),
@@ -205,11 +205,11 @@ def build(g):
     # ---------------------------------------------------------------- one page per competitor
     REASONS = [
         ("price", "One price, on the website", "pricing",
-         lambda c: f"{BRAND} is $149 per practitioner a month, and staff who don't sign notes aren't charged. Billing is an optional add-on and Anna is billed by usage. No percentage of your collections, no bundles to decode."),
+         lambda c: f"{BRAND} is $249 per clinician a month, and staff who don't sign notes aren't charged. Billing is an optional add-on and Anna is billed by usage. No percentage of your collections, no bundles to decode."),
         ("phone", "Anna answers the phone at 2 a.m.", "calls",
          lambda c: "Anna, Arrow's AI receptionist, answers your practice line day and night, books and moves visits on the live calendar and sends urgent symptoms to a nurse. Every call lands in the patient's inbox with a summary."),
         ("scribe", "The scribe is part of the chart, not another bill", "visit",
-         lambda c: "The ambient scribe listens with the patient's consent, drafts the note in your template, suggests codes and queues orders. The clinician reviews and signs. It's included in the $149."),
+         lambda c: "The ambient scribe listens with the patient's consent, drafts the note in your template, suggests codes and queues orders. The clinician reviews and signs. It's included in the $249."),
         ("money", "The business side is on the same record", "owner",
          lambda c: "Payments with Tap to Pay on iPhone, memberships, vendor bills, card spend and the owner view sit next to the chart. Ask Anna who owes over $200 and has a visit next week, and get the answer from your own records."),
     ]
@@ -225,7 +225,7 @@ def build(g):
 <div class="vx-hl"><p class="sx-eye"><a href="/versus">Versus</a><span>/</span>{BRAND} vs {n}</p>
 <h1 class="vx-h1">{BRAND} vs {n}</h1><p class="vx-pitch">{E(c["pitch"])}</p>{btns()}</div>
 <div class="vx-card" aria-label="Price at a glance"><div class="vx-side us"><p class="vx-who"><img src="/assets/mark-a.svg" width="28" height="28" alt="">{BRAND}</p>
-<p class="vx-big">$149<small>per practitioner a month</small></p><ul><li>{chk}AI scribe included</li><li>{chk}Staff who don't sign notes are free</li><li>{chk}Free migration, 14-day trial</li></ul></div>
+<p class="vx-big">$249<small>per clinician a month</small></p><ul><li>{chk}AI scribe included</li><li>{chk}Staff who don't sign notes are free</li><li>{chk}Free migration, 14-day trial</li></ul></div>
 <span class="vx-vs" aria-hidden="true">vs</span>
 <div class="vx-side"><p class="vx-who"><span class="vx-av" aria-hidden="true">{E(c["name"][0])}</span>{n}</p>
 <p class="vx-big vx-them">{E(them[1])}</p><p class="vx-cap">From {n}'s own public pages, checked {c["checked"]}.</p></div></div>
@@ -238,8 +238,8 @@ def build(g):
             vs = f'<p class="vx-them-line"><b>{n}:</b> {mark(ts, tn)}</p>'
             if key == "price":
                 media = ('<div class="vx-price"><p class="vx-pl">Your monthly bill on Arrow</p>'
-                         '<dl><dt>3 practitioners × $149</dt><dd>$447</dd><dt>2 front desk staff</dt><dd>$0</dd><dt>Ambient AI scribe</dt><dd>Included</dd><dt>Data migration</dt><dd>$0</dd>'
-                         '<dt>Billing add-on</dt><dd>Optional</dd><dt>Anna, AI receptionist</dt><dd>By usage</dd></dl><p class="vx-pt"><span>Platform total</span><b>$447</b></p></div>')
+                         '<dl><dt>3 clinicians × $249</dt><dd>$747</dd><dt>2 front desk staff</dt><dd>$0</dd><dt>Ambient AI scribe</dt><dd>Included</dd><dt>Data migration</dt><dd>$0</dd>'
+                         '<dt>Billing add-on</dt><dd>Optional</dd><dt>Anna, AI receptionist</dt><dd>By usage</dd></dl><p class="vx-pt"><span>Platform total</span><b>$747</b></p></div>')
             elif key == "phone":
                 media = f'<div class="vx-phones">{phone("inbox", "(max-width: 600px) 46vw, 250px")}{phone("book", "(max-width: 600px) 46vw, 250px")}</div>'
             else:
@@ -291,7 +291,7 @@ def build(g):
     mrows = f'<div class="vx-mr us"><div class="vx-tl">{BRAND}</div>' + "".join(f'<div>{mark(*ARROW[k])}</div>' for k, _ in keys) + "</div>"
     mrows += "".join(f'<div class="vx-mr"><div class="vx-tl"><a href="/versus/{c["slug"]}">{E(c["name"])}</a></div>' + "".join(f'<div>{mark(*cell(c["slug"], k))}</div>' for k, _ in keys) + "</div>" for c in ALL)
     body = f'''<section class="vx-hero vx-hero-i"><div class="sx-hc"><p class="sx-eye">Versus</p><h1 class="vx-h1">{BRAND} vs the EMR you're using now</h1>
-<p class="vx-pitch c">One record for the chart, the phone, payments and the back office, with the AI scribe included and a price on the website: $149 per practitioner a month.</p>{btns()}</div></section>
+<p class="vx-pitch c">One record for the chart, the phone, payments and the back office, with the AI scribe included and a price on the website: $249 per clinician a month.</p>{btns()}</div></section>
 <section class="vx-sec"><div class="vx-head"><h2>Pick the system you're comparing</h2><p>Each page puts {BRAND} next to one competitor, from that competitor's own public pages, and says where they're ahead today.</p></div>
 <div class="vx-grid">{cards}<a class="vx-ic" href="/replace-your-stack"><p class="vx-who"><span class="vx-av" aria-hidden="true">+</span>{BRAND} vs separate tools</p><p>The 15+ tools most practices run today, and what changes on one platform.</p><p class="vx-ip"><span>Their price</span><b>One bill per tool</b></p><span class="vx-go">See the stack{lp.ARROW}</span></a></div></section>
 <section class="vx-sec"><div class="vx-head"><h2>Everyone at a glance</h2><p>The five questions practices ask first. Tap a name for the full comparison.</p></div>

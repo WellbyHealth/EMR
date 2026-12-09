@@ -190,8 +190,8 @@ def app_ld(name, desc, path, features=None, sub="Medical practice management and
          "applicationSubCategory": sub, "operatingSystem": "Web, iOS, Android", "url": SITE + (path if path != "/" else "/"), "description": desc,
          "publisher": {"@id": SITE + "/#org"}, "provider": {"@id": SITE + "/#org"}, "audience": {"@type": "BusinessAudience", "audienceType": "Independent medical practices"},
          "offers": {"@type": "Offer", "price": str(PRICE), "priceCurrency": "USD", "url": SITE + "/pricing",
-                    "description": f"${PRICE} per practitioner, per month. Free data migration and a 14-day free trial.",
-                    "priceSpecification": {"@type": "UnitPriceSpecification", "price": str(PRICE), "priceCurrency": "USD", "unitText": "per practitioner per month"}}}
+                    "description": f"${PRICE} per clinician, per month. Free data migration and a 14-day free trial.",
+                    "priceSpecification": {"@type": "UnitPriceSpecification", "price": str(PRICE), "priceCurrency": "USD", "unitText": "per clinician per month"}}}
     if features: d["featureList"] = features
     return d
 
@@ -381,8 +381,8 @@ TOOLS = ["EHR", "AI scribe", "Billing", "Clearinghouse", "Patient CRM", "Texting
 HOME_FAQ = [
     (f"What is {BRAND}?", f"{BRAND} is the AI operating system for medical practices. It runs the whole practice on one patient record: the EHR with an ambient AI scribe, billing and claims, a patient CRM with a unified inbox, e-prescribing and dispensing, practice finances, and AI agents that answer and book."),
     (f"Who is {BRAND} for?", f"Independent practices, from a solo clinician to multi-location groups, across {len(SPECIALTIES)} specialties. It works for insurance-based practices, cash-pay clinics and hybrids, with memberships, packages and retail alongside claims."),
-    (f"How much does {BRAND} cost?", "$149 per practitioner, per month, for the platform. Billing and revenue cycle management is an optional add-on, and voice AI is billed by usage in credits. Data migration and onboarding are free, and there is a 14-day free trial."),
-    (f"Do I pay extra for the AI?", "Only for voice AI, which is billed by usage in credits. The ambient scribe, AI coding suggestions, the assistant and the text and chat agents are part of the $149."),
+    (f"How much does {BRAND} cost?", "$249 per clinician, per month, for the platform, the same price for a solo practice or a multi-site group, with custom Enterprise pricing for large organizations. Billing and revenue cycle management is an optional add-on, and voice AI is billed by usage in credits. Data migration and onboarding are free, and there is a 14-day free trial."),
+    (f"Do I pay extra for the AI?", "Only for voice AI, which is billed by usage in credits. The ambient scribe, AI coding suggestions, the assistant and the text and chat agents are part of the $249."),
     (f"How hard is it to switch?", "We do the work. Our team exports your patients, charts, documents, balances and appointments from your current systems, imports them, and trains each role before go-live. We agree a go-live date with you on your walkthrough, based on how much data you have and how many tools you're replacing."),
     (f"Is {BRAND} HIPAA compliant?", "Yes. Arrow is live and HIPAA compliant. We sign a Business Associate Agreement with every practice, and every workspace gets encrypted HIPAA-eligible hosting, role-based access with audit logs, and two-step sign-in."),
     (f"Does the AI make clinical decisions?", "No. The scribe drafts notes, suggests codes and queues orders, and a clinician reviews and signs everything. AI drafts are never sent or filed without a person's approval."),
@@ -405,7 +405,7 @@ def home():
         wide = " wide" if i == 0 else (" full" if i == 5 else "")
         mini = f'<div class="mini">{ui.SCREENS[c["screen"]]()}</div>' if wide else ""
         bento += f'<a class="bx{wide} t-{c["slug"]}" href="/platform/{c["slug"]}"><img class="art" src="{img("clay-" + c["slug"], 640)}" alt="" loading="lazy" decoding="async" width="640" height="480"><h3>{E(c["name"])}</h3><p>{E(c["lead"].split(". ")[0])}.</p><span class="arrow">See features</span>{mini}</a>'
-    sizes = [("SO","Solo practices","One login for everything, from the first call to the bank deposit."),("GR","Group practices","Shared schedules, templates and a single inbox across providers."),("ML","Multi-location","Budgets, reporting and permissions per location, rolled up."),("CP","Cash-pay clinics","Memberships, packages, retail and deposits in one checkout.")]
+    sizes = [("SO","Solo practices","One login for everything, from the first call to the bank deposit."),("GR","Group practices","Shared schedules, templates and a single inbox across providers."),("ML","Multi-site groups","Every location in one suite, with schedules and revenue side by side."),("CP","Cash-pay clinics","Memberships, packages, retail and deposits in one checkout.")]
     rows = [("One login for the EHR, billing, CRM, eRx, payments and finance.","15+ logins that don't talk to each other."),("Notes drafted by the AI scribe in the room.","Charting after hours."),("Claims built straight from the note.","Codes re-keyed into a separate billing system."),("Every text, call and message on one patient timeline.","Five inboxes and sticky notes."),("Supplements and products dispensed from the chart.","A separate store with its own login."),("Vendor bills, cards and budgets next to revenue.","Spreadsheets and three bank portals."),("Ask any question across the chart and the money.","Export, merge and guess.")]
     ct = "".join(f'<div class="rw"><div><span class="ok"></span>{E(a)}</div><div><span class="no"></span>{E(b)}</div></div>' for a,b in rows)
     rp = "".join('<div class="rp-col">' + "".join(f"<span>{t}</span>" for t in TOOLS[i:i+4]) + "</div>" for i in range(0, 16, 4))
@@ -442,7 +442,7 @@ CAT_FAQ = {
             ("Does Arrow support e-prescribing?", "Arrow's prescribing screens sit in the chart with interaction checks. Connection to the Surescripts network is on the roadmap, and our integrations page shows its current status."),
             ("Are prescriptions checked before they are sent?", "Yes. Allergy and interaction checks run on every prescription before it leaves the practice, and an allergy conflict stops it from being sent.")],
     "ops-finance": [("Does Arrow replace my accounting software?", "No. Arrow handles bills, approvals, cards, budgets and reporting next to your clinical and revenue data. Sync with QuickBooks and Xero is on the roadmap."),
-            ("Can I see profit by provider or location?", "Yes. Revenue from visits and payments sits next to costs, so you can see margins by provider and location."),
+            ("Can I see profit by provider or location?", "Yes. The owner view shows revenue and visits by provider and by location side by side, next to the practice's costs and cash."),
             ("How does bill pay work?", "Forward a vendor bill and Arrow reads it, codes it, matches it to a purchase order and queues it for your approval.")],
     "ai-assistant": [("What can I ask Anna?", "Plain-language questions across patients, the schedule, claims, payments and spend, such as who owes a balance and is booked next week. Anna answers and offers to take the next step."),
             ("What is agentic scheduling?", "Arrow's voice and chat agents answer calls and texts, and book, move and confirm visits around the clock. Bookings from Zocdoc and similar marketplaces land on the same calendar, and patients' own AI assistants can book through a secure booking API."),
@@ -691,7 +691,7 @@ def trial_page():
 </div></div></section>'''
     page("/trial", f"Start a 14-day free trial | {BRAND}", body, "Try the AI operating system for medical practices free for 14 days. Self-serve, with sample patients pre-loaded so you can explore every feature.", crumbs=[("Free trial", "/trial")], priority=0.8)
 
-PRICE = 149
+PRICE = 249
 CHK = lp.si("check", "ok")
 INCLUDED = [("AI EHR and ambient scribe", "pen", "note", "Notes drafted while you talk. You review and sign."),
             ("Patient CRM and inbox", "msg", "info", "Calls, texts and portal messages in one inbox, per patient."),
@@ -702,34 +702,61 @@ INCLUDED = [("AI EHR and ambient scribe", "pen", "note", "Notes drafted while yo
 REPLACES = [("EHR and scribe", "pen", "note"), ("Billing and clearinghouse", "dollar", "bill"), ("Texting and phones", "msg", "info"), ("Online booking", "cal", "blue"),
             ("Patient portal", "person", "blue"), ("E-prescribing", "pill", "med"), ("Bill pay and cards", "bank", "ok"), ("Reporting", "pct", "ok")]
 
+PLANS = [
+    ("Independent", "1 to 5 clinicians at one location", f"${PRICE}", "per clinician, per month",
+     ["Everything in Arrow included: EHR and scribe, CRM, booking, prescribing, finance and AI agents", "Sign up yourself and start the same day", "Free data migration and onboarding", "14-day free trial"],
+     ("Start 14-day free trial", "/trial"), False),
+    ("Multi-site", "6 or more clinicians, or 2 or more locations", f"${PRICE}", "per clinician, per month, no cap",
+     ["Everything in Independent", "One patient record and inbox shared across every site", "Schedules for each location, or all at once", "Reporting for each location and rolled up", "Central billing for every site", "Staff assigned to the sites they work at", "Guided onboarding for each location"],
+     ("Book a demo", "/demo"), True),
+    ("Enterprise", "Health systems and large groups", "Custom", "pricing for your organization",
+     ["Everything in Multi-site", "One owner view across the whole group", "Custom contract and BAA", "Data migration for every site", "A dedicated success manager", "Uptime SLA", "Integrations scoped and built during onboarding"],
+     ("Talk to sales", "/demo"), False),
+]
+
+def plans_block():
+    cards = ""
+    for name, who, price, unit, feats, (cta, href), hi in PLANS:
+        li = "".join(f"<li>{CHK}{E(x)}</li>" for x in feats)
+        btn = f'<a class="lbtn" href="{href}">{E(cta)}{lp.ARROW}</a>' if hi else f'<a class="sx-ghost" href="{href}">{E(cta)}</a>'
+        cards += (f'<div class="pt{" pt-hi" if hi else ""}">' + (f'<p class="pt-tag">Most groups</p>' if hi else "") +
+                  f'<h3>{E(name)}</h3><p class="pt-who">{E(who)}</p><p class="pt-p">{E(price)}<small>{E(unit)}</small></p><ul class="pc-inc">{li}</ul><p class="pt-b">{btn}</p></div>')
+    return (f'<section class="sx-sec" id="plans"><div class="sx-head"><h2>Same price as you grow, no penalty for adding sites</h2>'
+            f'<p>One suite from a single clinician to the whole enterprise. Every location shares one patient record, one inbox and one set of numbers, so you can coordinate across sites without stitching systems together.</p></div>'
+            f'<div class="pts">{cards}</div></section>')
+
 def pricing_page():
     inc = "".join(f'<li>{CHK}{t}</li>' for t in ["Free data migration", "Onboarding and training for every role", "A signed BAA with every workspace", "14-day free trial"])
     areas = "".join(f'<div class="rp rp-d">{lp.si(i, t + " tile")}<span><b>{E(n)}</b><small>{E(d)}</small></span></div>' for n, i, t, d in INCLUDED)
     rep = "".join(f'<div class="rp">{lp.si(i, t + " tile")}<b>{E(n)}</b></div>' for n, i, t in REPLACES)
+    plans = plans_block()
     body = f'''
 <section class="sx-hero"><div class="sx-hc">
 <p class="sx-eye">Pricing</p>
-<h1 class="sx-h1">${PRICE} per practitioner, per month</h1>
-<p class="sx-sub">One price for the AI operating system for your practice, instead of a dozen separate subscriptions. Billing and the AI receptionist are optional add-ons.</p></div>
+<h1 class="sx-h1">${PRICE} per clinician, per month</h1>
+<p class="sx-sub">One price for the AI operating system for your practice, from a solo clinician to every site of a multi-location group. Enterprise plans are priced to fit. Billing and the AI receptionist are optional add-ons.</p></div>
 <div class="pc" id="calc" data-price="{PRICE}">
-<div class="pc-l"><p class="pc-k">Practitioners <button type="button" class="pc-i" aria-expanded="false" aria-controls="pc-tip"><span aria-hidden="true">i</span><span class="sr">Who counts as a practitioner?</span></button></p><p class="pc-tip" id="pc-tip" hidden>Each clinician who sees patients and signs notes in {BRAND}.</p><div class="pc-step"><button type="button" data-d="-1" aria-label="Fewer practitioners">−</button><output id="pc-n" aria-live="polite">1</output><button type="button" data-d="1" aria-label="More practitioners">+</button></div>
+<div class="pc-l"><p class="pc-k">Clinicians <button type="button" class="pc-i" aria-expanded="false" aria-controls="pc-tip"><span aria-hidden="true">i</span><span class="sr">Who counts as a clinician?</span></button></p><p class="pc-tip" id="pc-tip" hidden>Each clinician who sees patients and signs notes in {BRAND}.</p><div class="pc-step"><button type="button" data-d="-1" aria-label="Fewer clinicians">−</button><output id="pc-n" aria-live="polite">1</output><button type="button" data-d="1" aria-label="More clinicians">+</button></div>
 <p class="pc-k">Every workspace gets</p><ul class="pc-inc">{inc}</ul><p class="pc-roi">Paying for a stack of tools today? <a href="/roi">Compare in the ROI calculator</a>.</p></div>
 <div class="pc-r"><p class="pc-k">Monthly total</p><p class="pc-tot"><span id="pc-tot">${PRICE:,}</span><small>/mo</small></p>
-<dl class="pc-li"><dt id="pc-line">${PRICE} × 1 practitioner</dt><dd id="pc-sub">${PRICE:,}</dd><dt>Data migration</dt><dd>$0</dd><dt>Onboarding and training</dt><dd>$0</dd><dt>Signed BAA</dt><dd>Included</dd><dt>Add-on: Billing (RCM)</dt><dd>Ask us</dd><dt>Add-on: AI receptionist</dt><dd>By usage</dd></dl>
+<dl class="pc-li"><dt>Plan</dt><dd id="pc-plan">Independent</dd><dt id="pc-line">${PRICE} × 1 clinician</dt><dd id="pc-sub">${PRICE:,}</dd><dt>Data migration</dt><dd>$0</dd><dt>Onboarding and training</dt><dd>$0</dd><dt>Signed BAA</dt><dd>Included</dd><dt>Add-on: Billing (RCM)</dt><dd>Ask us</dd><dt>Add-on: AI receptionist</dt><dd>By usage</dd></dl>
 <p class="sx-btns pc-b"><a class="lbtn" href="/demo">Book a demo{lp.ARROW}</a><a class="sx-ghost" href="/trial">Start 14-day free trial</a></p>
 <p class="pc-note">No setup fees. Nothing is charged during the 14&#8209;day trial. Card processing is billed separately, per transaction.</p><ul class="pc-trust" aria-label="Trust and security"><li>{CHK}HIPAA compliant</li><li>{CHK}Signed BAA</li><li><img src="/assets/powered-by-stripe.svg" width="104" height="23" alt="Powered by Stripe"></li></ul></div></div></section>
+{plans}
 <section class="sx-sec"><div class="sx-head"><h2>What the ${PRICE} covers</h2><p>One plan. Every part of Arrow works on the same patient record.</p></div><div class="rps rps3">{areas}</div><p class="pc-x">{lp.si("dollar", "bill tile")}<span><b>Billing add-on, priced on request.</b> Revenue cycle management, including claims and billing, is an optional add-on on top of the ${PRICE}. Ask us for pricing.</span></p><p class="pc-x">{lp.si("vm", "info tile")}<span><b>AI receptionist add-on, priced by usage.</b> Anna, the voice agent that answers and places phone calls, uses credits, billed by usage on top of the ${PRICE}.</span></p></section>
 <section class="sx-sec"><div class="sx-head"><h2>One bill instead of these</h2><p>Add up what you pay for these today, then compare. <a href="/roi">Use the calculator</a>.</p></div><div class="rps">{rep}</div></section>
 <section class="sx-sec sx-faq"><h2>Pricing questions</h2><div class="faq">
-<details><summary>Who counts as a practitioner?</summary><p>Each clinician who sees patients and signs notes in {BRAND}.</p></details>
-<details><summary>Are there any hidden fees?</summary><p>No. There are no setup, migration or onboarding fees. Beyond the ${PRICE} per practitioner, you only pay for what you choose to add: the billing and revenue cycle management add-on, priced on request, voice AI credits, billed by usage, and card processing, billed per transaction through Stripe. See <a href="/platform/payments">patient payments</a>.</p></details>
+<details><summary>Who counts as a clinician?</summary><p>Each clinician who sees patients and signs notes in {BRAND}.</p></details>
+<details><summary>Which plan is right for my practice?</summary><p>Independent is for 1 to 5 clinicians at one location. Multi-site is for 6 or more clinicians or 2 or more locations, at the same ${PRICE} per clinician with no cap, so there is no penalty for adding sites. Enterprise is for health systems and large groups that need a custom contract and BAA, a dedicated success manager, an uptime SLA and integrations. <a href="/demo">Talk to us</a> about Enterprise pricing.</p></details>
+<details><summary>Can we run several locations in one account?</summary><p>Yes. Every location works in the same {BRAND} account, on one shared patient record, inbox and billing. Staff switch between locations or see all of them at once, each site's schedule shows its own clinicians, team members are assigned to the sites they work at, and the owner view puts every location's visits, revenue, no-shows and upcoming bookings side by side.</p></details>
+<details><summary>Are there any hidden fees?</summary><p>No. There are no setup, migration or onboarding fees. Beyond the ${PRICE} per clinician, you only pay for what you choose to add: the billing and revenue cycle management add-on, priced on request, voice AI credits, billed by usage, and card processing, billed per transaction through Stripe. See <a href="/platform/payments">patient payments</a>.</p></details>
 <details><summary>What happens after the free trial?</summary><p>You add a card to start, and nothing is charged until day 15. Cancel any time before then and you pay nothing.</p></details>
 <details><summary>How does the free data migration work?</summary><p>Our team exports your patients, charts, documents, balances and appointments from your current systems, maps them and imports them before go-live. There is no charge.</p></details>
 <details><summary>Is {BRAND} HIPAA compliant?</summary><p>Yes. {BRAND} is live and HIPAA compliant. We sign a BAA with every practice, and every workspace gets encrypted HIPAA-eligible hosting, role-based access with audit logs, and two-step sign-in.</p></details>
 <details><summary>Do I pay extra for the AI?</summary><p>Only for voice AI. The ambient scribe, AI coding suggestions, the assistant and the text and chat agents are part of the ${PRICE}. The voice agent that answers and places phone calls uses credits, billed by usage.</p></details>
 <details><summary>{E(HOME_FAQ[-1][0])}</summary><p>{E(HOME_FAQ[-1][1])}</p></details>
 </div></section>{ctaband("See what Arrow would cost your practice.")}'''
-    page("/pricing", f"EHR and practice software pricing | {BRAND}", body, f"The AI operating system for medical practices, ${PRICE} per practitioner per month: EHR and scribe, CRM, dispensing, finance and AI assistant. Billing available as an add-on. Free migration and a 14-day trial.", ld=[app_ld(BRAND, TAGLINE, "/pricing")], crumbs=[("Pricing", "/pricing")], priority=0.8)
+    page("/pricing", f"EHR and practice software pricing | {BRAND}", body, f"The AI operating system for medical practices, ${PRICE} per clinician per month: EHR and scribe, CRM, dispensing, finance and AI assistant. Billing available as an add-on. Free migration and a 14-day trial. Independent, Multi-site and Enterprise plans.", ld=[app_ld(BRAND, TAGLINE, "/pricing")], crumbs=[("Pricing", "/pricing")], priority=0.8)
 
 def switch_page():
     body = f'''<section class="sx-hero sx-hero-solo"><div class="sx-hc"><p class="sx-eye">Switching</p><h1 class="sx-h1">Switch EHRs for free. We do the work.</h1><p class="sx-sub">Our team moves your data and trains every role, at no cost.</p><p class="sx-btns"><a class="lbtn" href="/demo">Plan my migration{lp.ARROW}</a></p></div></section>
@@ -968,7 +995,7 @@ def llms_txt():
            f"{BRAND} (formerly ARIYA) is the AI operating system for independent medical practices: an AI-native EHR with an ambient AI scribe, billing and revenue cycle, "
            f"a patient CRM with a unified inbox and AI receptionist, e-prescribing and dispensing, patient payments, practice finances and an AI assistant, all on one patient record. "
            f"It serves {len(SPECIALTIES)} specialties, from solo clinicians to multi-location groups, insurance-based and cash-pay. "
-           f"It costs ${PRICE} per practitioner per month, with free data migration and a 14-day free trial.\n\n"
+           f"It costs ${PRICE} per clinician per month, with free data migration and a 14-day free trial.\n\n"
            f"## Key facts\n\n{facts}\n## Product\n\n{links(under('/platform'))}\n## Pricing, switching and trust\n\n{links(core)}\n"
            f"## Specialties\n\n{links(['/specialties'] + under('/specialties'))}\n## Comparisons\n\n{links(['/versus'] + under('/versus'))}\n"
            f"## Guides\n\n{links(['/blog'] + under('/blog'))}\n## Optional\n\n- [Blog RSS feed]({SITE}/blog/rss.xml)\n- [Sitemap]({SITE}/sitemap.xml)\n")
