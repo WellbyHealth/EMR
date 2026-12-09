@@ -57,7 +57,10 @@ def b_draft(title, text, btns=("Review and send", "Edit"), who="Drafted by Arrow
 
 def b_table(title, badge, cols, rows, num=(), tone="info"):
     th = "".join(f'<th{" class=n" if i in num else ""}>{E(c)}</th>' for i, c in enumerate(cols))
-    tr = "".join("<tr>" + "".join(f'<td{" class=n" if i in num else ""}>{_cell(c)}</td>' for i, c in enumerate(r)) + "</tr>" for r in rows)
+    act = {i for i in range(len(cols)) if all(isinstance(r[i], tuple) and r[i][0] == "btn" or r[i] == "" for r in rows) and any(isinstance(r[i], tuple) and r[i][0] == "btn" for r in rows)}
+    cls = lambda i: " ".join(x for x in ("n" if i in num else "", "sj-act" if i in act else "") if x)
+    th = "".join(f'<th{f" class=\"{cls(i)}\"" if cls(i) else ""}>{E(c)}</th>' for i, c in enumerate(cols))
+    tr = "".join("<tr>" + "".join(f'<td{f" class=\"{cls(i)}\"" if cls(i) else ""}>{_cell(c)}</td>' for i, c in enumerate(r)) + "</tr>" for r in rows)
     hd = f'<div class="sj-ch"><b>{E(title)}</b>{pill(badge, tone) if badge else ""}</div>' if title else ""
     return f'<div class="sj-card sj-tc">{hd}<table class="sj-tb" role="presentation"><thead><tr>{th}</tr></thead><tbody>{tr}</tbody></table></div>'
 
@@ -101,9 +104,12 @@ def b_thread(title, msgs, badge=""):
 def b_sched(cols, times, events, title="", badge=""):
     """Resource schedule. events: (col, start_row, rows, label, sub, tone)."""
     n = len(times)
-    head = "".join(f"<b>{E(c)}</b>" for c in cols)
+    # Phones show two columns: the first, and the one holding the event that needs attention.
+    alert = [c for c, r, s_, l, sub, tone in events if c and tone in ("o", "warn", "bad")]
+    keep = alert[0] if alert else 1
+    head = "".join(f'<b class="{"" if i in (0, keep) else "sj-x"}{" sj-k" if i == keep else ""}">{E(c)}</b>' for i, c in enumerate(cols))
     tl = "".join(f'<span style="grid-row:{i+2}">{E(t)}</span>' for i, t in enumerate(times))
-    ev = "".join(f'<div class="sj-ev k-{tone}" style="grid-column:{c+2};grid-row:{r+2}/span {s}"><b>{E(l)}</b><small>{E(sub)}</small></div>' for c, r, s, l, sub, tone in events)
+    ev = "".join(f'<div class="sj-ev k-{tone}{"" if c in (0, keep) else " sj-x"}{" sj-k" if c == keep else ""}" style="grid-column:{c+2};grid-row:{r+2}/span {s}"><b>{E(l)}</b><small>{E(sub)}</small></div>' for c, r, s, l, sub, tone in events)
     hd = f'<div class="sj-ch"><b>{E(title)}</b>{pill(badge, "ok") if badge else ""}</div>' if title else ""
     return (f'<div class="sj-card sj-tc">{hd}<div class="sj-cal" style="grid-template-columns:44px repeat({len(cols)},minmax(0,1fr));grid-template-rows:26px repeat({n},36px)">'
             f'<div class="sj-calh" style="grid-column:2/-1">{head}</div>{tl}{ev}</div></div>')
@@ -184,9 +190,9 @@ def section(s):
         lbl, ic, href = MODS[j["mod"]]
         tid, pid = f"sj-{slug}-t{i}", f"sj-{slug}-p{i}"
         on = i == 0
-        tabs += (f'<button type="button" role="tab" class="sj-tab" id="{tid}" aria-controls="{pid}" aria-selected="{"true" if on else "false"}"{"" if on else " tabindex=-1"}>'
+        tabs += (f'<button type="button" role="tab" class="sj-tab" style="--o:{2*i}" id="{tid}" aria-controls="{pid}" aria-selected="{"true" if on else "false"}"{"" if on else " tabindex=-1"}>'
                  f'<span class="sj-n">0{i+1}</span><span class="sj-tx"><span class="sj-tt">{E(j["t"])}</span><span class="sj-mod">{_ic(ic)}{E(lbl)}</span></span></button>')
-        panels += (f'<div class="sj-p" role="tabpanel" id="{pid}" aria-labelledby="{tid}"{"" if on else " hidden"}>'
+        panels += (f'<div class="sj-p" style="--o:{2*i+1}" role="tabpanel" id="{pid}" aria-labelledby="{tid}"{"" if on else " hidden"}>'
                    f'<p class="sj-copy">{E(j["p"])}</p>'
                    f'<div class="sj-stage">{land(d.get("land", 0) + i)}<div class="sj-frame" role="img" aria-label="{E(j["alt"])}">{screen(j["ui"], d["practice"], d["kind"], d.get("words", {}))}</div></div>'
                    f'<p class="sj-go"><a href="{href}">Explore {E(lbl)}{lp.ARROW}</a></p></div>')
