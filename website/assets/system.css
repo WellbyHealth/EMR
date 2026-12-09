@@ -100,3 +100,11 @@ main h2:not(.fh),body>section h2:not(.fh){letter-spacing:-.018em}
 @media (max-width:900px){.ft-w{padding:72px 20px 0}.ft-media{padding:28px 16px 24px;gap:14px;margin-bottom:28px;border-radius:18px}.ft-media .dv-ph{flex-basis:46%}.ft-media.ft-phones{padding:28px 16px 0}.ft-media.ft-two:not(.ft-phones) .dv-ph{flex-basis:30%;margin-left:-14%}}
 @media (max-width:640px){.ft-list{grid-template-columns:minmax(0,1fr)}}
 @media (prefers-reduced-motion:reduce){.ft-jump a,.ftm-c>a,.ft-i a{transition:none}}
+.sx-eye a,.sx-more a,.stk-p>a,.co-dl a,.ds-src h3 a{display:inline-flex;align-items:center;min-height:44px}
+.sx-eye a{margin:-12px 0}
+.sx-more a{margin:-10px 0}
+.stk-p>a{margin-top:4px;margin-bottom:-10px}
+.co-dl a{margin:-11px 0}
+.ds-src h3 a{margin-block:-8px}
+.vx-mr .vx-tl a{min-width:44px}
+.roi-adv summary{padding:10px 0;margin:-10px 0}
