@@ -2,6 +2,7 @@ import { sampleFeed } from "./bankfeed";
 import { NAMES, PET_NAMES, SPECIALTIES } from "./specialties";
 import { buildAsc } from "./asc";
 import { signatureName } from "./format";
+import { addExtras } from "./extras";
 import type {
   Appointment, BankAccount, Bill, BookingSource, Campaign, Claim, ClaimStatus, DispenseOrder, Message, Patient,
   LabOrder, LabResultLine, Payment, PracticeData, Prescription, Product, SpecialtyId, SpendTxn, Task, Thread, VisitNote,
@@ -480,5 +481,5 @@ export function generate(specialty: SpecialtyId): PracticeData {
   };
   if (specialty === "surgery-center") out.asc = buildAsc(out, r);
   out.bankTxns = sampleFeed(out);
-  return out;
+  return addExtras(out);
 }

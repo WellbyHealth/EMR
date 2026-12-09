@@ -6,6 +6,7 @@ import { uid } from "@/lib/format";
 import type { ReminderStep } from "@/lib/types";
 import { CHANNEL_ICON, channelLabel } from "./ui";
 import { Icon } from "./Icon";
+import { PracticeLogo } from "./PracticeLogo";
 
 const DEFAULTS: ReminderStep[] = [
   { id: "r1", name: "Booking confirmation", when: "booked", channel: "sms", on: true, body: "Hi {first}, you're booked at {practice} on {date} at {time}. Reply R to reschedule." },
@@ -67,7 +68,7 @@ export function Reminders() {
         <h2>Preview</h2>
         <p className="tiny muted" style={{ marginBottom: 10 }}>What {first} sees for a visit on Thu, Dec 10 at 10:30 AM</p>
         <div className="phone-prev" aria-label="Phone preview">
-          <div className="pp-top"><span className="b small">{data.practice}</span><span className="tiny muted">{cur ? channelLabel(cur.channel) : ""}</span></div>
+          <div className="pp-top"><PracticeLogo name={data.practice} size={36} /><span className="b small">{data.practice}</span><span className="tiny muted">{cur ? channelLabel(cur.channel) : ""}</span></div>
           <div className="pp-msgs">
             {ordered.filter((s) => s.on && s.channel === cur?.channel).map((s) => (
               <div key={s.id} className={`pp-bubble ${s.id === cur?.id ? "hl" : ""}`}><span className="tiny muted d-block">{whenLabel(s.when)}</span>{fill(s.body)}</div>

@@ -3,6 +3,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import { generate } from "./generate";
 import { sampleFeed } from "./bankfeed";
+import { addExtras } from "./extras";
 import { SPECIALTIES } from "./specialties";
 import type { PracticeData, SpecialtyId } from "./types";
 import { Wordmark } from "@/components/Brand";
@@ -49,7 +50,7 @@ function shiftDates<T>(v: T, ms: number): T {
 /** Practices saved before bank feeds existed get the sample statement lines that tie out to their data. */
 function withBank(d: PracticeData): PracticeData {
   if (!d.bankTxns) d.bankTxns = sampleFeed(d);
-  return d;
+  return addExtras(d);
 }
 
 function load(s: SpecialtyId): PracticeData {

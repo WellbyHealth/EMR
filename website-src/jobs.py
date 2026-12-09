@@ -6,6 +6,7 @@ Every job is grounded in a workflow the specialty page already lists (content.SP
 Screens hold fictional sample data only."""
 import html
 from brand import word_svg
+import practices
 from devices import land
 import lp
 
@@ -25,7 +26,7 @@ def _side(practice, kind, active, words):
     for grp, items in NAV:
         li = "".join(f'<li{" class=on" if k == active else ""}>{_ic(i)}<span>{E(words.get(k, w))}</span></li>' for k, w, i in items)
         out += f'<p class="sj-sg">{grp}</p><ul>{li}</ul>'
-    return f'<div class="sj-side">{word_svg("sj-wm")}<p class="sj-pr"><b>{E(practice)}</b><span>{E(kind)}</span></p>{out}</div>'
+    return f'<div class="sj-side">{word_svg("sj-wm")}<p class="sj-pr">{practices.mark(practice, "sj-pmk", 28)}<b>{E(practice)}</b><span>{E(kind)}</span></p>{out}</div>'
 
 def pill(text, tone=""):
     return f'<span class="sj-pl k-{tone}">{E(text)}</span>'
