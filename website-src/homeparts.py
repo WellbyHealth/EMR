@@ -38,16 +38,18 @@ def hero():
         f'<div class="hm-s{" on" if j == 0 else ""}" data-i="{j}">'
         f'{screen_img(scr, "web", "(max-width: 900px) 100vw, 900px", eager=(j == 0))}</div>'
         for j, (g, (name, line, scr)) in enumerate(flat))
+    # Dec 9 (Yaniv: "wait but now the portrait is gone"): the doctor portrait moved up beside the headline, as a third column.
     # Dec 9 (Yaniv): the portrait column became an iPhone 18 Pro showing the same module on the phone, so picking
     # "AI scribe" shows the scribe on the Mac window and the iPhone together. Decorative (the window carries the alt text).
     phones = "".join(
         f'<div class="hm-m{" on" if j == 0 else ""}" data-i="{j}">'
-        f'{screen_img(scr, "m", "(max-width: 900px) 30vw, 260px", eager=(j == 0))}</div>'
+        f'{screen_img(scr, "mh", "(max-width: 900px) 24vw, 320px", eager=(j == 0))}</div>'
         for j, (g, (name, line, scr)) in enumerate(flat))
     return f"""<section class="hq" data-hq><div class="hq-w">
 <div class="hq-top"><h1 class="hq-h1">{E(h1).replace(" for your ", "<br class=\"hq-br\"> for your ", 1)}</h1>
 <div class="hq-side"><p class="hq-cat">{E(POSITIONING)}{trio}</p><p class="hq-sub">{E(sub)}</p>
-<p class="hq-btn"><a class="fb fb-blue" href="/demo">Book a demo{ARROW}</a><a class="hq-link" href="/trial">Start 14-day free trial{ARROW}</a></p></div></div></div>
+<p class="hq-btn"><a class="fb fb-blue" href="/demo">Book a demo{ARROW}</a><a class="hq-link" href="/trial">Start 14-day free trial{ARROW}</a></p></div>
+<figure class="hq-pt"><img src="/img/home/doctor-800.webp" srcset="/img/home/doctor-480.webp 480w, /img/home/doctor-800.webp 800w, /img/home/doctor-1200.webp 1200w" sizes="(max-width: 900px) 1px, 240px" width="800" height="1067" alt="A doctor in a navy sweater and glasses, looking off to the side" fetchpriority="high"></figure></div></div>
 <div class="hq-stage" data-hm style="--n:{n}"><div class="hm">
 <div class="hm-side"><ol class="hm-groups" aria-label="Arrow's modules">{"".join(groups)}</ol></div>
 <div class="hm-dev"><div class="hm-win"><div class="hm-bar"><i></i><i></i><i></i><span>app.runonarrow.com</span></div>
