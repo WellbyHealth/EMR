@@ -6,7 +6,7 @@ import { useStore } from "@/lib/store";
 import { shortLink } from "@/lib/links";
 import { recordPayment } from "@/lib/ledger";
 import { SPECIALTIES } from "@/lib/specialties";
-import { ago, date, money, time, uid } from "@/lib/format";
+import { ago, date, money, signatureLine, time, uid } from "@/lib/format";
 import { Avatar, AiChip, CHANNEL_ICON, ChannelPill, EmptyState, StatusPill, channelLabel, label } from "@/components/ui";
 import { isToday } from "@/lib/format";
 import { Icon } from "@/components/Icon";
@@ -226,7 +226,7 @@ export default function PatientPage({ params }: { params: Promise<{ id: string }
                       {(n.addenda ?? []).map((a, k) => <div key={k} className="note-sec addendum"><h4>Addendum · {a.by} · {date(a.at, { month: "short", day: "numeric" })}, {time(a.at)}</h4><p className="small" style={{ whiteSpace: "pre-wrap" }}>{a.text}</p></div>)}
                       {n.signed ? (
                         <div className="stack" style={{ marginTop: 8 }}>
-                          <p className="tiny muted">{n.signedBy ? `Signed by ${n.signedBy}${n.signedAt ? `, ${date(n.signedAt, { month: "short", day: "numeric" })} ${time(n.signedAt)}` : ""}. ` : ""}Signed notes are locked. Corrections go in an addendum.</p>
+                          <p className="tiny muted">{n.signedBy ? `${signatureLine(n.signedBy, n.signedAt)}. ` : ""}Signed notes are locked. Corrections go in an addendum.</p>
                           <textarea className="in" rows={2} placeholder="Add an addendum" value={addText} onChange={(e) => setAddText(e.target.value)} aria-label="Addendum" />
                           <div><button className="btn sm" disabled={!addText.trim()} onClick={() => addAddendum(n.id)}>Add addendum</button></div>
                         </div>
