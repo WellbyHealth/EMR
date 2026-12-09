@@ -52,7 +52,9 @@ const only = process.argv[2] && process.argv[2] !== 'all' ? process.argv[2] : nu
       if (only && name!==only) continue;
       if (SKIP.includes(name)) continue;
       if (name==='surgery') await p.clock.setFixedTime(new Date('2026-12-03T10:20:00'));
-      try { await p.goto(B+path+(SPEC && name!=='surgery' ? (path.includes('?')?'&':'?')+'specialty='+SPEC : ''),{waitUntil:'networkidle'}); await p.waitForTimeout(800); if (act) await act(p); await hideDemo(p);
+      // The app now opens on the surgery center, so name the practice type every time: site shots stay on primary care unless SPEC says otherwise.
+      const spec = name==='surgery' || path.includes('specialty=') ? '' : (path.includes('?')?'&':'?')+'specialty='+(SPEC||'primary-care');
+      try { await p.goto(B+path+spec,{waitUntil:'networkidle'}); await p.waitForTimeout(800); if (act) await act(p); await hideDemo(p);
         await p.screenshot({path:`${OUT}/${name}${SPEC?'--'+SPEC:''}-${k}.png`}); } catch(e){ console.log('err',name,k,e.message.slice(0,120)); }
     }
     await ctx.close();

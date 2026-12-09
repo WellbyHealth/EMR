@@ -10,7 +10,11 @@ import { Wordmark } from "@/components/Brand";
 
 const VERSION = 11;
 const keyFor = (s: SpecialtyId) => `ariya:v${VERSION}:${s}`;
-const SPEC_KEY = `ariya:v${VERSION}:specialty`;
+/** The practice type someone picked (switcher or a ?specialty= link). Kept apart from the saved practices, so a
+ *  visitor who never picked one opens on the default, even if they looked around before the default changed. */
+const SPEC_KEY = "ariya:chosen-specialty";
+/** What a first-time visitor sees: the surgery center, the practice type Arrow leads with. */
+export const DEFAULT_SPECIALTY: SpecialtyId = "surgery-center";
 const SITE_KEY = `ariya:v${VERSION}:site`;
 
 interface Store {
@@ -93,11 +97,11 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => { latest.current = { data, specialty }; }, [data, specialty]);
 
   useEffect(() => {
-    let s: SpecialtyId = "primary-care";
+    let s: SpecialtyId = DEFAULT_SPECIALTY;
     try {
       const url = new URL(window.location.href).searchParams.get("specialty") as SpecialtyId | null;
       const saved = localStorage.getItem(SPEC_KEY) as SpecialtyId | null;
-      if (url && SPECIALTIES[url]) s = url;
+      if (url && SPECIALTIES[url]) { s = url; localStorage.setItem(SPEC_KEY, url); }
       else if (saved && SPECIALTIES[saved]) s = saved;
     } catch {}
     setSpec(s);
@@ -113,7 +117,6 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     const save = () => {
       try {
         localStorage.setItem(keyFor(specialty), JSON.stringify({ day: new Date().toDateString(), data }));
-        localStorage.setItem(SPEC_KEY, specialty);
       } catch {}
     };
     let pending = true;
@@ -138,6 +141,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   const setSpecialty = useCallback((s: SpecialtyId) => {
     const { data: d, specialty: cur } = latest.current;
     if (d && cur) try { localStorage.setItem(keyFor(cur), JSON.stringify({ day: new Date().toDateString(), data: d })); } catch {}
+    try { localStorage.setItem(SPEC_KEY, s); } catch {}
     setSpec(s);
     setData(load(s));
     setSite("all");
