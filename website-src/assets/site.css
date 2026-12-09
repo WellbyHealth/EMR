@@ -4766,3 +4766,15 @@ main .lbtn:hover,main .btn-cta:hover,.btn-cta:hover,.lbtn:hover,.fb-blue:hover{b
   .hq-hint{display:none}
 }
 @media (max-width:560px){.hq-panel{aspect-ratio:4/4.1}.hq-app{left:4%;right:-20%;top:9%}.hq-ph{right:3%;top:auto;bottom:-30%;width:30%}.hq-btn .fb{flex:1 1 100%;justify-content:center}}
+/* Dec 9: home "chart, claim, conversation". The sticky list-and-screen version above 900px; below it, each layer is its
+   own stacked block (headline, short line, its own screen), so only one of the two is ever shown. */
+.lyr-mob{display:none}
+@media (max-width:900px){
+  .stk-desk{display:none}
+  .lyr-mob{display:block}
+  .lyr-mob .lyr-t h3 b{font-size:34px}
+  .lyr-mob .lyr-t h3 span{font-size:19px}
+  .lyr-mob .lyr-i{padding-top:44px;margin-top:44px;border-top:1px solid var(--ariya-line)}
+  .lyr-mob .lyr-i:first-of-type{margin-top:40px}
+  .lyr-mob .lyr-t a{min-height:44px}
+}
