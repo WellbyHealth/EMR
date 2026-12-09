@@ -674,7 +674,7 @@ document.querySelectorAll('[data-agents]').forEach(el => {
     for (var k = 0; k < voices.length; k++) if (voices[k] !== avoid) return voices[k];
     return null;
   }
-  var st = { sel: 0, i: 0, sec: 0, state: 'ready', token: 0, timer: 0, tick: 0, reached: {} };
+  var st = { sel: 0, i: 0, sec: 0, state: 'ready', token: 0, timer: 0, tick: 0, cue: 0, pos: 0, reached: {} };
   function cls(){ root.classList.toggle('live', st.state === 'live' || st.state === 'paused'); root.classList.toggle('paused', st.state === 'paused'); }
   function label(){
     var t = { ready: 'Play call', live: 'Pause', paused: 'Resume', ended: 'Play again' }[st.state];
@@ -683,10 +683,10 @@ document.querySelectorAll('[data-agents]').forEach(el => {
     cls();
   }
   function initials(n){ return n.split(' ').slice(0, 2).map(function(w){ return w[0]; }).join(''); }
-  function stopAudio(){ st.token++; clearTimeout(st.timer); if (synth) synth.cancel(); if (st.audio) { st.audio.pause(); st.audio = null; } root.classList.remove('talk', 'who-a', 'who-p'); }
+  function stopAudio(){ st.token++; clearTimeout(st.timer); clearInterval(st.cue); if (synth) synth.cancel(); if (st.audio) { if (st.audio.mix) st.pos = st.audio.currentTime; st.audio.pause(); st.audio = null; } root.classList.remove('talk', 'who-a', 'who-p'); }
   function load(i){
     stopAudio(); clearInterval(st.tick);
-    var c = CALLS[i]; st.sel = i; st.i = 0; st.sec = 0; st.reached = {}; st.state = 'ready';
+    var c = CALLS[i]; st.sel = i; st.i = 0; st.sec = 0; st.pos = 0; st.reached = {}; st.state = 'ready';
     items.forEach(function(b, k){ b.classList.toggle('on', k === i); b.setAttribute('aria-pressed', String(k === i)); });
     q('[data-who]').textContent = c.who; q('.ac-av-l').textContent = initials(c.who);
     q('[data-st]').textContent = 'Incoming call, ' + c.time; q('[data-tm]').textContent = '0:00';
@@ -728,34 +728,64 @@ document.querySelectorAll('[data-agents]').forEach(el => {
     root.classList.add('talk'); synth.speak(u);
     st.timer = setTimeout(end, ms * 2.2 + 1500); // in case a browser never fires onend
   }
-  function next(){
-    var lines = CALLS[st.sel].lines;
-    if (st.i >= lines.length) { finish(); return; }
-    var line = lines[st.i], li = document.createElement('li');
+  function show(line){
+    var li = document.createElement('li');
     var h = tx.querySelector('.ac-hint'); if (h) h.remove();
     li.className = line[0]; li.textContent = line[2]; tx.appendChild(li); while (tx.children.length > 6) tx.removeChild(tx.firstChild);
     // A call where Anna texts a link: the phone shows the page the caller opened, with the call as captions over it.
     if (line[5]) root.setAttribute('data-cc', line[5]);
     if (line[0] !== 'f' && q('[data-capt]')) { q('[data-capw]').textContent = line[0] === 'a' ? 'Anna' : CALLS[st.sel].who.split(' ')[0]; q('[data-capt]').textContent = line[2]; root.classList.add('cap-on'); }
     mark(line[1]); if (line[3]) root.classList.add('booked');
+    root.classList.toggle('who-a', line[0] === 'a'); root.classList.toggle('who-p', line[0] === 'p');
+  }
+  function next(){
+    var lines = CALLS[st.sel].lines;
+    if (st.i >= lines.length) { finish(); return; }
+    var line = lines[st.i]; show(line);
     st.i++; say(line, next);
+  }
+  // A recorded call is one file of the whole conversation (Dec 9): each line shows when the audio reaches its cue
+  // (line[6], seconds), so the bubbles and steps keep pace with the voices. Sound off just mutes it, so the captions
+  // keep the same timing. If the file can't play, the call carries on line by line from where it got to.
+  function playMix(){
+    var c = CALLS[st.sel], lines = c.lines, tok = st.token, a = new Audio(c.mix), at = st.pos;
+    a.mix = true; a.muted = !sound; st.audio = a;
+    var fail = function(){ if (tok !== st.token) return; clearInterval(st.cue); st.audio = null; c.mix = ''; st.pos = 0; root.classList.remove('talk'); next(); };
+    var rest = function(){
+      if (tok !== st.token) return;
+      if (st.i >= lines.length) { finish(); return; }
+      var l = lines[st.i]; show(l); st.i++; root.classList.remove('talk'); st.timer = setTimeout(rest, 1300);
+    };
+    a.onerror = fail;
+    a.onended = function(){ if (tok !== st.token) return; clearInterval(st.cue); st.audio = null; st.pos = 0; root.classList.remove('talk', 'who-a', 'who-p'); st.timer = setTimeout(rest, 500); };
+    if (at) a.addEventListener('loadedmetadata', function(){ try { a.currentTime = at; } catch (e) {} }, { once: true });
+    root.classList.add('talk'); a.play().catch(fail);
+    clearInterval(st.cue);
+    st.cue = setInterval(function(){
+      if (tok !== st.token) { clearInterval(st.cue); return; }
+      var t = a.currentTime;
+      while (st.i < lines.length && lines[st.i][0] !== 'f' && lines[st.i][6] != null && t >= lines[st.i][6] - 0.08) { show(lines[st.i]); st.i++; }
+    }, 80);
   }
   function play(){
     if (st.state === 'live') { st.state = 'paused'; stopAudio(); label(); return; }
     if (st.state === 'ended') load(st.sel);
-    if (st.state === 'paused') { st.i = Math.max(0, st.i - 1); if (tx.lastChild) tx.removeChild(tx.lastChild); }
+    var mixed = !!CALLS[st.sel].mix;
+    if (st.state === 'paused' && !mixed) { st.i = Math.max(0, st.i - 1); if (tx.lastChild) tx.removeChild(tx.lastChild); }
     if (synth) synth.cancel();
     document.dispatchEvent(new CustomEvent('arrow:play', { detail: root })); // only one sample plays at a time
     st.state = 'live'; label();
     clearInterval(st.tick); st.tick = setInterval(function(){ if (st.state === 'live') q('[data-tm]').textContent = Math.floor(++st.sec / 60) + ':' + ('0' + st.sec % 60).slice(-2); }, 1000);
-    next();
+    var nl = CALLS[st.sel].lines[st.i];
+    if (mixed && nl && nl[0] !== 'f') playMix(); else next(); // after the recording ends, only the filed note is left
   }
   playB.addEventListener('click', play);
   q('.ac-rs').addEventListener('click', function(){ load(st.sel); play(); });
   items.forEach(function(b, k){ b.addEventListener('click', function(){ load(k); play(); }); });
-  if (!synth && !CALLS.some(function(c){ return c.lines.some(function(l){ return l[4]; }); })) { sndB.disabled = true; sndB.setAttribute('aria-pressed', 'false'); sndB.querySelector('span').textContent = 'Captions only'; }
+  if (!synth && !CALLS.some(function(c){ return c.mix || c.lines.some(function(l){ return l[4]; }); })) { sndB.disabled = true; sndB.setAttribute('aria-pressed', 'false'); sndB.querySelector('span').textContent = 'Captions only'; }
   sndB.addEventListener('click', function(){
     sound = !sound; sndB.setAttribute('aria-pressed', String(sound)); sndB.querySelector('span').textContent = sound ? 'Sound on' : 'Sound off';
+    if (st.audio && st.audio.mix) { st.audio.muted = !sound; return; } // a recorded call keeps playing, muted, so the captions keep time
     if (!sound) { if (synth) synth.cancel(); if (st.audio) st.audio.pause(); } // the line's own timer carries on with captions only
   });
   function hold(){ if (st.state === 'live') { st.state = 'paused'; stopAudio(); label(); } }
