@@ -265,7 +265,7 @@ const alertBox = (form, text) => { let p = form.querySelector('.form-err'); if (
 addEventListener('keydown', e => {
   if (e.key !== 'd' && e.key !== 'D' || e.metaKey || e.ctrlKey || e.altKey) return;
   if (!document.querySelector('.kchip') || e.target.closest('input,textarea,select,[contenteditable]')) return;
-  location.href = '/demo';
+  if (window.ARROW_BOOK) { e.preventDefault(); ARROW_BOOK.open(); } else location.href = '/demo';
 });
 
 // Hero demo video: respect reduced motion (show the poster frame instead of the loop).
