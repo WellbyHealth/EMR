@@ -82,7 +82,7 @@ def build(g):
 <div class="formcard"><h3>1. Your practice</h3><div class="fgrid" style="margin-top:18px">
 <div class="field"><label for="r-prov">Providers</label><input id="r-prov" type="number" min="1" value="3"></div>
 <div class="field"><label for="r-staff">Admin and front-desk staff</label><input id="r-staff" type="number" min="0" value="3"></div>
-<div class="field full"><label for="r-plan">{BRAND} price per practitioner, per month</label><input id="r-plan" type="number" value="149" readonly></div></div></div>
+<div class="field full"><label for="r-plan">{BRAND} price per clinician, per month</label><input id="r-plan" type="number" value="249" readonly></div></div></div>
 <div class="formcard"><h3>2. Tools you'd replace</h3><p class="muted small" style="margin-top:6px">Typical costs are filled in. Edit them to match your bills, and untick anything you'd keep.</p><div class="roi-tools">{tools}</div></div>
 <div class="formcard"><h3>3. Time</h3><div class="fgrid" style="margin-top:18px">
 <div class="field"><label for="r-chart">After-hours charting per provider (hours/week)</label><input id="r-chart" type="number" min="0" step="0.5" value="4"></div>
@@ -161,18 +161,18 @@ def build(g):
           ("Medical necessity and intent", "CMS", "The record supports the medical necessity of what was billed, and orders show the intent to order.",
            "Billing starts only from a signed note. Each billed service is linked to a diagnosis, insurance visits need at least one ICD-10 code, and orders are written into the signed note.", "Built"),
           ("Required note elements", "EMR guidelines and CMS", "Each note type contains the elements that regulations and payers require.",
-           "Signing is blocked while any section is empty or the plan is missing. Templates cover SOAP visits, annual physicals, phone calls, procedures (with consent) and telehealth. Inpatient note types such as discharge summaries and pre-anesthesia notes aren't templated, because Arrow is built for outpatient practices.", "Partly"),
+           "Signing is blocked while any section is empty or the plan is missing. Templates cover SOAP and APSO visits, annual physicals, phone calls, procedures (with consent), telehealth, BIRP and DAP for behavioral health, and SBAR for handoffs. Inpatient note types such as discharge summaries and pre-anesthesia notes aren't templated, because Arrow is built for outpatient practices.", "Partly"),
           ("Supervisor review of trainee notes", "EMR guidelines", "Trainee notes are reviewed and cosigned, with the attending's statement at the top.",
-           "Not built yet. Arrow doesn't have a resident or student cosign workflow, so we don't recommend it for teaching services today.", "Not yet"),
+           "A resident or student can write the note under their attending. It shows on the attending's Today list, the attending's attestation goes at the top of the note, and nothing is final or billed until they cosign.", "Built"),
           ("Problem list reconciled at handoff", "EMR guidelines", "The problem list is reconciled when a patient is transferred or handed off.",
-           "Arrow keeps a problem list on every chart, but it doesn't prompt a reconciliation at transfer or handoff yet.", "Not yet")]
+           "An SBAR handoff or transfer note can't be signed until each problem is confirmed as active, chronic or resolved. The chart then shows when the list was reconciled, and by whom.", "Built")]
     tone = {"Built": "g", "Partly": "y", "Not yet": "t"}
     built = sum(1 for r in ds if r[4] == "Built")
     src_cards = "".join(f'<div class="wcard ds-src"><span class="ptag">Source</span><h3 class="h4"><a href="{u}" rel="noopener" target="_blank">{E(t)}</a></h3><p class="ds-by">{E(by)}</p><p>{E(d)}</p></div>' for t, by, u, d in ds_src)
     rows = "".join(f'''<li class="ds-row"><div class="ds-g"><span class="pill {tone[st]}">{E(st)}</span><h3 class="h4">{E(t)}</h3><p class="ds-says"><b>{E(src)}:</b> {E(says)}</p></div><p class="ds-arrow">{E(how)}</p></li>''' for t, src, says, how, st in ds)
     body = head("Notes that hold up to review", f"{BRAND}'s chart is built to follow two published guides to EMR documentation: the Guidelines for Effective Use of the EMR hosted by the AAMC, and the CMS guide to medical record documentation. Here is how each guideline maps to {BRAND}, including the ones we don't meet yet.", [("Security", "/security"), ("Documentation standards", "/documentation-standards")]) + f'''
 <section class="band"><div class="wrap"><div class="grid g2">{src_cards}</div></div></section>
-<section class="band cream"><div class="wrap" style="max-width:1000px"><div class="shead"><h2>Guideline by guideline</h2><p class="lead">{built} of {len(ds)} are built into {BRAND} today. The rest are listed so you know before you sign up.</p></div>
+<section class="band cream"><div class="wrap" style="max-width:1000px"><div class="shead"><h2>Guideline by guideline</h2><p class="lead">{built} of {len(ds)} are fully built into {BRAND} today. Anything only partly built is marked, so you know before you sign up.</p></div>
 <ol class="ds-list">{rows}</ol></div></section>
 <section class="band"><div class="wrap" style="max-width:860px"><h2>What this page is, and isn't</h2><p class="lead" style="margin-top:14px">These guidelines describe how clinicians should document. The note is still yours: {BRAND} is designed to make the guideline the easy path, and you review and sign everything. The AAMC, UC Davis Health and CMS have not reviewed, certified or endorsed {BRAND}. This page isn't legal or billing advice, so check your payers' and your state's rules too.</p>
 <p class="lead" style="margin-top:14px">See also <a href="/security">Security and HIPAA</a> for how patient data is protected.</p></div></section>{ctaband()}'''
@@ -200,7 +200,7 @@ def build(g):
 def chat_kb(BRAND, CATEGORIES, SPECIALTIES, POSTS):
     """Knowledge base for the on-site assistant: [keywords, answer, links]."""
     kb = [
-        (["price", "pricing", "cost", "how much", "plan", "expensive"], f"$149 per practitioner, per month, for the platform. Billing and revenue cycle management is an optional add-on, and voice AI is billed by usage in credits. Data migration is free and there's a 14-day free trial.", [("See pricing", "/pricing"), ("ROI calculator", "/roi")]),
+        (["price", "pricing", "cost", "how much", "plan", "expensive"], f"$249 per clinician, per month, for the platform, the same price for a solo practice or a multi-site group, with custom Enterprise pricing for large organizations. Billing and revenue cycle management is an optional add-on, and voice AI is billed by usage in credits. Data migration is free and there's a 14-day free trial.", [("See pricing", "/pricing"), ("ROI calculator", "/roi")]),
         (["trial", "free trial", "try it", "sign up", "signup"], "You can start a self-serve 14-day free trial. A card is required to start, but nothing is charged for 14 days and you can cancel any time. Your workspace comes with sample patients so you can explore everything.", [("Start 14-day free trial", "/trial"), ("Try the demo now", "/try")]),
         (["demo", "walkthrough", "talk to", "sales", "meeting", "call me"], "A live walkthrough is 30 minutes with a product expert, on your own workflows. I can take your details here, or you can pick a time on the booking page.", [("Pick a time", "/demo")]),
         (["migrat", "switch", "move my data", "import", "change ehr", "current ehr"], "Switching is free. We export, map and import your patients, charts, documents, balances and appointments, then train your team before go-live. Most small practices switch within a few weeks.", [("How switching works", "/switch"), ("Migration guide", "/blog/switching-ehr-data-migration-plan")]),

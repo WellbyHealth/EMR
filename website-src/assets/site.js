@@ -557,7 +557,7 @@ document.querySelectorAll('[data-agents]').forEach(el => {
   });
 })();
 
-// Pricing calculator card: practitioner stepper, live total and line item.
+// Pricing calculator card: clinician stepper, live total and line item.
 (() => {
   const c = document.getElementById('calc');
   if (!c) return;
@@ -566,7 +566,8 @@ document.querySelectorAll('[data-agents]').forEach(el => {
   const calc = () => {
     c.querySelector('#pc-n').textContent = k;
     c.querySelector('#pc-tot').textContent = c.querySelector('#pc-sub').textContent = fmt(k * price);
-    c.querySelector('#pc-line').textContent = `${fmt(price)} × ${k} practitioner${k === 1 ? '' : 's'}`;
+    c.querySelector('#pc-line').textContent = `${fmt(price)} × ${k} clinician${k === 1 ? '' : 's'}`;
+    const pl = c.querySelector('#pc-plan'); if (pl) pl.textContent = k <= 5 ? 'Independent' : 'Multi-site';
   };
   c.querySelectorAll('.pc-step button').forEach(b => b.addEventListener('click', () => { k = Math.min(50, Math.max(1, k + +b.dataset.d)); calc(); }));
   calc();
@@ -1245,13 +1246,19 @@ document.querySelectorAll('[data-agents]').forEach(el => {
   var st=hq.querySelector('.hq-stage'),row=hq.querySelector('.hq-row'),pan=hq.querySelector('.hq-panel'),app=hq.querySelector('.hq-app'),
     scr=hq.querySelector('.hq-scr'),z=hq.querySelector('.hq-z'),spot=hq.querySelector('.hq-spot'),ol=hq.querySelector('.hq-steps'),
     items=[].slice.call(ol.children),hdr=document.querySelector('.hdr'),raf=0,on=false,geo={},cur=-2,STEP=.7,LEAD=.5,scs=[].slice.call(hq.querySelectorAll('.hq-s'));
-  function measure(){var wide=innerWidth>900&&innerWidth>innerHeight*1.15;if(wide!==on){on=wide;document.documentElement.classList.toggle('hqj',on);}
+  function off(){on=false;document.documentElement.classList.remove('hqj');hq.classList.remove('hq-walk');['--p','--s','--tx','--rh','--run','--cx','--cy','--cw'].forEach(function(k){hq.style.removeProperty(k);});z.style.transform='';}
+  function ok(n){return typeof n==='number'&&isFinite(n);}
+  function measure(){try{measure1();}catch(e){off();}}
+  function measure1(){var wide=innerWidth>900&&innerHeight>300&&innerWidth>innerHeight*1.15&&row.offsetHeight>0&&pan.offsetWidth>0;if(wide!==on){on=wide;document.documentElement.classList.toggle('hqj',on);}
     if(!on){hq.style.removeProperty('--p');focus(-1,true);return;}
-    var rh=row.offsetHeight,s=Math.min(row.offsetWidth/pan.offsetWidth,(innerHeight-(hdr?hdr.offsetHeight:72)-40)/rh);s=Math.max(1,s);
+    var rh=row.offsetHeight,s=Math.min(row.offsetWidth/pan.offsetWidth,(innerHeight-(hdr?hdr.offsetHeight:72)-40)/rh);s=Math.max(1,s);if(!ok(s)||!ok(rh)){off();return;}
     hq.style.setProperty('--rh',rh+'px');hq.style.setProperty('--s',s.toFixed(3));hq.style.setProperty('--tx',Math.max(0,(row.offsetWidth-pan.offsetWidth*s)/2).toFixed(1)+'px');hq.style.setProperty('--hdr',(hdr?hdr.offsetHeight:72)+'px');
     geo={run:innerHeight*.45,step:innerHeight*STEP};
     hq.style.setProperty('--run',Math.round(geo.run+geo.step*(items.length+LEAD+.4))+'px');
     cur=-2;tick();}
+  // the zoomed steps need more pixels than the page load does: swap in the 4800px screens once the walkthrough starts
+  var hi=false;function sharpen(){if(hi)return;hi=true;[].forEach.call(hq.querySelectorAll('.hq-z img[data-hi]'),function(im){var n=new Image();n.decoding='async';
+    n.onload=function(){im.removeAttribute('srcset');im.removeAttribute('sizes');im.src=n.src;};n.src=im.getAttribute('data-hi');});}
   function focus(i,force){if(i===cur&&!force)return;cur=i;
     items.forEach(function(li,j){li.classList.toggle('on',j===i);});hq.classList.toggle('hq-walk',i>=0);
     var v=i<0?scs[0].getAttribute('data-v'):items[i].getAttribute('data-v');scs.forEach(function(el){el.classList.toggle('on',el.getAttribute('data-v')===v);});
@@ -1259,7 +1266,7 @@ document.querySelectorAll('[data-agents]').forEach(el => {
     var r=items[i].getAttribute('data-r').split(' ').map(Number),W=scr.offsetWidth,H=scr.offsetHeight,
       V=Math.min(H,pan.offsetHeight-app.offsetTop-scr.offsetTop),
       x0=r[0]/100*W,y0=r[1]/100*H,rw=(r[2]-r[0])/100*W,rhh=(r[3]-r[1])/100*H,cx=x0+rw/2,cy=y0+rhh/2,
-      right=cx<W/2,k=Math.max(1,Math.min(.52*W/rw,.82*V/rhh,2.4)),
+      right=cx<W/2,k=Math.max(1,Math.min(.52*W/rw,.82*V/rhh,2)),
       tx=(right?.37:.63)*W-k*cx,ty=V/2-k*cy;
     tx=Math.min(0,Math.max(W-k*W,tx));ty=Math.min(0,Math.max(Math.min(0,V-k*H),ty));
     z.style.transform='translate('+tx.toFixed(1)+'px,'+ty.toFixed(1)+'px) scale('+k.toFixed(3)+')';
@@ -1270,11 +1277,15 @@ document.querySelectorAll('[data-agents]').forEach(el => {
       cw=Math.min(360,aw.width*.3),gap=aw.width*.035,left=right?aw.right-gap-cw:aw.left+gap;
     hq.style.setProperty('--cx',(left-ow.left).toFixed(1)+'px');hq.style.setProperty('--cw',cw.toFixed(0)+'px');
     hq.style.setProperty('--cy',((top+vis)/2-ow.top).toFixed(1)+'px');}
-  function tick(){raf=0;if(!on)return;var r=st.getBoundingClientRect(),top=(hdr?hdr.offsetHeight:72)+12,d=top-r.top;
-    var p=Math.min(1,Math.max(0,d/geo.run));hq.style.setProperty('--p',p.toFixed(3));
-    var w=(d-geo.run)/geo.step-LEAD;focus(p<1||w<0?-1:Math.min(items.length-1,Math.floor(w)));}
+  function tick(){raf=0;if(!on)return;try{tick1();}catch(e){off();}}
+  function tick1(){var r=st.getBoundingClientRect(),top=(hdr?hdr.offsetHeight:72)+12,d=top-r.top;
+    var p=geo.run>0?Math.min(1,Math.max(0,d/geo.run)):0;if(!ok(p))p=0;if(p>0)sharpen();hq.style.setProperty('--p',p.toFixed(3));
+    var w=geo.step>0?(d-geo.run)/geo.step-LEAD:-1;if(!ok(w))w=-1;focus(p<1||w<0?-1:Math.min(items.length-1,Math.floor(w)));}
   addEventListener('scroll',function(){if(!raf)raf=requestAnimationFrame(tick);},{passive:true});
-  addEventListener('resize',function(){requestAnimationFrame(measure);});measure();})();
+  addEventListener('resize',function(){requestAnimationFrame(measure);});
+  // Safari can run this before the window has its real size (a preloaded or restored tab), so measure again once it does
+  addEventListener('load',measure);addEventListener('pageshow',measure);document.addEventListener('visibilitychange',function(){if(!document.hidden)measure();});
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(measure);measure();})();
 
 /* Tap to Pay on iPhone (tap.py): the four screens play in turn while the section is on screen; the steps jump to one.
    With reduced motion nothing plays by itself and the screens switch without animation. */

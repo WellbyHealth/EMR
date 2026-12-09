@@ -4,7 +4,7 @@ import { rateLimit } from "@/lib/ratelimit";
 
 export const runtime = "nodejs";
 
-// Starts Stripe Checkout for the Arrow plan: N practitioners x $149/month, 14-day free trial.
+// Starts Stripe Checkout for the Arrow plan: N practitioners x $249/month, 14-day free trial.
 export async function POST(request: Request) {
   const s = billingStripe();
   if (!s) return NextResponse.json({ ok: false, ...billingStatus() }, { status: 400 });

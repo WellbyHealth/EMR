@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useStore } from "@/lib/store";
+import { siteProviders } from "@/lib/extras";
 import { shortLink } from "@/lib/links";
 import { useQuery } from "@/lib/useQuery";
 import { openSlots, mins, sameDay, type Slot } from "@/lib/slots";
@@ -21,7 +22,10 @@ const START = 8 * 60, END = 17 * 60, PX = 1.6;
 const px = (n: number) => `calc(${n}px * var(--cal-scale, 1))`;
 
 export default function Schedule() {
-  const { data, update, toast } = useStore();
+  const { data, update, toast, site } = useStore();
+  const provs = siteProviders(data, site);
+  const here = new Set(provs.map((p) => p.id));
+  const siteName = site === "all" ? "" : data.locations?.find((l) => l.id === site)?.name ?? "";
   const bookFor = useQuery("book");
   const [tab, setTab] = useState<"calendar" | "agents" | "reminders">("calendar");
   const qTab = useQuery("tab");
@@ -34,8 +38,9 @@ export default function Schedule() {
   useEffect(() => { if (bookFor) setBook({ patientId: bookFor }); }, [bookFor]);
 
   const pt = (id: string) => data.patients.find((p) => p.id === id)!;
-  const appts = data.appointments.filter((a) => sameDay(a.start, day) && a.status !== "cancelled");
-  const slots = useMemo(() => openSlots(data, day, 1, 30), [data, day]);
+  const appts = data.appointments.filter((a) => sameDay(a.start, day) && a.status !== "cancelled" && here.has(a.providerId));
+  const allSlots = useMemo(() => openSlots(data, day, 1, 30), [data, day]);
+  const slots = allSlots.filter((s) => here.has(s.providerId));
   const nowM = new Date().getHours() * 60 + new Date().getMinutes();
   const isTodayView = sameDay(new Date().toISOString(), day);
   const shift = (n: number) => setDay((d) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; });
@@ -74,19 +79,19 @@ export default function Schedule() {
               </label>
             </div>
             <div className="row wrap small muted cal-legend">
-              <span>{appts.length} booked · {slots.length} open 30-min slots</span>
+              <span>{siteName && <>{siteName} · </>}{appts.length} booked · {slots.length} open 30-min slots</span>
               <span className="lg-i"><i style={{ background: "var(--cream)" }} />Upcoming</span>
               <span className="lg-i"><i style={{ background: "var(--paper)", boxShadow: "inset 0 0 0 1px var(--line2)" }} />Done</span>
               <span className="lg-i"><i style={{ background: "var(--bad2)" }} />No-show</span>
             </div>
           </div>
-          <div className="cal" tabIndex={0} role="region" aria-label="Day schedule by provider" style={{ ["--cols" as string]: data.providers.length }}>
+          <div className="cal" tabIndex={0} role="region" aria-label="Day schedule by provider" style={{ ["--cols" as string]: provs.length }}>
             <div className="hd" style={{ borderLeft: 0 }} />
-            {data.providers.map((p) => <div key={p.id} className="hd hd-prov"><ClinicianAvatar name={p.name} color={p.color} /><span><span className="d-block">{p.name}</span><span className="tiny muted d-block" style={{ fontWeight: 400 }}>{p.role}</span></span></div>)}
+            {provs.map((p) => <div key={p.id} className="hd hd-prov"><ClinicianAvatar name={p.name} color={p.color} /><span><span className="d-block">{p.name}</span><span className="tiny muted d-block" style={{ fontWeight: 400 }}>{p.role}</span></span></div>)}
             <div className="hrs" style={{ height: px((END - START) * PX) }}>
               {Array.from({ length: (END - START) / 60 }, (_, i) => <div key={i} className="hl" style={{ top: px(i * 60 * PX), borderTop: 0, paddingLeft: 8 }}>{((8 + i - 1) % 12) + 1}{8 + i < 12 ? "a" : "p"}</div>)}
             </div>
-            {data.providers.map((p) => (
+            {provs.map((p) => (
               <div key={p.id} className="lane" style={{ height: px((END - START) * PX) }}>
                 {Array.from({ length: (END - START) / 60 }, (_, i) => <div key={i} className="hl" style={{ top: px(i * 60 * PX) }} />)}
                 {slots.filter((s) => s.providerId === p.id).map((s) => (

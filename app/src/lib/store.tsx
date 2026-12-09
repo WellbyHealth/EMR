@@ -11,11 +11,15 @@ import { Wordmark } from "@/components/Brand";
 const VERSION = 11;
 const keyFor = (s: SpecialtyId) => `ariya:v${VERSION}:${s}`;
 const SPEC_KEY = `ariya:v${VERSION}:specialty`;
+const SITE_KEY = `ariya:v${VERSION}:site`;
 
 interface Store {
   data: PracticeData;
   specialty: SpecialtyId;
   setSpecialty: (s: SpecialtyId) => void;
+  /** The location being looked at, or "all" for every site at once. */
+  site: string;
+  setSite: (id: string) => void;
   update: (fn: (draft: PracticeData) => void) => void;
   reset: () => void;
   askOpen: boolean;
@@ -79,6 +83,7 @@ function load(s: SpecialtyId): PracticeData {
 export function StoreProvider({ children }: { children: React.ReactNode }) {
   const [specialty, setSpec] = useState<SpecialtyId | null>(null);
   const [data, setData] = useState<PracticeData | null>(null);
+  const [site, setSiteState] = useState("all");
   const [askOpen, setAskOpen] = useState(false);
   const [askSeed, setAskSeed] = useState("");
   const [toastMsg, setToastMsg] = useState("");
@@ -97,7 +102,9 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     } catch {}
     setSpec(s);
     setData(load(s));
+    try { setSiteState(localStorage.getItem(SITE_KEY) || "all"); } catch {}
   }, []);
+  const setSite = useCallback((id: string) => { setSiteState(id); try { localStorage.setItem(SITE_KEY, id); } catch {} }, []);
 
   // Save at most a few times a second (typing in a note or reply shouldn't rewrite the whole practice on every
   // keystroke), and flush right away when the tab is hidden or closed.
@@ -133,7 +140,8 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     if (d && cur) try { localStorage.setItem(keyFor(cur), JSON.stringify({ day: new Date().toDateString(), data: d })); } catch {}
     setSpec(s);
     setData(load(s));
-  }, []);
+    setSite("all");
+  }, [setSite]);
 
   const update = useCallback((fn: (d: PracticeData) => void) => {
     setData((prev) => {
@@ -168,8 +176,8 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const value = useMemo(
-    () => (data && specialty ? { data, specialty, setSpecialty, update, reset, askOpen, setAskOpen, askSeed, ask, toast, toastMsg, toastAction, dismissToast } : null),
-    [data, specialty, setSpecialty, update, reset, askOpen, askSeed, ask, toast, toastMsg, toastAction, dismissToast],
+    () => (data && specialty ? { data, specialty, setSpecialty, site: data.locations?.some((l) => l.id === site) ? site : "all", setSite, update, reset, askOpen, setAskOpen, askSeed, ask, toast, toastMsg, toastAction, dismissToast } : null),
+    [data, specialty, setSpecialty, site, setSite, update, reset, askOpen, askSeed, ask, toast, toastMsg, toastAction, dismissToast],
   );
 
   if (!value) {

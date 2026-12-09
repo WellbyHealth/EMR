@@ -4248,7 +4248,7 @@ box-shadow:0 0 0 1px rgba(18,55,105,.08),0 30px 70px -24px rgba(26,40,90,.45)}
 .hq-z img,.hq-ph img{display:block;width:100%;height:auto}
 .hq-z{position:relative}.hq-s{transition:opacity .6s}.hq-s+.hq-s{position:absolute;inset:0}.hq-s:not(.on){opacity:0}
 .hq-spot{position:absolute;left:0;top:0;width:0;height:0;border-radius:14px;pointer-events:none;opacity:0;
-box-shadow:0 0 0 1px rgba(62,91,216,.18),0 0 0 200vmax rgba(244,246,250,.66);
+box-shadow:0 0 0 1px rgba(62,91,216,.18),0 0 0 1600px rgba(244,246,250,.66);
 transition:opacity .5s,left .9s cubic-bezier(.32,.72,0,1),top .9s cubic-bezier(.32,.72,0,1),width .9s cubic-bezier(.32,.72,0,1),height .9s cubic-bezier(.32,.72,0,1)}
 .hq-ph{position:absolute;right:3.5%;top:30%;width:17%;filter:drop-shadow(0 24px 30px rgba(26,40,90,.32));transition:opacity .5s,transform .7s cubic-bezier(.32,.72,0,1)}
 .hq-row{position:relative}
@@ -4272,7 +4272,7 @@ overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
 .hqj .hq-steps{position:absolute;z-index:3;left:var(--cx,0);top:var(--cy,50%);width:var(--cw,340px);display:grid;grid-auto-flow:row;overflow:visible;padding:0;
 transform:translateY(-50%);pointer-events:none;opacity:0;transition:opacity .4s}
 .hq-walk .hq-steps{opacity:1}
-.hqj .hq-steps li{grid-area:1/1;padding:22px 24px 20px;background:rgba(255,255,255,.94);-webkit-backdrop-filter:blur(20px) saturate(1.6);backdrop-filter:blur(20px) saturate(1.6);
+.hqj .hq-steps li{grid-area:1/1;padding:22px 24px 20px;background:rgba(255,255,255,.97);
 box-shadow:0 0 0 1px rgba(18,55,105,.07),0 24px 50px -18px rgba(26,40,90,.35);opacity:0;transform:translateY(10px);transition:opacity .45s,transform .6s cubic-bezier(.32,.72,0,1)}
 .hqj .hq-steps li.on{opacity:1;transform:none;transition-delay:.25s}
 .hqj .hq-steps h3{font-size:21px;margin-top:10px}
@@ -4547,7 +4547,6 @@ box-shadow:0 0 0 1px rgba(18,55,105,.07),0 24px 50px -18px rgba(26,40,90,.35);op
 }
 @media (pointer:coarse){.vx-ic{min-height:44px}.vx-mr .vx-tl a{display:inline-block;min-height:44px;line-height:44px;margin:-12px 0}}
 @media (prefers-reduced-motion:reduce){.vx-ic{transition:none}.vx-ic:active{transform:none}}
-=======
 .pmk{display:block;flex:none}
 .cs-pmk{width:calc(var(--pw) * .2);height:auto;margin:calc(var(--pw) * .03) 0 calc(var(--pw) * .02);box-shadow:0 4px 14px rgba(20,24,40,.14);border-radius:22.5%}
 img.acc-mark{background:none;padding:0;object-fit:cover}
@@ -4672,6 +4671,17 @@ img.acc-mark{background:none;padding:0;object-fit:cover}
 @media (max-width:760px){.pc-roi{padding-top:20px}}
 .pc-l .pc-step{align-self:flex-start}
 @media (max-width:760px){.pc-l .pc-k+.pc-inc,.pc-l .pc-k:has(+.pc-inc){display:none}.pc-l .pc-step{margin-bottom:0}}
+.pts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:stretch}
+.pt{position:relative;display:flex;flex-direction:column;padding:28px 28px 24px;border:1px solid var(--ariya-line);border-radius:16px;background:#fff}
+.pt-hi{border-color:var(--ariya-action);box-shadow:0 24px 60px -30px rgba(62,91,216,.45)}
+.pt-tag{position:absolute;top:-12px;left:28px;margin:0;padding:3px 10px;border-radius:999px;background:var(--ariya-action);color:#fff;font-size:12px;font-weight:600}
+.pt h3{margin:0;font-size:22px;font-weight:600;color:#1C2536}
+.pt-who{margin:6px 0 18px;font-size:15px;color:#5B6478;min-height:2.6em}
+.pt-p{margin:0 0 20px;font:600 40px/1 Inter,system-ui,sans-serif;letter-spacing:-.03em;color:#1C2536;font-variant-numeric:tabular-nums}
+.pt-p small{display:block;margin-top:8px;font-size:14px;font-weight:400;letter-spacing:0;color:#6A7186}
+.pt .pc-inc{margin-bottom:24px}
+.pt-b{margin:auto 0 0}.pt-b .lbtn,.pt-b .sx-ghost{width:100%;justify-content:center;min-height:44px}
+@media (max-width:900px){.pts{grid-template-columns:minmax(0,1fr)}.pt-who{min-height:0}}
 .ds-src .ptag{align-self:flex-start}.ds-src .ds-by{font-size:14px;color:var(--ink2)}.ds-src h3 a{color:inherit;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
 .ds-list{list-style:none;padding:0;margin:32px 0 0;display:grid;gap:12px}
 .ds-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:28px;background:#fff;border-radius:20px;padding:22px 24px;box-shadow:var(--soft)}

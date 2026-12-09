@@ -8,6 +8,15 @@ export interface Provider {
   name: string;
   role: string;
   color: string;
+  /** The location this clinician works from (multi-site practices). */
+  locationId?: string;
+}
+
+/** One site of a practice. Patients, the inbox and billing are shared across sites; schedules and clinicians belong to one. */
+export interface Location {
+  id: string;
+  name: string;
+  city: string;
 }
 
 export interface VisitType {
@@ -52,6 +61,30 @@ export interface VisitNote {
   private?: boolean;
   /** Who drafted, edited, signed and addended the note, in order. */
   history?: { at: string; by: string; what: string }[];
+  /** A note written by a resident or student: it waits for the supervising clinician's attestation and cosign before it is final or billed. */
+  cosign?: Cosign;
+}
+
+/** A resident, fellow or student who documents under a supervising clinician. */
+export interface Trainee {
+  id: string;
+  name: string;
+  /** Shown after the name, e.g. "PGY-2 resident" or "MS3 student". */
+  level: string;
+  supervisorId: string;
+}
+
+export interface Cosign {
+  status: "pending" | "done";
+  /** The trainee's printed name and level, e.g. "Maya Chen, PGY-2 resident". */
+  by: string;
+  at: string;
+  supervisorId: string;
+  /** CPT codes the trainee kept for billing; the claim is built only after the cosign. */
+  billCodes?: string[];
+  attestation?: string;
+  cosignedAt?: string;
+  cosignedBy?: string;
 }
 
 export interface Rooming {
@@ -318,6 +351,8 @@ export interface PracticeData {
   practice: string;
   kind: PracticeKind;
   providers: Provider[];
+  /** Sites of a multi-location practice. Every practice has at least one. */
+  locations?: Location[];
   visitTypes: VisitType[];
   products: Product[];
   patients: Patient[];
@@ -578,6 +613,8 @@ export interface StaffMember {
   email: string;
   role: Role;
   providerId?: string;
+  /** Sites this person can work in. Missing means every location. */
+  locations?: string[];
   twoStep: boolean;
   status: "active" | "invited" | "removed";
   lastActive?: string;
