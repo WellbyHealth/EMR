@@ -957,6 +957,7 @@ def main():
             shutil.rmtree(p) if os.path.isdir(p) else os.remove(p)
     os.makedirs(os.path.join(OUT, "assets"), exist_ok=True)
     os.makedirs(os.path.join(OUT, "img"), exist_ok=True)
+    import practices; practices.write_all(OUT)  # sample practice logos, /img/practices/<slug>.svg
     for f in os.listdir(os.path.join(OUT, "img")):
         b, ext = os.path.splitext(f)
         if ext in (".jpg", ".webp", ".png"): IMG_EXT[b] = ext[1:]

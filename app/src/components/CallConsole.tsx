@@ -7,6 +7,7 @@ import { uid } from "@/lib/format";
 import { SCENARIOS, callerName, companionPath, findCall, opened, startCall } from "@/lib/companion";
 import type { CallLinkKind } from "@/lib/types";
 import { CallCompanion } from "./CallCompanion";
+import { PracticeLogo } from "./PracticeLogo";
 
 /**
  * Staff view of a live call where Anna texts the caller a link. Left: the call as it happens, Anna's lines and
@@ -94,6 +95,7 @@ export function CallConsole() {
             {!l || l.step === "sent" ? (
               <div className="lc-call">
                 <small>{l ? "On a call with" : "No call yet"}</small>
+                <PracticeLogo name={data.practice} size={72} />
                 <b>{data.practice}</b>
                 <small>{l ? clock : ""}</small>
               </div>

@@ -15,6 +15,7 @@ Inside the phone, text uses the system font (SF Pro on Apple devices) so it read
 Sample data only: Maya Chen, a $30 copay at Maple Family Health.
 """
 from html import escape as E
+import practices
 
 ARROW = '<svg class="ar" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 4l4 4-4 4"/></svg>'
 
@@ -59,7 +60,7 @@ def phone():
     tap = f'''<div class="tp-s tp-ttp" data-s="1">{_sb(True)}
 <div class="tp-glow" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 <div class="tp-hold">{CONTACTLESS}<b>Hold Here to Pay</b></div>
-<div class="tp-card"><div class="tp-mer"><span class="tp-logo" aria-hidden="true">M</span><span>Maple Family Health</span></div>
+<div class="tp-card"><div class="tp-mer">{practices.mark("Maple Family Health", "tp-logo", 30)}<span>Maple Family Health</span></div>
 <b class="tp-amt">$30.00</b><small>Copay · Maya Chen</small></div>
 <div class="tp-btns"><span class="tp-rb" aria-hidden="true">{X}</span><span class="tp-rb" aria-hidden="true">{QR}</span></div>
 <i class="tp-hb d"></i></div>'''

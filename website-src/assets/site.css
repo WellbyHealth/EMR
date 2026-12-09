@@ -4946,6 +4946,13 @@ main .lbtn:hover,main .btn-cta:hover,.btn-cta:hover,.lbtn:hover,.fb-blue:hover{b
 .cs-nav{right:auto;left:calc(50% + 200px);transform:translateX(-50%)}
 .cs:not(.pin){--pw:260px}
 @media (max-width:900px){.cs-nav{left:50%}.cs:not(.pin){--pw:232px}}
+/* Sample practice logos (practices.py): the practice's own mark wherever its name is the caller ID, sender or workspace */
+.pmk{display:block;flex:none}
+.cs-pmk{width:calc(var(--pw) * .2);height:auto;margin:calc(var(--pw) * .03) 0 calc(var(--pw) * .02);box-shadow:0 4px 14px rgba(20,24,40,.14);border-radius:22.5%}
+img.acc-mark{background:none;padding:0;object-fit:cover}
+.nw-pmk{width:26px;height:26px;margin-left:2px}
+.sq-pmk{display:block;width:40px;height:40px;margin:0 auto 6px;border-radius:22.5%}
+.fd-who{display:flex;flex-direction:column;align-items:center;gap:4px}.fd-who img{width:28px;height:28px;border-radius:22.5%}
 
 /* ===== Tap to Pay on iPhone (tap.py), after Apple's Tap to Pay on iPhone design resources and the HIG ===== */
 .tp{--pw:340px;--ios:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display",Inter,system-ui,sans-serif;margin:24px auto 0;max-width:1248px;padding:0 24px;box-sizing:border-box}
@@ -5024,7 +5031,7 @@ main .lbtn:hover,main .btn-cta:hover,.btn-cta:hover,.lbtn:hover,.fb-blue:hover{b
 .tp-hold b{font-size:19px;font-weight:600;letter-spacing:-.01em}
 .tp-card{position:relative;margin:calc(var(--pw) * .1) 18px 0;padding:18px 18px 22px;border-radius:22px;background:rgba(255,255,255,.12);-webkit-backdrop-filter:blur(30px);backdrop-filter:blur(30px);box-shadow:inset 0 0 0 .5px rgba(255,255,255,.18)}
 .tp-mer{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:600}
-.tp-logo{display:grid;place-items:center;width:30px;height:30px;border-radius:8px;background:#fff;color:var(--ariya-action);font:700 15px/1 Inter,system-ui,sans-serif}
+.tp-logo{display:block;width:30px;height:30px;border-radius:22.5%}
 .tp-card .tp-amt{display:block;margin-top:26px;font-size:44px;font-weight:700;letter-spacing:-.025em;font-variant-numeric:tabular-nums}
 .tp-card small{display:block;margin-top:2px;font-size:14px;color:rgba(235,235,245,.6)}
 .tp-scr[data-on="1"] .tp-card{animation:tpup .6s cubic-bezier(.2,.8,.2,1) both}
