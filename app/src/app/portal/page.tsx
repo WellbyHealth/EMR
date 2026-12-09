@@ -347,8 +347,13 @@ function Pay({ patient, stripe }: { patient: Patient; stripe: StripeStatus | nul
         </div>
         <button className="btn cta" style={{ width: "100%", marginTop: 12 }} disabled={!valid || busy} onClick={pay}>{busy ? <span className="dots">Opening secure checkout</span> : `Pay ${valid ? money(amt, true) : ""}`}</button>
         {err && <p className="small down" style={{ marginTop: 8 }}>{err}</p>}
-        {/* Official card acceptance row (brand/marks/cards/), resized only */}
-        <div className="card-marks"><img src="/cards/accepted-cards.png" width={700} height={155} alt="American Express, Mastercard, Visa and Discover accepted" /></div>
+        {/* Each card network's own logo from Brandfetch (brand/marks/brandfetch/), resized only, in one white chip */}
+        <div className="card-marks"><span className="card-chip" role="img" aria-label="American Express, Mastercard, Visa and Discover accepted">
+          <img src="/cards/amex.svg" alt="" width={26} height={26} />
+          <img src="/cards/mastercard.svg" alt="" width={33} height={20} />
+          <img src="/cards/visa.svg" alt="" width={45} height={15} />
+          <img src="/cards/discover.svg" alt="" width={72} height={12} />
+        </span></div>
         <p className="tiny muted" style={{ marginTop: 8 }}>
           {stripe?.mode === "test" ? "Secure checkout by Stripe, in test mode. Use card 4242 4242 4242 4242 with any future date and CVC. No real money moves." : "Simulated checkout. No card is charged in this preview."}
         </p>

@@ -1632,8 +1632,10 @@ img.cc-mark { background: none }
 .payer-mark { display: inline-flex; align-items: center; gap: 6px; vertical-align: middle; line-height: 1 }
 .payer-mark picture, .payer-mark img { display: block }
 .payer-plan { font-size: .92em; color: var(--mute) }
+@media (prefers-color-scheme: dark) { .payer-chip picture { background: #fff; border-radius: 4px; padding: 2px 4px } }
 .card-marks { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 12px }
-.card-marks img { display: block; height: 40px; width: auto; border-radius: 8px; background: #fff }
+.card-chip { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 12px; border-radius: 10px; background: #fff; box-shadow: 0 0 0 .5px rgba(0,0,0,.12) }
+.card-chip img { display: block; flex: none }
 /* Partner artwork in finance connections (FinConnect): official files, resized only */
 .fin-logo.fin-mark{background:none;border-radius:0;padding:0;object-fit:contain}
 .fin-logo.fin-icon{background:none;padding:0;object-fit:cover;box-shadow:0 0 0 .5px rgba(0,0,0,.12)}
