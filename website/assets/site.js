@@ -1278,7 +1278,9 @@ document.querySelectorAll('[data-agents]').forEach(el => {
 (function(){var st=document.querySelector('[data-hm]');if(!st)return;
   var hm=st.querySelector('.hm'),btns=[].slice.call(st.querySelectorAll('.hm-i')),scs=[].slice.call(st.querySelectorAll('.hm-s')),phs=[].slice.call(st.querySelectorAll('.hm-m')),
     hdr=document.querySelector('.hdr'),root=document.documentElement,
-    n=btns.length,cur=-1,on=false,raf=0,step=0,warm={};
+    n=btns.length,cur=-1,on=false,raf=0,step=0,warm={},live=false,picked=false;
+  // The portrait hands off to the iPhone once the tour starts (wide screens; CSS only shows the portrait above 1100px).
+  function setLive(v){if(v===live)return;live=v;hm.classList.toggle('hm-live',v);}
   function warmUp(i){if(i<0||i>=n||warm[i])return;warm[i]=1;var im=scs[i].querySelector('img');if(im&&im.loading==='lazy')im.loading='eager';var pm=phs[i]&&phs[i].querySelector('img');if(pm&&pm.loading==='lazy')pm.loading='eager';}
   function show(i){if(i===cur)return;cur=i;
     btns.forEach(function(b,j){var o=j===i;b.classList.toggle('on',o);b.setAttribute('aria-pressed',o?'true':'false');});
@@ -1304,15 +1306,18 @@ document.querySelectorAll('[data-agents]').forEach(el => {
     var lift=(top-hm.getBoundingClientRect().top)/z;st.style.setProperty('--lift',(ok(lift)&&lift>0?Math.round(lift):0)+'px');
     tick();}catch(e){off();}}
   function tick(){raf=0;if(!on)return;try{var z=zoom(),d=(hdrH()-st.getBoundingClientRect().top)/z;
-    var i=Math.floor(d/step+.35);if(!ok(i))i=0;show(Math.max(0,Math.min(n-1,i)));}catch(e){off();}}
+    var i=Math.floor(d/step+.35);if(!ok(i))i=0;show(Math.max(0,Math.min(n-1,i)));
+    if(d<-step*.5)picked=false;setLive(picked||d>step*.15);}catch(e){off();}}
   btns.forEach(function(b,j){b.addEventListener('click',function(){
     if(on){var z=zoom(),y=scrollY+st.getBoundingClientRect().top-hdrH()+(j*step+2)*z;
       scrollTo({top:y,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});}
-    show(j);});});
+    picked=true;setLive(true);show(j);});});
   addEventListener('scroll',function(){if(!raf)raf=requestAnimationFrame(tick);},{passive:true});
   addEventListener('resize',function(){requestAnimationFrame(measure);});
   addEventListener('load',measure);addEventListener('pageshow',measure);
   document.addEventListener('visibilitychange',function(){if(!document.hidden)measure();});
+  // Not pinned (reduced motion, or a short or narrow window): the hand-off happens once the tour is mostly in view.
+  if('IntersectionObserver' in window){var lio=new IntersectionObserver(function(es){if(!on&&es[0].isIntersecting)setTimeout(function(){if(!on)setLive(true);},700);},{threshold:.6});lio.observe(hm);}
   show(0);measure();})();
 
 /* Tap to Pay on iPhone (tap.py): the four screens play in turn while the section is on screen; the steps jump to one.
