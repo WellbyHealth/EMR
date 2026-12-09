@@ -13,11 +13,16 @@ const shots = {
   pharmacy:['/pharmacy'], results:['/results'], reminders:['/schedule?tab=reminders'], book:['/portal?tab=book'], finance:['/finance', async p => { await p.evaluate(()=>document.querySelector('.cols-x')?.scrollIntoView({block:'center'})); await p.waitForTimeout(1800); await p.evaluate(()=>window.scrollTo(0,0)); await p.waitForTimeout(400); }], owner:['/owner', async p => { await p.mouse.wheel(0, 400); await p.waitForTimeout(3200); await p.evaluate(()=>window.scrollTo(0,0)); await p.waitForTimeout(300); }],
   visit:['/', async p => { await p.locator('a[href^="/visit/"]').first().click(); await p.waitForURL(/visit/); await p.waitForTimeout(1500); await p.getByRole('button',{name:/^Start/}).first().click(); await p.waitForTimeout(11000); await p.getByRole('button',{name:/Finish/}).first().click(); await p.waitForTimeout(7000); await p.evaluate(()=>window.scrollTo(0,0)); }],
   ask:['/', async p => { await p.keyboard.press('Control+j'); await p.waitForTimeout(600); await p.getByRole('button',{name:'Which claims were denied and how do we fix them?'}).click(); await p.waitForTimeout(6000); }],
+  // Dec 9: the hero walkthrough opens on the visit's patient (Rafael Nakamura): reach the chart from the same visit.
+  patient:['/', async p => { await p.locator('a[href^="/visit/"]').first().click(); await p.waitForURL(/visit/); await p.waitForTimeout(1200); await p.getByText(/'s chart/).first().click(); await p.waitForURL(/patients/); await p.waitForTimeout(1500); }],
   surgery:['/surgery?specialty=surgery-center', async p => { await p.waitForTimeout(1200); }],
+  portal:['/portal', async p => { await p.waitForTimeout(600); }],
+  intake:['/portal', async p => { const b = p.getByRole('button',{name:'Complete intake'}).first(); if (await b.count()) { await b.click(); await p.waitForTimeout(900); const t = p.locator('textarea').first(); if (await t.count()) await t.fill('Refill on metformin, and my feet have been tingling at night.'); const c = p.getByRole('checkbox').last(); if (await c.count()) await c.check(); await p.waitForTimeout(300); } }],
+  members:['/rcm?specialty=med-spa', async p => { const b = p.getByRole('button',{name:/^Memberships/}).first(); if (await b.count()) { await b.click(); await p.waitForTimeout(700); } }],
 };
 // Capture mode: the site says Arrow is live, so hide the prototype's demo labels (the Demo pill, "Demo AI" tags, the sample-data footer).
 const hideDemo = p => p.evaluate(() => {
-  document.querySelectorAll('.demo-pill, .side .foot > span[title^="Prototype"], .side .foot > a[href="/settings"]').forEach(e => e.style.display = 'none');
+  document.querySelectorAll('.pv-bar, .pv-note, .demo-pill, .side .foot > span[title^="Prototype"], .side .foot > a[href="/settings"]').forEach(e => e.style.display = 'none');
   document.querySelectorAll('.pill').forEach(e => { if (/^(Demo AI|Sample answer|Sample)$/.test(e.textContent.trim())) e.style.display = 'none'; });
   document.querySelectorAll('.tiny.muted').forEach(e => { if (/^Sample accounts\./.test(e.textContent.trim())) e.style.visibility = 'hidden'; });
 });
