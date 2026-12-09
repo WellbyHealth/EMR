@@ -187,8 +187,8 @@ def app_ld(name, desc, path, features=None, sub="Medical practice management and
          "applicationSubCategory": sub, "operatingSystem": "Web, iOS, Android", "url": SITE + (path if path != "/" else "/"), "description": desc,
          "publisher": {"@id": SITE + "/#org"}, "provider": {"@id": SITE + "/#org"}, "audience": {"@type": "BusinessAudience", "audienceType": "Independent medical practices"},
          "offers": {"@type": "Offer", "price": str(PRICE), "priceCurrency": "USD", "url": SITE + "/pricing",
-                    "description": f"${PRICE} per practitioner, per month. Free data migration and a 14-day free trial.",
-                    "priceSpecification": {"@type": "UnitPriceSpecification", "price": str(PRICE), "priceCurrency": "USD", "unitText": "per practitioner per month"}}}
+                    "description": f"${PRICE} per clinician, per month. Free data migration and a 14-day free trial.",
+                    "priceSpecification": {"@type": "UnitPriceSpecification", "price": str(PRICE), "priceCurrency": "USD", "unitText": "per clinician per month"}}}
     if features: d["featureList"] = features
     return d
 
@@ -367,8 +367,8 @@ TOOLS = ["EHR", "AI scribe", "Billing", "Clearinghouse", "Patient CRM", "Texting
 HOME_FAQ = [
     (f"What is {BRAND}?", f"{BRAND} is the AI operating system for medical practices. It runs the whole practice on one patient record: the EHR with an ambient AI scribe, billing and claims, a patient CRM with a unified inbox, e-prescribing and dispensing, practice finances, and AI agents that answer and book."),
     (f"Who is {BRAND} for?", f"Independent practices, from a solo clinician to multi-location groups, across {len(SPECIALTIES)} specialties. It works for insurance-based practices, cash-pay clinics and hybrids, with memberships, packages and retail alongside claims."),
-    (f"How much does {BRAND} cost?", "$149 per practitioner, per month, for the platform. Billing and revenue cycle management is an optional add-on, and voice AI is billed by usage in credits. Data migration and onboarding are free, and there is a 14-day free trial."),
-    (f"Do I pay extra for the AI?", "Only for voice AI, which is billed by usage in credits. The ambient scribe, AI coding suggestions, the assistant and the text and chat agents are part of the $149."),
+    (f"How much does {BRAND} cost?", "$249 per clinician, per month, for the platform. Billing and revenue cycle management is an optional add-on, and voice AI is billed by usage in credits. Data migration and onboarding are free, and there is a 14-day free trial."),
+    (f"Do I pay extra for the AI?", "Only for voice AI, which is billed by usage in credits. The ambient scribe, AI coding suggestions, the assistant and the text and chat agents are part of the $249."),
     (f"How hard is it to switch?", "We do the work. Our team exports your patients, charts, documents, balances and appointments from your current systems, imports them, and trains each role before go-live. We agree a go-live date with you on your walkthrough, based on how much data you have and how many tools you're replacing."),
     (f"Is {BRAND} HIPAA compliant?", "Yes. Arrow is live and HIPAA compliant. We sign a Business Associate Agreement with every practice, and every workspace gets encrypted HIPAA-eligible hosting, role-based access with audit logs, and two-step sign-in."),
     (f"Does the AI make clinical decisions?", "No. The scribe drafts notes, suggests codes and queues orders, and a clinician reviews and signs everything. AI drafts are never sent or filed without a person's approval."),
@@ -670,7 +670,7 @@ def trial_page():
 </div></div></section>'''
     page("/trial", f"Start a 14-day free trial | {BRAND}", body, "Try the AI operating system for medical practices free for 14 days. Self-serve, with sample patients pre-loaded so you can explore every feature.", crumbs=[("Free trial", "/trial")], priority=0.8)
 
-PRICE = 149
+PRICE = 249
 CHK = lp.si("check", "ok")
 INCLUDED = [("AI EHR and ambient scribe", "pen", "note", "Notes drafted while you talk. You review and sign."),
             ("Patient CRM and inbox", "msg", "info", "Calls, texts and portal messages in one inbox, per patient."),
@@ -688,27 +688,27 @@ def pricing_page():
     body = f'''
 <section class="sx-hero"><div class="sx-hc">
 <p class="sx-eye">Pricing</p>
-<h1 class="sx-h1">${PRICE} per practitioner, per month</h1>
+<h1 class="sx-h1">${PRICE} per clinician, per month</h1>
 <p class="sx-sub">One price for the AI operating system for your practice, instead of a dozen separate subscriptions. Billing and the AI receptionist are optional add-ons.</p></div>
 <div class="pc" id="calc" data-price="{PRICE}">
-<div class="pc-l"><p class="pc-k">Practitioners <button type="button" class="pc-i" aria-expanded="false" aria-controls="pc-tip"><span aria-hidden="true">i</span><span class="sr">Who counts as a practitioner?</span></button></p><p class="pc-tip" id="pc-tip" hidden>Each clinician who sees patients and signs notes in {BRAND}.</p><div class="pc-step"><button type="button" data-d="-1" aria-label="Fewer practitioners">−</button><output id="pc-n" aria-live="polite">1</output><button type="button" data-d="1" aria-label="More practitioners">+</button></div>
+<div class="pc-l"><p class="pc-k">Clinicians <button type="button" class="pc-i" aria-expanded="false" aria-controls="pc-tip"><span aria-hidden="true">i</span><span class="sr">Who counts as a clinician?</span></button></p><p class="pc-tip" id="pc-tip" hidden>Each clinician who sees patients and signs notes in {BRAND}.</p><div class="pc-step"><button type="button" data-d="-1" aria-label="Fewer clinicians">−</button><output id="pc-n" aria-live="polite">1</output><button type="button" data-d="1" aria-label="More clinicians">+</button></div>
 <p class="pc-k">Every workspace gets</p><ul class="pc-inc">{inc}</ul><p class="pc-roi">Paying for a stack of tools today? <a href="/roi">Compare in the ROI calculator</a>.</p></div>
 <div class="pc-r"><p class="pc-k">Monthly total</p><p class="pc-tot"><span id="pc-tot">${PRICE:,}</span><small>/mo</small></p>
-<dl class="pc-li"><dt id="pc-line">${PRICE} × 1 practitioner</dt><dd id="pc-sub">${PRICE:,}</dd><dt>Data migration</dt><dd>$0</dd><dt>Onboarding and training</dt><dd>$0</dd><dt>Signed BAA</dt><dd>Included</dd><dt>Add-on: Billing (RCM)</dt><dd>Ask us</dd><dt>Add-on: AI receptionist</dt><dd>By usage</dd></dl>
+<dl class="pc-li"><dt id="pc-line">${PRICE} × 1 clinician</dt><dd id="pc-sub">${PRICE:,}</dd><dt>Data migration</dt><dd>$0</dd><dt>Onboarding and training</dt><dd>$0</dd><dt>Signed BAA</dt><dd>Included</dd><dt>Add-on: Billing (RCM)</dt><dd>Ask us</dd><dt>Add-on: AI receptionist</dt><dd>By usage</dd></dl>
 <p class="sx-btns pc-b"><a class="lbtn" href="/demo">Book a demo{lp.ARROW}</a><a class="sx-ghost" href="/trial">Start 14-day free trial</a></p>
 <p class="pc-note">No setup fees. Nothing is charged during the 14&#8209;day trial. Card processing is billed separately, per transaction.</p><ul class="pc-trust" aria-label="Trust and security"><li>{CHK}HIPAA compliant</li><li>{CHK}Signed BAA</li><li><img src="/assets/powered-by-stripe.svg" width="104" height="23" alt="Powered by Stripe"></li></ul></div></div></section>
 <section class="sx-sec"><div class="sx-head"><h2>What the ${PRICE} covers</h2><p>One plan. Every part of Arrow works on the same patient record.</p></div><div class="rps rps3">{areas}</div><p class="pc-x">{lp.si("dollar", "bill tile")}<span><b>Billing add-on, priced on request.</b> Revenue cycle management, including claims and billing, is an optional add-on on top of the ${PRICE}. Ask us for pricing.</span></p><p class="pc-x">{lp.si("vm", "info tile")}<span><b>AI receptionist add-on, priced by usage.</b> Anna, the voice agent that answers and places phone calls, uses credits, billed by usage on top of the ${PRICE}.</span></p></section>
 <section class="sx-sec"><div class="sx-head"><h2>One bill instead of these</h2><p>Add up what you pay for these today, then compare. <a href="/roi">Use the calculator</a>.</p></div><div class="rps">{rep}</div></section>
 <section class="sx-sec sx-faq"><h2>Pricing questions</h2><div class="faq">
-<details><summary>Who counts as a practitioner?</summary><p>Each clinician who sees patients and signs notes in {BRAND}.</p></details>
-<details><summary>Are there any hidden fees?</summary><p>No. There are no setup, migration or onboarding fees. Beyond the ${PRICE} per practitioner, you only pay for what you choose to add: the billing and revenue cycle management add-on, priced on request, voice AI credits, billed by usage, and card processing, billed per transaction through Stripe. See <a href="/platform/payments">patient payments</a>.</p></details>
+<details><summary>Who counts as a clinician?</summary><p>Each clinician who sees patients and signs notes in {BRAND}.</p></details>
+<details><summary>Are there any hidden fees?</summary><p>No. There are no setup, migration or onboarding fees. Beyond the ${PRICE} per clinician, you only pay for what you choose to add: the billing and revenue cycle management add-on, priced on request, voice AI credits, billed by usage, and card processing, billed per transaction through Stripe. See <a href="/platform/payments">patient payments</a>.</p></details>
 <details><summary>What happens after the free trial?</summary><p>You add a card to start, and nothing is charged until day 15. Cancel any time before then and you pay nothing.</p></details>
 <details><summary>How does the free data migration work?</summary><p>Our team exports your patients, charts, documents, balances and appointments from your current systems, maps them and imports them before go-live. There is no charge.</p></details>
 <details><summary>Is {BRAND} HIPAA compliant?</summary><p>Yes. {BRAND} is live and HIPAA compliant. We sign a BAA with every practice, and every workspace gets encrypted HIPAA-eligible hosting, role-based access with audit logs, and two-step sign-in.</p></details>
 <details><summary>Do I pay extra for the AI?</summary><p>Only for voice AI. The ambient scribe, AI coding suggestions, the assistant and the text and chat agents are part of the ${PRICE}. The voice agent that answers and places phone calls uses credits, billed by usage.</p></details>
 <details><summary>{E(HOME_FAQ[-1][0])}</summary><p>{E(HOME_FAQ[-1][1])}</p></details>
 </div></section>{ctaband("See what Arrow would cost your practice.")}'''
-    page("/pricing", f"EHR and practice software pricing | {BRAND}", body, f"The AI operating system for medical practices, ${PRICE} per practitioner per month: EHR and scribe, CRM, dispensing, finance and AI assistant. Billing available as an add-on. Free migration and a 14-day trial.", ld=[app_ld(BRAND, TAGLINE, "/pricing")], crumbs=[("Pricing", "/pricing")], priority=0.8)
+    page("/pricing", f"EHR and practice software pricing | {BRAND}", body, f"The AI operating system for medical practices, ${PRICE} per clinician per month: EHR and scribe, CRM, dispensing, finance and AI assistant. Billing available as an add-on. Free migration and a 14-day trial.", ld=[app_ld(BRAND, TAGLINE, "/pricing")], crumbs=[("Pricing", "/pricing")], priority=0.8)
 
 def switch_page():
     body = f'''<section class="sx-hero sx-hero-solo"><div class="sx-hc"><p class="sx-eye">Switching</p><h1 class="sx-h1">Switch EHRs for free. We do the work.</h1><p class="sx-sub">Our team moves your data and trains every role, at no cost.</p><p class="sx-btns"><a class="lbtn" href="/demo">Plan my migration{lp.ARROW}</a></p></div></section>
@@ -942,7 +942,7 @@ def llms_txt():
            f"{BRAND} (formerly ARIYA) is the AI operating system for independent medical practices: an AI-native EHR with an ambient AI scribe, billing and revenue cycle, "
            f"a patient CRM with a unified inbox and AI receptionist, e-prescribing and dispensing, patient payments, practice finances and an AI assistant, all on one patient record. "
            f"It serves {len(SPECIALTIES)} specialties, from solo clinicians to multi-location groups, insurance-based and cash-pay. "
-           f"It costs ${PRICE} per practitioner per month, with free data migration and a 14-day free trial.\n\n"
+           f"It costs ${PRICE} per clinician per month, with free data migration and a 14-day free trial.\n\n"
            f"## Key facts\n\n{facts}\n## Product\n\n{links(under('/platform'))}\n## Pricing, switching and trust\n\n{links(core)}\n"
            f"## Specialties\n\n{links(['/specialties'] + under('/specialties'))}\n## Comparisons\n\n{links(['/compare'] + under('/compare'))}\n"
            f"## Guides\n\n{links(['/blog'] + under('/blog'))}\n## Optional\n\n- [Blog RSS feed]({SITE}/blog/rss.xml)\n- [Sitemap]({SITE}/sitemap.xml)\n")

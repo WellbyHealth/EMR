@@ -133,7 +133,7 @@ body=f"""
 </ol>
 
 <h2>How Arrow approaches it</h2>
-<p>Arrow is one system in place of the EHR, AI scribe, phone system, scheduling, billing, patient texting and the owner's finance tools. Because they share one patient record, Arrow's AI works across all of them: the scribe's codes reach the claim, the AI receptionist books into the real schedule, and Anna, Arrow's AI assistant, can answer questions that cross the chart and the money. Every workspace comes with a signed BAA, and pricing is $149 per practitioner per month. See <a href="/replace-your-stack">what Arrow replaces</a>, or read the first post in this series, <a href="/blog/what-an-ai-operating-system-means-for-a-medical-clinic">what an AI operating system means for a medical practice</a>.</p>
+<p>Arrow is one system in place of the EHR, AI scribe, phone system, scheduling, billing, patient texting and the owner's finance tools. Because they share one patient record, Arrow's AI works across all of them: the scribe's codes reach the claim, the AI receptionist books into the real schedule, and Anna, Arrow's AI assistant, can answer questions that cross the chart and the money. Every workspace comes with a signed BAA, and pricing is $249 per clinician per month. See <a href="/replace-your-stack">what Arrow replaces</a>, or read the first post in this series, <a href="/blog/what-an-ai-operating-system-means-for-a-medical-clinic">what an AI operating system means for a medical practice</a>.</p>
 
 <h2>Frequently asked questions</h2>
 <div class="faq">
@@ -393,7 +393,7 @@ body="""
 <li><b>Free data migration.</b> Our team exports, maps and imports your patients, charts and notes, medications and allergies, lab results, documents, appointments, balances and ledgers, insurance details, memberships and packages, and templates and forms.</li>
 <li><b>Free template setup and training.</b> Role-based onboarding for providers, front desk, billing and owners, before you see patients on Arrow.</li>
 <li><b>No pause in patient care.</b> You keep working in your current systems while we migrate, and we check the imported data with you before go-live.</li>
-<li><b>Simple pricing for groups.</b> $149 per practitioner per month, with a signed BAA for every workspace. See <a href="/pricing">pricing</a>.</li>
+<li><b>Simple pricing for groups.</b> $249 per clinician per month, with a signed BAA for every workspace. See <a href="/pricing">pricing</a>.</li>
 </ul>
 <p>Read more about <a href="/switch">how switching to Arrow works</a>, or <a href="/demo">book a 30-minute walkthrough</a> and we'll map your current stack and plan your go-live date together.</p>
 

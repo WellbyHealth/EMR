@@ -1,6 +1,6 @@
 {
 "/": [
-"11cebd9bd749f48a",
+"9e73a0cde9ef1d2f",
 "2026-12-09"
 ],
 "/blog": [
@@ -20,7 +20,7 @@
 "2026-12-04"
 ],
 "/blog/ai-scribe-vs-human-medical-scribe": [
-"e6bea69d5f9d8c64",
+"a44e7de56a69e510",
 "2026-12-09"
 ],
 "/blog/ambient-ai-scribe-buyers-guide": [
@@ -40,8 +40,8 @@
 "2026-12-04"
 ],
 "/blog/ehr-migration-checklist-group-practices": [
-"c9941d16e7497cb3",
-"2026-12-07"
+"ea70ab7c29bf931a",
+"2026-12-09"
 ],
 "/blog/get-more-google-reviews-medical-practice-hipaa": [
 "ce6c08f25c33f23c",
@@ -72,8 +72,8 @@
 "2026-12-09"
 ],
 "/blog/one-ai-system-vs-ai-tool-sprawl-medical-practice": [
-"46bfcd80421ac7a9",
-"2026-12-08"
+"c74c48b644edf7f4",
+"2026-12-09"
 ],
 "/blog/practice-ai-last-mile-not-the-model": [
 "d5971f3137cd103f",
@@ -132,44 +132,44 @@
 "2026-12-02"
 ],
 "/compare/athenahealth": [
-"afe92df9b38c0c61",
-"2026-12-02"
+"b9ab10cf7ff3bc7a",
+"2026-12-09"
 ],
 "/compare/drchrono": [
-"1909d9b648db09d8",
-"2026-12-02"
+"3ad8a80375f3db78",
+"2026-12-09"
 ],
 "/compare/elation": [
-"0ff3d2c3cade9314",
-"2026-12-02"
+"504f63960f7b9bf2",
+"2026-12-09"
 ],
 "/compare/jane": [
-"4b8ba27b347af8b6",
-"2026-12-02"
+"bc97816c06176fb3",
+"2026-12-09"
 ],
 "/compare/modmed": [
-"aa240e336e2dc277",
-"2026-12-02"
+"2740fde79309d64c",
+"2026-12-09"
 ],
 "/compare/ona": [
-"1fdcbea7fcc95522",
-"2026-12-02"
+"1c4c9bab094d5b3d",
+"2026-12-09"
 ],
 "/compare/practice-better": [
-"5357c4d55683c721",
-"2026-12-02"
+"41c091da3525fde1",
+"2026-12-09"
 ],
 "/compare/simplepractice": [
-"ac8de865d3b50b6c",
-"2026-12-02"
+"18980bb7de263312",
+"2026-12-09"
 ],
 "/compare/sis": [
-"deabcae62f51915a",
-"2026-12-02"
+"bc04dd1c2300e8b0",
+"2026-12-09"
 ],
 "/compare/tebra": [
-"6c25795c8c5568dc",
-"2026-12-02"
+"484bfe70b685529e",
+"2026-12-09"
 ],
 "/demo": [
 "7ba63d364f076164",
@@ -192,7 +192,7 @@
 "2026-12-09"
 ],
 "/platform/ai-receptionist": [
-"fa1b2972bcce52ef",
+"9a44168b09fab945",
 "2026-12-09"
 ],
 "/platform/crm": [
@@ -212,7 +212,7 @@
 "2026-12-09"
 ],
 "/platform/payments": [
-"005139f910d8503c",
+"0cc88e337a472fba",
 "2026-12-09"
 ],
 "/platform/rcm": [
@@ -220,7 +220,7 @@
 "2026-12-09"
 ],
 "/pricing": [
-"ad6fb0f1215c6bb8",
+"66b01f0cbab767d3",
 "2026-12-09"
 ],
 "/releases": [
@@ -232,8 +232,8 @@
 "2026-12-02"
 ],
 "/roi": [
-"7d3c82c2d0141ea3",
-"2026-12-02"
+"a9ae0e830a6ba426",
+"2026-12-09"
 ],
 "/security": [
 "6fb73cc79bf26097",

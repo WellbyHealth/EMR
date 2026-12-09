@@ -43,7 +43,7 @@ export default function Billing() {
     }
   }, [toast]);
 
-  const per = cfg?.plan.perPractitioner ?? 149;
+  const per = cfg?.plan.perPractitioner ?? 249;
   const trial = cfg?.plan.trialDays ?? 14;
   const on = cfg && cfg.mode !== "off";
   const st = STATUS[sub?.status ?? "none"] ?? { label: sub?.status ?? "", tone: "" };
@@ -53,7 +53,7 @@ export default function Billing() {
 
   return (
     <div className="page stack s16">
-      <PageHead title="Plan and billing" sub={`Arrow is ${money(per)} per practitioner per month, with a ${trial}-day free trial. RCM is billed separately as a share of collections.`}>
+      <PageHead title="Plan and billing" sub={`Arrow is ${money(per)} per clinician per month, with a ${trial}-day free trial. RCM is billed separately as a share of collections.`}>
         {cfg && <span className={`pill ${cfg.mode === "live" ? "ok" : cfg.mode === "test" ? "peri" : ""}`}>{cfg.mode === "live" ? "Stripe live" : cfg.mode === "test" ? "Stripe test mode" : "Billing off"}</span>}
       </PageHead>
 

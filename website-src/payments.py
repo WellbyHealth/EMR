@@ -41,7 +41,7 @@ FLOW = [
 FAQ = [
     ("Can my practice take real card payments today?", "Not yet. In the Arrow app, payments run on Stripe's test mode or are simulated, with sample patients. Live processing turns on when your practice connects its own Stripe account through Stripe Connect, which is coming soon. Items marked coming soon on this page aren't available yet."),
     ("Why Stripe?", "Stripe processes payments for millions of businesses and is certified to PCI Service Provider Level 1, the highest level in the card industry. Card numbers go straight to Stripe and are never stored on Arrow's servers."),
-    ("What does processing cost?", "Card processing is billed per transaction, separately from the $149 per practitioner a month. There's no separate payment processor to sign up with."),
+    ("What does processing cost?", "Card processing is billed per transaction, separately from the $249 per clinician a month. There's no separate payment processor to sign up with."),
     ("Is this the same as paying for Arrow?", "No. This page is about your patients paying your practice. Your Arrow subscription is billed to the practice through Stripe as well, with a 14-day free trial, but the two are kept apart."),
     ("Do payments show up in my reports?", "Yes. Every payment is tied to a patient and a visit, so collections, balances and membership revenue appear on the Payments screen and in the owner view without a reconciliation step."),
 ]

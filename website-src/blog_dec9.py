@@ -160,7 +160,7 @@ body=f"""
 </ul>
 
 <h2>How Arrow approaches it</h2>
-<p>The ambient scribe is built into the Arrow EHR and included in the $149 per practitioner price. It drafts the note in your specialty template, suggests codes and queues orders, and nothing is filed until the clinician reviews and signs. Because the note sits on the same record as the claim and the patient's messages, the signed note flows straight to billing. Read our <a href="/blog/ai-scribe-rollout-plan-for-clinicians">rollout plan for clinicians</a>, or see the <a href="/platform/ehr">Arrow EHR</a>.</p>
+<p>The ambient scribe is built into the Arrow EHR and included in the $249 per clinician price. It drafts the note in your specialty template, suggests codes and queues orders, and nothing is filed until the clinician reviews and signs. Because the note sits on the same record as the claim and the patient's messages, the signed note flows straight to billing. Read our <a href="/blog/ai-scribe-rollout-plan-for-clinicians">rollout plan for clinicians</a>, or see the <a href="/platform/ehr">Arrow EHR</a>.</p>
 
 <h2>Frequently asked questions</h2>
 <div class="faq">
