@@ -293,7 +293,7 @@ TYPES = [("Primary care", "Chronic care visits, refills and care gaps on one cha
          ("Surgery centers", "Case board, chart prep and a facility claim from the signed op note.", "/specialties/asc", "surgery"),
          ("Dermatology", "Procedures, photos and biopsy results in one place.", "/specialties/dermatology", "chart"),
          ("Med spa", "Packages, memberships and products from the chart.", "/specialties/med-spa", "pharmacy"),
-         ("Multi-location groups", "Every location's revenue and schedule side by side.", "/platform/ops-finance", "owner")]
+         ("Multi-site groups", "Every location in one suite, with revenue and schedules side by side.", "/pricing", "owner")]
 
 ARROW = '<svg class="ar" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 4l4 4-4 4"/></svg>'
 

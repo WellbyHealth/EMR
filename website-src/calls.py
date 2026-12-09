@@ -463,7 +463,7 @@ def page_body(screen, land, ctaband):
                   f'<div class="rx-tx"><p class="rx-n">{i + 1:02d}</p><h3>{E(h)}</h3><p>{E(d)}</p><ul>{lis}</ul></div></article>')
     faq = [
         ("Is the AI receptionist answering real calls today?", "Yes. Arrow's voice agent answers your practice number on a real phone line. The sample calls on this page are scripted, with fictional patients, so you can hear how it works."),
-        ("What does it cost?", "Voice AI is billed by usage. The voice agent uses credits, billed by usage on top of the $149 per practitioner a month. The text and chat agents are included."),
+        ("What does it cost?", "Voice AI is billed by usage. The voice agent uses credits, billed by usage on top of the $249 per clinician a month. The text and chat agents are included."),
         ("Does it give medical advice?", "No. When a caller describes a symptom, the voice agent routes the call to nursing as an urgent conversation and tells callers with severe symptoms to call 911. It books, moves visits and takes messages; clinical decisions stay with your team."),
         ("Where do the calls end up?", "In the Arrow inbox, under Calls and voicemail, threaded on the patient's timeline next to their texts, emails and visits, with a summary and the transcript."),
         ("Can patients still book other ways?", "Yes. The voice agent, the chat agent, online booking, the patient portal, your front desk and outside AI assistants all book into the same calendar."),

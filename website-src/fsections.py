@@ -123,7 +123,7 @@ ROLES = [
      "Revenue lives in the billing system, costs in three bank portals, the schedule in the EHR, and the bookkeeper sees it all a month late.",
      ["A morning briefing: today's open slots, balances to collect and claims at risk",
       "One subscription in place of a dozen, with one login to manage",
-      "A live P&L by provider and location, next to vendor bills and card spend",
+      "A live P&L, with revenue by provider and location, next to vendor bills and card spend",
       "Ask \u201cwho owes over $200 and is booked next week?\u201d and get the list"]),
     ("providers", "Providers", "visit", "Close your notes before you go home.",
      "Notes typed after dinner, orders entered twice, and results scattered across tabs and faxes.",
