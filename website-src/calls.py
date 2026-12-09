@@ -48,7 +48,7 @@ CALLS = [
         ("a", 1, "You got it. Have a good night, Dan."),
         ("f", 3, "Summary and transcript filed on Dan Ruiz's timeline."),
     ]),
-    dict(kind="New patient booking", who="Priya Raman", time="7:12 am", icon="user", toast="New patient booked", cap="Anna texts a link, and the caller books on her phone mid-call.", lines=[
+    dict(kind="New patient booking", who="Emily Carter", time="7:12 am", icon="user", toast="New patient booked", cap="Anna texts a link, and the caller books on her phone mid-call.", lines=[
         _hi(PRACTICE, " this morning"),
         ("p", 0, "Hi! Um, yeah, I'm a new patient, and I wanted to see someone about these headaches I keep getting?"),
         ("a", 1, "Oh, I'm sorry, that sounds rough. I can definitely help. I just texted you a secure link, so you can follow along on your phone while we talk."),
@@ -61,10 +61,10 @@ CALLS = [
         ("p", 1, "Um... let's do 10:15."),
         ("a", 1, "Perfect. So that's Friday at 10:15 with Dr. Patel, and a $25 copay. Just tap Book appointment if it all looks right."),
         ("p", 1, "Okay... and... done.", "t"),
-        ("a", 1, "And you're booked, Priya! Your confirmation's on the screen, and I texted it to you too. Just bring your insurance card on Friday. Hope you feel better!"),
-        ("f", 3, "New patient record, booking and transcript filed for Priya Raman."),
+        ("a", 1, "And you're booked, Emily! Your confirmation's on the screen, and I texted it to you too. Just bring your insurance card on Friday. Hope you feel better!"),
+        ("f", 3, "New patient record, booking and transcript filed for Emily Carter."),
     ],
-        # What Priya's phone shows from each line on: the page Anna texted, stepping along with the call.
+        # What Emily's phone shows from each line on: the page Anna texted, stepping along with the call.
         cc=[None, None, "sms", "connected", "insurance", "insurance-fill", "provider", "provider-pick", "time", "time-pick", "review", "booked", "booked", None]),
     dict(kind="Billing question and payment", who="Mateo Reyes", time="6:05 pm", icon="card", toast="Payment link sent", cap="A patient asks about a bill and pays it by text.", lines=[
         _hi(PRACTICE, " this evening"),
@@ -305,7 +305,7 @@ def section(eyebrow="AI receptionist", h2="Every call answered.", mute="Booked o
 
 
 def _companion():
-    """Priya's phone during the call: the text from the practice, then the page Anna texted, one screen per step
+    """Emily's phone during the call: the text from the practice, then the page Anna texted, one screen per step
     (connected, insurance and coverage, clinician, time, review, booked). Mirrors the app's in-call link page
     (app/src/components/CallCompanion.tsx) with this call's sample details. Visual only: the transcript is the text."""
     chk = '<svg viewBox="0 0 24 24"><path d="M6 12.5l4 4 8-9"/></svg>'
@@ -322,12 +322,12 @@ def _companion():
 <div class="acc-sms"><b>Maple Family Health</b><span>Here's the secure link Anna mentioned: <u>app.runonarrow.com/c/pr8k2.pc</u></span><small>now</small></div>
 <div class="acc-pg" data-s="connected">{head}<div class="acc-hello"><span class="acc-ring"><svg viewBox="0 0 24 24"><path d="M6.6 3.5h2.6l1.4 4-2 1.3a11 11 0 0 0 6.6 6.6l1.3-2 4 1.4v2.6A2.1 2.1 0 0 1 18.4 19.5 15 15 0 0 1 4.5 5.6 2.1 2.1 0 0 1 6.6 3.5z"/></svg></span><h4>You're connected</h4><p>As you talk, Anna shares details here for you to review.</p></div></div>
 <div class="acc-pg" data-s="insurance">{head}{prog(1)}<div class="acc-b"><h4>Your insurance</h4><p class="acc-sub">Anna checks your coverage before you choose who to see.</p>
-<div class="acc-card"><b>Aetna Choice POS II</b><span><small>Member ID</small><i class="acc-mid"><span class="acc-type">W2846 1193</span></i><small>Priya Raman</small></span></div>
+<div class="acc-card"><b>Aetna Choice POS II</b><span><small>Member ID</small><i class="acc-mid"><span class="acc-type">W2846 1193</span></i><small>Emily Carter</small></span></div>
 <span class="acc-f"><small>Insurance plan</small><i>Aetna Choice POS II</i></span><span class="acc-f"><small>Member ID</small><i><span class="acc-type">W2846 1193</span></i></span><span class="acc-btn">Check coverage</span></div></div>
 <div class="acc-pg" data-s="provider">{head}{prog(2)}<div class="acc-b"><h4>Choose who to see</h4><p class="acc-tags"><span class="acc-in">✓ In network · $25 copay</span><span>Taking new patients</span></p>{plist}<span class="acc-btn">Choose Dr. Patel</span></div></div>
 <div class="acc-pg" data-s="time">{head}{prog(3)}<div class="acc-b"><h4>Choose a time</h4><p class="acc-who"><span class="acc-av">AP</span><span><b>Dr. Patel</b><small>New patient · 40 min</small></span></p><p class="acc-k">This week</p><div class="acc-days">{days}</div><p class="acc-k">Morning</p><div class="acc-times">{times}</div><span class="acc-btn">Choose 10:15 AM</span></div></div>
 <div class="acc-pg" data-s="review">{head}{prog(4)}<div class="acc-b"><h4>Review your visit</h4><div class="acc-sum"><span><small>Visit</small><b>New patient</b></span><span><small>With</small><b>Dr. Patel</b></span><span><small>When</small><b>Friday · 10:15 AM</b></span><span><small>Insurance</small><b>Aetna · in network</b></span><span class="acc-due"><small>Estimated copay</small><b>$25</b></span></div><span class="acc-btn">Book appointment</span></div></div>
-<div class="acc-pg" data-s="booked">{head}<div class="acc-b acc-okb"><span class="acc-tick">{chk}</span><h4>You're booked, Priya</h4><small class="acc-code">Confirmation MF-PR8K2</small><div class="acc-okc"><b>Friday</b><span>10:15 AM · New patient</span><span class="acc-okw"><i>AP</i>Dr. Patel<br>Maple Family Health</span></div><span class="acc-btn alt">Add to Calendar</span></div></div>
+<div class="acc-pg" data-s="booked">{head}<div class="acc-b acc-okb"><span class="acc-tick">{chk}</span><h4>You're booked, Emily</h4><small class="acc-code">Confirmation MF-EC8K2</small><div class="acc-okc"><b>Friday</b><span>10:15 AM · New patient</span><span class="acc-okw"><i>AP</i>Dr. Patel<br>Maple Family Health</span></div><span class="acc-btn alt">Add to Calendar</span></div></div>
 </div>'''
 
 

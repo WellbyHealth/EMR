@@ -4396,7 +4396,7 @@ main .lbtn:hover,main .btn-cta:hover,.btn-cta:hover,.lbtn:hover,.fb-blue:hover{b
   .dln-r+.dln-r{margin-top:0}
   .dln-l{font-size:15px}
 }
-/* Priya's visit (Dec 9): one patient, a lane each for the provider, the front desk and Arrow.
+/* Emily's visit (Dec 9): one patient, a lane each for the provider, the front desk and Arrow.
    Wide screens: swimlanes, steps as columns (subgrid keeps the lanes level). iPad and iPhone: a vertical list. */
 .pj-card{background:#fff;border-radius:20px;padding:28px 28px 32px;box-shadow:0 1px 2px rgba(26,32,53,.05),0 8px 24px rgba(26,32,53,.06)}
 .pj-who{display:flex;align-items:center;gap:14px;margin-bottom:24px}
