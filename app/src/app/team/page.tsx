@@ -26,18 +26,22 @@ const payLabel = (m: StaffMember) => m.pay.type === "hourly" ? `${money(m.pay.ra
 
 /** The team: who can do what, how they sign in, their hours and pay, and a record of what everyone did. */
 export default function Team() {
-  const { data, update, toast } = useStore();
+  const { data, update, toast, site } = useStore();
+  const locs = data.locations ?? [];
+  const locOf = (m: StaffMember) => (m.locations?.length ? m.locations[0] : m.providerId ? data.providers.find((p) => p.id === m.providerId)?.locationId ?? "all" : "all");
   const qt = useQuery("tab");
   const [tab, setTab] = useState<"people" | "roles" | "pay" | "log">("people");
   useEffect(() => { if (qt === "pay" || qt === "roles" || qt === "log") setTab(qt); }, [qt]);
   const [invite, setInvite] = useState<{ name: string; email: string; role: Role } | null>(null);
   const [edit, setEdit] = useState<string | null>(null);
   const [who, setWho] = useState("");
-  const team = (data.team ?? []).filter((m) => m.status !== "removed");
+  const allTeam = (data.team ?? []).filter((m) => m.status !== "removed");
+  // Looking at one location shows the people who work there, plus everyone who covers every site.
+  const team = site === "all" ? allTeam : allTeam.filter((m, i) => i === 0 || locOf(m) === "all" || locOf(m) === site);
   const sheets = data.timesheets ?? [];
   const audit = data.audit ?? [];
   const sec = data.security ?? { requireTwoStep: false, sessionMinutes: 30 };
-  const me = team[0];
+  const me = allTeam[0];
   const cur = team.find((m) => m.id === edit);
 
   // Pay period: the last two weeks, ending today.
@@ -87,6 +91,9 @@ export default function Team() {
   function setRole(m: StaffMember, role: Role) {
     update((d) => { d.team!.find((x) => x.id === m.id)!.role = role; logAudit(d, "Changed role", `${m.name} to ${role}`); });
   }
+  function setLoc(m: StaffMember, id: string) {
+    update((d) => { d.team!.find((x) => x.id === m.id)!.locations = id === "all" ? undefined : [id]; logAudit(d, "Changed location", `${m.name} to ${id === "all" ? "all locations" : locs.find((l) => l.id === id)?.name ?? id}`); });
+  }
   function remove(m: StaffMember) {
     update((d) => { d.team!.find((x) => x.id === m.id)!.status = "removed"; logAudit(d, "Removed access", m.name); });
     toast(`${m.name} can no longer sign in`);
@@ -112,12 +119,17 @@ export default function Team() {
       {tab === "people" && (
         <div className="card tw pad0">
           <table className="t resp">
-            <thead><tr><th>Name</th><th>Role</th><th>Two-step sign-in</th><th>Last active</th><th></th></tr></thead>
+            <thead><tr><th>Name</th><th>Role</th>{locs.length > 1 && <th>Location</th>}<th>Two-step sign-in</th><th>Last active</th><th></th></tr></thead>
             <tbody>
               {team.map((m) => (
                 <tr key={m.id}>
                   <td><div className="row" style={{ gap: 10 }}><Avatar name={m.name} /><div><div className="b">{m.name}</div><div className="tiny muted">{m.email}</div></div></div></td>
                   <td className="small">{m.role}</td>
+                  {locs.length > 1 && <td className="small">{m.id === me?.id ? "All locations" : (
+                    <select aria-label={`Location for ${m.name}`} value={locOf(m)} onChange={(e) => setLoc(m, e.target.value)}>
+                      <option value="all">All locations</option>
+                      {locs.map((l) => <option key={l.id} value={l.id}>{l.name}</option>)}
+                    </select>)}</td>}
                   <td>{m.status === "invited" ? <span className="pill">Invite sent</span> : m.twoStep ? <span className="pill ok">On</span> : <span className="pill warn">Off</span>}</td>
                   <td className="small">{m.lastActive ? ago(m.lastActive) : "Never"}</td>
                   <td><button className="btn sm ghost" onClick={() => setEdit(m.id)} disabled={m.id === me?.id}>Edit</button></td>
