@@ -11,8 +11,9 @@ import { Avatar, AiChip, CHANNEL_ICON, ChannelPill, EmptyState, StatusPill, chan
 import { isToday } from "@/lib/format";
 import { Icon } from "@/components/Icon";
 import { HlText, TH, TIco } from "@/components/Tone";
+import { PatientCare } from "@/components/PatientCare";
 
-type Tab = "timeline" | "chart" | "billing" | "orders";
+type Tab = "timeline" | "chart" | "care" | "billing" | "orders";
 
 export default function PatientPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = use(params);
@@ -24,7 +25,7 @@ export default function PatientPage({ params }: { params: Promise<{ id: string }
   // Keep the open tab in the address, so Back and shared links return to the same place.
   useEffect(() => {
     const t = new URLSearchParams(window.location.search).get("tab") as Tab | null;
-    if (t && ["timeline", "chart", "billing", "orders"].includes(t)) setTabState(t);
+    if (t && ["timeline", "chart", "care", "billing", "orders"].includes(t)) setTabState(t);
   }, []);
   const setTab = (t: Tab) => {
     setTabState(t);
@@ -157,10 +158,10 @@ export default function PatientPage({ params }: { params: Promise<{ id: string }
       </aside>
       <div className="pt-main stack s16">
       <div className="tabs" role="tablist" aria-label="Record">
-        {(["timeline", "chart", "billing", "orders"] as Tab[]).map((t) => (
+        {(["timeline", "chart", "care", "billing", "orders"] as Tab[]).map((t) => (
           <button key={t} role="tab" aria-selected={tab === t} className={tab === t ? "on" : ""} onClick={() => setTab(t)}>
-            {t === "timeline" ? "Timeline" : t === "chart" ? "Chart & notes" : t === "billing" ? (cfg.kind === "insurance" ? "Claims & payments" : "Payments") : "Rx & orders"}
-            <span className="tab-n">{t === "timeline" ? events.length : t === "chart" ? p.notes.length : t === "billing" ? claims.length + pays.length : rxs.length + orders.length}</span>
+            {t === "timeline" ? "Timeline" : t === "chart" ? "Chart & notes" : t === "care" ? "Care" : t === "billing" ? (cfg.kind === "insurance" ? "Claims & payments" : "Payments") : "Rx & orders"}
+            <span className="tab-n">{t === "timeline" ? events.length : t === "chart" ? p.notes.length : t === "care" ? (data.carePlans?.some((c) => c.patientId === p.id) ? 1 : 0) + (data.journals ?? []).filter((j) => j.patientId === p.id).length + (data.imaging ?? []).filter((x) => x.patientId === p.id).length + (data.referrals ?? []).filter((x) => x.patientId === p.id).length : t === "billing" ? claims.length + pays.length : rxs.length + orders.length}</span>
           </button>
         ))}
       </div>
@@ -238,6 +239,8 @@ export default function PatientPage({ params }: { params: Promise<{ id: string }
           </div>
         </div>
       )}
+
+      {tab === "care" && <PatientCare p={p} />}
 
       {tab === "billing" && (
         <div className="stack s16">

@@ -18,6 +18,14 @@ const shots = {
   surgery:['/surgery?specialty=surgery-center', async p => { await p.waitForTimeout(1200); }],
   portal:['/portal', async p => { await p.waitForTimeout(600); }],
   intake:['/portal', async p => { const b = p.getByRole('button',{name:'Complete intake'}).first(); if (await b.count()) { await b.click(); await p.waitForTimeout(900); const t = p.locator('textarea').first(); if (await t.count()) await t.fill('Refill on metformin, and my feet have been tingling at night.'); const c = p.getByRole('checkbox').last(); if (await c.count()) await c.check(); await p.waitForTimeout(300); } }],
+  care:['/care'],
+  imaging:['/results?tab=imaging', async p => { await p.locator('.res-row.abn').first().click(); await p.waitForTimeout(700); }],
+  video:['/portal', async p => { const a = p.locator('a[href^="/video/"]').first(); const h = (await a.count()) ? (await a.getAttribute('href')).split('?')[0] : null; if (h) { await p.goto(B + h, {waitUntil:'networkidle'}); await p.waitForTimeout(5200); const c = p.getByRole('button',{name:'Turn camera off'}); if (await c.count()) await c.click(); await p.waitForTimeout(300); } }],
+  team:['/team?tab=pay'],
+  inventory:['/inventory'],
+  referrals:['/referrals', async p => { await p.locator('.res-row').first().click(); await p.waitForTimeout(700); }],
+  journal:['/portal', async p => { const b = p.getByRole('button',{name:'Add entry'}).first(); if (await b.count()) { await b.scrollIntoViewIfNeeded(); await b.click(); await p.waitForTimeout(700); } }],
+  careplan:['/portal', async p => { const c = p.getByText(/care plan$/).first(); if (await c.count()) { await c.scrollIntoViewIfNeeded(); await p.evaluate(() => { const e = [...document.querySelectorAll('.pcard .b')].find(x => /care plan$/.test(x.textContent)); const s = e && e.closest('.ph-body, main'); if (e) e.closest('.pcard').scrollIntoView({block:'start'}); }); await p.waitForTimeout(300); } }],
   members:['/rcm?specialty=med-spa', async p => { const b = p.getByRole('button',{name:/^Memberships/}).first(); if (await b.count()) { await b.click(); await p.waitForTimeout(700); } }],
 };
 // Capture mode: the site says Arrow is live, so hide the prototype's demo labels (the Demo pill, "Demo AI" tags, the sample-data footer).

@@ -11,7 +11,7 @@ from html import escape as E
 # capture viewport and the widths written to /img/app/<name>-<kind>-<w>.webp
 # composited image size and the widths written to /img/app/<name>-<kind>-<w>.webp
 # Bump when the app screens are recaptured: images are cached for a week, so new captures need new URLs.
-SHOTS_V = "20261209a"
+SHOTS_V = "20261209b"
 KIND = {"d": (3664, 2245, (1600, 960)), "t": (2936, 2249, (1200, 720)), "m": (1318, 2717, (900, 600, 390)),
         "i": (4718, 3976, (1400, 900)), "s": (5357, 4115, (1400, 900)),
         "web": (3024, 1912, (2400, 1600, 960)), "mob": (1206, 2436, (900, 600, 390))}
@@ -37,6 +37,13 @@ ALT = {
     "book": "the patient app booking screen: pick a provider, then a day and time",
     "portal": "the patient app home screen with the next visit, the balance due and the last visit's medicines",
     "intake": "the patient app intake form: reason for the visit, medicines, insurance card photo and consent",
+    "care": "chronic care management: enrolled patients, minutes this month toward each billing code, and claims ready to build",
+    "imaging": "imaging results with an abnormal DEXA report open for the clinician to read and record the follow-up",
+    "video": "a video visit with the patient, and the problem list, medicines and scribe beside the call",
+    "team": "time and pay: who is clocked in, hours and overtime, commissions on collections, and the payroll export",
+    "inventory": "inventory by lot: stock value, lots expiring soon, and the lot to use next for each item",
+    "referrals": "the fax inbox with a discharge summary matched to a patient for staff to check and file",
+    "careplan": "the patient app care plan with goals, targets and the patient's own steps to check off",
     "members": "the payments screen with memberships, packages and each member's next charge",
 }
 

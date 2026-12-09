@@ -526,7 +526,7 @@ def features_page():
     from devices import laptop, phone
     def dev(kind, name):
         return laptop(name, "(max-width: 900px) 92vw, 680px") if kind == "lap" else phone(name, "(max-width: 600px) 46vw, 240px")
-    d = f"Every Arrow feature in one list: AI receptionist, inbox, scheduling, intake, ambient scribe, e-prescribing, labs, patient app, claims, payments, memberships, reports and practice finance."
+    d = f"Every Arrow feature in one list: AI receptionist, inbox, scheduling, intake, ambient scribe, e-prescribing, labs, imaging, video visits, referrals and faxes, care plans and CCM, patient app, claims, payments, memberships, inventory, team and payroll, and practice finance."
     page("/features", f"Medical practice software features | {BRAND}", features.page_body(dev, land, ctaband, lp), d,
          ld=[app_ld(BRAND, d, "/features", [i[1] for g in features.GROUPS for i in g[5]])], crumbs=[("Features", "/features")], priority=0.9)
 

@@ -8,14 +8,18 @@ import { ago, date } from "@/lib/format";
 import type { LabOrder } from "@/lib/types";
 import { EmptyState, PageHead } from "@/components/ui";
 import { ReviewDrawer } from "@/components/ReviewDrawer";
+import { Imaging } from "@/components/Imaging";
 
 const DAYS_OVERDUE = 7;
 
 export default function Results() {
   const { data } = useStore();
   const ql = useQuery("l");
+  const qt = useQuery("tab");
+  const [tab, setTab] = useState<"labs" | "imaging">("labs");
   const [open, setOpen] = useState<string | null>(null);
   useEffect(() => { if (ql) setOpen(ql); }, [ql]);
+  useEffect(() => { if (qt === "imaging") setTab("imaging"); }, [qt]);
   const labs = data.labs ?? [];
   const pt = (id: string) => data.patients.find((p) => p.id === id);
   const prov = (id: string) => data.providers.find((p) => p.id === id)?.name ?? "";
@@ -39,7 +43,12 @@ export default function Results() {
 
   return (
     <div className="page stack s16">
-      <PageHead title="Lab results" sub="Every result gets read and acted on. Abnormal results are listed first, then the oldest." />
+      <PageHead title="Results" sub="Every lab and imaging report gets read and acted on. Abnormal results are listed first, then the oldest." />
+      <div className="tabs" role="tablist">
+        <button role="tab" aria-selected={tab === "labs"} className={tab === "labs" ? "on" : ""} onClick={() => setTab("labs")}>Labs <span className="muted">{toReview.length}</span></button>
+        <button role="tab" aria-selected={tab === "imaging"} className={tab === "imaging" ? "on" : ""} onClick={() => setTab("imaging")}>Imaging <span className="muted">{(data.imaging ?? []).filter((x) => x.status === "resulted").length}</span></button>
+      </div>
+      {tab === "imaging" ? <Imaging /> : <>
       <div className="card">
         <div className="ch"><h2>To review <span className="muted">{toReview.length}</span></h2></div>
         {toReview.length === 0 ? <EmptyState icon="check" title="No results waiting" hint="New results land here as soon as the lab sends them." />
@@ -57,6 +66,7 @@ export default function Results() {
             : <div className="list">{reviewed.slice(0, 8).map((l) => row(l, <span className="pill ok">Done</span>, `${l.reviewedBy}, ${ago(l.reviewedAt!)}`))}</div>}
         </div>
       </div>
+      </>}
       {open && labs.some((l) => l.id === open) && <ReviewDrawer lab={labs.find((l) => l.id === open)!} onClose={() => setOpen(null)} />}
     </div>
   );
