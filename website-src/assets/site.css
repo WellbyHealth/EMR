@@ -4791,7 +4791,8 @@ main .lbtn:hover,main .btn-cta:hover,.btn-cta:hover,.lbtn:hover,.fb-blue:hover{b
 /* Home hero, editorial layout (Dec 8, latest; cortea.ai as the layout reference, Arrow's own words, type and art).
    Headline left, line and button right, then a watercolor panel with the live Arrow app beside a doctor's portrait.
    site.js sets --p (0 to 1) while the stage is pinned: the panel grows over the portrait's space and the app zooms in. */
-.hq,.lp-vs,.hb{--hq-max:1600px;--hq-pad:clamp(24px,3vw,48px);--hq-gap:clamp(56px,5vw,88px)}
+/* Dec 9 (Yaniv: "i liked when this was more in the margins"): one inset width, back near the old 1240px hero. */
+.hq,.lp-vs,.hb{--hq-max:1280px;--hq-pad:clamp(24px,4vw,64px);--hq-gap:clamp(56px,5vw,88px)}
 .hq{background:#fff;font-family:var(--sys);overflow-x:clip}
 /* Dec 9 spacing pass: the hero and the module tour share one container (same max width and side padding), so the
    headline, the module list and the portrait line up on one grid, and the gap between them is a single --hq-gap. */
