@@ -56,7 +56,6 @@ main h2:not(.fh),body>section h2:not(.fh){letter-spacing:-.018em}
 .pcard-b[hidden]{display:none!important}
 .pimg-wc{aspect-ratio:16/9;overflow:hidden;border-radius:var(--r-m)}
 .pimg-wc img{width:100%;height:100%;object-fit:cover;position:static}
-.ftr-word{max-width:520px;margin:0 auto;padding:8px 20px 0;opacity:.5}
 .chat-fab{height:44px!important;padding:0 16px 0 6px!important;font-size:14px!important;gap:8px!important;right:16px!important;bottom:16px!important}
 .chat-fab i{width:32px!important;height:32px!important;font-size:11px!important;background:var(--c-action)!important}
 .js #bl-g:not(.all) .bl-x{display:none}
