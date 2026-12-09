@@ -149,13 +149,8 @@ def footer():
 <div class="stack"><a class="logo" href="/" aria-label="{BRAND} home">{logo_html()}<span class="sr">{BRAND}</span></a><p class="ftr-tag">{POSITIONING}. One system for the chart, the inbox and the billing office.</p></div>
 <div><h2 class="fh">Platform</h2><ul>{plat}<li><a href="/features">All features</a></li></ul></div>
 <div><h2 class="fh">Solutions</h2><ul>{sp}<li><a href="/specialties">All {len(SPECIALTIES)} specialties</a></li></ul></div>
-<<<<<<< HEAD
 <div><h2 class="fh">Resources</h2><ul><li><a href="/blog">Blog</a></li><li><a href="/versus">Arrow vs others</a></li><li><a href="/roi">ROI calculator</a></li><li><a href="/try">Interactive demo</a></li><li><a href="/releases">Release notes</a></li></ul></div>
-<div><h2 class="fh">Contact</h2><ul><li><a href="/demo">Book a demo</a></li><li><a href="/pricing">Pricing</a></li><li><a href="/trial">14-day free trial</a></li><li><a href="/company">About and contact</a></li><li><a href="/security">Security and HIPAA</a></li></ul></div>
-=======
-<div><h2 class="fh">Resources</h2><ul><li><a href="/blog">Blog</a></li><li><a href="/compare">Compare</a></li><li><a href="/roi">ROI calculator</a></li><li><a href="/try">Interactive demo</a></li><li><a href="/releases">Release notes</a></li></ul></div>
 <div><h2 class="fh">Contact</h2><ul><li><a href="/demo">Book a demo</a></li><li><a href="/pricing">Pricing</a></li><li><a href="/trial">14-day free trial</a></li><li><a href="/company">About and contact</a></li><li><a href="/security">Security and HIPAA</a></li><li><a href="/documentation-standards">Documentation standards</a></li></ul></div>
->>>>>>> origin/main
 <div class="legal"><span>© 2026 {BRAND}. Product screens show sample data. <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></span><span>HIPAA compliant · BAA with every practice</span></div>
 </div><div class="ftr-word" aria-hidden="true">{logo_html()}</div></footer>'''
 
