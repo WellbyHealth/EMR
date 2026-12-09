@@ -65,7 +65,7 @@ V_INBOX = '''<div class="pv pv-inbox"><div class="pv-msg m1"><span class="pv-ch 
 <div class="pv-msg m3 me"><span class="pv-ch tx">Text · draft</span><p>Yes, she's welcome. Room 4 has two chairs.</p></div></div>'''
 
 V_OPS = '''<div class="pv pv-ops"><div class="pv-oh"><b>Today, before 9 am</b><span>Arrow</span></div>
-<ul><li class="o1"><i></i>Filled the 2:15 cancellation from the waitlist<small>Priya Raman · new patient</small></li>
+<ul><li class="o1"><i></i>Filled the 2:15 cancellation from the waitlist<small>Emily Carter · new patient</small></li>
 <li class="o2"><i></i>Sent confirm-your-visit texts to 11 patients<small>8 confirmed so far</small></li>
 <li class="o3"><i></i>Reordered A1c test cartridges<small>PO 1047 · waits for your OK</small></li></ul></div>'''
 

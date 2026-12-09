@@ -204,7 +204,7 @@ _DLN_ROWS = [
 
 
 # One patient through her whole visit (Dec 9, Yaniv): replaces the separate clinician and front office days.
-# Priya is the new patient from the sample calls (Aetna, $25 copay, Friday 10:15 with Dr. Patel).
+# Emily is the new patient from the sample calls (Aetna, $25 copay, Friday 10:15 with Dr. Patel).
 # Each step says what Dr. Patel, the front desk and Arrow do; clinicians decide, review and sign.
 _PJ_LANES = [("p", "Dr. Patel"), ("d", "Front desk"), ("a", "Arrow")]
 _PJ = [
@@ -226,7 +226,7 @@ _PJ = [
 
 
 def shared_day():
-    """One patient, start to finish: Priya's visit as a scroll-driven timeline with a lane each for the provider,
+    """One patient, start to finish: Emily's visit as a scroll-driven timeline with a lane each for the provider,
     the front desk and Arrow. Swimlanes on wide screens, a vertical list on iPad and iPhone."""
     lanes = "".join(f'<span class="pj-lb ln-{k}" aria-hidden="true">{E(n)}</span><span class="pj-band ln-{k}" aria-hidden="true"></span>'
                     for k, n in _PJ_LANES)
@@ -235,13 +235,13 @@ def shared_day():
         + "".join(f'<p class="ln-{k}"><b>{E(n)}</b>{E(d[k])}</p>' for k, n in _PJ_LANES if k in d)
         + '</li>' for i, (t, h, d) in enumerate(_PJ))
     return ('<section class="dln pj" aria-labelledby="dln-h"><div class="dln-c">'
-            '<div class="dln-hd"><p class="dln-eye">One patient, start to finish</p><h2 id="dln-h">Priya’s visit, from first call to follow-up</h2>'
+            '<div class="dln-hd"><p class="dln-eye">One patient, start to finish</p><h2 id="dln-h">Emily’s visit, from first call to follow-up</h2>'
             '<p>What Dr. Patel, the front desk and Arrow each do along the way. The clinical decisions stay with Dr. Patel, '
             'who reviews and signs everything Arrow drafts.</p></div>'
-            '<div class="pj-card"><div class="pj-who"><img src="/img/faces/f-05.webp" alt="" width="64" height="64" loading="lazy" decoding="async">'
-            '<p><b>Priya Raman</b><span>New patient with headaches, Aetna</span></p></div>'
-            f'<ol class="pj-t" aria-label="Priya’s visit">{lanes}<span class="pj-line" aria-hidden="true"><i></i></span>{steps}</ol></div>'
-            '<p class="pj-note">Priya is a fictional patient.</p></div></section>')
+            '<div class="pj-card"><div class="pj-who"><img src="/img/faces/f-04.webp" alt="" width="64" height="64" loading="lazy" decoding="async">'
+            '<p><b>Emily Carter</b><span>New patient with headaches, Aetna</span></p></div>'
+            f'<ol class="pj-t" aria-label="Emily’s visit">{lanes}<span class="pj-line" aria-hidden="true"><i></i></span>{steps}</ol></div>'
+            '<p class="pj-note">Emily is a fictional patient.</p></div></section>')
 
 
 def cfo():

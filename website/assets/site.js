@@ -982,7 +982,7 @@ document.querySelectorAll('[data-agents]').forEach(el => {
   // warm the other views once the page has loaded so switching is instant
   window.addEventListener('load',function(){setTimeout(function(){document.querySelectorAll('.hz-p img,.hz-pm img').forEach(function(i){i.loading='eager';});},1200);});})();
 
-// Priya's visit (Dec 9): scroll drives the timeline. As the card moves up the screen the line draws and each step
+// Emily's visit (Dec 9): scroll drives the timeline. As the card moves up the screen the line draws and each step
 // appears as the line reaches it; scrolling back up runs it in reverse. Reduced motion: static, fully shown.
 (function(){var cards=[].slice.call(document.querySelectorAll('.pj-card'));if(!cards.length)return;
   if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
