@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { useStore } from "@/lib/store";
+import { apptLocation } from "@/lib/extras";
 import { expensesLast, processingFee } from "@/lib/metrics";
 import { money } from "@/lib/format";
 import { ClinicianAvatar, Kpi, PageHead } from "@/components/ui";
@@ -11,7 +12,7 @@ import { BarList, Columns, LineChart, StackBar, Waterfall } from "@/components/c
 const DAY = 86400000;
 
 export default function Owner() {
-  const { data, ask } = useStore();
+  const { data, ask, site, setSite } = useStore();
   const [range, setRange] = useState<14 | 30>(30);
   const m = useMemo(() => {
     const now = Date.now();
@@ -88,10 +89,21 @@ export default function Owner() {
     });
     const provMax = Math.max(1, ...prov.map((p) => p.rev));
 
+    // locations: the same numbers per site, side by side
+    const locs = (data.locations ?? []).map((l) => {
+      const at = data.appointments.filter((a) => apptLocation(data, a.providerId) === l.id);
+      const done = at.filter((a) => a.status === "done" && inRange(a.start));
+      const noShow = at.filter((a) => a.status === "no-show" && inRange(a.start)).length;
+      const next7 = at.filter((a) => { const t = new Date(a.start).getTime(); return a.status === "scheduled" && t > now && t < now + 7 * DAY; }).length;
+      const rev = done.reduce((s, a) => s + price(a.type), 0);
+      return { ...l, clinicians: data.providers.filter((p) => p.locationId === l.id).length, visits: done.length, rev, noShowRate: done.length + noShow ? noShow / (done.length + noShow) : 0, next7 };
+    });
+    const locMax = Math.max(1, ...locs.map((l) => l.rev));
+
     const fee = processingFee(pays);
     const aiNotes = data.patients.reduce((s, p) => s + p.notes.filter((n) => n.aiDrafted).length, 0);
     const aiBooked = data.appointments.filter((a) => (a.source.startsWith("Arrow") || a.source === "Partner AI assistant") && inRange(a.start)).length;
-    return { revenue, expenses, cash, buckets, trend, avgDay, expectedVisits, mrr, billsDue, runRateSpend, booked: booked.length, mixRows, mixTotal, lines, collRate, daysAR, aging, patientAR, prov, provMax, fee, aiNotes, aiBooked };
+    return { revenue, expenses, cash, buckets, trend, avgDay, expectedVisits, mrr, billsDue, runRateSpend, booked: booked.length, mixRows, mixTotal, lines, collRate, daysAR, aging, patientAR, prov, provMax, fee, aiNotes, aiBooked, locs, locMax };
   }, [data, range]);
 
   const projected = m.cash + m.expectedVisits + m.mrr - m.billsDue - m.runRateSpend;
@@ -174,12 +186,36 @@ export default function Owner() {
         </div>
       </div>
 
-      <h2 className="q-h">How is each provider doing?</h2>
+      {m.locs.length > 1 && (
+        <>
+          <h2 className="q-h">How is each location doing?<small>Every site on one record. Last {range} days.</small></h2>
+          <div className="card pad0 tw" tabIndex={0} role="region" aria-label="Locations">
+            <table className="t resp">
+              <thead><tr><th>Location</th><th className="right">Clinicians</th><th className="right">Visits</th><th className="right">Revenue</th><th className="right">No-show rate</th><th className="right">Booked, next 7 days</th><th style={{ width: "22%" }}><span className="sr">Share</span></th></tr></thead>
+              <tbody>
+                {m.locs.map((l) => (
+                  <tr key={l.id} aria-current={site === l.id ? "true" : undefined}>
+                    <td><button className="link-btn b" onClick={() => setSite(site === l.id ? "all" : l.id)} aria-pressed={site === l.id} title={site === l.id ? "Show all locations" : `Show only ${l.name}`}>{l.name}</button><div className="tiny muted">{l.city}</div></td>
+                    <td className="right">{l.clinicians}</td>
+                    <td className="right">{l.visits}</td>
+                    <td className="right">{money(l.rev)}</td>
+                    <td className="right">{Math.round(l.noShowRate * 100)}%</td>
+                    <td className="right">{l.next7}</td>
+                    <td><div className="bl-track"><i style={{ display: "block", height: "100%", width: `${(l.rev / m.locMax) * 100}%`, background: "var(--peri, #3E5BD8)" }} /></div></td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </>
+      )}
+
+      <h2 className="q-h">How is each provider doing?{site !== "all" && <small>{data.locations?.find((l) => l.id === site)?.name}</small>}</h2>
       <div className="card pad0 tw" tabIndex={0} role="region" aria-label="Providers">
         <table className="t resp">
           <thead><tr><th>Provider</th><th className="right">Visits</th><th className="right">Revenue</th><th className="right">Per visit</th><th style={{ width: "34%" }}><span className="sr">Share</span></th></tr></thead>
           <tbody>
-            {m.prov.map((p) => (
+            {m.prov.filter((p) => site === "all" || p.locationId === site).map((p) => (
               <tr key={p.id}>
                 <td><div className="row" style={{ gap: 10, flexWrap: "nowrap" }}><ClinicianAvatar name={p.name} color={p.color} /><div><div className="b">{p.name}</div><div className="tiny muted">{p.role}</div></div></div></td>
                 <td className="right">{p.visits}</td>

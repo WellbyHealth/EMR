@@ -111,7 +111,7 @@ BUILT_FOR = [
     ("primary-care", "Primary care", "Notes drafted for review, recalls that book themselves, and claims built from the signed visit.", "/specialties/primary-care"),
     ("orthopedics", "Specialty clinics", "Referrals, prior auth and imaging orders in one place, with templates for over 40 specialties.", "/specialties"),
     ("dental", "Dental", "Recalls, treatment plans and patient balances on the same record as the schedule and the phones.", "/specialties/dental"),
-    ("internal-medicine", "Multi-location groups", "One system across sites, with schedules, permissions and reporting per location, rolled up.", "/pricing"),
+    ("internal-medicine", "Multi-location groups", "Every site in one suite: switch locations or see them all at once, on one shared patient record.", "/pricing"),
 ]
 
 
