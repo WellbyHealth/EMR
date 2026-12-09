@@ -1145,18 +1145,22 @@ document.querySelectorAll('[data-agents]').forEach(el => {
   // warm the other views once the page has loaded so switching is instant
   window.addEventListener('load',function(){setTimeout(function(){document.querySelectorAll('.hz-p img,.hz-pm img').forEach(function(i){i.loading='eager';});},1200);});})();
 
-// Emily's visit (Dec 9): scroll drives the timeline. As the card moves up the screen the line draws and each step
-// appears as the line reaches it; scrolling back up runs it in reverse. Reduced motion: static, fully shown.
-(function(){var cards=[].slice.call(document.querySelectorAll('.pj-card'));if(!cards.length)return;
+// Emily's visit (Dec 9, second pass): the step nearest the middle of the screen is "on"; earlier steps are "past";
+// Emily's record shows every row up to that step, the newest highlighted, and the status line follows. Scrolling back
+// up runs it in reverse. Reduced motion: nothing runs, so every step and row stays shown.
+(function(){var t=document.querySelector('.vj-t');if(!t)return;
   if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-  document.documentElement.classList.add('pjj');var A=.6,raf=0;
-  var R=cards.map(function(r){return {r:r,t:r.querySelector('.pj-t'),s:[].slice.call(r.querySelectorAll('.pj-s')),p:-1};});
-  function c(v){return v<0?0:v>1?1:v;}
-  function tick(){raf=0;var vh=innerHeight;R.forEach(function(o){var b=o.t.getBoundingClientRect();
-      // starts when the timeline's top is 85% down the screen, done when its bottom reaches 65%
-      var a=vh*.85,e=vh*.65-b.height,p=c((a-b.top)/Math.max(1,a-e));if(Math.abs(p-o.p)<.001)return;o.p=p;
-      var n=o.s.length,x=p*(n-1+A);o.t.style.setProperty('--L',c(x/(n-1)).toFixed(3));
-      o.s.forEach(function(s,i){s.style.setProperty('--k',c((x-i)/A).toFixed(3));s.style.setProperty('--f',c(x-i).toFixed(3));});});}
+  document.documentElement.classList.add('vjj');
+  var steps=[].slice.call(t.querySelectorAll('.vj-s')),rows=[].slice.call(document.querySelectorAll('.vj-rl li')),
+      sts=[].slice.call(document.querySelectorAll('.vj-sx span')),cur=-2,raf=0;
+  function set(k){if(k===cur)return;cur=k;
+    steps.forEach(function(s,i){s.classList.toggle('on',i===k);s.classList.toggle('past',i<k);});
+    rows.forEach(function(r){var i=+r.getAttribute('data-s');r.classList.toggle('in',i<=k);r.classList.toggle('new',i===k);});
+    sts.forEach(function(s,i){s.classList.toggle('cur',i===Math.max(k,0));});
+    var last=steps[steps.length-1],L=k<0?0:(steps[k].offsetTop+10)/Math.max(1,last.offsetTop+10);t.style.setProperty('--L',Math.min(1,L).toFixed(3));}
+  var card=document.querySelector('.vj-rec');
+  function tick(){raf=0;var line=innerHeight*.55,k=-1;
+    steps.forEach(function(s,i){if(s.getBoundingClientRect().top<line)k=i;});set(k);if(card&&card.offsetHeight)card.style.setProperty('--vjt',Math.min(96,innerHeight-card.offsetHeight-24)+'px');}
   function req(){if(!raf)raf=requestAnimationFrame(tick);}
   addEventListener('scroll',req,{passive:true});addEventListener('resize',req);addEventListener('load',req);tick();})();
 
