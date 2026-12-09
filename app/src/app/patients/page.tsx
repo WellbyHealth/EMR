@@ -8,6 +8,7 @@ import { SPECIALTIES } from "@/lib/specialties";
 import { date, money } from "@/lib/format";
 import { Avatar, EmptyState, PageHead } from "@/components/ui";
 import type { Patient } from "@/lib/types";
+import { PayerMark } from "@/components/PayerMark";
 
 export default function Patients() {
   const { data, specialty } = useStore();
@@ -96,7 +97,7 @@ export default function Patients() {
                     </div>
                   </td>
                   <td>{p.pet ? <span>{p.pet.species}, {p.pet.breed}<br /><span className="tiny muted">{p.pet.owner}</span></span> : `${p.age} ${p.sex}`}</td>
-                  <td>{p.membership ?? p.payer}</td>
+                  <td>{p.membership ?? <PayerMark payer={p.payer} />}</td>
                   <td>{p.lastVisit ? date(p.lastVisit, { month: "short", day: "numeric", year: "numeric" }) : <span className="muted">Never</span>}</td>
                   <td>{n ? date(n.start, { weekday: "short", month: "short", day: "numeric" }) : <span className="muted">None</span>}</td>
                   <td className="right">{p.balance ? <span className="down b">{money(p.balance)}</span> : <span className="muted">$0</span>}</td>

@@ -12,6 +12,7 @@ import { Icon } from "@/components/Icon";
 import { TH, TIco } from "@/components/Tone";
 import { checkRx } from "@/lib/safety";
 import { shortLink } from "@/lib/links";
+import { PayerMark } from "@/components/PayerMark";
 
 type Filter = "open" | "unread" | "high" | "mine" | "done";
 
@@ -371,7 +372,7 @@ export default function Inbox() {
           <div style={{ padding: 18 }} className="stack s16">
             <div className="row"><Avatar name={p.name} patient={p} size="lg" /><div><div className="b">{p.name}</div><div className="tiny muted">{p.pet ? `${p.pet.breed} · Owner ${p.pet.owner}` : `${p.age}${p.sex} · ${p.phone}`}</div></div></div>
             <div className="list small">
-              <div className="irow"><TIco tone="med" icon="shield" size={12} /><span className="muted grow">Plan</span><span>{p.membership ?? p.payer}</span></div>
+              <div className="irow"><TIco tone="med" icon="shield" size={12} /><span className="muted grow">Plan</span><span>{p.membership ?? <PayerMark payer={p.payer} />}</span></div>
               <div className="irow"><TIco tone="warn" icon="today" size={12} /><span className="muted grow">Next visit</span><span className={next ? "hv-t b" : ""}>{next ? `${date(next.start)} ${time(next.start)}` : "None"}</span></div>
               <div className="irow"><TIco tone="note" icon="clock" size={12} /><span className="muted grow">Last visit</span><span>{p.lastVisit ? ago(p.lastVisit) : "New"}</span></div>
               <div className="irow"><TIco tone={p.balance ? "cond" : "ok"} icon="card" size={12} /><span className="muted grow">Balance</span><span className={p.balance ? "down b" : ""}>{money(p.balance, true)}</span></div>

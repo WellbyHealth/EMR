@@ -3213,6 +3213,8 @@ Patients pay for almost everything else with a tap of a card or a phone, a saved
 
 - Memberships and packages for cash-pay services, billed on schedule.
 
+Arrow takes every major card through Stripe: in person with Tap to Pay, from a card on file, or from a payment link.
+
 ## What to look for in a healthcare payment system
 
 Stripe's guide ends with the features a healthcare payment system should have. We'd put them in this order for a small or mid-sized practice:

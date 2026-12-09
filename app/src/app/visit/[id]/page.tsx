@@ -24,6 +24,7 @@ import { DirectiveChips, MedRecDrawer } from "@/components/ChartData";
 import { chartFor, ensureChart, loadedWords, neutralize, recAge } from "@/lib/chart";
 import type { ProblemStatus } from "@/lib/chart";
 import { ReviewDrawer } from "@/components/ReviewDrawer";
+import { PayerMark } from "@/components/PayerMark";
 
 type Phase = "ready" | "listening" | "paused" | "drafting" | "review" | "signed";
 type Tab = "summary" | "confirm" | "orders" | "results" | "billing";
@@ -366,7 +367,7 @@ export default function Visit({ params }: { params: Promise<{ id: string }> }) {
           <span className="grow" />
           <span className="small muted ws-contact">{isVet ? `Owner ${p.pet!.owner} · ` : ""}{p.phone}</span>
           <span className={`pill ${p.balance > 0 ? "bad" : "ok"}`}><Icon name="card" size={13} /> {p.balance > 0 ? `Owes ${money(p.balance, true)}` : "No balance"}</span>
-          <span className="pill med"><Icon name="shield" size={13} /> {p.membership ?? p.payer}</span>
+          <span className="pill med"><Icon name="shield" size={13} /> {p.membership ?? <PayerMark payer={p.payer} size={12} />}</span>
         </div>
       </header>
 
@@ -384,7 +385,7 @@ export default function Visit({ params }: { params: Promise<{ id: string }> }) {
                 <div><dt><Icon name="user" size={13} />Age, sex</dt><dd>{p.age}, {p.sex === "F" ? "female" : "male"}</dd></div><div><dt><Icon name="phone" size={13} />Phone</dt><dd>{p.phone}</dd></div>
                 <div className="span2"><dt><Icon name="email" size={13} />Email</dt><dd>{p.email}</dd></div>
               </>}
-              <div><dt><Icon name="shield" size={13} />{cfg.kind === "insurance" ? "Insurance" : isVet ? "Pet insurance" : "Plan"}</dt><dd>{p.membership ?? p.payer}</dd></div>
+              <div><dt><Icon name="shield" size={13} />{cfg.kind === "insurance" ? "Insurance" : isVet ? "Pet insurance" : "Plan"}</dt><dd>{p.membership ?? <PayerMark payer={p.payer} />}</dd></div>
               {p.memberId ? <div><dt><Icon name="tag" size={13} />Member ID</dt><dd>{p.memberId}</dd></div> : <div><dt><Icon name="card" size={13} />Card on file</dt><dd>··4242</dd></div>}
               <div><dt><Icon name="user" size={13} />{isVet ? "Primary vet" : "Primary care"}</dt><dd>{data.providers[0].name}</dd></div>
               <div><dt><Icon name="store" size={13} />Pharmacy</dt><dd>{isVet ? "In-house" : "CVS #4410, Main St"}</dd></div>

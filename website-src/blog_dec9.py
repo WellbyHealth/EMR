@@ -1,6 +1,8 @@
 """Blog posts added December 9, 2026: eligibility, A/R, scribes, the AI receptionist, missed calls, reviews, overhead and credentialing.
 Same shape as blog.POSTS. Each post opens with a short answer and ends with an FAQ block (picked up as FAQPage schema)."""
 
+import cards
+
 OCR_REVIEWS = "https://www.hhs.gov/about/news/2022/12/14/hhs-civil-rights-office-enters-settlement-with-dental-practice-over-disclosures-of-patients-protected-health-information.html"
 CMS_ENROLL = "https://www.cms.gov/medicare/enrollment-renewal/providers-suppliers"
 CMS_SIG = "https://www.cms.gov/mln905364-complying-with-medicare-signature-requirements"
@@ -480,6 +482,7 @@ body=f"""
 <li><b>Payment links by text.</b> A secure checkout page the patient opens on their phone, with nothing to log in to.</li>
 <li><b>Memberships and packages</b> for cash-pay services, billed on schedule.</li>
 </ul>
+<figure class="cm-fig">{cards.row("")}<figcaption>Arrow takes every major card through Stripe: in person with Tap to Pay, from a card on file, or from a payment link.</figcaption></figure>
 
 <h2>What to look for in a healthcare payment system</h2>
 <p>Stripe's guide ends with the features a healthcare payment system should have. We'd put them in this order for a small or mid-sized practice:</p>
