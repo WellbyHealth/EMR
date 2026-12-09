@@ -66,7 +66,7 @@ HQ_MODULES = [
     ]),
     ("Business", [
         ("Billing and RCM", "Claims checked and submitted, with a fix drafted for every denial.", "rcm"),
-        ("Finance", "Bank accounts, card spend and bills next to the revenue that pays for them.", "finance"),
+        ("Finance", "Bank accounts, payroll, card spend and bills next to the revenue that pays for them.", "finance"),
         ("Owner view", "Revenue, margin and collections, one question at a time.", "owner"),
     ]),
 ]
