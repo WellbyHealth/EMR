@@ -13,6 +13,7 @@ from html import escape as E
 
 import lp
 import tap
+import cards
 
 ARROW = '<svg class="ar" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 4l4 4-4 4"/></svg>'
 CHK = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg>'
@@ -86,14 +87,14 @@ def page_body(screen, land, ctaband):
 <section class="sx-sec pw-sec pl-sec" aria-labelledby="pl-h"><div class="pl-copy"><p class="sx-eye">Patient links</p>
 <h2 id="pl-h">Checkout as good as the best consumer apps.</h2>
 <p>Healthcare finally gets modern fintech rails. A balance, a booking or an intake goes out by text or email as a secure link. One tap opens it in the phone's browser, Apple Pay, Google Pay or a card settles it, and the payment posts to the visit.</p>
-<ul>{"".join(f"<li>{CHK}{E(x)}</li>" for x in ["No app to download, no portal password to reset", "Branded with your practice's name, on Stripe's hosted checkout", "Booking, intake, visit notes and video visits work the same way"])}</ul></div>
+<ul>{"".join(f"<li>{CHK}{E(x)}</li>" for x in ["No app to download, no portal password to reset", "Branded with your practice's name, on Stripe's hosted checkout", "Booking, intake, visit notes and video visits work the same way"])}</ul>{cards.row()}</div>
 <div class="pl-phones">{phone("lpay", "(max-width: 600px) 44vw, 260px")}{phone("lbook", "(max-width: 600px) 44vw, 260px", "pl-b")}</div></section>
 <section class="sx-sec pw-sec"><div class="sx-head"><h2>From check-in to paid, in one place.</h2><p>No separate card terminal software, no second login, no end-of-day matching of payments to visits.</p></div>
 <ol class="pw-flow">{flow}</ol></section>
 <section class="sx-sec pw-sec" id="features"><div class="sx-head"><h2>Everything you need to get paid by patients.</h2><p>Items marked in the app work in Arrow today with sample data. Items marked coming soon aren't available yet.</p></div>
 <div class="pw-grid">{feats}</div></section>
 <section class="sx-sec pw-sec"><div class="pw-trust"><div><h2>Payments infrastructure you don't have to think about.</h2>
-<p>Arrow runs payments on Stripe, the same infrastructure behind many of the world's largest online businesses. Arrow's own subscription billing already runs live on Stripe.</p>{STRIPE}</div>
+<p>Arrow runs payments on Stripe, the same infrastructure behind many of the world's largest online businesses. Arrow's own subscription billing already runs live on Stripe.</p>{STRIPE}{cards.row("Accepts every major card", "cm-dark")}</div>
 <ul>{trust}</ul></div></section>
 <section class="sx-sec sx-faq"><h2>Patient payment questions</h2><div class="faq">{faq}</div></section>
 {ctaband("Collect copays and balances without a second system.", art="platform")}'''

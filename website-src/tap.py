@@ -16,6 +16,7 @@ Sample data only: Maya Chen, a $30 copay at Maple Family Health.
 """
 from html import escape as E
 import practices
+import cards
 
 ARROW = '<svg class="ar" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 4l4 4-4 4"/></svg>'
 
@@ -85,6 +86,7 @@ def section(eyebrow="Tap to Pay", h2="Take the copay in the room, on the phone i
     return f'''<section class="tp" id="{sid}" data-tp><div class="tp-in">
 <div class="tp-copy"><p class="tp-eye">{WAVE}{E(eyebrow)}</p><h2>{E(h2)}</h2><p class="tp-sub">{E(sub)}</p>
 <ol class="tp-steps" aria-label="How a payment goes">{steps}</ol>
+{cards.row("Accepted with Tap to Pay", "cm-dark", 40)}
 <p class="tp-cta"><a class="lbtn" href="/demo">Book a demo{ARROW}</a></p></div>
 <div class="tp-stage">{phone()}</div></div>
 <p class="tp-fine">{E(FINE)}</p></section>'''

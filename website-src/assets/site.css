@@ -5365,3 +5365,15 @@ img.acc-mark{background:none;padding:0;object-fit:cover}
   .vx-s dd span,.vx[data-on="1"] .vx-s dd span{transform:none;transition:opacity .25s;transition-delay:0s}
   .vx-seg i{transition:none}
 }
+
+/* Card acceptance marks (cards.py): the official row, resized only, its white field kept as clear space */
+.cm{display:flex;align-items:center;flex-wrap:wrap;gap:6px 14px;margin:22px 0 0}
+.cm-k{font-size:13px;font-weight:500;letter-spacing:-.005em;color:#5A6275}
+.cm-img{display:block;width:auto;max-width:100%;border-radius:10px;background:#fff;box-shadow:0 0 0 1px rgba(20,24,38,.06)}
+.cm-dark .cm-k{color:var(--ariya-on-ink-2)}
+.cm-dark .cm-img{box-shadow:none}
+.cm-c{justify-content:center}
+.pc-trust .cm{margin:0}.pc-trust .cm-img{width:auto}
+.cm-fig{margin:28px 0;padding:20px 22px;border-radius:18px;background:#F4F6FB}
+.cm-fig .cm{margin:0}
+.cm-fig figcaption{margin:10px 0 0;font-size:14px;line-height:1.5;color:#5A6275}

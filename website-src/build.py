@@ -4,6 +4,7 @@ Usage: python3 build.py OUT_DIR
 import html, json, os, re, shutil, sys, datetime
 from content import BRAND, HEADLINE, KICKER, SUBHEAD, TAGLINE, POSITIONING, OFFERS, CATEGORIES, SPECIALTIES, GROUPS
 import ui
+import cards
 import brand
 from brand import logo_html, icon_svg, draw_icon, draw_word, FAVICON_SVG, LOGO_SVG, word_svg
 from blog import POSTS
@@ -819,7 +820,7 @@ def pricing_page():
 <div class="pc-r"><p class="pc-k">Monthly total</p><p class="pc-tot"><span id="pc-tot">${PRICE:,}</span><small>/mo</small></p>
 <dl class="pc-li"><dt>Plan</dt><dd id="pc-plan">Independent</dd><dt id="pc-line">${PRICE} × 1 clinician</dt><dd id="pc-sub">${PRICE:,}</dd><dt>Data migration</dt><dd>$0</dd><dt>Onboarding and training</dt><dd>$0</dd><dt>Signed BAA</dt><dd>Included</dd><dt>Add-on: Billing (RCM)</dt><dd>Ask us</dd><dt>Add-on: AI receptionist</dt><dd>By usage</dd></dl>
 <p class="sx-btns pc-b"><a class="lbtn" href="/demo">Book a demo{lp.ARROW}</a><a class="sx-ghost" href="/trial">Start 14-day free trial</a></p>
-<p class="pc-note">No setup fees. Nothing is charged during the 14&#8209;day trial. Card processing is billed separately, per transaction.</p><ul class="pc-trust" aria-label="Trust and security"><li>{CHK}HIPAA compliant</li><li>{CHK}Signed BAA</li><li><img src="/assets/powered-by-stripe.svg" width="104" height="23" alt="Powered by Stripe"></li></ul></div></div></section>
+<p class="pc-note">No setup fees. Nothing is charged during the 14&#8209;day trial. Card processing is billed separately, per transaction.</p><ul class="pc-trust" aria-label="Trust and security"><li>{CHK}HIPAA compliant</li><li>{CHK}Signed BAA</li><li><img src="/assets/powered-by-stripe.svg" width="104" height="23" alt="Powered by Stripe"></li><li>{cards.row("", h=34)}</li></ul></div></div></section>
 {plans}
 <section class="sx-sec"><div class="sx-head"><h2>What the ${PRICE} covers</h2><p>One plan. Every part of Arrow works on the same patient record.</p></div><div class="rps rps3">{areas}</div><p class="pc-x">{lp.si("dollar", "bill tile")}<span><b>Billing add-on, priced on request.</b> Revenue cycle management, including claims and billing, is an optional add-on on top of the ${PRICE}. Ask us for pricing.</span></p><p class="pc-x">{lp.si("vm", "info tile")}<span><b>AI receptionist add-on, priced by usage.</b> Anna, the voice agent that answers and places phone calls, uses credits, billed by usage on top of the ${PRICE}.</span></p></section>
 <section class="sx-sec"><div class="sx-head"><h2>One bill instead of these</h2><p>Add up what you pay for these today, then compare. <a href="/roi">Use the calculator</a>.</p></div><div class="rps">{rep}</div></section>

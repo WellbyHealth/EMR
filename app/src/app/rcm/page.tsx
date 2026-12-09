@@ -12,6 +12,7 @@ import { callAi } from "@/lib/ai-client";
 import type { Claim, ClaimStatus } from "@/lib/types";
 import { BarList } from "@/components/charts";
 import { AiChip, Avatar, Drawer, Kpi, LiveTag, PageHead } from "@/components/ui";
+import { PayerMark } from "@/components/PayerMark";
 
 const COLS: { k: ClaimStatus; label: string; hint: string }[] = [
   { k: "eligibility", label: "Eligibility", hint: "Verify coverage" },
@@ -160,7 +161,7 @@ function Claims() {
                       <td className="ck" onClick={(e) => e.stopPropagation()}><input type="checkbox" aria-label={`Select ${x.id}`} checked={picked.has(x.id)} onChange={() => toggle(x.id)} /></td>
                       <td className="b">{pt(x.patientId).name}</td>
                       <td className="mono">{x.id}</td>
-                      <td>{x.payer}</td>
+                      <td><PayerMark payer={x.payer} /></td>
                       <td className="mono">{x.codes.join(", ")}</td>
                       <td><span className={`pill ${STATUS_TONE[x.status]}`}>{STATUS_LABEL[x.status]}</span></td>
                       <td className="small" title={[x.denialReason, x.aiNote].filter(Boolean).join(" · ")}>{x.denialReason ? <span className="down">{x.denialReason}</span> : null}{x.aiNote && x.status !== "paid" && x.status !== "submitted" ? <span className="ai-line">{x.aiNote}</span> : x.denialReason ? null : <span className="muted">{x.status === "submitted" ? "Waiting on payer" : x.status === "paid" ? "Posted from ERA" : "-"}</span>}</td>
@@ -199,7 +200,7 @@ function Claims() {
               {items.slice(0, open[col.k] || col.k === "denied" ? 999 : 6).map((x) => (
                 <button key={x.id} className="kcard" onClick={() => setSel(x.id)}>
                   <div className="row sb"><span className="b small">{pt(x.patientId).name}</span><span className="small">{money(x.billed)}</span></div>
-                  <div className="tiny muted">{x.id} · {x.payer} · {date(x.dos)}</div>
+                  <div className="tiny muted">{x.id} · <PayerMark payer={x.payer} size={11} /> · {date(x.dos)}</div>
                   <div className="tiny" style={{ marginTop: 4 }}>{x.codes.join(", ")}</div>
                   {x.denialReason && <div className="tiny down" style={{ marginTop: 4 }}>{x.denialReason}</div>}
                   {x.aiNote && x.status !== "paid" && x.status !== "submitted" && <div className="tiny ai" style={{ marginTop: 4 }}>{x.aiNote}</div>}
@@ -232,7 +233,7 @@ function ClaimDrawer({ c, onClose, move }: { c: Claim; onClose: () => void; move
   return (
     <Drawer title={`Claim ${c.id}`} onClose={onClose}>
       <div className="stack s16">
-        <div className="row"><Avatar name={p.name} patient={p} /><div><Link href={`/patients/${p.id}`} className="b">{p.name}</Link><div className="tiny muted">{c.payer} · ID {p.memberId}</div></div></div>
+        <div className="row"><Avatar name={p.name} patient={p} /><div><Link href={`/patients/${p.id}`} className="b">{p.name}</Link><div className="tiny muted"><PayerMark payer={c.payer} size={12} /> · ID {p.memberId}</div></div></div>
         <div className="list small">
           <div className="row sb"><span className="muted">Date of service</span><span>{date(c.dos, { month: "short", day: "numeric", year: "numeric" })}</span></div>
           <div className="row sb"><span className="muted">CPT</span><span>{c.codes.join(", ")}</span></div>

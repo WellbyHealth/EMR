@@ -14,6 +14,7 @@ import { HlText, TH, TIco } from "@/components/Tone";
 import { AllergyRail, DirectiveChips, DirectivesCard, MedRail, PreventionRail, ProblemRail } from "@/components/ChartData";
 import { NoteMeta } from "@/components/NoteMeta";
 import { PatientCare } from "@/components/PatientCare";
+import { PayerMark } from "@/components/PayerMark";
 
 type Tab = "timeline" | "chart" | "care" | "billing" | "orders";
 
@@ -111,7 +112,7 @@ export default function PatientPage({ params }: { params: Promise<{ id: string }
               ? <span className="pill bad" role="note"><Icon name="alert" size={12} /> Allergies: {p.allergies.join(", ")}</span>
               : <span className="pill ok"><Icon name="shield" size={12} /> No known allergies</span>}
             <DirectiveChips p={p} />
-            <span className="pill med"><Icon name="shield" size={12} /> {p.membership ?? p.payer}</span>
+            <span className="pill med"><Icon name="shield" size={12} /> {p.membership ?? <PayerMark payer={p.payer} size={12} />}</span>
             {p.tags.map((t) => <span key={t} className="pill notec"><Icon name="tag" size={12} /> {t}</span>)}
             {!p.consentMarketing && <span className="pill warn"><Icon name="send" size={12} /> No marketing consent</span>}
             {p.consentMarketing && !!p.optOuts?.length && <span className="pill warn"><Icon name="send" size={12} /> Opted out of {p.optOuts.map((c) => (c === "sms" ? "texts" : c)).join(" and ")}</span>}
@@ -251,7 +252,7 @@ export default function PatientPage({ params }: { params: Promise<{ id: string }
               <table className="t">
                 <thead><tr><th>Claim</th><th>DOS</th><th>Payer</th><th>Codes</th><th>Status</th><th className="right">Billed</th><th className="right">Paid</th></tr></thead>
                 <tbody>{claims.map((c) => (
-                  <tr key={c.id}><td><Link className="b" href={`/rcm?c=${c.id}`}>{c.id}</Link></td><td>{date(c.dos)}</td><td>{c.payer}</td><td className="small">{c.codes.join(", ")}</td>
+                  <tr key={c.id}><td><Link className="b" href={`/rcm?c=${c.id}`}>{c.id}</Link></td><td>{date(c.dos)}</td><td><PayerMark payer={c.payer} /></td><td className="small">{c.codes.join(", ")}</td>
                     <td><span className={`pill ${c.status === "paid" ? "ok" : c.status === "denied" ? "bad" : "peri"}`}>{label(c.status)}</span></td><td className="right">{money(c.billed)}</td><td className="right">{money(c.paid)}</td></tr>
                 ))}</tbody>
               </table>
