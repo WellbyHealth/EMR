@@ -95,11 +95,11 @@ os.makedirs(OUT, exist_ok=True)
 SIZES = {}
 for f in sorted(glob.glob("/tmp/ariya-cap/*.png")):
     name, kind = os.path.basename(f)[:-4].rsplit("-", 1)
-    if kind == "h":  # 4x desktop capture for the home walkthrough's zoomed-in steps
+    if kind == "h":  # 4x desktop capture for the home module tour
         raw = Image.open(f).convert("RGB")
-        for ow in (4800, 2400, 1600, 960):  # the 4800 is swapped in once the walkthrough starts zooming
+        for ow in (2400, 1600, 960):  # 4x source, downsampled, so text stays crisp
             raw.resize((ow, round(raw.size[1] * ow / raw.size[0])), Image.LANCZOS).save(
-                os.path.join(OUT, f"{name}-web-{ow}.webp"), "WEBP", quality=86 if ow == 4800 else 88, method=6)
+                os.path.join(OUT, f"{name}-web-{ow}.webp"), "WEBP", quality=88, method=6)
         continue
     bezel_file, (x, y, w, h), bh, widths = DEV[kind]
     bezel = Image.open(os.path.join(HERE, "bezels", bezel_file)).convert("RGBA")
