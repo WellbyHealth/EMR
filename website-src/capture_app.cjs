@@ -5,6 +5,7 @@ const { chromium } = require('playwright');
 // PNGs go to /tmp/ariya-cap; capture_app.py writes the WebP sizes into website/img/app/.
 const B = process.env.ARIYA_APP || 'http://localhost:3100';
 const OUT = '/tmp/ariya-cap';
+const SKIP = (process.env.SKIP || '').split(',');  // screens to leave out, e.g. SKIP=imaging,video
 const SPEC = process.env.SPEC || '';  // practice type to capture (e.g. dermatology); its files are named <screen>--<type>
 require('fs').mkdirSync(OUT, { recursive: true });
 const sizes = {d:[1512,956,2], t:[1376,1008,2], m:[402,812,3], i:[1600,874,2.8], s:[1600,874,3.2], h:[1512,956,4]};  // h: 4x desktop capture for the home module tour  // device screen minus the menu or status bar capture_app.py draws
@@ -18,8 +19,10 @@ const shots = {
   surgery:['/surgery?specialty=surgery-center', async p => { await p.waitForTimeout(1200); }],
   portal:['/portal', async p => { await p.waitForTimeout(600); }],
   intake:['/portal', async p => { const b = p.getByRole('button',{name:'Complete intake'}).first(); if (await b.count()) { await b.click(); await p.waitForTimeout(900); const t = p.locator('textarea').first(); if (await t.count()) await t.fill('Refill on metformin, and my feet have been tingling at night.'); const c = p.getByRole('checkbox').last(); if (await c.count()) await c.check(); await p.waitForTimeout(300); } }],
+  // the Inbox's Calls & voicemail tab with the urgent call open (the AI receptionist page)
+  calls:['/inbox', async p => { const t = p.getByText('Calls & voicemail', {exact:true}).first(); if (await t.count()) { await t.click(); await p.waitForTimeout(700); } if (p.viewportSize().width < 500) return; const u = p.getByText(/urgent/i).first(); if (await u.count()) { await u.click().catch(()=>{}); await p.waitForTimeout(700); } }],
   care:['/care'],
-  imaging:['/results?tab=imaging', async p => { await p.locator('.res-row.abn').first().click(); await p.waitForTimeout(700); }],
+  imaging:['/results?tab=imaging', async p => { const r = p.locator('.res-row.abn'); await ((await r.count()) ? r.first() : p.getByText(/DEXA bone density/).first()).click(); await p.waitForTimeout(700); }],
   video:['/portal', async p => { const a = p.locator('a[href^="/video/"]').first(); const h = (await a.count()) ? (await a.getAttribute('href')).split('?')[0] : null; if (h) { await p.goto(B + h, {waitUntil:'networkidle'}); await p.waitForTimeout(5200); const c = p.getByRole('button',{name:'Turn camera off'}); if (await c.count()) await c.click(); await p.waitForTimeout(300); } }],
   team:['/team?tab=pay'],
   inventory:['/inventory'],
@@ -33,7 +36,7 @@ const shots = {
 // Capture mode: the site says Arrow is live, so hide the prototype's demo labels (the Demo pill, "Demo AI" tags, the sample-data footer).
 const hideDemo = p => p.evaluate(() => {
   document.querySelectorAll('.pv-bar, .pv-note, .demo-pill, .side .foot > span[title^="Prototype"], .side .foot > a[href="/settings"]').forEach(e => e.style.display = 'none');
-  document.querySelectorAll('.pill').forEach(e => { if (/^(Demo AI|Sample answer|Sample)$/.test(e.textContent.trim())) e.style.display = 'none'; });
+  document.querySelectorAll('.pill').forEach(e => { if (/^(Demo AI|Sample answer|Sample|Sample data)$/.test(e.textContent.trim())) e.style.display = 'none'; });
   document.querySelectorAll('.tiny.muted').forEach(e => { if (/^Sample accounts\./.test(e.textContent.trim())) e.style.visibility = 'hidden'; if (/^Sample results\./.test(e.textContent.trim())) e.style.display = 'none'; });
   document.querySelectorAll('p, .tiny, .small').forEach(e => { if (/^Simulated checkout\./.test(e.textContent.trim())) e.style.display = 'none'; });
 });
@@ -47,6 +50,7 @@ const only = process.argv[2] && process.argv[2] !== 'all' ? process.argv[2] : nu
     await p.clock.setFixedTime(new Date('2026-12-03T10:00:00'));  // the demo day is Dec 3; capture it mid-morning
     for (const [name,[path,act]] of Object.entries(shots)) {
       if (only && name!==only) continue;
+      if (SKIP.includes(name)) continue;
       if (name==='surgery') await p.clock.setFixedTime(new Date('2026-12-03T10:20:00'));
       try { await p.goto(B+path+(SPEC && name!=='surgery' ? (path.includes('?')?'&':'?')+'specialty='+SPEC : ''),{waitUntil:'networkidle'}); await p.waitForTimeout(800); if (act) await act(p); await hideDemo(p);
         await p.screenshot({path:`${OUT}/${name}${SPEC?'--'+SPEC:''}-${k}.png`}); } catch(e){ console.log('err',name,k,e.message.slice(0,120)); }

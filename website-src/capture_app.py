@@ -6,7 +6,7 @@ Bezels: Apple Design Resources (developer.apple.com/design/resources), kept in w
 The menu bar and status bars are drawn here in SF Pro when its fonts are installed (set SF_FONTS
 to the folder holding SF-Pro-Text-*.otf); the fonts themselves are never copied into the site.
 """
-import glob, os
+import glob, os, sys
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -93,7 +93,7 @@ def screen_mask(key, bezel, center):
 
 os.makedirs(OUT, exist_ok=True)
 SIZES = {}
-for f in sorted(glob.glob("/tmp/ariya-cap/*.png")):
+for f in sorted(sys.argv[1:] or glob.glob("/tmp/ariya-cap/*.png")):  # pass PNGs to composite only those (lets runs go in parallel)
     name, kind = os.path.basename(f)[:-4].rsplit("-", 1)
     if kind == "h":  # 4x desktop capture for the home module tour
         raw = Image.open(f).convert("RGB")
