@@ -1256,7 +1256,7 @@ document.querySelectorAll('[data-agents]').forEach(el => {
   // z: the page's CSS zoom (html is zoomed on very wide screens), so layout px and on-screen px can be told apart.
   function zoom(){var r=hm.getBoundingClientRect().width,w=hm.offsetWidth;return w>0&&ok(r)&&r>0?r/w:1;}
   function hdrH(){return hdr?hdr.getBoundingClientRect().height:72;}
-  function off(){on=false;root.classList.remove('hmj');['--hh','--step','--hdr','--fill','--ww','--wh'].forEach(function(k){st.style.removeProperty(k);});}
+  function off(){on=false;root.classList.remove('hmj');['--hh','--step','--hdr','--fill','--ww','--wh','--lift'].forEach(function(k){st.style.removeProperty(k);});}
   function measure(){try{
     var wide=innerWidth>900&&innerHeight>500&&innerWidth>innerHeight*1.15&&!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
     if(!wide){off();return;}
@@ -1267,7 +1267,11 @@ document.querySelectorAll('[data-agents]').forEach(el => {
     st.style.setProperty('--hdr',hd+'px');st.style.setProperty('--fill',fill+'px');st.style.setProperty('--ww',ww+'px');
     st.style.setProperty('--step',step+'px');st.style.setProperty('--hh',fill+'px');
     if(!on){on=true;root.classList.add('hmj');}
-    if(win&&win.offsetHeight>0)st.style.setProperty('--wh',win.offsetHeight+'px');tick();}catch(e){off();}}
+    if(win&&win.offsetHeight>0)st.style.setProperty('--wh',win.offsetHeight+'px');
+    // How far the tour's first row sits below the top of the pinned box; the stage moves up by that much.
+    var side=st.querySelector('.hm-side'),top=Infinity;[win,side].forEach(function(el){if(el&&el.offsetHeight>0)top=Math.min(top,el.getBoundingClientRect().top);});
+    var lift=(top-hm.getBoundingClientRect().top)/z;st.style.setProperty('--lift',(ok(lift)&&lift>0?Math.round(lift):0)+'px');
+    tick();}catch(e){off();}}
   function tick(){raf=0;if(!on)return;try{var z=zoom(),d=(hdrH()-st.getBoundingClientRect().top)/z;
     var i=Math.floor(d/step+.35);if(!ok(i))i=0;show(Math.max(0,Math.min(n-1,i)));}catch(e){off();}}
   btns.forEach(function(b,j){b.addEventListener('click',function(){
