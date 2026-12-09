@@ -11,6 +11,8 @@ import { Avatar, AiChip, CHANNEL_ICON, ChannelPill, EmptyState, StatusPill, chan
 import { isToday } from "@/lib/format";
 import { Icon } from "@/components/Icon";
 import { HlText, TH, TIco } from "@/components/Tone";
+import { AllergyRail, DirectiveChips, DirectivesCard, MedRail, PreventionRail, ProblemRail } from "@/components/ChartData";
+import { NoteMeta } from "@/components/NoteMeta";
 import { PatientCare } from "@/components/PatientCare";
 
 type Tab = "timeline" | "chart" | "care" | "billing" | "orders";
@@ -66,7 +68,9 @@ export default function PatientPage({ params }: { params: Promise<{ id: string }
     const by = data.providers.find((x) => x.id === p!.notes.find((n) => n.id === noteId)?.providerId)?.name ?? data.providers[0].name;
     update((d) => {
       const n = d.patients.find((x) => x.id === p!.id)!.notes.find((x) => x.id === noteId)!;
-      n.addenda = [...(n.addenda ?? []), { at: new Date().toISOString(), by, text: addText.trim() }];
+      const at = new Date().toISOString();
+      n.addenda = [...(n.addenda ?? []), { at, by, text: addText.trim() }];
+      n.history = [...(n.history ?? []), { at, by, what: "Added an addendum. The signed note was not changed." }];
     });
     setAddText("");
     toast("Addendum added to the signed note");
@@ -106,6 +110,7 @@ export default function PatientPage({ params }: { params: Promise<{ id: string }
             {p.allergies.length > 0
               ? <span className="pill bad" role="note"><Icon name="alert" size={12} /> Allergies: {p.allergies.join(", ")}</span>
               : <span className="pill ok"><Icon name="shield" size={12} /> No known allergies</span>}
+            <DirectiveChips p={p} />
             <span className="pill med"><Icon name="shield" size={12} /> {p.membership ?? p.payer}</span>
             {p.tags.map((t) => <span key={t} className="pill notec"><Icon name="tag" size={12} /> {t}</span>)}
             {!p.consentMarketing && <span className="pill warn"><Icon name="send" size={12} /> No marketing consent</span>}
@@ -128,18 +133,10 @@ export default function PatientPage({ params }: { params: Promise<{ id: string }
 
       <div className="pt-body">
       <aside className="pt-rail" aria-label="Chart summary">
-        <section>
-          <h2><TIco tone="cond" icon="pulse" size={12} />{p.pet ? "Problems" : "Problem list"}<span className="n">{p.problems.length}</span></h2>
-          <ul>{p.problems.map((d) => <li key={d.code}><span className="grow">{d.label}</span><code className="code" aria-label={`code ${d.code}`}>{d.code}</code></li>)}{!p.problems.length && <li className="muted">None recorded</li>}</ul>
-        </section>
-        <section>
-          <h2><TIco tone="med" icon="pill" size={12} />Medications<span className="n">{p.meds.length}</span></h2>
-          <ul>{p.meds.length ? p.meds.map((m) => <li key={m}><span className="grow"><HlText text={m} /></span></li>) : <li className="muted">None recorded</li>}</ul>
-        </section>
-        <section>
-          <h2><TIco tone="alert" icon="alert" size={12} />Allergies<span className="n">{p.allergies.length}</span></h2>
-          <ul>{p.allergies.length ? p.allergies.map((x) => <li key={x} className="bad-t">{x}</li>) : <li className="muted">No known allergies</li>}</ul>
-        </section>
+        <ProblemRail p={p} />
+        <AllergyRail p={p} />
+        <MedRail p={p} />
+        <PreventionRail p={p} />
         <section>
           <h2><TIco tone="lab" icon="thermo" size={12} />Vitals</h2>
           <dl className="vitals">{p.vitals.map((v) => <div key={v.label}><dt>{v.label}</dt><dd>{v.value}</dd></div>)}</dl>
@@ -206,7 +203,7 @@ export default function PatientPage({ params }: { params: Promise<{ id: string }
       )}
 
       {tab === "chart" && (
-        <div>
+        <div className="stack s16">
           <div className="card">
             <TH as="h2" tone="note">Visit notes</TH>
             {p.notes.length === 0 && <EmptyState icon="note" title="No visit notes yet" hint={todayVisit ? "Start today's visit and the AI scribe drafts the first note." : "Notes from the AI scribe appear here after each visit."} />}
@@ -218,10 +215,11 @@ export default function PatientPage({ params }: { params: Promise<{ id: string }
                       <div className="b">{n.visitType} · {date(n.date, { month: "short", day: "numeric", year: "numeric" })}</div>
                       <div className="tiny muted">{prov(n.providerId)} · {n.codes.join(", ")}</div>
                     </div>
-                    <span className="row">{n.aiDrafted && <AiChip label="AI scribe" />}<span className={`pill ${n.signed ? "ok" : "warn"}`}><Icon name={n.signed ? "check" : "clock"} size={12} /> {n.signed ? (n.addenda?.length ? "Signed, addended" : "Signed") : "Not signed"}</span></span>
+                    <span className="row">{n.aiDrafted && <AiChip label="AI scribe" />}{n.format && n.format !== "SOAP" && <span className="pill">{n.format}</span>}{n.private && <span className="pill peri"><Icon name="shield" size={12} /> Private</span>}<span className={`pill ${n.signed ? "ok" : "warn"}`}><Icon name={n.signed ? "check" : "clock"} size={12} /> {n.signed ? (n.addenda?.length ? "Signed, addended" : "Signed") : "Not signed"}</span></span>
                   </button>
                   {openNote === n.id && (
                     <div style={{ marginTop: 10 }}>
+                      <NoteMeta n={n} />
                       {n.sections.map((s) => <div key={s.title} className="note-sec"><h4>{s.title}</h4><p className="small" style={{ whiteSpace: "pre-wrap" }}><HlText text={s.body} /></p></div>)}
                       {(n.addenda ?? []).map((a, k) => <div key={k} className="note-sec addendum"><h4>Addendum · {a.by} · {date(a.at, { month: "short", day: "numeric" })}, {time(a.at)}</h4><p className="small" style={{ whiteSpace: "pre-wrap" }}>{a.text}</p></div>)}
                       {n.signed ? (
@@ -237,6 +235,7 @@ export default function PatientPage({ params }: { params: Promise<{ id: string }
               ))}
             </div>
           </div>
+          <DirectivesCard p={p} />
         </div>
       )}
 
