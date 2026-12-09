@@ -18,6 +18,8 @@ import { checkIn } from "@/lib/workflow";
 import { CallConsole } from "@/components/CallConsole";
 
 const START = 8 * 60, END = 17 * 60, PX = 1.6;
+// Lengths scale by --cal-scale, which is larger on touch screens (apple-hig.css)
+const px = (n: number) => `calc(${n}px * var(--cal-scale, 1))`;
 
 export default function Schedule() {
   const { data, update, toast, site } = useStore();
@@ -86,22 +88,22 @@ export default function Schedule() {
           <div className="cal" tabIndex={0} role="region" aria-label="Day schedule by provider" style={{ ["--cols" as string]: provs.length }}>
             <div className="hd" style={{ borderLeft: 0 }} />
             {provs.map((p) => <div key={p.id} className="hd hd-prov"><ClinicianAvatar name={p.name} color={p.color} /><span><span className="d-block">{p.name}</span><span className="tiny muted d-block" style={{ fontWeight: 400 }}>{p.role}</span></span></div>)}
-            <div className="hrs" style={{ height: (END - START) * PX }}>
-              {Array.from({ length: (END - START) / 60 }, (_, i) => <div key={i} className="hl" style={{ top: i * 60 * PX, borderTop: 0, paddingLeft: 8 }}>{((8 + i - 1) % 12) + 1}{8 + i < 12 ? "a" : "p"}</div>)}
+            <div className="hrs" style={{ height: px((END - START) * PX) }}>
+              {Array.from({ length: (END - START) / 60 }, (_, i) => <div key={i} className="hl" style={{ top: px(i * 60 * PX), borderTop: 0, paddingLeft: 8 }}>{((8 + i - 1) % 12) + 1}{8 + i < 12 ? "a" : "p"}</div>)}
             </div>
             {provs.map((p) => (
-              <div key={p.id} className="lane" style={{ height: (END - START) * PX }}>
-                {Array.from({ length: (END - START) / 60 }, (_, i) => <div key={i} className="hl" style={{ top: i * 60 * PX }} />)}
+              <div key={p.id} className="lane" style={{ height: px((END - START) * PX) }}>
+                {Array.from({ length: (END - START) / 60 }, (_, i) => <div key={i} className="hl" style={{ top: px(i * 60 * PX) }} />)}
                 {slots.filter((s) => s.providerId === p.id).map((s) => (
-                  <button key={s.id} className="open" style={{ top: (mins(s.start) - START) * PX + 2, height: s.minutes * PX - 4 }} onClick={() => setBook({ patientId: "", slot: s })} aria-label={`Book ${time(s.start)} with ${p.name}`}>+ Open {time(s.start)}</button>
+                  <button key={s.id} className="open" style={{ top: px((mins(s.start) - START) * PX + 2), height: px(s.minutes * PX - 4) }} onClick={() => setBook({ patientId: "", slot: s })} aria-label={`Book ${time(s.start)} with ${p.name}`}>+ Open {time(s.start)}</button>
                 ))}
                 {appts.filter((a) => a.providerId === p.id).map((a) => (
-                  <button key={a.id} className="slot" style={{ top: (mins(a.start) - START) * PX + 1, height: a.minutes * PX - 2, borderColor: p.color, background: a.status === "done" ? "var(--paper)" : a.status === "no-show" ? "var(--bad2)" : "var(--cream)", textAlign: "left", border: 0, borderLeft: `3px solid ${p.color}` }} onClick={() => setSel(a)}>
+                  <button key={a.id} className="slot" style={{ top: px((mins(a.start) - START) * PX + 1), height: px(a.minutes * PX - 2), borderColor: p.color, background: a.status === "done" ? "var(--paper)" : a.status === "no-show" ? "var(--bad2)" : "var(--cream)", textAlign: "left", border: 0, borderLeft: `3px solid ${p.color}` }} onClick={() => setSel(a)}>
                     <div className="b">{a.status === "done" && <span aria-label="Done">✓ </span>}{pt(a.patientId).name}</div>
                     <div className="muted">{a.video && <Icon name="video" size={12} />} {time(a.start)} · {a.type}{a.source !== "Front desk" ? ` · ${a.source.includes("Partner") ? "Partner AI" : a.source.startsWith("Arrow") ? "" + a.source.replace("Arrow ", "") : a.source}` : ""}</div>
                   </button>
                 ))}
-                {isTodayView && nowM > START && nowM < END && <div className="now" style={{ top: (nowM - START) * PX }} />}
+                {isTodayView && nowM > START && nowM < END && <div className="now" style={{ top: px((nowM - START) * PX) }} />}
               </div>
             ))}
           </div>

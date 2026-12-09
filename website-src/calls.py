@@ -350,10 +350,11 @@ SPEC_STRIP = {
     "functional-medicine": ("Thyroid refill", "A patient asks for a refill before running low.", "Sun"),
     "behavioral-health": ("Session moved", "A client moves Thursday's session to Friday.", "Mon"),
 }
-# Dec 9, Yaniv: the home page shows four calls, one per kind of job: new patient booking (first), the refill, the
-# dental cleaning moved, and the bill paid by text. No symptom triage here (too clinical for the home page).
+# Dec 9, Yaniv: the home page shows four calls, one per kind of job and one per kind of practice: a new patient booking at
+# a family practice (first), a refill at a functional medicine clinic, a cleaning moved at a dental office, and a booking
+# with a deposit paid by text at a med spa. No symptom triage here (too clinical for the home page).
 # /platform/ai-receptionist keeps all thirteen.
-HOME_PICK = (0, 1, 8, 3)
+HOME_PICK = (0, 11, 8, 10)
 _PRAC = re.compile(r"^(.*?), this is Anna")
 
 def _strip_calls():
@@ -394,7 +395,7 @@ def strip(eyebrow="AI receptionist", h2="Every call answered.", mute="Booked on 
                   f'<p class="cs-out">{_ic(c["icon"], "cs-oi")}<svg class="cs-ok" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg>{E(c["toast"])}</p>'
                   f'<div class="cs-ph"><div class="cs-scr">'
                   f'<div class="cs-sb" aria-hidden="true"><b>{E(_clock(c["time"]))}</b><span>{SIG}{BAT}</span></div>'
-                  f'<div class="cs-top"><small class="cs-tm" aria-hidden="true">{E(when)}</small>{practices.mark(c["practice"], "cs-pmk", 64)}<b>{E(c["practice"])}</b><span>Anna, AI receptionist</span></div>'
+                  f'<div class="cs-top"><small class="cs-tm" aria-hidden="true">{E(when)}</small>{practices.mark(c["practice"], "cs-pmk", 64)}<b{' class="cs-long"' if len(c["practice"]) > 22 else ""}>{E(c["practice"])}</b><span>Anna, AI receptionist</span></div>'
                   f'<div class="cs-mid"><button type="button" class="cs-play" aria-label="Play call: {E(lbl)}" data-lbl="{E(lbl)}">{play}</button>'
                   f'<span class="cs-wave" aria-hidden="true">{bars}</span>'
                   f'<p class="cs-cap" aria-live="polite"><b></b><span></span></p></div>'
