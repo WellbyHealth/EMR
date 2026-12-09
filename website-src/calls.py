@@ -12,6 +12,7 @@ import re
 from html import escape as E
 
 from devices import land
+import practices
 
 ARROW = '<svg class="ar" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 4l4 4-4 4"/></svg>'
 PRACTICE = "Maple Family Health"
@@ -311,7 +312,7 @@ def _companion():
     (connected, insurance and coverage, clinician, time, review, booked). Mirrors the app's in-call link page
     (app/src/components/CallCompanion.tsx) with this call's sample details. Visual only: the transcript is the text."""
     chk = '<svg viewBox="0 0 24 24"><path d="M6 12.5l4 4 8-9"/></svg>'
-    head = ('<div class="acc-top"><span class="acc-mark">MF</span><span class="acc-org"><b>Maple Family Health</b><small>Book a visit</small></span>'
+    head = (f'<div class="acc-top"><img class="acc-mark" src="{practices.src(PRACTICE)}" alt="" width="26" height="26"><span class="acc-org"><b>Maple Family Health</b><small>Book a visit</small></span>'
             '<span class="acc-live"><i></i>On a call with Anna</span></div>')
     def prog(n):
         bars = "".join(f'<i class="on"></i>' if k < n else "<i></i>" for k in range(4))
@@ -349,6 +350,10 @@ SPEC_STRIP = {
     "functional-medicine": ("Thyroid refill", "A patient asks for a refill before running low.", "Sun"),
     "behavioral-health": ("Session moved", "A client moves Thursday's session to Friday.", "Mon"),
 }
+# Dec 9, Yaniv: the home page shows four calls, one per kind of job: new patient booking (first), the refill, the
+# dental cleaning moved, and the bill paid by text. No symptom triage here (too clinical for the home page).
+# /platform/ai-receptionist keeps all thirteen.
+HOME_PICK = (0, 1, 8, 3)
 _PRAC = re.compile(r"^(.*?), this is Anna")
 
 def _strip_calls():
@@ -367,10 +372,12 @@ def _strip_calls():
 SIG = '<svg viewBox="0 0 18 12" aria-hidden="true"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>'
 BAT = '<svg viewBox="0 0 27 13" aria-hidden="true"><rect x=".5" y=".5" width="23" height="12" rx="3.5" fill="none" stroke="currentColor" opacity=".4"/><rect x="2.5" y="2.5" width="19" height="8" rx="2"/><path d="M25 4.5v4a2 2 0 000-4z" opacity=".5"/></svg>'
 
-def strip(eyebrow="AI receptionist", h2="Every call answered.", mute="Booked on the same record.", link=("Meet the AI receptionist", "/platform/ai-receptionist"), sid="calls"):
+def strip(eyebrow="AI receptionist", h2="Every call answered.", mute="Booked on the same record.", link=("Meet the AI receptionist", "/platform/ai-receptionist"), sid="calls", pick=None):
     """All thirteen sample calls on a row of iPhones that slides sideways as the page scrolls (site.js pins it).
-    With reduced motion, or without script, it is a plain row you swipe or step through with the arrows."""
+    With reduced motion, or without script, it is a plain row you swipe or step through with the arrows.
+    `pick` lists which calls to show, by their place on the full strip (see HOME_PICK)."""
     calls = _strip_calls()
+    if pick: calls = [calls[k] for k in pick]
     data = json.dumps([dict(who=c["who"], mix=c["mix"], lines=[[w, st, _say(t), len(rest) > 0, c["cues"][k]] for k, (w, st, t, *rest) in enumerate(c["lines"])])
                        for c in calls], separators=(",", ":")).replace("</", "<\\/")
     steps = "".join(f'<li data-step="{i}"><b>{E(t)}</b><span>{E(d)}</span></li>' for i, (t, d) in enumerate(STEPS))
@@ -387,7 +394,7 @@ def strip(eyebrow="AI receptionist", h2="Every call answered.", mute="Booked on 
                   f'<p class="cs-out">{_ic(c["icon"], "cs-oi")}<svg class="cs-ok" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg>{E(c["toast"])}</p>'
                   f'<div class="cs-ph"><div class="cs-scr">'
                   f'<div class="cs-sb" aria-hidden="true"><b>{E(_clock(c["time"]))}</b><span>{SIG}{BAT}</span></div>'
-                  f'<div class="cs-top"><small class="cs-tm" aria-hidden="true">{E(when)}</small><b>{E(c["practice"])}</b><span>Anna, AI receptionist</span></div>'
+                  f'<div class="cs-top"><small class="cs-tm" aria-hidden="true">{E(when)}</small>{practices.mark(c["practice"], "cs-pmk", 64)}<b>{E(c["practice"])}</b><span>Anna, AI receptionist</span></div>'
                   f'<div class="cs-mid"><button type="button" class="cs-play" aria-label="Play call: {E(lbl)}" data-lbl="{E(lbl)}">{play}</button>'
                   f'<span class="cs-wave" aria-hidden="true">{bars}</span>'
                   f'<p class="cs-cap" aria-live="polite"><b></b><span></span></p></div>'

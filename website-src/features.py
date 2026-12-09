@@ -63,7 +63,7 @@ GROUPS = [
  ]),
  ("revenue", "Getting paid", "Claims, payments and memberships, built from the signed note.",
   ("lap", "rcm"), ("ph", "members"), [
-  ("payments", "Payments", "Copays at check-in, cards on file, Tap to Pay on iPhone and payment links by text, with receipts sent for you. Powered by Stripe.", "pay", "/platform/payments"),
+  ("payments", "Payments", "Copays at check-in, cards on file, Tap to Pay on any phone and payment links by text, with receipts sent for you. Powered by Stripe.", "pay", "/platform/payments"),
   ("memberships", "Memberships and packages", "Monthly plans and prepaid packages, charged on schedule and visible on the patient's record.", "member", "/platform/payments"),
   ("coding", "Coding from the note", "CPT and ICD-10 codes suggested from the signed note, with the reason shown, for you to accept or change.", "hash", "/platform/rcm"),
   ("claims", "Claims and ERAs", "Claims checked for errors before they go out, and payments posted to the right visit when the ERA comes back.", "claims", "/platform/rcm"),

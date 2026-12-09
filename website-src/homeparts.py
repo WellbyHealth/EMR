@@ -143,7 +143,7 @@ TILES = [
     ("t-stone", "Patient inbox", "Texts, calls, voicemail and portal messages on one timeline, with replies drafted for you to send.", "/platform/crm",
      '<div class="tm tm-inbox"><p class="b in">Can I get a copy of my lab results?</p><div class="tm-draft"><p class="k">' + SPARK + 'Draft reply</p>'
      '<p>Hi Rafael, your results are in the portal now. Dr. Lee added a note for you.</p><p class="tm-send">Send</p></div></div>'),
-    ("t-sage", "Payments", "Tap to Pay at the front desk, card on file and text-to-pay links, posted to the right balance.", "/platform/payments",
+    ("t-sage", "Payments", "Tap to Pay on any phone at the front desk, card on file and text-to-pay links, posted to the right balance.", "/platform/payments",
      '<div class="tm tm-pay"><p class="amt">$40.00</p><p class="lbl">Copay · Mateo Reyes</p><p class="tap"><span></span>Hold near reader</p>'
      '<p class="tm-pill pos">' + CHK + 'Paid · Posted to his balance</p></div>'),
     ("t-stone", "Owner view", "Margin, payer mix and days in A/R next to every visit. When Aetna pays 10% less, the claims behind it are one click away.", "/platform/ops-finance",

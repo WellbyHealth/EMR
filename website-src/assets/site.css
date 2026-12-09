@@ -4946,3 +4946,139 @@ main .lbtn:hover,main .btn-cta:hover,.btn-cta:hover,.lbtn:hover,.fb-blue:hover{b
 .cs-nav{right:auto;left:calc(50% + 200px);transform:translateX(-50%)}
 .cs:not(.pin){--pw:260px}
 @media (max-width:900px){.cs-nav{left:50%}.cs:not(.pin){--pw:232px}}
+/* Sample practice logos (practices.py): the practice's own mark wherever its name is the caller ID, sender or workspace */
+.pmk{display:block;flex:none}
+.cs-pmk{width:calc(var(--pw) * .2);height:auto;margin:calc(var(--pw) * .03) 0 calc(var(--pw) * .02);box-shadow:0 4px 14px rgba(20,24,40,.14);border-radius:22.5%}
+img.acc-mark{background:none;padding:0;object-fit:cover}
+.nw-pmk{width:26px;height:26px;margin-left:2px}
+.sq-pmk{display:block;width:40px;height:40px;margin:0 auto 6px;border-radius:22.5%}
+.fd-who{display:flex;flex-direction:column;align-items:center;gap:4px}.fd-who img{width:28px;height:28px;border-radius:22.5%}
+
+/* ===== Tap to Pay on iPhone (tap.py), after Apple's Tap to Pay on iPhone design resources and the HIG ===== */
+.tp{--pw:340px;--ios:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display",Inter,system-ui,sans-serif;margin:24px auto 0;max-width:1248px;padding:0 24px;box-sizing:border-box}
+.tp-in{display:grid;grid-template-columns:minmax(0,1fr) var(--pw);gap:72px;align-items:center;padding:64px 72px;border-radius:28px;background:radial-gradient(120% 90% at 85% 10%,#2A3256 0%,var(--ariya-ink) 55%);color:var(--ariya-on-ink);overflow:hidden}
+.tp-eye{display:inline-flex;align-items:center;gap:8px;margin:0 0 18px;font:500 15px/1 Inter,system-ui,sans-serif;color:#A9B8FF}
+.tp-eye .tp-wv{width:20px;height:20px}
+.tp h2{margin:0;font-size:clamp(30px,3.2vw,46px);line-height:1.08;letter-spacing:-.02em;font-weight:500;color:#fff;max-width:17ch}
+.tp-sub{margin:18px 0 0;max-width:52ch;font-size:18px;line-height:1.55;color:var(--ariya-on-ink-2)}
+.tp-steps{list-style:none;margin:32px 0 0;padding:0;display:grid;gap:4px;max-width:520px}
+.tp-steps button{display:flex;gap:14px;width:100%;min-height:44px;padding:12px 14px;border:0;border-radius:14px;background:transparent;color:inherit;font:inherit;text-align:left;cursor:pointer;transition:background .3s}
+.tp-steps button:hover{background:rgba(255,255,255,.05)}
+.tp-steps button[aria-pressed="true"]{background:rgba(255,255,255,.09)}
+.tp-steps button:focus-visible{outline:2px solid #A9B8FF;outline-offset:2px}
+.tp-n{flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;border:1px solid rgba(255,255,255,.25);font:600 13px/1 Inter,system-ui,sans-serif;color:var(--ariya-on-ink-2);transition:background .3s,color .3s,border-color .3s}
+.tp-steps [aria-pressed="true"] .tp-n{background:#fff;border-color:#fff;color:var(--ariya-ink)}
+.tp-steps b{display:block;font-size:17px;font-weight:500;color:#fff}
+.tp-steps small{display:block;margin-top:3px;font-size:15px;line-height:1.5;color:var(--ariya-on-ink-2)}
+.tp-steps button:not([aria-pressed="true"]) small{display:none}
+.tp-cta{margin:28px 0 0}
+.tp-fine{margin:14px auto 0;max-width:900px;text-align:center;font-size:12.5px;line-height:1.5;color:#6B7287}
+.tp-stage{display:flex;justify-content:center}
+
+/* the phone: the iPhone 18 Pro bezel (phone_frame.py) with HTML screens inside */
+.tp-phone{position:relative;width:var(--pw);aspect-ratio:1350/2760;filter:drop-shadow(0 40px 60px rgba(0,0,0,.45))}
+.tp-bez{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;user-select:none}
+.tp-scr{position:absolute;left:5.33%;top:2.5%;width:89.34%;height:95%;border-radius:calc(var(--pw) * .135);overflow:hidden;background:#000;font-family:var(--ios);-webkit-font-smoothing:antialiased;color-scheme:light}
+.tp-s{position:absolute;inset:0;display:flex;flex-direction:column;opacity:0;visibility:hidden;transition:opacity .45s ease,visibility 0s linear .45s}
+.tp-scr[data-on="0"] [data-s="0"],.tp-scr[data-on="1"] [data-s="1"],.tp-scr[data-on="2"] [data-s="2"],.tp-scr[data-on="3"] [data-s="3"]{opacity:1;visibility:visible;transition:opacity .45s ease}
+.tp-sb{display:flex;align-items:center;justify-content:space-between;flex:none;height:calc(var(--pw) * .13);padding:0 calc(var(--pw) * .085) 0 calc(var(--pw) * .1);font:600 14px/1 var(--ios);color:#000}
+.tp-sb.d{color:#fff}
+.tp-sig{display:flex;align-items:flex-end;gap:2px;height:10px}.tp-sig i{width:3px;background:currentColor;border-radius:1px}
+.tp-sig i:nth-child(1){height:4px}.tp-sig i:nth-child(2){height:6px}.tp-sig i:nth-child(3){height:8px}.tp-sig i:nth-child(4){height:10px}
+.tp-hb{flex:none;display:block;width:36%;height:5px;margin:auto auto 8px;border-radius:3px;background:#000}.tp-hb.d{background:#fff}
+
+/* Arrow's screens: iOS grouped style in Arrow's colours, light and dark */
+.tp-co,.tp-res{--bg:#F2F2F7;--card:#fff;--tx:#1A2035;--tx2:#6B7287;--sep:rgba(60,60,67,.14);--btn:#fff;background:var(--bg);color:var(--tx)}
+.tp-nav{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:4px 14px 10px;font-size:15px}
+.tp-nav b{font-size:16px;font-weight:600}.tp-back{color:var(--ariya-action)}
+.tp-pt{display:flex;align-items:center;gap:10px;margin:6px 14px 0;padding:12px;border-radius:14px;background:var(--card)}
+.tp-pt b{display:block;font-size:15px;font-weight:600}.tp-pt small{display:block;font-size:12px;color:var(--tx2)}
+.tp-av{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--ariya-tint);color:var(--ariya-action);font-size:13px;font-weight:600}
+.tp-lines{list-style:none;margin:12px 14px 0;padding:0 12px;border-radius:14px;background:var(--card)}
+.tp-lines li{display:flex;justify-content:space-between;align-items:baseline;padding:11px 0;font-size:14px;border-bottom:.5px solid var(--sep)}
+.tp-lines li:nth-child(2){padding-top:0;font-size:12px;color:var(--tx2)}
+.tp-lines li:last-child{border:0}
+.tp-tot span{font-weight:600}.tp-tot b{font-size:20px;letter-spacing:-.01em}
+.tp-lines b{font-variant-numeric:tabular-nums;font-weight:600}
+.tp-pay{display:grid;gap:8px;margin:auto 14px 14px}
+.tp-btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 14px;border-radius:12px;background:var(--btn);color:var(--ariya-action);font-size:15px;font-weight:600;box-shadow:0 0 0 .5px var(--sep)}
+.tp-btn.tp-go{background:var(--ariya-action);color:#fff;box-shadow:none}
+.tp-wv{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round}
+.tp-paid{display:flex;flex-direction:column;align-items:center;text-align:center;margin:28px 14px 0}
+.tp-gk svg{width:64px;height:64px;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.tp-gk circle{fill:var(--ariya-ok-500);stroke:none}.tp-gk path{stroke:#fff;stroke-width:4}
+.tp-paid .tp-amt{margin-top:14px;font-size:38px;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.tp-paid small{margin-top:4px;font-size:13px;color:var(--tx2)}
+.tp-post{list-style:none;margin:22px 14px 0;padding:4px 12px;border-radius:14px;background:var(--card)}
+.tp-post li{position:relative;padding:10px 0 10px 24px;font-size:14px;border-bottom:.5px solid var(--sep)}.tp-post li:last-child{border:0}
+.tp-post li::before{content:"";position:absolute;left:2px;top:50%;width:10px;height:5px;margin-top:-4px;border:solid var(--ariya-ok-500);border-width:0 0 2px 2px;transform:rotate(-45deg)}
+.tp-rq{margin:auto 14px 8px;text-align:center;font-size:13px;color:var(--tx2)}
+.tp-res .tp-pay{margin-top:0}
+
+/* Apple's Tap to Pay on iPhone screen */
+.tp-ttp,.tp-done{background:linear-gradient(180deg,#0E0E10 0%,#151517 45%,#2C2C2E 100%);color:#fff}
+.tp-glow{position:absolute;left:50%;top:calc(var(--pw) * .02);width:calc(var(--pw) * .62);height:calc(var(--pw) * .62);margin-left:calc(var(--pw) * -.31);pointer-events:none}
+.tp-glow::before{content:"";position:absolute;inset:12%;border-radius:50%;background:radial-gradient(circle,rgba(120,170,255,.28),rgba(120,170,255,0) 68%)}
+.tp-glow i{position:absolute;left:50%;top:50%;width:4px;height:4px;margin:-2px;border-radius:50%;background:#CFE0FF;box-shadow:0 0 8px 2px rgba(130,180,255,.7);transform:rotate(calc(var(--a) * 1deg)) translateY(calc(var(--pw) * -.24));opacity:.0}
+.tp-glow i:nth-child(1){--a:0}.tp-glow i:nth-child(2){--a:30}.tp-glow i:nth-child(3){--a:60}.tp-glow i:nth-child(4){--a:90}.tp-glow i:nth-child(5){--a:120}.tp-glow i:nth-child(6){--a:150}
+.tp-glow i:nth-child(7){--a:180}.tp-glow i:nth-child(8){--a:210}.tp-glow i:nth-child(9){--a:240}.tp-glow i:nth-child(10){--a:270}.tp-glow i:nth-child(11){--a:300}.tp-glow i:nth-child(12){--a:330}
+.tp-scr[data-on="1"] .tp-glow{animation:tpspin 9s linear infinite}
+.tp-scr[data-on="1"] .tp-glow i{animation:tptw 1.8s ease-in-out infinite;animation-delay:calc(var(--a) * 5ms)}
+@keyframes tpspin{to{transform:rotate(360deg)}}
+@keyframes tptw{0%,100%{opacity:.15}50%{opacity:.95}}
+.tp-hold{position:relative;display:flex;flex-direction:column;align-items:center;gap:12px;margin-top:calc(var(--pw) * .06)}
+.tp-cl{width:calc(var(--pw) * .13);height:auto;fill:none;stroke:#fff;stroke-width:3.4;stroke-linecap:round}
+.tp-hold b{font-size:19px;font-weight:600;letter-spacing:-.01em}
+.tp-card{position:relative;margin:calc(var(--pw) * .1) 18px 0;padding:18px 18px 22px;border-radius:22px;background:rgba(255,255,255,.12);-webkit-backdrop-filter:blur(30px);backdrop-filter:blur(30px);box-shadow:inset 0 0 0 .5px rgba(255,255,255,.18)}
+.tp-mer{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:600}
+.tp-logo{display:block;width:30px;height:30px;border-radius:22.5%}
+.tp-card .tp-amt{display:block;margin-top:26px;font-size:44px;font-weight:700;letter-spacing:-.025em;font-variant-numeric:tabular-nums}
+.tp-card small{display:block;margin-top:2px;font-size:14px;color:rgba(235,235,245,.6)}
+.tp-scr[data-on="1"] .tp-card{animation:tpup .6s cubic-bezier(.2,.8,.2,1) both}
+@keyframes tpup{from{transform:translateY(40px);opacity:0}}
+.tp-btns{display:flex;justify-content:space-between;margin:auto 18px 10px}
+.tp-rb{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:rgba(118,118,128,.32)}
+.tp-rb svg{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tp-ok{display:flex;flex-direction:column;align-items:center;gap:16px;margin:auto 0 0;padding-bottom:calc(var(--pw) * .1)}
+.tp-ok svg{width:72px;height:72px;fill:none;stroke:#0A84FF;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
+.tp-ok path{stroke-dasharray:40;stroke-dashoffset:0}
+.tp-ok b{font-size:20px;font-weight:600}
+.tp-done .tp-hb{margin-top:auto}
+.tp-scr[data-on="2"] .tp-ok circle{animation:tpring .45s ease-out both}
+.tp-scr[data-on="2"] .tp-ok path{animation:tpdraw .4s .25s ease-out both}
+@keyframes tpring{from{transform:scale(.6);transform-origin:center;opacity:0}}
+@keyframes tpdraw{from{stroke-dashoffset:40}}
+.tp-scr[data-on="3"] .tp-gk{animation:tpup .5s cubic-bezier(.2,.8,.2,1) both}
+
+@media(prefers-color-scheme:dark){
+  .tp-scr{color-scheme:dark}
+  .tp-co,.tp-res{--bg:#000;--card:#1C1C1E;--tx:#fff;--tx2:rgba(235,235,245,.6);--sep:rgba(84,84,88,.6);--btn:#1C1C1E}
+  .tp-co .tp-sb,.tp-res .tp-sb{color:#fff}.tp-co .tp-hb,.tp-res .tp-hb{background:#fff}
+  .tp-back,.tp-btn{color:#8FA4FF}.tp-btn.tp-go{color:#fff;background:#4D69E8}
+  .tp-av{background:#262E52;color:#A9B8FF}
+}
+@media(max-width:1000px){.tp-in{grid-template-columns:1fr;gap:40px;padding:44px 32px}.tp-stage{order:-1}.tp h2{max-width:none}}
+@media(max-width:640px){.tp{--pw:290px;padding:0 12px}.tp-in{padding:36px 20px;border-radius:22px}.tp-card .tp-amt{font-size:38px}.tp-paid .tp-amt{font-size:32px}}
+@media(prefers-reduced-motion:reduce){
+  .tp-s,.tp-scr[data-on] .tp-s{transition:none}
+  .tp-scr[data-on] .tp-glow,.tp-scr[data-on] .tp-glow i,.tp-scr[data-on] .tp-card,.tp-scr[data-on] .tp-ok circle,.tp-scr[data-on] .tp-ok path,.tp-scr[data-on] .tp-gk{animation:none}
+  .tp-glow i{opacity:.6}
+}
+/* ---------- pricing: Figma pricing-page practices (tap tooltip, trust near CTA, benefit tiles) ---------- */
+.sx-h1,.sx-head h2,.sx-faq h2{text-wrap:balance}.sx-sub,.sx-head p,.pc-note,.rp-d small{text-wrap:pretty}
+.pc-l{display:flex;flex-direction:column}
+.pc-l .pc-k{display:flex;align-items:center;gap:2px}
+.pc-i{position:relative;display:inline-grid;place-items:center;width:18px;height:18px;margin-left:4px;padding:0;border:1.5px solid currentColor;border-radius:50%;background:transparent;color:#6A7186;font:600 11px/1 Inter,system-ui,sans-serif;font-style:italic;cursor:pointer}
+.pc-i::after{content:"";position:absolute;inset:-13px}
+.pc-i:hover,.pc-i[aria-expanded=true]{color:var(--ariya-action);background:#fff}
+.pc-i:focus-visible{outline:2px solid var(--ariya-action);outline-offset:3px}
+.pc-tip{margin:-2px 0 14px;max-width:320px;padding:10px 14px;border-radius:12px;background:#fff;box-shadow:0 0 0 1px var(--ariya-line),0 8px 24px -12px rgba(28,37,54,.25);font-size:14px;line-height:1.45;color:#3A4256}
+.pc-roi{margin:auto 0 0;padding-top:28px;font-size:14px;line-height:1.5;color:#5B6478}.pc-roi a{color:var(--ariya-action);font-weight:500}
+.pc-note{font-size:13.5px;line-height:1.5;color:#5B6478}
+.pc-trust{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;list-style:none;margin:14px 0 0;padding:14px 0 0;border-top:1px solid var(--ariya-line);font-size:13.5px;font-weight:500;color:#3A4256}
+.pc-trust li{display:inline-flex;align-items:center;gap:6px}.pc-trust img{display:block;width:104px;height:auto}
+.rp-d{align-items:flex-start}.rp-d>span{display:flex;flex-direction:column;gap:4px}.rp-d small{font-size:14px;line-height:1.45;color:#5B6478}
+@media (max-width:760px){.pc-roi{padding-top:20px}}
+.pc-l .pc-step{align-self:flex-start}
+/* phones: the line items already list migration, onboarding and the BAA, so drop the duplicate list and bring the CTA up */
+@media (max-width:760px){.pc-l .pc-k+.pc-inc,.pc-l .pc-k:has(+.pc-inc){display:none}.pc-l .pc-step{margin-bottom:0}}

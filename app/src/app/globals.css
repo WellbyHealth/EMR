@@ -1536,3 +1536,8 @@ a, button, summary, label, select, [role="button"], [role="tab"] { -webkit-tap-h
 @media (prefers-reduced-motion: reduce) { .psheet { animation: none } }
 .vv-self .vv-off { flex-direction: column; gap: 8px; display: flex; align-items: center; justify-content: center }
 .vv-me { width: 56px; height: 56px; border-radius: 50%; background: #3b4256; color: #fff; display: grid; place-items: center; font-weight: 600; font-size: 20px }
+/* Sample practice logos (PracticeLogo.tsx): the tile's rounded corners are in the SVG; a hairline lifts it off white */
+.pr-logo { display: block; flex: none; border-radius: 22.5%; box-shadow: 0 0 0 .5px rgba(26, 32, 53, .08) }
+.pp-top .pr-logo { margin-bottom: 4px }
+.lc-call .pr-logo { box-shadow: 0 6px 20px rgba(0, 0, 0, .35) }
+img.cc-mark { background: none }
