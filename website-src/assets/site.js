@@ -570,6 +570,13 @@ document.querySelectorAll('[data-agents]').forEach(el => {
   };
   c.querySelectorAll('.pc-step button').forEach(b => b.addEventListener('click', () => { k = Math.min(50, Math.max(1, k + +b.dataset.d)); calc(); }));
   calc();
+  // Tap-to-open info tip (works on touch, unlike hover tooltips). Escape closes it.
+  const ib = c.querySelector('.pc-i'), tip = ib && document.getElementById(ib.getAttribute('aria-controls'));
+  if (ib && tip) {
+    const set = o => { ib.setAttribute('aria-expanded', o); tip.hidden = !o; };
+    ib.addEventListener('click', () => set(tip.hidden));
+    ib.addEventListener('keydown', e => { if (e.key === 'Escape') set(false); });
+  }
 })();
 
 // /demo?callback=1 (from "Prefer a call?" on the home page) ticks "Call me back instead"
