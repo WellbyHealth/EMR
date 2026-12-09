@@ -2,7 +2,7 @@
 Every section sits in .frame (1248px, hairline edges); one heading scale; one easing; no scroll-jacking.
 Sample data follows the app: Rafael Nakamura's diabetes follow-up with Dr. Sarah Lee at Maple Family Health.
 Patient messages are scheduling only."""
-import html
+import html, os
 from devices import screen_img
 from brand import word_svg
 import practices
@@ -427,11 +427,23 @@ def proof():
 # Closing band painting (FLORA, same golden-hour style as the old lake valley). Dec 8: Big Sur, California, at Yaniv's request.
 CLOSE_ART = "bigsur"
 
+# Dec 9, Yaniv: a Tel Aviv watercolor joins the closing-band set (FLORA run m173q0knmde31p66p9y8mt32y58ksvd0, 21:9 at 6336x2688):
+# the Tel Aviv seafront from old Jaffa. Served from FLORA (media.flora.ai resizes with ?tr=w-<width>, like paint.REMOTE)
+# until website/img/land/telaviv-<w>.webp is added; then the local files win.
+CLOSE_REMOTE = {"telaviv": "https://media.flora.ai/node-inputs/2026/12/9/px7f8y72vp0w6y64bac1g7tfp58gtdrb/gen-m173q0knmde31p66p9y8mt32y58ksvd0-0.png"}
+_LAND = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "website", "img", "land")
+
+def close_src(a, w):
+    if a in CLOSE_REMOTE and not os.path.exists(os.path.join(_LAND, f"{a}-{w}.webp")):
+        return f"{CLOSE_REMOTE[a]}?tr=w-{w},f-webp,q-80"
+    return f"/img/land/{a}-{w}.webp"
+
 def close(h="Run tomorrow's clinic day on Arrow.", a=CLOSE_ART):
     # Fernand-style closing band: centred two-tone head, two buttons, a painted golden-hour landscape fading up from white.
+    src = lambda w: close_src(a, w)
     return f'''<section class="lp lp-close"><div class="frame"><h2>{E(h)}</h2>
 <p class="lc-btns"><a class="fb fb-dark" href="/demo">Book a demo{ARROW}</a><a class="fb fb-white" href="/trial">Start 14-day free trial</a></p></div>
-<div class="lc-art" aria-hidden="true"><img src="/img/land/{a}-1200.webp" srcset="/img/land/{a}-1200.webp 1200w, /img/land/{a}-2400.webp 2400w, /img/land/{a}-3168.webp 3168w" sizes="100vw" width="3168" height="1344" alt="" loading="lazy" decoding="async"></div></section>'''
+<div class="lc-art" aria-hidden="true"><img src="{src(1200)}" srcset="{src(1200)} 1200w, {src(2400)} 2400w, {src(3168)} 3168w" sizes="100vw" width="3168" height="1344" alt="" loading="lazy" decoding="async"></div></section>'''
 
 def faq(items):
     return f'''<section class="lp lp-faq"><div class="sx-sec sx-faq"><h2>Questions</h2><div class="faq">{items}</div></div></section>'''
