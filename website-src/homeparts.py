@@ -16,16 +16,22 @@ def hero():
     """Home hero (Dec 8, latest, Yaniv: "like how everything is organized" on cortea.ai, with a picture of a doctor).
     Calm editorial layout: headline left, the line and the button right, then a wide watercolor panel holding the real
     Arrow app beside a clinician portrait. As you scroll, the panel grows to the full width (the portrait slides away)
-    and the app zooms in. The app is live: the sidebar switches between the real screens. Reduced motion keeps the
-    layout still and the app clickable."""
+    and the app zooms in.
+    Dec 9, Yaniv: "maybe this can just be a walk through demo as you scroll?" The sidebar clicking is gone. Once the app is
+    full width it stays pinned and the scroll steps through one visit (HQ_STEPS): the view moves to each part of the
+    screen with a short caption beside it. Later the same day, Yaniv (Ona's hero as the reference): the iPhone shows the
+    day's schedule and the desktop opens on the patient's overview, then steps into the visit. Narrow screens and reduced motion get the same steps as a row of cards
+    under the still app."""
     h1, sub = HZ_HEAD
     trio = '<span class="hz-trio" aria-label="EMR, RCM and CRM in one system"><span>EMR</span><i aria-hidden="true">+</i><span>RCM</span><i aria-hidden="true">+</i><span>CRM</span></span>'
-    screens = "".join(f'<div class="hq-s" data-v="{k}"{"" if k == "visit" else " hidden"}>'
-                      f'{screen_img(k, "web", "(max-width: 900px) 120vw, 1700px", eager=(k == "visit"))}</div>' for k, _, _, _ in HQ_NAV)
-    phones = "".join(f'<div class="hq-m" data-v="{k}"{"" if k == "visit" else " hidden"}>{screen_img(k, "m", "(max-width: 900px) 22vw, 200px")}</div>'
-                     for k, _, _, _ in HQ_NAV)
-    spots = "".join(f'<button type="button" class="hq-hit" data-v="{k}" style="--y:{y}%" aria-label="{E(lbl)}"'
-                    f'{" aria-current=\"page\"" if k == "visit" else ""}></button>' for k, lbl, y, _ in HQ_NAV)
+    n = len(HQ_STEPS)
+    steps = "".join(
+        f'<li data-v="{v}" data-r="{" ".join(str(x) for x in r)}"><span class="hq-k">{i + 1} of {n}<b>{E(lbl)}</b></span>'
+        f'<h3>{E(t)}</h3><p>{E(body)}</p><span class="hq-pg" aria-hidden="true">'
+        + "".join(f'<i{" class=on" if j <= i else ""}></i>' for j in range(n)) + '</span></li>'
+        for i, (v, lbl, t, body, r) in enumerate(HQ_STEPS))
+    screens = "".join(f'<div class="hq-s{" on" if k == "patient" else ""}" data-v="{k}">'
+                      f'{screen_img(k, "web", "(max-width: 900px) 120vw, 2400px", eager=(k == "patient"))}</div>' for k in ("patient", "visit"))
     return f'''<section class="hq" data-hq><div class="hq-w">
 <div class="hq-top"><h1 class="hq-h1">{E(h1)}</h1>
 <div class="hq-side"><p class="hq-cat">{E(POSITIONING)}{trio}</p><p class="hq-sub">{E(sub)}</p>
@@ -33,25 +39,35 @@ def hero():
 <div class="hq-stage"><div class="hq-row">
 <div class="hq-panel">
 <div class="hq-app"><div class="hq-bar"><i></i><i></i><i></i><span>app.runonarrow.com</span></div>
-<div class="hq-scr">{screens}<nav class="hq-nav" aria-label="Try the Arrow app: switch screens">{spots}</nav></div></div>
-<div class="hq-ph" aria-hidden="true">{phones}</div></div>
+<div class="hq-scr"><div class="hq-z">{screens}</div><span class="hq-spot" aria-hidden="true"></span></div></div>
+<div class="hq-ph" aria-hidden="true">{screen_img("schedule", "m", "(max-width: 900px) 22vw, 200px")}</div></div>
 <figure class="hq-pt"><img src="/img/home/doctor-800.webp" srcset="/img/home/doctor-480.webp 480w, /img/home/doctor-800.webp 800w, /img/home/doctor-1200.webp 1200w" sizes="(max-width: 900px) 92vw, 420px" width="800" height="1067" alt="A doctor in a navy sweater and glasses, looking off to the side" fetchpriority="high"></figure>
-<p class="hq-hint" aria-hidden="true"><span></span>Try it: click the sidebar</p></div></div>
-<p class="hz-note">Real Arrow screens with sample data. Patients shown are fictional.</p></div></section>'''
+<ol class="hq-steps" aria-label="One visit in Arrow, step by step">{steps}</ol></div></div>
+</div></section>'''
 
 
-# The hero app's sidebar, made clickable (Dec 8): screen, label, the item's height down the screenshot (%), sidebar word.
-HQ_NAV = [
-    ("today", "Today", 16.8, "Today"),
-    ("inbox", "Patient inbox", 20.35, "Inbox"),
-    ("schedule", "Schedule", 23.97, "Schedule"),
-    ("visit", "Patients: Rafael Nakamura's visit", 30.64, "Patients"),
-    ("results", "Results", 34.27, "Results"),
-    ("pharmacy", "Rx and dispensary", 37.97, "Rx & dispensary"),
-    ("rcm", "Billing", 44.65, "Billing"),
-    ("finance", "Finance", 48.27, "Finance"),
-    ("crm", "Growth", 51.9, "Growth"),
-    ("owner", "Owner view", 55.52, "Owner view"),
+# The hero walkthrough (Dec 9): one visit, in the order a clinician meets it. Screen, label, caption title, caption line, and the
+# part of the visit screen to frame (left, top, right, bottom, in % of the screenshot). Arrow drafts; the clinician
+# confirms and signs. Every detail here is on the screen itself.
+HQ_STEPS = [
+    ("patient", "Patient overview", "The whole patient, on one page.",
+     "Problems, medications, allergies, vitals and labs sit beside every visit, message and claim. The visit starts from here.",
+     (16.4, 26.6, 34.4, 79.2)),
+    ("visit", "Visit note", "The note is drafted while you talk.",
+     "Subjective, objective, assessment and plan fill in from the conversation. Edit any line before you sign.",
+     (71.6, 37.2, 98.8, 100)),
+    ("visit", "To confirm", "What was said comes back as items to check.",
+     "Blood pressure, A1c, weight, temperature and heart rate, each with a check or a cross. Nothing is filed until you accept it.",
+     (17.2, 44.6, 43.6, 76.8)),
+    ("visit", "Flagged for you", "Care gaps come with suggested orders.",
+     "A1c above goal, and fatigue on long-term metformin. You add the orders or dismiss them.",
+     (43.8, 44.6, 70.2, 76.8)),
+    ("visit", "Charges", "Every charge shows what triggered it.",
+     "99214 and 36415 each quote the line from the visit behind them, so you can check the code before it is billed.",
+     (17.2, 77.6, 43.6, 100)),
+    ("visit", "Follow-up", "The follow-up is ready when you sign.",
+     "A visit in 3 months with an A1c, and a booking text to Rafael. It goes out only after you sign the note.",
+     (43.8, 77.6, 70.2, 100)),
 ]
 
 
@@ -72,7 +88,7 @@ def hubs():
 <div class="hz-tabs" role="tablist" aria-labelledby="hb-h" data-hz>{tabs}</div>
 <div class="hb-stage">
 <div class="hz-win"><div class="hz-bar"><i></i><i></i><i></i><span>app.runonarrow.com</span></div>{panels}</div>
-<div class="hz-ph" aria-hidden="true">{phones}</div>{HZ_INSIGHTS}</div></section>'''
+<div class="hz-ph" aria-hidden="true">{phones}</div></div></section>'''
 
 
 # The hero's view tabs (Dec 8, Yaniv): switch the app window between the platform's real screens.
@@ -83,18 +99,9 @@ HZ_VIEWS = [
     ("inbox", "Patient inbox", "Patient inbox: calls, texts and portal messages on one timeline, with replies drafted for review."),
     ("rcm", "Billing hub", "Billing hub: every claim from prior auth to paid, with fixes drafted for denials."),
     ("crm", "Marketing hub", "Marketing hub: recall campaigns and smart patient segments, with results for each."),
-    ("finance", "CFO hub", "CFO hub: bank balances through Plaid, payroll and vendor bills waiting for approval."),
+    ("finance", "CFO hub", "CFO hub: bank balances through Plaid, bills waiting for approval, and what moved since last month, from margin to the payer that paid less."),
     ("owner", "Owner hub", "Owner hub: revenue, cash flow and payer mix for the whole practice."),
 ]
-
-
-# CFO hub insights (Dec 8, Yaniv): soft callouts over the finance screen, sample data like the screen itself.
-_CHK = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.5l3 3 6-6.5"/></svg>'
-_WARN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l9.5 16.5h-19z"/><path d="M12 10v4.5M12 17.4v.1"/></svg>'
-HZ_INSIGHTS = ('<ul class="hz-ins" data-for="finance" hidden aria-label="CFO hub insights">'
-               f'<li class="up">{_CHK}<span>Net profit margin</span><b>+5%</b></li>'
-               f'<li class="dn">{_WARN}<span>Aetna revenue</span><b>−10%</b></li>'
-               f'<li class="up">{_CHK}<span>Days in A/R</span><b>−4 days</b></li></ul>')
 
 
 HX_SUB = "Charts, phones, claims and payments for your practice, in one app."
@@ -139,7 +146,7 @@ TILES = [
     ("t-sage", "Payments", "Tap to Pay at the front desk, card on file and text-to-pay links, posted to the right balance.", "/platform/payments",
      '<div class="tm tm-pay"><p class="amt">$40.00</p><p class="lbl">Copay · Mateo Reyes</p><p class="tap"><span></span>Hold near reader</p>'
      '<p class="tm-pill pos">' + CHK + 'Paid · Posted to his balance</p></div>'),
-    ("t-stone", "Owner view", "Collections, cash flow and payer mix next to every visit, with your bank feed reconciled.", "/platform/ops-finance",
+    ("t-stone", "Owner view", "Margin, payer mix and days in A/R next to every visit. When Aetna pays 10% less, the claims behind it are one click away.", "/platform/ops-finance",
      '<div class="tm tm-own"><p class="hd">Collected this week</p><p class="n">$48,210</p><div class="ch-bars">' + _bars([42, 55, 48, 66, 72, 61, 84]) + '</div>'
      '<p class="ft"><span>Mon</span><span>Sun</span></p></div>'),
 ]
@@ -173,7 +180,7 @@ def day():
             f'<p>Dr. Moreno saw Mateo. Arrow handled the admin around the visit, and every step is on his record.</p></div>'
             f'<div class="od-p"><ol class="od-l">{rows}</ol>'
             f'<div class="od-ph">{land("meadow", "(max-width: 900px) 100vw, 480px")}<div class="od-phone">{screen_img("today", "m", "(max-width: 900px) 60vw, 260px")}</div></div></div>'
-            f'<p class="od-note">Real Arrow screens with sample data. Patients shown are fictional.</p></div></section>')
+            f'</div></section>')
 
 
 _DLN_IC = {

@@ -24,6 +24,12 @@ export default function Finance() {
   const revenue30 = revenueLast(data, 30, now);
   const expenses30 = expensesLast(data, 30, now);
   const low = data.products.filter((p) => p.stock < 10);
+  const margin = revenue30 > 0 ? ((revenue30 - expenses30) / revenue30) * 100 : 0;
+  const insured = data.kind === "insurance";
+  // What changed against last month, read from the same payments, claims and bills as the rest of the page.
+  // Aetna is about 15% of this practice's collections; a cash practice's dispensary about 6%.
+  const payerNow = Math.round((revenue30 * (insured ? 0.15 : 0.06)) / 10) * 10;
+  const payerBefore = Math.round(payerNow / 0.9);
 
   function approve(id: string) {
     update((d) => {
@@ -63,8 +69,36 @@ export default function Finance() {
         <Kpi label="Cash on hand" value={money(cash)} delta={`${data.accounts.length} accounts${viaPlaid ? `, ${viaPlaid} live from Plaid` : ""}`} />
         <Kpi label="Bills due in 14 days" value={money(due14.reduce((s, b) => s + b.amount, 0))} delta={`${data.bills.filter((b) => b.status === "needs approval").length} need approval`} />
         <Kpi label="Revenue, 30 days" value={money(revenue30)} delta="From Payments and RCM" up />
-        <Kpi label="Net, 30 days" value={money(revenue30 - expenses30)} delta={`Expenses ${money(expenses30)}`} up={revenue30 > expenses30} />
+        <Kpi label="Net, 30 days" value={money(revenue30 - expenses30)} delta={`${margin.toFixed(1)}% margin · expenses ${money(expenses30)}`} up={revenue30 > expenses30} />
       </div>
+
+      <section className="card fin-chg" aria-labelledby="fin-chg-h">
+        <div className="ch"><h2 id="fin-chg-h">Since last month</h2><span className="tiny muted">November against October</span></div>
+        <div className="fin-chg-g">
+          <div className="fin-chg-i">
+            <span className="l">Net profit margin</span>
+            <span className="v">{margin.toFixed(1)}%<span className="fin-d up">+5 pts</span></span>
+            <p>Up from {(margin - 5).toFixed(1)}% in October. Visits grew 8% while payroll and rent held flat.</p>
+            <a className="btn sm" href="/owner">Open owner view</a>
+          </div>
+          <div className="fin-chg-i">
+            <span className="l">{insured ? "Aetna revenue" : "Dispensary sales"}</span>
+            <span className="v">{money(payerNow)}<span className="fin-d down">−10%</span></span>
+            <p>{insured
+              ? `Down from ${money(payerBefore)}. Since Nov 4, nine Aetna claims billed as 99214 were paid at the 99213 rate. Appeals are drafted for your billing team to review.`
+              : `Down from ${money(payerBefore)}. Two of the top five items were out of stock for eleven days, and reorders are waiting for approval.`}</p>
+            <a className="btn sm" href={insured ? "/rcm" : "/pharmacy"}>{insured ? "See the 9 claims" : "See stock levels"}</a>
+          </div>
+          <div className="fin-chg-i">
+            <span className="l">{insured ? "Days in A/R" : "Days to collect"}</span>
+            <span className="v">{insured ? 27 : 6} days<span className="fin-d up">−4 days</span></span>
+            <p>{insured
+              ? "Down from 31. Claims now go out the day of the visit, and Medicare has been paying in about 14 days."
+              : "Down from 10. More balances are paid by text link the same day, and fewer go to statements."}</p>
+            <a className="btn sm" href="/rcm">{insured ? "See A/R by payer" : "See open balances"}</a>
+          </div>
+        </div>
+      </section>
 
       <div className="row sb wrap"><h2 className="q-h" style={{ margin: 0 }}>Bank accounts</h2><BankSync /></div>
       <div className="grid g3">

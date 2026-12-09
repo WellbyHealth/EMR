@@ -440,9 +440,9 @@ def home(pgrid, mess_html, n_spec, faq_html="", stack_html=""):
     # Dec 7: the AI phone agent's sample calls follow the new way grid.
     # Dec 7: "Arrow, feature by feature" (the platform pages' explorer, one feature per product) follows the sample calls.
     # Dec 7: the whole platform list (fullplat.py) sits near the end, after integrations and before the FAQ (moved down at Yaniv's request).
-    from calls import section as calls
+    from calls import strip as calls
     # Dec 8, Yaniv: new patient booking is the first (default) sample call on the home page, prescription refill second. Same audio, just reordered.
-    NEW_PATIENT_FIRST = (1, 4, 0, 2, 3)
+    # Dec 9, Yaniv: the calls slide sideways on iPhones as you scroll (calls.strip), all thirteen, same order and audio.
     from fullplat import section as fullplat
     # Dec 8: the animated "With Arrow" demo follows the old way; the new way becomes the Lupa-style feature grid (pgrid.pgrid).
     # The four new-way cards (pgrid.pgroups) and the 17-job hub (integrate) moved to /platform at Yaniv's request.
@@ -463,7 +463,7 @@ def home(pgrid, mess_html, n_spec, faq_html="", stack_html=""):
     # from the hubs switcher and the 36-tool list below.
     # Dec 8 (late night), Yaniv: "move explore the hubs to the bottom of the page", so the hub switcher sits just above the close.
     # Dec 9, Yaniv: the chart, the claim and the conversation is back, straight after the hero (stack_html, built in build.py).
-    return (hp.hero() + stack_html + hp.shared_day() + oldway(mess_html) + calls(order=NEW_PATIENT_FIRST)
+    return (hp.hero() + stack_html + hp.shared_day() + oldway(mess_html) + calls()
             + built_with() + f'<section class="lp lp-fp"><div class="frame">{fullplat(sec="fp")}</div></section>'
             + (faq(faq_html) if faq_html else "") + hp.hubs() + close())
 
@@ -474,7 +474,7 @@ TOUR = [("Ambient AI scribe", "Listens with consent and drafts the note in your 
         ("Claims and billing", "Codes flow from the signed note into a scrubbed claim, tracked on one board from prior auth to paid.", "rcm"),
         ("Prescribing and dispensing", "Send prescriptions from the note with interaction checks, and dispense supplements from the chart.", "pharmacy"),
         ("Ask Anna", "Ask a plain-language question across patients, claims and payments, then turn the answer into a task.", "ask"),
-        ("Owner view", "Revenue, cash flow and payer mix next to every visit, so you see the business as it runs.", "owner")]
+        ("Owner view", "Revenue, margin and payer mix next to every visit, so a payer paying less shows up the week it starts.", "owner")]
 
 def tour():
     from devices import screen
@@ -536,7 +536,7 @@ def lhero(top=True):
 <h2 class="lz-tag">One patient, one day. <span>Dr. Moreno saw Mateo. Arrow handled the admin around the visit.</span></h2>
 <div class="lz-stage"><div class="lz-win"><div class="lz-bar"><i></i><i></i><i></i><span>app.runonarrow.com</span></div><img src="/img/app/hero-chart-1600.webp?v=20261207c" srcset="/img/app/hero-chart-1600.webp?v=20261207c 1600w, /img/app/hero-chart-2400.webp?v=20261207c 2400w, /img/app/hero-chart-3200.webp?v=20261207c 3200w" sizes="(max-width: 900px) 94vw, 1080px" width="3200" height="1936" alt="Arrow AI: a patient's chart with the full app menu, a signed visit note, the problem list, medications, vitals and an abnormal lab" fetchpriority="high" decoding="async"></div>
 <div class="lz-ph">{screen_img("today", "m", "(max-width: 900px) 40vw, 250px")}</div>{cs}</div>
-</div></div><p class="lz-note">Real Arrow screens with sample data. Patients shown are fictional.</p></section>'''
+</div></div></section>'''
 
 def newgrid(pg):
     from pgrid import pgrid as grid, pgroups

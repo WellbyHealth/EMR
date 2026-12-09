@@ -11,6 +11,8 @@ import os
 import re
 from html import escape as E
 
+from devices import land
+
 ARROW = '<svg class="ar" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 4l4 4-4 4"/></svg>'
 PRACTICE = "Maple Family Health"
 
@@ -300,7 +302,7 @@ def section(eyebrow="AI receptionist", h2="Every call answered.", mute="Booked o
 <div class="ac-out" data-out><span data-oi></span><div><b data-ot></b><small data-od></small></div></div></div>
 </div></div>
 <script type="application/json" class="ac-data">{data}</script><script type="application/json" class="ac-icons">{icons}</script>
-<p class="ac-note">{"A sample call with a fictional practice and patient" if mini else "Sample calls with fictional patients"}, scripted and {"voiced with AI voices" if voiced else "voiced by your browser"}. In your practice, Arrow's voice agent answers your real phone line.</p>
+
 </section>'''
 
 
@@ -329,6 +331,78 @@ def _companion():
 <div class="acc-pg" data-s="review">{head}{prog(4)}<div class="acc-b"><h4>Review your visit</h4><div class="acc-sum"><span><small>Visit</small><b>New patient</b></span><span><small>With</small><b>Dr. Patel</b></span><span><small>When</small><b>Friday · 10:15 AM</b></span><span><small>Insurance</small><b>Aetna · in network</b></span><span class="acc-due"><small>Estimated copay</small><b>$25</b></span></div><span class="acc-btn">Book appointment</span></div></div>
 <div class="acc-pg" data-s="booked">{head}<div class="acc-b acc-okb"><span class="acc-tick">{chk}</span><h4>You're booked, Emily</h4><small class="acc-code">Confirmation MF-EC8K2</small><div class="acc-okc"><b>Friday</b><span>10:15 AM · New patient</span><span class="acc-okw"><i>AP</i>Dr. Patel<br>Maple Family Health</span></div><span class="acc-btn alt">Add to Calendar</span></div></div>
 </div>'''
+
+
+# The sideways phone strip (Dec 9, Yaniv liked a row of iPhones that slides left to right as you scroll): every sample
+# call on its own iPhone 18 Pro, with what it came to above the phone and the kind of call below it. Used on the home
+# page and on /platform/ai-receptionist; the specialty pages keep their one-call console (section() above).
+# The five practice calls come first (new patient booking, then the refill), then one call per specialty.
+STRIP_ORDER = (1, 4, 0, 2, 3)
+# Specialty calls on the strip: what kind of call it is, a one-line caption, and the day it came in (all after hours).
+SPEC_STRIP = {
+    "primary-care": ("Annual physical", "A patient books a yearly physical before the office opens.", "Fri"),
+    "pediatrics": ("Same-day sick visit", "A parent gets a same-day visit for an earache.", "Wed"),
+    "dermatology": ("Skin check", "A patient books a look at a mole that changed.", "Sun"),
+    "dental": ("Dental cleaning moved", "A patient moves Wednesday's cleaning to Saturday.", "Mon"),
+    "orthopedics": ("After surgery, to a nurse", "A swollen knee after surgery goes straight to a nurse.", "Thu"),
+    "med-spa": ("Booking with a deposit", "A client books a touch-up and pays the deposit by text.", "Tue"),
+    "functional-medicine": ("Thyroid refill", "A patient asks for a refill before running low.", "Sun"),
+    "behavioral-health": ("Session moved", "A client moves Thursday's session to Friday.", "Mon"),
+}
+_PRAC = re.compile(r"^(.*?), this is Anna")
+
+def _strip_calls():
+    out = []
+    for j in STRIP_ORDER:
+        c = CALLS[j]
+        out.append(dict(c, mix=_mix(j), cues=[_cue(j, k, c["lines"]) for k in range(len(c["lines"]))]))
+    for slug, (kind, cap, day) in SPEC_STRIP.items():
+        c = SPEC_CALLS[slug]; aud = f"{slug}-"
+        out.append(dict(c, kind=kind, cap=cap, day=day, mix=_mix(0, aud), cues=[_cue(0, k, c["lines"], aud) for k in range(len(c["lines"]))]))
+    for c in out:
+        c["practice"] = _PRAC.match(c["lines"][0][2]).group(1)
+    return out
+
+
+SIG = '<svg viewBox="0 0 18 12" aria-hidden="true"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>'
+BAT = '<svg viewBox="0 0 27 13" aria-hidden="true"><rect x=".5" y=".5" width="23" height="12" rx="3.5" fill="none" stroke="currentColor" opacity=".4"/><rect x="2.5" y="2.5" width="19" height="8" rx="2"/><path d="M25 4.5v4a2 2 0 000-4z" opacity=".5"/></svg>'
+
+def strip(eyebrow="AI receptionist", h2="Every call answered.", mute="Booked on the same record.", link=("Meet the AI receptionist", "/platform/ai-receptionist"), sid="calls"):
+    """All thirteen sample calls on a row of iPhones that slides sideways as the page scrolls (site.js pins it).
+    With reduced motion, or without script, it is a plain row you swipe or step through with the arrows."""
+    calls = _strip_calls()
+    data = json.dumps([dict(who=c["who"], mix=c["mix"], lines=[[w, st, _say(t), len(rest) > 0, c["cues"][k]] for k, (w, st, t, *rest) in enumerate(c["lines"])])
+                       for c in calls], separators=(",", ":")).replace("</", "<\\/")
+    steps = "".join(f'<li data-step="{i}"><b>{E(t)}</b><span>{E(d)}</span></li>' for i, (t, d) in enumerate(STEPS))
+    bars = "".join(f'<i style="--h:{h}"></i>' for h in (8, 14, 22, 12, 26, 16, 30, 18, 10, 24, 14, 20, 8))
+    play = '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="pl" d="M8.5 5.2v13.6L19.2 12z"/><path class="ps" d="M8.5 5.5v13M15.5 5.5v13"/></svg>'
+    spk = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path class="on" d="M15.5 9a4 4 0 010 6M18 6.5a7.5 7.5 0 010 11"/><path class="off" d="M16 9.5l5 5M21 9.5l-5 5"/></svg>'
+    end = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.2 13.6c4.9-4.2 12.7-4.2 17.6 0l-.9 2.6-3.6-1-.4-2.6a10.6 10.6 0 00-7.8 0l-.4 2.6-3.6 1z"/></svg>'
+    cards = ""
+    for i, c in enumerate(calls):
+        when = f'{c["day"]} {c["time"]}'
+        lbl = f'{c["kind"]}, {when}'
+        used = sorted({l[1] for l in c["lines"]})
+        cards += (f'<li class="cs-c" data-i="{i}" data-steps="{" ".join(map(str, used))}">'
+                  f'<p class="cs-out">{_ic(c["icon"], "cs-oi")}<svg class="cs-ok" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg>{E(c["toast"])}</p>'
+                  f'<div class="cs-ph"><div class="cs-scr">'
+                  f'<div class="cs-sb" aria-hidden="true"><b>{E(_clock(c["time"]))}</b><span>{SIG}{BAT}</span></div>'
+                  f'<div class="cs-top"><small class="cs-tm" aria-hidden="true">{E(when)}</small><b>{E(c["practice"])}</b><span>Anna, AI receptionist</span></div>'
+                  f'<div class="cs-mid"><button type="button" class="cs-play" aria-label="Play call: {E(lbl)}" data-lbl="{E(lbl)}">{play}</button>'
+                  f'<span class="cs-wave" aria-hidden="true">{bars}</span>'
+                  f'<p class="cs-cap" aria-live="polite"><b></b><span></span></p></div>'
+                  f'<div class="cs-keys"><span><button type="button" class="cs-snd" aria-pressed="true" aria-label="Sound">{spk}</button><small aria-hidden="true">Sound</small></span>'
+                  f'<span><button type="button" class="cs-end" aria-label="End call" disabled>{end}</button><small aria-hidden="true">End</small></span></div>'
+                  f'</div><img class="cs-bez" src="/img/app/iphone-frame-760.webp" alt="" width="380" height="777" loading="lazy" decoding="async"></div>'
+                  f'<div class="cs-note"><p class="cs-k">{i + 1:02d} · {E(when)}</p><b>{E(c["kind"])}</b><span>{E(c["cap"])}</span></div></li>')
+    return (f'<section class="cs" id="{sid}" data-cs><div class="cs-pin"><div class="cs-panel">{land("clouds")}'
+            f'<div class="cs-side"><p class="eyebrow">{E(eyebrow)}</p><h2>{E(h2)} <span class="mute">{E(mute)}</span></h2>'
+            f'<p class="cs-k cs-kk">How a call goes</p><ol class="cs-steps">{steps}</ol>'
+            f'<div class="cs-cta"><a class="fb fb-blue" href="/demo">Book a demo{ARROW}</a><a class="fb fb-white" href="{link[1]}">{E(link[0])}</a></div></div>'
+            f'<div class="cs-vp"><ol class="cs-track" aria-label="{len(calls)} calls Anna answered after hours">{cards}</ol></div>'
+            f'<div class="cs-nav"><button type="button" class="cs-prev" aria-label="Previous call"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 4L6 8l4 4"/></svg></button>'
+            f'<button type="button" class="cs-next" aria-label="Next call"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 4l4 4-4 4"/></svg></button></div>'
+            f'</div></div><script type="application/json" class="cs-data">{data}</script></section>')
 
 
 PLACE = {'primary-care': 'a family practice', 'pediatrics': 'a pediatric office', 'dermatology': 'a dermatology clinic', 'dental': 'a dental office', 'orthopedics': 'an orthopedic practice', 'med-spa': 'a med spa', 'functional-medicine': 'a functional medicine clinic', 'behavioral-health': 'a counseling practice'}
@@ -395,8 +469,8 @@ def page_body(screen, land, ctaband):
 <p class="sx-sub">Anna, Arrow's voice agent, answers your practice line around the clock, books and moves visits on your live schedule, sends urgent symptoms to nursing and files every call in the inbox.</p>
 <p class="sx-btns"><a class="lbtn" href="/demo">Book a demo{ARROW}</a><a class="sx-ghost" href="#calls">Hear a sample call</a></p></div>
 <div class="sx-stage sx-photo">{land("bluff", eager=True)}{screen("calls", "(max-width: 900px) 94vw, 1100px", "win")}</div>
-<p class="rx-note">Real Arrow screens with sample data. Patients shown are fictional.</p></section>
-{section("Sample calls", "Press play on five calls.", "All five came in after hours.", ("See pricing", "/pricing"))}
+</section>
+{strip("Sample calls", "Press play on thirteen calls.", "Every one came in after hours.", ("See pricing", "/pricing"))}
 <section class="sx-sec rx-sec"><div class="sx-head"><h2>What it does</h2><p>Everything here is in the Arrow app today, on your real phone line.</p></div>
 <div class="rx-grid">{feats}</div></section>
 <section class="sx-sec sx-faq"><h2>AI receptionist questions</h2><div class="faq">{faq_html}</div></section>

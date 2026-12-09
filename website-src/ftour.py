@@ -36,7 +36,7 @@ FT = [
      "rcm", "bloom"),
     ("CFO hub", "bank", "Bank feeds and bills", "Bank feeds, payroll and bills in one view.",
      "Your practice's finances, in one view",
-     "Bank balances come in through Plaid, next to payroll and vendor bills waiting for approval, so you can see cash today and what's due this week.",
+     "Bank balances come in through Plaid, next to payroll and bills waiting for approval. Each month shows what moved and why: margin up five points, days in A/R down four, nine Aetna claims paid at a lower rate.",
      "finance", "ridge"),
     ("Marketing hub", "recall", "Campaigns", "Recalls and campaigns that bring patients back.",
      "Campaigns that bring patients back",
@@ -64,4 +64,4 @@ def section():
     return (f'<section class="ft" data-ft style="--n:{len(FT)}"><div class="ft-w"><div class="ft-head"><p class="eyebrow">Every feature, one app</p>'
             '<h2>A closer look at each hub. <span class="mute">Real Arrow screens.</span></h2></div>'
             f'<div class="ft-run"><div class="ft-pin"><ol class="ft-list" aria-label="Features">{items}</ol><div class="ft-panes">{panes}</div></div></div>'
-            '<p class="ft-note">Real Arrow screens with sample data. Patients shown are fictional.</p></div></section>')
+            '</div></section>')

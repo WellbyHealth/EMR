@@ -89,3 +89,44 @@ main h2 .mute,body>section h2 .mute{color:inherit!important;opacity:1!important}
 /* Blog: nine guides first, the rest on request (or when a topic is picked) */
 .js #bl-g:not(.all) .bl-x{display:none}
 .bl-m{text-align:center;margin-top:var(--s5)}
+/* Features menu (header) and /features (features.py). Light only; 44pt targets; reduced motion respected. */
+.mega-ft .ftm{grid-template-columns:repeat(5,minmax(0,1fr));gap:28px 32px;padding:36px 40px 28px}
+.ftm-c{display:flex;flex-direction:column;gap:2px;min-width:0}
+.ftm-c .dd-e{margin:0 0 8px}.ftm-c .dd-e a{color:inherit;text-decoration:none}
+.ftm-c>a{display:block;padding:6px 0;font:500 15px/1.3 Inter,system-ui,-apple-system,sans-serif;color:#0B0B0F;text-decoration:none;transition:color .15s}
+.ftm-c>a:hover,.ftm-c .dd-e a:hover{color:var(--ariya-action)}
+.ftm-all{grid-column:1/-1;margin:4px 0 0;padding-top:18px;border-top:1px solid rgba(11,11,15,.08)}
+.ftm-all a{display:inline-flex;align-items:center;gap:6px;min-height:44px;font:500 15px/1 Inter,system-ui,sans-serif;color:var(--ariya-action);text-decoration:none}
+.ftm-all svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.8}
+@media (max-width:1100px) and (min-width:921px){.mega-ft .ftm{grid-template-columns:repeat(3,minmax(0,1fr));padding:28px 32px}}
+@media (max-width:920px){.mega-ft .ftm .dd-e{display:block!important;margin:10px 0 2px}.mega-ft .ftm{grid-template-columns:minmax(0,1fr);gap:16px;padding:8px 0 20px}.ftm-c>a{padding:10px 0;font-size:16px}.ftm-all{border:0;padding:0}}
+.ft-jump{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;max-width:900px;margin:36px auto 0;padding:0 20px}
+.ft-jump a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 1px rgba(26,32,53,.1);color:#1C2536;font:500 15px/1 Inter,system-ui,sans-serif;text-decoration:none;transition:background .15s,color .15s}
+.ft-jump a:hover{background:var(--ariya-tint);color:var(--ariya-action)}
+.ft-hero{padding-bottom:24px}
+.ft-sec{scroll-margin-top:88px}
+.ft-w{max-width:1280px;margin:0 auto;padding:112px 64px 0}
+.ft-hd{display:block!important;max-width:720px;margin:0 0 36px}
+.ft-n{margin:0 0 10px;font:500 13px/1.2 Inter,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--ariya-action)}
+.ft-hd h2{margin:0;font-size:clamp(28px,2.6vw,40px);line-height:1.12;letter-spacing:-.02em;font-weight:600;color:#1C2536}
+.ft-hd p{margin:12px 0 0;font-size:18px;line-height:1.5;color:#5B6478}
+.ft-body{display:block}
+.ft-media{display:flex;align-items:flex-end;justify-content:center;gap:32px;padding:56px 48px 48px;border-radius:24px;background:var(--ariya-tint);overflow:hidden;margin:0 0 48px}
+.ft-media .dv{flex:0 1 860px;min-width:0;margin-bottom:-2px}
+.ft-media .dv-ph{flex:0 1 280px;margin-bottom:-18%}
+.ft-media.ft-phones{padding:48px 48px 0}
+.ft-media.ft-two:not(.ft-phones) .dv-lap{flex:0 1 760px}.ft-media.ft-two:not(.ft-phones) .dv-ph{flex:0 1 220px;margin-left:-120px;margin-bottom:0;position:relative;z-index:1}
+.ft-media img{display:block;width:100%;height:auto}
+.ft-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 40px}
+.ft-i{display:flex;gap:14px;padding:18px 0;border-top:1px solid rgba(26,32,53,.09);scroll-margin-top:96px}
+.ft-i:target{background:linear-gradient(90deg,var(--ariya-tint),transparent);border-radius:8px}
+.ft-ic{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:var(--ariya-tint);color:var(--ariya-action)}
+.ft-i h3{margin:6px 0 4px;font:600 17px/1.3 Inter,system-ui,-apple-system,sans-serif;color:#1C2536}
+.ft-i p{margin:0;font-size:15px;line-height:1.5;color:#5B6478}
+.ft-i a{display:inline-flex;align-items:center;gap:4px;min-height:44px;font:500 14px/1 Inter,system-ui,sans-serif;color:var(--ariya-action);text-decoration:none}
+.ft-i a svg{fill:none;stroke:currentColor;stroke-width:1.8}
+.ft-i a:hover{text-decoration:underline}
+@media (max-width:1100px){.ft-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:900px){.ft-w{padding:72px 20px 0}.ft-media{padding:28px 16px 24px;gap:14px;margin-bottom:28px;border-radius:18px}.ft-media .dv-ph{flex-basis:46%}.ft-media.ft-phones{padding:28px 16px 0}.ft-media.ft-two:not(.ft-phones) .dv-ph{flex-basis:30%;margin-left:-14%}}
+@media (max-width:640px){.ft-list{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){.ft-jump a,.ftm-c>a,.ft-i a{transition:none}}

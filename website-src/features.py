@@ -1,0 +1,113 @@
+"""/features: every feature that is in the Arrow app today, grouped by where it sits in the practice's day,
+each group shown next to a real app screen. Also feeds the Features menu in the header.
+
+Rules for this list (Dec 9, Yaniv: cover at least every feature a competitor lists, in Arrow's own words):
+- Only features that work in the Arrow app today. Nothing planned is listed here; the gaps are tracked in the
+  project thread, and a feature joins this list when it ships in the app.
+- Arrow's own wording and grouping. Plain sentences. The clinician reviews and decides; Arrow drafts and does the admin.
+- Each feature has a stable anchor (/features#<id>) and links to the page that covers it in depth.
+"""
+from html import escape as E
+from fullplat import ICON as FP_ICON
+
+ICON = dict(FP_ICON)
+ICON.update({
+ "check": '<circle cx="12" cy="12" r="8.5"/><path d="M8.3 12.3l2.5 2.5 5-5.3"/>',
+ "task": '<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8.5 12.2l2.4 2.4 4.8-5"/>',
+ "newpt": '<circle cx="10" cy="8" r="3.5"/><path d="M3.5 20c.6-3.6 3.2-5.5 6.5-5.5 1.4 0 2.6.3 3.6.9M18 14v6M15 17h6"/>',
+ "procedure": '<path d="M14.5 4.5l5 5M17 7l-9.5 9.5-3 .5.5-3L14.5 4.5"/><path d="M11 8l5 5M4 20l2.5-2.5"/>',
+ "setup": '<path d="M5 12.5l4.5 4.5L19 7.5"/><path d="M12 3v2M12 19v2M3 12h2"/>',
+ "phone": '<path d="M6.5 3.5h3l1.5 4-2 1.3a11 11 0 0 0 6.2 6.2l1.3-2 4 1.5v3a2 2 0 0 1-2.2 2A17 17 0 0 1 4.5 5.7a2 2 0 0 1 2-2.2z"/>',
+ "report": '<path d="M4 20V4M4 20h16"/><path d="M8 16v-4M12 16V8M16 16v-6"/>',
+})
+
+# (id, name, one or two sentences, icon, link)
+GROUPS = [
+ ("front-desk", "Before the visit", "The phone, the inbox and the calendar, handled before the patient walks in.",
+  ("lap", "inbox"), ("ph", "intake"), [
+  ("ai-receptionist", "AI receptionist", "Anna answers the practice line day and night, books and moves visits on the live calendar, and sends urgent symptoms to a nurse.", "agent", "/platform/ai-receptionist"),
+  ("calls", "Calls and voicemail", "Every call and voicemail is filed under the patient with a short summary, so whoever picks it up next starts with the full story.", "voicemail", "/platform/crm"),
+  ("inbox", "One inbox", "Texts, email, calls, web chat, portal messages and staff notes, threaded under each patient. Replies are drafted for your team to check and send.", "inbox", "/platform/crm"),
+  ("scheduling", "Scheduling and online booking", "Calendars by provider and room, a waitlist for cancellations, and a booking page that only offers real openings.", "cal", "/platform/ehr"),
+  ("reminders", "Reminders", "Texts that confirm the booking, ask for check-in forms and remind the patient the day before. You choose the timing and the words.", "noshow", "/platform/crm"),
+  ("new-patients", "New patient inquiries", "First-time callers and messages are marked as new patients in the inbox, so they get an answer first.", "newpt", "/platform/crm"),
+  ("intake", "Intake forms", "A text link lets the patient give the reason for the visit, confirm their medicines and photograph their insurance card.", "consent", "/platform/crm"),
+  ("consents", "Consents", "Consent to treat, privacy and financial policy are signed in the same intake and saved to the visit.", "check", "/platform/crm"),
+  ("eligibility", "Insurance checks", "Coverage and the expected copay are checked before the patient arrives, so the front desk knows what to collect.", "elig", "/platform/rcm"),
+ ]),
+ ("clinical", "In the exam room", "The chart, the note and the orders, drafted for the clinician to review and sign.",
+  ("lap", "visit"), None, [
+  ("chart", "Patient record", "Visits, notes, medicines, results, messages and payments on one timeline for each patient.", "chart", "/platform/ehr"),
+  ("rooming", "Rooming and vitals", "Vitals and the reason for the visit are taken at rooming and are waiting in the note.", "vitals", "/platform/ehr"),
+  ("templates", "Note templates", "SOAP, annual physical, procedure, phone and telehealth templates, set up for your specialty.", "template", "/platform/ehr"),
+  ("scribe", "Ambient scribe", "With the patient's consent, Arrow listens to the visit and drafts the note in your template. You edit and sign it.", "scribe", "/platform/ehr"),
+  ("procedures", "Procedure notes", "A procedure template whose codes carry through to the claim or the charge when the note is signed.", "procedure", "/platform/ehr"),
+  ("e-prescribing", "Prescriptions and refills", "Prescribe from the note with allergy and interaction checks before it is sent, and answer refill requests from the inbox.", "erx", "/platform/dispensing"),
+  ("labs", "Lab orders and results", "Order labs from the visit. Results arrive in one queue with out-of-range values marked for your review.", "labs", "/platform/ehr"),
+  ("ask-anna", "Ask Anna", "Ask about a patient, the schedule or your claims in plain words, and get the answer from your own records.", "ask", "/platform/ai-assistant"),
+  ("surgery", "Surgery centers", "A case board by room and surgeon, chart prep, preference cards and the op note, for ASCs.", "or", "/specialties/asc"),
+ ]),
+ ("engagement", "Between visits", "What patients see on their phone, and how they come back when they're due.",
+  ("ph", "portal"), ("ph", "book"), [
+  ("patient-app", "Patient app", "Patients book, complete intake, message the practice, read their visit summary and pay, all from their phone.", "portal", "/platform/crm"),
+  ("recalls", "Recalls and campaigns", "Find the patients who are due back and text them open times. Consent and opt-outs are tracked for you.", "recall", "/platform/crm"),
+  ("drafted-replies", "Drafted replies", "Arrow drafts the answer to a patient message from the chart. Your team reads it, edits it and sends it.", "spark", "/platform/crm"),
+  ("supplements", "Supplements and protocols", "Recommend products from the note. Patients order in the app, and repeat orders ship on their own schedule.", "leaf", "/platform/dispensing"),
+ ]),
+ ("revenue", "Getting paid", "Claims, payments and memberships, built from the signed note.",
+  ("lap", "rcm"), ("ph", "members"), [
+  ("payments", "Payments", "Copays at check-in, cards on file, Tap to Pay on iPhone and payment links by text, with receipts sent for you. Powered by Stripe.", "pay", "/platform/payments"),
+  ("memberships", "Memberships and packages", "Monthly plans and prepaid packages, charged on schedule and visible on the patient's record.", "member", "/platform/payments"),
+  ("coding", "Coding from the note", "CPT and ICD-10 codes suggested from the signed note, with the reason shown, for you to accept or change.", "hash", "/platform/rcm"),
+  ("claims", "Claims and ERAs", "Claims checked for errors before they go out, and payments posted to the right visit when the ERA comes back.", "claims", "/platform/rcm"),
+  ("denials", "Denials and appeals", "Each denial sorted by reason, with a suggested fix and an appeal letter drafted for you to send.", "denials", "/platform/rcm"),
+  ("prior-auth", "Prior authorization", "Visits that need payer approval are flagged on the claims board and tracked until the auth is sent.", "pa", "/platform/rcm"),
+  ("superbills", "Superbills", "Itemized receipts that out-of-network patients can send to their insurer.", "superbill", "/platform/rcm"),
+ ]),
+ ("operations", "Running the practice", "The business side, on the same record as the visits and the money.",
+  ("lap", "owner"), None, [
+  ("briefing", "Morning briefing", "Each morning: today's schedule, open slots, balances to collect and claims at risk.", "sun", "/platform/ai-assistant"),
+  ("tasks", "Tasks", "Urgent messages, unsigned notes, results to review, denials and bills to approve, listed on Today and checked off as they're done.", "task", "/platform/ai-assistant"),
+  ("reports", "Owner view and reports", "Revenue, collections, cash flow and payer mix on one screen, updated as the day goes.", "report", "/platform/ops-finance"),
+  ("bank-accounts", "Bank accounts", "Connect your bank through Plaid. Deposits are matched to the payouts, insurance payments and bills behind them.", "bank", "/platform/ops-finance"),
+  ("bills", "Vendor bills", "Forward a bill and Arrow reads it, codes it and queues the payment for your approval.", "bill", "/platform/ops-finance"),
+  ("cards", "Cards and spend", "Practice card spend by person and category, next to the rest of your costs.", "card", "/platform/ops-finance"),
+  ("purchasing", "Purchase orders", "Request, approve and track supply orders, matched to the bill when it arrives.", "po", "/platform/ops-finance"),
+  ("setup", "Setup and data migration", "Pick your specialty and Arrow sets up visit types, forms and billing. Our team moves your charts, patients and balances.", "setup", "/switch"),
+ ]),
+]
+
+COUNT = sum(len(g[5]) for g in GROUPS)
+
+def _svg(k, size=20):
+    return (f'<svg viewBox="0 0 24 24" width="{size}" height="{size}" fill="none" stroke="currentColor" stroke-width="1.7" '
+            f'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{ICON[k]}</svg>')
+
+def menu_columns():
+    """Header menu: one column per group, feature names only, each linking to its anchor on /features."""
+    cols = ""
+    for gid, gname, _, _, _, items in GROUPS:
+        links = "".join(f'<a href="/features#{i}">{E(n)}</a>' for i, n, *_ in items)
+        cols += f'<div class="ftm-c"><p class="dd-e"><a href="/features#{gid}">{E(gname)}</a></p>{links}</div>'
+    return cols
+
+def page_body(dev, land, ctaband, lp):
+    """dev(kind, name) renders a device frame with a real app screen."""
+    jump = "".join(f'<a href="#{gid}">{E(n)}</a>' for gid, n, *_ in GROUPS)
+    secs = ""
+    for k, (gid, gname, gline, main, extra, items) in enumerate(GROUPS):
+        rows = "".join(
+            f'<li id="{i}" class="ft-i"><span class="ft-ic">{_svg(ic)}</span><div><h3>{E(n)}</h3><p>{E(t)}</p>'
+            f'<a href="{h}" aria-label="More about {E(n)}">Learn more<svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M6 3.5L10.5 8 6 12.5"/></svg></a></div></li>'
+            for i, n, t, ic, h in items)
+        shots = dev(*main) + (dev(*extra) if extra else "")
+        secs += (f'<section class="ft-sec{" ft-flip" if k % 2 else ""}" id="{gid}" aria-labelledby="{gid}-h"><div class="ft-w">'
+                 f'<div class="ft-hd"><p class="ft-n">{len(items)} features</p><h2 id="{gid}-h">{E(gname)}</h2><p>{E(gline)}</p></div>'
+                 f'<div class="ft-body"><div class="ft-media{" ft-two" if extra else ""}{" ft-phones" if main[0] == "ph" else ""}">{shots}</div>'
+                 f'<ul class="ft-list">{rows}</ul></div></div></section>')
+    return f'''<section class="sx-hero ft-hero"><div class="sx-hc"><p class="sx-eye">Features</p>
+<h1 class="sx-h1">Everything Arrow does, on one patient record</h1>
+<p class="sx-sub">{COUNT} features across the front desk, the exam room, billing and the back office. Every screen on this page is the Arrow app.</p>
+<p class="sx-btns"><a class="lbtn" href="/demo">Book a demo{lp.ARROW}</a><a class="sx-ghost" href="/try">Try the interactive demo</a></p></div>
+<nav class="ft-jump" aria-label="Feature groups">{jump}</nav></section>
+{secs}{ctaband(art="platform")}'''

@@ -265,7 +265,7 @@ const alertBox = (form, text) => { let p = form.querySelector('.form-err'); if (
 addEventListener('keydown', e => {
   if (e.key !== 'd' && e.key !== 'D' || e.metaKey || e.ctrlKey || e.altKey) return;
   if (!document.querySelector('.kchip') || e.target.closest('input,textarea,select,[contenteditable]')) return;
-  location.href = '/demo';
+  if (window.ARROW_BOOK) { e.preventDefault(); ARROW_BOOK.open(); } else location.href = '/demo';
 });
 
 // Hero demo video: respect reduced motion (show the poster frame instead of the loop).
@@ -796,6 +796,161 @@ document.querySelectorAll('[data-agents]').forEach(el => {
 });
 
 
+/* Sample calls on a sideways row of iPhones (calls.strip). Scrolling the page slides the row left while the panel stays
+   pinned; with reduced motion it is a plain swipeable row with arrow buttons. Each phone plays its own recorded call
+   (one mp3, with a cue per line), shows the line being said, and the steps on the left follow along. */
+[].forEach.call(document.querySelectorAll('[data-cs]'), function(root){
+  var CALLS = JSON.parse(root.querySelector('.cs-data').textContent);
+  var cards = [].slice.call(root.querySelectorAll('.cs-c')), steps = [].slice.call(root.querySelectorAll('.cs-steps li'));
+  var vp = root.querySelector('.cs-vp'), track = root.querySelector('.cs-track');
+  var rm = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var sound = true, st = { i: -1, a: null, token: 0, line: 0, timer: 0, tick: 0, focus: 0, reached: {} };
+  function q(c, s){ return c.querySelector(s); }
+
+  // Steps on the left: only the ones the focused call goes through; while it plays, the one it is on lights up.
+  function showSteps(i){
+    var used = (cards[i].getAttribute('data-steps') || '').split(' ');
+    steps.forEach(function(li, k){
+      li.classList.toggle('off', used.indexOf(String(k)) < 0);
+      li.classList.toggle('act', st.i === i && st.step === k);
+      li.classList.toggle('done', st.i === i && k < st.step && !!st.reached[k]);
+    });
+  }
+  function setFocus(i){ if (i !== st.focus || st.i === i) { st.focus = i; showSteps(i); } }
+
+  function caption(c, line){
+    var cap = q(c, '.cs-cap');
+    if (!line) { q(cap, 'b').textContent = ''; q(cap, 'span').textContent = ''; return; }
+    q(cap, 'b').textContent = line[0] === 'a' ? 'Anna' : line[0] === 'p' ? CALLS[+c.getAttribute('data-i')].who.split(' ')[0] : 'Filed';
+    q(cap, 'span').textContent = line[2];
+    c.classList.toggle('p', line[0] === 'p'); c.classList.toggle('talk', line[0] !== 'f');
+  }
+  function show(k){
+    var c = cards[st.i], line = CALLS[st.i].lines[k];
+    caption(c, line); st.step = line[1]; st.reached[line[1]] = 1;
+    if (line[3]) c.classList.add('got');
+    showSteps(st.i);
+  }
+  function label(c, on){
+    var b = q(c, '.cs-play'), l = b.getAttribute('data-lbl');
+    b.setAttribute('aria-label', (on ? 'Pause call: ' : 'Play call: ') + l);
+    q(c, '.cs-end').disabled = !on && !c.classList.contains('paused');
+  }
+  function halt(){ st.token++; clearInterval(st.tick); clearTimeout(st.timer); if (st.a) { st.a.pause(); } }
+  function stop(reset){
+    if (st.i < 0) return;
+    var c = cards[st.i]; halt();
+    c.classList.remove('on', 'talk');
+    if (reset) { st.a = null; st.line = 0; c.classList.remove('paused', 'got', 'p'); caption(c, null); q(c, '.cs-tm').textContent = q(c, '.cs-tm').getAttribute('data-when'); }
+    else c.classList.add('paused');
+    label(c, false); root.classList.remove('live');
+    if (reset) { var was = st.i; st.i = -1; st.step = -1; st.reached = {}; showSteps(was); }
+  }
+  function clock(c){
+    var a = st.a, s = Math.floor(a ? a.currentTime : 0);
+    q(c, '.cs-tm').textContent = Math.floor(s / 60) + ':' + ('0' + s % 60).slice(-2);
+  }
+  function play(i){
+    if (st.i === i && cards[i].classList.contains('on')) { stop(false); return; }
+    if (st.i !== i) { stop(true); st.i = i; st.line = 0; st.reached = {}; st.step = -1; }
+    document.dispatchEvent(new CustomEvent('arrow:play', { detail: root })); // only one sample plays at a time
+    var c = cards[i], call = CALLS[i], tok = ++st.token;
+    c.classList.add('on'); c.classList.remove('paused'); root.classList.add('live'); label(c, true); setFocus(i);
+    if (!st.a) { st.a = new Audio(call.mix); st.a.preload = 'auto'; }
+    var a = st.a; a.muted = !sound;
+    var lines = call.lines;
+    // Lines without a recording (or a file that won't play) step along on a timer, captions only.
+    function walk(){
+      if (tok !== st.token) return;
+      if (st.line >= lines.length) { done(); return; }
+      show(st.line); var t = lines[st.line][2]; st.line++;
+      st.timer = setTimeout(walk, lines[st.line - 1][0] === 'f' ? 1600 : Math.max(1800, t.length * 60));
+    }
+    function done(){ if (tok !== st.token) return; halt(); c.classList.remove('on', 'talk'); c.classList.add('paused'); root.classList.remove('live'); st.step = 99; showSteps(i); label(c, false); q(c, '.cs-end').disabled = false; st.a = null; st.line = 0; }
+    function fail(){ if (tok !== st.token) return; clearInterval(st.tick); st.a = null; walk(); }
+    if (!call.mix) { walk(); return; }
+    a.onerror = fail;
+    a.onended = function(){ if (tok !== st.token) return; clearInterval(st.tick); c.classList.remove('talk'); // then the filed note
+      st.timer = setTimeout(function(){ while (st.line < lines.length) { show(st.line); st.line++; } st.timer = setTimeout(done, 1800); }, 400); };
+    a.play().catch(fail);
+    st.tick = setInterval(function(){
+      if (tok !== st.token) return;
+      var t = a.currentTime;
+      while (st.line < lines.length && lines[st.line][0] !== 'f' && lines[st.line][4] != null && t >= lines[st.line][4] - 0.08) { show(st.line); st.line++; }
+      clock(c);
+    }, 100);
+  }
+  cards.forEach(function(c, i){
+    var tm = q(c, '.cs-tm'); tm.setAttribute('data-when', tm.textContent);
+    q(c, '.cs-play').addEventListener('click', function(){ play(i); });
+    q(c, '.cs-end').addEventListener('click', function(){ if (st.i === i) stop(true); });
+    q(c, '.cs-snd').addEventListener('click', function(){
+      sound = !sound; if (st.a) st.a.muted = !sound;
+      root.querySelectorAll('.cs-snd').forEach(function(b){ b.setAttribute('aria-pressed', String(sound)); });
+    });
+  });
+  function hold(){ if (st.i > -1 && cards[st.i].classList.contains('on')) stop(false); }
+  document.addEventListener('visibilitychange', function(){ if (document.hidden) hold(); });
+  document.addEventListener('arrow:play', function(e){ if (e.detail !== root) hold(); });
+  if ('IntersectionObserver' in window) new IntersectionObserver(function(es){ es.forEach(function(e){ if (!e.isIntersecting) hold(); }); }).observe(root);
+
+  // Pinned, scroll-driven row: the section is as tall as the row is wide, so each pixel scrolled slides it one pixel.
+  var max = 0, pinned = false, raf = 0;
+  function hdr(){ var h = document.querySelector('.hdr'); return h ? h.getBoundingClientRect().height : 72; }
+  function measure(){
+    pinned = !rm.matches && window.innerHeight >= 700; // short screens (small or landscape phones) get the swipeable row
+    root.classList.toggle('pin', pinned);
+    if (!pinned) { root.style.height = ''; track.style.transform = ''; return; }
+    root.style.setProperty('--hdr', hdr() + 'px');
+    max = Math.max(0, track.scrollWidth - vp.clientWidth);
+    root.style.height = (root.querySelector('.cs-pin').offsetHeight + max + 88) + 'px';
+    update();
+  }
+  function centerCard(){
+    var mid = vp.getBoundingClientRect(), cx = mid.left + mid.width / 2, best = 0, bd = 1e9;
+    cards.forEach(function(c, i){ var r = c.getBoundingClientRect(), d = Math.abs(r.left + r.width / 2 - cx); if (d < bd) { bd = d; best = i; } });
+    return best;
+  }
+  function update(){
+    raf = 0;
+    if (pinned) {
+      var top = root.getBoundingClientRect().top - parseFloat(getComputedStyle(root).paddingTop) - hdr() + 12;
+      var x = Math.min(max, Math.max(0, -top));
+      track.style.transform = 'translate3d(' + (-x) + 'px,0,0)';
+    }
+    if (st.i < 0 || !cards[st.i].classList.contains('on')) setFocus(centerCard());
+    navState();
+  }
+  function onScroll(){ if (!raf) raf = requestAnimationFrame(update); }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  vp.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', measure);
+  if (rm.addEventListener) rm.addEventListener('change', measure);
+
+  // Keyboard: tabbing to a phone that is off to the side scrolls the page (or the row) so it is in view.
+  function goTo(i){
+    var c = cards[i]; if (!c) return;
+    var want = c.offsetLeft - (vp.clientWidth - c.offsetWidth) / 2;
+    if (pinned) {
+      var base = window.scrollY + root.getBoundingClientRect().top - hdr() + parseFloat(getComputedStyle(root).paddingTop) - 12;
+      window.scrollTo({ top: base + Math.min(max, Math.max(0, want)), behavior: rm.matches ? 'auto' : 'smooth' });
+    } else vp.scrollTo({ left: c.offsetLeft - parseFloat(getComputedStyle(track).paddingLeft), behavior: rm.matches ? 'auto' : 'smooth' });
+  }
+  track.addEventListener('focusin', function(e){
+    var c = e.target.closest('.cs-c'); if (!c) return;
+    if (pinned) vp.scrollLeft = 0; // focus can nudge the clipped row; the transform does the moving
+    var r = c.getBoundingClientRect(), v = vp.getBoundingClientRect();
+    if (r.left < v.left || r.right > v.right) goTo(+c.getAttribute('data-i'));
+  });
+  var prev = root.querySelector('.cs-prev'), next = root.querySelector('.cs-next');
+  function first(){ var v = vp.getBoundingClientRect().left + 30; for (var i = 0; i < cards.length; i++) if (cards[i].getBoundingClientRect().left >= v) return i; return cards.length - 1; }
+  function navState(){ if (pinned) return; prev.disabled = vp.scrollLeft < 4; next.disabled = vp.scrollLeft > vp.scrollWidth - vp.clientWidth - 4; }
+  prev.addEventListener('click', function(){ goTo(Math.max(0, first() - 1)); });
+  next.addEventListener('click', function(){ goTo(Math.min(cards.length - 1, first() + 1)); });
+  measure(); showSteps(0);
+  window.addEventListener('load', measure);
+});
+
 /* Ambient scribe demo (dictate.py), on the AI EHR page. A scripted visit plays with captions (and the browser's voices
    when sound is on), and the SOAP note on the right fills in as each point is said. */
 (function(){
@@ -973,7 +1128,7 @@ document.querySelectorAll('[data-agents]').forEach(el => {
 (function(){var t=document.querySelector('[data-hz]');if(!t)return;
   var tabs=[].slice.call(t.querySelectorAll('[role=tab]')),cap=document.querySelector('.hz-cap');
   function pick(b,focus){tabs.forEach(function(x){var on=x===b,k=x.id.slice(4);x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;
-      document.getElementById('hzp-'+k).hidden=!on;document.querySelectorAll('.hz-pm[data-for="'+k+'"],.hz-ins[data-for="'+k+'"]').forEach(function(m){m.hidden=!on;});});
+      document.getElementById('hzp-'+k).hidden=!on;document.querySelectorAll('.hz-pm[data-for="'+k+'"]').forEach(function(m){m.hidden=!on;});});
     if(cap)cap.textContent=b.dataset.cap;if(focus)b.focus();
     if(b.scrollIntoView&&t.scrollWidth>t.clientWidth)b.scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'});}
   tabs.forEach(function(b,i){b.addEventListener('click',function(){pick(b);});
@@ -1073,24 +1228,43 @@ document.querySelectorAll('[data-agents]').forEach(el => {
     setTimeout(function(){if(!touched)go(50,1800);},500);}},{threshold:.55});io.observe(st);}
 });})();
 
-// Home hero (Dec 8, latest): the app's sidebar switches the real screens, and on wide screens the panel
-// grows over the portrait and zooms in while the stage is pinned. Reduced motion keeps it still, still clickable.
+// Home hero (Dec 8, latest): on wide screens the panel grows over the portrait and zooms in while the stage is pinned.
+// Dec 9, Yaniv: then it stays pinned and the scroll walks through one visit. Each step moves the view to one part of the
+// app screen, rings it, and shows its caption beside it. It opens on the patient's overview (the iPhone shows the day's
+// schedule), then steps into the visit. Narrow screens and reduced motion keep the app still, with
+// the same steps as a row of cards under it.
 (function(){var hq=document.querySelector('[data-hq]');if(!hq)return;
-  var hits=[].slice.call(hq.querySelectorAll('.hq-hit')),hint=hq.querySelector('.hq-hint');
-  function show(v){hq.querySelectorAll('.hq-s,.hq-m').forEach(function(el){var on=el.getAttribute('data-v')===v;el.hidden=!on;
-      if(on){var im=el.querySelector('img');if(im)im.loading='eager';}});
-    hits.forEach(function(b){if(b.getAttribute('data-v')===v)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');});
-    if(hint)hint.style.display='none';}
-  hits.forEach(function(b){b.addEventListener('click',function(){show(b.getAttribute('data-v'));});});
-  window.addEventListener('load',function(){setTimeout(function(){hq.querySelectorAll('.hq-s img,.hq-m img').forEach(function(i){i.loading='eager';});},1500);});
   var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;if(rm)return;
-  var st=hq.querySelector('.hq-stage'),row=hq.querySelector('.hq-row'),pan=hq.querySelector('.hq-panel'),hdr=document.querySelector('.hdr'),raf=0,on=false,geo={};
+  var st=hq.querySelector('.hq-stage'),row=hq.querySelector('.hq-row'),pan=hq.querySelector('.hq-panel'),app=hq.querySelector('.hq-app'),
+    scr=hq.querySelector('.hq-scr'),z=hq.querySelector('.hq-z'),spot=hq.querySelector('.hq-spot'),ol=hq.querySelector('.hq-steps'),
+    items=[].slice.call(ol.children),hdr=document.querySelector('.hdr'),raf=0,on=false,geo={},cur=-2,STEP=.7,LEAD=.5,scs=[].slice.call(hq.querySelectorAll('.hq-s'));
   function measure(){var wide=innerWidth>900&&innerWidth>innerHeight*1.15;if(wide!==on){on=wide;document.documentElement.classList.toggle('hqj',on);}
-    if(!on){hq.style.removeProperty('--p');return;}
+    if(!on){hq.style.removeProperty('--p');focus(-1,true);return;}
     var rh=row.offsetHeight,s=Math.min(row.offsetWidth/pan.offsetWidth,(innerHeight-(hdr?hdr.offsetHeight:72)-40)/rh);s=Math.max(1,s);
     hq.style.setProperty('--rh',rh+'px');hq.style.setProperty('--s',s.toFixed(3));hq.style.setProperty('--tx',Math.max(0,(row.offsetWidth-pan.offsetWidth*s)/2).toFixed(1)+'px');hq.style.setProperty('--hdr',(hdr?hdr.offsetHeight:72)+'px');
-    geo={run:innerHeight*.45};tick();}
-  function tick(){raf=0;if(!on)return;var r=st.getBoundingClientRect(),top=(hdr?hdr.offsetHeight:72)+12;
-    var p=Math.min(1,Math.max(0,(top-r.top)/geo.run));hq.style.setProperty('--p',p.toFixed(3));}
+    geo={run:innerHeight*.45,step:innerHeight*STEP};
+    hq.style.setProperty('--run',Math.round(geo.run+geo.step*(items.length+LEAD+.4))+'px');
+    cur=-2;tick();}
+  function focus(i,force){if(i===cur&&!force)return;cur=i;
+    items.forEach(function(li,j){li.classList.toggle('on',j===i);});hq.classList.toggle('hq-walk',i>=0);
+    var v=i<0?scs[0].getAttribute('data-v'):items[i].getAttribute('data-v');scs.forEach(function(el){el.classList.toggle('on',el.getAttribute('data-v')===v);});
+    if(i<0){z.style.transform='';return;}
+    var r=items[i].getAttribute('data-r').split(' ').map(Number),W=scr.offsetWidth,H=scr.offsetHeight,
+      V=Math.min(H,pan.offsetHeight-app.offsetTop-scr.offsetTop),
+      x0=r[0]/100*W,y0=r[1]/100*H,rw=(r[2]-r[0])/100*W,rhh=(r[3]-r[1])/100*H,cx=x0+rw/2,cy=y0+rhh/2,
+      right=cx<W/2,k=Math.max(1,Math.min(.52*W/rw,.82*V/rhh,2.4)),
+      tx=(right?.37:.63)*W-k*cx,ty=V/2-k*cy;
+    tx=Math.min(0,Math.max(W-k*W,tx));ty=Math.min(0,Math.max(Math.min(0,V-k*H),ty));
+    z.style.transform='translate('+tx.toFixed(1)+'px,'+ty.toFixed(1)+'px) scale('+k.toFixed(3)+')';
+    var pad=8;spot.style.left=(tx+k*x0-pad)+'px';spot.style.top=(ty+k*y0-pad)+'px';spot.style.width=(k*rw+pad*2)+'px';spot.style.height=(k*rhh+pad*2)+'px';
+    // the caption sits on the open side of the app, in the row's own (unscaled) coordinates
+    var sc=pan.getBoundingClientRect().width/pan.offsetWidth||1,ow=row.getBoundingClientRect(),aw=app.getBoundingClientRect(),
+      pb=pan.getBoundingClientRect().bottom,vis=Math.min(aw.bottom,pb,innerHeight-16),top=aw.top+scr.offsetTop*sc,
+      cw=Math.min(360,aw.width*.3),gap=aw.width*.035,left=right?aw.right-gap-cw:aw.left+gap;
+    hq.style.setProperty('--cx',(left-ow.left).toFixed(1)+'px');hq.style.setProperty('--cw',cw.toFixed(0)+'px');
+    hq.style.setProperty('--cy',((top+vis)/2-ow.top).toFixed(1)+'px');}
+  function tick(){raf=0;if(!on)return;var r=st.getBoundingClientRect(),top=(hdr?hdr.offsetHeight:72)+12,d=top-r.top;
+    var p=Math.min(1,Math.max(0,d/geo.run));hq.style.setProperty('--p',p.toFixed(3));
+    var w=(d-geo.run)/geo.step-LEAD;focus(p<1||w<0?-1:Math.min(items.length-1,Math.floor(w)));}
   addEventListener('scroll',function(){if(!raf)raf=requestAnimationFrame(tick);},{passive:true});
   addEventListener('resize',function(){requestAnimationFrame(measure);});measure();})();
