@@ -217,7 +217,7 @@ body="""
 <p>Start with after-hours and overflow calls, where any answer beats voicemail. Review a sample of calls every day for the first two weeks, adjust the scripts, then move it to first-ring answering for booking and practice questions. Tell patients up front that they're speaking with the practice's AI assistant and how to reach a person. Our post on <a href="/blog/agentic-scheduling-ai-agents-book-appointments">agentic scheduling</a> goes deeper on the booking side.</p>
 
 <h2>How Arrow approaches it</h2>
-<p>Arrow's AI receptionist answers the practice line around the clock and books and moves visits on the live schedule, using the visit types and rules you set. Urgent symptoms go to the nursing team, callers can reach a person at any point, and every call is filed with its recording and transcript in the same inbox as texts and portal messages. Clinical questions and refills are routed to staff, not answered by the AI. You can <a href="/platform/ai-receptionist">listen to sample calls</a> on the AI receptionist page.</p>
+<p>Arrow's AI receptionist answers the practice line around the clock and books and moves visits on the live schedule, using the visit types and rules you set. Urgent symptoms go to the nursing team, callers can reach a person at any point, and every call is filed with its recording and transcript in the same inbox as texts and secure messages. Clinical questions and refills are routed to staff, not answered by the AI. You can <a href="/platform/ai-receptionist">listen to sample calls</a> on the AI receptionist page.</p>
 
 <h2>Frequently asked questions</h2>
 <div class="faq">
@@ -252,7 +252,7 @@ body="""
 
 <h2>What a missed call costs</h2>
 <p>A simple estimate: take the missed calls from numbers not in your patient list, assume a share of them were looking to book, and multiply by the revenue a new patient brings in the first year. For example, 60 missed new-patient calls a month, a third of them wanting a visit, and $600 of first-year revenue per new patient is $12,000 a month in visits that may have gone elsewhere. Use your own numbers; the point is to put a figure next to the problem.</p>
-<p>Existing patients cost differently. A missed refill call becomes a portal message, a second call and a frustrated patient. A missed reschedule becomes a no-show. See our <a href="/blog/reduce-patient-no-shows-playbook">no-show playbook</a>.</p>
+<p>Existing patients cost differently. A missed refill call becomes a secure message, a second call and a frustrated patient. A missed reschedule becomes a no-show. See our <a href="/blog/reduce-patient-no-shows-playbook">no-show playbook</a>.</p>
 
 <h2>How to answer every call</h2>
 <h3>Cover the peaks</h3>
@@ -497,7 +497,7 @@ body=f"""
 <p>When the payment posts to the visit, those problems disappear. The copay is right because it came from the verified benefits. The balance is right because the claim and the payment are on the same record. And the owner's view of the day is right because there is only one ledger. The goal is simple: every visit ends paid in full, or with a link already on its way.</p>
 
 <h2>How Arrow handles it</h2>
-<p>Arrow's patient payments are built into the chart and powered by Stripe. The front desk collects the copay at check-in from benefits checked that morning, takes a card, phone or watch with Tap to Pay on any iPhone or Android phone, and keeps a card on file with the patient's consent. Balances go out as secure Stripe payment links, and Anna, Arrow's AI receptionist, can text a patient a link during a call when they ask about a bill. Memberships, packages, superbills and patient app checkout run in the same place, and every payment posts to the visit it pays for.</p>
+<p>Arrow's patient payments are built into the chart and powered by Stripe. The front desk collects the copay at check-in from benefits checked that morning, takes a card, phone or watch with Tap to Pay on any iPhone or Android phone, and keeps a card on file with the patient's consent. Balances go out as secure Stripe payment links, and Anna, Arrow's AI receptionist, can text a patient a link during a call when they ask about a bill. Memberships, packages, superbills and checkout links run in the same place, and every payment posts to the visit it pays for.</p>
 <p>Card numbers go straight to Stripe and never touch Arrow's servers. Payment plans and daily payouts to your practice's own Stripe account are coming soon. See <a href="/platform/payments">Arrow patient payments</a> for exactly what's available today.</p>
 
 <h2>Frequently asked questions</h2>

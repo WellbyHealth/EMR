@@ -26,6 +26,8 @@ const shots = {
   referrals:['/referrals', async p => { await p.locator('.res-row').first().click(); await p.waitForTimeout(700); }],
   journal:['/portal', async p => { const b = p.getByRole('button',{name:'Add entry'}).first(); if (await b.count()) { await b.scrollIntoViewIfNeeded(); await b.click(); await p.waitForTimeout(700); } }],
   careplan:['/portal', async p => { const c = p.getByText(/care plan$/).first(); if (await c.count()) { await c.scrollIntoViewIfNeeded(); await p.evaluate(() => { const e = [...document.querySelectorAll('.pcard .b')].find(x => /care plan$/.test(x.textContent)); const s = e && e.closest('.ph-body, main'); if (e) e.closest('.pcard').scrollIntoView({block:'start'}); }); await p.waitForTimeout(300); } }],
+  // Patient links (Dec 9): what a texted link opens on the phone. No tab bar, no app to install.
+  lpay:['/pay/pt10.pc'], lbook:['/book/pt10.pc'],
   members:['/rcm?specialty=med-spa', async p => { const b = p.getByRole('button',{name:/^Memberships/}).first(); if (await b.count()) { await b.click(); await p.waitForTimeout(700); } }],
 };
 // Capture mode: the site says Arrow is live, so hide the prototype's demo labels (the Demo pill, "Demo AI" tags, the sample-data footer).
@@ -33,6 +35,7 @@ const hideDemo = p => p.evaluate(() => {
   document.querySelectorAll('.pv-bar, .pv-note, .demo-pill, .side .foot > span[title^="Prototype"], .side .foot > a[href="/settings"]').forEach(e => e.style.display = 'none');
   document.querySelectorAll('.pill').forEach(e => { if (/^(Demo AI|Sample answer|Sample)$/.test(e.textContent.trim())) e.style.display = 'none'; });
   document.querySelectorAll('.tiny.muted').forEach(e => { if (/^Sample accounts\./.test(e.textContent.trim())) e.style.visibility = 'hidden'; if (/^Sample results\./.test(e.textContent.trim())) e.style.display = 'none'; });
+  document.querySelectorAll('p, .tiny, .small').forEach(e => { if (/^Simulated checkout\./.test(e.textContent.trim())) e.style.display = 'none'; });
 });
 const only = process.argv[2] && process.argv[2] !== 'all' ? process.argv[2] : null, kinds = process.argv[3];
 (async () => {

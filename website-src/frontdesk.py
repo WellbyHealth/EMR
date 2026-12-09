@@ -32,7 +32,7 @@ def reminders():
 <div class="fd-bb me">C</div><div class="fd-bb">Thanks, you're confirmed. See you Tuesday.</div></div></div></div>'''
 
 def frontdesk():
-    cols = [("One inbox", "Texts, WhatsApp, email, voicemail and portal messages land in one list, already matched to the patient's chart.", INBOX),
+    cols = [("One inbox", "Texts, WhatsApp, email, voicemail and secure messages land in one list, already matched to the patient's chart.", INBOX),
             ("Online booking", "Patients pick from your real openings, by visit type and provider. A slot is gone for everyone else the moment it is booked.", booking()),
             ("Reminders", "Set the sequence once per visit type. If a patient doesn't answer the texts, the voice agent calls.", reminders())]
     c = "".join(f'<div class="fd-col"><h3>{h}</h3><p>{p}</p><div class="fd-art">{a}</div></div>' for h, p, a in cols)
