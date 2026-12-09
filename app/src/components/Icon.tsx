@@ -67,7 +67,7 @@ export function Icon({ name, className = "ico", size }: { name: keyof typeof P |
   // WhatsApp: its official glyph in WhatsApp green (brand/marks/whatsapp/), never redrawn or recolored, at 14px or more.
   // eslint-disable-next-line @next/next/no-img-element
   if (name === "whatsapp") { const s = Math.max(size ?? 18, 14); return <img className={`${className} ico-wa`} src="/partners/whatsapp.svg" width={s} height={s} alt="" aria-hidden="true" />; }
-  // Instagram: its official gradient glyph (brand/marks/instagram/), never redrawn or recolored.
+  // Instagram: its official gradient glyph (brand/marks/brandfetch/instagram/), never redrawn or recolored.
   // eslint-disable-next-line @next/next/no-img-element
   if (name === "instagram") { const s = Math.max(size ?? 18, 14); return <img className={`${className} ico-wa`} src="/partners/instagram.svg" width={s} height={s} alt="" aria-hidden="true" />; }
   return (

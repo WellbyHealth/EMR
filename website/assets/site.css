@@ -4712,7 +4712,7 @@ img.acc-mark{background:none;padding:0;object-fit:cover}
 .pc-roi{margin:auto 0 0;padding-top:28px;font-size:14px;line-height:1.5;color:#5B6478}.pc-roi a{color:var(--ariya-action);font-weight:500}
 .pc-note{font-size:13.5px;line-height:1.5;color:#5B6478}
 .pc-trust{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;list-style:none;margin:14px 0 0;padding:14px 0 0;border-top:1px solid var(--ariya-line);font-size:13.5px;font-weight:500;color:#3A4256}
-.pc-trust li{display:inline-flex;align-items:center;gap:6px}.pc-trust img{display:block;width:104px;height:auto}
+.pc-trust li{display:inline-flex;align-items:center;gap:6px}.pc-trust>li>img{display:block;width:104px;height:auto}
 .rp-d{align-items:flex-start}.rp-d>span{display:flex;flex-direction:column;gap:4px}.rp-d small{font-size:14px;line-height:1.45;color:#5B6478}
 @media (max-width:760px){.pc-roi{padding-top:20px}}
 .pc-l .pc-step{align-self:flex-start}
@@ -4875,11 +4875,11 @@ margin:0 calc(-1 * var(--hq-pad));padding:2px var(--hq-pad) 6px}
 @media (prefers-reduced-motion:reduce){.hb-t,.hb-ti,.vd-r{transition:none}.vd-gs.rise .vd-g{opacity:1;transform:none;transition:none}}
 .cm{display:flex;align-items:center;flex-wrap:wrap;gap:6px 14px;margin:22px 0 0}
 .cm-k{font-size:13px;font-weight:500;letter-spacing:-.005em;color:#5A6275}
-.cm-img{display:block;width:auto;max-width:100%;border-radius:10px;background:#fff;box-shadow:0 0 0 1px rgba(20,24,38,.06)}
+.cm-chip{display:inline-flex;align-items:center;max-width:100%;box-sizing:border-box;border-radius:10px;background:#fff;box-shadow:0 0 0 1px rgba(20,24,38,.08)}.cm-chip img{display:block;flex:none}
 .cm-dark .cm-k{color:var(--ariya-on-ink-2)}
-.cm-dark .cm-img{box-shadow:none}
+.cm-dark .cm-chip{box-shadow:none}
 .cm-c{justify-content:center}
-.pc-trust .cm{margin:0}.pc-trust .cm-img{width:auto}
+.pc-trust .cm{margin:0}
 .cm-fig{margin:28px 0;padding:20px 22px;border-radius:18px;background:#F4F6FB}
 .cm-fig .cm{margin:0}
 .cm-fig figcaption{margin:10px 0 0;font-size:14px;line-height:1.5;color:#5A6275}

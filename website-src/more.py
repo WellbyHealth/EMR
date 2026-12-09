@@ -48,14 +48,28 @@ INTEGRATIONS = [
     ("Interoperability", "planned", [("FHIR API", "Standards-based data access"), ("HIE and record networks", "Outside records and care summaries"), ("CSV and bulk import", "Used for free data migration")]),
 ]
 
-# Official partner artwork (brand/marks/), resized only, in place of the name on /integrations.
-# Gusto: the full logotype in Guava, 30px high (its minimum). American Express: the blue box logo.
+# Each partner's own logo from Brandfetch (brand/marks/brandfetch/), resized only, in place of the name on /integrations.
+# Heights are set per logo so the marks read at about the same weight (Gusto keeps its 30px minimum). Products with
+# no mark of their own (Google Calendar, Microsoft 365, Apple Health and the like) stay as text.
+def _mark(src, w, h, ht, a):
+    return f'<img class="ig-mark" src="/img/{src}?v=20261209b" width="{round(ht * w / h)}" height="{ht}" style="height:{ht}px" alt="{a}" loading="lazy">'
+
 PARTNER_MARKS = {
-    "Gusto": '<img class="ig-mark" src="/img/partners/gusto.svg" width="78" height="30" alt="Gusto" loading="lazy">',
-    "American Express": '<img class="ig-mark ig-sq" src="/img/partners/amex.svg" width="40" height="40" alt="American Express" loading="lazy">',
-    # Ramp and Brex: each one's own black wordmark (brand/marks/, via Brandfetch), 30px high like Gusto.
-    "Ramp": '<img class="ig-mark" src="/img/partners/ramp.svg" width="113" height="30" alt="Ramp" loading="lazy">',
-    "Brex": '<img class="ig-mark" src="/img/partners/brex.svg" width="114" height="30" alt="Brex" loading="lazy">',
+    'Gusto': _mark('partners/gusto.svg', 333.8, 127, 30, 'Gusto'),
+    'American Express': _mark('partners/amex.svg', 1, 1, 40, 'American Express'),
+    'Ramp': _mark('partners/ramp.svg', 113, 30, 30, 'Ramp'),
+    'Brex': _mark('partners/brex.svg', 114, 30, 30, 'Brex'),
+    'Stripe': _mark('integrations/stripe.svg', 468, 222.5, 40, 'Stripe'),
+    'Plaid': _mark('integrations/plaid.svg', 126, 48, 30, 'Plaid'),
+    'Zocdoc and booking marketplaces': _mark('integrations/zocdoc.svg', 195.3, 75, 38, 'Zocdoc'),
+    'Quest Diagnostics': _mark('integrations/quest.png', 206, 67, 36, 'Quest Diagnostics'),
+    'Labcorp': _mark('integrations/labcorp.svg', 196, 52, 26, 'Labcorp'),
+    'Surescripts network': _mark('integrations/surescripts.svg', 182, 48, 26, 'Surescripts'),
+    'ADP RUN': _mark('integrations/adp.svg', 248.3, 112.8, 30, 'ADP'),
+    'Rippling': _mark('integrations/rippling.svg', 772.2, 110, 20, 'Rippling'),
+    'Paychex Flex': _mark('integrations/paychex.svg', 646.8, 104, 20, 'Paychex'),
+    'QuickBooks': _mark('integrations/quickbooks.svg', 162, 31, 27, 'QuickBooks'),
+    'Xero': _mark('integrations/xero.svg', 210, 60, 24, 'Xero'),
 }
 
 # --------------------------------------------------------------- sample customer stories (clearly illustrative)
