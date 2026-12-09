@@ -4800,6 +4800,11 @@ main .lbtn:hover,main .btn-cta:hover,.btn-cta:hover,.lbtn:hover,.fb-blue:hover{b
   .hq .hq-h1{font-size:clamp(40px,calc((min(100vw,var(--hq-max)) - 2 * var(--hq-pad)) * .052),64px);text-wrap:wrap}/* sized to its column so it stays on two lines */
 }
 @media (max-width:900px){.hq-br{display:none}}
+/* Dec 9 (later), Yaniv: "the OS looks small now". The headline keeps the 1280px margins; the module tour under it gets a
+   wider stage (Apple-style: narrow type, wide product) and a slimmer portrait column, so the app window is back to at
+   least its earlier size. */
+.hq .hq-stage{--hq-max:1480px}
+@media (min-width:1101px){.hq .hm{grid-template-columns:minmax(210px,250px) minmax(0,1fr) minmax(180px,18%)}}
 .hq{background:#fff;font-family:var(--sys);overflow-x:clip}
 /* Dec 9 spacing pass: the hero and the module tour share one container (same max width and side padding), so the
    headline, the module list and the portrait line up on one grid, and the gap between them is a single --hq-gap. */
