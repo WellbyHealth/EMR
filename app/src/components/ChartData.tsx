@@ -32,6 +32,7 @@ export function ProblemRail({ p }: { p: Patient }) {
   return (
     <section>
       <h2><TIco tone="cond" icon="pulse" size={12} />{p.pet ? "Problems" : "Problem list"}<span className="n">{live.length}</span></h2>
+      {chart.problemsReconciled && <p className="cx-sub">Reconciled at handoff {date(chart.problemsReconciled.at, { month: "short", day: "numeric" })} by {chart.problemsReconciled.by}</p>}
       <ul className="cx-list">
         {live.map((d) => {
           const x = detail(d.code);
