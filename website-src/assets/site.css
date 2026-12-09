@@ -4762,8 +4762,8 @@ main .lbtn:hover,main .btn-cta:hover,.btn-cta:hover,.lbtn:hover,.fb-blue:hover{b
 /* Dec 9: the module tour under the hero (homeparts.hero). Modules on the left, the real app screen on the right. No zoom,
    no scaling and no backdrop blur: screens swap with a plain crossfade so they stay sharp, and Safari has nothing heavy to
    composite. site.js adds .hmj on wide screens to pin the pair and step down the list as you scroll. */
-.hq-stage{position:relative;max-width:1440px;margin:clamp(40px,5vw,64px) auto 0;padding:0 24px;box-sizing:border-box}
-.hm{display:grid;grid-template-columns:minmax(220px,250px) minmax(0,1fr) minmax(200px,22%);gap:clamp(20px,2.4vw,36px);align-items:start}
+.hq-stage{position:relative;max-width:1720px;margin:clamp(40px,5vw,64px) auto 0;padding:0 24px;box-sizing:border-box}
+.hm{display:grid;grid-template-columns:minmax(220px,270px) minmax(0,1fr) minmax(200px,22%);gap:clamp(20px,2.6vw,48px);align-items:start}
 .hm-groups,.hm-list{list-style:none;margin:0;padding:0}
 .hm-groups{display:grid;gap:18px}
 .hm-gh{margin:0 0 6px;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#7A8094}
@@ -4789,7 +4789,10 @@ main .lbtn:hover,main .btn-cta:hover,.btn-cta:hover,.lbtn:hover,.fb-blue:hover{b
 .hm-pt img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
 /* pinned and scroll-driven (wide screens) */
 .hmj .hq-stage{height:calc(var(--hh,640px) + var(--n,9) * var(--step,360px))}
-.hmj .hm{position:sticky;top:calc(var(--hdr,72px) + 20px)}
+/* Pinned, the tour fills the screen under the header and sits centred in it (Yaniv, Dec 9: "should fill the screen or be centered"). */
+.hmj .hm{position:sticky;top:var(--hdr,72px);box-sizing:border-box;height:var(--fill,640px);padding:32px 0;align-content:center;align-items:center}
+.hmj .hm-win{margin-top:0;width:100%;max-width:var(--ww,none);justify-self:center}
+.hmj .hm-pt{margin-top:0;align-self:center;height:var(--wh,auto)}
 @media (prefers-reduced-motion:reduce){.hm-s,.hm-d,.hm-i{transition:none}}
 @media (max-width:1100px){.hm{grid-template-columns:minmax(210px,240px) minmax(0,1fr)}.hm-pt{display:none}}
 @media (max-width:900px){
