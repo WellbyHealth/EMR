@@ -1,6 +1,6 @@
 {
 "/": [
-"3211eea271cbeb76",
+"97b2f1961792854b",
 "2026-12-09"
 ],
 "/blog": [
@@ -180,7 +180,7 @@
 "2026-12-09"
 ],
 "/features": [
-"16c2af6767bbd785",
+"a7bc3f3788b2d717",
 "2026-12-09"
 ],
 "/integrations": [
@@ -188,7 +188,7 @@
 "2026-12-09"
 ],
 "/platform": [
-"a0aa026451fe0190",
+"b407d9f9f59c38b0",
 "2026-12-09"
 ],
 "/platform/ai-assistant": [
@@ -200,7 +200,7 @@
 "2026-12-09"
 ],
 "/platform/crm": [
-"fa3ddd98d510622b",
+"fd3ddd3e1557ec66",
 "2026-12-09"
 ],
 "/platform/dispensing": [
@@ -232,11 +232,11 @@
 "2026-12-02"
 ],
 "/replace-your-stack": [
-"56c71d76e63f82a3",
+"5b2eefd25542872a",
 "2026-12-09"
 ],
 "/roi": [
-"25135500c0a97f36",
+"048dca878669093e",
 "2026-12-09"
 ],
 "/security": [
@@ -280,7 +280,7 @@
 "2026-12-09"
 ],
 "/specialties/dermatology": [
-"3d26e42dd724564a",
+"5bc81c6bfd8b3b58",
 "2026-12-09"
 ],
 "/specialties/endocrinology": [
@@ -292,7 +292,7 @@
 "2026-12-09"
 ],
 "/specialties/family-medicine": [
-"9d60583114e1f5e9",
+"f78e3b609c5377f4",
 "2026-12-09"
 ],
 "/specialties/fertility": [
@@ -324,7 +324,7 @@
 "2026-12-09"
 ],
 "/specialties/med-spa": [
-"294c8c891fe49d10",
+"b1737b7d7e7268d2",
 "2026-12-09"
 ],
 "/specialties/naturopathy": [
@@ -376,7 +376,7 @@
 "2026-12-09"
 ],
 "/specialties/primary-care": [
-"ba92a7712c77e4be",
+"a1876512a63f04a8",
 "2026-12-09"
 ],
 "/specialties/pulmonology": [
@@ -404,7 +404,7 @@
 "2026-12-09"
 ],
 "/specialties/veterinary": [
-"f04242e75afe40dc",
+"cf0439ce0d760620",
 "2026-12-09"
 ],
 "/specialties/weight-loss": [

@@ -8,7 +8,7 @@ The working ARIYA platform prototype: one app for the whole practice. Runs entir
 - **Inbox**: text, email, calls, voicemail, portal, web chat, and internal notes per patient, with AI-drafted replies
 - **Schedule**: provider calendar, booking, the AI chat booking agent, and a simulated partner booking API
 - **Billing & RCM** (insurance practices): eligibility, prior auth, scrubbed claims, denials with AI fixes and appeal letters, ERA posting. **Payments** (cash and vet): card on file, memberships, balances, text-to-pay
-- **Growth & CRM**: smart segments, AI-written compliant campaigns, attribution
+- **Growth & CRM**: text and email campaigns (win-back, recall, new service, review request, seasonal) built on smart audiences from the chart, schedule and payments; AI-written copy; send now, schedule, or keep always on; consent, STOP and unsubscribe opt-outs, quiet hours and a 14-day frequency cap enforced; results down to the visits booked and revenue. Sending is simulated until a texting and email provider is connected (`src/lib/campaigns.ts`)
 - **Rx & dispensary**: e-prescribing with safety checks, product recommendations, autoship
 - **Finance**: bank accounts, payroll from the payroll provider, card spend from card programs, bills (AP) with PO matching, purchasing, and a P&L with payroll and cards broken out
 - **Ask ARIYA** (⌘J): chat over all practice data

@@ -40,7 +40,7 @@ FT = [
      "finance", "ridge"),
     ("Marketing hub", "recall", "Campaigns", "Recalls and campaigns that bring patients back.",
      "Campaigns that bring patients back",
-     "Smart segments find patients who are due or drifting, and recall campaigns reach them by text and email, with results tracked to booked visits.",
+     "Smart audiences find patients who are due or drifting. Recall, win-back, new-service, review and seasonal campaigns reach them by text and email, and each one shows the visits and revenue it brought in.",
      "crm", "clouds"),
     ("Owner hub", "owner", "Owner view", "Revenue, cash flow and payer mix at a glance.",
      "The whole practice at a glance",

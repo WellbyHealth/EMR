@@ -126,6 +126,8 @@ export interface Patient {
   lastVisit?: string;
   notes: VisitNote[];
   consentMarketing: boolean;
+  /** Channels this person opted out of (replied STOP, clicked unsubscribe). Marketing never goes to them there. */
+  optOuts?: Channel[];
   /** Structured chart: problem status, allergy reactions, med rec, immunizations, directives, consents. See chart.ts. */
   chart?: import("./chart").ChartRecord;
 }
@@ -207,6 +209,11 @@ export interface Payment {
   kind: string;
 }
 
+export type CampaignType = "winback" | "recall" | "launch" | "review" | "seasonal" | "custom";
+
+/** A visit booked by someone who got the campaign, within the attribution window. */
+export interface CampaignBooking { patientId: string; type: string; at: string; amount: number; bookedAt: string }
+
 export interface Campaign {
   id: string;
   name: string;
@@ -214,9 +221,25 @@ export interface Campaign {
   segment: string;
   audience: number;
   channels: Channel[];
-  status: "draft" | "scheduled" | "sent";
+  /** "active" campaigns are always on: people who join the audience get it automatically. */
+  status: "draft" | "scheduled" | "sent" | "active";
+  /** The text message. */
   message: string;
-  stats?: { delivered: number; opened: number; booked: number; revenue: number };
+  type?: CampaignType;
+  /** The email version. */
+  subject?: string;
+  emailBody?: string;
+  /** For a new-service launch: what is new. */
+  service?: string;
+  sendAt?: string;
+  sentAt?: string;
+  recipients?: string[];
+  /** One follow-up to people who didn't book, on another channel. */
+  followUp?: { afterDays: number; channel: Channel; sent?: number };
+  stats?: { delivered: number; opened: number; booked: number; revenue: number; clicked?: number; optOuts?: number; reviews?: number };
+  bookings?: CampaignBooking[];
+  /** Sent in the prototype: nothing left the app. */
+  simulated?: boolean;
 }
 
 export interface Prescription {
@@ -402,6 +425,10 @@ export interface PracticeData {
   claims: Claim[];
   payments: Payment[];
   campaigns: Campaign[];
+  /** Set once campaign types, recipients and attribution have been filled in (see campaigns.ts). */
+  campaignsV2?: boolean;
+  /** The practice's review page, used by review request campaigns. */
+  reviewUrl?: string;
   prescriptions: Prescription[];
   labs: LabOrder[];
   orders: DispenseOrder[];

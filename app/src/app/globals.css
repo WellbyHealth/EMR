@@ -1600,6 +1600,19 @@ img.cc-mark { background: none }
 .pnote:first-of-type { border-top: 0 }
 .pnote summary { cursor: pointer; list-style: none; display: flex; flex-wrap: wrap; gap: 6px; align-items: baseline; min-height: 32px }
 
+/* Growth & CRM: campaign types, reach summary, email preview */
+.camp-types { gap: 10px }
+.camp-type { display: flex; gap: 12px; align-items: flex-start; text-align: left; min-height: 44px; padding: 12px 14px; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--white); color: inherit; font: inherit; cursor: pointer; transition: border-color .15s ease, box-shadow .15s ease }
+.camp-type:hover { border-color: var(--line2); box-shadow: 0 6px 18px -12px rgba(28, 35, 64, .35) }
+.camp-type:focus-visible { outline: 2px solid var(--act); outline-offset: 2px }
+.camp-type .tico { width: 30px; height: 30px }
+.camp-rules { margin: 12px 0 0; padding-left: 18px; display: grid; gap: 6px }
+.camp-reach { padding: 12px 14px; background: var(--tint); border-color: transparent; display: grid; gap: 4px }
+.camp-email { padding: 14px; box-shadow: none }
+@media (prefers-reduced-motion: reduce) { .camp-type { transition: none } }
+.grid.g3.camp-kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px }
+@media (max-width: 560px) { .grid.g3.camp-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)) } }
+
 /* Finance: payroll and card connections, and the P&L (Dec 9) */
 .fin-src{display:flex;align-items:center;gap:12px;padding:10px 0;min-height:44px}
 .fin-src + .fin-src{border-top:1px solid var(--line)}

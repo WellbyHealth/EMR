@@ -83,12 +83,15 @@ function build(req: AiRequest): { system: string; messages: Anthropic.MessagePar
         },
         maxTokens: 1000,
       };
-    case "campaign":
+    case "campaign": {
+      const email = req.channel === "email";
+      const kind = req.type === "review" ? "review request (thank them and ask for a review; use {review} for the review link, never offer anything in exchange)" : req.type === "launch" ? `new service announcement${req.service ? ` for ${req.service}` : ""}` : req.type === "recall" ? "recall reminder for a routine visit that is due" : req.type === "seasonal" ? "seasonal reminder" : req.type === "winback" ? "win-back message for someone who hasn't visited in a while" : "re-engagement message";
       return {
-        system: `You write compliant patient re-engagement messages for ${req.practice}. Under 300 characters, warm, specific, with {first} for first name and {link} for the booking link. No protected health details beyond what the segment implies, no guarantees or medical claims, and end with "Reply STOP to opt out." Output only the message. ${GUARD}`,
-        messages: [{ role: "user", content: `Segment: ${req.segment}\nGoal: ${req.goal}` }],
-        maxTokens: 600,
+        system: `You write compliant ${email ? "marketing emails" : "marketing text messages"} for ${req.practice}, a ${req.kind === "vet" ? "veterinary practice" : "medical practice"}. This one is a ${kind}. ${email ? 'Write a subject line (under 60 characters) on the first line as "Subject: ...", a blank line, then a short warm email of 2 to 4 sentences with the call to action on its own line and a sign-off from the team. Do not add an unsubscribe line; it is added automatically.' : `Under 300 characters, warm and specific. Start by naming the practice. End with "Reply STOP to opt out."`} Use {first} for the first name${req.kind === "vet" ? ", {pet} for the pet's name" : ""} and {link} for the booking link. Never mention a diagnosis, condition, medication or anything that reveals health information; no guarantees, discounts you weren't told about, or medical claims. Output only the message. ${GUARD}`,
+        messages: [{ role: "user", content: `Audience: ${req.segment}\nGoal: ${req.goal}` }],
+        maxTokens: 700,
       };
+    }
     case "brief":
       return {
         system: `You are Anna, Arrow's AI assistant, writing the morning briefing for ${req.owner} at ${req.practice}. Pick the 4 to 6 things that most need attention today across clinical, schedule, inbox, billing, growth and finance, most important first. Each item gets a short title (under 8 words), one specific sentence with names and dollar amounts, and the href and module of the candidate fact it came from. Use only the facts and practice data given; never invent numbers. The headline is one warm sentence summarizing the day. ${GUARD}\n\nPRACTICE DATA:\n${data("practice records", req.snapshot)}`,

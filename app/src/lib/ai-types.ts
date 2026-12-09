@@ -5,7 +5,7 @@ export type AiRequest =
   | { mode: "reply"; practice: string; firstName: string; channel: string; history: { from: string; body: string }[]; lastMessage: string; context: string }
   | { mode: "ask"; question: string; history: { role: "user" | "assistant"; content: string }[]; snapshot: string }
   | { mode: "book"; practice: string; patient: string; messages: { role: "user" | "assistant"; content: string }[]; slots: { id: string; label: string }[]; services: string[] }
-  | { mode: "campaign"; practice: string; segment: string; goal: string; kind: PracticeKind }
+  | { mode: "campaign"; practice: string; segment: string; goal: string; kind: PracticeKind; type?: string; channel?: "sms" | "email"; service?: string }
   | { mode: "brief"; practice: string; owner: string; snapshot: string; facts: { title: string; detail: string; href: string; module: string; weight: number }[] }
   | { mode: "appeal"; practice: string; payer: string; claimId: string; dos: string; reason: string; codes: string[]; icd: string[]; note: string };
 
