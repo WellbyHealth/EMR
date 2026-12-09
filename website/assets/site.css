@@ -4934,3 +4934,4 @@ margin:0 calc(-1 * var(--hq-pad));padding:2px var(--hq-pad) 6px}
 .lp.lp-fp .frame{max-width:none;padding:0;border:0;margin:0 auto}
 .lp.lp-fp .fp-w{max-width:1280px;padding:clamp(56px,6vw,96px) clamp(24px,4vw,64px);box-sizing:border-box}
 .lp.lp-fp{padding-left:0;padding-right:0}
+.ig-mark{display:block;align-self:flex-start;height:30px;width:auto;margin:2px 0 4px}.ig-mark.ig-sq{height:40px;margin:-3px 0 -1px -3px}

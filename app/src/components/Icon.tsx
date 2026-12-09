@@ -47,7 +47,6 @@ const P: Record<string, string> = {
   owner: "M3 3v18h18M7 15l4-4 3 3 5-6",
   phoneapp: "M7 2h10a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2ZM11 18h2",
   sms: "M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2ZM8 9h8M8 13h5",
-  whatsapp: "M3 21l1.7-5A9 9 0 1 1 8 19.3ZM9 8.5c0 3.5 3 6.5 6.5 6.5l1-1.6-2-1-1 1a4.5 4.5 0 0 1-2.4-2.4l1-1-1-2Z",
   email: "M4 5h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2ZM22 7l-10 7L2 7",
   voicemail: "M6 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM18 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM6 16h12",
   chat: "M8 10h.01M12 10h.01M16 10h.01M21 12a9 9 0 0 1-13.3 7.9L3 21l1.1-4.7A9 9 0 1 1 21 12Z",
@@ -66,6 +65,9 @@ const P: Record<string, string> = {
 };
 
 export function Icon({ name, className = "ico", size }: { name: keyof typeof P | string; className?: string; size?: number }) {
+  // WhatsApp: its official glyph in WhatsApp green (brand/marks/whatsapp/), never redrawn or recolored, at 14px or more.
+  // eslint-disable-next-line @next/next/no-img-element
+  if (name === "whatsapp") { const s = Math.max(size ?? 18, 14); return <img className={`${className} ico-wa`} src="/partners/whatsapp.svg" width={s} height={s} alt="" aria-hidden="true" />; }
   return (
     <svg className={className} width={size ?? 18} height={size ?? 18} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       <path d={P[name] ?? ""} />

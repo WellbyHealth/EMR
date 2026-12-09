@@ -81,9 +81,9 @@ export function Connections({ plaid }: { plaid: PlaidStatus | null }) {
 
   const row = (c: FinConnection, detail: React.ReactNode) => (
     <div key={c.id} className="fin-src">
-      <span className={`fin-logo fl-${c.provider}`} aria-hidden="true">{finProvider(c.provider).name.slice(0, 1)}</span>
+      <FinLogo id={c.provider} name={finProvider(c.provider).name} />
       <div className="fin-src-t">
-        <div className="row" style={{ gap: 8 }}><span className="b">{finProvider(c.provider).name}</span>{modePill(c)}</div>
+        <div className="row" style={{ gap: 8 }}><FinName id={c.provider} name={finProvider(c.provider).name} />{modePill(c)}</div>
         <div className="tiny muted">{detail}</div>
         {c.error && <div className="tiny" style={{ color: "var(--ariya-bad, #c0392b)" }}>{c.error}</div>}
       </div>
@@ -119,9 +119,9 @@ export function Connections({ plaid }: { plaid: PlaidStatus | null }) {
               const plaidOn = p.viaPlaid && plaid && plaid.mode !== "off";
               return (
                 <div key={p.id} className="fin-src">
-                  <span className={`fin-logo fl-${p.id}`} aria-hidden="true">{p.name.slice(0, 1)}</span>
+                  <FinLogo id={p.id} name={p.name} />
                   <div className="fin-src-t">
-                    <div className="row" style={{ gap: 8 }}><span className="b">{p.name}</span>{isLive || plaidOn ? <span className="pill ok">Ready</span> : <span className="pill">Sample data</span>}</div>
+                    <div className="row" style={{ gap: 8 }}><FinName id={p.id} name={p.name} />{isLive || plaidOn ? <span className="pill ok">Ready</span> : <span className="pill">Sample data</span>}</div>
                     <div className="tiny muted">{p.how}</div>
                   </div>
                   {plaidOn
@@ -206,4 +206,20 @@ export function PayrollTable() {
       </div>
     </div>
   );
+}
+
+/* Official partner artwork (brand/marks/), resized only. Gusto: the full logotype in Guava, at least 30px high, in place of
+   the name (its guide keeps the "g" alone for favicons). American Express: its blue box logo in the tile. Others keep a
+   lettered tile until their owners' files are in hand. */
+function FinLogo({ id, name }: { id: FinProviderId; name: string }) {
+  // eslint-disable-next-line @next/next/no-img-element
+  if (id === "amex") return <img className="fin-logo fin-mark" src="/partners/amex.svg" width={36} height={36} alt="" aria-hidden="true" />;
+  if (id === "gusto") return null;
+  return <span className={`fin-logo fl-${id}`} aria-hidden="true">{name.slice(0, 1)}</span>;
+}
+
+function FinName({ id, name }: { id: FinProviderId; name: string }) {
+  // eslint-disable-next-line @next/next/no-img-element
+  if (id === "gusto") return <img className="fin-word" src="/partners/gusto.svg" width={78} height={30} alt={name} />;
+  return <span className="b">{name}</span>;
 }

@@ -48,6 +48,13 @@ INTEGRATIONS = [
     ("Interoperability", "planned", [("FHIR API", "Standards-based data access"), ("HIE and record networks", "Outside records and care summaries"), ("CSV and bulk import", "Used for free data migration")]),
 ]
 
+# Official partner artwork (brand/marks/), resized only, in place of the name on /integrations.
+# Gusto: the full logotype in Guava, 30px high (its minimum). American Express: the blue box logo.
+PARTNER_MARKS = {
+    "Gusto": '<img class="ig-mark" src="/img/partners/gusto.svg" width="78" height="30" alt="Gusto" loading="lazy">',
+    "American Express": '<img class="ig-mark ig-sq" src="/img/partners/amex.svg" width="40" height="40" alt="American Express" loading="lazy">',
+}
+
 # --------------------------------------------------------------- sample customer stories (clearly illustrative)
 STORIES = [
     dict(slug="functional-medicine", practice="A three-provider functional medicine clinic", where="Sample story", img="functional-medicine",
@@ -193,7 +200,7 @@ def build(g):
     secs = ""
     for name, status, items in INTEGRATIONS:
         badge = '<span class="st built">Built in</span>' if status == "built" else '<span class="st planned">Planned</span>'
-        cell = lambda n, d, st=None: f"<div class=ig-item><b>{E(n)}</b><small>{E(d)}</small>{'<span class=\"st built\">Connected</span>' if st == 'built' else '<span class=\"st testing\">In testing</span>' if st == 'testing' else badge}</div>"
+        cell = lambda n, d, st=None: f"<div class=ig-item>{PARTNER_MARKS.get(n) or f'<b>{E(n)}</b>'}<small>{E(d)}</small>{'<span class=\"st built\">Connected</span>' if st == 'built' else '<span class=\"st testing\">In testing</span>' if st == 'testing' else badge}</div>"
         secs += f'<div class="ig"><h3>{E(name)}</h3><div class="ig-grid">{"".join(cell(*it) for it in items)}</div></div>'
     body = head("Integrations", f"Most of what other platforms integrate is built into {BRAND}. For everything else, here's what's connected and what's planned.", [("Integrations", "/integrations")]) + f'<section class="band"><div class="wrap">{secs}<p class="note">"In testing" connections are built into {BRAND} and being tested with sample and sandbox accounts before practices use them. "Planned" integrations are on our roadmap and are not available yet. The roadmap may change. Third-party names are trademarks of their owners and don\'t imply partnership.</p></div></section>{ctaband()}'
     page("/integrations", f"EHR integrations: labs, eRx, payments and more | {BRAND}", body, f"See what's built into {BRAND} and which lab, e-prescribing, clearinghouse, payments, payroll, card, accounting and calendar integrations are in testing or planned.", crumbs=[("Integrations", "/integrations")], priority=0.6)
