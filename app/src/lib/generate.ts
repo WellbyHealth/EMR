@@ -1,6 +1,7 @@
 import { sampleFeed } from "./bankfeed";
 import { NAMES, PET_NAMES, SPECIALTIES } from "./specialties";
 import { buildAsc } from "./asc";
+import { signatureName } from "./format";
 import type {
   Appointment, BankAccount, Bill, BookingSource, Campaign, Claim, ClaimStatus, DispenseOrder, Message, Patient,
   LabOrder, LabResultLine, Payment, PracticeData, Prescription, Product, SpecialtyId, SpendTxn, Task, Thread, VisitNote,
@@ -172,10 +173,11 @@ export function generate(specialty: SpecialtyId): PracticeData {
     if (p.pet) p.vitals[0].value = `${p.pet.weightLb} lb`;
     if (p.lastVisit) {
       const vt = pick(cfg.visitTypes);
+      const signer = pick(cfg.providers);
       const note: VisitNote = {
         id: id("note"),
         date: p.lastVisit,
-        providerId: pick(cfg.providers).id,
+        providerId: signer.id,
         visitType: vt.name,
         sections: [
           { title: isVet ? "History" : "Subjective", body: `Seen for ${vt.name.toLowerCase()}. ${p.problems[0]?.label ?? "No new concerns"}, stable.` },
@@ -184,6 +186,8 @@ export function generate(specialty: SpecialtyId): PracticeData {
         ],
         codes: [...vt.codes, ...p.problems.slice(0, 1).map((d) => d.code)],
         signed: true,
+        signedBy: signatureName(signer),
+        signedAt: p.lastVisit,
         aiDrafted: r() < 0.7,
       };
       p.notes.push(note);

@@ -133,8 +133,50 @@ def build(g):
     body = head("Security and HIPAA", f"{BRAND} is live and HIPAA compliant. We sign a Business Associate Agreement with every practice. This page describes how we protect patient data, and what we will and won't claim.", [("Security", "/security")]) + f'''
 <section class="band"><div class="wrap"><div class="grid g2">{"".join(f'<div class="wcard"><span class="check"></span><h3 class="h4">{E(t)}</h3><p>{E(d)}</p></div>' for t, d in sec)}</div></div></section>
 <section class="band cream"><div class="wrap" style="max-width:860px"><h2>Certifications and audits</h2><p class="lead" style="margin-top:14px">{BRAND} is HIPAA compliant, but does not yet hold third-party certifications such as SOC 2 or HITRUST. We'll list each audit here, with its report date, as it's completed. HIPAA has no official certification, so be wary of any vendor that claims to be "HIPAA certified."</p>
+<h2 style="margin-top:40px">Clinical documentation standards</h2><p class="lead" style="margin-top:14px">{BRAND}'s notes are built to follow the Guidelines for Effective Use of the EMR hosted by the AAMC and the CMS guide to medical record documentation. <a href="/documentation-standards">See how each guideline maps to {BRAND}</a>, including what isn't built yet.</p>
 <h2 style="margin-top:40px">Report a security issue</h2><p class="lead" style="margin-top:14px">Email <a href="mailto:hello@runonarrow.com">hello@runonarrow.com</a> and we'll respond promptly.</p></div></section>{ctaband()}'''
     page("/security", f"Security and HIPAA compliance | {BRAND}", body, f"How {BRAND} protects patient data: BAAs, encryption, access controls, audit logs, backups and how AI uses your data. Plus our honest certification status.", crumbs=[("Security", "/security")], priority=0.6)
+
+    # ---------------- documentation standards (AAMC-hosted EMR guidelines and CMS documentation requirements)
+    # Each row maps a published guideline to what the app actually does (see app/src/app/visit/[id]/page.tsx).
+    # Status is honest: "Built", "Partly" or "Not yet". Never imply endorsement or certification.
+    AAMC_URL = "https://www.aamc.org/media/28271/download"
+    CMS_URL = "https://www.cms.gov/files/document/certmedrecdoc10workgroup.pdf"
+    ds_src = [("Guidelines for Effective Use of the EMR", "UC Davis Health System, Clinical Documentation Task Force of the Medical Records Committee, 2010. Hosted by the AAMC.", AAMC_URL,
+               "Six principles for quality notes: patient centered, timely, concise and relevant, accurate, compliant, and reviewed by a supervisor."),
+              ("Complying with Medical Record Documentation Requirements", "CMS Medicare Learning Network, MLN909160, October 2024.", CMS_URL,
+               "What reviewers look for in a record: complete and legible notes, authenticated signatures, medical necessity and documented intent to order.")]
+    ds = [("Patient centered", "EMR guidelines", "The author reviews anything filled in automatically and makes clear where information came from.",
+           "The scribe drafts from today's conversation and the note is marked as AI-drafted on the chart. You accept or dismiss each vital, risk and charge it picked up before you can sign.", "Built"),
+          ("Timely", "EMR guidelines", "Notes are filed promptly, without delay.",
+           "The draft is ready when the visit ends. A note you haven't signed stays on Today under Needs you until you sign it.", "Built"),
+          ("Concise, no stale copy-forward", "EMR guidelines", "Avoid copying forward information that is no longer relevant to the patient's condition.",
+           "Arrow has no button that copies the last note forward. Each note is drafted from this visit, and switching templates changes the headings, not the clinical content.", "Built"),
+          ("Accurate", "EMR guidelines", "The author is responsible for everything in a signed note, whether it was typed, copied or imported.",
+           "You can't sign until you confirm you reviewed the draft note, codes and orders. An allergy conflict blocks signing, and a drug interaction needs your acknowledgment.", "Built"),
+          ("Addenda, never edits", "EMR guidelines", "Corrections go in an addendum, and the original note is never deleted.",
+           "Signed notes are locked. A correction is added as an addendum with its author and time, and the original stays exactly as signed.", "Built"),
+          ("Electronic signature", "CMS", "An electronic signature shows a printed statement such as \u201celectronically signed by\u201d, the provider's name and credential, and a date and time.",
+           "Every signed note carries a line such as \u201cElectronically signed by Sarah Lee, MD on Dec 9, 2026 at 10:42 AM\u201d.", "Built"),
+          ("Medical necessity and intent", "CMS", "The record supports the medical necessity of what was billed, and orders show the intent to order.",
+           "Billing starts only from a signed note. Each billed service is linked to a diagnosis, insurance visits need at least one ICD-10 code, and orders are written into the signed note.", "Built"),
+          ("Required note elements", "EMR guidelines and CMS", "Each note type contains the elements that regulations and payers require.",
+           "Signing is blocked while any section is empty or the plan is missing. Templates cover SOAP visits, annual physicals, phone calls, procedures (with consent) and telehealth. Inpatient note types such as discharge summaries and pre-anesthesia notes aren't templated, because Arrow is built for outpatient practices.", "Partly"),
+          ("Supervisor review of trainee notes", "EMR guidelines", "Trainee notes are reviewed and cosigned, with the attending's statement at the top.",
+           "Not built yet. Arrow doesn't have a resident or student cosign workflow, so we don't recommend it for teaching services today.", "Not yet"),
+          ("Problem list reconciled at handoff", "EMR guidelines", "The problem list is reconciled when a patient is transferred or handed off.",
+           "Arrow keeps a problem list on every chart, but it doesn't prompt a reconciliation at transfer or handoff yet.", "Not yet")]
+    tone = {"Built": "g", "Partly": "y", "Not yet": "t"}
+    built = sum(1 for r in ds if r[4] == "Built")
+    src_cards = "".join(f'<div class="wcard ds-src"><span class="ptag">Source</span><h3 class="h4"><a href="{u}" rel="noopener" target="_blank">{E(t)}</a></h3><p class="ds-by">{E(by)}</p><p>{E(d)}</p></div>' for t, by, u, d in ds_src)
+    rows = "".join(f'''<li class="ds-row"><div class="ds-g"><span class="pill {tone[st]}">{E(st)}</span><h3 class="h4">{E(t)}</h3><p class="ds-says"><b>{E(src)}:</b> {E(says)}</p></div><p class="ds-arrow">{E(how)}</p></li>''' for t, src, says, how, st in ds)
+    body = head("Notes that hold up to review", f"{BRAND}'s chart is built to follow two published guides to EMR documentation: the Guidelines for Effective Use of the EMR hosted by the AAMC, and the CMS guide to medical record documentation. Here is how each guideline maps to {BRAND}, including the ones we don't meet yet.", [("Security", "/security"), ("Documentation standards", "/documentation-standards")]) + f'''
+<section class="band"><div class="wrap"><div class="grid g2">{src_cards}</div></div></section>
+<section class="band cream"><div class="wrap" style="max-width:1000px"><div class="shead"><h2>Guideline by guideline</h2><p class="lead">{built} of {len(ds)} are built into {BRAND} today. The rest are listed so you know before you sign up.</p></div>
+<ol class="ds-list">{rows}</ol></div></section>
+<section class="band"><div class="wrap" style="max-width:860px"><h2>What this page is, and isn't</h2><p class="lead" style="margin-top:14px">These guidelines describe how clinicians should document. The note is still yours: {BRAND} is designed to make the guideline the easy path, and you review and sign everything. The AAMC, UC Davis Health and CMS have not reviewed, certified or endorsed {BRAND}. This page isn't legal or billing advice, so check your payers' and your state's rules too.</p>
+<p class="lead" style="margin-top:14px">See also <a href="/security">Security and HIPAA</a> for how patient data is protected.</p></div></section>{ctaband()}'''
+    page("/documentation-standards", f"Clinical documentation standards: AAMC-hosted EMR guidelines and CMS | {BRAND}", body, f"How {BRAND}'s notes map to the Guidelines for Effective Use of the EMR hosted by the AAMC and to CMS medical record documentation requirements, including what isn't built yet.", crumbs=[("Security", "/security"), ("Documentation standards", "/documentation-standards")], priority=0.6)
 
     # ---------------- customers (sample, noindex)
     st = ""
