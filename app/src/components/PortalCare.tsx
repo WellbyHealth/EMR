@@ -51,7 +51,7 @@ export function PortalCare({ patient }: { patient: Patient }) {
           <div className="hr" />
           <div className="tiny muted">Your steps</div>
           {plan.actions.filter((a) => a.owner === "Patient").map((a) => (
-            <label key={a.id} className="row small" style={{ minHeight: 44, gap: 10 }}><input type="checkbox" checked={a.done} onChange={() => toggle(a.id)} /> <span style={a.done ? { textDecoration: "line-through", opacity: .6 } : undefined}>{a.text}</span></label>
+            <label key={a.id} className="row small" style={{ minHeight: 44, gap: 10 }}><input type="checkbox" checked={a.done} onChange={() => toggle(a.id)} /> <span style={a.done ? { textDecoration: "line-through", opacity: .72 } : undefined}>{a.text}</span></label>
           ))}
         </div>
       )}

@@ -253,8 +253,8 @@ _CHK = '<svg class="vj-ck" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 8.
 def shared_day():
     """Emily's visit (Dec 9, third pass, Yaniv: far too tall, go horizontal). A sideways rail of the seven steps; one
     stage shows the selected step: what Arrow did on a brand-blue card, Dr. Patel and the front desk in quiet type,
-    and Emily's record filling in beside it. It plays itself once when it comes into view (not under reduced motion);
-    tapping a step, the arrows, a swipe or the arrow keys take over. Clinicians decide and sign."""
+    and Emily's record filling in beside it. Dec 9, Yaniv: page scroll drives it. The section pins and vertical scroll
+    walks the seven steps; tapping a step or the arrows scrolls to it. Reduced motion: no pin, taps only."""
     people = {"p": "Dr. Patel", "d": "Front desk"}
     n = len(_PJ)
     tabs, panels = [], []
@@ -274,7 +274,7 @@ def shared_day():
     cu = ' class="cur"'
     status = "".join(f'<span data-s="{i}"{cu if i == 0 else ""}>{E(x)}</span>' for i, x in enumerate(_PJ_STATUS))
     chev = lambda d: f'<svg viewBox="0 0 16 16" aria-hidden="true"><path d="{d}"/></svg>'
-    return ('<section class="dln vj vh" aria-labelledby="dln-h"><div class="dln-c">'
+    return ('<section class="dln vj vh" aria-labelledby="dln-h"><div class="vh-pin"><div class="dln-c">'
             '<div class="dln-hd"><p class="dln-eye">One patient, start to finish</p><h2 id="dln-h">Emily’s visit, from first call to follow-up</h2>'
             '<p>Everything in blue is Arrow. Dr. Patel makes every clinical decision and signs what Arrow drafts, '
             'and the front desk gets its day back.</p></div>'
@@ -288,7 +288,7 @@ def shared_day():
             '<p><b>Emily Carter</b><span>New patient, headaches, Aetna</span></p></div>'
             f'<p class="vj-st"><span class="vj-lv">{_A_MARK}</span><span class="vj-sx">{status}</span></p>'
             f'<ul class="vj-rl">{rows}</ul><p class="vj-ft">Every row filled in by Arrow</p></div></aside></div></div>'
-            '</div></section>')
+            '</div></div></section>')
 
 
 def cfo():
