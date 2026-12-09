@@ -22,7 +22,8 @@ export function briefingFacts(d: PracticeData) {
   if (ready.length) f.push({ title: `${ready.length} claims ready to submit`, detail: `${money(ready.reduce((s, c) => s + c.billed, 0))} scrubbed and coded, waiting on one click.`, href: "/rcm", module: "Billing", weight: 55 });
   const bills = d.bills.filter((b) => b.status === "needs approval");
   if (bills.length) f.push({ title: `${bills.length} bills need approval`, detail: `${bills.map((b) => `${b.vendor} ${money(b.amount)}`).slice(0, 3).join(", ")}.`, href: "/finance", module: "Finance", weight: 65 });
-  const unsigned = d.patients.flatMap((p) => p.notes.filter((n) => !n.signed && n.apptId).map((n) => ({ p, n })));
+  const unsigned = d.patients.flatMap((p) => p.notes.filter((n) => !n.signed && !n.cosign && n.apptId).map((n) => ({ p, n })));
+  const toCosign = d.patients.flatMap((p) => p.notes.filter((n) => n.cosign?.status === "pending" && n.apptId).map((n) => ({ p, n })));
   if (unsigned.length) f.push({ title: `${unsigned.length} visit note${unsigned.length > 1 ? "s" : ""} waiting for your signature`, detail: `${unsigned.map((u) => u.p.name).slice(0, 2).join(", ")}. The claim and orders go out when you sign.`, href: `/visit/${unsigned[0].n.apptId}`, module: "Notes", weight: 90 });
   const labsIn = (d.labs ?? []).filter((l) => l.status === "resulted");
   if (labsIn.length) f.push({ title: `${labsIn.length} lab results to review`, detail: `${labsIn.filter((l) => l.abnormal).length} abnormal, including ${labsIn.filter((l) => l.abnormal).map((l) => `${pname(l.patientId)}'s ${l.test}`).slice(0, 1).join("") || "none"}.`, href: "/results", module: "Results", weight: 85 });
@@ -47,8 +48,10 @@ export function needsYou(d: PracticeData) {
   const items: { id: string; text: string; module: string; href: string }[] = [];
   const plural = (n: number, one: string, many = one + "s") => `${n} ${n === 1 ? one : many}`;
   const urgent = d.threads.filter((t) => t.status === "open" && t.priority === "high");
-  const unsigned = d.patients.flatMap((p) => p.notes.filter((n) => !n.signed && n.apptId).map((n) => ({ p, n })));
+  const unsigned = d.patients.flatMap((p) => p.notes.filter((n) => !n.signed && !n.cosign && n.apptId).map((n) => ({ p, n })));
+  const toCosign = d.patients.flatMap((p) => p.notes.filter((n) => n.cosign?.status === "pending" && n.apptId).map((n) => ({ p, n })));
   if (urgent.length) items.push({ id: "urgent", text: `Answer ${plural(urgent.length, "urgent message")}`, module: "Inbox", href: urgent.length === 1 ? `/inbox?t=${urgent[0].id}` : "/inbox" });
+  if (toCosign.length) items.push({ id: "cosign", text: `Attest and cosign ${plural(toCosign.length, "trainee note")}${toCosign.length === 1 ? ` for ${toCosign[0].p.name}, written by ${toCosign[0].n.cosign!.by}` : ""}`, module: "Notes", href: `/visit/${toCosign[0].n.apptId}` });
   if (unsigned.length) items.push({ id: "unsigned", text: `Sign ${plural(unsigned.length, "visit note")}${unsigned.length === 1 ? ` for ${unsigned[0].p.name}` : ""}`, module: "Notes", href: `/visit/${unsigned[0].n.apptId}` });
   const labs = (d.labs ?? []).filter((l) => l.status === "resulted");
   if (labs.length) items.push({ id: "labs", text: `Review ${plural(labs.length, "lab result")}${labs.some((l) => l.abnormal) ? `, ${labs.filter((l) => l.abnormal).length} abnormal` : ""}`, module: "Results", href: "/results" });

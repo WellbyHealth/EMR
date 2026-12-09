@@ -1587,6 +1587,13 @@ img.cc-mark { background: none }
 .nx-words .row { gap: 4px 8px; flex-wrap: wrap; font-size: var(--fs-sm) }
 .nx-words .row .tiny { flex-basis: 100% }
 .nx-words s { color: var(--warn) }
+.nx-author { gap: 8px; margin: 8px 0 }
+.nx-author select { flex: 1; min-width: 0 }
+.nx-cosign, .nx-handoff { display: grid; gap: 8px; margin: 10px 0; padding: 12px; border-radius: var(--r-md); background: var(--peri3, var(--tint)) }
+.nx-cosign .seg, .nx-handoff .seg { flex-wrap: wrap }
+.nx-hrow { display: grid; gap: 6px; padding-top: 6px; border-top: 1px solid var(--line) }
+.nx-hrow .seg { justify-self: start }
+.nx-hrow .seg button { min-height: 32px }
 .nx-private { padding: 10px 12px; border-radius: var(--r-md); background: var(--peri3, var(--tint)); font-size: var(--fs-sm); margin-top: 8px }
 .pnote { border-top: 1px solid var(--line); padding: 8px 0 }
 .pnote:first-of-type { border-top: 0 }
