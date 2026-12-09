@@ -4,7 +4,7 @@
     'primary-care': { name: 'Primary care', practice: 'Maple Family Health', logo: 'maple-family-health', dr: 'Dr. Lee',
       patients: [['Maya Patel', '42 · Annual wellness'], ['Dan Ruiz', '67 · Diabetes follow-up'], ['Kim Lau', '29 · Sick visit'], ['Tom Owens', '55 · Hypertension']],
       transcript: ['How have you been feeling since the last visit?', 'Mostly good, a bit tired in the afternoons.', 'Any chest pain or shortness of breath?', 'No, none.', "Let's check a CBC and thyroid panel today."],
-      note: [['Subjective', 'Afternoon fatigue x 3 weeks. Denies chest pain, SOB.'], ['Assessment', 'Fatigue, unspecified (R53.83). Annual exam.'], ['Plan', 'CBC, TSH today. Follow up by portal in 2 weeks.']], codes: ['99396', '99214-25', 'R53.83'],
+      note: [['Subjective', 'Afternoon fatigue x 3 weeks. Denies chest pain, SOB.'], ['Assessment', 'Fatigue, unspecified (R53.83). Annual exam.'], ['Plan', 'CBC, TSH today. Follow up by secure message in 2 weeks.']], codes: ['99396', '99214-25', 'R53.83'],
       protocol: ['Energy reset', [['Vitamin D3 5,000 IU', 24], ['Magnesium glycinate', 31], ['B-complex', 22]]] },
     'functional-medicine': { name: 'Functional medicine', practice: 'Root Integrative Health', logo: 'root-integrative-health', dr: 'Dr. Shah',
       patients: [['Ana Gomez', '38 · Gut health program'], ['Ben Carter', '51 · Hormone panel review'], ['Ivy Chen', '33 · Fatigue workup'], ['Raj Mehta', '46 · Membership check-in']],
@@ -35,7 +35,7 @@
   const fresh = () => ({
     pat: 0,
     claims: [['J. Alvarez', 'BCBS', 212, 'g', 'Paid'], ['M. Chen', 'Aetna', 148, 'b', 'Submitted'], ['R. Okafor', 'UHC', 96, 'y', 'Needs info'], ['L. Brooks', 'Cigna', 310, 'r', 'Denied']],
-    threads: [[P.patients[0][0], 'SMS', [['in', 'When are my results back?']]], [P.patients[1][0], 'Voicemail', [['in', 'Calling to move my Thursday visit.']]], [P.patients[2][0], 'Portal', [['in', 'Can I get a receipt for my last visit?']]]],
+    threads: [[P.patients[0][0], 'SMS', [['in', 'When are my results back?']]], [P.patients[1][0], 'Voicemail', [['in', 'Calling to move my Thursday visit.']]], [P.patients[2][0], 'Link', [['in', 'Can I get a receipt for my last visit?']]]],
     th: 0, bills: [['Henry Schein', 'Supplies', 1284.10, 'Approve'], ['LabCorp', 'Lab services', 642, 'Scheduled'], ['Office lease', 'Rent', 6500, 'Autopay']],
     ordered: false, scribed: false, collected: 14820,
     timeline: [['i-ai', 'AI', 'Visit note signed', 'Drafted by scribe', '9:42'], ['i-msg', 'SMS', '"Thanks! When are my labs back?"', 'Answered by front desk', '10:05'], ['i-claim', 'CL', 'Claim submitted', 'Scrubbed, no errors', '10:06'], ['i-pay', '$', 'Copay paid · $40.00', 'Text-to-pay', '10:11']]
@@ -64,7 +64,7 @@
 <div class="kpis"><div class="kpi"><span>Collected today</span><b>${money(st.collected)}</b></div><div class="kpi"><span>Clean claim rate</span><b>97.8%</b></div><div class="kpi"><span>Days in A/R</span><b>18</b></div><div class="kpi"><span>Patient balances</span><b>${money(1382)}</b></div></div>
 <div class="card"><table class="tbl" role="presentation"><thead><tr><th>Patient</th><th>Payer</th><th style="text-align:right">Amount</th><th>Status</th><th></th></tr></thead><tbody>${st.claims.map((c, i) => `<tr><td>${esc(c[0])}</td><td>${esc(c[1])}</td><td class="n">${money(c[2])}</td><td><span class="pill ${c[3]}">${esc(c[4])}</span></td><td>${c[3] === 'r' ? `<button class="sbtn" data-appeal="${i}">Send AI appeal</button>` : c[3] === 'y' ? `<button class="sbtn" data-fix="${i}">Auto-fix</button>` : ''}</td></tr>`).join('')}</tbody></table></div>
 <div class="ui-b"><button class="sbtn p" id="textpay">Text payment links to 4 patients</button></div>`,
-    inbox: () => { const t = st.threads[st.th]; return `<h2>Unified inbox</h2><p class="sub">Text, email, calls, voicemail, portal and notes in one place</p>
+    inbox: () => { const t = st.threads[st.th]; return `<h2>Unified inbox</h2><p class="sub">Text, email, calls, voicemail, secure messages and notes in one place</p>
 <div class="cols"><div class="card"><h3>Conversations</h3>${st.threads.map((x, i) => `<button class="rowi" data-th="${i}" aria-current="${i === st.th}"><div class="av p">${esc(ini(x[0]))}</div><div><b>${esc(x[0])}</b> <span class="pill t">${x[1]}</span><small>${esc(x[2][x[2].length - 1][1])}</small></div></button>`).join('')}</div>
 <div class="card"><h3>${esc(t[0])}<span class="pill t">${t[1]}</span></h3><div class="tx">${t[2].map(m => `<div class="bub ${m[0] === 'in' ? 'ai' : 'me'}">${esc(m[1])}</div>`).join('')}</div><div class="compose"><input id="msg" aria-label="Reply" placeholder="Reply…"><button class="sbtn p" id="send">Send</button><button class="sbtn" id="draft">AI draft</button></div></div></div>`; },
     dispense: () => { const [nm, items] = P.protocol, tot = items.reduce((a, b) => a + b[1], 0); return `<h2>Dispensary</h2><p class="sub">Prescribe, recommend and sell from the chart. Ships direct to the patient.</p>
@@ -93,7 +93,7 @@
     const fx = t.closest('[data-fix]'); if (fx) { st.claims[+fx.dataset.fix].splice(3, 2, 'b', 'Resubmitted'); toast('Missing modifier added. Claim resubmitted.'); return render(); }
     if (t.id === 'textpay') { st.collected += 480; toast('4 payment links sent. L. Brooks already paid $480.'); return render(); }
     const th = t.closest('[data-th]'); if (th) { st.th = +th.dataset.th; return render(); }
-    if (t.id === 'draft') { const i = document.getElementById('msg'); i.value = ['Your results are in and look normal. Dr. ' + P.dr.split(' ').pop() + ' left a note in your portal.', "No problem. I've moved you to Friday at 10:30. Reply YES to confirm.", "Here's your receipt: it's in your portal under Billing."][st.th] || 'Thanks for reaching out!'; return; }
+    if (t.id === 'draft') { const i = document.getElementById('msg'); i.value = ['Your results are in and look normal. Dr. ' + P.dr.split(' ').pop() + ' left you a note. Tap the secure link to read it.', "No problem. I've moved you to Friday at 10:30. Reply YES to confirm.", "Here's your receipt: it's in your portal under Billing."][st.th] || 'Thanks for reaching out!'; return; }
     if (t.id === 'send') { const i = document.getElementById('msg'); if (!i.value.trim()) return; st.threads[st.th][2].push(['out', i.value.trim()]); toast('Sent by ' + st.threads[st.th][1] + '. Logged on the patient timeline.'); return render(); }
     if (t.id === 'sendproto') { st.ordered = true; st.timeline.push(['i-rx', 'RX', P.protocol[0] + ' protocol sent', 'Patient ordered by text', 'now']); toast('Protocol sent. Patient checked out by text.'); return render(); }
     if (t.id === 'erx') return toast('Prescription sent to CVS #4821. Interaction check passed.');

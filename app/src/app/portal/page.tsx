@@ -87,7 +87,7 @@ export default function Portal() {
   return (
     <div className="portal">
       <div className="pv-bar">
-        <span><b>Patient app preview</b></span>
+        <span><b>Patient link preview</b></span>
         {!viaLink && (
           <>
             <select value={p.id} onChange={(e) => switchTo(e.target.value)} aria-label="View as">
@@ -158,13 +158,17 @@ export default function Portal() {
           {tab === "pay" && <Pay patient={p} stripe={stripe} />}
         </main>
 
-        <nav className="ph-tabs">
-          {([["home", "today", "Home"], ["book", "schedule", "Book"], ["messages", "inbox", "Messages"], ["pay", "rcm", "Pay"]] as [Tab, string, string][]).map(([k, ic, l]) => (
-            <button key={k} className={tab === k ? "on" : ""} onClick={() => setTab(k)}>
-              <span className="ti"><Icon name={ic} />{k === "messages" && unreadReplies > 0 && tab !== "messages" && <span className="badge dot" />}</span>{l}
-            </button>
-          ))}
-        </nav>
+        {viaLink ? (
+          <p className="ph-sec"><Icon name="shield" size={13} /> Secure link from {data.practice} · nothing to download</p>
+        ) : (
+          <nav className="ph-tabs">
+            {([["home", "today", "Home"], ["book", "schedule", "Book"], ["messages", "inbox", "Messages"], ["pay", "rcm", "Pay"]] as [Tab, string, string][]).map(([k, ic, l]) => (
+              <button key={k} className={tab === k ? "on" : ""} onClick={() => setTab(k)}>
+                <span className="ti"><Icon name={ic} />{k === "messages" && unreadReplies > 0 && tab !== "messages" && <span className="badge dot" />}</span>{l}
+              </button>
+            ))}
+          </nav>
+        )}
         {intakeFor && <Intake appt={data.appointments.find((a) => a.id === intakeFor)!} patient={p} onClose={() => setIntakeFor(null)} />}
       </div>
       <p className="pv-note tiny muted">This is what {isVet ? "pet owners" : `${cfg.patientWord}s`} see on their phone. Everything they do here lands in the staff app: bookings on the calendar, intake on the visit, messages in the inbox, payments in billing.</p>
@@ -175,7 +179,7 @@ export default function Portal() {
     update((d) => {
       const x = d.appointments.find((y) => y.id === a.id)!;
       x.status = "cancelled";
-      d.activity.unshift({ at: new Date().toISOString(), text: `${who} canceled ${a.type} on ${date(a.start)} from the patient app; slot reopened for the waitlist`, module: "Schedule" });
+      d.activity.unshift({ at: new Date().toISOString(), text: `${who} canceled ${a.type} on ${date(a.start)} from a patient link; slot reopened for the waitlist`, module: "Schedule" });
     });
     toast("Visit canceled. The office has been notified.");
   }
@@ -203,7 +207,7 @@ function Book({ patient, onDone }: { patient: Patient; onDone: () => void }) {
     if (!slot) return;
     update((d) => {
       d.appointments.push({ id: uid("ap"), patientId: patient.id, providerId: slot.providerId, start: slot.start, minutes: vt.minutes, type: vt.name, status: "scheduled", source: "Patient portal", room: "Room 1" });
-      d.activity.unshift({ at: new Date().toISOString(), text: `${patient.pet?.owner ?? patient.name} booked ${vt.name} for ${slot.label} in the patient app`, module: "Schedule" });
+      d.activity.unshift({ at: new Date().toISOString(), text: `${patient.pet?.owner ?? patient.name} booked ${vt.name} for ${slot.label} from a patient link`, module: "Schedule" });
     });
     toast("Booked. You'll get a confirmation text.");
     onDone();
@@ -326,7 +330,7 @@ function Pay({ patient, stripe }: { patient: Patient; stripe: StripeStatus | nul
     update((d) => {
       const p = d.patients.find((x) => x.id === patient.id)!;
       recordPayment(d, { patientId: p.id, amount: amt, method: "Online (simulated)", kind: "Balance" });
-      d.activity.unshift({ at: new Date().toISOString(), text: `${p.pet?.owner ?? p.name} paid ${money(amt, true)} in the patient app (simulated checkout)`, module: "Payments" });
+      d.activity.unshift({ at: new Date().toISOString(), text: `${p.pet?.owner ?? p.name} paid ${money(amt, true)} from a patient link (simulated checkout)`, module: "Payments" });
     });
     setCard(false);
     toast(`Paid ${money(amt, true)} (simulated, no card charged)`);
