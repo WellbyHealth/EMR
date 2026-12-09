@@ -396,7 +396,7 @@ def page_body(screen, land, ctaband):
 <p class="sx-btns"><a class="lbtn" href="/demo">Book a demo{ARROW}</a><a class="sx-ghost" href="#calls">Hear a sample call</a></p></div>
 <div class="sx-stage sx-photo">{land("bluff", eager=True)}{screen("calls", "(max-width: 900px) 94vw, 1100px", "win")}</div>
 <p class="rx-note">Real Arrow screens with sample data. Patients shown are fictional.</p></section>
-{section("Sample calls", "Press play on five calls.", "Each one ends on your schedule or with your team.", ("See pricing", "/pricing"))}
+{section("Sample calls", "Press play on five calls.", "All five came in before opening or after close, and each one ends on your schedule or with your team.", ("See pricing", "/pricing"))}
 <section class="sx-sec rx-sec"><div class="sx-head"><h2>What it does</h2><p>Everything here is in the Arrow app today, on your real phone line.</p></div>
 <div class="rx-grid">{feats}</div></section>
 <section class="sx-sec sx-faq"><h2>AI receptionist questions</h2><div class="faq">{faq_html}</div></section>

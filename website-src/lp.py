@@ -232,7 +232,7 @@ def hero_tour(headline):
 # Old way vs Arrow (Dec 8, Yaniv: "find a better way to display this"). Replaces the small screenshot in a pale box
 # and its slider with a full-width before/after wipe: the old-way collage and the Arrow Today screen fill the same
 # frame, and a divider you drag (or arrow-key) reveals one over the other. Three outcomes underneath say what changed.
-VS_OUT = [("14 logins", "One login", "for the whole team"),
+VS_OUT = [("14 logins, 14 bills", "One login, one bill", "for the whole team"),
           ("5 copies of each patient", "One record", "from first call to final payment"),
           ("Re-keyed by hand", "Nothing typed twice", "the note becomes the claim")]
 
@@ -247,7 +247,7 @@ def oldway(mess_html=None):
     outs = "".join(f'<li><s>{E(a)}</s><b>{E(b)}</b><small>{E(c)}</small></li>' for a, b, c in VS_OUT)
     return f'''<section class="lp lp-vs"><div class="frame">
 <div class="vs-head"><h2>From a dozen vendors to one system</h2>
-<p>An old desktop EHR, a payer portal, the fax tray, spreadsheets and a phone that never stops. Drag across to see the same practice on Arrow.</p></div>
+<p>An old desktop EHR, a payer portal, the fax tray, spreadsheets and a phone that never stops, each with its own login and its own monthly bill. Drag across to see the same practice on Arrow.</p></div>
 <div class="vs" data-vs style="--vx:50">
 <p class="vs-tags" aria-hidden="true"><span class="vs-tag a">The old way</span><span class="vs-tag b">With Arrow</span></p>
 <div class="vs-stage">

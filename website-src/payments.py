@@ -18,7 +18,7 @@ STRIPE = '<img class="pw-stripe" src="/assets/powered-by-stripe.svg" width="150"
 
 # (title, what it does, icon, status) status: app = in the app today, soon = coming soon
 FEATURES = [
-    ("Copays at check-in", "The front desk sees the copay on the visit and collects it as the patient checks in. It posts to that visit, not a separate system.", "person", "app"),
+    ("Copays at check-in", "The copay comes from the patient’s benefits, checked that morning, so the front desk collects the right amount at check-in. It posts to that visit, not a separate system.", "person", "app"),
     ("Cards on file", "Save a card once with the patient's consent. After the visit, charge the patient's share in one click and it lands on the chart.", "shield", "app"),
     ("Payment links", "Send a balance as a secure Stripe Checkout link. Patients pay from their phone, and the payment posts itself. Links go out by text once live texting is connected.", "send", "app"),
     ("Memberships and packages", "Monthly memberships, wellness plans and prepaid packages, billed on schedule and shown on the patient's record.", "cal", "app"),
