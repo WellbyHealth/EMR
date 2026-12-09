@@ -4883,3 +4883,4 @@ margin:0 calc(-1 * var(--hq-pad));padding:2px var(--hq-pad) 6px}
 .cm-fig{margin:28px 0;padding:20px 22px;border-radius:18px;background:#F4F6FB}
 .cm-fig .cm{margin:0}
 .cm-fig figcaption{margin:10px 0 0;font-size:14px;line-height:1.5;color:#5A6275}
+.ig-mark{display:block;align-self:flex-start;height:30px;width:auto;margin:2px 0 4px}.ig-mark.ig-sq{height:40px;margin:-3px 0 -1px -3px}

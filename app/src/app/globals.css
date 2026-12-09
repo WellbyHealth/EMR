@@ -1635,3 +1635,7 @@ img.cc-mark { background: none }
 .payer-plan { font-size: .92em; color: var(--mute) }
 .card-marks { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 12px }
 .card-marks img { display: block; height: 40px; width: auto; border-radius: 8px; background: #fff }
+/* Partner artwork in finance connections (FinConnect): official files, resized only */
+.fin-logo.fin-mark{background:none;border-radius:0;padding:0;object-fit:contain}
+.fin-word{display:block;height:30px;width:auto;margin:2px 6px 2px 0}
+.ico-wa{display:inline-block;flex:none;vertical-align:middle;stroke:none}
