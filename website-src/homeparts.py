@@ -61,12 +61,12 @@ HQ_MODULES = [
     ]),
     ("Front office", [
         ("Scheduling", "Staff, AI agents and online booking fill one calendar.", "schedule"),
-        ("Inbox and AI receptionist", "Calls, texts, WhatsApp, email and portal messages in one inbox.", "inbox"),
-        ("CRM and growth", "Campaigns that bring patients back, tied to the visits they book.", "crm"),
+        ("Inbox and AI receptionist", "Calls, texts, WhatsApp, email and secure messages in one inbox.", "inbox"),
+        ("CRM and growth", "Text and email campaigns for recalls, win-backs, new services and reviews, each tied to the visits it books.", "crm"),
     ]),
     ("Business", [
         ("Billing and RCM", "Claims checked and submitted, with a fix drafted for every denial.", "rcm"),
-        ("Finance", "Bank accounts, card spend and bills next to the revenue that pays for them.", "finance"),
+        ("Finance", "Bank accounts, payroll, card spend and bills next to the revenue that pays for them.", "finance"),
         ("Owner view", "Revenue, margin and collections, one question at a time.", "owner"),
     ]),
 ]
@@ -97,9 +97,9 @@ HZ_VIEWS = [
     ("visit", "Clinical hub", "Clinical hub: the SOAP note drafted from the visit, with diagnoses, orders and charges waiting for the clinician to confirm."),
     ("today", "Today", "Today: the morning briefing, what needs you, collections and the day’s schedule."),
     ("schedule", "Front desk hub", "Front desk hub: provider calendars with visits booked by your staff and by AI agents."),
-    ("inbox", "Patient inbox", "Patient inbox: calls, texts and portal messages on one timeline, with replies drafted for review."),
+    ("inbox", "Patient inbox", "Patient inbox: calls, texts and secure messages on one timeline, with replies drafted for review."),
     ("rcm", "Billing hub", "Billing hub: every claim from prior auth to paid, with fixes drafted for denials."),
-    ("crm", "Marketing hub", "Marketing hub: recall campaigns and smart patient segments, with results for each."),
+    ("crm", "Marketing hub", "Marketing hub: text and email campaigns built on smart patient audiences, with the visits and revenue each one brought in."),
     ("finance", "CFO hub", "CFO hub: bank balances through Plaid, bills waiting for approval, and what moved since last month, from margin to the payer that paid less."),
     ("owner", "Owner hub", "Owner hub: revenue, cash flow and payer mix for the whole practice."),
 ]
@@ -141,9 +141,9 @@ TILES = [
      '<div class="tm tm-claims"><p class="hd">Claims ready to send</p>'
      + "".join(f'<p class="r" style="--i:{i}"><span>{n}</span><code>{c}</code><i>{CHK}</i></p>' for i, (n, c) in enumerate([("Mateo Reyes", "99204"), ("Yolanda Okafor", "99214"), ("Omar Murphy", "99213"), ("Rajesh Jablonski", "99395")]))
      + '<p class="tm-pill pos">4 clean · Sent</p></div>'),
-    ("t-stone", "Patient inbox", "Texts, calls, voicemail and portal messages on one timeline, with replies drafted for you to send.", "/platform/crm",
+    ("t-stone", "Patient inbox", "Texts, calls, voicemail and secure messages on one timeline, with replies drafted for you to send.", "/platform/crm",
      '<div class="tm tm-inbox"><p class="b in">Can I get a copy of my lab results?</p><div class="tm-draft"><p class="k">' + SPARK + 'Draft reply</p>'
-     '<p>Hi Rafael, your results are in the portal now. Dr. Lee added a note for you.</p><p class="tm-send">Send</p></div></div>'),
+     '<p>Hi Rafael, your results are ready. Tap the secure link to read Dr. Lee&rsquo;s note.</p><p class="tm-send">Send</p></div></div>'),
     ("t-sage", "Payments", "Tap to Pay on any phone at the front desk, card on file and text-to-pay links, posted to the right balance.", "/platform/payments",
      '<div class="tm tm-pay"><p class="amt">$40.00</p><p class="lbl">Copay · Mateo Reyes</p><p class="tap"><span></span>Hold near reader</p>'
      '<p class="tm-pill pos">' + CHK + 'Paid · Posted to his balance</p></div>'),
@@ -251,31 +251,43 @@ _CHK = '<svg class="vj-ck" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 8.
 
 
 def shared_day():
-    """Emily's visit (Dec 9, second pass): Arrow is the hero. Each step leads with what Arrow did, on a brand-blue card;
-    Dr. Patel and the front desk sit underneath in quiet type. On wide screens Emily's record sits beside the steps and
-    fills in as you scroll; on iPad and iPhone each step carries its own record rows. Clinicians decide and sign."""
+    """Emily's visit (Dec 9, third pass, Yaniv: far too tall, go horizontal). A sideways rail of the seven steps; one
+    stage shows the selected step: what Arrow did on a brand-blue card, Dr. Patel and the front desk in quiet type,
+    and Emily's record filling in beside it. It plays itself once when it comes into view (not under reduced motion);
+    tapping a step, the arrows, a swipe or the arrow keys take over. Clinicians decide and sign."""
     people = {"p": "Dr. Patel", "d": "Front desk"}
-    steps = []
+    n = len(_PJ)
+    tabs, panels = [], []
     for i, (t, h, d) in enumerate(_PJ):
+        sel = "true" if i == 0 else "false"
+        ti = "" if i == 0 else ' tabindex="-1"'
+        tabs.append(f'<li role="presentation"><button type="button" role="tab" id="vh-t{i}" aria-controls="vh-p{i}" aria-selected="{sel}"'
+                    f'{ti} data-i="{i}"><span class="vh-n">{i + 1}</span>'
+                    f'<span class="vh-tt"><time>{E(t)}</time><b>{E(h)}</b></span></button></li>')
         rec = "".join(f'<li>{_CHK}<span>{E(l)}</span><b>{E(v)}</b></li>' for l, v in _PJ_REC[i])
         ppl = "".join(f'<li><b>{people[k]}</b>{E(d[k])}</li>' for k in ("p", "d") if k in d)
-        steps.append(
-            f'<li class="vj-s" data-i="{i}"><span class="vj-dot" aria-hidden="true"></span>'
-            f'<p class="vj-when"><time>{E(t)}</time></p><h3>{E(h)}</h3>'
-            f'<div class="vj-ar"><p class="vj-tag">{_A_MARK}Arrow</p><p class="vj-do">{E(d["a"])}</p><ul class="vj-rm">{rec}</ul></div>'
-            + (f'<ul class="vj-ppl">{ppl}</ul>' if ppl else '') + '</li>')
+        panels.append(f'<div class="vh-p{" on" if i == 0 else ""}" role="tabpanel" id="vh-p{i}" aria-labelledby="vh-t{i}">'
+                      f'<p class="vh-when"><time>{E(t)}</time> · Step {i + 1} of {n}</p><h3>{E(h)}</h3>'
+                      f'<div class="vj-ar"><p class="vj-tag">{_A_MARK}Arrow</p><p class="vj-do">{E(d["a"])}</p><ul class="vj-rm">{rec}</ul></div>'
+                      + (f'<ul class="vj-ppl">{ppl}</ul>' if ppl else '') + '</div>')
     rows = "".join(f'<li data-s="{i}">{_CHK}<span>{E(l)}</span><b>{E(v)}</b></li>' for i, r in enumerate(_PJ_REC) for l, v in r)
-    status = "".join(f'<span data-s="{i}">{E(x)}</span>' for i, x in enumerate(_PJ_STATUS))
-    return ('<section class="dln vj" aria-labelledby="dln-h"><div class="dln-c">'
+    cu = ' class="cur"'
+    status = "".join(f'<span data-s="{i}"{cu if i == 0 else ""}>{E(x)}</span>' for i, x in enumerate(_PJ_STATUS))
+    chev = lambda d: f'<svg viewBox="0 0 16 16" aria-hidden="true"><path d="{d}"/></svg>'
+    return ('<section class="dln vj vh" aria-labelledby="dln-h"><div class="dln-c">'
             '<div class="dln-hd"><p class="dln-eye">One patient, start to finish</p><h2 id="dln-h">Emily’s visit, from first call to follow-up</h2>'
             '<p>Everything in blue is Arrow. Dr. Patel makes every clinical decision and signs what Arrow drafts, '
             'and the front desk gets its day back.</p></div>'
-            f'<div class="vj-w"><ol class="vj-t" aria-label="Emily’s visit">{"".join(steps)}</ol>'
-            '<aside class="vj-rec" aria-hidden="true"><div class="vj-card">'
-            '<div class="vj-hd"><img src="/img/faces/f-04.webp" alt="" width="52" height="52" loading="lazy" decoding="async">'
+            f'<div class="vh-w" style="--n:{n}"><div class="vh-rw"><ol class="vh-rail" role="tablist" aria-label="Emily’s visit">{"".join(tabs)}</ol>'
+            '<span class="vh-bar" aria-hidden="true"><i></i></span></div>'
+            f'<div class="vh-st"><div class="vh-l"><div class="vh-ps">{"".join(panels)}</div>'
+            '<div class="vh-nav"><button type="button" class="vh-pv" aria-label="Previous step" disabled>' + chev("M10 3.5L5.5 8l4.5 4.5") + '</button>'
+            '<button type="button" class="vh-nx" aria-label="Next step">' + chev("M6 3.5L10.5 8 6 12.5") + '</button></div></div>'
+            '<aside class="vh-rec" aria-label="Emily’s record"><div class="vj-card">'
+            '<div class="vj-hd"><img src="/img/faces/f-04.webp" alt="" width="44" height="44" loading="lazy" decoding="async">'
             '<p><b>Emily Carter</b><span>New patient, headaches, Aetna</span></p></div>'
             f'<p class="vj-st"><span class="vj-lv">{_A_MARK}</span><span class="vj-sx">{status}</span></p>'
-            f'<ul class="vj-rl">{rows}</ul><p class="vj-ft">Every row filled in by Arrow</p></div></aside></div>'
+            f'<ul class="vj-rl">{rows}</ul><p class="vj-ft">Every row filled in by Arrow</p></div></aside></div></div>'
             '</div></section>')
 
 

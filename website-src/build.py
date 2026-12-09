@@ -54,7 +54,7 @@ def content_date(path, body, floor):
 CAT_SEO = {
     "ehr": ("AI EHR with ambient AI scribe", "An AI-native EHR with a built-in ambient scribe, specialty templates, e-prescribing, labs and orders, all on one patient record with billing and messaging."),
     "rcm": ("Medical billing and revenue cycle software", "Revenue cycle management built into the EHR: eligibility, AI coding, claim scrubbing, denial management, patient payments and online payments."),
-    "crm": ("Patient CRM, texting and unified inbox", "A HIPAA-compliant patient CRM with a unified inbox for texts, calls, voicemail and portal messages, plus compliant reactivation and recall campaigns."),
+    "crm": ("Patient CRM, campaigns and unified inbox", "A HIPAA-aware patient CRM with a unified inbox for texts, calls, voicemail and secure messages, plus text and email campaigns for recalls, win-backs, new services and reviews, with bookings and revenue per campaign."),
     "dispensing": ("E-prescribing and supplement dispensing", "E-prescribing plus an integrated supplement and product dispensary with protocols, auto-ship and patient checkout, sent straight from the chart."),
     "finance": ("Practice finance, AP and spend management", "Run the business side of your practice: vendor bills and AP, cards, banking, purchasing and reporting next to clinical and revenue data."),
     "ai-assistant": ("AI assistant and agentic scheduling", "An AI assistant that answers questions across the chart and the money, plus voice and chat agents that book, move and fill appointments around the clock."),
@@ -197,8 +197,73 @@ def app_ld(name, desc, path, features=None, sub="Medical practice management and
 
 # Share cards show the Today screen; these pages show their own screen instead (file in /img/app, before -2400.webp).
 OG_SHOT = {"/platform/ai-receptionist": "calls-web"}
-OG_HOME = {"headline": POSITIONING, "sub": "One vendor for your whole practice.",
-           "pills": ["EHR", "AI scribe", "AI receptionist", "Scheduling", "Billing & RCM", "CRM", "Payments", "Owner view"]}
+# Home share card (Dec 9, Yaniv: "update this with latest design language from hero"): the hero's headline, the EMR + RCM + CRM
+# chips and the patient chart the module tour opens on, on white. Title and description follow the hero too.
+OG_HOME = {"headline": "One unified platform for your entire practice", "sub": "The AI-powered operating system for healthcare", "trio": ["EMR", "RCM", "CRM"], "shot": "chart-web",
+           "title": f"One unified platform for your entire practice | {BRAND}",
+           "desc": "The AI-powered operating system for healthcare. Charts, calls, claims and payments share one patient record, with EMR, RCM and CRM in one system."}
+
+def og_home(fp, FH, FS, FM):
+    """The home page's share card, set like the hero: big tight headline on white, the EMR + RCM + CRM chips, and the
+    real app in a browser window running off the right and bottom edges. Everything that has to read sits inside
+    x 64-1136, so X, Slack and iMessage, which show the full 1.91:1 card, never cut it."""
+    from PIL import Image, ImageDraw, ImageFont, ImageFilter
+    S = 2; W, H = 1200 * S, 630 * S
+    INK, MUTE, BLUE, CHIP = (26, 32, 53), (94, 100, 120), (62, 91, 216), (238, 242, 254)
+    im = Image.new("RGB", (W, H), "white")
+    # a faint blue wash behind the window, so the white card has depth without a gradient band
+    glow = Image.new("L", (W, H), 0); ImageDraw.Draw(glow).ellipse((760 * S, 40 * S, 1500 * S, 820 * S), fill=255)
+    im.paste(Image.new("RGB", (W, H), (236, 241, 255)), (0, 0), glow.filter(ImageFilter.GaussianBlur(120 * S)))
+    shot = os.path.join(OUT, "img", "app", OG_HOME["shot"] + "-2400.webp")
+    if os.path.exists(shot):
+        app = Image.open(shot).convert("RGB"); k = app.width / 1200
+        app = app.crop((0, 0, round(830 * k), round(600 * k)))
+        ww = 700 * S; app = app.resize((ww, round(app.height * ww / app.width)), Image.LANCZOS)
+        bar = 34 * S; wx, wy = 600 * S, 132 * S; wh = bar + app.height
+        win = Image.new("RGB", (ww, wh), (246, 247, 250)); wd = ImageDraw.Draw(win)
+        for i, c in enumerate([(255, 95, 87), (254, 188, 46), (40, 200, 64)]):
+            cx = 18 * S + i * 18 * S; wd.ellipse((cx - 5 * S, bar // 2 - 5 * S, cx + 5 * S, bar // 2 + 5 * S), fill=c)
+        uf = ImageFont.truetype(FM, 12 * S); u = "app.runonarrow.com"; uw = wd.textlength(u, font=uf)
+        ux = 260 * S; wd.rounded_rectangle((ux, 7 * S, ux + uw + 40 * S, bar - 7 * S), radius=7 * S, fill="white")
+        wd.text((ux + 20 * S, bar // 2), u, font=uf, fill=MUTE, anchor="lm")
+        wd.line((0, bar - 1, ww, bar - 1), fill=(226, 229, 236), width=S)
+        win.paste(app, (0, bar))
+        sh = Image.new("L", (W, H), 0); ImageDraw.Draw(sh).rounded_rectangle((wx, wy + 18 * S, wx + ww, wy + wh), radius=16 * S, fill=70)
+        im.paste(Image.new("RGB", (W, H), (20, 30, 70)), (0, 0), sh.filter(ImageFilter.GaussianBlur(28 * S)))
+        mask = Image.new("L", win.size, 0); ImageDraw.Draw(mask).rounded_rectangle((0, 0, ww - 1, wh - 1), radius=14 * S, fill=255)
+        im.paste(win, (wx, wy), mask)
+        ImageDraw.Draw(im).rounded_rectangle((wx, wy, wx + ww - 1, wy + wh - 1), radius=14 * S, outline=(214, 219, 232), width=S)
+    d = ImageDraw.Draw(im)
+    draw_word(d, 64 * S, 40 * S, 40 * S, INK)
+    def tracked(x, y, text, font, fill, track):
+        for i, ch in enumerate(text):
+            d.text((x + d.textlength(text[:i], font=font) + i * track, y), ch, font=font, fill=fill)
+        return d.textlength(text, font=font) + (len(text) - 1) * track
+    # headline: SF Pro Display Semibold, tracked -0.038em and leaded 1.02 like .hq-h1, three lines
+    size = 70
+    while True:
+        hf = ImageFont.truetype(FH, size * S); tr = -0.038 * size * S
+        lines = ["One unified", "platform for your", "entire practice"]
+        if max(d.textlength(l, font=hf) + len(l) * tr for l in lines) <= 500 * S or size <= 48: break
+        size -= 2
+    y = 138 * S
+    for l in lines:
+        tracked(64 * S, y, l, hf, INK, tr); y += round(size * 1.04 * S)
+    # the subtext (Yaniv, Dec 9), then EMR + RCM + CRM, the hero's chips
+    sf_ = ImageFont.truetype(FS, 22 * S); words, cur, sl = OG_HOME["sub"].split(), "", []
+    for w in words:  # wrap inside the left column, clear of the app window
+        if cur and d.textlength(cur + " " + w, font=sf_) > 520 * S: sl.append(cur); cur = w
+        else: cur = (cur + " " + w).strip()
+    y += 12 * S
+    for l in sl + [cur]: d.text((66 * S, y), l, font=sf_, fill=MUTE); y += 32 * S
+    cf = ImageFont.truetype(FH, 19 * S); x, y = 64 * S, y + 20 * S; h = 40 * S
+    for i, c in enumerate(OG_HOME["trio"]):
+        w = tracked(0, -999 * S, c, cf, CHIP, 0.06 * 19 * S) + 32 * S
+        d.rounded_rectangle((x, y, x + w, y + h), radius=h // 2, fill=CHIP)
+        tracked(x + 16 * S, y + 9 * S, c, cf, BLUE, 0.06 * 19 * S); x += w
+        if i < 2: d.text((x + 13 * S, y + h // 2), "+", font=ImageFont.truetype(FM, 20 * S), fill=(154, 160, 178), anchor="mm"); x += 26 * S
+    d.text((64 * S, 556 * S), SITE.split("//")[-1], font=ImageFont.truetype(FM, 21 * S), fill=MUTE)
+    im.resize((W // S, H // S), Image.LANCZOS).save(fp, optimize=True)
 
 def og_card(path, headline, kicker):
     """Branded 1200x630 share card per page, for iMessage, WhatsApp, Slack, LinkedIn and X previews:
@@ -217,8 +282,15 @@ def og_card(path, headline, kicker):
     name = "home" if path == "/" else path.strip("/").replace("/", "-")
     fp = os.path.join(OUT, "og", name + ".png")
     os.makedirs(os.path.dirname(fp), exist_ok=True)
-    home = path == "/"; sub, pills = "", []
-    if home: headline, sub, pills = OG_HOME["headline"], OG_HOME["sub"], OG_HOME["pills"]
+    if path == "/":  # cache-busted file name, so iMessage, Slack and X fetch the new card instead of a cached one
+        og_home(fp, FH, FS, FM)
+        import hashlib
+        tag = hashlib.md5(open(fp, "rb").read()).hexdigest()[:8]
+        for old in os.listdir(os.path.dirname(fp)):
+            if re.fullmatch(r"home-[0-9a-f]{8}\.png", old): os.remove(os.path.join(os.path.dirname(fp), old))
+        shutil.copy(fp, os.path.join(os.path.dirname(fp), f"home-{tag}.png"))
+        return f"{SITE}/og/home-{tag}.png"
+    home = False; sub, pills = "", []
     S = 2; W, H = 1200 * S, 630 * S  # drawn at 2x, then scaled down for crisp text
     INK, MUTE = (26, 32, 53), (84, 94, 120)
     im = Image.new("RGB", (W, H)); d = ImageDraw.Draw(im)
@@ -286,6 +358,7 @@ def page(path, title, body, desc=SUBHEAD, ld=None, crumbs=None, image=None, og_t
     headline = " ".join(html.unescape(re.sub(r"</span>|<br\s*/?>", " ", re.sub(r"<(?!/span|br)[^>]+>", "", h1.group(1)))).split()).replace(" .", ".").replace(" ,", ",") if h1 else title.split(" | ")[0]
     kicker = crumbs[0][0] if crumbs else ("" if path == "/" else "")
     image = og_card(path, headline, kicker) if not noindex else SITE + "/assets/og.png"
+    og_t, og_d = (OG_HOME["title"], OG_HOME["desc"]) if path == "/" else (title, desc)  # share previews follow the hero
     if path == "/": headline = OG_HOME["headline"]  # alt text matches what the home card says
     blocks = list(ld or [])
     if crumbs: blocks.append(crumbs_ld([("Home", "/")] + crumbs))
@@ -304,8 +377,8 @@ def page(path, title, body, desc=SUBHEAD, ld=None, crumbs=None, image=None, og_t
     robots = '<meta name="robots" content="noindex,follow">' if noindex else '<meta name="robots" content="index,follow,max-image-preview:large">'
     doc = f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>{E(title)}</title><meta name="description" content="{E(desc)}">{robots}<link rel="canonical" href="{url}">
-<meta property="og:type" content="{og_type}"><meta property="og:site_name" content="{BRAND}"><meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta property="og:url" content="{url}"><meta property="og:image" content="{E(image)}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/png"><meta property="og:image:alt" content="{E(headline)}"><meta name="twitter:image:alt" content="{E(headline)}"><meta property="og:locale" content="en_US">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{E(title)}"><meta name="twitter:description" content="{E(desc)}"><meta name="twitter:image" content="{E(image)}">
+<meta property="og:type" content="{og_type}"><meta property="og:site_name" content="{BRAND}"><meta property="og:title" content="{E(og_t)}"><meta property="og:description" content="{E(og_d)}"><meta property="og:url" content="{url}"><meta property="og:image" content="{E(image)}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/png"><meta property="og:image:alt" content="{E(headline)}"><meta name="twitter:image:alt" content="{E(headline)}"><meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{E(og_t)}"><meta name="twitter:description" content="{E(og_d)}"><meta name="twitter:image" content="{E(image)}">
 <meta name="theme-color" content="#F6F8FC"><link rel="alternate" type="application/rss+xml" title="{BRAND} blog" href="/blog/rss.xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
@@ -427,19 +500,21 @@ def home():
 CAT_FAQ = {
     "ehr": [("What is an ambient AI scribe?", "An ambient scribe listens to the visit, with the patient's consent, and drafts a structured note in your template. In Arrow it also suggests codes and queues orders, and the clinician reviews and signs everything."),
             ("Can I use my own templates?", "Yes. Arrow comes with templates for each specialty, and you can edit them or build your own. The scribe writes into whichever template the visit uses."),
-            ("Can I correct a note after I sign it?", "Yes, with an addendum. Signed notes are locked, so the original stays exactly as signed. The addendum is dated, carries your name, and shows in the patient app with the note."),
-            ("Can patients read their notes?", "Yes. Signed notes appear in the patient app as soon as you sign them. Notes you mark as psychotherapy notes are kept out of the app and out of record releases."),
+            ("Can I correct a note after I sign it?", "Yes, with an addendum. Signed notes are locked, so the original stays exactly as signed. The addendum is dated, carries your name, and reaches the patient with the note, through the same secure link."),
+            ("Can patients read their notes?", "Yes. As soon as you sign a note, the patient gets a secure link to read it on their phone, with nothing to download or log in to. Notes you mark as psychotherapy notes are never shared and stay out of record releases."),
             ("Which note formats does Arrow support?", "SOAP, APSO, annual physical, procedure, phone, telehealth, BIRP and DAP for therapy, and SBAR for handoffs. Switch formats on the draft and the scribe's content moves into the new sections."),
             ("Does Arrow use standard codes and FHIR?", "Diagnoses carry ICD-10 codes and services carry CPT codes on every note and claim. A FHIR API for sharing records with other systems is not available yet."),
-            ("Does the EHR include scheduling and a patient portal?", "Yes. Multi-provider scheduling, online booking, reminders and a patient portal are part of the EHR, on the same record as billing and messages.")],
+            ("Does the EHR include scheduling and patient self-service?", "Yes. Multi-provider scheduling, online booking and reminders are part of the EHR. Patients book, fill in intake, pay and read their notes from secure links sent by text or email, with no app to download, all on the same record as billing and messages.")],
     "rcm": [("Do I need separate billing software?", "No. Arrow builds the claim from the signed note, checks eligibility, scrubs the claim and tracks it to payment, so codes are never re-keyed into a second system."),
             ("How does Arrow handle denials?", "Each denial is sorted by reason with the note and claim side by side, and Arrow drafts the correction or appeal for your biller to review and send."),
-            ("Can patients pay online?", "Yes. Balances go out as a secure payment link in the patient app, and you can keep cards on file. Payment plans are coming soon.")],
+            ("Can patients pay online?", "Yes. Balances go out by text or email as a secure checkout link that opens in one tap and takes Apple Pay, Google Pay or a card. You can also keep cards on file. Payment plans are coming soon.")],
     "crm": [("What is a patient CRM?", "A patient CRM keeps every conversation and relationship detail on one timeline per patient, and helps you bring patients back with recalls and campaigns. In Arrow it shares the record with the chart and billing."),
-            ("Which channels land in the unified inbox?", "Texts, calls, voicemail, email, portal messages and internal notes, threaded under each patient."),
+            ("Which channels land in the unified inbox?", "Texts, calls, voicemail, email, secure messages and internal notes, threaded under each patient."),
             ("Are calls and texts live today?", "Yes. Calls, texts and voicemails run on real phone numbers, with two-way SMS, all threaded per patient in one inbox. The public demo still uses sample patients."),
-            ("Are patient texts and campaigns HIPAA-aware?", "Campaigns track consent and opt-outs, and messages are designed to share only what's needed. A BAA is signed with every workspace.")],
-    "dispensing": [("Can I sell supplements from the chart?", "Yes. Recommend products or saved protocols from the visit, and the patient checks out in the patient app with auto-ship for refills."),
+            ("What kinds of campaigns can I run?", "Win-backs for lapsed patients, recalls for people due for a routine visit, new-service launches, review requests and seasonal reminders, by text, email or both. Audiences come from the chart, schedule and payments, so they stay current. You can send now, schedule a time, or keep a recall or review request always on."),
+            ("How do I know a campaign worked?", "Each campaign shows delivered, opened, link taps, opt-outs, and the visits booked within 30 days of the message with the revenue they're worth, down to each patient."),
+            ("Are patient texts and campaigns HIPAA-aware?", "Only patients with marketing consent are included. Every text ends with Reply STOP and every email has an unsubscribe link, and opt-outs apply right away. Texts go out between 8 AM and 9 PM, nobody gets more than one campaign every 14 days, and messages are checked for diagnoses and health details before sending. A BAA is signed with every workspace.")],
+    "dispensing": [("Can I sell supplements from the chart?", "Yes. Recommend products or saved protocols from the visit, and the patient checks out from a secure link with auto-ship for refills."),
             ("Does Arrow support e-prescribing?", "Arrow's prescribing screens sit in the chart with interaction checks. Connection to the Surescripts network is on the roadmap, and our integrations page shows its current status."),
             ("Are prescriptions checked before they are sent?", "Yes. Allergy and interaction checks run on every prescription before it leaves the practice, and an allergy conflict stops it from being sent.")],
     "finance": [("Does Arrow replace my accounting software?", "No. Arrow handles bills, approvals, card spend and reporting next to your clinical and revenue data. Sync with QuickBooks and Xero is on the roadmap."),
@@ -463,7 +538,7 @@ CAT_PAINT = {'ehr': 'feat-sky', 'rcm': 'feat-sunset', 'crm': 'feat-valley', 'dis
 # product screen for each feature in the explorer, in the order of CATEGORIES[...]["features"]
 FEAT_SHOT = {"ehr": ["visit", "chart", "results", "reminders", "book", "book"],
              "rcm": ["schedule", "rcm", "rcm", "rcm", "inbox", "owner"],
-             "crm": ["inbox", "inbox", "crm", "crm", "crm", "chart"],
+             "crm": ["inbox", "inbox", "crm", "campaign", "crm", "chart"],
              "dispensing": ["pharmacy", "pharmacy", "pharmacy", "chart", "pharmacy", "pharmacy"],
              "finance": ["finance", "finance", "finance", "finance", "finance", "finance", "owner"],
              "ai-assistant": ["ask", "schedule", "ask", "today", "ask", "owner", "owner"]}
@@ -550,7 +625,7 @@ def features_page():
     from devices import laptop, phone
     def dev(kind, name):
         return laptop(name, "(max-width: 900px) 92vw, 680px") if kind == "lap" else phone(name, "(max-width: 600px) 46vw, 240px")
-    d = f"Every Arrow feature in one list: AI receptionist, inbox, scheduling, intake, ambient scribe, e-prescribing, labs, imaging, video visits, referrals and faxes, care plans and CCM, patient app, claims, payments, memberships, inventory, team and payroll, and practice finance."
+    d = f"Every Arrow feature in one list: AI receptionist, inbox, scheduling, intake, ambient scribe, e-prescribing, labs, imaging, video visits, referrals and faxes, care plans and CCM, secure patient links, claims, payments, memberships, inventory, team and payroll, and practice finance."
     page("/features", f"Medical practice software features | {BRAND}", features.page_body(dev, land, ctaband, lp), d,
          ld=[app_ld(BRAND, d, "/features", [i[1] for g in features.GROUPS for i in g[5]])], crumbs=[("Features", "/features")], priority=0.9)
 
@@ -697,8 +772,8 @@ def trial_page():
 PRICE = 249
 CHK = lp.si("check", "ok")
 INCLUDED = [("AI EHR and ambient scribe", "pen", "note", "Notes drafted while you talk. You review and sign."),
-            ("Patient CRM and inbox", "msg", "info", "Calls, texts and portal messages in one inbox, per patient."),
-            ("Patient portal and online booking", "person", "blue", "Patients book and message you without a phone call."),
+            ("Patient CRM and inbox", "msg", "info", "Calls, texts and secure messages in one inbox, per patient."),
+            ("Patient links and online booking", "person", "blue", "Patients book, pay and fill in intake from a text. No app to download."),
             ("Prescribing and dispensing", "pill", "med", "Prescribe from the chart and dispense from the same record."),
             ("Finance", "bank", "ok", "Payroll, card spend and vendor bills next to every visit."),
             ("AI assistant and chat agents", "spark", "blue", "Text and chat agents answer and book. You approve what they draft.")]

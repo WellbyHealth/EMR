@@ -46,7 +46,7 @@ FEAT = {
  "ehr": [("scribe", "Ambient scribe"), ("problems", "Problem list"), ("allergy", "Allergy banner"), ("vitals", "Vitals"),
          ("labs", "Lab results"), ("erx", "E-prescribing"), ("refill", "Refill requests"), ("consent", "Consent forms")],
  "inbox": [("sms", "Text messages"), ("whatsapp", "WhatsApp"), ("email", "Email"), ("voicemail", "Calls and voicemail"),
-           ("chat", "Web chat"), ("portal", "Patient app"), ("booking", "Online booking"), ("recall", "Recall campaigns")],
+           ("chat", "Web chat"), ("portal", "Patient links"), ("booking", "Online booking"), ("recall", "Recall campaigns")],
  "ops": [("ask", "Ask Anna"), ("agent", "Booking agent"), ("waitlist", "Waitlist fill"), ("noshow", "No-show follow-up"),
          ("owner", "Owner view"), ("inventory", "Lots and inventory"), ("po", "Purchase orders"), ("autoship", "Supplement auto-ship")],
  "rcm": [("elig", "Eligibility checks"), ("pa", "Prior auth"), ("claims", "Claims and ERAs"), ("denials", "Denial queue"),

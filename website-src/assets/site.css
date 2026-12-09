@@ -4396,71 +4396,100 @@ main .lbtn:hover,main .btn-cta:hover,.btn-cta:hover,.lbtn:hover,.fb-blue:hover{b
   .dln-r+.dln-r{margin-top:0}
   .dln-l{font-size:15px}
 }
-/* Emily's visit (Dec 9, second pass): Arrow is the hero. Steps on the left lead with a brand-blue Arrow card; on wide
-   screens Emily's record is sticky on the right and fills in as you scroll. JS adds .vjj (motion on) and .on/.past/.now.
-   No blur and only small shadows on the sticky card (Safari). Reduced motion: everything shown, nothing dimmed. */
-.vj{padding:clamp(56px,6vw,80px) 0}
-.vj .dln-hd{margin-bottom:36px}
-.vj-w{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:56px;align-items:start;max-width:980px;margin:0 auto}
-.vj-t{list-style:none;margin:0;padding:0 0 0 32px;position:relative}
-.vj-t::before{content:"";position:absolute;left:7px;top:10px;bottom:10px;width:2px;border-radius:2px;background:#E3E7F0}
-.vj-t::after{content:"";position:absolute;left:7px;top:10px;bottom:10px;width:2px;border-radius:2px;background:linear-gradient(180deg,#5B7BF0,#3E5BD8);transform-origin:top;transform:scaleY(var(--L,1))}
-.vj-s{position:relative;padding:0 0 30px}
-.vj-s:last-child{padding-bottom:0}
-.vj-dot{position:absolute;left:-32px;top:2px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 3px #3E5BD8,0 0 0 5px #F7FAFC;z-index:1}
-.vj-when{margin:0 0 2px;font-size:12px;font-weight:600;color:#3E5BD8;font-variant-numeric:tabular-nums;letter-spacing:.01em}
-.vj-s h3{margin:0 0 10px;font-size:clamp(18px,1.6vw,21px);line-height:1.15;letter-spacing:-.02em;color:#1A2035}
-.vj-ar{position:relative;padding:14px 16px;border-radius:16px;color:#fff;background:linear-gradient(135deg,#3E5BD8 0%,#5B6FEA 55%,#6E7BF2 100%);box-shadow:0 1px 2px rgba(46,70,190,.25),0 10px 24px -12px rgba(46,70,190,.55)}
-.vj-tag{display:flex;align-items:center;gap:7px;margin:0 0 5px;font-size:11.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:rgba(255,255,255,.85)}
-.vj-a{width:13px;height:13px;flex:none}
-.vj-do{margin:0;font-size:16px;line-height:1.4;font-weight:600;letter-spacing:-.01em}
-.vj-rm{display:none;list-style:none;margin:10px 0 0;padding:0;gap:4px;flex-direction:column}
-.vj-rm li{display:flex;align-items:center;gap:8px;padding:6px 10px;border-radius:9px;background:rgba(255,255,255,.14);font-size:13px}
-.vj-rm li span{color:rgba(255,255,255,.8)}.vj-rm li b{margin-left:auto;font-weight:600;text-align:right}
-.vj-rm .vj-ck{stroke:#fff}
-.vj-ppl{list-style:none;margin:8px 0 0;padding:0 4px;display:flex;flex-direction:column;gap:3px}
-.vj-ppl li{font-size:14px;line-height:1.4;color:#666B7E}
-.vj-ppl b{font-weight:600;color:#1A2035;margin-right:8px}
-.vj-ck{width:16px;height:16px;flex:none;fill:none;stroke:#3E5BD8;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.vj-rec{position:sticky;top:var(--vjt,96px)}
-.vj-card{background:#fff;border-radius:20px;padding:18px 18px 14px;box-shadow:0 0 0 1px #E6E9F0,0 12px 32px -16px rgba(26,32,53,.18)}
-.vj-hd{display:flex;align-items:center;gap:12px}
-.vj-hd img{width:44px;height:44px;border-radius:50%;object-fit:cover}
-.vj-hd p{margin:0;display:flex;flex-direction:column;gap:2px}.vj-hd b{font-size:16px;color:#1A2035}.vj-hd span{font-size:13.5px;color:#666B7E}
-.vj-st{display:flex;align-items:center;gap:10px;margin:12px 0 4px;padding:8px 10px;border-radius:12px;background:#EEF2FE;color:#3E5BD8;font-weight:600;font-size:15px}
-.vj-lv{width:26px;height:26px;border-radius:8px;background:#3E5BD8;color:#fff;display:flex;align-items:center;justify-content:center;flex:none}
-.vj-lv .vj-a{width:13px;height:13px}
-.vj-sx{display:grid}.vj-sx span{grid-area:1/1;opacity:0}.vj-sx span:last-child{opacity:1}
-.vj-rl{list-style:none;margin:0;padding:0}
-.vj-rl li{display:flex;align-items:center;gap:10px;padding:6px 6px;border-top:1px solid #F0F2F7;font-size:13.5px}
-.vj-rl li:first-child{border-top:0}
-.vj-rl span{color:#666B7E}.vj-rl b{margin-left:auto;text-align:right;font-weight:600;color:#1A2035}
-.vj-ft{margin:8px 4px 0;font-size:12.5px;color:#8A90A2}
+/* Emily's visit (Dec 9, third pass): horizontal. A rail of seven steps across the top, one stage below: the step's
+   Arrow card on the left, Emily's record on the right filling in to that step. Panels share one grid cell so the stage
+   never changes height. JS adds .vhj; without it step 1 shows with the full record. No blur, small shadows (Safari). */
+.vh{padding:clamp(48px,5vw,64px) 0}
+.vh .dln-hd{margin-bottom:24px}
+.vh .dln-c{display:block}
+.vh-w{max-width:1060px;margin:0 auto}
+.vh-rw{position:relative}
+.vh-rail{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:6px}
+.vh-rail li{display:flex}
+.vh-rail button{all:unset;box-sizing:border-box;flex:1;display:flex;align-items:flex-start;gap:9px;min-height:44px;padding:10px 10px 12px;border-radius:14px;cursor:pointer;color:#666B7E;transition:background .25s,box-shadow .25s,color .25s;-webkit-tap-highlight-color:transparent}
+@media (hover:hover){.vh-rail button:hover{background:rgba(62,91,216,.05)}.vh-nav button:hover{background:#EEF2FE}}
+.vh-rail button:focus-visible{box-shadow:0 0 0 3px rgba(62,91,216,.45)}
+.vh-n{flex:none;width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;background:#E6EAF5;color:#5A6280;transition:background .25s,color .25s}
+.vh-tt{display:flex;flex-direction:column;gap:2px;min-width:0}
+.vh-tt time{font-size:11.5px;font-weight:600;color:#8A90A2;font-variant-numeric:tabular-nums;white-space:nowrap}
+.vh-tt b{font-size:13.5px;line-height:1.25;font-weight:600;color:inherit}
+.vh-rail .past .vh-n,.vh-rail [aria-selected="true"] .vh-n{background:#3E5BD8;color:#fff}
+.vh-rail [aria-selected="true"]{background:#fff;color:#1A2035;box-shadow:0 0 0 1px #E3E7F0,0 6px 16px -10px rgba(26,32,53,.25)}
+.vh-rail [aria-selected="true"] time{color:#3E5BD8}
+.vh-bar{display:block;height:3px;margin:10px 4px 0;border-radius:3px;background:#E3E7F0;overflow:hidden}
+.vh-bar i{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,#5B7BF0,#3E5BD8);transform-origin:left;transform:scaleX(calc((var(--k,0) + 1) / var(--n)))}
+.vh-st{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:40px;align-items:start;margin-top:22px}
+.vh-l{display:flex;flex-direction:column;gap:20px}
+.vh-ps{display:grid}
+.vh-p{grid-area:1/1;visibility:hidden;opacity:0}
+.vh-p.on{visibility:visible;opacity:1}
+.vh-when{margin:0 0 4px;font-size:13px;font-weight:600;color:#3E5BD8;font-variant-numeric:tabular-nums}
+.vh-p h3{margin:0 0 14px;font-size:clamp(22px,2.2vw,28px);line-height:1.15;letter-spacing:-.02em;color:#1A2035}
+.vh .vj-ar{position:relative;padding:20px 22px;border-radius:20px;color:#fff;background:linear-gradient(135deg,#3E5BD8 0%,#5B6FEA 55%,#6E7BF2 100%);box-shadow:0 1px 2px rgba(46,70,190,.25),0 10px 24px -12px rgba(46,70,190,.55)}
+.vh .vj-tag{display:flex;align-items:center;gap:7px;margin:0 0 6px;font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:rgba(255,255,255,.85)}
+.vh .vj-a{width:14px;height:14px;flex:none}
+.vh .vj-do{margin:0;font-size:clamp(18px,1.7vw,21px);line-height:1.35;font-weight:600;letter-spacing:-.01em}
+.vh .vj-rm{display:none;list-style:none;margin:12px 0 0;padding:0;gap:4px;flex-direction:column}
+.vh .vj-rm li{display:flex;align-items:center;gap:8px;padding:6px 10px;border-radius:9px;background:rgba(255,255,255,.14);font-size:13px}
+.vh .vj-rm li span{color:rgba(255,255,255,.8)}.vh .vj-rm li b{margin-left:auto;font-weight:600;text-align:right}
+.vh .vj-rm .vj-ck{stroke:#fff}
+.vh .vj-ppl{list-style:none;margin:12px 0 0;padding:0 4px;display:flex;flex-direction:column;gap:4px}
+.vh .vj-ppl li{font-size:15px;line-height:1.4;color:#666B7E}
+.vh .vj-ppl b{font-weight:600;color:#1A2035;margin-right:8px}
+.vh .vj-ck{width:15px;height:15px;flex:none;fill:none;stroke:#3E5BD8;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.vh-nav{display:flex;gap:10px}
+.vh-nav button{all:unset;box-sizing:border-box;width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#fff;color:#3E5BD8;box-shadow:0 0 0 1px #E3E7F0;cursor:pointer;transition:opacity .2s,background .2s}
+.vh-nav button:focus-visible{box-shadow:0 0 0 3px rgba(62,91,216,.45)}
+.vh-nav button:disabled{opacity:.35;cursor:default;background:#fff}
+.vh-nav svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.vh .vj-card{background:#fff;border-radius:20px;padding:14px 14px 10px;box-shadow:0 0 0 1px #E6E9F0,0 12px 32px -16px rgba(26,32,53,.18)}
+.vh .vj-hd{display:flex;align-items:center;gap:12px}
+.vh .vj-hd img{width:40px;height:40px;border-radius:50%;object-fit:cover}
+.vh .vj-hd p{margin:0;display:flex;flex-direction:column;gap:2px}.vh .vj-hd b{font-size:16px;color:#1A2035}.vh .vj-hd span{font-size:13px;color:#666B7E}
+.vh .vj-st{display:flex;align-items:center;gap:8px;margin:10px 0 2px;padding:5px 8px;border-radius:10px;background:#EEF2FE;color:#3E5BD8;font-weight:600;font-size:14px}
+.vh .vj-lv{width:22px;height:22px;border-radius:7px;background:#3E5BD8;color:#fff;display:flex;align-items:center;justify-content:center;flex:none}
+.vh .vj-lv .vj-a{width:11px;height:11px}
+.vh .vj-sx{display:grid}.vh .vj-sx span{grid-area:1/1;opacity:0}.vh .vj-sx span.cur{opacity:1}
+.vh .vj-rl{list-style:none;margin:4px 0 0;padding:0}
+.vh .vj-rl li{display:flex;align-items:center;gap:8px;padding:4px 6px;border-top:1px solid #F0F2F7;border-radius:7px;font-size:12.5px;line-height:18px}
+.vh .vj-rl li:first-child{border-top-color:transparent}
+.vh .vj-rl span{color:#666B7E;white-space:nowrap}.vh .vj-rl b{margin-left:auto;text-align:right;font-weight:600;color:#1A2035;white-space:nowrap}
+.vh .vj-ft{margin:6px 4px 0;font-size:12px;color:#8A90A2}
+/* Rows after the current step wait: label shown faintly, value hidden, so the card keeps its height */
+.vhj .vh .vj-rl li:not(.in){opacity:.4}
+.vhj .vh .vj-rl li:not(.in) b{visibility:hidden}
+.vhj .vh .vj-rl li:not(.in) .vj-ck{stroke:#C9CFDD}
+.vhj .vh .vj-rl li.new{background:#EAF0FE;border-top-color:transparent}
+.vhj .vh .vj-rl li.new+li{border-top-color:transparent}
 @media (prefers-reduced-motion:no-preference){
-  .vjj .vj-t::after{transition:transform .5s cubic-bezier(.2,.8,.2,1)}
-  .vjj .vj-s{opacity:.38;transition:opacity .45s ease}
-  .vjj .vj-s.on{opacity:1}
-  .vjj .vj-s .vj-ar{transform:translateY(10px) scale(.985);transition:transform .55s cubic-bezier(.2,.8,.2,1),box-shadow .5s}
-  .vjj .vj-s.on .vj-ar,.vjj .vj-s.past .vj-ar{transform:none}
-  .vjj .vj-s.past{opacity:1}
-  .vjj .vj-s:not(.on):not(.past) .vj-dot{box-shadow:inset 0 0 0 3px #C9D2F4,0 0 0 5px #F7FAFC}
-  .vjj .vj-rl li{display:none}
-  .vjj .vj-rl li.in{display:flex;animation:vjIn .5s cubic-bezier(.2,.8,.2,1) both}
-  .vjj .vj-rl li.new{background:linear-gradient(90deg,#EEF2FE,rgba(238,242,254,0));border-radius:10px}
-  .vjj .vj-sx span{transition:opacity .3s}
-  .vjj .vj-sx span:last-child{opacity:0}
-  .vjj .vj-sx span.cur{opacity:1}
-  @keyframes vjIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  .vh-p{transition:opacity .35s ease,visibility 0s linear .35s;transform:translateX(12px)}
+  .vh-p.on{transition:opacity .45s ease .05s,transform .5s cubic-bezier(.2,.8,.2,1) .05s,visibility 0s;transform:none}
+  .vh-bar i{transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+  .vh .vj-sx span{transition:opacity .3s}
+  .vhj .vh .vj-rl li{transition:opacity .4s,background .4s}
+  .vhj .vh .vj-rl li.new b{animation:vhIn .5s cubic-bezier(.2,.8,.2,1) both}
+  @keyframes vhIn{from{opacity:0;transform:translateX(8px)}to{opacity:1;transform:none}}
 }
 @media (max-width:999px){
-  .vj .dln-c{display:block}
-  .vj-w{grid-template-columns:1fr;gap:0;max-width:640px}
-  .vj-rec{display:none}
-  .vj-rm{display:flex}
-  .vj-s{padding-bottom:26px}
-  .vj .dln-hd{margin-bottom:28px}
+  .vh-w{max-width:720px}
+  .vh-rail{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -20px;padding:2px 20px 4px;scroll-padding:0 20px}
+  .vh-rail::-webkit-scrollbar{display:none}
+  .vh-rail li{flex:none;width:168px;scroll-snap-align:start}
+  .vh-bar{margin:8px 0 0}
+  .vh-st{grid-template-columns:1fr;gap:0;margin-top:20px}
+  .vh-rec{display:none}
+  .vh .vj-rm{display:flex}
+  .vh-l{gap:16px}
+  .vh-p{display:none}.vh-p.on{display:block}
 }
-@media (max-width:600px){.vj-t{padding-left:26px}.vj-dot{left:-26px}.vj-t::before,.vj-t::after{left:7px}.vj-ar{padding:12px 14px}.vj-do{font-size:15.5px}.vj-ppl li{font-size:13.5px}.vj-s h3{font-size:18px;margin-bottom:8px}.vj-rm{margin-top:8px;gap:3px}.vj-rm li{padding:5px 9px;font-size:12.5px;border-radius:8px}}
+@media (max-width:600px){
+  .vh-rail li{width:150px}
+  .vh-p h3{font-size:21px;margin-bottom:10px}
+  .vh .vj-ar{padding:14px 16px;border-radius:16px}
+  .vh .vj-do{font-size:16.5px}
+  .vh .vj-rm li{padding:5px 9px;font-size:12.5px}
+  .vh .vj-ppl li{font-size:14px}
+}
 /* Old way vs Arrow as a slider (Dec 8): no pin, the slider drives --p; the whole section fits one Mac screen */
 .lp-sl{padding:clamp(48px,7vh,88px) 0}
 .lp-sl .lp-head{margin-bottom:20px}
@@ -4633,12 +4662,17 @@ main .lbtn:hover,main .btn-cta:hover,.btn-cta:hover,.lbtn:hover,.fb-blue:hover{b
 @media (min-width:901px){.hb-stage{width:min(1120px,calc((100svh - 360px) * 1.5),calc(100% - 120px))}}
 
 /* ---- home: old way vs Arrow, a full-width before/after wipe (Dec 8) ---- */
-.lp-vs{padding:clamp(56px,9vh,112px) 0}
-.lp-vs .frame{max-width:1280px}
-.vs-head{max-width:1200px;margin:0 auto 28px;padding:0 24px}
-.vs-head h2{font-size:clamp(32px,4.4vw,56px);letter-spacing:-.02em;margin:0}
-.vs-head p{max-width:640px;margin:14px 0 0;font-size:clamp(17px,1.5vw,21px);line-height:1.45;color:var(--ariya-ink-2)}
-.vs{padding:0 24px;--vw:min(1200px,calc((100svh - 150px) * 3024 / 1912))}
+/* Dec 9 (later): the slider takes the hero's feel. Same container, white page, headline left and the line right
+   (.hq-top/.hq-side/.hq-cat/.hq-sub), and the same --hq-gap between the heading and the stage. */
+.lp-vs{padding:clamp(96px,10vw,160px) 0;background:#fff;font-family:var(--sys)}
+.lp-vs .frame{max-width:var(--hq-max);padding:0;border:0;box-sizing:border-box}
+.lp-vs{--vw:min(calc(min(100vw,var(--hq-max)) - 2 * var(--hq-pad)),calc((100svh - 150px) * 3024 / 1912))}
+/* the heading spans the stage's own width, so its left edge lines up with the slider's */
+.vs-head{max-width:var(--vw);margin:0 auto var(--hq-gap);padding:0;box-sizing:border-box}
+/* system.css sets every section h2 to the site title size with !important; this one is a hero-sized headline */
+.lp-vs .vs-head .vs-h{margin:0;font-size:clamp(36px,4.4vw,64px)!important;font-weight:600!important;letter-spacing:-.036em!important;line-height:1.04;color:#1A2035;text-wrap:balance}
+.vs-head .hq-sub{max-width:none}
+.vs{padding:0 var(--hq-pad)}
 .vs-stage{position:relative;max-width:var(--vw);margin:0 auto;aspect-ratio:3024/1912;border-radius:22px;overflow:hidden;isolation:isolate;
   box-shadow:0 0 0 1px var(--ariya-line),0 30px 70px -40px rgba(26,32,53,.45);background:#F7F8FB;touch-action:pan-y;cursor:ew-resize;-webkit-user-select:none;user-select:none}
 .vs-old.cl-stage.mx-stage{position:absolute;inset:0;max-width:none;margin:0;aspect-ratio:auto;border-radius:0;background-color:#F7F8FB}
@@ -4670,10 +4704,10 @@ main .lbtn:hover,main .btn-cta:hover,.btn-cta:hover,.lbtn:hover,.fb-blue:hover{b
 }
 @media (max-width:760px){.vs-out{grid-template-columns:1fr;gap:10px}.vs-out li{padding:16px 18px}}
 @media (max-width:600px){
- .vs{padding:0 12px}.vs-head{padding:0 16px;margin-bottom:22px}
+ .vs-head{margin-bottom:32px}
  .vs-stage{aspect-ratio:3/5;border-radius:20px}
  .vs-new img{object-position:top center}
- .vs{--vw:100%}.vs-tag{font-size:14px}
+ .lp-vs{--vw:calc(100vw - 2 * var(--hq-pad))}.vs-tag{font-size:14px}
 }
 /* Home hero (Dec 8 fix): the scroll zoom grows the stage past its own box, so reserve that room below it,
    and seat the iPhone on the window's bottom edge instead of hanging into the hubs heading. */
@@ -4747,11 +4781,14 @@ main .lbtn:hover,main .btn-cta:hover,.btn-cta:hover,.lbtn:hover,.fb-blue:hover{b
 /* Home hero, editorial layout (Dec 8, latest; cortea.ai as the layout reference, Arrow's own words, type and art).
    Headline left, line and button right, then a watercolor panel with the live Arrow app beside a doctor's portrait.
    site.js sets --p (0 to 1) while the stage is pinned: the panel grows over the portrait's space and the app zooms in. */
+.hq,.lp-vs{--hq-max:1600px;--hq-pad:clamp(24px,3vw,48px);--hq-gap:clamp(56px,5vw,88px)}
 .hq{background:#fff;font-family:var(--sys);overflow-x:clip}
-.hq-w{max-width:1240px;margin:0 auto;padding:clamp(124px,10vw,150px) 24px 0}
+/* Dec 9 spacing pass: the hero and the module tour share one container (same max width and side padding), so the
+   headline, the module list and the portrait line up on one grid, and the gap between them is a single --hq-gap. */
+.hq-w{max-width:var(--hq-max);margin:0 auto;padding:clamp(124px,10vw,150px) var(--hq-pad) 0;box-sizing:border-box}
 .hq-top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:end}
 .hq-h1{margin:0;font-size:clamp(40px,5.2vw,74px);font-weight:600;letter-spacing:-.038em;line-height:1.02;color:#1A2035;text-wrap:balance}
-.hq-side{padding-bottom:6px}
+.hq-side{padding-bottom:6px;max-width:560px}
 .hq-cat{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:0;font-size:14px;font-weight:500;color:#5E6478}
 .hq-cat .hz-trio{margin:0;font-size:11px;gap:5px}.hq-cat .hz-trio span{padding:5px 9px}
 .hq-sub{margin:14px 0 0;font-size:clamp(17px,1.4vw,20px);line-height:1.5;color:#4A5068;text-wrap:pretty}
@@ -4763,7 +4800,7 @@ main .lbtn:hover,main .btn-cta:hover,.btn-cta:hover,.lbtn:hover,.fb-blue:hover{b
 /* Dec 9: the module tour under the hero (homeparts.hero). Modules on the left, the real app screen on the right. No zoom,
    no scaling and no backdrop blur: screens swap with a plain crossfade so they stay sharp, and Safari has nothing heavy to
    composite. site.js adds .hmj on wide screens to pin the pair and step down the list as you scroll. */
-.hq-stage{position:relative;max-width:1720px;margin:clamp(40px,5vw,64px) auto 0;padding:0 24px;box-sizing:border-box}
+.hq-stage{position:relative;max-width:var(--hq-max);margin:var(--hq-gap) auto 0;padding:0 var(--hq-pad);box-sizing:border-box}
 .hm{display:grid;grid-template-columns:minmax(220px,270px) minmax(0,1fr) minmax(200px,22%);gap:clamp(20px,2.6vw,48px);align-items:start}
 .hm-groups,.hm-list{list-style:none;margin:0;padding:0}
 .hm-groups{display:grid;gap:18px}
@@ -4791,9 +4828,14 @@ main .lbtn:hover,main .btn-cta:hover,.btn-cta:hover,.lbtn:hover,.fb-blue:hover{b
 /* pinned and scroll-driven (wide screens) */
 .hmj .hq-stage{height:calc(var(--hh,640px) + var(--n,9) * var(--step,360px))}
 /* Pinned, the tour fills the screen under the header and sits centred in it (Yaniv, Dec 9: "should fill the screen or be centered"). */
-.hmj .hm{position:sticky;top:var(--hdr,72px);box-sizing:border-box;height:var(--fill,640px);padding:32px 0;align-content:center;align-items:center}
+.hmj .hm{position:sticky;top:var(--hdr,72px);box-sizing:border-box;height:var(--fill,640px);padding:32px 0;align-content:center;align-items:start}
+.hmj .hq-stage,.hmj .hm{pointer-events:none}
+.hmj .hm>*{pointer-events:auto}
+/* The pinned box is a full screen tall with the tour centred in it, so its empty top would open a big gap under the
+   hero. site.js measures that empty space (--lift) and the stage moves up by it: the gap stays --hq-gap. */
+.hmj .hq-stage{margin-top:calc(var(--hq-gap) - var(--lift,0px))}
 .hmj .hm-win{margin-top:0;width:100%;max-width:var(--ww,none);justify-self:center}
-.hmj .hm-pt{margin-top:0;align-self:center;height:var(--wh,auto)}
+.hmj .hm-pt{margin-top:0;align-self:start;height:var(--wh,auto)}
 @media (prefers-reduced-motion:reduce){.hm-s,.hm-d,.hm-i{transition:none}}
 @media (max-width:1100px){.hm{grid-template-columns:minmax(210px,240px) minmax(0,1fr)}.hm-pt{display:none}}
 @media (max-width:900px){
@@ -4860,6 +4902,7 @@ main .lbtn:hover,main .btn-cta:hover,.btn-cta:hover,.lbtn:hover,.fb-blue:hover{b
 .cs-top{display:flex;flex-direction:column;align-items:center;gap:3px;padding:calc(var(--pw) * .06) 14px 0}
 .cs-tm{font-size:12px;color:var(--ariya-ink-2);font-variant-numeric:tabular-nums}
 .cs-top b{font-size:calc(var(--pw) * .068);line-height:1.15;font-weight:600;letter-spacing:-.02em}
+.cs-top b.cs-long{font-size:calc(var(--pw) * .054);white-space:nowrap;line-height:1.45}/* long names shrink to one line, like the iPhone call screen, so every play button sits at the same height */
 .cs-top span{font-size:12px;color:var(--ariya-mute)}
 .cs-mid{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:0 14px;width:100%}
 .cs-play{width:calc(var(--pw) * .26);height:calc(var(--pw) * .26);min-width:56px;min-height:56px;border-radius:50%;border:0;display:grid;place-items:center;background:var(--ariya-action);color:#fff;cursor:pointer;box-shadow:0 12px 26px -10px rgba(62,91,216,.75);transition:background .2s,transform .2s}
@@ -5239,3 +5282,11 @@ img.acc-mark{background:none;padding:0;object-fit:cover}
 .ds-says{font-size:15px;color:var(--ink2)}.ds-arrow{font-size:16px;align-self:center}
 @media (max-width:760px){.ds-row{grid-template-columns:1fr;gap:12px;padding:18px}.ds-arrow{align-self:start}}
 .sx-grid4.cx3{grid-template-columns:repeat(3,minmax(0,1fr))}@media (max-width:900px){.sx-grid4.cx3{grid-template-columns:minmax(0,1fr)}}@media (max-width:760px){.sx-grid4.cx3 .sx-g{display:flex;flex-direction:column;gap:4px}}
+/* Patient links on /platform/payments (Dec 9): copy beside two link screens on iPhone. */
+.pl-sec{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.pl-copy h2{font-size:clamp(30px,3.4vw,44px);line-height:1.08;letter-spacing:-.025em;margin:6px 0 16px}
+.pl-copy>p{color:#5B6478;font-size:18px;line-height:1.55;margin:0 0 20px}
+.pl-copy ul{list-style:none;padding:0;margin:0;display:grid;gap:10px}.pl-copy li{display:flex;gap:10px;align-items:flex-start;font-size:16px}
+.pl-phones{display:flex;justify-content:center;gap:20px}.pl-phones .dv-ph{width:min(260px,44%)}.pl-phones .pl-b{margin-top:56px}
+@media (max-width:900px){.pl-sec{grid-template-columns:1fr;gap:32px}}
+.pl-copy li svg{flex:none;width:18px;height:18px;margin-top:3px;fill:none;stroke:var(--ariya-ok,#2f8a5b);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.pl-phones img{display:block;width:100%;height:auto}

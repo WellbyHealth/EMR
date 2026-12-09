@@ -1145,24 +1145,38 @@ document.querySelectorAll('[data-agents]').forEach(el => {
   // warm the other views once the page has loaded so switching is instant
   window.addEventListener('load',function(){setTimeout(function(){document.querySelectorAll('.hz-p img,.hz-pm img').forEach(function(i){i.loading='eager';});},1200);});})();
 
-// Emily's visit (Dec 9, second pass): the step nearest the middle of the screen is "on"; earlier steps are "past";
-// Emily's record shows every row up to that step, the newest highlighted, and the status line follows. Scrolling back
-// up runs it in reverse. Reduced motion: nothing runs, so every step and row stays shown.
-(function(){var t=document.querySelector('.vj-t');if(!t)return;
-  if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-  document.documentElement.classList.add('vjj');
-  var steps=[].slice.call(t.querySelectorAll('.vj-s')),rows=[].slice.call(document.querySelectorAll('.vj-rl li')),
-      sts=[].slice.call(document.querySelectorAll('.vj-sx span')),cur=-2,raf=0;
-  function set(k){if(k===cur)return;cur=k;
-    steps.forEach(function(s,i){s.classList.toggle('on',i===k);s.classList.toggle('past',i<k);});
+// Emily's visit (Dec 9, third pass, horizontal): tabs across the top pick the step; the stage shows that step and
+// Emily's record fills in up to it. It plays through once when it scrolls into view (not with reduced motion); any
+// tap, key or swipe hands control to the visitor. Arrow keys, Home and End move between tabs.
+(function(){var w=document.querySelector('.vh-w');if(!w)return;
+  document.documentElement.classList.add('vhj');
+  var rail=w.querySelector('.vh-rail'),tabs=[].slice.call(rail.querySelectorAll('[role=tab]')),
+      ps=[].slice.call(w.querySelectorAll('.vh-p')),rows=[].slice.call(w.querySelectorAll('.vj-rl li')),
+      sts=[].slice.call(w.querySelectorAll('.vj-sx span')),pv=w.querySelector('.vh-pv'),nx=w.querySelector('.vh-nx'),
+      n=tabs.length,cur=-1,timer=0,user=false,still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function set(k,focus){k=Math.max(0,Math.min(n-1,k));if(k===cur)return;cur=k;
+    tabs.forEach(function(t,i){var on=i===k;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;t.classList.toggle('past',i<k);});
+    ps.forEach(function(p,i){p.classList.toggle('on',i===k);});
     rows.forEach(function(r){var i=+r.getAttribute('data-s');r.classList.toggle('in',i<=k);r.classList.toggle('new',i===k);});
-    sts.forEach(function(s,i){s.classList.toggle('cur',i===Math.max(k,0));});
-    var last=steps[steps.length-1],L=k<0?0:(steps[k].offsetTop+10)/Math.max(1,last.offsetTop+10);t.style.setProperty('--L',Math.min(1,L).toFixed(3));}
-  var card=document.querySelector('.vj-rec');
-  function tick(){raf=0;var line=innerHeight*.55,k=-1;
-    steps.forEach(function(s,i){if(s.getBoundingClientRect().top<line)k=i;});set(k);if(card&&card.offsetHeight)card.style.setProperty('--vjt',Math.min(96,innerHeight-card.offsetHeight-24)+'px');}
-  function req(){if(!raf)raf=requestAnimationFrame(tick);}
-  addEventListener('scroll',req,{passive:true});addEventListener('resize',req);addEventListener('load',req);tick();})();
+    sts.forEach(function(s,i){s.classList.toggle('cur',i===k);});
+    w.style.setProperty('--k',k);pv.disabled=k===0;nx.disabled=k===n-1;
+    var t=tabs[k],li=t.parentNode;if(rail.scrollWidth>rail.clientWidth+2){
+      var x=li.offsetLeft-rail.offsetLeft-(rail.clientWidth-li.offsetWidth)/2;rail.scrollTo({left:Math.max(0,x),behavior:still?'auto':'smooth'});}
+    if(focus)t.focus({preventScroll:true});}
+  function take(){user=true;stop();}
+  function stop(){if(timer){clearInterval(timer);timer=0;}}
+  function play(){if(user||still||timer||cur>=n-1)return;timer=setInterval(function(){if(cur>=n-1)return stop();set(cur+1);},4200);}
+  tabs.forEach(function(t,i){t.addEventListener('click',function(){take();set(i);});});
+  pv.addEventListener('click',function(){take();set(cur-1);});nx.addEventListener('click',function(){take();set(cur+1);});
+  rail.addEventListener('keydown',function(e){var k={ArrowRight:cur+1,ArrowLeft:cur-1,Home:0,End:n-1}[e.key];
+    if(k===undefined)return;e.preventDefault();take();set(k,true);});
+  var st=w.querySelector('.vh-st'),x0=null,y0=0;
+  st.addEventListener('touchstart',function(e){x0=e.touches[0].clientX;y0=e.touches[0].clientY;},{passive:true});
+  st.addEventListener('touchend',function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;x0=null;
+    if(Math.abs(dx)>44&&Math.abs(dx)>Math.abs(dy)*1.5){take();set(cur+(dx<0?1:-1));}},{passive:true});
+  rail.addEventListener('touchstart',function(){take();},{passive:true});
+  set(0);
+  if('IntersectionObserver' in window)new IntersectionObserver(function(es){es.forEach(function(e){e.isIntersecting?play():stop();});},{threshold:.55}).observe(st);})();
 
 // Old way vs Arrow slider (Dec 8): the slider sets --p, which drives the same collapse the scroller used.
 // Plays once from the old way to Arrow when it comes into view, and stops as soon as someone touches it.
@@ -1256,7 +1270,7 @@ document.querySelectorAll('[data-agents]').forEach(el => {
   // z: the page's CSS zoom (html is zoomed on very wide screens), so layout px and on-screen px can be told apart.
   function zoom(){var r=hm.getBoundingClientRect().width,w=hm.offsetWidth;return w>0&&ok(r)&&r>0?r/w:1;}
   function hdrH(){return hdr?hdr.getBoundingClientRect().height:72;}
-  function off(){on=false;root.classList.remove('hmj');['--hh','--step','--hdr','--fill','--ww','--wh'].forEach(function(k){st.style.removeProperty(k);});}
+  function off(){on=false;root.classList.remove('hmj');['--hh','--step','--hdr','--fill','--ww','--wh','--lift'].forEach(function(k){st.style.removeProperty(k);});}
   function measure(){try{
     var wide=innerWidth>900&&innerHeight>500&&innerWidth>innerHeight*1.15&&!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
     if(!wide){off();return;}
@@ -1267,7 +1281,11 @@ document.querySelectorAll('[data-agents]').forEach(el => {
     st.style.setProperty('--hdr',hd+'px');st.style.setProperty('--fill',fill+'px');st.style.setProperty('--ww',ww+'px');
     st.style.setProperty('--step',step+'px');st.style.setProperty('--hh',fill+'px');
     if(!on){on=true;root.classList.add('hmj');}
-    if(win&&win.offsetHeight>0)st.style.setProperty('--wh',win.offsetHeight+'px');tick();}catch(e){off();}}
+    if(win&&win.offsetHeight>0)st.style.setProperty('--wh',win.offsetHeight+'px');
+    // How far the tour's first row sits below the top of the pinned box; the stage moves up by that much.
+    var side=st.querySelector('.hm-side'),top=Infinity;[win,side].forEach(function(el){if(el&&el.offsetHeight>0)top=Math.min(top,el.getBoundingClientRect().top);});
+    var lift=(top-hm.getBoundingClientRect().top)/z;st.style.setProperty('--lift',(ok(lift)&&lift>0?Math.round(lift):0)+'px');
+    tick();}catch(e){off();}}
   function tick(){raf=0;if(!on)return;try{var z=zoom(),d=(hdrH()-st.getBoundingClientRect().top)/z;
     var i=Math.floor(d/step+.35);if(!ok(i))i=0;show(Math.max(0,Math.min(n-1,i)));}catch(e){off();}}
   btns.forEach(function(b,j){b.addEventListener('click',function(){

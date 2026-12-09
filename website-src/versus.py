@@ -129,7 +129,7 @@ GAPS = [("claims", "Live claims through a clearinghouse"), ("erx", "E-prescribin
 # Y yes · A costs extra · P partly · N no (only when their own page shows it) · X not yet (Arrow) · missing key = not listed
 ARROW = dict(
  price=("Y", "$249 per clinician a month"), scribe=("Y", "Included in the $249"), phone=("Y", "Anna answers day and night. Billed by usage"),
- inbox=("Y", "Calls, texts, voicemail and portal messages"), pay=("Y", "Tap to Pay on iPhone, cards on file, text-to-pay links"),
+ inbox=("Y", "Calls, texts, voicemail and secure messages"), pay=("Y", "Tap to Pay on iPhone, cards on file, text-to-pay links"),
  members=("Y", "Monthly plans and prepaid packages"), dispense=("P", "Protocols, checkout and autoship. Orders simulated until a fulfillment partner is live"),
  money=("Y", "Vendor bills, approvals and card spend. Bank feeds not live yet"), ask=("Y", "Ask Anna, from your own records"),
  migrate=("Y", "Our team moves your charts, patients and balances"),
