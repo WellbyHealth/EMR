@@ -120,7 +120,7 @@ def header():
                      "Every specialty runs on the same chart, inbox and billing.", "See all specialties", "/specialties"))
     res = [("Blog", "Guides for running an independent practice", "/blog"), ("Compare", "Arrow AI next to athenahealth, Tebra and others", "/compare"),
            ("ROI calculator", "What one system saves your practice", "/roi"), ("Integrations", "What connects today and what is planned", "/integrations"),
-           ("Security and HIPAA", "BAA, encryption and access controls", "/security"), ("Company", "Who builds Arrow AI and how to reach us", "/company")]
+           ("Security and HIPAA", "BAA, encryption and access controls", "/security"), ("Documentation standards", "How notes follow AAMC-hosted and CMS guidelines", "/documentation-standards"), ("Company", "Who builds Arrow AI and how to reach us", "/company")]
     resm = mega("m-res", col("Resources", res[:3]) + col("", res[3:]),
                 feat(f'<div class="dd-shot">{screen_img("inbox", "web", "720px")}</div>', "Try the interactive demo",
                      "Click through the app with sample data. No sign-up.", "Open the demo", "/try"))
@@ -149,7 +149,7 @@ def footer():
 <div><h2 class="fh">Platform</h2><ul>{plat}<li><a href="/features">All features</a></li></ul></div>
 <div><h2 class="fh">Solutions</h2><ul>{sp}<li><a href="/specialties">All {len(SPECIALTIES)} specialties</a></li></ul></div>
 <div><h2 class="fh">Resources</h2><ul><li><a href="/blog">Blog</a></li><li><a href="/compare">Compare</a></li><li><a href="/roi">ROI calculator</a></li><li><a href="/try">Interactive demo</a></li><li><a href="/releases">Release notes</a></li></ul></div>
-<div><h2 class="fh">Contact</h2><ul><li><a href="/demo">Book a demo</a></li><li><a href="/pricing">Pricing</a></li><li><a href="/trial">14-day free trial</a></li><li><a href="/company">About and contact</a></li><li><a href="/security">Security and HIPAA</a></li></ul></div>
+<div><h2 class="fh">Contact</h2><ul><li><a href="/demo">Book a demo</a></li><li><a href="/pricing">Pricing</a></li><li><a href="/trial">14-day free trial</a></li><li><a href="/company">About and contact</a></li><li><a href="/security">Security and HIPAA</a></li><li><a href="/documentation-standards">Documentation standards</a></li></ul></div>
 <div class="legal"><span>© 2026 {BRAND}. Product screens show sample data. <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></span><span>HIPAA compliant · BAA with every practice</span></div>
 </div><div class="ftr-word" aria-hidden="true">{logo_html()}</div></footer>'''
 
@@ -372,6 +372,7 @@ HOME_FAQ = [
     (f"How hard is it to switch?", "We do the work. Our team exports your patients, charts, documents, balances and appointments from your current systems, imports them, and trains each role before go-live. We agree a go-live date with you on your walkthrough, based on how much data you have and how many tools you're replacing."),
     (f"Is {BRAND} HIPAA compliant?", "Yes. Arrow is live and HIPAA compliant. We sign a Business Associate Agreement with every practice, and every workspace gets encrypted HIPAA-eligible hosting, role-based access with audit logs, and two-step sign-in."),
     (f"Does the AI make clinical decisions?", "No. The scribe drafts notes, suggests codes and queues orders, and a clinician reviews and signs everything. AI drafts are never sent or filed without a person's approval."),
+    (f"Do {BRAND}'s notes follow documentation guidelines?", f"{BRAND}'s chart is built to follow the Guidelines for Effective Use of the EMR hosted by the AAMC and the CMS guide to medical record documentation: AI drafts are reviewed and attested before signing, there's no stale copy-forward, signed notes lock with corrections as addenda, and every note carries an electronic signature with your credential and a timestamp. There's no trainee cosign workflow yet. The documentation standards page maps each guideline, and none of these organizations has endorsed {BRAND}."),
     (f"What doesn't {BRAND} do yet?", f"Calls, texts and the voice agent run on real phone lines. Claims, eligibility, e-prescribing and bank feeds are built into {BRAND}, but aren't yet connected to a real clearinghouse, the Surescripts network or banks. There are no lab interfaces such as Quest or Labcorp, no accounting sync and no FHIR API yet, and no third-party audit such as SOC 2. It also doesn't make clinical decisions: a clinician reviews and signs every note, code and order. The integrations and security pages list what's built and what's planned."),
 ]
 
@@ -937,7 +938,7 @@ def llms_txt():
     def links(paths): return "".join(f"- [{PAGE_META[p][0]}]({SITE}{p}): {PAGE_META[p][1]}\n" for p in paths if p in PAGE_META)
     under = lambda pre: [p for p, _, _ in PAGES if p.startswith(pre + "/")]
     facts = "".join(f"- **{q}** {strip(a)}\n" for q, a in HOME_FAQ)
-    core = ["/platform", "/pricing", "/switch", "/security", "/integrations", "/roi", "/replace-your-stack", "/company", "/demo", "/trial", "/releases"]
+    core = ["/platform", "/pricing", "/switch", "/security", "/documentation-standards", "/integrations", "/roi", "/replace-your-stack", "/company", "/demo", "/trial", "/releases"]
     txt = (f"# {BRAND}\n\n> {POSITIONING}. {TAGLINE.split('. ', 1)[1] if '. ' in TAGLINE else ''}\n\n"
            f"{BRAND} (formerly ARIYA) is the AI operating system for independent medical practices: an AI-native EHR with an ambient AI scribe, billing and revenue cycle, "
            f"a patient CRM with a unified inbox and AI receptionist, e-prescribing and dispensing, patient payments, practice finances and an AI assistant, all on one patient record. "

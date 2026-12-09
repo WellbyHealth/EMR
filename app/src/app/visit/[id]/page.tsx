@@ -7,7 +7,7 @@ import { useStore } from "@/lib/store";
 import { recordPayment } from "@/lib/ledger";
 import { shortLink } from "@/lib/links";
 import { SPECIALTIES } from "@/lib/specialties";
-import { date, money, time, uid } from "@/lib/format";
+import { date, money, signatureLine, signatureName, time, uid } from "@/lib/format";
 import { callAi } from "@/lib/ai-client";
 import { checkRx } from "@/lib/safety";
 import { charges as deriveCharges, observations, risks as deriveRisks } from "@/lib/visitInsights";
@@ -164,7 +164,7 @@ export default function Visit({ params }: { params: Promise<{ id: string }> }) {
     const now = new Date().toISOString();
     const orders = [...allOrders, ...(rx ? [`${rx.drug}, ${rx.sig}, qty ${rx.qty}`] : [])];
     const sections = note!.sections.filter((s) => s.title !== "Orders").concat(orders.length ? [{ title: "Orders", body: orders.join("\n") }] : []);
-    return { id: saved?.id ?? uid("note"), date: appt!.start, providerId: appt!.providerId, visitType: appt!.type, apptId: appt!.id, sections, codes: note!.codes, signed, aiDrafted: true, ...(signed ? { signedAt: now, signedBy: prov.name } : {}) };
+    return { id: saved?.id ?? uid("note"), date: appt!.start, providerId: appt!.providerId, visitType: appt!.type, apptId: appt!.id, sections, codes: note!.codes, signed, aiDrafted: true, ...(signed ? { signedAt: now, signedBy: signatureName(prov) } : {}) };
   }
 
   function saveDraft() {
@@ -560,7 +560,7 @@ export default function Visit({ params }: { params: Promise<{ id: string }> }) {
               </div>
             )}
             <div className="note-foot">
-              <span className="tiny muted">{locked ? `Signed by ${signedNote?.signedBy ?? prov.name}. Corrections go in an addendum on the chart.` : note ? "Changes are kept as you type" : ""}</span>
+              <span className="tiny muted">{locked ? `${signatureLine(signedNote?.signedBy ?? signatureName(prov), signedNote?.signedAt)}. Corrections go in an addendum on the chart.` : note ? "Changes are kept as you type" : ""}</span>
               {note && !locked && <button className="btn sm cta" onClick={sign}><Icon name="check" size={15} /> {canSign ? "Sign" : "Review and sign"}</button>}
             </div>
           </section>

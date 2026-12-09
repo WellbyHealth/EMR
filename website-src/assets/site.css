@@ -5082,3 +5082,10 @@ img.acc-mark{background:none;padding:0;object-fit:cover}
 .pc-l .pc-step{align-self:flex-start}
 /* phones: the line items already list migration, onboarding and the BAA, so drop the duplicate list and bring the CTA up */
 @media (max-width:760px){.pc-l .pc-k+.pc-inc,.pc-l .pc-k:has(+.pc-inc){display:none}.pc-l .pc-step{margin-bottom:0}}
+/* documentation standards: guideline-by-guideline map */
+.ds-src .ptag{align-self:flex-start}.ds-src .ds-by{font-size:14px;color:var(--ink2)}.ds-src h3 a{color:inherit;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.ds-list{list-style:none;padding:0;margin:32px 0 0;display:grid;gap:12px}
+.ds-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:28px;background:#fff;border-radius:20px;padding:22px 24px;box-shadow:var(--soft)}
+.ds-g{display:flex;flex-direction:column;gap:8px;align-items:flex-start}.ds-g .pill{font-size:12px;padding:3px 10px}
+.ds-says{font-size:15px;color:var(--ink2)}.ds-arrow{font-size:16px;align-self:center}
+@media (max-width:760px){.ds-row{grid-template-columns:1fr;gap:12px;padding:18px}.ds-arrow{align-self:start}}
