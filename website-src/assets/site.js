@@ -1246,12 +1246,12 @@ document.querySelectorAll('[data-agents]').forEach(el => {
 // broken, and any error drops back to the plain tap-to-switch layout.
 (function(){var st=document.querySelector('[data-hm]');if(!st)return;
   var hm=st.querySelector('.hm'),btns=[].slice.call(st.querySelectorAll('.hm-i')),scs=[].slice.call(st.querySelectorAll('.hm-s')),
-    ph=st.querySelector('.hm-ph'),phi=ph?+ph.getAttribute('data-for'):-1,hdr=document.querySelector('.hdr'),root=document.documentElement,
+    hdr=document.querySelector('.hdr'),root=document.documentElement,
     n=btns.length,cur=-1,on=false,raf=0,step=0,warm={};
   function warmUp(i){if(i<0||i>=n||warm[i])return;warm[i]=1;var im=scs[i].querySelector('img');if(im&&im.loading==='lazy')im.loading='eager';}
   function show(i){if(i===cur)return;cur=i;
     btns.forEach(function(b,j){var o=j===i;b.classList.toggle('on',o);b.setAttribute('aria-pressed',o?'true':'false');});
-    scs.forEach(function(el,j){el.classList.toggle('on',j===i);});hm.classList.toggle('ph',i===phi);warmUp(i);warmUp(i+1);}
+    scs.forEach(function(el,j){el.classList.toggle('on',j===i);});warmUp(i);warmUp(i+1);}
   function ok(x){return typeof x==='number'&&isFinite(x);}
   function off(){on=false;root.classList.remove('hmj');['--hh','--step','--hdr'].forEach(function(k){st.style.removeProperty(k);});}
   function measure(){try{
@@ -1261,10 +1261,10 @@ document.querySelectorAll('[data-agents]').forEach(el => {
     if(!ok(hh)||hh<=0||!ok(step)||step<=0){off();return;}
     st.style.setProperty('--hh',hh+'px');st.style.setProperty('--step',step+'px');st.style.setProperty('--hdr',hd+'px');
     if(!on){on=true;root.classList.add('hmj');}tick();}catch(e){off();}}
-  function tick(){raf=0;if(!on)return;try{var top=(hdr?hdr.offsetHeight:72)+24,d=top-st.getBoundingClientRect().top;
+  function tick(){raf=0;if(!on)return;try{var top=(hdr?hdr.offsetHeight:72)+20,d=top-st.getBoundingClientRect().top;
     var i=Math.floor(d/step+.35);if(!ok(i))i=0;show(Math.max(0,Math.min(n-1,i)));}catch(e){off();}}
   btns.forEach(function(b,j){b.addEventListener('click',function(){
-    if(on){var y=st.getBoundingClientRect().top+scrollY-((hdr?hdr.offsetHeight:72)+24)+j*step+2;
+    if(on){var y=st.getBoundingClientRect().top+scrollY-((hdr?hdr.offsetHeight:72)+20)+j*step+2;
       scrollTo({top:y,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});}
     show(j);});});
   addEventListener('scroll',function(){if(!raf)raf=requestAnimationFrame(tick);},{passive:true});
