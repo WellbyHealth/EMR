@@ -57,5 +57,5 @@ def section():
 <div class="sd-sign"><span>Draft ready for Dr. Lee to review and sign.</span><i>Sign</i></div></div>
 </div></div></div>
 <script type="application/json" class="sd-data">{data}</script>
-<p class="ac-note">A sample visit with a fictional patient, scripted and {"voiced with AI voices" if voiced else "voiced by your browser"}. The scribe drafts the note in your template; you review and sign it.</p>
+
 </section>'''

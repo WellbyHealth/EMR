@@ -300,7 +300,7 @@ def section(eyebrow="AI receptionist", h2="Every call answered.", mute="Booked o
 <div class="ac-out" data-out><span data-oi></span><div><b data-ot></b><small data-od></small></div></div></div>
 </div></div>
 <script type="application/json" class="ac-data">{data}</script><script type="application/json" class="ac-icons">{icons}</script>
-<p class="ac-note">{"A sample call with a fictional practice and patient" if mini else "Sample calls with fictional patients"}, scripted and {"voiced with AI voices" if voiced else "voiced by your browser"}. In your practice, Arrow's voice agent answers your real phone line.</p>
+
 </section>'''
 
 
@@ -395,7 +395,7 @@ def page_body(screen, land, ctaband):
 <p class="sx-sub">Anna, Arrow's voice agent, answers your practice line around the clock, books and moves visits on your live schedule, sends urgent symptoms to nursing and files every call in the inbox.</p>
 <p class="sx-btns"><a class="lbtn" href="/demo">Book a demo{ARROW}</a><a class="sx-ghost" href="#calls">Hear a sample call</a></p></div>
 <div class="sx-stage sx-photo">{land("bluff", eager=True)}{screen("calls", "(max-width: 900px) 94vw, 1100px", "win")}</div>
-<p class="rx-note">Real Arrow screens with sample data. Patients shown are fictional.</p></section>
+</section>
 {section("Sample calls", "Press play on five calls.", "All five came in before opening or after close, and each one ends on your schedule or with your team.", ("See pricing", "/pricing"))}
 <section class="sx-sec rx-sec"><div class="sx-head"><h2>What it does</h2><p>Everything here is in the Arrow app today, on your real phone line.</p></div>
 <div class="rx-grid">{feats}</div></section>

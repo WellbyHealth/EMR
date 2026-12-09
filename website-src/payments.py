@@ -78,7 +78,7 @@ def page_body(screen, land, ctaband):
 <p class="pw-by">{STRIPE}</p>
 <p class="sx-btns"><a class="lbtn" href="/demo">Book a demo{ARROW}</a><a class="sx-ghost" href="#features">See what's included</a></p></div>
 <div class="sx-stage sx-photo pw-stage">{land("meadow", eager=True)}{screen("chart", "(max-width: 900px) 94vw, 1100px", "win")}{checkin_card()}</div>
-<p class="rx-note">Real Arrow screens and a sample check-in, with fictional patients.</p></section>
+</section>
 <section class="sx-sec pw-sec"><div class="sx-head"><h2>From check-in to paid, in one place.</h2><p>No separate card terminal software, no second login, no end-of-day matching of payments to visits.</p></div>
 <ol class="pw-flow">{flow}</ol></section>
 <section class="sx-sec pw-sec" id="features"><div class="sx-head"><h2>Everything you need to get paid by patients.</h2><p>Items marked in the app work in Arrow today with sample data. Items marked coming soon aren't available yet.</p></div>
