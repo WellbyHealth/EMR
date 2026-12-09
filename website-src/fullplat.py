@@ -22,7 +22,7 @@ ICON.update({
  "hash": '<path d="M9 3L7 21M17 3l-2 18M4 8.5h16M3.5 15.5h16"/>',
  "repeat": '<path d="M4 11V9a3 3 0 0 1 3-3h12l-3-3M20 13v2a3 3 0 0 1-3 3H5l3 3"/>',
  "split": '<rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M9 5.5v13M15 5.5v13"/>',
- "tap": '<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M19.5 8.5a5 5 0 0 1 0 7M21.8 6.5a8.5 8.5 0 0 1 0 11"/>',
+ "tap": '<circle cx="12" cy="12" r="9.5"/><path d="M8.8 10.2a2.6 2.6 0 0 1 0 3.6M11.6 8.3a5.6 5.6 0 0 1 0 7.4M14.4 6.6a8.4 8.4 0 0 1 0 10.8"/>',
  "bill": '<path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 12h6M9 16h6"/>',
  "sun": '<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/>',
  "sync": '<path d="M20 11a8 8 0 0 0-14.3-4.9M4 13a8 8 0 0 0 14.3 4.9"/><path d="M5 3v4h4M19 21v-4h-4"/>',
@@ -77,7 +77,7 @@ TOOLS = {
   ("Memberships and packages", "Recurring plans billed every month.", "repeat", "/platform/payments", False),
   ("Superbills", "Itemized receipts for out-of-network patients.", "superbill", "/platform/rcm", False),
   ("Payment plans", "A large balance split into scheduled payments.", "split", "/platform/payments", True),
-  ("Tap to Pay", "Cards, phones and watches on an iPhone at the desk.", "tap", "/platform/payments", False),
+  ("Tap to Pay on iPhone", "Contactless cards, phones and watches, taken at the desk or in the room.", "tap", "/platform/payments", False),
  ],
  "ops": [
   ("Ask Anna", "Ask about patients and money, then let Anna act.", "ask", "/platform/ai-assistant", False),
