@@ -11,7 +11,7 @@ from html import escape as E
 # capture viewport and the widths written to /img/app/<name>-<kind>-<w>.webp
 # composited image size and the widths written to /img/app/<name>-<kind>-<w>.webp
 # Bump when the app screens are recaptured: images are cached for a week, so new captures need new URLs.
-SHOTS_V = "20261208a"
+SHOTS_V = "20261209a"
 KIND = {"d": (3664, 2245, (1600, 960)), "t": (2936, 2249, (1200, 720)), "m": (1318, 2717, (900, 600, 390)),
         "i": (4718, 3976, (1400, 900)), "s": (5357, 4115, (1400, 900)),
         "web": (3024, 1912, (2400, 1600, 960)), "mob": (1206, 2436, (900, 600, 390))}
@@ -34,6 +34,9 @@ ALT = {
     "results": "lab results waiting for review, with abnormal values flagged",
     "reminders": "the reminder sequence builder with a preview of each text on a phone",
     "book": "the patient app booking screen: pick a provider, then a day and time",
+    "portal": "the patient app home screen with the next visit, the balance due and the last visit's medicines",
+    "intake": "the patient app intake form: reason for the visit, medicines, insurance card photo and consent",
+    "members": "the payments screen with memberships, packages and each member's next charge",
 }
 
 # Practice type of the page being built (set by build.py for specialty pages). When the app was captured in that
