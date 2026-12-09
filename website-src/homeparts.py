@@ -3,7 +3,7 @@ a left-aligned hero over a wide panel (a real Arrow screen with one admin AI car
 a "Built for" photo row, and soft tinted feature tiles that each play one small UI moment.
 Messaging rule: clinicians do the clinical work; Arrow's AI takes the admin around it. Never "AI does the work"."""
 import html
-from devices import screen_img, land, SHOTS_V
+from devices import screen_img, land
 from content import HEADLINE_LINES, HERO_SUB, TAGLINE, POSITIONING
 
 E = html.escape
@@ -13,61 +13,51 @@ CHK = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/><
 
 
 def hero():
-    """Home hero (Dec 8, latest, Yaniv: "like how everything is organized" on cortea.ai, with a picture of a doctor).
-    Calm editorial layout: headline left, the line and the button right, then a wide watercolor panel holding the real
-    Arrow app beside a clinician portrait. As you scroll, the panel grows to the full width (the portrait slides away)
-    and the app zooms in.
-    Dec 9, Yaniv: "maybe this can just be a walk through demo as you scroll?" The sidebar clicking is gone. Once the app is
-    full width it stays pinned and the scroll steps through one visit (HQ_STEPS): the view moves to each part of the
-    screen with a short caption beside it. Later the same day, Yaniv (Ona's hero as the reference): the iPhone shows the
-    day's schedule and the desktop opens on the patient's overview, then steps into the visit. Narrow screens and reduced motion get the same steps as a row of cards
-    under the still app."""
+    """Home hero (Dec 8, Yaniv: "like how everything is organized" on cortea.ai). Headline left, the line and the buttons right.
+    Dec 9, later: Yaniv: "Make the interactive demo not zoom in, and help it moreso show all the modules than specific tasks,
+    perhaps use a vertical list/slider or something on the left hand side as you scroll". So under the headline sits a module
+    tour: Arrow's modules listed on the left, the real app screen on the right. On wide screens the pair stays pinned and the
+    scroll steps down the list, swapping the screen (a crossfade, no zoom or scaling, so screens stay sharp and Safari has
+    nothing heavy to composite). Tapping a module jumps to it. Narrow screens get the screen with the list under it, tap to
+    switch; without JavaScript the first screen and the whole list still show."""
     h1, sub = HZ_HEAD
     trio = '<span class="hz-trio" aria-label="EMR, RCM and CRM in one system"><span>EMR</span><i aria-hidden="true">+</i><span>RCM</span><i aria-hidden="true">+</i><span>CRM</span></span>'
-    n = len(HQ_STEPS)
-    steps = "".join(
-        f'<li data-v="{v}" data-r="{" ".join(str(x) for x in r)}"><span class="hq-k">{i + 1} of {n}<b>{E(lbl)}</b></span>'
-        f'<h3>{E(t)}</h3><p>{E(body)}</p><span class="hq-pg" aria-hidden="true">'
-        + "".join(f'<i{" class=on" if j <= i else ""}></i>' for j in range(n)) + '</span></li>'
-        for i, (v, lbl, t, body, r) in enumerate(HQ_STEPS))
-    screens = "".join(f'<div class="hq-s{" on" if k == "patient" else ""}" data-v="{k}">'
-                      f'{screen_img(k, "web", "(max-width: 900px) 120vw, 2400px", eager=(k == "patient")).replace("<img ", f'<img data-hi="/img/app/{k}-web-4800.webp?v={SHOTS_V}" ', 1)}</div>' for k in ("patient", "visit"))
-    return f'''<section class="hq" data-hq><div class="hq-w">
+    n = len(HQ_MODULES)
+    items = "".join(
+        f'<li><button type="button" class="hm-i{" on" if i == 0 else ""}" data-i="{i}" aria-pressed="{"true" if i == 0 else "false"}">'
+        f'<span class="hm-n">{E(name)}</span><span class="hm-d"><span>{E(line)}</span></span></button></li>'
+        for i, (name, line, scr, phone) in enumerate(HQ_MODULES))
+    screens = "".join(
+        f'<div class="hm-s{" on" if i == 0 else ""}" data-i="{i}">'
+        f'{screen_img(scr, "web", "(max-width: 900px) 100vw, 1000px", eager=(i == 0))}</div>'
+        for i, (name, line, scr, phone) in enumerate(HQ_MODULES))
+    ph = next(i for i, m in enumerate(HQ_MODULES) if m[3])
+    phone = f'<div class="hm-ph" data-for="{ph}" aria-hidden="true">{screen_img(HQ_MODULES[ph][3], "m", "(max-width: 900px) 30vw, 240px")}</div>'
+    return f"""<section class="hq" data-hq><div class="hq-w">
 <div class="hq-top"><h1 class="hq-h1">{E(h1)}</h1>
 <div class="hq-side"><p class="hq-cat">{E(POSITIONING)}{trio}</p><p class="hq-sub">{E(sub)}</p>
 <p class="hq-btn"><a class="fb fb-blue" href="/demo">Book a demo{ARROW}</a><a class="hq-link" href="/trial">Start 14-day free trial{ARROW}</a></p></div></div>
-<div class="hq-stage"><div class="hq-row">
-<div class="hq-panel">
-<div class="hq-app"><div class="hq-bar"><i></i><i></i><i></i><span>app.runonarrow.com</span></div>
-<div class="hq-scr"><div class="hq-z">{screens}</div><span class="hq-spot" aria-hidden="true"></span></div></div>
-<div class="hq-ph" aria-hidden="true">{screen_img("schedule", "m", "(max-width: 900px) 22vw, 200px")}</div></div>
-<figure class="hq-pt"><img src="/img/home/doctor-800.webp" srcset="/img/home/doctor-480.webp 480w, /img/home/doctor-800.webp 800w, /img/home/doctor-1200.webp 1200w" sizes="(max-width: 900px) 92vw, 420px" width="800" height="1067" alt="A doctor in a navy sweater and glasses, looking off to the side" fetchpriority="high"></figure>
-<ol class="hq-steps" aria-label="One visit in Arrow, step by step">{steps}</ol></div></div>
-</div></section>'''
+<div class="hq-stage" data-hm style="--n:{n}"><div class="hm">
+<div class="hm-side"><p class="hm-k">Every module, one system</p><ol class="hm-list" aria-label="Arrow's modules">{items}</ol></div>
+<div class="hm-win"><div class="hm-bar"><i></i><i></i><i></i><span>app.runonarrow.com</span></div>
+<div class="hm-scr">{screens}</div>{phone}</div>
+</div></div>
+</div></section>"""
 
 
-# The hero walkthrough (Dec 9): one visit, in the order a clinician meets it. Screen, label, caption title, caption line, and the
-# part of the visit screen to frame (left, top, right, bottom, in % of the screenshot). Arrow drafts; the clinician
-# confirms and signs. Every detail here is on the screen itself.
-HQ_STEPS = [
-    ("patient", "Patient overview", "The whole patient, on one page.",
-     "Problems, allergies, medications and preventive care sit beside every visit, message and claim. The visit starts from here.",
-     (16.4, 31.1, 34.4, 100)),
-    ("visit", "Visit note", "The note is drafted while you talk.",
-     "Subjective, objective, assessment and plan fill in from the conversation. Edit any line before you sign.",
-     (71.6, 37.2, 98.8, 100)),
-    ("visit", "To confirm", "What was said comes back as items to check.",
-     "Blood pressure, A1c, weight, temperature and heart rate, each with a check or a cross. Nothing is filed until you accept it.",
-     (17.2, 44.6, 43.6, 76.8)),
-    ("visit", "Flagged for you", "Care gaps come with suggested orders.",
-     "A1c above goal, and fatigue on long-term metformin. You add the orders or dismiss them.",
-     (43.8, 44.6, 70.2, 76.8)),
-    ("visit", "Charges", "Every charge shows what triggered it.",
-     "99214 and 36415 each quote the line from the visit behind them, so you can check the code before it is billed.",
-     (17.2, 77.6, 43.6, 100)),
-    ("visit", "Follow-up", "The follow-up is ready when you sign.",
-     "A visit in 3 months with an A1c, and a booking text to Rafael. It goes out only after you sign the note.",
-     (43.8, 77.6, 70.2, 100)),
+# The module tour (Dec 9): name, one line, the desktop screen, and a phone screen for the patient app. Every line is
+# something the screen itself shows.
+HQ_MODULES = [
+    ("Charts", "Problems, allergies, medications and every visit, message and claim on one patient record.", "patient", None),
+    ("AI scribe", "The note drafts while you talk. You confirm each item and sign.", "visit", None),
+    ("Scheduling", "Staff, AI agents and online booking fill one calendar.", "schedule", None),
+    ("Inbox and AI receptionist", "Calls, texts, WhatsApp, email and portal messages in one inbox.", "inbox", None),
+    ("Billing and RCM", "Claims checked and submitted, with a fix drafted for every denial.", "rcm", None),
+    ("CRM and growth", "Campaigns that bring patients back, tied to the visits they book.", "crm", None),
+    ("Finance", "Bank accounts, bills and cash flow next to the revenue that pays for them.", "finance", None),
+    ("Owner view", "Revenue, margin and collections, one question at a time.", "owner", None),
+    ("Ask Anna", "Ask about patients, claims or the schedule and get answers from your own data.", "ask", None),
+    ("Patient app", "Patients book, message, pay and fill in intake from their phone.", "today", "portal"),
 ]
 
 
