@@ -85,7 +85,7 @@ TOOLS = {
   ("Owner view", "Revenue, A/R and margins on one screen.", "owner", "/platform/ops-finance", False),
   ("Vendor bills", "Read, coded and approved next to your revenue.", "bill", "/platform/ops-finance", False),
   ("Practice cards", "Card spend tracked by person and category.", "card", "/platform/ops-finance", False),
-  ("Stock and lots", "On-site inventory with lots and expiry dates.", "inventory", "/platform/dispensing", False),
+  ("Stock and lots", "On-site inventory with lots and expiry dates.", "inventory", "/platform/dispensing", True),
   ("Purchase orders", "Reorders suggested when stock runs low.", "po", "/platform/ops-finance", False),
   ("Accounting sync", "QuickBooks and Xero, kept up to date.", "sync", "/platform/ops-finance", True),
  ],
