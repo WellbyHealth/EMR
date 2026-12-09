@@ -94,7 +94,7 @@ LAYER_DESC = {
     "ai-assistant": ("AI", "Ask Anna", "Ask a question across charts, claims and money and get an answer with its sources. Then let Anna book the visit, send the payment link or follow up on the balance."),
 }
 
-def layers(h2, lead, keys=None, cls=""):
+def layers(h2, lead, keys=None, cls="", photos=False):
     """Product layers stacked down the page: short name with full name, what it does, then the real screen on a landscape photo."""
     rows = [l for l in LAYERS if keys is None or l[0] in keys]
     out = ""
@@ -104,7 +104,7 @@ def layers(h2, lead, keys=None, cls=""):
                 "ops-finance": "See ops and finance", "ai-assistant": "See the AI assistant"}[slug]
         out += (f'<article class="lyr-i" id="layer-{slug}"><div class="lyr-t"><h3><b>{ab}</b><span>{full}</span></h3><p>{desc}</p>'
                 f'<a href="/platform/{slug}">{more}<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 4l4 4-4 4"/></svg></a></div>'
-                + (f'<div class="lyr-ph">{land(i)}' if i == 0 else '<div class="lyr-ph plain">') + f'{screen(LAYER_TAB[slug], "(max-width: 900px) 92vw, 1200px", "win")}</div></article>')
+                + (f'<div class="lyr-ph">{land(i)}' if i == 0 or photos else '<div class="lyr-ph plain">') + f'{screen(LAYER_TAB[slug], "(max-width: 900px) 92vw, 1200px", "win")}</div></article>')
     return (f'<section class="lyr {cls}"><div class="lyr-w"><div class="lyr-h"><h2>{h2}</h2><p>{lead}</p></div>{out}'
             f'<p class="lyr-note">Real Arrow screens with sample data.</p></div></section>')
 
