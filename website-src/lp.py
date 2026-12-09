@@ -474,7 +474,7 @@ TOUR = [("Ambient AI scribe", "Listens with consent and drafts the note in your 
         ("Claims and billing", "Codes flow from the signed note into a scrubbed claim, tracked on one board from prior auth to paid.", "rcm"),
         ("Prescribing and dispensing", "Send prescriptions from the note with interaction checks, and dispense supplements from the chart.", "pharmacy"),
         ("Ask Anna", "Ask a plain-language question across patients, claims and payments, then turn the answer into a task.", "ask"),
-        ("Owner view", "Revenue, cash flow and payer mix next to every visit, so you see the business as it runs.", "owner")]
+        ("Owner view", "Revenue, margin and payer mix next to every visit, so a payer paying less shows up the week it starts.", "owner")]
 
 def tour():
     from devices import screen
