@@ -32,7 +32,7 @@ STACK = [
 # --------------------------------------------------------------- integrations (status is honest: built in vs planned)
 INTEGRATIONS = [
     ("Built into Arrow", "built", [
-        ("Ambient AI scribe", "Part of the EHR. No separate tool."), ("Telehealth video", "Visits from the schedule and the patient portal."),
+        ("Ambient AI scribe", "Part of the EHR. No separate tool."), 
         ("Patient portal", "Messages, forms, payments and records."), ("Online and AI booking", "Booking page, voice and chat agents."), ("Zocdoc and booking marketplaces", "Marketplace bookings land on your Arrow calendar."),
         ("Supplement dispensary", "Protocols, checkout and auto-ship."), ("Payments and payment links", "Cards on file, links and Tap to Pay on iPhone."), ("Reviews and reputation", "Review requests after the visit, with your rating tracked."),
         ("Bill pay and cards", "AP, approvals, cards and budgets."), ("Booking API for AI assistants", "Authenticated booking for patients' own AI assistants (preview).")]),

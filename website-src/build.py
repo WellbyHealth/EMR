@@ -12,6 +12,7 @@ from showcase import showcase, feature_index, stack, layers
 from calm import valley
 from pgrid import pgrid
 import fullplat
+import features
 from mess import mess
 from seq import hero_seq
 import lp
@@ -51,7 +52,7 @@ CAT_SEO = {
     "rcm": ("Medical billing and revenue cycle software", "Revenue cycle management built into the EHR: eligibility, AI coding, claim scrubbing, denial management, patient payments and online payments."),
     "crm": ("Patient CRM, texting and unified inbox", "A HIPAA-compliant patient CRM with a unified inbox for texts, calls, voicemail and portal messages, plus compliant reactivation and recall campaigns."),
     "dispensing": ("E-prescribing and supplement dispensing", "E-prescribing plus an integrated supplement and product dispensary with protocols, auto-ship and patient checkout, sent straight from the chart."),
-    "ops-finance": ("Practice finance, AP and spend management", "Run the business side of your practice: vendor bills and AP, cards, budgets, banking, inventory and reporting next to clinical and revenue data."),
+    "ops-finance": ("Practice finance, AP and spend management", "Run the business side of your practice: vendor bills and AP, cards, banking, purchasing and reporting next to clinical and revenue data."),
     "ai-assistant": ("AI assistant and agentic scheduling", "An AI assistant that answers questions across the chart and the money, plus voice and chat agents that book, move and fill appointments around the clock."),
 }
 
@@ -122,17 +123,20 @@ def header():
     resm = mega("m-res", col("Resources", res[:3]) + col("", res[3:]),
                 feat(f'<div class="dd-shot">{screen_img("inbox", "web", "720px")}</div>', "Try the interactive demo",
                      "Click through the app with sample data. No sign-up.", "Open the demo", "/try"))
+    featm = (f'<div class="mega mega-ft" id="m-feat"><div class="dd ftm">{features.menu_columns()}'
+             f'<p class="ftm-all"><a href="/features">See all {features.COUNT} features<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 4l4 4-4 4"/></svg></a></p></div></div>')
     return f'''<header class="hdr"><div class="wrap">
 <a class="logo" href="/" aria-label="{BRAND} home">{logo_html()}<span class="sr">{BRAND}</span></a>
 <nav class="nav" aria-label="Main">
 <button type="button" data-mega="m-plat" aria-expanded="false" aria-controls="m-plat">Platform</button>
+<button type="button" data-mega="m-feat" aria-expanded="false" aria-controls="m-feat">Features</button>
 <button type="button" data-mega="m-spec" aria-expanded="false" aria-controls="m-spec">Solutions</button>
 <a href="/pricing">Pricing</a>
 <button type="button" data-mega="m-res" aria-expanded="false" aria-controls="m-res">Resources</button>
 </nav>
 <div class="hdr-cta"><a class="signin" href="/trial">Log in</a><a class="btn btn-cta" href="/demo">Book a demo</a></div>
 <button class="burger" type="button" aria-label="Menu" aria-expanded="false"><span></span></button>
-</div>{plat}{spec}{resm}</header>'''
+</div>{plat}{featm}{spec}{resm}</header>'''
 
 def footer():
     plat = "".join(f'<li><a href="/platform/{c["slug"]}">{E(c["name"])}</a></li>' for c in CATEGORIES)
@@ -141,7 +145,7 @@ def footer():
     sp = "".join(f'<li><a href="/specialties/{s}">{E(next(x["name"] for x in SPECIALTIES if x["slug"] == s))}</a></li>' for s in top)
     return f'''<footer class="ftr"><div class="wrap">
 <div class="stack"><a class="logo" href="/" aria-label="{BRAND} home">{logo_html()}<span class="sr">{BRAND}</span></a><p class="ftr-tag">{POSITIONING}. One system for the chart, the inbox and the billing office.</p></div>
-<div><h2 class="fh">Platform</h2><ul>{plat}<li><a href="/platform#features">All features</a></li></ul></div>
+<div><h2 class="fh">Platform</h2><ul>{plat}<li><a href="/features">All features</a></li></ul></div>
 <div><h2 class="fh">Solutions</h2><ul>{sp}<li><a href="/specialties">All {len(SPECIALTIES)} specialties</a></li></ul></div>
 <div><h2 class="fh">Resources</h2><ul><li><a href="/blog">Blog</a></li><li><a href="/compare">Compare</a></li><li><a href="/roi">ROI calculator</a></li><li><a href="/try">Interactive demo</a></li><li><a href="/releases">Release notes</a></li></ul></div>
 <div><h2 class="fh">Contact</h2><ul><li><a href="/demo">Book a demo</a></li><li><a href="/pricing">Pricing</a></li><li><a href="/trial">14-day free trial</a></li><li><a href="/company">About and contact</a></li><li><a href="/security">Security and HIPAA</a></li></ul></div>
@@ -406,17 +410,17 @@ def home():
 CAT_FAQ = {
     "ehr": [("What is an ambient AI scribe?", "An ambient scribe listens to the visit, with the patient's consent, and drafts a structured note in your template. In Arrow it also suggests codes and queues orders, and the clinician reviews and signs everything."),
             ("Can I use my own templates?", "Yes. Arrow comes with templates for each specialty, and you can edit them or build your own. The scribe writes into whichever template the visit uses."),
-            ("Does the EHR include scheduling and a patient portal?", "Yes. Multi-provider scheduling, online booking, reminders, telehealth and a patient portal are part of the EHR, on the same record as billing and messages.")],
+            ("Does the EHR include scheduling and a patient portal?", "Yes. Multi-provider scheduling, online booking, reminders and a patient portal are part of the EHR, on the same record as billing and messages.")],
     "rcm": [("Do I need separate billing software?", "No. Arrow builds the claim from the signed note, checks eligibility, scrubs the claim and tracks it to payment, so codes are never re-keyed into a second system."),
             ("How does Arrow handle denials?", "Each denial is sorted by reason with the note and claim side by side, and Arrow drafts the correction or appeal for your biller to review and send."),
-            ("Can patients pay online?", "Yes. Balances go out as a secure payment link in the patient app, and you can keep cards on file and set up payment plans.")],
+            ("Can patients pay online?", "Yes. Balances go out as a secure payment link in the patient app, and you can keep cards on file. Payment plans are coming soon.")],
     "crm": [("What is a patient CRM?", "A patient CRM keeps every conversation and relationship detail on one timeline per patient, and helps you bring patients back with recalls and campaigns. In Arrow it shares the record with the chart and billing."),
             ("Which channels land in the unified inbox?", "Texts, calls, voicemail, email, portal messages and internal notes, threaded under each patient."),
             ("Are calls and texts live today?", "Yes. Calls, texts and voicemails run on real phone numbers, with two-way SMS, all threaded per patient in one inbox. The public demo still uses sample patients."),
             ("Are patient texts and campaigns HIPAA-aware?", "Campaigns track consent and opt-outs, and messages are designed to share only what's needed. A BAA is signed with every workspace.")],
     "dispensing": [("Can I sell supplements from the chart?", "Yes. Recommend products or saved protocols from the visit, and the patient checks out in the patient app with auto-ship for refills."),
             ("Does Arrow support e-prescribing?", "Arrow's prescribing screens sit in the chart with interaction checks. Connection to the Surescripts network is on the roadmap, and our integrations page shows its current status."),
-            ("Can I track in-office inventory?", "Yes. Stock, lots and expiry dates are tracked for what you dispense on site.")],
+            ("Are prescriptions checked before they are sent?", "Yes. Allergy and interaction checks run on every prescription before it leaves the practice, and an allergy conflict stops it from being sent.")],
     "ops-finance": [("Does Arrow replace my accounting software?", "No. Arrow handles bills, approvals, cards, budgets and reporting next to your clinical and revenue data. Sync with QuickBooks and Xero is on the roadmap."),
             ("Can I see profit by provider or location?", "Yes. Revenue from visits and payments sits next to costs, so you can see margins by provider and location."),
             ("How does bill pay work?", "Forward a vendor bill and Arrow reads it, codes it, matches it to a purchase order and queues it for your approval.")],
@@ -434,10 +438,10 @@ CAT_SPECS = {"ehr": ["primary-care", "internal-medicine", "pediatrics", "behavio
 CAT_PAINT = {'ehr': 'feat-sky', 'rcm': 'feat-sunset', 'crm': 'feat-valley', 'dispensing': 'card-olive', 'ops-finance': 'feat-valley', 'ai-assistant': 'feat-sky'}
 
 # product screen for each feature in the explorer, in the order of CATEGORIES[...]["features"]
-FEAT_SHOT = {"ehr": ["visit", "chart", "results", "reminders", "book", "visit"],
+FEAT_SHOT = {"ehr": ["visit", "chart", "results", "reminders", "book", "book"],
              "rcm": ["schedule", "rcm", "rcm", "rcm", "inbox", "owner"],
              "crm": ["inbox", "inbox", "crm", "crm", "crm", "chart"],
-             "dispensing": ["pharmacy", "pharmacy", "pharmacy", "chart", "pharmacy", "finance"],
+             "dispensing": ["pharmacy", "pharmacy", "pharmacy", "chart", "pharmacy", "pharmacy"],
              "ops-finance": ["finance", "finance", "finance", "finance", "owner", "owner"],
              "ai-assistant": ["ask", "schedule", "ask", "today", "ask", "owner", "owner"]}
 
@@ -516,6 +520,14 @@ def payments_page():
     page("/platform/payments", f"Patient payments powered by Stripe | {BRAND}", payments.page_body(screen, land, ctaband), d,
          ld=[app_ld(f"{BRAND} patient payments", d, "/platform/payments", ["Copays at check-in", "Cards on file", "Payment links", "Memberships"], "Patient payments for medical practices")],
          crumbs=[("Platform", "/platform"), ("Revenue cycle", "/platform/rcm"), ("Patient payments", "/platform/payments")], priority=0.9)
+
+def features_page():
+    from devices import laptop, phone
+    def dev(kind, name):
+        return laptop(name, "(max-width: 900px) 92vw, 680px") if kind == "lap" else phone(name, "(max-width: 600px) 46vw, 240px")
+    d = f"Every Arrow feature in one list: AI receptionist, inbox, scheduling, intake, ambient scribe, e-prescribing, labs, patient app, claims, payments, memberships, reports and practice finance."
+    page("/features", f"Medical practice software features | {BRAND}", features.page_body(dev, land, ctaband, lp), d,
+         ld=[app_ld(BRAND, d, "/features", [i[1] for g in features.GROUPS for i in g[5]])], crumbs=[("Features", "/features")], priority=0.9)
 
 def platform_index():
     body = f'''<section class="sx-hero"><div class="sx-hc"><p class="sx-eye">Platform</p><h1 class="sx-h1">One platform for the whole practice</h1><p class="sx-sub">The AI operating system for medical practices: six products that would each be a company on their own, built as one.</p><p class="sx-btns"><a class="lbtn" href="/demo">Book a demo{lp.ARROW}</a><a class="sx-ghost" href="/trial">Start 14-day free trial</a></p></div><div class="sx-stage sx-photo">{land("bigsur", eager=True)}{screen("owner", "(max-width: 900px) 94vw, 1100px", "win")}</div></section>
@@ -945,7 +957,7 @@ def main():
             shutil.copy(os.path.join(SRC, "assets", f), os.path.join(OUT, "assets", f))
     open(os.path.join(OUT, "assets", "favicon.svg"), "w").write(FAVICON_SVG)
     open(os.path.join(OUT, "assets", "logo.svg"), "w").write(LOGO_SVG)
-    home(); platform_index(); specialties_index(); demo_page(); trial_page(); pricing_page(); switch_page(); company_page(); try_page()
+    home(); platform_index(); features_page(); specialties_index(); demo_page(); trial_page(); pricing_page(); switch_page(); company_page(); try_page()
     legal("/privacy", "Privacy policy"); legal("/terms", "Terms of service"); releases_page()
     for c in CATEGORIES: category(c)
     receptionist_page(); payments_page()
