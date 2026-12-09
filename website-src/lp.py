@@ -520,7 +520,7 @@ def lhero(top=True):
               who("mateo", "Mateo Reyes", "62 · New patient"))),
         ("c2", "34.6,39.2", job("1:52 PM", "AI scribe", "Note drafted for review", "Drafted from the visit recording for Dr. Moreno, who edited and signed it.")),
         ("c3", "2,46.9", job("1:58 PM", "Claims agent", "Claim sent", '<code>99204</code> <code>M54.50</code> Eligibility active.')),
-        ("c4", "2,50.2", job("2:01 PM", "Payments", "$40 copay collected", "Tap to Pay on iPhone at checkout, posted to the practice's books.")),
+        ("c4", "2,50.2", job("2:01 PM", "Payments", "$40 copay collected", "Tap to Pay at checkout, posted to the practice's books.")),
         ("c5", "100.1,51.4", job("6:00 PM", "Owner brief", "Day closed", "38 visits, $12,480 collected, 2 denials fixed. Bank feed reconciled.")),
     ]
     cs = ('<div class="lz-list" role="list" aria-label="One patient, one day: the admin Arrow handled around the visit"><p class="lz-what" aria-hidden="true">One patient, one day</p>'
@@ -557,7 +557,7 @@ IG = [("Clinical hub", "ehr", "scribe", "The scribe drafts the note. The clinici
       ("Billing hub", "rcm", "claims", "Claims built from the signed note. Denials worked for you.",
        [("Eligibility", "elig"), ("Claims and ERAs", "claims"), ("Denial queue", "denials")]),
       ("CFO hub", "fin", "bank", "Bank feeds, payments and cash in one place.",
-       [("Plaid bank feeds", "bank"), ("Online payments", "pay"), ("Tap to Pay on iPhone", "tap")]),
+       [("Plaid bank feeds", "bank"), ("Online payments", "pay"), ("Tap to Pay", "tap")]),
       ("Owner hub", "own", "owner", "The whole practice at a glance, with answers on request.",
        [("Owner view", "owner"), ("Ask Anna", "ask"), ("Booking sources", "noshow")])]
 

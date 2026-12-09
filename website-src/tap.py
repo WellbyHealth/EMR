@@ -1,5 +1,6 @@
-"""Tap to Pay on iPhone, drawn after Apple's own design resources (Apple Design Resources, "Tap to Pay on iPhone", 2026)
-and the Human Interface Guidelines page for it. Used on /platform/payments (section()) and wherever a payment is taken.
+"""Tap to Pay: Arrow takes contactless payments on iPhone and Android phones (Yaniv, Dec 9 2026). The phone shown is an
+iPhone 18 Pro only as a sample device, so the sample screen is drawn after Apple's Tap to Pay on iPhone design resources
+(Apple Design Resources, 2026) and its HIG page. Used on /platform/payments (section()).
 
 What comes from Apple's templates and the HIG, and should stay that way when editing:
 - The Tap to Pay on iPhone screen is the system's: near-black screen, the contactless symbol and "Hold Here to Pay"
@@ -8,7 +9,7 @@ What comes from Apple's templates and the HIG, and should stay that way when edi
 - Arrow's own screens come before and after it: the checkout, where the final amount is settled first and the
   button reads "Tap to Pay on iPhone" with the wave.3.right.circle symbol and never the Apple logo, and the
   result, which shows the outcome and offers a digital receipt.
-- Marketing copy says "Tap to Pay on iPhone" in full, never "Apple Tap to Pay", and carries the fine print below.
+- Copy speaks about Tap to Pay on any phone, not about iPhone alone. Never say "Apple Tap to Pay".
 Arrow's brand sits on top: the section, the checkout and the result screens use Arrow's type, blue and green.
 Inside the phone, text uses the system font (SF Pro on Apple devices) so it reads as iOS.
 Sample data only: Maya Chen, a $30 copay at Maple Family Health.
@@ -31,14 +32,14 @@ QR = ('<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6" h
 
 STEPS = [
     ("Settle the total", "Arrow fills in the copay from her benefits, checked that morning, so the amount is final before she taps."),
-    ("Hold here to pay", "She holds her card, iPhone or Apple Watch near the top of your iPhone. No card reader, no cables."),
+    ("Hold here to pay", "She holds her card, phone or watch near the top of your phone. No card reader, no cables."),
     ("Done", "The checkmark means the tap worked. Arrow authorizes it with Stripe in the same moment."),
     ("Posted to the visit", "The payment lands on today's visit and her balance, and her receipt goes out by text."),
 ]
 
-FINE = ("Tap to Pay on iPhone requires a supported payment app and the latest version of iOS. Some contactless cards may "
-        "not be accepted. Transaction limits may apply. The Contactless Symbol is a trademark owned by and used with "
-        "permission of EMVCo, LLC.")
+FINE = ("Tap to Pay works on supported iPhone and Android phones with a current operating system. iPhone is shown as an "
+        "example. Some contactless cards may not be accepted, and transaction limits may apply. iPhone and Apple Watch are "
+        "trademarks of Apple Inc. The Contactless Symbol is a trademark owned by and used with permission of EMVCo, LLC.")
 
 
 def _sb(dark=False):
@@ -52,7 +53,7 @@ def phone():
 <div class="tp-nav"><span class="tp-back">‹ Today</span><b>Checkout</b><span></span></div>
 <div class="tp-pt"><span class="tp-av">MC</span><span><b>Maya Chen</b><small>Visit with Dr. Lee · 9:30 AM</small></span></div>
 <ul class="tp-lines"><li><span>Copay, office visit</span><b>$30.00</b></li><li><span>From her benefits, checked 7:02 AM</span><i></i></li><li class="tp-tot"><span>Total</span><b>$30.00</b></li></ul>
-<div class="tp-pay"><span class="tp-btn tp-go">{WAVE}Tap to Pay on iPhone</span>
+<div class="tp-pay"><span class="tp-btn tp-go">{WAVE}Tap to Pay</span>
 <span class="tp-btn">Card on file ···· 4242</span><span class="tp-btn">Text a payment link</span></div>
 <i class="tp-hb"></i></div>'''
     tap = f'''<div class="tp-s tp-ttp" data-s="1">{_sb(True)}
@@ -70,13 +71,13 @@ def phone():
 <p class="tp-rq">Select receipt option</p>
 <div class="tp-pay"><span class="tp-btn tp-go">Text receipt to (415) 555‑0134</span><span class="tp-btn">Email receipt</span><span class="tp-btn">No receipt</span></div>
 <i class="tp-hb"></i></div>'''
-    return f'''<div class="tp-phone" role="img" aria-label="Sample checkout on iPhone: Maya Chen's $30 copay is taken with Tap to Pay on iPhone, shows Done, and posts to her visit with a text receipt.">
+    return f'''<div class="tp-phone" role="img" aria-label="Sample checkout on iPhone: Maya Chen's $30 copay is taken with Tap to Pay, shows Done, and posts to her visit with a text receipt.">
 <div class="tp-scr" data-on="1">{checkout}{tap}{done}{result}</div>
 <img class="tp-bez" src="/img/app/iphone-frame-760.webp" alt="" width="380" height="777" decoding="async" loading="lazy"></div>'''
 
 
-def section(eyebrow="Tap to Pay on iPhone", h2="Take the copay in the room, on the iPhone in your pocket.",
-            sub="Your front desk and providers accept contactless cards, iPhone and Apple Watch with Tap to Pay on iPhone. No card reader to buy or charge, and every payment posts to the visit it pays for.",
+def section(eyebrow="Tap to Pay", h2="Take the copay in the room, on the phone in your pocket.",
+            sub="Your front desk and providers accept contactless cards, phones and watches with Tap to Pay on their iPhone or Android phone. No card reader to buy or charge, and every payment posts to the visit it pays for.",
             sid="tap-to-pay"):
     steps = "".join(f'<li><button type="button" data-go="{i}" aria-pressed="{"true" if i == 1 else "false"}"><span class="tp-n">{i + 1}</span>'
                     f'<span><b>{E(h)}</b><small>{E(d)}</small></span></button></li>' for i, (h, d) in enumerate(STEPS))
