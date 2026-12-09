@@ -6,6 +6,7 @@ from content import BRAND, HEADLINE, KICKER, SUBHEAD, TAGLINE, POSITIONING, OFFE
 import ui
 from brand import logo_html, icon_svg, draw_icon, draw_word, FAVICON_SVG, LOGO_SVG, word_svg
 from blog import POSTS
+import blog_art
 import more
 from showcase import showcase, feature_index, stack, layers
 from calm import valley
@@ -799,20 +800,27 @@ POST_ART = {"how-many-software-tools-does-a-medical-practice-need": ("bigsur", "
             "questions-to-ask-before-signing-an-ehr-contract": ("ridge", "today"), "collect-patient-balances-without-awkward-conversations": ("meadow", "finance"),
             "practice-owner-monthly-dashboard-kpis": ("bluff", "owner"),
             "what-an-ai-operating-system-means-for-a-medical-clinic": ("ridge", "today"), "one-ai-system-vs-ai-tool-sprawl-medical-practice": ("clouds", "ask"),
-            "practice-owner-cockpit-not-dashboard": ("meadow", "owner"), "clinicians-decide-ai-agents-execute-guardrails": ("bloom", "visit")}
+            "practice-owner-cockpit-not-dashboard": ("meadow", "owner"), "clinicians-decide-ai-agents-execute-guardrails": ("bloom", "visit"),
+            "verify-insurance-eligibility-before-the-visit": ("meadow", "schedule"), "reduce-days-in-accounts-receivable": ("ridge", "rcm"),
+            "ai-scribe-vs-human-medical-scribe": ("bloom", "visit"), "ai-receptionist-for-medical-practices-what-it-handles": ("bluff", "calls"),
+            "missed-calls-medical-practice-cost": ("clouds", "inbox"), "get-more-google-reviews-medical-practice-hipaa": ("meadow", "crm"),
+            "medical-practice-overhead-benchmarks-where-to-cut": ("ridge", "finance"), "provider-credentialing-timeline-new-providers": ("clouds", "today")}
 def painted(name, shot, sizes="(max-width: 900px) 92vw, 600px", eager=False):
     from devices import LANDS
     if name not in LANDS: name = LANDS[sum(map(ord, name)) % len(LANDS)]  # older art names map onto the approved photos
     return f'<div class="pa pa-photo">{land(name)}<div class="pa-shot win">{screen_img(shot, "web", sizes)}</div></div>'
 def post_art(p, sizes="(max-width: 900px) 92vw, 600px", eager=False):
+    """Dec 9: each post's own watercolor behind its Arrow screen; the shared landscapes are only a fallback."""
     n, sh = POST_ART.get(p["slug"], ("hills", "today"))
+    if p["slug"] in blog_art.ART:
+        return f'<div class="pa pa-photo">{blog_art.art(p["slug"], sizes, eager)}<div class="pa-shot win">{screen_img(sh, "web", sizes)}</div></div>'
     return painted(n, sh, sizes, eager)
 
 # Dec 8 design pass: blog cards carry a watercolor per topic instead of near-identical app screenshots
 TAG_ART = {"Clinical AI": "bloom", "Practice operations": "meadow", "Revenue cycle": "ridge", "Switching": "clouds", "Patient engagement": "bluff", "Cash-pay": "bloom"}
 
 def post_card(p):
-    return f'''<a class="pcard-b" href="/blog/{p["slug"]}" data-tag="{E(p["tag"])}"><div class="pimg pimg-wc">{land(TAG_ART.get(p["tag"], "meadow"), "(max-width: 760px) 92vw, 380px")}</div><div class="pbody"><span class="ptag">{E(p["tag"])}</span><h3>{E(p["title"])}</h3><p>{E(p["desc"])}</p><span class="pmeta">{_d(p["date"])} · {p["minutes"]} min read</span></div></a>'''
+    return f'''<a class="pcard-b" href="/blog/{p["slug"]}" data-tag="{E(p["tag"])}"><div class="pimg pimg-wc">{blog_art.art(p["slug"]) or land(TAG_ART.get(p["tag"], "meadow"), "(max-width: 760px) 92vw, 380px")}</div><div class="pbody"><span class="ptag">{E(p["tag"])}</span><h3>{E(p["title"])}</h3><p>{E(p["desc"])}</p><span class="pmeta">{_d(p["date"])} · {p["minutes"]} min read</span></div></a>'''
 
 def blog_index():
     posts = sorted(POSTS, key=lambda p: p["date"], reverse=True)
