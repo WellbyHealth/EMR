@@ -1,27 +1,27 @@
 (() => {
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const PRESETS = {
-    'primary-care': { name: 'Primary care', practice: 'Maple Family Health', dr: 'Dr. Lee',
+    'primary-care': { name: 'Primary care', practice: 'Maple Family Health', logo: 'maple-family-health', dr: 'Dr. Lee',
       patients: [['Maya Patel', '42 · Annual wellness'], ['Dan Ruiz', '67 · Diabetes follow-up'], ['Kim Lau', '29 · Sick visit'], ['Tom Owens', '55 · Hypertension']],
       transcript: ['How have you been feeling since the last visit?', 'Mostly good, a bit tired in the afternoons.', 'Any chest pain or shortness of breath?', 'No, none.', "Let's check a CBC and thyroid panel today."],
       note: [['Subjective', 'Afternoon fatigue x 3 weeks. Denies chest pain, SOB.'], ['Assessment', 'Fatigue, unspecified (R53.83). Annual exam.'], ['Plan', 'CBC, TSH today. Follow up by portal in 2 weeks.']], codes: ['99396', '99214-25', 'R53.83'],
       protocol: ['Energy reset', [['Vitamin D3 5,000 IU', 24], ['Magnesium glycinate', 31], ['B-complex', 22]]] },
-    'functional-medicine': { name: 'Functional medicine', practice: 'Root Integrative', dr: 'Dr. Shah',
+    'functional-medicine': { name: 'Functional medicine', practice: 'Root Integrative Health', logo: 'root-integrative-health', dr: 'Dr. Shah',
       patients: [['Ana Gomez', '38 · Gut health program'], ['Ben Carter', '51 · Hormone panel review'], ['Ivy Chen', '33 · Fatigue workup'], ['Raj Mehta', '46 · Membership check-in']],
       transcript: ['How has the elimination diet gone?', 'Bloating is better, energy still low.', "Your ferritin came back low. Let's add iron and recheck in 8 weeks.", 'Can I order everything through you?', 'Yes, I will send the protocol to your phone.'],
       note: [['Subjective', 'Bloating improved on elimination diet; persistent low energy.'], ['Assessment', 'Low ferritin. IBS-like symptoms improving.'], ['Plan', 'Iron bisglycinate, probiotic. Recheck ferritin 8 weeks. Superbill issued.']], codes: ['Superbill', 'D50.9', 'K58.9'],
       protocol: ['Gut and iron reset', [['Iron bisglycinate', 26], ['Spore probiotic', 58], ['L-glutamine powder', 42]]] },
-    'dermatology': { name: 'Dermatology', practice: 'Clearview Dermatology', dr: 'Dr. Ortiz',
+    'dermatology': { name: 'Dermatology', practice: 'Clearview Dermatology', logo: 'clearview-dermatology', dr: 'Dr. Ortiz',
       patients: [['Lena Brooks', '34 · Acne follow-up'], ['Sam Kim', '61 · Skin check'], ['Rosa Diaz', '45 · Botox consult'], ['Jon Grant', '28 · Eczema']],
       transcript: ['How is the skin responding to the tretinoin?', 'Less breakouts, but my cheeks are dry.', "Let's lower to every other night and add a ceramide moisturizer.", 'Can I buy that here?', "Yes, I'll add it to your order."],
       note: [['Subjective', 'Acne improved on tretinoin 0.05%; cheek dryness.'], ['Assessment', 'Acne vulgaris, improving (L70.0). Irritant dermatitis.'], ['Plan', 'Tretinoin every other night. Ceramide moisturizer. Follow up 8 weeks.']], codes: ['99213', 'L70.0'],
       protocol: ['Acne maintenance', [['Ceramide moisturizer', 28], ['Gentle cleanser', 18], ['Mineral SPF 46', 39]]] },
-    'med-spa': { name: 'Med spa', practice: 'Lumen Aesthetics', dr: 'Nurse Kayla',
+    'med-spa': { name: 'Med spa', practice: 'Lumen Aesthetics', logo: 'lumen-aesthetics', dr: 'Nurse Kayla',
       patients: [['Rosa Diaz', 'Member · Neurotoxin'], ['Mia Ford', 'Package · Microneedling 2/3'], ['Ella Stone', 'New · Filler consult'], ['Nina Park', 'Member · HydraFacial']],
       transcript: ['Same areas as last time?', 'Yes, forehead and crow\'s feet.', "We'll do 20 units forehead, 12 each side.", 'Can I use my membership credit?', 'Yes, it covers today in full.'],
       note: [['Treatment', 'Neurotoxin: forehead 20u, lateral canthal 12u each side. Lot #A4821.'], ['Consent', 'Signed. Before photos captured.'], ['Plan', 'Follow up 2 weeks. Membership credit applied.']], codes: ['44 units', 'Lot A4821'],
       protocol: ['Post-treatment kit', [['Growth factor serum', 89], ['Hydrating mask (5)', 45], ['Tinted SPF', 52]]] },
-    'veterinary': { name: 'Veterinary', practice: 'Oak Street Animal Clinic', dr: 'Dr. Reyes',
+    'veterinary': { name: 'Veterinary', practice: 'Oak Street Animal Clinic', logo: 'oak-street-animal-clinic', dr: 'Dr. Reyes',
       patients: [['Biscuit (dog)', 'Owner: J. Alvarez · Wellness'], ['Luna (cat)', 'Owner: M. Chen · Dental'], ['Max (dog)', 'Owner: R. Okafor · Limping'], ['Pepper (cat)', 'Owner: S. Kim · Vaccines']],
       transcript: ['How has Biscuit been eating?', 'Great, but he scratches his ears a lot.', "Ears look inflamed. I'll prescribe drops and run a cytology.", 'Is he due for vaccines?', 'Yes, rabies and DHPP today.'],
       note: [['Subjective', 'Ear scratching x 1 week. Eating well.'], ['Assessment', 'Otitis externa, bilateral. Wellness exam normal.'], ['Plan', 'Otic drops BID x 10 days. Cytology. Rabies, DHPP given.']], codes: ['Wellness exam', 'Cytology', 'Vaccines x2'],
@@ -50,7 +50,7 @@
   const go = v => { view = v; app.querySelectorAll('.side [data-v]').forEach(b => b.setAttribute('aria-current', b.dataset.v === v)); render(); if (matchMedia('(max-width:900px)').matches) { const b = app.querySelector(`.side [data-v="${v}"]`); if (b) b.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' }); const top = app.getBoundingClientRect().top; if (top < 0) window.scrollBy({ top: top - 80, behavior: 'smooth' }); } };
   const ini = n => n.split(' ').map(w => w[0]).join('').slice(0, 2);
   const V = {
-    today: () => `<h2>Good morning, ${esc(P.dr)}</h2><p class="sub">${esc(P.practice)} · everything under one roof</p>
+    today: () => `<h2>Good morning, ${esc(P.dr)}</h2><p class="sub sub-pr"><img class="pmk" src="/img/practices/${P.logo}.svg" alt="" width="20" height="20">${esc(P.practice)} · everything under one roof</p>
 <div class="kpis"><div class="kpi"><span>Visits today</span><b>18</b></div><div class="kpi"><span>Booked by AI agents</span><b>6</b></div><div class="kpi"><span>Collected today</span><b>${money(st.collected)}</b></div><div class="kpi"><span>Claims at risk</span><b>${st.claims.filter(c => c[3] === 'r' || c[3] === 'y').length}</b></div></div>
 <div class="cols"><div class="card"><h3>Schedule<span class="pill g">Fully booked</span></h3>${P.patients.map((p, i) => `<button class="rowi" data-pat="${i}"><div class="av">${esc(ini(p[0]))}</div><div><b>${['9:00', '9:30', '10:00', '10:30'][i]} · ${esc(p[0])}</b><small>${esc(p[1])}${i === 2 ? ' · booked by patient\'s AI assistant' : i === 1 ? ' · moved by Arrow voice agent' : ''}</small></div></button>`).join('')}</div>
 <div class="card"><h3>Daily briefing<span class="pill t">AI</span></h3><div class="ui-b" style="display:grid;gap:10px"><p>1. <b>2 claims</b> need attention before end of day.</p><p>2. <b>4 patients</b> owe over $200 and visit this week.</p><p>3. <b>1 bill</b> waiting for your approval.</p><p>4. A <b>2:30 pm</b> cancellation was filled from the waitlist.</p><button class="sbtn p" data-go="ask">Ask Anna about it</button></div></div></div>`,

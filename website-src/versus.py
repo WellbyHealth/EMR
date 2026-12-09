@@ -32,7 +32,7 @@ dict(slug="eclinicalworks", name="eClinicalWorks", group="medical", checked=CHEC
   ahead=["eClinicalWorks says 180,000+ physicians and NPs use its EHR. Arrow is newer.",
          "Live e-prescribing with formulary checking, a patient portal and referral management are in every plan.",
          "RCM as a service for 2.9% of collections, for practices that want billing handled for them. Arrow has no billing service.",
-         "healow TeleVisits for telehealth. Arrow has no video visits yet.",
+         "healow TeleVisits for telehealth. Arrow's video visits aren't on a live two-way video service yet.",
          "healow Genie, an AI contact center that answers patient calls around the clock."],
   sources=[("eClinicalWorks pricing", "https://www.eclinicalworks.com/products-services/pricing/"), ("eClinicalWorks home page", "https://www.eclinicalworks.com/"),
            ("Sunoh.ai on eClinicalWorks", "https://www.eclinicalworks.com/sunoh-ai-medical-scribe-technology-for-clinical-documentation/")],
@@ -70,7 +70,7 @@ dict(slug="nextgen", name="NextGen", group="medical", checked=CHECKED,
   ahead=["NextGen has a long track record with independent practices. Arrow is newer.",
          "ONC-certified EHR with e-prescribing and connections to major labs. Arrow has no lab interfaces yet.",
          "Revenue cycle management with optional expert RCM services. Arrow has no billing service.",
-         "Telehealth visits through the patient portal. Arrow has no video visits yet.",
+         "Telehealth visits through the patient portal. Arrow's video visits aren't on a live two-way video service yet.",
          "NextGen says training and support come with no hidden charges."],
   sources=[("NextGen Office", "https://www.nextgen.com/products-and-services/nextgen-office"), ("NextGen Office Clinical AI", "https://www.nextgen.com/solutions/provider-experience/office-ambient-assist")],
   price_q="NextGen doesn't publish prices for NextGen Office; its page offers a demo and an ROI calculator. Arrow is $149 per practitioner a month for the platform, with revenue cycle management as an optional add-on and voice AI billed by usage."),
@@ -134,7 +134,7 @@ ARROW = dict(
  money=("Y", "Vendor bills, approvals and card spend. Bank feeds not live yet"), ask=("Y", "Ask Anna, from your own records"),
  migrate=("Y", "Our team moves your charts, patients and balances"),
  claims=("X", "Built in, but not connected to a clearinghouse yet"), erx=("X", "Built in with safety checks. Not on Surescripts yet, no EPCS"),
- labs=("X", "Quest and Labcorp are planned"), video=("X", "Telehealth note template only"))
+ labs=("X", "Quest and Labcorp are planned"), video=("P", "Video room with the chart and scribe beside the call. Live two-way video service not connected yet"))
 
 M = {
  "modmed": dict(price=("N", "Quote after a demo"), scribe=("Y", "ModMed Scribe"), phone=("U", "AI scheduling by text"), pay=("Y", "ModMed Pay, text-to-pay links"),

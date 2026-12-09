@@ -5,6 +5,7 @@ Patient messages are scheduling only."""
 import html
 from devices import screen_img
 from brand import word_svg
+import practices
 from content import HEADLINE_LINES, SUBHEAD, HERO_SUB
 
 E = html.escape
@@ -88,7 +89,7 @@ IC = {  # small stroke icons for the app bar in the film
 def ic(n, on=False):
     return f'<i class="ni{" on" if on else ""}"><svg viewBox="0 0 20 20" aria-hidden="true">{IC[n]}</svg></i>'
 
-APPBAR = ('<div class="nw-bar"><span class="nw-logo">a</span><span class="nw-org"><b>Maple Family Health</b><small>Primary care</small></span>'
+APPBAR = ('<div class="nw-bar"><span class="nw-logo">a</span>' + practices.mark("Maple Family Health", "nw-pmk", 26) + '<span class="nw-org"><b>Maple Family Health</b><small>Primary care</small></span>'
           '<span class="nw-ics">' + ic("cal") + ic("doc", True) + ic("ppl") + ic("msg") + ic("grid") + '</span>'
           '<span class="nw-r">' + ic("bell") + '<span class="nw-av">SL</span></span></div>')
 
@@ -440,7 +441,8 @@ def home(pgrid, mess_html, n_spec, faq_html="", stack_html=""):
     # Dec 7: the AI phone agent's sample calls follow the new way grid.
     # Dec 7: "Arrow, feature by feature" (the platform pages' explorer, one feature per product) follows the sample calls.
     # Dec 7: the whole platform list (fullplat.py) sits near the end, after integrations and before the FAQ (moved down at Yaniv's request).
-    from calls import strip as calls
+    from calls import strip as calls, HOME_PICK
+    # Dec 9 (later), Yaniv: only four calls on the home page (calls.HOME_PICK); the AI receptionist page keeps all thirteen.
     # Dec 8, Yaniv: new patient booking is the first (default) sample call on the home page, prescription refill second. Same audio, just reordered.
     # Dec 9, Yaniv: the calls slide sideways on iPhones as you scroll (calls.strip), all thirteen, same order and audio.
     from fullplat import section as fullplat
@@ -463,7 +465,7 @@ def home(pgrid, mess_html, n_spec, faq_html="", stack_html=""):
     # from the hubs switcher and the 36-tool list below.
     # Dec 8 (late night), Yaniv: "move explore the hubs to the bottom of the page", so the hub switcher sits just above the close.
     # Dec 9, Yaniv: the chart, the claim and the conversation is back, straight after the hero (stack_html, built in build.py).
-    return (hp.hero() + stack_html + hp.shared_day() + oldway(mess_html) + calls()
+    return (hp.hero() + stack_html + hp.shared_day() + oldway(mess_html) + calls(pick=HOME_PICK)
             + built_with() + f'<section class="lp lp-fp"><div class="frame">{fullplat(sec="fp")}</div></section>'
             + (faq(faq_html) if faq_html else "") + hp.hubs() + close())
 

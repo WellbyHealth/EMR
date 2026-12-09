@@ -570,6 +570,13 @@ document.querySelectorAll('[data-agents]').forEach(el => {
   };
   c.querySelectorAll('.pc-step button').forEach(b => b.addEventListener('click', () => { k = Math.min(50, Math.max(1, k + +b.dataset.d)); calc(); }));
   calc();
+  // Tap-to-open info tip (works on touch, unlike hover tooltips). Escape closes it.
+  const ib = c.querySelector('.pc-i'), tip = ib && document.getElementById(ib.getAttribute('aria-controls'));
+  if (ib && tip) {
+    const set = o => { ib.setAttribute('aria-expanded', o); tip.hidden = !o; };
+    ib.addEventListener('click', () => set(tip.hidden));
+    ib.addEventListener('keydown', e => { if (e.key === 'Escape') set(false); });
+  }
 })();
 
 // /demo?callback=1 (from "Prefer a call?" on the home page) ticks "Call me back instead"
@@ -1268,3 +1275,18 @@ document.querySelectorAll('[data-agents]').forEach(el => {
     var w=(d-geo.run)/geo.step-LEAD;focus(p<1||w<0?-1:Math.min(items.length-1,Math.floor(w)));}
   addEventListener('scroll',function(){if(!raf)raf=requestAnimationFrame(tick);},{passive:true});
   addEventListener('resize',function(){requestAnimationFrame(measure);});measure();})();
+
+/* Tap to Pay on iPhone (tap.py): the four screens play in turn while the section is on screen; the steps jump to one.
+   With reduced motion nothing plays by itself and the screens switch without animation. */
+[].forEach.call(document.querySelectorAll('[data-tp]'), function(root){
+  var scr = root.querySelector('.tp-scr'), btns = root.querySelectorAll('[data-go]');
+  var HOLD = [2800, 3400, 1600, 3800], cur = +scr.dataset.on, timer = null, touched = false;
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function show(i){ cur = i; scr.dataset.on = i; [].forEach.call(btns, function(b, j){ b.setAttribute('aria-pressed', j === i ? 'true' : 'false'); }); }
+  function tick(){ timer = setTimeout(function(){ show((cur + 1) % 4); tick(); }, HOLD[cur]); }
+  function stop(){ clearTimeout(timer); timer = null; }
+  [].forEach.call(btns, function(b){ b.addEventListener('click', function(){ touched = true; stop(); show(+b.dataset.go); }); });
+  if (reduce || !('IntersectionObserver' in window)) return;
+  show(0);
+  new IntersectionObserver(function(es){ var e = es[0]; if (touched) return; if (e.isIntersecting && !timer) tick(); else if (!e.isIntersecting) stop(); }, { threshold: .4 }).observe(root);
+});
