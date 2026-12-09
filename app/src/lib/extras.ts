@@ -62,7 +62,33 @@ const STOCK: Record<string, [string, string, string, number, number, string][]> 
   "surgery-center": [["Viscoelastic (Healon)", "OR supplies", "syringe", 42, 20, "Johnson & Johnson Vision"], ["Phaco pack", "OR supplies", "kit", 95, 15, "Alcon"], ["Trypan blue", "OR supplies", "syringe", 38, 10, "Alcon"], ["Moxifloxacin intracameral", "Injectables", "mL", 12, 20, "ImprimisRx"]],
 };
 
+// Two sites per sample practice, so multi-location views have something to show.
+const SITES: Record<string, [string, string][]> = {
+  "primary-care": [["Downtown", "Portland, OR"], ["Northside", "Vancouver, WA"]],
+  dermatology: [["Main Street", "Austin, TX"], ["Lakeway", "Lakeway, TX"]],
+  "med-spa": [["Uptown", "Dallas, TX"], ["Plano", "Plano, TX"]],
+  "functional-medicine": [["Boulder", "Boulder, CO"], ["Denver", "Denver, CO"]],
+  veterinary: [["Oak Street", "Sacramento, CA"], ["Midtown", "Sacramento, CA"]],
+  "surgery-center": [["Riverbend ASC", "Columbus, OH"], ["Eastside Clinic", "Columbus, OH"]],
+};
+
+export function addLocations(d: PracticeData): PracticeData {
+  if (d.locations?.length) return d;
+  const sites = SITES[d.specialty] ?? [["Main", ""], ["Second site", ""]];
+  d.locations = sites.map(([name, city], i) => ({ id: `loc${i + 1}`, name, city }));
+  // The first clinician (the owner) and every other one after them anchor the main site; the rest work at the second.
+  d.providers.forEach((p, i) => { p.locationId = d.locations![i % 2 === 0 ? 0 : 1].id; });
+  return d;
+}
+
+/** Clinicians at a site, or everyone when looking at all sites. */
+export const siteProviders = (d: PracticeData, site: string) => (site === "all" ? d.providers : d.providers.filter((p) => p.locationId === site));
+
+/** Location of an appointment: the site of the clinician it's booked with. */
+export const apptLocation = (d: PracticeData, providerId: string) => d.providers.find((p) => p.id === providerId)?.locationId ?? d.locations?.[0]?.id;
+
 export function addExtras(d: PracticeData): PracticeData {
+  addLocations(d);
   const r = rng(`${d.specialty}:extras`);
   const pick = <T,>(a: T[]) => a[Math.floor(r() * a.length)];
   const int = (a: number, b: number) => a + Math.floor(r() * (b - a + 1));

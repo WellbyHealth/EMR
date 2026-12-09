@@ -8,6 +8,15 @@ export interface Provider {
   name: string;
   role: string;
   color: string;
+  /** The location this clinician works from (multi-site practices). */
+  locationId?: string;
+}
+
+/** One site of a practice. Patients, the inbox and billing are shared across sites; schedules and clinicians belong to one. */
+export interface Location {
+  id: string;
+  name: string;
+  city: string;
 }
 
 export interface VisitType {
@@ -310,6 +319,8 @@ export interface PracticeData {
   practice: string;
   kind: PracticeKind;
   providers: Provider[];
+  /** Sites of a multi-location practice. Every practice has at least one. */
+  locations?: Location[];
   visitTypes: VisitType[];
   products: Product[];
   patients: Patient[];
@@ -570,6 +581,8 @@ export interface StaffMember {
   email: string;
   role: Role;
   providerId?: string;
+  /** Sites this person can work in. Missing means every location. */
+  locations?: string[];
   twoStep: boolean;
   status: "active" | "invited" | "removed";
   lastActive?: string;

@@ -43,7 +43,7 @@ body=f"""
 <li><b>The schedule:</b> providers, rooms, visit types, gaps and no-shows.</li>
 <li><b>Every conversation:</b> texts, calls, voicemails, emails and portal messages, threaded under each patient.</li>
 <li><b>The revenue cycle:</b> coverage, codes, claims, denials and patient balances.</li>
-<li><b>The business:</b> vendors, bills, spend and margins by provider and location.</li>
+<li><b>The business:</b> vendors, bills, spend, and revenue by provider and location.</li>
 <li><b>The practice's own rules:</b> templates, visit types, booking rules and who is allowed to see what.</li>
 </ul>
 <p>When those live together, the questions an owner actually wants answered become easy. Which patients owe over $200 and are coming in next week? Which visit types had the most denials last month? Which provider's schedule has gaps on Thursday? No single tool in a typical stack can answer any of them.</p>
@@ -198,7 +198,7 @@ body=f"""
 <p>A cockpit needs live data from the chart, the schedule, the billing system and the bank, in one place. Most practices have those in four systems and a spreadsheet, so the only way to see them together is to export and combine them by hand, which is exactly why the review happens once a month. The fix isn't a better reporting tool on top. It's having the work happen in one system to begin with.</p>
 
 <h2>How Arrow approaches it</h2>
-<p>Arrow's owner view is built on the same record as the chart, the schedule, the inbox and billing. Each morning, Anna, Arrow's AI assistant, prepares a briefing with today's schedule, gaps to fill, balances to collect and claims at risk. Owners can see a live P&L by provider and location, approve bills and track spend against budgets. And they can ask plain-language questions across patients, the schedule, claims, payments and spend, then turn the answer into a task list or a batch of reminders. See <a href="/platform/ops-finance">operations and finance</a>, or <a href="/try">open the owner view in the demo</a>.</p>
+<p>Arrow's owner view is built on the same record as the chart, the schedule, the inbox and billing. Each morning, Anna, Arrow's AI assistant, prepares a briefing with today's schedule, gaps to fill, balances to collect and claims at risk. Owners can see a live P&L, revenue by provider and location, approve bills and track spend against budgets. And they can ask plain-language questions across patients, the schedule, claims, payments and spend, then turn the answer into a task list or a batch of reminders. See <a href="/platform/ops-finance">operations and finance</a>, or <a href="/try">open the owner view in the demo</a>.</p>
 <p>This post is part of a series on McKinsey's AI operating system idea for medical practices. Start with <a href="/blog/what-an-ai-operating-system-means-for-a-medical-clinic">what an AI operating system means for a medical practice</a>.</p>
 
 <h2>Frequently asked questions</h2>
@@ -1241,7 +1241,7 @@ body="""
 </ol>
 
 <h2>Stop building it by hand</h2>
-<p>When charting, billing, messaging and spending live in one system, the dashboard builds itself. Arrow AI shows a live P&L by provider and location, and its AI assistant answers plain-language questions across patients, schedule, claims, payments and spend, like "which visit types had the most denials last month?" See <a href="/platform/ops-finance">operations and finance</a> or <a href="/try">open the owner view in the demo</a>.</p>
+<p>When charting, billing, messaging and spending live in one system, the dashboard builds itself. Arrow AI shows a live P&L, revenue by provider and location, and its AI assistant answers plain-language questions across patients, schedule, claims, payments and spend, like "which visit types had the most denials last month?" See <a href="/platform/ops-finance">operations and finance</a> or <a href="/try">open the owner view in the demo</a>.</p>
 """),
 ]
 

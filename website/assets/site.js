@@ -567,6 +567,7 @@ document.querySelectorAll('[data-agents]').forEach(el => {
     c.querySelector('#pc-n').textContent = k;
     c.querySelector('#pc-tot').textContent = c.querySelector('#pc-sub').textContent = fmt(k * price);
     c.querySelector('#pc-line').textContent = `${fmt(price)} × ${k} clinician${k === 1 ? '' : 's'}`;
+    const pl = c.querySelector('#pc-plan'); if (pl) pl.textContent = k <= 5 ? 'Independent' : 'Multi-site';
   };
   c.querySelectorAll('.pc-step button').forEach(b => b.addEventListener('click', () => { k = Math.min(50, Math.max(1, k + +b.dataset.d)); calc(); }));
   calc();

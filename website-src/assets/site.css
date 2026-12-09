@@ -5082,3 +5082,16 @@ img.acc-mark{background:none;padding:0;object-fit:cover}
 .pc-l .pc-step{align-self:flex-start}
 /* phones: the line items already list migration, onboarding and the BAA, so drop the duplicate list and bring the CTA up */
 @media (max-width:760px){.pc-l .pc-k+.pc-inc,.pc-l .pc-k:has(+.pc-inc){display:none}.pc-l .pc-step{margin-bottom:0}}
+
+/* Pricing plans: Independent, Multi-site, Enterprise */
+.pts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:stretch}
+.pt{position:relative;display:flex;flex-direction:column;padding:28px 28px 24px;border:1px solid var(--ariya-line);border-radius:16px;background:#fff}
+.pt-hi{border-color:var(--ariya-action);box-shadow:0 24px 60px -30px rgba(62,91,216,.45)}
+.pt-tag{position:absolute;top:-12px;left:28px;margin:0;padding:3px 10px;border-radius:999px;background:var(--ariya-action);color:#fff;font-size:12px;font-weight:600}
+.pt h3{margin:0;font-size:22px;font-weight:600;color:#1C2536}
+.pt-who{margin:6px 0 18px;font-size:15px;color:#5B6478;min-height:2.6em}
+.pt-p{margin:0 0 20px;font:600 40px/1 Inter,system-ui,sans-serif;letter-spacing:-.03em;color:#1C2536;font-variant-numeric:tabular-nums}
+.pt-p small{display:block;margin-top:8px;font-size:14px;font-weight:400;letter-spacing:0;color:#6A7186}
+.pt .pc-inc{margin-bottom:24px}
+.pt-b{margin:auto 0 0}.pt-b .lbtn,.pt-b .sx-ghost{width:100%;justify-content:center;min-height:44px}
+@media (max-width:900px){.pts{grid-template-columns:minmax(0,1fr)}.pt-who{min-height:0}}

@@ -1541,3 +1541,13 @@ a, button, summary, label, select, [role="button"], [role="tab"] { -webkit-tap-h
 .pp-top .pr-logo { margin-bottom: 4px }
 .lc-call .pr-logo { box-shadow: 0 6px 20px rgba(0, 0, 0, .35) }
 img.cc-mark { background: none }
+
+/* Location picker in the top bar (multi-site practices): a pill like the search field, 44pt tall touch target. */
+.site-pick { position: relative; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--line2); background: var(--white); color: var(--ink2); font-weight: 500 }
+.site-pick select { border: 0; background: transparent; font: inherit; color: var(--ink); padding: 0 2px; appearance: auto; max-width: 180px; min-height: 40px }
+.site-pick svg { opacity: .6; flex: none }
+.site-pick:focus-within { outline: 2px solid var(--peri, #3E5BD8); outline-offset: 2px }
+@media (max-width: 640px) { .site-pick { padding: 0 8px } .site-pick select { max-width: 112px } }
+.loc-tag { display: inline-flex; align-items: center; gap: 4px; font-size: var(--fs-xs); color: var(--mute) }
+.link-btn { border: 0; background: none; padding: 0; min-height: 32px; font: inherit; color: var(--ink); text-align: left; cursor: pointer; text-decoration: underline; text-decoration-color: var(--line2); text-underline-offset: 3px }
+.link-btn[aria-pressed=true] { color: var(--peri, #3E5BD8) }

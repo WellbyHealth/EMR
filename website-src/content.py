@@ -112,11 +112,11 @@ CATEGORIES = [
         "problem": "Practice owners run finance on spreadsheets, three bank portals and a bookkeeper who sees the numbers a month late.",
         "features": [
             ("Vendor management", "Every vendor, contract, renewal date and price in one place."),
-            ("Procurement and purchase orders", "Request, approve and reorder supplies with budgets per location."),
+            ("Procurement and purchase orders", "Request, approve and reorder supplies, with stock tracked by lot."),
             ("AP and bill pay", "Forward a bill, Arrow reads it, codes it and schedules the payment for approval."),
             ("Bank accounts, connected by Plaid", "Connect your practice's bank accounts through Plaid. Balances and transactions come in on their own, and every deposit is matched to the payout, remit or bill behind it."),
             ("Cards and spend controls", "Corporate cards with limits per person and category, plus budgets, approvals and alerts before spend gets out of hand."),
-            ("Reporting and accounting sync", "Live P&L by provider and location. Sync with QuickBooks and Xero is planned."),
+            ("Reporting and accounting sync", "Live P&L, with revenue by provider and location. Sync with QuickBooks and Xero is planned."),
         ],
         "screen": "spend",
     },
