@@ -53,6 +53,9 @@ INTEGRATIONS = [
 PARTNER_MARKS = {
     "Gusto": '<img class="ig-mark" src="/img/partners/gusto.svg" width="78" height="30" alt="Gusto" loading="lazy">',
     "American Express": '<img class="ig-mark ig-sq" src="/img/partners/amex.svg" width="40" height="40" alt="American Express" loading="lazy">',
+    # Ramp and Brex: each one's own black wordmark (brand/marks/, via Brandfetch), 30px high like Gusto.
+    "Ramp": '<img class="ig-mark" src="/img/partners/ramp.svg" width="113" height="30" alt="Ramp" loading="lazy">',
+    "Brex": '<img class="ig-mark" src="/img/partners/brex.svg" width="114" height="30" alt="Brex" loading="lazy">',
 }
 
 # --------------------------------------------------------------- sample customer stories (clearly illustrative)

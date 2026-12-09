@@ -50,7 +50,6 @@ const P: Record<string, string> = {
   email: "M4 5h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2ZM22 7l-10 7L2 7",
   voicemail: "M6 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM18 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM6 16h12",
   chat: "M8 10h.01M12 10h.01M16 10h.01M21 12a9 9 0 0 1-13.3 7.9L3 21l1.1-4.7A9 9 0 1 1 21 12Z",
-  instagram: "M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5ZM12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM17.5 6.5h.01",
   note: "M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9ZM14 3v6h6M8 13h8M8 17h5",
   layers: "M12 2 2 7l10 5 10-5ZM2 17l10 5 10-5M2 12l10 5 10-5",
   back: "M19 12H5M11 18l-6-6 6-6",
@@ -68,6 +67,9 @@ export function Icon({ name, className = "ico", size }: { name: keyof typeof P |
   // WhatsApp: its official glyph in WhatsApp green (brand/marks/whatsapp/), never redrawn or recolored, at 14px or more.
   // eslint-disable-next-line @next/next/no-img-element
   if (name === "whatsapp") { const s = Math.max(size ?? 18, 14); return <img className={`${className} ico-wa`} src="/partners/whatsapp.svg" width={s} height={s} alt="" aria-hidden="true" />; }
+  // Instagram: its official gradient glyph (brand/marks/instagram/), never redrawn or recolored.
+  // eslint-disable-next-line @next/next/no-img-element
+  if (name === "instagram") { const s = Math.max(size ?? 18, 14); return <img className={`${className} ico-wa`} src="/partners/instagram.svg" width={s} height={s} alt="" aria-hidden="true" />; }
   return (
     <svg className={className} width={size ?? 18} height={size ?? 18} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       <path d={P[name] ?? ""} />
