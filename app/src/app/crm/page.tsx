@@ -58,7 +58,7 @@ export default function Crm() {
 
   return (
     <div className="page stack s16">
-      <PageHead title="Growth & CRM" sub="Run text and email campaigns that bring people back: pick who, write it with AI, schedule it, and see the visits and revenue it brings in. Consent, opt-outs and quiet hours are enforced for you.">
+      <PageHead title="Growth and marketing" sub="Run text and email campaigns that bring people back: pick who, write it with AI, schedule it, and see the visits and revenue it brings in. Consent, opt-outs and quiet hours are enforced for you.">
         <button className="btn cta" onClick={() => start("custom")}>New campaign</button>
       </PageHead>
       <div className="grid g4">

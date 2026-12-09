@@ -106,7 +106,7 @@ function Claims() {
 
   return (
     <div className="page">
-      <PageHead title="Billing & RCM" sub="Eligibility, prior auth, coding, claims, denials, and payment posting, run by Arrow with your team in the loop.">
+      <PageHead title="Billing and claims" sub="Eligibility, prior auth, coding, claims, denials, and payment posting, run by Arrow with your team in the loop.">
         <button className="btn" onClick={payerResponses}>Simulate payer responses</button>
         <button className="btn cta" onClick={batchSubmit} disabled={!data.claims.some((x) => x.status === "ready")}>Submit all ready ({data.claims.filter((x) => x.status === "ready").length})</button>
       </PageHead>

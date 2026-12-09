@@ -232,12 +232,16 @@ E-prescribing plus an integrated supplement and product dispensary with protocol
 
 ## Practice finance, AP and spend management
 
-URL: https://runonarrow.com/platform/ops-finance
+URL: https://runonarrow.com/platform/finance
 
 Run the business side of your practice: vendor bills and AP, cards, banking, purchasing and reporting next to clinical and revenue data.
 
 
-**Does Arrow replace my accounting software?** No. Arrow handles bills, approvals, cards, budgets and reporting next to your clinical and revenue data. Sync with QuickBooks and Xero is on the roadmap.
+**Does Arrow replace my accounting software?** No. Arrow handles bills, approvals, card spend and reporting next to your clinical and revenue data. Sync with QuickBooks and Xero is on the roadmap.
+
+**Does Arrow run payroll?** Not yet. Keep running payroll in your provider. Arrow reads each payroll run, with wages, employer taxes and benefits, into your P&L and cash forecast. The Gusto connection is in testing, and ADP, Rippling and Paychex are planned.
+
+**Which cards can I connect?** Ramp and Brex connect through their APIs, and American Express and bank-issued business cards connect through Plaid with your bank accounts. Each charge comes in with merchant, category and cardholder. These connections are in testing.
 
 **Can I see profit by provider or location?** Yes. The owner view shows revenue and visits by provider and by location side by side, next to the practice's costs and cash.
 
@@ -1340,7 +1344,7 @@ How Arrow AI's notes map to the Guidelines for Effective Use of the EMR hosted b
 
 URL: https://runonarrow.com/integrations
 
-See what's built into Arrow AI and which lab, e-prescribing, clearinghouse, payments, accounting and calendar integrations are planned.
+See what's built into Arrow AI and which lab, e-prescribing, clearinghouse, payments, payroll, card, accounting and calendar integrations are in testing or planned.
 
 
 **What does Arrow AI integrate with today?** Stripe is connected for card payments. The scribe, patient portal, online and AI booking, Zocdoc bookings, supplement dispensary, payment links, reviews and bill pay are built into Arrow AI rather than integrated.
@@ -1350,6 +1354,8 @@ See what's built into Arrow AI and which lab, e-prescribing, clearinghouse, paym
 **Does Arrow AI support Surescripts and EPCS?** Not yet. The Surescripts network and electronic prescribing of controlled substances (EPCS) are on the roadmap and not available today.
 
 **Does Arrow AI sync with QuickBooks or Xero?** Not yet. Journal entries and sync with QuickBooks and Xero are planned.
+
+**Does Arrow AI connect to payroll and business cards?** Arrow AI doesn't run payroll yet. Its Finance module reads payroll runs from Gusto and card transactions from Ramp, Brex, American Express and bank-issued business cards (through Plaid), so the P&L includes payroll and card spend. These connections are in testing. ADP, Rippling and Paychex are planned.
 
 ---
 
@@ -3741,7 +3747,7 @@ Cuts that make patients wait longer on the phone, push clinicians into more admi
 
 ## How Arrow helps
 
-Arrow puts the EHR and scribe, scheduling, patient messaging, billing and practice finances on one record, which replaces a stack of separate subscriptions and the re-keying between them. Bills, cards and spend sit next to collections, so owners can see overhead by category and provider in one place and ask Anna questions such as "what did we spend on software this year?" See Arrow's ops and finance or estimate savings with the ROI calculator.
+Arrow puts the EHR and scribe, scheduling, patient messaging, billing and practice finances on one record, which replaces a stack of separate subscriptions and the re-keying between them. Bills, cards and spend sit next to collections, so owners can see overhead by category and provider in one place and ask Anna questions such as "what did we spend on software this year?" See Arrow's finance tools or estimate savings with the ROI calculator.
 
 ## Frequently asked questions
 

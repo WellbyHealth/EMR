@@ -1477,7 +1477,7 @@ a, button, summary, label, select, [role="button"], [role="tab"] { -webkit-tap-h
 .cal .hd.hd-prov .av { width: 32px; height: 32px }
 .chip .av.sm { margin-left: -4px }
 
-/* Ops & finance: what changed since last month, inside the page (Dec 9) */
+/* Finance: what changed since last month, inside the page (Dec 9) */
 .fin-chg-g { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 }
 .fin-chg-i { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding: 4px 20px 2px }
 .fin-chg-i:first-child { padding-left: 0 } .fin-chg-i:last-child { padding-right: 0 }
@@ -1611,3 +1611,17 @@ img.cc-mark { background: none }
 @media (prefers-reduced-motion: reduce) { .camp-type { transition: none } }
 .grid.g3.camp-kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px }
 @media (max-width: 560px) { .grid.g3.camp-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)) } }
+
+/* Finance: payroll and card connections, and the P&L (Dec 9) */
+.fin-src{display:flex;align-items:center;gap:12px;padding:10px 0;min-height:44px}
+.fin-src + .fin-src{border-top:1px solid var(--line)}
+.fin-src-t{flex:1;min-width:0}
+.fin-src .btn{min-height:36px}
+.fin-logo{flex:none;width:36px;height:36px;border-radius:10px;display:grid;place-items:center;font-weight:700;font-size:15px;color:#fff;background:var(--ariya-ink)}
+.fl-gusto{background:#F45D48}.fl-adp{background:#D0271D}.fl-rippling{background:#502D3C}.fl-paychex{background:#004B8D}
+.fl-ramp{background:#1A1A1A;color:#E4F222}.fl-brex{background:#171717;color:#F46A35}.fl-amex{background:#006FCF}.fl-bank-card{background:#3B4A6B}
+.pnl .pnl-l{padding:7px 0;border-top:1px solid var(--line);font-size:14px}
+.pnl .pnl-l.sub{border-top:0;padding:3px 0 3px 14px;font-size:13px;color:var(--muted, #6b7280)}
+.pnl .pnl-l.tot{font-weight:700;border-top:2px solid var(--ariya-ink);margin-top:6px;padding-top:10px}
+.pnl .num{font-variant-numeric:tabular-nums}
+@media (max-width:640px){.fin-src{flex-wrap:wrap}.fin-src > .row:last-child{width:100%;justify-content:flex-end}}

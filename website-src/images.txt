@@ -5,7 +5,7 @@ clay-ehr https://media.flora.ai/node-inputs/2026/12/2/px7f8y72vp0w6y64bac1g7tfp5
 clay-rcm https://media.flora.ai/node-inputs/2026/12/2/px7f8y72vp0w6y64bac1g7tfp58gtdrb/gen-m178jfrhwy5yyhvaxdts13t46s8kap70-0.png
 clay-crm https://media.flora.ai/node-inputs/2026/12/2/px7f8y72vp0w6y64bac1g7tfp58gtdrb/gen-m173jk5hpsqzva7ytwww1kjq9h8kbcyk-0.png
 clay-dispensing https://media.flora.ai/node-inputs/2026/12/2/px7f8y72vp0w6y64bac1g7tfp58gtdrb/gen-m17ez5bapj70ec53qgw3d42m7n8kbjfk-0.png
-clay-ops-finance https://media.flora.ai/node-inputs/2026/12/2/px7f8y72vp0w6y64bac1g7tfp58gtdrb/gen-m179ksennghzfdfg2f34n7ce0d8kb0vn-0.png
+clay-finance https://media.flora.ai/node-inputs/2026/12/2/px7f8y72vp0w6y64bac1g7tfp58gtdrb/gen-m179ksennghzfdfg2f34n7ce0d8kb0vn-0.png
 clay-ai-assistant https://media.flora.ai/node-inputs/2026/12/2/px7f8y72vp0w6y64bac1g7tfp58gtdrb/gen-m172d7sv0wetqfdh1exb1ee2gx8kaa53-0.png
 clay-hero https://media.flora.ai/node-inputs/2026/12/2/px7f8y72vp0w6y64bac1g7tfp58gtdrb/gen-m175dy5n4xt6t3czqwgwpg35w58kaq2y-0.png
 primary-care https://media.flora.ai/node-inputs/2026/12/2/px7f8y72vp0w6y64bac1g7tfp58gtdrb/gen-m176319zq9zzb5ney59v9x4cd58kbv5d-0.png
