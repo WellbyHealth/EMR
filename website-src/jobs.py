@@ -176,7 +176,7 @@ MODS = {  # module label, icon, link
     "rx": ("E-prescribing", "pill", "/platform/dispensing"), "billing": ("Billing", "dollar", "/platform/rcm"),
     "payments": ("Payments", "dollar", "/platform/rcm"), "crm": ("Patient CRM", "send", "/platform/crm"),
     "schedule": ("Scheduling", "cal", "/platform/crm"), "charting": ("Charting", "pen", "/platform/ehr"),
-    "results": ("Labs and results", "flask", "/platform/ehr"), "inventory": ("Inventory", "list", "/platform/ops-finance"),
+    "results": ("Labs and results", "flask", "/platform/ehr"), "inventory": ("Inventory", "list", "/platform/finance"),
     "portal": ("Patient app", "msg", "/platform/crm"),
 }
 

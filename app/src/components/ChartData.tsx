@@ -170,7 +170,7 @@ export function PreventionRail({ p }: { p: Patient }) {
   }
   return (
     <section>
-      <h2><TIco tone="ok" icon="syringe" size={12} />{p.pet ? "Vaccines & wellness" : "Prevention"}<span className="n">{due.length + (fluMissing ? 1 : 0)} due</span></h2>
+      <h2><TIco tone="ok" icon="syringe" size={12} />{p.pet ? "Vaccines and wellness" : "Prevention"}<span className="n">{due.length + (fluMissing ? 1 : 0)} due</span></h2>
       <ul className="cx-list">
         {fluMissing && <li><span className="grow"><span className="cx-name">Flu shot</span><span className="cx-sub">Not given this season</span></span><button className="cx-mini txt" onClick={giveFlu}>Given</button></li>}
         {due.map((x) => (

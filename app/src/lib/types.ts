@@ -303,6 +303,47 @@ export interface SpendTxn {
   amount: number;
   card: string;
   receipt: boolean;
+  /** The card program or feed it came from (see finconnect.ts). Missing on older sample data. */
+  source?: FinProviderId;
+  /** Who used the card, when the card program says. */
+  cardholder?: string;
+}
+
+/** Payroll providers and card programs Finance can connect to (see finconnect.ts). */
+export type FinProviderId = "gusto" | "adp" | "rippling" | "paychex" | "ramp" | "brex" | "amex" | "bank-card";
+
+/** A connected payroll provider or card program. */
+export interface FinConnection {
+  id: string;
+  provider: FinProviderId;
+  kind: "payroll" | "cards";
+  /** live: synced from the provider's API with keys set on the server. sample: sample data shaped like the provider's. */
+  mode: "live" | "sample";
+  connectedAt: string;
+  syncedAt: string;
+  /** For card feeds through Plaid: the bank and card shown in the list. */
+  detail?: string;
+  error?: string;
+}
+
+/** One payroll run as the payroll provider reports it. Employer cost is what hits the P&L. */
+export interface PayrollRun {
+  id: string;
+  provider: FinProviderId;
+  checkDate: string;
+  periodStart: string;
+  periodEnd: string;
+  /** Gross wages, before employee withholding. */
+  gross: number;
+  employerTaxes: number;
+  /** Employer-paid benefits (health, retirement match). */
+  benefits: number;
+  net: number;
+  headcount: number;
+  status: "processed" | "scheduled";
+  /** Gross wages by role, when the provider reports departments or job titles. */
+  byRole?: { role: string; amount: number }[];
+  source: "sample" | "live";
 }
 
 export interface LabResultLine {
@@ -370,6 +411,10 @@ export interface PracticeData {
   bankTxns?: BankTxn[];
   bankLinks?: BankLink[];
   spend: SpendTxn[];
+  /** Payroll providers and card programs connected in Finance. */
+  finConnections?: FinConnection[];
+  /** Payroll runs from the connected payroll provider. Each also exists as a Payroll bill so cash and the bank feed tie out. */
+  payrollRuns?: PayrollRun[];
   tasks: Task[];
   activity: { at: string; text: string; module: string }[];
   /** Set by the onboarding wizard. */

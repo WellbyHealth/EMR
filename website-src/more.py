@@ -21,9 +21,9 @@ STACK = [
     ("Reviews and email marketing", "Recalls, campaigns and reputation", "crm", 150),
     ("E-prescribing add-on", "eRx and controlled substances", "dispensing", 60),
     ("Supplement dispensary", "A separate store for supplements and products", "dispensing", 0),
-    ("Bill pay and AP", "Paying vendors and approving bills", "ops-finance", 50),
-    ("Cards and expenses", "Corporate cards and receipt tracking", "ops-finance", 0),
-    ("Inventory spreadsheets", "Supplies and product stock", "ops-finance", 0),
+    ("Bill pay and AP", "Paying vendors and approving bills", "finance", 50),
+    ("Cards and expenses", "Corporate cards and receipt tracking", "finance", 0),
+    ("Inventory spreadsheets", "Supplies and product stock", "finance", 0),
     ("Reporting and spreadsheets", "Exports, merges and dashboards", "ai-assistant", 0),
 ]
 
@@ -35,11 +35,13 @@ INTEGRATIONS = [
         ("Ambient AI scribe", "Part of the EHR. No separate tool."), 
         ("Patient portal", "Messages, forms, payments and records."), ("Online and AI booking", "Booking page, voice and chat agents."), ("Zocdoc and booking marketplaces", "Marketplace bookings land on your Arrow calendar."),
         ("Supplement dispensary", "Protocols, checkout and auto-ship."), ("Payments and payment links", "Cards on file, links and Tap to Pay on any phone."), ("Reviews and reputation", "Review requests after the visit, with your rating tracked."),
-        ("Bill pay and cards", "AP, approvals, cards and budgets."), ("Booking API for AI assistants", "Authenticated booking for patients' own AI assistants (preview).")]),
+        ("Bill pay and approvals", "Vendor bills read, coded and approved, with purchase orders."), ("Booking API for AI assistants", "Authenticated booking for patients' own AI assistants (preview).")]),
     ("Labs and diagnostics", "planned", [("Quest Diagnostics", "Orders and results"), ("Labcorp", "Orders and results"), ("Specialty labs", "Functional and specialty panels"), ("Imaging centers", "Orders and reports")]),
     ("Prescribing and pharmacy", "planned", [("Surescripts network", "eRx, refills and medication history"), ("EPCS", "Electronic prescribing of controlled substances"), ("Compounding pharmacies", "Orders and status")]),
     ("Claims and payers", "planned", [("Clearinghouse connectivity", "Claims, eligibility and remittances"), ("Payer portals", "Authorizations and status")]),
-    ("Payments and banking", "planned", [("Stripe", "Card payments and Arrow subscription billing. Practice payouts coming soon", "built"), ("Plaid", "Bank connections: live balances and transactions, matched to payouts, insurance deposits and bills. In testing")]),
+    ("Payments and banking", "planned", [("Stripe", "Card payments and Arrow subscription billing. Practice payouts coming soon", "built"), ("Plaid", "Bank connections: live balances and transactions, matched to payouts, insurance deposits and bills", "testing")]),
+    ("Payroll", "planned", [("Gusto", "Payroll runs with wages, employer taxes and benefits, in your P&L and cash forecast", "testing"), ("ADP RUN", "Payroll runs into your P&L"), ("Rippling", "Payroll runs into your P&L"), ("Paychex Flex", "Payroll runs into your P&L")]),
+    ("Cards and spend", "planned", [("Ramp", "Card transactions with merchant, category, cardholder and receipt", "testing"), ("Brex", "Card transactions from your primary card account", "testing"), ("American Express", "Business card transactions, through Plaid with your bank accounts", "testing"), ("Bank-issued business cards", "Chase, Bank of America, Capital One and others, through Plaid", "testing")]),
     ("Accounting", "planned", [("QuickBooks", "Journal entries and sync"), ("Xero", "Journal entries and sync")]),
     ("Calendars and communication", "planned", [("Google Calendar", "Provider calendar sync"), ("Microsoft 365", "Calendar and email"), ("Fax", "Inbound and outbound eFax")]),
     ("Devices and wearables", "planned", [("Apple Health", "Patient-shared data"), ("Continuous glucose monitors", "Patient-shared data"), ("Smart scales and BP cuffs", "Remote monitoring")]),
@@ -106,7 +108,7 @@ def build(g):
     by = {}
     for n, d, k, _ in STACK: by.setdefault(k, []).append((n, d))
     tiles = "".join(f'<li class="rs-tool" style="--i:{i}"><b>{E(n)}</b><small>{E(d)}</small></li>' for i, (n, d, _, _) in enumerate(STACK))
-    mods = "".join(f'<a class="rs-mod c-{k}" href="/platform/{k}">{g["dot"](k)}<span><b>{E(CAT[k]["name"])}</b><small>Replaces {", ".join(E(n if n.split()[0].isupper() else n[0].lower() + n[1:]) for n, _ in by.get(k, []))}</small></span></a>' for k in ["ehr", "rcm", "crm", "dispensing", "ops-finance", "ai-assistant"])
+    mods = "".join(f'<a class="rs-mod c-{k}" href="/platform/{k}">{g["dot"](k)}<span><b>{E(CAT[k]["name"])}</b><small>Replaces {", ".join(E(n if n.split()[0].isupper() else n[0].lower() + n[1:]) for n, _ in by.get(k, []))}</small></span></a>' for k in ["ehr", "rcm", "crm", "dispensing", "finance", "ai-assistant"])
     body = head(f"Replace your stack with one roof", f"Most practices run {len(STACK)-2} or more separate tools, each with its own login, its own copy of the patient and its own bill. {BRAND} replaces them with one platform and one patient record.", [("Replace your stack", "/replace-your-stack")],
                 '<div class="btn-row"><a class="btn btn-cta" href="/demo">Book a demo</a><a class="btn btn-ghost" href="/roi">Calculate your savings</a></div>') + f'''
 <section class="band"><div class="wrap"><div class="rs">
@@ -191,10 +193,10 @@ def build(g):
     secs = ""
     for name, status, items in INTEGRATIONS:
         badge = '<span class="st built">Built in</span>' if status == "built" else '<span class="st planned">Planned</span>'
-        cell = lambda n, d, st=None: f"<div class=ig-item><b>{E(n)}</b><small>{E(d)}</small>{'<span class=\"st built\">Connected</span>' if st == 'built' else badge}</div>"
+        cell = lambda n, d, st=None: f"<div class=ig-item><b>{E(n)}</b><small>{E(d)}</small>{'<span class=\"st built\">Connected</span>' if st == 'built' else '<span class=\"st testing\">In testing</span>' if st == 'testing' else badge}</div>"
         secs += f'<div class="ig"><h3>{E(name)}</h3><div class="ig-grid">{"".join(cell(*it) for it in items)}</div></div>'
-    body = head("Integrations", f"Most of what other platforms integrate is built into {BRAND}. For everything else, here's what's connected and what's planned.", [("Integrations", "/integrations")]) + f'<section class="band"><div class="wrap">{secs}<p class="note">"Planned" integrations are on our roadmap and are not available yet. The roadmap may change. Third-party names are trademarks of their owners and don\'t imply partnership.</p></div></section>{ctaband()}'
-    page("/integrations", f"EHR integrations: labs, eRx, payments and more | {BRAND}", body, f"See what's built into {BRAND} and which lab, e-prescribing, clearinghouse, payments, accounting and calendar integrations are planned.", crumbs=[("Integrations", "/integrations")], priority=0.6)
+    body = head("Integrations", f"Most of what other platforms integrate is built into {BRAND}. For everything else, here's what's connected and what's planned.", [("Integrations", "/integrations")]) + f'<section class="band"><div class="wrap">{secs}<p class="note">"In testing" connections are built into {BRAND} and being tested with sample and sandbox accounts before practices use them. "Planned" integrations are on our roadmap and are not available yet. The roadmap may change. Third-party names are trademarks of their owners and don\'t imply partnership.</p></div></section>{ctaband()}'
+    page("/integrations", f"EHR integrations: labs, eRx, payments and more | {BRAND}", body, f"See what's built into {BRAND} and which lab, e-prescribing, clearinghouse, payments, payroll, card, accounting and calendar integrations are in testing or planned.", crumbs=[("Integrations", "/integrations")], priority=0.6)
 
 
 def chat_kb(BRAND, CATEGORIES, SPECIALTIES, POSTS):
@@ -210,7 +212,7 @@ def chat_kb(BRAND, CATEGORIES, SPECIALTIES, POSTS):
         (["text", "sms", "inbox", "message", "crm", "marketing", "campaign", "reactivat", "recall", "voicemail"], "Every text, call, voicemail and portal message lands in one inbox, threaded per patient. You can run compliant recall and reactivation campaigns with consent tracked.", [("Patient CRM", "/platform/crm")]),
         (["supplement", "fullscript", "dispens", "protocol", "retail", "product"], "You can send supplement protocols straight from the chart. Patients check out and can get auto-ship, all on the same record. No separate store needed.", [("Prescribing and dispensing", "/platform/dispensing")]),
         (["prescri", "erx", "e-prescrib", "pharmacy", "refill"], "E-prescribing is part of the platform, alongside dispensing, so refills and protocols live on the patient record.", [("Prescribing and dispensing", "/platform/dispensing")]),
-        (["finance", "vendor", "bill pay", "ap", "accounts payable", "card", "expense", "budget", "inventory", "bank"], "The business side runs in the same place: vendor bills and approvals, cards and budgets, inventory and banking, next to your revenue.", [("Ops and finance", "/platform/ops-finance")]),
+        (["finance", "vendor", "bill pay", "ap", "accounts payable", "card", "expense", "budget", "inventory", "bank", "payroll", "gusto", "adp", "rippling", "ramp", "brex", "amex"], "The business side runs in the same place: bank accounts, vendor bills and approvals, card spend and inventory, next to your revenue. Payroll from Gusto and card spend from Ramp, Brex, Amex and bank cards feed the P&L; those connections are in testing, and ADP, Rippling and Paychex are planned.", [("Finance", "/platform/finance")]),
         (["schedul", "book", "appointment", "agent", "receptionist", "phone", "voice", "no-show", "waitlist"], "Agentic scheduling: voice and chat agents answer calls and texts around the clock and book, move or fill visits from the waitlist. Patients' own AI assistants can book through a secure API.", [("AI assistant", "/platform/ai-assistant"), ("Agentic scheduling guide", "/blog/agentic-scheduling-ai-agents-book-appointments")]),
         (["assistant", "ask ariya", "ask anna", "anna", "question", "report", "analytics", "dashboard"], "Ask Anna answers questions across the chart and the money, like who owes over $200 and has a visit next week, and can act on the answer.", [("AI assistant", "/platform/ai-assistant")]),
         (["cash", "membership", "package", "med spa", "medspa", "deposit", "superbill", "self-pay"], "Cash-pay practices get memberships, packages, deposits, retail and superbills in one checkout, with remaining sessions on the patient record.", [("Med spa", "/specialties/med-spa"), ("Cash-pay guide", "/blog/cash-pay-clinic-memberships-packages-dispensing")]),

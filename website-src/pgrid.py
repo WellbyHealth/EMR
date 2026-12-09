@@ -74,7 +74,7 @@ V_RCM = '''<div class="pv pv-rcm"><div class="pv-oh"><b>CLM-2471 · Aetna</b><sp
 <div class="pv-bar"><i></i></div><p class="pv-era">ERA posted · patient owes <b>$35.00</b></p></div>'''
 
 TILES = {"ehr": ("Chart and scribe", "t-ehr", V_EHR, "/platform/ehr"), "inbox": ("Patient inbox", "sms", V_INBOX, "/platform/crm"),
-         "ops": ("Agents and ops", "ask", V_OPS, "/platform/ai-assistant"), "rcm": ("Billing and claims", "claims", V_RCM, "/platform/rcm")}
+         "ops": ("AI agents", "ask", V_OPS, "/platform/ai-assistant"), "rcm": ("Billing and claims", "claims", V_RCM, "/platform/rcm")}
 
 def pgrid(head=None, sec='fsec pgrid-sec', note=True):
     # 8 x 6 grid; the middle 4 x 4 holds the tiles. Each quadrant's 8 outer cells belong to the tile beside them.

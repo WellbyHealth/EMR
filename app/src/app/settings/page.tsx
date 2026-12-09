@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { PageHead } from "@/components/ui";
 import { useStore } from "@/lib/store";
 import { usePlaidStatus } from "@/components/Bank";
+import { useFinStatus } from "@/components/FinConnect";
 
 const ROWS: { area: string; now: string; live: string; needs: string }[] = [
   { area: "AI scribe, Ask Anna, inbox drafts, booking agent", now: "Live Claude calls when an API key is set, canned answers otherwise", live: "Same, with a BAA-covered AI provider and audit logging", needs: "Anthropic or Vercel AI Gateway key; BAA for PHI" },
@@ -16,13 +17,14 @@ const ROWS: { area: string; now: string; live: string; needs: string }[] = [
   { area: "Supplement dispensing", now: "Simulated orders, autoship, margin", live: "Drop-ship catalog with practitioner pricing", needs: "Fullscript or Wellevate partnership, or own fulfillment" },
   { area: "Texts, email, calls, voicemail", now: "Simulated; nothing leaves the app", live: "Two-way SMS, email, VoIP numbers, voice agent", needs: "Twilio (or Telnyx) with 10DLC registration, email domain setup" },
   { area: "Partner booking API", now: "Simulated request and response", live: "Public API with keys, rate limits, and partner terms", needs: "API design review, partner agreements" },
-  { area: "Bank accounts and bank feeds", now: "Plaid: Connect a bank in Ops & finance opens Plaid Link (sandbox) when keys are set, then balances and transactions sync and reconcile against Stripe payouts, insurance deposits and bills. Sample accounts otherwise", live: "Same, on Plaid production, with transactions kept in Arrow's database and a webhook for new transactions", needs: "PLAID_CLIENT_ID and PLAID_SECRET (sandbox) in Vercel; production access from Plaid, then PLAID_ENV=production and ARROW_PLAID_LIVE=true" },
-  { area: "Bill pay and cards", now: "Sample bills and card spend", live: "Bill pay, corporate cards", needs: "Bill pay partner, card program (for example Ramp)" },
+  { area: "Bank accounts and bank feeds", now: "Plaid: Connect a bank in Finance opens Plaid Link (sandbox) when keys are set, then balances and transactions sync and reconcile against Stripe payouts, insurance deposits and bills. Sample accounts otherwise", live: "Same, on Plaid production, with transactions kept in Arrow's database and a webhook for new transactions", needs: "PLAID_CLIENT_ID and PLAID_SECRET (sandbox) in Vercel; production access from Plaid, then PLAID_ENV=production and ARROW_PLAID_LIVE=true" },
+  { area: "Card spend", now: "Finance connects Ramp and Brex through their APIs when keys are set, and Amex and bank-issued business cards through Plaid with the bank accounts (credit accounts in a Plaid connection land in Card spend). Each charge is categorized and flows into the P&L. Sample transactions otherwise", live: "Same, with a daily sync and receipts matched to each charge", needs: "Ramp: RAMP_CLIENT_ID and RAMP_CLIENT_SECRET (scope transactions:read). Brex: BREX_API_TOKEN (transactions.card.readonly). Amex and bank cards: the Plaid keys above" },
+  { area: "Bill pay and Arrow cards", now: "Sample bills with approvals; paying is simulated", live: "Bill pay and Arrow-issued cards", needs: "Bill pay partner and a card issuing program" },
   { area: "Users and security", now: "Team page with roles, invites, two-step sign-in settings and an activity log on sample data; the sign-in screen is a preview and the app does not require a login yet", live: "Enforced sign-in, SSO, passkeys, role permissions on every screen, break-glass access", needs: "Auth provider choice (e.g. WorkOS, Clerk)" },
   { area: "Video visits", now: "Video room uses this device's camera and microphone; the other side is simulated", live: "Two-way encrypted video with a waiting room and a link texted to the patient", needs: "Video provider with a BAA (e.g. Daily, Twilio Video, Zoom Video SDK)" },
   { area: "Faxes", now: "Sample fax inbox and sending", live: "Dedicated fax number, inbound faxes read and matched to charts, outbound referrals", needs: "Fax provider with a BAA (e.g. Documo, Phaxio, SRFax)" },
   { area: "Imaging orders", now: "Simulated orders and reports", live: "Orders sent to imaging centers, reports returned to the chart", needs: "Radiology interfaces (HL7) or a fax workflow per imaging center" },
-  { area: "Payroll", now: "Timesheets, overtime and commissions calculated on sample data; CSV export", live: "Hours and commissions sent straight to payroll", needs: "Payroll partner API (e.g. Gusto, Check)" },
+  { area: "Payroll", now: "Finance reads payroll runs (wages, employer taxes, benefits) from Gusto's API when keys are set, and they flow into the P&L, the cash forecast and the bank feed. ADP RUN, Rippling and Paychex Flex connect with sample payrolls. Timesheets, overtime and commissions export as CSV", live: "Payroll from Gusto, ADP, Rippling and Paychex synced daily, and hours and commissions sent straight to payroll, until Arrow runs payroll itself", needs: "Gusto: GUSTO_ACCESS_TOKEN and GUSTO_COMPANY_UUID (demo first; GUSTO_ENV=production for live), then Gusto's OAuth app review. ADP Marketplace, Rippling and Paychex partner listings" },
 ];
 
 export default function Settings() {
@@ -31,6 +33,7 @@ export default function Settings() {
   const { reset, toast, data } = useStore();
   const [confirmReset, setConfirmReset] = useState(false);
   const plaid = usePlaidStatus();
+  const fin = useFinStatus();
   useEffect(() => {
     fetch("/api/ai").then((r) => r.json()).then(setAi).catch(() => setAi({ live: false, model: null }));
     fetch("/api/stripe").then((r) => r.json()).then(setPay).catch(() => setPay({ mode: "off", reason: "Couldn't reach the payments service." }));
@@ -49,6 +52,10 @@ export default function Settings() {
       <div className="card row sb wrap">
         <div><div className="b">Bank feeds status</div><div className="small muted">{plaid ? plaid.reason : "Checking…"}</div></div>
         <span className={`pill ${plaid && plaid.mode !== "off" ? "ok" : ""}`}>{plaid?.mode === "sandbox" ? "Plaid sandbox" : plaid?.mode === "production" ? "Plaid live" : "Sample banks"}</span>
+      </div>
+      <div className="card row sb wrap">
+        <div><div className="b">Payroll and cards status</div><div className="small muted">{fin ? `Gusto: ${fin.gusto.live ? fin.gusto.reason : "sample payrolls"}. Ramp: ${fin.ramp.live ? "live" : "sample"}. Brex: ${fin.brex.live ? "live" : "sample"}. Amex and bank cards: ${plaid && plaid.mode !== "off" ? "through Plaid" : "sample"}.` : "Checking…"}</div></div>
+        <span className={`pill ${fin && (fin.gusto.live || fin.ramp.live || fin.brex.live) ? "ok" : ""}`}>{fin && (fin.gusto.live || fin.ramp.live || fin.brex.live) ? "Live sources" : "Sample payroll and cards"}</span>
       </div>
       <div className="card row sb wrap">
         <div><div className="b">Sample data</div><div className="small muted">{data.practice} is fictional. Your changes are kept in this browser and roll forward each day. Reset to start the demo fresh.</div></div>

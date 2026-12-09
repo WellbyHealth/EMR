@@ -473,7 +473,7 @@ export function generate(specialty: SpecialtyId): PracticeData {
     };
   });
 
-  // ---------- ops and finance
+  // ---------- finance
   const bills: Bill[] = cfg.vendors.map((v, i) => ({
     id: `BILL-${880 + i}`, vendor: v.vendor, category: v.category, amount: v.amount, due: new Date(today.getTime() + (i * 4 - 2) * DAY).toISOString(),
     status: i < 2 ? "needs approval" : i < 4 ? "scheduled" : "paid", memo: i === 0 ? "Invoice matched to PO-1142; 1 line short-shipped" : v.category === "Rent" ? "Monthly lease, autopay" : "Matched to receiving log", poMatch: i !== 0,
@@ -489,7 +489,7 @@ export function generate(specialty: SpecialtyId): PracticeData {
   const merchants = [["Amazon Business", "Office supplies"], ["Staples", "Office supplies"], ["Uber", "Travel"], ["Google Workspace", "Software"], ["Zoom", "Software"], ["Costco", "Breakroom"], ["Shell", "Travel"], ["Canva", "Marketing"]];
   const spend: SpendTxn[] = Array.from({ length: 12 }, (_, i) => {
     const [m, c] = pick(merchants);
-    return { id: id("tx"), at: daysAgo(i, int(9, 18)), merchant: m, category: c, amount: Math.round((15 + r() * 380) * 100) / 100, card: pick(["Front desk card ··2210", "Dr. card ··8841", "Ops card ··5530"]), receipt: r() < 0.75 };
+    return { id: id("tx"), at: daysAgo(i, int(9, 18)), merchant: m, category: c, amount: Math.round((15 + r() * 380) * 100) / 100, card: pick(["Front desk card ··2210", "Dr. card ··8841", "Practice manager card ··5530"]), receipt: r() < 0.75 };
   });
 
   // ---------- tasks and activity

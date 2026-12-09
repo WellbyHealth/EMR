@@ -1,4 +1,4 @@
-export const metadata = { title: "Growth & CRM" };
+export const metadata = { title: "Growth and marketing" };
 
 export default function Layout({ children }: { children: React.ReactNode }) {
   return children;

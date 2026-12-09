@@ -1,6 +1,7 @@
 // Browser side of bank feeds: Plaid Link, then sync through Arrow's server. The sealed token lives in the practice data.
 import { uid } from "./format";
-import type { BankAccount, BankLink, BankTxn, PracticeData } from "./types";
+import type { BankAccount, BankLink, BankTxn, PracticeData, SpendTxn } from "./types";
+import { categoryFor } from "./bankfeed";
 
 export interface PlaidStatus { mode: "sandbox" | "production" | "off"; reason: string }
 export interface SyncAccount { id: string; name: string; officialName: string | null; mask: string | null; type: string; subtype: string | null; balance: number | null; available: number | null }
@@ -97,6 +98,34 @@ export function applySync(d: PracticeData, linkId: string, r: SyncResult) {
     // Plaid: positive is money out. Arrow: positive is money in.
     return { id: `plaid:${t.id}`, accountId, date: t.date, amount: -t.amount, name: t.name, description: t.description, pfc: t.pfc, pending: t.pending, source: "plaid" };
   };
+  // Business credit cards in the same connection (Amex, Chase Ink and the like) feed Card spend, not cash.
+  const cards = new Map(r.accounts.filter((a) => a.type === "credit").map((a) => [a.id, a]));
+  if (cards.size) {
+    const provider = /american express|amex/i.test(link.institution) ? "amex" : "bank-card";
+    d.finConnections ??= [];
+    const detail = `${link.institution}, ${cards.size} card${cards.size === 1 ? "" : "s"}`;
+    const c = d.finConnections.find((x) => x.provider === provider && x.mode === "live");
+    if (c) { c.syncedAt = link.syncedAt; c.detail = detail; }
+    else {
+      // A live feed replaces the sample one for the same kind of card.
+      d.finConnections = d.finConnections.filter((x) => x.provider !== provider);
+      d.spend = d.spend.filter((x) => x.source !== provider || x.id.startsWith("plaid:"));
+      d.finConnections.push({ id: `fin-${linkId}-${provider}`, provider, kind: "cards", mode: "live", connectedAt: link.syncedAt, syncedAt: link.syncedAt, detail });
+    }
+    const goneCard = new Set(r.removed.map((x) => `plaid:${x}`));
+    d.spend = d.spend.filter((x) => !goneCard.has(x.id));
+    [...r.added, ...r.modified].filter((t) => cards.has(t.accountId)).forEach((t) => {
+      const cat = categoryFor(t.pfc, t.name);
+      // Card payments and transfers are the bank side of the card; they aren't spend.
+      if (cat === "Card payment" || cat === "Transfers" || cat === "Loan payments") return;
+      const card = cards.get(t.accountId)!;
+      const row: SpendTxn = { id: `plaid:${t.id}`, at: `${t.date}T12:00:00`, merchant: t.name, category: cat === "Uncategorized" ? "Other" : cat, amount: t.amount, card: `${acctName(card)} ··${card.mask ?? ""}`, receipt: false, source: provider };
+      const i = d.spend.findIndex((x) => x.id === row.id);
+      if (i >= 0) d.spend[i] = { ...row, receipt: d.spend[i].receipt, cardholder: d.spend[i].cardholder };
+      else d.spend.push(row);
+    });
+    d.spend.sort((a, b) => b.at.localeCompare(a.at));
+  }
   const gone = new Set(r.removed.map((x) => `plaid:${x}`));
   d.bankTxns = d.bankTxns.filter((t) => !gone.has(t.id));
   [...r.added, ...r.modified].forEach((t) => {
@@ -133,4 +162,7 @@ export function dropLink(d: PracticeData, linkId: string) {
   d.accounts = d.accounts.filter((a) => !accs.has(a.id));
   d.bankTxns = (d.bankTxns ?? []).filter((t) => !accs.has(t.accountId));
   d.bankLinks = (d.bankLinks ?? []).filter((l) => l.id !== linkId);
+  const cardFeeds = (d.finConnections ?? []).filter((c) => c.id.startsWith(`fin-${linkId}-`));
+  d.finConnections = (d.finConnections ?? []).filter((c) => !cardFeeds.includes(c));
+  d.spend = d.spend.filter((x) => !(x.id.startsWith("plaid:") && cardFeeds.some((c) => c.provider === x.source)));
 }
