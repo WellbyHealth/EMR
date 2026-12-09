@@ -44,6 +44,8 @@ export interface ChartRecord {
   preventive: Preventive[];
   directives: Directives;
   consents: ConsentRecord[];
+  /** Last time the problem list was reconciled, at a handoff or transfer of care. */
+  problemsReconciled?: { at: string; by: string };
 }
 
 const DAY = 86400000;

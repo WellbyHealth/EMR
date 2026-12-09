@@ -55,7 +55,7 @@ export default function PatientPage({ params }: { params: Promise<{ id: string }
   type Ev = { at: string; icon: string; color: string; title: string; sub: string; href?: string; ai?: boolean; kind: "visits" | "messages" | "billing" | "rx" };
   const events: Ev[] = [
     ...appts.filter((a) => new Date(a.start).getTime() <= Date.now()).map((a) => ({ kind: "visits" as const, at: a.start, icon: "visit", color: "info", title: `${a.type} with ${prov(a.providerId)}`, sub: `${a.status === "no-show" ? "No-show" : "Visit completed"} · booked via ${a.source}` })),
-    ...p.notes.map((n) => ({ kind: "visits" as const, at: n.date, icon: "note", color: "note", title: `Visit note ${n.signed ? "signed" : "draft"}`, sub: n.sections[2]?.body.slice(0, 90) ?? "", ai: n.aiDrafted })),
+    ...p.notes.map((n) => ({ kind: "visits" as const, at: n.date, icon: "note", color: "note", title: `Visit note ${n.signed ? "signed" : n.cosign?.status === "pending" ? "awaiting cosign" : "draft"}`, sub: n.sections[2]?.body.slice(0, 90) ?? "", ai: n.aiDrafted })),
     ...threads.flatMap((t) => t.messages.map((m) => ({ kind: "messages" as const, at: m.at, icon: CHANNEL_ICON[m.channel], color: m.dir === "internal" ? "warn" : "bill", title: `${m.dir === "in" ? "From" : m.dir === "out" ? "To" : "Note by"} ${m.dir === "in" ? m.author : m.dir === "out" ? contactName : m.author} · ${channelLabel(m.channel)}`, sub: m.body.slice(0, 110), href: `/inbox?t=${t.id}`, ai: m.ai }))),
     ...claims.flatMap((c) => c.history.map((h) => ({ kind: "billing" as const, at: h.at, icon: "claim", color: "bill", title: `Claim ${c.id} · ${c.payer}`, sub: h.text, href: `/rcm?c=${c.id}` }))),
     ...pays.map((x) => ({ kind: "billing" as const, at: x.at, icon: "dollar", color: "ok", title: `Payment ${money(x.amount, true)}`, sub: `${x.kind} · ${x.method}` })),
@@ -215,7 +215,7 @@ export default function PatientPage({ params }: { params: Promise<{ id: string }
                       <div className="b">{n.visitType} · {date(n.date, { month: "short", day: "numeric", year: "numeric" })}</div>
                       <div className="tiny muted">{prov(n.providerId)} · {n.codes.join(", ")}</div>
                     </div>
-                    <span className="row">{n.aiDrafted && <AiChip label="AI scribe" />}{n.format && n.format !== "SOAP" && <span className="pill">{n.format}</span>}{n.private && <span className="pill peri"><Icon name="shield" size={12} /> Private</span>}<span className={`pill ${n.signed ? "ok" : "warn"}`}><Icon name={n.signed ? "check" : "clock"} size={12} /> {n.signed ? (n.addenda?.length ? "Signed, addended" : "Signed") : "Not signed"}</span></span>
+                    <span className="row">{n.aiDrafted && <AiChip label="AI scribe" />}{n.format && n.format !== "SOAP" && <span className="pill">{n.format}</span>}{n.private && <span className="pill peri"><Icon name="shield" size={12} /> Private</span>}<span className={`pill ${n.signed ? "ok" : "warn"}`}><Icon name={n.signed ? "check" : "clock"} size={12} /> {n.signed ? (n.addenda?.length ? "Signed, addended" : n.cosign ? "Cosigned" : "Signed") : n.cosign?.status === "pending" ? "Awaiting cosign" : "Not signed"}</span></span>
                   </button>
                   {openNote === n.id && (
                     <div style={{ marginTop: 10 }}>
@@ -224,7 +224,7 @@ export default function PatientPage({ params }: { params: Promise<{ id: string }
                       {(n.addenda ?? []).map((a, k) => <div key={k} className="note-sec addendum"><h4>Addendum · {a.by} · {date(a.at, { month: "short", day: "numeric" })}, {time(a.at)}</h4><p className="small" style={{ whiteSpace: "pre-wrap" }}>{a.text}</p></div>)}
                       {n.signed ? (
                         <div className="stack" style={{ marginTop: 8 }}>
-                          <p className="tiny muted">{n.signedBy ? `${signatureLine(n.signedBy, n.signedAt)}. ` : ""}Signed notes are locked. Corrections go in an addendum.</p>
+                          <p className="tiny muted">{n.signedBy ? `${signatureLine(n.signedBy, n.signedAt)}${n.cosign ? `. Written by ${n.cosign.by}` : ""}. ` : ""}Signed notes are locked. Corrections go in an addendum.</p>
                           <textarea className="in" rows={2} placeholder="Add an addendum" value={addText} onChange={(e) => setAddText(e.target.value)} aria-label="Addendum" />
                           <div><button className="btn sm" disabled={!addText.trim()} onClick={() => addAddendum(n.id)}>Add addendum</button></div>
                         </div>
