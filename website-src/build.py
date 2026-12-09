@@ -7,6 +7,7 @@ import ui
 import brand
 from brand import logo_html, icon_svg, draw_icon, draw_word, FAVICON_SVG, LOGO_SVG, word_svg
 from blog import POSTS
+import seo as _seo; _seo.add_post_faqs(POSTS)  # answer-first FAQs on the older guides
 import blog_art
 import more
 from showcase import showcase, feature_index, stack, layers
@@ -24,6 +25,7 @@ from frontdesk import frontdesk
 from scribes import S as SCRIBES
 from paint import paint
 import fsections as fs
+import seo
 from devices import laptop, tablet, phone, imac, studio, screen, screen_img, land
 
 OUT = sys.argv[1] if len(sys.argv) > 1 else "dist"
@@ -273,6 +275,8 @@ def og_card(path, headline, kicker):
 
 def page(path, title, body, desc=SUBHEAD, ld=None, crumbs=None, image=None, og_type="website", noindex=False, priority=0.6, lastmod=TODAY, content=None):
     url = SITE + (path if path != "/" else "/")
+    if len(title) > 65 and title.endswith(f" | {BRAND}"): title = title[:-len(f" | {BRAND}")]  # keep search titles from being cut off
+    body = seo.add_page_faq(path, body, BRAND, PRICE, len(SPECIALTIES))
     full_desc, desc = " ".join(desc.split()), _clip(desc)
     h1 = re.search(r"<h1[^>]*>(.*?)</h1>", body, re.S)
     if h1:  # keep heading levels in order for screen readers: no jump from h1 straight to h3
@@ -287,6 +291,15 @@ def page(path, title, body, desc=SUBHEAD, ld=None, crumbs=None, image=None, og_t
     if crumbs: blocks.append(crumbs_ld([("Home", "/")] + crumbs))
     f = faq_ld(body)
     if f: blocks.append(f)
+    mod = content_date(path, content or body, lastmod) if not noindex else None
+    if not noindex:
+        seo.record(path, title.rsplit(" | ", 1)[0], full_desc, f)
+        if og_type != "article": blocks.append(seo.webpage_ld(SITE, path, title, full_desc, image, mod, bool(crumbs), BRAND))
+        if path.startswith("/specialties/"):
+            sp = next(x for x in SPECIALTIES if x["slug"] == path.rsplit("/", 1)[1])
+            blocks.insert(0, seo.specialty_ld(app_ld, BRAND, dict(sp, desc=full_desc), SITE))
+        if path == "/specialties": blocks.append(seo.itemlist_ld(SITE, f"Specialties {BRAND} supports", [(x["name"], f"/specialties/{x['slug']}") for x in SPECIALTIES]))
+    blocks = [b for b in blocks if b]
     ldtags = "".join(f'<script type="application/ld+json">{json.dumps(b, ensure_ascii=False).replace("</", "<\\/")}</script>' for b in blocks)
     robots = '<meta name="robots" content="noindex,follow">' if noindex else '<meta name="robots" content="index,follow,max-image-preview:large">'
     doc = f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -306,7 +319,7 @@ def page(path, title, body, desc=SUBHEAD, ld=None, crumbs=None, image=None, og_t
         doc = doc.replace('<a class="signin" href="/trial">', f'<a class="signin" href="{E(APP_DEMO_URL)}">')
     open(fp, "w").write(doc)
     if not noindex:
-        PAGES.append((path, content_date(path, content or body, lastmod), priority))
+        PAGES.append((path, mod, priority))
         PAGE_META[path] = (title.rsplit(" | ", 1)[0] if path != "/" else BRAND, full_desc)
 
 # ------------------------------------------------------------------ blocks
@@ -495,7 +508,7 @@ def category(c):
 {cat_guides(slug)}<section class="sx-sec sx-faq"><h2>{E(name)} questions</h2><div class="faq">{faq}</div></section>
 {ctaband(CAT_CLOSE[slug], art="platform")}'''
     t, d = CAT_SEO[slug]
-    page(f"/platform/{slug}", f"{t} | {BRAND}", body, d, ld=[app_ld(f"{BRAND} {name}", d, f"/platform/{slug}", [f[0] for f in c["features"]], t)],
+    page(f"/platform/{slug}", f"{t} | {BRAND}", body, d, ld=[app_ld(f"{BRAND} {name.removeprefix('AI ') if BRAND.endswith(' AI') else name}", d, f"/platform/{slug}", [f[0] for f in c["features"]], t)],
          crumbs=[("Platform", "/platform"), (name, f"/platform/{slug}")], priority=0.9)
 
 def cat_story(c):
@@ -513,7 +526,9 @@ def cat_guides(slug):
     """Blog guides about this product, so each product page links to its long-form reading."""
     ps = sorted((p for p in POSTS if slug in p["related"]), key=lambda p: p["related"].index(slug))[:3]
     if not ps: return ""
-    return f'<section class="sx-sec"><div class="sx-head"><h2>Guides</h2></div><div class="pgrid">{"".join(post_card(p) for p in ps)}</div></section>'
+    more_ps = sorted((p for p in POSTS if slug in p["related"] and p not in ps), key=lambda p: p["date"], reverse=True)[:5]
+    more_ps = f'<div class="chips" style="margin-top:24px">{"".join(f"<a class=\"chip\" href=\"/blog/{p['slug']}\">{E(p['title'])}</a>" for p in more_ps)}<a class="chip more" href="/blog">All guides</a></div>' if more_ps else ""
+    return f'<section class="sx-sec"><div class="sx-head"><h2>Guides</h2></div><div class="pgrid">{"".join(post_card(p) for p in ps)}</div>{more_ps}</section>'
 
 def receptionist_page():
     import calls
@@ -956,9 +971,11 @@ def seo_files():
     urls = "".join(f"<url><loc>{SITE}{p if p != '/' else '/'}</loc><lastmod>{m}</lastmod><priority>{pr:.1f}</priority></url>" for p, m, pr in PAGES)
     open(os.path.join(OUT, "sitemap.xml"), "w").write(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n')
     # Search engines and AI answer engines (ChatGPT, Claude, Perplexity, Gemini, Apple) are all welcome; only the form API is off limits.
-    ai = ["GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "Claude-User", "PerplexityBot", "Perplexity-User", "Google-Extended", "Applebot-Extended", "Bingbot", "Googlebot"]
+    ai = ["GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "Claude-User", "PerplexityBot", "Perplexity-User", "Google-Extended", "Applebot", "Applebot-Extended", "Bingbot", "Googlebot",
+          "DuckAssistBot", "Amazonbot", "meta-externalagent", "MistralAI-User", "CCBot", "cohere-ai"]
     open(os.path.join(OUT, "robots.txt"), "w").write("User-agent: *\nAllow: /\nDisallow: /api/\n\n" + "".join(f"User-agent: {a}\n" for a in ai) + f"Allow: /\nDisallow: /api/\n\nSitemap: {SITE}/sitemap.xml\n")
     llms_txt()
+    seo.llms_full(OUT, SITE, BRAND, f"{BRAND} (formerly ARIYA) is {TAGLINE[0].lower() + TAGLINE[1:]}", PAGES, POSTS)
     items = "".join(f"<item><title>{E(p['title'])}</title><link>{SITE}/blog/{p['slug']}</link><guid>{SITE}/blog/{p['slug']}</guid><pubDate>{datetime.date.fromisoformat(p['date']).strftime('%a, %d %b %Y')} 09:00:00 +0000</pubDate><description>{E(p['desc'])}</description></item>" for p in sorted(POSTS, key=lambda p: p["date"], reverse=True))
     os.makedirs(os.path.join(OUT, "blog"), exist_ok=True)
     open(os.path.join(OUT, "blog", "rss.xml"), "w").write(f'<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>{BRAND} blog</title><link>{SITE}/blog</link><description>Guides for running a modern medical practice.</description><language>en-us</language>{items}</channel></rss>\n')
