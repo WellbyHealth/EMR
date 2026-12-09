@@ -672,14 +672,18 @@ def trial_page():
 
 PRICE = 149
 CHK = lp.si("check", "ok")
-INCLUDED = [("AI EHR and ambient scribe", "pen", "note"), ("Patient CRM and inbox", "msg", "info"), ("Patient portal and online booking", "person", "blue"),
-            ("Prescribing and dispensing", "pill", "med"), ("Ops and finance", "bank", "ok"), ("AI assistant and chat agents", "spark", "blue")]
+INCLUDED = [("AI EHR and ambient scribe", "pen", "note", "Notes drafted while you talk. You review and sign."),
+            ("Patient CRM and inbox", "msg", "info", "Calls, texts and portal messages in one inbox, per patient."),
+            ("Patient portal and online booking", "person", "blue", "Patients book and message you without a phone call."),
+            ("Prescribing and dispensing", "pill", "med", "Prescribe from the chart and dispense from the same record."),
+            ("Ops and finance", "bank", "ok", "Vendor bills, cards and budgets next to every visit."),
+            ("AI assistant and chat agents", "spark", "blue", "Text and chat agents answer and book. You approve what they draft.")]
 REPLACES = [("EHR and scribe", "pen", "note"), ("Billing and clearinghouse", "dollar", "bill"), ("Texting and phones", "msg", "info"), ("Online booking", "cal", "blue"),
             ("Patient portal", "person", "blue"), ("E-prescribing", "pill", "med"), ("Bill pay and cards", "bank", "ok"), ("Reporting", "pct", "ok")]
 
 def pricing_page():
     inc = "".join(f'<li>{CHK}{t}</li>' for t in ["Free data migration", "Onboarding and training for every role", "A signed BAA with every workspace", "14-day free trial"])
-    areas = "".join(f'<div class="rp">{lp.si(i, t + " tile")}<b>{E(n)}</b></div>' for n, i, t in INCLUDED)
+    areas = "".join(f'<div class="rp rp-d">{lp.si(i, t + " tile")}<span><b>{E(n)}</b><small>{E(d)}</small></span></div>' for n, i, t, d in INCLUDED)
     rep = "".join(f'<div class="rp">{lp.si(i, t + " tile")}<b>{E(n)}</b></div>' for n, i, t in REPLACES)
     body = f'''
 <section class="sx-hero"><div class="sx-hc">
@@ -687,20 +691,20 @@ def pricing_page():
 <h1 class="sx-h1">${PRICE} per practitioner, per month</h1>
 <p class="sx-sub">One price for the AI operating system for your practice, instead of a dozen separate subscriptions. Billing and the AI receptionist are optional add-ons.</p></div>
 <div class="pc" id="calc" data-price="{PRICE}">
-<div class="pc-l"><p class="pc-k">Practitioners</p><div class="pc-step"><button type="button" data-d="-1" aria-label="Fewer practitioners">−</button><output id="pc-n" aria-live="polite">1</output><button type="button" data-d="1" aria-label="More practitioners">+</button></div>
-<p class="pc-k">Every workspace gets</p><ul class="pc-inc">{inc}</ul></div>
+<div class="pc-l"><p class="pc-k">Practitioners <button type="button" class="pc-i" aria-expanded="false" aria-controls="pc-tip"><span aria-hidden="true">i</span><span class="sr">Who counts as a practitioner?</span></button></p><p class="pc-tip" id="pc-tip" hidden>Each clinician who sees patients and signs notes in {BRAND}.</p><div class="pc-step"><button type="button" data-d="-1" aria-label="Fewer practitioners">−</button><output id="pc-n" aria-live="polite">1</output><button type="button" data-d="1" aria-label="More practitioners">+</button></div>
+<p class="pc-k">Every workspace gets</p><ul class="pc-inc">{inc}</ul><p class="pc-roi">Paying for a stack of tools today? <a href="/roi">Compare in the ROI calculator</a>.</p></div>
 <div class="pc-r"><p class="pc-k">Monthly total</p><p class="pc-tot"><span id="pc-tot">${PRICE:,}</span><small>/mo</small></p>
 <dl class="pc-li"><dt id="pc-line">${PRICE} × 1 practitioner</dt><dd id="pc-sub">${PRICE:,}</dd><dt>Data migration</dt><dd>$0</dd><dt>Onboarding and training</dt><dd>$0</dd><dt>Signed BAA</dt><dd>Included</dd><dt>Add-on: Billing (RCM)</dt><dd>Ask us</dd><dt>Add-on: AI receptionist</dt><dd>By usage</dd></dl>
 <p class="sx-btns pc-b"><a class="lbtn" href="/demo">Book a demo{lp.ARROW}</a><a class="sx-ghost" href="/trial">Start 14-day free trial</a></p>
-<p class="pc-note">Two optional add-ons: billing and revenue cycle management, priced on request, and the AI receptionist, billed by usage in credits. Payment processing is billed separately.</p><p class="pc-stripe"><img src="/assets/powered-by-stripe.svg" width="120" height="27" alt="Powered by Stripe"><span>Subscriptions and patient payments run on Stripe.</span></p></div></div></section>
+<p class="pc-note">No setup fees. Nothing is charged during the 14&#8209;day trial. Card processing is billed separately, per transaction.</p><ul class="pc-trust" aria-label="Trust and security"><li>{CHK}HIPAA compliant</li><li>{CHK}Signed BAA</li><li><img src="/assets/powered-by-stripe.svg" width="104" height="23" alt="Powered by Stripe"></li></ul></div></div></section>
 <section class="sx-sec"><div class="sx-head"><h2>What the ${PRICE} covers</h2><p>One plan. Every part of Arrow works on the same patient record.</p></div><div class="rps rps3">{areas}</div><p class="pc-x">{lp.si("dollar", "bill tile")}<span><b>Billing add-on, priced on request.</b> Revenue cycle management, including claims and billing, is an optional add-on on top of the ${PRICE}. Ask us for pricing.</span></p><p class="pc-x">{lp.si("vm", "info tile")}<span><b>AI receptionist add-on, priced by usage.</b> Anna, the voice agent that answers and places phone calls, uses credits, billed by usage on top of the ${PRICE}.</span></p></section>
 <section class="sx-sec"><div class="sx-head"><h2>One bill instead of these</h2><p>Add up what you pay for these today, then compare. <a href="/roi">Use the calculator</a>.</p></div><div class="rps">{rep}</div></section>
 <section class="sx-sec sx-faq"><h2>Pricing questions</h2><div class="faq">
 <details><summary>Who counts as a practitioner?</summary><p>Each clinician who sees patients and signs notes in {BRAND}.</p></details>
-<details><summary>Is {BRAND} HIPAA compliant?</summary><p>Yes. {BRAND} is live and HIPAA compliant. We sign a BAA with every practice, and every workspace gets encrypted HIPAA-eligible hosting, role-based access with audit logs, and two-step sign-in.</p></details>
+<details><summary>Are there any hidden fees?</summary><p>No. There are no setup, migration or onboarding fees. Beyond the ${PRICE} per practitioner, you only pay for what you choose to add: the billing and revenue cycle management add-on, priced on request, voice AI credits, billed by usage, and card processing, billed per transaction through Stripe. See <a href="/platform/payments">patient payments</a>.</p></details>
+<details><summary>What happens after the free trial?</summary><p>You add a card to start, and nothing is charged until day 15. Cancel any time before then and you pay nothing.</p></details>
 <details><summary>How does the free data migration work?</summary><p>Our team exports your patients, charts, documents, balances and appointments from your current systems, maps them and imports them before go-live. There is no charge.</p></details>
-<details><summary>How is revenue cycle management billed?</summary><p>Revenue cycle management, including claims and billing, isn't part of the ${PRICE}. It is an optional add-on. Ask us for pricing.</p></details>
-<details><summary>How do payments and processing work?</summary><p>Patient payments, claims and vendor payments run through {BRAND}. Card payments are powered by Stripe, and card processing is billed separately, per transaction. See <a href="/platform/payments">patient payments</a>.</p></details>
+<details><summary>Is {BRAND} HIPAA compliant?</summary><p>Yes. {BRAND} is live and HIPAA compliant. We sign a BAA with every practice, and every workspace gets encrypted HIPAA-eligible hosting, role-based access with audit logs, and two-step sign-in.</p></details>
 <details><summary>Do I pay extra for the AI?</summary><p>Only for voice AI. The ambient scribe, AI coding suggestions, the assistant and the text and chat agents are part of the ${PRICE}. The voice agent that answers and places phone calls uses credits, billed by usage.</p></details>
 <details><summary>{E(HOME_FAQ[-1][0])}</summary><p>{E(HOME_FAQ[-1][1])}</p></details>
 </div></section>{ctaband("See what Arrow would cost your practice.")}'''
