@@ -94,13 +94,14 @@ TOOLS = {
  "ops": [
   ("Ask Anna", "Ask about patients and money, then let Anna act.", "ask", "/platform/ai-assistant", False),
   ("Morning briefing", "Today's gaps, balances and claims at risk.", "sun", "/platform/ai-assistant", False),
-  ("Owner view", "Revenue, A/R and margins on one screen.", "owner", "/platform/ops-finance", False),
-  ("Vendor bills", "Read, coded and approved next to your revenue.", "bill", "/platform/ops-finance", False),
-  ("Practice cards", "Card spend tracked by person and category.", "card", "/platform/ops-finance", False),
+  ("Owner view", "Revenue, A/R and margins on one screen.", "owner", "/platform/finance", False),
+  ("Vendor bills", "Read, coded and approved next to your revenue.", "bill", "/platform/finance", False),
+  ("Card spend", "Ramp, Brex, Amex and bank cards by person and category.", "card", "/platform/finance", True),
+  ("Payroll connection", "Payroll from Gusto in your P&L. ADP and Rippling next.", "sync", "/platform/finance", True),
   ("Stock and lots", "On-site inventory with lots and expiry dates.", "inventory", "/platform/dispensing", False),
-  ("Purchase orders", "Reorders suggested when stock runs low.", "po", "/platform/ops-finance", False),
-  ("Accounting sync", "QuickBooks and Xero, kept up to date.", "sync", "/platform/ops-finance", True),
-  ("Team and timesheets", "Roles, two-step sign-in, hours, overtime and commissions.", "team", "/platform/ops-finance", False),
+  ("Purchase orders", "Reorders suggested when stock runs low.", "po", "/platform/finance", False),
+  ("Accounting sync", "QuickBooks and Xero, kept up to date.", "sync", "/platform/finance", True),
+  ("Team and timesheets", "Roles, two-step sign-in, hours, overtime and commissions.", "team", "/platform/finance", False),
  ],
 }
 

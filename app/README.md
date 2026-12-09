@@ -10,7 +10,7 @@ The working ARIYA platform prototype: one app for the whole practice. Runs entir
 - **Billing & RCM** (insurance practices): eligibility, prior auth, scrubbed claims, denials with AI fixes and appeal letters, ERA posting. **Payments** (cash and vet): card on file, memberships, balances, text-to-pay
 - **Growth & CRM**: smart segments, AI-written compliant campaigns, attribution
 - **Rx & dispensary**: e-prescribing with safety checks, product recommendations, autoship
-- **Ops & finance**: bank accounts, bills (AP) with PO matching, card spend, purchasing
+- **Finance**: bank accounts, payroll from the payroll provider, card spend from card programs, bills (AP) with PO matching, purchasing, and a P&L with payroll and cards broken out
 - **Ask ARIYA** (⌘J): chat over all practice data
 - **Integrations**: what is simulated today and what each piece needs to go live
 
@@ -45,8 +45,19 @@ The product, the $249 monthly price (lookup key `arrow_practitioner_monthly`) an
 
 Local webhook testing: `stripe listen --forward-to localhost:3000/api/billing/webhook`.
 
+## Payroll and cards
+Until Arrow runs payroll and issues cards itself, Finance reads them from the practice's providers. Payroll runs (wages, employer taxes, benefits) and card transactions feed the P&L, the owner view and the cash forecast. Each payroll run is also a Payroll bill, so it ties out to the transfer to the payroll account in the bank feed. Code: `src/lib/finconnect.ts`, `src/lib/finconnect-server.ts`, `src/app/api/finance/*`, `src/components/FinConnect.tsx`.
+
+- **Gusto** (payroll): `GUSTO_ACCESS_TOKEN` and `GUSTO_COMPANY_UUID`. Uses Gusto's demo environment unless `GUSTO_ENV=production`. Optional `GUSTO_API_VERSION`. Access tokens are short-lived; production needs Gusto's OAuth flow with refresh tokens stored server side.
+- **Ramp** (cards): `RAMP_CLIENT_ID` and `RAMP_CLIENT_SECRET` (client credentials, scope `transactions:read`). `RAMP_API_BASE` overrides `https://api.ramp.com`.
+- **Brex** (cards): `BREX_API_TOKEN` with `transactions.card.readonly`. `BREX_API_BASE` overrides `https://api.brex.com`.
+- **Amex and bank-issued business cards**: through Plaid with the bank accounts. Credit accounts in a Plaid connection land in Card spend instead of cash.
+- **ADP RUN, Rippling, Paychex Flex**: sample payrolls until Arrow's partner listings are live.
+
+Without keys, each provider connects with sample data shaped like its own, labeled Sample data. The live adapters follow each provider's published API and haven't yet run against a real account.
+
 ## Bank feeds (Plaid)
-Ops & finance connects the practice's bank accounts through Plaid: **Connect a bank** opens Plaid Link, the server swaps the public token for an access token, and **Sync** pulls balances (`/accounts/balance/get`) and transactions (`/transactions/sync`, cursor based). Every statement line is then reconciled in the browser against what Arrow already knows: Stripe payouts of patient payments (net of fees), insurance EFTs against posted ERAs, bills, the card statement and transfers between the practice's own accounts. Anything that doesn't tie out goes to **Needs review**. Code: `src/lib/plaid-server.ts`, `src/app/api/plaid/*`, `src/lib/bankfeed.ts`, `src/lib/bank-client.ts`, `src/components/Bank.tsx`.
+Finance connects the practice's bank accounts through Plaid: **Connect a bank** opens Plaid Link, the server swaps the public token for an access token, and **Sync** pulls balances (`/accounts/balance/get`) and transactions (`/transactions/sync`, cursor based). Every statement line is then reconciled in the browser against what Arrow already knows: Stripe payouts of patient payments (net of fees), insurance EFTs against posted ERAs, bills, the card statement and transfers between the practice's own accounts. Anything that doesn't tie out goes to **Needs review**. Code: `src/lib/plaid-server.ts`, `src/app/api/plaid/*`, `src/lib/bankfeed.ts`, `src/lib/bank-client.ts`, `src/components/Bank.tsx`.
 
 Env vars (set in Vercel, never in code):
 - `PLAID_CLIENT_ID` and `PLAID_SECRET`: from the Plaid dashboard (Developers, Keys). Use the **sandbox** secret first. In Link, pick any bank and sign in with `user_good` / `pass_good`.
