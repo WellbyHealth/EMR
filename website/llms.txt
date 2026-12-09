@@ -90,7 +90,7 @@ Arrow AI (formerly ARIYA) is the AI operating system for independent medical pra
 
 ## Comparisons
 
-- [Arrow AI vs ModMed, athenahealth, Epic and more](https://runonarrow.com/versus): Arrow AI compared with ModMed, athenahealth, eClinicalWorks, Epic, NextGen, Tebra, DrChrono, Elation Health, Practice Fusion, Jane, SimplePractice, Practice Better and SIS: price, AI scribe, AI receptionist and billing, from each vendor's own pages.
+- [Arrow AI vs ModMed, athenahealth, Epic and other EHRs](https://runonarrow.com/versus): Arrow AI compared with ModMed, athenahealth, eClinicalWorks, Epic, NextGen, Tebra, DrChrono, Elation Health, Practice Fusion, Jane, SimplePractice, Practice Better and SIS: price, AI scribe, AI receptionist and billing, from each vendor's own pages.
 - [Arrow AI vs ModMed: the ModMed alternative](https://runonarrow.com/versus/modmed): Arrow AI vs ModMed: price, AI scribe, AI receptionist, payments and billing side by side, from ModMed's own pages. Plus where ModMed is ahead today.
 - [Arrow AI vs athenahealth: the athenahealth alternative](https://runonarrow.com/versus/athenahealth): Arrow AI vs athenahealth: price, AI scribe, AI receptionist, payments and billing side by side, from athenahealth's own pages. Plus where athenahealth is ahead today.
 - [Arrow AI vs eClinicalWorks: the eClinicalWorks alternative](https://runonarrow.com/versus/eclinicalworks): Arrow AI vs eClinicalWorks: price, AI scribe, AI receptionist, payments and billing side by side, from eClinicalWorks's own pages. Plus where eClinicalWorks is ahead today.
@@ -140,5 +140,6 @@ Arrow AI (formerly ARIYA) is the AI operating system for independent medical pra
 
 ## Optional
 
+- [Full site content](https://runonarrow.com/llms-full.txt): every page's summary and Q&A, and the full text of every guide, in one Markdown file
 - [Blog RSS feed](https://runonarrow.com/blog/rss.xml)
 - [Sitemap](https://runonarrow.com/sitemap.xml)
