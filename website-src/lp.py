@@ -230,34 +230,45 @@ def hero_tour(headline):
 <button type="button" class="hf-pp" aria-label="Pause the product tour"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="pa" d="M5 3.5v9M11 3.5v9"/><path class="pl" d="M5 3l8 5-8 5z"/></svg></button></div>
 </div></section>'''
 
-# Old way vs Arrow (Dec 8, Yaniv: "find a better way to display this"). Replaces the small screenshot in a pale box
-# and its slider with a full-width before/after wipe: the old-way collage and the Arrow Today screen fill the same
-# frame, and a divider you drag (or arrow-key) reveals one over the other. Three outcomes underneath say what changed.
-VS_OUT = [("14 logins, 14 bills", "One login, one bill", "for the whole team"),
-          ("5 copies of each patient", "One record", "from first call to final payment"),
-          ("Re-keyed by hand", "Nothing typed twice", "the note becomes the claim")]
+# Home "From a dozen vendors to one system" (Dec 9, Yaniv: "modernize this section"). App-icon tiles for the tools a
+# practice pays for today, each with its typical monthly cost (the ROI calculator's numbers, more.STACK). A segmented
+# control (and, once, scrolling it into view) folds every tile into the Arrow icon while the three numbers change.
+# With reduced motion nothing plays by itself and the switch is a plain crossfade.
+VX_TOOLS = [  # (name, typical $/month from more.STACK, tile colour, glyph)
+    ("EHR", 450, "#9DB4FA", '<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h4"/>'),
+    ("AI scribe", 300, "#F7B6D2", '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/>'),
+    ("Scheduling", 200, "#CDBDF6", '<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>'),
+    ("Clearinghouse", 100, "#AFC6FB", '<path d="M5 8h13l-3-3M19 16H6l3 3"/>'),
+    ("Card payments", 80, "#A9D69B", '<rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18M7 15h3"/>'),
+    ("Texting", 150, "#F8C2A2", '<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/>'),
+    ("Phones", 120, "#F3DE74", '<path d="M6 3h3l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 4 5a2 2 0 0 1 2-2z"/>'),
+    ("Online booking", 80, "#CAF1FE", '<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 15l2 2 4-4"/>'),
+    ("Intake forms", 60, "#DDE5FD", '<rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4V3h6v1M9 10h6M9 14h6M9 18h3"/>'),
+    ("Reviews", 150, "#F7B6D2", '<path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/>'),
+    ("E\u2011prescribing", 60, "#CDBDF6", '<rect x="4" y="9" width="16" height="6" rx="3" transform="rotate(-45 12 12)"/><path d="M9.5 9.5l5 5"/>'),
+    ("Bill pay", 50, "#F8C2A2", '<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h3"/>'),
+]
 
 def oldway(mess_html=None):
-    from mess import collage
-    from devices import KIND, SHOTS_V
-    w, h, ws = KIND["mob"]
-    mob = ", ".join(f"/img/app/today-mob-{x}.webp?v={SHOTS_V} {x}w" for x in ws)
-    shot = (f'<picture><source media="(max-width: 600px)" srcset="{mob}" sizes="92vw" width="{w}" height="{h}">'
-            + screen_img("today", "web", "(max-width: 1240px) 96vw, 1200px") + '</picture>')
-    chev = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 7 4.5 12l5 5M14.5 7l5 5-5 5"/></svg>'
-    outs = "".join(f'<li><s>{E(a)}</s><b>{E(b)}</b><small>{E(c)}</small></li>' for a, b, c in VS_OUT)
+    from brand import icon_svg
+    n = len(VX_TOOLS); total = sum(c for _, c, _, _ in VX_TOOLS)
+    tiles = "".join(
+        f'<li class="vx-t" style="--c:{col};--i:{i}"><span class="vx-ic"><svg viewBox="0 0 24 24" aria-hidden="true">{g}</svg></span>'
+        f'<b>{E(name)}</b><small>${cost}/mo</small></li>' for i, (name, cost, col, g) in enumerate(VX_TOOLS))
+    stats = [("Vendors and bills", str(n), "1"), ("Logins to manage", str(n), "1"),
+             ("Software each month", f"${total:,}<small>/mo</small>", "$249<small>/clinician</small>")]
+    st = "".join(f'<div class="vx-s"><dt>{E(k)}</dt><dd><span class="vx-a">{a}</span><span class="vx-b">{b}</span></dd></div>' for k, a, b in stats)
     return f'''<section class="lp lp-vs"><div class="frame">
 <div class="vs-head hq-top"><h2 class="vs-h">From a dozen vendors to one system</h2>
-<div class="hq-side"><p class="hq-cat">The old way, then Arrow</p><p class="hq-sub">An old desktop EHR, a payer portal, the fax tray, spreadsheets and a phone that never stops, each with its own login and its own monthly bill. Drag across to see the same practice on Arrow.</p></div></div>
-<div class="vs" data-vs style="--vx:50">
-<p class="vs-tags" aria-hidden="true"><span class="vs-tag a">The old way</span><span class="vs-tag b">With Arrow</span></p>
-<div class="vs-stage">
-<div class="vs-old cl-stage mx-stage" aria-hidden="true">{collage()}</div>
-<div class="vs-new">{shot}</div>
-<div class="vs-bar" aria-hidden="true"><span class="vs-knob">{chev}</span></div>
-<input class="vs-in" type="range" min="0" max="100" step="1" value="50" aria-label="Compare the old way with Arrow" aria-valuetext="Half the old way, half Arrow">
+<div class="hq-side"><p class="hq-cat">The old way, then Arrow</p><p class="hq-sub">An EHR, a scribe, a clearinghouse, texting, phones and booking, each with its own login, its own copy of the patient and its own monthly bill. Arrow runs all of it on one record.</p></div></div>
+<div class="vx" data-vx data-on="0">
+<div class="vx-seg" role="group" aria-label="Compare"><button type="button" aria-pressed="true" data-go="0">Today</button><button type="button" aria-pressed="false" data-go="1">With Arrow</button><i aria-hidden="true"></i></div>
+<div class="vx-panel">
+<div class="vx-stage"><ul class="vx-grid" aria-label="Tools a practice typically pays for">{tiles}</ul>
+<div class="vx-arrow" aria-hidden="true"><span class="vx-mk">{icon_svg("vx-a-mk")}</span><b>Arrow</b><small>Everything above, one login</small></div></div>
+<dl class="vx-stats" aria-live="polite">{st}</dl>
 </div>
-<ul class="vs-out" aria-label="What changes with Arrow">{outs}</ul>
+<p class="vx-note">Typical monthly costs for a small practice, from our <a href="/roi">ROI calculator</a>. Arrow is $249 per clinician, per month. <a href="/replace-your-stack">See the full stack</a></p>
 </div></div></section>'''
 
 # the "but open" beat: an integrations panel whose switches turn on one by one, ending on the API row.
