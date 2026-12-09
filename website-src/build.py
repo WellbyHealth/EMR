@@ -54,7 +54,7 @@ def content_date(path, body, floor):
 CAT_SEO = {
     "ehr": ("AI EHR with ambient AI scribe", "An AI-native EHR with a built-in ambient scribe, specialty templates, e-prescribing, labs and orders, all on one patient record with billing and messaging."),
     "rcm": ("Medical billing and revenue cycle software", "Revenue cycle management built into the EHR: eligibility, AI coding, claim scrubbing, denial management, patient payments and online payments."),
-    "crm": ("Patient CRM, texting and unified inbox", "A HIPAA-compliant patient CRM with a unified inbox for texts, calls, voicemail and portal messages, plus compliant reactivation and recall campaigns."),
+    "crm": ("Patient CRM, campaigns and unified inbox", "A HIPAA-aware patient CRM with a unified inbox for texts, calls, voicemail and portal messages, plus text and email campaigns for recalls, win-backs, new services and reviews, with bookings and revenue per campaign."),
     "dispensing": ("E-prescribing and supplement dispensing", "E-prescribing plus an integrated supplement and product dispensary with protocols, auto-ship and patient checkout, sent straight from the chart."),
     "ops-finance": ("Practice finance, AP and spend management", "Run the business side of your practice: vendor bills and AP, cards, banking, purchasing and reporting next to clinical and revenue data."),
     "ai-assistant": ("AI assistant and agentic scheduling", "An AI assistant that answers questions across the chart and the money, plus voice and chat agents that book, move and fill appointments around the clock."),
@@ -438,7 +438,9 @@ CAT_FAQ = {
     "crm": [("What is a patient CRM?", "A patient CRM keeps every conversation and relationship detail on one timeline per patient, and helps you bring patients back with recalls and campaigns. In Arrow it shares the record with the chart and billing."),
             ("Which channels land in the unified inbox?", "Texts, calls, voicemail, email, portal messages and internal notes, threaded under each patient."),
             ("Are calls and texts live today?", "Yes. Calls, texts and voicemails run on real phone numbers, with two-way SMS, all threaded per patient in one inbox. The public demo still uses sample patients."),
-            ("Are patient texts and campaigns HIPAA-aware?", "Campaigns track consent and opt-outs, and messages are designed to share only what's needed. A BAA is signed with every workspace.")],
+            ("What kinds of campaigns can I run?", "Win-backs for lapsed patients, recalls for people due for a routine visit, new-service launches, review requests and seasonal reminders, by text, email or both. Audiences come from the chart, schedule and payments, so they stay current. You can send now, schedule a time, or keep a recall or review request always on."),
+            ("How do I know a campaign worked?", "Each campaign shows delivered, opened, link taps, opt-outs, and the visits booked within 30 days of the message with the revenue they're worth, down to each patient."),
+            ("Are patient texts and campaigns HIPAA-aware?", "Only patients with marketing consent are included. Every text ends with Reply STOP and every email has an unsubscribe link, and opt-outs apply right away. Texts go out between 8 AM and 9 PM, nobody gets more than one campaign every 14 days, and messages are checked for diagnoses and health details before sending. A BAA is signed with every workspace.")],
     "dispensing": [("Can I sell supplements from the chart?", "Yes. Recommend products or saved protocols from the visit, and the patient checks out in the patient app with auto-ship for refills."),
             ("Does Arrow support e-prescribing?", "Arrow's prescribing screens sit in the chart with interaction checks. Connection to the Surescripts network is on the roadmap, and our integrations page shows its current status."),
             ("Are prescriptions checked before they are sent?", "Yes. Allergy and interaction checks run on every prescription before it leaves the practice, and an allergy conflict stops it from being sent.")],
@@ -461,7 +463,7 @@ CAT_PAINT = {'ehr': 'feat-sky', 'rcm': 'feat-sunset', 'crm': 'feat-valley', 'dis
 # product screen for each feature in the explorer, in the order of CATEGORIES[...]["features"]
 FEAT_SHOT = {"ehr": ["visit", "chart", "results", "reminders", "book", "book"],
              "rcm": ["schedule", "rcm", "rcm", "rcm", "inbox", "owner"],
-             "crm": ["inbox", "inbox", "crm", "crm", "crm", "chart"],
+             "crm": ["inbox", "inbox", "crm", "campaign", "crm", "chart"],
              "dispensing": ["pharmacy", "pharmacy", "pharmacy", "chart", "pharmacy", "pharmacy"],
              "ops-finance": ["finance", "finance", "finance", "finance", "owner", "owner"],
              "ai-assistant": ["ask", "schedule", "ask", "today", "ask", "owner", "owner"]}

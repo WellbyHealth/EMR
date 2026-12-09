@@ -194,11 +194,11 @@ Revenue cycle management built into the EHR: eligibility, AI coding, claim scrub
 
 ---
 
-## Patient CRM, texting and unified inbox
+## Patient CRM, campaigns and unified inbox
 
 URL: https://runonarrow.com/platform/crm
 
-A HIPAA-compliant patient CRM with a unified inbox for texts, calls, voicemail and portal messages, plus compliant reactivation and recall campaigns.
+A HIPAA-aware patient CRM with a unified inbox for texts, calls, voicemail and portal messages, plus text and email campaigns for recalls, win-backs, new services and reviews, with bookings and revenue per campaign.
 
 
 **What is a patient CRM?** A patient CRM keeps every conversation and relationship detail on one timeline per patient, and helps you bring patients back with recalls and campaigns. In Arrow it shares the record with the chart and billing.
@@ -207,7 +207,11 @@ A HIPAA-compliant patient CRM with a unified inbox for texts, calls, voicemail a
 
 **Are calls and texts live today?** Yes. Calls, texts and voicemails run on real phone numbers, with two-way SMS, all threaded per patient in one inbox. The public demo still uses sample patients.
 
-**Are patient texts and campaigns HIPAA-aware?** Campaigns track consent and opt-outs, and messages are designed to share only what's needed. A BAA is signed with every workspace.
+**What kinds of campaigns can I run?** Win-backs for lapsed patients, recalls for people due for a routine visit, new-service launches, review requests and seasonal reminders, by text, email or both. Audiences come from the chart, schedule and payments, so they stay current. You can send now, schedule a time, or keep a recall or review request always on.
+
+**How do I know a campaign worked?** Each campaign shows delivered, opened, link taps, opt-outs, and the visits booked within 30 days of the message with the revenue they're worth, down to each patient.
+
+**Are patient texts and campaigns HIPAA-aware?** Only patients with marketing consent are included. Every text ends with Reply STOP and every email has an unsubscribe link, and opt-outs apply right away. Texts go out between 8 AM and 9 PM, nobody gets more than one campaign every 14 days, and messages are checked for diagnoses and health details before sending. A BAA is signed with every workspace.
 
 ---
 
@@ -303,7 +307,7 @@ Run a full panel without drowning in notes, refills and inbox messages. Arrow AI
 
 **What is the best EHR for primary care?** The best EHR for primary care is one that fits your workflows and doesn't need a stack of other tools around it. Arrow AI combines the EHR and ambient AI scribe with eligibility checks, AI-suggested coding, claim scrubbing, denial management and online payments for patient balances, plus patient messaging, prescribing and practice finances, all on one patient record.
 
-**Does Arrow AI have templates for primary care?** Yes. Arrow AI includes templates and workflows for primary care, such as annual wellness and chronic care templates, care-gap recalls for screenings and vaccines. You can adjust them to match how your practice works.
+**Does Arrow AI have templates for primary care?** Yes. Arrow AI includes templates and workflows for primary care, such as annual wellness and chronic care templates, care-gap and flu shot recall campaigns by text and email. You can adjust them to match how your practice works.
 
 **Can we switch to Arrow AI from our current primary care software?** Yes. We migrate your patients, charts, documents, balances and appointments for free, and train your team before go-live. Most small practices switch within a few weeks.
 

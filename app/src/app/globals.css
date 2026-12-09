@@ -1609,3 +1609,5 @@ img.cc-mark { background: none }
 .camp-reach { padding: 12px 14px; background: var(--tint); border-color: transparent; display: grid; gap: 4px }
 .camp-email { padding: 14px; box-shadow: none }
 @media (prefers-reduced-motion: reduce) { .camp-type { transition: none } }
+.grid.g3.camp-kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px }
+@media (max-width: 560px) { .grid.g3.camp-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)) } }

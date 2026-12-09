@@ -568,7 +568,7 @@ IG = [("Clinical hub", "ehr", "scribe", "The scribe drafts the note. The clinici
       ("Front desk hub", "crm", "agent", "Calls answered and visits booked, nights and weekends too.",
        [("AI receptionist", "agent"), ("Online booking", "booking"), ("Texts", "sms")]),
       ("Marketing hub", "mkt", "recall", "Recalls, reviews and the patients worth a nudge.",
-       [("Recall campaigns", "recall"), ("Reviews", "star"), ("Smart segments", "waitlist")]),
+       [("Recall campaigns", "recall"), ("Review requests", "star"), ("Smart audiences", "waitlist")]),
       ("Billing hub", "rcm", "claims", "Claims built from the signed note. Denials worked for you.",
        [("Eligibility", "elig"), ("Claims and ERAs", "claims"), ("Denial queue", "denials")]),
       ("CFO hub", "fin", "bank", "Bank feeds, payments and cash in one place.",

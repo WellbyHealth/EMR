@@ -28,14 +28,14 @@ JOBS["family-medicine"] = dict(practice="Cedar Family Practice", kind="Family me
         nav="patients", crumb="Tobi Okafor's chart", title="Growth", sub="Boy, 4 years", tags=[("CDC charts", "info")],
         main=[("trend", "Weight for age", "kg", [("2y", 12.4), ("2½y", 13.3), ("3y", 14.2), ("3½y", 15.1), ("4y", 16.0)], None, 12, 17, "", "52nd percentile at 4 years, tracking along the same curve.")],
         side=[("rows", "Today's vitals", "", [("Weight", "16.0 kg · 52nd"), ("Height", "102 cm · 48th"), ("BMI", "15.4 · 56th"), ("BP", "96/58")])]),
-    job("Recall campaigns by household, not one patient at a time.", "crm",
-        "Pick who is due: flu shots, well-child visits, Medicare wellness. Arrow groups them by household so a family with three kids due gets one text with back-to-back times, and you see who booked before the campaign closes.",
-        "A household recall campaign in Arrow: families due for flu shots, with one text per household and booking status",
-        nav="growth", title="Flu shots 2026", sub="Household campaign", tags=[("212 households", "info"), ("131 booked", "ok")],
-        main=[("table", "", "", ["Household", "Due", "Status"], [
-            [B("Okafor"), "3 members", P("ok", "Booked Dec 16")], [B("Nguyen"), "2 members", P("info", "Text sent")],
-            [B("Rossi"), "4 members", P("ok", "Booked Dec 11")], [B("Haddad"), "1 member", P("warn", "No reply")]])],
-        side=[("thread", "Nguyen household", [("out", "Hi Linh, you and Bao are due for flu shots. We can see you both back to back on Sat Dec 13 at 9:00 and 9:10. Reply YES to book.", "Sent 9:00 AM")], "Text")]),
+    job("Flu shot recalls by text and email, with who booked.", "crm",
+        "Pick who is due: flu shots, well-child visits, Medicare wellness. Arrow drafts the text and the email, leaves out anyone without marketing consent or who opted out, and shows who booked from the campaign and what those visits are worth.",
+        "A flu shot recall campaign in Arrow: patients due, who got the text, and who booked",
+        nav="growth", title="Flu shots 2026", sub="Seasonal campaign", tags=[("212 sent", "info"), ("38 booked", "ok")],
+        main=[("table", "", "", ["Patient", "Channel", "Status"], [
+            [B("Tobi Okafor"), "Text", P("ok", "Booked Dec 16")], [B("Linh Nguyen"), "Text + email", P("info", "Opened")],
+            [B("Marco Rossi"), "Email", P("ok", "Booked Dec 11")], [B("Sami Haddad"), "Text", P("warn", "No reply")]])],
+        side=[("thread", "Linh Nguyen", [("out", "Hi Linh, it's Maple Pediatrics. Flu shots are in. Book a quick visit: arrow.link/b/4k2 Reply STOP to opt out.", "Sent 9:00 AM")], "Text")]),
 ])
 
 JOBS["internal-medicine"] = dict(practice="Lakeside Internal Medicine", kind="Internal medicine", land=0, jobs=[

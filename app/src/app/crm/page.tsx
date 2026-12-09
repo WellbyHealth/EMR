@@ -104,7 +104,7 @@ export default function Crm() {
                       <td>{c.channels.map(channelLabel).join(" + ")}{c.followUp ? <div className="tiny muted">+ follow-up</div> : null}</td>
                       <td>{c.status === "draft" || c.status === "scheduled" ? (() => { const sg = segs.find((x) => x.key === c.segment); return sg ? reach(data, sg.members(data), c.channels, c.id).recipients.length : c.audience; })() : c.audience}</td>
                       <td><span className={`pill ${STATUS_TONE[c.status]}`}>{statusText(c)}</span></td>
-                      <td className="right">{t.key === "review" ? (c.stats?.reviews != null ? `${c.stats.reviews} reviews` : "-") : c.stats?.booked ?? "-"}</td>
+                      <td className="right">{t.key === "review" ? (c.stats?.clicked != null ? `${c.stats.clicked} taps` : "-") : c.stats?.booked ?? "-"}</td>
                       <td className="right">{c.stats && t.books ? money(c.stats.revenue) : "-"}</td>
                     </tr>
                   );
@@ -381,12 +381,12 @@ function Results({ c, data }: { c: Campaign; data: PracticeData }) {
   return (
     <div className="stack s12">
       {c.simulated && <div className="tiny muted">Sample results. Sending is simulated in this demo; with texting and email connected, these fill in from real deliveries and bookings.</div>}
-      <div className="grid g3">
+      <div className="grid g3 camp-kpis">
         <Kpi label="Delivered" value={String(s.delivered)} delta={c.sentAt ? `${c.status === "active" ? "Since" : "Sent"} ${date(c.sentAt)}` : undefined} />
         <Kpi label="Opened" value={String(s.opened)} delta={s.delivered ? `${Math.round((s.opened / s.delivered) * 100)}%` : undefined} />
-        <Kpi label="Tapped the link" value={String(s.clicked ?? "-")} />
-        {def.books ? <Kpi label="Booked" value={String(s.booked)} up delta={s.delivered ? `${Math.round((s.booked / s.delivered) * 100)}% of delivered` : undefined} /> : <Kpi label="Reviews left" value={String(s.reviews ?? 0)} up />}
-        {def.books ? <Kpi label="Revenue" value={money(s.revenue)} up delta={`Booked within ${ATTRIBUTION_DAYS} days`} /> : <Kpi label="Booked" value={String(s.booked)} />}
+        <Kpi label={def.books ? "Tapped the link" : "Opened the review page"} value={String(s.clicked ?? "-")} />
+        {def.books ? <Kpi label="Booked" value={String(s.booked)} up delta={s.delivered ? `${Math.round((s.booked / s.delivered) * 100)}% of delivered` : undefined} /> : <Kpi label="Booked again" value={String(s.booked)} delta="Within 30 days" />}
+        {def.books ? <Kpi label="Revenue" value={money(s.revenue)} up delta={`Booked within ${ATTRIBUTION_DAYS} days`} /> : <Kpi label="Sent to" value={String(c.audience)} delta="People seen in the last 7 days" />}
         <Kpi label="Opted out" value={String(s.optOuts ?? 0)} delta="Never messaged again" />
       </div>
       {c.followUp && <div className="tiny muted">Follow-up by {channelLabel(c.followUp.channel).toLowerCase()} goes to anyone who hasn&apos;t booked {c.followUp.afterDays} days after the first message.</div>}

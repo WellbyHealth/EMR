@@ -61,7 +61,7 @@ GROUPS = [
   ("care-plans", "Care plans", "Goals, targets and next steps for each chronic condition, written with the patient and shared in their app, where they check off their own steps.", "careplan", "/platform/ehr"),
   ("ccm", "Chronic care time", "Log or time the minutes your team spends on enrolled patients between visits. Consent is on file, and Arrow shows when a patient reaches 99490, 99439 or the PCM codes and builds the claim for review.", "caretime", "/platform/rcm"),
   ("journal", "Patient journal", "Patients log sleep, symptoms, mood, meals and activity in the app. The entries and trends sit on the chart for the next visit.", "journal", "/platform/crm"),
-  ("recalls", "Recalls and campaigns", "Find the patients who are due back and text them open times. Consent and opt-outs are tracked for you.", "recall", "/platform/crm"),
+  ("recalls", "Recalls and campaigns", "Text and email campaigns for recalls, win-backs, new services, reviews and the season. Audiences fill themselves from the chart, and each campaign shows the visits and revenue it brought in. Consent, opt-outs and quiet hours are enforced for you.", "recall", "/platform/crm"),
   ("drafted-replies", "Drafted replies", "Arrow drafts the answer to a patient message from the chart. Your team reads it, edits it and sends it.", "spark", "/platform/crm"),
   ("supplements", "Supplements and protocols", "Recommend products from the note. Patients order in the app, and repeat orders ship on their own schedule.", "leaf", "/platform/dispensing"),
  ]),

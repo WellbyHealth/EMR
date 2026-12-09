@@ -62,7 +62,7 @@ HQ_MODULES = [
     ("Front office", [
         ("Scheduling", "Staff, AI agents and online booking fill one calendar.", "schedule"),
         ("Inbox and AI receptionist", "Calls, texts, WhatsApp, email and portal messages in one inbox.", "inbox"),
-        ("CRM and growth", "Campaigns that bring patients back, tied to the visits they book.", "crm"),
+        ("CRM and growth", "Text and email campaigns for recalls, win-backs, new services and reviews, each tied to the visits it books.", "crm"),
     ]),
     ("Business", [
         ("Billing and RCM", "Claims checked and submitted, with a fix drafted for every denial.", "rcm"),
@@ -99,7 +99,7 @@ HZ_VIEWS = [
     ("schedule", "Front desk hub", "Front desk hub: provider calendars with visits booked by your staff and by AI agents."),
     ("inbox", "Patient inbox", "Patient inbox: calls, texts and portal messages on one timeline, with replies drafted for review."),
     ("rcm", "Billing hub", "Billing hub: every claim from prior auth to paid, with fixes drafted for denials."),
-    ("crm", "Marketing hub", "Marketing hub: recall campaigns and smart patient segments, with results for each."),
+    ("crm", "Marketing hub", "Marketing hub: text and email campaigns built on smart patient audiences, with the visits and revenue each one brought in."),
     ("finance", "CFO hub", "CFO hub: bank balances through Plaid, bills waiting for approval, and what moved since last month, from margin to the payer that paid less."),
     ("owner", "Owner hub", "Owner hub: revenue, cash flow and payer mix for the whole practice."),
 ]

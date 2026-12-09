@@ -20,7 +20,7 @@ Arrow AI (formerly ARIYA) is the AI operating system for independent medical pra
 
 - [AI EHR with ambient AI scribe](https://runonarrow.com/platform/ehr): An AI-native EHR with a built-in ambient scribe, specialty templates, e-prescribing, labs and orders, all on one patient record with billing and messaging.
 - [Medical billing and revenue cycle software](https://runonarrow.com/platform/rcm): Revenue cycle management built into the EHR: eligibility, AI coding, claim scrubbing, denial management, patient payments and online payments.
-- [Patient CRM, texting and unified inbox](https://runonarrow.com/platform/crm): A HIPAA-compliant patient CRM with a unified inbox for texts, calls, voicemail and portal messages, plus compliant reactivation and recall campaigns.
+- [Patient CRM, campaigns and unified inbox](https://runonarrow.com/platform/crm): A HIPAA-aware patient CRM with a unified inbox for texts, calls, voicemail and portal messages, plus text and email campaigns for recalls, win-backs, new services and reviews, with bookings and revenue per campaign.
 - [E-prescribing and supplement dispensing](https://runonarrow.com/platform/dispensing): E-prescribing plus an integrated supplement and product dispensary with protocols, auto-ship and patient checkout, sent straight from the chart.
 - [Practice finance, AP and spend management](https://runonarrow.com/platform/ops-finance): Run the business side of your practice: vendor bills and AP, cards, banking, purchasing and reporting next to clinical and revenue data.
 - [AI assistant and agentic scheduling](https://runonarrow.com/platform/ai-assistant): An AI assistant that answers questions across the chart and the money, plus voice and chat agents that book, move and fill appointments around the clock.
