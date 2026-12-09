@@ -1276,13 +1276,13 @@ document.querySelectorAll('[data-agents]').forEach(el => {
 // list. Measurements are guarded so an early or odd window size (Safari's preloaded or restored tabs) can't leave it
 // broken, and any error drops back to the plain tap-to-switch layout.
 (function(){var st=document.querySelector('[data-hm]');if(!st)return;
-  var hm=st.querySelector('.hm'),btns=[].slice.call(st.querySelectorAll('.hm-i')),scs=[].slice.call(st.querySelectorAll('.hm-s')),
+  var hm=st.querySelector('.hm'),btns=[].slice.call(st.querySelectorAll('.hm-i')),scs=[].slice.call(st.querySelectorAll('.hm-s')),phs=[].slice.call(st.querySelectorAll('.hm-m')),
     hdr=document.querySelector('.hdr'),root=document.documentElement,
     n=btns.length,cur=-1,on=false,raf=0,step=0,warm={};
-  function warmUp(i){if(i<0||i>=n||warm[i])return;warm[i]=1;var im=scs[i].querySelector('img');if(im&&im.loading==='lazy')im.loading='eager';}
+  function warmUp(i){if(i<0||i>=n||warm[i])return;warm[i]=1;var im=scs[i].querySelector('img');if(im&&im.loading==='lazy')im.loading='eager';var pm=phs[i]&&phs[i].querySelector('img');if(pm&&pm.loading==='lazy')pm.loading='eager';}
   function show(i){if(i===cur)return;cur=i;
     btns.forEach(function(b,j){var o=j===i;b.classList.toggle('on',o);b.setAttribute('aria-pressed',o?'true':'false');});
-    scs.forEach(function(el,j){el.classList.toggle('on',j===i);});warmUp(i);warmUp(i+1);}
+    scs.concat(phs).forEach(function(el){el.classList.toggle('on',+el.dataset.i===i);});warmUp(i);warmUp(i+1);}
   function ok(x){return typeof x==='number'&&isFinite(x);}
   // z: the page's CSS zoom (html is zoomed on very wide screens), so layout px and on-screen px can be told apart.
   function zoom(){var r=hm.getBoundingClientRect().width,w=hm.offsetWidth;return w>0&&ok(r)&&r>0?r/w:1;}
