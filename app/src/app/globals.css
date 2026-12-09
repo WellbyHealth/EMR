@@ -563,7 +563,8 @@ td.empty { padding: 28px 16px; color: var(--mute) }
   .page.today > * + * { margin-top: 14px }
   .today .today-main { order: 3 } .today .today-kpis { order: 4 }
   .appt.is-now { margin: 0 -15px; padding-left: 15px; padding-right: 15px }
-  .appt { grid-template-columns: 58px minmax(0, 1fr); row-gap: 6px }
+  .appt { grid-template-columns: 66px minmax(0, 1fr); row-gap: 6px }
+  .appt .tm { white-space: nowrap }
   .appt .appt-act { grid-column: 2; justify-content: flex-start }
 }
 

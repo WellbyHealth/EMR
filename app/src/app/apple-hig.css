@@ -110,6 +110,18 @@ input.in:focus, select.in:focus, textarea.in:focus, .top .search input:focus { o
   .btn { min-height: 44px; padding-inline: 18px }
   .btn.sm { min-height: 36px }
   .seg button { min-height: 36px }
+  /* compact controls keep their look; an invisible 44pt hit area sits around them */
+  .btn.sm, .seg button, .top .search, .linkish, .cx-fold, .cx-mini, .crumb, a.more, .logo, td > a.b, .t td a { position: relative }
+  .btn.sm::after, .seg button::after, .top .search::after, .linkish::after, .cx-fold::after, .cx-mini::after, .crumb::after, a.more::after, .logo::after, td > a.b::after, .t td a::after {
+    content: ""; position: absolute; top: min(0px, calc(50% - 22px)); bottom: min(0px, calc(50% - 22px)); left: min(0px, calc(50% - 22px)); right: min(0px, calc(50% - 22px))
+  }
+  .top .btn.peri { min-width: 44px }
+  /* text fields and pop-up buttons are 44pt tall, like iOS */
+  input.in, select.in, textarea.in, select { min-height: 44px }
+  /* day calendar: a 15-minute visit is at least 44pt tall so it can be tapped */
+  .cal { --cal-scale: 2 }
+  .fold, .chbar button { min-height: 44px }
+  .cal .slot > div { white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
 }
 
 /* ── dark mode: the kit's dark palette ──────────────────────────────────────────────── */
