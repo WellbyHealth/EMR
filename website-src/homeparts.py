@@ -241,7 +241,7 @@ def shared_day():
             '<div class="pj-card"><div class="pj-who"><img src="/img/faces/f-04.webp" alt="" width="64" height="64" loading="lazy" decoding="async">'
             '<p><b>Emily Carter</b><span>New patient with headaches, Aetna</span></p></div>'
             f'<ol class="pj-t" aria-label="Emily’s visit">{lanes}<span class="pj-line" aria-hidden="true"><i></i></span>{steps}</ol></div>'
-            '<p class="pj-note">Emily is a fictional patient.</p></div></section>')
+            '</div></section>')
 
 
 def cfo():
