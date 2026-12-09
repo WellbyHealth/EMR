@@ -24,7 +24,7 @@ export function NoteMeta({ n }: { n: VisitNote }) {
     <div>
       <div className="nx-meta">
         {n.private
-          ? <span className="pill peri"><Icon name="shield" size={12} /> Private psychotherapy note · not in the patient app or record releases</span>
+          ? <span className="pill peri"><Icon name="shield" size={12} /> Private psychotherapy note · never shared with the patient or in record releases</span>
           : n.signed ? <span className="pill ok"><Icon name="phoneapp" size={12} /> Shared with the {data.kind === "vet" ? "owner" : "patient"} in their app</span>
           : <span className="pill"><Icon name="clock" size={12} /> Shared once signed</span>}
       </div>

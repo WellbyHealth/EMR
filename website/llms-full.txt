@@ -54,7 +54,7 @@ The AI operating system for medical practices, in one platform: AI EHR and scrib
 
 URL: https://runonarrow.com/features
 
-Every Arrow feature in one list: AI receptionist, inbox, scheduling, intake, ambient scribe, e-prescribing, labs, imaging, video visits, referrals and faxes, care plans and CCM, patient app, claims, payments, memberships, inventory, team and payroll, and practice finance.
+Every Arrow feature in one list: AI receptionist, inbox, scheduling, intake, ambient scribe, e-prescribing, labs, imaging, video visits, referrals and faxes, care plans and CCM, secure patient links, claims, payments, memberships, inventory, team and payroll, and practice finance.
 
 
 **What features does Arrow AI have?** Arrow AI has 51 features across five stages of the practice day: before the visit, in the exam room, between visits, getting paid and running the practice, all on one patient record.
@@ -167,15 +167,15 @@ An AI-native EHR with a built-in ambient scribe, specialty templates, e-prescrib
 
 **Can I use my own templates?** Yes. Arrow comes with templates for each specialty, and you can edit them or build your own. The scribe writes into whichever template the visit uses.
 
-**Can I correct a note after I sign it?** Yes, with an addendum. Signed notes are locked, so the original stays exactly as signed. The addendum is dated, carries your name, and shows in the patient app with the note.
+**Can I correct a note after I sign it?** Yes, with an addendum. Signed notes are locked, so the original stays exactly as signed. The addendum is dated, carries your name, and reaches the patient with the note, through the same secure link.
 
-**Can patients read their notes?** Yes. Signed notes appear in the patient app as soon as you sign them. Notes you mark as psychotherapy notes are kept out of the app and out of record releases.
+**Can patients read their notes?** Yes. As soon as you sign a note, the patient gets a secure link to read it on their phone, with nothing to download or log in to. Notes you mark as psychotherapy notes are never shared and stay out of record releases.
 
 **Which note formats does Arrow support?** SOAP, APSO, annual physical, procedure, phone, telehealth, BIRP and DAP for therapy, and SBAR for handoffs. Switch formats on the draft and the scribe's content moves into the new sections.
 
 **Does Arrow use standard codes and FHIR?** Diagnoses carry ICD-10 codes and services carry CPT codes on every note and claim. A FHIR API for sharing records with other systems is not available yet.
 
-**Does the EHR include scheduling and a patient portal?** Yes. Multi-provider scheduling, online booking, reminders and a patient portal are part of the EHR, on the same record as billing and messages.
+**Does the EHR include scheduling and patient self-service?** Yes. Multi-provider scheduling, online booking and reminders are part of the EHR. Patients book, fill in intake, pay and read their notes from secure links sent by text or email, with no app to download, all on the same record as billing and messages.
 
 ---
 
@@ -190,7 +190,7 @@ Revenue cycle management built into the EHR: eligibility, AI coding, claim scrub
 
 **How does Arrow handle denials?** Each denial is sorted by reason with the note and claim side by side, and Arrow drafts the correction or appeal for your biller to review and send.
 
-**Can patients pay online?** Yes. Balances go out as a secure payment link in the patient app, and you can keep cards on file. Payment plans are coming soon.
+**Can patients pay online?** Yes. Balances go out by text or email as a secure checkout link that opens in one tap and takes Apple Pay, Google Pay or a card. You can also keep cards on file. Payment plans are coming soon.
 
 ---
 
@@ -198,12 +198,12 @@ Revenue cycle management built into the EHR: eligibility, AI coding, claim scrub
 
 URL: https://runonarrow.com/platform/crm
 
-A HIPAA-compliant patient CRM with a unified inbox for texts, calls, voicemail and portal messages, plus compliant reactivation and recall campaigns.
+A HIPAA-compliant patient CRM with a unified inbox for texts, calls, voicemail and secure messages, plus compliant reactivation and recall campaigns.
 
 
 **What is a patient CRM?** A patient CRM keeps every conversation and relationship detail on one timeline per patient, and helps you bring patients back with recalls and campaigns. In Arrow it shares the record with the chart and billing.
 
-**Which channels land in the unified inbox?** Texts, calls, voicemail, email, portal messages and internal notes, threaded under each patient.
+**Which channels land in the unified inbox?** Texts, calls, voicemail, email, secure messages and internal notes, threaded under each patient.
 
 **Are calls and texts live today?** Yes. Calls, texts and voicemails run on real phone numbers, with two-way SMS, all threaded per patient in one inbox. The public demo still uses sample patients.
 
@@ -218,7 +218,7 @@ URL: https://runonarrow.com/platform/dispensing
 E-prescribing plus an integrated supplement and product dispensary with protocols, auto-ship and patient checkout, sent straight from the chart.
 
 
-**Can I sell supplements from the chart?** Yes. Recommend products or saved protocols from the visit, and the patient checks out in the patient app with auto-ship for refills.
+**Can I sell supplements from the chart?** Yes. Recommend products or saved protocols from the visit, and the patient checks out from a secure link with auto-ship for refills.
 
 **Does Arrow support e-prescribing?** Arrow's prescribing screens sit in the chart with interaction checks. Connection to the Surescripts network is on the roadmap, and our integrations page shows its current status.
 
@@ -275,7 +275,7 @@ Arrow's AI receptionist answers your practice line around the clock, books and m
 
 **Where do the calls end up?** In the Arrow inbox, under Calls and voicemail, threaded on the patient's timeline next to their texts, emails and visits, with a summary and the transcript.
 
-**Can patients still book other ways?** Yes. The voice agent, the chat agent, online booking, the patient portal, your front desk and outside AI assistants all book into the same calendar.
+**Can patients still book other ways?** Yes. The voice agent, the chat agent, online booking, booking links you text, your front desk and outside AI assistants all book into the same calendar.
 
 ---
 
@@ -426,7 +426,7 @@ Care for older adults, their caregivers and their medication lists. Arrow AI bri
 
 **What is the best EHR for geriatrics?** The best EHR for geriatrics is one that fits your workflows and doesn't need a stack of other tools around it. Arrow AI combines the EHR and ambient AI scribe with eligibility checks, AI-suggested coding, claim scrubbing, denial management and online payments for patient balances, plus patient messaging, prescribing and practice finances, all on one patient record.
 
-**Does Arrow AI have templates for geriatrics?** Yes. Arrow AI includes templates and workflows for geriatrics, such as medication reconciliation with interaction checks, caregiver portal access with permissions. You can adjust them to match how your practice works.
+**Does Arrow AI have templates for geriatrics?** Yes. Arrow AI includes templates and workflows for geriatrics, such as medication reconciliation with interaction checks, caregiver access to patient links, with permissions. You can adjust them to match how your practice works.
 
 **Can we switch to Arrow AI from our current geriatrics software?** Yes. We migrate your patients, charts, documents, balances and appointments for free, and train your team before go-live. Most small practices switch within a few weeks.
 
@@ -494,7 +494,7 @@ Clinic visits and procedures, scheduled and billed together. Arrow AI brings the
 
 **What is the best EHR for gastroenterology?** The best EHR for gastroenterology is one that fits your workflows and doesn't need a stack of other tools around it. Arrow AI combines the EHR and ambient AI scribe with eligibility checks, AI-suggested coding, claim scrubbing, denial management and online payments for patient balances, plus patient messaging, prescribing and practice finances, all on one patient record.
 
-**Does Arrow AI have templates for gastroenterology?** Yes. Arrow AI includes templates and workflows for gastroenterology, such as procedure booking with prep instructions in the patient app, pathology results routed to the provider. You can adjust them to match how your practice works.
+**Does Arrow AI have templates for gastroenterology?** Yes. Arrow AI includes templates and workflows for gastroenterology, such as procedure booking with prep instructions by text link, pathology results routed to the provider. You can adjust them to match how your practice works.
 
 **Can we switch to Arrow AI from our current gastroenterology software?** Yes. We migrate your patients, charts, documents, balances and appointments for free, and train your team before go-live. Most small practices switch within a few weeks.
 
@@ -904,7 +904,7 @@ Therapy and medication management with privacy built in. Arrow AI brings the EHR
 
 **What is the best EHR for behavioral health and psychiatry?** The best EHR for behavioral health and psychiatry is one that fits your workflows and doesn't need a stack of other tools around it. Arrow AI combines the EHR and ambient AI scribe with eligibility checks, AI-suggested coding, claim scrubbing, denial management and online payments for patient balances, plus patient messaging, prescribing and practice finances, all on one patient record.
 
-**Does Arrow AI have templates for behavioral health and psychiatry?** Yes. Arrow AI includes templates and workflows for behavioral health and psychiatry, such as psychotherapy notes kept out of the patient app, bIRP and DAP session notes. You can adjust them to match how your practice works.
+**Does Arrow AI have templates for behavioral health and psychiatry?** Yes. Arrow AI includes templates and workflows for behavioral health and psychiatry, such as psychotherapy notes never shared with patients, bIRP and DAP session notes. You can adjust them to match how your practice works.
 
 **Can we switch to Arrow AI from our current behavioral health and psychiatry software?** Yes. We migrate your patients, charts, documents, balances and appointments for free, and train your team before go-live. Most small practices switch within a few weeks.
 
@@ -938,7 +938,7 @@ Goals, sessions and school or insurance billing. Arrow AI brings the EHR, AI scr
 
 **What is the best EHR for speech therapy?** The best EHR for speech therapy is one that fits your workflows and doesn't need a stack of other tools around it. Arrow AI combines the EHR and ambient AI scribe with eligibility checks, AI-suggested coding, claim scrubbing, denial management and online payments for patient balances, plus patient messaging, prescribing and practice finances, all on one patient record.
 
-**Does Arrow AI have templates for speech therapy?** Yes. Arrow AI includes templates and workflows for speech therapy, such as goal-based notes, parent portal and home practice. You can adjust them to match how your practice works.
+**Does Arrow AI have templates for speech therapy?** Yes. Arrow AI includes templates and workflows for speech therapy, such as goal-based notes, home practice links for parents. You can adjust them to match how your practice works.
 
 **Can we switch to Arrow AI from our current speech therapy software?** Yes. We migrate your patients, charts, documents, balances and appointments for free, and train your team before go-live. Most small practices switch within a few weeks.
 
@@ -1343,7 +1343,7 @@ URL: https://runonarrow.com/integrations
 See what's built into Arrow AI and which lab, e-prescribing, clearinghouse, payments, payroll, card, accounting and calendar integrations are in testing or planned.
 
 
-**What does Arrow AI integrate with today?** Stripe is connected for card payments. The scribe, patient portal, online and AI booking, Zocdoc bookings, supplement dispensary, payment links, reviews and bill pay are built into Arrow AI rather than integrated.
+**What does Arrow AI integrate with today?** Stripe is connected for card payments. The scribe, patient links, online and AI booking, Zocdoc bookings, supplement dispensary, payment links, reviews and bill pay are built into Arrow AI rather than integrated.
 
 **Does Arrow AI connect to Quest, Labcorp or a clearinghouse?** Not yet. Lab orders and results with Quest and Labcorp, and clearinghouse connectivity for claims, eligibility and remittances, are planned and not available today.
 
@@ -1409,7 +1409,7 @@ For a practice, the second brain is the combined record of everything that makes
 
 - The schedule: providers, rooms, visit types, gaps and no-shows.
 
-- Every conversation: texts, calls, voicemails, emails and portal messages, threaded under each patient.
+- Every conversation: texts, calls, voicemails, emails and secure messages, threaded under each patient.
 
 - The revenue cycle: coverage, codes, claims, denials and patient balances.
 
@@ -1519,7 +1519,7 @@ The alternative isn't fewer features. It's the same features on one record. In p
 
 - The phone agent knows the patient. It can see visit types, availability and the patient's history, so it can book the right appointment instead of taking a message.
 
-- One inbox, one timeline. Calls, texts, emails and portal messages sit under the patient alongside their visits and balance.
+- One inbox, one timeline. Calls, texts, emails and secure messages sit under the patient alongside their visits and balance.
 
 - Rules live in one place. Change a visit type or a deposit rule once, and every part of the system follows it.
 
@@ -2083,7 +2083,7 @@ Many vendors call themselves all-in-one when they've bundled separate products b
 
 - Codes from the note appear in the claim without re-entry.
 
-- Texts, calls, portal messages and payments show up on the same patient timeline.
+- Texts, calls, secure messages and payments show up on the same patient timeline.
 
 - Financial data (bills, cards, payouts) sits next to clinical and revenue data, so you can ask questions across both.
 
@@ -2441,7 +2441,7 @@ For most practices, scheduling still means phones. Patients call, wait on hold, 
 
 - Voice agents that answer the practice phone line, around the clock, and can book, move or cancel appointments.
 
-- Chat and text agents that do the same over SMS, web chat and the patient portal.
+- Chat and text agents that do the same over SMS, web chat and secure patient links.
 
 - Patients' own AI assistants. More patients now ask a personal AI assistant to "book me a physical next week." Those assistants need a secure way to request and confirm appointments with your practice.
 
@@ -2563,7 +2563,7 @@ A friendly text with a secure link gets balances paid faster than a paper statem
 
 ## Put every message in one place
 
-Compliance gets much easier when texts, calls, portal messages and campaigns live on one patient timeline with consent tracked automatically. See how Arrow's patient CRM handles unified messaging and compliant campaigns, or try the inbox in the demo.
+Compliance gets much easier when texts, calls, secure messages and campaigns live on one patient timeline with consent tracked automatically. See how Arrow's patient CRM handles unified messaging and compliant campaigns, or try the inbox in the demo.
 
 This article is general information, not legal advice. Consult qualified counsel about HIPAA, TCPA and state rules for your campaigns.
 
@@ -3233,7 +3233,7 @@ When the payment posts to the visit, those problems disappear. The copay is righ
 
 ## How Arrow handles it
 
-Arrow's patient payments are built into the chart and powered by Stripe. The front desk collects the copay at check-in from benefits checked that morning, takes a card, phone or watch with Tap to Pay on any iPhone or Android phone, and keeps a card on file with the patient's consent. Balances go out as secure Stripe payment links, and Anna, Arrow's AI receptionist, can text a patient a link during a call when they ask about a bill. Memberships, packages, superbills and patient app checkout run in the same place, and every payment posts to the visit it pays for.
+Arrow's patient payments are built into the chart and powered by Stripe. The front desk collects the copay at check-in from benefits checked that morning, takes a card, phone or watch with Tap to Pay on any iPhone or Android phone, and keeps a card on file with the patient's consent. Balances go out as secure Stripe payment links, and Anna, Arrow's AI receptionist, can text a patient a link during a call when they ask about a bill. Memberships, packages, superbills and checkout links run in the same place, and every payment posts to the visit it pays for.
 
 Card numbers go straight to Stripe and never touch Arrow's servers. Payment plans and daily payouts to your practice's own Stripe account are coming soon. See Arrow patient payments for exactly what's available today.
 
@@ -3525,7 +3525,7 @@ Start with after-hours and overflow calls, where any answer beats voicemail. Rev
 
 ## How Arrow approaches it
 
-Arrow's AI receptionist answers the practice line around the clock and books and moves visits on the live schedule, using the visit types and rules you set. Urgent symptoms go to the nursing team, callers can reach a person at any point, and every call is filed with its recording and transcript in the same inbox as texts and portal messages. Clinical questions and refills are routed to staff, not answered by the AI. You can listen to sample calls on the AI receptionist page.
+Arrow's AI receptionist answers the practice line around the clock and books and moves visits on the live schedule, using the visit types and rules you set. Urgent symptoms go to the nursing team, callers can reach a person at any point, and every call is filed with its recording and transcript in the same inbox as texts and secure messages. Clinical questions and refills are routed to staff, not answered by the AI. You can listen to sample calls on the AI receptionist page.
 
 ## Frequently asked questions
 
@@ -3569,7 +3569,7 @@ Pull a month of call data from your phone system, count calls that went unanswer
 
 A simple estimate: take the missed calls from numbers not in your patient list, assume a share of them were looking to book, and multiply by the revenue a new patient brings in the first year. For example, 60 missed new-patient calls a month, a third of them wanting a visit, and $600 of first-year revenue per new patient is $12,000 a month in visits that may have gone elsewhere. Use your own numbers; the point is to put a figure next to the problem.
 
-Existing patients cost differently. A missed refill call becomes a portal message, a second call and a frustrated patient. A missed reschedule becomes a no-show. See our no-show playbook.
+Existing patients cost differently. A missed refill call becomes a secure message, a second call and a frustrated patient. A missed reschedule becomes a no-show. See our no-show playbook.
 
 ## How to answer every call
 

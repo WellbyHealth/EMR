@@ -485,7 +485,7 @@ def home(pgrid, mess_html, n_spec, faq_html="", stack_html=""):
 # Home "feature by feature": one feature from each product, each swapping in the real app screen for it.
 TOUR = [("Ambient AI scribe", "Listens with consent and drafts the note in your template, with codes suggested and orders queued for you to sign.", "visit"),
         ("Scheduling and online booking", "Provider calendars, rooms, waitlists and online booking, with reminders that go out on their own.", "schedule"),
-        ("Patient inbox", "Texts, email, calls, voicemail and portal messages on one timeline per patient, with replies drafted for you.", "inbox"),
+        ("Patient inbox", "Texts, email, calls, voicemail and secure messages on one timeline per patient, with replies drafted for you.", "inbox"),
         ("Claims and billing", "Codes flow from the signed note into a scrubbed claim, tracked on one board from prior auth to paid.", "rcm"),
         ("Prescribing and dispensing", "Send prescriptions from the note with interaction checks, and dispense supplements from the chart.", "pharmacy"),
         ("Ask Anna", "Ask a plain-language question across patients, claims and payments, then turn the answer into a task.", "ask"),
