@@ -52,6 +52,30 @@ export interface VisitNote {
   private?: boolean;
   /** Who drafted, edited, signed and addended the note, in order. */
   history?: { at: string; by: string; what: string }[];
+  /** A note written by a resident or student: it waits for the supervising clinician's attestation and cosign before it is final or billed. */
+  cosign?: Cosign;
+}
+
+/** A resident, fellow or student who documents under a supervising clinician. */
+export interface Trainee {
+  id: string;
+  name: string;
+  /** Shown after the name, e.g. "PGY-2 resident" or "MS3 student". */
+  level: string;
+  supervisorId: string;
+}
+
+export interface Cosign {
+  status: "pending" | "done";
+  /** The trainee's printed name and level, e.g. "Maya Chen, PGY-2 resident". */
+  by: string;
+  at: string;
+  supervisorId: string;
+  /** CPT codes the trainee kept for billing; the claim is built only after the cosign. */
+  billCodes?: string[];
+  attestation?: string;
+  cosignedAt?: string;
+  cosignedBy?: string;
 }
 
 export interface Rooming {

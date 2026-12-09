@@ -1,4 +1,4 @@
-import type { Channel, PracticeKind, Provider, SpecialtyId, VisitType } from "./types";
+import type { Channel, PracticeKind, Provider, SpecialtyId, Trainee, VisitType } from "./types";
 
 export interface SpecialtyConfig {
   id: SpecialtyId;
@@ -7,6 +7,8 @@ export interface SpecialtyConfig {
   kind: PracticeKind;
   patientWord: string;
   providers: Provider[];
+  /** Residents and students who document under a provider. Their notes need the provider's attestation and cosign. */
+  trainees?: Trainee[];
   visitTypes: VisitType[];
   diagnoses: { code: string; label: string }[];
   meds: string[];
@@ -43,6 +45,10 @@ export const SPECIALTIES: Record<SpecialtyId, SpecialtyConfig> = {
       { id: "p1", name: "Dr. Sarah Lee", role: "MD, Family medicine", color: "#3E5BD8" },
       { id: "p2", name: "Dr. Omar Haddad", role: "DO, Internal medicine", color: "#8B6FE0" },
       { id: "p3", name: "Jess Moreno", role: "NP-C", color: "#D0558F" },
+    ],
+    trainees: [
+      { id: "t1", name: "Dr. Maya Chen", level: "PGY-2 resident", supervisorId: "p1" },
+      { id: "t2", name: "Leo Park", level: "MS3 student", supervisorId: "p2" },
     ],
     visitTypes: [
       { name: "Annual wellness", minutes: 40, price: 245, codes: ["99396"] },

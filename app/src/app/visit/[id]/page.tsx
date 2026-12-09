@@ -12,7 +12,8 @@ import { callAi } from "@/lib/ai-client";
 import { checkRx } from "@/lib/safety";
 import { charges as deriveCharges, observations, risks as deriveRisks } from "@/lib/visitInsights";
 import type { ScribeResult } from "@/lib/ai-types";
-import type { LabOrder, VisitNote } from "@/lib/types";
+import type { Claim, LabOrder, PracticeData, VisitNote } from "@/lib/types";
+import { attestations, awaitingCosign, traineeLine } from "@/lib/cosign";
 import { Avatar, ClinicianAvatar, EmptyState, LiveTag, StatusPill } from "@/components/ui";
 import { Icon } from "@/components/Icon";
 import { HlText, TH, TIco } from "@/components/Tone";
@@ -20,7 +21,8 @@ import { Wave } from "@/components/Wave";
 import { useStagger } from "@/lib/motion";
 import { RoomingDrawer } from "@/components/RoomingDrawer";
 import { DirectiveChips, MedRecDrawer } from "@/components/ChartData";
-import { chartFor, loadedWords, neutralize, recAge } from "@/lib/chart";
+import { chartFor, ensureChart, loadedWords, neutralize, recAge } from "@/lib/chart";
+import type { ProblemStatus } from "@/lib/chart";
 import { ReviewDrawer } from "@/components/ReviewDrawer";
 
 type Phase = "ready" | "listening" | "paused" | "drafting" | "review" | "signed";
@@ -63,7 +65,7 @@ export default function Visit({ params }: { params: Promise<{ id: string }> }) {
   const appt = data.appointments.find((a) => a.id === id);
   const p = data.patients.find((x) => x.id === appt?.patientId);
   const saved = p?.notes.find((n) => n.apptId === id);
-  const [phase, setPhase] = useState<Phase>(saved?.signed ? "signed" : saved ? "review" : "ready");
+  const [phase, setPhase] = useState<Phase>(saved?.signed || (saved && awaitingCosign(saved)) ? "signed" : saved ? "review" : "ready");
   const [tab, setTab] = useState<Tab>("summary");
   const [lines, setLines] = useState<string[]>([]);
   const [custom, setCustom] = useState(false);
@@ -86,6 +88,12 @@ export default function Visit({ params }: { params: Promise<{ id: string }> }) {
   const [applied, setApplied] = useState(false);
   const [ack, setAck] = useState(false);
   const [attest, setAttest] = useState(false);
+  // Supervised documentation: who is writing this note (the provider, or one of their trainees).
+  const [author, setAuthor] = useState("");
+  const [attestText, setAttestText] = useState("");
+  const [attestKey, setAttestKey] = useState("");
+  // Handoff: each problem's status, confirmed before an SBAR note can be signed.
+  const [probPick, setProbPick] = useState<Record<string, ProblemStatus>>({});
   const [rooming, setRooming] = useState(false);
   const [review, setReview] = useState<LabOrder | null>(null);
   const [hq, setHq] = useState("");
@@ -119,6 +127,13 @@ export default function Visit({ params }: { params: Promise<{ id: string }> }) {
   const reason = appt.rooming?.chiefComplaint || appt.intake?.reason || "";
   const signedNote = p.notes.find((n) => n.apptId === appt.id && n.signed);
   const locked = phase === "signed";
+  const pendingCosign = !!saved && awaitingCosign(saved);
+  const trainees = (cfg.trainees ?? []).filter((t) => t.supervisorId === prov.id);
+  const writer = trainees.find((t) => t.id === author);
+  const writerName = writer ? traineeLine(writer) : prov.name;
+  const isHandoff = tpl === "sbar";
+  const handoffProblems = isHandoff && cfg.kind !== "vet" ? chartFor(p, specialty).problems.filter((x) => x.status !== "resolved").map((x) => ({ ...x, label: p.problems.find((y) => y.code === x.code)?.label ?? x.code })) : [];
+  const handoffLeft = handoffProblems.filter((x) => !probPick[x.code]).length;
   const isVet = cfg.kind === "vet";
   const end = new Date(new Date(appt.start).getTime() + appt.minutes * 60000).toISOString();
 
@@ -138,7 +153,7 @@ export default function Visit({ params }: { params: Promise<{ id: string }> }) {
   const riskOrders = risk.filter((r) => riskOk[r.key]).flatMap((r) => r.suggest);
   const allOrders = Array.from(new Set([...labPick, ...riskOrders]));
   const emptySec = note?.sections.filter((s) => !s.body.trim()).map((s) => s.title) ?? [];
-  const hasPlan = !!note?.sections.some((s) => /plan|treatment|discussion/i.test(s.title) && s.body.trim());
+  const hasPlan = !!note?.sections.some((s) => /plan|treatment|discussion|recommendation/i.test(s.title) && s.body.trim());
   const undecided = obs.filter((o) => obsOk[o.key] === undefined).length + risk.filter((r) => riskOk[r.key] === undefined).length + (note?.followUp && follow === null && !saved ? 1 : 0) + (note && !saved && !applied ? 1 : 0);
   const consentNeeded = cfg.id === "med-spa" || tpl === "procedure";
   const consentOk = !!appt.intake?.consent;
@@ -157,6 +172,7 @@ export default function Visit({ params }: { params: Promise<{ id: string }> }) {
     { ok: !consentNeeded || consentOk, soft: true, text: !consentNeeded ? "No consent form needed" : consentOk ? "Consent signed in the patient app" : "Consent not on file yet" },
     { ok: recOk || !!appt.rooming?.medsReviewed, soft: true, text: recOk ? "Medications reconciled" : appt.rooming?.medsReviewed ? "Medications reviewed at rooming" : "Medications not reconciled in 90 days" },
     { ok: !loaded.length, soft: true, text: priv ? "Private note: not shared with the patient" : loaded.length ? `${loaded.length} phrase${loaded.length === 1 ? "" : "s"} may read as judgment in the patient app` : "Reads well when the patient opens it" },
+    ...(handoffProblems.length ? [{ ok: !handoffLeft, text: handoffLeft ? `Problem list: ${handoffLeft} of ${handoffProblems.length} to confirm for the handoff` : "Problem list reconciled for the handoff" }] : []),
     { ok: attest, text: "I reviewed the draft note, codes and orders" },
   ];
   const blockers = checks.filter((c) => !c.ok && !c.soft);
@@ -190,8 +206,19 @@ export default function Visit({ params }: { params: Promise<{ id: string }> }) {
     const orders = [...allOrders, ...(rx ? [`${rx.drug}, ${rx.sig}, qty ${rx.qty}`] : [])];
     const sections = note!.sections.filter((s) => s.title !== "Orders").concat(orders.length ? [{ title: "Orders", body: orders.join("\n") }] : []);
     const history = [...(saved?.history ?? [{ at: draftedAt ? now : appt!.start, by: "Arrow scribe", what: `Drafted a ${FORMAT[tpl]} note from the visit conversation` }])];
-    if (edited) history.push({ at: now, by: prov.name, what: "Edited the draft" });
-    if (signed) history.push({ at: now, by: prov.name, what: `Reviewed and signed${priv ? " as a private psychotherapy note" : ""}. The note is now locked.` });
+    if (edited) history.push({ at: now, by: writerName, what: "Edited the draft" });
+    if (signed && writer) history.push({ at: now, by: writerName, what: `Signed and sent to ${prov.name} for attestation and cosign` });
+    else if (signed) history.push({ at: now, by: prov.name, what: `Reviewed and signed${priv ? " as a private psychotherapy note" : ""}. The note is now locked.` });
+    if (signed && handoffProblems.length) {
+      const n = (st: ProblemStatus) => handoffProblems.filter((x) => probPick[x.code] === st).length;
+      history.push({ at: now, by: writerName, what: `Reconciled the problem list for the handoff: ${n("active")} active, ${n("chronic")} chronic, ${n("resolved")} resolved` });
+      sections.push({ title: "Problem list at handoff", body: handoffProblems.map((x) => `${x.label} (${x.code}): ${probPick[x.code]}`).join("\n") });
+    }
+    if (signed && writer) {
+      const cpt = note!.codes.filter((c) => /^\d/.test(c) && !chargeOff.includes(c));
+      return { id: saved?.id ?? uid("note"), date: appt!.start, providerId: appt!.providerId, visitType: appt!.type, apptId: appt!.id, sections, codes: note!.codes, signed: false, aiDrafted: true, format: FORMAT[tpl], ...(priv ? { private: true } : {}), history,
+        cosign: { status: "pending", by: writerName, at: now, supervisorId: prov.id, billCodes: cpt } };
+    }
     return { id: saved?.id ?? uid("note"), date: appt!.start, providerId: appt!.providerId, visitType: appt!.type, apptId: appt!.id, sections, codes: note!.codes, signed, aiDrafted: true, format: FORMAT[tpl], ...(priv ? { private: true } : {}), history, ...(signed ? { signedAt: now, signedBy: signatureName(prov) } : {}) };
   }
 
@@ -230,8 +257,16 @@ export default function Visit({ params }: { params: Promise<{ id: string }> }) {
         if (v) v.value = value; else pt.vitals.push({ label, value });
       });
       d.appointments.find((x) => x.id === appt!.id)!.status = "done";
-      // Billing starts only from a signed note.
-      if (d.kind === "insurance" && vt.codes[0] !== "Self-pay") {
+      // Handoff: the confirmed statuses become the chart's problem list.
+      if (handoffProblems.length) {
+        const c = ensureChart(d, pt.id);
+        c.problems.forEach((x) => { const st = probPick[x.code]; if (!st) return; if (st === "resolved" && x.status !== "resolved") x.resolvedAt = now; if (st !== "resolved") delete x.resolvedAt; x.status = st; });
+        c.problemsReconciled = { at: now, by: writerName };
+      }
+      // A trainee's note is billed only after the supervising clinician cosigns it.
+      if (writer) {
+        // Nothing billed yet: see cosign().
+      } else if (d.kind === "insurance" && vt.codes[0] !== "Self-pay") {
         const cpt = note.codes.filter((c) => /^\d/.test(c) && !chargeOff.includes(c));
         d.claims.unshift({
           id: `CLM-${3000 + d.claims.length}`, patientId: pt.id, payer: pt.payer, dos: appt!.start, codes: cpt.length ? cpt : vt.codes,
@@ -254,13 +289,42 @@ export default function Visit({ params }: { params: Promise<{ id: string }> }) {
       if (note.patientSummary) msgs.push({ id: uid("m"), dir: "out" as const, channel: "portal" as const, author: prov.name, body: note.patientSummary + (prodPick.length ? "\n\nThe products we talked about are ready to order from your portal." : ""), at: now });
       if (follow && note.followUp) msgs.push({ id: uid("m"), dir: "out" as const, channel: "sms" as const, author: "Front desk", body: `Hi ${pt.pet ? pt.pet.owner.split(" ")[0] : pt.firstName}, ${prov.name} would like to see ${pt.pet ? pt.name : "you"} again in ${note.followUp}. Pick a time here: ${shortLink("book", pt.id, specialty)}`, at: now });
       if (msgs.length) d.threads.unshift({ id: uid("th"), patientId: pt.id, subject: "After your visit", unread: false, status: "done", assignee: "Front desk", priority: "normal", messages: msgs });
-      d.activity.unshift({ at: now, text: `${prov.name} signed ${pt.name}'s note${d.kind === "insurance" ? "; claim ready to submit" : "; card charged"}${labsOut.length ? `; ${labsOut.length} lab orders sent` : ""}`, module: "EMR" });
+      d.activity.unshift({ at: now, text: writer ? `${writerName} signed ${pt.name}'s note; waiting for ${prov.name} to cosign` : `${prov.name} signed ${pt.name}'s note${d.kind === "insurance" ? "; claim ready to submit" : "; card charged"}${labsOut.length ? `; ${labsOut.length} lab orders sent` : ""}`, module: "EMR" });
     });
     setPhase("signed");
+    if (writer) { toast(`Signed by ${writerName}. Sent to ${prov.name} to attest and cosign. Billing waits for the cosign.`); return; }
     toast(`Signed. ${data.kind === "insurance" ? "Claim is ready in Billing" : "Visit charged"}${rx ? ", prescription sent" : ""}.`);
   }
 
-  const phaseLabel = { ready: "Not started", listening: "Recording", paused: "Paused", drafting: "Writing note", review: saved && !saved.signed ? "Draft, not signed" : "In review", signed: "Signed" }[phase];
+  /** The supervising clinician's attestation goes at the top of the note, then the cosign makes it final and starts billing. */
+  function cosign() {
+    if (!saved?.cosign || !attestText.trim()) return;
+    const now = new Date().toISOString();
+    const text = attestText.trim();
+    update((d: PracticeData) => {
+      const pt = d.patients.find((x) => x.id === p!.id)!;
+      const n = pt.notes.find((x) => x.id === saved.id)!;
+      n.sections = [{ title: "Attending attestation", body: text }, ...n.sections];
+      n.signed = true; n.signedAt = now; n.signedBy = signatureName(prov);
+      n.cosign = { ...n.cosign!, status: "done", attestation: text, cosignedAt: now, cosignedBy: signatureName(prov) };
+      n.history = [...(n.history ?? []), { at: now, by: prov.name, what: "Added the attestation at the top, cosigned, and locked the note" }];
+      if (d.kind === "insurance" && vt.codes[0] !== "Self-pay") {
+        const codes = n.cosign.billCodes?.length ? n.cosign.billCodes : vt.codes;
+        const claim: Claim = {
+          id: `CLM-${3000 + d.claims.length}`, patientId: pt.id, payer: pt.payer, dos: appt!.start, codes,
+          icd: n.codes.filter(isDx).slice(0, 4), billed: vt.price, allowed: 0, paid: 0, patientResp: appt!.copay ?? 30, status: "ready",
+          aiNote: `Coded from the cosigned note. Written by ${n.cosign.by}, attested and cosigned by ${prov.name}.`,
+          history: [{ at: now, text: `Note cosigned by ${prov.name}; charges captured` }],
+        };
+        d.claims.unshift(claim);
+      }
+      d.activity.unshift({ at: now, text: `${prov.name} cosigned ${pt.name}'s note written by ${n.cosign.by}${d.kind === "insurance" ? "; claim ready to submit" : ""}`, module: "EMR" });
+    });
+    setNote((x) => x && { ...x, sections: [{ title: "Attending attestation", body: text }, ...x.sections] });
+    toast(`Cosigned. ${data.kind === "insurance" ? "Claim is ready in Billing." : "The note is final."}`);
+  }
+
+  const phaseLabel = { ready: "Not started", listening: "Recording", paused: "Paused", drafting: "Writing note", review: saved && !saved.signed ? "Draft, not signed" : "In review", signed: pendingCosign ? "Awaiting cosign" : "Signed" }[phase];
   const mm = `${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, "0")}`;
   const setSecBody = (i: number, body: string) => { if (!note) return; setEdited(true); setNote({ ...note, sections: note.sections.map((x, j) => (j === i ? { ...x, body } : x)) }); };
   const fixWords = () => { if (!note) return; setEdited(true); setNote({ ...note, sections: note.sections.map((x) => ({ ...x, body: neutralize(x.body) })) }); setBase((b) => b && { ...b, sections: b.sections.map((x) => ({ ...x, body: neutralize(x.body) })) }); toast("Wording updated"); };
@@ -287,7 +351,7 @@ export default function Visit({ params }: { params: Promise<{ id: string }> }) {
             </div>
           </div>
           <div className="row wrap ws-actions">
-            <span className={`pill ${locked ? "ok" : phase === "listening" ? "bad" : "dark"}`}>{phaseLabel}</span>
+            <span className={`pill ${pendingCosign ? "warn" : locked ? "ok" : phase === "listening" ? "bad" : "dark"}`}>{phaseLabel}</span>
             <LiveTag live={live} />
             <Link className="btn sm" href={`/inbox?p=${p.id}`}><Icon name="send" size={15} /> Message</Link>
             {!locked ? <button className="btn sm" onClick={saveDraft}>Save and exit</button> : <Link className="btn sm ink" href="/">Next patient</Link>}
@@ -530,9 +594,9 @@ export default function Visit({ params }: { params: Promise<{ id: string }> }) {
                     </ul>
                     {!locked && <label className="row small attest"><input type="checkbox" checked={attest} onChange={() => setAttest(!attest)} /> I reviewed the draft note, codes and orders</label>}
                     {!locked ? <>
-                      <button className="btn cta sign-btn" onClick={sign} disabled={!canSign} aria-describedby="sign-why"><Icon name="check" /> Sign and send orders</button>
+                      <button className="btn cta sign-btn" onClick={sign} disabled={!canSign} aria-describedby="sign-why"><Icon name="check" /> {writer ? `Sign and send to ${prov.name.replace(/^Dr\.?\s+/, "Dr. ")} to cosign` : "Sign and send orders"}</button>
                       <span id="sign-why" className="tiny muted">{blockers.length ? `${blockers.length} item${blockers.length === 1 ? "" : "s"} left` : "Ready to sign"}</span>
-                    </> : <span className="pill ok">Signed by {prov.name}</span>}
+                    </> : pendingCosign ? <span className="pill warn">Awaiting {prov.name}&apos;s cosign</span> : <span className="pill ok">Signed by {prov.name}</span>}
                   </div>
                 </div>
               )}
@@ -546,6 +610,25 @@ export default function Visit({ params }: { params: Promise<{ id: string }> }) {
             <div className="ch"><TH as="h2" tone="note">Visit note</TH>
               <label className="tpl"><span className="sr">Note template</span><select className="in" value={tpl} disabled={locked} onChange={(e) => pickTemplate(e.target.value as Template)}>{TEMPLATES.map(([k, l]) => <option key={k} value={k}>{l}</option>)}</select></label>
             </div>
+            {!locked && trainees.length > 0 && (
+              <label className="nx-author row small">
+                <span className="muted">Written by</span>
+                <select className="in" value={author} onChange={(e) => setAuthor(e.target.value)}>
+                  <option value="">{prov.name} ({prov.role.split(",")[0]})</option>
+                  {trainees.map((t) => <option key={t.id} value={t.id}>{traineeLine(t)}, for {prov.name}&apos;s cosign</option>)}
+                </select>
+              </label>
+            )}
+            {pendingCosign && saved?.cosign && (
+              <div className="nx-cosign" role="region" aria-label="Attestation and cosign">
+                <div className="row sb"><span className="b small">Written by {saved.cosign.by}. Needs your attestation and cosign.</span></div>
+                <div className="row wrap" style={{ gap: 6 }} role="group" aria-label="Attestation starter">
+                  {attestations(saved.cosign.by).map((a) => <button key={a.key} className={`btn sm ${attestKey === a.key ? "ink" : ""}`} aria-pressed={attestKey === a.key} onClick={() => { setAttestKey(a.key); setAttestText(a.text); }}>{a.label}</button>)}
+                </div>
+                <textarea className="in" rows={4} value={attestText} onChange={(e) => setAttestText(e.target.value)} placeholder="Your attestation. It goes at the top of the note." aria-label="Attending attestation" />
+                <div className="row sb"><span className="tiny muted">Billing starts after you cosign.</span><button className="btn sm cta" disabled={!attestText.trim()} onClick={cosign}><Icon name="check" size={15} /> Attest and cosign</button></div>
+              </div>
+            )}
             {!locked && !saved && (
               <div className={`recbar ${phase === "listening" ? "on" : ""}`}>
                 {phase === "listening" ? <span className="rec" /> : <Icon name="mic" size={16} />}
@@ -590,6 +673,20 @@ export default function Visit({ params }: { params: Promise<{ id: string }> }) {
                     {loaded.map((w) => <div key={w.word} className="row"><s>{w.word}</s><Icon name="arrow" size={12} /><span>{w.say}</span><span className="tiny muted">{w.why}</span></div>)}
                   </div>
                 )}
+                {!locked && handoffProblems.length > 0 && (
+                  <div className="nx-handoff" role="group" aria-label="Problem list at handoff">
+                    <div className="row sb"><span className="b small">Reconcile the problem list for the handoff</span><span className="tiny muted">{handoffLeft ? `${handoffLeft} to confirm` : "Done"}</span></div>
+                    {handoffProblems.map((x) => (
+                      <div key={x.code} className="nx-hrow">
+                        <span className="grow small">{x.label} <code className="code">{x.code}</code><span className="tiny muted d-block">Now {x.status}</span></span>
+                        <span className="seg" role="radiogroup" aria-label={`${x.label} status`}>
+                          {(["active", "chronic", "resolved"] as ProblemStatus[]).map((st) => <button key={st} role="radio" aria-checked={probPick[x.code] === st} className={probPick[x.code] === st ? "on" : ""} onClick={() => setProbPick((m) => ({ ...m, [x.code]: st }))}>{st[0].toUpperCase() + st.slice(1)}</button>)}
+                        </span>
+                      </div>
+                    ))}
+                    <button className="btn sm ghost" onClick={() => setProbPick(Object.fromEntries(handoffProblems.map((x) => [x.code, x.status])))}>Keep all as they are</button>
+                  </div>
+                )}
                 {!isVet && (tpl === "birp" || tpl === "dap" || priv) && (
                   <label className="nx-private row">
                     <input type="checkbox" checked={priv} disabled={locked} onChange={() => setPriv(!priv)} />
@@ -602,7 +699,7 @@ export default function Visit({ params }: { params: Promise<{ id: string }> }) {
               </div>
             )}
             <div className="note-foot">
-              <span className="tiny muted">{locked ? `${signatureLine(signedNote?.signedBy ?? signatureName(prov), signedNote?.signedAt)}. Corrections go in an addendum on the chart.` : note ? "Changes are kept as you type" : ""}</span>
+              <span className="tiny muted">{pendingCosign ? `Signed by ${saved?.cosign?.by}. Not final until ${prov.name} attests and cosigns.` : locked ? `${signatureLine(signedNote?.signedBy ?? signatureName(prov), signedNote?.signedAt)}${signedNote?.cosign ? `. Written by ${signedNote.cosign.by}` : ""}. Corrections go in an addendum on the chart.` : note ? "Changes are kept as you type" : ""}</span>
               {note && !locked && <button className="btn sm cta" onClick={sign}><Icon name="check" size={15} /> {canSign ? "Sign" : "Review and sign"}</button>}
             </div>
           </section>

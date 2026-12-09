@@ -2,6 +2,7 @@ import { sampleFeed } from "./bankfeed";
 import { NAMES, PET_NAMES, SPECIALTIES } from "./specialties";
 import { buildAsc } from "./asc";
 import { signatureName } from "./format";
+import { traineeLine } from "./cosign";
 import { addExtras } from "./extras";
 import type {
   Appointment, BankAccount, Bill, BookingSource, Campaign, Claim, ClaimStatus, DispenseOrder, Message, Patient,
@@ -304,6 +305,32 @@ export function generate(specialty: SpecialtyId): PracticeData {
         { title: "Plan", body: "Continue current plan. Recheck at the next visit." },
       ],
       codes: [...vt.codes, ...p.problems.slice(0, 1).map((d) => d.code)], signed: false, aiDrafted: true,
+    });
+  }
+
+  // A resident's note from earlier today, waiting for the attending's attestation and cosign.
+  const resident = cfg.trainees?.find((t) => !/student/i.test(t.level));
+  const forCosign = resident && todays.filter((a) => a.status === "done" && a.id !== unsignedFor?.id && a.providerId === resident.supervisorId).sort((a, b) => b.start.localeCompare(a.start))[0];
+  if (resident && forCosign) {
+    const p = patients.find((x) => x.id === forCosign.patientId)!;
+    const vt = cfg.visitTypes.find((v) => v.name === forCosign.type) ?? cfg.visitTypes[0];
+    const by = traineeLine(resident);
+    const signedAt = new Date(new Date(forCosign.start).getTime() + (forCosign.minutes + 20) * 60000).toISOString();
+    p.notes = p.notes.filter((n) => n.apptId !== forCosign.id);
+    p.notes.unshift({
+      id: id("note"), date: forCosign.start, providerId: forCosign.providerId, visitType: forCosign.type, apptId: forCosign.id,
+      sections: [
+        { title: "Subjective", body: `Seen with ${resident.name} for ${forCosign.type.toLowerCase()}. ${p.problems[0] ? `${p.problems[0].label} is stable on the current plan.` : "No new concerns."} No new medications.` },
+        { title: "Objective", body: p.vitals.filter((v) => v.value).map((v) => `${v.label} ${v.value}`).join(", ") + ". Exam otherwise unremarkable." },
+        { title: "Assessment", body: p.problems.slice(0, 2).map((d) => `${d.label} (${d.code})`).join("; ") || "Well visit" },
+        { title: "Plan", body: "Continue current plan. Labs before the next visit. Recheck in 3 months." },
+      ],
+      codes: [...vt.codes, ...p.problems.slice(0, 1).map((d) => d.code)], signed: false, aiDrafted: true, format: "SOAP",
+      history: [
+        { at: forCosign.start, by: "Arrow scribe", what: "Drafted a SOAP note from the visit conversation" },
+        { at: signedAt, by, what: `Signed and sent to ${cfg.providers.find((x) => x.id === resident.supervisorId)?.name} for attestation and cosign` },
+      ],
+      cosign: { status: "pending", by, at: signedAt, supervisorId: resident.supervisorId, billCodes: vt.codes.filter((c) => /^\d/.test(c)) },
     });
   }
 
