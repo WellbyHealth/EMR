@@ -135,13 +135,16 @@ export default function Portal() {
                 {upcoming[0] && !upcoming[0].intake ? <button className="pcard tile" onClick={() => setIntakeFor(upcoming[0].id)}><Icon name="check" /><span>Intake</span></button> : <a className="pcard tile" href="#records"><Icon name="patients" /><span>Records</span></a>}
               </div>
               <div className="pcard" id="records">
-                <div className="b" style={{ marginBottom: 6 }}>Your last visit</div>
-                {p.notes[0] ? (
-                  <>
-                    <div className="tiny muted">{date(p.notes[0].date, { month: "short", day: "numeric", year: "numeric" })} · {p.notes[0].visitType}</div>
-                    <p className="small" style={{ marginTop: 6 }}>{p.notes[0].sections.find((s) => /plan/i.test(s.title))?.body ?? p.notes[0].sections[p.notes[0].sections.length - 1]?.body}</p>
-                  </>
-                ) : <p className="small muted">Your visit summaries will show up here.</p>}
+                <div className="b" style={{ marginBottom: 6 }}>Your visit notes</div>
+                {/* Open notes: every signed note the clinician wrote, as written, except private psychotherapy notes. */}
+                {p.notes.filter((n) => n.signed && !n.private).slice(0, 3).map((n, i) => (
+                  <details key={n.id} className="pnote" open={i === 0}>
+                    <summary><span className="small b">{n.visitType}</span> <span className="tiny muted">{date(n.date, { month: "short", day: "numeric", year: "numeric" })} · {data.providers.find((x) => x.id === n.providerId)?.name}</span></summary>
+                    {n.sections.filter((x) => x.title !== "Orders").map((x) => <p key={x.title} className="small" style={{ marginTop: 6 }}><b>{x.title}.</b> {x.body}</p>)}
+                    {(n.addenda ?? []).map((a, k) => <p key={k} className="small" style={{ marginTop: 6 }}><b>Added {date(a.at, { month: "short", day: "numeric" })}.</b> {a.text}</p>)}
+                  </details>
+                ))}
+                {!p.notes.some((n) => n.signed && !n.private) && <p className="small muted">Your visit notes show up here as soon as your {isVet ? "vet" : "clinician"} signs them.</p>}
                 {p.meds.length > 0 && <><div className="hr" /><div className="tiny muted">Medications</div><div className="small">{p.meds.join(", ")}</div></>}
                 {p.membership && <><div className="hr" /><div className="tiny muted">Membership</div><div className="small">{p.membership}</div></>}
               </div>

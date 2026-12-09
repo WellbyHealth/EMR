@@ -4437,3 +4437,4 @@ box-shadow:0 0 0 1px rgba(18,55,105,.07),0 24px 50px -18px rgba(26,40,90,.35);op
 @media (max-width:760px){.pc-roi{padding-top:20px}}
 .pc-l .pc-step{align-self:flex-start}
 @media (max-width:760px){.pc-l .pc-k+.pc-inc,.pc-l .pc-k:has(+.pc-inc){display:none}.pc-l .pc-step{margin-bottom:0}}
+.sx-grid4.cx3{grid-template-columns:repeat(3,minmax(0,1fr))}@media (max-width:900px){.sx-grid4.cx3{grid-template-columns:minmax(0,1fr)}}@media (max-width:760px){.sx-grid4.cx3 .sx-g{display:flex;flex-direction:column;gap:4px}}

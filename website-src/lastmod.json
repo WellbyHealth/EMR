@@ -172,8 +172,8 @@
 "2026-12-02"
 ],
 "/features": [
-"223f8562ae9b62b1",
-"2026-12-02"
+"c7b7e793c5e70ad4",
+"2026-12-09"
 ],
 "/integrations": [
 "4575923003ad76b5",
@@ -200,8 +200,8 @@
 "2026-12-02"
 ],
 "/platform/ehr": [
-"083230dc064f0695",
-"2026-12-02"
+"cae11db15367da26",
+"2026-12-09"
 ],
 "/platform/ops-finance": [
 "b9cd58575a3a7e6b",
@@ -236,8 +236,8 @@
 "2026-12-02"
 ],
 "/specialties": [
-"c4ecc4ac087db73d",
-"2026-12-02"
+"3253e5df192ba0dd",
+"2026-12-09"
 ],
 "/specialties/acupuncture": [
 "928e8c8bb501200a",
@@ -252,7 +252,7 @@
 "2026-12-09"
 ],
 "/specialties/behavioral-health": [
-"9a165b05a202a766",
+"f793f8059f21ed76",
 "2026-12-09"
 ],
 "/specialties/cardiology": [
@@ -300,7 +300,7 @@
 "2026-12-09"
 ],
 "/specialties/geriatrics": [
-"07b59343791cfe1f",
+"7417d383ece602c5",
 "2026-12-09"
 ],
 "/specialties/hormone-longevity": [
@@ -308,7 +308,7 @@
 "2026-12-09"
 ],
 "/specialties/internal-medicine": [
-"3f8e089338ca23d5",
+"5e03aae1c94808d6",
 "2026-12-09"
 ],
 "/specialties/iv-therapy": [

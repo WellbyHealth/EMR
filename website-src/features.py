@@ -39,7 +39,11 @@ GROUPS = [
   ("lap", "visit"), None, [
   ("chart", "Patient record", "Visits, notes, medicines, results, messages and payments on one timeline for each patient.", "chart", "/platform/ehr"),
   ("rooming", "Rooming and vitals", "Vitals and the reason for the visit are taken at rooming and are waiting in the note.", "vitals", "/platform/ehr"),
-  ("templates", "Note templates", "SOAP, annual physical, procedure, phone and telehealth templates, set up for your specialty.", "template", "/platform/ehr"),
+  ("templates", "Note templates", "SOAP, APSO, annual physical, procedure, phone, telehealth, BIRP, DAP and SBAR. Switch formats on the draft and the content follows.", "template", "/platform/ehr"),
+  ("problem-list", "Problem list and allergies", "Problems with ICD-10 code, onset and status, and allergies with the reaction and how severe it was.", "chart", "/platform/ehr#chart"),
+  ("med-rec", "Medication reconciliation", "Taking, changed or stopped, one tap per drug, with over-the-counter drugs and supplements. The chart shows when it was last done.", "erx", "/platform/ehr#chart"),
+  ("code-status", "Code status and consent", "Code status, advance directive and healthcare proxy on the chart, with procedure consents and informed refusals dated and signed.", "consent", "/platform/ehr#chart"),
+  ("signed-notes", "Signed notes and addenda", "Signed notes lock. Corrections go in a dated addendum, and each note keeps its history.", "check", "/platform/ehr#chart"),
   ("scribe", "Ambient scribe", "With the patient's consent, Arrow listens to the visit and drafts the note in your template. You edit and sign it.", "scribe", "/platform/ehr"),
   ("procedures", "Procedure notes", "A procedure template whose codes carry through to the claim or the charge when the note is signed.", "procedure", "/platform/ehr"),
   ("e-prescribing", "Prescriptions and refills", "Prescribe from the note with allergy and interaction checks before it is sent, and answer refill requests from the inbox.", "erx", "/platform/dispensing"),
@@ -49,7 +53,7 @@ GROUPS = [
  ]),
  ("engagement", "Between visits", "What patients see on their phone, and how they come back when they're due.",
   ("ph", "portal"), ("ph", "book"), [
-  ("patient-app", "Patient app", "Patients book, complete intake, message the practice, read their visit summary and pay, all from their phone.", "portal", "/platform/crm"),
+  ("patient-app", "Patient app", "Patients book, complete intake, message the practice, read their signed visit notes and pay, all from their phone.", "portal", "/platform/crm"),
   ("recalls", "Recalls and campaigns", "Find the patients who are due back and text them open times. Consent and opt-outs are tracked for you.", "recall", "/platform/crm"),
   ("drafted-replies", "Drafted replies", "Arrow drafts the answer to a patient message from the chart. Your team reads it, edits it and sends it.", "spark", "/platform/crm"),
   ("supplements", "Supplements and protocols", "Recommend products from the note. Patients order in the app, and repeat orders ship on their own schedule.", "leaf", "/platform/dispensing"),

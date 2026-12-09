@@ -4965,3 +4965,4 @@ main .lbtn:hover,main .btn-cta:hover,.btn-cta:hover,.lbtn:hover,.fb-blue:hover{b
 .pc-l .pc-step{align-self:flex-start}
 /* phones: the line items already list migration, onboarding and the BAA, so drop the duplicate list and bring the CTA up */
 @media (max-width:760px){.pc-l .pc-k+.pc-inc,.pc-l .pc-k:has(+.pc-inc){display:none}.pc-l .pc-step{margin-bottom:0}}
+.sx-grid4.cx3{grid-template-columns:repeat(3,minmax(0,1fr))}@media (max-width:900px){.sx-grid4.cx3{grid-template-columns:minmax(0,1fr)}}@media (max-width:760px){.sx-grid4.cx3 .sx-g{display:flex;flex-direction:column;gap:4px}}
