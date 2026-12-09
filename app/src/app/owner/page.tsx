@@ -5,6 +5,8 @@ import { useMemo, useState } from "react";
 import { useStore } from "@/lib/store";
 import { apptLocation } from "@/lib/extras";
 import { expensesLast, processingFee } from "@/lib/metrics";
+import { finProvider, payrollConnection, pnl } from "@/lib/finconnect";
+import { CostMix, PnLCard } from "@/components/FinConnect";
 import { money } from "@/lib/format";
 import { ClinicianAvatar, Kpi, PageHead } from "@/components/ui";
 import { BarList, Columns, LineChart, StackBar, Waterfall } from "@/components/charts";
@@ -49,7 +51,9 @@ export default function Owner() {
     const booked = data.appointments.filter((a) => { const t = new Date(a.start).getTime(); return t > now && t < now + 30 * DAY && a.status === "scheduled"; });
     const expectedVisits = booked.reduce((s, a) => s + price(a.type) * (data.kind === "insurance" ? 0.72 : 0.97), 0);
     const mrr = data.patients.filter((p) => p.membership).reduce((s, p) => s + Number((p.membership!.match(/\$(\d+)/) || [0, 0])[1]), 0);
-    const billsDue = data.bills.filter((b) => b.status !== "paid" && new Date(b.due).getTime() < now + 30 * DAY).reduce((s, b) => s + b.amount, 0);
+    const dueSoon = data.bills.filter((b) => b.status !== "paid" && new Date(b.due).getTime() < now + 30 * DAY);
+    const payrollDue = dueSoon.filter((b) => b.category === "Payroll").reduce((s, b) => s + b.amount, 0);
+    const billsDue = dueSoon.reduce((s, b) => s + b.amount, 0) - payrollDue;
     const runRateSpend = spend.reduce((s, x) => s + x.amount, 0) * (30 / range);
 
     // payer / payment mix
@@ -103,11 +107,13 @@ export default function Owner() {
     const fee = processingFee(pays);
     const aiNotes = data.patients.reduce((s, p) => s + p.notes.filter((n) => n.aiDrafted).length, 0);
     const aiBooked = data.appointments.filter((a) => (a.source.startsWith("Arrow") || a.source === "Partner AI assistant") && inRange(a.start)).length;
-    return { revenue, expenses, cash, buckets, trend, avgDay, expectedVisits, mrr, billsDue, runRateSpend, booked: booked.length, mixRows, mixTotal, lines, collRate, daysAR, aging, patientAR, prov, provMax, fee, aiNotes, aiBooked, locs, locMax };
+    return { revenue, expenses, cash, buckets, trend, avgDay, expectedVisits, mrr, billsDue, payrollDue, runRateSpend, booked: booked.length, mixRows, mixTotal, lines, collRate, daysAR, aging, patientAR, prov, provMax, fee, aiNotes, aiBooked, locs, locMax };
   }, [data, range]);
 
-  const projected = m.cash + m.expectedVisits + m.mrr - m.billsDue - m.runRateSpend;
+  const projected = m.cash + m.expectedVisits + m.mrr - m.billsDue - m.payrollDue - m.runRateSpend;
   const net = m.revenue - m.expenses;
+  const pl = pnl(data, range);
+  const payProv = payrollConnection(data) ? finProvider(payrollConnection(data)!.provider).name : "";
   const margin = Math.round((net / Math.max(1, m.revenue)) * 100);
 
   return (
@@ -123,7 +129,7 @@ export default function Owner() {
       <h2 className="q-h">Are we profitable?<small>Last {range} days.</small></h2>
       <div className="grid g4">
         <Kpi label="Revenue" value={money(m.revenue)} delta={`${money(m.revenue / range)} per day`} up />
-        <Kpi label="Expenses" value={money(m.expenses)} delta="Payroll, bills and card spend" />
+        <Kpi label="Expenses" value={money(m.expenses)} delta={[["Payroll", pl.payroll.total], ["cards", pl.cardTotal], ["bills", pl.billTotal]].filter(([, v]) => (v as number) > 0).map(([k, v]) => `${k} ${money(v as number)}`).join(" · ")} />
         <Kpi label="Net" value={money(net)} delta={`${margin}% margin`} up={net > 0} />
         <Kpi label="Cash on hand" value={money(m.cash)} delta={`${data.accounts.length} accounts${data.accounts.some((a) => a.source === "plaid") ? ", live from Plaid" : ""}`} />
       </div>
@@ -137,11 +143,20 @@ export default function Owner() {
         <div className="cols-x net-row">{m.buckets.map((b) => <span key={b.label} className={b.inn - b.out >= 0 ? "up" : "down"}>{b.inn - b.out >= 0 ? "+" : "−"}{money(Math.abs(b.inn - b.out))}</span>)}</div>
       </div>
 
+      <div className="grid g2">
+        <PnLCard days={range} />
+        <div className="card">
+          <div className="ch"><h2>Where the money goes</h2><Link href="/finance" className="btn sm">Finance</Link></div>
+          <CostMix days={range} />
+        </div>
+      </div>
+
       <h2 className="q-h">Will we have cash next month?<small>Today&apos;s cash, plus what is booked, minus what is due.</small></h2>
       <div className="card">
         <Waterfall start={{ label: "Cash today", value: m.cash }} endLabel="In 30 days" steps={[
           { label: `${m.booked} booked visits`, value: m.expectedVisits },
           ...(m.mrr > 0 ? [{ label: "Membership renewals", value: m.mrr }] : []),
+          ...(m.payrollDue > 0 ? [{ label: `Payroll${payProv ? ` (${payProv})` : ""}`, value: -m.payrollDue }] : []),
           { label: "Bills due", value: -m.billsDue },
           { label: "Card spend at current pace", value: -m.runRateSpend },
         ]} />

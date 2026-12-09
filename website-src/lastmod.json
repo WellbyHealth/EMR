@@ -1,6 +1,6 @@
 {
 "/": [
-"b6581a3094732bd5",
+"4cdbc3343c612d40",
 "2026-12-09"
 ],
 "/blog": [
@@ -64,7 +64,7 @@
 "2026-12-09"
 ],
 "/blog/medical-practice-overhead-benchmarks-where-to-cut": [
-"7cd91f49433affe6",
+"167605a8e2ea355e",
 "2026-12-09"
 ],
 "/blog/missed-calls-medical-practice-cost": [
@@ -80,11 +80,11 @@
 "2026-12-09"
 ],
 "/blog/practice-owner-cockpit-not-dashboard": [
-"e62085598b4785c0",
+"13e419ad87722889",
 "2026-12-09"
 ],
 "/blog/practice-owner-monthly-dashboard-kpis": [
-"ff4b16154871ad90",
+"ca7543b04f603e0d",
 "2026-12-09"
 ],
 "/blog/prior-authorization-workflow-small-practice": [
@@ -180,19 +180,19 @@
 "2026-12-09"
 ],
 "/features": [
-"d78a67016e61156d",
+"13315e79f10f4d67",
 "2026-12-09"
 ],
 "/integrations": [
-"edee5e8be8f53a24",
+"785e2e5d336e580d",
 "2026-12-09"
 ],
 "/platform": [
-"a6a1445a121fa91a",
+"fa5c93d216c58879",
 "2026-12-09"
 ],
 "/platform/ai-assistant": [
-"31da08ca8eb53898",
+"8e30163047189934",
 "2026-12-09"
 ],
 "/platform/ai-receptionist": [
@@ -200,19 +200,19 @@
 "2026-12-09"
 ],
 "/platform/crm": [
-"ce5c09564db20f81",
+"3369d7018d9a35a2",
 "2026-12-09"
 ],
 "/platform/dispensing": [
-"87fd3ccb9eec85b1",
+"6a1cde9d5341f7dc",
 "2026-12-09"
 ],
 "/platform/ehr": [
-"85891b68f728ba94",
+"3d098e70e9c7877e",
 "2026-12-09"
 ],
-"/platform/ops-finance": [
-"b96c4987d16d733a",
+"/platform/finance": [
+"0dbb58c3b16c180e",
 "2026-12-09"
 ],
 "/platform/payments": [
@@ -220,11 +220,11 @@
 "2026-12-09"
 ],
 "/platform/rcm": [
-"9155b94dcc846156",
+"68f4fd546faf9c00",
 "2026-12-09"
 ],
 "/pricing": [
-"bf178c51d16dd1f1",
+"e99e64656501fe00",
 "2026-12-09"
 ],
 "/releases": [
@@ -232,7 +232,7 @@
 "2026-12-02"
 ],
 "/replace-your-stack": [
-"ce0f3f2d76cadbf7",
+"56c71d76e63f82a3",
 "2026-12-09"
 ],
 "/roi": [
@@ -312,7 +312,7 @@
 "2026-12-09"
 ],
 "/specialties/hormone-longevity": [
-"5d49e26d94c02aae",
+"53cf44e5692e6cd3",
 "2026-12-09"
 ],
 "/specialties/internal-medicine": [
@@ -320,7 +320,7 @@
 "2026-12-09"
 ],
 "/specialties/iv-therapy": [
-"6219988d579571ee",
+"db175a1cf9d11bc2",
 "2026-12-09"
 ],
 "/specialties/med-spa": [
@@ -360,7 +360,7 @@
 "2026-12-09"
 ],
 "/specialties/pediatrics": [
-"b38185dd668a63d9",
+"2ed393b62313cdbc",
 "2026-12-09"
 ],
 "/specialties/physical-therapy": [

@@ -208,6 +208,8 @@ def page_faq(brand, price):
              f"Not yet. The Surescripts network and electronic prescribing of controlled substances (EPCS) are on the roadmap and not available today."),
             (f"Does {brand} sync with QuickBooks or Xero?",
              "Not yet. Journal entries and sync with QuickBooks and Xero are planned."),
+            (f"Does {brand} connect to payroll and business cards?",
+             f"{brand} doesn't run payroll yet. Its Finance module reads payroll runs from Gusto and card transactions from Ramp, Brex, American Express and bank-issued business cards (through Plaid), so the P&L includes payroll and card spend. These connections are in testing. ADP, Rippling and Paychex are planned."),
         ],
         "/documentation-standards": [
             (f"Which documentation guidelines does {brand} follow?",

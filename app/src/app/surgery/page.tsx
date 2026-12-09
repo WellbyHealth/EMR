@@ -264,7 +264,7 @@ function Implants() {
       const amount = low.reduce((s, i) => s + (i.par * 2 - i.onHand) * i.unit, 0);
       d.bills.unshift({ id: `PO-${1300 + d.bills.length}`, vendor: "Alcon Vision", category: "Intraocular lenses", amount, due: new Date(Date.now() + 14 * DAY).toISOString(), status: "needs approval", memo: `Restock to twice par: ${low.map((i) => i.item).join(", ")}`, poMatch: true });
     });
-    toast("Purchase order drafted. It's waiting for approval in Ops & finance.");
+    toast("Purchase order drafted. It's waiting for approval in Finance.");
   };
   return (
     <div className="grid g2">

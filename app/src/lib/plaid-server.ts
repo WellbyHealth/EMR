@@ -1,6 +1,6 @@
 import { createCipheriv, createDecipheriv, createHash, randomBytes } from "node:crypto";
 
-// Bank feeds for Ops & finance through Plaid: Plaid Link in the browser, then a server-side token exchange.
+// Bank feeds for Finance through Plaid: Plaid Link in the browser, then a server-side token exchange.
 //
 // Keys come only from env vars, never from code or the browser:
 // - PLAID_CLIENT_ID and PLAID_SECRET (the secret for the environment below)
