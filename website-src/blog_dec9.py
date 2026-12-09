@@ -4,6 +4,8 @@ Same shape as blog.POSTS. Each post opens with a short answer and ends with an F
 OCR_REVIEWS = "https://www.hhs.gov/about/news/2022/12/14/hhs-civil-rights-office-enters-settlement-with-dental-practice-over-disclosures-of-patients-protected-health-information.html"
 CMS_ENROLL = "https://www.cms.gov/medicare/enrollment-renewal/providers-suppliers"
 CMS_SIG = "https://www.cms.gov/mln905364-complying-with-medicare-signature-requirements"
+# Stripe, "Healthcare payment processing systems: Features, tools, and payment methods to offer" (July 24, 2025), cited by the payments post.
+STRIPE_HC = "https://stripe.com/resources/more/healthcare-payment-processing-systems"
 
 POSTS = [
 dict(
@@ -442,4 +444,71 @@ body=f"""
 <details><summary>What is CAQH and why does it matter?</summary><p>CAQH ProView is a shared database of provider credentialing information that many commercial payers use. Keeping the profile complete, attested and shared with your practice speeds up most applications.</p></details>
 </div>
 """),
+dict(
+slug="healthcare-payment-processing-inside-the-emr",
+title="Healthcare payment processing: why patient payments belong inside your EMR",
+seo_title="Healthcare payment processing systems: what a practice needs",
+desc="What makes healthcare payments harder than retail, what a modern payment system needs, and why the best place to take a patient's payment is the same record as the visit.",
+date="2026-12-09", updated="2026-12-09", tag="Revenue cycle", minutes=7,
+related=["rcm", "ai-assistant", "crm"],
+body=f"""
+<p>Most practices still take patient payments in a different place from where they practice medicine. The card terminal has its own software, the payment portal has its own login, and at the end of the day someone matches payments to visits by hand. Every one of those gaps is a place where a balance gets missed, posted to the wrong patient or simply never collected.</p>
+<p>Stripe, which processes payments for millions of businesses, recently published a guide to <a href="{STRIPE_HC}" rel="noopener">healthcare payment processing systems</a>. It's written for any provider, not for us, but it lands in the same place we did when we built payments into Arrow: in healthcare, the payment system works best when it's part of the clinical and billing record, not bolted on beside it.</p>
+
+<h2>The short answer</h2>
+<p>A good healthcare payment system lets patients pay the way they pay everywhere else, by card, phone or a link, and ties every payment to the patient and the visit it pays for. Collect at check-in and at checkout, keep a card on file with consent, send a payment link for anything left after insurance, and make sure all of it reconciles itself. The simplest way to get there is to take payments inside the EMR, so the visit, the claim and the payment share one record.</p>
+
+<h2>Why healthcare payments are harder than retail</h2>
+<p>Stripe's guide lays out why healthcare is different, and every practice owner will recognize the list. In our words:</p>
+<ul>
+<li><b>One visit, several bills.</b> A copay at check-in, a deductible or coinsurance after the claim adjudicates, sometimes a separate charge for a product or a procedure. Each one is a chance to collect or to lose track.</li>
+<li><b>The amount isn't always known up front.</b> Until the payer responds, the patient's share is an estimate, so the system has to handle a payment now and a balance later.</li>
+<li><b>Higher stakes for privacy and security.</b> Card data falls under PCI rules and the visit falls under HIPAA, and both have to hold at the same time.</li>
+<li><b>Old habits.</b> Paper statements and manual posting are still common, and they're slow for the practice and confusing for patients.</li>
+<li><b>The patient experience matters.</b> A surprise bill weeks after a visit damages trust in the practice, not just the billing office.</li>
+</ul>
+
+<h2>Collect early, while the patient is in front of you</h2>
+<p>Stripe's advice is to start collecting at check-in and to make paying easy with contactless payment and payment links. That matches what every practice that collects well already knows: the best moment to collect is while the patient is at the desk, and the second best is a link they can tap on their phone that evening.</p>
+<p>The front desk can only collect the right amount if it knows the right amount. That's why the copay should come from the patient's benefits, <a href="/blog/verify-insurance-eligibility-before-the-visit">verified before the visit</a>, not from a number on an old card. And when the balance comes in after insurance, the follow-up should be a friendly text with a link, not a paper statement. We cover the tone of those messages in <a href="/blog/collect-patient-balances-without-awkward-conversations">collecting balances without awkward conversations</a>.</p>
+
+<h2>Give patients the ways they already pay</h2>
+<p>Patients pay for almost everything else with a tap of a card or a phone, a saved card, or a link. A practice should accept the same:</p>
+<ul>
+<li><b>Contactless at the desk or in the room.</b> A card, phone or watch, with no extra terminal to manage.</li>
+<li><b>A card on file, with consent.</b> The patient's share is charged after the visit or after the claim pays, with a receipt sent automatically.</li>
+<li><b>Payment links by text.</b> A secure checkout page the patient opens on their phone, with nothing to log in to.</li>
+<li><b>Memberships and packages</b> for cash-pay services, billed on schedule.</li>
+</ul>
+
+<h2>What to look for in a healthcare payment system</h2>
+<p>Stripe's guide ends with the features a healthcare payment system should have. We'd put them in this order for a small or mid-sized practice:</p>
+<ol>
+<li><b>It's built into your EHR and billing.</b> Stripe lists integration with the EHR and practice management system as a core requirement. Every payment should land on the right patient and the right visit without anyone typing it in twice.</li>
+<li><b>Security handled by the processor.</b> Card numbers should go straight to a PCI Level 1 service provider and never sit on the practice's own servers, with an audit trail of who charged what.</li>
+<li><b>Reconciliation you don't have to do.</b> Day totals, refunds and receipts should come from the same screen as the charge, and line up with the claims without an end-of-day spreadsheet.</li>
+<li><b>Patient-friendly checkout.</b> Mobile-first, no account required, with a clear itemized amount.</li>
+<li><b>Reporting the owner can trust.</b> Collections, outstanding balances and membership revenue should appear next to the rest of the practice's numbers, not in a separate portal.</li>
+</ol>
+<p>Notice what the list doesn't include: a second login, a separate terminal app, or a monthly export to match payments to visits. Those are signs the payment system is sitting beside the practice rather than inside it.</p>
+
+<h2>Why the payment should live on the same record as the visit</h2>
+<p>When payments live in their own system, three things go wrong. The front desk doesn't know what the patient owes, so they collect the wrong amount or nothing. The biller can't see what was paid at the desk, so statements go out for balances that are already settled. And the owner sees collections in one tool and production in another, so neither number is quite right.</p>
+<p>When the payment posts to the visit, those problems disappear. The copay is right because it came from the verified benefits. The balance is right because the claim and the payment are on the same record. And the owner's view of the day is right because there is only one ledger. The goal is simple: every visit ends paid in full, or with a link already on its way.</p>
+
+<h2>How Arrow handles it</h2>
+<p>Arrow's patient payments are built into the chart and powered by Stripe. The front desk collects the copay at check-in from benefits checked that morning, takes a card, phone or watch with Tap to Pay on iPhone, and keeps a card on file with the patient's consent. Balances go out as secure Stripe payment links, and Anna, Arrow's AI receptionist, can text a patient a link during a call when they ask about a bill. Memberships, packages, superbills and patient app checkout run in the same place, and every payment posts to the visit it pays for.</p>
+<p>Card numbers go straight to Stripe and never touch Arrow's servers. Payment plans and daily payouts to your practice's own Stripe account are coming soon. See <a href="/platform/payments">Arrow patient payments</a> for exactly what's available today.</p>
+
+<h2>Frequently asked questions</h2>
+<div class="faq">
+<details><summary>What is a healthcare payment processing system?</summary><p>It's the software and payment infrastructure a practice uses to take patient payments: copays, balances after insurance, cash-pay services and memberships. A good one accepts cards, digital wallets and payment links, keeps card data with a PCI-certified processor, and ties each payment to the patient and visit in the practice's records.</p></details>
+<details><summary>Should a medical practice take payments inside the EHR?</summary><p>Where possible, yes. When payments post to the same record as the visit and the claim, the front desk collects the right amount, statements don't go out for balances already paid, and there's no end-of-day matching of payments to visits.</p></details>
+<details><summary>Is it HIPAA compliant to text a patient a payment link?</summary><p>A payment link can be sent by text when the message itself doesn't include clinical details and the patient has agreed to receive texts. The amount and visit details should sit behind the secure link, not in the message.</p></details>
+<details><summary>When should a practice collect the patient's payment?</summary><p>Collect the copay and any known balance at check-in, then charge a card on file or send a payment link for the rest once the claim adjudicates. Collecting while the patient is present is far more reliable than mailing a statement weeks later.</p></details>
+</div>
+"""),
 ]
+
+# The payments post (added last) leads the Dec 9 posts, so it is the featured post on /blog.
+POSTS.insert(0, POSTS.pop())
