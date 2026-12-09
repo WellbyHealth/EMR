@@ -254,10 +254,11 @@ def oldway(mess_html=None):
     Arrow, then the whole platform opens underneath, grouped by part of the day (fullplat.TOOLS)."""
     from brand import icon_svg
     import fullplat as fp
+    import homeicons as hi
     n = len(VX_TOOLS); total = sum(c for _, c, _, _ in VX_TOOLS if c)
     tiles = "".join(
         f'<li class="vd-t" style="--c:{col};--i:{i}"><span class="vd-ic"><svg viewBox="0 0 24 24" aria-hidden="true">{g}</svg></span>'
-        f'<b>{E(name)}</b><small>{f"${cost}/mo" if cost else "4–10% of collections"}</small></li>' for i, (name, cost, col, g) in enumerate(VX_TOOLS))
+        f'<b>{E(name)}</b><small>{f"${cost}/mo" if cost else "4–10% fee"}</small></li>' for i, (name, cost, col, g) in enumerate(VX_TOOLS))
     stats = [("Vendors and bills", str(n), "1"), ("Logins to manage", str(n), "1"),
              ("Software each month", f"${total:,}<small>/mo</small>", "$249<small>/clinician</small>"),
              ("Revenue cycle", "Outsourced", "Run in Arrow")]
@@ -266,10 +267,10 @@ def oldway(mess_html=None):
     groups = ""
     for k, name, tone in fp.GROUPS:
         rows = "".join(
-            f'<li><a class="vd-r" href="{href}" title="{E(line)}"><span class="vd-ri">{fp._svg(ic)}</span><span class="vd-rn">{E(t)}</span>'
+            f'<li><a class="vd-r" href="{href}" title="{E(line)}"><span class="vd-ri">{hi.glyph(t)}</span><span class="vd-rn">{E(t)}</span>'
             f'{"<em>Soon</em>" if soon else ""}</a></li>' for t, line, ic, href, soon in fp.TOOLS[k])
         live = sum(1 for t in fp.TOOLS[k] if not t[4])
-        groups += (f'<div class="vd-g" style="--c:{tones[tone]}"><h4><span>{E(name)}</span><small>{live}</small></h4>'
+        groups += (f'<div class="vd-g" style="--c:{hi.COLOR[k]}"><h4><span>{E(name)}</span><small>{live}</small></h4>'
                    f'<ul>{rows}</ul></div>')
     return f'''<section class="lp lp-vs" id="all-features"><div class="frame">
 <div class="vs-head hq-top"><h2 class="vs-h">From a dozen vendors to one system</h2>
@@ -282,7 +283,7 @@ def oldway(mess_html=None):
 <dl class="vd-stats" aria-live="polite">{st}</dl>
 </div>
 <p class="vd-note">Typical monthly costs for a small practice, from our <a href="/roi">ROI calculator</a>. Outside billing services usually take 4 to 10% of collections. Arrow is $249 per clinician, per month, and its revenue cycle service is an add-on, <a href="/pricing">priced on request</a>.</p>
-<div class="vd-in"><div class="vd-in-h"><span class="vd-in-mk">{icon_svg("vd-in-a")}</span><h3>Inside Arrow: {fp.LIVE} tools, one record</h3><a class="hq-link" href="/platform">Explore the platform{ARROW}</a></div>
+<div class="vd-in"><div class="vd-in-h"><h3>Inside Arrow: {fp.LIVE} tools, one record</h3><a class="hq-link" href="/platform">Explore the platform{ARROW}</a></div>
 <div class="vd-gs">{groups}</div>
 <p class="vd-note">{fp.LIVE} tools are in the Arrow app today, several on sample data until their partner connection goes live. Those marked Soon are coming. <a href="/integrations">See what is live</a></p></div>
 </div></div></section>'''
