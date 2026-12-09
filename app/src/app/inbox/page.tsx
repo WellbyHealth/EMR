@@ -378,7 +378,7 @@ export default function Inbox() {
               <div className="irow"><TIco tone={p.balance ? "cond" : "ok"} icon="card" size={12} /><span className="muted grow">Balance</span><span className={p.balance ? "down b" : ""}>{money(p.balance, true)}</span></div>
               <div className="irow"><TIco tone="bill" icon="dollar" size={12} /><span className="muted grow">Lifetime value</span><span className="hv-t b">{money(p.ltv)}</span></div>
             </div>
-            <div className="stack">
+            <div className="row wrap" style={{ gap: 8 }}>
               <Link className="btn" href={`/schedule?book=${p.id}`}><Icon name="plus" /> Book visit</Link>
               <Link className="btn" href={`/patients/${p.id}`}>Open chart</Link>
             </div>
