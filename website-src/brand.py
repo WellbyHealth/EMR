@@ -3,7 +3,7 @@ The mark is an upward arrowhead with a notched base and softly rounded corners, 
 planes: ARIYA blue #5B7BF0 on the lit side, action blue #3E5BD8 on the other. No gradients, no tile. The wordmark is
 "ARROW" in Montserrat Medium capitals, tracked +70 and converted to outlines, with one custom letter: the A has no
 crossbar, so it reads as an arrowhead. Navy ink #1C2340 (white on dark). Its viewBox is 901 units tall with the capitals centred vertically, so it lines up with the centre of the mark in a row.
-The logo is the wordmark alone (Dec 2026); the mark is kept only for the favicon and app icons.
+The logo is the wordmark alone (Dec 2026). Since Dec 9 the mark is the wordmark's A on its own (A_SVG), used for the favicon, app icons and in-page icons; the gem arrowhead is kept as gem_* for reference.
 History: ARIYA "a" on a red tile, flat blue arrowhead, gem arrow with Fredoka (PR 66), then this."""
 import math
 
@@ -46,7 +46,7 @@ def mark_inner(uid):
     body = "".join(f'<path fill="{a}" d="{FACET_D[i]}"/>' for i, (_, a, _b, _v) in enumerate(FACETS))
     return f'<defs><clipPath id="c{uid}"><path d="{SIL_D}"/></clipPath></defs><g clip-path="url(#c{uid})">{body}</g>'
 
-def icon_svg(cls="mk", size=None):
+def gem_icon_svg(cls="mk", size=None):
     s = f' width="{size}" height="{size}"' if size else ""
     _n[0] += 1
     return f'<svg class="{cls}" viewBox="0 0 64 64"{s} aria-hidden="true" focusable="false">{mark_inner("m" + str(_n[0]))}</svg>'
@@ -61,10 +61,33 @@ def logo_html():
 def _lockup(color):
     """The logo is the wordmark alone, in a tight box."""
     return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{WORD_VB}"><path fill="{color}" d="{WORD_D}"/></svg>'
-FAVICON_SVG = f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">{mark_inner("f")}</svg>'
+GEM_FAVICON_SVG = f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">{mark_inner("f")}</svg>'
 LOGO_SVG = _lockup(INK)
 LOGO_WHITE_SVG = _lockup("#FFFFFF")
 WORD_SVG = f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{WORD_VB}"><path fill="{INK}" d="{WORD_D}"/></svg>'
+
+# The A on its own (Dec 9, Yaniv): the wordmark's crossbar-less A, as a square mark in navy ink.
+A_D = "M-1 0L316 -700L415 -700L733 0L628 0L345 -644L385 -644L102 0Z"
+A_VB = "-1 -717 734 734"
+A_SVG = f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{A_VB}"><path fill="{INK}" d="{A_D}"/></svg>'
+
+# Since Dec 9 the A is the mark everywhere the mark appears: favicon, app icons and in-page icons.
+# The tab icon turns white when the browser's tabs are dark, so the navy A never disappears.
+FAVICON_SVG = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{A_VB}"><style>path{{fill:{INK}}}@media (prefers-color-scheme:dark){{path{{fill:#fff}}}}</style>'
+               f'<path d="{A_D}"/></svg>')
+
+def icon_svg(cls="mk", size=None):
+    s = f' width="{size}" height="{size}"' if size else ""
+    return f'<svg class="{cls}" viewBox="{A_VB}"{s} aria-hidden="true" focusable="false"><path fill="currentColor" d="{A_D}"/></svg>'
+
+def draw_icon(im, x, y, n, radius=None, pad=2.0, color=INK):
+    """Paste the A (n x n box, transparent around it) onto a PIL image. pad is in 64ths of the box."""
+    import io, cairosvg
+    from PIL import Image
+    inner = max(1, round(n * (64 - 2 * pad) / 64)); off = (n - inner) // 2
+    svg = f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{A_VB}"><path fill="#000" d="{A_D}"/></svg>'
+    a = Image.open(io.BytesIO(cairosvg.svg2png(bytestring=svg.encode(), output_width=inner, output_height=inner))).getchannel("A")
+    im.paste(Image.new(im.mode, a.size, color), (int(x) + off, int(y) + off), a)
 
 import os
 
@@ -76,7 +99,7 @@ def _sil_points(k, steps=10):
             pts.append(tuple((1 - t) ** 2 * a[i] + 2 * (1 - t) * t * p[i] + t * t * b[i] for i in (0, 1)))
     return [(x * k, y * k) for x, y in pts]
 
-def draw_icon(im, x, y, n, radius=None, pad=2.0):
+def draw_gem_icon(im, x, y, n, radius=None, pad=2.0):
     """Paste the gem arrow (n x n box, transparent around it) onto a PIL image. pad is in 64ths of the box
     (the mark's own artwork already has 2 units of air top and bottom)."""
     from PIL import Image, ImageDraw, ImageChops

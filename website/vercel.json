@@ -2,6 +2,10 @@
   "cleanUrls": true,
   "trailingSlash": false,
   "redirects": [
+    { "source": "/compare/ona", "destination": "/versus", "permanent": false },
+    { "source": "/versus/ona", "destination": "/versus", "permanent": false },
+    { "source": "/compare", "destination": "/versus", "permanent": true },
+    { "source": "/compare/:slug", "destination": "/versus/:slug", "permanent": true },
     { "source": "/:path*", "has": [{ "type": "host", "value": "ariya-website-three.vercel.app" }], "destination": "https://runonarrow.com/:path*", "permanent": true }
   ],
   "headers": [
