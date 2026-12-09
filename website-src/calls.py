@@ -15,7 +15,7 @@ ARROW = '<svg class="ar" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 4l4 
 PRACTICE = "Maple Family Health"
 
 STEPS = [
-    ("Anna picks up", "On every call, day or night. It answers in your practice's name and checks who's calling against the record."),
+    ("Anna picks up", "On every call, nights and weekends included. It answers in your practice's name and checks who's calling against the record."),
     ("Takes care of it", "Books, moves or cancels visits on the live schedule, takes refill requests, and texts forms, confirmations and payment links."),
     ("Routes what's urgent", "Symptoms go to nursing as an urgent conversation, with the details attached and a callback timer running."),
     ("Files the call", "A summary and the transcript land on the patient's timeline in the inbox, next to their texts and visits."),
@@ -36,7 +36,7 @@ def _hi(practice, when=""):
     return ("a", 0, f"{practice}, this is Anna, the practice's AI assistant. How can I help you{when}?")
 
 CALLS = [
-    dict(kind="Reschedule", who="Dan Ruiz", time="11:48 pm", icon="cal", toast="Visit moved", cap="A patient moves Thursday's follow-up, just before midnight.", lines=[
+    dict(kind="Reschedule", who="Dan Ruiz", day="Sun", time="11:48 pm", icon="cal", toast="Visit moved", cap="A patient moves Thursday's follow-up, just before midnight.", lines=[
         _hi(PRACTICE, " tonight"),
         ("p", 0, "Hey, yeah, hi... it's Dan Ruiz. Sorry, I know it's late. I, uh, need to move my follow-up on Thursday? Something came up at work."),
         ("a", 0, "Oh, no problem at all, Dan. Let me just make sure it's you. What's your date of birth?"),
@@ -48,7 +48,7 @@ CALLS = [
         ("a", 1, "You got it. Have a good night, Dan."),
         ("f", 3, "Summary and transcript filed on Dan Ruiz's timeline."),
     ]),
-    dict(kind="New patient booking", who="Emily Carter", time="7:12 am", icon="user", toast="New patient booked", cap="Anna texts a link, and the caller books on her phone mid-call.", lines=[
+    dict(kind="New patient booking", who="Emily Carter", day="Tue", time="7:12 am", icon="user", toast="New patient booked", cap="Anna texts a link, and the caller books on her phone mid-call.", lines=[
         _hi(PRACTICE, " this morning"),
         ("p", 0, "Hi! Um, yeah, I'm a new patient, and I wanted to see someone about these headaches I keep getting?"),
         ("a", 1, "Oh, I'm sorry, that sounds rough. I can definitely help. I just texted you a secure link, so you can follow along on your phone while we talk."),
@@ -66,7 +66,7 @@ CALLS = [
     ],
         # What Emily's phone shows from each line on: the page Anna texted, stepping along with the call.
         cc=[None, None, "sms", "connected", "insurance", "insurance-fill", "provider", "provider-pick", "time", "time-pick", "review", "booked", "booked", None]),
-    dict(kind="Billing question and payment", who="Mateo Reyes", time="6:05 pm", icon="card", toast="Payment link sent", cap="A patient asks about a bill and pays it by text.", lines=[
+    dict(kind="Billing question and payment", who="Mateo Reyes", day="Fri", time="6:05 pm", icon="card", toast="Payment link sent", cap="A patient asks about a bill and pays it by text.", lines=[
         _hi(PRACTICE, " this evening"),
         ("p", 0, "Oh, hey, hi. Um... yeah, so I got this bill from you guys in the mail, and I'm... honestly not sure what it's for."),
         ("a", 0, "Oh, okay. Sure, let's take a look. Can I get your name and date of birth?"),
@@ -79,7 +79,7 @@ CALLS = [
         ("p", 1, "You too. Bye."),
         ("f", 3, "Summary and transcript filed on Mateo Reyes's timeline."),
     ]),
-    dict(kind="Symptom triage to a nurse", who="Grace Kim", time="9:37 pm", icon="alert", toast="Sent to nursing", cap="A caller with a new symptom goes straight to a nurse.", lines=[
+    dict(kind="Symptom triage to a nurse", who="Grace Kim", day="Wed", time="9:37 pm", icon="alert", toast="Sent to nursing", cap="A caller with a new symptom goes straight to a nurse.", lines=[
         _hi(PRACTICE, " tonight"),
         ("p", 0, "Hi, um... this is Grace Kim. I just started a new blood pressure pill, and I'm... I'm feeling really dizzy tonight."),
         ("a", 2, "Oh, I'm sorry, Grace. That doesn't feel good. First, if you faint, or have chest pain or trouble speaking, hang up and call 911, okay?"),
@@ -88,7 +88,7 @@ CALLS = [
         ("p", 2, "Okay. Thank you, I appreciate it."),
         ("f", 3, "Urgent call summary filed on Grace Kim's timeline."),
     ]),
-    dict(kind="Prescription refill", who="Rafael Nakamura", time="5:52 pm", icon="pill", toast="Refill request filed", cap="A patient asks for a refill before running out.", lines=[
+    dict(kind="Prescription refill", who="Rafael Nakamura", day="Sat", time="5:52 pm", icon="pill", toast="Refill request filed", cap="A patient asks for a refill before running out.", lines=[
         _hi(PRACTICE, " this evening"),
         ("p", 0, "Hi, yeah, uh... I'm almost out of my lisinopril."),
         ("a", 0, "Okay, I can help with that. What's your name and date of birth?"),
@@ -264,7 +264,7 @@ def section(eyebrow="AI receptionist", h2="Every call answered.", mute="Booked o
     calls = [calls[j] for j in src]; results = [results[j] for j in src]
     items = "".join(
         f'<li><button type="button" class="ac-it{" on" if i == 0 else ""}" data-i="{i}" aria-pressed="{"true" if i == 0 else "false"}">'
-        f'<span class="ac-av ac-av-k">{_ic(c["icon"])}</span><span class="ac-itx"><b>{E(c.get("kind", c["who"]))}</b><small>{E(c["cap"])}</small><em class="ac-by">{E(c["who"])} · {E(c["time"])}</em></span>'
+        f'<span class="ac-av ac-av-k">{_ic(c["icon"])}</span><span class="ac-itx"><b>{E(c.get("kind", c["who"]))}</b><small>{E(c["cap"])}</small><em class="ac-by">{E(c["who"])} · {E((c["day"] + " " if c.get("day") else "") + c["time"])}</em></span>'
         f'<span class="ac-chip">{_ic(c["icon"])}{E(c["toast"])}</span></button></li>' for i, c in enumerate(calls))
     data = json.dumps([dict(who=c["who"], time=c["time"], icon=c["icon"], toast=c["toast"], result=results[i], mix=_mix(src[i], aud),
                             lines=[[w, st, _say(t), len(rest) > 0, "", (c.get("cc") or [None] * 99)[k], _cue(src[i], k, c["lines"], aud) if _mix(src[i], aud) else None]
@@ -348,7 +348,7 @@ def spec_section(slug):
 FEATS = [
     ("Answers every call, day and night.",
      "Turn on Anna, the voice agent, when you set up Arrow, and she picks up your practice line around the clock in your practice's name. The Schedule shows how many calls she took this week, how many she booked and how many she handed to your team.",
-     ["Answers at 2 am the same way it answers at 2 pm", "Counts calls answered, booked and routed to staff", "Voice AI billed by usage, on top of the plan"],
+     ["Answers at 2 am on a Sunday the same way it answers at 2 pm on a Tuesday", "Counts calls answered, booked and routed to staff", "Voice AI billed by usage, on top of the plan"],
      [("voice-agent", 900, "the Voice agent card: calls answered this week, booked or rescheduled, routed to staff"), ("voice-sources", 900, "where bookings come from, with the Arrow voice agent next to the front desk and online booking")]),
     ("Books on the live schedule.",
      "The voice agent reads the same calendar your front desk uses, offers open times and books or moves the visit while the caller is still on the line. Every visit it books is labelled, so you always know who put it there.",
@@ -396,7 +396,7 @@ def page_body(screen, land, ctaband):
 <p class="sx-btns"><a class="lbtn" href="/demo">Book a demo{ARROW}</a><a class="sx-ghost" href="#calls">Hear a sample call</a></p></div>
 <div class="sx-stage sx-photo">{land("bluff", eager=True)}{screen("calls", "(max-width: 900px) 94vw, 1100px", "win")}</div>
 <p class="rx-note">Real Arrow screens with sample data. Patients shown are fictional.</p></section>
-{section("Sample calls", "Press play on five calls.", "All five came in before opening or after close, and each one ends on your schedule or with your team.", ("See pricing", "/pricing"))}
+{section("Sample calls", "Press play on five calls.", "All five came in after hours.", ("See pricing", "/pricing"))}
 <section class="sx-sec rx-sec"><div class="sx-head"><h2>What it does</h2><p>Everything here is in the Arrow app today, on your real phone line.</p></div>
 <div class="rx-grid">{feats}</div></section>
 <section class="sx-sec sx-faq"><h2>AI receptionist questions</h2><div class="faq">{faq_html}</div></section>
