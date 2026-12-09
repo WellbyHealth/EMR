@@ -219,6 +219,8 @@ def _ic(name, cls="ac-ic"):
 # website/audio/calls/, named call1..call5 and <specialty>-1. CUES holds when each spoken line starts in that file
 # (seconds), so the transcript and "What Anna did" stay in step with the audio. Calls without a file fall back to
 # the browser's own voices, line by line. Re-recording a call means re-mixing it and updating its cues here.
+# Dec 9: Rootwell's and Lumen's openers re-voiced with Maple's drive-through cadence (quick run-up, lift on the last
+# word of the name, short pause), spliced in at the same level; their later cues moved with the new opener.
 _AUD = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "website", "audio", "calls")
 CUES = {
     "call1": [0.4, 5.4, 15.51, 20.97, 23.4, 33.33, 37.94, 44.46, 46.55],
@@ -231,8 +233,8 @@ CUES = {
     "dermatology-1": [0.4, 5.67, 14.62, 19.32, 21.84, 26.91, 28.41, 33.89],
     "dental-1": [0.4, 5.35, 10.74, 14.93, 17.58, 24.32, 27.51, 32.64],
     "orthopedics-1": [0.4, 5.22, 14.04, 21.9, 25.77, 31.49],
-    "med-spa-1": [0.4, 5.2, 9.59, 13.26, 15.88, 19.6, 21.74, 26.56],
-    "functional-medicine-1": [0.4, 6.89, 13.08, 16.74, 19.12, 26.28, 27.81, 34.34],
+    "med-spa-1": [0.4, 5.16, 9.55, 13.22, 15.84, 19.56, 21.7, 26.52],
+    "functional-medicine-1": [0.4, 6.47, 12.66, 16.32, 18.7, 25.86, 27.39, 33.92],
     "behavioral-health-1": [0.4, 5.21, 10.51, 14.79, 17.24, 23.25, 25.14, 30.05],
 }
 
@@ -467,7 +469,7 @@ def page_body(screen, land, ctaband):
         ("What does it cost?", "Voice AI is billed by usage. The voice agent uses credits, billed by usage on top of the $249 per clinician a month. The text and chat agents are included."),
         ("Does it give medical advice?", "No. When a caller describes a symptom, the voice agent routes the call to nursing as an urgent conversation and tells callers with severe symptoms to call 911. It books, moves visits and takes messages; clinical decisions stay with your team."),
         ("Where do the calls end up?", "In the Arrow inbox, under Calls and voicemail, threaded on the patient's timeline next to their texts, emails and visits, with a summary and the transcript."),
-        ("Can patients still book other ways?", "Yes. The voice agent, the chat agent, online booking, the patient portal, your front desk and outside AI assistants all book into the same calendar."),
+        ("Can patients still book other ways?", "Yes. The voice agent, the chat agent, online booking, booking links you text, your front desk and outside AI assistants all book into the same calendar."),
     ]
     faq_html = "".join(f"<details><summary>{E(q)}</summary><p>{E(a)}</p></details>" for q, a in faq)
     return (f'''

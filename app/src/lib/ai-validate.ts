@@ -37,7 +37,7 @@ export function validateAi(body: unknown): AiRequest | null {
     case "campaign": {
       const kind = KINDS.find((k) => k === b.kind);
       if (!kind) return null;
-      return { mode: "campaign", practice: str(b.practice, 80), segment: str(b.segment, 200), goal: str(b.goal, 300), kind };
+      return { mode: "campaign", practice: str(b.practice, 80), segment: str(b.segment, 200), goal: str(b.goal, 300), kind, type: str(b.type, 20) || undefined, channel: b.channel === "email" ? "email" : "sms", service: str(b.service, 120) || undefined };
     }
     case "brief": {
       const facts = arr(b.facts, 30, (x) => { const o = obj(x); const title = str(o.title, 160); return title ? { title, detail: str(o.detail, 400), href: str(o.href, 120), module: str(o.module, 40), weight: Number(o.weight) || 0 } : null; });

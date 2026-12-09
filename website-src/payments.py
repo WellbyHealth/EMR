@@ -2,7 +2,7 @@
 
 Honesty rules for this page (keep them when editing):
 - "In the app" means the Arrow app does it today with sample data: copays at check-in, cards on file, payment links,
-  memberships and packages, superbills, patient-app checkout on Stripe (app/src/app/rcm, visit, patients, pay, portal).
+  memberships and packages, superbills, checkout links on Stripe (app/src/app/rcm, visit, patients, pay, portal).
 - Live card processing for a practice needs Stripe Connect onboarding (app/src/app/settings/page.tsx), so it is
   "Coming soon", as are payment plans and daily payouts. Tap to Pay (iPhone and Android) is shown as in the app at the product owner's direction (Dec 2026), though this repo doesn't implement it yet. Texts and calls are live on real phone lines (Dec 8, 2026).
 - Arrow's own subscription billing is live on Stripe, and is a different thing from patient payments: don't mix them.
@@ -24,8 +24,8 @@ FEATURES = [
     ("Cards on file", "Save a card once with the patient's consent. After the visit, charge the patient's share in one click and it lands on the chart.", "shield", "app"),
     ("Payment links", "Send a balance as a secure Stripe Checkout link. Patients pay from their phone, and the payment posts itself. Links go out by text once live texting is connected.", "send", "app"),
     ("Memberships and packages", "Monthly memberships, wellness plans and prepaid packages, billed on schedule and shown on the patient's record.", "cal", "app"),
-    ("Patient app checkout", "Patients pay balances and buy products in the patient app, on Stripe's hosted checkout.", "dollar", "app"),
-    ("Superbills", "Superbills for cash-pay patients, generated from the signed note and sent to the patient portal.", "doc", "app"),
+    ("Checkout by link", "A text or email link opens a checkout as smooth as any modern store: Apple Pay, Google Pay or a saved card, in a tap or two. Nothing to download, on Stripe's hosted checkout.", "dollar", "app"),
+    ("Superbills", "Superbills for cash-pay patients, generated from the signed note and sent to the patient as a secure link.", "doc", "app"),
     ("Tap to Pay on any phone", "Take a contactless card, phone or watch at the front desk or in the room, on an iPhone or Android phone with no extra hardware. It posts to the visit like any other payment.", "pct", "app"),
     ("Payment plans", "Split a larger balance into scheduled payments on the card on file.", "list", "soon"),
     ("Daily payouts to your bank", "Your practice's own Stripe account, with card payments paid out to your bank each business day.", "bank", "soon"),
@@ -59,6 +59,7 @@ def checkin_card():
 
 
 def page_body(screen, land, ctaband):
+    from devices import phone
     si, tag = lp.si, lp.tag
     feats = ""
     for h, d, ic, st in FEATURES:
@@ -82,6 +83,11 @@ def page_body(screen, land, ctaband):
 <div class="sx-stage sx-photo pw-stage">{land("meadow", eager=True)}{screen("chart", "(max-width: 900px) 94vw, 1100px", "win")}{checkin_card()}</div>
 </section>
 {tap.section()}
+<section class="sx-sec pw-sec pl-sec" aria-labelledby="pl-h"><div class="pl-copy"><p class="sx-eye">Patient links</p>
+<h2 id="pl-h">Checkout as good as the best consumer apps.</h2>
+<p>Healthcare finally gets modern fintech rails. A balance, a booking or an intake goes out by text or email as a secure link. One tap opens it in the phone's browser, Apple Pay, Google Pay or a card settles it, and the payment posts to the visit.</p>
+<ul>{"".join(f"<li>{CHK}{E(x)}</li>" for x in ["No app to download, no portal password to reset", "Branded with your practice's name, on Stripe's hosted checkout", "Booking, intake, visit notes and video visits work the same way"])}</ul></div>
+<div class="pl-phones">{phone("lpay", "(max-width: 600px) 44vw, 260px")}{phone("lbook", "(max-width: 600px) 44vw, 260px", "pl-b")}</div></section>
 <section class="sx-sec pw-sec"><div class="sx-head"><h2>From check-in to paid, in one place.</h2><p>No separate card terminal software, no second login, no end-of-day matching of payments to visits.</p></div>
 <ol class="pw-flow">{flow}</ol></section>
 <section class="sx-sec pw-sec" id="features"><div class="sx-head"><h2>Everything you need to get paid by patients.</h2><p>Items marked in the app work in Arrow today with sample data. Items marked coming soon aren't available yet.</p></div>

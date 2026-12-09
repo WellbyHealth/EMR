@@ -114,6 +114,7 @@ export default function PatientPage({ params }: { params: Promise<{ id: string }
             <span className="pill med"><Icon name="shield" size={12} /> {p.membership ?? p.payer}</span>
             {p.tags.map((t) => <span key={t} className="pill notec"><Icon name="tag" size={12} /> {t}</span>)}
             {!p.consentMarketing && <span className="pill warn"><Icon name="send" size={12} /> No marketing consent</span>}
+            {p.consentMarketing && !!p.optOuts?.length && <span className="pill warn"><Icon name="send" size={12} /> Opted out of {p.optOuts.map((c) => (c === "sms" ? "texts" : c)).join(" and ")}</span>}
           </div>
         </div>
         <dl className="pt-facts">

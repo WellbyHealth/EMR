@@ -247,8 +247,8 @@ def oldway(mess_html=None):
     chev = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 7 4.5 12l5 5M14.5 7l5 5-5 5"/></svg>'
     outs = "".join(f'<li><s>{E(a)}</s><b>{E(b)}</b><small>{E(c)}</small></li>' for a, b, c in VS_OUT)
     return f'''<section class="lp lp-vs"><div class="frame">
-<div class="vs-head"><h2>From a dozen vendors to one system</h2>
-<p>An old desktop EHR, a payer portal, the fax tray, spreadsheets and a phone that never stops, each with its own login and its own monthly bill. Drag across to see the same practice on Arrow.</p></div>
+<div class="vs-head hq-top"><h2 class="vs-h">From a dozen vendors to one system</h2>
+<div class="hq-side"><p class="hq-cat">The old way, then Arrow</p><p class="hq-sub">An old desktop EHR, a payer portal, the fax tray, spreadsheets and a phone that never stops, each with its own login and its own monthly bill. Drag across to see the same practice on Arrow.</p></div></div>
 <div class="vs" data-vs style="--vx:50">
 <p class="vs-tags" aria-hidden="true"><span class="vs-tag a">The old way</span><span class="vs-tag b">With Arrow</span></p>
 <div class="vs-stage">
@@ -478,14 +478,16 @@ def home(pgrid, mess_html, n_spec, faq_html="", stack_html=""):
     # Dec 8 (late night), Yaniv: "move explore the hubs to the bottom of the page", so the hub switcher sits just above the close.
     # Dec 9, Yaniv: the chart, the claim and the conversation is back, straight after the hero (stack_html, built in build.py).
     # Dec 9 (afternoon), Yaniv: "From a dozen vendors to one system" moves up to sit right after the module tour in the hero.
-    return (hp.hero() + oldway(mess_html) + stack_html + hp.shared_day() + calls(pick=HOME_PICK)
+    # Dec 9 (later), Yaniv: "update slider section to same feel as hero, and move to very end". The slider now uses the
+    # hero's layout and type and is the last section before the closing call to action.
+    return (hp.hero() + stack_html + hp.shared_day() + calls(pick=HOME_PICK)
             + built_with() + f'<section class="lp lp-fp"><div class="frame">{fullplat(sec="fp")}</div></section>'
-            + (faq(faq_html) if faq_html else "") + hp.hubs() + close())
+            + (faq(faq_html) if faq_html else "") + hp.hubs() + oldway(mess_html) + close())
 
 # Home "feature by feature": one feature from each product, each swapping in the real app screen for it.
 TOUR = [("Ambient AI scribe", "Listens with consent and drafts the note in your template, with codes suggested and orders queued for you to sign.", "visit"),
         ("Scheduling and online booking", "Provider calendars, rooms, waitlists and online booking, with reminders that go out on their own.", "schedule"),
-        ("Patient inbox", "Texts, email, calls, voicemail and portal messages on one timeline per patient, with replies drafted for you.", "inbox"),
+        ("Patient inbox", "Texts, email, calls, voicemail and secure messages on one timeline per patient, with replies drafted for you.", "inbox"),
         ("Claims and billing", "Codes flow from the signed note into a scrubbed claim, tracked on one board from prior auth to paid.", "rcm"),
         ("Prescribing and dispensing", "Send prescriptions from the note with interaction checks, and dispense supplements from the chart.", "pharmacy"),
         ("Ask Anna", "Ask a plain-language question across patients, claims and payments, then turn the answer into a task.", "ask"),
@@ -568,7 +570,7 @@ IG = [("Clinical hub", "ehr", "scribe", "The scribe drafts the note. The clinici
       ("Front desk hub", "crm", "agent", "Calls answered and visits booked, nights and weekends too.",
        [("AI receptionist", "agent"), ("Online booking", "booking"), ("Texts", "sms")]),
       ("Marketing hub", "mkt", "recall", "Recalls, reviews and the patients worth a nudge.",
-       [("Recall campaigns", "recall"), ("Reviews", "star"), ("Smart segments", "waitlist")]),
+       [("Recall campaigns", "recall"), ("Review requests", "star"), ("Smart audiences", "waitlist")]),
       ("Billing hub", "rcm", "claims", "Claims built from the signed note. Denials worked for you.",
        [("Eligibility", "elig"), ("Claims and ERAs", "claims"), ("Denial queue", "denials")]),
       ("CFO hub", "fin", "bank", "Bank feeds, payments and cash in one place.",

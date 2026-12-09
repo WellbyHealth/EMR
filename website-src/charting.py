@@ -26,9 +26,9 @@ def section():
     cards = "".join(f'<div class="sx-g">{lp.si(i, t + " tile")}<b>{E(h)}</b><span>{E(p)}</span></div>' for i, t, h, p in CARDS)
     return f'''<section class="sx-sec" id="chart"><div class="sx-head"><h2>A chart you'd want to inherit</h2><p>The note is one visit. The rest of the chart is what the covering doctor, the next specialist and the patient rely on, so Arrow keeps it structured.</p></div>
 <div class="sx-grid sx-grid4">{cards}</div></section>
-<section class="sx-sec"><div class="sx-head"><h2>Notes your patients can read</h2><p>Patients have the right to read their notes, so in Arrow every signed note appears in the patient app as soon as you sign it.</p></div>
+<section class="sx-sec"><div class="sx-head"><h2>Notes your patients can read</h2><p>Patients have the right to read their notes, so in Arrow every signed note goes to the patient as a secure link the moment you sign it. No app to download, no password to forget.</p></div>
 <div class="sx-grid sx-grid4 cx3">{"".join(f'<div class="sx-g">{lp.si(i, t + " tile")}<b>{E(h)}</b><span>{E(p)}</span></div>' for i, t, h, p in [
-    ("eye", "info", "Shared when you sign", "The visit note and any addenda show in the patient app, word for word. Drafts stay with you until they're signed."),
+    ("eye", "info", "Shared when you sign", "The visit note and any addenda open from the link, word for word. Drafts stay with you until they're signed."),
     ("spark", "blue", "A second look at the wording", "Before you sign, Arrow points out words that read as judgment, like “noncompliant” or “claims”, and offers plainer ones. You decide."),
-    ("shield", "note", "Psychotherapy notes stay private", "Mark a therapy note as a psychotherapy note and it's kept out of the patient app and record releases. Progress notes stay in the chart."),
+    ("shield", "note", "Psychotherapy notes stay private", "Mark a therapy note as a psychotherapy note and it's never shared with the patient and stays out of record releases. Progress notes stay in the chart."),
 ])}</div></section>'''
