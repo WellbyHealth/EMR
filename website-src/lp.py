@@ -508,9 +508,10 @@ def home(pgrid, mess_html, n_spec, faq_html="", stack_html=""):
     # Dec 9 (evening), Yaniv: the whole platform list is folded into the vendors section at the end (one section).
     # Dec 9 (later), Yaniv: "update slider section to same feel as hero, and move to very end". The slider now uses the
     # hero's layout and type and is the last section before the closing call to action.
+    # Dec 9 (night), Yaniv: "Questions, move to bottom". The FAQ is the last section before the closing call to action.
     return (hp.hero() + stack_html + hp.shared_day() + calls(pick=HOME_PICK)
             + built_with()
-            + (faq(faq_html) if faq_html else "") + hp.hubs() + oldway(mess_html) + close())
+            + hp.hubs() + oldway(mess_html) + (faq(faq_html) if faq_html else "") + close())
 
 # Home "feature by feature": one feature from each product, each swapping in the real app screen for it.
 TOUR = [("Ambient AI scribe", "Listens with consent and drafts the note in your template, with codes suggested and orders queued for you to sign.", "visit"),
