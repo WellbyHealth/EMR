@@ -1324,3 +1324,19 @@ document.querySelectorAll('[data-agents]').forEach(el => {
   show(0);
   new IntersectionObserver(function(es){ var e = es[0]; if (touched) return; if (e.isIntersecting && !timer) tick(); else if (!e.isIntersecting) stop(); }, { threshold: .4 }).observe(root);
 });
+
+/* Home "From a dozen vendors to one system" (lp.oldway): Today / With Arrow. Each tile gets the offset to the stage's
+   centre so it can fold into the Arrow icon. Scrolling it into view plays it once, unless motion is reduced or the
+   visitor already chose. */
+(function(){var root=document.querySelector('[data-vx]');if(!root)return;
+  var stage=root.querySelector('.vx-stage'),tiles=[].slice.call(root.querySelectorAll('.vx-t')),btns=[].slice.call(root.querySelectorAll('[data-go]')),
+    touched=false,reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function place(){var cx=stage.offsetWidth/2,cy=stage.offsetHeight/2;
+    tiles.forEach(function(t){var x=t.offsetLeft+t.offsetWidth/2,y=t.offsetTop+t.offsetHeight/2;
+      t.style.setProperty('--dx',Math.round(cx-x)+'px');t.style.setProperty('--dy',Math.round(cy-y)+'px');});}
+  function set(on){root.setAttribute('data-on',on?'1':'0');btns.forEach(function(b){b.setAttribute('aria-pressed',(+b.dataset.go===on)?'true':'false');});}
+  btns.forEach(function(b){b.addEventListener('click',function(){touched=true;set(+b.dataset.go);});});
+  place();addEventListener('resize',function(){requestAnimationFrame(place);});addEventListener('load',place);
+  if(reduce||!('IntersectionObserver' in window))return;
+  var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){io.disconnect();
+    setTimeout(function(){if(!touched)set(1);},900);}},{threshold:.6});io.observe(stage);})();
