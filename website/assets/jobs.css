@@ -1,4 +1,4 @@
-.sj{--sj-ink:#1A2035;--sj-mute:#666B7E;--sj-line:#E6E9F0;--sj-blue:#3E5BD8;font-family:var(--sys,-apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,system-ui,sans-serif)}
+.sj{--sj-ink:#1A2035;--sj-mute:#666B7E;--sj-line:#E6E9F0;--sj-blue:#3E5BD8;font-family:var(--sys,var(--apl,-apple-system,BlinkMacSystemFont),"SF Pro Text",Inter,system-ui,sans-serif)}
 .sj-head{max-width:760px;margin:0 0 48px}
 .sj-eye{margin:0 0 14px;font-size:13px;font-weight:600;letter-spacing:.02em;color:var(--sj-blue)}
 .sj-head h2{margin:0;font-size:clamp(30px,3.4vw,46px);line-height:1.1;letter-spacing:-.03em;font-weight:500;color:var(--sj-ink)}
@@ -29,7 +29,7 @@
 @media (prefers-reduced-motion:no-preference){.sj-p:not([hidden]) .sj-win{animation:sj-in .35s cubic-bezier(.2,.7,.2,1)}.sj-p:not([hidden]) .sj-copy{animation:sj-fade .3s ease}}
 @keyframes sj-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @keyframes sj-fade{from{opacity:0}to{opacity:1}}
-.sj-win{min-height:520px;font:13px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,system-ui,sans-serif;color:#1A2035;background:#fff;border-radius:14px 0 0 0;box-shadow:0 0 0 1px rgba(26,32,53,.08),0 30px 60px -20px rgba(26,40,90,.35);overflow:hidden}
+.sj-win{min-height:520px;font:13px/1.4 var(--apl,-apple-system,BlinkMacSystemFont),"SF Pro Text",Inter,system-ui,sans-serif;color:#1A2035;background:#fff;border-radius:14px 0 0 0;box-shadow:0 0 0 1px rgba(26,32,53,.08),0 30px 60px -20px rgba(26,40,90,.35);overflow:hidden}
 .sj-bar{display:flex;align-items:center;gap:7px;height:34px;padding:0 14px;background:#F7F8FB;border-bottom:1px solid #EDEFF4}
 .sj-bar i{width:10px;height:10px;border-radius:50%;background:#DADDE5}
 .sj-bar span{margin:0 auto;padding:3px 40px;border-radius:6px;background:#fff;font-size:11px;color:#666B7E;box-shadow:0 0 0 1px #EDEFF4}
