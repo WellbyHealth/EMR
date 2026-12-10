@@ -223,9 +223,9 @@ def _ic(name, cls="ac-ic"):
 # Dec 9: the functional medicine and Lumen openers re-voiced with Maple's drive-through cadence (quick run-up, lift on the last
 # word of the name, short pause), spliced in at the same level; their later cues moved with the new opener.
 # Dec 10: the functional medicine practice is now Juniper Health (Yaniv: Rootwell read as a weird name). Its opener is
-# one unbroken DeeDee take (eleven_v3) picked for Maple's drive-through contour: run-up into a lift on "Health", short
-# pause, rise at the end of "assistant", then a high "How" falling to a rising "this evening?". Spliced in at the old
-# opener's level. FILE gives a re-recorded call a new file name, so no cache can mix it with the old recording.
+# one smooth, unedited DeeDee take (eleven_v3) read as a single quick sentence, no breaks: lift on "Health", rise on
+# "assistant", rising "this evening?". Only trimmed and level-matched to the old opener.
+# FILE gives a re-recorded call a new file name, so no cache can mix it with the old recording.
 _AUD = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "website", "audio", "calls")
 CUES = {
     "call1": [0.4, 5.4, 15.51, 20.97, 23.4, 33.33, 37.94, 44.46, 46.55],
@@ -239,11 +239,11 @@ CUES = {
     "dental-1": [0.4, 5.35, 10.74, 14.93, 17.58, 24.32, 27.51, 32.64],
     "orthopedics-1": [0.4, 5.22, 14.04, 21.9, 25.77, 31.49],
     "med-spa-1": [0.4, 5.16, 9.55, 13.22, 15.84, 19.56, 21.7, 26.52],
-    "functional-medicine-1": [0.4, 5.65, 11.84, 15.5, 17.88, 25.04, 26.57, 33.1],
+    "functional-medicine-1": [0.4, 4.8, 10.99, 14.65, 17.03, 24.19, 25.72, 32.25],
     "behavioral-health-1": [0.4, 5.21, 10.51, 14.79, 17.24, 23.25, 25.14, 30.05],
 }
 
-FILE = {"functional-medicine-1": "functional-medicine-1-v3"}
+FILE = {"functional-medicine-1": "functional-medicine-1-v4"}
 
 def _mix(i, aud="call"):
     f = FILE.get(f"{aud}{i + 1}", f"{aud}{i + 1}") + ".mp3"
