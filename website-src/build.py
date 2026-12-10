@@ -152,7 +152,7 @@ def footer():
     return f'''<footer class="ftr"><div class="wrap">
 <div class="stack"><a class="logo" href="/" aria-label="{BRAND} home">{logo_html()}<span class="sr">{BRAND}</span></a><p class="ftr-tag">{POSITIONING}. One system for the chart, the inbox and the billing office.</p></div>
 <div><h2 class="fh">Platform</h2><ul>{plat}<li><a href="/features">All features</a></li></ul></div>
-<div><h2 class="fh">Solutions</h2><ul>{sp}<li><a href="/specialties">All {len(SPECIALTIES)} specialties</a></li></ul></div>
+<div><h2 class="fh">Solutions</h2><ul>{sp}<li><a href="/dental-groups">Ortho and dental groups</a></li><li><a href="/specialties">All {len(SPECIALTIES)} specialties</a></li></ul></div>
 <div><h2 class="fh">Resources</h2><ul><li><a href="/blog">Blog</a></li><li><a href="/versus">Arrow vs others</a></li><li><a href="/roi">ROI calculator</a></li><li><a href="/try">Interactive demo</a></li><li><a href="/releases">Release notes</a></li></ul></div>
 <div><h2 class="fh">Contact</h2><ul><li><a href="/demo">Book a demo</a></li><li><a href="/pricing">Pricing</a></li><li><a href="/trial">14-day free trial</a></li><li><a href="/company">About and contact</a></li><li><a href="/security">Security and HIPAA</a></li><li><a href="/documentation-standards">Documentation standards</a></li></ul></div>
 <div class="legal"><span>© 2026 {BRAND}. Product screens show sample data. <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></span><span>HIPAA compliant · BAA with every practice</span></div>
@@ -462,7 +462,7 @@ TOOLS = ["EHR", "AI scribe", "Billing", "Clearinghouse", "Patient CRM", "Texting
 
 HOME_FAQ = [
     (f"What is {BRAND}?", f"{BRAND} is the AI operating system for medical practices. It runs the whole practice on one patient record: the EHR with an ambient AI scribe, billing and claims, a patient CRM with a unified inbox, e-prescribing and dispensing, practice finances, and AI agents that answer and book."),
-    (f"Who is {BRAND} for?", f"Independent practices, from a solo clinician to multi-location groups, across {len(SPECIALTIES)} specialties. It works for insurance-based practices, cash-pay clinics and hybrids, with memberships, packages and retail alongside claims."),
+    (f"Who is {BRAND} for?", f"Independent practices, from a solo clinician to multi-location groups such as orthodontic and dental groups, across {len(SPECIALTIES)} specialties. It works for insurance-based practices, cash-pay clinics and hybrids, with memberships, packages and retail alongside claims."),
     (f"How much does {BRAND} cost?", "$249 per clinician, per month, for the platform, the same price for a solo practice or a multi-site group, with custom Enterprise pricing for large organizations. Billing and revenue cycle management is an optional add-on, and voice AI is billed by usage in credits. Data migration and onboarding are free, and there is a 14-day free trial."),
     (f"Do I pay extra for the AI?", "Only for voice AI, which is billed by usage in credits. The ambient scribe, AI coding suggestions, the assistant and the text and chat agents are part of the $249."),
     (f"How hard is it to switch?", "We do the work. Our team exports your patients, charts, documents, balances and appointments from your current systems, imports them, and trains each role before go-live. We agree a go-live date with you on your walkthrough, based on how much data you have and how many tools you're replacing."),
@@ -638,6 +638,16 @@ def payouts_page():
          ld=[app_ld(f"{BRAND} physician payouts", d, pp.PATH, ["Per-physician contracts and formulas", "Primary and assistant splits, IDR splits", "Salary draw and expenses owed back", "Surgery, anesthesia and ASC facility split", "CSV, Excel and 835 imports"], "Physician compensation software for surgical practices")],
          crumbs=[("Features", "/features"), ("Revenue cycle", "/platform/rcm"), ("Physician payouts", pp.PATH)], priority=0.8)
 
+def dental_groups_page():
+    """/dental-groups: multi-location orthodontic and pediatric dental groups (dental_groups.py)."""
+    import dental_groups as dg
+    css = f'<link rel="stylesheet" href="/assets/jobs.css?v={V("jobs.css")}">'
+    body = dg.page_body(land, ctaband, css) + f'<script src="/assets/jobs.js?v={V("jobs.js")}" defer></script>\n'
+    d = "Arrow for orthodontic and pediatric dental groups: an AI front desk that knows ortho at every location, chair-side notes drafted for the doctor to sign, and every location's numbers in one view. No per-location fees."
+    page(dg.PATH, f"Software for orthodontic and dental groups | {BRAND}", body, d,
+         ld=[app_ld(f"{BRAND} for orthodontic and dental groups", d, dg.PATH, ["AI receptionist for every location", "Ambient scribe for chair-side notes", "Group view of every location", "Text-to-pay patient balances", "Vendor bills matched to purchase orders"], "Practice software for orthodontic and dental groups")],
+         crumbs=[("Specialties", "/specialties"), ("Orthodontic and dental groups", dg.PATH)], priority=0.8)
+
 def payouts_band(slug):
     """Surgical specialty pages: where the payout engine fits, with a real screen."""
     if slug not in ("asc", "orthopedics"): return ""
@@ -647,6 +657,13 @@ def payouts_band(slug):
     return (f'<section class="sx-sec"><div class="pp-band"><div><p class="sx-eye">Physician payouts</p><h2>Pay your surgeons without the spreadsheet</h2>'
             f'<p class="pp-p">{E(lead)}</p><p class="sx-more"><a href="/features/physician-payouts">How physician payouts work{lp.ARROW}</a></p></div>'
             f'<div class="sx-tint">{screen("payouts", "(max-width: 900px) 92vw, 680px", "win")}</div></div></section>')
+
+def groups_band(slug):
+    """Dental specialty page: point multi-location groups at /dental-groups."""
+    if slug != "dental": return ""
+    return ('<section class="sx-sec"><div class="dg-band"><div><p class="sx-eye">Orthodontic and dental groups</p><h2>Running ten locations, or sixty?</h2>'
+            '<p class="pp-p">An ortho-aware AI front desk at every location, chair-side notes drafted for the doctor, and every location side by side for the head office. No per-location fees.</p></div>'
+            f'<p class="sx-more"><a href="/dental-groups">Arrow for dental groups{lp.ARROW}</a></p></div></section>')
 
 def features_page():
     from devices import laptop, phone, screen_img
@@ -736,7 +753,7 @@ def specialty(s):
 <section class="sx-sec sx-row sx-wf"><div><h2>{E(s.get("how") or "Built for how " + short + " works")}</h2><ul class="sx-list">{wf}<li>{lp.si("dollar", "ok")}<span><b>Getting paid:</b> {money}</span></li></ul>
 <p class="sx-more"><a href="/try">Try the {E(s.get("low") or s["name"].lower())} demo{lp.ARROW}</a></p></div>
 <div class="sx-tint">{player([("scribe","Your " + note + " note draft, ready to review"),("timeline","Every visit, message and payment in one timeline"),("claims" if not s["cash"] else "payment","Getting paid, automatically"),("assistant","Ask Anna about your practice")], s["name"] + " walkthrough", slug=s["slug"])}</div></section>
-{payouts_band(s["slug"])}{rm}{spec_call(s["slug"])}{frontdesk() if s["slug"] != "veterinary" else ""}
+{payouts_band(s["slug"])}{groups_band(s["slug"])}{rm}{spec_call(s["slug"])}{frontdesk() if s["slug"] != "veterinary" else ""}
 <section class="sx-sec"><div class="sx-head"><h2>Guides for {E(s["name"].lower() if s["slug"]!="ent" else s["name"])} practices</h2></div><div class="pgrid">{"".join(post_card(p) for p in spec_posts(s))}</div></section>
 <section class="sx-sec sx-faq"><h2>{E(s["name"])} software FAQ</h2><div class="faq">{spec_faq(s)}</div></section>
 <section class="sx-sec"><div class="sx-head"><h2>Related specialties</h2></div><div class="chips">{"".join(f'<a class="chip" href="/specialties/{x["slug"]}">{E(x["name"])}</a>' for x in rel)}<a class="chip more" href="/specialties">All {len(SPECIALTIES)} specialties</a></div></section>
@@ -1228,7 +1245,7 @@ def main():
     home(); platform_index(); features_page(); specialties_index(); demo_page(); trial_page(); pricing_page(); switch_page(); company_page(); try_page()
     legal("/privacy", "Privacy policy"); legal("/terms", "Terms of service"); releases_page()
     for c in CATEGORIES: category(c)
-    receptionist_page(); payments_page(); payouts_page()
+    receptionist_page(); payments_page(); payouts_page(); dental_groups_page()
     import devices
     for s in SPECIALTIES:
         devices.PRACTICE[0] = PRACTICE_TYPE.get(s["slug"], "primary-care")
