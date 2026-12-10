@@ -421,7 +421,9 @@ def player(scenes, label="Product walkthrough", real=False, device=False, slug=N
 # Closing-band paintings by section (Dec 8, Yaniv: "use them all in different places").
 # Home: Big Sur. Platform: Yosemite. Specialties: wine country. Blog: Judean Hills. Compare: Carmel coast. Everything else: Sea of Galilee.
 # Dec 9, Yaniv: Company: the Tel Aviv seafront.
-CLOSE_ART = {"platform": "yosemite", "specialties": "wine", "blog": "judean", "compare": "carmel", "page": "galilee", "company": "telaviv"}
+# Dec 10, Yaniv liked three of the FLORA Tel Aviv coast paintings: the promenade from above closes the home page (lp.py),
+# the breakwaters and sailboats close the platform pages, and the beach promenade closes the Company page.
+CLOSE_ART = {"platform": "tlvbay", "specialties": "wine", "blog": "judean", "compare": "carmel", "page": "galilee", "company": "tlvprom"}
 
 def ctaband(h="Run tomorrow's clinic day on Arrow.", p=None, art="page"):
     return lp.close(h, CLOSE_ART.get(art, art))
