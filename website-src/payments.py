@@ -94,7 +94,7 @@ def page_body(screen, land, ctaband):
 <section class="sx-sec pw-sec" id="features"><div class="sx-head"><h2>Everything you need to get paid by patients.</h2><p>Items marked in the app work in Arrow today with sample data. Items marked coming soon aren't available yet.</p></div>
 <div class="pw-grid">{feats}</div></section>
 <section class="sx-sec pw-sec"><div class="pw-trust"><div><h2>Payments infrastructure you don't have to think about.</h2>
-<p>Arrow runs payments on Stripe, the same infrastructure behind many of the world's largest online businesses. Arrow's own subscription billing already runs live on Stripe.</p>{STRIPE}{cards.row("Accepts every major card", "cm-dark")}</div>
+<p>Arrow runs payments on Stripe, the same infrastructure behind many of the world's largest online businesses. Arrow's own subscription billing already runs live on Stripe.</p>{STRIPE}{cards.row("Accepts every major card", "paycards-dark")}</div>
 <ul>{trust}</ul></div></section>
 <section class="sx-sec sx-faq"><h2>Patient payment questions</h2><div class="faq">{faq}</div></section>
 {ctaband("Collect copays and balances without a second system.", art="platform")}'''
