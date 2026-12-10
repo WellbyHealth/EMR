@@ -62,7 +62,7 @@ ul{{padding-left:11pt;color:{C('ink-2')}}} li{{margin:0 0 2pt}} li b{{color:{C('
 <div class="tiles"><div class="tile" style="background:{C('tint')}">{word(C('logo'))}</div><div class="tile" style="background:{C('logo')}">{word('#FFFFFF')}</div></div>
 <ul><li>The logo is the ARROW wordmark alone. Ink {C('logo')} on light, white on dark or on photos with a dark area.</li>
 <li>Clear space on every side: the height of the A. Smallest size: 80 px wide on screen.</li>
-<li>Never recolour it blue, add a tagline lockup, outline, stretch, fade, add effects or retype it. The A has no crossbar on purpose.</li></ul></section>
+<li>Never recolour it blue, add a tagline lockup, outline, stretch, add effects or retype it. The A has no crossbar on purpose. One exception: the large sign-off wordmark at the foot of the website fades out toward the bottom.</li></ul></section>
 <section><h2>Mark, avatars and icons</h2>
 <div class="av"><div style="background:{C('logo')}">{mark('#FFFFFF')}</div><div style="background:#fff;box-shadow:inset 0 0 0 1px {C('line')}">{mark(C('logo'))}</div><div style="background:{C('action')}">{mark('#FFFFFF')}</div><div class="app" style="background:{C('logo')}">{mark('#FFFFFF')}</div></div>
 <ul><li>The mark is the wordmark's A on its own. Use it only where space is square or round: profile pictures, app and home-screen icons, favicon.</li>

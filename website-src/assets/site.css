@@ -4114,11 +4114,12 @@ main .lbtn:hover,main .btn-cta:hover,.btn-cta:hover,.lbtn:hover,.fb-blue:hover{b
 @media(max-width:900px){.lh-h1 .ln{display:block}}
 
 /* Footer sign-off: the ARROW wordmark, edge to edge at the very bottom (Dec 8). */
-/* Brand guide (Dec 10): the wordmark is flat Ink #1C2340, no fades or effects. */
-.ftr-word{max-width:1248px;margin:0 auto;padding:8px 24px clamp(24px,4vw,56px);line-height:0;color:var(--ariya-logo,#1C2340);overflow:hidden}
-.ftr-word svg{display:block;width:100%;height:auto}
+/* The one exception to "no effects" in the brand guide (Yaniv, Dec 10): the footer sign-off fades out toward the bottom. Ink #1C2340. */
+.ftr-word{max-width:1248px;margin:0 auto;padding:8px 24px 0;line-height:0;color:var(--ariya-logo,#1C2340);overflow:hidden;
+  -webkit-mask-image:linear-gradient(180deg,#000 30%,rgba(0,0,0,.12));mask-image:linear-gradient(180deg,#000 30%,rgba(0,0,0,.12))}
+.ftr-word svg{display:block;width:100%;height:auto;margin-bottom:-2.2%}
 .ftr .legal{padding-bottom:32px}
-@media (max-width:760px){.ftr-word{padding:4px 20px 24px}}
+@media (max-width:760px){.ftr-word{padding:4px 20px 0}}
 
 /* ===== Home, Dec 8: calm editorial layout (hero panel + portrait, built-for row, tinted feature tiles) ===== */
 .ch{background:linear-gradient(180deg,#F3F6FC 0,#FAFBFE 520px,#fff 900px);font-family:var(--sys)}

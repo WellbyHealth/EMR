@@ -3650,10 +3650,11 @@ opacity:calc(1 - var(--e) * var(--e))}
 .lz-card.c1{top:3%}.lz-card.c2{top:27%}.lz-card.c3{top:50%}.lz-card.c4{top:72%}
 }
 @media(max-width:900px){.lh-h1 .ln{display:block}}
-.ftr-word{max-width:1248px;margin:0 auto;padding:8px 24px clamp(24px,4vw,56px);line-height:0;color:var(--ariya-logo,#1C2340);overflow:hidden}
-.ftr-word svg{display:block;width:100%;height:auto}
+.ftr-word{max-width:1248px;margin:0 auto;padding:8px 24px 0;line-height:0;color:var(--ariya-logo,#1C2340);overflow:hidden;
+-webkit-mask-image:linear-gradient(180deg,#000 30%,rgba(0,0,0,.12));mask-image:linear-gradient(180deg,#000 30%,rgba(0,0,0,.12))}
+.ftr-word svg{display:block;width:100%;height:auto;margin-bottom:-2.2%}
 .ftr .legal{padding-bottom:32px}
-@media (max-width:760px){.ftr-word{padding:4px 20px 24px}}
+@media (max-width:760px){.ftr-word{padding:4px 20px 0}}
 .ch{background:linear-gradient(180deg,#F3F6FC 0,#FAFBFE 520px,#fff 900px);font-family:var(--sys)}
 .ch-w,.bf-w,.ft-w{max-width:1248px;margin:0 auto;padding:0 32px}
 .ch-top{display:grid;grid-template-columns:minmax(0,1fr);padding:clamp(120px,15vh,160px) 0 56px}
