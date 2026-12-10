@@ -47,9 +47,11 @@ def hero():
         f'<div class="hm-m{" on" if j == 0 else ""}" data-i="{j}">'
         f'{screen_img(scr, "mh", "(max-width: 900px) 24vw, 320px", eager=(j == 0))}</div>'
         for j, (g, (name, line, scr)) in enumerate(flat))
+    # Dec 10 (Yaniv: "make the header aligned better"): the eyebrow and EMR + RCM + CRM pills sit over the headline, so the
+    # copy column (line and buttons) can rest on the headline's baseline, and phones read eyebrow, headline, line, buttons.
     return f"""<section class="hq" data-hq><div class="hq-w">
-<div class="hq-top"><h1 class="hq-h1">{E(h1).replace(" for your ", "<br class=\"hq-br\"> for your ", 1)}</h1>
-<div class="hq-side"><p class="hq-cat">{E(POSITIONING)}{trio}</p><p class="hq-sub">{E(sub)}</p>
+<div class="hq-top"><div class="hq-main"><p class="hq-cat">{E(POSITIONING)}{trio}</p><h1 class="hq-h1">{E(h1).replace(" for your ", "<br class=\"hq-br\"> for your ", 1)}</h1></div>
+<div class="hq-side"><p class="hq-sub">{E(sub)}</p>
 <p class="hq-btn"><a class="fb fb-blue" href="/demo">Book a demo{ARROW}</a><a class="hq-link" href="/trial">Start 14-day free trial{ARROW}</a></p></div></div></div>
 <div class="hq-stage" data-hm style="--n:{n}"><div class="hm">
 <div class="hm-side"><ol class="hm-groups" aria-label="Arrow's modules">{"".join(groups)}</ol></div>
