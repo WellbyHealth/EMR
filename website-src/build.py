@@ -863,6 +863,32 @@ FOUNDER = None   # e.g. dict(name="", role="Founder and CEO", photo="/img/team/<
 ADDRESS = None   # e.g. "Street, City, State ZIP"
 EMAIL = "hello@runonarrow.com"
 
+# The story so far: five chapters on one line that ends in the Arrow mark (story.css / story.js, this page only).
+STORY = [
+    ("The problem", "A practice shouldn't need six logins to see one patient.",
+     "<strong>Most independent practices run on tools that were never meant to meet.</strong> An EHR, a billing system, a texting app, a phone service, a patient portal, and a spreadsheet for the money. Each one fine on its own. Together, a maze your staff walks every day."),
+    ("What it costs", "Each gap between tools is where time slips and revenue leaks.",
+     "<strong>The gaps don't show up on an invoice.</strong> They show up as a phone number typed twice, a note copied into billing, a claim that waits on a fax, and a clinician finishing charts after dinner. Small on any one day. Large over a year."),
+    ("What we believe", "Clinicians should spend their hours on patients, not paperwork.",
+     "<strong>AI should carry the admin and leave the medicine to you.</strong> The scribe drafts, the agents prepare, and a person on your team reviews and signs. Arrow does the busywork in the open, so you can see every step and change any of it."),
+    ("What we built", "So we put the whole practice on one record.",
+     "<strong>We rebuilt the EHR from the ground up as an AI-native system.</strong> Then we put the patient CRM, the revenue cycle, prescribing and the practice finances on the same record. A patient's first call, the visit note, the claim and the final payment are one connected history, with nothing copied between systems."),
+    ("Where it's going", "One record. One practice. Time given back.",
+     "<strong>Arrow is live and HIPAA compliant, with a signed BAA for every practice.</strong> We ship what practices ask for, and we're only getting started. <a href=\"/try\">Click through the app</a> or <a href=\"/demo\">book a walkthrough</a>.<span class=\"st-sign\" style=\"display:block\">The Arrow team</span>"),
+]
+ARROW_MARK = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 18 18h-4.2L10 9.6 6.2 18H2z"/></svg>'
+
+def story():
+    chs = []
+    for i, (tag, say, note) in enumerate(STORY, 1):
+        last = i == len(STORY)
+        node = f'<span class="st-node">{ARROW_MARK if last else ""}</span>'
+        chs.append(f'<div class="st-ch{" st-end" if last else ""}"><div class="st-say"><p class="st-tag"><b>{i:02d}</b>{E(tag)}</p><h2>{E(say)}</h2></div>'
+                   f'<div class="st-rail" aria-hidden="true">{node}</div><div class="st-note"><p>{note}</p></div></div>')
+    return (f'<link rel="stylesheet" href="/assets/story.css?v={V("story.css")}">'
+            f'<section class="st" aria-label="Our story"><svg class="st-svg" aria-hidden="true" focusable="false"></svg>{"".join(chs)}</section>'
+            f'<script src="/assets/story.js?v={V("story.js")}" defer></script>')
+
 def company_page():
     mail = f'<a href="mailto:{EMAIL}">{EMAIL}</a>'
     founder = ""
@@ -876,12 +902,7 @@ def company_page():
 <p class="sx-eye">About {BRAND}</p>
 <h1 class="sx-h1">We started at the center: the chart.</h1>
 <p class="sx-sub">Then we built the rest of the practice around it, on one record.</p></div></section>
-<section class="sx-sec co-story"><div class="co-txt">
-<p>Most independent practices run on a stack of tools that were never meant to work together. An EHR, a billing system, a texting app, a phone service, a patient portal, and spreadsheets for the money. Every handoff between them is a place where time slips and revenue leaks.</p>
-<p>So we started at the center. We rebuilt the EHR from the ground up as an AI-native system, then put the patient CRM, the revenue cycle, prescribing and the practice finances on the same record. A patient's first call, the visit note, the claim and the final payment are one connected history, with nothing copied between systems.</p>
-<p>The aim is plain: give clinicians and the people who run the practice their time back, so it goes to patients instead of paperwork.</p>
-<p class="co-now">{BRAND} is live and HIPAA compliant, with a signed BAA for every practice. You can <a href="/try">click through the app</a> or <a href="/demo">book a walkthrough</a>.</p>
-</div></section>
+{story()}
 <section class="sx-sec"><div class="rps rps3">
 <div class="rp co-p">{lp.si("doc", "note tile")}<b>One record for all of it</b><span>When the note, the messages and the payments sit on one record, nobody retypes them.</span></div>
 <div class="rp co-p">{lp.si("spark", "blue tile")}<b>AI-native, not AI added on</b><span>The scribe and agents take the admin. A person reviews and signs.</span></div>
