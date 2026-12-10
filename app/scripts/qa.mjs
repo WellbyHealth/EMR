@@ -28,7 +28,7 @@ const SIZES = {
 // --browser webkit runs Safari's engine at iPhone and iPad sizes (portrait and landscape), the way people use those devices.
 const ENGINE = args.includes("--browser") ? args[args.indexOf("--browser") + 1] : "chromium";
 if (ENGINE === "webkit") for (const k of ["laptop", "desktop"]) delete SIZES[k];
-const ROUTES = ["/", "/patients", "@patient", "@visit", "/inbox", "/results", "/schedule", "/schedule?tab=reminders", "/rcm", "/crm", "/pharmacy", "/finance", "/owner", "/settings", "/portal", "/portal?tab=book", "/onboarding", "/surgery", "/surgery?tab=prep", "/surgery?tab=cards", "/surgery?tab=implants", "@case", "/tracker"];
+const ROUTES = process.env.QA_ROUTES ? process.env.QA_ROUTES.split(",") : ["/", "/patients", "@patient", "@visit", "/inbox", "/results", "/schedule", "/schedule?tab=reminders", "/rcm", "/crm", "/pharmacy", "/finance", "/owner", "/settings", "/portal", "/portal?tab=book", "/onboarding", "/surgery", "/surgery?tab=prep", "/surgery?tab=cards", "/surgery?tab=implants", "@case", "/tracker"];
 
 // Accessibility scan (axe-core, WCAG 2.2 AA, serious and critical findings) at phone and desktop size, when axe-core is installed.
 let AXE = null;

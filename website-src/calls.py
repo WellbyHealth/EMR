@@ -176,7 +176,7 @@ SPEC_CALLS = {
         ("f", 3, "Summary and transcript filed on Chloe Adams's timeline."),
     ]),
     "functional-medicine": dict(who="Mark Ellison", time="6:30 pm", icon="pill", toast="Refill request filed", result="Refill request queued for Dr. Rivera to review.", lines=[
-        _hi("Rootwell Functional Medicine", " this evening"),
+        _hi("Juniper Health", " this evening"),
         ("p", 0, "Hi, yeah, it's Mark Ellison. I'm, uh, running kind of low on my thyroid medication."),
         ("a", 0, "Sure, I can help with that. What's your date of birth, Mark?"),
         ("p", 0, "May 5th, '74."),
@@ -220,8 +220,12 @@ def _ic(name, cls="ac-ic"):
 # website/audio/calls/, named call1..call5 and <specialty>-1. CUES holds when each spoken line starts in that file
 # (seconds), so the transcript and "What Anna did" stay in step with the audio. Calls without a file fall back to
 # the browser's own voices, line by line. Re-recording a call means re-mixing it and updating its cues here.
-# Dec 9: Rootwell's and Lumen's openers re-voiced with Maple's drive-through cadence (quick run-up, lift on the last
+# Dec 9: the functional medicine and Lumen openers re-voiced with Maple's drive-through cadence (quick run-up, lift on the last
 # word of the name, short pause), spliced in at the same level; their later cues moved with the new opener.
+# Dec 10: the functional medicine practice is now Juniper Health (Yaniv: Rootwell read as a weird name). Its opener is
+# one smooth, unedited DeeDee take (eleven_v3) read as a single quick sentence, no breaks: lift on "Health", rise on
+# "assistant", rising "this evening?". Trimmed, EQ-matched to the tone of Anna's later lines in the same call (fuller lows, more presence, same 7 kHz top end) and level-matched.
+# FILE gives a re-recorded call a new file name, so no cache can mix it with the old recording.
 _AUD = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "website", "audio", "calls")
 CUES = {
     "call1": [0.4, 5.4, 15.51, 20.97, 23.4, 33.33, 37.94, 44.46, 46.55],
@@ -235,12 +239,14 @@ CUES = {
     "dental-1": [0.4, 5.35, 10.74, 14.93, 17.58, 24.32, 27.51, 32.64],
     "orthopedics-1": [0.4, 5.22, 14.04, 21.9, 25.77, 31.49],
     "med-spa-1": [0.4, 5.16, 9.55, 13.22, 15.84, 19.56, 21.7, 26.52],
-    "functional-medicine-1": [0.4, 6.47, 12.66, 16.32, 18.7, 25.86, 27.39, 33.92],
+    "functional-medicine-1": [0.4, 4.8, 10.99, 14.65, 17.03, 24.19, 25.72, 32.25],
     "behavioral-health-1": [0.4, 5.21, 10.51, 14.79, 17.24, 23.25, 25.14, 30.05],
 }
 
+FILE = {"functional-medicine-1": "functional-medicine-1-v5"}
+
 def _mix(i, aud="call"):
-    f = f"{aud}{i + 1}.mp3"
+    f = FILE.get(f"{aud}{i + 1}", f"{aud}{i + 1}") + ".mp3"
     # The ?v= is the file's own hash, so a re-recorded call gets a new address: Safari (Dec 10) otherwise reuses parts
     # of the old file from its cache under the same name, and the new one won't play.
     fp = os.path.join(_AUD, f)
@@ -379,7 +385,7 @@ def _strip_calls():
 SIG = '<svg viewBox="0 0 18 12" aria-hidden="true"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>'
 BAT = '<svg viewBox="0 0 27 13" aria-hidden="true"><rect x=".5" y=".5" width="23" height="12" rx="3.5" fill="none" stroke="currentColor" opacity=".4"/><rect x="2.5" y="2.5" width="19" height="8" rx="2"/><path d="M25 4.5v4a2 2 0 000-4z" opacity=".5"/></svg>'
 
-def strip(eyebrow="AI receptionist", h2="Every call answered.", mute="Booked on the same record.", link=("Meet the AI receptionist", "/platform/ai-receptionist"), sid="calls", pick=None):
+def strip(eyebrow="AI receptionist", h2="Every call answered.", mute="Booked on the same record.", link=("Meet the AI receptionist", "/platform/ai-receptionist"), sid="calls", pick=None, lang=False):
     """All thirteen sample calls on a row of iPhones that slides sideways as the page scrolls (site.js pins it).
     With reduced motion, or without script, it is a plain row you swipe or step through with the arrows.
     `pick` lists which calls to show, by their place on the full strip (see HOME_PICK)."""
@@ -411,7 +417,7 @@ def strip(eyebrow="AI receptionist", h2="Every call answered.", mute="Booked on 
                   f'<div class="cs-note"><p class="cs-k">{i + 1:02d} · {E(when)}</p><b>{E(c["kind"])}</b><span>{E(c["cap"])}</span></div></li>')
     return (f'<section class="cs" id="{sid}" data-cs><div class="cs-pin"><div class="cs-panel">{land("clouds")}'
             f'<div class="cs-side"><p class="eyebrow">{E(eyebrow)}</p><h2>{E(h2)} <span class="mute">{E(mute)}</span></h2>'
-            f'<p class="cs-k cs-kk">How a call goes</p><ol class="cs-steps">{steps}</ol>'
+            f'<p class="cs-k cs-kk">How a call goes</p><ol class="cs-steps">{steps}</ol>{__import__("langs").mention() if lang else ""}'
             f'<div class="cs-cta"><a class="fb fb-blue" href="/demo">Book a demo{ARROW}</a><a class="fb fb-white" href="{link[1]}">{E(link[0])}</a></div></div>'
             f'<div class="cs-vp"><ol class="cs-track" aria-label="{len(calls)} calls Anna answered after hours">{cards}</ol></div>'
             f'<div class="cs-nav"><button type="button" class="cs-prev" aria-label="Previous call"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 4L6 8l4 4"/></svg></button>'
@@ -431,6 +437,7 @@ def spec_section(slug):
 
 
 # The AI receptionist page (/platform/ai-receptionist). Every claim matches the app's Voice agent card
+# (Dec 10: languages, see langs.py, also on the card)
 # (app/src/app/schedule/page.tsx): answers every call 24/7, books and reschedules, takes refill requests,
 # routes urgent symptoms to nursing, and calls and transcripts land in the Inbox.
 FEATS = [
@@ -461,6 +468,7 @@ def _img(name, w, alt, sizes):
     return f'<img src="/img/app/{name}-{w}.webp" srcset="{srcset}" sizes="{sizes}"{dim} alt="Arrow showing {E(alt)}" loading="lazy" decoding="async">'
 
 def page_body(screen, land, ctaband):
+    import langs
     chk = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg>'
     feats = ""
     for i, (h, d, pts, imgs) in enumerate(FEATS):
@@ -473,6 +481,7 @@ def page_body(screen, land, ctaband):
         ("What does it cost?", "Voice AI is billed by usage. The voice agent uses credits, billed by usage on top of the $249 per clinician a month. The text and chat agents are included."),
         ("Does it give medical advice?", "No. When a caller describes a symptom, the voice agent routes the call to nursing as an urgent conversation and tells callers with severe symptoms to call 911. It books, moves visits and takes messages; clinical decisions stay with your team."),
         ("Where do the calls end up?", "In the Arrow inbox, under Calls and voicemail, threaded on the patient's timeline next to their texts, emails and visits, with a summary and the transcript."),
+        ("Which languages does Anna speak?", "More than 90, including Spanish, Mandarin, Cantonese, Vietnamese, Filipino, Arabic, Korean and Russian. She answers in the language the caller speaks, and your team reads the summary in English. The full list is under Speaks your patients’ language on this page."),
         ("Can patients still book other ways?", "Yes. The voice agent, the chat agent, online booking, booking links you text, your front desk and outside AI assistants all book into the same calendar."),
     ]
     faq_html = "".join(f"<details><summary>{E(q)}</summary><p>{E(a)}</p></details>" for q, a in faq)
@@ -487,5 +496,6 @@ def page_body(screen, land, ctaband):
 {strip("Sample calls", "Press play on thirteen calls.", "Every one came in after hours.", ("See pricing", "/pricing"))}
 <section class="sx-sec rx-sec"><div class="sx-head"><h2>What it does</h2><p>Everything here is in the Arrow app today, on your real phone line.</p></div>
 <div class="rx-grid">{feats}</div></section>
+{langs.section()}
 <section class="sx-sec sx-faq"><h2>AI receptionist questions</h2><div class="faq">{faq_html}</div></section>
 {ctaband("Hear Anna answer your practice line.", art="platform")}''')

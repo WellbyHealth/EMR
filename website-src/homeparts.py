@@ -65,7 +65,7 @@ def hero():
 # app screen. Every line is something the screen itself shows. The patient app is left out: patient experiences are links.
 HQ_MODULES = [
     ("Clinical", [
-        ("Charts", "Problems, allergies, medications and every visit, message and claim on one patient record.", "patient"),
+        ("Charts", "A summary, next steps, vitals with trends and coded diagnoses, at a glance on one patient record.", "patient"),
         ("AI scribe", "The note drafts while you talk. You confirm each item and sign.", "visit"),
         ("Ask Anna", "Ask about patients, claims or the schedule and get answers from your own data.", "ask"),
     ]),
@@ -158,7 +158,7 @@ TILES = [
      '<div class="tm tm-scribe"><p class="tm-rec"><span class="dot"></span>Recording · 12:04<span class="wv">' + _bars([30, 70, 45, 90, 55, 80, 35, 60, 40, 75]) + '</span></p>'
      '<div class="tm-note"><p class="l1"><b>Subjective</b> Low back pain, two weeks, worse after lifting.</p><p class="l2"><b>Plan</b> PT referral, follow up in 4 weeks.</p>'
      '<p class="tm-pill">Draft ready for your review</p></div></div>'),
-    ("t-stone", "Anna, the AI receptionist", "Answers every call in a natural voice, books and reschedules, and hands anything clinical to your team.", "/platform/ai-receptionist",
+    ("t-stone", "Anna, the AI receptionist", "Answers every call in a natural voice, in the caller’s language, books and reschedules, and hands anything clinical to your team.", "/platform/ai-receptionist",
      '<div class="tm tm-call"><p class="b in">Hi, I need to move my Thursday visit.</p><p class="b out">Sure. Dr. Moreno has Friday at 9:20 or 2:40.</p>'
      '<p class="b in">9:20 works.</p><p class="tm-pill pos">' + CHK + 'Moved to Fri 9:20 AM · Reminder sent</p></div>'),
     ("t-sand", "AI-powered revenue cycle management", "Our RCM runs your full claims cycle in one place, from eligibility through denial management, appeals, and reconciliation.", "/platform/rcm",

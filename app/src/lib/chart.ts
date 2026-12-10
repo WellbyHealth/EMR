@@ -46,6 +46,8 @@ export interface ChartRecord {
   consents: ConsentRecord[];
   /** Last time the problem list was reconciled, at a handoff or transfer of care. */
   problemsReconciled?: { at: string; by: string };
+  /** What a clinician decided about each suggestion on the chart Overview, by its key. */
+  suggestions?: Record<string, "accepted" | "dismissed">;
 }
 
 const DAY = 86400000;
