@@ -1,6 +1,9 @@
 """Site content for the Arrow marketing site. Sample copy."""
 
 BRAND = "Arrow AI"
+# Site name (brand guide, Dec 10: "Arrow", with "Arrow AI" where a full name is needed). This is the name Google shows
+# above the result, so the WebSite structured data, og:site_name and the app name all say "Arrow"; "Arrow AI" stays in titles.
+SITE_NAME = "Arrow"
 
 HEADLINE = "You see the patients. Arrow handles the admin."
 HEADLINE_LINES = ["You see the patients.", "Arrow handles the admin."]
