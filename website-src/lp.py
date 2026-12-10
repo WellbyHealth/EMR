@@ -445,6 +445,10 @@ CLOSE_ART = "bigsur"
 # the Tel Aviv seafront from old Jaffa. Served from FLORA (media.flora.ai resizes with ?tr=w-<width>, like paint.REMOTE)
 # until website/img/land/telaviv-<w>.webp is added; then the local files win.
 CLOSE_REMOTE = {"telaviv": "https://media.flora.ai/node-inputs/2026/12/9/px7f8y72vp0w6y64bac1g7tfp58gtdrb/gen-m173q0knmde31p66p9y8mt32y58ksvd0-0.png"}
+# Dec 10, Yaniv: "use flora to create the tel aviv coastline as one of the images to use at the bottom of the website",
+# with photos of the coast for reference. FLORA run m17dsqxs2q6c2cm36jt3dtmhc98ktgm3 (GPT Image 2.6, 21:9, styled on the
+# Galilee closing painting, angle from his aerial photo): high over the rainbow-facade hotel looking north up the promenade,
+# the beach with its sunshades and the sea on the right. It closes the home page.
 _LAND = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "website", "img", "land")
 
 def close_src(a, w):
@@ -501,7 +505,7 @@ def home(pgrid, mess_html, n_spec, faq_html="", stack_html=""):
     # Dec 9 (night), Yaniv: "Questions, move to bottom". The FAQ is the last section before the closing call to action.
     return (hp.hero() + stack_html + hp.shared_day() + calls(pick=HOME_PICK, lang=True)
             + built_with() + f'<section class="lp lp-fp"><div class="frame">{fp_section(sec="fp")}</div></section>'
-            + hp.hubs() + oldway(mess_html) + (faq(faq_html) if faq_html else "") + close())
+            + hp.hubs() + oldway(mess_html) + (faq(faq_html) if faq_html else "") + close(a="tlvcoast"))
 
 # Home "feature by feature": one feature from each product, each swapping in the real app screen for it.
 TOUR = [("Ambient AI scribe", "Listens with consent and drafts the note in your template, with codes suggested and orders queued for you to sign.", "visit"),
