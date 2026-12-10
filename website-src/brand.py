@@ -71,23 +71,41 @@ A_D = "M-1 0L316 -700L415 -700L733 0L628 0L345 -644L385 -644L102 0Z"
 A_VB = "-1 -717 734 734"
 A_SVG = f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{A_VB}"><path fill="{INK}" d="{A_D}"/></svg>'
 
-# Since Dec 9 the A is the mark everywhere the mark appears: favicon, app icons and in-page icons.
-# The tab icon turns white when the browser's tabs are dark, so the navy A never disappears.
-FAVICON_SVG = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{A_VB}"><style>path{{fill:{INK}}}@media (prefers-color-scheme:dark){{path{{fill:#fff}}}}</style>'
+# The A's own box: 734 wide, 700 tall (x -1..733, y -700..0). Every icon keeps that ratio and is never squeezed to a square.
+A_X, A_Y, A_W, A_H = -1, -700, 734, 700
+
+def a_square_vb(frac):
+    """A square viewBox that centres the A with its real aspect ratio, the A filling frac of the width."""
+    s = round(A_W / frac); cx, cy = A_X + A_W / 2, A_Y + A_H / 2
+    return f"{cx - s / 2:g} {cy - s / 2:g} {s} {s}"
+
+# The tab icon (Dec 10): the A at 82% of the square with even air around it, so it sits like other sites' tab icons
+# instead of running edge to edge. It turns white when the browser's tabs are dark, so the navy A never disappears.
+FAVICON_FRAC = 0.82
+FAVICON_VB = a_square_vb(FAVICON_FRAC)
+FAVICON_SVG = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{FAVICON_VB}"><style>path{{fill:{INK}}}@media (prefers-color-scheme:dark){{path{{fill:#fff}}}}</style>'
                f'<path d="{A_D}"/></svg>')
 
 def icon_svg(cls="mk", size=None):
     s = f' width="{size}" height="{size}"' if size else ""
     return f'<svg class="{cls}" viewBox="{A_VB}"{s} aria-hidden="true" focusable="false"><path fill="currentColor" d="{A_D}"/></svg>'
 
-def draw_icon(im, x, y, n, radius=None, pad=2.0, color=INK):
-    """Paste the A (n x n box, transparent around it) onto a PIL image. pad is in 64ths of the box."""
+def render_icon(n, frac, color=INK, bg=None):
+    """An n x n PIL image of the A, filling frac of the width at its real 734:700 ratio, centred, drawn straight at n
+    pixels (no resampling, so small sizes stay crisp)."""
     import io, cairosvg
     from PIL import Image
-    inner = max(1, round(n * (64 - 2 * pad) / 64)); off = (n - inner) // 2
-    svg = f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{A_VB}"><path fill="#000" d="{A_D}"/></svg>'
-    a = Image.open(io.BytesIO(cairosvg.svg2png(bytestring=svg.encode(), output_width=inner, output_height=inner))).getchannel("A")
-    im.paste(Image.new(im.mode, a.size, color), (int(x) + off, int(y) + off), a)
+    svg = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{n}" height="{n}" viewBox="{a_square_vb(frac)}">'
+           f'<path fill="#000" d="{A_D}"/></svg>')
+    a = Image.open(io.BytesIO(cairosvg.svg2png(bytestring=svg.encode(), output_width=n, output_height=n))).getchannel("A")
+    im = Image.new("RGBA", (n, n), bg or (0, 0, 0, 0))
+    im.paste(Image.new("RGBA", (n, n), color), (0, 0), a)
+    return im
+
+def draw_icon(im, x, y, n, radius=None, pad=2.0, color=INK):
+    """Paste the A (n x n box, transparent around it) onto a PIL image. pad is in 64ths of the box."""
+    t = render_icon(n, (64 - 2 * pad) / 64, color)
+    im.paste(t, (int(x), int(y)), t)
 
 import os
 

@@ -383,7 +383,7 @@ def page(path, title, body, desc=SUBHEAD, ld=None, crumbs=None, image=None, og_t
 <meta name="theme-color" content="#F6F8FC"><link rel="alternate" type="application/rss+xml" title="{BRAND} blog" href="/blog/rss.xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
-<link rel="stylesheet" href="/assets/tokens.css?v={V('tokens.css')}"><link rel="stylesheet" href="/assets/site.css?v={V('site.css')}"><link rel="stylesheet" href="/assets/system.css?v={V('system.css')}"><link rel="stylesheet" href="/assets/book.css?v={V('book.css')}"><meta name="color-scheme" content="light only"><link rel="icon" href="/assets/a-icon-32.ico?v=a1" sizes="32x32"><link rel="icon" href="/assets/a-icon.svg?v=a1" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/a-touch-icon.png?v=a1"><link rel="manifest" href="/site.webmanifest?v=a1"><meta name="apple-mobile-web-app-title" content="{BRAND}"><meta name="application-name" content="{BRAND}"><meta name="format-detection" content="telephone=no">{ldtags}</head><body{' class="home v3"' if path == "/" else ""}>
+<link rel="stylesheet" href="/assets/tokens.css?v={V('tokens.css')}"><link rel="stylesheet" href="/assets/site.css?v={V('site.css')}"><link rel="stylesheet" href="/assets/system.css?v={V('system.css')}"><link rel="stylesheet" href="/assets/book.css?v={V('book.css')}"><meta name="color-scheme" content="light only"><link rel="icon" href="/assets/arrow-icon.ico?v=a2" sizes="48x48"><link rel="icon" href="/assets/arrow-icon.svg?v=a2" type="image/svg+xml"><link rel="icon" href="/assets/arrow-icon-32.png?v=a2" type="image/png" sizes="32x32"><link rel="icon" href="/assets/arrow-icon-16.png?v=a2" type="image/png" sizes="16x16"><link rel="apple-touch-icon" href="/assets/arrow-touch-icon.png?v=a2" sizes="180x180"><link rel="manifest" href="/site.webmanifest?v=a2"><meta name="apple-mobile-web-app-title" content="{BRAND}"><meta name="application-name" content="{BRAND}"><meta name="format-detection" content="telephone=no">{ldtags}</head><body{' class="home v3"' if path == "/" else ""}>
 <a class="skip" href="#content">Skip to content</a>{header()}<main id="content">{body}</main>{footer()}<div class="mcta"><a class="btn btn-ghost" href="/trial">14-day free trial</a><a class="btn btn-cta" href="/demo">Book a demo</a></div><script src="/assets/site.js?v={V('site.js')}" defer></script><script src="/assets/chat.js?v={V('chat.js')}" defer></script>{book_modal()}<script src="/assets/book.js?v={V('book.js')}" defer></script></body></html>'''
     fp = os.path.join(OUT, path.strip("/"), "index.html") if path != "/" else os.path.join(OUT, "index.html")
     if path == "/404": fp = os.path.join(OUT, "404.html")
@@ -1028,22 +1028,24 @@ PRACTICE_TYPE = {"dermatology": "dermatology", "plastic-surgery": "dermatology",
                  "veterinary": "veterinary", "asc": "surgery-center"}
 
 def icons():
-    from PIL import Image, ImageDraw, ImageFont
-    F = "/usr/share/fonts/opentype/inter/Inter-Bold.otf"
-    def mk(n, pad=2.0, bg=None):
-        im = Image.new("RGBA", (n, n), bg or (0, 0, 0, 0)); draw_icon(im, 0, 0, n, pad=pad); return im
+    """Tab and home-screen icons (Dec 10): the A keeps its real 734:700 ratio, centred in a square with even air.
+    Every size is drawn straight from the vector at its own pixel size, never scaled from another bitmap."""
+    from PIL import Image
+    from brand import render_icon, FAVICON_FRAC
+    A = lambda *p: os.path.join(OUT, "assets", *p)
     WHITE = (255, 255, 255, 255)
-    mk(512).save(os.path.join(OUT, "assets", "logo.png"))
-    shutil.copy(os.path.join(OUT, "og", "home.png"), os.path.join(OUT, "assets", "og.png"))
-    mk(180, 12, WHITE).convert("RGB").save(os.path.join(OUT, "apple-touch-icon.png"))  # iOS needs an opaque icon: white, arrow large
-    for n in (192, 512): mk(n, 4).save(os.path.join(OUT, "assets", f"icon-{n}.png"))
-    mk(512, 15, WHITE).convert("RGB").save(os.path.join(OUT, "assets", "icon-maskable-512.png"))  # arrow kept inside the safe zone
-    mk(64, 1).save(os.path.join(OUT, "favicon.ico"), sizes=[(16, 16), (32, 32), (48, 48)])
-    # New file names for the A mark (Dec 9): browsers keep a favicon by its URL, so fresh names push every tab off the old arrowhead.
-    shutil.copy(os.path.join(OUT, "favicon.ico"), os.path.join(OUT, "assets", "a-icon-32.ico"))
-    shutil.copy(os.path.join(OUT, "apple-touch-icon.png"), os.path.join(OUT, "assets", "a-touch-icon.png"))
+    render_icon(512, 60 / 64).save(A("logo.png"))
+    shutil.copy(os.path.join(OUT, "og", "home.png"), A("og.png"))
+    ico = [render_icon(n, FAVICON_FRAC) for n in (16, 32, 48)]
+    for f in (os.path.join(OUT, "favicon.ico"), A("arrow-icon.ico"), A("a-icon-32.ico")):
+        ico[-1].save(f, format="ICO", sizes=[(16, 16), (32, 32), (48, 48)], append_images=ico[:-1])
+    for n in (16, 32): render_icon(n, FAVICON_FRAC).save(A(f"arrow-icon-{n}.png"))
+    touch = render_icon(180, 0.625, bg=WHITE).convert("RGB")  # iOS needs an opaque icon: white, the A at 62.5% of the width
+    for f in (os.path.join(OUT, "apple-touch-icon.png"), A("arrow-touch-icon.png"), A("a-touch-icon.png")): touch.save(f)
+    for n in (192, 512): render_icon(n, 0.80).save(A(f"icon-{n}.png"))
+    render_icon(512, 0.53, bg=WHITE).convert("RGB").save(A("icon-maskable-512.png"))  # the A kept inside the maskable safe circle
     open(os.path.join(OUT, "site.webmanifest"), "w").write(json.dumps({"name": f"{BRAND}: your whole practice, under one roof", "short_name": BRAND, "start_url": "/", "display": "browser", "background_color": "#F6F8FC", "theme_color": "#F6F8FC",
-        "icons": [{"src": "/assets/icon-192.png?v=a1", "sizes": "192x192", "type": "image/png"}, {"src": "/assets/icon-512.png?v=a1", "sizes": "512x512", "type": "image/png"}, {"src": "/assets/icon-maskable-512.png?v=a1", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}]}, indent=1))
+        "icons": [{"src": "/assets/icon-192.png?v=a2", "sizes": "192x192", "type": "image/png"}, {"src": "/assets/icon-512.png?v=a2", "sizes": "512x512", "type": "image/png"}, {"src": "/assets/icon-maskable-512.png?v=a2", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}]}, indent=1))
 
 def seo_files():
     urls = "".join(f"<url><loc>{SITE}{p if p != '/' else '/'}</loc><lastmod>{m}</lastmod><priority>{pr:.1f}</priority></url>" for p, m, pr in PAGES)
@@ -1102,7 +1104,7 @@ def main():
             open(os.path.join(OUT, "assets", f), "w").write(min_css(open(os.path.join(SRC, "assets", f)).read()))
         else:
             shutil.copy(os.path.join(SRC, "assets", f), os.path.join(OUT, "assets", f))
-    open(os.path.join(OUT, "assets", "favicon.svg"), "w").write(FAVICON_SVG); open(os.path.join(OUT, "assets", "a-icon.svg"), "w").write(FAVICON_SVG)
+    for f in ("favicon.svg", "a-icon.svg", "arrow-icon.svg"): open(os.path.join(OUT, "assets", f), "w").write(FAVICON_SVG)
     open(os.path.join(OUT, "assets", "mark-a.svg"), "w").write(brand.A_SVG)
     open(os.path.join(OUT, "assets", "logo.svg"), "w").write(LOGO_SVG)
     home(); platform_index(); features_page(); specialties_index(); demo_page(); trial_page(); pricing_page(); switch_page(); company_page(); try_page()
