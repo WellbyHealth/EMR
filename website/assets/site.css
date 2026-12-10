@@ -5101,3 +5101,7 @@ html.vha .vh-p{display:block}
 }
 @media (min-width:901px) and (max-width:1100px){.hq .hq-top{grid-template-columns:minmax(0,1.5fr) minmax(372px,1fr)}.hq .hq-btn{flex-wrap:nowrap;gap:18px}}
 @media (max-width:900px){.hq .hq-w .hq-side{justify-self:stretch;max-width:600px}}
+@media (min-width:1101px){
+.hq .hq-top{grid-template-columns:max-content minmax(320px,440px);column-gap:clamp(56px,5.5vw,104px);justify-content:start}
+.hq .hq-w .hq-side{justify-self:start;max-width:440px}
+}
