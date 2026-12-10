@@ -47,19 +47,10 @@ def hero():
         f'<div class="hm-m{" on" if j == 0 else ""}" data-i="{j}">'
         f'{screen_img(scr, "mh", "(max-width: 900px) 24vw, 320px", eager=(j == 0))}</div>'
         for j, (g, (name, line, scr)) in enumerate(flat))
-    # Dec 10, Yaniv: "Make home page Tel Aviv, rainbow building and shoreline from 2026 new flora painting". The headline sits
-    # in the sky of a FLORA painting (Nano Banana 3, recomposed for open sky) of the Tel Aviv promenade: a Bauhaus block with
-    # rainbow balconies, date palms, the lifeguard hut and the beach curving south to old Jaffa. The band fades from white
-    # under the header into the painting's own sky, so the type keeps full contrast. Phones get a tighter crop on the
-    # rainbow building and the sea. Decorative, so no alt text.
-    tlv = ('<picture class="hq-pic"><source media="(max-width: 700px)" srcset="/img/paint/telaviv-m-600.webp 600w, '
-           '/img/paint/telaviv-m-900.webp 900w, /img/paint/telaviv-m-1200.webp 1200w" sizes="100vw" width="1200" height="736">'
-           '<img src="/img/paint/telaviv-1920.webp" srcset="/img/paint/telaviv-1280.webp 1280w, /img/paint/telaviv-1920.webp 1920w, '
-           '/img/paint/telaviv-2560.webp 2560w" sizes="100vw" width="2560" height="1440" alt="" fetchpriority="high" decoding="async"></picture>')
-    return f"""<section class="hq" data-hq><div class="hq-tlv"><div class="hq-w">
+    return f"""<section class="hq" data-hq><div class="hq-w">
 <div class="hq-top"><h1 class="hq-h1">{E(h1).replace(" for your ", "<br class=\"hq-br\"> for your ", 1)}</h1>
 <div class="hq-side"><p class="hq-cat">{E(POSITIONING)}{trio}</p><p class="hq-sub">{E(sub)}</p>
-<p class="hq-btn"><a class="fb fb-blue" href="/demo">Book a demo{ARROW}</a><a class="hq-link" href="/trial">Start 14-day free trial{ARROW}</a></p></div></div></div>{tlv}</div>
+<p class="hq-btn"><a class="fb fb-blue" href="/demo">Book a demo{ARROW}</a><a class="hq-link" href="/trial">Start 14-day free trial{ARROW}</a></p></div></div></div>
 <div class="hq-stage" data-hm style="--n:{n}"><div class="hm">
 <div class="hm-side"><ol class="hm-groups" aria-label="Arrow's modules">{"".join(groups)}</ol></div>
 <div class="hm-dev"><div class="hm-win"><div class="hm-bar"><i></i><i></i><i></i><span>app.runonarrow.com</span></div>

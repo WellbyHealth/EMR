@@ -5660,26 +5660,3 @@ html.vha .vh-p{display:block}
    starts on the module list's left edge and the copy column ends on the portrait's right edge, at every width. */
 .hq .hq-w{max-width:var(--hq-tour,1480px)}
 .hq .hq-w .hq-side{justify-self:end;width:100%}
-/* Dec 10, Yaniv: "Make home page Tel Aviv, rainbow building and shoreline from 2026 new flora painting". The hero band
-   runs from white under the header into the painting's own pale-blue sky, then the painting (Tel Aviv promenade, the
-   rainbow building, the beach to Jaffa) sits under the copy full width. The type sits on the white-to-sky gradient, never
-   on the painted scene, so it keeps full contrast. The painting is shown as painted: no tint or overlay. */
-.hq-tlv{position:relative;background:#B6CEEC}
-/* The copy sits on a wash that runs from white under the header to clear over the painting's own sky. */
-.hq-tlv .hq-w{position:relative;z-index:1;max-width:none;padding-bottom:0;
-  background:linear-gradient(180deg,#fff 0,#fff 22%,rgba(255,255,255,.72) 60%,rgba(255,255,255,0) 100%)}
-.hq-tlv .hq-top{max-width:calc(var(--hq-tour,1480px) - 2 * var(--hq-pad));margin:0 auto}
-/* The painting's top 15% is open sky, so it slides up under the copy; the palms and rooftops start below the buttons. */
-.hq-pic{display:block;position:relative;margin-top:-7vw}
-.hq-pic img{display:block;width:100%;height:auto;aspect-ratio:16/9;max-height:calc(100vh - 120px);object-fit:cover;object-position:50% 100%;
-  -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 5vw);mask-image:linear-gradient(180deg,transparent 0,#000 5vw)}
-/* copy on the pale sky: one step darker than on white so the small lines keep 4.5:1 */
-.hq-tlv .hq-cat{color:#454B60}
-.hq-tlv .hq-sub{color:#3A4058}
-.hq-tlv .hq-link{color:#2A43B4}
-@media (max-width:700px){
-  .hq-tlv .hq-w{background:linear-gradient(180deg,#fff 0,#fff 45%,rgba(255,255,255,.6) 82%,rgba(255,255,255,0) 100%)}
-  .hq-pic{margin-top:-24px}
-  .hq-pic img{aspect-ratio:1200/736;max-height:none;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 56px);mask-image:linear-gradient(180deg,transparent 0,#000 56px)}
-}
-.hq-tlv .hz-trio span{background:rgba(255,255,255,.85)}
