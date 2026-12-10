@@ -385,7 +385,12 @@ def _strip_calls():
 SIG = '<svg viewBox="0 0 18 12" aria-hidden="true"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>'
 BAT = '<svg viewBox="0 0 27 13" aria-hidden="true"><rect x=".5" y=".5" width="23" height="12" rx="3.5" fill="none" stroke="currentColor" opacity=".4"/><rect x="2.5" y="2.5" width="19" height="8" rx="2"/><path d="M25 4.5v4a2 2 0 000-4z" opacity=".5"/></svg>'
 
-def strip(eyebrow="AI receptionist", h2="Every call answered.", mute="Booked on the same record.", link=("Meet the AI receptionist", "/platform/ai-receptionist"), sid="calls", pick=None, lang=False):
+# Dec 10, Yaniv ("a bit too busy"): the home page shows one iPhone with a switcher for its four calls, one short line
+# in place of the numbered steps, the languages as one link, and one button. The AI receptionist page keeps the row.
+SHORT = {"New patient booking": "New patient", "Thyroid refill": "Refill", "Dental cleaning moved": "Reschedule", "Booking with a deposit": "Deposit"}
+LEDE = "Anna answers nights and weekends, books on your live schedule and files every call on the patient's record."
+
+def strip(eyebrow="AI receptionist", h2="Every call answered.", mute="Booked on the same record.", link=("Meet the AI receptionist", "/platform/ai-receptionist"), sid="calls", pick=None, lang=False, one=False):
     """All thirteen sample calls on a row of iPhones that slides sideways as the page scrolls (site.js pins it).
     With reduced motion, or without script, it is a plain row you swipe or step through with the arrows.
     `pick` lists which calls to show, by their place on the full strip (see HOME_PICK)."""
@@ -403,7 +408,9 @@ def strip(eyebrow="AI receptionist", h2="Every call answered.", mute="Booked on 
         when = f'{c["day"]} {c["time"]}'
         lbl = f'{c["kind"]}, {when}'
         used = sorted({l[1] for l in c["lines"]})
-        cards += (f'<li class="cs-c" data-i="{i}" data-steps="{" ".join(map(str, used))}">'
+        sel = (' sel' if i == 0 else '') if one else ''
+        attrs = (f' id="{sid}-c{i}" role="tabpanel" aria-labelledby="{sid}-t{i}"' + ('' if i == 0 else ' inert')) if one else ''
+        cards += (f'<li class="cs-c{sel}" data-i="{i}" data-steps="{" ".join(map(str, used))}"{attrs}>'
                   f'<p class="cs-out">{_ic(c["icon"], "cs-oi")}<svg class="cs-ok" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg>{E(c["toast"])}</p>'
                   f'<div class="cs-ph"><div class="cs-scr">'
                   f'<div class="cs-sb" aria-hidden="true"><b>{E(_clock(c["time"]))}</b><span>{SIG}{BAT}</span></div>'
@@ -414,7 +421,19 @@ def strip(eyebrow="AI receptionist", h2="Every call answered.", mute="Booked on 
                   f'<div class="cs-keys"><span><button type="button" class="cs-snd" aria-pressed="true" aria-label="Sound">{spk}</button><small aria-hidden="true">Sound</small></span>'
                   f'<span><button type="button" class="cs-end" aria-label="End call" disabled>{end}</button><small aria-hidden="true">End</small></span></div>'
                   f'</div><img class="cs-bez" src="/img/app/iphone-frame-760.webp" alt="" width="380" height="777" loading="lazy" decoding="async"></div>'
-                  f'<div class="cs-note"><p class="cs-k">{i + 1:02d} · {E(when)}</p><b>{E(c["kind"])}</b><span>{E(c["cap"])}</span></div></li>')
+                  + ('' if one else f'<div class="cs-note"><p class="cs-k">{i + 1:02d} · {E(when)}</p><b>{E(c["kind"])}</b><span>{E(c["cap"])}</span></div>') + '</li>')
+    if one:
+        tabs = "".join(f'<button type="button" role="tab" id="{sid}-t{i}" aria-controls="{sid}-c{i}" aria-selected="{str(i == 0).lower()}"'
+                       f'{"" if i == 0 else " tabindex=-1"} data-i="{i}" title="{E(c["kind"])}">{E(SHORT.get(c["kind"], c["kind"]))}</button>' for i, c in enumerate(calls))
+        langs = __import__("langs")
+        return (f'<section class="cs cs-one" id="{sid}" data-cs data-one><div class="cs-pin"><div class="cs-panel">{land("clouds")}'
+                f'<div class="cs-side"><p class="eyebrow">{E(eyebrow)}</p><h2>{E(h2)} <span class="mute">{E(mute)}</span></h2>'
+                f'<p class="cs-lede">{E(LEDE)}</p>'
+                + (f'<a class="cs-lang1" href="/platform/ai-receptionist#languages">Answers in {E(langs.COUNT)} languages</a>' if lang else '')
+                + f'<div class="cs-cta"><a class="fb fb-blue" href="/demo">Book a demo{ARROW}</a><a class="cs-more" href="{link[1]}">{E(link[0])}<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 4l4 4-4 4"/></svg></a></div></div>'
+                f'<div class="cs-vp"><div class="cs-seg" role="tablist" aria-label="Sample calls">{tabs}</div>'
+                f'<ol class="cs-track" aria-label="{len(calls)} calls Anna answered after hours">{cards}</ol></div>'
+                f'</div></div><script type="application/json" class="cs-data">{data}</script></section>')
     return (f'<section class="cs" id="{sid}" data-cs><div class="cs-pin"><div class="cs-panel">{land("clouds")}'
             f'<div class="cs-side"><p class="eyebrow">{E(eyebrow)}</p><h2>{E(h2)} <span class="mute">{E(mute)}</span></h2>'
             f'<p class="cs-k cs-kk">How a call goes</p><ol class="cs-steps">{steps}</ol>{__import__("langs").mention() if lang else ""}'
