@@ -94,6 +94,62 @@ GROUPS = [
  ]),
 ]
 
+# Short line under each name in the header's Features menu (Dec 10, Yaniv): plain, specific, about 4 to 8 words.
+MENU = {
+ "ai-receptionist": "Anna picks up, day or night",
+ "calls": "Every call filed with a summary",
+ "inbox": "Texts, email and chat in one thread",
+ "scheduling": "Provider calendars and real open slots",
+ "reminders": "Confirmations and day-before texts",
+ "new-patients": "First-time callers answered first",
+ "intake": "Reason, medicines and insurance card",
+ "consents": "Signed in the same intake link",
+ "eligibility": "Coverage and copay checked ahead",
+ "faxes": "Read, matched and filed to the chart",
+ "chart": "Every visit and result on one timeline",
+ "rooming": "Vitals waiting in the note",
+ "templates": "SOAP, APSO, BIRP and more",
+ "problem-list": "Coded problems, allergies and reactions",
+ "med-rec": "One tap per drug, dated",
+ "code-status": "Directives, proxies and signed consents",
+ "signed-notes": "Locked notes, dated addenda",
+ "scribe": "Listens with consent, drafts your note",
+ "procedures": "Codes carry through to the claim",
+ "e-prescribing": "Interaction checks before it's sent",
+ "labs": "Out-of-range results flagged for review",
+ "imaging": "Tracked from order to read report",
+ "video-visits": "Patients join from a text link",
+ "referrals": "Sent with the chart, tracked to the reply",
+ "ask-anna": "Questions answered from your records",
+ "surgery": "Case board and preference cards for ASCs",
+ "patient-links": "Booking, forms and bills in one tap",
+ "care-plans": "Goals patients check off themselves",
+ "ccm": "Time logged toward CCM and PCM",
+ "journal": "Symptoms and meals, logged at home",
+ "recalls": "Recall, win-back and review campaigns",
+ "drafted-replies": "Answers drafted from the chart",
+ "supplements": "Ordered from the note, refills ship",
+ "payments": "Copays, cards on file, Tap to Pay",
+ "memberships": "Monthly plans and prepaid packages",
+ "coding": "Codes suggested from the signed note",
+ "claims": "Checked before sending, ERAs posted",
+ "denials": "Sorted by reason, appeals drafted",
+ "prior-auth": "Flagged and tracked until sent",
+ "superbills": "Receipts for out-of-network patients",
+ "briefing": "Today's schedule, balances and risks",
+ "tasks": "Unsigned notes, results and approvals",
+ "reports": "Revenue, collections and payer mix, live",
+ "bank-accounts": "Deposits matched to payouts via Plaid",
+ "bills": "Forward a bill, approve the payment",
+ "cards": "Business card spend by person",
+ "payroll": "Gusto runs read into your P&L",
+ "purchasing": "Supply orders matched to the bill",
+ "inventory": "Lots and expiry dates, first out first",
+ "team": "Roles, two-step sign-in, activity log",
+ "timesheets": "Clock-ins, overtime and commissions",
+ "setup": "We move your charts for you",
+}
+
 COUNT = sum(len(g[5]) for g in GROUPS)
 
 def _svg(k, size=20):
@@ -101,10 +157,10 @@ def _svg(k, size=20):
             f'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{ICON[k]}</svg>')
 
 def menu_columns():
-    """Header menu: one column per group, feature names only, each linking to its anchor on /features."""
+    """Header menu: one column per group, each feature's name with a short line under it, linking to its anchor on /features."""
     cols = ""
     for gid, gname, _, _, _, items in GROUPS:
-        links = "".join(f'<a href="/features#{i}">{E(n)}</a>' for i, n, *_ in items)
+        links = "".join(f'<a href="/features#{i}"><b>{E(n)}</b><span>{E(MENU[i])}</span></a>' for i, n, *_ in items)
         cols += f'<div class="ftm-c"><p class="dd-e"><a href="/features#{gid}">{E(gname)}</a></p>{links}</div>'
     return cols
 
