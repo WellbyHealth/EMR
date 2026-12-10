@@ -1171,7 +1171,8 @@ document.querySelectorAll('[data-agents]').forEach(el => {
     var li=tabs[k].parentNode;if(rail.scrollWidth>rail.clientWidth+2){
       var x=li.offsetLeft-rail.offsetLeft-(rail.clientWidth-li.offsetWidth)/2;rail.scrollTo({left:Math.max(0,x),behavior:still?'auto':'smooth'});}
     if(focus)tabs[k].focus({preventScroll:true});}
-  var pinned=!still;
+  var pinned=false; // Dec 10: time drives the steps now (autoplay below), not page scroll
+
   function navH(){var h=document.querySelector('header');if(!h)return 0;var p=getComputedStyle(h).position;return p==='sticky'||p==='fixed'?h.offsetHeight:0;}
   // Dec 9 (night), Yaniv: the pinned block sits centred in the space under the header, not stuck to the top with the
   // empty space all below it. Taller than the screen, it pins with its bottom on the screen's bottom, as before.
@@ -1182,7 +1183,7 @@ document.querySelectorAll('[data-agents]').forEach(el => {
     set(Math.floor(d/S+.35));w.style.setProperty('--kf',f.toFixed(3));
     var t=pinTop(pin.offsetHeight);if(t!==top){top=t;pin.style.setProperty('--vht',top+'px');}}
   function req(){if(!raf)raf=requestAnimationFrame(tick);}
-  function go(k,focus){k=Math.max(0,Math.min(n-1,k));
+  function go(k,focus){stop();k=Math.max(0,Math.min(n-1,k));
     if(!pinned)return set(k,focus);
     var y=scrollY+sec.getBoundingClientRect().top-top+k*S+2;set(k,focus);scrollTo({top:y,behavior:'smooth'});}
   tabs.forEach(function(t,i){t.addEventListener('click',function(){go(i);});});
@@ -1193,6 +1194,23 @@ document.querySelectorAll('[data-agents]').forEach(el => {
     st.addEventListener('touchstart',function(e){x0=e.touches[0].clientX;y0=e.touches[0].clientY;},{passive:true});
     st.addEventListener('touchend',function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;x0=null;
       if(Math.abs(dx)>44&&Math.abs(dx)>Math.abs(dy)*1.5)set(cur+(dx<0?1:-1));},{passive:true});}
+  // Dec 10 (Yaniv: "the animation of the patient should also scroll with time"): while at least half the section is on
+  // screen the steps advance every few seconds and the bar fills with the time. It holds on the last step, then starts
+  // over. Hovering holds it; tapping a step, the arrows or Pause stops it (Play resumes). Reduced motion: no autoplay.
+  var pl=w.querySelector('.vh-pl'),STEP=4200,playing=false,vis=false,hover=false,p0=0,t0=0,af=0;
+  function bar(p){w.style.setProperty('--kf',(cur<n-1?cur+Math.min(p,1):n-1).toFixed(3));}
+  function frame(now){af=0;if(!playing||!vis||hover){t0=0;return;}
+    if(!t0)t0=now-p0*STEP;var p=(now-t0)/STEP;
+    if(cur<n-1&&p>=1){set(cur+1);t0=now;p=0;}else if(cur>=n-1&&p>=2.2){set(0);t0=now;p=0;}
+    p0=p;bar(p);af=requestAnimationFrame(frame);}
+  function kick(){if(!af&&playing&&vis&&!hover)af=requestAnimationFrame(frame);}
+  function ui(){if(!pl)return;pl.setAttribute('aria-label',playing?'Pause':'Play');pl.classList.toggle('paused',!playing);}
+  function stop(){if(!playing)return;playing=false;p0=0;t0=0;bar(0);ui();}
+  if(!still&&pl&&'IntersectionObserver' in window){de.classList.add('vha');pl.hidden=false;playing=true;ui();
+    pl.addEventListener('click',function(){playing=!playing;p0=0;t0=0;bar(0);ui();kick();});
+    new IntersectionObserver(function(es){vis=es[0].isIntersecting;if(vis)kick();},{threshold:.5}).observe(w);
+    w.addEventListener('mouseenter',function(){hover=true;});w.addEventListener('mouseleave',function(){hover=false;kick();});
+    rail.addEventListener('keydown',function(){stop();});}
   set(0);
   if(pinned){de.classList.add('vhp');layout();tick();
     addEventListener('scroll',req,{passive:true});

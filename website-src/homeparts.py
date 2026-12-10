@@ -277,8 +277,9 @@ _CHK = '<svg class="vj-ck" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 8.
 def shared_day():
     """Emily's visit (Dec 9, third pass, Yaniv: far too tall, go horizontal). A sideways rail of the seven steps; one
     stage shows the selected step: what Arrow did on a brand-blue card, Dr. Patel and the front desk in quiet type,
-    and Emily's record filling in beside it. Dec 9, Yaniv: page scroll drives it. The section pins and vertical scroll
-    walks the seven steps; tapping a step or the arrows scrolls to it. Reduced motion: no pin, taps only."""
+    and Emily's record filling in beside it. Dec 10, Yaniv: "the animation of the patient should also scroll with time". The steps play on their own while the
+    section is on screen (no more scroll pinning), with the progress bar filling as time passes; tapping a step, the
+    arrows or Pause stops it. Reduced motion: no autoplay, taps only."""
     people = {"p": "Dr. Patel", "d": "Front desk"}
     n = len(_PJ)
     tabs, panels = [], []
@@ -306,7 +307,9 @@ def shared_day():
             '<span class="vh-bar" aria-hidden="true"><i></i></span></div>'
             f'<div class="vh-st"><div class="vh-l"><div class="vh-ps">{"".join(panels)}</div>'
             '<div class="vh-nav"><button type="button" class="vh-pv" aria-label="Previous step" disabled>' + chev("M10 3.5L5.5 8l4.5 4.5") + '</button>'
-            '<button type="button" class="vh-nx" aria-label="Next step">' + chev("M6 3.5L10.5 8 6 12.5") + '</button></div></div>'
+            '<button type="button" class="vh-nx" aria-label="Next step">' + chev("M6 3.5L10.5 8 6 12.5") + '</button>'
+            '<button type="button" class="vh-pl" aria-label="Pause" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path class="ps" d="M5.5 3.5v9M10.5 3.5v9"/>'
+            '<path class="pl" d="M5 3.2v9.6L12.6 8z"/></svg></button></div></div>'
             '<aside class="vh-rec" aria-label="Emily’s record"><div class="vj-card">'
             '<div class="vj-hd"><img src="/img/faces/f-04.webp" alt="" width="44" height="44" loading="lazy" decoding="async">'
             '<p><b>Emily Carter</b><span>New patient, headaches, Aetna</span></p></div>'
