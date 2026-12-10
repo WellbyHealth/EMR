@@ -40,10 +40,10 @@ GROUPS = [
   # Dec 10 (Yaniv: "most likely to have phone in exam room"): an iPhone 18 Pro overlaps the MacBook and walks through
   # the visit on the phone: the chart, the scribe listening, then what it drafted waiting to be confirmed.
   ("lap", "visit"), ("phseq", ("patient", "scribe", "confirm")), [
-  ("chart", "Patient record", "Visits, notes, medicines, results, messages and payments on one timeline for each patient.", "chart", "/platform/ehr"),
+  ("chart", "Patient record", "Each chart opens on an overview: a written summary with next steps, vitals with trends, coded diagnoses and anything to confirm. Visits, messages and payments sit on one timeline.", "chart", "/platform/ehr"),
   ("rooming", "Rooming and vitals", "Vitals and the reason for the visit are taken at rooming and are waiting in the note.", "vitals", "/platform/ehr"),
   ("templates", "Note templates", "SOAP, APSO, annual physical, procedure, phone, telehealth, BIRP, DAP and SBAR. Switch formats on the draft and the content follows.", "template", "/platform/ehr"),
-  ("problem-list", "Problem list and allergies", "Problems with ICD-10 code, onset and status, and allergies with the reaction and how severe it was.", "chart", "/platform/ehr#chart"),
+  ("problem-list", "Problem list and allergies", "Problems with ICD-10 and SNOMED CT codes, onset and status, and allergies with the reaction and how severe it was.", "chart", "/platform/ehr#chart"),
   ("med-rec", "Medication reconciliation", "Taking, changed or stopped, one tap per drug, with over-the-counter drugs and supplements. The chart shows when it was last done.", "erx", "/platform/ehr#chart"),
   ("code-status", "Code status and consent", "Code status, advance directive and healthcare proxy on the chart, with procedure consents and informed refusals dated and signed.", "consent", "/platform/ehr#chart"),
   ("signed-notes", "Signed notes and addenda", "Signed notes lock. Corrections go in a dated addendum, and each note keeps its history.", "check", "/platform/ehr#chart"),

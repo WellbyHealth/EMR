@@ -14,27 +14,28 @@ import { HlText, TH, TIco } from "@/components/Tone";
 import { AllergyRail, DirectiveChips, DirectivesCard, MedRail, PreventionRail, ProblemRail } from "@/components/ChartData";
 import { NoteMeta } from "@/components/NoteMeta";
 import { PatientCare } from "@/components/PatientCare";
+import { ChartOverview } from "@/components/ChartOverview";
 import { PayerMark } from "@/components/PayerMark";
 import { BrandIcon, BrandName } from "@/components/BrandIcon";
 
-type Tab = "timeline" | "chart" | "care" | "billing" | "orders";
+type Tab = "overview" | "timeline" | "chart" | "care" | "billing" | "orders";
 
 export default function PatientPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = use(params);
   const { data, specialty, update, toast, ask } = useStore();
   const cfg = SPECIALTIES[specialty];
-  const [tab, setTabState] = useState<Tab>("timeline");
+  const [tab, setTabState] = useState<Tab>("overview");
   const [all, setAll] = useState(false);
   const [kind, setKind] = useState<"all" | "visits" | "messages" | "billing" | "rx">("all");
   // Keep the open tab in the address, so Back and shared links return to the same place.
   useEffect(() => {
     const t = new URLSearchParams(window.location.search).get("tab") as Tab | null;
-    if (t && ["timeline", "chart", "care", "billing", "orders"].includes(t)) setTabState(t);
+    if (t && ["overview", "timeline", "chart", "care", "billing", "orders"].includes(t)) setTabState(t);
   }, []);
   const setTab = (t: Tab) => {
     setTabState(t);
     const u = new URL(window.location.href);
-    if (t === "timeline") u.searchParams.delete("tab"); else u.searchParams.set("tab", t);
+    if (t === "overview") u.searchParams.delete("tab"); else u.searchParams.set("tab", t);
     window.history.replaceState(window.history.state, "", u);
   };
   const [openNote, setOpenNote] = useState<string | null>(null);
@@ -134,8 +135,8 @@ export default function PatientPage({ params }: { params: Promise<{ id: string }
         </div>
       </header>
 
-      <div className="pt-body">
-      <aside className="pt-rail" aria-label="Chart summary">
+      <div className={`pt-body ${tab === "overview" ? "wide" : ""}`}>
+      {tab !== "overview" && <aside className="pt-rail" aria-label="Chart summary">
         <ProblemRail p={p} />
         <AllergyRail p={p} />
         <MedRail p={p} />
@@ -155,16 +156,18 @@ export default function PatientPage({ params }: { params: Promise<{ id: string }
             {!(data.labs ?? []).some((l) => l.patientId === p.id) && <li className="muted">No labs ordered</li>}
           </ul>
         </section>
-      </aside>
+      </aside>}
       <div className="pt-main stack s16">
       <div className="tabs" role="tablist" aria-label="Record">
-        {(["timeline", "chart", "care", "billing", "orders"] as Tab[]).map((t) => (
+        {(["overview", "timeline", "chart", "care", "billing", "orders"] as Tab[]).map((t) => (
           <button key={t} role="tab" aria-selected={tab === t} className={tab === t ? "on" : ""} onClick={() => setTab(t)}>
-            {t === "timeline" ? "Timeline" : t === "chart" ? "Chart & notes" : t === "care" ? "Care" : t === "billing" ? (cfg.kind === "insurance" ? "Claims & payments" : "Payments") : "Rx & orders"}
-            <span className="tab-n">{t === "timeline" ? events.length : t === "chart" ? p.notes.length : t === "care" ? (data.carePlans?.some((c) => c.patientId === p.id) ? 1 : 0) + (data.journals ?? []).filter((j) => j.patientId === p.id).length + (data.imaging ?? []).filter((x) => x.patientId === p.id).length + (data.referrals ?? []).filter((x) => x.patientId === p.id).length : t === "billing" ? claims.length + pays.length : rxs.length + orders.length}</span>
+            {t === "overview" ? "Overview" : t === "timeline" ? "Timeline" : t === "chart" ? "Chart & notes" : t === "care" ? "Care" : t === "billing" ? (cfg.kind === "insurance" ? "Claims & payments" : "Payments") : "Rx & orders"}
+            {t !== "overview" && <span className="tab-n">{t === "timeline" ? events.length : t === "chart" ? p.notes.length : t === "care" ? (data.carePlans?.some((c) => c.patientId === p.id) ? 1 : 0) + (data.journals ?? []).filter((j) => j.patientId === p.id).length + (data.imaging ?? []).filter((x) => x.patientId === p.id).length + (data.referrals ?? []).filter((x) => x.patientId === p.id).length : t === "billing" ? claims.length + pays.length : rxs.length + orders.length}</span>}
           </button>
         ))}
       </div>
+
+      {tab === "overview" && <ChartOverview p={p} onOpenNote={(id) => { setTab("chart"); setOpenNote(id); window.scrollTo({ top: 0 }); }} />}
 
       {tab === "timeline" && threads.some((t) => t.status === "open") && (
         <div className="card">
