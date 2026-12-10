@@ -2,7 +2,7 @@
 Usage: python3 build.py OUT_DIR
 """
 import html, json, os, re, shutil, sys, datetime
-from content import BRAND, HEADLINE, KICKER, SUBHEAD, TAGLINE, POSITIONING, OFFERS, CATEGORIES, SPECIALTIES, GROUPS
+from content import BRAND, SITE_NAME, HEADLINE, KICKER, SUBHEAD, TAGLINE, POSITIONING, OFFERS, CATEGORIES, SPECIALTIES, GROUPS
 import ui
 import cards
 import brand
@@ -373,7 +373,7 @@ def page(path, title, body, desc=SUBHEAD, ld=None, crumbs=None, image=None, og_t
     mod = content_date(path, content or body, lastmod) if not noindex else None
     if not noindex:
         seo.record(path, title.rsplit(" | ", 1)[0], full_desc, f)
-        if og_type != "article": blocks.append(seo.webpage_ld(SITE, path, title, full_desc, image, mod, bool(crumbs), BRAND))
+        if og_type != "article": blocks.append(seo.webpage_ld(SITE, path, title, full_desc, image, mod, bool(crumbs), BRAND, SITE_NAME))
         if path.startswith("/specialties/"):
             sp = next(x for x in SPECIALTIES if x["slug"] == path.rsplit("/", 1)[1])
             blocks.insert(0, seo.specialty_ld(app_ld, BRAND, dict(sp, desc=full_desc), SITE))
@@ -383,12 +383,12 @@ def page(path, title, body, desc=SUBHEAD, ld=None, crumbs=None, image=None, og_t
     robots = '<meta name="robots" content="noindex,follow">' if noindex else '<meta name="robots" content="index,follow,max-image-preview:large">'
     doc = f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><script>/Mac|iPhone|iPad|iPod/.test(navigator.platform)||(document.documentElement.classList.add('nf'),document.documentElement.style.setProperty('--apl','Inter'))</script>
 <title>{E(title)}</title><meta name="description" content="{E(desc)}">{robots}<link rel="canonical" href="{url}">
-<meta property="og:type" content="{og_type}"><meta property="og:site_name" content="{BRAND}"><meta property="og:title" content="{E(og_t)}"><meta property="og:description" content="{E(og_d)}"><meta property="og:url" content="{url}"><meta property="og:image" content="{E(image)}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/png"><meta property="og:image:alt" content="{E(headline)}"><meta name="twitter:image:alt" content="{E(headline)}"><meta property="og:locale" content="en_US">
+<meta property="og:type" content="{og_type}"><meta property="og:site_name" content="{SITE_NAME}"><meta property="og:title" content="{E(og_t)}"><meta property="og:description" content="{E(og_d)}"><meta property="og:url" content="{url}"><meta property="og:image" content="{E(image)}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/png"><meta property="og:image:alt" content="{E(headline)}"><meta name="twitter:image:alt" content="{E(headline)}"><meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{E(og_t)}"><meta name="twitter:description" content="{E(og_d)}"><meta name="twitter:image" content="{E(image)}">
 <meta name="theme-color" content="#FFFFFF"><link rel="alternate" type="application/rss+xml" title="{BRAND} blog" href="/blog/rss.xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@300..700&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300..700&display=swap" rel="stylesheet"></noscript>
-<link rel="stylesheet" href="/assets/tokens.css?v={V('tokens.css')}"><link rel="stylesheet" href="/assets/site.css?v={V('site.css')}"><link rel="stylesheet" href="/assets/system.css?v={V('system.css')}"><link rel="stylesheet" href="/assets/book.css?v={V('book.css')}"><link rel="stylesheet" href="/assets/mobile.css?v={V('mobile.css')}"><meta name="color-scheme" content="light only"><link rel="icon" href="/assets/arrow-icon.ico?v=a2" sizes="48x48"><link rel="icon" href="/assets/arrow-icon.svg?v=a2" type="image/svg+xml"><link rel="icon" href="/assets/arrow-icon-32.png?v=a2" type="image/png" sizes="32x32"><link rel="icon" href="/assets/arrow-icon-16.png?v=a2" type="image/png" sizes="16x16"><link rel="apple-touch-icon" href="/assets/arrow-touch-icon.png?v=a3" sizes="180x180"><link rel="mask-icon" href="/assets/arrow-mask.svg?v=a2" color="#1C2340"><link rel="manifest" href="/site.webmanifest?v=a3"><meta name="apple-mobile-web-app-title" content="{BRAND}"><meta name="application-name" content="{BRAND}"><meta name="format-detection" content="telephone=no">{ldtags}</head><body{' class="home v3"' if path == "/" else ""}>
+<link rel="stylesheet" href="/assets/tokens.css?v={V('tokens.css')}"><link rel="stylesheet" href="/assets/site.css?v={V('site.css')}"><link rel="stylesheet" href="/assets/system.css?v={V('system.css')}"><link rel="stylesheet" href="/assets/book.css?v={V('book.css')}"><link rel="stylesheet" href="/assets/mobile.css?v={V('mobile.css')}"><meta name="color-scheme" content="light only"><link rel="icon" href="/assets/arrow-icon.ico?v=a2" sizes="48x48"><link rel="icon" href="/assets/arrow-icon.svg?v=a2" type="image/svg+xml"><link rel="icon" href="/assets/arrow-icon-32.png?v=a2" type="image/png" sizes="32x32"><link rel="icon" href="/assets/arrow-icon-16.png?v=a2" type="image/png" sizes="16x16"><link rel="apple-touch-icon" href="/assets/arrow-touch-icon.png?v=a3" sizes="180x180"><link rel="mask-icon" href="/assets/arrow-mask.svg?v=a2" color="#1C2340"><link rel="manifest" href="/site.webmanifest?v=a3"><meta name="apple-mobile-web-app-title" content="{SITE_NAME}"><meta name="application-name" content="{SITE_NAME}"><meta name="format-detection" content="telephone=no">{ldtags}</head><body{' class="home v3"' if path == "/" else ""}>
 <a class="skip" href="#content">Skip to content</a>{header()}<main id="content">{body}</main>{footer()}<div class="mcta"><a class="btn btn-ghost" href="/trial">14-day free trial</a><a class="btn btn-cta" href="/demo">Book a demo</a></div><script src="/assets/site.js?v={V('site.js')}" defer></script><script src="/assets/mobile.js?v={V('mobile.js')}" defer></script><script src="/assets/chat.js?v={V('chat.js')}" defer></script>{book_modal()}<script src="/assets/book.js?v={V('book.js')}" defer></script></body></html>'''
     fp = os.path.join(OUT, path.strip("/"), "index.html") if path != "/" else os.path.join(OUT, "index.html")
     if path == "/404": fp = os.path.join(OUT, "404.html")
@@ -502,8 +502,8 @@ def home():
                    + layers(h2, lead, ["ehr", "rcm", "crm"], "lyr-home lyr-mob", photos=True))
     body = lp.home(pgrid, mess(screen), len(SPECIALTIES), home_faq(), layers_html)
     soft = app_ld(BRAND, TAGLINE, "/", [c["name"] for c in CATEGORIES] + ["Ambient AI scribe", "AI receptionist", "Agentic scheduling", "Patient payments", "Free data migration"])
-    site_ld = {"@context": "https://schema.org", "@type": "WebSite", "@id": SITE + "/#website", "name": BRAND, "url": SITE + "/", "inLanguage": "en-US", "description": POSITIONING, "publisher": {"@id": SITE + "/#org"}}
-    page("/", f"{BRAND} | {POSITIONING}", body, TAGLINE, ld=[ORG_LD, site_ld, soft], priority=1.0)
+    site_ld = {"@context": "https://schema.org", "@type": "WebSite", "@id": SITE + "/#website", "name": SITE_NAME, "alternateName": [BRAND, "runonarrow.com"], "url": SITE + "/", "inLanguage": "en-US", "description": POSITIONING, "publisher": {"@id": SITE + "/#org"}}
+    page("/", f"{BRAND} | {POSITIONING}", body, f"{SITE_NAME} is {POSITIONING[0].lower()}{POSITIONING[1:]}. One system in place of your EHR, phone system, billing and patient tools.", ld=[ORG_LD, site_ld, soft], priority=1.0)
 
 CAT_FAQ = {
     "ehr": [("What is an ambient AI scribe?", "An ambient scribe listens to the visit, with the patient's consent, and drafts a structured note in your template. In Arrow it also suggests codes and queues orders, and the clinician reviews and signs everything."),
@@ -1134,7 +1134,7 @@ def icons():
     for f in (os.path.join(OUT, "apple-touch-icon.png"), os.path.join(OUT, "apple-touch-icon-precomposed.png"), A("arrow-touch-icon.png"), A("a-touch-icon.png")): touch.save(f)  # Safari also asks the root names
     for n in (192, 512): render_icon(n, 0.50, color=WHITE, bg=NAVY).convert("RGB").save(A(f"icon-{n}.png"))
     render_icon(512, 0.42, color=WHITE, bg=NAVY).convert("RGB").save(A("icon-maskable-512.png"))  # the A kept inside the maskable safe circle
-    open(os.path.join(OUT, "site.webmanifest"), "w").write(json.dumps({"name": BRAND, "short_name": BRAND, "start_url": "/", "display": "browser", "background_color": "#FFFFFF", "theme_color": "#FFFFFF",
+    open(os.path.join(OUT, "site.webmanifest"), "w").write(json.dumps({"name": BRAND, "short_name": SITE_NAME, "start_url": "/", "display": "browser", "background_color": "#FFFFFF", "theme_color": "#FFFFFF",
         "icons": [{"src": "/assets/icon-192.png?v=a3", "sizes": "192x192", "type": "image/png"}, {"src": "/assets/icon-512.png?v=a3", "sizes": "512x512", "type": "image/png"}, {"src": "/assets/icon-maskable-512.png?v=a3", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}]}, indent=1))
 
 def seo_files():
