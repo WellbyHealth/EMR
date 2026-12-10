@@ -121,7 +121,7 @@ MENU = {
  "video-visits": "Patients join from a text link",
  "referrals": "Sent with the chart, tracked to the reply",
  "ask-anna": "Questions answered from your records",
- "surgery": "Case board and preference cards for ASCs",
+ "surgery": "Case board and preference cards",
  "patient-links": "Booking, forms and bills in one tap",
  "care-plans": "Goals patients check off themselves",
  "ccm": "Time logged toward CCM and PCM",
