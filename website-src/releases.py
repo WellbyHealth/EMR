@@ -8,6 +8,7 @@ import datetime, json, os
 
 # (date, tag, title, PR number)
 RELEASES = [
+    ("2026-12-10", "New", "Patient charts open on an overview: summary and next steps, vitals with trends, coded diagnoses, and suggestions to confirm", 262),
     ("2026-12-10", "Improved", "Today opens on your own patients, with everyone's a tap away", 258),
     ("2026-12-10", "Improved", "Signing a note takes you straight to whatever is still open", 258),
     ("2026-12-10", "Improved", "Surgery centers: check-in moves the case board, and surgeons' block days show on the calendar", 258),

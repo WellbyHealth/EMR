@@ -11,7 +11,7 @@ from html import escape as E
 # capture viewport and the widths written to /img/app/<name>-<kind>-<w>.webp
 # composited image size and the widths written to /img/app/<name>-<kind>-<w>.webp
 # Bump when the app screens are recaptured: images are cached for a week, so new captures need new URLs.
-SHOTS_V = "20261209x"
+SHOTS_V = "20261210c"
 KIND = {"d": (3664, 2245, (1600, 960)), "t": (2936, 2249, (1200, 720)), "m": (1318, 2717, (900, 600, 390)),
         "i": (4718, 3976, (1400, 900)), "s": (5357, 4115, (1400, 900)),
         "web": (3024, 1912, (2400, 1600, 960)), "mob": (1206, 2436, (900, 600, 390)),
@@ -21,8 +21,8 @@ DEVICE = {"d": "MacBook Pro", "t": "iPad Pro", "m": "iPhone", "mh": "iPhone", "i
 
 ALT = {
     "today": "the Today dashboard with the morning briefing, collections and the day's schedule",
-    "chart": "a patient record with the visit, message and payment timeline",
-    "patient": "a patient's chart with the problem list, medications, allergies, vitals and labs beside the full timeline",
+    "chart": "a patient chart overview with the items Arrow found to add, each with a confirm and dismiss button",
+    "patient": "a patient chart overview with a written summary, next steps and vitals as large values with trend lines",
     "scribe": "the ambient scribe listening in the exam room, with the conversation transcribed as the doctor and patient talk",
     "confirm": "what the scribe drafted from the visit, vitals and flagged care gaps, each waiting for the clinician to confirm",
     "visit": "the visit workspace with the drafted note and the items the scribe found, each waiting to be confirmed",
