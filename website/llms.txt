@@ -24,7 +24,7 @@ Arrow AI (formerly ARIYA) is the AI operating system for independent medical pra
 - [E-prescribing and supplement dispensing](https://runonarrow.com/platform/dispensing): E-prescribing plus an integrated supplement and product dispensary with protocols, auto-ship and patient checkout, sent straight from the chart.
 - [Practice finance, AP and spend management](https://runonarrow.com/platform/finance): Run the business side of your practice: vendor bills and AP, cards, banking, purchasing and reporting next to clinical and revenue data.
 - [AI assistant and agentic scheduling](https://runonarrow.com/platform/ai-assistant): An AI assistant that answers questions across the chart and the money, plus voice and chat agents that book, move and fill appointments around the clock.
-- [AI receptionist for medical practices](https://runonarrow.com/platform/ai-receptionist): Arrow's AI receptionist answers your practice line around the clock, books and moves visits on the live schedule, routes urgent symptoms to nursing and files every call in the inbox.
+- [AI receptionist for medical practices](https://runonarrow.com/platform/ai-receptionist): Arrow's AI receptionist answers your practice line around the clock in more than 90 languages, books and moves visits on the live schedule, routes urgent symptoms to nursing and files every call in the inbox.
 - [Patient payments powered by Stripe](https://runonarrow.com/platform/payments): Collect copays at check-in, keep cards on file, send payment links and run memberships in Arrow, with every payment posted to the visit. Powered by Stripe.
 
 ## Pricing, switching and trust

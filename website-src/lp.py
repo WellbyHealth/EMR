@@ -503,7 +503,7 @@ def home(pgrid, mess_html, n_spec, faq_html="", stack_html=""):
     # Dec 9 (night), Yaniv: "for some reason i liked the previous list of features much more". The whole platform list
     # (fullplat.section) is back as its own section after integrations, as before the vendors fold-in.
     # Dec 9 (night), Yaniv: "Questions, move to bottom". The FAQ is the last section before the closing call to action.
-    return (hp.hero() + stack_html + hp.shared_day() + calls(pick=HOME_PICK)
+    return (hp.hero() + stack_html + hp.shared_day() + calls(pick=HOME_PICK, lang=True)
             + built_with() + f'<section class="lp lp-fp"><div class="frame">{fp_section(sec="fp")}</div></section>'
             + hp.hubs() + oldway(mess_html) + (faq(faq_html) if faq_html else "") + close(a="tlvcoast"))
 
