@@ -4,6 +4,7 @@ voices when sound is on) and the SOAP note on the right fills in as each point i
 Fictional clinician and patient. The scribe drafts; the clinician reviews and signs, which is what the EHR page and
 its FAQ already say. Keep the note to what was said in the visit.
 """
+import hashlib
 import json
 import os
 from html import escape as E
@@ -29,7 +30,8 @@ _AUD = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "website",
 
 def _audio(k):
     f = f"visit-{k + 1:02d}.mp3"
-    return f"/audio/scribe/{f}" if os.path.exists(os.path.join(_AUD, f)) else ""
+    fp = os.path.join(_AUD, f)  # ?v= changes with the file, so a re-recorded line never mixes with a cached old one
+    return f"/audio/scribe/{f}?v={hashlib.md5(open(fp, 'rb').read()).hexdigest()[:8]}" if os.path.exists(fp) else ""
 
 
 def section():

@@ -9,6 +9,7 @@ import { stripeStatus, type StripeStatus } from "@/lib/pay-client";
 import { uid } from "@/lib/format";
 import type { Patient, SpecialtyId } from "@/lib/types";
 import { BrandLogo } from "@/components/Brand";
+import { BrandIcon, BrandName } from "@/components/BrandIcon";
 
 const SOURCES: Record<string, string[]> = {
   insurance: ["athenahealth", "Tebra (Kareo)", "eClinicalWorks", "DrChrono", "Elation", "ModMed"],
@@ -149,7 +150,7 @@ export default function Onboarding() {
           <div className="stack s16">
             <div><h1>Bring your data, free</h1><p className="muted" style={{ marginTop: 6 }}>Pick where you&apos;re coming from. Our migration team moves charts, schedules, balances and documents, and checks every record before you switch.</p></div>
             <div className="ob-src">
-              {[...SOURCES[cfg.kind], "Spreadsheet (CSV)"].map((s) => <button key={s} className={s === source ? "on" : ""} onClick={() => { setSource(s); setMigrating(null); }}>{s}</button>)}
+              {[...SOURCES[cfg.kind], "Spreadsheet (CSV)"].map((s) => <button key={s} className={s === source ? "on" : ""} onClick={() => { setSource(s); setMigrating(null); }}><BrandName name={s} size={16} /></button>)}
             </div>
             {source === "Spreadsheet (CSV)" && (
               <div className="stack">

@@ -11,6 +11,7 @@ import { date, money, uid } from "@/lib/format";
 import { checkRx } from "@/lib/safety";
 import type { DispenseOrder } from "@/lib/types";
 import { Drawer, Kpi, PageHead, label } from "@/components/ui";
+import { BrandIcon, BrandName } from "@/components/BrandIcon";
 
 const NEXT: Record<DispenseOrder["status"], DispenseOrder["status"] | null> = { recommended: "paid", paid: "shipped", shipped: "delivered", delivered: null };
 
@@ -55,7 +56,7 @@ export default function Pharmacy() {
                 {data.prescriptions.map((r) => (
                   <tr key={r.id}>
                     <td><Link href={`/patients/${r.patientId}`} className="b">{pt(r.patientId).name}</Link><div className="tiny muted">{date(r.at)}</div></td>
-                    <td>{r.drug}</td><td className="small">{r.sig}</td><td>{r.qty} / {r.refills}</td><td className="small">{r.pharmacy}</td>
+                    <td>{r.drug}</td><td className="small">{r.sig}</td><td>{r.qty} / {r.refills}</td><td className="small"><BrandName name={r.pharmacy} /></td>
                     <td><span className={`pill ${r.status === "draft" ? "warn" : r.status === "filled" ? "ok" : "peri"}`}>{label(r.status)}</span></td>
                     <td className="right">{r.status === "draft" && <button className="btn sm ink" onClick={() => setReview(r.id)}>Review & sign</button>}</td>
                   </tr>
@@ -152,7 +153,7 @@ function RxDrawer({ patientId, draftId, onClose }: { patientId: string; draftId?
           <label className="field"><span>Quantity</span><input className="in" value={qty} onChange={(e) => setQty(e.target.value)} /></label>
           <label className="field"><span>Refills</span><input className="in" type="number" min={0} max={11} value={refills} onChange={(e) => setRefills(Math.max(0, Math.min(11, Number(e.target.value))))} /></label>
         </div>
-        <label className="field"><span>Pharmacy</span><select className="in" value={pharm} onChange={(e) => setPharm(e.target.value)}>{(data.kind === "vet" ? ["In-house pharmacy", "Chewy Pharmacy", "Covetrus Vetsource home delivery"] : ["CVS #4410, Main St", "Walgreens #1182", "Costco Pharmacy", "Mail order (Amazon Pharmacy)"]).map((x) => <option key={x}>{x}</option>)}</select></label>
+        <label className="field"><span>Pharmacy</span><span className="brand-pick"><BrandIcon name={pharm} size={22} /><select className="in" value={pharm} onChange={(e) => setPharm(e.target.value)}>{(data.kind === "vet" ? ["In-house pharmacy", "Chewy Pharmacy", "Covetrus Vetsource home delivery"] : ["CVS #4410, Main St", "Walgreens #1182", "Costco Pharmacy", "Mail order (Amazon Pharmacy)"]).map((x) => <option key={x}>{x}</option>)}</select></span></label>
         <div>
           <h4 style={{ marginBottom: 6 }}>Safety checks</h4>
           <ul className="checks">

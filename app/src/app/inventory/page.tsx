@@ -6,6 +6,7 @@ import { logAudit } from "@/lib/extras";
 import { date, money, uid } from "@/lib/format";
 import type { StockLot } from "@/lib/types";
 import { Drawer, EmptyState, Kpi, PageHead } from "@/components/ui";
+import { BrandIcon, BrandName } from "@/components/BrandIcon";
 
 const DAY = 86400000;
 const daysTo = (iso: string) => Math.ceil((new Date(iso).getTime() - Date.now()) / DAY);
@@ -123,7 +124,7 @@ export default function Inventory() {
                     <td><span className={`pill ${x.qty <= x.reorderAt ? "warn" : "ok"}`}>{x.qty} {x.unit}</span></td>
                     <td className="small">{x.lots[0] ? `${x.lots[0].lot}, expires ${date(x.lots[0].expires, { month: "short", year: "numeric" })}` : "None"}</td>
                     <td className="small">{x.reorderAt}</td>
-                    <td className="small">{x.vendor}</td>
+                    <td className="small"><BrandName name={x.vendor} /></td>
                     <td><div className="row"><button className="btn sm" onClick={() => setUse(x.item)} disabled={!x.qty}>Use</button><button className="btn sm ghost" onClick={() => setRecv(x.item)}>Receive</button></div></td>
                   </tr>
                 ))}

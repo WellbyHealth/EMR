@@ -117,6 +117,18 @@ main h2 .mute,body>section h2 .mute{color:inherit!important;opacity:1!important}
 .ft-media.ft-phones{padding:48px 48px 0}
 .ft-media.ft-two:not(.ft-phones) .dv-lap{flex:0 1 760px}.ft-media.ft-two:not(.ft-phones) .dv-ph{flex:0 1 220px;margin-left:-120px;margin-bottom:0;position:relative;z-index:1}
 .ft-media img{display:block;width:100%;height:auto}
+/* Exam room (Dec 10): the iPhone is the device in the room, so it sits large over the MacBook's right edge.
+   Its screens crossfade in visit order (chart, scribe, to confirm); with reduced motion it holds on the scribe. */
+.ft-media.ft-exam{padding:56px 40px 48px;align-items:center}
+.ft-media.ft-exam.ft-two .dv-lap{flex:0 1 800px}
+.ft-media.ft-exam.ft-two:not(.ft-phones) .dv-ph{flex:0 0 300px;margin:0 0 0 -150px;position:relative;z-index:1;filter:drop-shadow(0 24px 40px rgba(20,28,60,.22))}
+.ft-pq{display:grid}
+.ft-pq-s{grid-area:1/1;opacity:0}
+.ft-pq-s:nth-child(2){opacity:1}
+@media (prefers-reduced-motion:no-preference){
+.ft-pq-s,.ft-pq-s:nth-child(2){opacity:0;animation:ft-pq calc(var(--n)*4s) cubic-bezier(.4,0,.2,1) infinite;animation-delay:calc(var(--k)*4s - 1s)}
+@keyframes ft-pq{0%{opacity:0}8%,33.3%{opacity:1}41.3%,100%{opacity:0}}
+}
 .ft-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 40px}
 .ft-i{display:flex;gap:14px;padding:18px 0;border-top:1px solid rgba(26,32,53,.09);scroll-margin-top:96px}
 .ft-i:target{background:linear-gradient(90deg,var(--ariya-tint),transparent);border-radius:8px}
@@ -127,7 +139,7 @@ main h2 .mute,body>section h2 .mute{color:inherit!important;opacity:1!important}
 .ft-i a svg{fill:none;stroke:currentColor;stroke-width:1.8}
 .ft-i a:hover{text-decoration:underline}
 @media (max-width:1100px){.ft-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:900px){.ft-w{padding:72px 20px 0}.ft-media{padding:28px 16px 24px;gap:14px;margin-bottom:28px;border-radius:18px}.ft-media .dv-ph{flex-basis:46%}.ft-media.ft-phones{padding:28px 16px 0}.ft-media.ft-two:not(.ft-phones) .dv-ph{flex-basis:30%;margin-left:-14%}}
+@media (max-width:900px){.ft-w{padding:72px 20px 0}.ft-media{padding:28px 16px 24px;gap:14px;margin-bottom:28px;border-radius:18px}.ft-media .dv-ph{flex-basis:46%}.ft-media.ft-phones{padding:28px 16px 0}.ft-media.ft-two:not(.ft-phones) .dv-ph{flex-basis:30%;margin-left:-14%}.ft-media.ft-exam{padding:28px 16px 24px}.ft-media.ft-exam.ft-two:not(.ft-phones) .dv-ph{flex:0 0 38%;margin-left:-18%}}
 @media (max-width:640px){.ft-list{grid-template-columns:minmax(0,1fr)}}
 @media (prefers-reduced-motion:reduce){.ft-jump a,.ftm-c>a,.ft-i a{transition:none}}
 /* Touch targets (Apple HIG 44pt): bigger hit areas, same visual layout */
