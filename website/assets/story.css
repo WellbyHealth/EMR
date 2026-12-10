@@ -1,6 +1,3 @@
-/* About page: "The story so far". Five chapters joined by one blue line that draws itself as you scroll and ends in
-   an arrowhead. Statements and notes swap sides each chapter; the line bends across the middle to meet them.
-   Light only. With reduced motion (or no JS) the line is drawn in full and nothing moves. */
 .st{position:relative;max-width:1180px;margin:0 auto;padding:96px 48px 40px}
 .st-svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
 .st-svg .st-track{fill:none;stroke:var(--ariya-line);stroke-width:2}
@@ -20,22 +17,19 @@
 .st-note a{color:var(--ariya-action)}
 .st-ch:nth-of-type(even) .st-note p{margin-left:auto}
 .st-sign{margin-top:18px!important;font-size:13px!important;color:var(--ariya-mute)!important}
-/* the last chapter: the line lands in the Arrow mark */
 .st-end .st-node{width:44px;height:44px;border:0;background:var(--ariya-tint);display:grid;place-items:center;box-shadow:none}
 .st-end .st-node svg{width:20px;height:20px;fill:var(--ariya-blue-100);transition:fill .4s}
 .st-end.on .st-node{background:var(--ariya-action);box-shadow:0 0 0 8px var(--ariya-tint)}.st-end.on .st-node svg{fill:#fff}
-/* reveal: copy settles in as its chapter arrives */
 .st-js .st-say,.st-js .st-note{opacity:.18;transform:translateY(14px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.7,.2,1)}
 .st-js .st-ch.on .st-say,.st-js .st-ch.on .st-note{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.st-js .st-say,.st-js .st-note{opacity:1;transform:none;transition:none}.st-node,.st-end .st-node svg{transition:none}}
-/* phones and small tablets: one column, the line runs down the left edge */
 @media (max-width:820px){
-  .st{padding:56px 20px 24px}
-  .st-ch,.st-ch:nth-of-type(even){grid-template-columns:44px minmax(0,1fr);grid-template-areas:"rail say" "rail note";align-items:start;row-gap:16px;min-height:0;padding:0 0 64px}
-  .st-ch .st-rail,.st-ch:nth-of-type(even) .st-rail{grid-area:rail;order:0;align-items:flex-start;justify-content:flex-start;padding-top:6px}
-  .st-ch .st-say,.st-ch:nth-of-type(even) .st-say{grid-area:say;order:0}
-  .st-ch .st-note,.st-ch:nth-of-type(even) .st-note{grid-area:note;order:0}
-  .st-ch:nth-of-type(even) .st-note p{margin-left:0}
-  .st-node{margin-left:7px}.st-end .st-node{width:36px;height:36px;margin-left:-4px}
-  .st-say h2{font-size:28px}.st-note p{font-size:16px}
+.st{padding:56px 20px 24px}
+.st-ch,.st-ch:nth-of-type(even){grid-template-columns:44px minmax(0,1fr);grid-template-areas:"rail say" "rail note";align-items:start;row-gap:16px;min-height:0;padding:0 0 64px}
+.st-ch .st-rail,.st-ch:nth-of-type(even) .st-rail{grid-area:rail;order:0;align-items:flex-start;justify-content:flex-start;padding-top:6px}
+.st-ch .st-say,.st-ch:nth-of-type(even) .st-say{grid-area:say;order:0}
+.st-ch .st-note,.st-ch:nth-of-type(even) .st-note{grid-area:note;order:0}
+.st-ch:nth-of-type(even) .st-note p{margin-left:0}
+.st-node{margin-left:7px}.st-end .st-node{width:36px;height:36px;margin-left:-4px}
+.st-say h2{font-size:28px}.st-note p{font-size:16px}
 }
