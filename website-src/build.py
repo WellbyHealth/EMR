@@ -863,7 +863,7 @@ FOUNDER = None   # e.g. dict(name="", role="Founder and CEO", photo="/img/team/<
 ADDRESS = None   # e.g. "Street, City, State ZIP"
 EMAIL = "hello@runonarrow.com"
 
-# The story so far: five chapters, with a sticky chapter index beside them on desktop (story.css / story.js, this page only).
+# The story so far: five chapters, each beside an illustration built from Arrow UI cards (story.css / story.js, this page only).
 STORY = [
     ("The problem", "A practice shouldn't need six logins to see one patient.",
      "<strong>Most independent practices run on tools that were never meant to meet.</strong> An EHR, a billing system, a texting app, a phone service, a patient portal, and a spreadsheet for the money. Each one fine on its own. Together, a maze your staff walks every day."),
@@ -877,18 +877,67 @@ STORY = [
      "<strong>Arrow is live and HIPAA compliant, with a signed BAA for every practice.</strong> We ship what practices ask for, and we're only getting started. <a href=\"/try\">Click through the app</a> or <a href=\"/demo\">book a walkthrough</a>.<span class=\"st-sign\">The Arrow team</span>"),
 ]
 ARROW_MARK = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 18 18h-4.2L10 9.6 6.2 18H2z"/></svg>'
+PHONE = '<path d="M5 1.8h2l1 3-1.5 1a7.5 7.5 0 0 0 3.7 3.7l1-1.5 3 1v2A1.7 1.7 0 0 1 12.4 13 10.5 10.5 0 0 1 3 3.6 1.7 1.7 0 0 1 5 1.8z"/>'
+GRIDI = '<rect x="2" y="2.5" width="12" height="11" rx="1.5"/><path d="M2 6.5h12M2 10h12M6.5 6.5v7"/>'
+PORTAL = '<rect x="2" y="2.5" width="12" height="11" rx="1.5"/><path d="M2 5.5h12"/><circle cx="8" cy="9.5" r="1.8"/>'
+
+def _ic(n, tone):
+    path = {"phone": PHONE, "grid": GRIDI, "portal": PORTAL}.get(n) or lp.SI[n]
+    return f'<i class="sg-ic t-{tone}"><svg viewBox="0 0 16 16" aria-hidden="true">{path}</svg></i>'
+
+def _art_logins():
+    apps = [("EHR", "doc", "note"), ("Billing", "dollar", "bill"), ("Texting", "msg", "info"),
+            ("Phones", "phone", "ok"), ("Portal", "portal", "med"), ("Spreadsheet", "grid", "lab")]
+    tiles = "".join(f'<div class="sg-app a{i}">{_ic(ic, t)}<b>{E(n)}</b><span class="sg-pw" aria-hidden="true">&bull;&bull;&bull;&bull;&bull;&bull;</span></div>'
+                    for i, (n, ic, t) in enumerate(apps, 1))
+    wires = ('<svg class="sg-wires" viewBox="0 0 400 400" preserveAspectRatio="none" aria-hidden="true">'
+             '<path d="M90 80C200 140 120 230 300 90M300 90C260 220 330 250 110 300M110 300C170 200 60 180 90 80'
+             'M300 90C380 200 250 330 300 320M110 300C200 360 230 260 300 320M90 80C40 200 200 220 200 200"/></svg>')
+    return f'<div class="sg sg-logins">{wires}{tiles}<p class="sg-badge">6 logins &middot; 1 patient</p></div>'
+
+def _art_gaps():
+    rows = [("phone", "bad", "Phone number typed twice", "EHR (415) 555-0142 &middot; Billing (415) 555-0124"),
+            ("doc", "warn", "Note copied into billing", "Pasted by hand, one field at a time"),
+            ("send", "warn", "Claim waiting on a fax", "Sent Monday &middot; no reply yet"),
+            ("cal", "bad", "Chart closed at 9:41 pm", "After dinner, again")]
+    li = "".join(f'<div class="sg-leak">{_ic(ic, t)}<p><b>{h}</b><span>{d}</span></p></div>' for ic, t, h, d in rows)
+    return f'<div class="sg sg-gaps"><div class="sg-card"><p class="sg-head">Where the day leaks</p>{li}</div></div>'
+
+def _art_believe():
+    return ('<div class="sg sg-believe"><div class="sg-card sg-note">'
+            f'<p class="sg-head">{_ic("spark", "blue")}Visit note <em>Drafted by Arrow</em></p>'
+            '<p class="sg-ln"><b>Subjective</b> Knee pain after running, three weeks, worse on stairs.</p>'
+            '<p class="sg-ln"><b>Plan</b> PT referral, ibuprofen 400 mg as needed, follow up in 4 weeks.</p>'
+            '<div class="sg-sk"><i></i><i></i><i class="s"></i></div>'
+            f'<div class="sg-confirm">{_ic("check", "ok")}2 items to confirm</div>'
+            '<div class="sg-sign"><span class="sg-av">RN</span><span><b>Dr. Rafael Nakamura</b><small>Reviews and signs</small></span><span class="sg-btn">Sign</span></div>'
+            '</div></div>')
+
+def _art_record():
+    rows = [("phone", "info", "First call answered", "Booked for Thursday"),
+            ("doc", "note", "Visit note signed", "Same record, nothing retyped"),
+            ("shield", "ok", "Claim paid", "Built from the signed note"),
+            ("dollar", "bill", "Balance collected", "Card on file, receipt sent")]
+    li = "".join(f'<div class="sg-ev">{_ic(ic, t)}<p><b>{h}</b><span>{d}</span></p></div>' for ic, t, h, d in rows)
+    return ('<div class="sg sg-record"><div class="sg-card">'
+            '<div class="sg-pt"><span class="sg-av">MO</span><span><b>Maya Ortiz</b><small>One record &middot; one history</small></span></div>'
+            f'<div class="sg-tl">{li}</div></div></div>')
+
+def _art_back():
+    chips = [("Notes drafted", "spark", "blue"), ("Calls answered", "phone", "info"), ("Claims sent", "shield", "ok"), ("Patients seen", "heart", "bad")]
+    ch = "".join(f'<span class="sg-chip c{i}">{_ic(ic, t)}{E(n)}</span>' for i, (n, ic, t) in enumerate(chips, 1))
+    return (f'<div class="sg sg-back"><div class="sg-orbit" aria-hidden="true"><i></i><i></i></div>'
+            f'<span class="sg-mark">{ARROW_MARK}</span>{ch}</div>')
+
+STORY_ART = [_art_logins, _art_gaps, _art_believe, _art_record, _art_back]
 
 def story():
-    idx, chs = [], []
+    chs = []
     for i, (tag, say, note) in enumerate(STORY, 1):
-        last = i == len(STORY)
-        idx.append(f'<li><a href="#story-{i}"><b>{i:02d}</b>{E(tag)}</a></li>')
-        mark = f'<span class="st-mark">{ARROW_MARK}</span>' if last else ""
-        chs.append(f'<article class="st-ch{" st-end" if last else ""}" id="story-{i}">{mark}<p class="st-tag"><b>{i:02d}</b>{E(tag)}</p>'
-                   f'<h2>{E(say)}</h2><p class="st-note">{note}</p></article>')
+        chs.append(f'<article class="st-ch" id="story-{i}"><div class="st-txt"><p class="st-tag"><b>{i:02d}</b>{E(tag)}</p>'
+                   f'<h2>{E(say)}</h2><p class="st-note">{note}</p></div><div class="st-art" aria-hidden="true">{STORY_ART[i-1]()}</div></article>')
     return (f'<link rel="stylesheet" href="/assets/story.css?v={V("story.css")}">'
-            f'<section class="st" aria-label="Our story"><nav class="st-idx" aria-label="Chapters"><p class="st-eye">The story so far</p>'
-            f'<ol>{"".join(idx)}</ol></nav><div class="st-chs">{"".join(chs)}</div></section>'
+            f'<section class="st" aria-label="Our story"><p class="st-eye">The story so far</p>{"".join(chs)}</section>'
             f'<script src="/assets/story.js?v={V("story.js")}" defer></script>')
 
 def company_page():

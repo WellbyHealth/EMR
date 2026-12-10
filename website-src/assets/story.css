@@ -1,36 +1,112 @@
-/* About page: "The story so far". Five chapters in one reading column. On desktop a sticky chapter index sits beside
-   them and follows along as you scroll; the last chapter carries the Arrow mark. Light only.
-   With reduced motion (or no JS) everything is shown at once and nothing moves. */
-.st{display:grid;grid-template-columns:240px minmax(0,1fr);gap:72px;max-width:1120px;margin:0 auto;padding:96px 48px 48px}
-.st-idx{position:sticky;top:120px;align-self:start}
-.st-eye{margin:0 0 18px;font-size:13px;font-weight:600;letter-spacing:.02em;text-transform:uppercase;color:var(--ariya-mute)}
-.st-idx ol{list-style:none;margin:0;padding:0;border-left:2px solid var(--ariya-line)}
-.st-idx li{margin:0}
-.st-idx a{display:flex;align-items:center;gap:12px;min-height:44px;margin-left:-2px;padding:0 0 0 16px;border-left:2px solid transparent;color:var(--ariya-mute);font-size:15px;font-weight:500;text-decoration:none;transition:color .25s,border-color .25s}
-.st-idx a b{font-size:12px;font-weight:600;font-variant-numeric:tabular-nums;color:inherit;opacity:.7}
-.st-idx a:hover{color:var(--ariya-ink)}
-.st-idx a.on{color:var(--ariya-action);border-left-color:var(--ariya-action)}
-.st-idx a:focus-visible{outline:2px solid var(--ariya-action);outline-offset:2px;border-radius:6px}
-.st-ch{position:relative;padding:56px 0;border-top:1px solid var(--ariya-line);scroll-margin-top:96px}
-.st-ch:first-child{border-top:0;padding-top:0}
+/* About page: "The story so far". Five chapters, each beside an illustration built from Arrow's own UI cards
+   (scattered logins, the day's leaks, a drafted note, one patient record, the Arrow mark). Text and art swap sides
+   each chapter on desktop and stack on phones. Light only. Reduced motion (or no JS): everything shown, nothing moves. */
+.st{max-width:1180px;margin:0 auto;padding:88px 48px 40px}
+.st-eye{margin:0 0 8px;font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--ariya-mute)}
+.st-ch{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:72px;align-items:center;padding:56px 0}
+.st-ch:nth-of-type(odd) .st-art{order:-1}
 .st-tag{display:inline-flex;align-items:center;gap:8px;margin:0 0 20px;padding:5px 12px 5px 6px;border-radius:999px;background:var(--ariya-tint);color:var(--ariya-action);font-size:13px;font-weight:600;letter-spacing:-.005em}
 .st-tag b{display:inline-grid;place-items:center;min-width:22px;height:22px;border-radius:999px;background:#fff;font-size:11.5px;font-weight:600;font-variant-numeric:tabular-nums}
-.st-ch h2{margin:0 0 20px;max-width:720px;font-size:clamp(30px,3.3vw,44px);line-height:1.12;font-weight:500!important;letter-spacing:-.025em;color:var(--ariya-ink);text-wrap:balance}
-.st-note{margin:0;max-width:600px;font-size:17px;line-height:1.6;color:var(--ariya-ink-2);text-wrap:pretty}
+.st-ch h2{margin:0 0 20px;font-size:clamp(30px,3.2vw,42px);line-height:1.12;font-weight:500!important;letter-spacing:-.025em;color:var(--ariya-ink);text-wrap:balance}
+.st-note{margin:0;max-width:480px;font-size:17px;line-height:1.6;color:var(--ariya-ink-2);text-wrap:pretty}
 .st-note strong{color:var(--ariya-ink);font-weight:600}
 .st-note a{color:var(--ariya-action)}
 .st-sign{display:block;margin-top:18px;font-size:13px;color:var(--ariya-mute)}
-/* the last chapter: the Arrow mark */
-.st-mark{display:grid;place-items:center;width:48px;height:48px;margin:0 0 20px;border-radius:14px;background:var(--ariya-action);box-shadow:0 0 0 8px var(--ariya-tint)}
-.st-mark svg{width:22px;height:22px;fill:#fff}
-/* reveal: each chapter settles in once as it arrives */
-.st-js .st-ch{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.7,.2,1)}
-.st-js .st-ch.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){.st-js .st-ch{opacity:1;transform:none;transition:none}.st-idx a{transition:none}}
-/* phones and small tablets: one column, no index */
+
+/* the art panel */
+.sg{position:relative;aspect-ratio:1/0.86;border-radius:28px;background:linear-gradient(160deg,var(--ariya-band) 0%,var(--ariya-tint) 100%);border:1px solid var(--ariya-line);overflow:hidden;display:grid;place-items:center;font-size:13px;color:var(--ariya-ink)}
+.sg b{font-weight:600}
+.sg-card{width:min(78%,380px);background:#fff;border:1px solid var(--ariya-line);border-radius:18px;box-shadow:0 1px 2px rgba(26,32,53,.04),0 18px 40px -18px rgba(26,32,53,.22);padding:18px}
+.sg-head{display:flex;align-items:center;gap:8px;margin:0 0 12px;font-size:13px;font-weight:600;color:var(--ariya-ink)}
+.sg-head em{margin-left:auto;font-style:normal;font-size:11.5px;font-weight:600;color:var(--ariya-action);background:var(--ariya-tint);padding:3px 8px;border-radius:999px}
+.sg-ic{display:inline-grid;place-items:center;flex:none;width:30px;height:30px;border-radius:9px}
+.sg-ic svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.sg-head .sg-ic{width:24px;height:24px;border-radius:7px}.sg-head .sg-ic svg{width:13px;height:13px}
+.t-blue{color:var(--ariya-action);background:var(--ariya-tint)}.t-note{color:var(--ariya-note);background:var(--ariya-note-bg)}
+.t-bill{color:var(--ariya-bill);background:var(--ariya-bill-bg)}.t-info{color:var(--ariya-info-500);background:var(--ariya-info-100)}
+.t-ok{color:var(--ariya-ok);background:var(--ariya-ok-100)}.t-med{color:var(--ariya-med);background:var(--ariya-med-bg)}
+.t-lab{color:var(--ariya-lab);background:var(--ariya-lab-bg)}.t-bad{color:var(--ariya-bad-500);background:var(--ariya-bad-100)}
+.t-warn{color:var(--ariya-warn);background:var(--ariya-warn-100)}
+.sg-av{display:inline-grid;place-items:center;flex:none;width:34px;height:34px;border-radius:50%;background:var(--ariya-action);color:#fff;font-size:12px;font-weight:600}
+.sg small{display:block;font-size:11.5px;color:var(--ariya-mute)}
+
+/* 01 six logins: app tiles scattered over tangled wires */
+.sg-logins{display:block}
+.sg-wires{position:absolute;inset:0;width:100%;height:100%}
+.sg-wires path{fill:none;stroke:var(--ariya-pastel-blue);stroke-width:1.5;stroke-dasharray:4 6}
+.sg-app{position:absolute;display:flex;flex-direction:column;align-items:flex-start;gap:6px;width:116px;padding:12px;background:#fff;border:1px solid var(--ariya-line);border-radius:14px;box-shadow:0 14px 30px -16px rgba(26,32,53,.3)}
+.sg-app b{font-size:12.5px}
+.sg-pw{font-size:10px;letter-spacing:2px;color:var(--ariya-mute);background:var(--ariya-band);border:1px solid var(--ariya-line);border-radius:6px;padding:2px 6px;width:100%;box-sizing:border-box}
+.sg-app.a1{left:8%;top:9%;transform:rotate(-4deg)}.sg-app.a2{left:60%;top:6%;transform:rotate(3deg)}
+.sg-app.a3{left:36%;top:33%;transform:rotate(-1deg)}.sg-app.a4{left:68%;top:46%;transform:rotate(5deg)}
+.sg-app.a5{left:6%;top:56%;transform:rotate(3deg)}.sg-app.a6{left:38%;top:70%;transform:rotate(-5deg)}
+.sg-badge{position:absolute;right:16px;bottom:14px;margin:0;padding:6px 12px;border-radius:999px;background:var(--ariya-ink);color:#fff;font-size:12px;font-weight:600}
+
+/* 02 where the day leaks */
+.sg-leak{display:flex;gap:12px;align-items:center;padding:11px 0;border-top:1px solid var(--ariya-line)}
+.sg-leak p{margin:0;min-width:0}.sg-leak b{display:block;font-size:13px}
+.sg-leak span{display:block;font-size:11.5px;color:var(--ariya-mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* 03 the drafted note */
+.sg-ln{margin:0 0 8px;font-size:12.5px;line-height:1.5;color:var(--ariya-ink-2)}.sg-ln b{color:var(--ariya-ink);margin-right:4px}
+.sg-sk{display:grid;gap:6px;margin:12px 0 14px}.sg-sk i{display:block;height:7px;border-radius:4px;background:var(--ariya-band);border:1px solid var(--ariya-line)}.sg-sk i.s{width:62%}
+.sg-confirm{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:10px;background:var(--ariya-ok-bg);color:var(--ariya-ok);font-size:12px;font-weight:600}
+.sg-confirm .sg-ic{width:22px;height:22px;border-radius:6px;background:#fff}.sg-confirm .sg-ic svg{width:12px;height:12px}
+.sg-sign{display:flex;align-items:center;gap:10px;margin-top:14px;padding-top:14px;border-top:1px solid var(--ariya-line)}
+.sg-sign>span:nth-child(2){flex:1;min-width:0}.sg-sign b{display:block;font-size:12.5px}
+.sg-btn{padding:7px 14px;border-radius:999px;background:var(--ariya-action);color:#fff;font-size:12px;font-weight:600}
+
+/* 04 one record */
+.sg-pt{display:flex;align-items:center;gap:10px;padding-bottom:14px;margin-bottom:6px;border-bottom:1px solid var(--ariya-line)}.sg-pt b{display:block;font-size:13.5px}
+.sg-tl{position:relative}
+.sg-tl:before{content:"";position:absolute;left:14px;top:20px;bottom:20px;width:2px;background:var(--ariya-line)}
+.sg-ev{position:relative;display:flex;gap:12px;align-items:center;padding:9px 0}
+.sg-ev p{margin:0}.sg-ev b{display:block;font-size:13px}.sg-ev span{display:block;font-size:11.5px;color:var(--ariya-mute)}
+.sg-ev .sg-ic{box-shadow:0 0 0 4px #fff}
+
+/* 05 time given back */
+.sg-orbit{position:absolute;inset:0;display:grid;place-items:center}
+.sg-orbit i{position:absolute;border-radius:50%;border:1.5px dashed var(--ariya-pastel-blue)}
+.sg-orbit i:first-child{width:46%;aspect-ratio:1}.sg-orbit i:last-child{width:78%;aspect-ratio:1;border-style:solid;border-color:var(--ariya-blue-100)}
+.sg-mark{position:relative;display:grid;place-items:center;width:88px;height:88px;border-radius:26px;background:var(--ariya-action);box-shadow:0 0 0 12px rgba(62,91,216,.12),0 24px 40px -16px rgba(62,91,216,.6)}
+.sg-mark svg{width:38px;height:38px;fill:#fff}
+.sg-chip{position:absolute;display:inline-flex;align-items:center;gap:8px;padding:6px 12px 6px 6px;background:#fff;border:1px solid var(--ariya-line);border-radius:999px;box-shadow:0 12px 26px -14px rgba(26,32,53,.3);font-size:12.5px;font-weight:600;white-space:nowrap}
+.sg-chip .sg-ic{width:24px;height:24px;border-radius:50%}.sg-chip .sg-ic svg{width:12px;height:12px}
+.sg-chip.c1{left:8%;top:16%}.sg-chip.c2{right:7%;top:24%}.sg-chip.c3{left:10%;bottom:20%}.sg-chip.c4{right:9%;bottom:13%}
+
+/* motion: chapters settle in once; art pieces arrive in a short stagger, then the loose bits drift gently */
+.st-js .st-ch .st-txt,.st-js .st-ch .sg>*{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.st-js .st-ch.in .st-txt,.st-js .st-ch.in .sg>*{opacity:1;transform:none}
+.st-js .st-ch.in .sg-app.a1{transform:rotate(-4deg)}.st-js .st-ch.in .sg-app.a2{transform:rotate(3deg)}.st-js .st-ch.in .sg-app.a3{transform:rotate(-1deg)}
+.st-js .st-ch.in .sg-app.a4{transform:rotate(5deg)}.st-js .st-ch.in .sg-app.a5{transform:rotate(3deg)}.st-js .st-ch.in .sg-app.a6{transform:rotate(-5deg)}
+.st-js .sg>:nth-child(2){transition-delay:.08s}.st-js .sg>:nth-child(3){transition-delay:.16s}.st-js .sg>:nth-child(4){transition-delay:.24s}
+.st-js .sg>:nth-child(5){transition-delay:.32s}.st-js .sg>:nth-child(6){transition-delay:.4s}.st-js .sg>:nth-child(7){transition-delay:.48s}.st-js .sg>:nth-child(8){transition-delay:.56s}
+.st-js .sg-card .sg-leak,.st-js .sg-card .sg-ev{opacity:0;transform:translateX(-8px);transition:opacity .5s ease,transform .5s ease}
+.st-js .st-ch.in .sg-leak,.st-js .st-ch.in .sg-ev{opacity:1;transform:none}
+.sg-leak:nth-of-type(2),.sg-ev:nth-child(2){transition-delay:.35s!important}.sg-leak:nth-of-type(3),.sg-ev:nth-child(3){transition-delay:.5s!important}
+.sg-leak:nth-of-type(4),.sg-ev:nth-child(4){transition-delay:.65s!important}.sg-ev:nth-child(1){transition-delay:.2s!important}
+@keyframes sg-drift{0%,100%{translate:0 0}50%{translate:0 -6px}}
+@keyframes sg-spin{to{rotate:360deg}}
+.st-js .st-ch.in .sg-chip{animation:sg-drift 5s ease-in-out infinite}.st-js .st-ch.in .sg-chip.c2,.st-js .st-ch.in .sg-chip.c4{animation-delay:-2.5s}
+.st-js .st-ch.in .sg-orbit i:first-child{animation:sg-spin 40s linear infinite}
+@media (prefers-reduced-motion:reduce){
+  .st-js .st-ch .st-txt,.st-js .st-ch .sg>*,.st-js .sg-card .sg-leak,.st-js .sg-card .sg-ev{opacity:1;transform:none;transition:none}
+  .st-js .st-ch.in .sg-chip,.st-js .st-ch.in .sg-orbit i{animation:none}
+}
+
+/* tablets: tighter gap */
+@media (max-width:1040px){.st-ch{gap:40px}.sg-app{width:100px;padding:10px}}
+/* phones and small tablets: art above text */
 @media (max-width:820px){
-  .st{display:block;padding:56px 20px 24px}
-  .st-idx{display:none}
-  .st-ch{padding:40px 0}
+  .st{padding:56px 20px 24px}
+  .st-ch{grid-template-columns:minmax(0,1fr);gap:28px;padding:36px 0}
+  .st-ch .st-art{order:-1}
   .st-ch h2{font-size:28px}.st-note{font-size:16px}
+  .sg{aspect-ratio:1/0.9;border-radius:22px}
+  .sg-card{width:84%;padding:14px}
+  .sg-app{width:92px;padding:9px;gap:5px}.sg-app b{font-size:11.5px}.sg-app .sg-ic{width:24px;height:24px;border-radius:7px}.sg-app .sg-ic svg{width:12px;height:12px}
+  .sg-pw{display:none}
+  .sg-app.a4{top:40%}.sg-app.a6{left:30%;top:64%}.sg-badge{right:12px;bottom:12px;font-size:11px}
+  .sg-chip{font-size:11.5px}
+  .sg-mark{width:68px;height:68px;border-radius:20px}.sg-mark svg{width:30px;height:30px}
 }
