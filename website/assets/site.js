@@ -12,6 +12,16 @@ const alertBox = (form, text) => { let p = form.querySelector('.form-err'); if (
   const hdr = document.querySelector('.hdr');
   const btns = [...document.querySelectorAll('[data-mega]')];
   const closeAll = () => btns.forEach(b => { b.dataset.hov = ''; b.setAttribute('aria-expanded', 'false'); document.getElementById(b.dataset.mega).classList.remove('open'); });
+  // desktop: each small panel sits centred under its own button, kept inside the window
+  const openOne = b => {
+    const m = document.getElementById(b.dataset.mega);
+    b.setAttribute('aria-expanded', 'true'); m.classList.add('open');
+    if (m.classList.contains('nv') && matchMedia('(min-width:921px)').matches && hdr) {
+      const r = b.getBoundingClientRect(), h = hdr.getBoundingClientRect(), w = m.offsetWidth;
+      const x = Math.max(16, Math.min(r.left + r.width / 2 - w / 2, innerWidth - w - 16));
+      m.style.left = (x - h.left) + 'px';
+    } else m.style.left = '';
+  };
   btns.forEach(b => {
     b.addEventListener('click', e => {
       e.stopPropagation();
@@ -19,10 +29,10 @@ const alertBox = (form, text) => { let p = form.querySelector('.form-err'); if (
       if (b.dataset.hov === '1') { b.dataset.hov = ''; return; }
       const open = b.getAttribute('aria-expanded') === 'true';
       closeAll();
-      if (!open) { b.setAttribute('aria-expanded', 'true'); document.getElementById(b.dataset.mega).classList.add('open'); }
+      if (!open) openOne(b);
     });
     if (matchMedia('(hover:hover) and (min-width:921px)').matches) {
-      b.addEventListener('mouseenter', () => { closeAll(); b.dataset.hov = '1'; b.setAttribute('aria-expanded', 'true'); document.getElementById(b.dataset.mega).classList.add('open'); });
+      b.addEventListener('mouseenter', () => { closeAll(); b.dataset.hov = '1'; openOne(b); });
     }
   });
   document.querySelectorAll('.mega').forEach(m => m.addEventListener('click', e => e.stopPropagation()));
