@@ -8,6 +8,8 @@ import { Drawer } from "./ui";
 import { ensureChart } from "@/lib/chart";
 
 /** The MA's rooming step: room, reason for visit, vitals, and the med and allergy check, before the provider walks in. */
+const UNIT: Record<string, string> = { BP: "mmHg", HR: "bpm", Temp: "°F", SpO2: "%", Weight: "lb", RR: "/min" };
+
 export function RoomingDrawer({ appt, onClose, onDone }: { appt: Appointment; onClose: () => void; onDone?: () => void }) {
   const { data, update, toast } = useStore();
   const p = data.patients.find((x) => x.id === appt.patientId)!;
@@ -46,7 +48,7 @@ export function RoomingDrawer({ appt, onClose, onDone }: { appt: Appointment; on
           <h4 style={{ marginBottom: 6 }}>Vitals</h4>
           <div className="grid g3 vitals-in">
             {fields.map((l) => (
-              <label key={l} className="field"><span>{l}</span><input className="in" inputMode={l === "BP" ? "text" : "decimal"} value={vitals[l] ?? ""} placeholder={last(l) ? `Last ${last(l)}` : ""} onChange={(e) => setVitals((v) => ({ ...v, [l]: e.target.value }))} /></label>
+              <label key={l} className="field"><span>{l}{UNIT[l] && <span className="muted"> {UNIT[l]}</span>}</span><input className="in" inputMode={l === "BP" ? "text" : "decimal"} value={vitals[l] ?? ""} placeholder={last(l) ? `Last ${last(l)}` : ""} onChange={(e) => setVitals((v) => ({ ...v, [l]: e.target.value }))} /></label>
             ))}
           </div>
         </div>

@@ -226,7 +226,7 @@ export function generate(specialty: SpecialtyId): PracticeData {
           }
           appointments.push({
             id: id("ap"), patientId: pt.id, providerId: prov.id, start: startD.toISOString(), minutes: vt.minutes, type: vt.name,
-            status, source: asc ? (r() < 0.8 ? "Front desk" : "Patient portal") : r() < 0.45 ? "Front desk" : pick(sources), room: asc ? ({ p1: "OR 1", p2: "OR 2", p3: "Procedure 1" } as Record<string, string>)[prov.id] : pick(rooms),
+            status, source: asc ? ascSource(r()) : r() < 0.45 ? "Front desk" : pick(sources), room: asc ? ({ p1: "OR 1", p2: "OR 2", p3: "Procedure 1" } as Record<string, string>)[prov.id] : pick(rooms),
           });
           t += vt.minutes;
         } else {
@@ -334,11 +334,30 @@ export function generate(specialty: SpecialtyId): PracticeData {
     });
   }
 
+  // Last visit follows the schedule: a finished appointment in the past two weeks is the patient's latest visit.
+  for (const a of appointments) {
+    if (a.status !== "done") continue;
+    const p = patients.find((x) => x.id === a.patientId);
+    if (!p || (p.lastVisit && p.lastVisit >= a.start)) continue;
+    p.lastVisit = a.start;
+    // Someone seen this fortnight is neither new nor lapsed.
+    if (p.status === "new" || p.status === "lapsed") { p.status = "active"; p.tags = p.tags.filter((t) => t !== "New" && t !== "Lapsed"); }
+  }
+
   // ---------- inbox threads
   const threads: Thread[] = [];
   const team = ["Front desk", "Billing", "Nursing", cfg.providers[0].name];
+  // A message about a recent surgery comes from someone who actually had one: the most recent finished surgery before today.
+  const usedPostOp = new Set<string>();
+  const recentSurgery = () => [...appointments].filter((a) => a.status === "done" && +new Date(a.start) < startOfDay(today).getTime() && /surgery|excision|blepharoplasty/i.test(a.type) && !usedPostOp.has(a.patientId))
+    .sort((a, b) => b.start.localeCompare(a.start))[0];
   cfg.inbound.forEach((m, i) => {
-    const pt = patients[(i * 5 + 2) % patients.length];
+    let pt = patients[(i * 5 + 2) % patients.length];
+    if (/operated on yesterday|after surgery|first eye/i.test(m.subject + " " + m.body)) {
+      const a = recentSurgery();
+      const who = a && patients.find((p) => p.id === a.patientId);
+      if (who) { pt = who; usedPostOp.add(who.id); }
+    }
     const at = new Date(Date.now() - (i * 47 + 12) * 60000).toISOString();
     const msgs: Message[] = [];
     // A refill request is for a drug the patient actually takes.
@@ -382,7 +401,7 @@ export function generate(specialty: SpecialtyId): PracticeData {
     if (insured && vt.codes[0] !== "Self-pay" && i % 4 === 0) {
       const ageDays = Math.round((today.getTime() - startOfDay(new Date(a.start)).getTime()) / DAY);
       let status: ClaimStatus;
-      if (ageDays <= 0) status = i % 5 === 0 ? "prior-auth" : i % 3 === 0 ? "eligibility" : "ready";
+      if (ageDays <= 0) status = i % 5 === 0 && !/^Medicare Part B/.test(pt.payer) ? "prior-auth" : i % 3 === 0 ? "eligibility" : "ready";
       else if (ageDays < 4) status = r() < 0.94 ? "submitted" : "denied";
       else status = r() < 0.95 ? "paid" : "denied";
       const billed = vt.price;
@@ -390,7 +409,7 @@ export function generate(specialty: SpecialtyId): PracticeData {
       const copay = pick([0, 20, 30, 40]);
       const denials = ["CO-16: Missing modifier 25", "CO-197: Prior authorization required", "CO-50: Not medically necessary", "CO-22: Coordination of benefits", "CO-29: Timely filing"];
       const c: Claim = {
-        id: `CLM-${2400 + i}`, patientId: pt.id, payer: pt.payer, dos: a.start, codes: vt.codes, icd: pt.problems.slice(0, 2).map((d) => d.code),
+        id: `CLM-${2400 + i}`, patientId: pt.id, payer: pt.payer, dos: a.start, codes: vt.codes, icd: asc ? procedureDx(a.type, pt.problems.map((d) => d.code)) : pt.problems.slice(0, 2).map((d) => d.code),
         billed, allowed: status === "paid" ? allowed : 0, paid: status === "paid" ? allowed - copay : 0, patientResp: copay, status,
         history: [{ at: a.start, text: "Encounter signed, charges captured" }],
       };
@@ -509,4 +528,22 @@ export function generate(specialty: SpecialtyId): PracticeData {
   if (specialty === "surgery-center") out.asc = buildAsc(out, r);
   out.bankTxns = sampleFeed(out);
   return addExtras(out);
+}
+
+/** Surgery-center bookings: mostly the surgeon's office and the patient portal, some by the AI agents (one draw, so the rest of the sample data stays put). */
+function ascSource(x: number): BookingSource {
+  return x < 0.7 ? "Front desk" : x < 0.86 ? "Patient portal" : x < 0.93 ? "Arrow voice agent" : x < 0.97 ? "Arrow chat agent" : "Partner AI assistant";
+}
+
+/** The diagnosis that supports each surgery-center procedure, preferring the one already on the patient's problem list. */
+function procedureDx(procedure: string, problems: string[]): string[] {
+  const options: [RegExp, string[]][] = [
+    [/cataract/i, ["H25.11", "H25.12"]], [/YAG/i, ["H26.491"]], [/SLT|trabeculoplasty/i, ["H40.1131"]],
+    [/blepharoplasty/i, ["H02.834"]], [/pterygium/i, ["H11.001"]],
+  ];
+  const codes = options.find(([re]) => re.test(procedure))?.[1];
+  if (!codes) return problems.slice(0, 2);
+  const primary = problems.find((c) => codes.includes(c)) ?? codes[0];
+  const second = problems.find((c) => /^E11|^I10/.test(c));
+  return second ? [primary, second] : [primary];
 }
