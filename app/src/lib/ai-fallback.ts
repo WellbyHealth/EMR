@@ -61,6 +61,29 @@ export function fallback(req: AiRequest): { text?: string; json?: unknown } {
   }
 }
 
+// Dec 9 (Yaniv: "so much text"): denials read as a one-line total and the three that matter most, each with its fix in a
+// few words, instead of every claim in full. Billing has the whole list.
+const SHORT_FIX: Record<string, [string, string]> = {
+  "CO-50": ["not medically necessary", "Appeal drafted."],
+  "CO-22": ["other insurance is primary", "Rebill."],
+  "CO-29": ["filed late", "Proof found, appeal drafted."],
+  "CO-197": ["no prior auth", "Send retro auth with the note."],
+  "CO-16": ["missing modifier 25", "Fixed, ready to resubmit."],
+};
+function claimsAnswer(claims: string): string {
+  if (!claims) return "";
+  const denied = claims.split("\n").map((l) => l.match(/^- Denied \S+ (.+?) \$([\d,.]+): (CO-\d+)/)).filter((m): m is RegExpMatchArray => !!m)
+    .map((m) => ({ name: m[1].split(" ").slice(0, 2).join(" "), amt: Number(m[2].replace(/,/g, "")), code: m[3] }));
+  if (!denied.length) return "No denied claims right now.";
+  const total = denied.reduce((a, d) => a + d.amt, 0);
+  const seen = new Set<string>(), top: typeof denied = [];
+  for (const d of [...denied].sort((a, b) => b.amt - a.amt)) if (!seen.has(d.code) && top.length < 3) { seen.add(d.code); top.push(d); }
+  const usd = (n: number) => "$" + n.toLocaleString("en-US", { maximumFractionDigits: 0 });
+  const rows = top.map((d) => { const [why, fix] = SHORT_FIX[d.code] ?? ["denied", "Fix drafted."]; return `- ${d.name}, ${usd(d.amt)}: ${why}. ${fix}`; });
+  const more = denied.length - top.length;
+  return [`${denied.length} denied, ${usd(total)} at stake. Arrow has a fix ready for each.`, ...rows, ...(more > 0 ? [`${more} more in Billing.`] : [])].join("\n");
+}
+
 function answerFromSnapshot(q: string, snap: string): string {
   const lines = snap.split("\n");
   const block = (head: string) => {
@@ -84,7 +107,7 @@ function answerFromSnapshot(q: string, snap: string): string {
   }
   const ql = q.toLowerCase();
   if (/schedule|today|appointment|who.*(coming|seeing)/.test(ql)) return block("TODAY'S SCHEDULE");
-  if (/denied|denial|claim|a\/r|ar\b|insurance/.test(ql)) return block("CLAIMS") || "This practice is cash-pay, so there are no insurance claims. Patient payments and memberships are on the Payments page.";
+  if (/denied|denial|claim|a\/r|ar\b|insurance/.test(ql)) return claimsAnswer(block("CLAIMS")) || "This practice is cash-pay, so there are no insurance claims. Patient payments and memberships are on the Payments page.";
   if (/collect|revenue|money|made|earn|sales/.test(ql)) return lines.filter((l) => l.startsWith("REVENUE") || l.startsWith("By method")).join("\n");
   if (/lapsed|overdue|haven.t|re-?engage|win/.test(ql)) return lines.find((l) => l.startsWith("PATIENTS")) ?? "";
   if (/inbox|message|unread|urgent/.test(ql)) return block("INBOX");
