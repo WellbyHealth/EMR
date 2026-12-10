@@ -623,8 +623,12 @@ def payments_page():
          crumbs=[("Platform", "/platform"), ("Revenue cycle", "/platform/rcm"), ("Patient payments", "/platform/payments")], priority=0.9)
 
 def features_page():
-    from devices import laptop, phone
+    from devices import laptop, phone, screen_img
     def dev(kind, name):
+        if kind == "phseq":  # several phone screens in one iPhone, crossfading in order (features.py, exam room)
+            shots = "".join(f'<div class="ft-pq-s" style="--k:{k}">{screen_img(n, "mh", "(max-width: 900px) 34vw, 300px")}</div>'
+                            for k, n in enumerate(name))
+            return f'<div class="dv dv-ph ft-pq" style="--n:{len(name)}">{shots}</div>'
         return laptop(name, "(max-width: 900px) 92vw, 680px") if kind == "lap" else phone(name, "(max-width: 600px) 46vw, 240px")
     d = f"Every Arrow feature in one list: AI receptionist, inbox, scheduling, intake, ambient scribe, e-prescribing, labs, imaging, video visits, referrals and faxes, care plans and CCM, secure patient links, claims, payments, memberships, inventory, team and payroll, and practice finance."
     page("/features", f"Medical practice software features | {BRAND}", features.page_body(dev, land, ctaband, lp), d,

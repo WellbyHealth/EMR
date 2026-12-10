@@ -23,6 +23,8 @@ ALT = {
     "today": "the Today dashboard with the morning briefing, collections and the day's schedule",
     "chart": "a patient record with the visit, message and payment timeline",
     "patient": "a patient's chart with the problem list, medications, allergies, vitals and labs beside the full timeline",
+    "scribe": "the ambient scribe listening in the exam room, with the conversation transcribed as the doctor and patient talk",
+    "confirm": "what the scribe drafted from the visit, vitals and flagged care gaps, each waiting for the clinician to confirm",
     "visit": "the visit workspace with the drafted note and the items the scribe found, each waiting to be confirmed",
     "schedule": "the provider schedule with visits booked by staff and AI agents",
     "calls": "the inbox's Calls and voicemail tab with an urgent call routed to nursing",

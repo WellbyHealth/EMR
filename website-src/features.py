@@ -37,7 +37,9 @@ GROUPS = [
   ("faxes", "Fax inbox", "Incoming faxes are read and matched to a patient and a document type. Staff check the match and file it to the chart.", "fax", "/platform/ehr"),
  ]),
  ("clinical", "In the exam room", "The chart, the note and the orders, drafted for the clinician to review and sign.",
-  ("lap", "visit"), None, [
+  # Dec 10 (Yaniv: "most likely to have phone in exam room"): an iPhone 18 Pro overlaps the MacBook and walks through
+  # the visit on the phone: the chart, the scribe listening, then what it drafted waiting to be confirmed.
+  ("lap", "visit"), ("phseq", ("patient", "scribe", "confirm")), [
   ("chart", "Patient record", "Visits, notes, medicines, results, messages and payments on one timeline for each patient.", "chart", "/platform/ehr"),
   ("rooming", "Rooming and vitals", "Vitals and the reason for the visit are taken at rooming and are waiting in the note.", "vitals", "/platform/ehr"),
   ("templates", "Note templates", "SOAP, APSO, annual physical, procedure, phone, telehealth, BIRP, DAP and SBAR. Switch formats on the draft and the content follows.", "template", "/platform/ehr"),
@@ -118,7 +120,7 @@ def page_body(dev, land, ctaband, lp):
         shots = dev(*main) + (dev(*extra) if extra else "")
         secs += (f'<section class="ft-sec{" ft-flip" if k % 2 else ""}" id="{gid}" aria-labelledby="{gid}-h"><div class="ft-w">'
                  f'<div class="ft-hd"><p class="ft-n">{len(items)} features</p><h2 id="{gid}-h">{E(gname)}</h2><p>{E(gline)}</p></div>'
-                 f'<div class="ft-body"><div class="ft-media{" ft-two" if extra else ""}{" ft-phones" if main[0] == "ph" else ""}">{shots}</div>'
+                 f'<div class="ft-body"><div class="ft-media{" ft-two" if extra else ""}{" ft-phones" if main[0] == "ph" else ""}{" ft-exam" if extra and extra[0] == "phseq" else ""}">{shots}</div>'
                  f'<ul class="ft-list">{rows}</ul></div></div></section>')
     return f'''<section class="sx-hero ft-hero"><div class="sx-hc"><p class="sx-eye">Features</p>
 <h1 class="sx-h1">Everything Arrow does, on one patient record</h1>
