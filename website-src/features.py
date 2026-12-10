@@ -169,11 +169,11 @@ def page_body(dev, land, ctaband, lp):
     jump = "".join(f'<a href="#{gid}">{E(n)}</a>' for gid, n, *_ in GROUPS)
     secs = ""
     for k, (gid, gname, gline, main, extra, items) in enumerate(GROUPS):
-        # Dec 10 (Yaniv): each row reads like the menu, the name with its short line beside it, then the detail.
+        # Dec 10 (Yaniv): each row reads like the menu, just the name with its short line beside it (no long detail).
         # The whole row links to the page that covers it.
         rows = "".join(
             f'<li id="{i}" class="ft-i"><a href="{h}"><span class="ft-ic">{_svg(ic)}</span>'
-            f'<div class="ft-tx"><div class="ft-nm"><h3>{E(n)}</h3><span class="ft-sub">{E(MENU[i])}</span></div><p>{E(t)}</p></div>'
+            f'<div class="ft-tx"><div class="ft-nm"><h3>{E(n)}</h3><span class="ft-sub">{E(MENU[i])}</span></div></div>'
             f'<svg class="ft-go" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M5 11L11 5M6 5h5v5"/></svg></a></li>'
             for i, n, t, ic, h in items)
         shots = dev(*main) + (dev(*extra) if extra else "")
