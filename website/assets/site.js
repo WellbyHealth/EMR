@@ -1412,3 +1412,28 @@ function arrowWatch(a, from, live, giveUp){
 (function(){var g=document.querySelector('.vd-gs');if(!g||!('IntersectionObserver' in window))return;
   if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
   g.classList.add('rise');var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){io.disconnect();g.classList.add('in');}},{threshold:.15});io.observe(g);})();
+
+/* Languages Anna speaks (langs.py): tap a language to hear Anna's greeting in it; it steps through them on its own while
+   in view, until the visitor taps one or hovers. Not with reduced motion. The full list filters as you type. */
+(function(){var root=document.querySelector('[data-lg]');if(!root)return;
+  var tpl=[].slice.call(root.querySelectorAll('template[data-l]')),btns=[].slice.call(root.querySelectorAll('.lg-b')),
+    say=root.querySelector('.lg-say'),tn=root.querySelector('.lg-tn'),cur=0,timer=null,touched=false,hover=false,
+    reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function put(i){var t=tpl[i],q=document.createElement('span');q.className='lg-q';q.lang=t.dataset.l;if(t.dataset.r==='1')q.dir='rtl';
+    q.textContent=t.content?t.content.textContent:t.textContent;say.innerHTML='';say.appendChild(q);tn.textContent=t.dataset.n;}
+  function show(i){if(i===cur)return;cur=i;btns.forEach(function(b,j){b.setAttribute('aria-pressed',j===i?'true':'false');});
+    if(reduce){put(i);return;}say.classList.add('out');setTimeout(function(){put(i);requestAnimationFrame(function(){say.classList.remove('out');});},200);}
+  function tick(){timer=setTimeout(function(){if(!hover)show((cur+1)%tpl.length);tick();},3400);}
+  function stop(){clearTimeout(timer);timer=null;}
+  btns.forEach(function(b){b.addEventListener('click',function(){touched=true;stop();show(+b.dataset.i);});});
+  root.addEventListener('pointerenter',function(){hover=true;});root.addEventListener('pointerleave',function(){hover=false;});
+  if(!reduce&&'IntersectionObserver' in window){
+    say.setAttribute('aria-live','off');  // don't read every automatic step aloud; a tap turns announcements back on
+    btns.forEach(function(b){b.addEventListener('click',function(){say.setAttribute('aria-live','polite');});});
+    new IntersectionObserver(function(es){if(touched)return;if(es[0].isIntersecting&&!timer)tick();else if(!es[0].isIntersecting)stop();},{threshold:.5}).observe(root);}
+  var all=document.querySelector('.lg-all');if(!all)return;
+  var inp=all.querySelector('input'),lis=[].slice.call(all.querySelectorAll('.lg-list li')),none=all.querySelector('.lg-none');
+  function norm(s){return s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');}
+  inp.addEventListener('input',function(){var v=norm(inp.value.trim()),n=0;
+    lis.forEach(function(li){var ok=!v||norm(li.textContent).indexOf(v)>-1;li.hidden=!ok;if(ok)n++;});none.hidden=n>0;});
+})();
