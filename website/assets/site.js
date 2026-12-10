@@ -671,6 +671,25 @@ document.querySelectorAll('[data-agents]').forEach(el => {
    with the ring/silent switch on silent (Safari 17+). Other browsers don't have navigator.audioSession and skip this. */
 function arrowSound(){ try { if (navigator.audioSession && navigator.audioSession.type !== 'playback') navigator.audioSession.type = 'playback'; } catch (e) {} }
 
+/* A recording that never starts (Dec 10: Safari sat at 0:00 on a sample call, loading forever) gets one fresh try that
+   skips the browser's cache; if that doesn't start either, giveUp() lets the call carry on with captions only. The
+   element already has the user's tap behind it, so Safari lets it play again from here. live() is false once the
+   sample was paused, stopped or switched. */
+function arrowWatch(a, from, live, giveUp){
+  var tries = 0;
+  (function check(){
+    setTimeout(function(){
+      if (!live() || a.currentTime > from + 0.05) return;
+      if (tries++) { a.pause(); giveUp(); return; }
+      var u = a.src.replace(/[?&]r=\d+/, '');
+      a.src = u + (u.indexOf('?') < 0 ? '?' : '&') + 'r=' + Date.now(); a.load();
+      if (from) a.addEventListener('loadedmetadata', function(){ try { a.currentTime = from; } catch (e) {} }, { once: true });
+      var p = a.play(); if (p && p.catch) p.catch(function(){});
+      check();
+    }, 4000);
+  })();
+}
+
 /* AI receptionist sample call console (calls.py). Pick a call on the left; the transcript plays in the middle, spoken by
    the browser's own voices when sound is on, and "What Anna did" ticks off on the right as the call reaches each step. */
 [].forEach.call(document.querySelectorAll('[data-ac]'), function(root){
@@ -772,7 +791,7 @@ function arrowSound(){ try { if (navigator.audioSession && navigator.audioSessio
     a.onerror = fail;
     a.onended = function(){ if (tok !== st.token) return; clearInterval(st.cue); st.audio = null; st.pos = 0; root.classList.remove('talk', 'who-a', 'who-p'); st.timer = setTimeout(rest, 500); };
     if (at) a.addEventListener('loadedmetadata', function(){ try { a.currentTime = at; } catch (e) {} }, { once: true });
-    root.classList.add('talk'); a.play().catch(fail);
+    root.classList.add('talk'); a.play().catch(fail); arrowWatch(a, at, function(){ return tok === st.token; }, fail);
     clearInterval(st.cue);
     st.cue = setInterval(function(){
       if (tok !== st.token) { clearInterval(st.cue); return; }
@@ -885,7 +904,8 @@ function arrowSound(){ try { if (navigator.audioSession && navigator.audioSessio
     a.onerror = fail;
     a.onended = function(){ if (tok !== st.token) return; clearInterval(st.tick); c.classList.remove('talk'); // then the filed note
       st.timer = setTimeout(function(){ while (st.line < lines.length) { show(st.line); st.line++; } st.timer = setTimeout(done, 1800); }, 400); };
-    a.play().catch(fail);
+    var from = a.currentTime;
+    a.play().catch(fail); arrowWatch(a, from, function(){ return tok === st.token; }, fail);
     st.tick = setInterval(function(){
       if (tok !== st.token) return;
       var t = a.currentTime;
