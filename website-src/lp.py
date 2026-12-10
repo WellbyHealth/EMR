@@ -254,22 +254,25 @@ def oldway(mess_html=None):
     Arrow, then the whole platform opens underneath, grouped by part of the day (fullplat.TOOLS)."""
     from brand import icon_svg
     n = len(VX_TOOLS); total = sum(c for _, c, _, _ in VX_TOOLS if c)
+    # Dec 10, Yaniv: "try to improve the vendor consolidation section". No toggle any more: the two sides sit next to
+    # each other, the tools as a calm list on the left, Arrow and what it replaces them with on the right.
     tiles = "".join(
-        f'<li class="vd-t" style="--c:{col};--i:{i}"><span class="vd-ic"><svg viewBox="0 0 24 24" aria-hidden="true">{g}</svg></span>'
-        f'<b>{E(name)}</b><small>{f"${cost}/mo" if cost else "4–10% fee"}</small></li>' for i, (name, cost, col, g) in enumerate(VX_TOOLS))
-    stats = [("Vendors and bills", str(n), "1"), ("Logins to manage", str(n), "1"),
-             ("Software each month", f"${total:,}<small>/mo</small>", "$249<small>/clinician</small>"),
-             ("Revenue cycle", "Outsourced", "Run in Arrow")]
-    st = "".join(f'<div class="vd-s{" vd-s-txt" if k == "Revenue cycle" else ""}"><dt>{E(k)}</dt><dd><span class="vd-was">{a}</span><span class="vd-now">{b}</span></dd></div>' for k, a, b in stats)
+        f'<li><span class="vc-ic" style="--c:{col}"><svg viewBox="0 0 24 24" aria-hidden="true">{g}</svg></span>'
+        f'<b>{E(name)}</b><small>{f"${cost}/mo" if cost else "4–10%"}</small></li>' for name, cost, col, g in VX_TOOLS)
+    ck = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 8.4l2.6 2.6L12 5.6"/></svg>'
+    pts = "".join(f'<li>{ck}{E(t)}</li>' for t in ["EHR, AI scribe and e-prescribing", "Phones, texting, booking and reviews",
+                                                  "Claims, payments and bill pay", "Your revenue cycle, from the claim to the payment"])
     return f'''<section class="lp lp-vs" id="all-features"><div class="frame">
 <div class="vs-head hq-top"><h2 class="vs-h">From a dozen vendors to one system</h2>
 <div class="hq-side"><p class="hq-cat">The old way, then Arrow</p><p class="hq-sub">An EHR, a scribe, a clearinghouse, texting, phones and booking, each with its own login and its own bill. Arrow runs all of it on one patient record, and runs your revenue cycle too, from the claim to the payment.</p></div></div>
-<div class="vd" data-vd data-on="0">
-<div class="vd-seg" role="group" aria-label="Compare"><button type="button" aria-pressed="true" data-go="0">Today</button><button type="button" aria-pressed="false" data-go="1">With Arrow</button><i aria-hidden="true"></i></div>
-<div class="vd-panel">
-<div class="vd-stage"><ul class="vd-grid" aria-label="Tools a practice typically pays for">{tiles}</ul>
-<div class="vd-arrow" aria-hidden="true"><span class="vd-mk">{icon_svg("vd-a-mk")}</span><b>Arrow</b><small>Everything above, one login</small></div></div>
-<dl class="vd-stats" aria-live="polite">{st}</dl>
+<div class="vc">
+<div class="vc-c vc-old"><p class="vc-k">Today</p><p class="vc-t">{n} vendors, {n} logins, {n} bills</p>
+<ul class="vc-grid" aria-label="Tools a practice typically pays for">{tiles}</ul>
+<dl class="vc-sum"><div><dt>Software</dt><dd>${total:,}<small>/mo</small></dd></div><div><dt>Revenue cycle</dt><dd>4–10%<small> of collections</small></dd></div></dl></div>
+<div class="vc-c vc-new"><p class="vc-k">With Arrow</p><p class="vc-t">1 system, 1 login, 1 bill</p>
+<div class="vc-ar"><span class="vc-mk">{icon_svg("vc-a-mk")}</span><p><b>Arrow</b><span>All twelve, on one patient record</span></p></div>
+<ul class="vc-pts">{pts}</ul>
+<dl class="vc-sum"><div><dt>Software</dt><dd>$249<small>/clinician/mo</small></dd></div><div><dt>Revenue cycle</dt><dd>Run in Arrow</dd></div></dl></div>
 </div>
 <p class="vd-note">Typical monthly costs for a small practice, from our <a href="/roi">ROI calculator</a>. Outside billing services usually take 4 to 10% of collections. Arrow is $249 per clinician, per month, and its revenue cycle service is an add-on, <a href="/pricing">priced on request</a>.</p>
 </div></div></section>'''
@@ -502,10 +505,12 @@ def home(pgrid, mess_html, n_spec, faq_html="", stack_html=""):
     # hero's layout and type and is the last section before the closing call to action.
     # Dec 9 (night), Yaniv: "for some reason i liked the previous list of features much more". The whole platform list
     # (fullplat.section) is back as its own section after integrations, as before the vendors fold-in.
+    # Dec 10, Yaniv: "move the see our hub thing to other pages that it's relevant on". Explore the hubs now lives on
+    # /platform (under the six hubs diagram) and /features (under the hero), not on the home page.
     # Dec 9 (night), Yaniv: "Questions, move to bottom". The FAQ is the last section before the closing call to action.
     return (hp.hero() + stack_html + hp.shared_day() + calls(pick=HOME_PICK, lang=True)
             + built_with() + f'<section class="lp lp-fp"><div class="frame">{fp_section(sec="fp")}</div></section>'
-            + hp.hubs() + oldway(mess_html) + (faq(faq_html) if faq_html else "") + close(a="santamonica"))
+            + oldway(mess_html) + (faq(faq_html) if faq_html else "") + close(a="santamonica"))
 
 # Home "feature by feature": one feature from each product, each swapping in the real app screen for it.
 TOUR = [("Ambient AI scribe", "Listens with consent and drafts the note in your template, with codes suggested and orders queued for you to sign.", "visit"),
