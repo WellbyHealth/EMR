@@ -5758,3 +5758,10 @@ html.vha .vh-p{display:block}
 @media (min-width:901px) and (max-width:1100px){.hq .hq-top{grid-template-columns:minmax(0,1.5fr) minmax(372px,1fr)}.hq .hq-btn{flex-wrap:nowrap;gap:18px}}
 /* Stacked (iPad portrait, iPhone): the copy column starts on the headline's left edge, not pushed to the right. */
 @media (max-width:900px){.hq .hq-w .hq-side{justify-self:stretch;max-width:600px}}
+/* Dec 10 (later), Yaniv: "these feel so far away". On wide screens the copy column no longer hangs on the far right
+   edge: the headline column is only as wide as the headline, and the line and buttons follow it after one gap, so the
+   two read as one block. Left edge, baseline and the nav alignment stay as they were. */
+@media (min-width:1101px){
+  .hq .hq-top{grid-template-columns:max-content minmax(320px,440px);column-gap:clamp(56px,5.5vw,104px);justify-content:start}
+  .hq .hq-w .hq-side{justify-self:start;max-width:440px}
+}
