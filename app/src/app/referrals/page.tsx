@@ -8,6 +8,7 @@ import { logAudit } from "@/lib/extras";
 import { ago, date, uid } from "@/lib/format";
 import type { Fax, Referral } from "@/lib/types";
 import { Drawer, EmptyState, PageHead } from "@/components/ui";
+import { BrandIcon, BrandName } from "@/components/BrandIcon";
 
 const DOC_TYPES = ["Discharge summary", "Consult note", "Lab report", "Imaging report", "Prior authorization request", "Records request", "Referral", "Emergency visit summary", "Vaccine record request", "Other"];
 const NEXT: Partial<Record<Referral["status"], { to: Referral["status"]; label: string; log: string }>> = {
@@ -108,7 +109,7 @@ export default function Referrals() {
                 {inbox.map((f) => (
                   <button key={f.id} className="res-row" onClick={() => openFax(f)}>
                     <div className="grow">
-                      <div className="b">{f.docType} <span className="tiny muted">from {f.from}</span></div>
+                      <div className="b">{f.docType} <span className="tiny muted">from <BrandName name={f.from} size={14} /></span></div>
                       <div className="tiny muted">{f.pages} pages · {ago(f.receivedAt)} · {f.patientId ? `Looks like ${pt(f.patientId)?.name}` : "No patient found on the cover sheet"}</div>
                     </div>
                     <span className="btn sm ink" aria-hidden="true">Review</span>
@@ -122,7 +123,7 @@ export default function Referrals() {
             <div className="list">
               {filed.slice(0, 12).map((f) => (
                 <div key={f.id} className="row sb">
-                  <div><div className="b">{f.docType} <span className="tiny muted">{f.dir === "out" ? `to ${f.from}` : `from ${f.from}`}</span></div><div className="tiny muted">{pt(f.patientId)?.name ?? "No patient"} · {f.dir === "out" ? "Sent" : `Filed by ${f.filedBy}`} {f.filedAt ? ago(f.filedAt) : ""}</div></div>
+                  <div><div className="b">{f.docType} <span className="tiny muted">{f.dir === "out" ? "to " : "from "}<BrandName name={f.from} size={14} /></span></div><div className="tiny muted">{pt(f.patientId)?.name ?? "No patient"} · {f.dir === "out" ? "Sent" : `Filed by ${f.filedBy}`} {f.filedAt ? ago(f.filedAt) : ""}</div></div>
                   <span className={`pill ${f.dir === "out" ? "peri" : "ok"}`}>{f.dir === "out" ? "Sent" : "Filed"}</span>
                 </div>
               ))}
@@ -165,7 +166,7 @@ export default function Referrals() {
         <Drawer title={`Fax from ${cf.from}`} onClose={() => setFax(null)} footer={<button className="btn cta" onClick={file} disabled={!fPt}>File to chart</button>}>
           <div className="stack">
             <div className="fax-page" aria-label="Fax preview">
-              <div className="b small">{cf.from}</div>
+              <div className="b small"><BrandName name={cf.from} /></div>
               <div className="tiny muted">{cf.fromNumber} · {cf.pages} pages · {date(cf.receivedAt, { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" })}</div>
               <p className="small">{cf.summary}</p>
             </div>
