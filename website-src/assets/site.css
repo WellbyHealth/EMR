@@ -5765,3 +5765,16 @@ html.vha .vh-p{display:block}
   .hq .hq-top{grid-template-columns:max-content minmax(320px,440px);column-gap:clamp(56px,5.5vw,104px);justify-content:start}
   .hq .hq-w .hq-side{justify-self:start;max-width:440px}
 }
+/* Dec 10 (evening), Yaniv: "should center the header". The hero becomes one centred stack, Apple product-page style:
+   eyebrow and pills, the headline, the line, then the buttons, all on the page's centre axis. It no longer needs the
+   two-column baseline rules above, so they're reset here at every width. The nav and the module tour keep their grid. */
+.hq .hq-top{display:flex;flex-direction:column;align-items:center;gap:0;text-align:center}
+.hq .hq-main{display:flex;flex-direction:column;align-items:center}
+.hq .hq-main .hq-cat{justify-content:center;margin:0 0 clamp(18px,1.8vw,26px)}
+.hq .hq-top{--h1:clamp(40px,5.4vw,80px)}
+.hq .hq-h1{text-wrap:balance}
+.hq .hq-w .hq-side{justify-self:auto;width:auto;max-width:620px;margin:clamp(18px,1.8vw,26px) 0 0;padding:0}
+.hq .hq-side .hq-sub{margin:0}
+.hq .hq-btn{justify-content:center;flex-wrap:wrap;margin-top:clamp(22px,2vw,30px)}
+@media (min-width:901px){.hq .hq-top{--h1:clamp(48px,5.2vw,80px)}.hq .hq-h1{text-wrap:wrap}}
+@media (max-width:560px){.hq .hq-btn{flex-direction:column;gap:6px}.hq .hq-btn .fb{width:100%}}
