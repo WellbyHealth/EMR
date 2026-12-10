@@ -467,6 +467,57 @@ export interface PracticeData {
   timesheets?: TimeEntry[];
   audit?: AuditEvent[];
   security?: { requireTwoStep: boolean; sessionMinutes: number };
+  /** People who asked about the practice and are not patients yet (see leads.ts). */
+  leads?: Lead[];
+  /** Always-on campaigns that work leads from first reply to first visit. */
+  leadSequences?: LeadSequence[];
+}
+
+// ---------- Added Dec 10: leads, worked by campaigns until they become patients.
+export type LeadStatus = "new" | "contacted" | "booked" | "patient" | "lost";
+export type LeadSource = "Website form" | "Google" | "Instagram" | "Anna, after hours" | "Referral" | "Web chat" | "Walk-in";
+export interface LeadEvent { at: string; by: "Arrow" | "Staff" | "Lead"; text: string; channel?: Channel }
+export interface LeadTask { id: string; text: string; due: string; done: boolean }
+export interface Lead {
+  id: string;
+  name: string;
+  firstName: string;
+  age: number;
+  sex: "F" | "M";
+  phone: string;
+  email: string;
+  source: LeadSource;
+  /** The visit type they asked about. */
+  interest: string;
+  status: LeadStatus;
+  createdAt: string;
+  owner: string;
+  followUpAt?: string;
+  /** The lead sequence working this lead, if any. */
+  sequenceId?: string;
+  /** How many of the sequence's steps have gone out. */
+  sequenceStep?: number;
+  consentMarketing: boolean;
+  tasks: LeadTask[];
+  events: LeadEvent[];
+  /** Set once they become a patient. */
+  patientId?: string;
+  appointmentId?: string;
+  /** Visit value, used for revenue from leads. */
+  value: number;
+  lostReason?: string;
+}
+export interface LeadSequenceStep { afterHours: number; channel: "sms" | "email"; body: string }
+export interface LeadSequence {
+  id: string;
+  name: string;
+  /** Which leads enter it on their own. */
+  trigger: "new" | "after-hours" | "no-booking" | "lost";
+  on: boolean;
+  steps: LeadSequenceStep[];
+  entered: number;
+  booked: number;
+  revenue: number;
 }
 
 export type CallLinkKind = "book" | "pay" | "intake";
