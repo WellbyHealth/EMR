@@ -5789,3 +5789,15 @@ html.vha .vh-p{display:block}
    every platform, so Windows showed Segoe UI and Android Roboto instead of the Inter fallback. Off Apple devices the page
    head sets --apl to Inter, and every stack starts with var(--apl,-apple-system,BlinkMacSystemFont): Apple devices
    still get SF Pro, everything else gets Inter (loaded from Google Fonts, weights 300-700). */
+
+/* "The chart, the claim and the conversation" focus panels (Dec 10, Yaniv: the full screens were "a bit too busy").
+   One real Arrow panel per layer, on the photo (left-anchored like the old window: the stage runs past the viewport's right edge) and shown near 1:1 so its text reads at a glance. Panels
+   size to the stage's height as well as its width, so a short laptop window never crops one. */
+.stk-stage.stk-fx{container-type:size}
+.stk-fx .stk-s .shot.focus{position:absolute;left:7%;top:50%;width:min(62cqw,82cqh,540px);margin:0;translate:0 -50%;
+  border-radius:18px;overflow:hidden;background:#fff;box-shadow:0 30px 80px -28px rgba(14,22,54,.5),0 0 0 .5px rgba(14,22,54,.1)}
+.shot.focus img,.shot.focus picture{display:block;width:100%;height:auto}
+.lyr-ph.lyr-fx{aspect-ratio:auto;height:auto;display:flex;justify-content:center;align-items:center;padding:48px 32px}
+.lyr-fx .shot.focus{position:relative;z-index:1;width:min(100%,520px);margin:0;border-radius:16px;overflow:hidden;background:#fff;
+  box-shadow:0 24px 60px -24px rgba(14,22,54,.5),0 0 0 .5px rgba(14,22,54,.1)}
+@media (max-width:600px){.lyr-ph.lyr-fx{padding:24px 12px}.lyr-fx .shot.focus{border-radius:14px!important;max-width:none;max-height:none}}

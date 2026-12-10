@@ -17,8 +17,10 @@ export const LEAD_SOURCES: LeadSource[] = ["Website form", "Google", "Instagram"
 const MIN = 60000, HOUR = 3600000, DAY = 86400000;
 const iso = (ms: number) => new Date(ms).toISOString();
 
+// "a annual wellness" reads wrong: pick "an" before a vowel sound
+export const aOrAn = (w: string) => (/^[aeiou]/i.test(w) ? "an " : "a ") + w;
 export const fillLead = (body: string, l: Lead, practice: string) =>
-  body.replaceAll("{first}", l.firstName).replaceAll("{practice}", practice).replaceAll("{interest}", l.interest.toLowerCase());
+  body.replaceAll("{first}", l.firstName).replaceAll("{practice}", practice).replaceAll("a {interest}", aOrAn(l.interest.toLowerCase())).replaceAll("{interest}", l.interest.toLowerCase());
 
 export function seedSequences(d: PracticeData): LeadSequence[] {
   const avg = d.visitTypes.length ? d.visitTypes.reduce((s, v) => s + v.price, 0) / d.visitTypes.length : 200;
@@ -69,10 +71,10 @@ export function seedLeads(d: PracticeData, seqs: LeadSequence[]): Lead[] {
       phone: `(415) 555-01${String(40 + i * 3).padStart(2, "0")}`, email: `${first.toLowerCase()}.${name.split(" ")[1].toLowerCase()}@example.com`,
       createdAt: iso(at), consentMarketing: true, tasks: [], events: [], sequenceId: seq?.id, sequenceStep: 0,
     };
-    const ask = source === "Anna, after hours" ? `Called after hours about a ${t.name.toLowerCase()}. Anna answered.`
-      : source === "Web chat" ? `Asked in web chat about a ${t.name.toLowerCase()}`
-      : source === "Referral" ? `Referred by a patient for a ${t.name.toLowerCase()}`
-      : `Asked about a ${t.name.toLowerCase()} from ${source === "Website form" ? "the website form" : source === "Google" ? "a Google search" : "Instagram"}`;
+    const ask = source === "Anna, after hours" ? `Called after hours about ${aOrAn(t.name.toLowerCase())}. Anna answered.`
+      : source === "Web chat" ? `Asked in web chat about ${aOrAn(t.name.toLowerCase())}`
+      : source === "Referral" ? `Referred by a patient for ${aOrAn(t.name.toLowerCase())}`
+      : `Asked about ${aOrAn(t.name.toLowerCase())} from ${source === "Website form" ? "the website form" : source === "Google" ? "a Google search" : "Instagram"}`;
     l.events.push({ at: iso(at), by: "Lead", text: ask, channel: source === "Anna, after hours" ? "call" : source === "Web chat" ? "chat" : source === "Instagram" ? "instagram" : "email" });
     const reply = seq ?? seqs[0];
     l.events.push({ at: iso(at + MIN), by: "Arrow", text: fillLead(reply.steps[0].body, l, d.practice), channel: "sms" });
@@ -83,7 +85,7 @@ export function seedLeads(d: PracticeData, seqs: LeadSequence[]): Lead[] {
     }
     if (status === "contacted") { l.followUpAt = iso(now + (i % 2 ? 2 * HOUR : DAY)); l.tasks.push({ id: `lt${i}`, text: source === "Website form" ? "Call back about insurance" : "Send pricing and open times", due: l.followUpAt, done: false }); }
     if (status === "new") l.followUpAt = iso(now + 3 * HOUR);
-    if (status === "booked") { l.events.push({ at: iso(at + 8 * MIN), by: "Arrow", text: `Booked a ${t.name.toLowerCase()}. Intake forms sent.` }); }
+    if (status === "booked") { l.events.push({ at: iso(at + 8 * MIN), by: "Arrow", text: `Booked ${aOrAn(t.name.toLowerCase())}. Intake forms sent.` }); }
     if (status === "patient") { l.events.push({ at: iso(at + 2 * DAY), by: "Staff", text: "First visit done. Now a patient." }); }
     if (status === "lost") { l.lostReason = "Not ready yet"; l.events.push({ at: iso(at + 3 * DAY), by: "Staff", text: "Marked not now: not ready yet. Moved to the 60-day win-back." }); }
     return l;
