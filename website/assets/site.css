@@ -5016,3 +5016,5 @@ padding:clamp(48px,4.4vw,80px) 0 clamp(40px,3.6vw,64px)}
 .vh-pl .pl{display:none;fill:currentColor;stroke:none}.vh-pl.paused .pl{display:block}.vh-pl.paused .ps{display:none}
 .vh-nav .vh-pl{margin-left:6px}
 html.vha .vh-p{display:block}
+.hq .hq-w{max-width:var(--hq-tour,1480px)}
+.hq .hq-w .hq-side{justify-self:end;width:100%}

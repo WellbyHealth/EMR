@@ -21,6 +21,22 @@ names themes by the background they suit inconsistently, so files here are renam
 - Integrations (site /integrations): `stripe/`, `plaid/`, `zocdoc/`, `quest/`, `labcorp/`, `surescripts/`,
   `quickbooks/`, `xero/`, plus the payroll and spend wordmarks above. Products with no mark of their own (Google
   Calendar, Microsoft 365, Apple Health) stay as text.
+- Name icons (Dec 10 2026): each folder's `<slug>-icon` file, resized to 256px into `app/public/brands/` and shown
+  beside the name through `app/src/components/BrandIcon.tsx` (registry in `app/src/lib/brands.ts`). Rounded-square
+  tiles like iOS list icons, 14 to 22px, with a hairline ring. Wordmark icons (Costco, athenahealth, Covetrus, Vetsource,
+  Alcon, Airgas) are zoomed only to trim their own white padding; nothing is recolored or redrawn.
+  - Pharmacies: `amazon/`, `costco/`, `walgreens/`, `cvs/`, `chewy/`, `vetsource/`, `empower/`, `olympia/`
+    (Rx list, Rx drawer, patient chart, visit, and the site demo's CVS line).
+  - Labs and animal health: `quest/`, `labcorp/`, `idexx/`, `covetrus/`, `zoetis/`, `medvet/` (referrals and faxes).
+  - Vendors: `henryschein/`, `mckesson/`, `medline/`, `cardinal/`, `alcon/`, `jnj/`, `galderma/`, `hydrafacial/`,
+    `steris/`, `stericycle/`, `airgas/` (Finance bills, Inventory).
+  - Card spend merchants: `google/`, `meta/`, `zoom/`, `staples/`, `uber/`, `shell/`, `canva/`, `delta/`,
+    `doximity/`, `chase/`.
+  - Systems a practice switches from (onboarding): `athena/`, `tebra/`, `eclinicalworks/`, `drchrono/`, `elation/`,
+    `modmed/`, `boulevard/`, `zenoti/`, `mindbody/`, `jane/`, `practicebetter/`, `vagaro/`, `ezyvet/`, `shepherd/`,
+    `digitail/`, `vetspire/`.
+  - Brandfetch has a logo but no icon for `fullscript/`, `allergan/`, `uline/`, `imprimis/`, `cutera/`: kept here,
+    names stay as text. Dermpath and Diagnostic Solutions have no Brandfetch mark at all.
 
 ## Kept for reference
 

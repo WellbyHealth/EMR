@@ -5656,3 +5656,7 @@ img.acc-mark{background:none;padding:0;object-fit:cover}
 /* Steps that play on their own must not change the section's height (the page below would jump), so every step keeps
    its place in the stack and only the current one shows, on phones too. */
 html.vha .vh-p{display:block}
+/* Dec 10, Yaniv: "perfect the spacing". The hero and the module tour under it share one container: the headline
+   starts on the module list's left edge and the copy column ends on the portrait's right edge, at every width. */
+.hq .hq-w{max-width:var(--hq-tour,1480px)}
+.hq .hq-w .hq-side{justify-self:end;width:100%}

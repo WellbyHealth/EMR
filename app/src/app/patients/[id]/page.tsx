@@ -15,6 +15,7 @@ import { AllergyRail, DirectiveChips, DirectivesCard, MedRail, PreventionRail, P
 import { NoteMeta } from "@/components/NoteMeta";
 import { PatientCare } from "@/components/PatientCare";
 import { PayerMark } from "@/components/PayerMark";
+import { BrandIcon, BrandName } from "@/components/BrandIcon";
 
 type Tab = "timeline" | "chart" | "care" | "billing" | "orders";
 
@@ -276,7 +277,7 @@ export default function PatientPage({ params }: { params: Promise<{ id: string }
           <div className="card">
             <div className="ch"><TH as="h2" tone="med">Prescriptions</TH><Link className="btn sm" href={`/pharmacy?new=${p.id}`}>New Rx</Link></div>
             <div className="list">
-              {rxs.map((r) => <div key={r.id} className="row sb"><div><div className="b">{r.drug}</div><div className="tiny muted">{r.sig} · Qty {r.qty} · {r.refills} refills · {r.pharmacy}</div></div><span className={`pill ${r.status === "draft" ? "warn" : "ok"}`}>{label(r.status)}</span></div>)}
+              {rxs.map((r) => <div key={r.id} className="row sb"><div><div className="b">{r.drug}</div><div className="tiny muted">{r.sig} · Qty {r.qty} · {r.refills} refills · <BrandName name={r.pharmacy} size={14} /></div></div><span className={`pill ${r.status === "draft" ? "warn" : "ok"}`}>{label(r.status)}</span></div>)}
               {rxs.length === 0 && <EmptyState icon="pill" title="No prescriptions" />}
             </div>
           </div>

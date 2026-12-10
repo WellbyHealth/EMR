@@ -25,6 +25,7 @@ import { chartFor, ensureChart, loadedWords, neutralize, recAge } from "@/lib/ch
 import type { ProblemStatus } from "@/lib/chart";
 import { ReviewDrawer } from "@/components/ReviewDrawer";
 import { PayerMark } from "@/components/PayerMark";
+import { BrandIcon, BrandName } from "@/components/BrandIcon";
 
 type Phase = "ready" | "listening" | "paused" | "drafting" | "review" | "signed";
 type Tab = "summary" | "confirm" | "orders" | "results" | "billing";
@@ -388,7 +389,7 @@ export default function Visit({ params }: { params: Promise<{ id: string }> }) {
               <div><dt><Icon name="shield" size={13} />{cfg.kind === "insurance" ? "Insurance" : isVet ? "Pet insurance" : "Plan"}</dt><dd>{p.membership ?? <PayerMark payer={p.payer} />}</dd></div>
               {p.memberId ? <div><dt><Icon name="tag" size={13} />Member ID</dt><dd>{p.memberId}</dd></div> : <div><dt><Icon name="card" size={13} />Card on file</dt><dd>··4242</dd></div>}
               <div><dt><Icon name="user" size={13} />{isVet ? "Primary vet" : "Primary care"}</dt><dd>{data.providers[0].name}</dd></div>
-              <div><dt><Icon name="store" size={13} />Pharmacy</dt><dd>{isVet ? "In-house" : "CVS #4410, Main St"}</dd></div>
+              <div><dt><Icon name="store" size={13} />Pharmacy</dt><dd>{isVet ? "In-house" : <BrandName name="CVS #4410, Main St" size={16} />}</dd></div>
               <div><dt><Icon name="send" size={13} />Marketing</dt><dd>{p.consentMarketing ? "Opted in" : "Opted out"}</dd></div>
               <div><dt><Icon name="today" size={13} />Upcoming</dt><dd>{upcoming ? `${upcoming} booked` : "None booked"}</dd></div>
             </dl>
