@@ -242,8 +242,12 @@ export function generate(specialty: SpecialtyId): PracticeData {
   const upcomingToday = todays.filter((a) => a.status === "scheduled" || a.status === "checked-in" || a.status === "in-room").sort((a, b) => a.start.localeCompare(b.start));
   if (specialty === "surgery-center") {
     // The hero is the next cataract case in Dr. Kessler's room; the sample pre-op recording is about her.
-    const h = upcomingToday.find((a) => a.providerId !== "p3");
+    const h = upcomingToday.find((a) => a.providerId === "p1") ?? upcomingToday.find((a) => a.providerId !== "p3");
     if (h) { upcomingToday.splice(upcomingToday.indexOf(h), 1); upcomingToday.unshift(h); h.type = "Cataract surgery"; h.minutes = 20; }
+  } else {
+    // The hero visit is on the signed-in clinician's own schedule, so it is the one Today puts first under Mine.
+    const h = upcomingToday.find((a) => a.providerId === cfg.providers[0].id);
+    if (h) { upcomingToday.splice(upcomingToday.indexOf(h), 1); upcomingToday.unshift(h); }
   }
   if (upcomingToday[0]) { upcomingToday[0].patientId = "pt5"; if (specialty !== "surgery-center") upcomingToday[0].type = cfg.visitTypes[cfg.kind === "insurance" ? 1 : 0].name; }
   if (asc) {
