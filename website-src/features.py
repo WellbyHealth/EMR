@@ -169,9 +169,12 @@ def page_body(dev, land, ctaband, lp):
     jump = "".join(f'<a href="#{gid}">{E(n)}</a>' for gid, n, *_ in GROUPS)
     secs = ""
     for k, (gid, gname, gline, main, extra, items) in enumerate(GROUPS):
+        # Dec 10 (Yaniv): each row reads like the menu, the name with its short line beside it, then the detail.
+        # The whole row links to the page that covers it.
         rows = "".join(
-            f'<li id="{i}" class="ft-i"><span class="ft-ic">{_svg(ic)}</span><div><h3>{E(n)}</h3><p>{E(t)}</p>'
-            f'<a href="{h}" aria-label="More about {E(n)}">Learn more<svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M6 3.5L10.5 8 6 12.5"/></svg></a></div></li>'
+            f'<li id="{i}" class="ft-i"><a href="{h}"><span class="ft-ic">{_svg(ic)}</span>'
+            f'<div class="ft-tx"><div class="ft-nm"><h3>{E(n)}</h3><span class="ft-sub">{E(MENU[i])}</span></div><p>{E(t)}</p></div>'
+            f'<svg class="ft-go" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M5 11L11 5M6 5h5v5"/></svg></a></li>'
             for i, n, t, ic, h in items)
         shots = dev(*main) + (dev(*extra) if extra else "")
         secs += (f'<section class="ft-sec{" ft-flip" if k % 2 else ""}" id="{gid}" aria-labelledby="{gid}-h"><div class="ft-w">'
