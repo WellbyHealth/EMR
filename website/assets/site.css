@@ -5116,6 +5116,22 @@ html.vha .vh-p{display:block}
 .hq .hq-btn{justify-content:center;flex-wrap:wrap;margin-top:clamp(22px,2vw,30px)}
 @media (min-width:901px){.hq .hq-top{--h1:clamp(48px,5.2vw,80px)}.hq .hq-h1{text-wrap:wrap}}
 @media (max-width:560px){.hq .hq-btn{flex-direction:column;gap:6px}.hq .hq-btn .fb{width:100%}}
+.pp-row-r{grid-template-columns:2fr 1fr}
+.pp-p{margin:12px 0 0;color:#4A5068;font-size:17px;line-height:1.55}
+.pp-streams,.pp-list{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:12px}
+.pp-stream{display:grid;gap:4px;padding:14px 16px;border-radius:14px;background:#fff;border-left:4px solid var(--pc,#3E5BD8);box-shadow:0 1px 2px rgba(20,24,38,.06)}
+.pp-stream b{font-size:16px}.pp-stream span{color:#4A5068;font-size:15px;line-height:1.5}
+.pp-stream.s-anesthesia{--pc:#5A7D3C}.pp-stream.s-facility{--pc:#C7802A}
+.pp-list li{display:flex;gap:10px;align-items:flex-start;font-size:16px;line-height:1.5}
+.pp-list svg{flex:none;width:18px;height:18px;margin-top:3px;fill:none;stroke:var(--ariya-blue,#3E5BD8);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.pp-tw{overflow-x:auto;border-radius:16px;background:#fff;box-shadow:0 1px 2px rgba(20,24,38,.06)}
+.pp-t{width:100%;border-collapse:collapse;font-size:15px}
+.pp-t td{padding:14px 18px;border-top:1px solid rgba(20,24,38,.07);vertical-align:top;line-height:1.5;color:#4A5068}
+.pp-t tr:first-child td{border-top:0}.pp-t td b{color:#141826}
+.pp-code{display:inline-block;min-width:44px;padding:3px 8px;border-radius:8px;background:var(--ariya-tint,#EEF2FB);font-weight:700;font-size:13px;color:#141826;white-space:nowrap}
+.pp-band{display:grid;grid-template-columns:1fr 1.3fr;gap:48px;align-items:center}
+.pp-band h2{margin:0}
+@media (max-width:900px){.pp-row-r,.pp-band{grid-template-columns:1fr}.pp-t td:nth-child(2){white-space:nowrap}}
 .stk-stage.stk-fx{container-type:size}
 .stk-fx .stk-s .shot.focus{position:absolute;left:7%;top:50%;width:min(62cqw,82cqh,540px);margin:0;translate:0 -50%;
 border-radius:18px;overflow:hidden;background:#fff;box-shadow:0 30px 80px -28px rgba(14,22,54,.5),0 0 0 .5px rgba(14,22,54,.1)}

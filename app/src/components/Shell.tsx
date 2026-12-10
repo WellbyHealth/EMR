@@ -78,6 +78,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
     { href: "/pharmacy", label: cfg.kind === "vet" ? "Pharmacy and store" : "Prescriptions", icon: "pharmacy" },
     { href: "/rcm", label: isRcm ? "Billing" : "Payments", icon: "rcm", badge: isRcm ? denied : undefined, group: "Practice" },
     { href: "/finance", label: "Finance", icon: "finance", badge: approve },
+    ...(data.payouts ? [{ href: "/payouts", label: "Physician payouts", icon: "dollar", badge: data.payouts.periods.some((p) => p.status === "review") ? 1 : undefined }] : []),
     { href: "/crm", label: "Growth", icon: "crm" },
     { href: "/owner", label: "Owner view", icon: "owner" },
     { href: "/inventory", label: "Inventory", icon: "box" },
