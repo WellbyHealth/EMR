@@ -863,7 +863,7 @@ FOUNDER = None   # e.g. dict(name="", role="Founder and CEO", photo="/img/team/<
 ADDRESS = None   # e.g. "Street, City, State ZIP"
 EMAIL = "hello@runonarrow.com"
 
-# The story so far: five chapters on one line that ends in the Arrow mark (story.css / story.js, this page only).
+# The story so far: five chapters, with a sticky chapter index beside them on desktop (story.css / story.js, this page only).
 STORY = [
     ("The problem", "A practice shouldn't need six logins to see one patient.",
      "<strong>Most independent practices run on tools that were never meant to meet.</strong> An EHR, a billing system, a texting app, a phone service, a patient portal, and a spreadsheet for the money. Each one fine on its own. Together, a maze your staff walks every day."),
@@ -874,19 +874,21 @@ STORY = [
     ("What we built", "So we put the whole practice on one record.",
      "<strong>We rebuilt the EHR from the ground up as an AI-native system.</strong> Then we put the patient CRM, the revenue cycle, prescribing and the practice finances on the same record. A patient's first call, the visit note, the claim and the final payment are one connected history, with nothing copied between systems."),
     ("Where it's going", "One record. One practice. Time given back.",
-     "<strong>Arrow is live and HIPAA compliant, with a signed BAA for every practice.</strong> We ship what practices ask for, and we're only getting started. <a href=\"/try\">Click through the app</a> or <a href=\"/demo\">book a walkthrough</a>.<span class=\"st-sign\" style=\"display:block\">The Arrow team</span>"),
+     "<strong>Arrow is live and HIPAA compliant, with a signed BAA for every practice.</strong> We ship what practices ask for, and we're only getting started. <a href=\"/try\">Click through the app</a> or <a href=\"/demo\">book a walkthrough</a>.<span class=\"st-sign\">The Arrow team</span>"),
 ]
 ARROW_MARK = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 18 18h-4.2L10 9.6 6.2 18H2z"/></svg>'
 
 def story():
-    chs = []
+    idx, chs = [], []
     for i, (tag, say, note) in enumerate(STORY, 1):
         last = i == len(STORY)
-        node = f'<span class="st-node">{ARROW_MARK if last else ""}</span>'
-        chs.append(f'<div class="st-ch{" st-end" if last else ""}"><div class="st-say"><p class="st-tag"><b>{i:02d}</b>{E(tag)}</p><h2>{E(say)}</h2></div>'
-                   f'<div class="st-rail" aria-hidden="true">{node}</div><div class="st-note"><p>{note}</p></div></div>')
+        idx.append(f'<li><a href="#story-{i}"><b>{i:02d}</b>{E(tag)}</a></li>')
+        mark = f'<span class="st-mark">{ARROW_MARK}</span>' if last else ""
+        chs.append(f'<article class="st-ch{" st-end" if last else ""}" id="story-{i}">{mark}<p class="st-tag"><b>{i:02d}</b>{E(tag)}</p>'
+                   f'<h2>{E(say)}</h2><p class="st-note">{note}</p></article>')
     return (f'<link rel="stylesheet" href="/assets/story.css?v={V("story.css")}">'
-            f'<section class="st" aria-label="Our story"><svg class="st-svg" aria-hidden="true" focusable="false"></svg>{"".join(chs)}</section>'
+            f'<section class="st" aria-label="Our story"><nav class="st-idx" aria-label="Chapters"><p class="st-eye">The story so far</p>'
+            f'<ol>{"".join(idx)}</ol></nav><div class="st-chs">{"".join(chs)}</div></section>'
             f'<script src="/assets/story.js?v={V("story.js")}" defer></script>')
 
 def company_page():
