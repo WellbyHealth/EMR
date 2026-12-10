@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Audio test</title>
+<style>
+body{font:15px -apple-system,system-ui,sans-serif;margin:24px;max-width:760px;color:#1d1d1f}
+button{font:inherit;padding:12px 16px;margin:4px 6px 4px 0;border-radius:10px;border:0;background:#3b5bdb;color:#fff;min-height:44px}
+pre{background:#f5f5f7;padding:12px;border-radius:10px;white-space:pre-wrap;font:12px ui-monospace,Menlo,monospace}
+</style></head><body>
+<h1>Audio test</h1>
+<p>Press each button in order and wait about 8 seconds after each. Then screenshot this page.</p>
+<button id="b0">1. Beep</button><button id="b1">2. Call file</button><button id="b2">3. Call file, no cache</button><button id="b3">4. Web Audio</button>
+<pre id="o"></pre>
+<script>
+var o = document.getElementById('o'), t0 = 0, SRC = '/audio/calls/call2.mp3?v=66b561c2';
+function log(s){ o.textContent += ((performance.now() - t0) / 1000).toFixed(2) + 's  ' + s + '\n'; }
+log('UA: ' + navigator.userAgent);
+log('canPlayType mp3: "' + new Audio().canPlayType('audio/mpeg') + '"  audioSession: ' + (navigator.audioSession ? navigator.audioSession.type : 'none') + '  speech: ' + !!window.speechSynthesis);
+function beep(){ // 0.5 s 440 Hz WAV, made here
+  var sr = 8000, n = sr / 2, b = new ArrayBuffer(44 + n), v = new DataView(b), w = function(p, s){ for (var i = 0; i < s.length; i++) v.setUint8(p + i, s.charCodeAt(i)); };
+  w(0,'RIFF'); v.setUint32(4,36+n,true); w(8,'WAVEfmt '); v.setUint32(16,16,true); v.setUint16(20,1,true); v.setUint16(22,1,true); v.setUint32(24,sr,true); v.setUint32(28,sr,true); v.setUint16(32,1,true); v.setUint16(34,8,true); w(36,'data'); v.setUint32(40,n,true);
+  for (var i = 0; i < n; i++) v.setUint8(44 + i, 128 + 60 * Math.sin(2 * Math.PI * 440 * i / sr));
+  return URL.createObjectURL(new Blob([b], {type:'audio/wav'}));
+}
+function watch(name, a){
+  ['loadstart','loadedmetadata','canplay','playing','waiting','stalled','suspend','abort','emptied','ended','pause'].forEach(function(e){ a.addEventListener(e, function(){ log(name + ' ' + e + '  t=' + a.currentTime.toFixed(2)); }); });
+  a.addEventListener('error', function(){ log(name + ' ERROR code=' + (a.error && a.error.code) + ' ' + (a.error && a.error.message)); });
+  var first = true; a.addEventListener('timeupdate', function(){ if (first && a.currentTime > 0) { first = false; log(name + ' TIME MOVING t=' + a.currentTime.toFixed(2)); } });
+  var k = 0, iv = setInterval(function(){ log(name + ' state ready=' + a.readyState + ' net=' + a.networkState + ' t=' + a.currentTime.toFixed(2) + ' paused=' + a.paused + ' muted=' + a.muted + ' vol=' + a.volume); if (++k >= 4) { clearInterval(iv); a.pause(); } }, 2000);
+  var p = a.play(); if (p) p.then(function(){ log(name + ' play() resolved'); }, function(e){ log(name + ' play() REJECTED ' + e.name + ': ' + e.message); });
+}
+function go(f){ return function(){ t0 = t0 || performance.now(); f(); }; }
+document.getElementById('b0').onclick = go(function(){ log('--- 1 beep'); watch('beep', new Audio(beep())); });
+document.getElementById('b1').onclick = go(function(){ log('--- 2 ' + SRC); var a = new Audio(SRC); a.preload = 'auto'; watch('call', a); });
+document.getElementById('b2').onclick = go(function(){ var u = SRC + '&r=' + Date.now(); log('--- 3 ' + u); watch('fresh', new Audio(u)); });
+document.getElementById('b3').onclick = go(function(){
+  log('--- 4 web audio'); var C = window.AudioContext || window.webkitAudioContext, ctx = new C();
+  ctx.resume().then(function(){ log('ctx ' + ctx.state + ' rate=' + ctx.sampleRate); });
+  fetch(SRC + '&w=' + Date.now()).then(function(r){ log('fetch ' + r.status + ' ' + r.headers.get('content-type') + ' ' + r.headers.get('content-length')); return r.arrayBuffer(); })
+    .then(function(b){ log('bytes ' + b.byteLength); return new Promise(function(ok, no){ ctx.decodeAudioData(b, ok, no); }); })
+    .then(function(buf){ log('decoded ' + buf.duration.toFixed(1) + 's'); var s = ctx.createBufferSource(); s.buffer = buf; s.connect(ctx.destination); s.start(); setTimeout(function(){ s.stop(); log('web audio stopped, ctx ' + ctx.state); }, 6000); })
+    .catch(function(e){ log('web audio FAILED ' + (e && (e.name + ': ' + e.message) || e)); });
+});
+</script></body></html>
