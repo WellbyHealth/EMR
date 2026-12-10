@@ -545,7 +545,7 @@ CAT_PAINT = {'ehr': 'feat-sky', 'rcm': 'feat-sunset', 'crm': 'feat-valley', 'dis
 
 # product screen for each feature in the explorer, in the order of CATEGORIES[...]["features"]
 FEAT_SHOT = {"ehr": ["visit", "chart", "results", "reminders", "book", "book"],
-             "rcm": ["schedule", "rcm", "rcm", "rcm", "inbox", "owner"],
+             "rcm": ["schedule", "rcm", "rcm", "rcm", "rcm", "rcm", "inbox", "owner"],
              "crm": ["leads", "calls", "leads", "campaign", "crm", "inbox"],
              "dispensing": ["pharmacy", "pharmacy", "pharmacy", "chart", "pharmacy", "pharmacy"],
              "finance": ["finance", "finance", "finance", "finance", "finance", "finance", "owner"],
