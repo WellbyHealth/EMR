@@ -1163,12 +1163,15 @@ function arrowWatch(a, from, live, giveUp){
   function pick(b,focus){tabs.forEach(function(x){var on=x===b,k=x.id.slice(4);x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;
       document.getElementById('hzp-'+k).hidden=!on;document.querySelectorAll('.hz-pm[data-for="'+k+'"]').forEach(function(m){m.hidden=!on;});});
     if(cap)cap.textContent=b.dataset.cap;if(focus)b.focus();
-    if(b.scrollIntoView&&t.scrollWidth>t.clientWidth)b.scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'});}
+    if(b.scrollIntoView&&t.scrollWidth>t.clientWidth)b.scrollIntoView({block:'nearest',inline:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});}
   tabs.forEach(function(b,i){b.addEventListener('click',function(){pick(b);});
     b.addEventListener('keydown',function(e){var j=(e.key==='ArrowRight'||e.key==='ArrowDown')?i+1:(e.key==='ArrowLeft'||e.key==='ArrowUp')?i-1:e.key==='Home'?0:e.key==='End'?tabs.length-1:null;
       if(j===null)return;e.preventDefault();pick(tabs[(j+tabs.length)%tabs.length],true);});});
-  // warm the other views once the page has loaded so switching is instant
-  window.addEventListener('load',function(){setTimeout(function(){document.querySelectorAll('.hz-p img,.hz-pm img').forEach(function(i){i.loading='eager';});},1200);});})();
+  // Warm the other views as the switcher comes near, so switching is instant without loading every screen up front
+  // (on a phone that was about 1 MB before the visitor had scrolled anywhere near it).
+  function warm(){document.querySelectorAll('.hz-p img,.hz-pm img').forEach(function(i){i.loading='eager';});}
+  if('IntersectionObserver' in window){var wio=new IntersectionObserver(function(es){if(es[0].isIntersecting){wio.disconnect();warm();}},{rootMargin:'1200px 0px'});wio.observe(t);}
+  else window.addEventListener('load',function(){setTimeout(warm,1200);});})();
 
 // Emily's visit (Dec 9, horizontal, scroll-driven): the section pins and page scroll walks the seven steps; Emily's
 // record fills in up to the current step. Tapping a step, the arrows or the arrow keys scroll the page to that step.
