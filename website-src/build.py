@@ -865,6 +865,87 @@ FOUNDER = None   # e.g. dict(name="", role="Founder and CEO", photo="/img/team/<
 ADDRESS = None   # e.g. "Street, City, State ZIP"
 EMAIL = "hello@runonarrow.com"
 
+# The story so far: five chapters, each beside a photo (FLORA, images.txt story-*) with an Arrow UI card floating on it (story.css / story.js, this page only).
+STORY = [
+    ("The problem", "A practice shouldn't need six logins to see one patient.",
+     "<strong>Most independent practices run on tools that were never meant to meet.</strong> An EHR, a billing system, a texting app, a phone service, a patient portal, and a spreadsheet for the money. Each one fine on its own. Together, a maze your staff walks every day."),
+    ("What it costs", "Each gap between tools is where time slips and revenue leaks.",
+     "<strong>The gaps don't show up on an invoice.</strong> They show up as a phone number typed twice, a note copied into billing, a claim that waits on a fax, and a clinician finishing charts after dinner. Small on any one day. Large over a year."),
+    ("What we believe", "Clinicians should spend their hours on patients, not paperwork.",
+     "<strong>AI should carry the admin and leave the medicine to you.</strong> The scribe drafts, the agents prepare, and a person on your team reviews and signs. Arrow does the busywork in the open, so you can see every step and change any of it."),
+    ("What we built", "So we put the whole practice on one record.",
+     "<strong>We rebuilt the EHR from the ground up as an AI-native system.</strong> Then we put the patient CRM, the revenue cycle, prescribing and the practice finances on the same record. A patient's first call, the visit note, the claim and the final payment are one connected history, with nothing copied between systems."),
+    ("Where it's going", "One record. One practice. Time given back.",
+     "<strong>Arrow is live and HIPAA compliant, with a signed BAA for every practice.</strong> We ship what practices ask for, and we're only getting started. <a href=\"/try\">Click through the app</a> or <a href=\"/demo\">book a walkthrough</a>.<span class=\"st-sign\">The Arrow team</span>"),
+]
+ARROW_MARK = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 18 18h-4.2L10 9.6 6.2 18H2z"/></svg>'
+PHONE = '<path d="M5 1.8h2l1 3-1.5 1a7.5 7.5 0 0 0 3.7 3.7l1-1.5 3 1v2A1.7 1.7 0 0 1 12.4 13 10.5 10.5 0 0 1 3 3.6 1.7 1.7 0 0 1 5 1.8z"/>'
+GRIDI = '<rect x="2" y="2.5" width="12" height="11" rx="1.5"/><path d="M2 6.5h12M2 10h12M6.5 6.5v7"/>'
+PORTAL = '<rect x="2" y="2.5" width="12" height="11" rx="1.5"/><path d="M2 5.5h12"/><circle cx="8" cy="9.5" r="1.8"/>'
+
+def _ic(n, tone):
+    path = {"phone": PHONE, "grid": GRIDI, "portal": PORTAL}.get(n) or lp.SI[n]
+    return f'<i class="sg-ic t-{tone}"><svg viewBox="0 0 16 16" aria-hidden="true">{path}</svg></i>'
+
+STORY_PHOTOS = [
+    ("six-logins", "A receptionist on the phone at a front desk crowded with three monitors, a fax machine, sticky notes and paper forms"),
+    ("after-dinner", "A physician finishing charts on a laptop at her kitchen table late at night, dinner pushed aside"),
+    ("face-to-face", "A doctor and an older patient laughing together in a bright exam room, the laptop closed behind them"),
+    ("one-record", "A smiling front desk coordinator handing a card back to a mother while her toddler peeks over a tidy counter"),
+    ("home-on-time", "A physician walking out of her practice at golden hour, smiling, bag over her shoulder"),
+]
+
+def _photo(i):
+    slug, alt = STORY_PHOTOS[i]
+    b = f"/img/story/{slug}"
+    return (f'<img class="sg-photo" src="{b}-960.webp" srcset="{b}-640.webp 640w, {b}-960.webp 960w, {b}-1600.webp 1600w" '
+            f'sizes="(max-width: 820px) 92vw, 560px" alt="{E(alt)}" width="1600" height="1200" loading="lazy" decoding="async">')
+
+def _art_logins():
+    apps = [("EHR", "doc", "note"), ("Billing", "dollar", "bill"), ("Texting", "msg", "info"),
+            ("Phones", "phone", "ok"), ("Portal", "portal", "med"), ("Spreadsheet", "grid", "lab")]
+    ic = "".join(f'<span title="{E(n)}">{_ic(i, t)}</span>' for n, i, t in apps)
+    return f'<div class="sg-card sg-fl sg-apps"><p class="sg-head">6 logins &middot; 1 patient</p><div class="sg-row">{ic}</div></div>'
+
+def _art_gaps():
+    rows = [("phone", "bad", "Phone number typed twice", "EHR &ne; Billing"),
+            ("send", "warn", "Claim waiting on a fax", "Sent Monday"),
+            ("cal", "bad", "Chart closed at 9:41 pm", "After dinner, again")]
+    li = "".join(f'<div class="sg-leak">{_ic(ic, t)}<p><b>{h}</b><span>{d}</span></p></div>' for ic, t, h, d in rows)
+    return f'<div class="sg-card sg-fl sg-gaps"><p class="sg-head">Where the day leaks</p>{li}</div>'
+
+def _art_believe():
+    return ('<div class="sg-card sg-fl sg-note">'
+            f'<p class="sg-head">{_ic("spark", "blue")}Visit note <em>Drafted by Arrow</em></p>'
+            '<p class="sg-ln"><b>Plan</b> PT referral, follow up in 4 weeks.</p>'
+            f'<div class="sg-confirm">{_ic("check", "ok")}2 items to confirm</div>'
+            '<div class="sg-sign"><span class="sg-av">DR</span><span><b>Reviewed by your doctor</b><small>Signed in one tap</small></span><span class="sg-btn">Sign</span></div>'
+            '</div>')
+
+def _art_record():
+    rows = [("phone", "info", "First call answered"), ("doc", "note", "Visit note signed"),
+            ("shield", "ok", "Claim paid"), ("dollar", "bill", "Balance collected")]
+    li = "".join(f'<div class="sg-ev">{_ic(ic, t)}<p><b>{h}</b></p></div>' for ic, t, h in rows)
+    return ('<div class="sg-card sg-fl sg-record">'
+            '<div class="sg-pt"><span class="sg-av">MO</span><span><b>Maya Ortiz</b><small>One record &middot; one history</small></span></div>'
+            f'<div class="sg-tl">{li}</div></div>')
+
+def _art_back():
+    chips = [("Notes drafted", "spark", "blue"), ("Calls answered", "phone", "info"), ("Claims sent", "shield", "ok")]
+    ch = "".join(f'<span class="sg-chip">{_ic(ic, t)}{E(n)}</span>' for n, ic, t in chips)
+    return f'<div class="sg-fl sg-back"><span class="sg-mark">{ARROW_MARK}</span><div class="sg-chips">{ch}</div></div>'
+
+STORY_ART = [_art_logins, _art_gaps, _art_believe, _art_record, _art_back]
+
+def story():
+    chs = []
+    for i, (tag, say, note) in enumerate(STORY, 1):
+        chs.append(f'<article class="st-ch" id="story-{i}"><div class="st-txt"><p class="st-tag"><b>{i:02d}</b>{E(tag)}</p>'
+                   f'<h2>{E(say)}</h2><p class="st-note">{note}</p></div><figure class="st-art"><div class="sg sg-{i}">{_photo(i-1)}<div aria-hidden="true">{STORY_ART[i-1]()}</div></div></figure></article>')
+    return (f'<link rel="stylesheet" href="/assets/story.css?v={V("story.css")}">'
+            f'<section class="st" aria-label="Our story"><p class="st-eye">The story so far</p>{"".join(chs)}</section>'
+            f'<script src="/assets/story.js?v={V("story.js")}" defer></script>')
+
 def company_page():
     mail = f'<a href="mailto:{EMAIL}">{EMAIL}</a>'
     founder = ""
@@ -878,12 +959,7 @@ def company_page():
 <p class="sx-eye">About {BRAND}</p>
 <h1 class="sx-h1">We started at the center: the chart.</h1>
 <p class="sx-sub">Then we built the rest of the practice around it, on one record.</p></div></section>
-<section class="sx-sec co-story"><div class="co-txt">
-<p>Most independent practices run on a stack of tools that were never meant to work together. An EHR, a billing system, a texting app, a phone service, a patient portal, and spreadsheets for the money. Every handoff between them is a place where time slips and revenue leaks.</p>
-<p>So we started at the center. We rebuilt the EHR from the ground up as an AI-native system, then put the patient CRM, the revenue cycle, prescribing and the practice finances on the same record. A patient's first call, the visit note, the claim and the final payment are one connected history, with nothing copied between systems.</p>
-<p>The aim is plain: give clinicians and the people who run the practice their time back, so it goes to patients instead of paperwork.</p>
-<p class="co-now">{BRAND} is live and HIPAA compliant, with a signed BAA for every practice. You can <a href="/try">click through the app</a> or <a href="/demo">book a walkthrough</a>.</p>
-</div></section>
+{story()}
 <section class="sx-sec"><div class="rps rps3">
 <div class="rp co-p">{lp.si("doc", "note tile")}<b>One record for all of it</b><span>When the note, the messages and the payments sit on one record, nobody retypes them.</span></div>
 <div class="rp co-p">{lp.si("spark", "blue tile")}<b>AI-native, not AI added on</b><span>The scribe and agents take the admin. A person reviews and signs.</span></div>
