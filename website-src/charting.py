@@ -5,7 +5,7 @@ import lp
 
 CARDS = [
     ("pulse", "blue", "A problem list that's kept, not piled up",
-     "ICD-10 code, onset date, active or chronic. Resolve a problem with one tap and it stays on the list as history."),
+     "ICD-10 and SNOMED CT codes, onset date, active or chronic. When a medicine points to a diagnosis that isn't listed, Arrow suggests it for you to confirm."),
     ("alert", "bill", "Allergies with the reaction",
      "Penicillin with hives is not penicillin with anaphylaxis. The reaction and severity are on the chart and in the prescribing check."),
     ("pill", "med", "Med rec in one tap per drug",

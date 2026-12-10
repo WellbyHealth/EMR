@@ -65,7 +65,7 @@ def hero():
 # app screen. Every line is something the screen itself shows. The patient app is left out: patient experiences are links.
 HQ_MODULES = [
     ("Clinical", [
-        ("Charts", "Problems, allergies, medications and every visit, message and claim on one patient record.", "patient"),
+        ("Charts", "A summary, next steps, vitals with trends and coded diagnoses, at a glance on one patient record.", "patient"),
         ("AI scribe", "The note drafts while you talk. You confirm each item and sign.", "visit"),
         ("Ask Anna", "Ask about patients, claims or the schedule and get answers from your own data.", "ask"),
     ]),
