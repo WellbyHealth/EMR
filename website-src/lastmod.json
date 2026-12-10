@@ -1,6 +1,6 @@
 {
 "/": [
-"91e21bffb9c505d5",
+"56ab9ab337ab58ab",
 "2026-12-10"
 ],
 "/blog": [
@@ -172,8 +172,12 @@
 "2026-12-02"
 ],
 "/demo": [
-"7ba63d364f076164",
-"2026-12-02"
+"3ba4d683191ce360",
+"2026-12-10"
+],
+"/dental-groups": [
+"d4a5ad9f07fc85da",
+"2026-12-10"
 ],
 "/documentation-standards": [
 "148abcbc9c99a901",
@@ -248,7 +252,7 @@
 "2026-12-09"
 ],
 "/specialties": [
-"4fc0894e2cd0ab28",
+"39fbca54f8103177",
 "2026-12-10"
 ],
 "/specialties/acupuncture": [
@@ -260,7 +264,7 @@
 "2026-12-10"
 ],
 "/specialties/asc": [
-"5e657a61e33544b2",
+"48b11d0d9bed4017",
 "2026-12-10"
 ],
 "/specialties/behavioral-health": [
@@ -280,7 +284,7 @@
 "2026-12-10"
 ],
 "/specialties/dental": [
-"5512f8a0415c0802",
+"75f115da75a734fc",
 "2026-12-10"
 ],
 "/specialties/dermatology": [
@@ -292,7 +296,7 @@
 "2026-12-10"
 ],
 "/specialties/ent": [
-"0585365ff1571e75",
+"cfcc00c9c14acd24",
 "2026-12-10"
 ],
 "/specialties/family-medicine": [
@@ -352,15 +356,15 @@
 "2026-12-10"
 ],
 "/specialties/ophthalmology": [
-"8639b6457059c9ce",
+"737623a5c90c3ca6",
 "2026-12-10"
 ],
 "/specialties/orthopedics": [
-"4f9517c4dec3b681",
+"2e49d23aa026ac57",
 "2026-12-10"
 ],
 "/specialties/pain-management": [
-"0664391e476191c1",
+"a75576ea709561e5",
 "2026-12-10"
 ],
 "/specialties/pediatrics": [
@@ -372,11 +376,11 @@
 "2026-12-10"
 ],
 "/specialties/plastic-surgery": [
-"95d1b0aff479a772",
+"7611900e90e46302",
 "2026-12-10"
 ],
 "/specialties/podiatry": [
-"598d73bf264e9148",
+"c5d2c43eae676f47",
 "2026-12-10"
 ],
 "/specialties/primary-care": [
@@ -404,7 +408,7 @@
 "2026-12-10"
 ],
 "/specialties/urology": [
-"6eefc881d77b86e9",
+"be8ef1e2e9e47154",
 "2026-12-10"
 ],
 "/specialties/veterinary": [
@@ -424,8 +428,8 @@
 "2026-12-10"
 ],
 "/trial": [
-"a18a6fd2264e2f4d",
-"2026-12-02"
+"d71998330b13ec68",
+"2026-12-10"
 ],
 "/versus": [
 "71796549df2eec6b",

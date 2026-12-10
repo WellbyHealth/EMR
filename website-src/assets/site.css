@@ -5806,3 +5806,18 @@ html.vha .vh-p{display:block}
 .pp-band{display:grid;grid-template-columns:1fr 1.3fr;gap:48px;align-items:center}
 .pp-band h2{margin:0}
 @media (max-width:900px){.pp-row-r,.pp-band{grid-template-columns:1fr}.pp-t td:nth-child(2){white-space:nowrap}}
+/* /dental-groups (dental_groups.py): hero screen, pilot steps and the group price card. Dec 10. */
+.dg-hero{max-width:1180px;margin:56px auto 0;padding:56px 0 0 56px}
+.dg-pilot{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:24px;align-items:start}
+.dg-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.dg-steps li{display:flex;flex-direction:column;gap:6px;padding:24px 22px;border:1px solid var(--ariya-line);border-radius:14px;background:#fff}
+.dg-steps b{font-size:17px;font-weight:600;color:#1A2035}.dg-steps span:not(.dg-n){font-size:15px;line-height:1.5;color:#4A5068}
+.dg-n{display:inline-grid;place-items:center;width:30px;height:30px;margin-bottom:8px;border-radius:50%;background:var(--ariya-tint,#EEF2FE);color:var(--ariya-action);font-size:14px;font-weight:600}
+.dg-price{padding:28px 28px 24px;border-radius:18px;background:#1A2035;color:#fff}
+.dg-price .sx-eye{color:#AFC0FF;margin:0 0 6px}.dg-price h3{margin:0 0 16px;font-size:24px;line-height:1.25;color:#fff}
+.dg-price .pc-inc{margin:0 0 22px;gap:10px}.dg-price .pc-inc li{display:flex;gap:10px;align-items:flex-start;color:#E4E8F5;line-height:1.45}.dg-price .pc-inc svg{width:16px;height:16px;flex:none;margin-top:3px;fill:none;stroke:#8FA6FF;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.dg-price .sx-btns{margin:0;justify-content:flex-start}.dg-price .sx-ghost{color:#fff;background:rgba(255,255,255,.12)}
+.dg-band{display:flex;align-items:flex-end;justify-content:space-between;gap:32px;padding:36px 40px;border-radius:18px;border:1px solid var(--ariya-line);background:#FAFBFD}
+.dg-band h2{margin:0 0 8px}.dg-band .pp-p{margin:0;max-width:640px}.dg-band .sx-more{margin:0;white-space:nowrap}
+@media (max-width:900px){.dg-pilot{grid-template-columns:minmax(0,1fr)}.dg-hero{margin-top:40px;padding:24px 0 0 24px}.dg-band{flex-direction:column;align-items:flex-start;padding:24px}}
+@media (max-width:600px){.dg-steps{grid-template-columns:minmax(0,1fr)}.dg-hero{padding:14px}}
