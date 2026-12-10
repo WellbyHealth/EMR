@@ -263,12 +263,12 @@ def add_page_faq(path, body, brand, price, n_specialties):
 COLLECTIONS = {"/blog", "/specialties", "/versus", "/features", "/platform"}
 PAGE_TYPE = {"/demo": "ContactPage", "/trial": "WebPage", "/company": None}  # /company already has AboutPage
 
-def webpage_ld(site, path, title, desc, image, modified, has_crumbs, brand="Arrow AI"):
+def webpage_ld(site, path, title, desc, image, modified, has_crumbs, brand="Arrow AI", site_name="Arrow"):
     kind = "CollectionPage" if path in COLLECTIONS else PAGE_TYPE.get(path, "WebPage")
     if not kind: return None
     url = site + (path if path != "/" else "/")
     d = {"@context": "https://schema.org", "@type": kind, "@id": url + "#webpage", "url": url, "name": title, "description": desc,
-         "inLanguage": "en-US", "isPartOf": {"@type": "WebSite", "@id": site + "/#website", "name": brand, "url": site + "/"},
+         "inLanguage": "en-US", "isPartOf": {"@type": "WebSite", "@id": site + "/#website", "name": site_name, "url": site + "/"},
          "publisher": {"@type": "Organization", "@id": site + "/#org", "name": brand, "url": site + "/", "logo": site + "/assets/logo.png"},
          "primaryImageOfPage": {"@type": "ImageObject", "url": image, "width": 1200, "height": 630}}
     if modified: d["dateModified"] = modified
