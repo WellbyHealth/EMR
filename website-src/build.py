@@ -423,7 +423,7 @@ def player(scenes, label="Product walkthrough", real=False, device=False, slug=N
 # Dec 9, Yaniv: Company: the Tel Aviv seafront.
 # Dec 10, Yaniv liked three of the FLORA Tel Aviv coast paintings: the promenade from above closes the home page (lp.py),
 # the breakwaters and sailboats close the platform pages, and the beach promenade closes the Company page.
-CLOSE_ART = {"platform": "tlvbay", "specialties": "wine", "blog": "judean", "compare": "carmel", "page": "galilee", "company": "tlvprom"}
+CLOSE_ART = {"platform": "tlvbay", "specialties": "wine", "blog": "tlvcoast", "compare": "carmel", "page": "galilee", "company": "tlvprom"}
 
 def ctaband(h="Run tomorrow's clinic day on Arrow.", p=None, art="page"):
     return lp.close(h, CLOSE_ART.get(art, art))
