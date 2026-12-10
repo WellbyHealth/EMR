@@ -176,7 +176,7 @@ SPEC_CALLS = {
         ("f", 3, "Summary and transcript filed on Chloe Adams's timeline."),
     ]),
     "functional-medicine": dict(who="Mark Ellison", time="6:30 pm", icon="pill", toast="Refill request filed", result="Refill request queued for Dr. Rivera to review.", lines=[
-        _hi("Rootwell Functional Medicine", " this evening"),
+        _hi("Juniper Health", " this evening"),
         ("p", 0, "Hi, yeah, it's Mark Ellison. I'm, uh, running kind of low on my thyroid medication."),
         ("a", 0, "Sure, I can help with that. What's your date of birth, Mark?"),
         ("p", 0, "May 5th, '74."),
@@ -220,8 +220,12 @@ def _ic(name, cls="ac-ic"):
 # website/audio/calls/, named call1..call5 and <specialty>-1. CUES holds when each spoken line starts in that file
 # (seconds), so the transcript and "What Anna did" stay in step with the audio. Calls without a file fall back to
 # the browser's own voices, line by line. Re-recording a call means re-mixing it and updating its cues here.
-# Dec 9: Rootwell's and Lumen's openers re-voiced with Maple's drive-through cadence (quick run-up, lift on the last
+# Dec 9: the functional medicine and Lumen openers re-voiced with Maple's drive-through cadence (quick run-up, lift on the last
 # word of the name, short pause), spliced in at the same level; their later cues moved with the new opener.
+# Dec 10: the functional medicine practice is now Juniper Health (Yaniv: Rootwell read as a weird name). Its opener is
+# one smooth, unedited DeeDee take (eleven_v3) read as a single quick sentence, no breaks: lift on "Health", rise on
+# "assistant", rising "this evening?". Trimmed, EQ-matched to the tone of Anna's later lines in the same call (fuller lows, more presence, same 7 kHz top end) and level-matched.
+# FILE gives a re-recorded call a new file name, so no cache can mix it with the old recording.
 _AUD = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "website", "audio", "calls")
 CUES = {
     "call1": [0.4, 5.4, 15.51, 20.97, 23.4, 33.33, 37.94, 44.46, 46.55],
@@ -235,12 +239,14 @@ CUES = {
     "dental-1": [0.4, 5.35, 10.74, 14.93, 17.58, 24.32, 27.51, 32.64],
     "orthopedics-1": [0.4, 5.22, 14.04, 21.9, 25.77, 31.49],
     "med-spa-1": [0.4, 5.16, 9.55, 13.22, 15.84, 19.56, 21.7, 26.52],
-    "functional-medicine-1": [0.4, 6.47, 12.66, 16.32, 18.7, 25.86, 27.39, 33.92],
+    "functional-medicine-1": [0.4, 4.8, 10.99, 14.65, 17.03, 24.19, 25.72, 32.25],
     "behavioral-health-1": [0.4, 5.21, 10.51, 14.79, 17.24, 23.25, 25.14, 30.05],
 }
 
+FILE = {"functional-medicine-1": "functional-medicine-1-v5"}
+
 def _mix(i, aud="call"):
-    f = f"{aud}{i + 1}.mp3"
+    f = FILE.get(f"{aud}{i + 1}", f"{aud}{i + 1}") + ".mp3"
     # The ?v= is the file's own hash, so a re-recorded call gets a new address: Safari (Dec 10) otherwise reuses parts
     # of the old file from its cache under the same name, and the new one won't play.
     fp = os.path.join(_AUD, f)

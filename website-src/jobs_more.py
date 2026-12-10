@@ -618,7 +618,7 @@ JOBS["asc"] = dict(short="surgery center", h2="Three things surgery centers do i
 
 # ------------------------------------------------------------------ cash-pay and wellness
 
-JOBS["functional-medicine"] = dict(short="functional medicine", practice="Rootwell Functional Medicine", kind="Functional medicine", land=4, jobs=[
+JOBS["functional-medicine"] = dict(short="functional medicine", practice="Juniper Health", kind="Functional medicine", land=4, jobs=[
     job("Specialty labs ordered and resulted in one place.", "results",
         "Order a GI map, a DUTCH test or a micronutrient panel from the same screen as your standard labs. Kits ship to the patient, results come back into the chart, and out-of-range markers are grouped for the visit.",
         "Specialty lab results in Arrow from a stool test and a micronutrient panel, with markers out of range",
