@@ -178,6 +178,7 @@ MODS = {  # module label, icon, link
     "schedule": ("Scheduling", "cal", "/platform/crm"), "charting": ("Charting", "pen", "/platform/ehr"),
     "results": ("Labs and results", "flask", "/platform/ehr"), "inventory": ("Inventory", "list", "/platform/finance"),
     "portal": ("Patient links", "msg", "/platform/crm"),
+    "voice": ("AI receptionist", "msg", "/platform/ai-receptionist"), "owner": ("Owner view", "pulse", "/platform/finance"),
 }
 
 def section(s):
@@ -313,6 +314,27 @@ JOBS["dental"] = dict(
                          (3, 0, 2, "Tanaka", "Cleaning", "h"), (3, 2, 2, "Open", "Offered to waitlist", "o"),
                          (0, 4, 2, "Brooks", "New patient", "v"), (1, 4, 2, "Grant", "Crown seat", "a")])])),
     ])
+
+# Dec 10: an ortho call, for dental and orthodontic offices (Yaniv: AI receptionists built for general dentists don't know ortho).
+JOBS["dental"]["h2"] = "Four things dental and ortho offices do in Arrow every day"
+JOBS["dental"]["jobs"].append(
+    dict(t="Ortho calls answered like your own front desk would.", mod="voice",
+         p="Anna answers the phone around the clock from your visit types, hours and instructions. A poking wire gets a repair visit and the office's care tips by text, a lost retainer gets a retainer visit, and anything she isn't sure of goes to a person, with the summary and transcript on the patient's timeline.",
+         alt="A call in Arrow: a parent calls after hours about a poking wire, and Anna books a repair visit and texts the office's tips",
+         ui=dict(nav="inbox", crumb="Inbox · Calls", title="Call with Dana Brooks", sub="Parent of Ethan Brooks, 13",
+                 tags=[("Tue · 8:42 PM", ""), ("After hours", "info"), ("Answered by Anna", "ai")],
+                 main=[("thread", "Transcript", [
+                     ("in", "Hi, my son Ethan has braces with you. A wire's poking his cheek and he's pretty miserable.", "8:42 PM"),
+                     ("out", "Sorry, that's no fun. Is a bracket loose, or is it the end of the wire?", "Anna"),
+                     ("in", "Just the wire, I think. Nothing's broken.", ""),
+                     ("out", "Okay. I'll text you the office's tips for tonight. I have a quick repair visit tomorrow at 3:40. Does that work?", "Anna"),
+                     ("in", "Yes, after school is perfect.", ""),
+                     ("out", "You're booked for tomorrow at 3:40, and the tips are on their way.", "Anna")], "Sample call")],
+                 side=[("rows", "What Anna did", "", [
+                     ("Repair visit", ("pill", "ok", "Wed 3:40")),
+                     ("Care tips texted", ("pill", "ok", "Sent")),
+                     ("Dr. Shah's chair notified", ("pill", "info", "Wire, upper left")),
+                     ("Summary on Ethan's timeline", ("pill", "ok", "Filed"))])])))
 
 JOBS["physical-therapy"] = dict(
     short="physical therapy", practice="Northside PT", kind="Physical therapy", land=2,
