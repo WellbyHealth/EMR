@@ -29,11 +29,11 @@
   --fn-ring-hover: 0 0 0 .5px rgba(0, 0, 0, .1), 0 4px 12px rgba(0, 0, 0, .08);
   color-scheme: light dark;
 }
-/* macOS text styles on desktop */
-:root { --fs-xs: 11px; --fs-sm: 12px; --fs-base: 13px; --fs-md: 14px; --fs-lg: 15px; --fs-xl: 22px; --fs-2xl: 24px; --fs-3xl: 26px }
-/* iOS text styles on touch screens */
+/* macOS text styles on desktop, one step up from the dense defaults (Dec 10, Yaniv: "font size is a tad small") */
+:root { --fs-xs: 12px; --fs-sm: 13px; --fs-base: 14px; --fs-md: 15px; --fs-lg: 17px; --fs-xl: 24px; --fs-2xl: 26px; --fs-3xl: 28px }
+/* iOS text styles on touch screens: caption 12, secondary 14, body 16 (callout), emphasis 17 (body) */
 @media (max-width: 1023px), (pointer: coarse) {
-  :root { --fs-xs: 12px; --fs-sm: 13px; --fs-base: 15px; --fs-md: 17px; --fs-lg: 20px; --fs-xl: 22px; --fs-2xl: 28px; --fs-3xl: 34px; --r-lg: 16px; --r-xl: 22px; --r: 16px }
+  :root { --fs-xs: 12px; --fs-sm: 14px; --fs-base: 16px; --fs-md: 17px; --fs-lg: 20px; --fs-xl: 24px; --fs-2xl: 28px; --fs-3xl: 34px; --r-lg: 16px; --r-xl: 22px; --r: 16px }
 }
 
 /* ── type: SF Pro, semibold titles, regular body ────────────────────────────────────── */

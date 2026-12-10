@@ -173,6 +173,23 @@ export function generate(specialty: SpecialtyId): PracticeData {
   }
   for (const p of patients) {
     if (p.pet) p.vitals[0].value = `${p.pet.weightLb} lb`;
+    // The full rooming set (Dec 10, chart Overview). Seeded from the patient id, not the shared generator,
+    // so adding these doesn't move any other sample data.
+    if (!p.pet) {
+      let h = 0;
+      for (const ch of p.id + cfg.id) h = (Math.imul(h, 31) + ch.charCodeAt(0)) | 0;
+      const q = () => { h = (Math.imul(h ^ (h >>> 13), 0x5bd1e995) + 0x6d2b79f5) | 0; return ((h >>> 0) % 10000) / 10000; };
+      const heightIn = p.sex === "F" ? 61 + Math.round(q() * 7) : 66 + Math.round(q() * 7);
+      const bmi = Number(p.vitals.find((v) => v.label === "BMI")?.value ?? 25);
+      const lb = Math.round((bmi * heightIn * heightIn) / 703);
+      p.vitals.push(
+        { label: "Temp", value: (97.6 + q() * 1.2).toFixed(1) },
+        { label: "SpO2", value: `${96 + Math.round(q() * 3)}` },
+        { label: "RR", value: `${12 + Math.round(q() * 4)}` },
+        { label: "Weight", value: `${lb}` },
+        { label: "Height", value: `${Math.floor(heightIn / 12)}′ ${heightIn % 12}″` },
+      );
+    }
     if (p.lastVisit) {
       const vt = pick(cfg.visitTypes);
       const signer = pick(cfg.providers);

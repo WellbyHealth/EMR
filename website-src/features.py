@@ -40,10 +40,10 @@ GROUPS = [
   # Dec 10 (Yaniv: "most likely to have phone in exam room"): an iPhone 18 Pro overlaps the MacBook and walks through
   # the visit on the phone: the chart, the scribe listening, then what it drafted waiting to be confirmed.
   ("lap", "visit"), ("phseq", ("patient", "scribe", "confirm")), [
-  ("chart", "Patient record", "Visits, notes, medicines, results, messages and payments on one timeline for each patient.", "chart", "/platform/ehr"),
+  ("chart", "Patient record", "Each chart opens on an overview: a written summary with next steps, vitals with trends, coded diagnoses and anything to confirm. Visits, messages and payments sit on one timeline.", "chart", "/platform/ehr"),
   ("rooming", "Rooming and vitals", "Vitals and the reason for the visit are taken at rooming and are waiting in the note.", "vitals", "/platform/ehr"),
   ("templates", "Note templates", "SOAP, APSO, annual physical, procedure, phone, telehealth, BIRP, DAP and SBAR. Switch formats on the draft and the content follows.", "template", "/platform/ehr"),
-  ("problem-list", "Problem list and allergies", "Problems with ICD-10 code, onset and status, and allergies with the reaction and how severe it was.", "chart", "/platform/ehr#chart"),
+  ("problem-list", "Problem list and allergies", "Problems with ICD-10 and SNOMED CT codes, onset and status, and allergies with the reaction and how severe it was.", "chart", "/platform/ehr#chart"),
   ("med-rec", "Medication reconciliation", "Taking, changed or stopped, one tap per drug, with over-the-counter drugs and supplements. The chart shows when it was last done.", "erx", "/platform/ehr#chart"),
   ("code-status", "Code status and consent", "Code status, advance directive and healthcare proxy on the chart, with procedure consents and informed refusals dated and signed.", "consent", "/platform/ehr#chart"),
   ("signed-notes", "Signed notes and addenda", "Signed notes lock. Corrections go in a dated addendum, and each note keeps its history.", "check", "/platform/ehr#chart"),
@@ -94,6 +94,62 @@ GROUPS = [
  ]),
 ]
 
+# Short line under each name in the header's Features menu (Dec 10, Yaniv): plain, specific, about 4 to 8 words.
+MENU = {
+ "ai-receptionist": "Anna picks up, day or night",
+ "calls": "Every call filed with a summary",
+ "inbox": "Texts, email and chat in one thread",
+ "scheduling": "Provider calendars and real open slots",
+ "reminders": "Confirmations and day-before texts",
+ "new-patients": "First-time callers answered first",
+ "intake": "Reason, medicines and insurance card",
+ "consents": "Signed in the same intake link",
+ "eligibility": "Coverage and copay checked ahead",
+ "faxes": "Read, matched and filed to the chart",
+ "chart": "Every visit and result on one timeline",
+ "rooming": "Vitals waiting in the note",
+ "templates": "SOAP, APSO, BIRP and more",
+ "problem-list": "Coded problems, allergies and reactions",
+ "med-rec": "One tap per drug, dated",
+ "code-status": "Directives, proxies and signed consents",
+ "signed-notes": "Locked notes, dated addenda",
+ "scribe": "Listens with consent, drafts your note",
+ "procedures": "Codes carry through to the claim",
+ "e-prescribing": "Interaction checks before it's sent",
+ "labs": "Out-of-range results flagged for review",
+ "imaging": "Tracked from order to read report",
+ "video-visits": "Patients join from a text link",
+ "referrals": "Sent with the chart, tracked to the reply",
+ "ask-anna": "Questions answered from your records",
+ "surgery": "Case board and preference cards",
+ "patient-links": "Booking, forms and bills in one tap",
+ "care-plans": "Goals patients check off themselves",
+ "ccm": "Time logged toward CCM and PCM",
+ "journal": "Symptoms and meals, logged at home",
+ "recalls": "Recall, win-back and review campaigns",
+ "drafted-replies": "Answers drafted from the chart",
+ "supplements": "Ordered from the note, refills ship",
+ "payments": "Copays, cards on file, Tap to Pay",
+ "memberships": "Monthly plans and prepaid packages",
+ "coding": "Codes suggested from the signed note",
+ "claims": "Checked before sending, ERAs posted",
+ "denials": "Sorted by reason, appeals drafted",
+ "prior-auth": "Flagged and tracked until sent",
+ "superbills": "Receipts for out-of-network patients",
+ "briefing": "Today's schedule, balances and risks",
+ "tasks": "Unsigned notes, results and approvals",
+ "reports": "Revenue, collections and payer mix, live",
+ "bank-accounts": "Deposits matched to payouts via Plaid",
+ "bills": "Forward a bill, approve the payment",
+ "cards": "Business card spend by person",
+ "payroll": "Gusto runs read into your P&L",
+ "purchasing": "Supply orders matched to the bill",
+ "inventory": "Lots and expiry dates, first out first",
+ "team": "Roles, two-step sign-in, activity log",
+ "timesheets": "Clock-ins, overtime and commissions",
+ "setup": "We move your charts for you",
+}
+
 COUNT = sum(len(g[5]) for g in GROUPS)
 
 def _svg(k, size=20):
@@ -101,10 +157,10 @@ def _svg(k, size=20):
             f'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{ICON[k]}</svg>')
 
 def menu_columns():
-    """Header menu: one column per group, feature names only, each linking to its anchor on /features."""
+    """Header menu: one column per group, each feature's name with a short line under it, linking to its anchor on /features."""
     cols = ""
     for gid, gname, _, _, _, items in GROUPS:
-        links = "".join(f'<a href="/features#{i}">{E(n)}</a>' for i, n, *_ in items)
+        links = "".join(f'<a href="/features#{i}"><b>{E(n)}</b><span>{E(MENU[i])}</span></a>' for i, n, *_ in items)
         cols += f'<div class="ftm-c"><p class="dd-e"><a href="/features#{gid}">{E(gname)}</a></p>{links}</div>'
     return cols
 
@@ -113,9 +169,12 @@ def page_body(dev, land, ctaband, lp):
     jump = "".join(f'<a href="#{gid}">{E(n)}</a>' for gid, n, *_ in GROUPS)
     secs = ""
     for k, (gid, gname, gline, main, extra, items) in enumerate(GROUPS):
+        # Dec 10 (Yaniv): each row reads like the menu, just the name with its short line beside it (no long detail).
+        # The whole row links to the page that covers it.
         rows = "".join(
-            f'<li id="{i}" class="ft-i"><span class="ft-ic">{_svg(ic)}</span><div><h3>{E(n)}</h3><p>{E(t)}</p>'
-            f'<a href="{h}" aria-label="More about {E(n)}">Learn more<svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M6 3.5L10.5 8 6 12.5"/></svg></a></div></li>'
+            f'<li id="{i}" class="ft-i"><a href="{h}"><span class="ft-ic">{_svg(ic)}</span>'
+            f'<div class="ft-tx"><div class="ft-nm"><h3>{E(n)}</h3><span class="ft-sub">{E(MENU[i])}</span></div></div>'
+            f'<svg class="ft-go" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M5 11L11 5M6 5h5v5"/></svg></a></li>'
             for i, n, t, ic, h in items)
         shots = dev(*main) + (dev(*extra) if extra else "")
         secs += (f'<section class="ft-sec{" ft-flip" if k % 2 else ""}" id="{gid}" aria-labelledby="{gid}-h"><div class="ft-w">'
