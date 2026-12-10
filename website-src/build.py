@@ -129,7 +129,8 @@ def header():
                 feat(f'<div class="dd-shot">{screen_img("inbox", "web", "720px")}</div>', "Try the interactive demo",
                      "Click through the app with sample data. No sign-up.", "Open the demo", "/try"))
     featm = (f'<div class="mega mega-ft" id="m-feat"><div class="dd ftm">{features.menu_columns()}'
-             f'<p class="ftm-all"><a href="/features">See all {features.COUNT} features<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 4l4 4-4 4"/></svg></a></p></div></div>')
+             f'<p class="ftm-all"><a href="/features">See all {features.COUNT} features<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 4l4 4-4 4"/></svg></a>'
+             f'<a class="ftm-try" href="/try">Try the interactive demo<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 4l4 4-4 4"/></svg></a></p></div></div>')
     return f'''<header class="hdr"><div class="wrap">
 <a class="logo" href="/" aria-label="{BRAND} home">{logo_html()}<span class="sr">{BRAND}</span></a>
 <nav class="nav" aria-label="Main">
