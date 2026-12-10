@@ -268,7 +268,7 @@ SPECIALTIES = [
     S("asc", "Ambulatory surgery centers", "Surgical and procedural",
       "A case board by room and surgeon, chart prep that chases what's missing, and a facility claim the moment the op note is signed.",
       ["Booking cases across rooms and surgeons", "Day-before calls and missing paperwork", "Facility claims with implants and supplies"],
-      ["Case board by OR and surgeon, with block use and open blocks offered to the waitlist", "Chart prep that finds missing H&P, consent and biometry and drafts every request", "Preference cards with supplies, implant, drugs and case costing", "Op note drafted from the card, and the facility claim built when it is signed"],
+      ["Case board by OR and surgeon that moves with front-desk check-in, with block use and open blocks offered to the waitlist", "Chart prep that finds missing H&P, consent and biometry and drafts every request", "Preference cards with supplies, implant, drugs and case costing", "Op note drafted from the card, and the facility claim built when it is signed"],
       color="#3a5a7a", short="ASC", low="ambulatory surgery centers", note="op", how="Built for how surgery centers work", h1="Software for ambulatory surgery centers",
       roadmap=(
         [("Case board and block time by room and surgeon", "cal"), ("Chart prep: missing documents found and requested", "doc"),
