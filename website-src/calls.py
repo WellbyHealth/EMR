@@ -6,6 +6,7 @@ Arrow's voice agent is live on real phone lines (Dec 8, 2026), but these demo ca
 calls with fictional patients. Every step describes something the app's Voice agent card already says it does
 (app/src/app/schedule/page.tsx); keep it that way.
 """
+import hashlib
 import json
 import os
 import re
@@ -240,7 +241,10 @@ CUES = {
 
 def _mix(i, aud="call"):
     f = f"{aud}{i + 1}.mp3"
-    return f"/audio/calls/{f}" if os.path.exists(os.path.join(_AUD, f)) else ""
+    # The ?v= is the file's own hash, so a re-recorded call gets a new address: Safari (Dec 10) otherwise reuses parts
+    # of the old file from its cache under the same name, and the new one won't play.
+    fp = os.path.join(_AUD, f)
+    return f"/audio/calls/{f}?v={hashlib.md5(open(fp, 'rb').read()).hexdigest()[:8]}" if os.path.exists(fp) else ""
 
 def _cue(i, k, lines, aud="call"):
     """When spoken line k of call i starts in its recording, or None for the filed note."""

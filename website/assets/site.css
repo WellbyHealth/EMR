@@ -5011,3 +5011,8 @@ padding:clamp(48px,4.4vw,80px) 0 clamp(40px,3.6vw,64px)}
 .hq .hm.hm-live .hm-dev{margin-right:calc(12.59% - var(--hmg) * .874)}
 }
 @media (prefers-reduced-motion:reduce){.hq .hm-dev{transition:none}}
+.vha .vh-bar i{transform:scaleX(calc((var(--kf,0) + 1) / var(--n)));transition:none}
+.vh-pl[hidden]{display:none}
+.vh-pl .pl{display:none;fill:currentColor;stroke:none}.vh-pl.paused .pl{display:block}.vh-pl.paused .ps{display:none}
+.vh-nav .vh-pl{margin-left:6px}
+html.vha .vh-p{display:block}

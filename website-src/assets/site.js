@@ -667,6 +667,29 @@ document.querySelectorAll('[data-agents]').forEach(el => {
   io.observe(ig.querySelector('.ig-stage'));
 })();
 
+/* iPhone and iPad: put the page's sound on the media channel before a sample plays, so recorded voices are heard even
+   with the ring/silent switch on silent (Safari 17+). Other browsers don't have navigator.audioSession and skip this. */
+function arrowSound(){ try { if (navigator.audioSession && navigator.audioSession.type !== 'playback') navigator.audioSession.type = 'playback'; } catch (e) {} }
+
+/* A recording that never starts (Dec 10: Safari sat at 0:00 on a sample call, loading forever) gets one fresh try that
+   skips the browser's cache; if that doesn't start either, giveUp() lets the call carry on with captions only. The
+   element already has the user's tap behind it, so Safari lets it play again from here. live() is false once the
+   sample was paused, stopped or switched. */
+function arrowWatch(a, from, live, giveUp){
+  var tries = 0;
+  (function check(){
+    setTimeout(function(){
+      if (!live() || a.currentTime > from + 0.05) return;
+      if (tries++) { a.pause(); giveUp(); return; }
+      var u = a.src.replace(/[?&]r=\d+/, '');
+      a.src = u + (u.indexOf('?') < 0 ? '?' : '&') + 'r=' + Date.now(); a.load();
+      if (from) a.addEventListener('loadedmetadata', function(){ try { a.currentTime = from; } catch (e) {} }, { once: true });
+      var p = a.play(); if (p && p.catch) p.catch(function(){});
+      check();
+    }, 4000);
+  })();
+}
+
 /* AI receptionist sample call console (calls.py). Pick a call on the left; the transcript plays in the middle, spoken by
    the browser's own voices when sound is on, and "What Anna did" ticks off on the right as the call reaches each step. */
 [].forEach.call(document.querySelectorAll('[data-ac]'), function(root){
@@ -674,7 +697,8 @@ document.querySelectorAll('[data-agents]').forEach(el => {
   var items = [].slice.call(root.querySelectorAll('.ac-it')), steps = [].slice.call(root.querySelectorAll('.ac-did li'));
   var q = function(s){ return root.querySelector(s); };
   var tx = q('.ac-tx'), playB = q('.ac-play'), sndB = q('.ac-snd'), pill = q('[data-pill]');
-  var synth = window.speechSynthesis, sound = !!synth, voices = [];
+  // Sound starts on when there are recorded voices, even in a browser without its own speech voices.
+  var synth = window.speechSynthesis, voices = [], sound = !!synth || CALLS.some(function(c){ return c.mix || c.lines.some(function(l){ return l[4]; }); });
   function loadVoices(){ if (synth) voices = synth.getVoices().filter(function(v){ return /^en[-_]US/i.test(v.lang); }); }
   loadVoices(); if (synth && 'addEventListener' in synth) synth.addEventListener('voiceschanged', loadVoices);
   function pick(prefs, avoid){
@@ -767,7 +791,7 @@ document.querySelectorAll('[data-agents]').forEach(el => {
     a.onerror = fail;
     a.onended = function(){ if (tok !== st.token) return; clearInterval(st.cue); st.audio = null; st.pos = 0; root.classList.remove('talk', 'who-a', 'who-p'); st.timer = setTimeout(rest, 500); };
     if (at) a.addEventListener('loadedmetadata', function(){ try { a.currentTime = at; } catch (e) {} }, { once: true });
-    root.classList.add('talk'); a.play().catch(fail);
+    root.classList.add('talk'); a.play().catch(fail); arrowWatch(a, at, function(){ return tok === st.token; }, fail);
     clearInterval(st.cue);
     st.cue = setInterval(function(){
       if (tok !== st.token) { clearInterval(st.cue); return; }
@@ -781,7 +805,7 @@ document.querySelectorAll('[data-agents]').forEach(el => {
     var mixed = !!CALLS[st.sel].mix;
     if (st.state === 'paused' && !mixed) { st.i = Math.max(0, st.i - 1); if (tx.lastChild) tx.removeChild(tx.lastChild); }
     if (synth) synth.cancel();
-    document.dispatchEvent(new CustomEvent('arrow:play', { detail: root })); // only one sample plays at a time
+    arrowSound(); document.dispatchEvent(new CustomEvent('arrow:play', { detail: root })); // only one sample plays at a time
     st.state = 'live'; label();
     clearInterval(st.tick); st.tick = setInterval(function(){ if (st.state === 'live') q('[data-tm]').textContent = Math.floor(++st.sec / 60) + ':' + ('0' + st.sec % 60).slice(-2); }, 1000);
     var nl = CALLS[st.sel].lines[st.i];
@@ -861,7 +885,7 @@ document.querySelectorAll('[data-agents]').forEach(el => {
   function play(i){
     if (st.i === i && cards[i].classList.contains('on')) { stop(false); return; }
     if (st.i !== i) { stop(true); st.i = i; st.line = 0; st.reached = {}; st.step = -1; }
-    document.dispatchEvent(new CustomEvent('arrow:play', { detail: root })); // only one sample plays at a time
+    arrowSound(); document.dispatchEvent(new CustomEvent('arrow:play', { detail: root })); // only one sample plays at a time
     var c = cards[i], call = CALLS[i], tok = ++st.token;
     c.classList.add('on'); c.classList.remove('paused'); root.classList.add('live'); label(c, true); setFocus(i);
     if (!st.a) { st.a = new Audio(call.mix); st.a.preload = 'auto'; }
@@ -880,7 +904,8 @@ document.querySelectorAll('[data-agents]').forEach(el => {
     a.onerror = fail;
     a.onended = function(){ if (tok !== st.token) return; clearInterval(st.tick); c.classList.remove('talk'); // then the filed note
       st.timer = setTimeout(function(){ while (st.line < lines.length) { show(st.line); st.line++; } st.timer = setTimeout(done, 1800); }, 400); };
-    a.play().catch(fail);
+    var from = a.currentTime;
+    a.play().catch(fail); arrowWatch(a, from, function(){ return tok === st.token; }, fail);
     st.tick = setInterval(function(){
       if (tok !== st.token) return;
       var t = a.currentTime;
@@ -967,7 +992,7 @@ document.querySelectorAll('[data-agents]').forEach(el => {
   var q = function(s){ return root.querySelector(s); };
   var tx = q('.sd-tx'), playB = q('.ac-play'), sndB = q('.ac-snd'), pill = q('[data-pill]'), ns = q('[data-ns]');
   var secs = [].slice.call(root.querySelectorAll('.sd-s'));
-  var synth = window.speechSynthesis, sound = !!synth, voices = [];
+  var synth = window.speechSynthesis, sound = !!synth || LINES.some(function(l){ return l[3]; }), voices = [];
   function loadVoices(){ if (synth) voices = synth.getVoices().filter(function(v){ return /^en[-_]US/i.test(v.lang); }); }
   loadVoices(); if (synth && 'addEventListener' in synth) synth.addEventListener('voiceschanged', loadVoices);
   function pick(prefs, avoid){
@@ -1038,7 +1063,7 @@ document.querySelectorAll('[data-agents]').forEach(el => {
     if (st.state === 'ended') reset();
     if (st.state === 'paused') { st.i = Math.max(0, st.i - 1); if (tx.lastChild) tx.removeChild(tx.lastChild); var redo = LINES[st.i][2]; redo.forEach(function(x){ var ul = secs[x[0]].querySelector('ul'); [].slice.call(ul.children).forEach(function(e){ if (e.textContent === x[1]) e.remove(); }); }); }
     if (synth) synth.cancel();
-    document.dispatchEvent(new CustomEvent('arrow:play', { detail: root })); // only one sample plays at a time
+    arrowSound(); document.dispatchEvent(new CustomEvent('arrow:play', { detail: root })); // only one sample plays at a time
     st.state = 'live'; label();
     clearInterval(st.tick); st.tick = setInterval(function(){ if (st.state === 'live') q('[data-tm]').textContent = Math.floor(++st.sec / 60) + ':' + ('0' + st.sec % 60).slice(-2); }, 1000);
     next();
@@ -1171,7 +1196,8 @@ document.querySelectorAll('[data-agents]').forEach(el => {
     var li=tabs[k].parentNode;if(rail.scrollWidth>rail.clientWidth+2){
       var x=li.offsetLeft-rail.offsetLeft-(rail.clientWidth-li.offsetWidth)/2;rail.scrollTo({left:Math.max(0,x),behavior:still?'auto':'smooth'});}
     if(focus)tabs[k].focus({preventScroll:true});}
-  var pinned=!still;
+  var pinned=false; // Dec 10: time drives the steps now (autoplay below), not page scroll
+
   function navH(){var h=document.querySelector('header');if(!h)return 0;var p=getComputedStyle(h).position;return p==='sticky'||p==='fixed'?h.offsetHeight:0;}
   // Dec 9 (night), Yaniv: the pinned block sits centred in the space under the header, not stuck to the top with the
   // empty space all below it. Taller than the screen, it pins with its bottom on the screen's bottom, as before.
@@ -1182,7 +1208,7 @@ document.querySelectorAll('[data-agents]').forEach(el => {
     set(Math.floor(d/S+.35));w.style.setProperty('--kf',f.toFixed(3));
     var t=pinTop(pin.offsetHeight);if(t!==top){top=t;pin.style.setProperty('--vht',top+'px');}}
   function req(){if(!raf)raf=requestAnimationFrame(tick);}
-  function go(k,focus){k=Math.max(0,Math.min(n-1,k));
+  function go(k,focus){stop();k=Math.max(0,Math.min(n-1,k));
     if(!pinned)return set(k,focus);
     var y=scrollY+sec.getBoundingClientRect().top-top+k*S+2;set(k,focus);scrollTo({top:y,behavior:'smooth'});}
   tabs.forEach(function(t,i){t.addEventListener('click',function(){go(i);});});
@@ -1193,6 +1219,23 @@ document.querySelectorAll('[data-agents]').forEach(el => {
     st.addEventListener('touchstart',function(e){x0=e.touches[0].clientX;y0=e.touches[0].clientY;},{passive:true});
     st.addEventListener('touchend',function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;x0=null;
       if(Math.abs(dx)>44&&Math.abs(dx)>Math.abs(dy)*1.5)set(cur+(dx<0?1:-1));},{passive:true});}
+  // Dec 10 (Yaniv: "the animation of the patient should also scroll with time"): while at least half the section is on
+  // screen the steps advance every few seconds and the bar fills with the time. It holds on the last step, then starts
+  // over. Hovering holds it; tapping a step, the arrows or Pause stops it (Play resumes). Reduced motion: no autoplay.
+  var pl=w.querySelector('.vh-pl'),STEP=4200,playing=false,vis=false,hover=false,p0=0,t0=0,af=0;
+  function bar(p){w.style.setProperty('--kf',(cur<n-1?cur+Math.min(p,1):n-1).toFixed(3));}
+  function frame(now){af=0;if(!playing||!vis||hover){t0=0;return;}
+    if(!t0)t0=now-p0*STEP;var p=(now-t0)/STEP;
+    if(cur<n-1&&p>=1){set(cur+1);t0=now;p=0;}else if(cur>=n-1&&p>=2.2){set(0);t0=now;p=0;}
+    p0=p;bar(p);af=requestAnimationFrame(frame);}
+  function kick(){if(!af&&playing&&vis&&!hover)af=requestAnimationFrame(frame);}
+  function ui(){if(!pl)return;pl.setAttribute('aria-label',playing?'Pause':'Play');pl.classList.toggle('paused',!playing);}
+  function stop(){if(!playing)return;playing=false;p0=0;t0=0;bar(0);ui();}
+  if(!still&&pl&&'IntersectionObserver' in window){de.classList.add('vha');pl.hidden=false;playing=true;ui();
+    pl.addEventListener('click',function(){playing=!playing;p0=0;t0=0;bar(0);ui();kick();});
+    new IntersectionObserver(function(es){vis=es[0].isIntersecting;if(vis)kick();},{threshold:.5}).observe(w);
+    w.addEventListener('mouseenter',function(){hover=true;});w.addEventListener('mouseleave',function(){hover=false;kick();});
+    rail.addEventListener('keydown',function(){stop();});}
   set(0);
   if(pinned){de.classList.add('vhp');layout();tick();
     addEventListener('scroll',req,{passive:true});
