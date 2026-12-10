@@ -86,6 +86,9 @@ FAVICON_VB = a_square_vb(FAVICON_FRAC)
 FAVICON_SVG = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{FAVICON_VB}"><style>path{{fill:{INK}}}@media (prefers-color-scheme:dark){{path{{fill:#fff}}}}</style>'
                f'<path d="{A_D}"/></svg>')
 
+# Safari's pinned-tab and favourites mask: one flat shape, no colour (Safari paints it with the link's color).
+MASK_SVG = f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{FAVICON_VB}"><path d="{A_D}"/></svg>'
+
 def icon_svg(cls="mk", size=None):
     s = f' width="{size}" height="{size}"' if size else ""
     return f'<svg class="{cls}" viewBox="{A_VB}"{s} aria-hidden="true" focusable="false"><path fill="currentColor" d="{A_D}"/></svg>'

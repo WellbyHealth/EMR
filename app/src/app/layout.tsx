@@ -28,8 +28,12 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
   openGraph: { type: "website", siteName: "Arrow AI", title: "Arrow AI: your whole practice, under one roof", description: DESCRIPTION },
   twitter: { card: "summary_large_image", title: "Arrow AI: your whole practice, under one roof", description: DESCRIPTION },
+  // The A mark, centred at its real ratio. Safari's favourites use the apple-touch icon (also served at the root names
+  // Safari asks for) and the mask icon; without them it shows a generic letter tile.
   icons: {
+    icon: [{ url: "/icons/icon.svg?v=arrow7", type: "image/svg+xml" }],
     apple: [{ url: "/icons/apple-touch-icon.png?v=arrow7", sizes: "180x180" }],
+    other: [{ rel: "mask-icon", url: "/icons/mask-icon.svg?v=arrow7", color: "#1C2340" }],
   },
   appleWebApp: { capable: true, title: "Arrow AI", statusBarStyle: "default" },
   formatDetection: { telephone: false, email: false, address: false },
