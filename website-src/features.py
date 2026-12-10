@@ -156,12 +156,28 @@ def _svg(k, size=20):
     return (f'<svg viewBox="0 0 24 24" width="{size}" height="{size}" fill="none" stroke="currentColor" stroke-width="1.7" '
             f'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{ICON[k]}</svg>')
 
+# Dec 10 (Yaniv: "this is too long"): the header menu shows five picks per group, the ones a practice asks about
+# first, so every column is the same height and the panel fits a laptop screen. The rest are one click away:
+# each column ends with a link to its group on /features, and the footer links to all of them.
+MENU_TOP = {
+ "front-desk": ["ai-receptionist", "inbox", "scheduling", "intake", "eligibility"],
+ "clinical": ["scribe", "chart", "e-prescribing", "labs", "video-visits"],
+ "engagement": ["patient-links", "care-plans", "recalls", "ccm", "drafted-replies"],
+ "revenue": ["payments", "claims", "denials", "coding", "memberships"],
+ "operations": ["briefing", "reports", "bills", "inventory", "setup"],
+}
+
 def menu_columns():
-    """Header menu: one column per group, each feature's name with a short line under it, linking to its anchor on /features."""
+    """Header menu: one column per group with its top five features (name and a short line), then a link to the whole group."""
     cols = ""
+    arrow = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 4l4 4-4 4"/></svg>'
     for gid, gname, _, _, _, items in GROUPS:
-        links = "".join(f'<a href="/features#{i}"><b>{E(n)}</b><span>{E(MENU[i])}</span></a>' for i, n, *_ in items)
-        cols += f'<div class="ftm-c"><p class="dd-e"><a href="/features#{gid}">{E(gname)}</a></p>{links}</div>'
+        names = {i: n for i, n, *_ in items}
+        links = "".join(f'<a href="/features#{i}"><b>{E(names[i])}</b><span>{E(MENU[i])}</span></a>' for i in MENU_TOP[gid])
+        more = len(items) - len(MENU_TOP[gid])
+        cols += (f'<div class="ftm-c"><p class="dd-e"><a href="/features#{gid}">{E(gname)}</a></p>{links}'
+                 f'<a class="ftm-more" href="/features#{gid}" aria-label="All {len(items)} {E(gname.lower())} features">'
+                 f'{more} more{arrow}</a></div>')
     return cols
 
 def page_body(dev, land, ctaband, lp):
