@@ -5756,16 +5756,21 @@ html.vha .vh-p{display:block}
 }
 /* Narrow laptops and iPad landscape: keep both buttons on one row so the copy column still rests on the baseline. */
 @media (min-width:901px) and (max-width:1100px){.hq .hq-top{grid-template-columns:minmax(0,1.5fr) minmax(372px,1fr)}.hq .hq-btn{flex-wrap:nowrap;gap:18px}}
-@media (min-width:1101px) and (max-width:1240px){.nf .hq .hq-top{grid-template-columns:minmax(0,1.5fr) minmax(372px,1fr)}.nf .hq .hq-btn{flex-wrap:nowrap;gap:18px}}
 /* Dec 10, "looks great on Android and PCs": the headline is sized from the window, but its column is what has to hold
    "for your entire practice". Inter (Windows, Android, Linux) sets that line about 5% wider than SF Pro, so at
    960-1180px it broke onto a third line. Off Apple devices only (.nf, set in the page head), cap the size by the
    column's own width (the longest line is 10.5em in Inter) so it stays on two lines; on wider screens the cap is never
-   reached. Up to 1240px the copy column also keeps 372px so "Book a demo" and "Start 14-day free trial" stay on one
-   row (Windows' scrollbar takes 15-17px of the window). Macs, iPads and iPhones render exactly as before. */
-@media (min-width:901px){.nf .hq .hq-main{container-type:inline-size}.nf .hq .hq-h1{font-size:min(var(--h1),9.3cqi)}}
+   reached. Above 1100px the headline column is max-content (see below), so no cap is needed there. Macs, iPads and iPhones render exactly as before. */
+@media (min-width:901px) and (max-width:1100px){.nf .hq .hq-main{container-type:inline-size}.nf .hq .hq-h1{font-size:min(var(--h1),9.3cqi)}}
 /* Stacked (iPad portrait, iPhone): the copy column starts on the headline's left edge, not pushed to the right. */
 @media (max-width:900px){.hq .hq-w .hq-side{justify-self:stretch;max-width:600px}}
+/* Dec 10 (later), Yaniv: "these feel so far away". On wide screens the copy column no longer hangs on the far right
+   edge: the headline column is only as wide as the headline, and the line and buttons follow it after one gap, so the
+   two read as one block. Left edge, baseline and the nav alignment stay as they were. */
+@media (min-width:1101px){
+  .hq .hq-top{grid-template-columns:max-content minmax(320px,440px);column-gap:clamp(56px,5.5vw,104px);justify-content:start}
+  .hq .hq-w .hq-side{justify-self:start;max-width:440px}
+}
 
 /* Dec 10, Android and Windows: Chrome and Edge treat -apple-system and BlinkMacSystemFont as the system UI font on
    every platform, so Windows showed Segoe UI and Android Roboto instead of the Inter fallback. Off Apple devices the page
