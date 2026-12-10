@@ -1802,3 +1802,57 @@ img.cc-mark { background: none }
 /* contrast on the gray fills */
 .ov-code span, .ov-nav .n, .ov-vl, .ov-vv small, .ov-dxs, .ov-note .ov-src, .ov-src { color: var(--ink2) }
 .ov-code span { font-weight: 600; opacity: 1 }
+
+/* Physician payouts */
+.payouts tr.click { cursor: pointer }
+.payouts tr.click:hover td { background: var(--tint, rgba(0,0,0,.03)) }
+.payouts tr.total td { border-top: 2px solid var(--line); }
+.payouts tr.grp td { background: var(--cream); padding-top: 10px; padding-bottom: 10px }
+.payouts tr.sub td:first-child { padding-left: 28px }
+.payouts .ico.rot { transform: rotate(90deg) }
+.payouts .warn-t { color: var(--warn); font-weight: 500 }
+.payouts td.up, .payouts .up { color: var(--ok) } .payouts td.down { color: var(--bad) }
+.stmt-sum { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-top: 12px }
+.stmt-sum > div { display: flex; flex-direction: column; gap: 2px; padding: 12px 14px; border-radius: var(--r-md, 10px); background: var(--cream) }
+.stmt-sum b { font-size: 20px; font-variant-numeric: tabular-nums }
+.stmt-sum .pay { background: var(--ink); color: var(--paper) } .stmt-sum .pay .muted { color: inherit; opacity: .75 }
+.stmt-t td, .payouts table.t td.right { font-variant-numeric: tabular-nums }
+.close-steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px }
+.close-steps li { display: flex; gap: 10px; align-items: flex-start }
+.close-steps li > .ico { flex: none; margin-top: 2px; color: var(--mute) }
+.close-steps li.done > .ico { color: var(--ok) }
+.audit-log { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px }
+.audit-log li { display: grid; grid-template-columns: 112px 1fr; gap: 10px; font-size: var(--fs-base) }
+.audit-calc { padding: 12px 14px; border-radius: var(--r-md, 10px); background: var(--cream); display: flex; flex-direction: column; gap: 6px }
+.audit-calc .calc { font-size: 17px; font-variant-numeric: tabular-nums }
+ul.terms { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 3px }
+.imports .imp { display: flex; flex-direction: column; gap: 8px; min-height: 210px }
+.months { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 6px }
+.months .mo { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 8px 10px; min-height: 44px; border-radius: var(--r-md, 10px); border: 1px solid var(--line); background: var(--white, #fff); font: inherit; text-align: left; cursor: pointer }
+.months .mo.historical { background: var(--bad2); border-color: transparent; color: var(--bad); cursor: default }
+.months .mo.reconstructed { background: var(--peri3); border-color: transparent }
+.months .mo.closed { background: var(--ok2); border-color: transparent }
+.months .mo.review { background: var(--warn2); border-color: transparent }
+.colmap { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 8px }
+pre.edi { max-height: 180px; overflow: auto; font-size: 12px; background: var(--cream); padding: 10px; border-radius: var(--r-md, 10px); white-space: pre-wrap; word-break: break-all }
+.card.attn { border-color: var(--warn) }
+@media (prefers-reduced-motion: reduce) { .payouts .ico.rot { transition: none } }
+@media print {
+  .side, .phead .row, .seg, .noprint, .payouts .grid.g4, .skip, .scrim { display: none !important }
+  .payouts .card { box-shadow: none; break-inside: avoid }
+  .shell { display: block } main { padding: 0 }
+}
+.payouts .nw { white-space: nowrap }
+
+/* payouts: surgery, anesthesia and facility streams */
+.payouts .streams { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.payouts .stream { display: flex; flex-direction: column; gap: 4px; padding: 14px; border-radius: 12px; background: var(--bg-2, rgba(127,127,127,.06)); border-left: 4px solid var(--s-c, #3E5BD8); }
+.payouts .stream b { font-size: 22px; letter-spacing: -0.01em; }
+.payouts .s-surgery { --s-c: #3E5BD8; }
+.payouts .s-anesthesia { --s-c: #5A7D3C; }
+.payouts .s-facility { --s-c: #C7802A; }
+.payouts .pill.s-anesthesia { background: color-mix(in srgb, #5A7D3C 14%, transparent); color: #3f5a28; }
+.payouts .pill.s-facility { background: color-mix(in srgb, #C7802A 16%, transparent); color: #8a5512; }
+.payouts .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--s-c); vertical-align: middle; }
+@media (prefers-color-scheme: dark) { .payouts .pill.s-anesthesia { color: #a9cf8a; } .payouts .pill.s-facility { color: #f0b46a; } }
+@media (max-width: 760px) { .payouts .streams { grid-template-columns: 1fr; } }

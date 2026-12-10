@@ -1,4 +1,4 @@
-export type SpecialtyId = "primary-care" | "dermatology" | "med-spa" | "functional-medicine" | "veterinary" | "surgery-center";
+export type SpecialtyId = "primary-care" | "dermatology" | "med-spa" | "functional-medicine" | "veterinary" | "surgery-center" | "spine-ortho";
 export type PracticeKind = "insurance" | "cash" | "vet";
 
 export type Channel = "sms" | "whatsapp" | "email" | "call" | "voicemail" | "portal" | "chat" | "instagram" | "note";
@@ -452,6 +452,8 @@ export interface PracticeData {
   briefing?: Briefing;
   /** Surgery center (ASC) workflows: cases, preference cards and implants. */
   asc?: AscData;
+  /** Physician payouts for surgical practices (see payouts.ts). */
+  payouts?: import("./payouts").PayoutBook;
   /** In-call links: pages Anna (the voice agent) texts to a caller mid-call, kept in step with the call. */
   calls?: CallLink[];
   imaging?: ImagingOrder[];

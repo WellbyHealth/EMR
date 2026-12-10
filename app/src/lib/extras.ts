@@ -73,6 +73,7 @@ const SITES: Record<string, [string, string][]> = {
   "functional-medicine": [["Boulder", "Boulder, CO"], ["Denver", "Denver, CO"]],
   veterinary: [["Oak Street", "Sacramento, CA"], ["Midtown", "Sacramento, CA"]],
   "surgery-center": [["Riverbend ASC", "Columbus, OH"], ["Eastside Clinic", "Columbus, OH"]],
+  "spine-ortho": [["Midtown", "New York, NY"], ["Great Neck", "Great Neck, NY"]],
 };
 
 export function addLocations(d: PracticeData): PracticeData {

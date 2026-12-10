@@ -7,6 +7,7 @@ import { apptLocation } from "@/lib/extras";
 import { expensesLast, processingFee } from "@/lib/metrics";
 import { finProvider, payrollConnection, pnl } from "@/lib/finconnect";
 import { CostMix, PnLCard } from "@/components/FinConnect";
+import { OwnerPayouts } from "@/components/Payouts";
 import { money } from "@/lib/format";
 import { ClinicianAvatar, Kpi, PageHead } from "@/components/ui";
 import { BarList, Columns, LineChart, StackBar, Waterfall } from "@/components/charts";
@@ -150,6 +151,8 @@ export default function Owner() {
           <CostMix days={range} />
         </div>
       </div>
+
+      {data.payouts && <><h2 className="q-h">What do we owe our surgeons?<small>From what was collected on their cases, under their contracts.</small></h2><OwnerPayouts /></>}
 
       <h2 className="q-h">Will we have cash next month?<small>Today&apos;s cash, plus what is booked, minus what is due.</small></h2>
       <div className="card">

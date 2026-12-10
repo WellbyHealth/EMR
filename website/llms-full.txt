@@ -304,6 +304,27 @@ Collect copays at check-in, keep cards on file, send payment links and run membe
 
 ---
 
+## Physician payout software for surgical groups
+
+URL: https://runonarrow.com/features/physician-payouts
+
+Physician payouts for surgical groups: each surgeon, anesthesiologist and ASC owner paid from what was collected, per patient and CPT, under their own contract, with IDR splits, salary draws, expenses and an audit trail.
+
+
+**Do we have to switch our EMR or billing company?** No. Physician payouts runs on its own. Import cases with surgeon roles, payments from EOB sheets or 835 files, and contracts from a spreadsheet. If you run Arrow as your EMR, cases and payments are already there.
+
+**How does it know who was primary and who was assistant?** From the case, not the EOB. Arrow takes roles from the claim lines (the assistant's line carries the 80 or 82 modifier), so a payment on either surgeon's line is pooled with the case and split by contract.
+
+**Can each surgeon have different terms?** Yes. Overhead, splits, IDR splits, salary draw, the share of IDR fees, per-CPT overhead and whether expenses are owed back are set per physician, and every change is a dated version.
+
+**What about months when production doesn't cover the salary?** The shortfall carries forward to the next month as its own line, so nobody is overpaid and the statement shows why.
+
+**How do surgeons see their statement?** Each month's statement lists every patient, CPT and payment with the formula used. Selecting a line shows the calculation, the contract in force, the IDR history and when the statement was sent and approved.
+
+**Does Arrow run payroll?** No. Closing the month creates a payroll upload file and a scheduled payment in Finance. Keep running payroll where you do today.
+
+---
+
 ## Primary care EHR and practice software
 
 URL: https://runonarrow.com/specialties/primary-care

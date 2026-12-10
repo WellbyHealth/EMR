@@ -77,6 +77,7 @@ CATEGORIES = [
             ("Out-of-network benefits", "Snap a photo of the insurance card and Arrow pulls the out-of-network benefits it can find, then lists exactly what is left to ask the payer. Coming soon."),
             ("Patient billing and payments", "Copays at check-in, Tap to Pay on iPhone and Android, cards on file, payment links and superbills, powered by Stripe. Payment plans are coming soon."),
             ("Collections", "Automatic reminders that escalate politely until balances are paid."),
+            ("Physician payouts", "For surgical groups: surgeon, anesthesia and ASC owner pay calculated per patient and CPT from what was collected, with IDR splits, salary draws and expenses, and the formula on every line."),
         ],
         "screen": "claims",
     },
