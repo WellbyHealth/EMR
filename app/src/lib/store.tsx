@@ -8,7 +8,7 @@ import { SPECIALTIES } from "./specialties";
 import type { PracticeData, SpecialtyId } from "./types";
 import { Wordmark } from "@/components/Brand";
 
-const VERSION = 11;
+const VERSION = 12;
 const keyFor = (s: SpecialtyId) => `ariya:v${VERSION}:${s}`;
 /** The practice type someone picked (switcher or a ?specialty= link). Kept apart from the saved practices, so a
  *  visitor who never picked one opens on the default, even if they looked around before the default changed. */

@@ -18,7 +18,7 @@ import { Avatar, ClinicianAvatar, EmptyState, LiveTag, StatusPill } from "@/comp
 import { Icon } from "@/components/Icon";
 import { HlText, TH, TIco } from "@/components/Tone";
 import { Wave } from "@/components/Wave";
-import { useStagger } from "@/lib/motion";
+import { reducedMotion, useStagger } from "@/lib/motion";
 import { RoomingDrawer } from "@/components/RoomingDrawer";
 import { DirectiveChips, MedRecDrawer } from "@/components/ChartData";
 import { chartFor, ensureChart, loadedWords, neutralize, recAge } from "@/lib/chart";
@@ -236,13 +236,29 @@ export default function Visit({ params }: { params: Promise<{ id: string }> }) {
     router.push("/");
   }
 
+  function acceptAll() {
+    setObsOk(Object.fromEntries(obs.map((o) => [o.key, true])));
+    setRiskOk(Object.fromEntries(risk.map((r) => [r.key, true])));
+    if (follow === null) setFollow(true);
+    setApplied(true);
+  }
+
+  /** Opens the tab that holds the first thing still blocking the signature, and scrolls to it. */
+  function goToBlocker() {
+    const first = blockers[0];
+    const toConfirm = !!undecided && first?.text.includes("scribe suggestion");
+    setTab(toConfirm ? "confirm" : "billing");
+    requestAnimationFrame(() => document.getElementById(toConfirm ? "to-confirm" : "signoff")?.scrollIntoView({ block: "start", behavior: reducedMotion() ? "auto" : "smooth" }));
+    if (!first) return;
+    const attestOnly = first === checks[checks.length - 1];
+    if (attestOnly) requestAnimationFrame(() => (document.querySelector(".attest input") as HTMLInputElement | null)?.focus({ preventScroll: true }));
+    const what = attestOnly ? "check “I reviewed the draft note, codes and orders”" : `${first.text.charAt(0).toLowerCase()}${first.text.slice(1)}`;
+    toast(blockers.length === 1 ? `Before you sign, ${what}` : `${blockers.length} items left before you can sign. First: ${what}`);
+  }
+
   function sign() {
     if (!note) return;
-    if (!canSign) {
-      setTab("billing");
-      toast(`${blockers.length} item${blockers.length === 1 ? "" : "s"} left before you can sign`);
-      return;
-    }
+    if (!canSign) { goToBlocker(); return; }
     const now = new Date().toISOString();
     const labsOut = allOrders.filter((o) => !inVisit(o));
     update((d) => {
@@ -413,7 +429,7 @@ export default function Visit({ params }: { params: Promise<{ id: string }> }) {
         </aside>
 
         {/* Center: tabs */}
-        <main className="ws-center stack s16">
+        <div className="ws-center stack s16">
           <div className="tabs ws-tabs" role="tablist" aria-label="Visit">
             {([["summary", "Summary"], ...(note && !saved ? [["confirm", "To confirm"]] : []), ["orders", "Orders & Rx"], ["results", "Results"], ["billing", "Plan & billing"]] as [Tab, string][]).map(([k, l]) => (
               <button key={k} role="tab" aria-selected={tab === k} className={tab === k ? "on" : ""} onClick={() => setTab(k)}>
@@ -465,8 +481,8 @@ export default function Visit({ params }: { params: Promise<{ id: string }> }) {
           </>}
 
           {tab === "confirm" && note && (
-            <section className="card ws-card ai-edge" aria-label="To confirm">
-              <div className="ch"><span className="row" style={{ gap: 10 }}><TH as="h2" tone="note" icon="mic">From the visit, to confirm</TH><span className="ai-tag">Drafted by Arrow</span></span>{toConfirm > 0 && !locked && <button className="btn sm" onClick={() => { setObsOk(Object.fromEntries(obs.map((o) => [o.key, true]))); setRiskOk(Object.fromEntries(risk.map((r) => [r.key, true]))); if (follow === null) setFollow(true); setApplied(true); }}>Accept all</button>}</div>
+            <section className="card ws-card ai-edge" id="to-confirm" aria-label="To confirm">
+              <div className="ch"><span className="row" style={{ gap: 10 }}><TH as="h2" tone="note" icon="mic">From the visit, to confirm</TH><span className="ai-tag">Drafted by Arrow</span></span>{toConfirm > 0 && !locked && <button className="btn sm" onClick={acceptAll}>Accept all</button>}</div>
               <p className="small muted" style={{ marginBottom: 12 }}>The scribe pulled these from what was said. Nothing is filed, ordered or sent until you accept it and sign.</p>
               <div className="confirm-grid">
                 <div className={`cfm ${draftedAt ? "card-open" : ""}`} style={{ ["--d" as string]: `0ms` }} aria-busy={cardsDone < 1}>
@@ -592,7 +608,8 @@ export default function Visit({ params }: { params: Promise<{ id: string }> }) {
                   <div className="stack">
                     <TH tone="ok" icon="check">Before you sign</TH>
                     <ul className="checks">
-                      {checks.slice(0, -1).map((c) => <li key={c.text} className={c.ok ? "ok" : c.soft ? "soft" : "no"}><span aria-hidden="true">{c.ok ? "✓" : c.soft ? "!" : "○"}</span> {c.text}</li>)}
+                      {checks.slice(0, -1).map((c) => <li key={c.text} className={c.ok ? "ok" : c.soft ? "soft" : "no"}><span aria-hidden="true">{c.ok ? "✓" : c.soft ? "!" : "○"}</span> {c.text}
+                        {!c.ok && !locked && c.text.includes("scribe suggestion") && <span className="row check-act"><button className="btn sm" onClick={() => { setTab("confirm"); requestAnimationFrame(() => document.getElementById("to-confirm")?.scrollIntoView({ block: "start" })); }}>Review</button><button className="btn sm ghost" onClick={acceptAll}>Accept all</button></span>}</li>)}
                     </ul>
                     {!locked && <label className="row small attest"><input type="checkbox" checked={attest} onChange={() => setAttest(!attest)} /> I reviewed the draft note, codes and orders</label>}
                     {!locked ? <>
@@ -604,7 +621,7 @@ export default function Visit({ params }: { params: Promise<{ id: string }> }) {
               )}
             </section>
           )}
-        </main>
+        </div>
 
         {/* Right: the note */}
         <aside className="ws-right">

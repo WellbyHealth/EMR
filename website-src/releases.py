@@ -8,6 +8,10 @@ import datetime, json, os
 
 # (date, tag, title, PR number)
 RELEASES = [
+    ("2026-12-10", "Improved", "Today opens on your own patients, with everyone's a tap away", 258),
+    ("2026-12-10", "Improved", "Signing a note takes you straight to whatever is still open", 258),
+    ("2026-12-10", "Improved", "Surgery centers: check-in moves the case board, and surgeons' block days show on the calendar", 258),
+    ("2026-12-10", "Fixed", "Surgery claims carry the diagnosis that supports the procedure", 258),
     ("2026-12-04", "Improved", "Billing work queue: every claim that needs a person, in one list", 59),
     ("2026-12-04", "Improved", "Denser inbox, and one consistent mark for anything AI drafted", 59),
     ("2026-12-04", "New", "Patient chart home and a command bar (⌘K) to jump anywhere", 58),
