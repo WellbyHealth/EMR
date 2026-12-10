@@ -39,6 +39,7 @@ P = {
     "Harborview Cardiology": ("#B8323F", '<path d="M12 20s-7.8-4.6-7.8-10.3A4.4 4.4 0 0 1 12 7a4.4 4.4 0 0 1 7.8 2.7C19.8 15.4 12 20 12 20z"/><path d="M7.4 12.4h2.2l1.2-2 1.8 4 1.2-2h2.8"/>'),
     "Coastal ENT and Audiology": ("#178C7A", '<path d="M9 9.5a5 5 0 0 1 10 0c0 3-2.5 3.8-2.5 6.5a3 3 0 0 1-5.6 1.5"/><path d="M12 9.8a2 2 0 0 1 4 0c0 1.3-1.3 1.7-1.3 2.8M5.6 7.5c-1.3 2.4-1.3 5 0 7.5M3 5.5c-2 3.6-2 7.9 0 11.5"/>'),
     "Clearsight Eye Center": ("#2F6FD6", '<path d="M2.5 12s3.5-6.5 9.5-6.5 9.5 6.5 9.5 6.5-3.5 6.5-9.5 6.5S2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3.2"/><circle cx="12" cy="12" r="1.2" fill="F" stroke="none"/>'),
+    "Crestline Spine & Orthopedics": ("#2F5D8A", '<rect x="9.6" y="2.8" width="4.8" height="3.4" rx="1.2"/><rect x="9.2" y="7.6" width="5.6" height="3.6" rx="1.2"/><rect x="8.8" y="12.6" width="6.4" height="3.8" rx="1.2"/><rect x="8.4" y="17.8" width="7.2" height="3.4" rx="1.2"/><path d="M5 6.5c1.2.4 2.4.6 3.6.4M19 6.5c-1.2.4-2.4.6-3.6.4"/>'),
     "Riverbend Eye Surgery Center": ("#2C7DA0", '<path d="M3 13c2.5-4.2 5.5-6.3 9-6.3s6.5 2.1 9 6.3"/><circle cx="12" cy="12.6" r="3" fill="F" stroke="none"/><path d="M3 18c3-2 6-2 9 0s6 2 9 0"/>'),
     "Clearpath Behavioral Health": ("#5E8C7A", '<path d="M8 21c0-4.2 8-4 8-8.2 0-3.6-6-3.4-6-6.8 0-1.4.9-2.4 2-2.9"/><circle cx="14.2" cy="3" r="1.2" fill="F" stroke="none"/>'),
     "Northside Counseling": ("#5677A6", '<circle cx="9" cy="12" r="5.3"/><circle cx="15" cy="12" r="5.3"/>'),
