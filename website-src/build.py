@@ -55,7 +55,7 @@ def content_date(path, body, floor):
 CAT_SEO = {
     "ehr": ("AI EHR with ambient AI scribe", "An AI-native EHR with a built-in ambient scribe, specialty templates, e-prescribing, labs and orders, all on one patient record with billing and messaging."),
     "rcm": ("Medical billing and revenue cycle software", "Revenue cycle management built into the EHR: eligibility, AI coding, claim scrubbing, denial management, patient payments and online payments."),
-    "crm": ("Patient CRM, campaigns and unified inbox", "A HIPAA-aware patient CRM with a unified inbox for texts, calls, voicemail and secure messages, plus text and email campaigns for recalls, win-backs, new services and reviews, with bookings and revenue per campaign."),
+    "crm": ("Patient CRM: leads, campaigns and revenue", "A HIPAA-aware patient CRM that answers every lead in a minute, works it with text and email campaigns until it books, and turns it into a patient in one step, with bookings and revenue per campaign. Plus a unified inbox for texts, calls and secure messages."),
     "dispensing": ("E-prescribing and supplement dispensing", "E-prescribing plus an integrated supplement and product dispensary with protocols, auto-ship and patient checkout, sent straight from the chart."),
     "finance": ("Practice finance, AP and spend management", "Run the business side of your practice: vendor bills and AP, cards, banking, purchasing and reporting next to clinical and revenue data."),
     "ai-assistant": ("AI assistant and agentic scheduling", "An AI assistant that answers questions across the chart and the money, plus voice and chat agents that book, move and fill appointments around the clock."),
@@ -539,19 +539,19 @@ CAT_PAINT = {'ehr': 'feat-sky', 'rcm': 'feat-sunset', 'crm': 'feat-valley', 'dis
 # product screen for each feature in the explorer, in the order of CATEGORIES[...]["features"]
 FEAT_SHOT = {"ehr": ["visit", "chart", "results", "reminders", "book", "book"],
              "rcm": ["schedule", "rcm", "rcm", "rcm", "inbox", "owner"],
-             "crm": ["inbox", "inbox", "crm", "campaign", "crm", "chart"],
+             "crm": ["leads", "calls", "leads", "campaign", "crm", "inbox"],
              "dispensing": ["pharmacy", "pharmacy", "pharmacy", "chart", "pharmacy", "pharmacy"],
              "finance": ["finance", "finance", "finance", "finance", "finance", "finance", "owner"],
              "ai-assistant": ["ask", "schedule", "ask", "today", "ask", "owner", "owner"]}
 
 # app screens per platform page: (laptop, phone)
-CAT_SHOT = {"ehr": ("visit", "chart"), "rcm": ("rcm", "rcm"), "crm": ("inbox", "crm"), "dispensing": ("pharmacy", "pharmacy"),
+CAT_SHOT = {"ehr": ("visit", "chart"), "rcm": ("rcm", "rcm"), "crm": ("leads", "crm"), "dispensing": ("pharmacy", "pharmacy"),
             "finance": ("finance", "owner"), "ai-assistant": ("ask", "ask")}
 
 CAT_ICON = {"ehr": ("pen", "note"), "rcm": ("dollar", "bill"), "crm": ("msg", "info"), "dispensing": ("pill", "med"),
             "finance": ("bank", "ok"), "ai-assistant": ("spark", "blue")}
 CAT_CLOSE = {"ehr": "See the scribe draft a note in your own template.", "rcm": "See a claim go out from a signed note.",
-             "crm": "See every patient conversation in one inbox.", "dispensing": "See a prescription sent from the note.",
+             "crm": "See a lead become a patient in one click.", "dispensing": "See a prescription sent from the note.",
              "finance": "See your margins next to your visits.", "ai-assistant": "Ask Anna about your own practice."}
 
 CAT_PHOTO = {"ehr": "ridge", "rcm": "meadow", "crm": "bloom", "dispensing": "bluff", "finance": "clouds", "ai-assistant": "ridge"}

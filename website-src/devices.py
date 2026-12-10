@@ -28,6 +28,7 @@ ALT = {
     "calls": "the inbox's Calls and voicemail tab with an urgent call routed to nursing",
     "inbox": "the unified inbox with patient and internal tabs, templates and a drafted reply",
     "rcm": "the claims board, from prior auth to paid, with AI fixes for denials",
+    "leads": "Leads: every inquiry with its status, follow-up and the campaign working it, plus lead campaigns with bookings and revenue",
     "crm": "Growth and CRM: campaign types, campaigns with bookings and revenue, smart audiences and consent",
     "campaign": "a sent recall campaign with delivered, opened, booked and revenue, and the visits it booked",
     "pharmacy": "prescriptions and dispensary orders",

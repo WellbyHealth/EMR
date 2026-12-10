@@ -1607,6 +1607,28 @@ img.cc-mark { background: none }
 .camp-type:focus-visible { outline: 2px solid var(--act); outline-offset: 2px }
 .camp-type .tico { width: 30px; height: 30px }
 .camp-rules { margin: 12px 0 0; padding-left: 18px; display: grid; gap: 6px }
+.lead-ch { padding: 16px 18px 4px; gap: 12px; flex-wrap: wrap }
+.lead-q { width: 220px !important; min-height: 32px }
+.lead-stages { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; padding: 8px 18px 6px }
+.lead-stages button { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 10px 12px; min-height: 44px; border-radius: 12px; border: 1px solid var(--line); background: var(--white); text-align: left; cursor: pointer }
+.lead-stages button.on { border-color: var(--act); box-shadow: 0 0 0 3px var(--tint) }
+.lead-stages b { font-size: 20px; font-weight: 600; font-variant-numeric: tabular-nums }
+.lead-show { display: flex; gap: 4px; padding: 4px 18px 8px }
+.lead-show button { border: 0; background: none; padding: 4px 10px; border-radius: 999px; color: var(--ink2); cursor: pointer }
+.lead-show button.on { background: var(--tint); color: var(--act); font-weight: 600 }
+.lead-box { padding: 12px 14px; border-radius: 14px; background: var(--paper); border: 1px solid var(--line) }
+.lead-meta { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 16px }
+.lead-meta > div { display: flex; flex-direction: column; gap: 3px; align-items: flex-start }
+.lead-slots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px }
+.lead-slots button { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 8px 10px; min-height: 44px; border-radius: 10px; border: 1px solid var(--line2); background: var(--white); font-weight: 500; text-align: left; cursor: pointer }
+.lead-slots button.on { border-color: var(--act); background: var(--tint); color: var(--act) }
+.lead-tl { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px }
+.lead-tl li { display: grid; grid-template-columns: 74px 1fr; gap: 2px 10px }
+.lead-tl li time { grid-column: 2 }
+.lead-tl p { margin: 0 }
+.lead-by { font-size: var(--fs-sm); font-weight: 600; color: var(--ink2) }
+.lead-by.by-arrow { color: var(--act) }
+@media (max-width: 700px) { .lead-stages { grid-template-columns: repeat(2, minmax(0, 1fr)) } .lead-q { width: 100% !important } .lead-ch > .row { width: 100% } }
 .camp-reach { padding: 12px 14px; background: var(--tint); border-color: transparent; display: grid; gap: 4px }
 .camp-email { padding: 14px; box-shadow: none }
 @media (prefers-reduced-motion: reduce) { .camp-type { transition: none } }
@@ -1641,3 +1663,5 @@ img.cc-mark { background: none }
 .fin-logo.fin-icon{background:none;padding:0;object-fit:cover;box-shadow:0 0 0 .5px rgba(0,0,0,.12)}
 .fin-word{display:block;height:30px;width:auto;margin:2px 6px 2px 0}
 .ico-wa{display:inline-block;flex:none;vertical-align:middle;stroke:none}
+.lead-slots button.on .muted { color: var(--act); opacity: .75 }
+.lead-cell { display: flex; flex-direction: column; align-items: flex-start; gap: 2px } @media (max-width: 700px) { .lead-cell { align-items: flex-end; text-align: right } }

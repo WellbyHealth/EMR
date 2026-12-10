@@ -6,6 +6,7 @@ import type {
   StaffMember, StockLot, StockUse, TimeEntry,
 } from "./types";
 import { addCampaignData } from "./campaigns";
+import { addLeads } from "./leads";
 import { addFinanceConnections } from "./finconnect";
 
 const DAY = 86400000;
@@ -91,6 +92,7 @@ export const apptLocation = (d: PracticeData, providerId: string) => d.providers
 
 export function addExtras(d: PracticeData): PracticeData {
   addLocations(d);
+  addLeads(d);
   const r = rng(`${d.specialty}:extras`);
   const pick = <T,>(a: T[]) => a[Math.floor(r() * a.length)];
   const int = (a: number, b: number) => a + Math.floor(r() * (b - a + 1));

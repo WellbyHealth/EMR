@@ -194,11 +194,11 @@ Revenue cycle management built into the EHR: eligibility, AI coding, claim scrub
 
 ---
 
-## Patient CRM, campaigns and unified inbox
+## Patient CRM: leads, campaigns and revenue
 
 URL: https://runonarrow.com/platform/crm
 
-A HIPAA-aware patient CRM with a unified inbox for texts, calls, voicemail and secure messages, plus text and email campaigns for recalls, win-backs, new services and reviews, with bookings and revenue per campaign.
+A HIPAA-aware patient CRM that answers every lead in a minute, works it with text and email campaigns until it books, and turns it into a patient in one step, with bookings and revenue per campaign. Plus a unified inbox for texts, calls and secure messages.
 
 
 **What is a patient CRM?** A patient CRM keeps every conversation and relationship detail on one timeline per patient, and helps you bring patients back with recalls and campaigns. In Arrow it shares the record with the chart and billing.
