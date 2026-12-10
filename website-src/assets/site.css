@@ -5806,6 +5806,7 @@ html.vha .vh-p{display:block}
 .pp-band{display:grid;grid-template-columns:1fr 1.3fr;gap:48px;align-items:center}
 .pp-band h2{margin:0}
 @media (max-width:900px){.pp-row-r,.pp-band{grid-template-columns:1fr}.pp-t td:nth-child(2){white-space:nowrap}}
+/* =====================================================================================================
    Dec 10 calm menu (Yaniv: "make our menu less overwhelming"). Four menus: Product, Solutions, Pricing,
    Resources. Each opens a small panel under its own button (site.js places it): two short groups, names
    first, one footer link. HIG: system type, 44pt rows, one quiet fade, none with reduced motion.
@@ -5942,5 +5943,3 @@ html.vha .vh-p{display:block}
 .vc-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 28px}
 @media (max-width:899px){.vc-sum dd{font-size:24px}.vc-sum dd small{display:block;margin-top:0;font-size:13px;line-height:1.3}}
 @media (max-width:600px){.vc-grid{gap:0 14px}.vc-grid small{display:none}.vc-grid li{min-height:44px;font-size:14px}.vc-ic{width:30px;height:30px}}
-
-/* ==============================================================================================
