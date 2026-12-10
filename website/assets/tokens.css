@@ -1,4 +1,5 @@
 :root{
+--ariya-logo:#1C2340;
 --ariya-blue:#5B7BF0;
 --ariya-action:#3E5BD8;
 --ariya-action-hover:#334DC0;
@@ -33,6 +34,6 @@
 --ariya-pastel-butter:#F3DE74;
 --ariya-pastel-peach:#F8C2A2;
 --ariya-pastel-green:#A9D69B;
---ariya-font:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+--ariya-font:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display",Inter,system-ui,"Segoe UI",sans-serif;
 --ariya-radius:8px;
 }

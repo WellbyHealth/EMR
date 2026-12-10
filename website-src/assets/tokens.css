@@ -1,7 +1,9 @@
-/* ARIYA brand tokens: the one palette for the website and the app.
-   Anchored on the logo tile blue #5B7BF0. Edit here, then run: python3 brand/sync.py
+/* Arrow brand tokens (variable names keep the old ARIYA prefix): the one palette for the website and the app.
+   Matches the Arrow brand guide (social-brand-kit, Dec 10 2026). Anchored on Arrow blue #5B7BF0. Edit here, then run: python3 brand/sync.py
    (copies this file into the website build; the app keeps its own copy at app/src/app/brand-tokens.css). */
 :root{
+  /* logo: the ARROW wordmark and the A mark are Ink #1C2340 on light, white on dark */
+  --ariya-logo:#1C2340;
   /* brand blue */
   --ariya-blue:#5B7BF0;          /* logo tile, focus accents, highlights */
   --ariya-action:#3E5BD8;        /* links, primary actions on light backgrounds */
@@ -46,7 +48,7 @@
   --ariya-pastel-peach:#F8C2A2;
   --ariya-pastel-green:#A9D69B;
   /* type */
-  --ariya-font:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
-  /* The app uses the system font stack (approved Apple-style direction); the site keeps Inter. */
+  --ariya-font:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display",Inter,system-ui,"Segoe UI",sans-serif;
+  /* SF Pro everywhere (site and app), Inter where SF Pro isn't available. */
   --ariya-radius:8px;
 }

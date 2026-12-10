@@ -201,9 +201,9 @@ def app_ld(name, desc, path, features=None, sub="Medical practice management and
 OG_SHOT = {"/platform/ai-receptionist": "calls-web"}
 # Home share card (Dec 9, Yaniv: "update this with latest design language from hero"): the hero's headline, the EMR + RCM + CRM
 # chips and the patient chart the module tour opens on, on white. Title and description follow the hero too.
-OG_HOME = {"headline": "One unified platform for your entire practice", "sub": "The AI-powered operating system for healthcare", "trio": ["EMR", "RCM", "CRM"], "shot": "chart-web",
+OG_HOME = {"headline": "One unified platform for your entire practice", "sub": POSITIONING, "trio": ["EMR", "RCM", "CRM"], "shot": "chart-web",
            "title": f"One unified platform for your entire practice | {BRAND}",
-           "desc": "The AI-powered operating system for healthcare. Charts, calls, claims and payments share one patient record, with EMR, RCM and CRM in one system."}
+           "desc": f"{POSITIONING}. Charts, calls, claims and payments share one patient record, with EMR, RCM and CRM in one system."}
 
 def og_home(fp, FH, FS, FM):
     """The home page's share card, set like the hero: big tight headline on white, the EMR + RCM + CRM chips, and the
@@ -211,7 +211,8 @@ def og_home(fp, FH, FS, FM):
     x 64-1136, so X, Slack and iMessage, which show the full 1.91:1 card, never cut it."""
     from PIL import Image, ImageDraw, ImageFont, ImageFilter
     S = 2; W, H = 1200 * S, 630 * S
-    INK, MUTE, BLUE, CHIP = (26, 32, 53), (94, 100, 120), (62, 91, 216), (238, 242, 254)
+    INK, MUTE, BLUE, CHIP = (26, 32, 53), (74, 80, 104), (62, 91, 216), (238, 242, 254)  # brand guide: Text, Secondary text, Action blue, Tint
+    LOGO = (28, 35, 64)  # Ink #1C2340
     im = Image.new("RGB", (W, H), "white")
     # a faint blue wash behind the window, so the white card has depth without a gradient band
     glow = Image.new("L", (W, H), 0); ImageDraw.Draw(glow).ellipse((760 * S, 40 * S, 1500 * S, 820 * S), fill=255)
@@ -236,7 +237,7 @@ def og_home(fp, FH, FS, FM):
         im.paste(win, (wx, wy), mask)
         ImageDraw.Draw(im).rounded_rectangle((wx, wy, wx + ww - 1, wy + wh - 1), radius=14 * S, outline=(214, 219, 232), width=S)
     d = ImageDraw.Draw(im)
-    draw_word(d, 64 * S, 40 * S, 40 * S, INK)
+    draw_word(d, 64 * S, 40 * S, 40 * S, LOGO)
     def tracked(x, y, text, font, fill, track):
         for i, ch in enumerate(text):
             d.text((x + d.textlength(text[:i], font=font) + i * track, y), ch, font=font, fill=fill)
@@ -294,10 +295,12 @@ def og_card(path, headline, kicker):
         return f"{SITE}/og/home-{tag}.png"
     home = False; sub, pills = "", []
     S = 2; W, H = 1200 * S, 630 * S  # drawn at 2x, then scaled down for crisp text
-    INK, MUTE = (26, 32, 53), (84, 94, 120)
-    im = Image.new("RGB", (W, H)); d = ImageDraw.Draw(im)
-    for y in range(H):
-        t = y / H; d.line([(0, y), (W, y)], fill=tuple(int(a * (1 - t) + b * t) for a, b in zip((221, 231, 253), (240, 246, 236))))
+    INK, MUTE, LOGO = (26, 32, 53), (74, 80, 104), (28, 35, 64)  # brand guide: Text #1A2035, Secondary #4A5068, Ink #1C2340
+    # white, with the home card's faint blue wash behind the app window (brand guide: mostly white and soft blue-grey)
+    im = Image.new("RGB", (W, H), "white")
+    glow = Image.new("L", (W, H), 0); ImageDraw.Draw(glow).ellipse((700 * S, 0, 1500 * S, 800 * S), fill=255)
+    im.paste(Image.new("RGB", (W, H), (236, 241, 255)), (0, 0), glow.filter(ImageFilter.GaussianBlur(120 * S)))
+    d = ImageDraw.Draw(im)
     # The Arrow app itself in a plain window, sidebar and all, running off the card's right and bottom edges.
     shot = os.path.join(OUT, "img", "app", OG_SHOT.get(path, "today-web") + "-2400.webp")
     if os.path.exists(shot):
@@ -311,7 +314,7 @@ def og_card(path, headline, kicker):
         im.paste(app, (wx, wy), mask)
         ImageDraw.Draw(im).rounded_rectangle((wx, wy, wx + ww - 1, wy + wh - 1), radius=18 * S, outline=(205, 213, 232), width=S)
     d = ImageDraw.Draw(im)
-    draw_word(d, 72 * S, 50 * S, 46 * S, INK)
+    draw_word(d, 72 * S, 50 * S, 46 * S, LOGO)
     def wrap(text, font, width):
         lines, cur = [], ""
         for w in text.split():
@@ -321,8 +324,9 @@ def og_card(path, headline, kicker):
         return lines + [cur]
     top = 168
     if kicker:
-        kf = ImageFont.truetype(FM, 19 * S); k = kicker.upper(); kw = d.textlength(k, font=kf) + 32 * S
-        d.rounded_rectangle((72 * S, 150 * S, 72 * S + kw, 186 * S), radius=18 * S, fill="#ECE6FB"); d.text((88 * S, 157 * S), k, font=kf, fill="#5B3FA8")
+        # the site's eyebrow: sentence case, Action blue on Tint (brand guide), never uppercase or purple
+        kf = ImageFont.truetype(FM, 19 * S); k = kicker[:1].upper() + kicker[1:]; kw = d.textlength(k, font=kf) + 32 * S
+        d.rounded_rectangle((72 * S, 150 * S, 72 * S + kw, 186 * S), radius=18 * S, fill="#EEF2FE"); d.text((88 * S, 157 * S), k, font=kf, fill="#3E5BD8")
         top = 210
     room = (530 if not home else 330) - top
     size = 62
@@ -381,10 +385,10 @@ def page(path, title, body, desc=SUBHEAD, ld=None, crumbs=None, image=None, og_t
 <title>{E(title)}</title><meta name="description" content="{E(desc)}">{robots}<link rel="canonical" href="{url}">
 <meta property="og:type" content="{og_type}"><meta property="og:site_name" content="{BRAND}"><meta property="og:title" content="{E(og_t)}"><meta property="og:description" content="{E(og_d)}"><meta property="og:url" content="{url}"><meta property="og:image" content="{E(image)}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/png"><meta property="og:image:alt" content="{E(headline)}"><meta name="twitter:image:alt" content="{E(headline)}"><meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{E(og_t)}"><meta name="twitter:description" content="{E(og_d)}"><meta name="twitter:image" content="{E(image)}">
-<meta name="theme-color" content="#F6F8FC"><link rel="alternate" type="application/rss+xml" title="{BRAND} blog" href="/blog/rss.xml">
+<meta name="theme-color" content="#FFFFFF"><link rel="alternate" type="application/rss+xml" title="{BRAND} blog" href="/blog/rss.xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
-<link rel="stylesheet" href="/assets/tokens.css?v={V('tokens.css')}"><link rel="stylesheet" href="/assets/site.css?v={V('site.css')}"><link rel="stylesheet" href="/assets/system.css?v={V('system.css')}"><link rel="stylesheet" href="/assets/book.css?v={V('book.css')}"><link rel="stylesheet" href="/assets/mobile.css?v={V('mobile.css')}"><meta name="color-scheme" content="light only"><link rel="icon" href="/assets/arrow-icon.ico?v=a2" sizes="48x48"><link rel="icon" href="/assets/arrow-icon.svg?v=a2" type="image/svg+xml"><link rel="icon" href="/assets/arrow-icon-32.png?v=a2" type="image/png" sizes="32x32"><link rel="icon" href="/assets/arrow-icon-16.png?v=a2" type="image/png" sizes="16x16"><link rel="apple-touch-icon" href="/assets/arrow-touch-icon.png?v=a2" sizes="180x180"><link rel="mask-icon" href="/assets/arrow-mask.svg?v=a2" color="#1C2340"><link rel="manifest" href="/site.webmanifest?v=a2"><meta name="apple-mobile-web-app-title" content="{BRAND}"><meta name="application-name" content="{BRAND}"><meta name="format-detection" content="telephone=no">{ldtags}</head><body{' class="home v3"' if path == "/" else ""}>
+<link rel="stylesheet" href="/assets/tokens.css?v={V('tokens.css')}"><link rel="stylesheet" href="/assets/site.css?v={V('site.css')}"><link rel="stylesheet" href="/assets/system.css?v={V('system.css')}"><link rel="stylesheet" href="/assets/book.css?v={V('book.css')}"><link rel="stylesheet" href="/assets/mobile.css?v={V('mobile.css')}"><meta name="color-scheme" content="light only"><link rel="icon" href="/assets/arrow-icon.ico?v=a2" sizes="48x48"><link rel="icon" href="/assets/arrow-icon.svg?v=a2" type="image/svg+xml"><link rel="icon" href="/assets/arrow-icon-32.png?v=a2" type="image/png" sizes="32x32"><link rel="icon" href="/assets/arrow-icon-16.png?v=a2" type="image/png" sizes="16x16"><link rel="apple-touch-icon" href="/assets/arrow-touch-icon.png?v=a3" sizes="180x180"><link rel="mask-icon" href="/assets/arrow-mask.svg?v=a2" color="#1C2340"><link rel="manifest" href="/site.webmanifest?v=a3"><meta name="apple-mobile-web-app-title" content="{BRAND}"><meta name="application-name" content="{BRAND}"><meta name="format-detection" content="telephone=no">{ldtags}</head><body{' class="home v3"' if path == "/" else ""}>
 <a class="skip" href="#content">Skip to content</a>{header()}<main id="content">{body}</main>{footer()}<div class="mcta"><a class="btn btn-ghost" href="/trial">14-day free trial</a><a class="btn btn-cta" href="/demo">Book a demo</a></div><script src="/assets/site.js?v={V('site.js')}" defer></script><script src="/assets/mobile.js?v={V('mobile.js')}" defer></script><script src="/assets/chat.js?v={V('chat.js')}" defer></script>{book_modal()}<script src="/assets/book.js?v={V('book.js')}" defer></script></body></html>'''
     fp = os.path.join(OUT, path.strip("/"), "index.html") if path != "/" else os.path.join(OUT, "index.html")
     if path == "/404": fp = os.path.join(OUT, "404.html")
@@ -1123,12 +1127,15 @@ def icons():
     for f in (os.path.join(OUT, "favicon.ico"), A("arrow-icon.ico"), A("a-icon-32.ico")):
         ico[-1].save(f, format="ICO", sizes=[(16, 16), (32, 32), (48, 48)], append_images=ico[:-1])
     for n in (16, 32): render_icon(n, FAVICON_FRAC).save(A(f"arrow-icon-{n}.png"))
-    touch = render_icon(180, 0.625, bg=WHITE).convert("RGB")  # iOS needs an opaque icon: white, the A at 62.5% of the width
+    # Home-screen icons (brand guide, Dec 10): the navy avatar, a white A on Ink #1C2340, so a saved Arrow looks like Arrow's
+    # profile picture everywhere. iOS needs an opaque icon. The tab favicon stays the navy A on transparent (white in dark mode).
+    NAVY = (28, 35, 64, 255)
+    touch = render_icon(180, 0.50, color=WHITE, bg=NAVY).convert("RGB")
     for f in (os.path.join(OUT, "apple-touch-icon.png"), os.path.join(OUT, "apple-touch-icon-precomposed.png"), A("arrow-touch-icon.png"), A("a-touch-icon.png")): touch.save(f)  # Safari also asks the root names
-    for n in (192, 512): render_icon(n, 0.80).save(A(f"icon-{n}.png"))
-    render_icon(512, 0.53, bg=WHITE).convert("RGB").save(A("icon-maskable-512.png"))  # the A kept inside the maskable safe circle
-    open(os.path.join(OUT, "site.webmanifest"), "w").write(json.dumps({"name": f"{BRAND}: your whole practice, under one roof", "short_name": BRAND, "start_url": "/", "display": "browser", "background_color": "#F6F8FC", "theme_color": "#F6F8FC",
-        "icons": [{"src": "/assets/icon-192.png?v=a2", "sizes": "192x192", "type": "image/png"}, {"src": "/assets/icon-512.png?v=a2", "sizes": "512x512", "type": "image/png"}, {"src": "/assets/icon-maskable-512.png?v=a2", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}]}, indent=1))
+    for n in (192, 512): render_icon(n, 0.50, color=WHITE, bg=NAVY).convert("RGB").save(A(f"icon-{n}.png"))
+    render_icon(512, 0.42, color=WHITE, bg=NAVY).convert("RGB").save(A("icon-maskable-512.png"))  # the A kept inside the maskable safe circle
+    open(os.path.join(OUT, "site.webmanifest"), "w").write(json.dumps({"name": BRAND, "short_name": BRAND, "start_url": "/", "display": "browser", "background_color": "#FFFFFF", "theme_color": "#FFFFFF",
+        "icons": [{"src": "/assets/icon-192.png?v=a3", "sizes": "192x192", "type": "image/png"}, {"src": "/assets/icon-512.png?v=a3", "sizes": "512x512", "type": "image/png"}, {"src": "/assets/icon-maskable-512.png?v=a3", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}]}, indent=1))
 
 def seo_files():
     urls = "".join(f"<url><loc>{SITE}{p if p != '/' else '/'}</loc><lastmod>{m}</lastmod><priority>{pr:.1f}</priority></url>" for p, m, pr in PAGES)

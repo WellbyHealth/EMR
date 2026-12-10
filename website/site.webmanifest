@@ -1,23 +1,23 @@
 {
- "name": "Arrow AI: your whole practice, under one roof",
+ "name": "Arrow AI",
  "short_name": "Arrow AI",
  "start_url": "/",
  "display": "browser",
- "background_color": "#F6F8FC",
- "theme_color": "#F6F8FC",
+ "background_color": "#FFFFFF",
+ "theme_color": "#FFFFFF",
  "icons": [
   {
-   "src": "/assets/icon-192.png?v=a2",
+   "src": "/assets/icon-192.png?v=a3",
    "sizes": "192x192",
    "type": "image/png"
   },
   {
-   "src": "/assets/icon-512.png?v=a2",
+   "src": "/assets/icon-512.png?v=a3",
    "sizes": "512x512",
    "type": "image/png"
   },
   {
-   "src": "/assets/icon-maskable-512.png?v=a2",
+   "src": "/assets/icon-maskable-512.png?v=a3",
    "sizes": "512x512",
    "type": "image/png",
    "purpose": "maskable"
