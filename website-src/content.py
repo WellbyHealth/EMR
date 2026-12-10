@@ -75,6 +75,7 @@ CATEGORIES = [
             ("Denials and appeals", "Every denial is sorted by reason, with a drafted appeal ready to send."),
             ("Patient billing and payments", "Copays at check-in, Tap to Pay on iPhone and Android, cards on file, payment links and superbills, powered by Stripe. Payment plans are coming soon."),
             ("Collections", "Automatic reminders that escalate politely until balances are paid."),
+            ("Physician payouts", "For surgical groups: surgeon, anesthesia and ASC owner pay calculated per patient and CPT from what was collected, with IDR splits, salary draws and expenses, and the formula on every line."),
         ],
         "screen": "claims",
     },

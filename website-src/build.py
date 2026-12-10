@@ -545,7 +545,7 @@ CAT_PAINT = {'ehr': 'feat-sky', 'rcm': 'feat-sunset', 'crm': 'feat-valley', 'dis
 
 # product screen for each feature in the explorer, in the order of CATEGORIES[...]["features"]
 FEAT_SHOT = {"ehr": ["visit", "chart", "results", "reminders", "book", "book"],
-             "rcm": ["schedule", "rcm", "rcm", "rcm", "inbox", "owner"],
+             "rcm": ["schedule", "rcm", "rcm", "rcm", "inbox", "owner", "payouts"],
              "crm": ["leads", "calls", "leads", "campaign", "crm", "inbox"],
              "dispensing": ["pharmacy", "pharmacy", "pharmacy", "chart", "pharmacy", "pharmacy"],
              "finance": ["finance", "finance", "finance", "finance", "finance", "finance", "owner"],
@@ -629,6 +629,23 @@ def payments_page():
          ld=[app_ld(f"{BRAND} patient payments", d, "/platform/payments", ["Copays at check-in", "Cards on file", "Payment links", "Memberships"], "Patient payments for medical practices")],
          crumbs=[("Platform", "/platform"), ("Revenue cycle", "/platform/rcm"), ("Patient payments", "/platform/payments")], priority=0.9)
 
+def payouts_page():
+    import physician_payouts as pp
+    d = "Physician payouts for surgical groups: each surgeon, anesthesiologist and ASC owner paid from what was collected, per patient and CPT, under their own contract, with IDR splits, salary draws, expenses and an audit trail."
+    page(pp.PATH, f"Physician payout software for surgical groups | {BRAND}", pp.page_body(screen, land, ctaband), d,
+         ld=[app_ld(f"{BRAND} physician payouts", d, pp.PATH, ["Per-physician contracts and formulas", "Primary and assistant splits, IDR splits", "Salary draw and expenses owed back", "Surgery, anesthesia and ASC facility split", "CSV, Excel and 835 imports"], "Physician compensation software for surgical practices")],
+         crumbs=[("Features", "/features"), ("Revenue cycle", "/platform/rcm"), ("Physician payouts", pp.PATH)], priority=0.8)
+
+def payouts_band(slug):
+    """Surgical specialty pages: where the payout engine fits, with a real screen."""
+    if slug not in ("asc", "orthopedics"): return ""
+    lead = ("When the group owns the surgery center, every case pays three ways: the surgeons' fee, anesthesia and the facility fee. Arrow pays each under its own rules, and each physician gets a statement by patient and CPT."
+            if slug == "asc" else
+            "Primary and assistant splits, IDR cases, overhead, salary draws and expenses owed back, calculated per patient and per CPT from what was actually collected. Works beside your current EMR and billing company.")
+    return (f'<section class="sx-sec"><div class="pp-band"><div><p class="sx-eye">Physician payouts</p><h2>Pay your surgeons without the spreadsheet</h2>'
+            f'<p class="pp-p">{E(lead)}</p><p class="sx-more"><a href="/features/physician-payouts">How physician payouts work{lp.ARROW}</a></p></div>'
+            f'<div class="sx-tint">{screen("payouts", "(max-width: 900px) 92vw, 680px", "win")}</div></div></section>')
+
 def features_page():
     from devices import laptop, phone, screen_img
     def dev(kind, name):
@@ -711,7 +728,7 @@ def specialty(s):
 <section class="sx-sec sx-row sx-wf"><div><h2>{E(s.get("how") or "Built for how " + short + " works")}</h2><ul class="sx-list">{wf}<li>{lp.si("dollar", "ok")}<span><b>Getting paid:</b> {money}</span></li></ul>
 <p class="sx-more"><a href="/try">Try the {E(s.get("low") or s["name"].lower())} demo{lp.ARROW}</a></p></div>
 <div class="sx-tint">{player([("scribe","Your " + note + " note draft, ready to review"),("timeline","Every visit, message and payment in one timeline"),("claims" if not s["cash"] else "payment","Getting paid, automatically"),("assistant","Ask Anna about your practice")], s["name"] + " walkthrough", slug=s["slug"])}</div></section>
-{rm}{spec_call(s["slug"])}{frontdesk() if s["slug"] != "veterinary" else ""}
+{payouts_band(s["slug"])}{rm}{spec_call(s["slug"])}{frontdesk() if s["slug"] != "veterinary" else ""}
 <section class="sx-sec"><div class="sx-head"><h2>Guides for {E(s["name"].lower() if s["slug"]!="ent" else s["name"])} practices</h2></div><div class="pgrid">{"".join(post_card(p) for p in spec_posts(s))}</div></section>
 <section class="sx-sec sx-faq"><h2>{E(s["name"])} software FAQ</h2><div class="faq">{spec_faq(s)}</div></section>
 <section class="sx-sec"><div class="sx-head"><h2>Related specialties</h2></div><div class="chips">{"".join(f'<a class="chip" href="/specialties/{x["slug"]}">{E(x["name"])}</a>' for x in rel)}<a class="chip more" href="/specialties">All {len(SPECIALTIES)} specialties</a></div></section>
@@ -1203,7 +1220,7 @@ def main():
     home(); platform_index(); features_page(); specialties_index(); demo_page(); trial_page(); pricing_page(); switch_page(); company_page(); try_page()
     legal("/privacy", "Privacy policy"); legal("/terms", "Terms of service"); releases_page()
     for c in CATEGORIES: category(c)
-    receptionist_page(); payments_page()
+    receptionist_page(); payments_page(); payouts_page()
     import devices
     for s in SPECIALTIES:
         devices.PRACTICE[0] = PRACTICE_TYPE.get(s["slug"], "primary-care")
