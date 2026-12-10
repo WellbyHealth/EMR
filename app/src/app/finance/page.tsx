@@ -10,6 +10,7 @@ import { AiChip, Kpi, PageHead, label } from "@/components/ui";
 import { Connections, CostMix, PayrollTable, PnLCard } from "@/components/FinConnect";
 import { finProvider, nextPayroll, pnl } from "@/lib/finconnect";
 import { inLast } from "@/lib/metrics";
+import { BrandIcon, BrandName } from "@/components/BrandIcon";
 
 export default function Finance() {
   const { data, update, toast, ask } = useStore();
@@ -172,7 +173,7 @@ export default function Finance() {
             <tbody>
               {data.bills.map((b) => (
                 <tr key={b.id}>
-                  <td><div className="b">{b.vendor}</div><div className="tiny muted">{b.id} · {b.memo}</div></td>
+                  <td><div className="b"><BrandName name={b.vendor} /></div><div className="tiny muted">{b.id} · {b.memo}</div></td>
                   <td>{b.category}</td>
                   <td>{date(b.due)}</td>
                   <td>{b.poMatch ? <span className="pill ok">Matched</span> : <span className="pill warn">Check</span>}</td>
@@ -197,7 +198,7 @@ export default function Finance() {
             <tbody>
               {data.spend.map((s) => (
                 <tr key={s.id}>
-                  <td>{date(s.at)}</td><td className="b">{s.merchant}</td><td>{s.category}</td><td className="small">{s.card}{s.cardholder && <div className="tiny muted">{s.cardholder}</div>}</td><td className="small">{s.source ? finProvider(s.source).name : "Sample"}</td>
+                  <td>{date(s.at)}</td><td className="b"><BrandName name={s.merchant} /></td><td>{s.category}</td><td className="small">{s.card}{s.cardholder && <div className="tiny muted">{s.cardholder}</div>}</td><td className="small">{s.source ? finProvider(s.source).name : "Sample"}</td>
                   <td>{s.receipt ? <span className="pill ok">Attached</span> : <button className="btn sm" onClick={() => { update((d) => { d.spend.find((x) => x.id === s.id)!.receipt = true; }); toast("Receipt request texted to cardholder (simulated)"); }}>Request</button>}</td>
                   <td className="right">{money(s.amount, true)}</td>
                 </tr>
