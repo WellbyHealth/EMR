@@ -610,9 +610,9 @@ def cat_guides(slug):
 
 def receptionist_page():
     import calls
-    d = "Arrow's AI receptionist answers your practice line around the clock, books and moves visits on the live schedule, routes urgent symptoms to nursing and files every call in the inbox."
+    d = "Arrow's AI receptionist answers your practice line around the clock in more than 90 languages, books and moves visits on the live schedule, routes urgent symptoms to nursing and files every call in the inbox."
     page("/platform/ai-receptionist", f"AI receptionist for medical practices | {BRAND}", calls.page_body(screen, land, ctaband), d,
-         ld=[app_ld(f"{BRAND} AI receptionist", d, "/platform/ai-receptionist", ["Answers calls 24/7", "Books and moves visits on the live schedule", "Routes urgent symptoms to nursing", "Files every call in the inbox"], "AI receptionist and voice agent for medical practices")],
+         ld=[app_ld(f"{BRAND} AI receptionist", d, "/platform/ai-receptionist", ["Answers calls 24/7", "Speaks more than 90 languages", "Books and moves visits on the live schedule", "Routes urgent symptoms to nursing", "Files every call in the inbox"], "AI receptionist and voice agent for medical practices")],
          crumbs=[("Platform", "/platform"), ("Patient CRM", "/platform/crm"), ("AI receptionist", "/platform/ai-receptionist")], priority=0.9)
 
 def payments_page():

@@ -268,7 +268,7 @@ An AI assistant that answers questions across the chart and the money, plus voic
 
 URL: https://runonarrow.com/platform/ai-receptionist
 
-Arrow's AI receptionist answers your practice line around the clock, books and moves visits on the live schedule, routes urgent symptoms to nursing and files every call in the inbox.
+Arrow's AI receptionist answers your practice line around the clock in more than 90 languages, books and moves visits on the live schedule, routes urgent symptoms to nursing and files every call in the inbox.
 
 
 **Is the AI receptionist answering real calls today?** Yes. Arrow's voice agent answers your practice number on a real phone line. The sample calls on this page are scripted, with fictional patients, so you can hear how it works.
@@ -278,6 +278,8 @@ Arrow's AI receptionist answers your practice line around the clock, books and m
 **Does it give medical advice?** No. When a caller describes a symptom, the voice agent routes the call to nursing as an urgent conversation and tells callers with severe symptoms to call 911. It books, moves visits and takes messages; clinical decisions stay with your team.
 
 **Where do the calls end up?** In the Arrow inbox, under Calls and voicemail, threaded on the patient's timeline next to their texts, emails and visits, with a summary and the transcript.
+
+**Which languages does Anna speak?** More than 90, including Spanish, Mandarin, Cantonese, Vietnamese, Filipino, Arabic, Korean and Russian. She answers in the language the caller speaks, and your team reads the summary in English. The full list is under Speaks your patients’ language on this page.
 
 **Can patients still book other ways?** Yes. The voice agent, the chat agent, online booking, booking links you text, your front desk and outside AI assistants all book into the same calendar.
 
