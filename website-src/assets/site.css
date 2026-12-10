@@ -5730,3 +5730,30 @@ html.vha .vh-p{display:block}
 .cs-ln{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:15px;font-weight:500;color:#1C2536}
 .cs-lt{font-size:13.5px;color:var(--ariya-action)}.cs-lt::after{content:" \2192"}
 @media (max-width:900px){.cs-lang{display:none}}
+
+/* Dec 10, Yaniv: "make the header aligned better". One grid for the nav, the hero and the module tour:
+   - the nav uses the hero's container (same max width and side padding), so the logo starts on the headline's left
+     edge and "Book a demo" ends on the copy column's and portrait's right edge, at every width;
+   - the eyebrow and the EMR + RCM + CRM pills sit over the headline (homeparts.hero), and the copy column rests on the
+     headline: the buttons' bottom edge sits on the last line's baseline, so the two blocks share one bottom line. */
+.home{--hq-pad:clamp(24px,4vw,64px)}
+.home .hdr>.wrap{max-width:var(--hq-tour,1480px);margin-left:auto;margin-right:auto;padding-left:var(--hq-pad);padding-right:var(--hq-pad);box-sizing:border-box}
+.hq .hq-top{--h1:clamp(40px,5.2vw,74px)}
+.hq .hq-main{min-width:0}
+.hq .hq-h1{font-size:var(--h1)}
+.hq .hq-main .hq-cat{margin:0 0 clamp(16px,1.6vw,22px)}
+.hq .hq-side .hq-sub{margin-top:0}
+@media (min-width:901px){
+  .hq .hq-top{--h1:clamp(40px,calc((min(100vw,var(--hq-max)) - 2 * var(--hq-pad)) * .052),64px);align-items:end}
+  /* The headline box ends a little below its baseline (line-height 1.02 plus the descender): lift the copy column by
+     that much so the button's bottom edge lands on the baseline of "for your entire practice". */
+  .hq .hq-side{padding-bottom:0;margin-bottom:calc(var(--h1) * var(--hq-base,.15))}
+}
+@media (max-width:900px){
+  .hq .hq-top{gap:20px}
+  .hq .hq-side{padding-bottom:0}
+}
+/* Narrow laptops and iPad landscape: keep both buttons on one row so the copy column still rests on the baseline. */
+@media (min-width:901px) and (max-width:1100px){.hq .hq-top{grid-template-columns:minmax(0,1.5fr) minmax(372px,1fr)}.hq .hq-btn{flex-wrap:nowrap;gap:18px}}
+/* Stacked (iPad portrait, iPhone): the copy column starts on the headline's left edge, not pushed to the right. */
+@media (max-width:900px){.hq .hq-w .hq-side{justify-self:stretch;max-width:600px}}
