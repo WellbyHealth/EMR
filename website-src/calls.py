@@ -292,6 +292,9 @@ def section(eyebrow="AI receptionist", h2="Every call answered.", mute="Booked o
                     for i, (t, d) in enumerate(STEPS))
     bars = "".join(f'<i style="--h:{h}"></i>' for h in (6, 10, 16, 9, 22, 14, 28, 18, 12, 24, 30, 16, 10, 20, 26, 14, 8, 18, 12, 22, 16, 9, 14, 6))
     c0 = calls[0]
+    # One call (specialty pages): the practice Anna answers for, with its logo, above the caller (Dec 10, Yaniv).
+    pm = _PRAC.match(_say(c0["lines"][0][2])) if mini else None
+    org = (f'<p class="ac-org">{practices.mark(pm.group(1), "ac-omk", 22)}<b>{E(pm.group(1))}</b><span>Anna, AI receptionist</span></p>' if pm and practices.has(pm.group(1)) else "")
     lst = "" if mini else f'<div class="ac-list"><p class="ac-k">{len(calls)} kinds of calls</p><ul>{items}</ul></div>'
     voiced = any(c["mix"] for c in json.loads(data))
     return f'''<section class="ac{" ac-mini" if mini else ""}" id="{sid}" data-ac>
@@ -302,7 +305,7 @@ def section(eyebrow="AI receptionist", h2="Every call answered.", mute="Booked o
 <div class="ac-phone"><div class="ac-scr">
 <div class="ac-sb" aria-hidden="true"><b data-sbt>{E(_clock(c0["time"]))}</b><span class="ac-sig"><i></i><i></i><i></i><i></i></span></div>
 <div class="ac-live">
-<div class="ac-who"><span class="ac-av ac-av-l">{_initials(c0["who"])}</span><div><b data-who>{E(c0["who"])}</b><small><span data-st>Incoming call, {E(c0["time"])}</span> · <span data-tm>0:00</span></small></div>
+{org}<div class="ac-who"><span class="ac-av ac-av-l">{_initials(c0["who"])}</span><div><b data-who>{E(c0["who"])}</b><small><span data-st>Incoming call, {E(c0["time"])}</span> · <span data-tm>0:00</span></small></div>
 <span class="ac-pill" data-pill>Ready</span></div>
 <div class="ac-wave" aria-hidden="true">{bars}</div>
 <ol class="ac-tx" aria-live="polite"><li class="ac-hint">Press play to hear Anna take this call.</li></ol>
