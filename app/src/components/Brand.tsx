@@ -1,5 +1,4 @@
-// Arrow AI brand marks, calm Fernand-style system (Dec 2026): a flat upward arrowhead with a notched base and
-// rounded corners, folded down its spine into two blues, and the "ARROW" wordmark in Montserrat Medium caps with a crossbar-less arrowhead A. Vectors from the brand kit
+// Arrow AI brand marks (Dec 2026): the A mark (BrandIcon, since Dec 9; the old two-blue arrowhead stays below as MarkShapes for reference) and the "ARROW" wordmark in Montserrat Medium caps with a crossbar-less arrowhead A. Vectors from the brand kit
 // (source of truth: website-src/brand.py). No hooks here, so these render in server components and in share-card images too.
 
 /** The mark's rounded silhouette, in a 64x64 box. Same as SIL_D in brand.py. */
@@ -18,7 +17,7 @@ export const WORD_VIEWBOX = "-1 -800 4379 901";
 export const WORD_RATIO = 4379 / 901;
 export const BRAND = { mark: "#3E5BD8", tile: "#5B7BF0", ink: "#1C2340", cream: "#EDF2FB", paper: "#F6F8FC", sky: "#9DB8FF", lavender: "#C9B6F5", pink: "#FFB8D2" };
 /** The whole mark as a standalone SVG document (favicon, share cards, anywhere a React SVG can't go). */
-export const MARK_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><clipPath id="cf"><path d="M29.68 6.99Q32.00 2.00 34.32 6.99L56.47 54.56Q59.00 60.00 53.59 57.40L35.15 48.52Q32.00 47.00 28.85 48.52L10.41 57.40Q5.00 60.00 7.53 54.56Z"/></clipPath></defs><g clip-path="url(#cf)"><path fill="#5B7BF0" d="M32 2L32 47L5 60Z"/><path fill="#3E5BD8" d="M32 2L59 60L32 47Z"/></g></svg>`;
+export const MARK_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-81.5 -797.5 895 895"><path fill="#1C2340" d="M-1 0L316 -700L415 -700L733 0L628 0L345 -644L385 -644L102 0Z"/></svg>`;
 /** Same blend as a CSS background, for places that can't use SVG gradients. */
 export const BRAND_GRADIENT = `linear-gradient(135deg, ${BRAND.sky} 0%, ${BRAND.lavender} 55%, ${BRAND.pink} 100%)`;
 
@@ -36,12 +35,16 @@ export function MarkShapes({ uid }: { uid: string }) {
   );
 }
 
-/** The mark. Ids are keyed by size so the sidebar's two copies (one hidden) never share a clip path; pass uid if two
- *  same-size marks can be on screen with the first one hidden. */
-export function BrandIcon({ size = 32, title, uid }: { size?: number; title?: string; uid?: string }) {
+/** The mark since Dec 9: the wordmark's crossbar-less A on its own. Its own box is 734 x 700 (x -1..733, y -700..0). */
+export const A_PATH = "M-1 0L316 -700L415 -700L733 0L628 0L345 -644L385 -644L102 0Z";
+/** A square box that centres the A at its real ratio, filling 82% of the width. Same as FAVICON_VB in brand.py. */
+export const A_ICON_VIEWBOX = "-81.5 -797.5 895 895";
+
+/** The mark: the A, navy ink (white in dark mode through the .logo rule), never squeezed out of its own ratio. */
+export function BrandIcon({ size = 32, title, color = BRAND.ink }: { size?: number; title?: string; uid?: string; color?: string }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 64 64" role={title ? "img" : undefined} aria-label={title} aria-hidden={title ? undefined : true}>
-      <MarkShapes uid={uid ?? `am${size}`} />
+    <svg width={size} height={size} viewBox={A_ICON_VIEWBOX} role={title ? "img" : undefined} aria-label={title} aria-hidden={title ? undefined : true}>
+      <path fill={color} d={A_PATH} />
     </svg>
   );
 }
@@ -55,7 +58,7 @@ export function Wordmark({ height = 24, color = BRAND.ink }: { height?: number; 
   );
 }
 
-/** The logo: the ARROW wordmark on its own. The mark is kept only for the favicon, app icons and the collapsed sidebar. */
+/** The logo: the ARROW wordmark on its own. The A mark (BrandIcon) is for the favicon, app icons and the collapsed sidebar. */
 export function BrandLogo({ size = 30, color }: { size?: number; color?: string }) {
   return (
     <span style={{ display: "inline-flex", alignItems: "center" }} aria-label="Arrow AI" role="img">
