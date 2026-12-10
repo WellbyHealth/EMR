@@ -6,7 +6,7 @@ import { useStore } from "@/lib/store";
 import { siteProviders } from "@/lib/extras";
 import { shortLink } from "@/lib/links";
 import { useQuery } from "@/lib/useQuery";
-import { openSlots, mins, sameDay, type Slot } from "@/lib/slots";
+import { openSlots, mins, onBlock, sameDay, type Slot } from "@/lib/slots";
 import { ago, date, time, uid } from "@/lib/format";
 import { callAi } from "@/lib/ai-client";
 import type { Appointment, BookingSource } from "@/lib/types";
@@ -14,7 +14,7 @@ import { Avatar, ClinicianAvatar, Drawer, LiveTag, Modal, PageHead, StatusPill }
 import { Icon } from "@/components/Icon";
 import { RoomingDrawer } from "@/components/RoomingDrawer";
 import { Reminders } from "@/components/Reminders";
-import { checkIn } from "@/lib/workflow";
+import { checkIn, checkedInText, copayDue, undoCheckIn } from "@/lib/workflow";
 import { CallConsole } from "@/components/CallConsole";
 
 const START = 8 * 60, END = 17 * 60, PX = 1.6;
@@ -98,11 +98,12 @@ export default function Schedule() {
                   <button key={s.id} className="open" style={{ top: px((mins(s.start) - START) * PX + 2), height: px(s.minutes * PX - 4) }} onClick={() => setBook({ patientId: "", slot: s })} aria-label={`Book ${time(s.start)} with ${p.name}`}>+ Open {time(s.start)}</button>
                 ))}
                 {appts.filter((a) => a.providerId === p.id).map((a) => (
-                  <button key={a.id} className="slot" style={{ top: px((mins(a.start) - START) * PX + 1), height: px(a.minutes * PX - 2), borderColor: p.color, background: a.status === "done" ? "var(--paper)" : a.status === "no-show" ? "var(--bad2)" : "var(--cream)", textAlign: "left", border: 0, borderLeft: `3px solid ${p.color}` }} onClick={() => setSel(a)}>
+                  <button key={a.id} className={`slot ${a.minutes < 30 ? "compact" : ""}`} aria-label={`${pt(a.patientId).name}, ${time(a.start)}, ${a.type}${a.status === "done" ? ", done" : a.status === "no-show" ? ", no-show" : ""}`} style={{ top: px((mins(a.start) - START) * PX + 1), height: px(a.minutes * PX - 2), borderColor: p.color, background: a.status === "done" ? "var(--paper)" : a.status === "no-show" ? "var(--bad2)" : "var(--cream)", textAlign: "left", border: 0, borderLeft: `3px solid ${p.color}` }} onClick={() => setSel(a)}>
                     <div className="b">{a.status === "done" && <span aria-label="Done">✓ </span>}{pt(a.patientId).name}</div>
                     <div className="muted">{a.video && <Icon name="video" size={12} />} {time(a.start)} · {a.type}{a.source !== "Front desk" ? ` · ${a.source.includes("Partner") ? "Partner AI" : a.source.startsWith("Arrow") ? "" + a.source.replace("Arrow ", "") : a.source}` : ""}</div>
                   </button>
                 ))}
+                {!onBlock(data, p.id, day.getDay()) && !appts.some((a) => a.providerId === p.id) && <div className="lane-off tiny muted">{data.asc ? "Not in the OR today" : "Not in clinic today"}</div>}
                 {isTodayView && nowM > START && nowM < END && <div className="now" style={{ top: px((nowM - START) * PX) }} />}
               </div>
             ))}
@@ -136,7 +137,7 @@ export default function Schedule() {
               })()}
             </div>
             <div className="row wrap">
-              {sel.status === "scheduled" && <button className="btn" onClick={() => { const id = sel.id; update((d) => checkIn(d, id)); setSel({ ...sel, status: "checked-in" }); toast(`Checked in${data.kind === "insurance" ? ", copay collected" : ""}`); }}>Check in</button>}
+              {sel.status === "scheduled" && <button className="btn" onClick={() => { const id = sel.id; const due = copayDue(data, id); update((d) => { checkIn(d, id); }); setSel({ ...sel, status: "checked-in" }); toast(checkedInText(pt(sel.patientId).name, due), { label: "Undo", run: () => { update((d) => undoCheckIn(d, id)); setSel((s) => (s && s.id === id ? { ...s, status: "scheduled" } : s)); } }); }}>Check in</button>}
               {sel.status === "checked-in" && <button className="btn" onClick={() => { setRoomingFor(sel); setSel(null); }}>Room patient</button>}
               {(sel.status === "in-room" || sel.status === "checked-in" || sel.status === "scheduled") && (sel.video ? <Link className="btn cta" href={`/video/${sel.id}`}><Icon name="video" /> Start video visit</Link> : <Link className="btn cta" href={`/visit/${sel.id}`}><Icon name="mic" /> Start visit</Link>)}
               {sel.status === "scheduled" && <button className="btn" onClick={() => { setStatus(sel, "no-show"); toast("Marked no-show. Arrow will text a reschedule link."); }}>No-show</button>}

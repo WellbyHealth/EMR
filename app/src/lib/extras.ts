@@ -6,6 +6,7 @@ import type {
   StaffMember, StockLot, StockUse, TimeEntry,
 } from "./types";
 import { addCampaignData } from "./campaigns";
+import { addLeads } from "./leads";
 import { addFinanceConnections } from "./finconnect";
 
 const DAY = 86400000;
@@ -91,6 +92,7 @@ export const apptLocation = (d: PracticeData, providerId: string) => d.providers
 
 export function addExtras(d: PracticeData): PracticeData {
   addLocations(d);
+  addLeads(d);
   const r = rng(`${d.specialty}:extras`);
   const pick = <T,>(a: T[]) => a[Math.floor(r() * a.length)];
   const int = (a: number, b: number) => a + Math.floor(r() * (b - a + 1));
@@ -102,7 +104,8 @@ export function addExtras(d: PracticeData): PracticeData {
   if (!d.appointments.some((a) => a.video)) {
     d.appointments.forEach((a) => { if (/telehealth|video/i.test(a.type)) a.video = true; });
     const later = d.appointments.filter((a) => a.status === "scheduled" && new Date(a.start).getTime() > Date.now() && new Date(a.start).toDateString() === new Date().toDateString());
-    const v = later.find((a) => /follow|check|consult|recheck|post/i.test(a.type)) ?? later[0];
+    // Never a surgery: a surgery center has no visit type that can happen over video.
+    const v = later.find((a) => /follow|check|consult|recheck|post/i.test(a.type)) ?? (d.asc ? undefined : later[0]);
     if (v) v.video = true;
   }
 

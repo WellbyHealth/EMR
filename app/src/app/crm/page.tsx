@@ -14,6 +14,8 @@ import {
 import { BarList } from "@/components/charts";
 import { Avatar, Drawer, EmptyState, Kpi, LiveTag, PageHead, channelLabel, label } from "@/components/ui";
 import { Icon } from "@/components/Icon";
+import { useQuery } from "@/lib/useQuery";
+import { LeadsView } from "./Leads";
 
 const TYPE_ICON: Record<CampaignType, string> = { winback: "heart", recall: "clock", launch: "spark", review: "flag", seasonal: "today", custom: "send" };
 const STATUS_TONE: Record<Campaign["status"], string> = { sent: "ok", scheduled: "peri", active: "teal", draft: "" };
@@ -40,6 +42,9 @@ export default function Crm() {
   const who = data.kind === "vet" ? "pets" : data.specialty === "med-spa" ? "clients" : "patients";
 
   const start = (t: CampaignType, seg?: string) => setOpen({ type: t, segment: seg });
+  const [tab, setTab] = useState<"leads" | "campaigns">("leads");
+  const qTab = useQuery("tab");
+  useEffect(() => { if (qTab === "campaigns" || qTab === "leads") setTab(qTab); }, [qTab]);
 
   // Scheduled campaigns go out once their time comes (simulated, while the page is open or the next time it opens).
   const due = data.campaigns.filter((c) => c.status === "scheduled" && c.sendAt && new Date(c.sendAt).getTime() <= Date.now()).map((c) => c.id).join();
@@ -58,9 +63,11 @@ export default function Crm() {
 
   return (
     <div className="page stack s16">
-      <PageHead title="Growth and marketing" sub="Run text and email campaigns that bring people back: pick who, write it with AI, schedule it, and see the visits and revenue it brings in. Consent, opt-outs and quiet hours are enforced for you.">
-        <button className="btn cta" onClick={() => start("custom")}>New campaign</button>
+      <PageHead title="Growth" sub="Every lead answered in a minute, then worked by text and email campaigns until they book. See who became a patient and the revenue each campaign brought in. Consent, opt-outs and quiet hours are enforced for you.">
+        <div className="seg" role="tablist" aria-label="Growth"><button role="tab" aria-selected={tab === "leads"} className={tab === "leads" ? "on" : ""} onClick={() => setTab("leads")}>Leads</button><button role="tab" aria-selected={tab === "campaigns"} className={tab === "campaigns" ? "on" : ""} onClick={() => setTab("campaigns")}>Campaigns</button></div>
+        {tab === "campaigns" && <button className="btn cta" onClick={() => start("custom")}>New campaign</button>}
       </PageHead>
+      {tab === "leads" ? <LeadsView who={who} onPatientCampaigns={() => setTab("campaigns")} /> : <>
       <div className="grid g4">
         <Kpi label="Booked from campaigns" value={String(booked)} delta="Last 30 days" up />
         <Kpi label="Campaign revenue" value={money(rev)} delta={`Visits booked within ${ATTRIBUTION_DAYS} days of a message`} up />
@@ -174,6 +181,8 @@ export default function Crm() {
           <p className="tiny muted" style={{ marginTop: 10 }}>Dark bars are bookings made by AI agents and campaigns.</p>
         </div>
       </div>
+
+      </>}
 
       {open && <CampaignDrawer init={open} onClose={() => setOpen(null)} onSave={(c, how, reviewUrl) => {
         let msg = "Campaign saved";
@@ -407,3 +416,4 @@ function Results({ c, data }: { c: Campaign; data: PracticeData }) {
     </div>
   );
 }
+

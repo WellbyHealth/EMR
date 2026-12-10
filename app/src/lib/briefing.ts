@@ -58,9 +58,9 @@ export function needsYou(d: PracticeData) {
   const unread = d.threads.filter((t) => t.status === "open" && t.unread);
   if (unread.length) items.push({ id: "unread", text: `Review ${plural(unread.length, "unread message")}`, module: "Inbox", href: "/inbox" });
   const denied = d.claims.filter((c) => c.status === "denied").length;
-  if (denied) items.push({ id: "denied", text: `${plural(denied, "denied claim")} ${denied === 1 ? "has an" : "have"} AI fix${denied === 1 ? "" : "es"} ready`, module: "RCM", href: "/rcm" });
+  if (denied) items.push({ id: "denied", text: `${plural(denied, "denied claim")} ${denied === 1 ? "has an" : "have"} AI fix${denied === 1 ? "" : "es"} ready`, module: "Billing", href: "/rcm" });
   const ready = d.claims.filter((c) => c.status === "ready").length;
-  if (ready) items.push({ id: "ready", text: `Submit ${plural(ready, "clean claim")}`, module: "RCM", href: "/rcm" });
+  if (ready) items.push({ id: "ready", text: `Submit ${plural(ready, "clean claim")}`, module: "Billing", href: "/rcm" });
   const bills = d.bills.filter((b) => b.status === "needs approval").length;
   if (bills) items.push({ id: "bills", text: `Approve ${plural(bills, "bill")}`, module: "Finance", href: "/finance" });
   const rx = d.prescriptions.filter((p) => p.status === "draft").length;

@@ -1,6 +1,6 @@
 {
 "/": [
-"cef08e0b26d9fb9e",
+"1572ef85a80fe470",
 "2026-12-10"
 ],
 "/blog": [
@@ -180,7 +180,7 @@
 "2026-12-09"
 ],
 "/features": [
-"ca3dd6fa790c698f",
+"b96a218e401f467d",
 "2026-12-10"
 ],
 "/integrations": [
@@ -188,11 +188,11 @@
 "2026-12-09"
 ],
 "/platform": [
-"84a2b9c110a3c400",
+"308ab7448c0027e1",
 "2026-12-10"
 ],
 "/platform/ai-assistant": [
-"242d49d852d08b2a",
+"55d4085d9c866153",
 "2026-12-10"
 ],
 "/platform/ai-receptionist": [
@@ -200,19 +200,19 @@
 "2026-12-10"
 ],
 "/platform/crm": [
-"21c374949420d730",
+"db57d7d91e3c668a",
 "2026-12-10"
 ],
 "/platform/dispensing": [
-"18e564145b16ffc4",
+"0fa94b1e054a74b3",
 "2026-12-10"
 ],
 "/platform/ehr": [
-"c56eac3deb1419c7",
+"7c2352277df7776a",
 "2026-12-10"
 ],
 "/platform/finance": [
-"74d0a3a807efb7b1",
+"9f5d905f694e39d7",
 "2026-12-10"
 ],
 "/platform/payments": [
@@ -220,7 +220,7 @@
 "2026-12-10"
 ],
 "/platform/rcm": [
-"2f0444707a3dbfee",
+"52f4d6038d2c1fad",
 "2026-12-10"
 ],
 "/pricing": [
@@ -228,8 +228,8 @@
 "2026-12-09"
 ],
 "/releases": [
-"1469ce9a4c442c82",
-"2026-12-02"
+"9e1cbecd10d6d0cd",
+"2026-12-10"
 ],
 "/replace-your-stack": [
 "5b2eefd25542872a",
@@ -244,8 +244,8 @@
 "2026-12-09"
 ],
 "/specialties": [
-"2ef3c96108c3c9fd",
-"2026-12-09"
+"4fc0894e2cd0ab28",
+"2026-12-10"
 ],
 "/specialties/acupuncture": [
 "f6e59047f7c8b5ab",
@@ -256,7 +256,7 @@
 "2026-12-10"
 ],
 "/specialties/asc": [
-"14b812953aea3400",
+"36d21edca7c55c58",
 "2026-12-10"
 ],
 "/specialties/behavioral-health": [

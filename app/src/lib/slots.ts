@@ -1,4 +1,5 @@
 import type { Appointment, PracticeData } from "./types";
+import { SPECIALTIES } from "./specialties";
 
 export interface Slot { id: string; providerId: string; start: string; minutes: number; label: string }
 
@@ -14,6 +15,8 @@ export function openSlots(d: PracticeData, from: Date, days = 1, minutes = 30, p
     const end = dow === 6 ? 13 * 60 : 17 * 60;
     for (const prov of d.providers) {
       if (providerId && prov.id !== providerId) continue;
+      // Surgeons only take cases on their block days; no open slots (for staff or the AI agents) on the other days.
+      if (!onBlock(d, prov.id, dow)) continue;
       const busy = d.appointments.filter((a) => a.providerId === prov.id && a.status !== "cancelled" && sameDay(a.start, day)).map((a) => [mins(a.start), mins(a.start) + a.minutes]);
       for (let t = 8 * 60; t + minutes <= end; t += 15) {
         if (t < 13 * 60 && t + minutes > 12 * 60) continue;
@@ -26,6 +29,12 @@ export function openSlots(d: PracticeData, from: Date, days = 1, minutes = 30, p
     }
   }
   return out.sort((a, b) => a.start.localeCompare(b.start));
+}
+
+/** True when this provider works this weekday. Only surgery centers set block days; everyone else works every open day. */
+export function onBlock(d: PracticeData, providerId: string, dow: number) {
+  const block = SPECIALTIES[d.specialty]?.blockDays?.[providerId];
+  return !block || block.includes(dow);
 }
 
 export const mins = (iso: string) => { const x = new Date(iso); return x.getHours() * 60 + x.getMinutes(); };
