@@ -224,7 +224,7 @@ def _ic(name, cls="ac-ic"):
 # word of the name, short pause), spliced in at the same level; their later cues moved with the new opener.
 # Dec 10: the functional medicine practice is now Juniper Health (Yaniv: Rootwell read as a weird name). Its opener is
 # one smooth, unedited DeeDee take (eleven_v3) read as a single quick sentence, no breaks: lift on "Health", rise on
-# "assistant", rising "this evening?". Only trimmed and level-matched to the old opener.
+# "assistant", rising "this evening?". Trimmed, EQ-matched to the tone of Anna's later lines in the same call (fuller lows, more presence, same 7 kHz top end) and level-matched.
 # FILE gives a re-recorded call a new file name, so no cache can mix it with the old recording.
 _AUD = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "website", "audio", "calls")
 CUES = {
@@ -243,7 +243,7 @@ CUES = {
     "behavioral-health-1": [0.4, 5.21, 10.51, 14.79, 17.24, 23.25, 25.14, 30.05],
 }
 
-FILE = {"functional-medicine-1": "functional-medicine-1-v4"}
+FILE = {"functional-medicine-1": "functional-medicine-1-v5"}
 
 def _mix(i, aud="call"):
     f = FILE.get(f"{aud}{i + 1}", f"{aud}{i + 1}") + ".mp3"
