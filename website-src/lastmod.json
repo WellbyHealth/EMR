@@ -180,15 +180,19 @@
 "2026-12-09"
 ],
 "/features": [
-"66262bb42e31d8da",
+"1ee8002b41680880",
 "2026-12-10"
+],
+"/features/physician-payouts": [
+"0cdd624beddcef13",
+"2026-12-02"
 ],
 "/integrations": [
 "048b290be532c246",
 "2026-12-09"
 ],
 "/platform": [
-"1041313f60d33494",
+"291cf46d857b003e",
 "2026-12-10"
 ],
 "/platform/ai-assistant": [
@@ -220,7 +224,7 @@
 "2026-12-10"
 ],
 "/platform/rcm": [
-"64645c7a4fb1eb8a",
+"d88dc43d047c164d",
 "2026-12-10"
 ],
 "/pricing": [
@@ -256,7 +260,7 @@
 "2026-12-10"
 ],
 "/specialties/asc": [
-"1c44d8eb4ec832aa",
+"5e657a61e33544b2",
 "2026-12-10"
 ],
 "/specialties/behavioral-health": [
@@ -352,7 +356,7 @@
 "2026-12-10"
 ],
 "/specialties/orthopedics": [
-"8f18d44640b10336",
+"4f9517c4dec3b681",
 "2026-12-10"
 ],
 "/specialties/pain-management": [

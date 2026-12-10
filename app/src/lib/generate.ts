@@ -1,6 +1,7 @@
 import { sampleFeed } from "./bankfeed";
 import { NAMES, PET_NAMES, SPECIALTIES } from "./specialties";
 import { buildAsc } from "./asc";
+import { buildPayouts } from "./payouts";
 import { signatureName } from "./format";
 import { traineeLine } from "./cosign";
 import { addExtras } from "./extras";
@@ -54,6 +55,13 @@ const LAB_SEEDS: Record<SpecialtyId, LabSeed[]> = {
     { test: "Basic metabolic panel", lines: [L("Glucose", "142 mg/dL", "70-99", "H"), L("Potassium", "4.1 mmol/L", "3.5-5.1"), L("Creatinine", "0.98 mg/dL", "0.6-1.2")] },
     { test: "PT/INR", lines: [L("INR", "1.1", "0.8-1.2")] },
     { test: "Endothelial cell count, left eye", lines: [] },
+  ],
+  "spine-ortho": [
+    { test: "Pre-op CBC", lines: [L("Hemoglobin", "13.8 g/dL", "12.0-16.0"), L("Platelets", "242 K/uL", "150-400")] },
+    { test: "Basic metabolic panel", lines: [L("Glucose", "118 mg/dL", "70-99", "H"), L("Creatinine", "0.94 mg/dL", "0.6-1.2"), L("Potassium", "4.2 mmol/L", "3.5-5.1")] },
+    { test: "Hemoglobin A1c (pre-op)", lines: [L("A1c", "6.4 %", "4.0-5.6", "H")] },
+    { test: "PT/INR", lines: [L("INR", "1.0", "0.8-1.2")] },
+    { test: "MRSA nasal screen", lines: [] },
   ],
 };
 
@@ -117,21 +125,22 @@ export function generate(specialty: SpecialtyId): PracticeData {
   const usedNames = new Set<string>(cfg.providers.map((x) => x.name.split(" ").slice(-1)[0]));
   // A surgery center sees far more people, mostly once or twice (one case per eye).
   const asc = specialty === "surgery-center";
+  const bigPanel = asc || specialty === "spine-ortho";
   const usedFull = new Set<string>();
-  for (let i = 0; i < (asc ? 220 : 36); i++) {
+  for (let i = 0; i < (asc ? 220 : bigPanel ? 140 : 36); i++) {
     const sex: "F" | "M" = cfg.id === "med-spa" ? (r() < 0.85 ? "F" : "M") : r() < 0.55 ? "F" : "M";
     let first = "", last = "", full = "";
     do {
       first = pick(sex === "F" ? NAMES.FIRST_F : NAMES.FIRST_M);
       last = pick(NAMES.LAST);
       full = `${first} ${last}`;
-    } while (asc ? usedFull.has(full) || usedNames.has(last) && cfg.providers.some((x) => x.name.endsWith(last)) : usedNames.has(first) || usedNames.has(last));
+    } while (bigPanel ? usedFull.has(full) || usedNames.has(last) && cfg.providers.some((x) => x.name.endsWith(last)) : usedNames.has(first) || usedNames.has(last));
     // No repeated first or last names: a real panel of 36 rarely has two Kims.
     usedNames.add(first); usedNames.add(last); usedFull.add(full);
     const sp = cfg.species ? pick(cfg.species) : undefined;
     const petName = isVet ? PET_NAMES[i % PET_NAMES.length] : "";
     const name = isVet ? `${petName} ${last}` : full;
-    const age = isVet ? int(1, 14) : cfg.id === "med-spa" ? int(26, 62) : asc ? int(56, 89) : int(19, 81);
+    const age = isVet ? int(1, 14) : cfg.id === "med-spa" ? int(26, 62) : asc ? int(56, 89) : bigPanel ? int(28, 82) : int(19, 81);
     const nProb = int(1, 3);
     const problems = [...cfg.diagnoses].sort(() => r() - 0.5).slice(0, nProb);
     const status: Patient["status"] = i < 4 ? "new" : r() < 0.2 ? "lapsed" : "active";
@@ -286,7 +295,7 @@ export function generate(specialty: SpecialtyId): PracticeData {
   }
   if (upcomingToday[1] && !asc) upcomingToday[1].patientId = "pt1";
   if (upcomingToday[2] && !asc) { upcomingToday[2].patientId = "pt6"; upcomingToday[2].source = "Partner AI assistant"; }
-  const HERO: Record<SpecialtyId, RegExp> = { "primary-care": /diabetes|hypertension/i, dermatology: /acne|rosacea/i, "med-spa": /glabellar|photodamage/i, "functional-medicine": /iron|vitamin d|fatigue/i, veterinary: /otitis|atopic/i, "surgery-center": /nuclear cataract, right|diabetes|hypertension/i };
+  const HERO: Record<SpecialtyId, RegExp> = { "primary-care": /diabetes|hypertension/i, dermatology: /acne|rosacea/i, "med-spa": /glabellar|photodamage/i, "functional-medicine": /iron|vitamin d|fatigue/i, veterinary: /otitis|atopic/i, "surgery-center": /nuclear cataract, right|diabetes|hypertension/i, "spine-ortho": /stenosis|hypertension/i };
   const hero = patients.find((x) => x.id === "pt5");
   if (hero) {
     hero.problems = cfg.diagnoses.filter((d) => HERO[specialty].test(d.label)).slice(0, 3);
@@ -547,6 +556,7 @@ export function generate(specialty: SpecialtyId): PracticeData {
     threads, claims, payments, campaigns, prescriptions, labs, orders, bills, accounts, spend, tasks, activity,
   };
   if (specialty === "surgery-center") out.asc = buildAsc(out, r);
+  if (specialty === "spine-ortho") out.payouts = buildPayouts(out);
   out.bankTxns = sampleFeed(out);
   return addExtras(out);
 }

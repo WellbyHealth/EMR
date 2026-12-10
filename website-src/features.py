@@ -76,6 +76,7 @@ GROUPS = [
   ("denials", "Denials and appeals", "Each denial sorted by reason, with a suggested fix and an appeal letter drafted for you to send.", "denials", "/platform/rcm"),
   ("prior-auth", "Prior authorization", "Visits that need payer approval are flagged on the claims board and tracked until the auth is sent.", "pa", "/platform/rcm"),
   ("superbills", "Superbills", "Itemized receipts that out-of-network patients can send to their insurer.", "superbill", "/platform/rcm"),
+  ("physician-payouts", "Physician payouts", "For surgical groups: each surgeon, anesthesiologist and surgery center owner paid from what was collected, per patient and CPT, under their own contract. Primary and assistant splits, IDR cases, salary draws and expenses, with the formula on every line. Imports from your current EMR and biller.", "split", "/features/physician-payouts"),
  ]),
  ("operations", "Running the practice", "The business side, on the same record as the visits and the money.",
   ("lap", "team"), None, [
@@ -136,6 +137,7 @@ MENU = {
  "denials": "Sorted by reason, appeals drafted",
  "prior-auth": "Flagged and tracked until sent",
  "superbills": "Receipts for out-of-network patients",
+ "physician-payouts": "Surgeon pay by patient and CPT",
  "briefing": "Today's schedule, balances and risks",
  "tasks": "Unsigned notes, results and approvals",
  "reports": "Revenue, collections and payer mix, live",
@@ -163,7 +165,7 @@ MENU_TOP = {
  "front-desk": ["ai-receptionist", "inbox", "scheduling", "intake", "eligibility"],
  "clinical": ["scribe", "chart", "e-prescribing", "labs", "video-visits"],
  "engagement": ["patient-links", "care-plans", "recalls", "ccm", "drafted-replies"],
- "revenue": ["payments", "claims", "denials", "coding", "memberships"],
+ "revenue": ["payments", "claims", "denials", "coding", "physician-payouts"],
  "operations": ["briefing", "reports", "bills", "inventory", "setup"],
 }
 

@@ -11,6 +11,7 @@ The working ARIYA platform prototype: one app for the whole practice. Runs entir
 - **Growth & CRM**: text and email campaigns (win-back, recall, new service, review request, seasonal) built on smart audiences from the chart, schedule and payments; AI-written copy; send now, schedule, or keep always on; consent, STOP and unsubscribe opt-outs, quiet hours and a 14-day frequency cap enforced; results down to the visits booked and revenue. Sending is simulated until a texting and email provider is connected (`src/lib/campaigns.ts`)
 - **Rx & dispensary**: e-prescribing with safety checks, product recommendations, autoship
 - **Finance**: bank accounts, payroll from the payroll provider, card spend from card programs, bills (AP) with PO matching, purchasing, and a P&L with payroll and cards broken out
+- **Physician payouts** (surgical groups; sample: Spine and orthopedic surgery): per-physician contracts and 14 formulas, pooled primary/assistant and IDR splits, salary draw with carry-forward, expenses owed back, the surgery / anesthesia / ASC facility split, month close with sign-offs, statements with an audit trail, and CSV, Excel and 835 imports so it runs beside another EMR. Code: `src/lib/payouts.ts`, `src/app/payouts`
 - **Ask ARIYA** (⌘J): chat over all practice data
 - **Integrations**: what is simulated today and what each piece needs to go live
 
