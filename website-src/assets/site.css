@@ -5908,3 +5908,10 @@ html.vha .vh-p{display:block}
 .ac-org{display:flex;align-items:center;justify-content:center;gap:7px;margin:4px 0 10px;font-size:12px;color:var(--ariya-mute)}
 .ac-org b{font-weight:600;color:#1A2035}.ac-org span::before{content:"·";margin-right:7px}
 .ac-omk{width:22px;height:22px;border-radius:5px}
+/* /dental-groups: the three questions groups ask first (Dec 10). */
+.dg-qs-sec{padding-top:56px}
+.dg-qs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.dg-q{padding:24px 24px 22px;border-radius:16px;background:var(--ariya-tint,#EEF2FE)}
+.dg-q b{display:block;margin:0 0 8px;font-size:17px;line-height:1.35;font-weight:600;color:#1A2035}
+.dg-q p{margin:0;font-size:15px;line-height:1.55;color:#4A5068}
+@media (max-width:900px){.dg-qs{grid-template-columns:minmax(0,1fr)}.dg-qs-sec{padding-top:32px}}
