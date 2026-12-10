@@ -4889,16 +4889,17 @@ margin:0 calc(-1 * var(--hq-pad));padding:2px var(--hq-pad) 6px}
 .hb-ph{right:8px;bottom:10px;width:clamp(64px,18%,140px)}
 }
 @media (prefers-reduced-motion:reduce){.hb-t,.hb-ti,.vd-r{transition:none}.vd-gs.rise .vd-g{opacity:1;transform:none;transition:none}}
-.cm{display:flex;align-items:center;flex-wrap:wrap;gap:6px 14px;margin:22px 0 0}
-.cm-k{font-size:13px;font-weight:500;letter-spacing:-.005em;color:#5A6275}
-.cm-chip{display:inline-flex;align-items:center;max-width:100%;box-sizing:border-box;border-radius:10px;background:#fff;box-shadow:0 0 0 1px rgba(20,24,38,.08)}.cm-chip img{display:block;flex:none}
-.cm-dark .cm-k{color:var(--ariya-on-ink-2)}
-.cm-dark .cm-chip{box-shadow:none}
-.cm-c{justify-content:center}
-.pc-trust .cm{margin:0}
-.cm-fig{margin:28px 0;padding:20px 22px;border-radius:18px;background:#F4F6FB}
-.cm-fig .cm{margin:0}
-.cm-fig figcaption{margin:10px 0 0;font-size:14px;line-height:1.5;color:#5A6275}
+.paycards{display:flex;align-items:center;flex-wrap:wrap;gap:6px 14px;margin:22px 0 0;max-width:100%}
+.paycards-k{font-size:13px;font-weight:500;letter-spacing:-.005em;color:#5A6275}
+.paycards-chip{display:inline-flex;align-items:center;max-width:100%;min-width:0;box-sizing:border-box;border-radius:10px;background:#fff;box-shadow:0 0 0 1px rgba(20,24,38,.08)}
+.paycards-chip img{display:block;flex:0 1 auto;min-width:0;height:auto}
+.paycards-dark .paycards-k{color:var(--ariya-on-ink-2)}
+.paycards-dark .paycards-chip{box-shadow:none}
+.paycards-c{justify-content:center}
+.pc-trust li:has(.paycards){max-width:100%;min-width:0}.pc-trust .paycards{margin:0;min-width:0}
+.paycards-fig{margin:28px 0;padding:20px 22px;border-radius:18px;background:#F4F6FB}
+.paycards-fig .paycards{margin:0}
+.paycards-fig figcaption{margin:10px 0 0;font-size:14px;line-height:1.5;color:#5A6275}
 .lp-vs{padding-top:clamp(64px,7vw,112px)}
 @media (min-width:901px){.lp-vs .vs-head.hq-top{grid-template-columns:minmax(0,1.75fr) minmax(300px,1fr);align-items:end}}
 .vd-stats{align-content:start;padding-top:clamp(32px,4vw,64px)}

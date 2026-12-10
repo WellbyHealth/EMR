@@ -482,7 +482,7 @@ body=f"""
 <li><b>Payment links by text.</b> A secure checkout page the patient opens on their phone, with nothing to log in to.</li>
 <li><b>Memberships and packages</b> for cash-pay services, billed on schedule.</li>
 </ul>
-<figure class="cm-fig">{cards.row("")}<figcaption>Arrow takes every major card through Stripe: in person with Tap to Pay, from a card on file, or from a payment link.</figcaption></figure>
+<figure class="paycards-fig">{cards.row("")}<figcaption>Arrow takes every major card through Stripe: in person with Tap to Pay, from a card on file, or from a payment link.</figcaption></figure>
 
 <h2>What to look for in a healthcare payment system</h2>
 <p>Stripe's guide ends with the features a healthcare payment system should have. We'd put them in this order for a small or mid-sized practice:</p>
