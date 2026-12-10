@@ -1,6 +1,6 @@
 .bk{--bk-blue:#3E5BD8;--bk-blue2:#5B7BF0;--bk-ink:#1A2035;--bk-ink2:#4A5068;--bk-mute:#666B7E;--bk-line:#D9DCE8;--bk-bad:#A8321F;
 position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:24px;color-scheme:light;
-font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Helvetica Neue",Inter,"Segoe UI",sans-serif;color:var(--bk-ink);letter-spacing:-.01em}
+font-family:var(--apl,-apple-system,BlinkMacSystemFont),"SF Pro Text","SF Pro Display",Inter,"Helvetica Neue","Segoe UI",sans-serif;color:var(--bk-ink);letter-spacing:-.01em}
 .bk-scrim{position:absolute;inset:0;background:rgba(26,32,53,.42);-webkit-backdrop-filter:blur(6px) saturate(1.1);backdrop-filter:blur(6px) saturate(1.1);opacity:0;transition:opacity .22s ease}
 .bk-card{position:relative;display:grid;grid-template-columns:300px 1fr;grid-template-rows:minmax(0,1fr);width:min(980px,100%);max-height:min(760px,calc(100dvh - 48px));background:#fff;border-radius:22px;overflow:hidden;
 box-shadow:0 30px 80px -20px rgba(26,32,53,.45),0 0 0 1px rgba(26,32,53,.06);opacity:0;transform:translateY(12px) scale(.985);transition:opacity .24s ease,transform .32s cubic-bezier(.2,.8,.2,1)}

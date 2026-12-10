@@ -4,7 +4,7 @@
    Scale (Mac / iPhone): display 56-64/40, title 44/30, subhead 24/20, lead 19/17, body 17/16, UI 14, eyebrow 13, fine 12.
    Weights: 400, 500, 600. Spacing: 8, 16, 24, 32, 48, 64, 96, 128. Radii: 8, 12, 16, full. */
 :root{
-  --font:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display",Inter,system-ui,"Segoe UI",sans-serif;
+  --font:var(--apl,-apple-system,BlinkMacSystemFont),"SF Pro Text","SF Pro Display",Inter,system-ui,"Segoe UI",sans-serif;
   --t-display:clamp(40px,4.6vw,64px);
   --t-hero:clamp(36px,3.9vw,56px);
   --t-title:clamp(30px,3vw,44px);
