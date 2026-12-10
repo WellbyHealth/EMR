@@ -3,13 +3,13 @@
    Replaces the four theme layers that used to be stacked in globals.css. */
 :root {
   /* type scale: dense on desktop, comfortable on touch (see the media query below) */
-  --fs-xs: 11px;    /* chip labels, table meta */
-  --fs-sm: 12px;    /* secondary text, timestamps */
-  --fs-base: 13px;  /* body, tables, forms */
-  --fs-md: 14px;    /* note editor, message bodies, buttons */
-  --fs-lg: 16px;    /* section titles */
-  --fs-xl: 20px;    /* page title, patient name */
-  --fs-2xl: 24px;   /* KPI values */
+  --fs-xs: 12px;    /* chip labels, table meta */
+  --fs-sm: 13px;    /* secondary text, timestamps */
+  --fs-base: 14px;  /* body, tables, forms */
+  --fs-md: 15px;    /* note editor, message bodies, buttons */
+  --fs-lg: 17px;    /* section titles */
+  --fs-xl: 24px;    /* page title, patient name */
+  --fs-2xl: 26px;   /* KPI values */
   --fs-3xl: 28px;   /* display numbers */
   --lh: 1.5;
 
@@ -73,5 +73,5 @@
 
 /* Touch screens get a roomier scale; desktops stay dense. */
 @media (max-width: 1023px), (pointer: coarse) {
-  :root { --fs-xs: 12px; --fs-sm: 13px; --fs-base: 15px; --fs-md: 16px; --fs-lg: 17px; --fs-xl: 22px; --fs-2xl: 26px; --fs-3xl: 30px }
+  :root { --fs-xs: 12px; --fs-sm: 14px; --fs-base: 16px; --fs-md: 17px; --fs-lg: 20px; --fs-xl: 24px; --fs-2xl: 28px; --fs-3xl: 34px }
 }
