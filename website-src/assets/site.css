@@ -4861,6 +4861,8 @@ main .lbtn:hover,main .btn-cta:hover,.btn-cta:hover,.lbtn:hover,.fb-blue:hover{b
 .hm-m.on{opacity:1}
 .hm-m img{display:block;width:100%;height:100%;object-fit:contain}
 /* pinned and scroll-driven (wide screens) */
+/* While the layout swaps under the full-screen film (site.js), nothing animates. */
+.hm-nt,.hm-nt *{transition:none!important}
 .hmj .hq-stage{height:calc(var(--hh,640px) + var(--n,9) * var(--step,360px))}
 /* Pinned, the tour fills the screen under the header and sits centred in it (Yaniv, Dec 9: "should fill the screen or be centered"). */
 .hmj .hm{position:sticky;top:var(--hdr,72px);box-sizing:border-box;height:var(--fill,640px);padding:32px 0;align-content:center;align-items:start}

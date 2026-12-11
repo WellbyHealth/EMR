@@ -64,19 +64,19 @@ def hero():
 
 
 # The film (Dec 11, Yaniv: "as you scroll turns into a video, then you can click around in this menu" and "you click play
-# then after the video you can click through everything"). The 46-second product tour, recorded from the app, sits in the
+# then after the video you can click through everything"). The one-minute product tour, recorded from the app, sits in the
 # tour's app window over the module screens. On wide screens the first stretch of scrolling zooms the window up to fill
 # the screen with the video playing (muted, looping), then it settles back and the module tour runs as before. "Play
 # with sound" restarts it with the voiceover; when it ends, or a module is picked, the window shows the modules. Reduced
 # motion: no zoom and no autoplay, just the still with the play button.
-FILM_V = "20261211"
+FILM_V = "20261211b"
 def film():
     v = "/img/video/arrow-tour"
     play = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.5v9l7.5-4.5z"/></svg>'
     return (f'<div class="hm-v on" data-hv><video class="hm-vid" muted loop playsinline preload="metadata" poster="{v}-poster.webp?v={FILM_V}" '
             f'width="1920" height="1214" aria-label="Arrow product tour: one patient, Emily Carter, from her after-hours call to her paid claim">'
             f'<source src="{v}-1080.mp4?v={FILM_V}" type="video/mp4" media="(min-width: 700px)"><source src="{v}-720.mp4?v={FILM_V}" type="video/mp4"></video>'
-            f'<button type="button" class="hm-play" data-hv-play>{play}<span>Play with sound</span><small>0:46</small></button></div>')
+            f'<button type="button" class="hm-play" data-hv-play>{play}<span>Play with sound</span><small>1:00</small></button></div>')
 
 
 # The module tour (Dec 9): three groups of three (Yaniv: "categorize those modules ... like 3x3"). Name, one line, and the
