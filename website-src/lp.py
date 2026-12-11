@@ -508,7 +508,7 @@ def home(pgrid, mess_html, n_spec, faq_html="", stack_html=""):
     # Dec 10, Yaniv: "move the see our hub thing to other pages that it's relevant on". Explore the hubs now lives on
     # /platform (under the six hubs diagram) and /features (under the hero), not on the home page.
     # Dec 9 (night), Yaniv: "Questions, move to bottom". The FAQ is the last section before the closing call to action.
-    return (hp.hero() + stack_html + hp.shared_day() + calls(pick=HOME_PICK, lang=True)
+    return (hp.hero() + stack_html + hp.shared_day() + calls(pick=HOME_PICK, lang=True, one=True)
             + built_with() + f'<section class="lp lp-fp"><div class="frame">{fp_section(sec="fp")}</div></section>'
             + oldway(mess_html) + (faq(faq_html) if faq_html else "") + close(a="santamonica"))
 
