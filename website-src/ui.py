@@ -1,12 +1,15 @@
 """Product UI mockups for Arrow, rendered as HTML. Sample data only."""
 
-def timeline(name="Maya Patel", meta="42 · Primary care · Dr. Lee", visit="Annual wellness visit", codes="99396, 36415", cash=False, vet=False):
+def timeline(name="Maya Patel", meta="42 · Primary care · Dr. Lee", visit="Annual wellness visit", codes="99396, 36415", cash=False, vet=False, dental=False):
+    # dental: Harbor Dental's cleaning, a recall text, the claim to the dental plan and the copay (Dec 10, Yaniv).
+    msg = ('"Thanks! Can you book my next cleaning?"', "Text · answered by Anna") if dental else ('"Thanks! When are my labs back?"', "Text · answered by Anna")
+    payer = "Delta Dental PPO" if dental else "Aetna"
     ini = "".join(w[0] for w in name.split()[:2])
     return f'''<div class="ui"><div class="ui-h"><div class="av">{ini}</div><div><b>{name}</b><div class="muted" style="font-size:12px">{meta}</div></div><span class="sp pill t">Balance $0</span></div>
 <ul class="tl">
 <li><span class="ic i-ai">AI</span><div><b>{visit}</b><small>Note drafted by scribe · signed</small></div><time>9:42</time></li>
-<li><span class="ic i-msg">SMS</span><div>"Thanks! When are my labs back?"<small>Text · answered by Ana</small></div><time>10:05</time></li>
-{('<li><span class="ic i-pay">$</span><div>Paid at checkout · $185.00<small>Card on file · receipt texted</small></div><time>10:06</time></li>') if (cash or vet) else (f'<li><span class="ic i-claim">CL</span><div>Claim submitted · Aetna<small>{codes} · scrubbed, no errors</small></div><time>10:06</time></li><li><span class="ic i-pay">$</span><div>Copay paid · $40.00<small>Payment link · card on file</small></div><time>10:11</time></li>')}
+<li><span class="ic i-msg">SMS</span><div>{msg[0]}<small>{msg[1]}</small></div><time>10:05</time></li>
+{('<li><span class="ic i-pay">$</span><div>Paid at checkout · $185.00<small>Card on file · receipt texted</small></div><time>10:06</time></li>') if (cash or vet) else (f'<li><span class="ic i-claim">CL</span><div>Claim submitted · {payer}<small>{codes} · scrubbed, no errors</small></div><time>10:06</time></li><li><span class="ic i-pay">$</span><div>Copay paid · $40.00<small>Payment link · card on file</small></div><time>10:11</time></li>')}{'<li><span class="ic i-msg">CAL</span><div>Next cleaning booked · Jun 15, 8:00<small>Six-month recall · confirmation texted</small></div><time>10:12</time></li>' if dental else ""}
 </ul></div>'''
 
 def scribe(lines=None, note=None, pills=None):
@@ -17,8 +20,10 @@ def scribe(lines=None, note=None, pills=None):
     return f'''<div class="ui"><div class="ui-h"><span class="ic i-ai" style="width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font-size:10px;font-weight:700">AI</span><b>Ambient scribe</b><span class="sp wave"><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
 <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)"><div class="chat" style="border-right:1px solid var(--line)">{l}</div><div class="ui-b soap">{n}<div style="margin-top:10px;display:flex;gap:6px;flex-wrap:wrap">{"".join(f'<span class="pill {c}">{x}</span>' for x, c in zip(pills or ["99214", "R53.83", "Orders queued"], ["b", "b", "g"]))}</div></div></div></div>'''
 
-def claims():
+def claims(dental=False):
     rows = [("J. Alvarez", "BCBS", "$212.00", "g", "Paid"), ("M. Chen", "Aetna", "$148.00", "b", "Submitted"), ("R. Okafor", "UHC", "$96.00", "y", "Needs info"), ("L. Brooks", "Cigna", "$310.00", "r", "Denied · appeal drafted"), ("S. Kim", "Medicare", "$184.50", "g", "Paid")]
+    if dental:  # Harbor Dental's claims, with dental plans and CDT work (Dec 10)
+        rows = [("P. Mehta", "Delta Dental", "$214.00", "g", "Paid"), ("M. Ellison", "MetLife", "$1,250.00", "b", "Submitted · X-rays attached"), ("K. Tanaka", "Cigna Dental", "$186.00", "y", "Needs perio chart"), ("A. Grant", "Guardian", "$285.00", "r", "Denied · appeal drafted"), ("H. Fischer", "Delta Dental", "$162.00", "g", "Paid")]
     tr = "".join(f'<tr><td>{a}</td><td>{b}</td><td class="n">{c}</td><td><span class="pill {d}">{e}</span></td></tr>' for a, b, c, d, e in rows)
     return f'''<div class="ui"><div class="ui-h"><b>Claims</b><span class="sp pill g">97.8% clean claim rate</span></div><table class="tbl" role="presentation"><thead><tr><th>Patient</th><th>Payer</th><th style="text-align:right">Amount</th><th>Status</th></tr></thead><tbody>{tr}</tbody></table></div>'''
 

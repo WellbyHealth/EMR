@@ -130,21 +130,48 @@ FACE = ('<ellipse cx="100" cy="112" rx="66" ry="88" class="ol"/>'
 BODY = ('<circle cx="100" cy="26" r="17" class="ol"/>'
         '<path d="M92 42h16l2 8 24 6q8 2 9 12l6 58q1 6-4 6t-6-6l-7-50-2 24 2 72q0 8-7 8t-8-8l-6-62h-2l-6 62q-1 8-8 8t-7-8l2-72-2-24-7 50q-1 6-6 6t-4-6l6-58q1-10 9-12l24-6z" class="ol"/>')
 
+# Tooth outlines (Dec 10, Yaniv: "can we use real teeth?"): each tooth drawn from the cheek side, crown and root,
+# in a 10 x 26 box with the root up (upper arch). The lower arch is the same shapes turned over. The crown carries the
+# state colour (planned, watch, done); the root stays ivory.
+TOOTH = {
+    "I": ("M1.6 13C1.4 17 1.6 22 2.2 25.4Q5 26.5 7.8 25.4C8.4 22 8.6 17 8.4 13Q5 12 1.6 13Z",
+          "M2.3 13.4C2.7 8 3.6 3 5 1.2C6.4 3 7.3 8 7.7 13.4Q5 12.6 2.3 13.4Z"),
+    "L": ("M2.2 13C2 17 2.2 21.6 2.7 25Q5 26.2 7.3 25C7.8 21.6 8 17 7.8 13Q5 12.2 2.2 13Z",
+          "M2.8 13.4C3.1 8.5 3.9 3.8 5 2.2C6.1 3.8 6.9 8.5 7.2 13.4Q5 12.7 2.8 13.4Z"),
+    "C": ("M1.8 13C1.4 17 2 21 3.2 23.6L5 26.2L6.8 23.6C8 21 8.6 17 8.2 13Q5 12 1.8 13Z",
+          "M2.4 13.4C2.8 7 3.8 1.6 5 .2C6.2 1.6 7.2 7 7.6 13.4Q5 12.6 2.4 13.4Z"),
+    "P": ("M1.6 13C1.2 17 1.4 21 2 24.2Q3.4 26.2 5 24.8Q6.6 26.2 8 24.2C8.6 21 8.8 17 8.4 13Q5 12 1.6 13Z",
+          "M2.4 13.4C2.8 8 3.6 3.6 5 2.2C6.4 3.6 7.2 8 7.6 13.4Q5 12.6 2.4 13.4Z"),
+    "M": ("M.7 14C.3 18 .5 21.5 1.1 24Q2.5 26.2 3.8 24.8Q5 26.4 6.2 24.8Q7.5 26.2 8.9 24C9.5 21.5 9.7 18 9.3 14Q5 12.6 .7 14Z",
+          "M1.4 14.2C1.2 9 1.6 5 2.6 3C3.6 5 4.2 8.5 5 10.4C5.8 8.5 6.4 5 7.4 3C8.4 5 8.8 9 8.6 14.2Q5 13 1.4 14.2Z"),
+}
+def _kind(n):
+    """Tooth type by Universal number: molars, premolars, canines, incisors."""
+    p = n if n <= 16 else 33 - n   # the tooth's place from the patient's right, 1-16
+    if p in (1, 2, 3, 14, 15, 16): return "M"
+    if p in (4, 5, 12, 13): return "P"
+    if p in (6, 11): return "C"
+    if n > 16: return "L"           # lower incisors are all narrow
+    return "I" if p in (8, 9) else "L"
+
 def _teeth(states):
-    """Adult chart, teeth 1-32. states: {num: tone}."""
+    """Adult chart, teeth 1-32 (Universal numbering), upper arch on top with roots up, lower arch below with roots down."""
     out = ""
     for row, nums in ((0, range(1, 17)), (1, range(32, 16, -1))):
         for i, n in enumerate(nums):
-            x, yy = 6 + i * 12, 4 + row * 44
+            x = 4 + i * 12
+            crown, root = TOOTH[_kind(n)]
             t = states.get(n, "")
-            out += f'<rect x="{x}" y="{yy}" width="10" height="16" rx="3.5" class="th k-{t}"/><text x="{x+5}" y="{yy + (25 if row == 0 else -4)}" text-anchor="middle">{n}</text>'
+            tf = f"translate({x} 2)" if row == 0 else f"translate({x} 82) scale(1 -1)"
+            out += f'<g transform="{tf}"><path d="{root}" class="rt"/><path d="{crown}" class="th k-{t}"/></g>'
+            out += f'<text x="{x+5}" y="{37 if row == 0 else 50}" text-anchor="middle">{n}</text>'
     return out
 
 def b_map(kind, pts, rows, head, foot="", title="Injection map"):
     """Diagram with numbered points beside a site table. kind: face | teeth.
     pts: face -> [(x, y)]; teeth -> {tooth: tone}. rows: table rows (site, detail, amount)."""
     if kind == "teeth":
-        svg = f'<svg class="sj-dia teeth" viewBox="0 0 200 66" aria-hidden="true">{_teeth(pts)}</svg>'
+        svg = f'<svg class="sj-dia teeth" viewBox="0 0 200 84" aria-hidden="true">{_teeth(pts)}</svg>'
     else:
         dots = "".join(f'<circle cx="{p[0]}" cy="{p[1]}" r="4.2" class="pt{" k-" + p[2] if len(p) > 2 else ""}"/>' for p in pts)
         svg = f'<svg class="sj-dia" viewBox="0 0 200 220" aria-hidden="true">{BODY if kind == "body" else FACE}{dots}</svg>'

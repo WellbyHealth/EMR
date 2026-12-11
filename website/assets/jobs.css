@@ -119,9 +119,9 @@
 .sj-dia .ft{fill:none;stroke:#C9AE9E;stroke-width:1.4;stroke-linecap:round}.sj-dia .ft.d{stroke-dasharray:2 4}
 .sj-dia .pt{fill:#3E5BD8;stroke:#fff;stroke-width:1.6}.sj-dia .pt.k-bad{fill:#E5484D}.sj-dia .pt.k-warn{fill:#E9A23B}.sj-dia .pt.k-ok{fill:#2DB36F}
 .sj-dia.teeth{max-height:none;padding:2px 0 6px}
-.sj-dia.teeth .th{fill:#fff;stroke:#C7CCD8;stroke-width:1}
+.sj-dia.teeth .th{fill:#fff;stroke:#B9C0CE;stroke-width:.7;stroke-linejoin:round}.sj-dia.teeth .rt{fill:#F5EFE6;stroke:#D6CCBE;stroke-width:.6;stroke-linejoin:round}
 .sj-dia.teeth .th.k-plan{fill:#FDE7E4;stroke:#E5484D}.sj-dia.teeth .th.k-done{fill:#DDF3E6;stroke:#2DB36F}.sj-dia.teeth .th.k-watch{fill:#FBEBD3;stroke:#E9A23B}
-.sj-dia.teeth text{display:inline;font-size:6.5px;fill:#8A8FA0}
+.sj-dia.teeth text{display:inline;font-size:5.4px;fill:#8A8FA0;font-variant-numeric:tabular-nums}
 @media (max-width:1100px){.sj-side{display:none}.sj-app{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:900px){
 .sj-head{margin-bottom:28px}

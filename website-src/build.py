@@ -92,57 +92,52 @@ def dot(slug):
 
 # ------------------------------------------------------------------ chrome
 def header():
-    """Header and dropdowns, laid out like the study (lupa-study/DESIGN-STYLE-DIFF.md section 1):
-    two link columns under an eyebrow, and a 440px feature column with one card."""
-    from devices import screen_img
-    def items(rows):
-        return "".join(f'<a class="dd-i" href="{u}"><b>{E(n)}</b><span>{E(d)}</span></a>' for n, d, u in rows)
-    def col(eyebrow, rows):
-        return f'<div class="dd-c"><p class="dd-e">{E(eyebrow) if eyebrow else "&nbsp;"}</p>{items(rows)}</div>'
-    def feat(media, title, desc, btn, href):
-        return (f'<div class="dd-f"><div class="dd-card"><div class="dd-m">{media}</div><div class="dd-tx"><b>{E(title)}</b><span>{E(desc)}</span>'
-                f'<a class="dd-b" href="{href}">{E(btn)}<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 4l4 4-4 4"/></svg></a></div></div></div>')
-    def mega(mid, cols, f):
-        return f'<div class="mega" id="{mid}"><div class="dd">{cols}{f}</div></div>'
-    cats = [(c["name"], c["short"], f'/platform/{c["slug"]}') for c in CATEGORIES]
-    ask = ('<div class="dd-ask" aria-hidden="true"><p class="q">Who still needs a reminder for tomorrow?</p>'
-           '<p class="a"><i>a</i><span>3 patients haven’t confirmed. I drafted reminder texts for Josephine Rossi, Farah Bauer and Tamara Diaz.</span></p></div>')
-    cats.insert(3, ("AI receptionist", "Answers calls and books visits, nights and weekends too", "/platform/ai-receptionist"))
-    cats.insert(2, ("Patient payments", "Copays, cards on file and payment links, on Stripe", "/platform/payments"))
-    plat = mega("m-plat", col("Products", cats[:4]) + col("", cats[4:]),
-                feat(ask, "Ask Anna", "Ask about your schedule, claims or inbox in plain words.", "See the assistant", "/platform/ai-assistant"))
-    sp = {s["slug"]: s["name"] for s in SPECIALTIES}
-    med = [("primary-care", "Chronic care, refills and care gaps"), ("dermatology", "Photos, procedures and cosmetic checkout"),
-           ("pediatrics", "Well visits, vaccines and family accounts"), ("behavioral-health", "Therapy notes, telehealth and recurring visits"),
-           ("dental", "Treatment plans, hygiene recalls and financing"), ("asc", "Case board, preference cards and facility claims")]
-    cash = [("functional-medicine", "Protocols, labs and supplement auto-ship"), ("med-spa", "Packages, memberships and deposits"),
-            ("weight-loss", "Programs, check-ins and dispensing"), ("concierge-dpc", "Memberships billed on one chart"),
-            ("hormone-longevity", "Lab-driven dosing and memberships"), ("iv-therapy", "Drip menus, mobile visits and packages")]
-    spec = mega("m-spec", col("Medical practices", [(sp[k], d, f"/specialties/{k}") for k, d in med])
-                + col("Cash-pay clinics", [(sp[k], d, f"/specialties/{k}") for k, d in cash]),
-                feat(f'<div class="dd-shot">{screen_img("schedule", "web", "720px")}</div>', f"All {len(SPECIALTIES)} specialties",
-                     "Every specialty runs on the same chart, inbox and billing.", "See all specialties", "/specialties"))
-    res = [("Blog", "Guides for running an independent practice", "/blog"), ("Versus", "Arrow next to ModMed, athenahealth, Epic and others", "/versus"),
-           ("ROI calculator", "What one system saves your practice", "/roi"), ("Integrations", "What connects today and what is planned", "/integrations"),
-           ("Security and HIPAA", "BAA, encryption and access controls", "/security"), ("Documentation standards", "How notes follow AAMC-hosted and CMS guidelines", "/documentation-standards"), ("Company", "Who builds Arrow AI and how to reach us", "/company")]
-    resm = mega("m-res", col("Resources", res[:3]) + col("", res[3:]),
-                feat(f'<div class="dd-shot">{screen_img("inbox", "web", "720px")}</div>', "Try the interactive demo",
-                     "Click through the app with sample data. No sign-up.", "Open the demo", "/try"))
-    featm = (f'<div class="mega mega-ft" id="m-feat"><div class="dd ftm">{features.menu_columns()}'
-             f'<p class="ftm-all"><a href="/features">See all {features.COUNT} features<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 4l4 4-4 4"/></svg></a>'
-             f'<a class="ftm-try" href="/try">Try the interactive demo<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 4l4 4-4 4"/></svg></a></p></div></div>')
+    """Dec 10 (Yaniv: "make our menu less overwhelming"): four calm menus instead of five busy ones.
+    Platform and Features merge into Product. Each menu is a small panel under its button with two short
+    groups, names first, and one footer link to the full list. Every page that left the menu is one click
+    away from that footer link or the site footer."""
+    arrow = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 4l4 4-4 4"/></svg>'
+    def group(eyebrow, rows):
+        links = "".join(f'<a class="nv-a" href="{u}"><b>{E(n)}</b>{f"<span>{E(d)}</span>" if d else ""}</a>' for n, d, u in rows)
+        return f'<div class="nv-c"><p class="nv-e">{E(eyebrow)}</p>{links}</div>'
+    def menu(mid, label, groups, foot):
+        f = "".join(f'<a href="{u}"{" class=nv-2" if k else ""}>{E(t)}{arrow}</a>' for k, (t, u) in enumerate(foot))
+        return (f'<div class="mega nv" id="{mid}" role="region" aria-label="{label}"><div class="nv-p">'
+                f'<div class="nv-g">{"".join(group(e, r) for e, r in groups)}</div><p class="nv-f">{f}</p></div></div>')
+    prod = menu("m-prod", "Product", [
+        ("Care", [("AI EHR", "Notes drafted in the room", "/platform/ehr"),
+                  ("AI receptionist", "Answers every call", "/platform/ai-receptionist"),
+                  ("Patient CRM", "Texts, recalls and campaigns", "/platform/crm"),
+                  ("Prescribing", "Prescribe and dispense", "/platform/dispensing")]),
+        ("Business", [("Revenue cycle", "Claims, denials and ERAs", "/platform/rcm"),
+                      ("Payments", "Copays and cards on file", "/platform/payments"),
+                      ("Finance", "Bills, spend and reports", "/platform/finance"),
+                      ("Ask Anna", "Your AI assistant", "/platform/ai-assistant")])],
+        [(f"All {features.COUNT} features", "/features"), ("Try the demo", "/try")])
+    sol = menu("m-sol", "Solutions", [
+        # short labels so each fits on one line; the pages keep their full names
+        ("Medical", [(n, "", f"/specialties/{k}") for n, k in (("Primary care", "primary-care"), ("Dermatology", "dermatology"),
+                     ("Pediatrics", "pediatrics"), ("Behavioral health", "behavioral-health"), ("Surgery centers", "asc"))]),
+        ("Groups and cash-pay", [("Ortho and dental groups", "", "/dental-groups")]
+                     + [(n, "", f"/specialties/{k}") for n, k in (("Med spa", "med-spa"), ("Weight loss", "weight-loss"),
+                        ("Functional medicine", "functional-medicine"), ("Concierge and DPC", "concierge-dpc"))])],
+        [(f"All {len(SPECIALTIES)} specialties", "/specialties")])
+    res = menu("m-res", "Resources", [
+        ("Learn", [("Blog", "", "/blog"), ("Arrow vs others", "", "/versus"), ("ROI calculator", "", "/roi"), ("Release notes", "", "/releases")]),
+        ("Company", [("About Arrow", "", "/company"), ("Security and HIPAA", "", "/security"), ("Integrations", "", "/integrations"), ("Contact sales", "", "/demo")])],
+        [("Try the interactive demo", "/try")])
+    btn = lambda mid, t: f'<button type="button" data-mega="{mid}" aria-expanded="false" aria-controls="{mid}">{t}</button>'
     return f'''<header class="hdr"><div class="wrap">
 <a class="logo" href="/" aria-label="{BRAND} home">{logo_html()}<span class="sr">{BRAND}</span></a>
 <nav class="nav" aria-label="Main">
-<button type="button" data-mega="m-plat" aria-expanded="false" aria-controls="m-plat">Platform</button>
-<button type="button" data-mega="m-feat" aria-expanded="false" aria-controls="m-feat">Features</button>
-<button type="button" data-mega="m-spec" aria-expanded="false" aria-controls="m-spec">Solutions</button>
+{btn("m-prod", "Product")}
+{btn("m-sol", "Solutions")}
 <a href="/pricing">Pricing</a>
-<button type="button" data-mega="m-res" aria-expanded="false" aria-controls="m-res">Resources</button>
+{btn("m-res", "Resources")}
 </nav>
 <div class="hdr-cta"><a class="signin" href="/trial">Log in</a><a class="btn btn-cta" href="/demo">Book a demo</a></div>
 <button class="burger" type="button" aria-label="Menu" aria-expanded="false"><span></span></button>
-</div>{plat}{featm}{spec}{resm}</header>'''
+</div>{prod}{sol}{res}</header>'''
 
 def footer():
     plat = "".join(f'<li><a href="/platform/{c["slug"]}">{E(c["name"])}</a></li>' for c in CATEGORIES)
@@ -416,6 +411,10 @@ def player(scenes, label="Product walkthrough", real=False, device=False, slug=N
         sc = "".join(f'<div class="scene" data-cap="{E(cap)}">{screen_img(PLAYER_SHOT[k], kind, "(max-width: 900px) 90vw, 900px")}</div>' for k, cap in scenes)
         return f'''<div class="player real{" dev" if device else ""}" aria-label="{E(label)}"><div class="screen">{sc}</div><div class="pbar"><button type="button" aria-label="Play walkthrough"></button><span class="pcap"></span><span class="ptrack"><i></i></span></div></div>'''
     def scr(k):
+        if slug == "dental" and k == "timeline":
+            return ui.timeline(name="Priya Mehta", meta="34 · Harbor Dental · Anya, hygienist", visit="Cleaning and exam", codes="D0120, D1110, D0274", dental=True)
+        if slug == "dental" and k == "claims":
+            return ui.claims(dental=True)
         if k == "scribe" and slug in SCRIBES:
             ln, nt, pl = SCRIBES[slug]
             return ui.scribe([f'"{E(x)}"' for x in ln], [(E(a), E(b)) for a, b in nt], [E(x) for x in pl])
@@ -440,6 +439,8 @@ def spec_screen(s):
     return {"Primary care": "today", "Specialty medicine": "chart", "Surgical and procedural": "schedule"}.get(s["group"], "visit")
 
 def spec_timeline(s):
+    if s["slug"] == "dental":
+        return ui.timeline(name="Priya Mehta", meta="34 · Harbor Dental · Anya, hygienist", visit="Cleaning and exam", codes="D0120, D1110, D0274", dental=True)
     pl = SCRIBES.get(s["slug"], (None, None, ["99214", "R53.83"]))[2]
     codes = ", ".join(x for x in pl if any(ch.isdigit() for ch in x) and " " not in x)
     name = "Bella (Labrador)" if s["slug"] == "veterinary" else "Maya Patel"
@@ -722,6 +723,16 @@ def spec_call(slug):
     import calls
     return calls.spec_section(slug)
 
+def spec_hero(s):
+    """The specialty hero's screen. Dental shows Harbor Dental's day by operatory, drawn like its workflow screens, so every
+    screen on the page is the same practice (Dec 10, Yaniv); the others show the real app."""
+    if s["slug"] == "dental":
+        import jobs
+        d = jobs.JOBS["dental"]; ui = next(j["ui"] for j in d["jobs"] if j["mod"] == "schedule")
+        return (f'<link rel="stylesheet" href="/assets/jobs.css?v={V("jobs.css")}"><div class="sj-stage dg-hero">{land(SPECIALTIES.index(s), eager=True)}'
+                f'<div class="sj-frame" role="img" aria-label="Harbor Dental\'s day in Arrow, by operatory, dentist and hygienist">{jobs.screen(ui, d["practice"], d["kind"], d.get("words", {}))}</div></div>')
+    return f'<div class="sx-stage sx-stage-f sx-photo">{land(SPECIALTIES.index(s), eager=True)}{screen(spec_screen(s), "(max-width: 900px) 94vw, 1100px", "win")}</div>'
+
 def specialty(s):
     rel = [x for x in SPECIALTIES if x["group"] == s["group"] and x is not s]
     cats = ["ehr", "rcm", "crm", "dispensing", "finance", "ai-assistant"]
@@ -748,12 +759,12 @@ def specialty(s):
 <h1 class="sx-h1">{E(h1)}</h1>
 <p class="sx-sub">{E(s["hero"])} The chart, billing, patient texts and prescribing share one record, so your day goes to patients.</p>
 <p class="sx-btns"><a class="lbtn" href="/demo?specialty={s["slug"]}">Book a demo{lp.ARROW}</a><a class="sx-ghost" href="/trial">Start 14-day free trial</a></p></div>
-<div class="sx-stage sx-stage-f sx-photo">{land(SPECIALTIES.index(s), eager=True)}{screen(spec_screen(s), "(max-width: 900px) 94vw, 1100px", "win")}</div></section>
+{spec_hero(s)}</section>
 {spec_jobs(s)}
 <section class="sx-sec sx-row sx-wf"><div><h2>{E(s.get("how") or "Built for how " + short + " works")}</h2><ul class="sx-list">{wf}<li>{lp.si("dollar", "ok")}<span><b>Getting paid:</b> {money}</span></li></ul>
 <p class="sx-more"><a href="/try">Try the {E(s.get("low") or s["name"].lower())} demo{lp.ARROW}</a></p></div>
 <div class="sx-tint">{player([("scribe","Your " + note + " note draft, ready to review"),("timeline","Every visit, message and payment in one timeline"),("claims" if not s["cash"] else "payment","Getting paid, automatically"),("assistant","Ask Anna about your practice")], s["name"] + " walkthrough", slug=s["slug"])}</div></section>
-{payouts_band(s["slug"])}{groups_band(s["slug"])}{rm}{spec_call(s["slug"])}{frontdesk() if s["slug"] != "veterinary" else ""}
+{payouts_band(s["slug"])}{groups_band(s["slug"])}{rm}{spec_call(s["slug"])}{frontdesk(s["slug"]) if s["slug"] != "veterinary" else ""}
 <section class="sx-sec"><div class="sx-head"><h2>Guides for {E(s["name"].lower() if s["slug"]!="ent" else s["name"])} practices</h2></div><div class="pgrid">{"".join(post_card(p) for p in spec_posts(s))}</div></section>
 <section class="sx-sec sx-faq"><h2>{E(s["name"])} software FAQ</h2><div class="faq">{spec_faq(s)}</div></section>
 <section class="sx-sec"><div class="sx-head"><h2>Related specialties</h2></div><div class="chips">{"".join(f'<a class="chip" href="/specialties/{x["slug"]}">{E(x["name"])}</a>' for x in rel)}<a class="chip more" href="/specialties">All {len(SPECIALTIES)} specialties</a></div></section>
