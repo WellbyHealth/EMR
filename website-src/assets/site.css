@@ -5844,7 +5844,6 @@ html.vha .vh-p{display:block}
   .nv-f{margin:4px 0 0;padding:0 2px;border:0;flex-direction:column;gap:0}
   .nv-f a{min-height:48px;font-size:16px}
 }
-=======
 /* /dental-groups (dental_groups.py): hero screen, pilot steps and the group price card. Dec 10. */
 .dg-hero{max-width:1180px;margin:56px auto 0;padding:56px 0 0 56px}
 .dg-pilot{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:24px;align-items:start}
@@ -5997,6 +5996,25 @@ html.vha .vh-p{display:block}
 .dg-q p{margin:0;font-size:15px;line-height:1.55;color:#4A5068}
 @media (max-width:900px){.dg-qs{grid-template-columns:minmax(0,1fr)}.dg-qs-sec{padding-top:32px}}
 
+/* Dec 11 Product menu, Ona-style list (Yaniv: "do what Ona did with the list of products, it's more calm").
+   Three quiet columns: a group name with a small count, a hairline, then each product as a name over one plain
+   sentence. No hover fills; the name turns Arrow blue. Wider gutters and more air between rows. */
+.nv-list .nv-p{padding:28px 32px 10px}
+#m-prod.nv-list .nv-g{width:690px;gap:0 36px}
+.nv-list .nv-e{display:flex;align-items:baseline;justify-content:space-between;margin:0 0 10px;padding:0 0 10px;border-bottom:1px solid rgba(26,32,53,.08);font:500 13px/18px var(--sys);letter-spacing:0;color:#1A2035}
+.nv-list .nv-e i{font:400 12px/18px var(--sys);font-style:normal;font-variant-numeric:tabular-nums;color:#9A9EAB}
+.nv-list .nv-a{min-height:44px;padding:8px 0;margin:0;border-radius:0}
+.nv-list .nv-a:hover{background:none}
+.nv-list .nv-a b{font-weight:500;font-size:15px}
+.nv-list .nv-a span{margin-top:3px;font-size:13px;line-height:1.4;color:#7A7F8F}
+.nv-list .nv-f{margin:18px -32px 0;padding:4px 32px}
+@media (max-width:920px){
+  .nv-list .nv-p{padding:4px 0 12px}
+  #m-prod.nv-list .nv-g{width:auto;gap:12px}
+  .nv-list .nv-e{margin:8px 0 0;padding:0 2px 2px;border:0;font-size:13px;color:#8A8F9C}
+  .nv-list .nv-a{min-height:48px;padding:0 2px}
+  .nv-list .nv-f{margin:4px 0 0;padding:0 2px}
+}
 /* "The chart, the claim and the conversation" focus panels (Dec 10, Yaniv: the full screens were "a bit too busy").
    One real Arrow panel per layer, on the photo (left-anchored like the old window: the stage runs past the viewport's right edge) and shown near 1:1 so its text reads at a glance. Panels
    size to the stage's height as well as its width, so a short laptop window never crops one. */

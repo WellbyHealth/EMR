@@ -97,23 +97,26 @@ def header():
     groups, names first, and one footer link to the full list. Every page that left the menu is one click
     away from that footer link or the site footer."""
     arrow = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 4l4 4-4 4"/></svg>'
-    def group(eyebrow, rows):
+    def group(eyebrow, rows, count=False):
         links = "".join(f'<a class="nv-a" href="{u}"><b>{E(n)}</b>{f"<span>{E(d)}</span>" if d else ""}</a>' for n, d, u in rows)
-        return f'<div class="nv-c"><p class="nv-e">{E(eyebrow)}</p>{links}</div>'
-    def menu(mid, label, groups, foot):
+        num = f'<i aria-hidden="true">{len(rows):02d}</i>' if count else ""
+        return f'<div class="nv-c"><p class="nv-e">{E(eyebrow)}{num}</p>{links}</div>'
+    def menu(mid, label, groups, foot, cls=""):
         f = "".join(f'<a href="{u}"{" class=nv-2" if k else ""}>{E(t)}{arrow}</a>' for k, (t, u) in enumerate(foot))
-        return (f'<div class="mega nv" id="{mid}" role="region" aria-label="{label}"><div class="nv-p">'
-                f'<div class="nv-g">{"".join(group(e, r) for e, r in groups)}</div><p class="nv-f">{f}</p></div></div>')
+        return (f'<div class="mega nv{cls}" id="{mid}" role="region" aria-label="{label}"><div class="nv-p">'
+                f'<div class="nv-g">{"".join(group(e, r, bool(cls)) for e, r in groups)}</div><p class="nv-f">{f}</p></div></div>')
+    # Dec 11 (Yaniv: "do what Ona did with the list of products"): a quiet list like a spec sheet. Three groups
+    # named by where the work happens, a small count beside each, one plain sentence per product.
     prod = menu("m-prod", "Product", [
-        ("Care", [("AI EHR", "Notes drafted in the room", "/platform/ehr"),
-                  ("AI receptionist", "Answers every call", "/platform/ai-receptionist"),
-                  ("Patient CRM", "Texts, recalls and campaigns", "/platform/crm"),
-                  ("Prescribing", "Prescribe and dispense", "/platform/dispensing")]),
-        ("Business", [("Revenue cycle", "Claims, denials and ERAs", "/platform/rcm"),
-                      ("Payments", "Copays and cards on file", "/platform/payments"),
-                      ("Finance", "Bills, spend and reports", "/platform/finance"),
-                      ("Ask Anna", "Your AI assistant", "/platform/ai-assistant")])],
-        [(f"All {features.COUNT} features", "/features"), ("Try the demo", "/try")])
+        ("Front desk", [("AI receptionist", "Answers calls and books visits.", "/platform/ai-receptionist"),
+                        ("Patient CRM", "Texts, recalls and campaigns.", "/platform/crm")]),
+        ("Clinical", [("AI EHR", "The note drafted in the room.", "/platform/ehr"),
+                      ("Prescribing", "Prescribe and dispense.", "/platform/dispensing"),
+                      ("Ask Anna", "Ask your practice anything.", "/platform/ai-assistant")]),
+        ("Revenue", [("Revenue cycle", "Claims, denials and ERAs.", "/platform/rcm"),
+                     ("Payments", "Copays and cards on file.", "/platform/payments"),
+                     ("Finance", "Bills, spend and reports.", "/platform/finance")])],
+        [(f"All {features.COUNT} features", "/features"), ("Try the demo", "/try")], cls=" nv-list")
     sol = menu("m-sol", "Solutions", [
         # short labels so each fits on one line; the pages keep their full names
         ("Medical", [(n, "", f"/specialties/{k}") for n, k in (("Primary care", "primary-care"), ("Dermatology", "dermatology"),
