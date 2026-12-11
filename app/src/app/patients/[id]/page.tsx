@@ -118,9 +118,9 @@ export default function PatientPage({ params }: { params: Promise<{ id: string }
           <div className="pt-chips">
             {p.allergies.length > 0
               ? <span className="pill bad" role="note"><Icon name="alert" size={12} /> Allergies: {p.allergies.join(", ")}</span>
-              : <span className="pill ok"><Icon name="shield" size={12} /> No known allergies</span>}
+              : <span className="small muted">No known allergies</span>}
             <DirectiveChips p={p} />
-            <span className="pill med"><Icon name="shield" size={12} /> {p.membership ?? <PayerMark payer={p.payer} size={12} />}</span>
+            <span className="small muted pt-plan">{p.membership ?? <PayerMark payer={p.payer} size={12} />}</span>
             {p.tags.map((t) => <span key={t} className="pill notec"><Icon name="tag" size={12} /> {t}</span>)}
             {!p.consentMarketing && <span className="pill warn"><Icon name="send" size={12} /> No marketing consent</span>}
             {p.consentMarketing && !!p.optOuts?.length && <span className="pill warn"><Icon name="send" size={12} /> Opted out of {p.optOuts.map((c) => (c === "sms" ? "texts" : c)).join(" and ")}</span>}
