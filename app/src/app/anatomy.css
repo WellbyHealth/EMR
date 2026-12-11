@@ -1,0 +1,131 @@
+/* Procedure charting on anatomy maps (components/Procedures.tsx, components/Anatomy.tsx).
+   Arrow's own line art on a quiet canvas; points in each product's color with the dose inside. */
+:root {
+  --an-skin: #F6F1EC; --an-line: #A9AEBC; --an-detail: #8E93A3; --an-canvas: #FBFAF8; --an-ring: #FFFFFF;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --an-skin: #2C2C2E; --an-line: #636366; --an-detail: #8E8E93; --an-canvas: #161618; --an-ring: #1C1C1E }
+}
+
+.an-new { gap: 8px; flex-wrap: nowrap }
+.an-new select.in { width: auto; max-width: 300px; min-height: var(--ctl-h-sm); padding-block: 4px }
+.an-list { list-style: none; margin: 0; padding: 0 }
+.an-list > li { padding: 0 }
+.an-li { background: none; border: 0; text-align: left; padding: 11px 10px; margin: 2px -10px; width: calc(100% + 20px); border-radius: var(--r-md); color: inherit; min-height: 44px }
+.an-li:hover { background: var(--fill-4) }
+.an-li.on { background: var(--fill-4); box-shadow: inset 3px 0 0 var(--hig-tint) }
+
+.an-sheet { padding: 0; overflow: hidden; scroll-margin-top: 64px }
+.an-head { display: flex; align-items: flex-start; gap: 12px; padding: 18px 20px 14px; border-bottom: .5px solid var(--sep) }
+.an-head h2 { font-size: var(--fs-lg); font-weight: 600; margin: 0 0 4px }
+.an-head .pill { margin-right: 4px }
+.an-body { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 0 }
+.an-mapcol { padding: 16px 20px; border-right: .5px solid var(--sep); display: flex; flex-direction: column; gap: 12px; min-width: 0 }
+.an-side { padding: 16px 20px; min-width: 0 }
+.an-sh { font-size: var(--fs-sm); font-weight: 600; color: var(--hig-mute); margin: 4px 0 8px; letter-spacing: 0 }
+.an-side .an-sh:not(:first-child) { margin-top: 18px }
+
+/* map tabs: a quiet capsule row with a count, then Add map and Patient photo */
+.an-maps, .an-maptabs { display: flex; align-items: center; gap: 6px; flex-wrap: wrap }
+.an-maps [role=tab] { border: 0; background: var(--fill-4); color: var(--hig-ink); border-radius: 999px; padding: 6px 12px; font-weight: 500; min-height: var(--ctl-h-sm) }
+.an-maps [role=tab].on { background: var(--hig-tint-soft); color: var(--hig-tint); font-weight: 600 }
+.an-maps [role=tab].on .tab-n { color: var(--hig-tint); background: transparent }
+.an-addmap { border: 0; background: transparent; color: var(--hig-tint); font-weight: 500; min-height: var(--ctl-h-sm); padding: 0 6px; cursor: pointer }
+.an-file { position: relative; overflow: hidden; cursor: pointer; color: var(--hig-tint) }
+.btn.an-file:not(.ghost) { color: inherit }
+.an-file input { position: absolute; inset: 0; opacity: 0; cursor: pointer; font-size: 0 }
+.an-file:focus-within { outline: 2px solid var(--act); outline-offset: 2px }
+
+.an-tools { display: flex; align-items: center; gap: 10px; flex-wrap: wrap }
+.an-tools select.in { flex: 1 1 200px; width: auto; min-height: var(--ctl-h-sm); padding-block: 4px }
+.an-switch { display: inline-flex; align-items: center; gap: 8px; font-weight: 500; min-height: var(--ctl-h-sm); cursor: pointer }
+.an-switch .switch input:checked + span { background: var(--hig-fill-tint) }
+
+/* stepper: − value + in one capsule, like a native stepper */
+.an-step { display: inline-flex; align-items: center; background: var(--fill-4); border-radius: 999px; height: var(--ctl-h-sm); flex: none }
+.an-step button { width: 32px; height: 100%; border: 0; background: transparent; font-size: 17px; line-height: 1; color: var(--hig-ink); border-radius: 999px }
+.an-step button:hover:not(:disabled) { background: var(--fill-3) }
+.an-step button:disabled { opacity: .35 }
+.an-step output { min-width: 56px; text-align: center; font-weight: 600; font-variant-numeric: tabular-nums }
+.an-step.sm { height: 28px }
+.an-step.sm button { width: 26px; font-size: 15px }
+.an-step.sm output { min-width: 50px; font-size: var(--fs-sm) }
+@media (pointer: coarse) { .an-step.sm { height: 36px } .an-step.sm button { width: 36px } .an-step button { width: 44px } }
+
+/* the map */
+.an-canvas { background: var(--an-canvas); border-radius: var(--r-lg); box-shadow: inset 0 0 0 .5px var(--sep); padding: 12px; display: flex; justify-content: center }
+.an-canvas svg { width: 100%; max-height: 560px; height: auto; display: block; touch-action: manipulation; -webkit-tap-highlight-color: transparent }
+.an-canvas svg.live { cursor: crosshair }
+.an-canvas.photo { padding: 0; overflow: hidden }
+.an-out > * { fill: var(--an-line); stroke: var(--an-line); stroke-width: 3; stroke-linejoin: round }
+.an-out > line { fill: none }
+.an-out > line, .an-fill-s > line { stroke-linecap: round; fill: none }
+.an-fill-s > line { stroke: var(--an-skin) }
+.an-fill > * { fill: var(--an-skin); stroke: none }
+.an-detail { fill: none; stroke: var(--an-detail); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round }
+.an-detail .an-faint, .an-faint { stroke-opacity: .55 }
+.an-detail .an-brow { stroke-width: 3.5; stroke-opacity: .8 }
+.an-detail .an-iris { fill: var(--an-detail); fill-opacity: .35; stroke: none }
+text.an-lr { font: 600 12px var(--sys); fill: var(--hig-mute) }
+.an-p { cursor: pointer }
+.an-pc { stroke: var(--an-ring); stroke-width: 2; filter: drop-shadow(0 1px 1.5px rgba(0, 0, 0, .25)) }
+.an-pv { font: 700 8.5px var(--sys); fill: #fff; pointer-events: none; font-variant-numeric: tabular-nums }
+.an-p.on .an-pc { stroke: var(--hig-ink); stroke-width: 2.5 }
+@media (prefers-reduced-motion: no-preference) {
+  .an-p .an-pc { transform-box: fill-box; transform-origin: center; animation: an-pop .28s var(--ease-spring) both }
+  @keyframes an-pop { from { transform: scale(.2); opacity: 0 } to { transform: scale(1); opacity: 1 } }
+}
+.an-region { min-height: var(--ctl-h-sm) !important; padding-block: 4px; color: var(--hig-mute) }
+.an-hint { margin: -4px 0 0 }
+
+/* point list */
+.an-pts { list-style: none; margin: 0; padding: 0; max-height: 380px; overflow: auto }
+.an-pts li { display: flex; align-items: center; gap: 8px; padding: 6px 6px; border-radius: var(--r-md) }
+.an-pts li + li { border-top: .5px solid var(--sep) }
+.an-pts li.on { background: var(--hig-tint-soft) }
+.an-pt-name { flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px; background: none; border: 0; text-align: left; padding: 2px 0; color: inherit; min-height: 32px }
+.an-pt-name > span { display: flex; flex-direction: column; min-width: 0 }
+.an-rg { font-size: var(--fs-base); overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+.an-dot { width: 10px; height: 10px; border-radius: 50%; flex: none; box-shadow: 0 0 0 1.5px var(--an-ring), 0 0 0 2px var(--sep) }
+.an-dose { font-variant-numeric: tabular-nums; white-space: nowrap }
+.an-x { min-height: 28px !important; padding: 4px 6px; color: var(--hig-mute) }
+
+.an-tot { display: flex; flex-direction: column; gap: 10px; margin-bottom: 8px }
+.an-tot-row { display: flex; align-items: center; gap: 10px; padding: 10px 12px; background: var(--fill-4); border-radius: var(--r-md) }
+.an-big { font-variant-numeric: tabular-nums; margin-left: 6px }
+
+/* photos */
+.an-media, .an-notes { padding: 16px 20px; border-top: .5px solid var(--sep) }
+.an-mh { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 10px }
+.an-mh .an-sh { margin: 0 }
+.an-thumbs { display: flex; gap: 12px; flex-wrap: wrap }
+.an-thumbs figure { margin: 0; flex: 0 1 220px }
+.an-thumbs.two figure { flex: 1 1 0; max-width: 360px }
+.an-thumbs img, .an-slider img { width: 100%; aspect-ratio: 400 / 260; object-fit: cover; border-radius: var(--r-md); display: block; background: var(--fill-4) }
+.an-thumbs figcaption, .an-cmp figcaption { font-size: var(--fs-sm); color: var(--hig-mute); margin-top: 6px }
+.an-thumbs figcaption b, .an-cmp figcaption b { color: var(--hig-ink); font-weight: 600 }
+.an-cmp { display: flex; flex-direction: column; gap: 12px; align-items: flex-start }
+.an-slider { margin: 0; position: relative; width: 100%; max-width: 560px; border-radius: var(--r-md); overflow: hidden; user-select: none }
+.an-slider .an-after { position: absolute; inset: 0; height: 100%; clip-path: inset(0 0 0 var(--pos)) }
+.an-handle { position: absolute; top: 0; bottom: 0; left: var(--pos); width: 2px; margin-left: -1px; background: #fff; box-shadow: 0 0 0 .5px rgba(0, 0, 0, .2); pointer-events: none }
+.an-handle::after { content: ""; position: absolute; top: 50%; left: 50%; width: 30px; height: 30px; margin: -15px 0 0 -15px; border-radius: 50%; background: #fff; box-shadow: 0 2px 8px rgba(0, 0, 0, .25) }
+.an-tag { position: absolute; top: 10px; font-size: var(--fs-xs); font-weight: 600; color: #fff; background: rgba(0, 0, 0, .45); padding: 3px 8px; border-radius: 999px; pointer-events: none }
+.an-tag.l { left: 10px } .an-tag.r { right: 10px }
+.an-slider input[type=range] { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize }
+.an-slider:focus-within { outline: 2px solid var(--act); outline-offset: 2px }
+
+/* iPad portrait and iPhone: one column, the map first */
+@media (max-width: 900px) {
+  .an-body { grid-template-columns: 1fr }
+  .an-mapcol { border-right: 0; border-bottom: .5px solid var(--sep) }
+  .an-canvas svg { max-height: 480px }
+}
+@media (max-width: 640px) {
+  .an-head { flex-direction: column; padding: 16px }
+  .an-mapcol, .an-side, .an-media, .an-notes { padding: 14px 16px }
+  .an-new { flex-wrap: wrap; width: 100% }
+  .an-new select.in { max-width: none; flex: 1 }
+  .an-thumbs.two { flex-direction: column }
+  .an-thumbs.two figure { max-width: none }
+  .an-rg { white-space: normal }
+}
