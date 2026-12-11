@@ -15,6 +15,112 @@ or None), photo (img/spec/<photo>), and the copy for each section. All names and
 DOMAIN = "runonarrow.com"
 
 SITES = [
+    dict(
+        slug="podiatry", sub="podiatry", label="Podiatry", app="podiatry", call=None, demo_spec="podiatry",
+        photo="podiatry", photo_x="50%", photo_alt="A podiatrist examining a patient's bare foot on a padded exam chair",
+        tagline="The AI-native operating system for podiatry practices.",
+        desc="The AI-native operating system for podiatry: the EHR and scribe, eligibility checks, coding, claims and denials, foot charting, wound care and the front desk on one platform. Stay independent and replace five or more vendors with Arrow.",
+        own="claims",
+        h1='The AI-native operating system<br class="hq-br"> for podiatry practices',
+        trio=["Wound care", "Nail care"],
+        lead="From the eligibility check to the paid claim, on one record.",
+        para="One platform for the clinic and the billing: the EHR and scribe, coverage checks, coding, claims and denials, foot charting and the front desk, built AI-first. You stay independent, with no network to join.",
+        modules=[
+            ("Before the visit", [
+                ("Faxes and referrals", "Referral letters and diabetic shoe certifications matched to the right patient for staff to file.", "referrals", "the fax inbox with a referral letter for a diabetic foot ulcer matched to a patient"),
+                ("Scheduling", "Routine foot care, wound checks and nail procedures on each doctor's calendar.", "schedule", "the day by podiatrist, with foot care, wound care and ingrown nail visits"),
+                ("Inbox", "A red, warm foot goes to a clinician first. Shoe and orthotics questions get answered.", "inbox", "the inbox with an urgent call about a draining diabetic ulcer"),
+            ]),
+            ("The visit", [
+                ("AI scribe", "The note drafts while you talk, with the wound size, the codes and the modifiers. You confirm each item and sign.", "visit", "a diabetic foot follow-up with debridement, nail care with Q8 and the visit with modifier 25 to confirm"),
+                ("Foot charting", "Injections and nail procedures placed on the foot, with the drug, dose and lot at each point.", "procnail", "a partial nail avulsion charted on the top of the left great toe, with the digital block and phenol"),
+                ("Patient chart", "Wounds, results, medicines and the plan on one record.", "chart", "a patient's chart with a nail fungus result and medicines to confirm"),
+            ]),
+            ("Getting paid", [
+                ("Coverage checks", "Eligibility checked before the visit and when a new card is scanned, not after the denial.", "rcm", "the claims board with a coverage check running on a new insurance card"),
+                ("Prior auths", "Procedures that need a prior auth are caught, with the request drafted from the chart.", "auths", "claims filtered to prior auths, with the request drafted"),
+                ("Results", "Wound cultures, nail PCR and ABIs matched to the patient for review.", "labreview", "results to review: a wound culture, a nail PCR and an A1c"),
+            ]),
+        ],
+        buyers_h=("Nails, wounds and surgery, one record.", "The front desk, the treatment rooms and billing see the same patient."),
+        buyers=[
+            ("For podiatry practices", "Solo DPMs and multi-doctor groups.", [
+                "Foot care, nail procedures and injections on one calendar",
+                "Notes drafted from the visit, signed in two clicks",
+                "ICD-10 and CPT codes drafted, with modifiers like 25 and Q8",
+                "Coverage checked before every visit",
+                "Orthotics, night splints and diabetic shoes sold at checkout",
+                "Replaces your EHR plus the tools around it",
+            ]),
+            ("For diabetic foot and wound care", "Neuropathy, ulcers and limb salvage.", [
+                "Ulcer size and depth from the visit, in the note",
+                "Debridement coded from what was said",
+                "Wound cultures and ABIs matched to the chart",
+                "Red, warm foot calls routed to a clinician first",
+                "Diabetic foot exam recalls sent by text",
+                "Diabetic shoe certifications filed from the fax",
+            ]),
+        ],
+        leaks_h=("Podiatry pays per visit.", "Too much of it is lost between the portal and the claim."),
+        leaks=[
+            ("Eligibility checked by hand, payer by payer.", "Arrow checks coverage before each visit and reads new insurance cards at check-in, so a lapsed plan is caught before the claim, not after.", "rcm", "a coverage check running on a new insurance card"),
+            ("Codes keyed in from memory.", "The scribe drafts the ICD-10 and CPT codes from the visit, with modifiers like 25 and Q8 when the note supports them. You confirm each line.", "visit", "debridement, nail care and the visit coded from what was said"),
+            ("Routine foot care denied for a missing modifier.", "Class findings come from the note, so nail and callus care goes out with the Q modifier it needs.", "", ""),
+            ("A login for every payer portal.", "Claims, their status and denials are tracked on one board, instead of across payer portals and spreadsheets.", "", ""),
+            ("Denials worked weeks later, or not at all.", "Each denial comes back with its fix drafted, ready to resubmit the same week.", "", ""),
+        ],
+        layers_h=("The visit, the foot and the claim.", "Three jobs that usually live in three systems and a billing company. In Arrow they share one record."),
+        layers=[
+            ("Note", "Drafted from the visit", "The scribe drafts the note, the wound measurements and the codes while you talk. Orders and prescriptions wait for you to confirm, and nothing is filed until you sign.", "visit", "a diabetic foot follow-up with the drafted note"),
+            ("Foot", "Charted where it happened", "Injections and nail procedures are placed on a top and sole view of both feet, each point with its drug, dose and lot, taken from inventory.", "procmap", "a plantar fascia injection charted on the sole of the right heel"),
+            ("Claim", "Coded and billed from the note", "Billing is built in, not bolted on. The signed note becomes a claim checked against payer rules, coverage is verified, and each denial comes back with its fix drafted.", "rcm", "the claims board with coverage checks, denials and fixes"),
+        ],
+        case_h=("A diabetic foot ulcer, from the referral fax to the paid claim.", "Your doctors make every clinical call. Arrow does the paperwork around it."),
+        case=[
+            ("Referral", "The primary doctor's referral arrives by fax and is matched to the patient."),
+            ("Coverage", "Eligibility is checked before the visit, not on the phone with the payer."),
+            ("Visit", "You measure the ulcer and talk; the note drafts with its size, depth and plan."),
+            ("Codes", "Debridement, nail care with Q8 and the visit with modifier 25, each tied to what was said."),
+            ("Culture", "The wound culture comes back and is matched to the chart for review."),
+            ("Recheck", "A one-week wound check is booked by text when you sign."),
+            ("Claim", "The claim goes out checked. A denial comes back with its fix drafted."),
+            ("Shoes", "The diabetic shoe certification comes back by fax and is filed to the chart."),
+        ],
+        spot=("Foot charting", "Every injection and nail procedure, on the foot.", "Drawn for Arrow as you see the patient: top and sole, right foot on the left.", [
+            "Plantar fascia, neuroma and 1st MTP injections by site",
+            "Nail borders for avulsions and phenol matrixectomy",
+            "Drug, dose and lot at each point, taken from inventory",
+            "Mirror a point to the other foot in one tap",
+            "Named sites for keyboard and VoiceOver placement",
+        ], "procmap", "a plantar fascia injection charted on the sole of the right heel with dexamethasone and lidocaine"),
+        stack_h=("Most podiatry practices run on five or more systems.", "None of them share the patient, and money leaks at every handoff."),
+        stack=[
+            ("EHR", "ModMed or another podiatry EHR"),
+            ("AI scribe", "A separate subscription"),
+            ("Eligibility", "Payer portals, one at a time"),
+            ("Coding", "Keyed in by hand"),
+            ("Clearinghouse", "Another login and its own rejections"),
+            ("Billing company", "A share of collections"),
+            ("Phones and texting", "Another login"),
+        ],
+        one=[
+            "One login for the clinic and the billing",
+            "One record from referral to paid claim",
+            "Billing built in, not a separate company",
+            "One vendor to call",
+            "Free data migration, and live in under a week",
+            "Independent: no network to join, no ownership to give up",
+        ],
+        why="Podiatrists keep people walking, then lose hours to payer portals, eligibility checks and denials over a missing modifier. We're building Arrow so the coverage check, the note, the codes and the claim live in one place.",
+        faq=[
+            ("Does Arrow check eligibility?", "Yes. Coverage is checked before each visit and when a new card is scanned at check-in. A lapsed plan shows up on the claims board before the claim goes out."),
+            ("Does Arrow handle routine foot care rules?", "Yes. When the note documents class findings, nail and callus care is coded with the Q modifier. If a claim is denied anyway, the fix is drafted for your team to send."),
+            ("Can we chart injections and nail procedures?", "Yes. Procedures are placed on a top and sole view of both feet, with the drug, dose and lot at each point. Completing one takes the product out of inventory."),
+        ],
+        incumbent="ModMed",
+        close="Book a demo and we'll show you where your claims are leaking.",
+    ),
+
 # ================================================================== primary care
 dict(
     slug="primary-care", sub="primarycare", label="Primary Care", app="primary-care", call="primary-care", demo_spec="primary-care",

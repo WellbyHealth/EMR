@@ -773,9 +773,9 @@ function Status({ left, working }: { left: number; working?: boolean }) {
 }
 
 // Sample fee schedule for the charge table: common CPT codes at typical commercial rates; the visit code uses the visit's price.
-const FEES: Record<string, number> = { "36415": 12, "80053": 28, "80061": 32, "82043": 18, "82570": 14, "83036": 24, "84443": 38, "85025": 18, "82607": 36, "93000": 42, "90471": 28, "90686": 42, "G0439": 175, "99396": 245, "99397": 260 };
+const FEES: Record<string, number> = { "36415": 12, "80053": 28, "80061": 32, "82043": 18, "82570": 14, "83036": 24, "84443": 38, "85025": 18, "82607": 36, "93000": 42, "90471": 28, "90686": 42, "G0439": 175, "99396": 245, "99397": 260, "11042": 128, "11721": 52, "11055": 48 };
 function feeFor(code: string, visitPrice: number): number | null {
-  const c = code.split(" ")[0];
+  const c = code.split(" ")[0].replace(/-(Q[789]|59|XS)$/, "");
   if (/^992\d\d/.test(c)) return visitPrice;
   return FEES[c] ?? null;
 }

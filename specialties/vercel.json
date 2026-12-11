@@ -53,6 +53,36 @@
       "has": [
         {
           "type": "host",
+          "value": "podiatry.runonarrow.com"
+        }
+      ],
+      "destination": "/podiatry/"
+    },
+    {
+      "source": "/demo",
+      "has": [
+        {
+          "type": "host",
+          "value": "podiatry.runonarrow.com"
+        }
+      ],
+      "destination": "/podiatry/demo/"
+    },
+    {
+      "source": "/og.png",
+      "has": [
+        {
+          "type": "host",
+          "value": "podiatry.runonarrow.com"
+        }
+      ],
+      "destination": "/og/podiatry.png"
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
           "value": "primarycare.runonarrow.com"
         }
       ],

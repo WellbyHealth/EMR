@@ -1,7 +1,8 @@
 // Procedure charting: injection and treatment points placed on an anatomy map (or the patient's own photo), the
 // product and dose at each point, before and after photos, and completion that takes the product out of inventory.
 // Used for neurotoxin and filler in aesthetics, intralesional steroid in dermatology, joint, bursa, facet and trigger
-// point injections in spine, ortho and primary care, and IM injections in functional medicine.
+// point injections in spine, ortho and primary care, foot and ankle injections and nail procedures in podiatry, and IM
+// injections in functional medicine.
 import type { PracticeData, Procedure, ProcMapKind, ProcPoint, SpecialtyId, StockLot } from "./types";
 
 // ---------- products
@@ -40,6 +41,9 @@ const LIDO = P("lido", "Lidocaine 1% (plain)", "Lidocaine 1%", "Injectables", "m
 const BUPI = P("bupi", "Bupivacaine 0.25%", "Bupivacaine 0.25%", "Injectables", "mL", 0.5, 2, 1, "mL", 0.9, 60, "McKesson", "#B0569A");
 const HA = P("ha", "Synvisc-One (hylan G-F 20) 6 mL", "Synvisc-One 6 mL", "Viscosupplements", "mL", 6, 6, 6, "syringe", 640, 4, "Sanofi", "#3E5BD8");
 const B12 = P("b12", "Vitamin B12 1000 mcg/mL", "Vitamin B12 (cyanocobalamin) 1000 mcg/mL", "Injectables", "mL", 0.5, 1, 1, "mL", 1.8, 30, "Empower Pharmacy", "#D0558F");
+const DEX = P("dex", "Dexamethasone sodium phosphate 4 mg/mL", "Dexamethasone sodium phosphate 4 mg/mL", "Injectables", "mL", 0.25, 0.5, 1, "mL", 1.2, 30, "Henry Schein", "#3E5BD8");
+const MARC = P("marc", "Bupivacaine 0.5% (Marcaine, plain)", "Bupivacaine 0.5% plain", "Injectables", "mL", 0.5, 2, 1, "mL", 1.1, 60, "McKesson", "#B0569A");
+const PHENOL = P("phenol", "Phenol 89% (matrixectomy)", "Phenol 89% solution", "Nail care", "mL", 0.1, 0.2, 1, "mL", 3.5, 10, "Gordon Labs", "#E07A3E");
 const GLUT = P("glut", "Glutathione 200 mg/mL", "Glutathione 200 mg/mL", "Injectables", "mL", 0.5, 1, 1, "mL", 5, 20, "Empower Pharmacy", "#2F8F6B");
 
 export const PROC_PRODUCTS: Partial<Record<SpecialtyId, ProcProduct[]>> = {
@@ -48,6 +52,7 @@ export const PROC_PRODUCTS: Partial<Record<SpecialtyId, ProcProduct[]>> = {
   "spine-ortho": [KEN40, LIDO, BUPI, HA],
   "primary-care": [KEN40, LIDO],
   "functional-medicine": [B12, GLUT],
+  podiatry: [DEX, KEN40, LIDO, MARC, PHENOL],
 };
 
 export const procProducts = (s: SpecialtyId) => PROC_PRODUCTS[s] ?? [];
@@ -55,9 +60,11 @@ export const hasProcedures = (s: SpecialtyId) => procProducts(s).length > 0;
 
 // ---------- maps and anatomic regions
 
-export const MAP_LABEL: Record<ProcMapKind, string> = { face: "Face, front", "body-front": "Body, front", "body-back": "Body, back", photo: "Patient photo" };
+export const MAP_LABEL: Record<ProcMapKind, string> = { face: "Face, front", "body-front": "Body, front", "body-back": "Body, back", "feet-dorsal": "Feet, top", "feet-plantar": "Feet, soles", photo: "Patient photo" };
+/** The maps a specialty offers when adding one. */
+export const mapsFor = (s: SpecialtyId): ProcMapKind[] => (s === "podiatry" ? ["feet-dorsal", "feet-plantar", "body-front"] : ["face", "body-front", "body-back"]);
 /** Diagram size in its own units. Points are stored as a fraction of width and height, so they survive any render size. */
-export const MAP_SIZE: Record<ProcMapKind, [number, number]> = { face: [320, 400], "body-front": [270, 480], "body-back": [270, 480], photo: [300, 400] };
+export const MAP_SIZE: Record<ProcMapKind, [number, number]> = { face: [320, 400], "body-front": [270, 480], "body-back": [270, 480], "feet-dorsal": [320, 400], "feet-plantar": [320, 400], photo: [300, 400] };
 
 type Region = [name: string, x: number, y: number, bilateral?: boolean];
 // Region centers in diagram units. Bilateral regions get "Right" or "Left" from the side of the patient they are on
@@ -87,7 +94,21 @@ const BODY_BACK: Region[] = [
   ["Sacroiliac joint", 124, 232, true], ["Gluteus medius", 104, 224, true], ["Greater trochanter bursa", 94, 246, true], ["Gluteus maximus", 116, 246, true],
   ["Hamstring", 113, 290, true], ["Knee, popliteal", 113, 335, true], ["Calf, gastrocnemius", 113, 372, true], ["Achilles tendon", 115, 420, true], ["Heel, plantar fascia origin", 115, 446, true],
 ];
-const REGIONS: Record<ProcMapKind, Region[]> = { face: FACE, "body-front": BODY_FRONT, "body-back": BODY_BACK, photo: [] };
+// Both feet, drawn as the clinician faces them: the patient's right foot on the viewer's left in both views.
+const FEET_DORSAL: Region[] = [
+  ["Hallux nail, medial border", 133, 58, true], ["Hallux nail, lateral border", 112, 58, true], ["Hallux, interphalangeal joint", 124, 88, true], ["Hallux, base", 124, 113, true],
+  ["2nd toe", 90, 62, true], ["3rd toe", 69, 74, true], ["4th toe", 52, 92, true], ["5th toe", 36, 110, true],
+  ["1st MTP joint (bunion)", 142, 140, true], ["2nd MTP joint", 98, 128, true], ["5th metatarsal head (tailor's bunion)", 33, 145, true],
+  ["Dorsal midfoot", 98, 200, true], ["5th metatarsal base", 36, 215, true], ["Sinus tarsi", 62, 270, true],
+  ["Ankle, anterior", 108, 292, true], ["Medial malleolus", 134, 312, true], ["Lateral malleolus", 50, 300, true],
+];
+const FEET_PLANTAR: Region[] = [
+  ["Hallux, plantar", 128, 75, true], ["2nd toe, plantar", 95, 68, true], ["3rd toe, plantar", 75, 82, true], ["4th toe, plantar", 60, 98, true], ["5th toe, plantar", 45, 120, true],
+  ["1st metatarsal head, sesamoids", 128, 150, true], ["2nd metatarsal head", 102, 140, true], ["3rd interspace (Morton's neuroma)", 76, 134, true], ["5th metatarsal head", 50, 160, true],
+  ["Medial arch", 125, 225, true], ["Lateral midfoot", 52, 230, true], ["Plantar fascia, central band", 95, 245, true],
+  ["Plantar fascia origin, medial heel", 115, 292, true], ["Heel, plantar", 96, 322, true],
+];
+const REGIONS: Record<ProcMapKind, Region[]> = { face: FACE, "body-front": BODY_FRONT, "body-back": BODY_BACK, "feet-dorsal": FEET_DORSAL, "feet-plantar": FEET_PLANTAR, photo: [] };
 
 /** The named region nearest a point (x and y as fractions), with the patient's side. */
 export function regionAt(kind: ProcMapKind, x: number, y: number): string {
@@ -214,6 +235,14 @@ export const TEMPLATES: Partial<Record<SpecialtyId, ProcTemplate[]>> = {
     { title: "IM injection, B12", map: "body-front", productId: "b12", code: "96372" },
     { title: "IM injection, glutathione", map: "body-front", productId: "glut", code: "96372" },
   ],
+  podiatry: [
+    { title: "Plantar fascia injection", map: "feet-plantar", productId: "dex", code: "20550" },
+    { title: "Morton's neuroma injection", map: "feet-plantar", productId: "dex", code: "64455" },
+    { title: "Partial nail avulsion, ingrown nail", map: "feet-dorsal", productId: "lido", code: "11730" },
+    { title: "Chemical matrixectomy (phenol)", map: "feet-dorsal", productId: "phenol", code: "11750" },
+    { title: "1st MTP joint injection", map: "feet-dorsal", productId: "ken40", code: "20600" },
+    { title: "Digital block", map: "feet-dorsal", productId: "marc", code: "64450" },
+  ],
 };
 
 // ---------- sample procedures
@@ -339,6 +368,35 @@ export function addProcedures(d: PracticeData): PracticeData {
         notes: "Upper trapezius and levator scapulae trigger points, both sides. 1 mL 1% lidocaine each.",
       });
     }
+  }
+
+  if (d.specialty === "podiatry") {
+    const a = adults[0], b = adults[1] ?? adults[0], c = adults[2] ?? adults[0];
+    const pl = "feet-plantar", dor = "feet-dorsal";
+    const heel: Procedure = {
+      id: "PR-4001", patientId: a.id, providerId: prov.id, title: "Plantar fascia injection", code: "20550", status: "completed",
+      createdAt: daysAgo(18, 9), startedAt: daysAgo(18, 10), completedAt: daysAgo(18, 10), completedBy: prov.name,
+      maps: [{ id: "m1", kind: pl }],
+      points: [pt("m1", pl, "dex", 0.5, 115, 292, 0), { ...pt("m1", pl, "lido", 1, 115, 292, 1), x: +(119 / 320).toFixed(3), y: +(298 / 400).toFixed(3) }],
+      photos: [], notes: "Right heel, medial approach at the plantar fascia origin. 2 mg dexamethasone with 1 mL 1% lidocaine. Point tender before, improved after. Night splint and stretching reviewed. Recheck in 3 weeks.",
+    };
+    done(heel, ["dex", "lido"]);
+    add(heel);
+    add({
+      id: "PR-4002", patientId: b.id, providerId: prov.id, title: "Partial nail avulsion with phenol matrixectomy", code: "11750", status: "planned", createdAt: daysAgo(0, 8),
+      maps: [{ id: "m1", kind: dor }],
+      points: [pt("m1", dor, "marc", 1.5, 182, 115, 0), pt("m1", dor, "marc", 1.5, 210, 115, 1), pt("m1", dor, "phenol", 0.2, 187, 58, 2)],
+      photos: [], notes: "Left hallux, medial border, recurrent ingrown nail with granulation. Digital block with 3 mL 0.5% bupivacaine plain, then partial avulsion and three 30-second applications of phenol.",
+    });
+    const neuroma: Procedure = {
+      id: "PR-4003", patientId: c.id, providerId: d.providers[1]?.id ?? prov.id, title: "Morton's neuroma injection", code: "64455", status: "completed",
+      createdAt: daysAgo(35, 9), startedAt: daysAgo(35, 14), completedAt: daysAgo(35, 14), completedBy: d.providers[1]?.name ?? prov.name,
+      maps: [{ id: "m1", kind: dor }, { id: "m2", kind: pl }],
+      points: [pt("m2", pl, "dex", 0.5, 244, 134, 0), { ...pt("m2", pl, "marc", 1, 244, 134, 1), x: +(240 / 320).toFixed(3), y: +(139 / 400).toFixed(3) }],
+      photos: [], notes: "Left 3rd interspace, positive Mulder's click. Dorsal approach, 2 mg dexamethasone with 1 mL 0.5% bupivacaine. Wider toe box shoes and a metatarsal pad. Second injection if still symptomatic in 4 weeks.",
+    };
+    done(neuroma, ["dex", "marc"]);
+    add(neuroma);
   }
 
   if (d.specialty === "functional-medicine") {

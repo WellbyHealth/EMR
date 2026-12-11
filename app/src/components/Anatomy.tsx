@@ -1,15 +1,16 @@
-// Anatomy maps for procedure charting: a face (front, with the expression muscles shown softly) and a body (front
-// and back), generated for Arrow in FLORA as medical illustrations of no one in particular. Points are drawn over them.
+// Anatomy maps for procedure charting: a face (front, with the expression muscles shown softly), a body (front
+// and back) and both feet (top and sole, for podiatry), generated for Arrow in FLORA as medical illustrations of no one in particular. Points are drawn over them.
 import type { ProcMapKind } from "@/lib/types";
 import { MAP_SIZE } from "@/lib/procedures";
 
-const ART: Partial<Record<ProcMapKind, string>> = { face: "/anatomy/face.webp", "body-front": "/anatomy/body-front.webp", "body-back": "/anatomy/body-back.webp" };
+const ART: Partial<Record<ProcMapKind, string>> = { face: "/anatomy/face.webp", "body-front": "/anatomy/body-front.webp", "body-back": "/anatomy/body-back.webp", "feet-dorsal": "/anatomy/feet-dorsal.webp", "feet-plantar": "/anatomy/feet-plantar.webp" };
 
 /** The diagram for a map. For a patient photo, the photo itself is the art. */
 export function AnatomyArt({ kind, photo }: { kind: ProcMapKind; photo?: string }) {
   const [w, h] = MAP_SIZE[kind];
   if (kind === "photo") return photo ? <image href={photo} x="0" y="0" width={w} height={h} preserveAspectRatio="xMidYMid slice" /> : <rect width={w} height={h} className="an-blank" />;
-  // On a front view the patient's right is on the viewer's left; on a back view it's on the viewer's right.
+  // On a front view the patient's right is on the viewer's left; on a back view it's on the viewer's right. The feet
+  // are drawn as the clinician faces them, top from above and soles from the foot of the table, right foot on the left.
   const sides = kind === "body-back" ? ["L", "R"] : ["R", "L"];
   return (
     <g>
