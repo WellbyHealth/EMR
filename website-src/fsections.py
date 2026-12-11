@@ -70,7 +70,7 @@ def _chip_emr():
 <div class="frow"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="#E5F4EC"/><path d="M5 8.2l2 2 4-4.4" fill="none" stroke="#1F7A4D" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Scribe note signed by Dr. Lee</span><i aria-hidden="true">›</i></div></div>'''
 
 def _chip_crm():
-    rows = [("JS", "p", "Jenna Szabo", "Due Dec 9"), ("MP", "y", "Maya Patel", "3 months overdue"), ("DW", "g", "Dan Whitaker", "Booked Tue 9:30")]
+    rows = [("JV", "p", "Jenna Varga", "Due Dec 9"), ("MP", "y", "Maya Patel", "3 months overdue"), ("DW", "g", "Dan Whitaker", "Booked Tue 9:30")]
     li = "".join(f'<li><span class="av {c}">{a}</span><b>{n}</b><small>{d}</small></li>' for a, c, n, d in rows)
     return f'''<div class="f3-ui"><div class="fpick-h">Annual physical recall…</div><ul class="fpick">{li}</ul></div>'''
 
@@ -153,7 +153,7 @@ def control():
 <div class="ctl-sec"><span class="mk">Assessment</span><p>1. Type 2 diabetes without complications (E11.9), improving. A1c 7.1%, down from 7.8%.</p><p>2. Fatigue (R53.83). <del>Start vitamin B12 1,000 mcg daily.</del> <ins>Check B12 first, on metformin.</ins></p></div>
 <div class="ctl-sec"><span class="mk">Orders</span><p class="ctl-chips"><span>CBC</span><span>TSH</span><span>Vitamin B12</span></p></div>
 <div class="ctl-sec"><span class="mk">Rx</span><p>Metformin ER 500 mg, 2 tablets with dinner <small>· you pick the dose</small></p></div>
-<div class="ctl-sign"><span class="ctl-edit">Edited by Dr. Haddad</span><span class="go">Sign note</span></div></div>'''
+<div class="ctl-sign"><span class="ctl-edit">Edited by Dr. Milstone</span><span class="go">Sign note</span></div></div>'''
     steps = [("Drafted", "The scribe drafts the note in your template from what was said in the room, with the patient's consent to record."),
              ("Yours to change", "Every section, code, order and prescription is editable. Delete what's wrong, add what it missed."),
              ("Nothing filed until you sign", "Orders, prescriptions and the claim wait for your signature. AI drafts are never sent on their own."),

@@ -47,6 +47,9 @@
       if (r.top > innerHeight || r.bottom < top) return;
       var span = r.height - (innerHeight - top) + 40;
       var p = span > 0 ? (top + 20 - r.top) / span : 1;
+      // The film (Dec 11) keeps the window until the list starts moving, and never gives way while it plays with sound.
+      var film = hm.querySelector('.hm-v');
+      if (film && (film.classList.contains('hm-loud') || (film.classList.contains('on') && p <= .02))) return;
       var pick = Math.max(0, Math.min(btns.length - 1, Math.round(Math.max(0, Math.min(1, p)) * (btns.length - 1))));
       if (pick !== cur) { cur = pick; if (!btns[pick].classList.contains('on')) btns[pick].click(); }
     }

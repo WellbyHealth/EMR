@@ -83,14 +83,14 @@ CALLS = [
         ("p", 1, "You too. Bye."),
         ("f", 3, "Summary and transcript filed on Mateo Reyes's timeline."),
     ]),
-    dict(kind="Symptom triage to a nurse", who="Grace Kim", day="Wed", time="9:37 pm", icon="alert", toast="Sent to nursing", cap="A caller with a new symptom goes straight to a nurse.", lines=[
+    dict(kind="Symptom triage to a nurse", who="Grace Shin", day="Wed", time="9:37 pm", icon="alert", toast="Sent to nursing", cap="A caller with a new symptom goes straight to a nurse.", lines=[
         _hi(PRACTICE, " tonight"),
-        ("p", 0, "Hi, um... this is Grace Kim. I just started a new blood pressure pill, and I'm... I'm feeling really dizzy tonight."),
+        ("p", 0, "Hi, um... this is Grace. I just started a new blood pressure pill, and I'm... I'm feeling really dizzy tonight."),
         ("a", 2, "Oh, I'm sorry, Grace. That doesn't feel good. First, if you faint, or have chest pain or trouble speaking, hang up and call 911, okay?"),
         ("p", 2, "No, no, nothing like that. It's just... dizzy. And kind of tired."),
         ("a", 2, "Okay. Thanks for telling me. I've sent this to the nurse on call with your medication list, and they'll call you back shortly.", "t"),
         ("p", 2, "Okay. Thank you, I appreciate it."),
-        ("f", 3, "Urgent call summary filed on Grace Kim's timeline."),
+        ("f", 3, "Urgent call summary filed on Grace Shin's timeline."),
     ]),
     dict(kind="Prescription refill", who="Rafael Nakamura", day="Sat", time="5:52 pm", icon="pill", toast="Refill request filed", cap="A patient asks for a refill before running out.", lines=[
         _hi(PRACTICE, " this evening"),
@@ -133,16 +133,16 @@ SPEC_CALLS = {
         ("p", 1, "Okay. Thank you so much."),
         ("f", 3, "Summary and transcript filed on Lucia Moreno's timeline."),
     ]),
-    "dermatology": dict(who="Owen Hart", time="10:22 pm", icon="cal", toast="Skin check booked", result="Spot check booked Tue 11:00 with Dr. Shah. Confirmation texted.", lines=[
+    "dermatology": dict(who="Owen Marsh", time="10:22 pm", icon="cal", toast="Skin check booked", result="Spot check booked Tue 11:00 with Dr. Shah. Confirmation texted.", lines=[
         _hi("Clearview Dermatology", " tonight"),
-        ("p", 0, "Hi, yeah, I'm Owen Hart. So, uh, there's a mole on my shoulder that looks kind of... different, and I'd like someone to check it out."),
+        ("p", 0, "Hi, yeah, I'm Owen. So, uh, there's a mole on my shoulder that looks kind of... different, and I'd like someone to check it out."),
         ("a", 0, "Of course. That's smart to get looked at. What's your date of birth, Owen?"),
         ("p", 0, "November 2nd, '85."),
         ("a", 1, "Thanks. Dr. Shah has a spot check on Tuesday at 11. Want me to grab it?"),
         ("p", 1, "Yeah, please do."),
         ("a", 1, "Done. You're booked for Tuesday at 11 with Dr. Shah, and I texted you the details.", "t"),
         ("p", 1, "Great, thanks."),
-        ("f", 3, "Summary and transcript filed on Owen Hart's timeline."),
+        ("f", 3, "Summary and transcript filed on Owen Marsh's timeline."),
     ]),
     "dental": dict(who="Lena Fischer", time="8:15 pm", icon="cal", toast="Cleaning moved", result="Cleaning moved to Sat 9:00 with Maria, hygienist. Confirmation texted.", lines=[
         _hi("Harbor Dental", " this evening"),
@@ -231,11 +231,11 @@ CUES = {
     "call1": [0.4, 5.4, 15.51, 20.97, 23.4, 33.33, 37.94, 44.46, 46.55],
     "call2": [0.4, 5.63, 12.5, 21.32, 26.27, 33.61, 41.08, 50.2, 53.86, 60.66, 64.26, 73.23, 76.8],
     "call3": [0.51, 5.53, 14.66, 20.05, 26.1, 36.8, 44.21, 51.87, 58.09, 61.57],
-    "call4": [0.4, 5.45, 13.45, 23.79, 30.19, 37.05],
+    "call4": [0.4, 5.45, 13.01, 23.35, 29.75, 36.61],
     "call5": [0.4, 5.37, 9.55, 13.58, 18.81, 27.03, 29.25, 35.47, 37.47],
     "primary-care-1": [0.4, 5.92, 12.58, 17.02, 19.62, 26.67, 29.27, 36.2],
     "pediatrics-1": [0.4, 5.67, 13.92, 19.02, 21.66, 28.03, 29.91, 38.6],
-    "dermatology-1": [0.4, 5.67, 14.62, 19.32, 21.84, 26.91, 28.41, 33.89],
+    "dermatology-1": [0.4, 5.67, 14.08, 18.79, 21.3, 26.38, 27.88, 33.36],
     "dental-1": [0.4, 5.35, 10.74, 14.93, 17.58, 24.32, 27.51, 32.64],
     "orthopedics-1": [0.4, 5.22, 14.04, 21.9, 25.77, 31.49],
     "med-spa-1": [0.4, 5.16, 9.55, 13.22, 15.84, 19.56, 21.7, 26.52],
@@ -243,7 +243,9 @@ CUES = {
     "behavioral-health-1": [0.4, 5.21, 10.51, 14.79, 17.24, 23.25, 25.14, 30.05],
 }
 
-FILE = {"functional-medicine-1": "functional-medicine-1-v5"}
+# Dec 11: two callers now give only their first name (their full sample names matched real people): the surname was
+# cut from the recording, nothing re-voiced, and the cues after it moved up.
+FILE = {"functional-medicine-1": "functional-medicine-1-v5", "dermatology-1": "dermatology-1-v2", "call4": "call4-v2"}
 
 def _mix(i, aud="call"):
     f = FILE.get(f"{aud}{i + 1}", f"{aud}{i + 1}") + ".mp3"

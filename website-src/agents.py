@@ -1,7 +1,7 @@
 """'Arrow does the paperwork' scene: the signed-to-be note in the middle, and around it the work the
 agents did from it. Every card waits for a person to confirm. Messages to patients stay about scheduling."""
 
-NOTE = '''<div class="ag-note"><div class="ag-nh"><span class="ag-av">WK</span><div><b>Walter Kim</b><small>Follow-up · Dr. Omar Haddad · Room 2</small></div><span class="ag-st">Review note</span></div>
+NOTE = '''<div class="ag-note"><div class="ag-nh"><span class="ag-av">WK</span><div><b>Walter Kim</b><small>Follow-up · Dr. Robert Milstone · Room 2</small></div><span class="ag-st">Review note</span></div>
 <div class="ag-nb"><h4>Subjective</h4><p>Follow-up for type 2 diabetes after metformin adjustment. Fasting sugars mostly in the 120s. New afternoon fatigue. Denies chest pain, dizziness or shortness of breath. Sleeping about 6 hours.</p>
 <h4>Objective</h4><p>BP 134/84 · HR 72 · Wt 214 lb · A1c 7.1% (was 7.8%). Feet: monofilament intact.</p>
 <h4>Assessment</h4><p>1. Type 2 diabetes without complications, improving.<br>2. Fatigue. Check B12 on long-term metformin.</p>
@@ -17,7 +17,7 @@ CARDS_L = [
     card("3 codes added to the claim", '<ul class="ag-codes"><li><code>99214</code>Est. patient, moderate<em>“let\'s switch you to extended release”</em></li><li><code>E11.9</code>Type 2 diabetes<em>“your A1c came back at 7.1”</em></li><li><code>R53.83</code>Other fatigue<em>“tired in the afternoons”</em></li></ul>', "Review codes"),
 ]
 CARDS_R = [
-    card("Follow-up text ready", '<div class="ag-sms"><small>To Walter Kim · text</small><p>Hi Walter, Dr. Haddad would like to see you again in about 3 months. Tap to pick a time: runonarrow.com/b/4TR8</p></div>', "Send"),
+    card("Follow-up text ready", '<div class="ag-sms"><small>To Walter Kim · text</small><p>Hi Walter, Dr. Milstone would like to see you again in about 3 months. Tap to pick a time: runonarrow.com/b/4TR8</p></div>', "Send"),
     card("Consent on file", '<p class="ag-t"><b>Consent to record the visit</b></p><p class="ag-sig">Walter Kim</p><p class="ag-s">Signed from a secure link · Dec 3, 2:48 pm</p>', "View", "Print"),
     card("3 lab orders queued", '<ul class="ag-ord"><li>CBC with differential</li><li>TSH</li><li>Vitamin B12</li></ul><p class="ag-s">Sent when you sign the note.</p>', "Sign with note", "Change"),
 ]

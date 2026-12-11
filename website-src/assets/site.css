@@ -6071,6 +6071,30 @@ html.vha .vh-p{display:block}
 .sx-art-tag i{width:6px;height:6px;border-radius:50%;background:var(--ariya-action)}
 @media (max-width:900px){.sx-hero.sx-split{grid-template-columns:1fr;gap:28px;padding:36px 20px 0}.sx-split .sx-h1{font-size:min(40px,10.4vw)}.sx-split .sx-btns{flex-direction:row;flex-wrap:wrap}.sx-art{border-radius:22px}}
 .sx-split .sx-l{display:inline-block}
+/* Dec 11 (Yaniv: "as you scroll turns into a video, then you can click around in this menu"; "you click play then after
+   the video you can click through everything"). The product tour film sits over the module screens in the tour's window.
+   Wide screens: the first stretch of the pinned scroll zooms the window up until it fills the screen (--za 0 to 1,
+   --zk the scale, --zx/--zy the move to the middle), while the list and the portrait fade back; then it settles and the
+   module tour runs. Play with sound restarts it with the voiceover; at the end the window shows the modules. */
+.hm-v{position:absolute;inset:0;z-index:2;background:#F7F8FA;opacity:0;visibility:hidden;transition:opacity .45s ease,visibility 0s .45s}
+.hm-v.on{opacity:1;visibility:visible;transition:opacity .45s ease,visibility 0s}
+.hm-vid{display:block;width:100%;height:100%;object-fit:cover;background:#F7F8FA}
+.hm-play{all:unset;box-sizing:border-box;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:inline-flex;align-items:center;gap:10px;
+  min-height:52px;padding:0 22px 0 18px;border-radius:999px;background:rgba(26,32,53,.84);color:#fff;font:600 16px/1 var(--sys);cursor:pointer;white-space:nowrap;
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 14px 36px -14px rgba(26,32,53,.55);transition:background .2s,opacity .3s,transform .3s var(--ez,cubic-bezier(.2,.8,.2,1))}
+.hm-play:hover{background:rgba(26,32,53,.95);transform:translate(-50%,-50%) scale(1.03)}
+.hm-play:focus-visible{outline:2px solid #3E5BD8;outline-offset:3px}
+.hm-play svg{width:16px;height:16px;fill:currentColor}
+.hm-play small{font-size:13px;font-weight:500;opacity:.7}
+.hm-v.hm-loud .hm-play{opacity:0;pointer-events:none}
+.hmj .hq-stage{height:calc(var(--hh,640px) + var(--n,9) * var(--step,360px) + var(--zsp,0px))}
+.hmj .hm-win{transform-origin:50% 50%;transform:translate(calc(var(--zx,0px) * var(--za,0)),calc(var(--zy,0px) * var(--za,0))) scale(calc(1 + (var(--zk,1) - 1) * var(--za,0)));
+  z-index:3;border-radius:calc(14px * (1 - var(--za,0)))}
+.hmj .hm-side,.hmj .hm-pt,.hmj .hm-ph{filter:opacity(calc(1 - var(--za,0) * 1.8))}
+/* Scaled up, the play button would grow too; keep it at its own size in the middle of the screen. */
+.hmj .hm-play{scale:calc(1 / (1 + (var(--zk,1) - 1) * var(--za,0)))}
+@media (max-width:560px){.hm-play{min-height:44px;font-size:14px;padding:0 16px 0 14px}.hm-play small{display:none}}
+@media (prefers-reduced-motion:reduce){.hm-v,.hm-v.on,.hm-play{transition:none}}
 /* Specialty heroes with the specialty's own Arrow screen (spec_shots.py, Dec 11) */
 .sx-split .sx-dev{position:relative;margin-right:-40px}
 .sx-split .sx-dev img{display:block;width:100%;height:auto}

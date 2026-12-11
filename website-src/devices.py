@@ -100,7 +100,7 @@ def screen(name, sizes="(max-width: 900px) 92vw, 760px", cls=""):
 # Focus panels (capture_focus.cjs): one real Arrow panel, cut to a single idea, for spots where a whole screen is too busy.
 FOCUS_ALT = {
     "ehr": "Rafael Nakamura's chronic care visit, signed 4 minutes after it ended: the scribe drafted the note, the clinician confirmed it, labs were ordered and a $168 claim went to billing",
-    "rcm": "Ingrid Wojcik's claim, denied for coordination of benefits, fixed by Arrow and paid 7 days later with no appeal",
+    "rcm": "Ingrid Sokol's claim, denied for coordination of benefits, fixed by Arrow and paid 7 days later with no appeal",
     "crm": "Diego Santos asked about an annual wellness visit on Instagram, Arrow texted back open times, and he was booked 11 minutes later",
 }
 def focus(key, sizes="(max-width: 600px) 88vw, 520px", cls=""):

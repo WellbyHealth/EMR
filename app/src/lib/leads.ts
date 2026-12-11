@@ -55,7 +55,7 @@ const SEED: [string, number, "F" | "M", LeadSource, LeadStatus, number, string, 
   ["Theo Lambert", 57, "M", "Google", "contacted", 7200, "Front desk", 2, "seq-quote"],
   ["Naomi Clarke", 38, "F", "Referral", "patient", 8600, "Front desk", 1],
   ["Ava Martinez", 27, "F", "Website form", "patient", 12900, "Front desk", 0],
-  ["Henry Wallace", 66, "M", "Referral", "lost", 20100, "Front desk", 1, "seq-lost"],
+  ["Henry Walsh", 66, "M", "Referral", "lost", 20100, "Front desk", 1, "seq-lost"],
 ];
 
 export function seedLeads(d: PracticeData, seqs: LeadSequence[]): Lead[] {
