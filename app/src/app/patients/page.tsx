@@ -38,7 +38,7 @@ export default function Patients() {
   );
   const tags = (p: Patient) => <>{p.tags.map((t) => <span key={t} className={`pill ${t === "VIP" ? "plum" : t === "New" ? "peri" : t === "Member" ? "teal" : ""}`}>{t}</span>)}{p.status === "lapsed" && <span className="pill warn">Lapsed</span>}</>;
   const empty = (
-    <EmptyState icon="patients" title={q ? `No ${word.toLowerCase()} match “${q}”${f !== "all" ? " in this view" : ""}` : `No ${word.toLowerCase()} in this view yet`}
+    <EmptyState icon="patients" art={q ? "search" : undefined} title={q ? `No ${word.toLowerCase()} match “${q}”${f !== "all" ? " in this view" : ""}` : `No ${word.toLowerCase()} in this view yet`}
       action={(q || f !== "all") ? <button type="button" className="btn sm" onClick={() => { setQ(""); setF("all"); }}>Clear filters</button> : undefined} />
   );
 

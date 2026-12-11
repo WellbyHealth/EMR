@@ -51,7 +51,7 @@ export default function Results() {
       {tab === "imaging" ? <Imaging /> : <>
       <div className="card">
         <div className="ch"><h2>To review <span className="muted">{toReview.length}</span></h2></div>
-        {toReview.length === 0 ? <EmptyState icon="check" title="No results waiting" hint="New results land here as soon as the lab sends them." />
+        {toReview.length === 0 ? <EmptyState icon="check" art="lab" title="No results waiting" hint="New results land here as soon as the lab sends them." />
           : <div className="list">{toReview.map((l) => row(l, <span className="btn sm ink" aria-hidden="true">Review</span>, `back ${ago(l.resultAt!)}`))}</div>}
       </div>
       <div className="grid g2">

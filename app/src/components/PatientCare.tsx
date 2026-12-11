@@ -64,7 +64,7 @@ export function PatientCare({ p }: { p: Patient }) {
           {plan && <label className="row tiny"><input type="checkbox" checked={plan.shared} onChange={(e) => { edit((cp) => { cp.shared = e.target.checked; }, e.target.checked ? "Shared care plan with patient" : "Stopped sharing care plan"); toast(e.target.checked ? "Shared in the patient app" : "No longer shown in the patient app"); }} /> Show in the patient app</label>}
         </div>
         {!plan ? (
-          <EmptyState icon="heart" title="No care plan yet" hint="Write down the goals you agree on with the patient, and who does what before the next visit." action={<button className="btn sm cta" onClick={startPlan}>Start a care plan</button>} />
+          <EmptyState icon="heart" art="care" title="No care plan yet" hint="Write down the goals you agree on with the patient, and who does what before the next visit." action={<button className="btn sm cta" onClick={startPlan}>Start a care plan</button>} />
         ) : (
           <div className="stack">
             <div className="tiny muted">For {plan.conditions.join(", ") || "general health"} · updated by {plan.updatedBy} {ago(plan.updatedAt)} · review by {date(plan.reviewBy)}</div>

@@ -12,6 +12,16 @@ import { Drawer, EmptyState } from "./ui";
 const STUDIES = ["Chest X-ray, 2 views", "X-ray, lumbar spine", "X-ray, knee 3 views", "Ultrasound, abdomen complete", "Ultrasound, thyroid", "Ultrasound, pelvis", "CT head without contrast", "CT abdomen and pelvis with contrast", "MRI lumbar spine without contrast", "MRI knee without contrast", "DEXA bone density", "Screening mammogram, bilateral", "Echocardiogram"];
 const FACILITIES = ["Valley Imaging Center", "Mercy Radiology", "Women's Imaging of Maple", "Lakeside MRI"];
 
+// One representative key image per kind of study (FLORA-made sample images, normal anatomy; never a real patient's).
+const KEY_IMAGES: [RegExp, string][] = [
+  [/biometry|iolmaster/i, "biometry"], [/radiographs?, thorax/i, "vet-thorax"], [/^abdominal ultrasound/i, "vet-us-abdomen"],
+  [/chest x-ray/i, "chest-xray"], [/dexa/i, "dexa"], [/mammogram/i, "mammogram"], [/ct chest/i, "ct-chest"], [/ct head/i, "ct-head"], [/ct abdomen/i, "ct-abdomen"],
+  [/mri lumbar/i, "mri-lumbar"], [/mri knee/i, "mri-knee"], [/x-ray, lumbar/i, "xray-lumbar"], [/x-ray, knee/i, "xray-knee"],
+  [/ultrasound, abdomen/i, "us-abdomen"], [/ultrasound, thyroid/i, "us-thyroid"], [/ultrasound, soft tissue neck/i, "us-neck"], [/ultrasound, soft tissue face/i, "us-face"],
+  [/ultrasound, pelvis/i, "us-pelvis"], [/echocardiogram/i, "echo"],
+];
+export const keyImage = (study: string) => { const m = KEY_IMAGES.find(([re]) => re.test(study)); return m ? `/imaging/${m[1]}.webp` : null; };
+
 /** Imaging orders: send the order, track it until the report comes back, then read it and decide the follow-up. */
 export function Imaging() {
   const { data, update, toast } = useStore();
@@ -55,6 +65,7 @@ export function Imaging() {
 
   const row = (x: ImagingOrder, right: React.ReactNode, sub: string) => (
     <button key={x.id} className={`res-row ${x.abnormal && x.status === "resulted" ? "abn" : ""}`} onClick={() => setOpen(x.id)}>
+      {x.report && keyImage(x.study) && <span className="res-thumb" aria-hidden="true"><img src={keyImage(x.study)!} alt="" loading="lazy" decoding="async" /></span>}
       <div className="grow">
         <div className="b">{x.study} {x.abnormal && x.status !== "ordered" && <span className="pill bad">Abnormal</span>}</div>
         <div className="tiny muted">{pt(x.patientId)?.name} · {x.facility} · ordered by {prov(x.providerId)} · {sub}</div>
@@ -81,7 +92,7 @@ export function Imaging() {
       )}
       <div className="card">
         <div className="ch"><h2>Reports to read <span className="muted">{toRead.length}</span></h2></div>
-        {toRead.length === 0 ? <EmptyState icon="check" title="No reports waiting" hint="Reports from the imaging center land here." />
+        {toRead.length === 0 ? <EmptyState icon="check" art="lab" title="No reports waiting" hint="Reports from the imaging center land here." />
           : <div className="list">{toRead.map((x) => row(x, <span className="btn sm ink" aria-hidden="true">Read</span>, `report ${ago(x.resultAt!)}`))}</div>}
       </div>
       <div className="grid g2">
@@ -103,6 +114,7 @@ export function Imaging() {
             <div className="tiny muted">Reason: {cur.reason} · ordered {date(cur.orderedAt)} by {prov(cur.providerId)}</div>
             {cur.report ? (
               <>
+                {keyImage(cur.study) && <figure className="img-key"><img src={keyImage(cur.study)!} alt={`Key image: ${cur.study}`} decoding="async" /><figcaption>Key image · sample</figcaption></figure>}
                 <div className="note-sec"><h4>Findings</h4><p className="small">{cur.report}</p></div>
                 <div className="note-sec"><h4>Impression</h4><p className="small b">{cur.impression}</p></div>
               </>

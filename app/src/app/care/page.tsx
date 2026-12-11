@@ -118,7 +118,7 @@ export default function Care() {
                 })}
               </tbody>
             </table>
-            {enrolled.length === 0 && <EmptyState icon="heart" title="No one enrolled yet" hint="Enroll a patient from their record, Care tab, once they agree to the program." />}
+            {enrolled.length === 0 && <EmptyState icon="heart" art="care" title="No one enrolled yet" hint="Enroll a patient from their record, Care tab, once they agree to the program." />}
           </div>
           {logFor && (
             <div className="card stack">
@@ -148,7 +148,7 @@ export default function Care() {
               </Link>
             );
           })}
-          {!data.carePlans?.length && <EmptyState icon="heart" title="No care plans yet" hint="Start one from a patient's record, Care tab." />}
+          {!data.carePlans?.length && <EmptyState icon="heart" art="care" title="No care plans yet" hint="Start one from a patient's record, Care tab." />}
         </div>
       )}
     </div>
