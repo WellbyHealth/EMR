@@ -136,3 +136,20 @@ def land(name, sizes="(max-width: 900px) 100vw, 1200px", eager=False):
     big = f", /img/land/{name}-2400.webp 2400w" if os.path.exists(os.path.join(_IMG, "..", "land", f"{name}-2400.webp")) else ""
     return (f'<img class="ph-bg" src="/img/land/{name}-960.webp" srcset="/img/land/{name}-960.webp 960w, /img/land/{name}-1800.webp 1800w{big}" '
             f'sizes="{sizes}" width="1800" height="1237" alt="" {load} decoding="async">')
+
+def has_shot(name, kind="d"):
+    """True when capture_app.py has written this capture (e.g. tooth--dental) for this kind."""
+    fk = FILE_KIND.get(kind, kind)
+    return os.path.exists(os.path.join(_IMG, f"{name}-{fk}-{KIND[kind][2][0]}.webp"))
+
+def duo(name, kind, sizes, alt, eager=False):
+    """A capture in light mode, switching to its dark capture (<name>~dark) when the visitor's device is in dark mode.
+    kind "d" is the MacBook Pro, "m" the iPhone, "web" the screen on its own."""
+    w, h, ws = KIND[kind]
+    fk = FILE_KIND.get(kind, kind)
+    src = lambda n: ", ".join(f"/img/app/{n}-{fk}-{x}.webp?v={SHOTS_V} {x}w" for x in ws)
+    dark = f'<source media="(prefers-color-scheme: dark)" srcset="{src(name + "~dark")}" sizes="{sizes}">' if has_shot(name + "~dark", kind) else ""
+    load = 'fetchpriority="high"' if eager else 'loading="lazy"'
+    dev = f" on {DEVICE[kind]}" if kind in DEVICE else ""
+    return (f'<picture>{dark}<img src="/img/app/{name}-{fk}-{ws[0]}.webp?v={SHOTS_V}" srcset="{src(name)}" sizes="{sizes}" '
+            f'width="{w}" height="{h}" alt="Arrow{dev}: {E(alt)}" {load} decoding="async"></picture>')
