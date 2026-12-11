@@ -784,7 +784,7 @@ def specialty(s):
         a = SPEC_ART[s["slug"]]
         hero = (f'<section class="sx-hero sx-split"><div class="sx-hc">'
                 f'<p class="sx-eye"><a href="/specialties">Specialties</a><span>/</span>{E(s["group"])}</p>'
-                f'<h1 class="sx-h1">{E(a["h1"])}</h1><p class="sx-sub">{E(a["sub"])}</p>'
+                f'<h1 class="sx-h1">{" ".join(f'<span class="sx-l">{E(x)}</span>' for x in a["h1"].split(". ") if x).replace("</span> <span", ".</span> <span")}</h1><p class="sx-sub">{E(a["sub"])}</p>'
                 f'<p class="sx-btns"><a class="lbtn" href="/demo?specialty={s["slug"]}">Book a demo{lp.ARROW}</a><a class="sx-ghost" href="/pricing">See pricing</a></p></div>'
                 f'{art}</section>')
     else:
