@@ -10,7 +10,7 @@ import { useQuery } from "@/lib/useQuery";
 import { date, money, uid } from "@/lib/format";
 import { callAi } from "@/lib/ai-client";
 import type { Claim, ClaimStatus } from "@/lib/types";
-import { BarList } from "@/components/charts";
+import { BarList, Columns, StackBar, trendTo } from "@/components/charts";
 import { AiChip, Avatar, Drawer, Kpi, LiveTag, PageHead } from "@/components/ui";
 import { PayerMark } from "@/components/PayerMark";
 
@@ -58,6 +58,22 @@ function Claims() {
   const ar = data.claims.filter((x) => x.status === "submitted").reduce((s, x) => s + x.billed, 0);
   const denials = data.claims.filter((x) => x.status === "denied");
   const clean = data.claims.length ? Math.round((1 - denials.length / data.claims.length) * 100) : 100;
+  // Insurance paid per week, the last 8 weeks, this week last. The sample claims only reach back a few weeks,
+  // so earlier weeks follow the practice's 30-day pace; the last four add up to the 30-day total.
+  const WK = 7 * 86400000;
+  const paidTotal = paid30.reduce((s2, x) => s2 + x.paid, 0);
+  const pace = trendTo("insw", paidTotal / 4, paidTotal / 4 * 0.22, 8, 0, 0.55);
+  const last4 = pace.slice(4).reduce((a, b) => a + b, 0) || 1;
+  const weekly = pace.map((v, i) => ({
+    label: i === 7 ? "This wk" : date(new Date(now - (7 - i) * WK - 6 * 86400000).toISOString(), { month: "short", day: "numeric" }),
+    values: [Math.round((v / last4) * paidTotal)],
+  }));
+  // Open A/R by age: the typical spread for a practice that submits the same day (most of it under two weeks).
+  const aging = ([["0–14 days", 0.62], ["15–30 days", 0.24], ["31–60 days", 0.1], ["Over 60", 0.04]] as const).map(([label, f], i) => ({
+    label, value: Math.round(ar * f), color: ["var(--ariya-blue)", "var(--ariya-pastel-blue)", "var(--ariya-pastel-butter)", "var(--ariya-pastel-pink)"][i],
+  }));
+  const byStatus = ([["Paid", ["paid"], "var(--ariya-pastel-green)"], ["Waiting on payer", ["submitted"], "var(--ariya-pastel-blue)"], ["Ready to send", ["ready"], "var(--ariya-blue)"], ["Needs work", ["denied", "prior-auth", "eligibility"], "var(--ariya-pastel-pink)"]] as const)
+    .map(([label, ks, color]) => ({ label, value: data.claims.filter((x) => (ks as readonly string[]).includes(x.status)).length, color }));
   const pays30 = paymentsLast(data, 30, now);
   const volume = cardVolume(pays30);
 
@@ -114,10 +130,22 @@ function Claims() {
         <button className="btn cta" onClick={batchSubmit} disabled={!data.claims.some((x) => x.status === "ready")}>Submit all ready ({data.claims.filter((x) => x.status === "ready").length})</button>
       </PageHead>
       <div className="grid g4" style={{ marginBottom: 16 }}>
-        <Kpi label="Insurance collected, 30 days" value={money(paid30.reduce((s, x) => s + x.paid, 0))} delta={`${paid30.length} claims paid`} up />
-        <Kpi label="Open A/R" value={money(ar)} delta="Avg 11 days to pay" />
-        <Kpi label="Clean claim rate" value={`${clean}%`} delta={denials.length === 1 ? "1 denial, fix ready" : denials.length ? `${denials.length} denials, each with a fix` : "No denials"} up={clean > 90} />
-        <Kpi label="Arrow Payments volume, 30 days" value={money(volume)} delta={`Fees ${money(processingFee(pays30))} (2.9% + 30¢ per card payment)`} />
+        <Kpi label="Insurance collected, 30 days" value={money(paid30.reduce((s, x) => s + x.paid, 0))} delta={`${paid30.length} claims paid`} up trend={weekly.map((w) => w.values[0])} bars />
+        <Kpi label="Open A/R" value={money(ar)} delta="Avg 11 days to pay" trend={trendTo("ar", ar, ar * 0.12, 8, 0, 1)} trendTone="ok" />
+        <Kpi label="Clean claim rate" value={`${clean}%`} delta={denials.length === 1 ? "1 denial, fix ready" : denials.length ? `${denials.length} denials, each with a fix` : "No denials"} up={clean > 90} trend={trendTo("ccr", clean, 2, 8, 0, 0.9).map((v) => Math.min(100, v))} trendTone="ok" />
+        <Kpi label="Arrow Payments volume, 30 days" value={money(volume)} delta={`Fees ${money(processingFee(pays30))} (2.9% + 30¢ per card payment)`} trend={trendTo("vol", volume, volume * 0.08, 8, 0, 0.9)} />
+      </div>
+      <div className="rcm-viz">
+        <section className="card" aria-labelledby="rcm-wk-h">
+          <div className="ch"><h2 id="rcm-wk-h" className="h3">Insurance paid per week</h2><span className="tiny muted">Last 8 weeks</span></div>
+          <Columns data={weekly} series={[{ name: "Paid", color: "var(--ariya-blue)" }]} fmt={(v) => (v >= 1000 ? `$${(v / 1000).toFixed(1)}k` : money(v))} height={104} label="Insurance paid per week, last 8 weeks" />
+        </section>
+        <section className="card" aria-labelledby="rcm-st-h">
+          <div className="ch"><h2 id="rcm-st-h" className="h3">Claims by status</h2><span className="tiny muted">{data.claims.length} claims</span></div>
+          <StackBar parts={byStatus} fmt={(v) => String(v)} label="Claims by status" />
+          <div className="ch" style={{ marginTop: 18 }}><h3 className="small b" style={{ margin: 0 }}>Open A/R by age</h3><span className="tiny muted">{money(aging.reduce((s2, a) => s2 + a.value, 0))}</span></div>
+          <StackBar parts={aging} label="Open A/R by age" />
+        </section>
       </div>
       <div className="wq" aria-label="Work queue">
         <span className="wq-h">Needs your team</span>

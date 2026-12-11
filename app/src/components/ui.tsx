@@ -6,6 +6,7 @@ import { useDialog } from "@/lib/useDialog";
 import { lastAiReason, reasonText } from "@/lib/ai-client";
 import type { ApptStatus, Channel } from "@/lib/types";
 import { Icon } from "./Icon";
+import { Sparkline, SparkBars } from "./charts";
 
 export const STATUS_PILL: Record<ApptStatus, string> = { scheduled: "", "checked-in": "peri", "in-room": "warn", done: "ok", "no-show": "bad", cancelled: "bad" };
 const STATUS_ICON: Record<ApptStatus, string> = { scheduled: "today", "checked-in": "check", "in-room": "door", done: "check", "no-show": "close", cancelled: "close" };
@@ -79,11 +80,12 @@ export function ChannelPill({ ch }: { ch: Channel }) {
 }
 export const channelLabel = (ch: Channel) => CH[ch][0];
 
-export function Kpi({ label, value, delta, up, tone, icon }: { label: string; value: string; delta?: string; up?: boolean; tone?: string; icon?: string }) {
+/** A stat tile. `trend` (oldest first, ending on this value) draws a small line, or columns with `bars`, beside the number. */
+export function Kpi({ label, value, delta, up, tone, icon, trend, bars, trendTone }: { label: string; value: string; delta?: string; up?: boolean; tone?: string; icon?: string; trend?: number[]; bars?: boolean; trendTone?: "brand" | "ok" | "warn" | "bad" }) {
   return (
-    <div className="card kpi">
+    <div className={`card kpi ${trend ? "has-trend" : ""}`}>
       <span className="l row" style={{ gap: 8 }}>{tone && <span className={`tico t-${tone}`} aria-hidden="true"><Icon name={icon ?? "dollar"} size={14} /></span>}{label}</span>
-      <span className="v">{value}</span>
+      {trend && trend.length > 1 ? <span className="kpi-vr"><span className="v">{value}</span>{bars ? <SparkBars pts={trend} w={88} h={30} tone={trendTone} /> : <Sparkline pts={trend} w={92} h={30} tone={trendTone} />}</span> : <span className="v">{value}</span>}
       {delta && <span className={`d ${up === undefined ? "muted" : up ? "up" : "down"}`}>{delta}</span>}
     </div>
   );
