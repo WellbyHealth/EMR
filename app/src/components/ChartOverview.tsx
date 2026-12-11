@@ -11,6 +11,7 @@ import type { Patient } from "@/lib/types";
 import { Icon } from "./Icon";
 import { HlText, TH, TIco } from "./Tone";
 import { MedRecDrawer } from "./ChartData";
+import { PointsChart, trendTo } from "./charts";
 
 const KINDS: SuggestKind[] = ["diagnosis", "medication", "allergy", "observation", "recommendation"];
 const short = (iso: string) => date(iso, { month: "short", year: "numeric" });
@@ -31,6 +32,37 @@ function Spark({ pts, flag }: { pts: number[]; flag?: VitalTile["flag"] }) {
   );
 }
 
+const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const monYr = (d: Date) => `${MON[d.getMonth()]} ’${String(d.getFullYear()).slice(2)}`;
+
+type Trend = { title: string; sub: string; data: { label: string; v: number; text?: string }[]; fmt: (v: number) => string; goal?: number; goalLabel?: string };
+/**
+ * The two readings that matter most for the patient's conditions, as labeled points: A1c every quarter for diabetes,
+ * and blood pressure at the last visits for everyone (systolic plotted, both numbers labeled).
+ * A1c uses the chart's resulted labs when there are any, then sample quarterly history ending there.
+ */
+function chartTrends(p: Patient, labs: { patientId: string; test: string; resultAt?: string; lines?: { name: string; value: string }[] }[], tiles: VitalTile[]): Trend[] {
+  if (p.pet) return [];
+  const out: Trend[] = [];
+  if (p.problems.some((x) => /^E1[01]/.test(x.code))) {
+    const own = labs.filter((l) => l.patientId === p.id && /A1c/i.test(l.test) && l.resultAt && l.lines?.length).sort((a, b) => a.resultAt!.localeCompare(b.resultAt!));
+    const lastVal = own.length ? parseFloat(own[own.length - 1].lines![0].value) : 7.8;
+    const lastAt = own.length ? new Date(own[own.length - 1].resultAt!) : new Date(Date.now() - 215 * 86400000);
+    const vals = trendTo(p.id + "a1c", lastVal, 0.45, 5, 1, -0.6);
+    const data = vals.map((v, i) => { const d = new Date(lastAt); d.setMonth(d.getMonth() - (4 - i) * 3); return { label: monYr(d), v }; });
+    out.push({ title: "A1c", sub: "every 3 months", data, fmt: (v) => `${v.toFixed(1)}%`, goal: 7, goalLabel: "Goal under 7%" });
+  }
+  const bp = tiles.find((t) => t.key === "BP");
+  if (bp && bp.trend.length > 1) {
+    const [, dNow] = bp.value.split("/").map(Number);
+    const sys = bp.trend.slice(-5);
+    const dia = trendTo(p.id + "dia", dNow || 78, 5, sys.length);
+    const data = sys.map((v, i) => { const d = new Date(); d.setMonth(d.getMonth() - (sys.length - 1 - i) * 4); return { label: i === sys.length - 1 ? "Today" : monYr(d), v, text: `${v}/${dia[i]}` }; });
+    out.push({ title: "Blood pressure", sub: "last 5 visits", data, fmt: (v) => String(v), goal: 130, goalLabel: "Goal under 130/80" });
+  }
+  return out;
+}
+
 /** Up-to-date share of prevention items, drawn as a ring. */
 function Ring({ done, total }: { done: number; total: number }) {
   const r = 22, c = 2 * Math.PI * r, f = total ? done / total : 1;
@@ -48,6 +80,7 @@ export function ChartOverview({ p, onOpenNote }: { p: Patient; onOpenNote: (id: 
   const ov = useMemo(() => overviewFor(p, data, specialty), [p, data, specialty]);
   const sugg = useMemo(() => suggestionsFor(p, data, specialty), [p, data, specialty]);
   const vit = useMemo(() => vitalTiles(p, data), [p, data]);
+  const trends = useMemo(() => chartTrends(p, data.labs, vit.tiles), [p, data.labs, vit.tiles]);
   const [review, setReview] = useState(false);
   const [medRec, setMedRec] = useState(false);
   // The patient header is sticky on wide screens: the section bar sits just under it.
@@ -161,7 +194,19 @@ export function ChartOverview({ p, onOpenNote }: { p: Patient; onOpenNote: (id: 
         <div className="ch"><span className="row" style={{ gap: 10 }}><TH as="h2" tone="note" icon="spark"><span id="ov-sum-h">Summary</span></TH><span className="ai-tag">Written by Arrow from the chart</span></span>
           <button className="btn sm peri" onClick={() => ask(`Summarize everything about ${p.name}: clinical, messages, billing, and what we should do next.`)}><Icon name="ask" size={14} /> Ask about {word}</button></div>
         <div className="ov-sum-body">
-          <p className="ov-para">{ov.summary}</p>
+          <div>
+            <p className="ov-para">{ov.summary}</p>
+            {trends.length > 0 && (
+              <div className={`ov-trends n${trends.length}`}>
+                {trends.map((t) => (
+                  <div key={t.title} className="ov-trend">
+                    <div className="ov-trend-h"><span className="b small">{t.title} <span className="tiny muted" style={{ fontWeight: 400 }}>{t.sub}</span></span>{t.goalLabel && <span className="ov-goal tiny"><i aria-hidden="true" />{t.goalLabel}</span>}</div>
+                    <PointsChart data={t.data} fmt={t.fmt} goal={t.goal} goalLabel={t.goalLabel} label={t.title} height={84} />
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
           <div>
             <h3 className="ov-sub">Next steps</h3>
             <ul className="ov-next">

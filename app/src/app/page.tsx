@@ -10,7 +10,7 @@ import { Avatar, EmptyState, Kpi, StatusPill } from "@/components/ui";
 import type { Appointment } from "@/lib/types";
 import { Icon } from "@/components/Icon";
 import { ModulePill, TH, TIco, moduleTone } from "@/components/Tone";
-import { Columns } from "@/components/charts";
+import { Columns, trendTo } from "@/components/charts";
 import { SurgeryToday } from "@/components/Surgery";
 import { BriefingCard } from "@/components/BriefingCard";
 import { needsYou } from "@/lib/briefing";
@@ -47,6 +47,8 @@ export default function Today() {
   const now = Date.now();
   const sumSince = (days: number) => data.payments.filter((p) => now - new Date(p.at).getTime() < days * 86400000).reduce((s, p) => s + p.amount, 0);
   const collectedToday = data.payments.filter((p) => isToday(p.at)).reduce((s, p) => s + p.amount, 0);
+  // the last 8 days of collections, today last (today is still partial, so it's the short bar)
+  const dayTotals = Array.from({ length: 8 }, (_, i) => { const k = dayKey(new Date(now - (7 - i) * 86400000).toISOString()); return data.payments.filter((p) => dayKey(p.at) === k).reduce((s, p) => s + p.amount, 0); });
   const openThreads = data.threads.filter((t) => t.status === "open");
   const hour = new Date().getHours();
   const greet = hour < 12 ? "Good morning" : hour < 17 ? "Good afternoon" : "Good evening";
@@ -122,12 +124,12 @@ export default function Today() {
       {data.asc && <SurgeryToday />}
 
       <div className="grid g4 today-kpis">
-        <Kpi tone="ok" icon="dollar" label="Collected today" value={money(collectedToday)} delta={`${money(sumSince(7))} last 7 days`} />
+        <Kpi tone="ok" icon="dollar" label="Collected today" value={money(collectedToday)} delta={`${money(sumSince(7))} last 7 days`} trend={dayTotals} bars />
         {data.kind === "insurance"
-          ? <Kpi tone="bill" icon="claim" label="Clean claim rate" value={`${cleanRate}%`} delta={`${money(ar)} in A/R`} up={cleanRate > 90} />
+          ? <Kpi tone="bill" icon="claim" label="Clean claim rate" value={`${cleanRate}%`} delta={`${money(ar)} in A/R`} up={cleanRate > 90} trend={trendTo("ccr", cleanRate, 3, 8).map((v) => Math.min(100, v))} trendTone="ok" />
           : <Kpi tone="bill" icon="card" label="Membership revenue" value={`${money(mrr)}/mo`} delta={`${members.length} active members`} up />}
-        <Kpi tone="info" icon="today" label="Booked by AI agents" value={String(agentBooked)} delta="Voice, chat, and partner AI, ±14 days" up />
-        <Kpi tone="note" icon="mic" label="Notes drafted by AI scribe" value={String(aiNotes)} delta={`~${Math.round(aiNotes * 11 / 60)} provider hours saved`} up />
+        <Kpi tone="info" icon="today" label="Booked by AI agents" value={String(agentBooked)} delta="Voice, chat, and partner AI, ±14 days" up trend={trendTo("agents", agentBooked, agentBooked * 0.25, 8, 0, 0.9)} />
+        <Kpi tone="note" icon="mic" label="Notes drafted by AI scribe" value={String(aiNotes)} delta={`~${Math.round(aiNotes * 11 / 60)} provider hours saved`} up trend={trendTo("scribe", aiNotes, Math.max(2, aiNotes * 0.3), 8, 0, 0.9)} bars />
       </div>
 
       <div className="split today-main">
