@@ -1,4 +1,4 @@
-export type SpecialtyId = "primary-care" | "dermatology" | "med-spa" | "functional-medicine" | "veterinary" | "surgery-center" | "spine-ortho" | "dental";
+export type SpecialtyId = "primary-care" | "dermatology" | "med-spa" | "functional-medicine" | "veterinary" | "surgery-center" | "spine-ortho" | "dental" | "podiatry";
 export type PracticeKind = "insurance" | "cash" | "vet";
 
 export type Channel = "sms" | "whatsapp" | "email" | "call" | "voicemail" | "portal" | "chat" | "instagram" | "note";
@@ -755,7 +755,7 @@ export interface TimeEntry { id: string; staffId: string; in: string; out?: stri
 export interface AuditEvent { id: string; at: string; who: string; action: string; target: string; device: string }
 
 // ---------- Added Dec 11: procedure charting on anatomy maps.
-export type ProcMapKind = "face" | "body-front" | "body-back" | "photo";
+export type ProcMapKind = "face" | "body-front" | "body-back" | "feet-dorsal" | "feet-plantar" | "photo";
 export interface ProcMap { id: string; kind: ProcMapKind; /** The patient's own photo (a data URL), for kind "photo". */ photo?: string }
 export interface ProcPoint {
   id: string;

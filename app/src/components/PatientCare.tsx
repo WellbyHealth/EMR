@@ -123,7 +123,7 @@ export function PatientCare({ p }: { p: Patient }) {
 
       <div className="card">
         <div className="ch"><TH as="h2" tone="note" icon="note">Journal</TH><span className="tiny muted">Logged by {p.pet ? p.pet.owner : p.firstName} in the patient app</span></div>
-        {journal.length === 0 ? <EmptyState icon="note" title="No journal entries" hint="Food, sleep, symptoms and mood that the patient logs in the app show up here." /> : (
+        {journal.length === 0 ? <EmptyState art="notes" title="No journal entries" hint="Food, sleep, symptoms and mood that the patient logs in the app show up here." /> : (
           <>
             {sleep.length > 1 && (
               <div className="jr-spark" aria-label={`Sleep, last ${sleep.length} nights: ${sleep.map((s) => s.value).join(", ")} hours`}>

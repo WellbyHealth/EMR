@@ -123,17 +123,19 @@ function Claims() {
     toast(`${subs.length} payer responses received and posted`);
   }
 
+  // Surgical practices bill insurance almost entirely, so the card-payments volume tile stays off their billing board.
+  const surgical = !!(data.asc || data.payouts);
   return (
     <div className="page">
       <PageHead title="Billing and claims" sub="Eligibility, prior auth, coding, claims, denials, and payment posting, run by Arrow with your team in the loop.">
         <button className="btn" onClick={payerResponses}>Simulate payer responses</button>
         <button className="btn cta" onClick={batchSubmit} disabled={!data.claims.some((x) => x.status === "ready")}>Submit all ready ({data.claims.filter((x) => x.status === "ready").length})</button>
       </PageHead>
-      <div className="grid g4" style={{ marginBottom: 16 }}>
+      <div className={`grid ${surgical ? "g3" : "g4"}`} style={{ marginBottom: 16 }}>
         <Kpi label="Insurance collected, 30 days" value={money(paid30.reduce((s, x) => s + x.paid, 0))} delta={`${paid30.length} claims paid`} up trend={weekly.map((w) => w.values[0])} bars />
         <Kpi label="Open A/R" value={money(ar)} delta="Avg 11 days to pay" trend={trendTo("ar", ar, ar * 0.12, 8, 0, 1)} trendTone="ok" />
         <Kpi label="Clean claim rate" value={`${clean}%`} delta={denials.length === 1 ? "1 denial, fix ready" : denials.length ? `${denials.length} denials, each with a fix` : "No denials"} up={clean > 90} trend={trendTo("ccr", clean, 2, 8, 0, 0.9).map((v) => Math.min(100, v))} trendTone="ok" />
-        <Kpi label="Arrow Payments volume, 30 days" value={money(volume)} delta={`${money(processingFee(pays30))} in fees, 2.9% + 30¢`} trend={trendTo("vol", volume, volume * 0.08, 8, 0, 0.9)} />
+        {!surgical && <Kpi label="Arrow Payments volume, 30 days" value={money(volume)} delta={`${money(processingFee(pays30))} in fees, 2.9% + 30¢`} trend={trendTo("vol", volume, volume * 0.08, 8, 0, 0.9)} />}
       </div>
       <div className="rcm-viz">
         <section className="card" aria-labelledby="rcm-wk-h">

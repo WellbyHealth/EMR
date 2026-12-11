@@ -5,7 +5,7 @@ import { useStore } from "@/lib/store";
 import { logAudit } from "@/lib/extras";
 import { date, time, uid } from "@/lib/format";
 import {
-  MAP_LABEL, MAP_SIZE, TEMPLATES, deductStock, fmtDose, mirrorX, nextLot, onHand, onMidline, procProducts, regionAt, regionList, totals,
+  MAP_LABEL, MAP_SIZE, mapsFor, TEMPLATES, deductStock, fmtDose, mirrorX, nextLot, onHand, onMidline, procProducts, regionAt, regionList, totals,
   type ProcProduct,
 } from "@/lib/procedures";
 import type { Patient, Procedure, ProcMap, ProcMapKind, ProcPhoto, ProcPoint } from "@/lib/types";
@@ -67,7 +67,7 @@ export function PatientProcedures({ p }: { p: Patient }) {
             </div>
           )}
         </div>
-        {list.length === 0 ? <EmptyState icon="syringe" title="No procedures charted yet" hint="Pick a procedure type and press New. Then tap the map where each injection goes." /> : (
+        {list.length === 0 ? <EmptyState art="syringe" title="No procedures charted yet" hint="Pick a procedure type and press New. Then tap the map where each injection goes." /> : (
           <ul className="list an-list">
             {list.map((x) => {
               const n = x.points.length;
@@ -214,7 +214,7 @@ function ProcedureSheet({ proc, p }: { proc: Procedure; p: Patient }) {
               <>
                 <select className="an-addmap" value="" onChange={(e) => { if (e.target.value) addMap(e.target.value as ProcMapKind); }} aria-label="Add a map">
                   <option value="">Add map</option>
-                  {(["face", "body-front", "body-back"] as ProcMapKind[]).map((k) => <option key={k} value={k}>{MAP_LABEL[k]}</option>)}
+                  {mapsFor(specialty).map((k) => <option key={k} value={k}>{MAP_LABEL[k]}</option>)}
                 </select>
                 <label className="btn sm ghost an-file"><Icon name="image" size={14} /> Patient photo<input type="file" accept="image/*" onChange={(e) => onPhoto(e, "map")} /></label>
               </>

@@ -1,0 +1,152 @@
+/* Arrow for Surgery: the blocks only this site has. Everything else comes from the main site's CSS. */
+.sg-hdr .nav a{font-size:15px}
+.sg-hdr .logo{display:flex;align-items:center;gap:10px}
+.sg-for{font-size:14px;font-weight:500;letter-spacing:-.01em;color:var(--ariya-mute);padding-left:10px;border-left:1px solid var(--ariya-line);line-height:18px;white-space:nowrap}
+.sg{padding:112px 32px;color:var(--ariya-ink)}
+.sg-band{background:var(--ariya-band)}
+.sg-w{max-width:1184px;margin:0 auto}
+.sg-h{max-width:760px}
+.sg-eye{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--ariya-mute);margin:0 0 18px;font-weight:500}
+.sg h2,.sg-h1{font-size:clamp(30px,3.4vw,44px);line-height:1.1;letter-spacing:-.04em;font-weight:500;margin:0 0 48px}
+.sg h2 span{color:rgba(26,32,53,.45)}
+.sg h3{font-size:20px;line-height:1.25;letter-spacing:-.02em;font-weight:600;margin:0 0 8px}
+.sg p{color:var(--ariya-ink-2);font-size:16px;line-height:1.55}
+.sg-two{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.sg-b{background:#fff;border-radius:20px;box-shadow:0 0 0 1px var(--ariya-line);padding:36px}
+.sg-bs{margin:0 0 24px}
+.sg-b ul,.sg-list,.sg-new ul{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.sg-b li,.sg-list li,.sg-new li{display:flex;gap:12px;align-items:flex-start;font-size:16px;line-height:1.45}
+.sg li svg{flex:none;width:18px;height:18px;margin-top:2px;fill:none;stroke:var(--ariya-action);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.sg-leaks{display:grid;grid-template-columns:repeat(6,1fr);gap:20px}
+.sg-l{grid-column:span 2;background:#fff;border-radius:20px;box-shadow:0 0 0 1px var(--ariya-line);padding:28px 28px 0;display:flex;flex-direction:column;overflow:hidden;min-height:220px}
+.sg-l:nth-child(-n+2){grid-column:span 3}
+.sg-l.sg-lx{padding-bottom:28px}
+.sg-l p{margin:0 0 20px;font-size:15px}
+.sg-lp{margin:auto -28px 0;padding:0 0 0 28px}
+.sg-lp img{display:block;width:100%;height:auto;border-radius:12px 0 0 0;box-shadow:0 0 0 1px var(--ariya-line);aspect-ratio:16/9;object-fit:cover;object-position:left top}
+.sg-tag{display:inline-block;margin-left:10px;vertical-align:3px;font-size:12px;font-weight:500;letter-spacing:0;color:var(--ariya-warn);background:var(--ariya-warn-bg);border-radius:99px;padding:2px 9px}
+.sg-case{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--ariya-line)}
+.sg-case li{padding:28px 24px 32px 0;border-bottom:1px solid var(--ariya-line)}
+.sg-case li:not(:nth-child(4n)){border-right:1px solid var(--ariya-line);margin-right:0}
+.sg-case li:not(:nth-child(4n+1)){padding-left:24px}
+.sg-case b{display:block;font-size:17px;font-weight:600;letter-spacing:-.01em;margin:14px 0 6px}
+.sg-case p{margin:0;font-size:15px}
+.sg-n{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--ariya-tint);color:var(--ariya-action);font-size:13px;font-weight:600}
+.sg-split{display:grid;grid-template-columns:1fr 1.15fr;gap:64px;align-items:center}
+.sg-split h2{margin-bottom:32px}
+.sg-cta{margin:36px 0 0}
+.sg-pic .shot img{width:100%;height:auto;display:block;border-radius:14px;box-shadow:0 0 0 1px var(--ariya-line),0 24px 60px rgba(26,32,53,.12)}
+.sg-vs{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.sg-old,.sg-new{border-radius:20px;padding:36px}
+.sg-old{background:var(--ariya-band);box-shadow:0 0 0 1px var(--ariya-line)}
+.sg-old ul{list-style:none;margin:0;padding:0}
+.sg-old li{display:flex;justify-content:space-between;gap:16px;padding:13px 0;border-bottom:1px solid var(--ariya-line);font-size:16px}
+.sg-old li:last-child{border-bottom:0}
+.sg-old li span{color:var(--ariya-mute);text-align:right}
+.sg-new{background:var(--ariya-ink);color:var(--ariya-on-ink)}
+.sg-new li{color:var(--ariya-on-ink)}
+.sg-new li svg{stroke:#9DB2FF}
+.sg-k{font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:500;margin:0 0 20px;color:var(--ariya-mute)}
+.sg-new .sg-k{color:var(--ariya-on-ink-2)}
+.sg-wm{margin:0 0 28px}
+.sg-wm svg{height:26px;width:auto;fill:#fff;color:#fff}
+.sg-fd{max-width:820px}
+.sg-fd blockquote{margin:0}
+.sg-fd blockquote p{font-size:clamp(22px,2.4vw,30px);line-height:1.35;letter-spacing:-.02em;color:var(--ariya-ink);font-weight:400;margin:0 0 28px}
+.sg-fd footer{display:flex;flex-direction:column;gap:2px;font-size:16px}
+.sg-fd footer span{color:var(--ariya-mute)}
+.sg-ftr .wrap{grid-template-columns:2fr 1fr}
+.sg-site .hq-btn .fb{min-height:44px}
+@media (max-width:900px){
+  .sg{padding:72px 20px}
+  .sg-two,.sg-vs,.sg-split{grid-template-columns:1fr}
+  .sg-leaks{grid-template-columns:1fr}
+  .sg-l,.sg-l:nth-child(-n+2){grid-column:auto}
+  .sg-case{grid-template-columns:1fr 1fr}
+  .sg-case li:nth-child(n){padding-left:0;border-right:0}
+  .sg-case li:nth-child(odd){border-right:1px solid var(--ariya-line);padding-right:16px}
+  .sg-case li:nth-child(even){padding-left:16px}
+  .sg-hdr .nav{display:none}
+  .sg h2{margin-bottom:32px}
+  .sg-b,.sg-old,.sg-new{padding:28px}
+}
+@media (max-width:520px){
+  .sg-case{grid-template-columns:1fr}
+  .sg-case li:nth-child(n){border-right:0;padding:22px 0}
+  .sg-for{font-size:13px}
+}
+@media (prefers-reduced-motion:reduce){.sg *{transition:none!important;animation:none!important}}
+.sg-next{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.sg-c{border-radius:20px;box-shadow:0 0 0 1px var(--ariya-line);padding:28px;background:#fff}
+.sg-ck{display:flex;justify-content:space-between;align-items:center;font-size:13px!important;letter-spacing:.08em;text-transform:uppercase;color:var(--ariya-mute)!important;margin:0 0 16px;font-weight:500}
+.sg-ck .sg-tag{text-transform:none;letter-spacing:0;margin:0}
+.sg-c p{margin:0;font-size:15px}
+@media (max-width:900px){.sg-next{grid-template-columns:1fr}}
+
+/* Dec 11 (Yaniv: "fix all this"): the tour sits right under the header instead of centered in the screen with an
+   empty band above it, and the app screen stands alone: the iPhone overlapped it and its text was too small to read. */
+.sg-site .hm{align-content:start!important;padding-top:24px!important}
+.sg-site .hm-dev,.sg-site .hm-pt{align-self:start!important}
+.sg-site .hm-ph{display:none!important}
+
+/* Mobile pass (Dec 11, Yaniv: "optimize for mobile"). iPhone sizes: a menu, a Book a demo bar once the hero's button has
+   scrolled away, a hero that fits the screen, and the tour as a swipeable row of the app's own phone screens (the Mac
+   screens were too small to read). Touch targets 44pt or more; motion respects Reduce Motion. */
+.sg-mt{display:none}
+.sg-site .mcta.sg-mcta{display:none}
+@media (max-width:900px){
+  .sg-hdr.mopen .nav>a{display:block}
+}
+@media (max-width:700px){
+  .sg-site .hq-h1{font-size:clamp(31px,8.9vw,38px);line-height:1.06;letter-spacing:-.035em}
+  .sg-site .hq-br{display:none}
+  .sg-site .hq-sub{font-size:17px;line-height:1.5}
+  .sg-site .hq-btn .fb{width:100%;justify-content:center;min-height:50px}
+  /* the film stays at the top of the tour; the module list, portrait and Mac screens give way to the row below */
+  .sg-site .hm-side,.sg-site .hm-pt,.sg-site .hm-ph,.sg-site .hm-s{display:none!important}
+  .sg-site .hm-v{opacity:1!important;visibility:visible!important}
+  .sg-site .hm.hm-pin .hm-dev{position:relative;top:auto;padding-right:var(--hq-pad,20px)}
+  .sg-site .hm.hm-pin .hm-dev::after{display:none}
+  .sg-site .hm-play{min-height:44px;min-width:88px}
+  .sg-mt{display:block;margin:28px 0 0}
+  .sg-mt-hd{display:flex;justify-content:space-between;align-items:baseline;padding:0 20px;margin:0 0 14px}
+  .sg-mt-k{margin:0;font-size:13px;letter-spacing:.12em;text-transform:uppercase;font-weight:500;color:var(--ariya-mute)}
+  .sg-mt-n{margin:0;font-size:14px;color:var(--ariya-mute);font-variant-numeric:tabular-nums}
+  .sg-mt-row{list-style:none;margin:0;padding:4px 20px 24px;display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;
+    scroll-padding:0 20px;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;scrollbar-width:none}
+  .sg-mt-row::-webkit-scrollbar{display:none}
+  .sg-mt-row:focus-visible{outline:2px solid var(--ariya-action);outline-offset:-2px}
+  .sg-mt-c{flex:none;width:min(78vw,330px);scroll-snap-align:start;display:flex;flex-direction:column}
+  .sg-mt-g{margin:0 0 8px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:600;color:var(--ariya-action)}
+  .sg-mt-s{border-radius:22px;overflow:hidden;background:#F7F8FA;box-shadow:0 0 0 1px var(--ariya-line),0 18px 40px -18px rgba(26,40,90,.35);aspect-ratio:9/15}
+  .sg-mt-s img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
+  .sg-mt-t{margin:14px 2px 0;font-size:15px;line-height:1.45;color:var(--ariya-ink-2)}
+  .sg-mt-t b{display:block;font-size:17px;font-weight:600;letter-spacing:-.01em;color:var(--ariya-ink);margin:0 0 2px}
+  /* the product layers: the phone screen sits whole in the middle of its backdrop instead of running off the right */
+  .sg-site .stk-s .shot.win{left:50%!important;right:auto!important;width:min(76%,300px)!important;transform:translateX(-50%);border-radius:22px 22px 0 0!important}
+  .sg-site .stk-s .shot.win img{width:100%;height:auto}
+  .sg-site .stk-list button{min-height:44px}
+  /* section rhythm on a phone */
+  .sg{padding:64px 20px}
+  .sg h2,.sg-h1{font-size:clamp(27px,7.4vw,32px)}
+  .sg-b,.sg-old,.sg-new,.sg-c{padding:24px}
+  .sg-l{padding:24px 24px 0}
+  .sg-lp{margin:auto -24px 0;padding-left:24px}
+  .sg-old li{flex-direction:column;gap:2px}
+  .sg-lp img{aspect-ratio:4/3;border-radius:16px 0 0 0}
+  .sg-old li span{text-align:left}
+  .sg-cta .fb,.sg-cta .btn{min-height:48px}
+  /* the Book a demo bar */
+  .sg-site .mcta.sg-mcta{display:flex;position:fixed;left:max(12px,env(safe-area-inset-left));right:max(12px,env(safe-area-inset-right));
+    bottom:calc(10px + env(safe-area-inset-bottom));z-index:60;padding:8px;border-radius:999px;background:rgba(255,255,255,.88);
+    -webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);
+    box-shadow:0 10px 30px -10px rgba(18,40,105,.35),0 0 0 1px rgba(18,40,105,.08);transform:translateY(160%);transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+  .sg-site .mcta.sg-mcta.sg-on{transform:none}
+  .sg-site .mcta.sg-mcta .btn{flex:1;justify-content:center;min-height:48px;border-radius:999px!important;font-size:17px;font-weight:600}
+  body.menu-open .mcta.sg-mcta{transform:translateY(160%)}
+  .sg-site .ftr{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+}
+@media (max-width:700px) and (prefers-reduced-motion:reduce){
+  .sg-site .mcta.sg-mcta{transition:none}
+  .sg-mt-row{scroll-behavior:auto}
+}
