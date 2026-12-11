@@ -14,3 +14,14 @@ python3 website-src/build.py website
 
 Images: `website/img/<slug>.jpg` overrides the generated `.svg` placeholder for that slug on the next build.
 Product screens show sample data only.
+
+## Arrow for Surgery (surgery.runonarrow.com)
+
+- `surgery/` – the deployed one-page surgery site (generated), its own Vercel project with Root Directory `surgery`.
+- `surgery-src/` – the generator (`build.py`) and its styles (`surgery.css`). It reuses `website-src/` parts and copies only the main site files the page uses.
+
+Rebuild after any change to either site's shared parts:
+
+```
+python3 surgery-src/build.py
+```
