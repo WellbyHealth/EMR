@@ -82,3 +82,9 @@
 .sg-ck .sg-tag{text-transform:none;letter-spacing:0;margin:0}
 .sg-c p{margin:0;font-size:15px}
 @media (max-width:900px){.sg-next{grid-template-columns:1fr}}
+
+/* Dec 11 (Yaniv: "fix all this"): the tour sits right under the header instead of centered in the screen with an
+   empty band above it, and the app screen stands alone: the iPhone overlapped it and its text was too small to read. */
+.sg-site .hm{align-content:start!important;padding-top:24px!important}
+.sg-site .hm-dev,.sg-site .hm-pt{align-self:start!important}
+.sg-site .hm-ph{display:none!important}
