@@ -11,7 +11,7 @@ from html import escape as E
 # capture viewport and the widths written to /img/app/<name>-<kind>-<w>.webp
 # composited image size and the widths written to /img/app/<name>-<kind>-<w>.webp
 # Bump when the app screens are recaptured: images are cached for a week, so new captures need new URLs.
-SHOTS_V = "20261211s"
+SHOTS_V = "20261211p"
 KIND = {"d": (3664, 2245, (1600, 960)), "t": (2936, 2249, (1200, 720)), "m": (1318, 2717, (900, 600, 390)),
         "i": (4718, 3976, (1400, 900)), "s": (5357, 4115, (1400, 900)),
         "web": (3024, 1912, (2400, 1600, 960)), "mob": (1206, 2436, (900, 600, 390)),
@@ -142,13 +142,21 @@ def has_shot(name, kind="d"):
     fk = FILE_KIND.get(kind, kind)
     return os.path.exists(os.path.join(_IMG, f"{name}-{fk}-{KIND[kind][2][0]}.webp"))
 
-def duo(name, kind, sizes, alt, eager=False):
+def duo(name, kind, sizes, alt, eager=False, phone=False):
     """A capture in light mode, switching to its dark capture (<name>~dark) when the visitor's device is in dark mode.
-    kind "d" is the MacBook Pro, "m" the iPhone, "web" the screen on its own."""
+    kind "d" is the MacBook Pro, "m" the iPhone, "web" the screen on its own.
+    phone=True: on phone-width screens, show the same screen's iPhone capture instead, when there is one."""
     w, h, ws = KIND[kind]
     fk = FILE_KIND.get(kind, kind)
-    src = lambda n: ", ".join(f"/img/app/{n}-{fk}-{x}.webp?v={SHOTS_V} {x}w" for x in ws)
+    src = lambda n, k=fk, xs=ws: ", ".join(f"/img/app/{n}-{k}-{x}.webp?v={SHOTS_V} {x}w" for x in xs)
     dark = f'<source media="(prefers-color-scheme: dark)" srcset="{src(name + "~dark")}" sizes="{sizes}">' if has_shot(name + "~dark", kind) else ""
+    if phone and kind != "m" and has_shot(name, "m"):
+        mw, mh, mws = KIND["m"]
+        mq, ms = "(max-width: 600px)", "min(64vw, 300px)"
+        pdark = (f'<source media="{mq} and (prefers-color-scheme: dark)" srcset="{src(name + "~dark", "m", mws)}" sizes="{ms}" width="{mw}" height="{mh}">'
+                 if has_shot(name + "~dark", "m") else "")
+        dark = (pdark + f'<source media="{mq}" srcset="{src(name, "m", mws)}" sizes="{ms}" width="{mw}" height="{mh}">'
+                + dark.replace("<source ", f'<source width="{w}" height="{h}" ', 1))
     load = 'fetchpriority="high"' if eager else 'loading="lazy"'
     dev = f" on {DEVICE[kind]}" if kind in DEVICE else ""
     return (f'<picture>{dark}<img src="/img/app/{name}-{fk}-{ws[0]}.webp?v={SHOTS_V}" srcset="{src(name)}" sizes="{sizes}" '
