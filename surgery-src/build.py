@@ -89,8 +89,8 @@ def hero():
         return f'<div class="hm-m{" on" if j == 0 else ""}" data-i="{j}">{shot(f2, "mh", "(max-width: 900px) 24vw, 320px", a, eager=(j == 0))}</div>'
     phones = "".join(phone(f, a, j) for j, (_, _, f, a) in enumerate(flat))
     return f"""<section class="hq" data-hq><div class="hq-w">
-<div class="hq-top"><div class="hq-main"><p class="hq-cat">Arrow for Surgery<span class="hz-trio" aria-label="For surgical practices and surgery centers"><span>Practices</span><i aria-hidden="true">+</i><span>ASCs</span></span></p><h1 class="hq-h1">Software for surgical practices<br class="hq-br"> and surgery centers</h1></div>
-<div class="hq-side"><p class="hq-sub"><b class="hq-lead">One system for the whole case.</b> From the referral to the final payment, the auth, the op note, the claim and the payout share one record.</p>
+<div class="hq-top"><div class="hq-main"><p class="hq-cat">Arrow for Surgery<span class="hz-trio" aria-label="For surgical practices and surgery centers"><span>Practices</span><i aria-hidden="true">+</i><span>ASCs</span></span></p><h1 class="hq-h1">The AI-native operating system<br class="hq-br"> for surgical practices and ASCs</h1></div>
+<div class="hq-side"><p class="hq-sub"><b class="hq-lead">Run your practice your way.</b> One platform for the clinic and the surgery center: the EHR, scheduling, billing and collections, the front desk and payouts, built AI-first. You stay independent, with no network to join.</p>
 <p class="hq-btn"><a class="fb fb-blue" href="/demo">Book a demo{ARROW}</a></p></div></div></div>
 <div class="hq-stage" data-hm style="--n:{len(flat)}"><div class="hm">
 <div class="hm-side"><ol class="hm-groups" aria-label="Arrow for surgery">{"".join(groups)}</ol></div>
@@ -288,9 +288,9 @@ def footer():
 <div class="legal"><span>© 2026 Arrow. Product screens show sample data. <a href="{MAIN_URL}/privacy">Privacy</a> · <a href="{MAIN_URL}/terms">Terms</a></span><span>HIPAA compliant · BAA with every practice</span></div>
 </div></footer>'''
 
-TITLE = "Arrow for Surgery | Software for surgical practices and surgery centers"
-DESC = ("One system for surgical practices and ASCs: case board, prior auths, op notes, facility and professional claims, "
-        "and physician payouts on one record. Replace five or more vendors with Arrow.")
+TITLE = "Arrow for Surgery | The AI-native operating system for surgical practices and ASCs"
+DESC = ("The AI-native operating system for surgical practices and ASCs: EHR, scheduling, billing and collections, "
+        "front desk and physician payouts on one platform. Stay independent and replace five or more vendors with Arrow.")
 
 def head(title, desc, path):
     css = "".join(f'<link rel="stylesheet" href="/assets/{c}?v={V("assets/" + c)}">' for c in ("tokens.css", "site.css", "system.css", "book.css", "mobile.css", "surgery.css"))
