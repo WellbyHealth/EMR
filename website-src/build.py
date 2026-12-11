@@ -740,7 +740,7 @@ SPEC_ART = {
     # Specialty heroes with one FLORA illustration instead of an app screenshot (Dec 11, Yaniv). Image files live in
     # website/img/spec-art/<slug>-{800,1200,2000}.webp; a specialty without its files keeps the screenshot hero.
     "dental": {
-        "h1": "Full chairs. Booked recalls. No missed calls.",
+        "h1": "Full chairs. No missed calls.",
         "sub": "Dental and orthodontic practice software that lays out the day by operatory, texts every recall, prices "
                "treatment plans against the patient's plan and answers the phone like your own front desk.",
         "tag": "For dental and ortho",
