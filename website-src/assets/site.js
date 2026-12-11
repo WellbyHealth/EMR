@@ -1387,8 +1387,8 @@ function arrowWatch(a, from, live, giveUp){
     film=st.querySelector('[data-hv]'),vid=film&&film.querySelector('video'),playBtn=film&&film.querySelector('[data-hv-play]'),win=st.querySelector('.hm-win'),
     zs=0,zt=null,zl=-1,loud=false,filmVis=!!film,seen=false,rm=window.matchMedia?matchMedia('(prefers-reduced-motion: reduce)'):{matches:false};
   function vplay(){if(!vid)return;var p=vid.play();if(p&&p.catch)p.catch(function(){});}
-  // Muted autoplay only while the film shows, is on screen and motion is allowed; never while someone is listening.
-  function vsync(){if(!vid||loud)return;if(filmVis&&seen&&!rm.matches)vplay();else vid.pause();}
+  // The film stays still on its poster until someone presses Play; it only ever plays with sound.
+  function vsync(){if(!vid||loud)return;vid.pause();}
   function setFilm(v){v=!!film&&(v||loud);if(v===filmVis)return;filmVis=v;film.classList.toggle('on',v);st.classList.toggle('hm-film',v);if(v)show(-1);else{if(cur<0)show(0);if(!on)setLive(true);}vsync();}
   // The portrait hands off to the iPhone once the tour starts (wide screens; CSS only shows the portrait above 1100px).
   function setLive(v){if(v===live)return;live=v;hm.classList.toggle('hm-live',v);}
@@ -1448,7 +1448,7 @@ function arrowWatch(a, from, live, giveUp){
     if(on){var z=zoom(),y=scrollY+st.getBoundingClientRect().top-hdrH()+(zs+j*step+2)*z;
       scrollTo({top:y,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});}
     picked=true;setFilm(false);setLive(true);show(j);});});
-  function quiet(){if(!vid)return;vid.controls=false;vid.muted=true;vid.loop=true;film.classList.remove('hm-loud');}
+  function quiet(){if(!vid)return;vid.pause();try{vid.currentTime=0;}catch(e){}vid.controls=false;vid.muted=true;vid.loop=true;film.classList.remove('hm-loud');}
   if(film){
     if('IntersectionObserver' in window)new IntersectionObserver(function(es){seen=es[0].isIntersecting;vsync();},{threshold:.2}).observe(win);else{seen=true;vsync();}
     playBtn.addEventListener('click',function(){
