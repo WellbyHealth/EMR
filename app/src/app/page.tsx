@@ -172,7 +172,7 @@ export default function Today() {
             <div className="list">
               {needs.length === 0 && <EmptyState icon="check" art="caught-up" title="You're all caught up" hint="New work from the inbox, billing and the pharmacy shows up here." />}
               {needs.map((t) => (
-                <div key={t.id} className="row needs-row">{(() => { const m = moduleTone(t.module); return <TIco tone={m.tone} icon={m.icon} size={12} />; })()}
+                <div key={t.id} className="row needs-row">
                   <input type="checkbox" checked={t.done} onChange={() => {
                     const flip = () => update((d) => { const x = d.tasks.find((y) => y.id === t.id); if (x) x.done = !x.done; else d.tasks.push({ id: t.id, text: t.text, module: t.module, href: t.href, done: true }); });
                     flip();

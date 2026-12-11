@@ -219,3 +219,14 @@ td > .btn + .btn, p > .btn + .btn { margin-inline-start: 4px } /* plus the space
 .ov-nav button { background: transparent; color: var(--ink2, var(--ink)); padding: 0 12px }
 .ov-nav button:hover { background: var(--fill-3, var(--cream)) }
 .ov-nav button .ico, .ov-nav button svg { color: var(--mute) }
+
+/* Module labels on briefing and task rows: muted text with a small icon, no fill. */
+.mod-tag { display: inline-flex; align-items: center; gap: 4px; flex: none; font-size: var(--fs-sm, 13px); color: var(--mute); white-space: nowrap }
+.mod-tag .ico, .mod-tag svg { color: var(--mute); opacity: .8 }
+
+/* Finance bank accounts as one table. */
+.acct-card { padding: 6px 20px 10px; overflow-x: auto }
+.acct-tab { font-size: var(--fs-base) } .acct-tab th, .acct-tab td { padding-top: 12px; padding-bottom: 12px }
+.acct-tab tbody th { text-align: left; font-weight: 400; font-size: var(--fs-base); letter-spacing: 0; color: var(--ink) }
+.acct-tab .acct-av { display: block; font-weight: 400 }
+.acct-tab .v { font-size: var(--fs-md) }
