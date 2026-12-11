@@ -5385,6 +5385,7 @@ z-index:3;border-radius:calc(14px * (1 - var(--za,0)))}
 .sx-split .sx-drawn{border-radius:28px;padding:36px 0 0 36px;aspect-ratio:5/4;box-shadow:0 0 0 1px rgba(26,32,53,.06)}
 .sx-split .sx-drawn .sj-frame{height:100%}
 @media (max-width:900px){.sx-split .sx-dev{margin-right:0}.sx-split .sx-drawn{border-radius:22px;padding:18px 0 0 18px;aspect-ratio:auto}}
+@media (max-width:600px){.sx-split .sx-dev{width:min(64vw,300px);margin:8px auto 0}}
 .ah{background:#fff;font-family:var(--sys);padding:clamp(72px,9vw,128px) max(4vw,20px)}
 .ah-w{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(40px,6vw,96px);align-items:center}
 .ah-shot{margin:0;padding:clamp(14px,1.8vw,24px) clamp(14px,1.8vw,24px) 0;border-radius:20px;background:linear-gradient(160deg,#EEF2FB 0%,#E3E9FA 100%);overflow:hidden}

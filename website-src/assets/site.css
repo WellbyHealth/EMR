@@ -6101,6 +6101,7 @@ html.vha .vh-p{display:block}
 .sx-split .sx-drawn{border-radius:28px;padding:36px 0 0 36px;aspect-ratio:5/4;box-shadow:0 0 0 1px rgba(26,32,53,.06)}
 .sx-split .sx-drawn .sj-frame{height:100%}
 @media (max-width:900px){.sx-split .sx-dev{margin-right:0}.sx-split .sx-drawn{border-radius:22px;padding:18px 0 0 18px;aspect-ratio:auto}}
+@media (max-width:600px){.sx-split .sx-dev{width:min(64vw,300px);margin:8px auto 0}}  /* the iPhone capture on phones (devices.duo phone=True) */
 
 /* Admin work, handled end to end (home, Dec 11): product shot left, copy right, after the hero's module tour */
 .ah{background:#fff;font-family:var(--sys);padding:clamp(72px,9vw,128px) max(4vw,20px)}
