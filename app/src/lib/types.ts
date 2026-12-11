@@ -463,6 +463,8 @@ export interface PracticeData {
   journals?: JournalEntry[];
   stock?: StockLot[];
   stockUse?: StockUse[];
+  /** Injection and treatment procedures charted on an anatomy map (see procedures.ts). */
+  procedures?: Procedure[];
   faxes?: Fax[];
   referrals?: Referral[];
   team?: StaffMember[];
@@ -749,3 +751,41 @@ export interface StaffMember {
 export interface TimeEntry { id: string; staffId: string; in: string; out?: string; breakMin: number; note?: string }
 
 export interface AuditEvent { id: string; at: string; who: string; action: string; target: string; device: string }
+
+// ---------- Added Dec 11: procedure charting on anatomy maps.
+export type ProcMapKind = "face" | "body-front" | "body-back" | "photo";
+export interface ProcMap { id: string; kind: ProcMapKind; /** The patient's own photo (a data URL), for kind "photo". */ photo?: string }
+export interface ProcPoint {
+  id: string;
+  mapId: string;
+  /** Position as a fraction of the map's width and height. */
+  x: number;
+  y: number;
+  productId: string;
+  dose: number;
+  /** Named anatomic region, with the patient's side ("Left corrugator, medial"). */
+  region: string;
+  /** The mirrored point on the other side, when placed with Mirror on. */
+  pair?: string;
+}
+/** A photo in the procedure. src is a data URL, or "sample:<name>" for the illustrated sample photos. */
+export interface ProcPhoto { id: string; kind: "before" | "after"; src: string; caption: string; at: string }
+export interface ProcLot { productId: string; item: string; lot: string; expires: string; qty: number; unit: string }
+export interface Procedure {
+  id: string;
+  patientId: string;
+  providerId: string;
+  title: string;
+  code?: string;
+  status: "planned" | "in-progress" | "completed";
+  createdAt: string;
+  startedAt?: string;
+  completedAt?: string;
+  completedBy?: string;
+  maps: ProcMap[];
+  points: ProcPoint[];
+  photos: ProcPhoto[];
+  notes: string;
+  /** Lots taken out of inventory when the procedure was completed. */
+  lots?: ProcLot[];
+}
