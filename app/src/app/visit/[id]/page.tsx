@@ -21,6 +21,8 @@ import { Wave } from "@/components/Wave";
 import { reducedMotion, useStagger } from "@/lib/motion";
 import { RoomingDrawer } from "@/components/RoomingDrawer";
 import { DirectiveChips, MedRecDrawer } from "@/components/ChartData";
+import { Sparkline, trendTo } from "@/components/charts";
+import type { Obs } from "@/lib/visitInsights";
 import { chartFor, ensureChart, loadedWords, neutralize, recAge } from "@/lib/chart";
 import type { ProblemStatus } from "@/lib/chart";
 import { ReviewDrawer } from "@/components/ReviewDrawer";
@@ -118,6 +120,7 @@ export default function Visit({ params }: { params: Promise<{ id: string }> }) {
 
   const transcript = useMemo(() => (custom ? draft.split("\n").map((s) => s.trim()).filter(Boolean) : lines), [custom, draft, lines]);
   const obs = useMemo(() => (note && base && !saved ? observations(note, transcript) : []), [note, base, saved, transcript]);
+  const noteText = note ? [...note.sections.map((x) => x.body), ...transcript].join(" \n ") : "";
   const risk = useMemo(() => (note && base && !saved && p ? deriveRisks(specialty, note, transcript, p.meds) : []), [note, base, saved, transcript, specialty, p]);
 
   const cardsDone = useStagger(draftedAt, 4);
@@ -488,9 +491,29 @@ export default function Visit({ params }: { params: Promise<{ id: string }> }) {
                 <div className={`cfm ${draftedAt ? "card-open" : ""}`} style={{ ["--d" as string]: `0ms` }} aria-busy={cardsDone < 1}>
                   <h4 className="th"><TIco tone="lab" icon="thermo" size={12} /> Observations from the note <Status left={obs.filter((o) => obsOk[o.key] === undefined).length} working={cardsDone < 1} /></h4>
                   {obs.length === 0 && <p className="tiny muted">None found</p>}
-                  <div className="row wrap" style={{ gap: 6 }}>
-                    {obs.map((o) => <Decide key={o.key} state={obsOk[o.key]} onYes={() => setObsOk((x) => ({ ...x, [o.key]: true }))} onNo={() => setObsOk((x) => ({ ...x, [o.key]: false }))} disabled={locked}><span className="muted">{o.label}</span> <b className="hv-t">{o.value}</b>{o.unit && <span className="muted"> {o.unit}</span>}</Decide>)}
-                  </div>
+                  {obs.length > 0 && (
+                    <table className="dtab obs-tab">
+                      <thead><tr><th scope="col">Reading</th><th scope="col" className="num">Today</th><th scope="col">Last 8</th><th scope="col" className="num">Change</th><th scope="col"><span className="sr-only">Confirm</span></th></tr></thead>
+                      <tbody>
+                        {obs.map((o) => {
+                          const t = obsTrend(o, noteText, p?.id ?? "");
+                          const st = obsOk[o.key];
+                          return (
+                            <tr key={o.key} className={st === true ? "yes" : st === false ? "off" : ""}>
+                              <th scope="row" className="small" style={{ fontWeight: 400, border: 0, padding: "7px 8px 7px 0", color: "var(--ink)" }}>{o.label}</th>
+                              <td className="num"><b className="v hv-t">{o.value}</b>{o.unit && <span className="u">{o.unit}</span>}</td>
+                              <td>{t.pts.length > 1 ? <Sparkline pts={t.pts} w={76} h={24} tone={t.tone === "bad" ? "warn" : t.tone === "good" ? "ok" : "brand"} /> : <span className="tiny muted">First</span>}</td>
+                              <td className="num"><span className={`dl ${t.tone}`}>{t.change}</span></td>
+                              <td className="act">
+                                <button type="button" aria-label={`Accept ${o.label}`} aria-pressed={st === true} disabled={locked} onClick={() => setObsOk((x) => ({ ...x, [o.key]: true }))}><Icon name="check" size={14} /></button>
+                                <button type="button" aria-label={`Dismiss ${o.label}`} aria-pressed={st === false} disabled={locked} onClick={() => setObsOk((x) => ({ ...x, [o.key]: false }))}>×</button>
+                              </td>
+                            </tr>
+                          );
+                        })}
+                      </tbody>
+                    </table>
+                  )}
                 </div>
                 <div className={`cfm ${draftedAt ? "card-open" : ""}`} style={{ ["--d" as string]: `120ms` }} aria-busy={cardsDone < 2}>
                   <h4 className="th"><TIco tone="alert" size={12} /> Flagged for you <Status left={risk.filter((r) => riskOk[r.key] === undefined).length} working={cardsDone < 2} /></h4>
@@ -505,13 +528,24 @@ export default function Visit({ params }: { params: Promise<{ id: string }> }) {
                 </div>
                 <div className={`cfm ${draftedAt ? "card-open" : ""}`} style={{ ["--d" as string]: `240ms` }} aria-busy={cardsDone < 3}>
                   <h4 className="th"><TIco tone="bill" size={12} /> Charges, with what triggered them <Status left={applied ? 0 : 1} working={cardsDone < 3} /></h4>
-                  {chargeList.map((c) => (
-                    <div key={c.key} className={`charge ${chargeOff.includes(c.key) ? "off" : ""}`}>
-                      <div className="row sb"><span className="small"><b>{c.code}</b> <span className="muted">{c.label}</span></span>
-                        <button className="btn sm ghost" disabled={locked} onClick={() => setChargeOff((x) => (x.includes(c.key) ? x.filter((y) => y !== c.key) : [...x, c.key]))}>{chargeOff.includes(c.key) ? "Add back" : "Remove"}</button></div>
-                      {c.trigger && <p className="tiny muted trig">&ldquo;{c.trigger}&rdquo;</p>}
-                    </div>
-                  ))}
+                  <table className="dtab chg-tab">
+                    <colgroup><col className="c-code" /><col /><col className="c-fee" /><col className="c-act" /></colgroup>
+                    <thead><tr><th scope="col">Code</th><th scope="col">What was said</th><th scope="col" className="num">Fee</th><th scope="col"><span className="sr-only">Remove</span></th></tr></thead>
+                    <tbody>
+                      {chargeList.map((c) => {
+                        const off = chargeOff.includes(c.key);
+                        return (
+                          <tr key={c.key} className={off ? "off" : ""}>
+                            <td><code>{c.code.split(" ")[0]}</code></td>
+                            <td><span className="small">{c.label === c.code ? c.code.split(" ").slice(1).join(" ") || c.code : c.label}</span>{c.trigger && <span className="trig" title={c.trigger}>&ldquo;{c.trigger}&rdquo;</span>}</td>
+                            <td className="num v">{feeFor(c.code, vt.price) ? money(feeFor(c.code, vt.price)!) : "—"}</td>
+                            <td className="act"><button type="button" aria-label={off ? `Add ${c.code.split(" ")[0]} back` : `Remove ${c.code.split(" ")[0]}`} title={off ? "Add back" : "Remove"} disabled={locked} onClick={() => setChargeOff((x) => (x.includes(c.key) ? x.filter((y) => y !== c.key) : [...x, c.key]))}>{off ? <Icon name="plus" size={14} /> : "×"}</button></td>
+                          </tr>
+                        );
+                      })}
+                    </tbody>
+                    {chargeList.length > 1 && <tfoot><tr><td colSpan={2}>Expected</td><td className="num">{money(chargeList.filter((c) => !chargeOff.includes(c.key)).reduce((s, c) => s + (feeFor(c.code, vt.price) ?? 0), 0))}</td><td /></tr></tfoot>}
+                  </table>
                   <button className={`btn sm ${applied ? "" : "ink"}`} style={{ marginTop: 8 }} disabled={locked || applied} onClick={() => setApplied(true)}>{applied ? <><Icon name="check" size={14} /> {data.kind === "insurance" ? "Applied to the claim" : "Applied to the invoice"}</> : data.kind === "insurance" ? "Apply to claim" : "Apply to invoice"}</button>
                 </div>
                 <div className={`cfm ${draftedAt ? "card-open" : ""}`} style={{ ["--d" as string]: `360ms` }} aria-busy={cardsDone < 4}>
@@ -737,14 +771,32 @@ function Status({ left, working }: { left: number; working?: boolean }) {
   return <span className={`pill swap-in ${left ? "warn" : "ok"}`}><Icon name={left ? "clock" : "check"} size={12} /> {left ? `${left} to confirm` : "Done"}</span>;
 }
 
-function Decide({ state, onYes, onNo, disabled, children }: { state: boolean | undefined; onYes: () => void; onNo: () => void; disabled?: boolean; children: React.ReactNode }) {
-  return (
-    <span className={`decide ${state === true ? "yes" : state === false ? "no" : ""}`}>
-      <span className="small">{children}</span>
-      <button type="button" aria-label="Accept" aria-pressed={state === true} disabled={disabled} onClick={onYes}><Icon name="check" size={14} /></button>
-      <button type="button" aria-label="Dismiss" aria-pressed={state === false} disabled={disabled} onClick={onNo}>×</button>
-    </span>
-  );
+// Sample fee schedule for the charge table: common CPT codes at typical commercial rates; the visit code uses the visit's price.
+const FEES: Record<string, number> = { "36415": 12, "80053": 28, "80061": 32, "82043": 18, "82570": 14, "83036": 24, "84443": 38, "85025": 18, "82607": 36, "93000": 42, "90471": 28, "90686": 42, "G0439": 175, "99396": 245, "99397": 260 };
+function feeFor(code: string, visitPrice: number): number | null {
+  const c = code.split(" ")[0];
+  if (/^992\d\d/.test(c)) return visitPrice;
+  return FEES[c] ?? null;
+}
+
+// Readings where lower is the goal: a fall reads as good, a rise as worth a look.
+const LOWER_BETTER = new Set(["Blood pressure", "A1c", "Weight", "TSH"]);
+/** The reading's recent history for the observation table: the prior value said in the visit when there is one ("previously 7.8%"), else sample history from the chart. */
+function obsTrend(o: Obs, text: string, seed: string): { pts: number[]; change: string; tone: "good" | "bad" | "flat" } {
+  const now = parseFloat(o.value.split("/")[0]);
+  if (Number.isNaN(now)) return { pts: [], change: "", tone: "flat" };
+  const dec = /\./.test(o.value) ? 1 : 0;
+  let prior: number | null = null;
+  if (o.label === "A1c") { const m = text.match(/A1c[^.]*?previously\s*(\d+(?:\.\d)?)/i) ?? text.match(/previously\s*(\d+(?:\.\d)?)\s*%/i); if (m) prior = parseFloat(m[1]); }
+  if (o.label === "Weight") { const m = text.match(/(down|up)\s*(\d+(?:\.\d)?)\s*lb/i); if (m) prior = now + (m[1].toLowerCase() === "down" ? 1 : -1) * parseFloat(m[2]); }
+  const spread = o.label === "Blood pressure" ? 8 : o.label === "A1c" ? 0.35 : o.label === "Weight" ? 3 : o.label === "Temperature" ? 0.4 : o.label === "Heart rate" ? 5 : Math.max(1, now * 0.08);
+  const pts = prior !== null ? [...trendTo(seed + o.label, prior, spread, 7, dec, prior > now ? -0.2 : 0.9), now] : trendTo(seed + o.label, now, spread, 8, dec);
+  const before = prior ?? pts[pts.length - 2];
+  const d = Number((now - before).toFixed(dec));
+  if (Math.abs(d) < (dec ? 0.05 : 1)) return { pts, change: "Steady", tone: "flat" };
+  const lower = LOWER_BETTER.has(o.label);
+  const tone = !lower && o.label !== "Vitamin D" && o.label !== "Ferritin" ? "flat" : (d < 0) === lower ? "good" : "bad";
+  return { pts, change: `${d > 0 ? "▲" : "▼"} ${Math.abs(d).toFixed(dec)}${o.unit === "%" ? " pts" : ""}`, tone };
 }
 
 function CodeChip({ c, label, locked, onDrop }: { c: string; label?: string; locked: boolean; onDrop: (c: string) => void }) {

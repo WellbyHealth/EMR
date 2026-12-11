@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { useStore } from "@/lib/store";
 import { date, money } from "@/lib/format";
-import { BarList, Columns } from "@/components/charts";
+import { BarList, Columns, trendTo } from "@/components/charts";
 import { BankFeed, BankSync, ConnectBank, ReconSummary, sourcePill, usePlaidStatus, useRecon } from "@/components/Bank";
 import { weeklyFlow } from "@/lib/bankfeed";
 import { AiChip, Kpi, PageHead, label } from "@/components/ui";
@@ -71,10 +71,10 @@ export default function Finance() {
         <button className="btn peri" onClick={() => ask("Give me a cash summary: balances, the next payroll, bills due in the next two weeks, and anything unusual in card spending.")}>Cash summary</button>
       </PageHead>
       <div className="grid g4">
-        <Kpi label="Cash on hand" value={money(cash)} delta={`${data.accounts.length} accounts${viaPlaid ? `, ${viaPlaid} live from Plaid` : ""}`} />
+        <Kpi label="Cash on hand" value={money(cash)} delta={`${data.accounts.length} accounts${viaPlaid ? `, ${viaPlaid} live from Plaid` : ""}`} trend={trendTo("cash", cash, cash * 0.06, 8, 0, 1)} />
         <Kpi label="Next payroll" value={nextPay ? money(nextPay.gross + nextPay.employerTaxes + nextPay.benefits) : "None scheduled"} delta={nextPay ? `${date(nextPay.checkDate)} · ${finProvider(nextPay.provider).name}` : "Connect payroll below"} />
-        <Kpi label="Revenue, 30 days" value={money(revenue30)} delta="From Payments and RCM" up />
-        <Kpi label="Net, 30 days" value={money(revenue30 - expenses30)} delta={`${margin.toFixed(1)}% margin after payroll and cards`} up={revenue30 > expenses30} />
+        <Kpi label="Revenue, 30 days" value={money(revenue30)} delta="From Payments and RCM" up trend={trendTo("rev30", revenue30, revenue30 * 0.07, 8, 0, 0.9)} bars />
+        <Kpi label="Net, 30 days" value={money(revenue30 - expenses30)} delta={`${margin.toFixed(1)}% margin after payroll and cards`} up={revenue30 > expenses30} trend={trendTo("net30", revenue30 - expenses30, Math.abs(revenue30 - expenses30) * 0.1, 8, 0, 0.9)} trendTone="ok" />
       </div>
 
       <section className="card fin-chg" aria-labelledby="fin-chg-h">
@@ -83,12 +83,14 @@ export default function Finance() {
           <div className="fin-chg-i">
             <span className="l">Net profit margin</span>
             <span className="v">{margin.toFixed(1)}%<span className="fin-d up">+5 pts</span></span>
+            <MiniCols vals={[margin - 8.6, margin - 7.1, margin - 5.4, margin - 6.3, margin - 5, margin]} fmt={(v) => `${Math.round(v)}%`} label="Net profit margin by month" />
             <p>Up from {(margin - 5).toFixed(1)}% in October. Visits grew 8% while payroll and rent held flat.</p>
             <a className="btn sm" href="/owner">Open owner view</a>
           </div>
           <div className="fin-chg-i">
             <span className="l">{insured ? "Aetna revenue" : "Dispensary sales"}</span>
             <span className="v">{money(payerNow)}<span className="fin-d down">−10%</span></span>
+            <MiniCols vals={[payerBefore * 0.96, payerBefore * 1.02, payerBefore * 0.98, payerBefore * 1.01, payerBefore, payerNow]} fmt={(v) => `$${(v / 1000).toFixed(1)}k`} label={insured ? "Aetna revenue by month" : "Dispensary sales by month"} down />
             <p>{insured
               ? `Down from ${money(payerBefore)}. Since Nov 4, nine Aetna claims billed as 99214 were paid at the 99213 rate. Appeals are drafted for your billing team to review.`
               : `Down from ${money(payerBefore)}. Two of the top five items were out of stock for eleven days, and reorders are waiting for approval.`}</p>
@@ -97,6 +99,7 @@ export default function Finance() {
           <div className="fin-chg-i">
             <span className="l">{insured ? "Days in A/R" : "Days to collect"}</span>
             <span className="v">{insured ? 27 : 6} days<span className="fin-d up">−4 days</span></span>
+            <MiniCols vals={insured ? [38, 36, 34, 33, 31, 27] : [12, 11, 11, 10, 10, 6]} fmt={(v) => String(v)} label={insured ? "Days in A/R by month" : "Days to collect by month"} />
             <p>{insured
               ? "Down from 31. Claims now go out the day of the visit, and Medicare has been paying in about 14 days."
               : "Down from 10. More balances are paid by text link the same day, and fewer go to statements."}</p>
@@ -223,5 +226,22 @@ export default function Finance() {
         </div>
       )}
     </div>
+  );
+}
+
+const MO6 = ["Jun", "Jul", "Aug", "Sep", "Oct", "Nov"];
+/** Six months of one number as small labeled columns, November highlighted (green when it improved, red with `down`). */
+function MiniCols({ vals, fmt, label, down }: { vals: number[]; fmt: (v: number) => string; label: string; down?: boolean }) {
+  const max = Math.max(...vals), min = Math.min(...vals), floor = Math.max(0, min - (max - min) * 1.2);
+  return (
+    <figure className={`mini-cols ${down ? "down" : ""}`} role="img" aria-label={`${label}: ${vals.map((v, i) => `${MO6[i]} ${fmt(v)}`).join(", ")}`}>
+      {vals.map((v, i) => (
+        <span key={i} className={i === vals.length - 1 ? "on" : ""}>
+          <em>{fmt(v)}</em>
+          <i style={{ height: `${Math.max(8, ((v - floor) / (max - floor || 1)) * 100)}%`, ["--i" as string]: i }} />
+          <small>{MO6[i]}</small>
+        </span>
+      ))}
+    </figure>
   );
 }

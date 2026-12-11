@@ -11,7 +11,7 @@ import {
   ATTRIBUTION_DAYS, CAP_DAYS, SENSITIVE, TYPES, emailFooter, fill, inferType, playbook, quietAdjust, reach, reviewLink,
   segments, simulateSend, smsFinal, template, typeDef,
 } from "@/lib/campaigns";
-import { BarList } from "@/components/charts";
+import { BarList, trendTo } from "@/components/charts";
 import { Avatar, Drawer, EmptyState, Kpi, LiveTag, PageHead, channelLabel, label } from "@/components/ui";
 import { Icon } from "@/components/Icon";
 import { useQuery } from "@/lib/useQuery";
@@ -40,6 +40,11 @@ export default function Crm() {
   const optSms = data.patients.filter((p) => p.optOuts?.includes("sms")).length;
   const optEmail = data.patients.filter((p) => p.optOuts?.includes("email")).length;
   const who = data.kind === "vet" ? "pets" : data.specialty === "med-spa" ? "clients" : "patients";
+  // Visits booked from campaigns per week, the last 8 weeks.
+  const bookedWeeks = Array.from({ length: 8 }, (_, i) => {
+    const hi = Date.now() - (7 - i) * 7 * 86400000, lo = hi - 7 * 86400000;
+    return data.campaigns.flatMap((c) => c.bookings ?? []).filter((b) => { const t = new Date(b.at).getTime(); return t > lo && t <= hi; }).length;
+  });
 
   const start = (t: CampaignType, seg?: string) => setOpen({ type: t, segment: seg });
   const [tab, setTab] = useState<"leads" | "campaigns">("leads");
@@ -69,10 +74,38 @@ export default function Crm() {
       </PageHead>
       {tab === "leads" ? <LeadsView who={who} onPatientCampaigns={() => setTab("campaigns")} /> : <>
       <div className="grid g4">
-        <Kpi label="Booked from campaigns" value={String(booked)} delta="Last 30 days" up />
-        <Kpi label="Campaign revenue" value={money(rev)} delta={`Visits booked within ${ATTRIBUTION_DAYS} days of a message`} up />
-        <Kpi label={`Lapsed ${who}`} value={String(lapsed.length)} delta={`~${money(lapsed.length * avgVisit)} in visits to win back`} />
-        <Kpi label="Can be reached" value={`${Math.round((consented.length / Math.max(1, data.patients.length)) * 100)}%`} delta={`Marketing consent. ${optSms + optEmail} opted out`} />
+        <Kpi label="Booked from campaigns" value={String(booked)} delta="Last 30 days" up trend={bookedWeeks} bars />
+        <Kpi label="Campaign revenue" value={money(rev)} delta={`Visits booked within ${ATTRIBUTION_DAYS} days of a message`} up trend={trendTo("camprev", rev, Math.max(200, rev * 0.3), 8, 0, 1)} />
+        <Kpi label={`Lapsed ${who}`} value={String(lapsed.length)} delta={`~${money(lapsed.length * avgVisit)} in visits to win back`} trend={trendTo("lapsed", lapsed.length, Math.max(3, lapsed.length * 0.4), 8, 0, -0.4).map((v) => Math.max(0, v))} trendTone="ok" />
+        <Kpi label="Can be reached" value={`${Math.round((consented.length / Math.max(1, data.patients.length)) * 100)}%`} delta={`Marketing consent. ${optSms + optEmail} opted out`} trend={trendTo("reach", Math.round((consented.length / Math.max(1, data.patients.length)) * 100), 3, 8, 0, 0.9).map((v) => Math.min(100, v))} />
+      </div>
+
+      <div className="grid g2">
+        <div className="card">
+          <div className="ch"><h2>Campaign funnel</h2><span className="tiny muted">All campaigns with results</span></div>
+          {(() => {
+            const t = withResults.reduce((a, c) => ({ aud: a.aud + c.audience, del: a.del + (c.stats?.delivered ?? 0), op: a.op + (c.stats?.opened ?? 0), cl: a.cl + (c.stats?.clicked ?? 0), bk: a.bk + (c.stats?.booked ?? 0) }), { aud: 0, del: 0, op: 0, cl: 0, bk: 0 });
+            const pct = (n: number) => (t.aud ? `${Math.round((n / t.aud) * 100)}% of audience` : "");
+            return <BarList fmt={(v) => v.toLocaleString("en-US")} max={Math.max(1, t.aud)} rows={[
+              { label: "Sent", value: t.aud, color: "var(--ariya-pastel-blue)" },
+              { label: "Delivered", value: t.del, note: pct(t.del), color: "var(--ariya-pastel-blue)" },
+              { label: "Opened", value: t.op, note: pct(t.op), color: "var(--ariya-pastel-lavender)" },
+              { label: "Tapped the link", value: t.cl, note: pct(t.cl), color: "var(--ariya-pastel-lavender)" },
+              { label: "Booked a visit", value: t.bk, note: pct(t.bk), color: "var(--ariya-blue)" },
+            ]} />;
+          })()}
+        </div>
+        <div className="card">
+          <div className="ch"><h2>Where bookings come from</h2><span className="tiny muted">Past and next 14 days</span></div>
+          <BarList share fmt={(v) => String(v)} rows={(() => {
+            const m: Record<string, number> = {};
+            data.appointments.filter((a) => Math.abs(new Date(a.start).getTime() - Date.now()) < 14 * 86400000 && a.status !== "cancelled").forEach((a) => (m[a.source] = (m[a.source] ?? 0) + 1));
+            const camp = data.campaigns.flatMap((c) => c.bookings ?? []).filter((b) => Math.abs(new Date(b.at).getTime() - Date.now()) < 14 * 86400000).length;
+            if (camp) m["Campaigns"] = camp;
+            return Object.entries(m).sort((a, b) => b[1] - a[1]).map(([k, v]) => ({ label: k, value: v, color: k.startsWith("Arrow") || k.startsWith("Partner") || k === "Campaigns" ? "var(--ariya-blue)" : "var(--ariya-pastel-blue)" }));
+          })()} />
+          <p className="tiny muted" style={{ marginTop: 10 }}>Dark bars are bookings made by AI agents and campaigns.</p>
+        </div>
       </div>
 
       <div className="card">
@@ -151,34 +184,6 @@ export default function Crm() {
               <li>Messages are checked for diagnoses and other health details before they can be sent.</li>
             </ul>
           </div>
-        </div>
-      </div>
-
-      <div className="grid g2">
-        <div className="card">
-          <div className="ch"><h2>Campaign funnel</h2><span className="tiny muted">All campaigns with results</span></div>
-          {(() => {
-            const t = withResults.reduce((a, c) => ({ aud: a.aud + c.audience, del: a.del + (c.stats?.delivered ?? 0), op: a.op + (c.stats?.opened ?? 0), cl: a.cl + (c.stats?.clicked ?? 0), bk: a.bk + (c.stats?.booked ?? 0) }), { aud: 0, del: 0, op: 0, cl: 0, bk: 0 });
-            const pct = (n: number) => (t.aud ? `${Math.round((n / t.aud) * 100)}% of audience` : "");
-            return <BarList fmt={(v) => v.toLocaleString("en-US")} max={Math.max(1, t.aud)} rows={[
-              { label: "Sent", value: t.aud, color: "var(--ariya-pastel-blue)" },
-              { label: "Delivered", value: t.del, note: pct(t.del), color: "var(--ariya-pastel-blue)" },
-              { label: "Opened", value: t.op, note: pct(t.op), color: "var(--ariya-pastel-lavender)" },
-              { label: "Tapped the link", value: t.cl, note: pct(t.cl), color: "var(--ariya-pastel-lavender)" },
-              { label: "Booked a visit", value: t.bk, note: pct(t.bk), color: "var(--ariya-blue)" },
-            ]} />;
-          })()}
-        </div>
-        <div className="card">
-          <div className="ch"><h2>Where bookings come from</h2><span className="tiny muted">Past and next 14 days</span></div>
-          <BarList share fmt={(v) => String(v)} rows={(() => {
-            const m: Record<string, number> = {};
-            data.appointments.filter((a) => Math.abs(new Date(a.start).getTime() - Date.now()) < 14 * 86400000 && a.status !== "cancelled").forEach((a) => (m[a.source] = (m[a.source] ?? 0) + 1));
-            const camp = data.campaigns.flatMap((c) => c.bookings ?? []).filter((b) => Math.abs(new Date(b.at).getTime() - Date.now()) < 14 * 86400000).length;
-            if (camp) m["Campaigns"] = camp;
-            return Object.entries(m).sort((a, b) => b[1] - a[1]).map(([k, v]) => ({ label: k, value: v, color: k.startsWith("Arrow") || k.startsWith("Partner") || k === "Campaigns" ? "var(--ariya-blue)" : "var(--ariya-pastel-blue)" }));
-          })()} />
-          <p className="tiny muted" style={{ marginTop: 10 }}>Dark bars are bookings made by AI agents and campaigns.</p>
         </div>
       </div>
 

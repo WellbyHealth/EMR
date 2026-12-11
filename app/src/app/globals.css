@@ -1858,3 +1858,76 @@ pre.edi { max-height: 180px; overflow: auto; font-size: 12px; background: var(--
 .payouts .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--s-c); vertical-align: middle; }
 @media (prefers-color-scheme: dark) { .payouts .pill.s-anesthesia { color: #a9cf8a; } .payouts .pill.s-facility { color: #f0b46a; } }
 @media (max-width: 760px) { .payouts .streams { grid-template-columns: 1fr; } }
+
+/* ---------- small charts: sparklines, spark bars, labeled readings (charts.tsx) ---------- */
+.spk, .spk-bars { display: block; flex: none; overflow: visible }
+.spk { --c: var(--ariya-blue) } .spk.t-ok { --c: var(--ok) } .spk.t-warn { --c: var(--warn) } .spk.t-bad { --c: var(--bad) } .spk.t-mute { --c: var(--mute) }
+.spk .spk-l { stroke: var(--c); stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round }
+.spk .spk-d { fill: var(--c); stroke: var(--paper, #fff); stroke-width: 1.5 }
+.spk .spk-a0 { stop-color: var(--c); stop-opacity: .22 } .spk .spk-a1 { stop-color: var(--c); stop-opacity: 0 }
+.spk .spk-goal { stroke: var(--mute); stroke-width: 1; stroke-dasharray: 2 3; opacity: .7 }
+.spk-bars rect { fill: var(--ariya-pastel-blue) } .spk-bars rect.on { fill: var(--ariya-blue) }
+.spk-bars.t-ok rect.on { fill: var(--ok) } .spk-bars.t-warn rect.on { fill: var(--warn) } .spk-bars.t-bad rect.on { fill: var(--bad) }
+
+
+.pts-chart { position: relative; margin: 0; padding: 18px 0 22px }
+.pts-chart .pc-plot { position: relative; height: var(--pc-h, 120px) }
+.pts-chart svg { display: block; width: 100%; height: 100%; overflow: visible }
+.pc-band { fill: var(--ok2) ; opacity: .7 }
+.pc-goal { stroke: var(--ok); stroke-width: 1; stroke-dasharray: 3 4; vector-effect: non-scaling-stroke }
+.pc-line { stroke: var(--ariya-blue); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; stroke-dasharray: 1; animation: pc-draw 1.2s var(--ease-io) both }
+.pc-pt { position: absolute; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%; background: var(--paper, #fff); border: 2px solid var(--ariya-blue); animation: pc-pop .35s ease both; animation-delay: calc(.2s + var(--i, 0) * 160ms) }
+@keyframes pc-draw { from { stroke-dashoffset: 1 } to { stroke-dashoffset: 0 } }
+@keyframes pc-pop { from { opacity: 0; transform: scale(.4) } to { opacity: 1; transform: none } }
+.pc-pt.off { border-color: var(--warn) } .pc-pt.last { background: var(--ariya-blue); border-color: var(--ariya-blue) } .pc-pt.last.off { background: var(--warn); border-color: var(--warn) }
+.pc-pt b { position: absolute; left: 50%; bottom: 10px; transform: translateX(-50%); font-size: var(--fs-sm, 12px); font-weight: 600; white-space: nowrap; color: var(--ink); font-variant-numeric: tabular-nums }
+.pc-pt.off b { color: var(--warn) }
+.pc-gl { position: absolute; right: 0; transform: translateY(4px); font-size: 11px; color: var(--ok); font-weight: 600 }
+.pc-x { position: relative; height: 16px; margin-top: 8px }
+.pc-x span { position: absolute; transform: translateX(-50%); font-size: var(--fs-sm, 12px); color: var(--mute); white-space: nowrap }
+@media (prefers-reduced-motion: reduce) { .pc-line, .pc-pt { animation: none } }
+
+/* compact data tables inside cards */
+.dtab { width: 100%; border-collapse: collapse; font-size: var(--fs-sm, 13px); font-variant-numeric: tabular-nums }
+.dtab th { text-align: left; font-weight: 500; color: var(--mute); font-size: 11.5px; letter-spacing: .01em; padding: 0 8px 6px 0; border-bottom: 1px solid var(--line) }
+.dtab td { padding: 7px 8px 7px 0; border-bottom: 1px solid var(--line); vertical-align: middle }
+.dtab tr:last-child td { border-bottom: 0 }
+.dtab .num { text-align: right; white-space: nowrap }
+.dtab .v { font-weight: 600; color: var(--ink) } .dtab .u { color: var(--mute); font-weight: 400; margin-left: 2px }
+.dtab .dl { font-size: 11.5px; white-space: nowrap } .dtab .dl.good { color: var(--ok) } .dtab .dl.bad { color: var(--bad) } .dtab .dl.flat { color: var(--mute) }
+.dtab tr.off td { opacity: .5 } .dtab tr.off .v { text-decoration: line-through }
+.dtab tr.yes td:first-child { box-shadow: inset 3px 0 0 var(--ok) } .dtab tr.yes td:first-child { padding-left: 8px }
+.dtab .act { width: 1%; white-space: nowrap; text-align: right }
+.dtab .act button { width: 30px; height: 30px; min-height: 30px; border-radius: 50%; border: 0; background: transparent; cursor: pointer; display: inline-grid; place-items: center; color: var(--mute); font-size: var(--fs-md) }
+.dtab .act button:hover { background: rgba(127,127,127,.12) }
+.dtab .act button[aria-pressed="true"][aria-label^="Accept"] { color: var(--ok); background: var(--ok2) }
+.dtab .act button[aria-pressed="true"][aria-label^="Dismiss"] { color: var(--bad); background: var(--bad2) }
+.dtab tfoot td { border-top: 1px solid var(--line); border-bottom: 0; font-weight: 600; padding-top: 8px }
+.dtab code { font-family: var(--mono, ui-monospace, SFMono-Regular, monospace); font-size: 12px; font-weight: 600 }
+.dtab .trig { display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; font-style: italic; color: var(--mute); font-size: 11.5px; margin-top: 2px }
+.chg-tab { table-layout: fixed } .chg-tab col.c-code { width: 58px } .chg-tab col.c-fee { width: 56px } .chg-tab col.c-act { width: 38px }
+.kpi-vr { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; min-width: 0 }
+.kpi-vr .v { min-width: 0 }
+.kpi-vr .spk, .kpi-vr .spk-bars { margin-bottom: 2px }
+.ov-trends { display: grid; gap: 14px; margin-top: 14px }
+@media (min-width: 700px) { .ov-trends.n2 { grid-template-columns: 1fr 1fr } }
+.ov-trend { padding: 12px 14px 4px; border-radius: var(--r-md, 10px); background: var(--fill-4, var(--cream)) }
+.ov-trend-h { display: flex; align-items: baseline; justify-content: space-between; gap: 8px }
+.ov-trend .pts-chart { padding: 16px 6px 20px }
+.rcm-viz { display: grid; gap: 16px; margin-bottom: 16px }
+@media (min-width: 1000px) { .rcm-viz { grid-template-columns: 1.25fr 1fr } }
+.rcm-viz .card { margin: 0 }
+.rcm-viz h2.h3 { font-size: var(--fs-lg, 17px); margin: 0 }
+
+.mini-cols { display: flex; align-items: stretch; gap: 6px; width: 100%; height: 92px; margin: 6px 0 4px }
+.mini-cols span { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 3px; min-width: 0 }
+.mini-cols i { display: block; width: 100%; max-width: 30px; border-radius: 4px 4px 2px 2px; background: var(--ariya-pastel-blue); transform-origin: bottom; animation: mc-grow .8s var(--ease-io) both; animation-delay: calc(var(--i, 0) * 60ms) }
+.mini-cols span.on i { background: var(--ok) } .mini-cols.down span.on i { background: var(--bad) }
+.mini-cols em { font-style: normal; font-size: 10.5px; color: var(--mute); white-space: nowrap; font-variant-numeric: tabular-nums }
+.mini-cols span.on em { color: var(--ink); font-weight: 600 }
+.mini-cols small { font-size: 10.5px; color: var(--mute) }
+@keyframes mc-grow { from { transform: scaleY(0) } to { transform: none } }
+@media (prefers-reduced-motion: reduce) { .mini-cols i { animation: none } }
+.ov-goal { display: inline-flex; align-items: center; gap: 6px; color: var(--ok); font-weight: 600 }
+.ov-goal i { width: 14px; border-top: 1.5px dashed var(--ok) }
+@media (max-width: 560px) { .obs-tab th:nth-child(4), .obs-tab td:nth-child(4) { display: none } .obs-tab .spk { width: 60px } }
