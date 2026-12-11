@@ -1,0 +1,374 @@
+"""Arrow for Surgery: a one-page site at surgery.runonarrow.com (Dec 11, Yaniv: "a separate website that is our pitch
+but tailored only to surgery"). Plan approved by Yaniv on Dec 11.
+
+Reuses the main site's styles, scripts, header look, footer, hero module tour, product layers, sample call, FAQ and
+closing band (website-src/), with surgery copy and the app's surgery center and spine-ortho sample screens.
+Writes a self-contained static site to surgery/ (its own Vercel project), copying only the files the page uses.
+
+    python3 surgery-src/build.py
+"""
+import html, os, re, shutil, sys, json, hashlib
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+MAIN = os.path.join(ROOT, "website")
+OUT = os.path.join(ROOT, "surgery")
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(ROOT, "website-src"))
+
+import devices
+from devices import KIND, ALT, SHOTS_V, land
+from brand import logo_html, word_svg
+from book import book_modal
+import calls, lp
+
+E = html.escape
+SITE = "https://surgery.runonarrow.com"
+MAIN_URL = "https://runonarrow.com"
+ARROW = lp.ARROW
+CHK = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg>'
+IMG = os.path.join(MAIN, "img", "app")
+
+
+def shot(name, kind, sizes, alt_key, eager=False):
+    """An app screen by its exact file base (e.g. surgery--surgery-center), as captured from the app's sample data."""
+    w, h, ws = KIND[kind]
+    fk = devices.FILE_KIND.get(kind, kind)
+    ws = [x for x in ws if os.path.exists(os.path.join(IMG, f"{name}-{fk}-{x}.webp"))]
+    assert ws, f"missing screen {name}-{fk}"
+    srcset = ", ".join(f"/img/app/{name}-{fk}-{x}.webp?v={SHOTS_V} {x}w" for x in ws)
+    load = 'fetchpriority="high"' if eager else 'loading="lazy"'
+    dev = f' on {devices.DEVICE[kind]}' if kind in devices.DEVICE else ""
+    return (f'<img src="/img/app/{name}-{fk}-{ws[0]}.webp?v={SHOTS_V}" srcset="{srcset}" sizes="{sizes}" width="{w}" height="{h}" '
+            f'alt="Arrow{dev}: {E(ALT[alt_key])}" {load} decoding="async">')
+
+
+def win(name, alt_key, sizes="(max-width: 900px) 92vw, 1100px"):
+    """A desktop screen, with the app's phone layout on phones (same as devices.screen)."""
+    w, h, ws = KIND["mob"]
+    mob = ", ".join(f"/img/app/{name}-mob-{x}.webp?v={SHOTS_V} {x}w" for x in ws if os.path.exists(os.path.join(IMG, f"{name}-mob-{x}.webp")))
+    src = f'<source media="(max-width: 600px)" srcset="{mob}" sizes="80vw" width="{w}" height="{h}">' if mob else ""
+    return f'<div class="shot win"><picture>{src}{shot(name, "web", sizes, alt_key)}</picture></div>'
+
+
+# ------------------------------------------------------------------ hero
+# The main site's module tour (homeparts.hero), told as a surgical practice and surgery center. Every line is something
+# the screen beside it shows. The one-minute film is a primary care visit, so it stays on the main site.
+SC = "surgery-center"
+MODULES = [
+    ("Before the case", [
+        ("Case board", "Every room, surgeon and block on one board, with each case's stage.", f"surgery--{SC}", "surgery"),
+        ("Prior auths", "Cases that need a prior auth are caught at booking, with the request drafted from the chart.", "auths--spine-ortho", "auths"),
+        ("Scheduling", "Clinic visits and cases on one calendar, booked by staff, Anna or the patient.", f"schedule--{SC}", "schedule"),
+    ]),
+    ("The case", [
+        ("Op notes", "The note drafts from the preference card and the case. The surgeon confirms and signs.", f"visit--{SC}", "visit"),
+        ("Patient chart", "History, imaging, consents and the plan on one record.", f"chart--{SC}", "chart"),
+        ("Post-op inbox", "Calls, texts and portal messages after surgery, sorted so nurses see the urgent ones first.", f"inbox--{SC}", "inbox"),
+    ]),
+    ("Getting paid", [
+        ("Claims", "Facility and professional claims built from the signed note, with a fix drafted for each denial.", f"rcm--{SC}", "rcm"),
+        ("Physician payouts", "Surgeon, assistant, anesthesia and facility shares, calculated from what was collected.", "payouts", "payouts"),
+        ("Owner view", "Cases, collections and margin by surgeon and location.", f"owner--{SC}", "owner"),
+    ]),
+]
+
+def hero():
+    flat = [m for _, mods in MODULES for m in mods]
+    groups, i = [], 0
+    for g, mods in MODULES:
+        items = ""
+        for name, line, _, _ in mods:
+            items += (f'<li><button type="button" class="hm-i{" on" if i == 0 else ""}" data-i="{i}" aria-pressed="{"true" if i == 0 else "false"}">'
+                      f'<span class="hm-n">{E(name)}</span><span class="hm-d"><span>{E(line)}</span></span></button></li>')
+            i += 1
+        groups.append(f'<li class="hm-g"><p class="hm-gh">{E(g)}</p><ol class="hm-list">{items}</ol></li>')
+    screens = "".join(f'<div class="hm-s{" on" if j == 0 else ""}" data-i="{j}">{shot(f, "web", "(max-width: 900px) 100vw, 900px", a, eager=(j == 0))}</div>'
+                      for j, (_, _, f, a) in enumerate(flat))
+    def phone(f, a, j):
+        f2 = f if os.path.exists(os.path.join(IMG, f"{f}-m-1318.webp")) else f.split("--")[0]
+        return f'<div class="hm-m{" on" if j == 0 else ""}" data-i="{j}">{shot(f2, "mh", "(max-width: 900px) 24vw, 320px", a, eager=(j == 0))}</div>'
+    phones = "".join(phone(f, a, j) for j, (_, _, f, a) in enumerate(flat))
+    return f"""<section class="hq" data-hq><div class="hq-w">
+<div class="hq-top"><div class="hq-main"><p class="hq-cat">Arrow for Surgery<span class="hz-trio" aria-label="For surgical practices and surgery centers"><span>Practices</span><i aria-hidden="true">+</i><span>ASCs</span></span></p><h1 class="hq-h1">Software for surgical practices<br class="hq-br"> and surgery centers</h1></div>
+<div class="hq-side"><p class="hq-sub"><b class="hq-lead">One system for the whole case.</b> From the referral to the final payment, the auth, the op note, the claim and the payout share one record.</p>
+<p class="hq-btn"><a class="fb fb-blue" href="/demo">Book a demo{ARROW}</a></p></div></div></div>
+<div class="hq-stage" data-hm style="--n:{len(flat)}"><div class="hm">
+<div class="hm-side"><ol class="hm-groups" aria-label="Arrow for surgery">{"".join(groups)}</ol></div>
+<div class="hm-dev"><div class="hm-win"><div class="hm-bar"><i></i><i></i><i></i><span>app.runonarrow.com</span></div>
+<div class="hm-scr">{screens}</div></div>
+<div class="hm-ph" aria-hidden="true"><div class="hm-pf">{phones}</div></div></div>
+<figure class="hm-pt"><img src="/img/home/doctor-800.webp" srcset="/img/home/doctor-480.webp 480w, /img/home/doctor-800.webp 800w, /img/home/doctor-1200.webp 1200w" sizes="(max-width: 1100px) 1px, 300px" width="800" height="1067" alt="A surgeon in a navy sweater and glasses, looking off to the side" fetchpriority="high"></figure>
+</div></div>
+</section>"""
+
+
+# ------------------------------------------------------------------ two buyers
+BUYERS = [
+    ("For surgical practices", "Orthopedics, spine, ENT, plastics, podiatry and other surgical groups.", [
+        "Op notes drafted from the case, signed in two clicks",
+        "Cases that need a prior auth caught at booking, with the request drafted",
+        "Copays and balances collected by text before the case",
+        "Out-of-network benefits checked and IDR cases tracked",
+        "Payouts split across surgeon, assistant and anesthesia",
+        "Replaces ModMed, athena or Exscribe plus the tools around them",
+    ]),
+    ("For surgery centers", "Single and multi-specialty ASCs, including surgeon-owned centers.", [
+        "Case board by room, surgeon and block, with open blocks offered to the waitlist",
+        "Chart prep that finds a missing H&P, consent or imaging and drafts the request",
+        "Preference cards, implant log and cost per case",
+        "Facility claim built when the op note is signed",
+        "Day-before calls and post-op check-ins handled by Anna",
+        "Replaces SIS or HST plus the add-ons bolted onto them",
+    ]),
+]
+
+def buyers():
+    cols = "".join(f'<div class="sg-b"><h3>{E(t)}</h3><p class="sg-bs">{E(s)}</p><ul>' + "".join(f"<li>{CHK}<span>{E(x)}</span></li>" for x in xs) + "</ul></div>"
+                   for t, s, xs in BUYERS)
+    return f'''<section class="sg" id="practices"><div class="sg-w"><div class="sg-h"><p class="sg-eye">Built for surgery</p>
+<h2>Two buyers, one record. <span>The practice and the surgery center see the same case.</span></h2></div>
+<div class="sg-two" id="ascs">{cols}</div></div></section>'''
+
+
+# ------------------------------------------------------------------ where the money leaks
+LEAKS = [
+    ("The auth is missing when the claim goes out.", "Arrow catches each case that needs a prior auth when it is booked and drafts the request from the chart, before the denial, not after.", "auths--spine-ortho", "auths", ""),
+    ("Implants nobody reconciles.", "Preference cards, the implant log and supply costs sit on the case, so cost per case is known the day it happens.", "inventory", "inventory", ""),
+    ("Post-op visits billed inside the global period.", "Each surgery starts its 10 or 90 day global period, so the follow-ups inside it are flagged before a claim goes out.", "", "", "Coming"),
+    ("Out-of-network money arrives months later.", "Out-of-network benefits are checked before the case, and IDR cases are tracked to the award and split in payouts.", "", "", ""),
+    ("Underpayments found a year late.", "What each payer pays per CPT code, tracked over time, with short payments gathered into one report per payer.", "", "", "Coming"),
+]
+ALT["auths"] = "billing and claims for a spine and orthopedic group, filtered to the cases that need a prior auth, each with the request drafted"
+
+def leaks():
+    cards = ""
+    for t, d, f, a, tag in LEAKS:
+        pic = f'<div class="sg-lp">{shot(f, "web", "(max-width: 900px) 90vw, 560px", a)}</div>' if f else ""
+        badge = f'<span class="sg-tag">{E(tag)}</span>' if tag else ""
+        cards += f'<article class="sg-l{" sg-lx" if not f else ""}"><h3>{E(t)}{badge}</h3><p>{E(d)}</p>{pic}</article>'
+    return f'''<section class="sg sg-band" id="money"><div class="sg-w"><div class="sg-h"><p class="sg-eye">Where the money leaks</p>
+<h2>Surgery pays well. <span>Getting all of it is the hard part.</span></h2></div>
+<div class="sg-leaks">{cards}</div></div></section>'''
+
+
+# ------------------------------------------------------------------ the case, the claim and the payout (main site's stack)
+LAYERS = [
+    ("Op note", "Drafted from the case", "The scribe and the preference card draft the op note: procedure, implants, findings and codes. The surgeon confirms each item and signs. Nothing is filed until then.", f"visit--{SC}", "visit"),
+    ("Claim", "Built when the note is signed", "Signing builds the facility and professional claims from the same note, checked against payer rules. Each denial comes back with its fix drafted for your biller.", f"rcm--{SC}", "rcm"),
+    ("Payout", "Split from what was collected", "Collections split per patient and CPT across surgeon, assistant, anesthesia and the facility, with salary draws, overhead and IDR shares on each line.", "paystmt", "paystmt"),
+]
+
+def stack():
+    items = shots = ""
+    for i, (b, s, p, f, a) in enumerate(LAYERS):
+        on = i == 0
+        items += (f'<div class="stk-i{" on" if on else ""}" data-i="{i}"><button type="button" aria-expanded="{"true" if on else "false"}" aria-controls="stk-p{i}">'
+                  f'<b>{E(b)}</b><span>{E(s)}</span></button><div class="stk-p" id="stk-p{i}"{"" if on else " hidden"}><p>{E(p)}</p></div></div>')
+        shots += f'<div class="stk-s{" on" if on else ""}" data-i="{i}" aria-hidden="{"false" if on else "true"}">{win(f, a)}</div>'
+    return (f'<section class="stk stk-home stk-scroll" id="platform"><div class="stk-w" data-stack><div class="stk-l"><h2>The case, the claim and the payout.</h2>'
+            f'<p class="stk-lead">Three jobs that usually live in three systems and a spreadsheet. In Arrow they share one record, so nothing about the case is typed twice.</p>'
+            f'<div class="stk-list">{items}</div></div><div class="stk-r"><div class="stk-stage">{land("meadow")}{shots}</div></div></div></section>')
+
+
+# ------------------------------------------------------------------ one case, start to finish
+CASE = [
+    ("Referral", "A fax from the referring office is matched to the patient, and Anna texts them a consult time."),
+    ("Consult", "The surgeon talks; the note drafts. Imaging, the plan and consent land on the chart."),
+    ("Prior auth", "The auth request is filled from the note and tracked until the payer approves it."),
+    ("Booked", "The case goes on the board in a room and block, with the preference card attached."),
+    ("Day before", "Chart prep finds anything missing, and Anna calls with arrival time and instructions."),
+    ("Surgery", "Time-out, implants and the op note recorded on the case. The surgeon signs."),
+    ("Claim", "Facility and professional claims go out from the signed note. The copay was paid before the case."),
+    ("After", "Post-op messages reach a nurse, follow-ups are booked, and the payout splits when the money lands."),
+]
+
+def case():
+    steps = "".join(f'<li><span class="sg-n">{i + 1}</span><b>{E(t)}</b><p>{E(d)}</p></li>' for i, (t, d) in enumerate(CASE))
+    return f'''<section class="sg"><div class="sg-w"><div class="sg-h"><p class="sg-eye">One case, start to finish</p>
+<h2>A knee replacement, from the first fax to the final payout. <span>Your team makes every clinical call. Arrow does the paperwork around it.</span></h2></div>
+<ol class="sg-case">{steps}</ol></div></section>'''
+
+
+# ------------------------------------------------------------------ physician payouts
+def payouts():
+    pts = ["14 contract formulas, from flat percentages to tiered splits", "Primary and assistant surgeon splits, pooled or per case",
+           "IDR awards split from the day the dispute opens", "Salary draws carried forward, expenses owed back",
+           "Month close with sign-offs, and a statement every surgeon can follow line by line",
+           "Runs beside your current EHR from CSV, Excel or 835 files"]
+    li = "".join(f"<li>{CHK}<span>{E(p)}</span></li>" for p in pts)
+    return f'''<section class="sg sg-band"><div class="sg-w sg-split"><div class="sg-h"><p class="sg-eye">Physician payouts</p>
+<h2>Every surgeon's pay, worked out from what came in. <span>No more month-end spreadsheet only one person understands.</span></h2>
+<ul class="sg-list">{li}</ul><p class="sg-cta"><a class="fb fb-blue" href="/demo">Book a demo{ARROW}</a></p></div>
+<div class="sg-pic">{win("payouts", "payouts", "(max-width: 900px) 92vw, 640px")}</div></div></section>'''
+
+
+# ------------------------------------------------------------------ five or more vendors
+STACK = [("EHR", "ModMed, athena, Exscribe"), ("ASC software", "SIS, HST"), ("AI scribe", "A separate subscription"),
+         ("Prior auth service", "Portals and phone calls"), ("Billing company", "A share of collections"),
+         ("Payouts", "Excel, every month"), ("Phones and texting", "Another login")]
+
+def vendors():
+    old = "".join(f'<li><b>{E(a)}</b><span>{E(b)}</span></li>' for a, b in STACK)
+    new = "".join(f"<li>{CHK}<span>{E(x)}</span></li>" for x in ["One login for the practice and the surgery center", "One record from referral to payout",
+                                                               "One vendor to call", "Free data migration from your current systems"])
+    return f'''<section class="sg"><div class="sg-w"><div class="sg-h"><p class="sg-eye">Five or more vendors, or one</p>
+<h2>Most surgical groups run on five or more systems. <span>None of them share the case.</span></h2></div>
+<div class="sg-vs"><div class="sg-old"><p class="sg-k">Today</p><ul>{old}</ul></div>
+<div class="sg-new"><p class="sg-k">With Arrow</p><div class="sg-wm">{word_svg("sg-wmk")}</div><ul>{new}</ul></div></div></div></section>'''
+
+
+# ------------------------------------------------------------------ founder
+def founder():
+    # Draft for Yaniv to edit (Dec 11): no claims about customers or results, since Arrow has none to show yet.
+    return '''<section class="sg sg-band"><div class="sg-w sg-fd"><p class="sg-eye">Why we're building this</p>
+<blockquote><p>Surgical practices do some of the hardest work in medicine, then lose hours and real money to systems that were never built for a case. We're building Arrow so the auth, the op note, the claim and the payout live in one place, and so your staff can spend their day on patients instead of portals.</p>
+<footer><b>Yaniv Sadka</b><span>Founder, Arrow</span></footer></blockquote></div></section>'''
+
+
+# ------------------------------------------------------------------ FAQ
+FAQ = [
+    ("We use ModMed or athena today. What does switching look like?", "We export your data, map it and import it into Arrow at no cost: patients, charts, appointments and balances. Your team is trained by role, and you go live on a date you choose. Most groups start with one location or one service line."),
+    ("Can Arrow replace SIS or HST at our surgery center?", "Arrow runs the case board, chart prep, preference cards, implant log, case record and facility claim on the same record as the practice. Tell us how your center runs today and we'll show you, on a demo, which parts move first."),
+    ("Does Arrow track global periods?", "Global period tracking is coming. Each surgery will start its 10 or 90 day period, and follow-up visits inside it will be flagged before a claim goes out."),
+    ("How does Arrow handle out-of-network cases and IDR?", "Arrow checks out-of-network benefits before the case and tracks each IDR case from the day it opens. When the award arrives, payouts split it by each physician's contract. Arrow doesn't file IDR disputes for you."),
+    ("Are claims submitted electronically today?", "Claims are built and checked in Arrow today. The clearinghouse connection that submits them and posts remittances is in progress, and we'll walk you through its status on the demo."),
+    ("Is Arrow HIPAA compliant?", "Yes. We sign a BAA with every practice and surgery center, data is encrypted in transit and at rest, and every action is recorded in an audit log."),
+]
+
+def faq():
+    items = "".join(f"<details><summary>{E(q)}</summary><p>{E(a)}</p></details>" for q, a in FAQ)
+    return f'<section class="lp lp-faq" id="faq"><div class="sx-sec sx-faq"><h2>Questions</h2><div class="faq">{items}</div></div></section>'
+
+
+def close():
+    src = lambda w: lp.close_src(lp.CLOSE_ART, w)
+    return f'''<section class="lp lp-close"><div class="frame"><h2>Run your next surgery day on Arrow.</h2>
+<p class="lc-btns"><a class="fb fb-dark" href="/demo">Book a demo{ARROW}</a></p></div>
+<div class="lc-art" aria-hidden="true"><img src="{src(1200)}" srcset="{src(1200)} 1200w, {src(2400)} 2400w, {src(3168)} 3168w" sizes="100vw" width="3168" height="1344" alt="" loading="lazy" decoding="async"></div></section>'''
+
+
+def call():
+    # the main site's links in the call section point back to runonarrow.com
+    return calls.spec_section("orthopedics").replace('href="/platform/', f'href="{MAIN_URL}/platform/')
+
+
+# ------------------------------------------------------------------ page
+def V(path):
+    return hashlib.md5(open(os.path.join(OUT, path.lstrip("/")), "rb").read()).hexdigest()[:8]
+
+def header():
+    links = "".join(f'<a href="{u}">{t}</a>' for t, u in (("Practices", "#practices"), ("Surgery centers", "#ascs"), ("Platform", "#platform"), ("Questions", "#faq")))
+    return f'''<header class="hdr sg-hdr"><div class="wrap">
+<a class="logo" href="/" aria-label="Arrow for Surgery home">{logo_html()}<span class="sg-for">for Surgery</span></a>
+<nav class="nav" aria-label="Main">{links}</nav>
+<div class="hdr-cta"><a class="btn btn-cta" href="/demo">Book a demo</a></div></div></header>'''
+
+def footer():
+    return f'''<footer class="ftr sg-ftr"><div class="wrap">
+<div class="stack"><a class="logo" href="/" aria-label="Arrow for Surgery home">{logo_html()}</a><p class="ftr-tag">Arrow for Surgery. One system for surgical practices and surgery centers.</p></div>
+<div><h2 class="fh">Arrow</h2><ul><li><a href="/demo">Book a demo</a></li><li><a href="{MAIN_URL}">Arrow for every specialty</a></li><li><a href="{MAIN_URL}/security">Security and HIPAA</a></li><li><a href="{MAIN_URL}/company">About and contact</a></li></ul></div>
+<div class="legal"><span>© 2026 Arrow. Product screens show sample data. <a href="{MAIN_URL}/privacy">Privacy</a> · <a href="{MAIN_URL}/terms">Terms</a></span><span>HIPAA compliant · BAA with every practice</span></div>
+</div></footer>'''
+
+TITLE = "Arrow for Surgery | Software for surgical practices and surgery centers"
+DESC = ("One system for surgical practices and ASCs: case board, prior auths, op notes, facility and professional claims, "
+        "and physician payouts on one record. Replace five or more vendors with Arrow.")
+
+def head(title, desc, path):
+    css = "".join(f'<link rel="stylesheet" href="/assets/{c}?v={V("assets/" + c)}">' for c in ("tokens.css", "site.css", "system.css", "book.css", "mobile.css", "surgery.css"))
+    return f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><script>/Mac|iPhone|iPad|iPod/.test(navigator.platform)||(document.documentElement.classList.add('nf'),document.documentElement.style.setProperty('--apl','Inter'))</script>
+<title>{E(title)}</title><meta name="description" content="{E(desc)}"><meta name="robots" content="noindex,follow"><link rel="canonical" href="{SITE}{path}">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Arrow for Surgery"><meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta property="og:url" content="{SITE}{path}"><meta property="og:image" content="{SITE}/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{SITE}/og.png">
+<meta name="theme-color" content="#FFFFFF"><meta name="color-scheme" content="light only">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@300..700&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300..700&display=swap" rel="stylesheet"></noscript>
+{css}<link rel="icon" href="/assets/arrow-icon.ico?v=a2" sizes="48x48"><link rel="icon" href="/assets/arrow-icon.svg?v=a2" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/arrow-touch-icon.png?v=a4" sizes="180x180"></head>'''
+
+def modal():
+    # Demo requests go to the same /api/lead as the main site, marked as coming from the surgery site.
+    m = book_modal()
+    m = m.replace('<form class="bk-form" novalidate>', '<form class="bk-form" novalidate><input type="hidden" name="site" value="surgery">', 1)
+    m = m.replace("A live look at Arrow, set up around how your practice runs.", "A live look at Arrow, set up around your practice or surgery center.")
+    m = m.replace('href="/try"', f'href="{MAIN_URL}/try"')
+    return m
+
+def scripts():
+    return "".join(f'<script src="/assets/{j}?v={V("assets/" + j)}" defer></script>' for j in ("site.js", "mobile.js", "book.js"))
+
+def write(path, html_):
+    fp = os.path.join(OUT, path.strip("/"), "index.html") if path != "/" else os.path.join(OUT, "index.html")
+    os.makedirs(os.path.dirname(fp), exist_ok=True)
+    # links into the main site's pages (privacy, terms, the AI receptionist page) go to runonarrow.com
+    html_ = re.sub(r'href="(/(?!assets/|img/|demo"|")[^"]*)"', lambda m: f'href="{MAIN_URL}{m.group(1)}"', html_)
+    open(fp, "w").write(html_)
+
+def home():
+    body = hero() + buyers() + leaks() + stack() + case() + payouts() + call() + vendors() + founder() + faq() + close()
+    return (head(TITLE, DESC, "/") + '<body class="home v3 sg-site"><a class="skip" href="#content">Skip to content</a>' + header()
+            + f'<main id="content">{body}</main>' + footer()
+            + '<div class="mcta"><a class="btn btn-cta" href="/demo">Book a demo</a></div>' + scripts() + modal() + "</body></html>")
+
+def demo():
+    """No-JavaScript fallback for the dialog, which every /demo link opens: the dialog's form, open on the page."""
+    body = (f'<section class="sg"><div class="sg-w sg-h"><p class="sg-eye">Book a demo</p><h1 class="sg-h1">See Arrow on your own cases.</h1>'
+            f'<p>Tell us about your practice or surgery center. We\'ll send a 30-minute video call invite.</p>'
+            f'<p><a class="fb fb-blue" href="/demo" data-bk-open>Open the form{ARROW}</a></p>'
+            f'<p>Or email <a href="mailto:hello@runonarrow.com">hello@runonarrow.com</a>.</p></div></section>')
+    return (head("Book a demo | Arrow for Surgery", DESC, "/demo") + '<body class="sg-site">' + header() + f'<main id="content">{body}</main>' + footer()
+            + scripts() + modal() + "</body></html>")
+
+
+def copy_used():
+    """Copy the main site's files that the pages reference, and nothing else."""
+    for p in ("index.html", "demo/index.html"):
+        doc = open(os.path.join(OUT, p)).read()
+        refs = set(re.findall(r'(?:src|href|srcset|poster)="([^"]+)"', doc))
+        refs |= set(u for s in re.findall(r'srcset="([^"]+)"', doc) for u in re.findall(r"(/[^\s,]+)", s))
+        refs |= set(re.findall(r'"(/(?:audio|img)/[^"?]+)', doc))
+        for r in refs:
+            for u in r.split(","):
+                u = u.strip().split(" ")[0].split("?")[0]
+                if not u.startswith("/") or u.startswith("//"): continue
+                src = os.path.join(MAIN, u.lstrip("/"))
+                dst = os.path.join(OUT, u.lstrip("/"))
+                if os.path.isfile(src) and not os.path.exists(dst):
+                    os.makedirs(os.path.dirname(dst), exist_ok=True); shutil.copy2(src, dst)
+    # audio for the sample call, fonts and images referenced from CSS and scripts
+    for d in ("audio/calls",):
+        for f in os.listdir(os.path.join(MAIN, d)):
+            if f.startswith("orthopedics"):
+                os.makedirs(os.path.join(OUT, d), exist_ok=True); shutil.copy2(os.path.join(MAIN, d, f), os.path.join(OUT, d, f))
+    for css in os.listdir(os.path.join(OUT, "assets")):
+        if not css.endswith((".css", ".js")): continue
+        for u in re.findall(r"""url\(['"]?(/[^'")]+)""", open(os.path.join(OUT, "assets", css)).read()) + re.findall(r"""['"](/img/[^'"?]+)""", open(os.path.join(OUT, "assets", css)).read()):
+            src = os.path.join(MAIN, u.lstrip("/").split("?")[0]); dst = os.path.join(OUT, u.lstrip("/").split("?")[0])
+            if os.path.isfile(src) and not os.path.exists(dst):
+                os.makedirs(os.path.dirname(dst), exist_ok=True); shutil.copy2(src, dst)
+
+
+def main():
+    if os.path.exists(OUT):
+        for k in os.listdir(OUT):
+            if k in ("api", "vercel.json", "package.json"): continue
+            p = os.path.join(OUT, k); shutil.rmtree(p) if os.path.isdir(p) else os.remove(p)
+    os.makedirs(OUT, exist_ok=True)
+    shutil.copytree(os.path.join(MAIN, "assets"), os.path.join(OUT, "assets"))
+    shutil.copy2(os.path.join(HERE, "surgery.css"), os.path.join(OUT, "assets", "surgery.css"))
+    shutil.copy2(os.path.join(HERE, "og.png"), os.path.join(OUT, "og.png")) if os.path.exists(os.path.join(HERE, "og.png")) else None
+    for f in ("favicon.ico", "apple-touch-icon.png", "robots.txt"):
+        src = os.path.join(HERE, f) if os.path.exists(os.path.join(HERE, f)) else os.path.join(MAIN, f)
+        shutil.copy2(src, os.path.join(OUT, f))
+    os.makedirs(os.path.join(OUT, "api"), exist_ok=True)
+    shutil.copy2(os.path.join(MAIN, "api", "lead.js"), os.path.join(OUT, "api", "lead.js"))
+    shutil.copy2(os.path.join(HERE, "vercel.json"), os.path.join(OUT, "vercel.json"))
+    write("/", home())
+    write("/demo", demo())
+    for p in ("index.html", "demo/index.html"):  # no link may lead to a page this site doesn't have
+        for u in re.findall(r'href="(/[^"#?]*)', open(os.path.join(OUT, p)).read()):
+            assert u in ("/", "/demo") or u.startswith(("/assets/", "/img/")), f"{p}: link to {u}"
+    copy_used()
+    n = sum(len(fs) for _, _, fs in os.walk(OUT))
+    print(f"surgery site: {n} files in {OUT}")
+
+if __name__ == "__main__":
+    main()
