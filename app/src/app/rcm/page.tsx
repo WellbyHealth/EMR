@@ -133,7 +133,7 @@ function Claims() {
         <Kpi label="Insurance collected, 30 days" value={money(paid30.reduce((s, x) => s + x.paid, 0))} delta={`${paid30.length} claims paid`} up trend={weekly.map((w) => w.values[0])} bars />
         <Kpi label="Open A/R" value={money(ar)} delta="Avg 11 days to pay" trend={trendTo("ar", ar, ar * 0.12, 8, 0, 1)} trendTone="ok" />
         <Kpi label="Clean claim rate" value={`${clean}%`} delta={denials.length === 1 ? "1 denial, fix ready" : denials.length ? `${denials.length} denials, each with a fix` : "No denials"} up={clean > 90} trend={trendTo("ccr", clean, 2, 8, 0, 0.9).map((v) => Math.min(100, v))} trendTone="ok" />
-        <Kpi label="Arrow Payments volume, 30 days" value={money(volume)} delta={`Fees ${money(processingFee(pays30))} (2.9% + 30¢ per card payment)`} trend={trendTo("vol", volume, volume * 0.08, 8, 0, 0.9)} />
+        <Kpi label="Arrow Payments volume, 30 days" value={money(volume)} delta={`${money(processingFee(pays30))} in fees, 2.9% + 30¢`} trend={trendTo("vol", volume, volume * 0.08, 8, 0, 0.9)} />
       </div>
       <div className="rcm-viz">
         <section className="card" aria-labelledby="rcm-wk-h">

@@ -16,6 +16,8 @@ def _phone_pay():
 <div class="sq-home"></div></div>
 <div class="sq-card"><small>TUESDAY, DEC 8</small><b>9:40 am</b><span class="sq-cl">Dan Whitaker · Follow-up</span><span class="sq-cl">Dr. Sarah Lee · Room 2</span><em>Booked by the Arrow agent</em></div></div>'''
 
+# Dec 11: hero-demo.mp4 and its poster were removed (an old recording showing a renamed sample doctor). Nothing calls
+# hero_seq any more; re-record the scribe video from the app before using it again.
 def hero_seq(screen, HEADLINE, KICKER, SUBHEAD):
     scenes = [
         ("The note, drafted in the room", "scribe", '''<div class="sq-win"><video class="hd-vid" autoplay loop muted playsinline preload="metadata" poster="/img/video/hero-demo-poster.webp" width="1280" height="721" aria-label="Arrow's AI scribe listening to a visit and drafting the note"><source src="/img/video/hero-demo.mp4" type="video/mp4"></video></div>'''),

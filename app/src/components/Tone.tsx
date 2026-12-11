@@ -42,9 +42,9 @@ export function moduleTone(m: string): { tone: Tone; icon: string } {
   return { tone: "info", icon: "check" };
 }
 
-const PILL: Partial<Record<Tone, string>> = { lab: "lab", note: "notec", med: "med", bill: "bill", warn: "warn", alert: "alert", ok: "ok", cond: "cond", info: "peri" };
 /** A work-area pill with its icon and colour. */
 export function ModulePill({ m }: { m: string }) {
   const t = moduleTone(m);
-  return <span className={`pill ${PILL[t.tone] ?? ""}`}><Icon name={t.icon} size={12} /> {m}</span>;
+  // A quiet label, not a colored pill: rows already say what they are, this only says where the work lives.
+  return <span className="mod-tag"><Icon name={t.icon} size={12} /> {m}</span>;
 }

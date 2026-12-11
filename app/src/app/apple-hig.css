@@ -202,3 +202,31 @@ td > .btn + .btn, p > .btn + .btn { margin-inline-start: 4px } /* plus the space
 .top .site-pick select { min-height: 0; height: 100% }
 /* iPhone: the location name fits without the store glyph */
 @media (max-width: 640px) { .top .site-pick svg { display: none } .top .site-pick select { max-width: 136px } }
+
+/* KPI strip: a row of headline numbers reads as one quiet sheet split by hairlines,
+   not four separate cards. Applies wherever KPIs sit in a .g4 grid. */
+.grid.g4:has(> .kpi) { gap: 0; background: var(--bg-card); border-radius: var(--r-lg); box-shadow: var(--hig-ring); overflow: hidden }
+.grid.g4:has(> .kpi) > .kpi.card { background: transparent; box-shadow: none; border-radius: 0; border-left: 1px solid var(--line); padding: 16px 20px }
+.grid.g4:has(> .kpi) > .kpi.card:first-child { border-left: 0 }
+@media (min-width: 900px) { .grid.g4:has(> .kpi) { grid-template-columns: repeat(4, minmax(0, 1fr)) } }
+@media (max-width: 899px) {
+  .grid.g4:has(> .kpi) > .kpi.card:nth-child(odd) { border-left: 0 }
+  .grid.g4:has(> .kpi) > .kpi.card:nth-child(n+3) { border-top: 1px solid var(--line) }
+}
+
+/* Chart section jumps sit under the main tabs: plain text links, not a second row of filled pills. */
+.ov-nav { gap: 2px }
+.ov-nav button { background: transparent; color: var(--ink2, var(--ink)); padding: 0 12px }
+.ov-nav button:hover { background: var(--fill-3, var(--cream)) }
+.ov-nav button .ico, .ov-nav button svg { color: var(--mute) }
+
+/* Module labels on briefing and task rows: muted text with a small icon, no fill. */
+.mod-tag { display: inline-flex; align-items: center; gap: 4px; flex: none; font-size: var(--fs-sm, 13px); color: var(--mute); white-space: nowrap }
+.mod-tag .ico, .mod-tag svg { color: var(--mute); opacity: .8 }
+
+/* Finance bank accounts as one table. */
+.acct-card { padding: 6px 20px 10px; overflow-x: auto }
+.acct-tab { font-size: var(--fs-base) } .acct-tab th, .acct-tab td { padding-top: 12px; padding-bottom: 12px }
+.acct-tab tbody th { text-align: left; font-weight: 400; font-size: var(--fs-base); letter-spacing: 0; color: var(--ink) }
+.acct-tab .acct-av { display: block; font-weight: 400 }
+.acct-tab .v { font-size: var(--fs-md) }
