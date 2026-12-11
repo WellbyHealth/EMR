@@ -849,12 +849,16 @@ fieldset legend { padding: 0; margin-bottom: 6px }
 .chip { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line); background: var(--white); font-size: var(--fs-base); line-height: 1.3; white-space: nowrap }
 .chip.ok { background: var(--ok2); border-color: transparent; color: var(--ok) }
 .chip .dot { width: 8px; height: 8px; border-radius: 50% }
-.ws-head { padding: 16px 20px; display: flex; flex-direction: column; gap: 12px }
+.ws-head { padding: 18px 22px; display: flex; flex-direction: column; gap: 14px }
 .ws-top { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; align-items: flex-start }
 .ws-title h1 { font-size: var(--fs-xl); line-height: 1.25; margin-bottom: 8px }
-.ws-meta { gap: 6px }
+/* Meta reads as one quiet line with thin dividers, not a row of pills. */
+.ws-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 0; margin: 0; color: var(--mute); font-size: var(--fs-base) }
+.ws-meta > * + *::before { content: ""; display: inline-block; width: 1px; height: 12px; background: var(--line2, var(--line)); margin: 0 12px; vertical-align: -1px }
+.ws-meta > .pill { margin-left: 12px } .ws-meta > .pill::before { display: none }
 .ws-actions { gap: 8px }
-.ws-strip { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding-top: 12px; border-top: 1px solid var(--line) }
+.ws-strip { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; padding-top: 14px; border-top: 1px solid var(--line) }
+.ws-strip .ws-plan { display: inline-flex; align-items: center }
 .ws-who { gap: 10px; margin-right: 6px }
 .ws-strip .pill .ico { vertical-align: -2px }
 .ws { display: grid; grid-template-columns: 270px minmax(0, 1fr) minmax(360px, 420px); gap: 14px; align-items: start }
@@ -880,16 +884,19 @@ fieldset legend { padding: 0; margin-bottom: 6px }
 .sum-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; font-size: var(--fs-base) }
 .sum-list li { padding-left: 10px; border-left: 2px solid var(--line) }
 .linkish { background: none; border: 0; padding: 0; font: inherit; color: var(--act); cursor: pointer; text-align: left; text-decoration: underline; text-underline-offset: 2px; min-height: 24px }
-.confirm-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px }
-.cfm { border: 1px solid var(--line); border-radius: var(--r-lg); padding: 12px 14px; background: var(--white) }
+/* To confirm: one column read top to bottom (what was measured, what to act on, what it bills, what comes next),
+   as plain sections split by hairlines instead of cards inside a card. */
+.confirm-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0 }
+.cfm { border: 0; border-top: 1px solid var(--line); border-radius: 0; padding: 16px 0 14px; background: none; min-width: 0 }
+.cfm:first-child { border-top: 0; padding-top: 4px }
 .cfm h4 { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; font-size: var(--fs-base) }
 .decide { display: inline-flex; align-items: center; gap: 4px; padding: 3px 4px 3px 10px; border-radius: 999px; border: 1px dashed var(--line2, #c9ccd8); background: var(--paper) }
 .decide button { width: 28px; height: 28px; min-height: 28px; border-radius: 50%; border: 0; background: transparent; cursor: pointer; display: inline-grid; place-items: center; color: var(--mute); font-size: var(--fs-md) }
 .decide button:hover { background: rgba(0,0,0,.06) }
 .decide.yes { border-style: solid; border-color: transparent; background: var(--ok2) } .decide.yes button[aria-label="Accept"] { color: var(--ok) }
 .decide.no { opacity: .55; text-decoration: line-through }
-.risk { padding: 8px 10px; border-radius: var(--r-lg); background: var(--warn2); margin-bottom: 8px }
-.risk p { margin: 0 0 6px; color: #6b4308 } .risk.off { opacity: .55 }
+.risk { padding: 4px 0 4px 12px; border-left: 3px solid var(--alert, var(--bad)); margin-bottom: 12px }
+.risk p { margin: 0 0 6px; color: var(--ink) } .risk.off { opacity: .55 }
 .charge { padding: 6px 0; border-bottom: 1px solid var(--line) } .charge.off { opacity: .5; text-decoration: line-through }
 .trig { margin: 2px 0 0; font-style: italic }
 .fu p { margin: 0 0 8px }
@@ -1010,7 +1017,7 @@ ul.irows { list-style: none; margin: 0; padding: 0 }
 .timeline .tico { width: 30px; height: 30px; border-radius: var(--r-md) }
 .cfm h4.th { justify-content: flex-start; flex-wrap: wrap; row-gap: 6px }
 .cfm h4.th .pill { margin-left: auto }
-.risk { background: var(--alert-bg) } .risk > p .ico { color: var(--alert) }
+.risk > p .ico { color: var(--alert) }
 
 /* =====================================================================
    MOTION (Dec 2026): carried over from the site. Charts draw once when they
@@ -1925,7 +1932,8 @@ pre.edi { max-height: 180px; overflow: auto; font-size: 12px; background: var(--
 .ov-trends { display: grid; gap: 14px; margin-top: 14px }
 @media (min-width: 700px) { .ov-trends.n2 { grid-template-columns: 1fr 1fr } }
 .ov-trend { padding: 12px 14px 4px; border-radius: var(--r-md, 10px); background: var(--fill-4, var(--cream)) }
-.ov-trend-h { display: flex; align-items: baseline; justify-content: space-between; gap: 8px }
+.ov-trend-h { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 12px }
+.ov-trend-h > * { white-space: nowrap }
 .ov-trend .pts-chart { padding: 16px 6px 20px }
 .rcm-viz { display: grid; gap: 16px; margin-bottom: 16px }
 @media (min-width: 1000px) { .rcm-viz { grid-template-columns: 1.25fr 1fr } }
@@ -1944,3 +1952,12 @@ pre.edi { max-height: 180px; overflow: auto; font-size: 12px; background: var(--
 .ov-goal { display: inline-flex; align-items: center; gap: 6px; color: var(--ok); font-weight: 600 }
 .ov-goal i { width: 14px; border-top: 1.5px dashed var(--ok) }
 @media (max-width: 560px) { .obs-tab th:nth-child(4), .obs-tab td:nth-child(4) { display: none } .obs-tab .spk { width: 60px } }
+.dtab tbody th { border-bottom: 1px solid var(--line) } .dtab tbody tr:last-child th { border-bottom: 0 }
+/* Inbox rows: channel, topic and owner as one muted line split by dots, no pills. */
+.thr-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0 6px; color: var(--mute); margin: 3px 0 4px; min-width: 0 }
+.thr-meta > .ico { flex: none }
+.thr-meta > span + span::before { content: "·"; margin-right: 6px; color: var(--line2, var(--mute)) }
+.thr-meta .urg { color: var(--bad); font-weight: 600; display: inline-flex; align-items: center; gap: 3px }
+.thr-meta .late { color: var(--bad) }
+/* On narrow screens the meta line wraps, so drop the dividers rather than leave one dangling at a line start. */
+@media (max-width: 760px) { .ws-meta { gap: 4px 14px } .ws-meta > * + *::before { display: none } .ws-meta > .pill { margin-left: 0 } }
