@@ -2,7 +2,7 @@
 
 Arrow (formerly ARIYA). Everything under one roof for medical practices.
 
-- `website/` – the deployed static site (generated) plus `api/lead.js` (Vercel function for demo/trial forms) and `vercel.json`.
+- `website/` – the deployed static site (generated) plus `api/lead.js` (Vercel function for demo/trial forms; emails each lead to team@runonarrow.com when `SMTP_USER`/`SMTP_PASS` are set, and adds it to Lightfield) and `vercel.json`.
 - `website-src/` – the generator. Edit content in `content.py`, product mockups in `ui.py`, pages in `build.py`, styles and scripts in `assets/`.
 - `app/` – the Arrow product prototype (Next.js). See `app/README.md`.
 

@@ -116,7 +116,7 @@
     const go = root.querySelector('[data-bk-go]'), label = root.querySelector('[data-bk-golabel]');
     go.disabled = true; label.textContent = 'Sending…';
     try { const r = await fetch('/api/lead', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(data) }); if (!r.ok) throw 0; }
-    catch { go.disabled = false; label.textContent = 'Book my demo'; send.textContent = 'That didn’t go through. Try again, or email hello@runonarrow.com.'; send.hidden = false; return; }
+    catch { go.disabled = false; label.textContent = 'Book my demo'; send.textContent = 'That didn’t go through. Try again, or email team@runonarrow.com.'; send.hidden = false; return; }
     done = true;
     root.querySelector('[data-bk-pane="1"]').hidden = true;
     const ok = root.querySelector('[data-bk-pane="2"]'); ok.hidden = false;

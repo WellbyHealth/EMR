@@ -670,6 +670,6 @@ def shipping():
             '<h2>Tell us what’s missing. Watch it ship.</h2>'
             '<p class="sh-p">Arrow is shaped by the practices that use it. Requests go straight to the people building the product, and every change is written up, dated, in the release notes.</p>'
             f'<div class="sh-stats">{stat}</div>'
-            f'<p class="sh-btns"><a class="sh-b" href="mailto:hello@runonarrow.com?subject=Feature%20request">Request a feature</a><a class="sh-link" href="/releases">All release notes{ARROW}</a></p></div>'
+            f'<p class="sh-btns"><a class="sh-b" href="mailto:team@runonarrow.com?subject=Feature%20request">Request a feature</a><a class="sh-link" href="/releases">All release notes{ARROW}</a></p></div>'
             f'<div class="sh-card" aria-label="Recent releases"><div class="sh-hd"><span><i></i>Shipping</span><span>{st["count"]} releases</span></div><ol class="sh-list">{rows}</ol></div>'
             '</div></section>')

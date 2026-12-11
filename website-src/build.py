@@ -178,8 +178,8 @@ def faq_ld(body):
         {"@type": "Question", "name": strip(q), "acceptedAnswer": {"@type": "Answer", "text": strip(a)}} for q, a in qa]}
 
 ORG_LD = {"@context": "https://schema.org", "@type": "Organization", "@id": SITE + "/#org", "name": BRAND, "alternateName": ["Arrow", "ARIYA"], "url": SITE + "/",
-          "logo": SITE + "/assets/logo.png", "description": TAGLINE, "slogan": POSITIONING, "email": "hello@runonarrow.com",
-          "contactPoint": {"@type": "ContactPoint", "contactType": "sales", "email": "hello@runonarrow.com", "url": SITE + "/demo", "availableLanguage": "English"},
+          "logo": SITE + "/assets/logo.png", "description": TAGLINE, "slogan": POSITIONING, "email": "team@runonarrow.com",
+          "contactPoint": {"@type": "ContactPoint", "contactType": "sales", "email": "team@runonarrow.com", "url": SITE + "/demo", "availableLanguage": "English"},
           "knowsAbout": ["Electronic health records", "Ambient AI scribe", "AI receptionist", "Medical billing and revenue cycle management",
                          "Patient CRM and texting", "E-prescribing and dispensing", "Medical practice management", "HIPAA compliance"]}
 PAGE_META = {}  # path -> (title, description), for llms.txt
@@ -977,7 +977,7 @@ def switch_page():
 # About page slots. Fill these from the founder's own details; nothing renders until they are set.
 FOUNDER = None   # e.g. dict(name="", role="Founder and CEO", photo="/img/team/<file>.webp", bio="")
 ADDRESS = None   # e.g. "Street, City, State ZIP"
-EMAIL = "hello@runonarrow.com"
+EMAIL = "team@runonarrow.com"
 
 # The story so far: five chapters, each beside a photo (FLORA, images.txt story-*) with an Arrow UI card floating on it (story.css / story.js, this page only).
 STORY = [
@@ -1093,7 +1093,7 @@ LEGAL = {
         ("What we do not collect", "This website does not ask for or store patient health information. We do not use advertising cookies or cross-site trackers, and we do not sell or rent your details."),
         ("How we use it", "To reply to you, schedule the walkthrough or call back you asked for, set up a trial you started, and send the information you requested."),
         ("Who else is involved", "The site is hosted on Vercel, which keeps standard server logs such as IP address and browser type. Page fonts load from Google Fonts, which receives your IP address when a page loads."),
-        ("Your choices", "Write to hello@runonarrow.com to see, correct or delete what you have sent us, and we will do it."),
+        ("Your choices", "Write to team@runonarrow.com to see, correct or delete what you have sent us, and we will do it."),
     ]),
     "Terms of service": ("The ground rules for using this website.", [
         ("This website", "runonarrow.com describes Arrow AI and lets you book a demo or start a trial. Using the Arrow AI app itself is covered by a separate customer agreement that your practice signs with Arrow AI."),
@@ -1101,7 +1101,7 @@ LEGAL = {
         ("Product screens and features", "Screens on this site show the real Arrow AI app with sample data, not real patients. Features change as we build. Anything marked planned is not available yet."),
         ("Comparisons and trademarks", "Comparisons with other products use public information as of the date shown and may be out of date. Other product names belong to their owners, and Arrow AI is not affiliated with them."),
         ("No warranty", "The site is provided as is. To the extent the law allows, Arrow AI is not liable for decisions made from its content."),
-        ("Contact", "Questions about these terms go to hello@runonarrow.com."),
+        ("Contact", "Questions about these terms go to team@runonarrow.com."),
     ]),
 }
 
@@ -1119,7 +1119,7 @@ def releases_page():
     out = "".join(f'<h2>{datetime.date.fromisoformat(d).strftime("%B %-d, %Y")}</h2><ul>' + "".join(f'<li><span class="sh-tag sh-{g.lower()}">{g}</span>{E(t)}</li>' for g, t in items) + "</ul>" for d, items in days.items())
     lead = f"What changed in Arrow, newest first. {st['count']} releases since {st['since'].strftime('%B %-d')}; the notable ones are listed here."
     body = f'''<section class="sx-hero sx-hero-solo"><div class="sx-hc"><p class="sx-eye">Release notes</p><h1 class="sx-h1">What we shipped</h1><p class="sx-sub">{E(lead)}</p></div></section>
-<section class="rel">{out}<p class="note" style="margin-top:40px">Have a request? <a href="mailto:hello@runonarrow.com?subject=Feature%20request">Tell us what's missing</a>.</p></section>'''
+<section class="rel">{out}<p class="note" style="margin-top:40px">Have a request? <a href="mailto:team@runonarrow.com?subject=Feature%20request">Tell us what's missing</a>.</p></section>'''
     page("/releases", f"Release notes | {BRAND}", body, lead, crumbs=[("Release notes", "/releases")], priority=0.5)
 
 APP_DEMO_URL = os.environ.get("APP_DEMO_URL", "https://app.runonarrow.com/").strip()  # public demo deployment of the real app, once approved
