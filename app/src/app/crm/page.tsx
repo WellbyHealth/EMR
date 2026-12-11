@@ -118,7 +118,7 @@ export default function Crm() {
                 })}
               </tbody>
             </table>
-          ) : <EmptyState icon="send" title="No campaigns yet" hint="Start with a recall or a win-back above." />}
+          ) : <EmptyState icon="send" art="send" title="No campaigns yet" hint="Start with a recall or a win-back above." />}
         </div>
         <div className="stack s16">
           <div className="card">

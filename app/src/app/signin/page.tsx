@@ -40,7 +40,9 @@ export default function SignIn() {
   }
 
   return (
-    <main className="si">
+    <main className="si with-art">
+      <div className="si-art" aria-hidden="true"><img src="/welcome/signin.webp" alt="" /></div>
+      <div className="si-pane">
       <div className="si-card stack">
         <BrandLogo size={30} />
         {step === "pw" && (
@@ -75,6 +77,7 @@ export default function SignIn() {
             <Link className="btn ghost" href="/team?tab=roles">Back to sign-in settings</Link>
           </div>
         )}
+      </div>
       </div>
     </main>
   );

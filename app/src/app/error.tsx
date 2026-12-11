@@ -8,7 +8,7 @@ export default function Error({ reset }: { error: Error & { digest?: string }; r
   return (
     <div className="page">
       <div className="card">
-        <EmptyState icon="alert" title="Something went wrong on this screen"
+        <EmptyState icon="alert" art="error" title="Something went wrong on this screen"
           hint="Your sample practice is safe. Try again, or go back to Today. If it keeps happening, reset the sample data under Integrations."
           action={<div className="row wrap" style={{ justifyContent: "center" }}><button className="btn cta" onClick={reset}>Try again</button><Link className="btn" href="/">Go to Today</Link></div>} />
       </div>
