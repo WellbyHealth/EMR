@@ -109,14 +109,21 @@ export default function Finance() {
       </section>
 
       <div className="row sb wrap"><h2 className="q-h" style={{ margin: 0 }}>Bank accounts</h2><BankSync /></div>
-      <div className="grid g3">
-        {data.accounts.map((a) => (
-          <div key={a.id} className="card">
-            <div className="row sb"><span className="b">{a.name}</span><span className="tiny muted">··{a.last4}</span></div>
-            <div className="kpi" style={{ marginTop: 8 }}><span className="v">{money(a.balance)}</span><span className="l">{a.bank}</span></div>
-            <div className="row sb" style={{ marginTop: 8 }}>{sourcePill(a.source, data.bankLinks?.find((l) => l.id === a.linkId)?.mode)}{a.available != null && a.available !== a.balance && <span className="tiny muted">{money(a.available)} available</span>}</div>
-          </div>
-        ))}
+      {/* One table, like a bank statement header: account, bank, where the balance comes from, balance. */}
+      <div className="card acct-card">
+        <table className="dtab acct-tab">
+          <thead><tr><th scope="col">Account</th><th scope="col">Bank</th><th scope="col" className="num">Balance</th></tr></thead>
+          <tbody>
+            {data.accounts.map((a) => (
+              <tr key={a.id}>
+                <th scope="row"><span className="b">{a.name}</span> <span className="tiny muted">··{a.last4}</span></th>
+                <td><span className="muted">{a.bank}</span> {sourcePill(a.source, data.bankLinks?.find((l) => l.id === a.linkId)?.mode)}</td>
+                <td className="num"><span className="v">{money(a.balance)}</span>{a.available != null && a.available !== a.balance && <span className="tiny muted acct-av">{money(a.available)} available</span>}</td>
+              </tr>
+            ))}
+          </tbody>
+          {data.accounts.length > 1 && <tfoot><tr><td colSpan={2}>Total</td><td className="num">{money(data.accounts.reduce((s, a) => s + a.balance, 0))}</td></tr></tfoot>}
+        </table>
       </div>
 
       <Connections plaid={plaid} />
