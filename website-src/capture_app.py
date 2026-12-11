@@ -50,7 +50,9 @@ def signal(d, x, by, h):
         bh = h * (0.4 + 0.2 * i)
         d.rounded_rectangle((x + i * (bw + gap), by - bh, x + i * (bw + gap) + bw, by), radius=bw * 0.3, fill=INK)
 
-def bar(kind, w, h):
+def bar(kind, w, h, dark=False):
+    global INK, BG
+    INK, BG = ((245, 245, 247, 255), (28, 28, 30, 255)) if dark else ((20, 24, 38, 255), (238, 242, 251, 255))
     im = Image.new("RGBA", (w, h), BG)
     d = ImageDraw.Draw(im)
     if kind in "dis":   # macOS menu bar with Arrow's menus; no Apple logo
@@ -114,10 +116,10 @@ for f in sorted(sys.argv[1:] or glob.glob("/tmp/ariya-cap/*.png")):  # pass PNGs
         for ow in FLAT[kind][1]:
             raw.resize((ow, round(raw.size[1] * ow / raw.size[0])), Image.LANCZOS).save(
                 os.path.join(OUT, f"{name}-{FLAT[kind][0]}-{ow}.webp"), "WEBP", quality=88, method=6)
-    if "--" in name: continue  # per-practice-type captures are only shown flat
+    if "--" in name and kind not in ("d", "m"): continue  # per-practice captures: flat, plus MacBook and iPhone for the specialty pages
     shot = raw.convert("RGBA").resize((w, h - bh), Image.LANCZOS)
     screen = Image.new("RGBA", bezel.size, (0, 0, 0, 0))
-    screen.paste(bar(kind, w, bh), (x, y))
+    screen.paste(bar(kind, w, bh, "~dark" in name), (x, y))
     screen.paste(shot, (x, y + bh))
     canvas = Image.new("RGBA", bezel.size, (0, 0, 0, 0))
     canvas.paste(screen, (0, 0), screen_mask(bezel_file, bezel, (x + w // 2, y + h // 2)))
