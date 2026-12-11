@@ -241,17 +241,19 @@ function ClaimDrawer({ c, onClose, move }: { c: Claim; onClose: () => void; move
           <div className="row sb"><span className="muted">Date of service</span><span>{date(c.dos, { month: "short", day: "numeric", year: "numeric" })}</span></div>
           <div className="row sb"><span className="muted">CPT</span><span>{c.codes.join(", ")}</span></div>
           <div className="row sb"><span className="muted">ICD-10</span><span>{c.icd.join(", ")}</span></div>
-          <div className="row sb"><span className="muted">Billed / allowed / paid</span><span>{money(c.billed)} / {money(c.allowed)} / {money(c.paid)}</span></div>
+          {c.allowed || c.paid
+            ? <div className="row sb"><span className="muted">Billed / allowed / paid</span><span>{money(c.billed)} / {money(c.allowed)} / {money(c.paid)}</span></div>
+            : <div className="row sb"><span className="muted">Billed</span><span>{money(c.billed)}</span></div>}
           <div className="row sb"><span className="muted">Patient responsibility</span><span>{money(c.patientResp)}</span></div>
         </div>
-        {c.aiNote && <div className="card" style={{ background: "var(--peri3)", borderColor: "var(--peri2)" }}><AiChip label="Arrow" /> <span className="small">{c.aiNote}</span></div>}
+        {c.aiNote && <div className="card row top" style={{ gap: 10, background: "var(--peri3)", borderColor: "var(--peri2)" }}><span style={{ flex: "none" }}><AiChip label="Arrow" /></span><span className="small">{c.aiNote.replace(/^Fix: (.)/, (_, a: string) => a.toUpperCase())}</span></div>}
         <div className="row wrap">
           {c.status === "eligibility" && <button className="btn ink" onClick={() => { move(c.id, "ready", "Eligibility verified (270/271): active coverage, $30 copay", { aiNote: "Codes validated. No scrubber errors." }); toast("Eligibility verified"); }}>Verify eligibility</button>}
           {c.status === "prior-auth" && <button className="btn ink" onClick={() => { move(c.id, "ready", "Prior authorization approved, auth #PA" + Math.floor(Math.random() * 900000 + 100000), { aiNote: "Auth approved and attached." }); toast("Prior auth submitted and approved (simulated)"); }}>Submit prior auth</button>}
           {c.status === "ready" && <button className="btn cta" onClick={() => { move(c.id, "submitted", "Claim scrubbed and submitted (837P)"); toast("Submitted"); }}>Submit claim</button>}
           {c.status === "submitted" && <button className="btn" onClick={() => { const allowed = Math.round(c.billed * 0.74); move(c.id, "paid", `ERA received, ${money(allowed - c.patientResp)} posted automatically`, { allowed, paid: allowed - c.patientResp }); }}>Simulate payment</button>}
-          {c.status === "denied" && <button className="btn cta" onClick={() => { move(c.id, "submitted", "Corrected claim resubmitted with AI fix", { denialReason: undefined, aiNote: undefined }); toast("Fixed and resubmitted"); onClose(); }}>Apply fix and resubmit</button>}
-          {c.status === "denied" && <button className="btn peri" onClick={draftAppeal} disabled={busy}>{busy ? <span className="dots">Writing</span> : "Draft appeal letter"}</button>}
+          {c.status === "denied" && <button className="btn cta" style={{ flex: "1 1 200px" }} onClick={() => { move(c.id, "submitted", "Corrected claim resubmitted with AI fix", { denialReason: undefined, aiNote: undefined }); toast("Fixed and resubmitted"); onClose(); }}>Apply fix and resubmit</button>}
+          {c.status === "denied" && <button className="btn" style={{ flex: "1 1 200px" }} onClick={draftAppeal} disabled={busy}>{busy ? <span className="dots">Writing</span> : "Draft appeal letter"}</button>}
         </div>
         {appeal && (
           <div className="stack">
