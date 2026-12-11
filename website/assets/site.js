@@ -937,6 +937,27 @@ function arrowWatch(a, from, live, giveUp){
   document.addEventListener('arrow:play', function(e){ if (e.detail !== root) hold(); });
   if ('IntersectionObserver' in window) new IntersectionObserver(function(es){ es.forEach(function(e){ if (!e.isIntersecting) hold(); }); }).observe(root);
 
+  // Home page (data-one): one iPhone, with a segmented switcher for the calls. No pinning, no sideways row.
+  if (root.hasAttribute('data-one')) {
+    var seg = root.querySelector('.cs-seg'), tabs = [].slice.call(seg.querySelectorAll('[role=tab]'));
+    function pick(i, focus){
+      if (st.i > -1 && st.i !== i) stop(true);
+      tabs.forEach(function(t, k){ var on = k === i; t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1; });
+      cards.forEach(function(c, k){ var on = k === i; c.classList.toggle('sel', on); if (on) c.removeAttribute('inert'); else c.setAttribute('inert', ''); });
+      seg.style.setProperty('--k', i);
+      if (focus) tabs[i].focus();
+    }
+    tabs.forEach(function(t, i){
+      t.addEventListener('click', function(){ pick(i); });
+      t.addEventListener('keydown', function(e){
+        var n = tabs.length, k = e.key === 'ArrowRight' ? (i + 1) % n : e.key === 'ArrowLeft' ? (i + n - 1) % n : e.key === 'Home' ? 0 : e.key === 'End' ? n - 1 : -1;
+        if (k > -1) { e.preventDefault(); pick(k, true); }
+      });
+    });
+    seg.style.setProperty('--n', tabs.length); seg.style.setProperty('--k', 0);
+    return;
+  }
+
   // Pinned, scroll-driven row: the section is as tall as the row is wide, so each pixel scrolled slides it one pixel.
   var max = 0, pinned = false, raf = 0;
   function hdr(){ var h = document.querySelector('.hdr'); return h ? h.getBoundingClientRect().height : 72; }
