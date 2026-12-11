@@ -25,7 +25,7 @@ def _btn(*b):
 SCENES = [
     ("Inbox", "Your inbox, sorted before you open it.", "Arrow reads texts, calls, voicemail and secure messages, routes each one and drafts the reply. Your team checks it and sends.",
      "inbox", "76.8,81.5", "Draft reply", [
-        (0, 6, 24, _c("Refill ready to sign", _who("WT", "Whitney Thibodeaux", "Secure message · Rx refill")
+        (0, 6, 24, _c("Refill ready to sign", _who("WL", "Whitney Landry", "Secure message · Rx refill")
                      + _dl(("Medication", "Lisinopril <b>10 mg</b> · 90 days"), ("Last BP", "128/80 · Nov 12")) + _btn("Review", "Sign"))),
         (0, 55, 24, _c("Reschedule ready", _who("FB", "Farah Bauer", "Voicemail · 0:38")
                       + '<p class="ds-q">“Hi, this is Farah, I need to move my Thursday appointment…”</p>'
@@ -37,7 +37,7 @@ SCENES = [
      ]),
     ("Billing", "Every denial comes with its fix.", "Arrow reads each denial and drafts the appeal or rebill. Your biller reviews it and sends.",
      "rcm", "93.5,11.2", "Submit all ready (2)", [
-        (0, 8, 24, _c("Appeal drafted", _who("IW", "Ingrid Wojcik", "CLM-2468 · Medicare Part B")
+        (0, 8, 24, _c("Appeal drafted", _who("IS", "Ingrid Sokol", "CLM-2468 · Medicare Part B")
                      + _dl(("Denial", '<span class="tg c-bad">CO-50</span> Not medically necessary'), ("Fix", "Clinical notes + guideline citation")))),
         (0, 56, 24, _c("Secondary payer found", _who("PB", "Priya Brooks", "CLM-2592 · Medicare Part B")
                       + '<p class="ds-sm"><span class="tg c-bad">CO-22</span> Rebill to secondary ready · <b>$168</b></p>')),

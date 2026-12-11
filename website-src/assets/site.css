@@ -6094,6 +6094,9 @@ html.vha .vh-p{display:block}
 .hmj .hm-win{transform-origin:50% 50%;transform:translate(calc(var(--zx,0px) * var(--za,0)),calc(var(--zy,0px) * var(--za,0))) scale(calc(1 + (var(--zk,1) - 1) * var(--za,0)));
   z-index:3;border-radius:calc(14px * (1 - var(--za,0)))}
 .hmj .hm-side,.hmj .hm-pt,.hmj .hm-ph{filter:opacity(calc(1 - var(--za,0) * 1.8))}
+/* Dec 11 (Yaniv: the iPhone sat behind the window on the AI scribe tab): the window rises to z-index 3 for the zoom, so the
+   iPhone sits above it (it fades out as the window zooms) and never takes clicks meant for the window. */
+.hmj .hm-ph{z-index:4;pointer-events:none}
 /* Scaled up, the play button would grow too; keep it at its own size in the middle of the screen. */
 .hmj .hm-play{scale:calc(1 / (1 + (var(--zk,1) - 1) * var(--za,0)))}
 @media (max-width:560px){.hm-play{min-height:44px;font-size:14px;padding:0 16px 0 14px}.hm-play small{display:none}}
