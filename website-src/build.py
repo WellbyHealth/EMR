@@ -765,7 +765,7 @@ def spec_visual(s):
     if slug in ss.APP:
         spec, name, alt = ss.APP[slug]
         if has_shot(f"{name}--{spec}"):
-            return f'<div class="sx-dev">{duo(f"{name}--{spec}", "d", "(max-width: 900px) 94vw, 640px", alt, eager=True)}</div>'
+            return f'<div class="sx-dev">{duo(f"{name}--{spec}", "d", "(max-width: 900px) 94vw, 640px", alt, eager=True, phone=True)}</div>'
     d = jobs.JOBS.get(slug)
     if not d:
         return ""
