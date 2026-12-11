@@ -128,6 +128,7 @@ export default function Onboarding() {
       <main className="ob-card card">
         {step === 0 && (
           <div className="stack s16">
+            <div className="wel-art" aria-hidden="true"><img src="/welcome/onboarding.webp" alt="" /></div>
             <div><h1>Let&apos;s set up your practice</h1><p className="muted" style={{ marginTop: 6 }}>Pick the kind of practice you run. Arrow sets up visit types, billing, forms and AI for it.</p></div>
             <div className="ob-types">
               {SPECIALTY_LIST.map((s) => (

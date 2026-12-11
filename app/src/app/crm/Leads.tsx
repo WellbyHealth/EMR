@@ -102,7 +102,7 @@ export function LeadsView({ who, onPatientCampaigns }: { who: string; onPatientC
                 })}
               </tbody>
             </table>
-          ) : <EmptyState icon="send" title="No leads here" hint="New inquiries from calls, forms, chat and ads land here on their own." />}
+          ) : <EmptyState icon="send" art="send" title="No leads here" hint="New inquiries from calls, forms, chat and ads land here on their own." />}
         </div>
 
         <div className="stack s16">
