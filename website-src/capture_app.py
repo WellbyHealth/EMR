@@ -95,6 +95,12 @@ os.makedirs(OUT, exist_ok=True)
 SIZES = {}
 for f in sorted(sys.argv[1:] or glob.glob("/tmp/ariya-cap/*.png")):  # pass PNGs to composite only those (lets runs go in parallel)
     name, kind = os.path.basename(f)[:-4].rsplit("-", 1)
+    if kind in ("f", "fm"):  # single-panel focus shots (capture_focus.cjs): 3x of a 560px panel, and a 360px cut for phones
+        raw = Image.open(f).convert("RGB")
+        for ow in ((1680, 1120, 560) if kind == "f" else (1080, 720)):
+            raw.resize((ow, round(raw.size[1] * ow / raw.size[0])), Image.LANCZOS).save(
+                os.path.join(OUT, f"{name}{'-m' if kind == 'fm' else ''}-{ow}.webp"), "WEBP", quality=90, method=6)
+        continue
     if kind == "h":  # 4x desktop capture for the home module tour
         raw = Image.open(f).convert("RGB")
         for ow in (2400, 1600, 960):  # 4x source, downsampled, so text stays crisp

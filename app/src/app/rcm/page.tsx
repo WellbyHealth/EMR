@@ -36,7 +36,8 @@ function Claims() {
   const [flash, setFlash] = useState<string | null>(null);
   // Billers work in a table with bulk actions; the board stays one click away.
   const [view, setView] = useState<"queue" | "board">("queue");
-  const [filter, setFilter] = useState<"work" | "all" | ClaimStatus>("work");
+  // Opens on every claim, latest first: mostly clean, submitted and paid, with the few that need the team mixed in.
+  const [filter, setFilter] = useState<"work" | "all" | ClaimStatus>("all");
   const [picked, setPicked] = useState<Set<string>>(new Set());
   useEffect(() => { if (qc) setSel(qc); }, [qc]);
   useEffect(() => { setPicked(new Set()); }, [filter, view]);
@@ -73,10 +74,11 @@ function Claims() {
     });
   }
   const WORK: ClaimStatus[] = ["denied", "prior-auth", "eligibility", "ready"];
+  const lastAt = (x: Claim) => x.history[x.history.length - 1]?.at ?? x.dos;
   const rank = (st: ClaimStatus) => { const i = WORK.indexOf(st); return i < 0 ? 9 : i; };
   const rows = data.claims
     .filter((x) => filter === "all" || (filter === "work" ? WORK.includes(x.status) : x.status === filter))
-    .sort((a, b) => rank(a.status) - rank(b.status) || b.billed - a.billed);
+    .sort((a, b) => filter === "all" ? lastAt(b).localeCompare(lastAt(a)) || rank(a.status) - rank(b.status) : rank(a.status) - rank(b.status) || b.billed - a.billed);
   const pickedRows = rows.filter((x) => picked.has(x.id));
   const toggle = (id: string) => setPicked((s) => { const n = new Set(s); if (n.has(id)) n.delete(id); else n.add(id); return n; });
   function bulk(kind: "submit" | "fix" | "verify") {
@@ -114,7 +116,7 @@ function Claims() {
       <div className="grid g4" style={{ marginBottom: 16 }}>
         <Kpi label="Insurance collected, 30 days" value={money(paid30.reduce((s, x) => s + x.paid, 0))} delta={`${paid30.length} claims paid`} up />
         <Kpi label="Open A/R" value={money(ar)} delta="Avg 11 days to pay" />
-        <Kpi label="Clean claim rate" value={`${clean}%`} delta={`${denials.length} denials, all with fixes`} up={clean > 90} />
+        <Kpi label="Clean claim rate" value={`${clean}%`} delta={denials.length === 1 ? "1 denial, fix ready" : denials.length ? `${denials.length} denials, each with a fix` : "No denials"} up={clean > 90} />
         <Kpi label="Arrow Payments volume, 30 days" value={money(volume)} delta={`Fees ${money(processingFee(pays30))} (2.9% + 30¢ per card payment)`} />
       </div>
       <div className="wq" aria-label="Work queue">
@@ -128,7 +130,7 @@ function Claims() {
       </div>
       <div className="row sb wrap" style={{ marginBottom: 10 }}>
         <div className="seg wrapping" aria-label="Show claims">
-          {([["work", "Needs work"], ["all", "All"], ["denied", "Denied"], ["prior-auth", "Prior auth"], ["eligibility", "Eligibility"], ["ready", "Ready"], ["submitted", "Submitted"], ["paid", "Paid"]] as const).map(([k, l]) => (
+          {([["all", "All"], ["work", "Needs work"], ["denied", "Denied"], ["prior-auth", "Prior auth"], ["eligibility", "Eligibility"], ["ready", "Ready"], ["submitted", "Submitted"], ["paid", "Paid"]] as const).map(([k, l]) => (
             <button key={k} className={filter === k ? "on" : ""} aria-pressed={filter === k} onClick={() => { setFilter(k); setView("queue"); }}>{l}</button>
           ))}
         </div>
@@ -235,6 +237,7 @@ function ClaimDrawer({ c, onClose, move }: { c: Claim; onClose: () => void; move
       <div className="stack s16">
         <div className="row"><Avatar name={p.name} patient={p} /><div><Link href={`/patients/${p.id}`} className="b">{p.name}</Link><div className="tiny muted"><PayerMark payer={c.payer} size={12} /> · ID {p.memberId}</div></div></div>
         <div className="list small">
+          {c.status === "denied" && c.denialReason && <div className="row sb"><span className="muted">Denied</span><span className="pill bad">{c.denialReason}</span></div>}
           <div className="row sb"><span className="muted">Date of service</span><span>{date(c.dos, { month: "short", day: "numeric", year: "numeric" })}</span></div>
           <div className="row sb"><span className="muted">CPT</span><span>{c.codes.join(", ")}</span></div>
           <div className="row sb"><span className="muted">ICD-10</span><span>{c.icd.join(", ")}</span></div>

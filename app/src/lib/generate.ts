@@ -102,6 +102,22 @@ export function startOfDay(d = new Date()) {
   return x;
 }
 
+// The reasons the sample denials use, and the fix Arrow drafts for each.
+const DENIAL_REASON: Record<string, string> = {
+  "CO-11": "CO-11: Diagnosis inconsistent with procedure",
+  "CO-16": "CO-16: Missing modifier 25",
+  "CO-22": "CO-22: Coordination of benefits",
+  "CO-27": "CO-27: Coverage ended before the visit",
+  "CO-197": "CO-197: Prior authorization required",
+};
+const DENIAL_FIX: Record<string, string> = {
+  "CO-11": "Fix: linked the diagnosis from the signed op note to the procedure line. Ready to resubmit.",
+  "CO-16": "Fix: add modifier 25 to E/M line, documentation supports separate service. Ready to resubmit.",
+  "CO-22": "Fix: patient has secondary coverage; confirm primary payer and rebill.",
+  "CO-27": "Fix: a fresh eligibility check found the patient's new plan. Claim rebuilt for the new payer, ready to send.",
+  "CO-197": "Fix: submit retro authorization with visit note; payer allows 14 days.",
+};
+
 export function generate(specialty: SpecialtyId): PracticeData {
   const cfg = SPECIALTIES[specialty];
   const r = rng([...specialty].reduce((s, c) => s * 31 + c.charCodeAt(0), 7));
@@ -425,15 +441,41 @@ export function generate(specialty: SpecialtyId): PracticeData {
   const claims: Claim[] = [];
   const payments: Payment[] = [];
   const pastDone = appointments.filter((a) => a.status === "done").sort((a, b) => b.start.localeCompare(a.start));
+  // A healthy practice: most claims go out clean and get paid. Keep it to two denials, each for a different reason,
+  // and give yesterday's visits a realistic queue (one prior auth to send, a few ready). Every r() call is kept,
+  // so the rest of the sample data (patients, labs, Rx, campaigns) doesn't shift.
+  const MAX_DENIED = 2;
+  const deniedReasons: string[] = [];
+  let yesterdayK = 0, priorAuthDone = false;
+  // Two denials, two different reasons, each one that fits the claim, and each with the fix Arrow drafted.
+  const denyClaim = (c: Claim, n: number) => {
+    const codes = c.codes;
+    const emPlusProc = codes.some((x) => /^99\d{3}$/.test(x)) && codes.some((x) => /^\d{5}$/.test(x) && !/^99/.test(x));
+    const options = asc ? ["CO-11", "CO-197"] : emPlusProc ? ["CO-16", "CO-22"] : /^Medicare/.test(c.payer) ? ["CO-22", "CO-27"] : ["CO-27", "CO-22"];  // Medicare is often secondary; commercial plans change
+    const code = options.find((x) => !deniedReasons.slice(0, n).some((y) => y.startsWith(x + ":"))) ?? options[0];
+    c.denialReason = DENIAL_REASON[code];
+    c.aiNote = DENIAL_FIX[code];
+    return c.denialReason;
+  };
   pastDone.forEach((a, i) => {
     const pt = patients.find((p) => p.id === a.patientId)!;
     const vt = cfg.visitTypes.find((v) => v.name === a.type)!;
     if (insured && vt.codes[0] !== "Self-pay" && i % 4 === 0) {
       const ageDays = Math.round((today.getTime() - startOfDay(new Date(a.start)).getTime()) / DAY);
       let status: ClaimStatus;
-      if (ageDays <= 0) status = i % 5 === 0 && !/^Medicare Part B/.test(pt.payer) ? "prior-auth" : i % 3 === 0 ? "eligibility" : "ready";
+      if (ageDays <= 0) status = i % 5 === 0 && !/^Medicare Part B/.test(pt.payer) && vt.price >= 150 ? "prior-auth" : i % 3 === 0 ? "eligibility" : "ready";
       else if (ageDays < 4) status = r() < 0.94 ? "submitted" : "denied";
       else status = r() < 0.95 ? "paid" : "denied";
+      const rolledDenied = status === "denied";
+      if (rolledDenied && deniedReasons.length >= MAX_DENIED) status = ageDays < 4 ? "submitted" : "paid";
+      if (rolledDenied && status === "denied") deniedReasons.push("");
+      const capped = rolledDenied && status !== "denied";
+      if (ageDays === 1 && status === "submitted" && !capped) {
+        const k = yesterdayK++;
+        if (!priorAuthDone && !/^Medicare/.test(pt.payer) && vt.price >= 150) { status = "prior-auth"; priorAuthDone = true; }
+        else if (k === 2) status = "eligibility";  // a new card scanned at check-in, still to verify
+        else if (k % 3 === 1) status = "ready";
+      }
       const billed = vt.price;
       const allowed = Math.round(billed * (0.62 + r() * 0.2));
       const copay = pick([0, 20, 30, 40]);
@@ -446,15 +488,21 @@ export function generate(specialty: SpecialtyId): PracticeData {
       if (status !== "eligibility") c.history.push({ at: a.start, text: "Eligibility verified (270/271): active coverage" });
       if (status === "prior-auth") c.aiNote = "Procedure requires prior auth for this payer. Arrow drafted the request with chart excerpts.";
       if (status === "ready") c.aiNote = "Codes validated. No scrubber errors.";
+      if (status === "eligibility") c.aiNote = "New insurance card scanned at check-in. Arrow is checking coverage before the claim goes out.";
       if (["submitted", "paid", "denied"].includes(status)) c.history.push({ at: a.start, text: "Claim scrubbed and submitted (837P)" });
-      if (status === "paid") c.history.push({ at: new Date(new Date(a.start).getTime() + int(6, 18) * DAY).toISOString(), text: `ERA received, $${c.paid} posted automatically` });
+      if (status === "paid") {
+        // the ERA lands 6 to 18 days after the visit, but never after today
+        const lag = capped ? 9 : int(6, 18);
+        const eraDays = Math.max(1, Math.min(lag, ageDays - 1));
+        c.history.push({ at: new Date(new Date(a.start).getTime() + eraDays * DAY).toISOString(), text: `ERA received, $${c.paid} posted automatically` });
+      }
+      if (rolledDenied) pick(denials);  // keeps the random sequence; the reason is chosen below to fit the claim
       if (status === "denied") {
-        c.denialReason = pick(denials);
-        c.aiNote = c.denialReason.startsWith("CO-16") ? "Fix: add modifier 25 to E/M line, documentation supports separate service. Ready to resubmit." :
-          c.denialReason.startsWith("CO-197") ? "Fix: submit retro authorization with visit note; payer allows 14 days." :
-          c.denialReason.startsWith("CO-50") ? "Fix: appeal with clinical notes and guideline citation. Draft appeal ready." :
-          c.denialReason.startsWith("CO-22") ? "Fix: patient has secondary coverage; confirm primary payer and rebill." : "Fix: proof of timely filing found in clearinghouse logs; appeal drafted.";
-        c.history.push({ at: new Date(new Date(a.start).getTime() + 5 * DAY).toISOString(), text: `Denied: ${c.denialReason}` });
+        const n = deniedReasons.length - 1;
+        deniedReasons[n] = denyClaim(c, n);
+        // the first came back in this morning's ERA; the other a few days ago
+        const deniedAt = n === 0 ? new Date(today.getTime() + 7 * 3600000) : new Date(new Date(a.start).getTime() + Math.max(1, Math.min(5, ageDays - 1)) * DAY);
+        c.history.push({ at: deniedAt.toISOString(), text: `Denied: ${c.denialReason}` });
       }
       claims.push(c);
       if (status === "paid") payments.push({ id: id("pay"), patientId: pt.id, amount: c.paid, at: c.history[c.history.length - 1].at, method: "Insurance (ERA)", kind: `Claim ${c.id}` });
@@ -464,6 +512,16 @@ export function generate(specialty: SpecialtyId): PracticeData {
       if (amt > 0) payments.push({ id: id("pay"), patientId: pt.id, amount: amt, at: a.start, method: pick(["Card on file", "Tap to pay", "Text-to-pay", "HSA card"]), kind: a.type });
     }
   });
+  // Every insured practice shows at least one denial, so the AI fix is there to see: the payer bounced the most
+  // recent claim that is a few days out.
+  if (claims.length && !deniedReasons.length) {
+    const c = claims.find((x) => x.status === "submitted" && Date.now() - new Date(x.dos).getTime() >= 2 * DAY);
+    if (c) {
+      c.status = "denied";
+      deniedReasons.push(denyClaim(c, 0));
+      c.history.push({ at: new Date(today.getTime() + 7 * 3600000).toISOString(), text: `Denied: ${c.denialReason}` });
+    }
+  }
   // Earlier history (days 15 to 30): the schedule only covers two weeks back, so add payments at a similar daily pace
   // so 30-day reports aren't half empty. Each is tied to a real sample patient.
   const recent = payments.filter((p) => p.method !== "Membership");

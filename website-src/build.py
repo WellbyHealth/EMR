@@ -502,8 +502,10 @@ def home():
     # the sticky scroll (list left, screen right); iPhone and iPad portrait get each layer as its own block, headline,
     # short line and its own screen, one after another.
     h2, lead = "The chart, the claim and the conversation.", "Three jobs that usually live in three systems. In Arrow they share one record, so a visit, its claim and the follow-up text are never typed twice."
-    layers_html = (stack(h2, lead, ["ehr", "rcm", "crm"], "stk-home stk-scroll stk-desk")
-                   + layers(h2, lead, ["ehr", "rcm", "crm"], "lyr-home lyr-mob", photos=True))
+    # Dec 10, Yaniv: the full screens here were "a bit too busy". Each layer now shows one real panel, large:
+    # what the scribe drafted to confirm, one denied claim with its fix, one lead answered and booked.
+    layers_html = (stack(h2, lead, ["ehr", "rcm", "crm"], "stk-home stk-scroll stk-desk", focus=True)
+                   + layers(h2, lead, ["ehr", "rcm", "crm"], "lyr-home lyr-mob", photos=True, focus=True))
     body = lp.home(pgrid, mess(screen), len(SPECIALTIES), home_faq(), layers_html)
     soft = app_ld(BRAND, TAGLINE, "/", [c["name"] for c in CATEGORIES] + ["Ambient AI scribe", "AI receptionist", "Agentic scheduling", "Patient payments", "Free data migration"])
     site_ld = {"@context": "https://schema.org", "@type": "WebSite", "@id": SITE + "/#website", "name": SITE_NAME, "alternateName": [BRAND, "runonarrow.com"], "url": SITE + "/", "inLanguage": "en-US", "description": POSITIONING, "publisher": {"@id": SITE + "/#org"}}
