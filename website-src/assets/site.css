@@ -5984,6 +5984,30 @@ html.vha .vh-p{display:block}
 }
 @media (max-width:380px){.cs-seg button{padding:0 2px;font-size:12.5px}}
 @media (prefers-reduced-motion:reduce){.cs-seg::before,.cs-one .cs-c,.cs-one .cs-c.sel{transition:none}}
+
+/* Dec 11, Yaniv: "these should have multiple phones again". Three iPhones, calmly staggered: the chosen call in front,
+   the next and previous calls behind it, smaller and softly hazed, peeking out left and right. The fourth waits behind.
+   The switcher still drives it; a tap on a phone behind brings it forward. */
+.cs-one{--dx:62%;--bs:.84}
+.cs-one .cs-track{position:relative;isolation:isolate}
+.cs-one .cs-c{opacity:1;visibility:visible;transform-origin:50% 58%;transition:transform .55s cubic-bezier(.3,.9,.3,1),opacity .4s,filter .4s}
+.cs-one .cs-c[data-pos="0"]{z-index:3}
+.cs-one .cs-c[data-pos="1"]{z-index:2;transform:translateX(var(--dx)) scale(var(--bs))}
+.cs-one .cs-c[data-pos="-1"]{z-index:2;transform:translateX(calc(var(--dx) * -1)) scale(var(--bs))}
+.cs-one .cs-c[data-pos="2"]{z-index:1;opacity:0;visibility:hidden;transform:scale(.72);transition:transform .55s cubic-bezier(.3,.9,.3,1),opacity .3s,visibility 0s .4s}
+.cs-one .cs-c:not([data-pos="0"]) .cs-out{opacity:0}
+.cs-one .cs-out{transition:opacity .3s,background .3s,color .3s}
+.cs-one .cs-c:not([data-pos="0"]) .cs-ph{filter:drop-shadow(0 18px 26px rgba(26,40,90,.2))}
+.cs-one .cs-c:not([data-pos="0"]) .cs-ph::after{content:"";position:absolute;left:4%;top:1.6%;right:4%;bottom:1.6%;border-radius:calc(var(--pw) * .15);background:rgba(232,238,252,.32);pointer-events:none}
+.cs-one .cs-c[data-pos="1"] .cs-ph,.cs-one .cs-c[data-pos="-1"] .cs-ph{cursor:pointer}
+@media (hover:hover){
+  .cs-one .cs-c[data-pos="1"]:hover{transform:translateX(calc(var(--dx) + 6px)) scale(var(--bs))}
+  .cs-one .cs-c[data-pos="-1"]:hover{transform:translateX(calc(var(--dx) * -1 - 6px)) scale(var(--bs))}
+}
+@media (max-width:1180px) and (min-width:901px){.cs-one{--dx:50%;--bs:.8}}
+@media (max-width:900px){.cs-one{--dx:44%;--bs:.8}.cs-one .cs-vp{overflow:hidden!important}}
+@media (max-width:440px){.cs-one{--dx:40%;--bs:.78}}
+@media (prefers-reduced-motion:reduce){.cs-one .cs-c,.cs-one .cs-c[data-pos="2"]{transition:opacity .2s,visibility 0s}}
 /* One-call console: the practice Anna answers for, with its logo (Dec 10). */
 .ac-org{display:flex;align-items:center;justify-content:center;gap:7px;margin:4px 0 10px;font-size:12px;color:var(--ariya-mute)}
 .ac-org b{font-weight:600;color:#1A2035}.ac-org span::before{content:"·";margin-right:7px}
