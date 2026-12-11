@@ -28,7 +28,7 @@ export interface SpecialtyConfig {
 }
 
 const FIRST_F = ["Margaret", "Danielle", "Alicia", "Rosalind", "Ivy", "Nina", "Eleanor", "Grace", "Sofia", "Priya", "Hannah", "Josephine", "Leah", "Kathleen", "Aisha", "Mei-Ling", "Olivia", "Camila", "Noor", "Ruth", "Brianna", "Teresa", "Yolanda", "Deborah", "Farah", "Ingrid", "Lucia", "Tamara", "Rosa", "Gwen", "Shauna", "Ada", "Beatriz", "Colleen", "Renata", "Sunita", "Marisol", "Whitney", "Esther", "Heather"];
-const FIRST_M = ["Daniel", "Benjamin", "Samuel", "Jonathan", "Rajesh", "Thomas", "Leonard", "Marcus", "Elias", "Omar", "Douglas", "Kenji", "Luis", "Isaac", "Terrence", "Caleb", "Andre", "Felix", "Hugo", "Victor", "Gregory", "Patrick", "Wesley", "Arjun", "Mateo", "Russell", "Desmond", "Graham", "Tobias", "Emeka", "Rafael", "Stuart", "Kwame", "Bradley", "Ignacio", "Curtis", "Nathaniel", "Malik", "Seth", "Howard"];
+const FIRST_M = ["Daniel", "Benjamin", "Samuel", "Jonathan", "Rajesh", "Thomas", "Leonard", "Marcus", "Elias", "Omar", "Douglas", "Kenji", "Luis", "Isaac", "Terrence", "Caleb", "Andre", "Felix", "Hugo", "Victor", "Gregory", "Patrick", "Wesley", "Arjun", "Mateo", "Russell", "Desmond", "Graham", "Tobias", "Chidi", "Rafael", "Stuart", "Kwame", "Bradley", "Ignacio", "Curtis", "Nathaniel", "Malik", "Seth", "Howard"];
 const LAST = ["Patel", "Ruiz", "Lau", "Owens", "Gutierrez", "Carter", "Chen", "Mehta", "Brooks", "Kowalski", "Diaz", "Grant", "Fairbanks", "Stone", "Park", "Alvarez", "Okafor", "Nguyen", "Rossi", "Fischer", "Cohen", "Haddad", "Silva", "Murphy", "Tanaka", "Novak", "Reyes", "Whitfield", "Bauer", "Shapiro", "Abernathy", "Lund", "Moretti", "Osei", "Pruitt", "Delgado", "Hargrove", "Iwasaki", "Jablonski", "Kaplan", "Fraser", "Ferreira", "Nakamura", "Oyelaran", "Quintero", "Ramaswamy", "Sorensen", "Landry", "Underwood", "Vasquez", "Sokol", "Yilmaz", "Zimmerman", "Ashworth", "Bellamy", "Castro", "Dunleavy", "Esposito", "Galloway", "Huang"];
 export const NAMES = { FIRST_F, FIRST_M, LAST };
 
@@ -43,7 +43,7 @@ export const SPECIALTIES: Record<SpecialtyId, SpecialtyConfig> = {
     patientWord: "patient",
     providers: [
       { id: "p1", name: "Dr. Sarah Lee", role: "MD, Family medicine", color: "#3E5BD8" },
-      { id: "p2", name: "Dr. Omar Haddad", role: "DO, Internal medicine", color: "#8B6FE0" },
+      { id: "p2", name: "Dr. Robert Milstone", role: "DO, Internal medicine", color: "#8B6FE0" },
       { id: "p3", name: "Jess Moreno", role: "NP-C", color: "#D0558F" },
     ],
     trainees: [

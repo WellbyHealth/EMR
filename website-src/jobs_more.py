@@ -34,7 +34,7 @@ JOBS["family-medicine"] = dict(practice="Cedar Family Practice", kind="Family me
         nav="growth", title="Flu shots 2026", sub="Seasonal campaign", tags=[("212 sent", "info"), ("38 booked", "ok")],
         main=[("table", "", "", ["Patient", "Channel", "Status"], [
             [B("Tobi Okafor"), "Text", P("ok", "Booked Dec 16")], [B("Linh Nguyen"), "Text + email", P("info", "Opened")],
-            [B("Marco Rossi"), "Email", P("ok", "Booked Dec 11")], [B("Sami Haddad"), "Text", P("warn", "No reply")]])],
+            [B("Marco Conti"), "Email", P("ok", "Booked Dec 11")], [B("Sami Haddad"), "Text", P("warn", "No reply")]])],
         side=[("thread", "Linh Nguyen", [("out", "Hi Linh, it's Maple Pediatrics. Flu shots are in. Book a quick visit: arrow.link/b/4k2 Reply STOP to opt out.", "Sent 9:00 AM")], "Text")]),
 ])
 
@@ -42,7 +42,7 @@ JOBS["internal-medicine"] = dict(practice="Lakeside Internal Medicine", kind="In
     job("Problem-oriented notes, drafted from the visit.", "scribe",
         "The scribe listens to the visit and drafts the note by problem: each diagnosis gets its own assessment and plan, carried forward from the last visit and updated with what was said today. You edit what needs editing and sign.",
         "A problem-oriented visit note in Arrow, drafted by the scribe, with an assessment and plan for each problem",
-        nav="patients", crumb="Leonard Brooks's chart", title="Follow-up", sub="5 active problems", tags=[("Draft from visit", "ai"), ("Dr. Omar Haddad", "")],
+        nav="patients", crumb="Leonard Brooks's chart", title="Follow-up", sub="5 active problems", tags=[("Draft from visit", "ai"), ("Dr. Robert Milstone", "")],
         main=[("note", "Assessment and plan", [("1. CKD stage 3a (N18.31)", "eGFR 52, stable from 54. Continue lisinopril. BMP in 3 months."),
                                                ("2. Type 2 diabetes (E11.9)", "A1c 7.4%. Add empagliflozin 10 mg daily, which also helps the kidneys."),
                                                ("3. Hypertension (I10)", "138/82 today. Recheck at next visit."),
@@ -110,7 +110,7 @@ JOBS["concierge-dpc"] = dict(short="concierge and direct primary care", practice
         "Member messages in Arrow with time to first reply for each and the practice's average this week",
         nav="inbox", title="Member messages", tags=[("Avg reply 14 min", "ok")],
         main=[("table", "", "", ["Member", "Message", "Replied in"], [
-            [B("Elena Park"), "Can I get my lipid labs drawn Friday?", P("ok", "6 min")], [B("Andre Silva"), "Rash on my arm, photo attached", P("ok", "11 min")],
+            [B("Elena Park"), "Can I get my lipid labs drawn Friday?", P("ok", "6 min")], [B("Andre Costa"), "Rash on my arm, photo attached", P("ok", "11 min")],
             [B("Ruth Allen"), "Refill on lisinopril please", P("ok", "22 min")], [B("Kenji Tanaka"), "Still coughing, 5 days", P("warn", "Waiting 8 min")]])],
         side=[("thread", "Kenji Tanaka", [("in", "Still coughing, 5 days. No fever. Should I come in?", "10:42 AM"), ("out", "Dr. Cole has 1:30 or 3:15 today. Want one of those?", "Draft · waiting for you")], "Text")]),
     job("Wholesale labs and dispensing at cost.", "rx",
@@ -188,7 +188,7 @@ JOBS["geriatrics"] = dict(practice="Silver Pine Geriatrics", kind="Geriatrics", 
         nav="patients", crumb="Eleanor Grant's chart", title="Caregivers", tags=[("2 with access", "info")],
         main=[("table", "", "", ["Caregiver", "Can", "Last active"], [
             [B("Joan Grant", "Daughter, health care proxy"), "Book, message, see results", "Today"],
-            [B("Mark Ruiz, RN", "Sunrise Home Health"), "Upload vitals, message", "Dec 7"]])],
+            [B("Mark Rios, RN", "Sunrise Home Health"), "Upload vitals, message", "Dec 7"]])],
         side=[("thread", "Joan Grant (daughter)", [("in", "Mom has been more tired since the new heart medicine.", "9:12 AM"), ("out", "Thanks, Joan. Dr. Lee wants an INR check this week. Thursday at 10?", "Draft · waiting for you")], "Portal")]),
     job("Home and facility visits that chart without a signal.", "ehr",
         "On a nursing home round or a house call, open the day's list on an iPad and chart each visit offline. Notes, vitals and orders save on the device and sync when you are back online, with the right place-of-service code for the claim.",
@@ -446,7 +446,7 @@ JOBS["orthopedics"] = dict(practice="Summit Orthopedics", kind="Orthopedics", la
     job("Surgery booked with the auth tracked.", "schedule",
         "When you post the case, Arrow checks whether the payer needs an authorization for the CPT and side, sends the request with the notes and imaging report, and holds the OR time until it is approved.",
         "A surgery booking in Arrow for a knee arthroscopy with the authorization status and the OR time held",
-        nav="schedule", crumb="Andre Silva", title="Surgery posting", sub="Right knee arthroscopy", tags=[("Auth pending", "warn"), ("OR held Dec 22", "info")],
+        nav="schedule", crumb="Andre Costa", title="Surgery posting", sub="Right knee arthroscopy", tags=[("Auth pending", "warn"), ("OR held Dec 22", "info")],
         main=[("rows", "Case", "", [("Procedure", "29881-RT, partial meniscectomy"), ("Diagnosis", "S83.241A"), ("Facility", "Lakeside Surgery Center"), ("Auth", P("warn", "Submitted Dec 8 · UHC"))])],
         side=[("rows", "Sent with the request", "", [("Visit notes", "2"), ("MRI report", "Nov 28"), ("PT tried", "6 weeks")])]),
     job("The global period on every post-op visit.", "billing",
@@ -454,7 +454,7 @@ JOBS["orthopedics"] = dict(practice="Summit Orthopedics", kind="Orthopedics", la
         "Arrow's global period tracker: patients in a post-op global and the visits inside it",
         nav="billing", title="Global periods", tags=[("48 active", "info")],
         main=[("table", "", "", ["Patient", "Procedure", "Global ends", "Today"], [
-            [B("Andre Silva"), "ACL repair, 29888", "Jan 18", "99024"], [B("Grace Han"), "Carpal tunnel, 64721", "Feb 2", "99024"],
+            [B("Andre Costa"), "ACL repair, 29888", "Jan 18", "99024"], [B("Grace Han"), "Carpal tunnel, 64721", "Feb 2", "99024"],
             [B("Caleb Murphy"), "TKA, 27447", "Dec 28", P("warn", "New problem: -24")]])]),
     job("Post-op reminders by text.", "crm",
         "Patients get texts timed to their surgery: when to stop eating, how to care for the incision, when to start PT and when their follow-up is. Replies with a concern go to the nurse line.",
@@ -607,12 +607,12 @@ JOBS["asc"] = dict(short="surgery center", h2="Three things surgery centers do i
         "Arrow's chart prep list for an ASC: cases with missing H&P, consent or biometry and requests drafted",
         nav="patients", title="Chart prep", sub="Next 3 days", tags=[("21 cases", "info"), ("4 missing items", "warn")],
         main=[("table", "", "", ["Patient", "Case", "Missing"], [[B("Grace Han"), "Cataract OD", P("warn", "Biometry")], [B("Caleb Murphy"), "ACL repair", P("warn", "H&P over 30 days")],
-                                                         [B("Andre Silva"), "Knee scope", P("ok", "Complete")]])],
+                                                         [B("Andre Costa"), "Knee scope", P("ok", "Complete")]])],
         side=[("draft", "Request to Clearsight Eye", "Please send the IOL biometry for Grace Han (DOB 02/11/1956), cataract OD on Dec 16.", ("Review and send", "Edit"))]),
     job("The facility claim built when the op note is signed.", "billing",
         "The op note drafts from the preference card and the case record. When the surgeon signs, the facility claim is built from the procedure, implants and supplies, ready for your billing team to review.",
         "An ASC facility claim in Arrow built from the signed op note, with the procedure and implant lines",
-        nav="billing", crumb="Andre Silva", title="Facility claim", sub="837I", tags=[("Op note signed 10:42", "ok"), ("Ready to review", "info")],
+        nav="billing", crumb="Andre Costa", title="Facility claim", sub="837I", tags=[("Op note signed 10:42", "ok"), ("Ready to review", "info")],
         main=[("table", "", "", ["Line", "Code", "Amount"], [[B("Arthroscopy, meniscectomy, right"), "29881-RT", "$2,840"], [B("Diagnosis"), "S83.241A", "—"], [B("Supplies"), "—", "Packaged"]], (2,))]),
 ])
 

@@ -153,7 +153,7 @@ def control():
 <div class="ctl-sec"><span class="mk">Assessment</span><p>1. Type 2 diabetes without complications (E11.9), improving. A1c 7.1%, down from 7.8%.</p><p>2. Fatigue (R53.83). <del>Start vitamin B12 1,000 mcg daily.</del> <ins>Check B12 first, on metformin.</ins></p></div>
 <div class="ctl-sec"><span class="mk">Orders</span><p class="ctl-chips"><span>CBC</span><span>TSH</span><span>Vitamin B12</span></p></div>
 <div class="ctl-sec"><span class="mk">Rx</span><p>Metformin ER 500 mg, 2 tablets with dinner <small>· you pick the dose</small></p></div>
-<div class="ctl-sign"><span class="ctl-edit">Edited by Dr. Haddad</span><span class="go">Sign note</span></div></div>'''
+<div class="ctl-sign"><span class="ctl-edit">Edited by Dr. Milstone</span><span class="go">Sign note</span></div></div>'''
     steps = [("Drafted", "The scribe drafts the note in your template from what was said in the room, with the patient's consent to record."),
              ("Yours to change", "Every section, code, order and prescription is editable. Delete what's wrong, add what it missed."),
              ("Nothing filed until you sign", "Orders, prescriptions and the claim wait for your signature. AI drafts are never sent on their own."),

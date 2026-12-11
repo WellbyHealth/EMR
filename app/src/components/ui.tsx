@@ -33,8 +33,8 @@ export function facePhoto(p: FaceOf): string | null {
 // Clinician headshots (fictional people, generated for the sample practices in the same studio style as the patient set):
 // one per provider in lib/specialties.ts, keyed by name. A clinician without a portrait falls back to initials.
 const CLINICIAN_FACES = new Set([
-  "sarah-lee", "omar-haddad", "jess-moreno", "elena-ortiz", "james-whitfield", "kara-benson", "kayla-brooks", "priya-nair", "mia-torres",
-  "anjali-shah", "ben-lindqvist", "talia-green", "carmen-reyes", "will-archer", "jamie-lin", "miriam-kessler", "paul-okonjo", "ines-albrecht",
+  "sarah-lee", "robert-milstone", "jess-moreno", "elena-ortiz", "james-whitfield", "kara-benson", "kayla-brooks", "priya-nair", "mia-torres",
+  "anjali-shah", "ben-lund", "talia-green", "carmen-reyes", "will-archer", "jamie-lin", "miriam-kessler", "paul-okonjo", "iris-albers",
 ]);
 export function clinicianPhoto(name: string): string | null {
   const slug = name.replace(/^(Dr\.?|Coach)\s+/i, "").toLowerCase().replace(/[^a-z]+/g, "-").replace(/^-|-$/g, "");

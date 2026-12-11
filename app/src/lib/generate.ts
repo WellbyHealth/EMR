@@ -139,6 +139,9 @@ export function generate(specialty: SpecialtyId): PracticeData {
   // ---------- patients
   const patients: Patient[] = [];
   const usedNames = new Set<string>(cfg.providers.map((x) => x.name.split(" ").slice(-1)[0]));
+  // Dec 11: primary care's second doctor was renamed (now Dr. Robert Milstone). Keep reserving the previous surname so
+  // the sample patient panel (and every screen and recording built on it) stays exactly the same.
+  if (specialty === "primary-care") usedNames.add("Haddad");
   // A surgery center sees far more people, mostly once or twice (one case per eye).
   const asc = specialty === "surgery-center";
   const bigPanel = asc || specialty === "spine-ortho";

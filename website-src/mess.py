@@ -15,9 +15,9 @@ EHR = '''<div class="mx-win mx-ehr"><div class="mx-tb">MedLedger Pro 9.2 - [Pati
 <div class="mx-pt"><b>PETROV, IVAN</b> <span>DOB 03/14/1958 · MRN 0048213</span>
 <div class="mx-tabs"><span class="on">Encounters</span><span>Meds</span><span>Labs</span><span>Docs</span></div>
 <table><tr><th>Date</th><th>Type</th><th>Provider</th><th>Note</th></tr>
-<tr><td>11/26/26</td><td>F/U HTN</td><td>Haddad</td><td class="bad">Unsigned</td></tr>
+<tr><td>11/26/26</td><td>F/U HTN</td><td>Milstone</td><td class="bad">Unsigned</td></tr>
 <tr><td>11/04/26</td><td>Labs only</td><td>Lee</td><td>Signed</td></tr>
-<tr><td>10/12/26</td><td>Annual</td><td>Haddad</td><td class="bad">Unsigned</td></tr>
+<tr><td>10/12/26</td><td>Annual</td><td>Milstone</td><td class="bad">Unsigned</td></tr>
 <tr><td>08/30/26</td><td>Sick</td><td>Lee</td><td>Signed</td></tr></table>
 <div class="mx-btns"><span>New enc.</span><span>Superbill</span><span>Print</span><span>Close</span></div></div></div></div>'''
 
@@ -27,7 +27,7 @@ PORTAL = '''<div class="mx-win mx-portal"><div class="mx-urlbar"><span class="mx
 <p class="mx-error">Claim rejected. Fix the highlighted fields and resubmit.</p></div></div>'''
 
 FAX = '''<div class="mx-win mx-fax"><div class="mx-tb grey">referral_fax_1204_0931.tif - FaxView<span><i></i><i></i></span></div>
-<div class="mx-paper"><b>REFERRAL FOR CONSULTATION</b><p>To: Dr. O. Haddad &nbsp; From: Lakeside Cardiology</p>
+<div class="mx-paper"><b>REFERRAL FOR CONSULTATION</b><p>To: Dr. R. Milstone &nbsp; From: Lakeside Cardiology</p>
 <p>Pt: Rosa Alvarez &nbsp; DOB: __/__/1961</p><s></s><s></s><s class="short"></s><p>Reason: abnl stress test, pls see re: ____</p><s></s><s class="short"></s></div>
 <div class="mx-fb"><span>Page 1 of 3 · 72%</span><em>Can't attach to chart</em></div></div>'''
 
