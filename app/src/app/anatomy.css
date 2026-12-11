@@ -1,10 +1,11 @@
 /* Procedure charting on anatomy maps (components/Procedures.tsx, components/Anatomy.tsx).
    Arrow's own line art on a quiet canvas; points in each product's color with the dose inside. */
 :root {
-  --an-skin: #F6F1EC; --an-line: #A9AEBC; --an-detail: #8E93A3; --an-canvas: #FBFAF8; --an-ring: #FFFFFF;
+  --an-canvas: #FFFFFF; --an-ring: #FFFFFF;
 }
 @media (prefers-color-scheme: dark) {
-  :root { --an-skin: #2C2C2E; --an-line: #636366; --an-detail: #8E8E93; --an-canvas: #161618; --an-ring: #1C1C1E }
+  :root { --an-canvas: #FFFFFF; --an-ring: #FFFFFF }
+  .an-canvas { box-shadow: none }
 }
 
 .an-new { gap: 8px; flex-wrap: nowrap }
@@ -53,24 +54,16 @@
 @media (pointer: coarse) { .an-step.sm { height: 36px } .an-step.sm button { width: 36px } .an-step button { width: 44px } }
 
 /* the map */
-.an-canvas { background: var(--an-canvas); border-radius: var(--r-lg); box-shadow: inset 0 0 0 .5px var(--sep); padding: 12px; display: flex; justify-content: center }
+.an-canvas { background: var(--an-canvas); border-radius: var(--r-lg); box-shadow: inset 0 0 0 .5px var(--sep); padding: 4px; display: flex; justify-content: center }
 .an-canvas svg { width: 100%; max-height: 560px; height: auto; display: block; touch-action: manipulation; -webkit-tap-highlight-color: transparent }
 .an-canvas svg.live { cursor: crosshair }
 .an-canvas.photo { padding: 0; overflow: hidden }
-.an-out > * { fill: var(--an-line); stroke: var(--an-line); stroke-width: 3; stroke-linejoin: round }
-.an-out > line { fill: none }
-.an-out > line, .an-fill-s > line { stroke-linecap: round; fill: none }
-.an-fill-s > line { stroke: var(--an-skin) }
-.an-fill > * { fill: var(--an-skin); stroke: none }
-.an-detail { fill: none; stroke: var(--an-detail); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round }
-.an-detail .an-faint, .an-faint { stroke-opacity: .55 }
-.an-detail .an-brow { stroke-width: 3.5; stroke-opacity: .8 }
-.an-detail .an-iris { fill: var(--an-detail); fill-opacity: .35; stroke: none }
-text.an-lr { font: 600 12px var(--sys); fill: var(--hig-mute) }
+.an-blank { fill: var(--fill-4) }
+text.an-lr { font: 600 12px var(--sys); fill: #8E93A3 }
 .an-p { cursor: pointer }
 .an-pc { stroke: var(--an-ring); stroke-width: 2; filter: drop-shadow(0 1px 1.5px rgba(0, 0, 0, .25)) }
 .an-pv { font: 700 8.5px var(--sys); fill: #fff; pointer-events: none; font-variant-numeric: tabular-nums }
-.an-p.on .an-pc { stroke: var(--hig-ink); stroke-width: 2.5 }
+.an-p.on .an-pc { stroke: #1A2035; stroke-width: 2.5 }
 @media (prefers-reduced-motion: no-preference) {
   .an-p .an-pc { transform-box: fill-box; transform-origin: center; animation: an-pop .28s var(--ease-spring) both }
   @keyframes an-pop { from { transform: scale(.2); opacity: 0 } to { transform: scale(1); opacity: 1 } }
@@ -101,7 +94,7 @@ text.an-lr { font: 600 12px var(--sys); fill: var(--hig-mute) }
 .an-thumbs { display: flex; gap: 12px; flex-wrap: wrap }
 .an-thumbs figure { margin: 0; flex: 0 1 220px }
 .an-thumbs.two figure { flex: 1 1 0; max-width: 360px }
-.an-thumbs img, .an-slider img { width: 100%; aspect-ratio: 400 / 260; object-fit: cover; border-radius: var(--r-md); display: block; background: var(--fill-4) }
+.an-thumbs img, .an-slider img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--r-md); display: block; background: var(--fill-4) }
 .an-thumbs figcaption, .an-cmp figcaption { font-size: var(--fs-sm); color: var(--hig-mute); margin-top: 6px }
 .an-thumbs figcaption b, .an-cmp figcaption b { color: var(--hig-ink); font-weight: 600 }
 .an-cmp { display: flex; flex-direction: column; gap: 12px; align-items: flex-start }

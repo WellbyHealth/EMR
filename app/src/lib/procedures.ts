@@ -57,35 +57,35 @@ export const hasProcedures = (s: SpecialtyId) => procProducts(s).length > 0;
 
 export const MAP_LABEL: Record<ProcMapKind, string> = { face: "Face, front", "body-front": "Body, front", "body-back": "Body, back", photo: "Patient photo" };
 /** Diagram size in its own units. Points are stored as a fraction of width and height, so they survive any render size. */
-export const MAP_SIZE: Record<ProcMapKind, [number, number]> = { face: [320, 400], "body-front": [240, 520], "body-back": [240, 520], photo: [300, 400] };
+export const MAP_SIZE: Record<ProcMapKind, [number, number]> = { face: [320, 400], "body-front": [270, 480], "body-back": [270, 480], photo: [300, 400] };
 
 type Region = [name: string, x: number, y: number, bilateral?: boolean];
 // Region centers in diagram units. Bilateral regions get "Right" or "Left" from the side of the patient they are on
 // (on a front view the patient's right is on the viewer's left; on a back view it's on the viewer's right).
 const FACE: Region[] = [
-  ["Frontalis, upper row, midline", 160, 84], ["Frontalis, lower row, midline", 160, 112], ["Frontalis, upper row, lateral", 104, 92, true], ["Frontalis, lower row, lateral", 100, 120, true],
-  ["Frontalis, upper row, medial", 132, 84, true], ["Frontalis, lower row, medial", 130, 112, true],
-  ["Procerus", 160, 158], ["Corrugator, medial", 146, 140, true], ["Corrugator, lateral", 124, 134, true],
-  ["Temple", 76, 134, true], ["Orbicularis oculi, lateral (crow's feet)", 86, 176, true], ["Lower eyelid, tear trough", 122, 192, true],
-  ["Nasalis (bunny lines)", 148, 186, true], ["Nasal tip", 160, 226], ["Cheek, zygomatic arch", 88, 204, true], ["Midface, malar", 108, 220, true],
-  ["Nasolabial fold", 132, 248, true], ["Upper lip, vermilion", 148, 264, true], ["Upper lip, philtrum", 160, 252], ["Lower lip, vermilion", 148, 278, true],
-  ["Oral commissure", 124, 272, true], ["Marionette line", 124, 292, true], ["Depressor anguli oris", 118, 304, true], ["Mentalis", 160, 314], ["Chin, pogonion", 160, 334],
-  ["Masseter", 82, 268, true], ["Jawline, prejowl", 104, 316, true], ["Jawline, angle", 78, 300, true], ["Platysmal band", 126, 362, true],
+  ["Frontalis, upper row, midline", 160, 80], ["Frontalis, lower row, midline", 160, 112], ["Frontalis, upper row, lateral", 110, 88, true], ["Frontalis, lower row, lateral", 105, 118, true],
+  ["Frontalis, upper row, medial", 138, 82, true], ["Frontalis, lower row, medial", 135, 115, true],
+  ["Procerus", 160, 150], ["Corrugator, medial", 145, 143, true], ["Corrugator, lateral", 125, 140, true],
+  ["Temple", 78, 138, true], ["Orbicularis oculi, lateral (crow's feet)", 95, 172, true], ["Lower eyelid, tear trough", 125, 190, true],
+  ["Nasalis (bunny lines)", 148, 195, true], ["Nasal tip", 160, 222], ["Cheek, zygomatic arch", 88, 195, true], ["Midface, malar", 110, 207, true],
+  ["Nasolabial fold", 132, 235, true], ["Upper lip, vermilion", 145, 253, true], ["Upper lip, philtrum", 160, 240], ["Lower lip, vermilion", 145, 266, true],
+  ["Oral commissure", 128, 258, true], ["Marionette line", 125, 275, true], ["Depressor anguli oris", 120, 288, true], ["Mentalis", 160, 290], ["Chin, pogonion", 160, 305],
+  ["Masseter", 95, 245, true], ["Jawline, prejowl", 118, 300, true], ["Jawline, angle", 95, 280, true], ["Platysmal band", 125, 335, true],
 ];
 const BODY_FRONT: Region[] = [
-  ["Forehead", 120, 30], ["Face", 120, 50], ["Anterior neck", 120, 76], ["Shoulder, glenohumeral (anterior)", 78, 104, true], ["Shoulder, subacromial", 70, 94, true],
-  ["Deltoid", 64, 124, true], ["Pectoral", 96, 128, true], ["Sternum", 120, 128], ["Biceps", 58, 160, true], ["Elbow, medial epicondyle", 60, 196, true],
-  ["Forearm, volar", 52, 228, true], ["Wrist, carpal tunnel", 44, 262, true], ["Thumb, CMC joint", 34, 282, true], ["Hand", 42, 292, true],
-  ["Abdomen, upper", 120, 176], ["Abdomen, periumbilical", 120, 212], ["Abdomen, lateral", 90, 214, true], ["Hip, anterior", 84, 270, true], ["Groin", 104, 292, true],
-  ["Thigh, anterior", 94, 344, true], ["Thigh, lateral (vastus lateralis)", 78, 340, true], ["Knee, suprapatellar", 92, 384, true], ["Knee, anterolateral", 82, 402, true], ["Knee, anteromedial", 102, 402, true],
-  ["Shin", 90, 450, true], ["Ankle, anterior", 90, 490, true], ["Foot, dorsum", 88, 506, true],
+  ["Forehead", 135, 40], ["Face", 135, 65], ["Anterior neck", 135, 92], ["Shoulder, glenohumeral (anterior)", 92, 122, true], ["Shoulder, subacromial", 86, 110, true],
+  ["Deltoid", 80, 135, true], ["Pectoral", 112, 140, true], ["Sternum", 135, 135], ["Biceps", 78, 165, true], ["Elbow, medial epicondyle", 84, 190, true],
+  ["Forearm, volar", 68, 215, true], ["Wrist, carpal tunnel", 60, 240, true], ["Thumb, CMC joint", 48, 250, true], ["Hand", 55, 265, true],
+  ["Abdomen, upper", 135, 170], ["Abdomen, periumbilical", 135, 203], ["Abdomen, lateral", 110, 205, true], ["Hip, anterior", 102, 225, true], ["Groin", 118, 245, true],
+  ["Thigh, anterior", 113, 280, true], ["Thigh, lateral (vastus lateralis)", 99, 282, true], ["Knee, suprapatellar", 113, 316, true], ["Knee, anterolateral", 104, 335, true], ["Knee, anteromedial", 122, 336, true],
+  ["Shin", 112, 380, true], ["Ankle, anterior", 115, 430, true], ["Foot, dorsum", 110, 446, true],
 ];
 const BODY_BACK: Region[] = [
-  ["Occiput", 120, 40], ["Cervical spine, C5-C6 facet", 112, 76, true], ["Trapezius, upper", 92, 92, true], ["Shoulder, posterior", 72, 104, true], ["Levator scapulae", 104, 98, true],
-  ["Rhomboid", 104, 132, true], ["Infraspinatus", 84, 136, true], ["Thoracic spine", 120, 150], ["Triceps", 60, 160, true], ["Elbow, lateral epicondyle", 58, 196, true],
-  ["Latissimus", 86, 180, true], ["Lumbar facet, L3-L4", 112, 214, true], ["Lumbar facet, L4-L5", 112, 230, true], ["Lumbar facet, L5-S1", 112, 246, true], ["Quadratus lumborum", 94, 228, true],
-  ["Sacroiliac joint", 108, 266, true], ["Gluteus medius", 86, 270, true], ["Greater trochanter bursa", 72, 290, true], ["Gluteus maximus", 96, 290, true],
-  ["Hamstring", 94, 350, true], ["Knee, popliteal", 92, 398, true], ["Calf, gastrocnemius", 90, 440, true], ["Achilles tendon", 90, 486, true], ["Heel, plantar fascia origin", 88, 508, true],
+  ["Occiput", 135, 45], ["Cervical spine, C5-C6 facet", 128, 85, true], ["Trapezius, upper", 108, 102, true], ["Shoulder, posterior", 85, 118, true], ["Levator scapulae", 122, 94, true],
+  ["Rhomboid", 120, 135, true], ["Infraspinatus", 104, 142, true], ["Thoracic spine", 135, 155], ["Triceps", 78, 160, true], ["Elbow, lateral epicondyle", 70, 192, true],
+  ["Latissimus", 104, 176, true], ["Lumbar facet, L3-L4", 128, 195, true], ["Lumbar facet, L4-L5", 128, 207, true], ["Lumbar facet, L5-S1", 128, 219, true], ["Quadratus lumborum", 110, 200, true],
+  ["Sacroiliac joint", 124, 232, true], ["Gluteus medius", 104, 224, true], ["Greater trochanter bursa", 94, 246, true], ["Gluteus maximus", 116, 246, true],
+  ["Hamstring", 113, 290, true], ["Knee, popliteal", 113, 335, true], ["Calf, gastrocnemius", 113, 372, true], ["Achilles tendon", 115, 420, true], ["Heel, plantar fascia origin", 115, 446, true],
 ];
 const REGIONS: Record<ProcMapKind, Region[]> = { face: FACE, "body-front": BODY_FRONT, "body-back": BODY_BACK, photo: [] };
 
@@ -262,9 +262,9 @@ export function addProcedures(d: PracticeData): PracticeData {
       createdAt: daysAgo(16, 9), startedAt: daysAgo(16, 10), completedAt: daysAgo(16, 11), completedBy: prov.name,
       maps: [{ id: "m1", kind: "face" }],
       points: [
-        ...sym("m1", "face", "botox", [[100, 120, 4], [130, 112, 4], [104, 92, 4], [132, 84, 4]]),
-        pt("m1", "face", "botox", 4, 160, 158, 20),
-        ...sym("m1", "face", "botox", [[146, 140, 4], [124, 134, 4]]).map((x) => ({ ...x, id: x.id.replace("m1-", "m1-g"), pair: x.pair?.replace("m1-", "m1-g") })),
+        ...sym("m1", "face", "botox", [[105, 118, 4], [135, 115, 4], [110, 88, 4], [138, 82, 4]]),
+        pt("m1", "face", "botox", 4, 160, 150, 20),
+        ...sym("m1", "face", "botox", [[145, 143, 4], [125, 140, 4]]).map((x) => ({ ...x, id: x.id.replace("m1-", "m1-g"), pair: x.pair?.replace("m1-", "m1-g") })),
       ],
       photos: [
         { id: "ph1", kind: "before", src: "sample:forehead-before", caption: "Brows raised, day 0", at: daysAgo(16, 10) },
@@ -280,16 +280,16 @@ export function addProcedures(d: PracticeData): PracticeData {
         id: "PR-1002", patientId: who.id, providerId: prov.id, title: "Dermal filler, lips and midface", status: "planned",
         createdAt: daysAgo(0, 8), maps: [{ id: "m1", kind: "face" }],
         points: [
-          ...sym("m1", "face", "juvederm", [[148, 264, 0.15], [148, 278, 0.2]]),
-          pt("m1", "face", "juvederm", 0.1, 160, 252, 10),
-          ...sym("m1", "face", "lyft", [[108, 220, 0.4], [88, 204, 0.3]]).map((x) => ({ ...x, id: x.id.replace("m1-", "m1-c"), pair: x.pair?.replace("m1-", "m1-c") })),
+          ...sym("m1", "face", "juvederm", [[145, 253, 0.15], [145, 266, 0.2]]),
+          pt("m1", "face", "juvederm", 0.1, 160, 240, 10),
+          ...sym("m1", "face", "lyft", [[110, 207, 0.4], [88, 195, 0.3]]).map((x) => ({ ...x, id: x.id.replace("m1-", "m1-c"), pair: x.pair?.replace("m1-", "m1-c") })),
         ],
         photos: [], notes: "Plan: 1 syringe Juvederm Ultra XC for lips, 1 syringe Restylane Lyft for midface volume. Reviewed vascular occlusion risk and hyaluronidase on hand.",
       });
       const mass: Procedure = {
         id: "PR-1003", patientId: who2.id, providerId: d.providers[1]?.id ?? prov.id, title: "Masseter reduction", status: "completed",
         createdAt: daysAgo(40, 9), startedAt: daysAgo(40, 14), completedAt: daysAgo(40, 15), completedBy: d.providers[1]?.name ?? prov.name,
-        maps: [{ id: "m1", kind: "face" }], points: sym("m1", "face", "dysport", [[82, 262, 25], [78, 280, 25], [92, 286, 25]]), photos: [], notes: "Three points per side in the lower masseter, 75 U Dysport per side. Patient clenched to confirm the muscle border.",
+        maps: [{ id: "m1", kind: "face" }], points: sym("m1", "face", "dysport", [[95, 240, 25], [90, 255, 25], [102, 262, 25]]), photos: [], notes: "Three points per side in the lower masseter, 75 U Dysport per side. Patient clenched to confirm the muscle border.",
       };
       done(mass, ["dysport"]);
       add(mass);
@@ -298,7 +298,7 @@ export function addProcedures(d: PracticeData): PracticeData {
       const kel: Procedure = {
         id: "PR-1004", patientId: who2.id, providerId: prov.id, title: "Intralesional steroid injection, keloids", code: "11900", status: "completed",
         createdAt: daysAgo(9, 9), startedAt: daysAgo(9, 13), completedAt: daysAgo(9, 13), completedBy: prov.name,
-        maps: [{ id: "m1", kind: "body-front" }], points: [pt("m1", "body-front", "ken10", 0.3, 120, 128, 0), pt("m1", "body-front", "ken10", 0.2, 96, 128, 1)], photos: [],
+        maps: [{ id: "m1", kind: "body-front" }], points: [pt("m1", "body-front", "ken10", 0.3, 135, 132, 0), pt("m1", "body-front", "ken10", 0.2, 112, 140, 1)], photos: [],
         notes: "Two keloids on the chest, 6 mm and 4 mm. Kenalog 10 mg/mL injected until blanching. Repeat in 4 to 6 weeks.",
       };
       done(kel, ["ken10"]);
@@ -312,7 +312,7 @@ export function addProcedures(d: PracticeData): PracticeData {
       id: "PR-2001", patientId: a.id, providerId: prov.id, title: "Knee injection, intra-articular", code: "20610", status: "completed",
       createdAt: daysAgo(21, 9), startedAt: daysAgo(21, 11), completedAt: daysAgo(21, 11), completedBy: prov.name,
       maps: [{ id: "m1", kind: "body-front" }],
-      points: [{ ...pt("m1", "body-front", "ken40", 1, 158, 402, 0) }, { ...pt("m1", "body-front", "lido", 4, 158, 402, 1), x: +(161 / 240).toFixed(3), y: +(407 / 520).toFixed(3) }],
+      points: [{ ...pt("m1", "body-front", "ken40", 1, 104, 335, 0) }, { ...pt("m1", "body-front", "lido", 4, 104, 335, 1), x: +(107 / 270).toFixed(3), y: +(341 / 480).toFixed(3) }],
       photos: [], notes: "Right knee, anterolateral approach, sterile prep with chlorhexidine. Aspirated 8 mL clear yellow fluid, then injected 40 mg triamcinolone with 4 mL 1% lidocaine. Tolerated well. Ice, limit activity 48 hours.",
     };
     done(knee, ["ken40", "lido"]);
@@ -321,13 +321,13 @@ export function addProcedures(d: PracticeData): PracticeData {
       add({
         id: "PR-2002", patientId: b.id, providerId: prov.id, title: "Lumbar facet injections", code: "64493", status: "planned", createdAt: daysAgo(0, 8),
         maps: [{ id: "m1", kind: "body-back" }],
-        points: [...sym("m1", "body-back", "ken40", [[113, 228, 0.5], [113, 246, 0.5]]), ...sym("m1", "body-back", "bupi", [[102, 234, 1], [102, 252, 1]]).map((x) => ({ ...x, id: x.id.replace("m1-", "m1-b"), pair: x.pair?.replace("m1-", "m1-b") }))],
+        points: [...sym("m1", "body-back", "ken40", [[128, 207, 0.5], [128, 219, 0.5]]), ...sym("m1", "body-back", "bupi", [[119, 207, 1], [119, 219, 1]]).map((x) => ({ ...x, id: x.id.replace("m1-", "m1-b"), pair: x.pair?.replace("m1-", "m1-b") }))],
         photos: [], notes: "Bilateral L4-L5 and L5-S1 facet joints under fluoroscopy. Plan 20 mg triamcinolone and 1 mL 0.25% bupivacaine per level per side.",
       });
       const shoulder: Procedure = {
         id: "PR-2003", patientId: c.id, providerId: d.providers[1]?.id ?? prov.id, title: "Shoulder injection, subacromial", code: "20610", status: "completed",
         createdAt: daysAgo(48, 9), startedAt: daysAgo(48, 15), completedAt: daysAgo(48, 15), completedBy: d.providers[1]?.name ?? prov.name,
-        maps: [{ id: "m1", kind: "body-front" }], points: [pt("m1", "body-front", "ken40", 1, 70, 94, 0), { ...pt("m1", "body-front", "lido", 3, 70, 94, 1), x: +(74 / 240).toFixed(3), y: +(99 / 520).toFixed(3) }],
+        maps: [{ id: "m1", kind: "body-front" }], points: [pt("m1", "body-front", "ken40", 1, 86, 110, 0), { ...pt("m1", "body-front", "lido", 3, 86, 110, 1), x: +(90 / 270).toFixed(3), y: +(115 / 480).toFixed(3) }],
         photos: [], notes: "Right shoulder, posterior approach to the subacromial space. 40 mg triamcinolone with 3 mL 1% lidocaine. Impingement signs improved after injection.",
       };
       done(shoulder, ["ken40", "lido"]);
@@ -335,7 +335,7 @@ export function addProcedures(d: PracticeData): PracticeData {
     } else {
       add({
         id: "PR-2004", patientId: b.id, providerId: prov.id, title: "Trigger point injections", code: "20552", status: "planned", createdAt: daysAgo(0, 8),
-        maps: [{ id: "m1", kind: "body-back" }], points: sym("m1", "body-back", "lido", [[92, 92, 1], [104, 98, 1]]), photos: [],
+        maps: [{ id: "m1", kind: "body-back" }], points: sym("m1", "body-back", "lido", [[108, 102, 1], [122, 94, 1]]), photos: [],
         notes: "Upper trapezius and levator scapulae trigger points, both sides. 1 mL 1% lidocaine each.",
       });
     }
@@ -346,7 +346,7 @@ export function addProcedures(d: PracticeData): PracticeData {
     const b12: Procedure = {
       id: "PR-3001", patientId: a.id, providerId: prov.id, title: "IM injection, B12", code: "96372", status: "completed",
       createdAt: daysAgo(7, 9), startedAt: daysAgo(7, 10), completedAt: daysAgo(7, 10), completedBy: prov.name,
-      maps: [{ id: "m1", kind: "body-front" }], points: [pt("m1", "body-front", "b12", 1, 176, 124, 0)], photos: [], notes: "Left deltoid, 1000 mcg cyanocobalamin IM. Next dose in 1 week.",
+      maps: [{ id: "m1", kind: "body-front" }], points: [pt("m1", "body-front", "b12", 1, 190, 135, 0)], photos: [], notes: "Left deltoid, 1000 mcg cyanocobalamin IM. Next dose in 1 week.",
     };
     done(b12, ["b12"]);
     add(b12);
