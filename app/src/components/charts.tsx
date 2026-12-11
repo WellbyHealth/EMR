@@ -176,9 +176,19 @@ export function LineChart({ data, name, compare, fmt = (v) => money(v), label, h
       {p >= 0.999 && last && <span className="lc-dot" style={{ left: `${(pts[pts.length - 1][0] / W) * 100}%`, top: `${(pts[pts.length - 1][1] / H) * 100}%` }} />}
       {p >= 0.999 && last && <span className="lc-last" style={{ right: 0, top: `calc(${(pts[pts.length - 1][1] / H) * 100}% - 34px)` }}>{fmt(last.v)}</span>}
       </div>
-      <div className="lc-x">{data.map((d, i) => (i % every === 0 || i === data.length - 1 ? <span key={d.label} style={{ left: `${(x(i) / W) * 100}%` }}>{d.label}</span> : null))}</div>
+      <div className="lc-x">{xTicks(data.length, every).map((i, k, all) => <span key={data[i].label} className={k % 2 && k !== all.length - 1 ? "lc-alt" : undefined} style={{ left: `${(x(i) / W) * 100}%` }}>{data[i].label}</span>)}</div>
     </figure>
   );
+}
+
+/** Axis ticks every `every` points plus the last one, dropping the tick before the last when the two would collide. */
+function xTicks(n: number, every: number): number[] {
+  if (n < 1) return [];
+  const t: number[] = [];
+  for (let i = 0; i < n - 1; i += every) t.push(i);
+  if (t.length > 1 && n - 1 - t[t.length - 1] < every * 0.75) t.pop();
+  t.push(n - 1);
+  return t;
 }
 
 /* ---------- small charts for tiles, tables and cards ---------- */
