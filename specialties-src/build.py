@@ -100,7 +100,20 @@ def hero(S):
 <div class="hm-ph" aria-hidden="true"><div class="hm-pf">{phones}</div></div></div>
 <figure class="hm-pt sp-pt" style="--px:{S.get("photo_x", "50%")}"><img src="{src(960)}" srcset="{src(640)} 640w, {src(960)} 960w, {src(1800)} 1800w" sizes="(max-width: 1100px) 1px, 300px" width="960" height="640" alt="{E(S["photo_alt"])}" fetchpriority="high"></figure>
 </div></div>
+{mobile_tour(S)}
 </section>"""
+
+
+def mobile_tour(S):
+    """Phones (from the surgery site's mobile pass): the tour's Mac screens are too small to read on an iPhone, so phones
+    get the same modules as a swipeable row of the app's own phone screens, each with its name and line."""
+    cards, n = "", sum(len(m) for _, m in S["modules"])
+    for g, mods in S["modules"]:
+        for name, line, f, a in mods:
+            cards += (f'<li class="sg-mt-c"><p class="sg-mt-g">{E(g)}</p><div class="sg-mt-s">{shot(scr(S, f), "mob", "(max-width: 700px) 78vw, 1px", a)}</div>'
+                      f'<p class="sg-mt-t"><b>{E(name)}</b> {E(line)}</p></li>')
+    return (f'<div class="sg-mt" data-mt><div class="sg-mt-hd"><p class="sg-mt-k">The product, screen by screen</p><p class="sg-mt-n" aria-hidden="true"><span>1</span> of {n}</p></div>'
+            f'<ol class="sg-mt-row" aria-label="Arrow for {E(S["label"])}, screen by screen" tabindex="0">{cards}</ol></div>')
 
 
 # ------------------------------------------------------------------ who it is for
@@ -117,7 +130,11 @@ def buyers(S):
 def leaks(S):
     cards = ""
     for t, d, f, a in S["leaks"]:
-        pic = f'<div class="sg-lp">{shot(scr(S, f), "web", "(max-width: 900px) 90vw, 560px", a)}</div>' if f else ""
+        # phones get the app's phone layout, cropped to its top, instead of a Mac screen too small to read
+        n = scr(S, f) if f else ""
+        mob = ", ".join(f"/img/app/{n}-mob-{x}.webp?v={SHOTS_V} {x}w" for x in (900, 600, 390) if f and os.path.exists(os.path.join(IMG, f"{n}-mob-{x}.webp")))
+        src = f'<source media="(max-width: 700px)" srcset="{mob}" sizes="88vw">' if mob else ""
+        pic = f'<div class="sg-lp"><picture>{src}{shot(n, "web", "(max-width: 900px) 90vw, 560px", a)}</picture></div>' if f else ""
         cards += f'<article class="sg-l{" sg-lx" if not f else ""}"><h3>{E(t)}</h3><p>{E(d)}</p>{pic}</article>'
     h, span = S["leaks_h"]
     return f'''<section class="sg sg-band" id="money"><div class="sg-w"><div class="sg-h"><p class="sg-eye">Where the money leaks</p>
@@ -220,7 +237,8 @@ def header(S):
     return f'''<header class="hdr sg-hdr"><div class="wrap">
 <a class="logo" href="/" aria-label="Arrow for {E(S["label"])} home">{logo_html()}<span class="sg-for">for {E(S["label"])}</span></a>
 <nav class="nav" aria-label="Main">{links}</nav>
-<div class="hdr-cta"><a class="btn btn-cta" href="/demo">Book a demo</a></div></div></header>'''
+<div class="hdr-cta"><a class="btn btn-cta" href="/demo">Book a demo</a></div>
+<button class="burger" type="button" aria-label="Menu" aria-expanded="false"><span></span></button></div></header>'''
 
 def footer(S):
     return f'''<footer class="ftr sg-ftr"><div class="wrap">
@@ -268,7 +286,19 @@ def home(S):
     body = hero(S) + buyers(S) + leaks(S) + stack(S) + case(S) + spotlight(S) + call(S) + vendors(S) + founder(S) + faq(S) + close(S)
     return (head(S, title(S), S["desc"], "/") + f'<body class="home v3 sg-site sp-{S["slug"]}"><a class="skip" href="#content">Skip to content</a>' + header(S)
             + f'<main id="content">{body}</main>' + footer(S)
-            + '<div class="mcta"><a class="btn btn-cta" href="/demo">Book a demo</a></div>' + scripts() + modal(S) + "</body></html>")
+            + '<div class="mcta sg-mcta"><a class="btn btn-cta" href="/demo">Book a demo</a></div>' + scripts() + MOBILE_JS + modal(S) + "</body></html>")
+
+# Phones (as on the surgery site): the Book a demo bar shows once the hero's button has scrolled away, and hides again
+# at the closing band (which has its own button). The tour row counts which screen is showing.
+MOBILE_JS = """<script>(function(){var bar=document.querySelector('.sg-mcta');if(bar&&'IntersectionObserver' in window){
+var heroIn=true,closeIn=false,b=document.querySelector('.hq-btn'),c=document.querySelector('.lp-close');
+function set(){bar.classList.toggle('sg-on',!heroIn&&!closeIn);}
+if(b)new IntersectionObserver(function(e){heroIn=e[0].isIntersecting||e[0].boundingClientRect.top>0;set();}).observe(b);
+if(c)new IntersectionObserver(function(e){closeIn=e[0].isIntersecting;set();},{rootMargin:'0px 0px 0px 0px'}).observe(c);}
+var row=document.querySelector('[data-mt] .sg-mt-row'),num=document.querySelector('[data-mt] .sg-mt-n span');
+if(row&&num){var cs=row.children,raf=0;row.addEventListener('scroll',function(){if(raf)return;raf=requestAnimationFrame(function(){raf=0;
+var w=cs[0].getBoundingClientRect().width||1,i=Math.round(row.scrollLeft/(w+12));num.textContent=Math.max(1,Math.min(cs.length,i+1));});},{passive:true});}
+})();</script>"""
 
 def demo(S):
     """No-JavaScript fallback for the dialog, which every /demo link opens: the dialog's form, open on the page."""
@@ -334,7 +364,7 @@ def check(S):
     for n in names:
         full = scr(S, n)
         assert full.endswith("--" + S["app"]), f"{S['slug']}: {full} is not from {S['app']}"
-        assert has(full) and has(full, "mh"), f"{S['slug']}: missing capture {full} (web and iPhone)"
+        assert has(full) and has(full, "mh") and has(full, "mob"), f"{S['slug']}: missing capture {full} (web and iPhone)"
 
 
 def main():
