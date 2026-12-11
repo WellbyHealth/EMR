@@ -943,7 +943,13 @@ function arrowWatch(a, from, live, giveUp){
     function pick(i, focus){
       if (st.i > -1 && st.i !== i) stop(true);
       tabs.forEach(function(t, k){ var on = k === i; t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1; });
-      cards.forEach(function(c, k){ var on = k === i; c.classList.toggle('sel', on); if (on) c.removeAttribute('inert'); else c.setAttribute('inert', ''); });
+      var n = cards.length;
+      cards.forEach(function(c, k){
+        var on = k === i, d = (k - i + n) % n;
+        c.classList.toggle('sel', on); if (on) c.removeAttribute('inert'); else c.setAttribute('inert', '');
+        // Dec 11: a calm stack. 0 in front, 1 behind on the right (next call), -1 behind on the left (previous), 2 tucked away.
+        c.setAttribute('data-pos', d === 0 ? 0 : d === 1 ? 1 : d === n - 1 ? -1 : 2);
+      });
       seg.style.setProperty('--k', i);
       if (focus) tabs[i].focus();
     }
@@ -952,6 +958,16 @@ function arrowWatch(a, from, live, giveUp){
       t.addEventListener('keydown', function(e){
         var n = tabs.length, k = e.key === 'ArrowRight' ? (i + 1) % n : e.key === 'ArrowLeft' ? (i + n - 1) % n : e.key === 'Home' ? 0 : e.key === 'End' ? n - 1 : -1;
         if (k > -1) { e.preventDefault(); pick(k, true); }
+      });
+    });
+    // The phones behind are inert, so a tap on one lands on the stage: bring that call to the front.
+    var vp = root.querySelector('.cs-vp');
+    vp.addEventListener('click', function(e){
+      if (e.target.closest('.cs-seg, .cs-c.sel')) return;
+      cards.forEach(function(c, k){
+        var p = c.getAttribute('data-pos'); if (p !== '1' && p !== '-1') return;
+        var r = c.querySelector('.cs-ph').getBoundingClientRect();
+        if (e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom) pick(k);
       });
     });
     seg.style.setProperty('--n', tabs.length); seg.style.setProperty('--k', 0);
