@@ -90,7 +90,7 @@ def hero():
     phones = "".join(phone(f, a, j) for j, (_, _, f, a) in enumerate(flat))
     return f"""<section class="hq" data-hq><div class="hq-w">
 <div class="hq-top"><div class="hq-main"><p class="hq-cat">Arrow for Surgery<span class="hz-trio" aria-label="For surgical practices and surgery centers"><span>Practices</span><i aria-hidden="true">+</i><span>ASCs</span></span></p><h1 class="hq-h1">The AI-native operating system<br class="hq-br"> for surgical practices and ASCs</h1></div>
-<div class="hq-side"><p class="hq-sub"><b class="hq-lead">Run your practice your way.</b> One platform for the clinic and the surgery center: the EHR, scheduling, billing and collections, the front desk and payouts, built AI-first. You stay independent, with no network to join.</p>
+<div class="hq-side"><p class="hq-sub"><b class="hq-lead">Run more cases with the same staff, and collect every dollar.</b> One platform for the clinic and the surgery center: the EHR, scheduling, billing and collections, the front desk and payouts, built AI-first. You stay independent, with no network to join.</p>
 <p class="hq-btn"><a class="fb fb-blue" href="/demo">Book a demo{ARROW}</a></p></div></div></div>
 <div class="hq-stage" data-hm style="--n:{len(flat)}"><div class="hm">
 <div class="hm-side"><ol class="hm-groups" aria-label="Arrow for surgery">{"".join(groups)}</ol></div>
@@ -154,7 +154,7 @@ def leaks():
 # ------------------------------------------------------------------ the case, the claim and the payout (main site's stack)
 LAYERS = [
     ("Op note", "Drafted from the case", "The preference card and the case record draft the op note: procedure, implants, findings and codes. The surgeon confirms each item and signs. Nothing is filed until then.", f"visit--{SC}", "visit"),
-    ("Claim", "Built when the note is signed", "Signing builds the facility and professional claims from the same note, checked against payer rules. Each denial comes back with its fix drafted for your biller.", f"rcm--{SC}", "rcm"),
+    ("Billing", "Coded and billed from the note", "Billing is built in, not bolted on. AI codes the case from the signed note, builds the facility and professional claims, and checks them against payer rules. Each denial comes back with its fix drafted, and IDR cases are tracked to the award.", f"rcm--{SC}", "rcm"),
     ("Payout", "Split from what was collected", "Collections split per patient and CPT across surgeon, assistant, anesthesia and the facility, with salary draws, overhead and IDR shares on each line.", "paystmt", "paystmt"),
 ]
 
@@ -165,8 +165,8 @@ def stack():
         items += (f'<div class="stk-i{" on" if on else ""}" data-i="{i}"><button type="button" aria-expanded="{"true" if on else "false"}" aria-controls="stk-p{i}">'
                   f'<b>{E(b)}</b><span>{E(s)}</span></button><div class="stk-p" id="stk-p{i}"{"" if on else " hidden"}><p>{E(p)}</p></div></div>')
         shots += f'<div class="stk-s{" on" if on else ""}" data-i="{i}" aria-hidden="{"false" if on else "true"}">{win(f, a)}</div>'
-    return (f'<section class="stk stk-home stk-scroll" id="platform"><div class="stk-w" data-stack><div class="stk-l"><h2>The case, the claim and the payout.</h2>'
-            f'<p class="stk-lead">Three jobs that usually live in three systems and a spreadsheet. In Arrow they share one record, so nothing about the case is typed twice.</p>'
+    return (f'<section class="stk stk-home stk-scroll" id="platform"><div class="stk-w" data-stack><div class="stk-l"><h2>The case, the billing and the payout.</h2>'
+            f'<p class="stk-lead">Three jobs that usually live in three systems, a billing company and a spreadsheet. In Arrow they share one record, so nothing about the case is typed twice and no dollar falls between systems.</p>'
             f'<div class="stk-list">{items}</div></div><div class="stk-r"><div class="stk-stage">{land("meadow")}{shots}</div></div></div></section>')
 
 
@@ -204,15 +204,15 @@ def payouts():
 
 # ------------------------------------------------------------------ five or more vendors
 STACK = [("EHR", "ModMed, athena, Exscribe"), ("ASC software", "SIS, HST"), ("AI scribe", "A separate subscription"),
-         ("Prior auth service", "Portals and phone calls"), ("Billing company", "A share of collections"),
+         ("Prior auths", "Payer portals and phone calls"), ("Billing company", "A share of collections"), ("Clearinghouse", "Another contract"),
          ("Payouts", "Excel, every month"), ("Phones and texting", "Another login")]
 
 def vendors():
     old = "".join(f'<li><b>{E(a)}</b><span>{E(b)}</span></li>' for a, b in STACK)
     new = "".join(f"<li>{CHK}<span>{E(x)}</span></li>" for x in ["One login for the practice and the surgery center", "One record from referral to payout",
-                                                               "One vendor to call", "Free data migration from your current systems"])
+                                                               "Billing built in, not a separate company", "One vendor to call", "Free data migration from your current systems", "Independent: no network to join, no ownership to give up"])
     return f'''<section class="sg"><div class="sg-w"><div class="sg-h"><p class="sg-eye">Five or more vendors, or one</p>
-<h2>Most surgical groups run on five or more systems. <span>None of them share the case.</span></h2></div>
+<h2>Most surgical groups and ASCs run on five or more systems. <span>None of them share the case, and money leaks at every handoff.</span></h2></div>
 <div class="sg-vs"><div class="sg-old"><p class="sg-k">Today</p><ul>{old}</ul></div>
 <div class="sg-new"><p class="sg-k">With Arrow</p><div class="sg-wm">{word_svg("sg-wmk")}</div><ul>{new}</ul></div></div></div></section>'''
 
@@ -245,6 +245,8 @@ def founder():
 
 # ------------------------------------------------------------------ FAQ
 FAQ = [
+    ("Does Arrow do our billing?", "Yes. Billing is the core of Arrow, not an add-on. AI codes each case from the signed note, builds the facility and professional claims, works denials with the fix drafted, and tracks IDR cases. Your team reviews the work instead of keying it in, and you don't need a separate billing company."),
+    ("Do we have to join a network or sell to anyone?", "No. Arrow is software. You keep your practice and your surgery center, your payer contracts and your referral relationships. There is no network to join and no ownership to give up."),
     ("We use ModMed or athena today. What does switching look like?", "We export your data, map it and import it into Arrow at no cost: patients, charts, appointments and balances. Your team is trained by role, and you go live on a date you choose. Most groups start with one location or one service line."),
     ("Can Arrow replace SIS or HST at our surgery center?", "Arrow runs the case board, chart prep, preference cards, implant log, case record and facility claim on the same record as the practice. Tell us how your center runs today and we'll show you, on a demo, which parts move first."),
     ("Does Arrow track global periods?", "Global period tracking is coming. Each surgery will start its 10 or 90 day period, and follow-up visits inside it will be flagged before a claim goes out."),
@@ -260,7 +262,7 @@ def faq():
 
 def close():
     src = lambda w: lp.close_src(lp.CLOSE_ART, w)
-    return f'''<section class="lp lp-close"><div class="frame"><h2>Run your next surgery day on Arrow.</h2>
+    return f'''<section class="lp lp-close"><div class="frame"><h2>Book a demo and we'll show you your own leakage.</h2>
 <p class="lc-btns"><a class="fb fb-dark" href="/demo">Book a demo{ARROW}</a></p></div>
 <div class="lc-art" aria-hidden="true"><img src="{src(1200)}" srcset="{src(1200)} 1200w, {src(2400)} 2400w, {src(3168)} 3168w" sizes="100vw" width="3168" height="1344" alt="" loading="lazy" decoding="async"></div></section>'''
 
@@ -283,7 +285,7 @@ def header():
 
 def footer():
     return f'''<footer class="ftr sg-ftr"><div class="wrap">
-<div class="stack"><a class="logo" href="/" aria-label="Arrow for Surgery home">{logo_html()}</a><p class="ftr-tag">Arrow for Surgery. One system for surgical practices and surgery centers.</p></div>
+<div class="stack"><a class="logo" href="/" aria-label="Arrow for Surgery home">{logo_html()}</a><p class="ftr-tag">Arrow for Surgery. The AI-native operating system for surgical practices and ASCs.</p></div>
 <div><h2 class="fh">Arrow</h2><ul><li><a href="/demo">Book a demo</a></li><li><a href="{MAIN_URL}">Arrow for every specialty</a></li><li><a href="{MAIN_URL}/security">Security and HIPAA</a></li><li><a href="{MAIN_URL}/company">About and contact</a></li></ul></div>
 <div class="legal"><span>© 2026 Arrow. Product screens show sample data. <a href="{MAIN_URL}/privacy">Privacy</a> · <a href="{MAIN_URL}/terms">Terms</a></span><span>HIPAA compliant · BAA with every practice</span></div>
 </div></footer>'''
