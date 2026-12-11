@@ -2,7 +2,7 @@ const { chromium } = require('playwright');
 // Focus shots for the home page's "The chart, the claim and the conversation" section (Dec 10, Yaniv: the full
 // screens there were "a bit too busy"). Each one is a single real Arrow panel, cut out of the running app and
 // trimmed to one idea, captured at 3x so its text stays sharp when shown large.
-//   EHR: what the scribe drafted, waiting to be confirmed.  RCM: one denied claim with Arrow's fix.
+//   EHR: what the scribe drafted, waiting to be confirmed.  RCM: the one claim that needs a fix, among clean ones.
 //   CRM: one new lead, answered by Arrow, turned into a patient in one step.
 // Usage: run the app (cd app && ARIYA_AI=off npm run build && PORT=3100 npm start), then
 //   node website-src/capture_focus.cjs   and   python3 website-src/capture_app.py /tmp/ariya-cap/focus-*-f.png
@@ -31,9 +31,17 @@ const shots = {
   },
   rcm: async (p, W) => {
     await p.goto(B + '/rcm?specialty=primary-care', { waitUntil: 'networkidle' }); await p.waitForTimeout(800);
-    await p.getByText('Curtis Esposito').first().click(); await p.waitForTimeout(1000);
+    // Dec 10 (Yaniv: "why do they all have to be denials"): frame the denial as one fix among clean claims, with the
+    // practice's real clean-claim rate and paid count read off the page.
+    const kpi = await p.evaluate(() => { const own = re => ([...document.querySelectorAll('main *')].find(e => !e.children.length && re.test(e.textContent.trim())) || {}).textContent || ''; return { clean: (own(/^\d+%$/).match(/\d+/) || [])[0], paid: (own(/^\d+ claims paid$/).match(/\d+/) || [])[0] }; });
+    await p.getByText('Ingrid Wojcik').first().click(); await p.waitForTimeout(1000);
     const d = p.locator('.drawer');
-    await d.evaluate((d, W) => {
+    await d.evaluate((d, [W, kpi]) => {
+      const head = document.createElement('div');
+      head.className = 'small';
+      Object.assign(head.style, { padding: '12px 20px', background: '#eef7f1', color: '#166534', fontWeight: 600, borderBottom: '1px solid rgba(0,0,0,.06)' });
+      head.textContent = `${kpi.clean}% of claims go out clean, ${kpi.paid} paid in 30 days. One needs a fix:`;
+      d.prepend(head);
       const db = d.querySelector('.db > .stack');
       const kids = [...db.children];
       kids[kids.length - 1].style.display = 'none';  // history
@@ -42,7 +50,7 @@ const shots = {
       rows.forEach(r => { if (/ICD-10|Patient responsibility/.test(r.textContent)) r.style.display = 'none'; });
       d.querySelector('.dh .btn')?.style.setProperty('visibility', 'hidden');
       Object.assign(d.style, { position: 'relative', width: W + 'px', height: 'auto', inset: 'auto', boxShadow: 'none', transform: 'none', animation: 'none' });
-    }, W);
+    }, [W, kpi]);
     return d;
   },
   crm: async (p, W) => {
