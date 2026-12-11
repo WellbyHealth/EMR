@@ -180,3 +180,86 @@ export function LineChart({ data, name, compare, fmt = (v) => money(v), label, h
     </figure>
   );
 }
+
+/* ---------- small charts for tiles, tables and cards ---------- */
+
+/** Seeded readings that drift toward `now`: sample history for a trend line. Same seed, same line. */
+export function trendTo(seed: string, now: number, spread: number, n = 8, decimals = 0, drift = 0.35): number[] {
+  let a = 1779033703;
+  for (const ch of seed) a = (Math.imul(a, 31) + ch.charCodeAt(0)) | 0;
+  const r = () => { a = (a + 0x6d2b79f5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  const start = now + (r() - drift) * spread * 2;
+  const out: number[] = [];
+  for (let i = 0; i < n - 1; i++) out.push(Number((start + ((now - start) * i) / (n - 1) + (r() - 0.5) * spread * 0.35).toFixed(decimals)));
+  return [...out, now];
+}
+
+/**
+ * A small trend line with a soft area and a dot on the latest value. Decorative: the value it ends on is in the text next to it.
+ * tone: brand (blue), ok, warn or bad.
+ */
+export function Sparkline({ pts, tone = "brand", w = 96, h = 28, area = true, goal, className }: { pts: number[]; tone?: "brand" | "ok" | "warn" | "bad" | "mute"; w?: number; h?: number; area?: boolean; goal?: number; className?: string }) {
+  const uid = useId().replace(/:/g, "");
+  if (pts.length < 2) return null;
+  const pad = 3;
+  const all = goal !== undefined ? [...pts, goal] : pts;
+  const lo = Math.min(...all), hi = Math.max(...all), span = hi - lo || 1;
+  const X = (i: number) => pad + (i * (w - pad * 2)) / (pts.length - 1);
+  const Y = (v: number) => h - pad - ((v - lo) / span) * (h - pad * 2);
+  const xy = pts.map((v, i) => [X(i), Y(v)] as [number, number]);
+  const d = xy.map(([x, y], i) => `${i ? "L" : "M"}${x.toFixed(1)} ${y.toFixed(1)}`).join(" ");
+  const [lx, ly] = xy[xy.length - 1];
+  return (
+    <svg className={`spk t-${tone} ${className ?? ""}`} width={w} height={h} viewBox={`0 0 ${w} ${h}`} aria-hidden="true">
+      {area && <><defs><linearGradient id={`sa${uid}`} x1="0" x2="0" y1="0" y2="1"><stop offset="0" className="spk-a0" /><stop offset="1" className="spk-a1" /></linearGradient></defs>
+        <path d={`${d} L${lx.toFixed(1)} ${h} L${pad} ${h} Z`} fill={`url(#sa${uid})`} stroke="none" /></>}
+      {goal !== undefined && <line className="spk-goal" x1={pad} x2={w - pad} y1={Y(goal)} y2={Y(goal)} />}
+      <path className="spk-l" d={d} fill="none" />
+      <circle className="spk-d" cx={lx} cy={ly} r="2.75" />
+    </svg>
+  );
+}
+
+/** Small columns for a tile: the last bar is today's, the rest are muted. */
+export function SparkBars({ pts, w = 96, h = 28, tone = "brand" }: { pts: number[]; w?: number; h?: number; tone?: "brand" | "ok" | "warn" | "bad" }) {
+  const max = Math.max(1, ...pts), gap = 2, bw = (w - gap * (pts.length - 1)) / pts.length;
+  return (
+    <svg className={`spk-bars t-${tone}`} width={w} height={h} viewBox={`0 0 ${w} ${h}`} aria-hidden="true">
+      {pts.map((v, i) => { const bh = Math.max(2, (v / max) * h); return <rect key={i} x={i * (bw + gap)} y={h - bh} width={bw} height={bh} rx={Math.min(2, bw / 2)} className={i === pts.length - 1 ? "on" : undefined} />; })}
+    </svg>
+  );
+}
+
+/**
+ * Labeled readings over time with an optional goal band: "is it getting to goal?" (A1c, blood pressure).
+ * Every point carries its value, so it reads without hovering.
+ */
+export function PointsChart({ data, fmt = (v) => String(v), goal, goalLabel, label, height = 120, lowerIsBetter = true }: {
+  data: { label: string; v: number; text?: string }[]; fmt?: (v: number) => string; goal?: number; goalLabel?: string; label: string; height?: number; lowerIsBetter?: boolean;
+}) {
+  const Wd = 400, H = 100, T = 16, B = 88, L = 34, R = 366;
+  const vals = data.map((d) => d.v), all = goal !== undefined ? [...vals, goal] : vals;
+  const lo = Math.min(...all), hi = Math.max(...all), pad = (hi - lo || 1) * 0.18;
+  const y = (v: number) => B - ((v - (lo - pad)) / (hi - lo + pad * 2)) * (B - T);
+  const x = (i: number) => L + (i / Math.max(1, data.length - 1)) * (R - L);
+  const d = data.map((p, i) => `${i ? "L" : "M"}${x(i).toFixed(1)} ${y(p.v).toFixed(1)}`).join(" ");
+  const off = (v: number) => goal !== undefined && (lowerIsBetter ? v > goal : v < goal);
+  const summary = `${label}. ${data.map((p) => `${p.label}: ${p.text ?? fmt(p.v)}`).join(", ")}${goal !== undefined ? `. Goal ${goalLabel ?? fmt(goal)}` : ""}.`;
+  return (
+    <figure className="pts-chart" role="img" aria-label={summary} style={{ ["--pc-h" as string]: `${height}px` }}>
+      <div className="pc-plot">
+        <svg viewBox={`0 0 ${Wd} ${H}`} preserveAspectRatio="none" aria-hidden="true">
+          {goal !== undefined && <rect className="pc-band" x={L} width={R - L} y={lowerIsBetter ? y(goal) : T - 8} height={lowerIsBetter ? B + 8 - y(goal) : y(goal) - T + 8} />}
+          {goal !== undefined && <line className="pc-goal" x1={L} x2={R} y1={y(goal)} y2={y(goal)} />}
+          <path className="pc-line" d={d} fill="none" pathLength={1} />
+        </svg>
+        {data.map((p, i) => (
+          <span key={p.label + i} className={`pc-pt ${off(p.v) ? "off" : "on"} ${i === data.length - 1 ? "last" : ""}`} style={{ left: `${(x(i) / Wd) * 100}%`, top: `${(y(p.v) / H) * 100}%`, ["--i" as string]: i }}>
+            <b>{p.text ?? fmt(p.v)}</b>
+          </span>
+        ))}
+      </div>
+      <div className="pc-x">{data.map((p, i) => <span key={p.label + i} style={{ left: `${(x(i) / Wd) * 100}%` }}>{p.label}</span>)}</div>
+    </figure>
+  );
+}
