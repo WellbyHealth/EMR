@@ -156,6 +156,8 @@ table.t { width: 100%; border-collapse: collapse }
 .drawer .dh { display: flex; align-items: center; justify-content: space-between; padding: 16px 20px; border-bottom: 1px solid var(--line) }
 .drawer .db { flex: 1; overflow: auto; padding: 18px 20px }
 .drawer .df { padding: 12px 20px; border-top: 1px solid var(--line) }
+/* footer buttons sit 8px apart and wrap; a footer that is one row or form still spans the width */
+.drawer .df { display: flex; flex-wrap: wrap; gap: 8px } .drawer .df > :is(div, form):only-child { flex: 1 }
 .modal { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(620px, calc(100vw - 24px)); max-height: calc(100vh - 40px); overflow: auto; background: var(--paper); border-radius: var(--r-xl); z-index: 61; padding: 22px; box-shadow: var(--shadow) }
 .chat { display: flex; flex-direction: column; gap: 12px }
 .bubble { padding: 10px 14px; border-radius: var(--r-xl); background: var(--white); border: 1px solid var(--line); white-space: pre-wrap; max-width: 92% }

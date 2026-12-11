@@ -25,6 +25,15 @@ const shots = {
       const cf = [...c.querySelectorAll('.cfm')]; cf.slice(2).forEach(e => e.style.display = 'none');
       [...c.querySelectorAll('.risk')].slice(1).forEach(e => e.style.display = 'none');
       c.querySelector('.confirm-grid').style.gridTemplateColumns = '1fr';
+      // with one flag shown, its count says one; and no single word left alone on a line
+      [...c.querySelectorAll('h4')].filter(h => /Flagged/.test(h.textContent)).forEach(h => { const w = document.createTreeWalker(h, NodeFilter.SHOW_TEXT); let n; while ((n = w.nextNode())) n.textContent = n.textContent.replace(/\d+ to confirm/, '1 to confirm'); });
+      c.style.textWrap = 'pretty';
+      if (W < 400) {
+        // the phone cut has room for the title and one action: the counts, the "Drafted" tag and Accept all go; each chip carries its own accept
+        c.querySelectorAll('.ai-tag').forEach(e => e.style.display = 'none');
+        c.querySelectorAll('.ch > .btn').forEach(e => e.style.display = 'none');
+        c.querySelectorAll('h4.th').forEach(h => [...h.children].slice(1).forEach(e => { if (/to confirm/.test(e.textContent)) e.style.display = 'none'; }));
+      }
       Object.assign(c.style, { width: W + 'px', maxWidth: 'none', margin: 0, boxShadow: 'none' });
     }, W);
     return card;
@@ -37,18 +46,21 @@ const shots = {
     await p.getByText('Ingrid Wojcik').first().click(); await p.waitForTimeout(1000);
     const d = p.locator('.drawer');
     await d.evaluate((d, [W, kpi]) => {
-      const head = document.createElement('div');
-      head.className = 'small';
-      Object.assign(head.style, { padding: '12px 20px', background: '#eef7f1', color: '#166534', fontWeight: 600, borderBottom: '1px solid rgba(0,0,0,.06)' });
-      head.textContent = `${kpi.clean}% of claims go out clean, ${kpi.paid} paid in 30 days. One needs a fix:`;
-      d.prepend(head);
+      // the practice's real numbers sit quietly beside the claim title, so the one denial reads as the exception
+      const h2 = d.querySelector('.dh h2');
+      const sub = document.createElement('span');
+      sub.textContent = `${kpi.clean}% go out clean · 1 needs a fix`;
+      Object.assign(sub.style, { fontSize: '13px', fontWeight: 500, color: '#166534', background: '#eef7f1', borderRadius: '999px', padding: '4px 10px', whiteSpace: 'nowrap' });
+      Object.assign(d.querySelector('.dh').style, { flexWrap: 'wrap', gap: '8px 12px' }); h2.style.whiteSpace = 'nowrap';
+      d.querySelector('.dh').append(sub);
       const db = d.querySelector('.db > .stack');
       const kids = [...db.children];
       kids[kids.length - 1].style.display = 'none';  // history
       // keep date of service, the code and the money; the ICD-10 and patient share are detail for the claim page
       const rows = [...db.querySelectorAll('.list.small > .row')];
       rows.forEach(r => { if (/ICD-10|Patient responsibility/.test(r.textContent)) r.style.display = 'none'; });
-      d.querySelector('.dh .btn')?.style.setProperty('visibility', 'hidden');
+      d.querySelector('.dh .btn')?.remove();
+      d.style.textWrap = 'pretty';
       Object.assign(d.style, { position: 'relative', width: W + 'px', height: 'auto', inset: 'auto', boxShadow: 'none', transform: 'none', animation: 'none' });
     }, [W, kpi]);
     return d;
@@ -69,8 +81,13 @@ const shots = {
       });
       // the lead at a glance: what they want and where they came from
       [...d.querySelectorAll('.lead-meta > div')].forEach(r => { if (/^(Source|Contact|Value|Consent)/.test(r.textContent)) r.style.display = 'none'; });
+      // the timeline reads as it happened: Diego asks, then Arrow answers
+      const tl = d.querySelector('.lead-tl'); [...tl.children].reverse().forEach(li => tl.append(li));
+      // the two footer buttons share the row equally
+      d.querySelectorAll('.df > .btn').forEach(b => b.style.flex = W < 400 ? '1 1 auto' : '1 1 0');
       [...d.querySelectorAll('.lead-slots > button')].slice(2).forEach(e => e.style.display = 'none');  // two open times say it
-      d.querySelector('.dh .btn')?.style.setProperty('visibility', 'hidden');
+      d.querySelector('.dh .btn')?.remove();
+      d.style.textWrap = 'pretty';
       Object.assign(d.style, { position: 'relative', width: W + 'px', height: 'auto', inset: 'auto', boxShadow: 'none', transform: 'none', animation: 'none' });
     }, W);
     return d;

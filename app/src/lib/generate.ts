@@ -113,7 +113,7 @@ const DENIAL_REASON: Record<string, string> = {
 const DENIAL_FIX: Record<string, string> = {
   "CO-11": "Fix: linked the diagnosis from the signed op note to the procedure line. Ready to resubmit.",
   "CO-16": "Fix: add modifier 25 to E/M line, documentation supports separate service. Ready to resubmit.",
-  "CO-22": "Fix: patient has secondary coverage; confirm primary payer and rebill.",
+  "CO-22": "Fix: another plan pays first. Bill the primary payer, then rebill this claim as secondary.",
   "CO-27": "Fix: a fresh eligibility check found the patient's new plan. Claim rebuilt for the new payer, ready to send.",
   "CO-197": "Fix: submit retro authorization with visit note; payer allows 14 days.",
 };
@@ -454,7 +454,8 @@ export function generate(specialty: SpecialtyId): PracticeData {
     const options = asc ? ["CO-11", "CO-197"] : emPlusProc ? ["CO-16", "CO-22"] : /^Medicare/.test(c.payer) ? ["CO-22", "CO-27"] : ["CO-27", "CO-22"];  // Medicare is often secondary; commercial plans change
     const code = options.find((x) => !deniedReasons.slice(0, n).some((y) => y.startsWith(x + ":"))) ?? options[0];
     c.denialReason = DENIAL_REASON[code];
-    c.aiNote = DENIAL_FIX[code];
+    // Medicare denies CO-22 when another plan pays first (an employer plan, for example), so say that plainly
+    c.aiNote = code === "CO-22" && /^Medicare/.test(c.payer) ? "Fix: an employer plan pays before Medicare. Bill it first, then send Medicare the balance." : DENIAL_FIX[code];
     return c.denialReason;
   };
   pastDone.forEach((a, i) => {
