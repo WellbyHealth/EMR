@@ -76,3 +76,9 @@
   .sg-for{font-size:13px}
 }
 @media (prefers-reduced-motion:reduce){.sg *{transition:none!important;animation:none!important}}
+.sg-next{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.sg-c{border-radius:20px;box-shadow:0 0 0 1px var(--ariya-line);padding:28px;background:#fff}
+.sg-ck{display:flex;justify-content:space-between;align-items:center;font-size:13px!important;letter-spacing:.08em;text-transform:uppercase;color:var(--ariya-mute)!important;margin:0 0 16px;font-weight:500}
+.sg-ck .sg-tag{text-transform:none;letter-spacing:0;margin:0}
+.sg-c p{margin:0;font-size:15px}
+@media (max-width:900px){.sg-next{grid-template-columns:1fr}}

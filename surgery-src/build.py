@@ -153,7 +153,7 @@ def leaks():
 
 # ------------------------------------------------------------------ the case, the claim and the payout (main site's stack)
 LAYERS = [
-    ("Op note", "Drafted from the case", "The scribe and the preference card draft the op note: procedure, implants, findings and codes. The surgeon confirms each item and signs. Nothing is filed until then.", f"visit--{SC}", "visit"),
+    ("Op note", "Drafted from the case", "The preference card and the case record draft the op note: procedure, implants, findings and codes. The surgeon confirms each item and signs. Nothing is filed until then.", f"visit--{SC}", "visit"),
     ("Claim", "Built when the note is signed", "Signing builds the facility and professional claims from the same note, checked against payer rules. Each denial comes back with its fix drafted for your biller.", f"rcm--{SC}", "rcm"),
     ("Payout", "Split from what was collected", "Collections split per patient and CPT across surgeon, assistant, anesthesia and the facility, with salary draws, overhead and IDR shares on each line.", "paystmt", "paystmt"),
 ]
@@ -215,6 +215,25 @@ def vendors():
 <h2>Most surgical groups run on five or more systems. <span>None of them share the case.</span></h2></div>
 <div class="sg-vs"><div class="sg-old"><p class="sg-k">Today</p><ul>{old}</ul></div>
 <div class="sg-new"><p class="sg-k">With Arrow</p><div class="sg-wm">{word_svg("sg-wmk")}</div><ul>{new}</ul></div></div></div></section>'''
+
+
+# ------------------------------------------------------------------ coming next
+# Dec 11, Yaniv shared oathsurgical.com/for-surgeons as a roadmap reference. These are on Arrow's surgery roadmap and
+# are not built yet, so every card says Coming. Grouped like the case: before, in the OR, after, and the business.
+NEXT = [
+    ("Before surgery", "Global period tracking", "Each surgery starts its 10 or 90 day global period, so follow-ups inside it are flagged before a claim goes out."),
+    ("In the OR", "Hands-free op notes", "Arrow listens in the OR during the case and drafts the op note as it happens, so the surgeon only reviews and signs."),
+    ("After surgery", "Recovery and outcomes", "Patient-reported outcomes and recovery check-ins by text, linked back to the procedure that started them."),
+    ("The business", "Surgeon scorecards", "Case time, cost per case, complications and readmissions by surgeon and procedure, side by side."),
+    ("The business", "Underpayment reports", "What each payer pays per CPT code, tracked over time, with short payments gathered into one report per payer."),
+    ("The business", "Bundled and value-based contracts", "Episode prices per procedure, with each case's real cost and outcome tracked against the bundle."),
+]
+
+def coming():
+    cards = "".join(f'<article class="sg-c"><p class="sg-ck">{E(k)}<span class="sg-tag">Coming</span></p><h3>{E(t)}</h3><p>{E(d)}</p></article>' for k, t, d in NEXT)
+    return f'''<section class="sg" id="next"><div class="sg-w"><div class="sg-h"><p class="sg-eye">Coming next</p>
+<h2>What we're building for surgery. <span>Not live yet. Tell us on a demo which one matters most to you.</span></h2></div>
+<div class="sg-next">{cards}</div></div></section>'''
 
 
 # ------------------------------------------------------------------ founder
@@ -303,7 +322,7 @@ def write(path, html_):
     open(fp, "w").write(html_)
 
 def home():
-    body = hero() + buyers() + leaks() + stack() + case() + payouts() + call() + vendors() + founder() + faq() + close()
+    body = hero() + buyers() + leaks() + stack() + case() + payouts() + call() + vendors() + coming() + founder() + faq() + close()
     return (head(TITLE, DESC, "/") + '<body class="home v3 sg-site"><a class="skip" href="#content">Skip to content</a>' + header()
             + f'<main id="content">{body}</main>' + footer()
             + '<div class="mcta"><a class="btn btn-cta" href="/demo">Book a demo</a></div>' + scripts() + modal() + "</body></html>")
