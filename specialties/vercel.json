@@ -1,0 +1,292 @@
+{
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "headers": [
+    {
+      "source": "/assets/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400, stale-while-revalidate=604800"
+        }
+      ]
+    },
+    {
+      "source": "/audio/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/img/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=604800, stale-while-revalidate=2592000"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "primarycare.runonarrow.com"
+        }
+      ],
+      "destination": "/primary-care/"
+    },
+    {
+      "source": "/demo",
+      "has": [
+        {
+          "type": "host",
+          "value": "primarycare.runonarrow.com"
+        }
+      ],
+      "destination": "/primary-care/demo/"
+    },
+    {
+      "source": "/og.png",
+      "has": [
+        {
+          "type": "host",
+          "value": "primarycare.runonarrow.com"
+        }
+      ],
+      "destination": "/og/primary-care.png"
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "dental.runonarrow.com"
+        }
+      ],
+      "destination": "/dental/"
+    },
+    {
+      "source": "/demo",
+      "has": [
+        {
+          "type": "host",
+          "value": "dental.runonarrow.com"
+        }
+      ],
+      "destination": "/dental/demo/"
+    },
+    {
+      "source": "/og.png",
+      "has": [
+        {
+          "type": "host",
+          "value": "dental.runonarrow.com"
+        }
+      ],
+      "destination": "/og/dental.png"
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "ortho.runonarrow.com"
+        }
+      ],
+      "destination": "/orthopedics/"
+    },
+    {
+      "source": "/demo",
+      "has": [
+        {
+          "type": "host",
+          "value": "ortho.runonarrow.com"
+        }
+      ],
+      "destination": "/orthopedics/demo/"
+    },
+    {
+      "source": "/og.png",
+      "has": [
+        {
+          "type": "host",
+          "value": "ortho.runonarrow.com"
+        }
+      ],
+      "destination": "/og/orthopedics.png"
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "derm.runonarrow.com"
+        }
+      ],
+      "destination": "/dermatology/"
+    },
+    {
+      "source": "/demo",
+      "has": [
+        {
+          "type": "host",
+          "value": "derm.runonarrow.com"
+        }
+      ],
+      "destination": "/dermatology/demo/"
+    },
+    {
+      "source": "/og.png",
+      "has": [
+        {
+          "type": "host",
+          "value": "derm.runonarrow.com"
+        }
+      ],
+      "destination": "/og/dermatology.png"
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "medspa.runonarrow.com"
+        }
+      ],
+      "destination": "/med-spa/"
+    },
+    {
+      "source": "/demo",
+      "has": [
+        {
+          "type": "host",
+          "value": "medspa.runonarrow.com"
+        }
+      ],
+      "destination": "/med-spa/demo/"
+    },
+    {
+      "source": "/og.png",
+      "has": [
+        {
+          "type": "host",
+          "value": "medspa.runonarrow.com"
+        }
+      ],
+      "destination": "/og/med-spa.png"
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "functional.runonarrow.com"
+        }
+      ],
+      "destination": "/functional-medicine/"
+    },
+    {
+      "source": "/demo",
+      "has": [
+        {
+          "type": "host",
+          "value": "functional.runonarrow.com"
+        }
+      ],
+      "destination": "/functional-medicine/demo/"
+    },
+    {
+      "source": "/og.png",
+      "has": [
+        {
+          "type": "host",
+          "value": "functional.runonarrow.com"
+        }
+      ],
+      "destination": "/og/functional-medicine.png"
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "vet.runonarrow.com"
+        }
+      ],
+      "destination": "/veterinary/"
+    },
+    {
+      "source": "/demo",
+      "has": [
+        {
+          "type": "host",
+          "value": "vet.runonarrow.com"
+        }
+      ],
+      "destination": "/veterinary/demo/"
+    },
+    {
+      "source": "/og.png",
+      "has": [
+        {
+          "type": "host",
+          "value": "vet.runonarrow.com"
+        }
+      ],
+      "destination": "/og/veterinary.png"
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "eye.runonarrow.com"
+        }
+      ],
+      "destination": "/ophthalmology/"
+    },
+    {
+      "source": "/demo",
+      "has": [
+        {
+          "type": "host",
+          "value": "eye.runonarrow.com"
+        }
+      ],
+      "destination": "/ophthalmology/demo/"
+    },
+    {
+      "source": "/og.png",
+      "has": [
+        {
+          "type": "host",
+          "value": "eye.runonarrow.com"
+        }
+      ],
+      "destination": "/og/ophthalmology.png"
+    }
+  ]
+}
