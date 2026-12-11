@@ -141,7 +141,7 @@ export default function Owner() {
       <div className="card">
         <div className="ch"><h2>Money in and out</h2><span className="tiny muted">Net {money(net)} · {range === 30 ? "6-day" : "3.5-day"} periods</span></div>
         <Columns label="Cash in and out by period" series={[{ name: "In", color: "var(--ariya-blue)" }, { name: "Out", color: "var(--ariya-pastel-peach)" }]} data={m.buckets.map((b) => ({ label: b.label, values: [b.inn, b.out] }))} height={190} />
-        <div className="cols-x net-row">{m.buckets.map((b) => <span key={b.label} className={b.inn - b.out >= 0 ? "up" : "down"}>{b.inn - b.out >= 0 ? "+" : "−"}{money(Math.abs(b.inn - b.out))}</span>)}</div>
+        <div className="cols-x net-row">{m.buckets.map((b) => <span key={b.label} className={b.inn - b.out >= 0 ? "up" : "down"}>{b.inn - b.out >= 0 ? "+" : "−"}{Math.abs(b.inn - b.out) >= 10000 ? `$${(Math.abs(b.inn - b.out) / 1000).toFixed(1)}k` : money(Math.abs(b.inn - b.out))}</span>)}</div>
       </div>
 
       <div className="grid g2">

@@ -51,7 +51,7 @@ def hero():
     # copy column (line and buttons) can rest on the headline's baseline, and phones read eyebrow, headline, line, buttons.
     return f"""<section class="hq" data-hq><div class="hq-w">
 <div class="hq-top"><div class="hq-main"><p class="hq-cat">{E(POSITIONING)}{trio}</p><h1 class="hq-h1">{E(h1).replace(" for your ", "<br class=\"hq-br\"> for your ", 1)}</h1></div>
-<div class="hq-side"><p class="hq-sub">{E(sub)}</p>
+<div class="hq-side"><p class="hq-sub"><b class="hq-lead">{E(HZ_LEAD)}</b> {E(sub)}</p>
 <p class="hq-btn"><a class="fb fb-blue" href="/demo">Book a demo{ARROW}</a><a class="hq-link" href="/trial">Start 14-day free trial{ARROW}</a></p></div></div></div>
 <div class="hq-stage" data-hm style="--n:{n}"><div class="hm">
 <div class="hm-side"><ol class="hm-groups" aria-label="Arrow's modules">{"".join(groups)}</ol></div>
@@ -64,19 +64,19 @@ def hero():
 
 
 # The film (Dec 11, Yaniv: "as you scroll turns into a video, then you can click around in this menu" and "you click play
-# then after the video you can click through everything"). The 46-second product tour, recorded from the app, sits in the
+# then after the video you can click through everything"). The one-minute product tour, recorded from the app, sits in the
 # tour's app window over the module screens. On wide screens the first stretch of scrolling zooms the window up to fill
 # the screen with the video playing (muted, looping), then it settles back and the module tour runs as before. "Play
 # with sound" restarts it with the voiceover; when it ends, or a module is picked, the window shows the modules. Reduced
 # motion: no zoom and no autoplay, just the still with the play button.
-FILM_V = "20261211"
+FILM_V = "20261211c"
 def film():
     v = "/img/video/arrow-tour"
     play = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.5v9l7.5-4.5z"/></svg>'
     return (f'<div class="hm-v on" data-hv><video class="hm-vid" muted loop playsinline preload="metadata" poster="{v}-poster.webp?v={FILM_V}" '
             f'width="1920" height="1214" aria-label="Arrow product tour: one patient, Emily Carter, from her after-hours call to her paid claim">'
             f'<source src="{v}-1080.mp4?v={FILM_V}" type="video/mp4" media="(min-width: 700px)"><source src="{v}-720.mp4?v={FILM_V}" type="video/mp4"></video>'
-            f'<button type="button" class="hm-play" data-hv-play>{play}<span>Play with sound</span><small>0:46</small></button></div>')
+            f'<button type="button" class="hm-play" data-hv-play>{play}<span>Play with sound</span><small>1:00</small></button></div>')
 
 
 # The module tour (Dec 9): three groups of three (Yaniv: "categorize those modules ... like 3x3"). Name, one line, and the
@@ -101,6 +101,9 @@ HQ_MODULES = [
 
 
 # Hero headline (Dec 8, Yaniv picked): lead with one unified platform. Plain, no slogans.
+# Dec 11, Yaniv: "admin work handled end to end is great line ... i dont need that as its own section, just good line".
+# It leads the hero line, in place of the separate section that briefly followed the tour.
+HZ_LEAD = "Admin work, handled end to end."
 HZ_HEAD = ("One unified platform for your entire practice", "Charts, calls, claims and payments share one patient record.")
 
 
@@ -378,24 +381,3 @@ def cfo():
             '<div class="cfo-g"><figure class="cfo-card"><figcaption><b>Cash flow forecast</b><span>Sample data</span></figcaption>'
             f'<ul class="cfo-lg">{legend}</ul>{svg}</figure><div class="cfo-acc">{acc}</div></div></div></section>')
 
-
-def handled():
-    """Admin work, handled end to end (Dec 11, Yaniv, after ascertain.com's "See it live" block: "admin work handled end to
-    end is great line"). A calm product shot left, one line of copy and one button right. The shot is a real capture
-    (capture_handled.cjs): a claim's prior auth that Arrow drafted, sent, approved and attached, ready to submit. Phones get
-    the claim panel alone so its text stays readable. Sits right after the hero's module tour."""
-    from devices import SHOTS_V
-    v = f"?v={SHOTS_V}"
-    big = ", ".join(f"/img/app/handled-{w}.webp{v} {w}w" for w in (960, 1600, 2400))
-    mob = ", ".join(f"/img/app/handled-m-{w}.webp{v} {w}w" for w in (720, 1040))
-    return (f'<section class="ah" aria-labelledby="ah-h"><div class="ah-w">'
-            f'<figure class="ah-shot"><picture><source media="(max-width: 600px)" srcset="{mob}" sizes="88vw">'
-            f'<img src="/img/app/handled-1600.webp{v}" srcset="{big}" sizes="(max-width: 900px) 92vw, 720px" width="2400" height="1600" '
-            f'loading="lazy" decoding="async" alt="Arrow Billing and claims: a claim for Heather Ruiz with the prior authorization '
-            f'approved and attached, ready to submit, and its history from signed encounter to approved auth"></picture></figure>'
-            f'<div class="ah-copy"><p class="ah-eye">See it live</p>'
-            f'<h2 class="ah-h" id="ah-h">Admin work, handled end to end.</h2>'
-            f'<p class="ah-sub">Arrow automates the work that slows healthcare down: calls, scheduling, note drafts, prior auths, '
-            f'claims, denials and payments, all on one patient record, so your team can focus on patients.</p>'
-            f'<p class="ah-btn"><a class="fb fb-blue" href="/demo">Book a demo{ARROW}</a></p></div>'
-            f'</div></section>')
