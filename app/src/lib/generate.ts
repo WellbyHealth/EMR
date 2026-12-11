@@ -63,6 +63,13 @@ const LAB_SEEDS: Record<SpecialtyId, LabSeed[]> = {
     { test: "PT/INR", lines: [L("INR", "1.0", "0.8-1.2")] },
     { test: "MRSA nasal screen", lines: [] },
   ],
+  podiatry: [
+    { test: "Wound culture, right hallux", lines: [L("Organism", "Staphylococcus aureus (MSSA), moderate growth", "No growth", "H"), L("Sensitive to", "Cephalexin, doxycycline", "")] },
+    { test: "Nail PCR, onychomycosis panel", lines: [L("Trichophyton rubrum", "Detected", "Not detected", "H")] },
+    { test: "Hemoglobin A1c", lines: [L("A1c", "8.1 %", "4.0-5.6", "H")] },
+    { test: "Ankle-brachial index", lines: [L("ABI, right", "0.82", "1.0-1.4", "L"), L("ABI, left", "0.91", "1.0-1.4", "L")] },
+    { test: "ESR and CRP", lines: [] },
+  ],
   dental: [
     { test: "Salivary caries risk test", lines: [L("S. mutans", "High", "Low"), L("Saliva pH", "6.1", "6.5-7.5", "L")] },
   ],
@@ -107,6 +114,7 @@ export function startOfDay(d = new Date()) {
 
 // The reasons the sample denials use, and the fix Arrow drafts for each.
 const DENIAL_REASON: Record<string, string> = {
+  "CO-4": "CO-4: Routine foot care billed without a Q modifier",
   "CO-11": "CO-11: Diagnosis inconsistent with procedure",
   "CO-16": "CO-16: Missing modifier 25",
   "CO-22": "CO-22: Coordination of benefits",
@@ -114,6 +122,7 @@ const DENIAL_REASON: Record<string, string> = {
   "CO-197": "CO-197: Prior authorization required",
 };
 const DENIAL_FIX: Record<string, string> = {
+  "CO-4": "Fix: the note documents diabetes with neuropathy and absent pedal pulses, so Q8 applies. Added Q8 and the date last seen by the treating MD. Ready to resubmit.",
   "CO-11": "Fix: linked the diagnosis from the signed op note to the procedure line. Ready to resubmit.",
   "CO-16": "Fix: add modifier 25 to E/M line, documentation supports separate service. Ready to resubmit.",
   "CO-22": "Fix: another plan pays first. Bill the primary payer, then rebill this claim as secondary.",
@@ -317,7 +326,7 @@ export function generate(specialty: SpecialtyId): PracticeData {
   }
   if (upcomingToday[1] && !asc) upcomingToday[1].patientId = "pt1";
   if (upcomingToday[2] && !asc) { upcomingToday[2].patientId = "pt6"; upcomingToday[2].source = "Partner AI assistant"; }
-  const HERO: Record<SpecialtyId, RegExp> = { "primary-care": /diabetes|hypertension/i, dermatology: /acne|rosacea/i, "med-spa": /glabellar|photodamage/i, "functional-medicine": /iron|vitamin d|fatigue/i, veterinary: /otitis|atopic/i, "surgery-center": /nuclear cataract, right|diabetes|hypertension/i, "spine-ortho": /stenosis|hypertension/i, dental: /caries|periodontitis/i };
+  const HERO: Record<SpecialtyId, RegExp> = { "primary-care": /diabetes|hypertension/i, dermatology: /acne|rosacea/i, "med-spa": /glabellar|photodamage/i, "functional-medicine": /iron|vitamin d|fatigue/i, veterinary: /otitis|atopic/i, "surgery-center": /nuclear cataract, right|diabetes|hypertension/i, "spine-ortho": /stenosis|hypertension/i, dental: /caries|periodontitis/i, podiatry: /diabetes|ulcer|vascular/i };
   const hero = patients.find((x) => x.id === "pt5");
   if (hero) {
     hero.problems = cfg.diagnoses.filter((d) => HERO[specialty].test(d.label)).slice(0, 3);
@@ -459,7 +468,8 @@ export function generate(specialty: SpecialtyId): PracticeData {
   const denyClaim = (c: Claim, n: number) => {
     const codes = c.codes;
     const emPlusProc = codes.some((x) => /^99\d{3}$/.test(x)) && codes.some((x) => /^\d{5}$/.test(x) && !/^99/.test(x));
-    const options = asc ? ["CO-11", "CO-197"] : emPlusProc ? ["CO-16", "CO-22"] : /^Medicare/.test(c.payer) ? ["CO-22", "CO-27"] : ["CO-27", "CO-22"];  // Medicare is often secondary; commercial plans change
+    const footCare = codes.some((x) => /^1172[01]$|^1105[567]$/.test(x));
+    const options = asc ? ["CO-11", "CO-197"] : footCare ? ["CO-4", "CO-27"] : emPlusProc ? ["CO-16", "CO-22"] : /^Medicare/.test(c.payer) ? ["CO-22", "CO-27"] : ["CO-27", "CO-22"];  // Medicare is often secondary; commercial plans change
     const code = options.find((x) => !deniedReasons.slice(0, n).some((y) => y.startsWith(x + ":"))) ?? options[0];
     c.denialReason = DENIAL_REASON[code];
     // Medicare denies CO-22 when another plan pays first (an employer plan, for example), so say that plainly
