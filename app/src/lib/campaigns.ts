@@ -21,6 +21,7 @@ const PLAYBOOK: Record<SpecialtyId, { recall: { service: string; days: number; v
   veterinary: { recall: { service: "yearly wellness exam and vaccines", days: 330, visit: 0 }, launch: { service: "dental cleanings with digital X-rays", visit: 3 }, seasonal: { name: "Flea and tick season", line: "Flea and tick season is here. Book a quick visit for {pet}", visit: 1 } },
   "surgery-center": { recall: { service: "follow-up visit", days: 180, visit: 2 }, launch: { service: "laser trabeculoplasty (SLT)", visit: 4 }, seasonal: { name: "Use your benefits before year end", line: "If you've met your deductible, now is a good time to schedule. Pick a date", visit: 2 } },
   "spine-ortho": { recall: { service: "6-month spine check", days: 180, visit: 1 }, launch: { service: "same-week injection visits", visit: 3 }, seasonal: { name: "Use your benefits before year end", line: "If you've met your deductible, now is a good time to schedule. Pick a date", visit: 0 } },
+  dental: { recall: { service: "six-month cleaning and exam", days: 180, visit: 0 }, launch: { service: "clear aligner consults", visit: 6 }, seasonal: { name: "Use your dental benefits before they reset", line: "Your dental benefits reset January 1. Book your visit", visit: 2 } },
 };
 export const playbook = (d: PracticeData) => PLAYBOOK[d.specialty];
 

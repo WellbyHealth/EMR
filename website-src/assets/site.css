@@ -6074,3 +6074,9 @@ html.vha .vh-p{display:block}
 .sx-art-tag i{width:6px;height:6px;border-radius:50%;background:var(--ariya-action)}
 @media (max-width:900px){.sx-hero.sx-split{grid-template-columns:1fr;gap:28px;padding:36px 20px 0}.sx-split .sx-h1{font-size:min(40px,10.4vw)}.sx-split .sx-btns{flex-direction:row;flex-wrap:wrap}.sx-art{border-radius:22px}}
 .sx-split .sx-l{display:inline-block}
+/* Specialty heroes with the specialty's own Arrow screen (spec_shots.py, Dec 11) */
+.sx-split .sx-dev{position:relative;margin-right:-40px}
+.sx-split .sx-dev img{display:block;width:100%;height:auto}
+.sx-split .sx-drawn{border-radius:28px;padding:36px 0 0 36px;aspect-ratio:5/4;box-shadow:0 0 0 1px rgba(26,32,53,.06)}
+.sx-split .sx-drawn .sj-frame{height:100%}
+@media (max-width:900px){.sx-split .sx-dev{margin-right:0}.sx-split .sx-drawn{border-radius:22px;padding:18px 0 0 18px;aspect-ratio:auto}}
