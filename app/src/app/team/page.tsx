@@ -209,7 +209,7 @@ export default function Team() {
       {tab === "log" && (
         <div className="card">
           <div className="ch"><h2>Activity log</h2><select className="in" style={{ width: "auto" }} value={who} onChange={(e) => setWho(e.target.value)} aria-label="Filter by person"><option value="">Everyone</option>{[...new Set(audit.map((a) => a.who))].map((w) => <option key={w}>{w}</option>)}</select></div>
-          {logShown.length === 0 ? <EmptyState icon="shield" title="Nothing logged yet" /> : (
+          {logShown.length === 0 ? <EmptyState art="shield" title="Nothing logged yet" /> : (
             <div className="list">
               {logShown.slice(0, 60).map((a) => (
                 <div key={a.id} className="row sb">

@@ -124,7 +124,7 @@ export default function Visit({ params }: { params: Promise<{ id: string }> }) {
   const risk = useMemo(() => (note && base && !saved && p ? deriveRisks(specialty, note, transcript, p.meds) : []), [note, base, saved, transcript, specialty, p]);
 
   const cardsDone = useStagger(draftedAt, 4);
-  if (!appt || !p) return <div className="page"><EmptyState icon="visit" title="We couldn't find that visit" hint="It may have been cancelled, or the sample data was reset." action={<Link className="btn sm" href="/">Back to Today</Link>} /></div>;
+  if (!appt || !p) return <div className="page"><EmptyState art="calendar" title="We couldn't find that visit" hint="It may have been cancelled, or the sample data was reset." action={<Link className="btn sm" href="/">Back to Today</Link>} /></div>;
   const prov = data.providers.find((x) => x.id === appt.providerId)!;
   const vt = data.visitTypes.find((v) => v.name === appt.type) ?? data.visitTypes[0];
   const meds = p.meds.filter((m) => m !== "None");

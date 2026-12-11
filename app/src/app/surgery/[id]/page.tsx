@@ -41,7 +41,7 @@ export default function CasePage({ params }: { params: Promise<{ id: string }> }
   const [transfer, setTransfer] = useState(false);
   const [dc, setDc] = useState<Record<string, boolean>>({});
   const c = data.asc?.cases.find((x) => x.id === id);
-  if (!c) return <div className="page"><EmptyState icon="eye" title="Case not found" hint="It may belong to another practice type, or the sample data was reset." action={<Link href="/surgery" className="btn">Back to the surgery board</Link>} /></div>;
+  if (!c) return <div className="page"><EmptyState art="surgery" title="Case not found" hint="It may belong to another practice type, or the sample data was reset." action={<Link href="/surgery" className="btn">Back to the surgery board</Link>} /></div>;
 
   const p = data.patients.find((x) => x.id === c.patientId);
   const surgeon = data.providers.find((x) => x.id === c.surgeonId);

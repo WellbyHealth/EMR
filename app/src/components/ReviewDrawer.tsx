@@ -51,7 +51,7 @@ export function ReviewDrawer({ lab, onClose }: { lab: LabOrder; onClose: () => v
       <div className="stack s16">
         <div className="small"><Link className="b ul" href={`/patients/${p.id}?tab=chart`}>{p.name}</Link> <span className="muted">· {p.pet ? `${p.pet.species}, ${p.age}y` : `${p.age}${p.sex}`} · ordered {date(lab.orderedAt)} by {prov.name}</span></div>
         {lab.status === "ordered" ? (
-          <EmptyState icon="clock" title="Not back yet" hint={`Sent to the lab ${ago(lab.orderedAt)}. You'll see it under To review when it's back.`} />
+          <EmptyState art="lab" title="Not back yet" hint={`Sent to the lab ${ago(lab.orderedAt)}. You'll see it under To review when it's back.`} />
         ) : (
           <table className="t lab-t">
             <thead><tr><th>Test</th><th>Result</th><th>Reference</th></tr></thead>

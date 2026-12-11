@@ -114,7 +114,7 @@ export default function Inventory() {
       {tab === "stock" && (
         <div className="card tw pad0">
           <div className="row sb" style={{ padding: 12 }}><input className="in" placeholder="Search items" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Search items" /></div>
-          {shown.length === 0 ? <EmptyState icon="box" title="No items match" hint="Try another name." /> : (
+          {shown.length === 0 ? <EmptyState art="search" title="No items match" hint="Try another name." /> : (
             <table className="t resp">
               <thead><tr><th>Item</th><th>On hand</th><th>Next lot to use</th><th>Reorder at</th><th>Vendor</th><th></th></tr></thead>
               <tbody>
@@ -147,7 +147,7 @@ export default function Inventory() {
       )}
       {tab === "log" && (
         <div className="card">
-          {uses.length === 0 ? <EmptyState icon="box" title="Nothing used yet" hint="Each use is recorded with its lot number, so a recall can be traced to the patient." /> : (
+          {uses.length === 0 ? <EmptyState art="box" title="Nothing used yet" hint="Each use is recorded with its lot number, so a recall can be traced to the patient." /> : (
             <div className="list">
               {uses.slice(0, 40).map((u) => (
                 <div key={u.id} className="row sb">
