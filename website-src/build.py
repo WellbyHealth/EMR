@@ -744,7 +744,7 @@ SPEC_ART = {
         "sub": "Dental and orthodontic practice software that lays out the day by operatory, texts every recall, prices "
                "treatment plans against the patient's plan and answers the phone like your own front desk.",
         "tag": "For dental and ortho",
-        "alt": "A calm dental treatment room with a patient chair, an exam light and a tray of instruments",
+        "alt": "A calm dental treatment room: a patient chair, an exam light, a tablet showing the tooth chart and a phone recording the visit",
     },
 }
 
