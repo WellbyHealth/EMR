@@ -1261,7 +1261,7 @@ table.mini { font-size: var(--fs-base) } table.mini th, table.mini td { padding:
 .ai-chip::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--ai-edge) }
 .rcm-q .t td.b { white-space: nowrap }
 .rcm-q .t td:nth-child(7) { width: 100%; min-width: 200px; max-width: 0 }
-.rcm-q .t td:nth-child(7) > span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+.rcm-q .t td:nth-child(7) > span { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; white-space: normal }
 
 /* Inbox density (phase 3): three lines per conversation, keyboard J/K/E/R */
 .thr { padding: 9px 14px }
@@ -1962,3 +1962,5 @@ pre.edi { max-height: 180px; overflow: auto; font-size: 12px; background: var(--
 .thr-meta .late { color: var(--bad) }
 /* On narrow screens the meta line wraps, so drop the dividers rather than leave one dangling at a line start. */
 @media (max-width: 760px) { .ws-meta { gap: 4px 14px } .ws-meta > * + *::before { display: none } .ws-meta > .pill { margin-left: 0 } }
+/* Phones: the claims table becomes cards, so the next step wraps in full instead of clamping over the age row */
+@media (max-width: 640px) { .rcm-q .t td:nth-child(7) { max-width: none } .rcm-q .t td:nth-child(7) > span { display: block; -webkit-line-clamp: unset; overflow: visible } }

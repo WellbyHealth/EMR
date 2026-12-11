@@ -451,6 +451,8 @@ export function generate(specialty: SpecialtyId): PracticeData {
   // and give yesterday's visits a realistic queue (one prior auth to send, a few ready). Every r() call is kept,
   // so the rest of the sample data (patients, labs, Rx, campaigns) doesn't shift.
   const MAX_DENIED = 2;
+  // A surgeon group needs prior auths for its surgeries, not its office visits.
+  const authMin = specialty === "spine-ortho" ? 5000 : 150;
   const deniedReasons: string[] = [];
   let yesterdayK = 0, priorAuthDone = false;
   // Two denials, two different reasons, each one that fits the claim, and each with the fix Arrow drafted.
@@ -470,7 +472,7 @@ export function generate(specialty: SpecialtyId): PracticeData {
     if (insured && vt.codes[0] !== "Self-pay" && i % 4 === 0) {
       const ageDays = Math.round((today.getTime() - startOfDay(new Date(a.start)).getTime()) / DAY);
       let status: ClaimStatus;
-      if (ageDays <= 0) status = i % 5 === 0 && !/^Medicare Part B/.test(pt.payer) && vt.price >= 150 ? "prior-auth" : i % 3 === 0 ? "eligibility" : "ready";
+      if (ageDays <= 0) status = i % 5 === 0 && !/^Medicare Part B/.test(pt.payer) && vt.price >= authMin ? "prior-auth" : i % 3 === 0 ? "eligibility" : "ready";
       else if (ageDays < 4) status = r() < 0.94 ? "submitted" : "denied";
       else status = r() < 0.95 ? "paid" : "denied";
       const rolledDenied = status === "denied";
@@ -479,7 +481,7 @@ export function generate(specialty: SpecialtyId): PracticeData {
       const capped = rolledDenied && status !== "denied";
       if (ageDays === 1 && status === "submitted" && !capped) {
         const k = yesterdayK++;
-        if (!priorAuthDone && !/^Medicare/.test(pt.payer) && vt.price >= 150) { status = "prior-auth"; priorAuthDone = true; }
+        if (!priorAuthDone && !/^Medicare/.test(pt.payer) && vt.price >= authMin) { status = "prior-auth"; priorAuthDone = true; }
         else if (k === 2) status = "eligibility";  // a new card scanned at check-in, still to verify
         else if (k % 3 === 1) status = "ready";
       }
@@ -493,7 +495,7 @@ export function generate(specialty: SpecialtyId): PracticeData {
         history: [{ at: a.start, text: "Encounter signed, charges captured" }],
       };
       if (status !== "eligibility") c.history.push({ at: a.start, text: "Eligibility verified (270/271): active coverage" });
-      if (status === "prior-auth") c.aiNote = "Procedure requires prior auth for this payer. Arrow drafted the request with chart excerpts.";
+      if (status === "prior-auth") c.aiNote = "Needs a prior auth. Request drafted from the chart, ready to send.";
       if (status === "ready") c.aiNote = "Codes validated. No scrubber errors.";
       if (status === "eligibility") c.aiNote = "New insurance card scanned at check-in. Arrow is checking coverage before the claim goes out.";
       if (["submitted", "paid", "denied"].includes(status)) c.history.push({ at: a.start, text: "Claim scrubbed and submitted (837P)" });
