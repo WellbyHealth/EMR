@@ -54,7 +54,7 @@ export function charges(kind: PracticeKind, note: ScribeResult, transcript: stri
   for (const c of codes) {
     if (kind === "insurance" && /^[A-Z]\d/.test(c)) continue; // diagnoses aren't charges
     let label = c, trig = "";
-    if (/^99\d{3}/.test(c)) { label = "Office visit, established patient"; trig = find(/how have you|what brings|since we|follow up/i) || lines[0] || ""; }
+    if (/^99\d{3}/.test(c)) { label = /^9920[1-5]/.test(c) ? "Office visit, new patient" : /^993(8|9)\d/.test(c) ? "Preventive visit" : "Office visit, established patient"; trig = find(/how have you|what brings|since we|follow up/i) || lines[0] || ""; }
     else if (/vaccine/i.test(c)) { label = c; trig = find(/vaccine|booster/i); }
     else if (/cytology/i.test(c)) { label = c; trig = find(/cytology|swab|look under/i); }
     else if (/units/i.test(c)) { label = c; trig = find(/units/i); }

@@ -1382,18 +1382,25 @@ function arrowWatch(a, from, live, giveUp){
 (function(){var st=document.querySelector('[data-hm]');if(!st)return;
   var hm=st.querySelector('.hm'),btns=[].slice.call(st.querySelectorAll('.hm-i')),scs=[].slice.call(st.querySelectorAll('.hm-s')),phs=[].slice.call(st.querySelectorAll('.hm-m')),
     hdr=document.querySelector('.hdr'),root=document.documentElement,
-    n=btns.length,cur=-1,on=false,raf=0,step=0,warm={},live=false,picked=false;
+    n=btns.length,cur=-2,on=false,raf=0,step=0,warm={},live=false,picked=false,
+    // The film (Dec 11): the product tour plays in the window first. zs is the scroll spent zooming into it (wide screens).
+    film=st.querySelector('[data-hv]'),vid=film&&film.querySelector('video'),playBtn=film&&film.querySelector('[data-hv-play]'),win=st.querySelector('.hm-win'),
+    zs=0,loud=false,filmVis=!!film,seen=false,rm=window.matchMedia?matchMedia('(prefers-reduced-motion: reduce)'):{matches:false};
+  function vplay(){if(!vid)return;var p=vid.play();if(p&&p.catch)p.catch(function(){});}
+  // Muted autoplay only while the film shows, is on screen and motion is allowed; never while someone is listening.
+  function vsync(){if(!vid||loud)return;if(filmVis&&seen&&!rm.matches)vplay();else vid.pause();}
+  function setFilm(v){v=!!film&&(v||loud);if(v===filmVis)return;filmVis=v;film.classList.toggle('on',v);st.classList.toggle('hm-film',v);if(v)show(-1);else{if(cur<0)show(0);if(!on)setLive(true);}vsync();}
   // The portrait hands off to the iPhone once the tour starts (wide screens; CSS only shows the portrait above 1100px).
   function setLive(v){if(v===live)return;live=v;hm.classList.toggle('hm-live',v);}
   function warmUp(i){if(i<0||i>=n||warm[i])return;warm[i]=1;var im=scs[i].querySelector('img');if(im&&im.loading==='lazy')im.loading='eager';var pm=phs[i]&&phs[i].querySelector('img');if(pm&&pm.loading==='lazy')pm.loading='eager';}
   function show(i){if(i===cur)return;cur=i;
     btns.forEach(function(b,j){var o=j===i;b.classList.toggle('on',o);b.setAttribute('aria-pressed',o?'true':'false');});
-    scs.concat(phs).forEach(function(el){el.classList.toggle('on',+el.dataset.i===i);});warmUp(i);warmUp(i+1);}
+    scs.concat(phs).forEach(function(el){el.classList.toggle('on',+el.dataset.i===i);});warmUp(Math.max(0,i));warmUp(i+1);}
   function ok(x){return typeof x==='number'&&isFinite(x);}
   // z: the page's CSS zoom (html is zoomed on very wide screens), so layout px and on-screen px can be told apart.
   function zoom(){var r=hm.getBoundingClientRect().width,w=hm.offsetWidth;return w>0&&ok(r)&&r>0?r/w:1;}
   function hdrH(){return hdr?hdr.getBoundingClientRect().height:72;}
-  function off(){on=false;root.classList.remove('hmj');['--hh','--step','--hdr','--fill','--ww','--wh','--lift'].forEach(function(k){st.style.removeProperty(k);});}
+  function off(){on=false;zs=0;root.classList.remove('hmj');['--hh','--step','--hdr','--fill','--ww','--wh','--lift','--zsp','--za','--zx','--zy','--zk'].forEach(function(k){st.style.removeProperty(k);});}
   function measure(){try{
     var wide=innerWidth>900&&innerHeight>500&&innerWidth>innerHeight*1.15&&!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
     if(!wide){off();return;}
@@ -1408,21 +1415,49 @@ function arrowWatch(a, from, live, giveUp){
     // How far the tour's first row sits below the top of the pinned box; the stage moves up by that much.
     var side=st.querySelector('.hm-side'),top=Infinity;[win,side].forEach(function(el){if(el&&el.offsetHeight>0)top=Math.min(top,el.getBoundingClientRect().top);});
     var lift=(top-hm.getBoundingClientRect().top)/z;st.style.setProperty('--lift',(ok(lift)&&lift>0?Math.round(lift):0)+'px');
+    // The zoom into the film: measured with the window at rest, it scales about its centre until it fills the screen
+    // (all of the video stays in view) and moves to the middle of the pinned box.
+    if(film){zs=Math.round(fill*1.5);st.style.setProperty('--zsp',zs+'px');st.style.setProperty('--za',0);
+      var wr=win.getBoundingClientRect(),hr=hm.getBoundingClientRect(),k=Math.min(innerWidth/wr.width,(fill-24)*z/wr.height);
+      if(ok(k)&&k>1){st.style.setProperty('--zk',k.toFixed(4));
+        st.style.setProperty('--zx',Math.round((hr.left+hr.width/2-(wr.left+wr.width/2))/z)+'px');
+        st.style.setProperty('--zy',Math.round((hr.top+hr.height/2-(wr.top+wr.height/2))/z)+'px');}else zs=0;}
     tick();}catch(e){off();}}
   function tick(){raf=0;if(!on)return;try{var z=zoom(),d=(hdrH()-st.getBoundingClientRect().top)/z;
-    var i=Math.floor(d/step+.35);if(!ok(i))i=0;show(Math.max(0,Math.min(n-1,i)));
-    if(d<-step*.5)picked=false;setLive(picked||d>step*.15);}catch(e){off();}}
+    if(d<-step*.5)picked=false;
+    // Film phase: up over the first 35% of the zoom span, full screen to 65%, back down by the end.
+    var f=zs?Math.max(0,Math.min(1,d/zs)):1,a=f<.35?f/.35:(f<.65?1:(1-f)/.35);a=Math.max(0,Math.min(1,a));a=a<.5?4*a*a*a:1-Math.pow(-2*a+2,3)/2;
+    st.style.setProperty('--za',(picked&&!loud?0:a).toFixed(4));
+    setFilm(loud||(!picked&&d<zs));
+    if(!filmVis){var i=Math.floor((d-zs)/step+.35);if(!ok(i))i=0;show(Math.max(0,Math.min(n-1,i)));}
+    setLive(!filmVis&&(picked||d-zs>step*.15));}catch(e){off();}}
   btns.forEach(function(b,j){b.addEventListener('click',function(){
-    if(on){var z=zoom(),y=scrollY+st.getBoundingClientRect().top-hdrH()+(j*step+2)*z;
+    if(loud){loud=false;vid.pause();quiet();}
+    if(on){var z=zoom(),y=scrollY+st.getBoundingClientRect().top-hdrH()+(zs+j*step+2)*z;
       scrollTo({top:y,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});}
-    picked=true;setLive(true);show(j);});});
+    picked=true;setFilm(false);setLive(true);show(j);});});
+  function quiet(){if(!vid)return;vid.controls=false;vid.muted=true;vid.loop=true;film.classList.remove('hm-loud');}
+  if(film){
+    if('IntersectionObserver' in window)new IntersectionObserver(function(es){seen=es[0].isIntersecting;vsync();},{threshold:.2}).observe(win);else{seen=true;vsync();}
+    playBtn.addEventListener('click',function(){
+      try{if(typeof arrowSound==='function')arrowSound();}catch(e){}
+      document.dispatchEvent(new CustomEvent('arrow:play',{detail:film}));  // only one recording plays at a time
+      loud=true;film.classList.add('hm-loud');setFilm(true);vid.muted=false;vid.loop=false;vid.controls=true;vid.currentTime=0;vplay();
+      // Pinned: bring the film to full screen while it plays.
+      if(on&&zs){var z=zoom(),d=(hdrH()-st.getBoundingClientRect().top)/z;if(d<zs*.35||d>zs*.65)scrollTo({top:scrollY+(zs*.5-d)*z,behavior:rm.matches?'auto':'smooth'});}});
+    document.addEventListener('arrow:play',function(e){if(e.detail!==film&&loud)vid.pause();});
+    // When the film ends, the window hands over to the modules, starting with Charts, ready to click through.
+    vid.addEventListener('ended',function(){if(!loud)return;loud=false;quiet();picked=true;setFilm(false);setLive(true);show(0);
+      if(on){var z=zoom(),y=scrollY+st.getBoundingClientRect().top-hdrH()+(zs+2)*z;scrollTo({top:y,behavior:rm.matches?'auto':'smooth'});}});
+    if(rm.addEventListener)rm.addEventListener('change',function(){measure();vsync();});
+  }
   addEventListener('scroll',function(){if(!raf)raf=requestAnimationFrame(tick);},{passive:true});
   addEventListener('resize',function(){requestAnimationFrame(measure);});
   addEventListener('load',measure);addEventListener('pageshow',measure);
   document.addEventListener('visibilitychange',function(){if(!document.hidden)measure();});
   // Not pinned (reduced motion, or a short or narrow window): the hand-off happens once the tour is mostly in view.
-  if('IntersectionObserver' in window){var lio=new IntersectionObserver(function(es){if(!on&&es[0].isIntersecting)setTimeout(function(){if(!on)setLive(true);},700);},{threshold:.6});lio.observe(hm);}
-  show(0);measure();})();
+  if('IntersectionObserver' in window){var lio=new IntersectionObserver(function(es){if(!on&&es[0].isIntersecting)setTimeout(function(){if(!on&&!filmVis)setLive(true);},700);},{threshold:.6});lio.observe(hm);}
+  if(film){filmVis=false;setFilm(true);}else show(0);measure();})();
 
 /* Tap to Pay on iPhone (tap.py): the four screens play in turn while the section is on screen; the steps jump to one.
    With reduced motion nothing plays by itself and the screens switch without animation. */
@@ -1484,3 +1519,4 @@ function arrowWatch(a, from, live, giveUp){
   inp.addEventListener('input',function(){var v=norm(inp.value.trim()),n=0;
     lis.forEach(function(li){var ok=!v||norm(li.textContent).indexOf(v)>-1;li.hidden=!ok;if(ok)n++;});none.hidden=n>0;});
 })();
+
