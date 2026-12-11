@@ -69,6 +69,8 @@ const SHORT_FIX: Record<string, [string, string]> = {
   "CO-29": ["filed late", "Proof found, appeal drafted."],
   "CO-197": ["no prior auth", "Send retro auth with the note."],
   "CO-16": ["missing modifier 25", "Fixed, ready to resubmit."],
+  "CO-27": ["coverage ended", "New plan found, rebill."],
+  "CO-11": ["diagnosis not linked", "Linked, ready to resubmit."],
 };
 function claimsAnswer(claims: string): string {
   if (!claims) return "";
