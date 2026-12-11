@@ -67,7 +67,7 @@ export function PatientProcedures({ p }: { p: Patient }) {
             </div>
           )}
         </div>
-        {list.length === 0 ? <EmptyState icon="syringe" title="No procedures charted yet" hint="Pick a procedure type and press New. Then tap the map where each injection goes." /> : (
+        {list.length === 0 ? <EmptyState art="syringe" title="No procedures charted yet" hint="Pick a procedure type and press New. Then tap the map where each injection goes." /> : (
           <ul className="list an-list">
             {list.map((x) => {
               const n = x.points.length;
