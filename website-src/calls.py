@@ -412,8 +412,11 @@ def strip(eyebrow="AI receptionist", h2="Every call answered.", mute="Booked on 
         lbl = f'{c["kind"]}, {when}'
         used = sorted({l[1] for l in c["lines"]})
         sel = (' sel' if i == 0 else '') if one else ''
+        # Dec 11, Yaniv: "these should have multiple phones again". The chosen call stands in front; the calls on
+        # either side of it in the switcher stand behind it, smaller, to its left and right (site.js keeps data-pos).
+        pos = (f' data-pos="{[0, 1, 2, -1][i] if len(calls) == 4 else (0 if i == 0 else 1 if i == 1 else -1 if i == len(calls) - 1 else 2)}"') if one else ''
         attrs = (f' id="{sid}-c{i}" role="tabpanel" aria-labelledby="{sid}-t{i}"' + ('' if i == 0 else ' inert')) if one else ''
-        cards += (f'<li class="cs-c{sel}" data-i="{i}" data-steps="{" ".join(map(str, used))}"{attrs}>'
+        cards += (f'<li class="cs-c{sel}" data-i="{i}" data-steps="{" ".join(map(str, used))}"{pos}{attrs}>'
                   f'<p class="cs-out">{_ic(c["icon"], "cs-oi")}<svg class="cs-ok" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg>{E(c["toast"])}</p>'
                   f'<div class="cs-ph"><div class="cs-scr">'
                   f'<div class="cs-sb" aria-hidden="true"><b>{E(_clock(c["time"]))}</b><span>{SIG}{BAT}</span></div>'
