@@ -237,6 +237,7 @@ function ClaimDrawer({ c, onClose, move }: { c: Claim; onClose: () => void; move
       <div className="stack s16">
         <div className="row"><Avatar name={p.name} patient={p} /><div><Link href={`/patients/${p.id}`} className="b">{p.name}</Link><div className="tiny muted"><PayerMark payer={c.payer} size={12} /> · ID {p.memberId}</div></div></div>
         <div className="list small">
+          {c.status === "denied" && c.denialReason && <div className="row sb"><span className="muted">Denied</span><span className="pill bad">{c.denialReason}</span></div>}
           <div className="row sb"><span className="muted">Date of service</span><span>{date(c.dos, { month: "short", day: "numeric", year: "numeric" })}</span></div>
           <div className="row sb"><span className="muted">CPT</span><span>{c.codes.join(", ")}</span></div>
           <div className="row sb"><span className="muted">ICD-10</span><span>{c.icd.join(", ")}</span></div>

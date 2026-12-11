@@ -271,6 +271,9 @@ _PJ_REC = [
     [("Claim", "Scrubbed and sent to Aetna")],
     [("Aetna payment", "Posted"), ("Balance", "$18 charged to her card"), ("Check-in", "Her reply sent to Dr. Patel")],
 ]
+# Dec 10, Yaniv ("more balanced, not overwhelming"): the rail carries one short word per step; the time and the full
+# step name live once, in the stage below.
+_PJ_SHORT = ["First call", "Forms", "Check-in", "Exam", "Checkout", "Claim", "Follow-up"]
 _PJ_STATUS = ["Booked", "Ready for Friday", "Checked in", "In the exam room", "Signed and checked out", "Claim sent", "Paid in full"]
 _A_MARK = '<svg class="vj-a" viewBox="-1 -717 734 734" aria-hidden="true"><path fill="currentColor" d="M-1 0L316 -700L415 -700L733 0L628 0L345 -644L385 -644L102 0Z"/></svg>'
 _CHK = '<svg class="vj-ck" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 8.4l2.6 2.6L12 5.6"/></svg>'
@@ -290,11 +293,11 @@ def shared_day():
         ti = "" if i == 0 else ' tabindex="-1"'
         tabs.append(f'<li role="presentation"><button type="button" role="tab" id="vh-t{i}" aria-controls="vh-p{i}" aria-selected="{sel}"'
                     f'{ti} data-i="{i}"><span class="vh-n">{i + 1}</span>'
-                    f'<span class="vh-tt"><time>{E(t)}</time><b>{E(h)}</b></span></button></li>')
+                    f'<span class="vh-tt"><b>{E(_PJ_SHORT[i])}</b></span></button></li>')
         rec = "".join(f'<li>{_CHK}<span>{E(l)}</span><b>{E(v)}</b></li>' for l, v in _PJ_REC[i])
         ppl = "".join(f'<li><b>{people[k]}</b>{E(d[k])}</li>' for k in ("p", "d") if k in d)
         panels.append(f'<div class="vh-p{" on" if i == 0 else ""}" role="tabpanel" id="vh-p{i}" aria-labelledby="vh-t{i}">'
-                      f'<p class="vh-when"><time>{E(t)}</time> · Step {i + 1} of {n}</p><h3>{E(h)}</h3>'
+                      f'<p class="vh-when"><time>{E(t)}</time> · Step {i + 1} of {n}</p><h3 class="sr-only">{E(h)}</h3>'
                       f'<div class="vj-ar"><p class="vj-tag">{_A_MARK}Arrow</p><p class="vj-do">{E(d["a"])}</p><ul class="vj-rm">{rec}</ul></div>'
                       + (f'<ul class="vj-ppl">{ppl}</ul>' if ppl else '') + '</div>')
     rows = "".join(f'<li data-s="{i}">{_CHK}<span>{E(l)}</span><b>{E(v)}</b></li>' for i, r in enumerate(_PJ_REC) for l, v in r)

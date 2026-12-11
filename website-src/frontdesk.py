@@ -31,10 +31,21 @@ def reminders():
 <div class="fd-bb">Hi Dan, reminder: your visit with Dr. Lee is Tue Dec 8 at 9:40 am. Reply C to confirm or R to reschedule.</div>
 <div class="fd-bb me">C</div><div class="fd-bb">Thanks, you're confirmed. See you Tuesday.</div></div></div></div>'''
 
-def frontdesk():
+# Dental offices see the same section as Harbor Dental, with a cleaning in place of a follow-up visit (Dec 10, Yaniv:
+# "use harbor dental logos etc. for these pages").
+DENTAL = [("the Elm Street office", "the Harbor Dental office"), ("Follow-up visit · 20 min", "Cleaning and exam · 60 min"),
+          ("Dr. Sarah Lee · Elm Street", "Anya, hygienist · Harbor Dental"), ("Elm Street Family Medicine", "Harbor Dental"),
+          ("your visit with Dr. Lee", "your cleaning with Anya")]
+
+def frontdesk(slug=None):
     cols = [("One inbox", "Texts, WhatsApp, email, voicemail and secure messages land in one list, already matched to the patient's chart.", INBOX),
             ("Online booking", "Patients pick from your real openings, by visit type and provider. A slot is gone for everyone else the moment it is booked.", booking()),
             ("Reminders", "Set the sequence once per visit type. If a patient doesn't answer the texts, the voice agent calls.", reminders())]
+    if slug == "dental":
+        def sw(a):
+            for x, y in DENTAL: a = a.replace(x, y)
+            return a
+        cols = [(h, p, sw(a)) for h, p, a in cols]
     c = "".join(f'<div class="fd-col"><h3>{h}</h3><p>{p}</p><div class="fd-art">{a}</div></div>' for h, p, a in cols)
     return f'''<section class="fsec fd-sec"><div class="wrap">
 <h2 class="fd-h" data-words>A quieter front desk.</h2>

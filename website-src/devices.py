@@ -97,6 +97,29 @@ def screen(name, sizes="(max-width: 900px) 92vw, 760px", cls=""):
     return (f'<div class="shot {cls}"><picture><source media="(max-width: 600px)" srcset="{mob}" sizes="80vw" width="{w}" height="{h}">'
             f'{screen_img(name, "web", sizes)}</picture></div>')
 
+# Focus panels (capture_focus.cjs): one real Arrow panel, cut to a single idea, for spots where a whole screen is too busy.
+FOCUS_ALT = {
+    "ehr": "what the scribe drafted from the visit: vitals to confirm and an A1c above goal flagged, with Add to orders",
+    "rcm": "a denied claim with Arrow's fix, proof of timely filing found, and Apply fix and resubmit",
+    "crm": "a new lead from Instagram answered by Arrow in a minute, then made a patient and booked in one step",
+}
+def focus(key, sizes="(max-width: 600px) 88vw, 520px", cls=""):
+    """One focus panel: a single Arrow panel shown large and calm."""
+    name = f"focus-{key}"
+    from PIL import Image
+    try:
+        w, h = Image.open(os.path.join(_IMG, f"{name}-1680.webp")).size
+    except Exception:
+        w, h = 1680, 1500
+    srcset = ", ".join(f"/img/app/{name}-{x}.webp?v={SHOTS_V} {x}w" for x in (1680, 1120, 560))
+    mob = ", ".join(f"/img/app/{name}-m-{x}.webp?v={SHOTS_V} {x}w" for x in (1080, 720))
+    try:
+        mw, mh = Image.open(os.path.join(_IMG, f"{name}-m-1080.webp")).size
+    except Exception:
+        mw, mh = 1080, 1400
+    return (f'<div class="shot focus {cls}"><picture><source media="(max-width: 600px)" srcset="{mob}" sizes="92vw" width="{mw}" height="{mh}"><img src="/img/app/{name}-1120.webp?v={SHOTS_V}" srcset="{srcset}" sizes="{sizes}" '
+            f'width="{w}" height="{h}" alt="Arrow: {E(FOCUS_ALT[key])}" loading="lazy" decoding="async"></picture></div>')
+
 def mscreen(name, sizes="(max-width: 600px) 70vw, 260px", cls=""):
     """The Arrow phone screen on its own, no device."""
     return f'<div class="shot shot-m {cls}">{screen_img(name, "m", sizes)}</div>'
