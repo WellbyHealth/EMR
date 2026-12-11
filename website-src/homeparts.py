@@ -377,3 +377,25 @@ def cfo():
             '<p>Bank feeds through Plaid, payments and claims sit on the same record, so the forecast uses what is actually booked and billed.</p></div>'
             '<div class="cfo-g"><figure class="cfo-card"><figcaption><b>Cash flow forecast</b><span>Sample data</span></figcaption>'
             f'<ul class="cfo-lg">{legend}</ul>{svg}</figure><div class="cfo-acc">{acc}</div></div></div></section>')
+
+
+def handled():
+    """Admin work, handled end to end (Dec 11, Yaniv, after ascertain.com's "See it live" block: "admin work handled end to
+    end is great line"). A calm product shot left, one line of copy and one button right. The shot is a real capture
+    (capture_handled.cjs): a claim's prior auth that Arrow drafted, sent, approved and attached, ready to submit. Phones get
+    the claim panel alone so its text stays readable. Sits right after the hero's module tour."""
+    from devices import SHOTS_V
+    v = f"?v={SHOTS_V}"
+    big = ", ".join(f"/img/app/handled-{w}.webp{v} {w}w" for w in (960, 1600, 2400))
+    mob = ", ".join(f"/img/app/handled-m-{w}.webp{v} {w}w" for w in (720, 1040))
+    return (f'<section class="ah" aria-labelledby="ah-h"><div class="ah-w">'
+            f'<figure class="ah-shot"><picture><source media="(max-width: 600px)" srcset="{mob}" sizes="88vw">'
+            f'<img src="/img/app/handled-1600.webp{v}" srcset="{big}" sizes="(max-width: 900px) 92vw, 720px" width="2400" height="1600" '
+            f'loading="lazy" decoding="async" alt="Arrow Billing and claims: a claim for Heather Ruiz with the prior authorization '
+            f'approved and attached, ready to submit, and its history from signed encounter to approved auth"></picture></figure>'
+            f'<div class="ah-copy"><p class="ah-eye">See it live</p>'
+            f'<h2 class="ah-h" id="ah-h">Admin work, handled end to end.</h2>'
+            f'<p class="ah-sub">Arrow automates the work that slows healthcare down: calls, scheduling, note drafts, prior auths, '
+            f'claims, denials and payments, all on one patient record, so your team can focus on patients.</p>'
+            f'<p class="ah-btn"><a class="fb fb-blue" href="/demo">Book a demo{ARROW}</a></p></div>'
+            f'</div></section>')
