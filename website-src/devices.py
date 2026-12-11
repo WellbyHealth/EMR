@@ -11,7 +11,7 @@ from html import escape as E
 # capture viewport and the widths written to /img/app/<name>-<kind>-<w>.webp
 # composited image size and the widths written to /img/app/<name>-<kind>-<w>.webp
 # Bump when the app screens are recaptured: images are cached for a week, so new captures need new URLs.
-SHOTS_V = "20261211a"
+SHOTS_V = "20261211b"
 KIND = {"d": (3664, 2245, (1600, 960)), "t": (2936, 2249, (1200, 720)), "m": (1318, 2717, (900, 600, 390)),
         "i": (4718, 3976, (1400, 900)), "s": (5357, 4115, (1400, 900)),
         "web": (3024, 1912, (2400, 1600, 960)), "mob": (1206, 2436, (900, 600, 390)),
@@ -99,9 +99,9 @@ def screen(name, sizes="(max-width: 900px) 92vw, 760px", cls=""):
 
 # Focus panels (capture_focus.cjs): one real Arrow panel, cut to a single idea, for spots where a whole screen is too busy.
 FOCUS_ALT = {
-    "ehr": "what the scribe drafted from the visit: vitals to confirm and an A1c above goal flagged, with Add to orders",
-    "rcm": "98% of claims go out clean; the one denial, secondary coverage found, comes with Arrow's fix and Apply fix and resubmit",
-    "crm": "a new lead from Instagram answered by Arrow in a minute, then made a patient and booked in one step",
+    "ehr": "Rafael Nakamura's chronic care visit, signed 4 minutes after it ended: the scribe drafted the note, the clinician confirmed it, labs were ordered and a $168 claim went to billing",
+    "rcm": "Ingrid Wojcik's claim, denied for coordination of benefits, fixed by Arrow and paid 7 days later with no appeal",
+    "crm": "Diego Santos asked about an annual wellness visit on Instagram, Arrow texted back open times, and he was booked 11 minutes later",
 }
 def focus(key, sizes="(max-width: 600px) 88vw, 520px", cls=""):
     """One focus panel: a single Arrow panel shown large and calm."""
