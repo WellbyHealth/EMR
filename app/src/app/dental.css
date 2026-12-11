@@ -1,0 +1,69 @@
+/* Dental tooth chart and treatment plan (components/ToothChart.tsx). Universal numbering, the patient's right on the left. */
+:root { --dt-root: #F3EFE6; --dt-fill: #8C96AE; --dt-decay: #E5484D; --dt-plan: var(--hig-tint); --dt-surf: var(--bg-card); --dt-edge: rgba(60, 66, 87, .38) }
+@media (prefers-color-scheme: dark) { :root { --dt-root: #3A3A3C; --dt-fill: #8E93A6; --dt-decay: #FF6961; --dt-surf: #2C2C2E; --dt-edge: rgba(235, 235, 245, .34) } }
+
+.dt-card .ch { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap }
+.dt-tools button { min-height: 32px }
+.dt-body { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 0; border-top: .5px solid var(--sep) }
+.dt-arches { padding: 18px 20px 16px; min-width: 0; border-right: .5px solid var(--sep) }
+.dt-row { display: grid; grid-template-columns: repeat(16, minmax(0, 1fr)); gap: 4px; background: linear-gradient(var(--sep), var(--sep)) center / 1px 100% no-repeat } /* the midline */
+.dt-mid { height: 1px; background: var(--sep); margin: 10px 0 }
+.dt-side { display: flex; justify-content: space-between; font-size: var(--fs-xs, 11px); color: var(--hig-mute); margin: 0 0 6px; text-transform: uppercase; letter-spacing: .06em }
+.dt-row + .dt-side { margin: 6px 0 0 }
+.dt-t { display: flex; flex-direction: column; align-items: center; gap: 3px; border-radius: 10px; padding: 4px 1px; min-width: 0 }
+.dt-t svg { width: 100%; max-width: 46px; aspect-ratio: 46 / 74; cursor: pointer; overflow: visible; border-radius: 6px }
+.dt-t svg:focus-visible { outline: 2px solid var(--hig-tint); outline-offset: 2px }
+.dt-t.on { background: var(--hig-tint-soft) }
+.dt-n { font-size: 11px; font-weight: 500; color: var(--hig-mute); font-variant-numeric: tabular-nums }
+.dt-t.on .dt-n { color: var(--hig-tint); font-weight: 700 }
+.dt-s { fill: var(--dt-surf); stroke: var(--dt-edge); stroke-width: 1; transition: fill .15s }
+.dt-s:hover { fill: var(--fill-4) }
+.dt-s.filling { fill: var(--dt-fill) }
+.dt-s.decay { fill: var(--dt-decay) }
+.dt-root { fill: var(--dt-root); stroke: var(--dt-edge); stroke-width: 1 }
+.dt-root.gone { fill: none; stroke-dasharray: 2 2; opacity: .6 }
+.dt-screw { fill: var(--fill-1); stroke: var(--hig-mute); stroke-width: 1.2 }
+.dt-crown { fill: none; stroke: var(--dt-fill); stroke-width: 3 }
+.dt-t.plan .dt-s { stroke: var(--dt-plan); stroke-width: 1.8 }
+.dt-seal { fill: none; stroke: var(--ok); stroke-width: 1.6 }
+.dt-rct { stroke: var(--dt-decay); stroke-width: 2.4; stroke-linecap: round }
+.dt-t:not(.miss) .dt-rct { stroke: var(--hig-ink) }
+.dt-x { stroke: var(--hig-mute); stroke-width: 2.2; stroke-linecap: round }
+.dt-t.miss .dt-s { fill: transparent; stroke-dasharray: 2 2 }
+.dt-key { display: flex; flex-wrap: wrap; gap: 14px; list-style: none; margin: 14px 0 0; padding: 0; font-size: var(--fs-sm); color: var(--hig-mute) }
+.dt-key li { display: inline-flex; align-items: center; gap: 6px }
+.dt-key i { width: 12px; height: 12px; border-radius: 3px; display: inline-block; border: 1px solid var(--dt-edge) }
+.dt-key .k-decay { background: var(--dt-decay); border-color: transparent } .dt-key .k-fill { background: var(--dt-fill); border-color: transparent }
+.dt-key .k-crown { border: 2.5px solid var(--dt-fill); border-radius: 4px } .dt-key .k-plan { box-shadow: 0 0 0 1.5px var(--dt-plan); border-color: transparent }
+.dt-key .k-miss { background: linear-gradient(45deg, transparent 44%, var(--hig-mute) 44%, var(--hig-mute) 56%, transparent 56%) }
+
+.dt-tooth { padding: 18px 20px; min-width: 0 }
+.dt-tn { margin: 0 0 6px; font-size: var(--fs-md, 15px) } .dt-tn b { margin-right: 4px }
+.dt-note { margin: 0 0 10px; color: var(--hig-mute); font-size: var(--fs-sm) }
+.dt-facts { list-style: none; margin: 0 0 10px; padding: 0; display: flex; flex-wrap: wrap; gap: 6px }
+.dt-perio { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin: 0 0 12px }
+.dt-perio b { font-variant-numeric: tabular-nums; min-width: 18px; text-align: center; border-radius: 6px; background: var(--fill-4); padding: 1px 4px; font-weight: 600 }
+.dt-perio b.hi { background: var(--bad2); color: var(--bad) }
+.dt-suggest { border-radius: 12px; background: var(--hig-tint-soft); padding: 10px 12px; display: flex; align-items: center; justify-content: space-between; gap: 10px }
+.dt-suggest p { margin: 0 }
+
+.dt-plan .ch { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap }
+.dt-max { display: flex; align-items: center; gap: 12px; padding: 0 20px 12px; flex-wrap: wrap }
+.dt-max .bar { flex: 1 1 200px; max-width: 360px; display: flex }
+.dt-max .bar i { background: var(--dt-fill) } .dt-max .bar i.pl { background: var(--hig-tint) }
+.dt-tbl { font-variant-numeric: tabular-nums }
+.dt-tbl .num { text-align: right; white-space: nowrap }
+.dt-tbl tr.dt-ph th { background: var(--fill-4); color: var(--hig-ink); font-weight: 600; padding-top: 8px; padding-bottom: 8px }
+.dt-tbl tr.dt-ph th .btn { min-height: 28px }
+.dt-tbl tfoot th { color: var(--hig-ink); font-weight: 700; border-bottom: 0; border-top: 1px solid var(--line) }
+.dt-link { background: none; border: 0; padding: 0; color: var(--hig-tint); font-weight: 600; cursor: pointer; min-height: 32px }
+.dt-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 20px 18px; flex-wrap: wrap; border-top: .5px solid var(--sep) }
+.dt-foot p { margin: 0; max-width: 56ch }
+
+@media (max-width: 900px) {
+  .dt-body { grid-template-columns: 1fr }
+  .dt-arches { border-right: 0; border-bottom: .5px solid var(--sep); padding: 14px 10px; overflow-x: auto }
+  .dt-tools { overflow-x: auto; max-width: 100%; flex-wrap: nowrap }
+  .dt-row { min-width: 520px; gap: 2px }
+  .dt-side { min-width: 520px }
+}
