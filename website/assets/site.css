@@ -4317,6 +4317,7 @@ font-family:inherit;color:#7A8094;transition:color .25s,border-color .25s}
 .hm-m{position:absolute;inset:0;opacity:0;transition:opacity .45s ease}
 .hm-m.on{opacity:1}
 .hm-m img{display:block;width:100%;height:100%;object-fit:contain}
+.hm-nt,.hm-nt *{transition:none!important}
 .hmj .hq-stage{height:calc(var(--hh,640px) + var(--n,9) * var(--step,360px))}
 .hmj .hm{position:sticky;top:var(--hdr,72px);box-sizing:border-box;height:var(--fill,640px);padding:32px 0;align-content:center;align-items:start}
 .hmj .hq-stage,.hmj .hm{pointer-events:none}

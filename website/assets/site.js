@@ -1385,7 +1385,7 @@ function arrowWatch(a, from, live, giveUp){
     n=btns.length,cur=-2,on=false,raf=0,step=0,warm={},live=false,picked=false,
     // The film (Dec 11): the product tour plays in the window first. zs is the scroll spent zooming into it (wide screens).
     film=st.querySelector('[data-hv]'),vid=film&&film.querySelector('video'),playBtn=film&&film.querySelector('[data-hv-play]'),win=st.querySelector('.hm-win'),
-    zs=0,loud=false,filmVis=!!film,seen=false,rm=window.matchMedia?matchMedia('(prefers-reduced-motion: reduce)'):{matches:false};
+    zs=0,zt=null,zl=-1,loud=false,filmVis=!!film,seen=false,rm=window.matchMedia?matchMedia('(prefers-reduced-motion: reduce)'):{matches:false};
   function vplay(){if(!vid)return;var p=vid.play();if(p&&p.catch)p.catch(function(){});}
   // Muted autoplay only while the film shows, is on screen and motion is allowed; never while someone is listening.
   function vsync(){if(!vid||loud)return;if(filmVis&&seen&&!rm.matches)vplay();else vid.pause();}
@@ -1418,19 +1418,31 @@ function arrowWatch(a, from, live, giveUp){
     // The zoom into the film: measured with the window at rest, it scales about its centre until it fills the screen
     // (all of the video stays in view) and moves to the middle of the pinned box.
     if(film){zs=Math.round(fill*1.5);st.style.setProperty('--zsp',zs+'px');st.style.setProperty('--za',0);
-      var wr=win.getBoundingClientRect(),hr=hm.getBoundingClientRect(),k=Math.min(innerWidth/wr.width,(fill-24)*z/wr.height);
-      if(ok(k)&&k>1){st.style.setProperty('--zk',k.toFixed(4));
-        st.style.setProperty('--zx',Math.round((hr.left+hr.width/2-(wr.left+wr.width/2))/z)+'px');
-        st.style.setProperty('--zy',Math.round((hr.top+hr.height/2-(wr.top+wr.height/2))/z)+'px');}else zs=0;}
+      // Dec 11, Yaniv: "the motions are kind of bouncing around". The zoom now lands straight in the tour's own layout:
+      // targets are measured for both layouts (portrait beside the window, and the tour's wider window), and the layout
+      // swaps while the film fills the screen, so nothing grows or shrinks again after the zoom settles.
+      var was=live;hm.classList.add('hm-nt');
+      zt=[false,true].map(function(L){hm.classList.toggle('hm-live',L);
+        var wr=win.getBoundingClientRect(),hr=hm.getBoundingClientRect(),k=Math.min(innerWidth/wr.width,(fill-24)*z/wr.height);
+        return {k:k,w:wr.width,x:Math.round((hr.left+hr.width/2-(wr.left+wr.width/2))/z),y:Math.round((hr.top+hr.height/2-(wr.top+wr.height/2))/z)};});
+      // Same size on screen at full zoom in both layouts, so the swap can't be seen.
+      var fw=Math.min(zt[0].k*zt[0].w,zt[1].k*zt[1].w);zt.forEach(function(t){t.k=fw/t.w;});
+      hm.classList.toggle('hm-live',was);void hm.offsetWidth;hm.classList.remove('hm-nt');zl=-1;
+      if(!zt.every(function(t){return ok(t.k)&&t.k>1&&ok(t.x)&&ok(t.y);}))zs=0;}
     tick();}catch(e){off();}}
+  // Apply one layout's zoom target; swapped while the window covers the screen, so without transitions.
+  function zset(L,still){if(L===zl)return;zl=L;if(still)hm.classList.add('hm-nt');setLive(!!L);var t=zt[L];
+    st.style.setProperty('--zk',t.k.toFixed(4));st.style.setProperty('--zx',t.x+'px');st.style.setProperty('--zy',t.y+'px');
+    if(still){void hm.offsetWidth;requestAnimationFrame(function(){hm.classList.remove('hm-nt');});}}
   function tick(){raf=0;if(!on)return;try{var z=zoom(),d=(hdrH()-st.getBoundingClientRect().top)/z;
     if(d<-step*.5)picked=false;
     // Film phase: up over the first 35% of the zoom span, full screen to 65%, back down by the end.
-    var f=zs?Math.max(0,Math.min(1,d/zs)):1,a=f<.35?f/.35:(f<.65?1:(1-f)/.35);a=Math.max(0,Math.min(1,a));a=a<.5?4*a*a*a:1-Math.pow(-2*a+2,3)/2;
-    st.style.setProperty('--za',(picked&&!loud?0:a).toFixed(4));
+    var f=zs?Math.max(0,Math.min(1,d/zs)):1,a=f<.35?f/.35:(f<.65?1:(1-f)/.35);a=Math.max(0,Math.min(1,a));a=.5-.5*Math.cos(Math.PI*a);
+    var za=picked&&!loud?0:a;st.style.setProperty('--za',za.toFixed(4));
+    if(zs)zset(picked||f>=.5?1:0,za>.98);
     setFilm(loud||(!picked&&d<zs));
     if(!filmVis){var i=Math.floor((d-zs)/step+.35);if(!ok(i))i=0;show(Math.max(0,Math.min(n-1,i)));}
-    setLive(!filmVis&&(picked||d-zs>step*.15));}catch(e){off();}}
+    if(!zs)setLive(!filmVis&&(picked||d-zs>step*.15));}catch(e){off();}}
   btns.forEach(function(b,j){b.addEventListener('click',function(){
     if(loud){loud=false;vid.pause();quiet();}
     if(on){var z=zoom(),y=scrollY+st.getBoundingClientRect().top-hdrH()+(zs+j*step+2)*z;
