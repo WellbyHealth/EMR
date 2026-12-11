@@ -5301,3 +5301,19 @@ box-shadow:0 1px 2px rgba(16,24,40,.04),0 24px 56px -24px rgba(16,24,40,.28);ove
 .dg-q b{display:block;margin:0 0 8px;font-size:17px;line-height:1.35;font-weight:600;color:#1A2035}
 .dg-q p{margin:0;font-size:15px;line-height:1.55;color:#4A5068}
 @media (max-width:900px){.dg-qs{grid-template-columns:minmax(0,1fr)}.dg-qs-sec{padding-top:32px}}
+.nv-list .nv-p{padding:28px 32px 10px}
+#m-prod.nv-list .nv-g{width:690px;gap:0 36px}
+.nv-list .nv-e{display:flex;align-items:baseline;justify-content:space-between;margin:0 0 10px;padding:0 0 10px;border-bottom:1px solid rgba(26,32,53,.08);font:500 13px/18px var(--sys);letter-spacing:0;color:#1A2035}
+.nv-list .nv-e i{font:400 12px/18px var(--sys);font-style:normal;font-variant-numeric:tabular-nums;color:#9A9EAB}
+.nv-list .nv-a{min-height:44px;padding:8px 0;margin:0;border-radius:0}
+.nv-list .nv-a:hover{background:none}
+.nv-list .nv-a b{font-weight:500;font-size:15px}
+.nv-list .nv-a span{margin-top:3px;font-size:13px;line-height:1.4;color:#7A7F8F}
+.nv-list .nv-f{margin:18px -32px 0;padding:4px 32px}
+@media (max-width:920px){
+.nv-list .nv-p{padding:4px 0 12px}
+#m-prod.nv-list .nv-g{width:auto;gap:12px}
+.nv-list .nv-e{margin:8px 0 0;padding:0 2px 2px;border:0;font-size:13px;color:#8A8F9C}
+.nv-list .nv-a{min-height:48px;padding:0 2px}
+.nv-list .nv-f{margin:4px 0 0;padding:0 2px}
+}
