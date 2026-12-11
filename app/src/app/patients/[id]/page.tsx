@@ -45,7 +45,7 @@ export default function PatientPage({ params }: { params: Promise<{ id: string }
   const [openNote, setOpenNote] = useState<string | null>(null);
   const [addText, setAddText] = useState("");
   const p = data.patients.find((x) => x.id === id);
-  if (!p) return <div className="page"><EmptyState icon="patients" title="We couldn't find that record" hint="It may belong to another practice type, or the sample data was reset." action={<Link href="/patients" className="btn sm">Back to the list</Link>} /></div>;
+  if (!p) return <div className="page"><EmptyState icon="patients" art="search" title="We couldn't find that record" hint="It may belong to another practice type, or the sample data was reset." action={<Link href="/patients" className="btn sm">Back to the list</Link>} /></div>;
 
   const prov = (pid: string) => data.providers.find((x) => x.id === pid)?.name ?? "";
   const appts = data.appointments.filter((a) => a.patientId === p.id).sort((a, b) => b.start.localeCompare(a.start));
@@ -218,7 +218,7 @@ export default function PatientPage({ params }: { params: Promise<{ id: string }
         <div className="stack s16">
           <div className="card">
             <TH as="h2" tone="note">Visit notes</TH>
-            {p.notes.length === 0 && <EmptyState icon="note" title="No visit notes yet" hint={todayVisit ? "Start today's visit and the AI scribe drafts the first note." : "Notes from the AI scribe appear here after each visit."} />}
+            {p.notes.length === 0 && <EmptyState icon="note" art="notes" title="No visit notes yet" hint={todayVisit ? "Start today's visit and the AI scribe drafts the first note." : "Notes from the AI scribe appear here after each visit."} />}
             <div className="list">
               {p.notes.map((n) => (
                 <div key={n.id}>

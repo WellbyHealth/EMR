@@ -104,7 +104,7 @@ export default function Referrals() {
         <>
           <div className="card">
             <div className="ch"><h2>To file <span className="muted">{inbox.length}</span></h2><span className="tiny muted">Fax number (555) 410-2290</span></div>
-            {inbox.length === 0 ? <EmptyState icon="check" title="Fax inbox is clear" hint="New faxes show up here with a suggested patient and document type." /> : (
+            {inbox.length === 0 ? <EmptyState icon="check" art="inbox" title="Fax inbox is clear" hint="New faxes show up here with a suggested patient and document type." /> : (
               <div className="list">
                 {inbox.map((f) => (
                   <button key={f.id} className="res-row" onClick={() => openFax(f)}>

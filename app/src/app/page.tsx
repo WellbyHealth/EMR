@@ -170,7 +170,7 @@ export default function Today() {
           <div className="card">
             <div className="ch"><TH as="h2" tone="alert" icon="flag">Needs you</TH>{needs.length > 0 && <span className="pill">{needs.filter((t) => !t.done).length} open</span>}</div>
             <div className="list">
-              {needs.length === 0 && <EmptyState icon="check" title="You're all caught up" hint="New work from the inbox, billing and the pharmacy shows up here." />}
+              {needs.length === 0 && <EmptyState icon="check" art="caught-up" title="You're all caught up" hint="New work from the inbox, billing and the pharmacy shows up here." />}
               {needs.map((t) => (
                 <div key={t.id} className="row needs-row">{(() => { const m = moduleTone(t.module); return <TIco tone={m.tone} icon={m.icon} size={12} />; })()}
                   <input type="checkbox" checked={t.done} onChange={() => {

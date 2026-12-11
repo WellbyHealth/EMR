@@ -611,7 +611,7 @@ export default function Visit({ params }: { params: Promise<{ id: string }> }) {
           {tab === "results" && (
             <section className="card ws-card" aria-label="Results">
               <div className="ch"><TH as="h2" tone="lab">Results</TH><Link className="btn sm" href="/results">All results</Link></div>
-              {labs.length === 0 ? <EmptyState icon="lab" title="No labs on file" hint="Labs you order at sign-off show up here and on the Lab results screen." /> : (
+              {labs.length === 0 ? <EmptyState icon="lab" art="lab" title="No labs on file" hint="Labs you order at sign-off show up here and on the Lab results screen." /> : (
                 <div className="list">{labs.map((l) => (
                   <button key={l.id} className="res-row" onClick={() => setReview(l)}>
                     <TIco tone={l.abnormal && l.status !== "ordered" ? "cond" : "lab"} />

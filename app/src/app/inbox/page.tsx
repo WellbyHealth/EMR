@@ -291,7 +291,7 @@ export default function Inbox() {
           );
         })}
         {list.length === 0 && (
-          <EmptyState icon={chTab === "all" ? "inbox" : CHANNEL_ICON[chTab === "phone" ? "call" : chTab]} title={`${emptyText[filter]}${chTab !== "all" ? ` on ${CHANNEL_TABS.find((c) => c[0] === chTab)![1]}` : ""}`}
+          <EmptyState icon={chTab === "all" ? "inbox" : CHANNEL_ICON[chTab === "phone" ? "call" : chTab]} art={filter === "open" && chTab === "all" ? "inbox" : undefined} title={`${emptyText[filter]}${chTab !== "all" ? ` on ${CHANNEL_TABS.find((c) => c[0] === chTab)![1]}` : ""}`}
             hint={filter === "open" && chTab === "all" ? "Inbox zero. New texts, WhatsApp messages, emails, calls and chats land here." : undefined}
             action={chTab !== "all" || filter !== "open" ? <button className="btn sm" onClick={() => { setChTab("all"); setFilter("open"); }}>Show all open</button> : undefined} />
         )}
@@ -299,7 +299,7 @@ export default function Inbox() {
 
       <div className="col conv">
         {!th || !p ? (
-          <div style={{ margin: "auto" }}><EmptyState icon="inbox" title="Pick a conversation" hint="Replies go out on the channel you choose: text, WhatsApp, email or the patient app." /></div>
+          <div style={{ margin: "auto" }}><EmptyState icon="inbox" art="inbox" title="Pick a conversation" hint="Replies go out on the channel you choose: text, WhatsApp, email or the patient app." /></div>
         ) : (
           <>
             <div className="row sb conv-head">

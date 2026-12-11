@@ -12,7 +12,7 @@ import { startCheckout, stripeStatus, verifySession, type StripeStatus } from "@
 import type { Appointment, Patient } from "@/lib/types";
 import { Icon } from "@/components/Icon";
 import { Wordmark } from "@/components/Brand";
-import { ClinicianAvatar } from "@/components/ui";
+import { Avatar, ClinicianAvatar } from "@/components/ui";
 import { PortalCare } from "@/components/PortalCare";
 
 type Tab = "home" | "book" | "messages" | "pay";
@@ -104,7 +104,7 @@ export default function Portal() {
             <div className="tiny muted">{data.practice}</div>
             <h1>{tab === "home" ? `Hi, ${first}` : tab === "book" ? "Book a visit" : tab === "messages" ? "Messages" : "Payments"}</h1>
           </div>
-          <span className="av" aria-hidden>{first[0]}</span>
+          <span aria-hidden><Avatar name={p.name} patient={p} /></span>
         </header>
 
         <main className="ph-body">
@@ -122,7 +122,7 @@ export default function Portal() {
                   </div>
                 </div>
               ) : (
-                <div className="pcard"><div className="b">No upcoming visits</div><button className="btn cta sm" style={{ marginTop: 10 }} onClick={() => setTab("book")}>Book a visit</button></div>
+                <div className="pcard"><div className="wel-art" aria-hidden="true" style={{ margin: "-4px -4px 12px" }}><img src="/welcome/portal.webp" alt="" style={{ aspectRatio: "16 / 9", objectPosition: "right center" }} /></div><div className="b">No upcoming visits</div><div className="small muted">Pick a time that suits you. Reminders come by text.</div><button className="btn cta sm" style={{ marginTop: 10 }} onClick={() => setTab("book")}>Book a visit</button></div>
               )}
               {p.balance > 0 && (
                 <button className="pcard row sb" onClick={() => setTab("pay")} style={{ textAlign: "left" }}>

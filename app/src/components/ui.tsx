@@ -22,9 +22,22 @@ const AV_COLORS = [["var(--tint)", "var(--act)"], ["var(--lav)", "var(--lav-ink)
 
 // Demo headshots (fictional people, generated for the sample data): 10 per sex, ordered youngest to oldest.
 // A patient gets the portrait nearest their age, nudged by a name hash so neighbors in a list rarely share a face.
-type FaceOf = { name: string; age: number; sex: "F" | "M"; pet?: unknown };
+type FaceOf = { name: string; age: number; sex: "F" | "M"; pet?: { species: string; breed: string } };
+// Pet portraits (fictional animals, generated in FLORA in the same studio style): one per breed in the vet sample data,
+// two for the breeds that repeat most (mixed-breed dogs, domestic shorthair cats), picked by name so a list varies.
+const PET_PHOTOS: Record<string, string[]> = {
+  labrador: ["labrador"], "golden retriever": ["golden-retriever"], "french bulldog": ["french-bulldog"], "german shepherd": ["german-shepherd"],
+  beagle: ["beagle"], poodle: ["poodle"], "maine coon": ["maine-coon"], siamese: ["siamese"], ragdoll: ["ragdoll"],
+  "mixed breed": ["mixed-dog-1", "mixed-dog-2"], "domestic shorthair": ["shorthair-1", "shorthair-2"],
+};
+export function petPhoto(name: string, pet: { species: string; breed: string }): string | null {
+  const set = PET_PHOTOS[pet.breed.toLowerCase()] ?? (pet.species === "Cat" ? PET_PHOTOS["domestic shorthair"] : pet.species === "Dog" ? PET_PHOTOS["mixed breed"] : null);
+  if (!set) return null;
+  const h = [...name].reduce((s, c) => s + c.charCodeAt(0), 0);
+  return `/pets/${set[h % set.length]}.webp`;
+}
 export function facePhoto(p: FaceOf): string | null {
-  if (p.pet) return null;
+  if (p.pet) return petPhoto(p.name, p.pet);
   const h = [...p.name].reduce((s, c) => s + c.charCodeAt(0), 0);
   const base = p.age < 30 ? 0 : p.age < 35 ? 1 : p.age < 40 ? 2 : p.age < 45 ? 3 : p.age < 50 ? 4 : p.age < 55 ? 5 : p.age < 60 ? 6 : p.age < 65 ? 7 : p.age < 70 ? 8 : 9;
   const band = Math.min(9, Math.max(0, base + ((h % 3) - 1)));
@@ -145,10 +158,13 @@ export function LiveTag({ live }: { live: boolean | null }) {
 }
 
 /** One empty-state pattern for every list: what is (not) here, why, and the next step. */
-export function EmptyState({ icon, title, hint, action }: { icon?: string; title: string; hint?: string; action?: React.ReactNode }) {
+// Spot art for the empty states people see most (FLORA, soft clay in Arrow's periwinkle and lavender): public/spots/<art>.webp.
+export type SpotArt = "caught-up" | "inbox" | "notes" | "care" | "send" | "search" | "error" | "lab";
+export function EmptyState({ icon, art, title, hint, action }: { icon?: string; art?: SpotArt; title: string; hint?: string; action?: React.ReactNode }) {
   return (
-    <div className="empty-state">
-      {icon && <span className="es-ico"><Icon name={icon} size={20} /></span>}
+    <div className={`empty-state ${art ? "has-art" : ""}`}>
+      {art ? <span className="es-art"><img src={`/spots/${art}.webp`} alt="" width={96} height={96} decoding="async" /></span>
+        : icon && <span className="es-ico"><Icon name={icon} size={20} /></span>}
       <div className="b">{title}</div>
       {hint && <p className="small muted">{hint}</p>}
       {action}
