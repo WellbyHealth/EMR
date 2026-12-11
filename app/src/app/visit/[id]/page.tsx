@@ -363,13 +363,14 @@ export default function Visit({ params }: { params: Promise<{ id: string }> }) {
         <div className="ws-top">
           <div className="ws-title">
             <h1>{appt.type}{reason ? <span className="muted">: {reason}</span> : null}</h1>
-            <div className="row wrap ws-meta">
-              <span className="chip"><Icon name="today" size={14} /> {date(appt.start, { weekday: "short", month: "short", day: "numeric" })}, {time(appt.start)} to {time(end)}</span>
-              <span className="chip"><ClinicianAvatar name={prov.name} color={prov.color} size="sm" /> {prov.name}</span>
-              {appt.room && <span className="chip"><Icon name="door" size={14} /> {appt.room}</span>}
-              <span className="chip"><Icon name="dollar" size={14} /> {data.kind === "insurance" ? "Est. " : ""}{money(vt.price)}</span>
+            {/* One quiet line, like a spec sheet: when, who, where, what it bills. Only the status keeps a pill. */}
+            <p className="ws-meta">
+              <span>{date(appt.start, { weekday: "short", month: "short", day: "numeric" })}, {time(appt.start)} to {time(end)}</span>
+              <span className="row" style={{ gap: 6 }}><ClinicianAvatar name={prov.name} color={prov.color} size="sm" /> {prov.name}</span>
+              {appt.room && <span>{appt.room}</span>}
+              <span>{data.kind === "insurance" ? "Est. " : ""}{money(vt.price)}</span>
               <StatusPill s={appt.status} />
-            </div>
+            </p>
           </div>
           <div className="row wrap ws-actions">
             <span className={`pill ${pendingCosign ? "warn" : locked ? "ok" : phase === "listening" ? "bad" : "dark"}`}>{phaseLabel}</span>
@@ -381,13 +382,13 @@ export default function Visit({ params }: { params: Promise<{ id: string }> }) {
         {/* Patient strip */}
         <div className="ws-strip">
           <span className="row ws-who"><Avatar name={p.name} patient={p} /><span><span className="b">{p.name}</span> <span className="muted small">{isVet ? `${p.pet!.species}, ${p.pet!.breed}, ${p.age}y, ${p.pet!.weightLb} lb` : `${p.age}${p.sex}`}</span></span></span>
-          {p.allergies.length ? p.allergies.map((a) => <span key={a} className="pill bad"><Icon name="alert" size={13} /> {a}</span>) : <span className="pill ok"><Icon name="shield" size={13} /> No known allergies</span>}
+          {/* Only what needs attention gets color: allergies and a balance owed. The rest is plain text. */}
+          {p.allergies.length ? p.allergies.map((a) => <span key={a} className="pill bad"><Icon name="alert" size={13} /> {a}</span>) : <span className="small muted">No known allergies</span>}
           <DirectiveChips p={p} />
-          {p.tags.filter((t) => t !== "New").map((t) => <span key={t} className="pill notec"><Icon name="tag" size={13} /> {t}</span>)}
           <span className="grow" />
           <span className="small muted ws-contact">{isVet ? `Owner ${p.pet!.owner} · ` : ""}{p.phone}</span>
-          <span className={`pill ${p.balance > 0 ? "bad" : "ok"}`}><Icon name="card" size={13} /> {p.balance > 0 ? `Owes ${money(p.balance, true)}` : "No balance"}</span>
-          <span className="pill med"><Icon name="shield" size={13} /> {p.membership ?? <PayerMark payer={p.payer} size={12} />}</span>
+          {p.balance > 0 && <span className="pill bad"><Icon name="card" size={13} /> Owes {money(p.balance, true)}</span>}
+          <span className="small muted ws-plan">{p.membership ?? <PayerMark payer={p.payer} size={12} />}</span>
         </div>
       </header>
 
@@ -500,7 +501,7 @@ export default function Visit({ params }: { params: Promise<{ id: string }> }) {
                           const st = obsOk[o.key];
                           return (
                             <tr key={o.key} className={st === true ? "yes" : st === false ? "off" : ""}>
-                              <th scope="row" className="small" style={{ fontWeight: 400, border: 0, padding: "7px 8px 7px 0", color: "var(--ink)" }}>{o.label}</th>
+                              <th scope="row" className="small" style={{ fontWeight: 400, padding: "7px 8px 7px 0", color: "var(--ink)" }}>{o.label}</th>
                               <td className="num"><b className="v hv-t">{o.value}</b>{o.unit && <span className="u">{o.unit}</span>}</td>
                               <td>{t.pts.length > 1 ? <Sparkline pts={t.pts} w={76} h={24} tone={t.tone === "bad" ? "warn" : t.tone === "good" ? "ok" : "brand"} /> : <span className="tiny muted">First</span>}</td>
                               <td className="num"><span className={`dl ${t.tone}`}>{t.change}</span></td>
