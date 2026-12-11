@@ -1,8 +1,9 @@
 // Procedure charting: injection and treatment points placed on an anatomy map (or the patient's own photo), the
 // product and dose at each point, before and after photos, and completion that takes the product out of inventory.
 // Used for neurotoxin and filler in aesthetics, intralesional steroid in dermatology, joint, bursa, facet and trigger
-// point injections in spine, ortho and primary care, foot and ankle injections and nail procedures in podiatry, and IM
-// injections in functional medicine.
+// point injections in spine, ortho and primary care, foot and ankle injections and nail procedures in podiatry, IM
+// injections in functional medicine, vaccine and injection sites on a dog or cat in veterinary, and intravitreal and
+// eyelid injections in eye care.
 import type { PracticeData, Procedure, ProcMapKind, ProcPoint, SpecialtyId, StockLot } from "./types";
 
 // ---------- products
@@ -44,6 +45,15 @@ const B12 = P("b12", "Vitamin B12 1000 mcg/mL", "Vitamin B12 (cyanocobalamin) 10
 const DEX = P("dex", "Dexamethasone sodium phosphate 4 mg/mL", "Dexamethasone sodium phosphate 4 mg/mL", "Injectables", "mL", 0.25, 0.5, 1, "mL", 1.2, 30, "Henry Schein", "#3E5BD8");
 const MARC = P("marc", "Bupivacaine 0.5% (Marcaine, plain)", "Bupivacaine 0.5% plain", "Injectables", "mL", 0.5, 2, 1, "mL", 1.1, 60, "McKesson", "#B0569A");
 const PHENOL = P("phenol", "Phenol 89% (matrixectomy)", "Phenol 89% solution", "Nail care", "mL", 0.1, 0.2, 1, "mL", 3.5, 10, "Gordon Labs", "#E07A3E");
+const RABIES = P("rabies", "Rabies vaccine (1 year)", "Rabies vaccine (1 year)", "Vaccines", "mL", 1, 1, 1, "dose", 3.2, 30, "Covetrus", "#3E5BD8");
+const DHPP = P("dhpp", "DHPP vaccine", "DHPP vaccine", "Vaccines", "mL", 1, 1, 1, "dose", 4.1, 30, "Covetrus", "#2F8F6B");
+const FVRCP = P("fvrcp", "FVRCP vaccine", "FVRCP vaccine", "Vaccines", "mL", 1, 1, 1, "dose", 3.6, 30, "Covetrus", "#2F8F6B");
+const FELV = P("felv", "FeLV vaccine", "FeLV vaccine", "Vaccines", "mL", 1, 1, 1, "dose", 5.4, 20, "Covetrus", "#D0558F");
+const CONVENIA = P("convenia", "Convenia (cefovecin 80 mg/mL)", "Convenia", "Injectables", "mL", 0.1, 1, 1, "mL", 22, 10, "Zoetis", "#E07A3E");
+const CERENIA = P("cerenia", "Cerenia (maropitant 10 mg/mL)", "Cerenia 10 mg/mL", "Injectables", "mL", 0.1, 1, 1, "mL", 7.5, 20, "Zoetis", "#7B5CE0");
+const AVASTIN = P("avastin", "Bevacizumab (Avastin) 1.25 mg/0.05 mL", "Bevacizumab 1.25 mg/0.05 mL syringe", "Intravitreal", "mL", 0.05, 0.05, 0.05, "syringe", 65, 20, "Leiters", "#3E5BD8");
+const EYLEA = P("eylea", "Eylea (aflibercept) 2 mg/0.05 mL", "Eylea 2 mg vial", "Intravitreal", "mL", 0.05, 0.05, 0.05, "syringe", 1850, 6, "Regeneron", "#7B5CE0");
+const LIDO2 = P("lido2", "Lidocaine 2% with epinephrine", "Lidocaine 2% with epinephrine", "Injectables", "mL", 0.5, 1, 1, "mL", 0.7, 60, "McKesson", "#8A6D3B");
 const GLUT = P("glut", "Glutathione 200 mg/mL", "Glutathione 200 mg/mL", "Injectables", "mL", 0.5, 1, 1, "mL", 5, 20, "Empower Pharmacy", "#2F8F6B");
 
 export const PROC_PRODUCTS: Partial<Record<SpecialtyId, ProcProduct[]>> = {
@@ -53,6 +63,8 @@ export const PROC_PRODUCTS: Partial<Record<SpecialtyId, ProcProduct[]>> = {
   "primary-care": [KEN40, LIDO],
   "functional-medicine": [B12, GLUT],
   podiatry: [DEX, KEN40, LIDO, MARC, PHENOL],
+  veterinary: [RABIES, DHPP, FVRCP, FELV, CONVENIA, CERENIA],
+  "surgery-center": [AVASTIN, EYLEA, KEN40, BOTOX, LIDO2],
 };
 
 export const procProducts = (s: SpecialtyId) => PROC_PRODUCTS[s] ?? [];
@@ -60,11 +72,25 @@ export const hasProcedures = (s: SpecialtyId) => procProducts(s).length > 0;
 
 // ---------- maps and anatomic regions
 
-export const MAP_LABEL: Record<ProcMapKind, string> = { face: "Face, front", "body-front": "Body, front", "body-back": "Body, back", "feet-dorsal": "Feet, top", "feet-plantar": "Feet, soles", photo: "Patient photo" };
-/** The maps a specialty offers when adding one. */
-export const mapsFor = (s: SpecialtyId): ProcMapKind[] => (s === "podiatry" ? ["feet-dorsal", "feet-plantar", "body-front"] : ["face", "body-front", "body-back"]);
+export const MAP_LABEL: Record<ProcMapKind, string> = {
+  face: "Face, front", "body-front": "Body, front", "body-back": "Body, back", "feet-dorsal": "Feet, top", "feet-plantar": "Feet, soles", eyes: "Eyes and lids",
+  "dog-left": "Dog, left side", "dog-right": "Dog, right side", "cat-left": "Cat, left side", "cat-right": "Cat, right side", photo: "Patient photo",
+};
+/** The maps a specialty offers when adding one. A pet gets the maps for its own species. */
+export function mapsFor(s: SpecialtyId, species?: string): ProcMapKind[] {
+  if (s === "podiatry") return ["feet-dorsal", "feet-plantar", "body-front"];
+  if (s === "surgery-center") return ["eyes", "face"];
+  if (s === "veterinary") return /cat/i.test(species ?? "") ? ["cat-right", "cat-left"] : /dog/i.test(species ?? "") ? ["dog-right", "dog-left"] : ["dog-right", "dog-left", "cat-right", "cat-left"];
+  return ["face", "body-front", "body-back"];
+}
+/** Side views of an animal show one side only: no mirrored pairs, and every region is on that side. */
+const LATERAL: Partial<Record<ProcMapKind, "Left" | "Right">> = { "dog-left": "Left", "dog-right": "Right", "cat-left": "Left", "cat-right": "Right" };
+export const mirrors = (k: ProcMapKind) => k !== "photo" && !LATERAL[k];
 /** Diagram size in its own units. Points are stored as a fraction of width and height, so they survive any render size. */
-export const MAP_SIZE: Record<ProcMapKind, [number, number]> = { face: [320, 400], "body-front": [270, 480], "body-back": [270, 480], "feet-dorsal": [320, 400], "feet-plantar": [320, 400], photo: [300, 400] };
+export const MAP_SIZE: Record<ProcMapKind, [number, number]> = {
+  face: [320, 400], "body-front": [270, 480], "body-back": [270, 480], "feet-dorsal": [320, 400], "feet-plantar": [320, 400], eyes: [400, 300],
+  "dog-left": [400, 300], "dog-right": [400, 300], "cat-left": [400, 300], "cat-right": [400, 300], photo: [300, 400],
+};
 
 type Region = [name: string, x: number, y: number, bilateral?: boolean];
 // Region centers in diagram units. Bilateral regions get "Right" or "Left" from the side of the patient they are on
@@ -108,7 +134,31 @@ const FEET_PLANTAR: Region[] = [
   ["Medial arch", 125, 225, true], ["Lateral midfoot", 52, 230, true], ["Plantar fascia, central band", 95, 245, true],
   ["Plantar fascia origin, medial heel", 115, 292, true], ["Heel, plantar", 96, 322, true],
 ];
-const REGIONS: Record<ProcMapKind, Region[]> = { face: FACE, "body-front": BODY_FRONT, "body-back": BODY_BACK, "feet-dorsal": FEET_DORSAL, "feet-plantar": FEET_PLANTAR, photo: [] };
+// Both eyes from the front, the patient's right eye on the viewer's left.
+const EYES: Region[] = [
+  ["Brow, medial", 145, 98, true], ["Brow, lateral", 70, 108, true], ["Upper eyelid", 110, 125, true], ["Upper lid margin", 110, 137, true],
+  ["Lower lid margin", 110, 168, true], ["Lower eyelid", 110, 182, true], ["Medial canthus", 150, 163, true], ["Lateral canthus", 64, 152, true],
+  ["Lateral orbital rim (crow's feet)", 42, 155, true], ["Globe, inferotemporal pars plana", 95, 162, true], ["Globe, superotemporal pars plana", 88, 141, true],
+  ["Cornea", 112, 150, true], ["Lacrimal sac", 160, 180, true], ["Glabella", 200, 120], ["Nasal bridge", 200, 165],
+];
+// Side views drawn facing the viewer's left (the animal's left side). The right side view is the same art flipped.
+const DOG: Region[] = [
+  ["Head", 68, 48], ["Ear", 108, 48], ["Muzzle", 42, 82], ["Neck, dorsal (scruff)", 130, 92], ["Neck, lateral", 118, 112], ["Shoulder", 142, 130],
+  ["Thorax, lateral", 190, 145], ["Flank", 255, 150], ["Lumbar, epaxial", 250, 105], ["Hip", 292, 120], ["Thigh", 300, 150], ["Tail base", 312, 112],
+  ["Forelimb, elbow", 135, 178], ["Forelimb, distal", 140, 222], ["Forepaw", 140, 258], ["Abdomen, ventral", 225, 180],
+  ["Hindlimb, stifle", 306, 196], ["Hindlimb, distal", 320, 216], ["Hock", 330, 235], ["Hind paw", 322, 260],
+];
+const CAT: Region[] = [
+  ["Head", 75, 85], ["Ear", 68, 60], ["Muzzle", 35, 100], ["Neck, dorsal (scruff)", 120, 108], ["Shoulder", 128, 150], ["Thorax, lateral", 180, 160],
+  ["Flank", 245, 175], ["Lumbar, epaxial", 240, 118], ["Hip", 275, 135], ["Thigh", 270, 170], ["Tail base", 290, 122], ["Tail, distal", 350, 127],
+  ["Forelimb, elbow", 110, 190], ["Forelimb, distal", 108, 225], ["Forepaw", 108, 255], ["Abdomen, ventral", 205, 190],
+  ["Hindlimb, stifle", 265, 200], ["Hindlimb, distal", 280, 220], ["Hind paw", 290, 255],
+];
+const flip = (list: Region[], w: number): Region[] => list.map(([n, x, y]) => [n, w - x, y]);
+const REGIONS: Record<ProcMapKind, Region[]> = {
+  face: FACE, "body-front": BODY_FRONT, "body-back": BODY_BACK, "feet-dorsal": FEET_DORSAL, "feet-plantar": FEET_PLANTAR, eyes: EYES,
+  "dog-left": DOG, "dog-right": flip(DOG, 400), "cat-left": CAT, "cat-right": flip(CAT, 400), photo: [],
+};
 
 /** The named region nearest a point (x and y as fractions), with the patient's side. */
 export function regionAt(kind: ProcMapKind, x: number, y: number): string {
@@ -125,6 +175,8 @@ export function regionAt(kind: ProcMapKind, x: number, y: number): string {
     if (d < bestD) { bestD = d; best = r; }
   }
   if (!best) return "Point";
+  const side = LATERAL[kind];
+  if (side) return `${side} ${best[0].charAt(0).toLowerCase()}${best[0].slice(1)}`;
   if (!best[3]) return best[0];
   const viewerLeft = px < mid;
   const patientRight = kind === "body-back" ? !viewerLeft : viewerLeft;
@@ -243,7 +295,22 @@ export const TEMPLATES: Partial<Record<SpecialtyId, ProcTemplate[]>> = {
     { title: "1st MTP joint injection", map: "feet-dorsal", productId: "ken40", code: "20600" },
     { title: "Digital block", map: "feet-dorsal", productId: "marc", code: "64450" },
   ],
+  veterinary: [
+    { title: "Vaccines, dog (rabies and DHPP)", map: "dog-right", productId: "rabies" },
+    { title: "Vaccines, cat (rabies, FVRCP and FeLV)", map: "cat-right", productId: "rabies" },
+    { title: "Antibiotic injection (Convenia)", map: "dog-left", productId: "convenia" },
+    { title: "Anti-nausea injection (Cerenia)", map: "dog-left", productId: "cerenia" },
+    { title: "Antibiotic injection, cat (Convenia)", map: "cat-left", productId: "convenia" },
+  ],
+  "surgery-center": [
+    { title: "Intravitreal injection, bevacizumab", map: "eyes", productId: "avastin", code: "67028" },
+    { title: "Intravitreal injection, aflibercept", map: "eyes", productId: "eylea", code: "67028" },
+    { title: "Chalazion, intralesional steroid", map: "eyes", productId: "ken40", code: "11900" },
+    { title: "Botox for blepharospasm", map: "eyes", productId: "botox", code: "64612" },
+  ],
 };
+/** Templates that fit this patient: a pet gets the ones for its own species. */
+export const templatesFor = (s: SpecialtyId, species?: string) => (TEMPLATES[s] ?? []).filter((t) => !t.map.startsWith("dog") && !t.map.startsWith("cat") || !species || t.map.startsWith(species.toLowerCase().slice(0, 3)));
 
 // ---------- sample procedures
 
@@ -397,6 +464,66 @@ export function addProcedures(d: PracticeData): PracticeData {
     };
     done(neuroma, ["dex", "marc"]);
     add(neuroma);
+  }
+
+  if (d.specialty === "veterinary") {
+    const dogs = d.patients.filter((p) => p.pet?.species === "Dog"), cats = d.patients.filter((p) => p.pet?.species === "Cat");
+    const vp = d.providers[0], rvt = d.providers.find((x) => x.role.includes("RVT")) ?? vp;
+    if (dogs[0]) {
+      const dv: Procedure = {
+        id: "PR-5001", patientId: dogs[0].id, providerId: vp.id, title: "Vaccines, dog (rabies and DHPP)", status: "completed",
+        createdAt: daysAgo(9, 9), startedAt: daysAgo(9, 10), completedAt: daysAgo(9, 10), completedBy: rvt.name,
+        maps: [{ id: "m1", kind: "dog-right" }],
+        points: [pt("m1", "dog-right", "rabies", 1, 80, 216, 0), pt("m1", "dog-right", "dhpp", 1, 260, 222, 1)],
+        photos: [], notes: `Rabies (1 year) SQ, right hindlimb distal. DHPP SQ, right forelimb distal. No reaction during a 15 minute wait. Rabies certificate and tag sent to ${dogs[0].pet!.owner}. Next DHPP and rabies due in 1 year.`,
+      };
+      done(dv, ["rabies", "dhpp"]);
+      add(dv);
+    }
+    if (cats[0]) {
+      add({
+        id: "PR-5002", patientId: cats[0].id, providerId: vp.id, title: "Vaccines, cat (rabies, FVRCP and FeLV)", status: "planned", createdAt: daysAgo(0, 8),
+        maps: [{ id: "m1", kind: "cat-right" }, { id: "m2", kind: "cat-left" }],
+        points: [pt("m1", "cat-right", "rabies", 1, 120, 220, 0), pt("m1", "cat-right", "fvrcp", 1, 292, 225, 1), pt("m2", "cat-left", "felv", 1, 280, 220, 2)],
+        photos: [], notes: "AAFP sites, as distal on the limb as possible: rabies right hind, FVRCP right fore, FeLV left hind. Record each site so any lump can be traced to its vaccine.",
+      });
+    }
+    if (dogs[1]) {
+      const cv: Procedure = {
+        id: "PR-5003", patientId: dogs[1].id, providerId: d.providers[1]?.id ?? vp.id, title: "Antibiotic injection (Convenia)", status: "completed",
+        createdAt: daysAgo(23, 9), startedAt: daysAgo(23, 14), completedAt: daysAgo(23, 14), completedBy: d.providers[1]?.name ?? vp.name,
+        maps: [{ id: "m1", kind: "dog-left" }], points: [pt("m1", "dog-left", "convenia", 1.5, 130, 92, 0)],
+        photos: [], notes: "Superficial pyoderma, ventral abdomen. Convenia 8 mg/kg SQ between the shoulder blades, covers 14 days. Recheck skin in 2 weeks.",
+      };
+      done(cv, ["convenia"]);
+      add(cv);
+    }
+  }
+
+  if (d.specialty === "surgery-center") {
+    const a = adults[0], b = adults[1] ?? adults[0], c = adults[2] ?? adults[0];
+    const retina = d.providers[0], plastics = d.providers.find((x) => /oculoplastic/i.test(x.role)) ?? d.providers[0];
+    const ivt: Procedure = {
+      id: "PR-6001", patientId: a.id, providerId: retina.id, title: "Intravitreal injection, aflibercept", code: "67028", status: "completed",
+      createdAt: daysAgo(28, 9), startedAt: daysAgo(28, 10), completedAt: daysAgo(28, 10), completedBy: retina.name,
+      maps: [{ id: "m1", kind: "eyes" }], points: [pt("m1", "eyes", "eylea", 0.05, 95, 162, 0)],
+      photos: [], notes: "Right eye, wet AMD, injection 3 of the loading series. Topical anesthesia and povidone-iodine 5%, lid speculum. 30 gauge, inferotemporal, 4 mm from the limbus. Counting fingers and optic nerve perfused after. Next injection in 4 weeks.",
+    };
+    done(ivt, ["eylea"]);
+    add(ivt);
+    add({
+      id: "PR-6002", patientId: b.id, providerId: retina.id, title: "Intravitreal injection, bevacizumab", code: "67028", status: "planned", createdAt: daysAgo(0, 8),
+      maps: [{ id: "m1", kind: "eyes" }], points: sym("m1", "eyes", "avastin", [[95, 162, 0.05]]),
+      photos: [], notes: "Both eyes, diabetic macular edema. Bevacizumab 1.25 mg in each eye, inferotemporal pars plana, separate prep and instruments for each eye.",
+    });
+    const chal: Procedure = {
+      id: "PR-6003", patientId: c.id, providerId: plastics.id, title: "Chalazion, intralesional steroid", code: "11900", status: "completed",
+      createdAt: daysAgo(40, 9), startedAt: daysAgo(40, 13), completedAt: daysAgo(40, 13), completedBy: plastics.name,
+      maps: [{ id: "m1", kind: "eyes" }], points: [pt("m1", "eyes", "ken40", 0.1, 290, 128, 0)],
+      photos: [], notes: "Left upper lid chalazion, 6 mm, present 2 months. Triamcinolone 4 mg (0.1 mL of 40 mg/mL) through the conjunctiva. Warm compresses. Recheck in 3 weeks; incision and curettage if it persists.",
+    };
+    done(chal, ["ken40"]);
+    add(chal);
   }
 
   if (d.specialty === "functional-medicine") {

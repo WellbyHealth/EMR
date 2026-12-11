@@ -5,7 +5,7 @@ import { useStore } from "@/lib/store";
 import { logAudit } from "@/lib/extras";
 import { date, time, uid } from "@/lib/format";
 import {
-  MAP_LABEL, MAP_SIZE, mapsFor, TEMPLATES, deductStock, fmtDose, mirrorX, nextLot, onHand, onMidline, procProducts, regionAt, regionList, totals,
+  MAP_LABEL, MAP_SIZE, mapsFor, mirrors, templatesFor, deductStock, fmtDose, mirrorX, nextLot, onHand, onMidline, procProducts, regionAt, regionList, totals,
   type ProcProduct,
 } from "@/lib/procedures";
 import type { Patient, Procedure, ProcMap, ProcMapKind, ProcPhoto, ProcPoint } from "@/lib/types";
@@ -37,7 +37,7 @@ export function PatientProcedures({ p }: { p: Patient }) {
   const list = useMemo(() => (data.procedures ?? []).filter((x) => x.patientId === p.id).sort((a, b) => b.createdAt.localeCompare(a.createdAt)), [data.procedures, p.id]);
   const [open, setOpen] = useState<string | null>(() => (list.find((x) => x.status !== "completed") ?? list[0])?.id ?? null);
   const [tpl, setTpl] = useState(0);
-  const templates = TEMPLATES[specialty] ?? [];
+  const templates = templatesFor(specialty, p.pet?.species);
   const cur = list.find((x) => x.id === open);
   const prov = (id: string) => data.providers.find((x) => x.id === id)?.name ?? "";
 
@@ -114,7 +114,7 @@ function ProcedureSheet({ proc, p }: { proc: Procedure; p: Patient }) {
   function place(x: number, y: number) {
     if (locked || !map || !product) return;
     const a = uid("pt"), b = uid("pt");
-    const both = mirror && map.kind !== "photo" && !onMidline(x);
+    const both = mirror && mirrors(map.kind) && !onMidline(x);
     const mk = (id: string, px: number, pair?: string): ProcPoint => ({ id, mapId: map.id, x: +px.toFixed(3), y: +y.toFixed(3), productId: product.id, dose, region: regionAt(map.kind, px, y), pair });
     edit((pr) => {
       pr.points.push(mk(a, x, both ? b : undefined));
@@ -214,7 +214,7 @@ function ProcedureSheet({ proc, p }: { proc: Procedure; p: Patient }) {
               <>
                 <select className="an-addmap" value="" onChange={(e) => { if (e.target.value) addMap(e.target.value as ProcMapKind); }} aria-label="Add a map">
                   <option value="">Add map</option>
-                  {mapsFor(specialty).map((k) => <option key={k} value={k}>{MAP_LABEL[k]}</option>)}
+                  {mapsFor(specialty, p.pet?.species).map((k) => <option key={k} value={k}>{MAP_LABEL[k]}</option>)}
                 </select>
                 <label className="btn sm ghost an-file"><Icon name="image" size={14} /> Patient photo<input type="file" accept="image/*" onChange={(e) => onPhoto(e, "map")} /></label>
               </>
@@ -227,10 +227,12 @@ function ProcedureSheet({ proc, p }: { proc: Procedure; p: Patient }) {
                 {products.map((x) => <option key={x.id} value={x.id}>{x.name}</option>)}
               </select>
               <Stepper value={dose} unit={product.unit} step={product.step} onChange={setDose} label="Dose per point" />
-              <label className="an-switch">
-                <span className="switch"><input type="checkbox" role="switch" checked={mirror} onChange={(e) => setMirror(e.target.checked)} /><span /></span>
-                Mirror
-              </label>
+              {map && mirrors(map.kind) && (
+                <label className="an-switch">
+                  <span className="switch"><input type="checkbox" role="switch" checked={mirror} onChange={(e) => setMirror(e.target.checked)} /><span /></span>
+                  Mirror
+                </label>
+              )}
               <button className="btn sm ghost" onClick={undo} disabled={!proc.points.length} aria-label="Undo last point" title="Undo last point"><Icon name="back" size={14} /></button>
             </div>
           )}
@@ -243,7 +245,7 @@ function ProcedureSheet({ proc, p }: { proc: Procedure; p: Patient }) {
               {regionList(map.kind).map((r, i) => <option key={r.name + i} value={i}>{r.name}</option>)}
             </select>
           )}
-          {!locked && <p className="tiny muted an-hint">Tap the map to place a point{mirror ? " and its mirror on the other side" : ""}. Tap a point to select it.</p>}
+          {!locked && <p className="tiny muted an-hint">Tap the map to place a point{mirror && map && mirrors(map.kind) ? " and its mirror on the other side" : ""}. Tap a point to select it.</p>}
         </div>
 
         <div className="an-side">
