@@ -1,4 +1,4 @@
-export type SpecialtyId = "primary-care" | "dermatology" | "med-spa" | "functional-medicine" | "veterinary" | "surgery-center" | "spine-ortho";
+export type SpecialtyId = "primary-care" | "dermatology" | "med-spa" | "functional-medicine" | "veterinary" | "surgery-center" | "spine-ortho" | "dental";
 export type PracticeKind = "insurance" | "cash" | "vet";
 
 export type Channel = "sms" | "whatsapp" | "email" | "call" | "voicemail" | "portal" | "chat" | "instagram" | "note";
@@ -465,6 +465,8 @@ export interface PracticeData {
   stockUse?: StockUse[];
   /** Injection and treatment procedures charted on an anatomy map (see procedures.ts). */
   procedures?: Procedure[];
+  /** Dental tooth charts and treatment plans by patient id (dental.ts). Absent until someone charts. */
+  dental?: Record<string, import("./dental").DentalChart>;
   faxes?: Fax[];
   referrals?: Referral[];
   team?: StaffMember[];

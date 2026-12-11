@@ -19,8 +19,10 @@ import { PayerMark } from "@/components/PayerMark";
 import { BrandIcon, BrandName } from "@/components/BrandIcon";
 import { PatientProcedures } from "@/components/Procedures";
 import { hasProcedures } from "@/lib/procedures";
+import { ToothChart } from "@/components/ToothChart";
+import { chartFor } from "@/lib/dental";
 
-type Tab = "overview" | "timeline" | "chart" | "procedures" | "care" | "billing" | "orders";
+type Tab = "overview" | "teeth" | "timeline" | "chart" | "procedures" | "care" | "billing" | "orders";
 
 export default function PatientPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = use(params);
@@ -32,7 +34,7 @@ export default function PatientPage({ params }: { params: Promise<{ id: string }
   // Keep the open tab in the address, so Back and shared links return to the same place.
   useEffect(() => {
     const t = new URLSearchParams(window.location.search).get("tab") as Tab | null;
-    if (t && ["overview", "timeline", "chart", "procedures", "care", "billing", "orders"].includes(t)) setTabState(t);
+    if (t && ["overview", "teeth", "timeline", "chart", "procedures", "care", "billing", "orders"].includes(t)) setTabState(t);
   }, []);
   const setTab = (t: Tab) => {
     setTabState(t);
@@ -163,10 +165,10 @@ export default function PatientPage({ params }: { params: Promise<{ id: string }
       </aside>}
       <div className="pt-main stack s16">
       <div className="tabs" role="tablist" aria-label="Record">
-        {(["overview", "timeline", "chart", ...(showProc ? ["procedures"] : []), "care", "billing", "orders"] as Tab[]).map((t) => (
+        {(["overview", ...(specialty === "dental" ? ["teeth"] : []), "timeline", "chart", ...(showProc ? ["procedures"] : []), "care", "billing", "orders"] as Tab[]).map((t) => (
           <button key={t} role="tab" aria-selected={tab === t} className={tab === t ? "on" : ""} onClick={() => setTab(t)}>
-            {t === "overview" ? "Overview" : t === "timeline" ? "Timeline" : t === "chart" ? "Chart & notes" : t === "procedures" ? "Procedures" : t === "care" ? "Care" : t === "billing" ? (cfg.kind === "insurance" ? "Claims & payments" : "Payments") : "Rx & orders"}
-            {t !== "overview" && <span className="tab-n">{t === "timeline" ? events.length : t === "chart" ? p.notes.length : t === "procedures" ? procs.length : t === "care" ? (data.carePlans?.some((c) => c.patientId === p.id) ? 1 : 0) + (data.journals ?? []).filter((j) => j.patientId === p.id).length + (data.imaging ?? []).filter((x) => x.patientId === p.id).length + (data.referrals ?? []).filter((x) => x.patientId === p.id).length : t === "billing" ? claims.length + pays.length : rxs.length + orders.length}</span>}
+            {t === "overview" ? "Overview" : t === "teeth" ? "Tooth chart" : t === "timeline" ? "Timeline" : t === "chart" ? "Chart & notes" : t === "procedures" ? "Procedures" : t === "care" ? "Care" : t === "billing" ? (cfg.kind === "insurance" ? "Claims & payments" : "Payments") : "Rx & orders"}
+            {t !== "overview" && <span className="tab-n">{t === "teeth" ? chartFor(data, p).plan.filter((x) => x.status !== "done").length : t === "timeline" ? events.length : t === "chart" ? p.notes.length : t === "procedures" ? procs.length : t === "care" ? (data.carePlans?.some((c) => c.patientId === p.id) ? 1 : 0) + (data.journals ?? []).filter((j) => j.patientId === p.id).length + (data.imaging ?? []).filter((x) => x.patientId === p.id).length + (data.referrals ?? []).filter((x) => x.patientId === p.id).length : t === "billing" ? claims.length + pays.length : rxs.length + orders.length}</span>}
           </button>
         ))}
       </div>
@@ -249,6 +251,7 @@ export default function PatientPage({ params }: { params: Promise<{ id: string }
         </div>
       )}
 
+      {tab === "teeth" && specialty === "dental" && <ToothChart p={p} />}
       {tab === "procedures" && showProc && <PatientProcedures p={p} />}
 
       {tab === "care" && <PatientCare p={p} />}

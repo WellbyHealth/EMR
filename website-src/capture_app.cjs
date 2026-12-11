@@ -6,7 +6,8 @@ const { chromium } = require('playwright');
 const B = process.env.ARIYA_APP || 'http://localhost:3100';
 const OUT = '/tmp/ariya-cap';
 const SKIP = (process.env.SKIP || '').split(',');  // screens to leave out, e.g. SKIP=imaging,video
-const SPEC = process.env.SPEC || '';  // practice type to capture (e.g. dermatology); its files are named <screen>--<type>
+const SPEC = process.env.SPEC || '';
+const DARK = !!process.env.DARK;  // dark mode captures are named <screen>--<type>~dark  // practice type to capture (e.g. dermatology); its files are named <screen>--<type>
 require('fs').mkdirSync(OUT, { recursive: true });
 const sizes = {d:[1512,956,3], t:[1376,1008,3], m:[402,812,3], i:[1600,874,2.8], s:[1600,874,3.2], h:[1512,956,4]};  // h: 4x desktop capture for the home module tour  // device screen minus the menu or status bar capture_app.py draws
 const shots = {
@@ -39,8 +40,25 @@ const shots = {
   payouts:['/payouts?specialty=spine-ortho', async p => { await p.waitForTimeout(600); }],
   paystmt:['/payouts?specialty=spine-ortho&tab=statements', async p => { await p.waitForTimeout(500); if (p.viewportSize().width < 500) return; const r = p.locator('tr.sub').first(); if (await r.count()) { await r.click(); await p.waitForTimeout(700); } }],
   paysplit:['/payouts?specialty=spine-ortho&tab=contracts', async p => { await p.waitForTimeout(500); }],
+  // Specialty pages (Dec 11): each specialty's own screen from its sample practice. Run with SPEC=<practice type>, and DARK=1 for dark mode.
+  tooth:['/patients', async p => { const h = await openPatient(p, 'teeth', '.dt-arches'); if (h) await p.evaluate(() => window.scrollTo(0, 0)); }],
+  procmap:['/patients', async p => { await openPatient(p, 'procedures', '.an-sheet'); await p.evaluate(() => { const e = document.querySelector('.an-sheet'); if (e) window.scrollTo(0, window.scrollY + e.getBoundingClientRect().top - 175); }); await p.waitForTimeout(400); }],
+  compare:['/patients', async p => { await openPatient(p, 'procedures', '.an-li'); const li = p.locator('.an-li', {hasText:/forehead/i}); if (await li.count()) { await li.first().click(); await p.waitForTimeout(700); } const s = p.getByRole('button', {name:'Slider'}); if (await s.count()) { await s.first().click(); await p.waitForTimeout(500); } await p.evaluate(() => { const e = [...document.querySelectorAll('.an-sh')].find(x => /Before and after/.test(x.textContent)); if (e) window.scrollTo(0, window.scrollY + e.getBoundingClientRect().top - 220); }); await p.waitForTimeout(400); }],
+  procback:['/patients', async p => { await openPatient(p, 'procedures', '.an-sheet', /facet/i); await p.evaluate(() => { const e = document.querySelector('.an-sheet'); if (e) window.scrollTo(0, window.scrollY + e.getBoundingClientRect().top - 175); }); await p.waitForTimeout(400); }],
+  labreview:['/results', async p => { const b = p.getByRole('button', {name:'Review'}).first(); if (await b.count()) { await b.click(); await p.waitForTimeout(900); } }],
+  pets:['/patients'],
+  auths:['/rcm', async p => { const b = p.getByRole('button', {name:/^Prior auth$/}).first(); if (await b.count()) { await b.click(); await p.waitForTimeout(600); } }],
   members:['/rcm?specialty=med-spa', async p => { const b = p.getByRole('button',{name:/^Memberships/}).first(); if (await b.count()) { await b.click(); await p.waitForTimeout(700); } }],
 };
+// Opens the first patient record whose tab shows sel (a dental tooth chart, a procedure sheet). Returns its href.
+async function openPatient(p, tab, sel, want) {
+  const hrefs = await p.$$eval('a[href^="/patients/pt"]', as => [...new Set(as.map(a => a.getAttribute('href').split('?')[0]))]);
+  if (!hrefs.length) return null;
+  const go = async h => { await p.goto(`${B}${h}?specialty=${SPEC}&tab=${tab}`, {waitUntil:'networkidle'}); await p.waitForTimeout(700); return (await p.locator(sel).count()) && (!want || want.test(await p.locator(sel).first().innerText())) ? h : null; };
+  hrefs.sort((x, y) => +x.replace(/\D/g, '') - +y.replace(/\D/g, ''));  // record order: the sample procedures sit on the first adults
+  for (const h of hrefs.slice(0, 40)) if (await go(h)) return h;
+  return null;
+}
 // Capture mode: the site says Arrow is live, so hide the prototype's demo labels (the Demo pill, "Demo AI" tags, the sample-data footer).
 const hideDemo = p => p.evaluate(() => {
   document.querySelectorAll('.pv-bar, .pv-note, .demo-pill, .side .foot > span[title^="Prototype"], .side .foot > a[href="/settings"]').forEach(e => e.style.display = 'none');
@@ -53,7 +71,7 @@ const only = process.argv[2] && process.argv[2] !== 'all' ? process.argv[2] : nu
   const b = await chromium.launch();
   for (const [k,[w,h,s]] of Object.entries(sizes)) {
     if (kinds && !kinds.includes(k)) continue;
-    const ctx = await b.newContext({ viewport:{width:w,height:h}, deviceScaleFactor:s, hasTouch: k==='m', isMobile: k==='m' });
+    const ctx = await b.newContext({ viewport:{width:w,height:h}, deviceScaleFactor:s, hasTouch: k==='m', isMobile: k==='m', colorScheme: DARK ? 'dark' : 'light' });
     const p = await ctx.newPage();
     await p.clock.setFixedTime(new Date('2026-12-03T10:00:00'));  // the demo day is Dec 3; capture it mid-morning
     for (const [name,[path,act]] of Object.entries(shots)) {
@@ -63,7 +81,7 @@ const only = process.argv[2] && process.argv[2] !== 'all' ? process.argv[2] : nu
       // The app now opens on the surgery center, so name the practice type every time: site shots stay on primary care unless SPEC says otherwise.
       const spec = name==='surgery' || path.includes('specialty=') ? '' : (path.includes('?')?'&':'?')+'specialty='+(SPEC||'primary-care');
       try { await p.goto(B+path+spec,{waitUntil:'networkidle'}); await p.waitForTimeout(800); if (act) await act(p); await hideDemo(p);
-        await p.screenshot({path:`${OUT}/${name}${SPEC?'--'+SPEC:''}-${k}.png`}); } catch(e){ console.log('err',name,k,e.message.slice(0,120)); }
+        await p.screenshot({path:`${OUT}/${name}${SPEC?'--'+SPEC:''}${DARK?'~dark':''}-${k}.png`}); } catch(e){ console.log('err',name,k,e.message.slice(0,120)); }
     }
     await ctx.close();
   }

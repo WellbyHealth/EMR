@@ -7,7 +7,7 @@ Screens hold fictional sample data only."""
 import html
 from brand import word_svg
 import practices
-from devices import land
+from devices import duo, has_shot, land
 import lp
 
 E = html.escape
@@ -221,9 +221,12 @@ def section(s):
         on = i == 0
         tabs += (f'<button type="button" role="tab" class="sj-tab" style="--o:{2*i}" id="{tid}" aria-controls="{pid}" aria-selected="{"true" if on else "false"}"{"" if on else " tabindex=-1"}>'
                  f'<span class="sj-n">0{i+1}</span><span class="sj-tx"><span class="sj-tt">{E(j["t"])}</span><span class="sj-mod">{_ic(ic)}{E(lbl)}</span></span></button>')
+        if j.get("shot") and has_shot(j["shot"], "web"):  # a real capture from the app's sample practice (dental tooth chart)
+            stage = f'<div class="sj-stage sj-real">{land(d.get("land", 0) + i)}<div class="sj-shot">{duo(j["shot"], "web", "(max-width: 900px) 92vw, 720px", j["alt"])}</div></div>'
+        else:
+            stage = f'<div class="sj-stage">{land(d.get("land", 0) + i)}<div class="sj-frame" role="img" aria-label="{E(j["alt"])}">{screen(j["ui"], d["practice"], d["kind"], d.get("words", {}))}</div></div>'
         panels += (f'<div class="sj-p" style="--o:{2*i+1}" role="tabpanel" id="{pid}" aria-labelledby="{tid}"{"" if on else " hidden"}>'
-                   f'<p class="sj-copy">{E(j["p"])}</p>'
-                   f'<div class="sj-stage">{land(d.get("land", 0) + i)}<div class="sj-frame" role="img" aria-label="{E(j["alt"])}">{screen(j["ui"], d["practice"], d["kind"], d.get("words", {}))}</div></div>'
+                   f'<p class="sj-copy">{E(j["p"])}</p>{stage}'
                    f'<p class="sj-go"><a href="{href}">Explore {E(lbl)}{lp.ARROW}</a></p></div>')
     return (f'<section class="sx-sec sj" data-sj><div class="sj-head"><p class="sj-eye">{E(s["name"])} workflows</p>'
             f'<h2>{E(d.get("h2") or f"Three things {short} practices do in Arrow every day")}</h2></div>'
@@ -311,7 +314,7 @@ JOBS["med-spa"] = dict(
 JOBS["dental"] = dict(
     short="dental", practice="Harbor Dental", kind="Dental", land=1,
     jobs=[
-        dict(t="Treatment plans in phases, with the patient's share up front.", mod="charting",
+        dict(t="Treatment plans in phases, with the patient's share up front.", mod="charting", shot="tooth--dental",
              p="Chart the findings on the tooth chart, group the work into phases and Arrow prices each line against the patient's plan: what insurance is estimated to pay, what is left for the patient and what the remaining annual maximum covers. Send the plan to sign, with a financing option on the larger phase.",
              alt="A dental treatment plan in Arrow: a tooth chart with planned work, two phases with insurance estimates and the patient's share",
              ui=dict(nav="patients", crumb="Marcus Ellison's chart", title="Treatment plan", sub="2 phases",

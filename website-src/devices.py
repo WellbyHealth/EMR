@@ -11,7 +11,7 @@ from html import escape as E
 # capture viewport and the widths written to /img/app/<name>-<kind>-<w>.webp
 # composited image size and the widths written to /img/app/<name>-<kind>-<w>.webp
 # Bump when the app screens are recaptured: images are cached for a week, so new captures need new URLs.
-SHOTS_V = "20261211c"
+SHOTS_V = "20261211s"
 KIND = {"d": (3664, 2245, (1600, 960)), "t": (2936, 2249, (1200, 720)), "m": (1318, 2717, (900, 600, 390)),
         "i": (4718, 3976, (1400, 900)), "s": (5357, 4115, (1400, 900)),
         "web": (3024, 1912, (2400, 1600, 960)), "mob": (1206, 2436, (900, 600, 390)),
@@ -136,3 +136,20 @@ def land(name, sizes="(max-width: 900px) 100vw, 1200px", eager=False):
     big = f", /img/land/{name}-2400.webp 2400w" if os.path.exists(os.path.join(_IMG, "..", "land", f"{name}-2400.webp")) else ""
     return (f'<img class="ph-bg" src="/img/land/{name}-960.webp" srcset="/img/land/{name}-960.webp 960w, /img/land/{name}-1800.webp 1800w{big}" '
             f'sizes="{sizes}" width="1800" height="1237" alt="" {load} decoding="async">')
+
+def has_shot(name, kind="d"):
+    """True when capture_app.py has written this capture (e.g. tooth--dental) for this kind."""
+    fk = FILE_KIND.get(kind, kind)
+    return os.path.exists(os.path.join(_IMG, f"{name}-{fk}-{KIND[kind][2][0]}.webp"))
+
+def duo(name, kind, sizes, alt, eager=False):
+    """A capture in light mode, switching to its dark capture (<name>~dark) when the visitor's device is in dark mode.
+    kind "d" is the MacBook Pro, "m" the iPhone, "web" the screen on its own."""
+    w, h, ws = KIND[kind]
+    fk = FILE_KIND.get(kind, kind)
+    src = lambda n: ", ".join(f"/img/app/{n}-{fk}-{x}.webp?v={SHOTS_V} {x}w" for x in ws)
+    dark = f'<source media="(prefers-color-scheme: dark)" srcset="{src(name + "~dark")}" sizes="{sizes}">' if has_shot(name + "~dark", kind) else ""
+    load = 'fetchpriority="high"' if eager else 'loading="lazy"'
+    dev = f" on {DEVICE[kind]}" if kind in DEVICE else ""
+    return (f'<picture>{dark}<img src="/img/app/{name}-{fk}-{ws[0]}.webp?v={SHOTS_V}" srcset="{src(name)}" sizes="{sizes}" '
+            f'width="{w}" height="{h}" alt="Arrow{dev}: {E(alt)}" {load} decoding="async"></picture>')

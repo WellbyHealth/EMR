@@ -63,6 +63,9 @@ const LAB_SEEDS: Record<SpecialtyId, LabSeed[]> = {
     { test: "PT/INR", lines: [L("INR", "1.0", "0.8-1.2")] },
     { test: "MRSA nasal screen", lines: [] },
   ],
+  dental: [
+    { test: "Salivary caries risk test", lines: [L("S. mutans", "High", "Low"), L("Saliva pH", "6.1", "6.5-7.5", "L")] },
+  ],
 };
 
 /** Medications that match the problem list, so the chart tells one consistent story. */
@@ -314,7 +317,7 @@ export function generate(specialty: SpecialtyId): PracticeData {
   }
   if (upcomingToday[1] && !asc) upcomingToday[1].patientId = "pt1";
   if (upcomingToday[2] && !asc) { upcomingToday[2].patientId = "pt6"; upcomingToday[2].source = "Partner AI assistant"; }
-  const HERO: Record<SpecialtyId, RegExp> = { "primary-care": /diabetes|hypertension/i, dermatology: /acne|rosacea/i, "med-spa": /glabellar|photodamage/i, "functional-medicine": /iron|vitamin d|fatigue/i, veterinary: /otitis|atopic/i, "surgery-center": /nuclear cataract, right|diabetes|hypertension/i, "spine-ortho": /stenosis|hypertension/i };
+  const HERO: Record<SpecialtyId, RegExp> = { "primary-care": /diabetes|hypertension/i, dermatology: /acne|rosacea/i, "med-spa": /glabellar|photodamage/i, "functional-medicine": /iron|vitamin d|fatigue/i, veterinary: /otitis|atopic/i, "surgery-center": /nuclear cataract, right|diabetes|hypertension/i, "spine-ortho": /stenosis|hypertension/i, dental: /caries|periodontitis/i };
   const hero = patients.find((x) => x.id === "pt5");
   if (hero) {
     hero.problems = cfg.diagnoses.filter((d) => HERO[specialty].test(d.label)).slice(0, 3);
