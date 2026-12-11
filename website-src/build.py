@@ -757,6 +757,22 @@ def spec_art(s):
             f'<img src="{src}-1200.webp" srcset="{src}-800.webp 800w, {src}-1200.webp 1200w, {src}-2000.webp 2000w" '
             f'sizes="(max-width: 900px) 92vw, 620px" width="1200" height="960" alt="{E(a["alt"])}" fetchpriority="high" decoding="async"></div>')
 
+def spec_visual(s):
+    """The hero picture when there is no FLORA art: the specialty's own Arrow screen (spec_shots.py)."""
+    import spec_shots as ss, jobs
+    from devices import duo, has_shot
+    slug = s["slug"]
+    if slug in ss.APP:
+        spec, name, alt = ss.APP[slug]
+        if has_shot(f"{name}--{spec}"):
+            return f'<div class="sx-dev">{duo(f"{name}--{spec}", "d", "(max-width: 900px) 94vw, 640px", alt, eager=True)}</div>'
+    d = jobs.JOBS.get(slug)
+    if not d:
+        return ""
+    j = d["jobs"][ss.DRAWN.get(slug, 0)]
+    return (f'<link rel="stylesheet" href="/assets/jobs.css?v={V("jobs.css")}"><div class="sj-stage sx-drawn">{land(SPECIALTIES.index(s), eager=True)}'
+            f'<div class="sj-frame" role="img" aria-label="{E(j["alt"])}">{jobs.screen(j["ui"], d["practice"], d["kind"], d.get("words", {}))}</div></div>')
+
 def specialty(s):
     rel = [x for x in SPECIALTIES if x["group"] == s["group"] and x is not s]
     cats = ["ehr", "rcm", "crm", "dispensing", "finance", "ai-assistant"]
@@ -777,11 +793,15 @@ def specialty(s):
               f'<div class="sx-rm"><div class="sx-rmc"><p class="sx-rmh">{lp.tag("Available now", "ok")}<span>Today</span></p><ul>{li(now, "ok")}</ul></div>'
               f'<div class="sx-rmc"><p class="sx-rmh">{lp.tag("Planned", "ink")}<span>Next</span></p><ul>{li(nxt, "ink")}</ul></div></div></section>')
     h1 = s.get("h1") or f'{s["name"]} EHR and practice software'
-    art = spec_art(s)
+    import spec_shots as ss
+    art = spec_art(s) or spec_visual(s)
     if art:
         # Split hero (Dec 11, Yaniv): plain headline, one paragraph, two buttons and one calm FLORA illustration of the
         # specialty's room. The app screens live in the workflow tabs right below, so the hero carries no screenshot.
-        a = SPEC_ART[s["slug"]]
+        a = SPEC_ART.get(s["slug"]) if spec_art(s) else None
+        if not a:
+            h, sub = ss.HERO[s["slug"]]
+            a = {"h1": h, "sub": sub}
         hero = (f'<section class="sx-hero sx-split"><div class="sx-hc">'
                 f'<p class="sx-eye"><a href="/specialties">Specialties</a><span>/</span>{E(s["group"])}</p>'
                 f'<h1 class="sx-h1">{" ".join(f'<span class="sx-l">{E(x)}</span>' for x in a["h1"].split(". ") if x).replace("</span> <span", ".</span> <span")}</h1><p class="sx-sub">{E(a["sub"])}</p>'

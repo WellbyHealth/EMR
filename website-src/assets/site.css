@@ -6095,3 +6095,9 @@ html.vha .vh-p{display:block}
 .hmj .hm-play{scale:calc(1 / (1 + (var(--zk,1) - 1) * var(--za,0)))}
 @media (max-width:560px){.hm-play{min-height:44px;font-size:14px;padding:0 16px 0 14px}.hm-play small{display:none}}
 @media (prefers-reduced-motion:reduce){.hm-v,.hm-v.on,.hm-play{transition:none}}
+/* Specialty heroes with the specialty's own Arrow screen (spec_shots.py, Dec 11) */
+.sx-split .sx-dev{position:relative;margin-right:-40px}
+.sx-split .sx-dev img{display:block;width:100%;height:auto}
+.sx-split .sx-drawn{border-radius:28px;padding:36px 0 0 36px;aspect-ratio:5/4;box-shadow:0 0 0 1px rgba(26,32,53,.06)}
+.sx-split .sx-drawn .sj-frame{height:100%}
+@media (max-width:900px){.sx-split .sx-dev{margin-right:0}.sx-split .sx-drawn{border-radius:22px;padding:18px 0 0 18px;aspect-ratio:auto}}
