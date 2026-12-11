@@ -215,15 +215,23 @@ export function addExtras(d: PracticeData): PracticeData {
 
   // Faxes and referrals.
   if (!d.faxes) {
+    const spine = d.specialty === "spine-ortho";
     const docs = isVet
       ? [["Riverside Animal ER", "Emergency visit summary"], ["IDEXX Reference Labs", "Lab report"], ["Pawsome Boarding", "Vaccine record request"]]
+      : spine
+      ? [["Lenox Hill Radiology", "MRI report"], ["Dr. Robert Hale, Family Medicine", "Referral letter"], ["Aetna Open Access", "Prior authorization decision"], ["Workers' comp carrier", "Records request"], ["Hudson Physical Therapy", "Progress note"]]
       : [["Mercy Hospital", "Discharge summary"], ["Dr. Linda Park, Cardiology", "Consult note"], ["CVS Pharmacy #4471", "Prior authorization request"], ["Blue Cross PPO", "Records request"], ["Valley Imaging Center", "Imaging report"]];
     d.faxes = docs.map(([from, docType], i): Fax => {
       const p = pts[(i * 5 + 1) % pts.length];
       return {
         id: `FX-${720 + i}`, from, fromNumber: `(555) ${int(200, 899)}-${int(1000, 9999)}`, pages: int(1, 9), receivedAt: iso(Math.min(new Date(at(i < 3 ? 0 : 1, 8 + i * 2, 15)).getTime(), Date.now() - (3 - Math.min(i, 2)) * 40 * 60000)),
         docType, patientId: i === docs.length - 1 && !isVet ? undefined : p.id, status: i < 3 ? "new" : "filed", dir: "in",
-        summary: docType === "Discharge summary" ? `Admitted 3 days for community-acquired pneumonia. Discharged on amoxicillin-clavulanate. Follow-up with primary care within 7 days.`
+        summary: docType === "MRI report" ? "Lumbar MRI: L4-5 disc herniation with moderate central stenosis and right L5 nerve root contact. No fracture."
+          : docType === "Referral letter" ? "Six weeks of right leg pain despite PT and NSAIDs. Asking for a spine surgery consult."
+          : docType === "Prior authorization decision" ? "L4-5 transforaminal epidural steroid injection approved. Valid for 60 days, one level."
+          : docType === "Progress note" ? "8 of 12 PT visits done. Back pain down from 7 to 4. Still limited sitting more than 30 minutes."
+          : docType === "Records request" && spine ? "Carrier requests the op note and last 2 visit notes for a claim review."
+          : docType === "Discharge summary" ? `Admitted 3 days for community-acquired pneumonia. Discharged on amoxicillin-clavulanate. Follow-up with primary care within 7 days.`
           : docType === "Consult note" ? "Echo shows preserved EF 60%. Recommends continuing current BP medicines and a lipid recheck in 3 months."
           : docType === "Prior authorization request" ? "Pharmacy asks for prior authorization for a GLP-1 refill. Needs last A1c and BMI."
           : docType === "Records request" ? "Payer requests the last 2 visit notes for a claim review. No patient named on the cover sheet."
@@ -237,6 +245,7 @@ export function addExtras(d: PracticeData): PracticeData {
     const outTo = isVet
       ? [["Animal Specialty Center", "Cardiology"], ["Veterinary Dermatology Clinic", "Dermatology"]]
       : d.specialty === "surgery-center" ? [["Retina Associates", "Retina"]]
+      : d.specialty === "spine-ortho" ? [["Lenox Hill Radiology", "MRI"], ["Manhattan Pain Management", "Pain management"], ["Hudson Physical Therapy", "Physical therapy"], ["Midtown Neurology", "EMG and nerve study"]]
       : [["Dr. Linda Park, Cardiology", "Cardiology"], ["Lakeside Endocrinology", "Endocrinology"], ["Northside Physical Therapy", "Physical therapy"], ["Valley Gastroenterology", "Gastroenterology"]];
     const statuses: Referral["status"][] = ["sent", "scheduled", "seen", "draft"];
     d.referrals = [
@@ -247,11 +256,11 @@ export function addExtras(d: PracticeData): PracticeData {
         if (st !== "draft") hist.push({ at: at(14 - i * 3, 11, 20), text: `Sent by fax to ${party} with the last note, problem list and medicines` });
         if (st === "scheduled" || st === "seen") hist.push({ at: at(9 - i, 9), text: `${party} booked the visit` });
         if (st === "seen") hist.push({ at: at(2, 16), text: "Consult note received and filed to the chart" });
-        return { id: `REF-${530 + i}`, patientId: p.id, dir: "out", party, specialty, reason: specialty === "Cardiology" ? "Palpitations and abnormal ECG" : specialty === "Endocrinology" ? "A1c above goal on two medicines" : specialty === "Physical therapy" ? "Low back pain, 6 weeks" : `Evaluation by ${specialty.toLowerCase()}`, status: st, at: hist[0].at, via: "fax", urgency: i === 0 ? "urgent" : "routine", history: hist };
+        return { id: `REF-${530 + i}`, patientId: p.id, dir: "out", party, specialty, reason: specialty === "MRI" ? "Lumbar MRI before surgical consult" : specialty === "Pain management" ? "L4-5 epidural steroid injection" : specialty === "EMG and nerve study" ? "Right leg numbness, rule out radiculopathy" : specialty === "Physical therapy" && d.specialty === "spine-ortho" ? "Post-op rehab after L4-5 microdiscectomy" : specialty === "Cardiology" ? "Palpitations and abnormal ECG" : specialty === "Endocrinology" ? "A1c above goal on two medicines" : specialty === "Physical therapy" ? "Low back pain, 6 weeks" : `Evaluation by ${specialty.toLowerCase()}`, status: st, at: hist[0].at, via: "fax", urgency: i === 0 ? "urgent" : "routine", history: hist };
       }),
       ...[0, 1].map((i): Referral => {
         const p = pts[(i * 6 + 7) % pts.length];
-        return { id: `REF-${560 + i}`, patientId: p.id, dir: "in", party: i ? "Maple Urgent Care" : "Dr. Robert Hale, Family Medicine", specialty: d.specialty === "surgery-center" ? "Cataract evaluation" : "New patient", reason: i ? "Follow-up after urgent care visit" : "Establish care, moving to the area", status: i ? "booked" : "received", at: at(i + 1, 10), via: "fax", urgency: "routine", history: [{ at: at(i + 1, 10), text: "Referral received by fax and matched to the patient" }, ...(i ? [{ at: at(0, 9), text: "Visit booked" }] : [])] };
+        return { id: `REF-${560 + i}`, patientId: p.id, dir: "in", party: i ? (d.specialty === "spine-ortho" ? "Midtown Urgent Care" : "Maple Urgent Care") : "Dr. Robert Hale, Family Medicine", specialty: d.specialty === "surgery-center" ? "Cataract evaluation" : d.specialty === "spine-ortho" ? (i ? "Orthopedic consult" : "Spine surgery consult") : "New patient", reason: d.specialty === "spine-ortho" ? (i ? "Knee injury at work, MRI shows meniscus tear" : "Lumbar stenosis, failed 6 weeks of PT") : i ? "Follow-up after urgent care visit" : "Establish care, moving to the area", status: i ? "booked" : "received", at: at(i + 1, 10), via: "fax", urgency: "routine", history: [{ at: at(i + 1, 10), text: "Referral received by fax and matched to the patient" }, ...(i ? [{ at: at(0, 9), text: "Visit booked" }] : [])] };
       }),
     ];
   }

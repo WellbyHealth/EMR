@@ -1679,7 +1679,8 @@ img.cc-mark { background: none }
 
 /* Payer logos (PayerMark) and card acceptance marks: official files, resized only */
 .payer-mark { display: inline-flex; align-items: center; gap: 6px; vertical-align: middle; line-height: 1 }
-.payer-mark picture, .payer-mark img { display: block }
+.payer-mark { flex-wrap: wrap; row-gap: 2px; max-width: 100% }
+.payer-mark picture, .payer-mark img { display: block; flex: none }
 .payer-plan { font-size: .92em; color: var(--mute) }
 @media (prefers-color-scheme: dark) { .payer-chip picture { background: #fff; border-radius: 4px; padding: 2px 4px } }
 .card-marks { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 12px }
