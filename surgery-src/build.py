@@ -226,7 +226,6 @@ NEXT = [
     ("After surgery", "Recovery and outcomes", "Patient-reported outcomes and recovery check-ins by text, linked back to the procedure that started them."),
     ("The business", "Surgeon scorecards", "Case time, cost per case, complications and readmissions by surgeon and procedure, side by side."),
     ("The business", "Underpayment reports", "What each payer pays per CPT code, tracked over time, with short payments gathered into one report per payer."),
-    ("The business", "Bundled and value-based contracts", "Episode prices per procedure, with each case's real cost and outcome tracked against the bundle."),
 ]
 
 def coming():
