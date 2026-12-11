@@ -701,7 +701,7 @@ dict(
         ("The visit", [
             ("Exam notes", "The note drafts from the exam, with vaccines and charges to confirm.", "visit", "an otitis exam with the drafted note, vaccines and charges to confirm"),
             ("Pet chart", "History, cytology, medicines and the plan on one record.", "chart", "a cat's chart with ear cytology results to confirm"),
-            ("Reminders", "Booking, intake and day-before reminders sent by text and email.", "reminders", "the reminder sequence with a preview of each text"),
+            ("Vaccine sites", "Each vaccine and injection placed on the dog or cat, with the dose and lot taken from inventory.", "procvax", "a cat's rabies and FVRCP vaccines charted on the right hind and fore limbs, with the lot for each"),
         ]),
         ("Getting paid", [
             ("Payments", "Card on file, text-to-pay, wellness plans and balances.", "rcm", "payments with wellness plans and balances"),
@@ -794,7 +794,7 @@ dict(
         ("The patient", [
             ("Patient chart", "Cataract history, drops and the plan on one record.", "chart", "a cataract patient's chart with post-op drops to confirm"),
             ("Post-op inbox", "Calls and texts after surgery, with pain and blurred vision sent to a nurse first.", "inbox", "the inbox with an urgent post-op pain call routed to nursing"),
-            ("Results", "Biometry and imaging read and acted on, abnormal first.", "results", "results with optical biometry to review"),
+            ("Injection charting", "Intravitreal and eyelid injections placed on the eye, with the drug, dose and lot.", "procivt", "bevacizumab charted in both eyes at the inferotemporal pars plana, with the syringes from inventory"),
         ]),
         ("Getting paid", [
             ("Claims", "Medicare and commercial claims checked before they go out, with a fix for every denial.", "rcm", "eye surgery claims with Medicare Part B and a denial with its fix"),

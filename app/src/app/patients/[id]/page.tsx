@@ -58,7 +58,7 @@ export default function PatientPage({ params }: { params: Promise<{ id: string }
   const rxs = data.prescriptions.filter((x) => x.patientId === p.id);
   const orders = data.orders.filter((x) => x.patientId === p.id);
   const contactName = p.pet ? p.pet.owner : p.name;
-  const showProc = !p.pet && hasProcedures(specialty);
+  const showProc = hasProcedures(specialty);
   const procs = (data.procedures ?? []).filter((x) => x.patientId === p.id);
 
   type Ev = { at: string; icon: string; color: string; title: string; sub: string; href?: string; ai?: boolean; kind: "visits" | "messages" | "billing" | "rx" };

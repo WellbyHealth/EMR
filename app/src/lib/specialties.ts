@@ -462,6 +462,7 @@ export const SPECIALTIES: Record<SpecialtyId, SpecialtyConfig> = {
       { code: "H40.1131", label: "Primary open-angle glaucoma, both eyes, mild" },
       { code: "H02.834", label: "Dermatochalasis of left upper eyelid" },
       { code: "H11.001", label: "Pterygium of right eye" },
+      { code: "H35.3211", label: "Exudative age-related macular degeneration, right eye, with active CNV" },
       { code: "E11.9", label: "Type 2 diabetes without complications" },
       { code: "I10", label: "Essential hypertension" },
     ],

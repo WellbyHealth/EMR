@@ -38,7 +38,7 @@
 .an-file:focus-within { outline: 2px solid var(--act); outline-offset: 2px }
 
 .an-tools { display: flex; align-items: center; gap: 10px; flex-wrap: wrap }
-.an-tools select.in { flex: 1 1 200px; width: auto; min-height: var(--ctl-h-sm); padding-block: 4px }
+.an-tools select.in { flex: 1 1 150px; min-width: 0; width: auto; min-height: var(--ctl-h-sm); padding-block: 4px }
 .an-switch { display: inline-flex; align-items: center; gap: 8px; font-weight: 500; min-height: var(--ctl-h-sm); cursor: pointer }
 .an-switch .switch input:checked + span { background: var(--hig-fill-tint) }
 
