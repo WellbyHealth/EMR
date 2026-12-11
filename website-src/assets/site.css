@@ -6080,7 +6080,7 @@ html.vha .vh-p{display:block}
    the video you can click through everything"). The product tour film sits over the module screens in the tour's window.
    Wide screens: the first stretch of the pinned scroll zooms the window up until it fills the screen (--za 0 to 1,
    --zk the scale, --zx/--zy the move to the middle), while the list and the portrait fade back; then it settles and the
-   module tour runs. Play with sound restarts it with the voiceover; at the end the window shows the modules. */
+   film holds still on its poster. Play starts it with the voiceover; at the end the window shows the modules. */
 .hm-v{position:absolute;inset:0;z-index:2;background:#F7F8FA;opacity:0;visibility:hidden;transition:opacity .45s ease,visibility 0s .45s}
 .hm-v.on{opacity:1;visibility:visible;transition:opacity .45s ease,visibility 0s}
 .hm-vid{display:block;width:100%;height:100%;object-fit:cover;background:#F7F8FA}
