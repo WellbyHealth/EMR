@@ -87,11 +87,11 @@ const shots = {
   rcm: async (p, W) => {
     // Ingrid's denied claim: Arrow finds the plan that pays first, resubmits, and the payment posts
     await p.goto(B + '/rcm?specialty=primary-care', { waitUntil: 'networkidle' }); await p.waitForTimeout(800);
-    await p.getByText('Ingrid Wojcik').first().click(); await p.waitForTimeout(800);
+    await p.getByText('Ingrid Sokol').first().click(); await p.waitForTimeout(800);
     const note = await p.locator('.drawer .card .small').first().innerText();
     await p.getByRole('button', { name: 'Apply fix and resubmit' }).click(); await p.waitForTimeout(800);
     await p.clock.setFixedTime(new Date('2026-12-10T09:20:00'));
-    await p.getByText('Ingrid Wojcik').first().click(); await p.waitForTimeout(800);
+    await p.getByText('Ingrid Sokol').first().click(); await p.waitForTimeout(800);
     await p.getByRole('button', { name: 'Simulate payment' }).click(); await p.waitForTimeout(800);
     const v = await p.locator('.drawer').evaluate(d => {
       const t = d.innerText; const img = d.querySelector('img');

@@ -27,9 +27,9 @@ export interface SpecialtyConfig {
   blockDays?: Record<string, number[]>;
 }
 
-const FIRST_F = ["Margaret", "Danielle", "Alicia", "Rosalind", "Ivy", "Nina", "Eleanor", "Grace", "Sofia", "Priya", "Hannah", "Josephine", "Leah", "Kathleen", "Aisha", "Mei-Ling", "Olivia", "Camila", "Noor", "Ruth", "Brianna", "Teresa", "Yolanda", "Deborah", "Farah", "Ingrid", "Lucia", "Tamara", "Ximena", "Gwen", "Shauna", "Adaeze", "Beatriz", "Colleen", "Renata", "Sunita", "Marisol", "Whitney", "Esther", "Heather"];
-const FIRST_M = ["Daniel", "Benjamin", "Samuel", "Jonathan", "Rajesh", "Thomas", "Leonard", "Marcus", "Elias", "Omar", "Douglas", "Kenji", "Luis", "Isaac", "Terrence", "Caleb", "Andre", "Felix", "Hugo", "Victor", "Gregory", "Patrick", "Wesley", "Arjun", "Mateo", "Russell", "Desmond", "Graham", "Tobias", "Emeka", "Rafael", "Stuart", "Kwame", "Bradley", "Ignacio", "Curtis", "Nathaniel", "Malik", "Seth", "Howard"];
-const LAST = ["Patel", "Ruiz", "Lau", "Owens", "Gutierrez", "Carter", "Chen", "Mehta", "Brooks", "Kowalski", "Diaz", "Grant", "Fairbanks", "Stone", "Park", "Alvarez", "Okafor", "Nguyen", "Rossi", "Fischer", "Cohen", "Haddad", "Silva", "Murphy", "Tanaka", "Novak", "Reyes", "Whitfield", "Bauer", "Shapiro", "Abernathy", "Lindqvist", "Marchetti", "Osei", "Pruitt", "Delgado", "Hargrove", "Iwasaki", "Jablonski", "Kaplan", "MacLeod", "Ferreira", "Nakamura", "Oyelaran", "Quintero", "Ramaswamy", "Sorensen", "Thibodeaux", "Underwood", "Vasquez", "Wojcik", "Yilmaz", "Zimmerman", "Ashworth", "Bellamy", "Castellanos", "Dunleavy", "Esposito", "Galloway", "Huang"];
+const FIRST_F = ["Margaret", "Danielle", "Alicia", "Rosalind", "Ivy", "Nina", "Eleanor", "Grace", "Sofia", "Priya", "Hannah", "Josephine", "Leah", "Kathleen", "Aisha", "Mei-Ling", "Olivia", "Camila", "Noor", "Ruth", "Brianna", "Teresa", "Yolanda", "Deborah", "Farah", "Ingrid", "Lucia", "Tamara", "Rosa", "Gwen", "Shauna", "Ada", "Beatriz", "Colleen", "Renata", "Sunita", "Marisol", "Whitney", "Esther", "Heather"];
+const FIRST_M = ["Daniel", "Benjamin", "Samuel", "Jonathan", "Rajesh", "Thomas", "Leonard", "Marcus", "Elias", "Omar", "Douglas", "Kenji", "Luis", "Isaac", "Terrence", "Caleb", "Andre", "Felix", "Hugo", "Victor", "Gregory", "Patrick", "Wesley", "Arjun", "Mateo", "Russell", "Desmond", "Graham", "Tobias", "Chidi", "Rafael", "Stuart", "Kwame", "Bradley", "Ignacio", "Curtis", "Nathaniel", "Malik", "Seth", "Howard"];
+const LAST = ["Patel", "Ruiz", "Lau", "Owens", "Gutierrez", "Carter", "Chen", "Mehta", "Brooks", "Kowalski", "Diaz", "Grant", "Fairbanks", "Stone", "Park", "Alvarez", "Okafor", "Nguyen", "Rossi", "Fischer", "Cohen", "Haddad", "Silva", "Murphy", "Tanaka", "Novak", "Reyes", "Whitfield", "Bauer", "Shapiro", "Abernathy", "Lund", "Moretti", "Osei", "Pruitt", "Delgado", "Hargrove", "Iwasaki", "Jablonski", "Kaplan", "Fraser", "Ferreira", "Nakamura", "Oyelaran", "Quintero", "Ramaswamy", "Sorensen", "Landry", "Underwood", "Vasquez", "Sokol", "Yilmaz", "Zimmerman", "Ashworth", "Bellamy", "Castro", "Dunleavy", "Esposito", "Galloway", "Huang"];
 export const NAMES = { FIRST_F, FIRST_M, LAST };
 
 const INS = ["Blue Cross PPO", "Aetna Choice", "UnitedHealthcare", "Cigna Open Access", "Medicare Part B", "Humana Gold"];
@@ -43,7 +43,7 @@ export const SPECIALTIES: Record<SpecialtyId, SpecialtyConfig> = {
     patientWord: "patient",
     providers: [
       { id: "p1", name: "Dr. Sarah Lee", role: "MD, Family medicine", color: "#3E5BD8" },
-      { id: "p2", name: "Dr. Omar Haddad", role: "DO, Internal medicine", color: "#8B6FE0" },
+      { id: "p2", name: "Dr. Robert Milstone", role: "DO, Internal medicine", color: "#8B6FE0" },
       { id: "p3", name: "Jess Moreno", role: "NP-C", color: "#D0558F" },
     ],
     trainees: [
@@ -281,7 +281,7 @@ export const SPECIALTIES: Record<SpecialtyId, SpecialtyConfig> = {
     patientWord: "patient",
     providers: [
       { id: "p1", name: "Dr. Anjali Shah", role: "MD, IFMCP", color: "#8B6FE0" },
-      { id: "p2", name: "Dr. Ben Lindqvist", role: "ND", color: "#3E5BD8" },
+      { id: "p2", name: "Dr. Ben Lund", role: "ND", color: "#3E5BD8" },
       { id: "p3", name: "Coach Talia Green", role: "Health coach", color: "#D0558F" },
     ],
     visitTypes: [
@@ -439,7 +439,7 @@ export const SPECIALTIES: Record<SpecialtyId, SpecialtyConfig> = {
     providers: [
       { id: "p1", name: "Dr. Miriam Kessler", role: "MD, Cataract and refractive surgery", color: "#3E5BD8" },
       { id: "p2", name: "Dr. Paul Okonjo", role: "MD, Glaucoma and cataract surgery", color: "#8B6FE0" },
-      { id: "p3", name: "Dr. Ines Albrecht", role: "MD, Oculoplastic surgery", color: "#D0558F" },
+      { id: "p3", name: "Dr. Iris Albers", role: "MD, Oculoplastic surgery", color: "#D0558F" },
     ],
     visitTypes: [
       { name: "Cataract surgery", minutes: 20, price: 2850, codes: ["66984"] },
@@ -525,7 +525,7 @@ export const SPECIALTIES: Record<SpecialtyId, SpecialtyConfig> = {
       { id: "p3", name: "Dr. Graham Pierce", role: "MD, Joint replacement", color: "#D0558F" },
       { id: "p4", name: "Dr. Nikhil Rao", role: "DO, Sports medicine and arthroscopy", color: "#2E9E8F" },
       { id: "p5", name: "Dr. Samuel Ochoa", role: "MD, Assistant surgeon (spine)", color: "#C7802A" },
-      { id: "p6", name: "Dr. Mira Castellanos", role: "MD, Anesthesiology", color: "#5A7D3C" },
+      { id: "p6", name: "Dr. Mira Castro", role: "MD, Anesthesiology", color: "#5A7D3C" },
     ],
     visitTypes: [
       { name: "New patient consult", minutes: 40, price: 425, codes: ["99204"] },
