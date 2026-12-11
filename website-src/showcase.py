@@ -1,6 +1,6 @@
 """Homepage use-case carousel: pastel pill tabs that slide sideways, each showing a real Arrow
 screen with one story card (the phone screen on phones). Fictional sample data only."""
-from devices import screen, mscreen, land
+from devices import screen, mscreen, land, focus as focus_panel
 
 def _card(head, body, cls=""):
     return f'<div class="uc-card {cls}"><div class="uc-ch">{head}</div><div class="uc-cb">{body}</div></div>'
@@ -94,7 +94,7 @@ LAYER_DESC = {
     "ai-assistant": ("AI", "Ask Anna", "Ask a question across charts, claims and money and get an answer with its sources. Then let Anna book the visit, send the payment link or follow up on the balance."),
 }
 
-def layers(h2, lead, keys=None, cls="", photos=False):
+def layers(h2, lead, keys=None, cls="", photos=False, focus=False):
     """Product layers stacked down the page: short name with full name, what it does, then the real screen on a landscape photo."""
     rows = [l for l in LAYERS if keys is None or l[0] in keys]
     out = ""
@@ -104,11 +104,12 @@ def layers(h2, lead, keys=None, cls="", photos=False):
                 "finance": "See finance", "ai-assistant": "See the AI assistant"}[slug]
         out += (f'<article class="lyr-i" id="layer-{slug}"><div class="lyr-t"><h3><b>{ab}</b><span>{full}</span></h3><p>{desc}</p>'
                 f'<a href="/platform/{slug}">{more}<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 4l4 4-4 4"/></svg></a></div>'
-                + (f'<div class="lyr-ph">{land(i)}' if i == 0 or photos else '<div class="lyr-ph plain">') + f'{screen(LAYER_TAB[slug], "(max-width: 900px) 92vw, 1200px", "win")}</div></article>')
+                + (f'<div class="lyr-ph{" lyr-fx" if focus else ""}">{land(i)}' if i == 0 or photos else '<div class="lyr-ph plain">')
+                + (focus_panel(slug, "(max-width: 600px) 84vw, 520px") if focus else screen(LAYER_TAB[slug], "(max-width: 900px) 92vw, 1200px", "win")) + '</div></article>')
     return (f'<section class="lyr {cls}"><div class="lyr-w"><div class="lyr-h"><h2>{h2}</h2><p>{lead}</p></div>{out}'
             f'</div></section>')
 
-def stack(h2, lead, keys=None, cls=""):
+def stack(h2, lead, keys=None, cls="", focus=False):
     """Product layers: a list on the left, the real screen for the chosen layer large on the right."""
     rows = [l for l in LAYERS if keys is None or l[0] in keys]
     items, shots = "", ""
@@ -119,7 +120,7 @@ def stack(h2, lead, keys=None, cls=""):
         items += (f'<div class="stk-i{" on" if on else ""}" data-i="{i}"><button type="button" aria-expanded="{"true" if on else "false"}" aria-controls="stk-p{slug}">'
                   f'<b>{label}</b><span>{sub}</span></button><div class="stk-p" id="stk-p{slug}"{"" if on else " hidden"}><p>{para}</p>'
                   f'<a href="/platform/{slug}">See {name.split(" and ")[0] if slug != "ai-assistant" else "the AI assistant"}<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 4l4 4-4 4"/></svg></a></div></div>')
-        shots += f'<div class="stk-s{" on" if on else ""}" data-i="{i}" aria-hidden="{"false" if on else "true"}">{screen(LAYER_TAB[slug], "(max-width: 900px) 92vw, 1100px", "win")}</div>'
+        shots += f'<div class="stk-s{" on" if on else ""}" data-i="{i}" aria-hidden="{"false" if on else "true"}">{focus_panel(slug, "(max-width: 900px) 84vw, 540px") if focus else screen(LAYER_TAB[slug], "(max-width: 900px) 92vw, 1100px", "win")}</div>'
     return (f'<section class="stk {cls}"><div class="stk-w" data-stack><div class="stk-l"><h2>{h2}</h2><p class="stk-lead">{lead}</p>'
-            f'<div class="stk-list">{items}</div></div><div class="stk-r"><div class="stk-stage">{land(0)}{shots}</div>'
+            f'<div class="stk-list">{items}</div></div><div class="stk-r"><div class="stk-stage{" stk-fx" if focus else ""}">{land(0)}{shots}</div>'
             f'</div></div></section>')

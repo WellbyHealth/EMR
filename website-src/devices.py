@@ -11,7 +11,7 @@ from html import escape as E
 # capture viewport and the widths written to /img/app/<name>-<kind>-<w>.webp
 # composited image size and the widths written to /img/app/<name>-<kind>-<w>.webp
 # Bump when the app screens are recaptured: images are cached for a week, so new captures need new URLs.
-SHOTS_V = "20261210g"
+SHOTS_V = "20261210i"
 KIND = {"d": (3664, 2245, (1600, 960)), "t": (2936, 2249, (1200, 720)), "m": (1318, 2717, (900, 600, 390)),
         "i": (4718, 3976, (1400, 900)), "s": (5357, 4115, (1400, 900)),
         "web": (3024, 1912, (2400, 1600, 960)), "mob": (1206, 2436, (900, 600, 390)),
@@ -96,6 +96,29 @@ def screen(name, sizes="(max-width: 900px) 92vw, 760px", cls=""):
     mob = ", ".join(f"/img/app/{name}-mob-{x}.webp?v={SHOTS_V} {x}w" for x in ws)
     return (f'<div class="shot {cls}"><picture><source media="(max-width: 600px)" srcset="{mob}" sizes="80vw" width="{w}" height="{h}">'
             f'{screen_img(name, "web", sizes)}</picture></div>')
+
+# Focus panels (capture_focus.cjs): one real Arrow panel, cut to a single idea, for spots where a whole screen is too busy.
+FOCUS_ALT = {
+    "ehr": "what the scribe drafted from the visit: vitals to confirm and an A1c above goal flagged, with Add to orders",
+    "rcm": "98% of claims go out clean; the one denial, secondary coverage found, comes with Arrow's fix and Apply fix and resubmit",
+    "crm": "a new lead from Instagram answered by Arrow in a minute, then made a patient and booked in one step",
+}
+def focus(key, sizes="(max-width: 600px) 88vw, 520px", cls=""):
+    """One focus panel: a single Arrow panel shown large and calm."""
+    name = f"focus-{key}"
+    from PIL import Image
+    try:
+        w, h = Image.open(os.path.join(_IMG, f"{name}-1680.webp")).size
+    except Exception:
+        w, h = 1680, 1500
+    srcset = ", ".join(f"/img/app/{name}-{x}.webp?v={SHOTS_V} {x}w" for x in (1680, 1120, 560))
+    mob = ", ".join(f"/img/app/{name}-m-{x}.webp?v={SHOTS_V} {x}w" for x in (1080, 720))
+    try:
+        mw, mh = Image.open(os.path.join(_IMG, f"{name}-m-1080.webp")).size
+    except Exception:
+        mw, mh = 1080, 1400
+    return (f'<div class="shot focus {cls}"><picture><source media="(max-width: 600px)" srcset="{mob}" sizes="92vw" width="{mw}" height="{mh}"><img src="/img/app/{name}-1120.webp?v={SHOTS_V}" srcset="{srcset}" sizes="{sizes}" '
+            f'width="{w}" height="{h}" alt="Arrow: {E(FOCUS_ALT[key])}" loading="lazy" decoding="async"></picture></div>')
 
 def mscreen(name, sizes="(max-width: 600px) 70vw, 260px", cls=""):
     """The Arrow phone screen on its own, no device."""

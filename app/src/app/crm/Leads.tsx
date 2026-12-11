@@ -5,7 +5,7 @@ import { useMemo, useState } from "react";
 import { useStore } from "@/lib/store";
 import { ago, date, money, time, uid } from "@/lib/format";
 import type { Lead, LeadSource, LeadStatus, PracticeData } from "@/lib/types";
-import { LEAD_SOURCES, LEAD_STATUS, convertLead, enroll, fillLead, sourceIsAgent } from "@/lib/leads";
+import { LEAD_SOURCES, LEAD_STATUS, aOrAn, convertLead, enroll, fillLead, sourceIsAgent } from "@/lib/leads";
 import { openSlots } from "@/lib/slots";
 import { BarList } from "@/components/charts";
 import { Avatar, Drawer, EmptyState, Kpi } from "@/components/ui";
@@ -155,7 +155,7 @@ function NewLead({ onClose, onAdded }: { onClose: () => void; onAdded: (id: stri
       const l: Lead = {
         id, name: nm, firstName: nm.split(/\s+/)[0], age: 40, sex: "F", phone: phone.trim(), email: email.trim(), source, interest, status: "new",
         createdAt: new Date().toISOString(), owner: "Front desk", consentMarketing: consent, tasks: [], value: Math.round(vt?.price ?? 200),
-        events: [{ at: new Date().toISOString(), by: "Staff", text: `Added by the front desk. Asked about a ${interest.toLowerCase()}.` }],
+        events: [{ at: new Date().toISOString(), by: "Staff", text: `Added by the front desk. Asked about ${aOrAn(interest.toLowerCase())}.` }],
         followUpAt: new Date(Date.now() + 3 * 3600000).toISOString(),
       };
       enroll(d, l, source === "Anna, after hours" ? "after-hours" : "new");
