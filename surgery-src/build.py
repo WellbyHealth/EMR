@@ -210,7 +210,7 @@ STACK = [("EHR", "ModMed, athena, Exscribe"), ("ASC software", "SIS, HST"), ("AI
 def vendors():
     old = "".join(f'<li><b>{E(a)}</b><span>{E(b)}</span></li>' for a, b in STACK)
     new = "".join(f"<li>{CHK}<span>{E(x)}</span></li>" for x in ["One login for the practice and the surgery center", "One record from referral to payout",
-                                                               "Billing built in, not a separate company", "One vendor to call", "Free data migration from your current systems", "Independent: no network to join, no ownership to give up"])
+                                                               "Billing built in, not a separate company", "One vendor to call", "Free data migration, and live in under a week", "Independent: no network to join, no ownership to give up"])
     return f'''<section class="sg"><div class="sg-w"><div class="sg-h"><p class="sg-eye">Five or more vendors, or one</p>
 <h2>Most surgical groups and ASCs run on five or more systems. <span>None of them share the case, and money leaks at every handoff.</span></h2></div>
 <div class="sg-vs"><div class="sg-old"><p class="sg-k">Today</p><ul>{old}</ul></div>
@@ -247,7 +247,7 @@ def founder():
 FAQ = [
     ("Does Arrow do our billing?", "Yes. Billing is the core of Arrow, not an add-on. AI codes each case from the signed note, builds the facility and professional claims, works denials with the fix drafted, and tracks IDR cases. Your team reviews the work instead of keying it in, and you don't need a separate billing company."),
     ("Do we have to join a network or sell to anyone?", "No. Arrow is software. You keep your practice and your surgery center, your payer contracts and your referral relationships. There is no network to join and no ownership to give up."),
-    ("We use ModMed or athena today. What does switching look like?", "We export your data, map it and import it into Arrow at no cost: patients, charts, appointments and balances. Your team is trained by role, and you go live on a date you choose. Most groups start with one location or one service line."),
+    ("We use ModMed or athena today. What does switching look like?", "We export your data, map it and import it into Arrow at no cost: patients, charts, appointments and balances. Your team is trained by role, and most groups are live in under a week. Many start with one location or one service line."),
     ("Can Arrow replace SIS or HST at our surgery center?", "Arrow runs the case board, chart prep, preference cards, implant log, case record and facility claim on the same record as the practice. Tell us how your center runs today and we'll show you, on a demo, which parts move first."),
     ("Does Arrow track global periods?", "Global period tracking is coming. Each surgery will start its 10 or 90 day period, and follow-up visits inside it will be flagged before a claim goes out."),
     ("How does Arrow handle out-of-network cases and IDR?", "Arrow checks out-of-network benefits before the case and tracks each IDR case from the day it opens. When the award arrives, payouts split it by each physician's contract. Arrow doesn't file IDR disputes for you."),
