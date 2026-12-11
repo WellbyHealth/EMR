@@ -269,7 +269,7 @@ JOBS["primary-care"] = dict(
                          [("b", "Ruth Allen", "I10, E78.5, N18.3"), ("meter", 41, 20, "ok", "41 min"), ("pill", "ok", "99490 + 99439")],
                          [("b", "Margaret Chen", "E11.9, E03.9"), ("meter", 14, 20, "warn", "14 min · 6 to go"), ("pill", "warn", "Not yet")],
                          [("b", "Leonard Brooks", "J44.9, I10"), ("meter", 22, 20, "ok", "22 min"), ("pill", "ok", "99490 ready")],
-                         [("b", "Grace Park", "I50.9, E11.9"), ("meter", 8, 20, "warn", "8 min · 12 to go"), ("pill", "warn", "Not yet")]], (), "ok")],
+                         [("b", "Grace Han", "I50.9, E11.9"), ("meter", 8, 20, "warn", "8 min · 12 to go"), ("pill", "warn", "Not yet")]], (), "ok")],
                      side=[("stats", [("Ready to bill", "31", "of 42 enrolled"), ("Est. this month", "$1,950", "99490 and 99439")]),
                            ("rows", "Logged for Margaret Chen", "", [("Dec 2 · Care plan update", "6 min"), ("Dec 4 · Phone call", "5 min"), ("Dec 7 · Secure message", "3 min")])])),
     ])
@@ -301,7 +301,7 @@ JOBS["med-spa"] = dict(
              alt="Arrow's rebooking list for a med spa: clients due by treatment, with the text that goes out and who has already booked",
              ui=dict(nav="growth", title="Due to rebook", sub="This week", tags=[("23 due", "info"), ("9 booked", "ok")],
                      main=[("table", "", "", ["Client", "Last treatment", "Status"], [
-                         [("b", "Ruth MacLeod"), ("b", "Neurotoxin", "Sep 9 · due at 12 weeks"), ("pill", "ok", "Booked Dec 12")],
+                         [("b", "Ruth Fraser"), ("b", "Neurotoxin", "Sep 9 · due at 12 weeks"), ("pill", "ok", "Booked Dec 12")],
                          [("b", "Tamara Kaplan"), ("b", "HydraFacial", "Nov 6 · due at 4 weeks"), ("pill", "info", "Text sent")],
                          [("b", "Wesley Novak"), ("b", "Neurotoxin", "Sep 2 · due at 12 weeks"), ("pill", "warn", "No reply")],
                          [("b", "Renata Underwood"), ("b", "Lip filler", "Jan 14 · due at 11 months"), ("pill", "info", "Text sent")]])],

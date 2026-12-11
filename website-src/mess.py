@@ -11,7 +11,7 @@ def _a(cls, x, y, w, inner, r=0, m=None, label=""):
 EHR = '''<div class="mx-win mx-ehr"><div class="mx-tb">MedLedger Pro 9.2 - [Patient Chart]<span><i></i><i></i><i></i></span></div>
 <div class="mx-menu"><span>File</span><span>Patient</span><span>Encounter</span><span>Billing</span><span>Reports</span><span>Window</span><span>Help</span></div>
 <div class="mx-tools">''' + "<i></i>" * 11 + '''</div>
-<div class="mx-body"><ul class="mx-list"><li class="mx-find">Find patient…</li><li>Alvarez, Rosa</li><li>Brandt, Theo</li><li>Chen, Wei</li><li class="on">Petrov, Ivan</li><li>Quinn, Dana</li><li>Szabo, Jenna</li><li>Whitaker, D.</li></ul>
+<div class="mx-body"><ul class="mx-list"><li class="mx-find">Find patient…</li><li>Alvarez, Rosa</li><li>Brandt, Theo</li><li>Chen, Wei</li><li class="on">Petrov, Ivan</li><li>Quinn, Dana</li><li>Varga, Jenna</li><li>Whitaker, D.</li></ul>
 <div class="mx-pt"><b>PETROV, IVAN</b> <span>DOB 03/14/1958 · MRN 0048213</span>
 <div class="mx-tabs"><span class="on">Encounters</span><span>Meds</span><span>Labs</span><span>Docs</span></div>
 <table><tr><th>Date</th><th>Type</th><th>Provider</th><th>Note</th></tr>

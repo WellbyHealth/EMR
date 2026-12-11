@@ -725,7 +725,7 @@ export function sampleHistoryCsv(book: PayoutBook, providers: { id: string; name
   const r = rng(90210);
   const goLive = new Date(book.goLive).getTime();
   const from = monthStart(addMonths(monthKey(book.goLive), -14)).getTime();
-  const names = ["Margaret Ellison", "Daniel Ortega", "Rosalind Kerr", "Thomas Brandt", "Priya Natarajan", "Leonard Fogel", "Alicia Moreno", "Kenji Watanabe", "Eleanor Pratt", "Marcus Bell", "Ruth Adeyemi", "Gregory Lund", "Camila Soto", "Howard Nakamura", "Ingrid Holm", "Victor Salgado", "Teresa Quinn", "Wesley Dunn", "Farah Siddiqui", "Caleb Whitaker", "Josephine Abara", "Stuart Kemp", "Lucia Ferraro", "Desmond Hale"];
+  const names = ["Margaret Ellison", "Daniel Vega", "Rosalind Kerr", "Thomas Brandt", "Priya Natarajan", "Leonard Fogel", "Alicia Moreno", "Kenji Watanabe", "Eleanor Pratt", "Marcus Bell", "Ruth Adeyemi", "Gregory Lund", "Camila Soto", "Howard Nakamura", "Ingrid Holm", "Victor Salgado", "Teresa Quinn", "Wesley Dunn", "Farah Ali", "Caleb Whitaker", "Josephine Abara", "Stuart Kemp", "Lucia Ferraro", "Desmond Hale"];
   const { cases, payments } = sampleCases(r, from, goLive - 40 * DAY, "x", names.map((name) => ({ name })), goLive, "import");
   const rows: (string | number | undefined)[][] = [["Payment Date", "DOS", "Patient", "Account", "Payer", "Stream", "CPT", "Modifier", "Surgeon", "Role", "Billed", "Amount", "Type", "IDR Ref", "Paid to Primary", "Paid to Assistant"]];
   const old = CONTRACTS(book.goLive, "2999-01-01T00:00:00.000Z");
@@ -785,7 +785,7 @@ export function sampleCasesCsv() {
     [dos, "EXT-55120", "Harold Brennan", "Aetna", "Lenox Hill Hospital", "Lumbar fusion", "22633", "80", "Dr. Samuel Ochoa", "Assistant", 15360],
     [dos, "EXT-55133", "Gloria Pham", "Cigna", "Crestline Surgery Center", "Cervical fusion (ACDF)", "22551", "", "Dr. Leila Moradi", "Primary", 78000],
     [dos, "EXT-55133", "Gloria Pham", "Cigna", "Crestline Surgery Center", "Cervical fusion (ACDF)", "22551", "80", "Dr. Samuel Ochoa", "Assistant", 12480],
-    [dos, "EXT-55133", "Gloria Pham", "Cigna", "Crestline Surgery Center", "Cervical fusion (ACDF)", "00600", "AA", "Dr. Mira Castellanos", "Anesthesia", 9600],
+    [dos, "EXT-55133", "Gloria Pham", "Cigna", "Crestline Surgery Center", "Cervical fusion (ACDF)", "00600", "AA", "Dr. Mira Castro", "Anesthesia", 9600],
     [dos, "EXT-55133", "Gloria Pham", "Cigna", "Crestline Surgery Center", "Cervical fusion (ACDF)", "22551", "SG", "Crestline Surgery Center", "Facility", 96000],
   ]);
 }

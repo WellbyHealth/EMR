@@ -70,7 +70,7 @@ def _chip_emr():
 <div class="frow"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="#E5F4EC"/><path d="M5 8.2l2 2 4-4.4" fill="none" stroke="#1F7A4D" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Scribe note signed by Dr. Lee</span><i aria-hidden="true">›</i></div></div>'''
 
 def _chip_crm():
-    rows = [("JS", "p", "Jenna Szabo", "Due Dec 9"), ("MP", "y", "Maya Patel", "3 months overdue"), ("DW", "g", "Dan Whitaker", "Booked Tue 9:30")]
+    rows = [("JV", "p", "Jenna Varga", "Due Dec 9"), ("MP", "y", "Maya Patel", "3 months overdue"), ("DW", "g", "Dan Whitaker", "Booked Tue 9:30")]
     li = "".join(f'<li><span class="av {c}">{a}</span><b>{n}</b><small>{d}</small></li>' for a, c, n, d in rows)
     return f'''<div class="f3-ui"><div class="fpick-h">Annual physical recall…</div><ul class="fpick">{li}</ul></div>'''
 
