@@ -20,6 +20,7 @@ from devices import KIND, ALT, SHOTS_V, land
 from brand import logo_html, word_svg
 from book import book_modal
 import calls, lp
+from homeparts import film
 
 E = html.escape
 SITE = "https://surgery.runonarrow.com"
@@ -52,7 +53,9 @@ def win(name, alt_key, sizes="(max-width: 900px) 92vw, 1100px"):
 
 # ------------------------------------------------------------------ hero
 # The main site's module tour (homeparts.hero), told as a surgical practice and surgery center. Every line is something
-# the screen beside it shows. The one-minute film is a primary care visit, so it stays on the main site.
+# the screen beside it shows. The window opens on the surgery film (Dec 11, Yaniv: "make a surgery specific video"):
+# a spine case from the referral fax to the surgeon's payout, with the surgery center's board and op note. Still until Play.
+SURG_FILM_V = "20261211s"
 SC = "surgery-center"
 MODULES = [
     ("Before the case", [
@@ -82,7 +85,7 @@ def hero():
                       f'<span class="hm-n">{E(name)}</span><span class="hm-d"><span>{E(line)}</span></span></button></li>')
             i += 1
         groups.append(f'<li class="hm-g"><p class="hm-gh">{E(g)}</p><ol class="hm-list">{items}</ol></li>')
-    screens = "".join(f'<div class="hm-s{" on" if j == 0 else ""}" data-i="{j}">{shot(f, "web", "(max-width: 900px) 100vw, 900px", a, eager=(j == 0))}</div>'
+    screens = film("surgery-tour", "Arrow for Surgery tour: a spine case from the referral fax to the surgeon's payout, and a day at the surgery center", SURG_FILM_V) + "".join(f'<div class="hm-s{" on" if j == 0 else ""}" data-i="{j}">{shot(f, "web", "(max-width: 900px) 100vw, 900px", a, eager=(j == 0))}</div>'
                       for j, (_, _, f, a) in enumerate(flat))
     def phone(f, a, j):
         f2 = f if os.path.exists(os.path.join(IMG, f"{f}-m-1318.webp")) else f.split("--")[0]
