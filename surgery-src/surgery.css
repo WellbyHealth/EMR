@@ -88,3 +88,65 @@
 .sg-site .hm{align-content:start!important;padding-top:24px!important}
 .sg-site .hm-dev,.sg-site .hm-pt{align-self:start!important}
 .sg-site .hm-ph{display:none!important}
+
+/* Mobile pass (Dec 11, Yaniv: "optimize for mobile"). iPhone sizes: a menu, a Book a demo bar once the hero's button has
+   scrolled away, a hero that fits the screen, and the tour as a swipeable row of the app's own phone screens (the Mac
+   screens were too small to read). Touch targets 44pt or more; motion respects Reduce Motion. */
+.sg-mt{display:none}
+.sg-site .mcta.sg-mcta{display:none}
+@media (max-width:900px){
+  .sg-hdr.mopen .nav>a{display:block}
+}
+@media (max-width:700px){
+  .sg-site .hq-h1{font-size:clamp(31px,8.9vw,38px);line-height:1.06;letter-spacing:-.035em}
+  .sg-site .hq-br{display:none}
+  .sg-site .hq-sub{font-size:17px;line-height:1.5}
+  .sg-site .hq-btn .fb{width:100%;justify-content:center;min-height:50px}
+  /* the film stays at the top of the tour; the module list, portrait and Mac screens give way to the row below */
+  .sg-site .hm-side,.sg-site .hm-pt,.sg-site .hm-ph,.sg-site .hm-s{display:none!important}
+  .sg-site .hm-v{opacity:1!important;visibility:visible!important}
+  .sg-site .hm.hm-pin .hm-dev{position:relative;top:auto;padding-right:var(--hq-pad,20px)}
+  .sg-site .hm.hm-pin .hm-dev::after{display:none}
+  .sg-site .hm-play{min-height:44px;min-width:88px}
+  .sg-mt{display:block;margin:28px 0 0}
+  .sg-mt-hd{display:flex;justify-content:space-between;align-items:baseline;padding:0 20px;margin:0 0 14px}
+  .sg-mt-k{margin:0;font-size:13px;letter-spacing:.12em;text-transform:uppercase;font-weight:500;color:var(--ariya-mute)}
+  .sg-mt-n{margin:0;font-size:14px;color:var(--ariya-mute);font-variant-numeric:tabular-nums}
+  .sg-mt-row{list-style:none;margin:0;padding:4px 20px 24px;display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;
+    scroll-padding:0 20px;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;scrollbar-width:none}
+  .sg-mt-row::-webkit-scrollbar{display:none}
+  .sg-mt-row:focus-visible{outline:2px solid var(--ariya-action);outline-offset:-2px}
+  .sg-mt-c{flex:none;width:min(78vw,330px);scroll-snap-align:start;display:flex;flex-direction:column}
+  .sg-mt-g{margin:0 0 8px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:600;color:var(--ariya-action)}
+  .sg-mt-s{border-radius:22px;overflow:hidden;background:#F7F8FA;box-shadow:0 0 0 1px var(--ariya-line),0 18px 40px -18px rgba(26,40,90,.35);aspect-ratio:9/15}
+  .sg-mt-s img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
+  .sg-mt-t{margin:14px 2px 0;font-size:15px;line-height:1.45;color:var(--ariya-ink-2)}
+  .sg-mt-t b{display:block;font-size:17px;font-weight:600;letter-spacing:-.01em;color:var(--ariya-ink);margin:0 0 2px}
+  /* the product layers: the phone screen sits whole in the middle of its backdrop instead of running off the right */
+  .sg-site .stk-s .shot.win{left:50%!important;right:auto!important;width:min(76%,300px)!important;transform:translateX(-50%);border-radius:22px 22px 0 0!important}
+  .sg-site .stk-s .shot.win img{width:100%;height:auto}
+  .sg-site .stk-list button{min-height:44px}
+  /* section rhythm on a phone */
+  .sg{padding:64px 20px}
+  .sg h2,.sg-h1{font-size:clamp(27px,7.4vw,32px)}
+  .sg-b,.sg-old,.sg-new,.sg-c{padding:24px}
+  .sg-l{padding:24px 24px 0}
+  .sg-lp{margin:auto -24px 0;padding-left:24px}
+  .sg-old li{flex-direction:column;gap:2px}
+  .sg-lp img{aspect-ratio:4/3;border-radius:16px 0 0 0}
+  .sg-old li span{text-align:left}
+  .sg-cta .fb,.sg-cta .btn{min-height:48px}
+  /* the Book a demo bar */
+  .sg-site .mcta.sg-mcta{display:flex;position:fixed;left:max(12px,env(safe-area-inset-left));right:max(12px,env(safe-area-inset-right));
+    bottom:calc(10px + env(safe-area-inset-bottom));z-index:60;padding:8px;border-radius:999px;background:rgba(255,255,255,.88);
+    -webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);
+    box-shadow:0 10px 30px -10px rgba(18,40,105,.35),0 0 0 1px rgba(18,40,105,.08);transform:translateY(160%);transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+  .sg-site .mcta.sg-mcta.sg-on{transform:none}
+  .sg-site .mcta.sg-mcta .btn{flex:1;justify-content:center;min-height:48px;border-radius:999px!important;font-size:17px;font-weight:600}
+  body.menu-open .mcta.sg-mcta{transform:translateY(160%)}
+  .sg-site .ftr{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+}
+@media (max-width:700px) and (prefers-reduced-motion:reduce){
+  .sg-site .mcta.sg-mcta{transition:none}
+  .sg-mt-row{scroll-behavior:auto}
+}
