@@ -157,7 +157,7 @@ export function addExtras(d: PracticeData): PracticeData {
     if (d.kind === "insurance" && d.specialty !== "surgery-center") {
       const enrolled = pts.filter((p) => p.problems.length >= 1).slice(0, 7);
       d.ccm = enrolled.map((p, i): CcmEnrollment => ({ patientId: p.id, consentAt: at(40 + i * 11, 10), consentBy: i % 2 ? "Verbal, by phone" : "Signed in the patient app", program: p.problems.length >= 2 || i < 5 ? "CCM" : "PCM" }));
-      const staff = ["Devon Price, MA", "Nurse Alicia Gomez", prov.name];
+      const staff = ["Devon Shaw, MA", "Nurse Alicia Gomez", prov.name];
       const acts = ["Monthly check-in call", "Medication review", "Care plan update", "Coordinated with pharmacy on refill", "Reviewed home BP log", "Called patient about lab results", "Arranged transportation to imaging"];
       const month0 = new Date(); month0.setDate(1); month0.setHours(8, 0, 0, 0);
       const daysIn = Math.max(1, Math.floor((Date.now() - month0.getTime()) / DAY));
@@ -267,7 +267,7 @@ export function addExtras(d: PracticeData): PracticeData {
     const dom = team[0].email.split("@")[1];
     team.push(
       { id: "st-fd", name: "Maria Lopez", email: `maria@${dom}`, role: "Front desk", twoStep: true, status: "active", lastActive: iso(Date.now() - 3 * 60000), pay: { type: "hourly", rate: 24 } },
-      { id: "st-ma", name: "Devon Price", email: `devon@${dom}`, role: "Medical assistant", twoStep: false, status: "active", lastActive: iso(Date.now() - 18 * 60000), pay: { type: "hourly", rate: 26 } },
+      { id: "st-ma", name: "Devon Shaw", email: `devon@${dom}`, role: "Medical assistant", twoStep: false, status: "active", lastActive: iso(Date.now() - 18 * 60000), pay: { type: "hourly", rate: 26 } },
       { id: "st-bl", name: "Ana Ruiz", email: `ana@${dom}`, role: "Billing", twoStep: true, status: "active", lastActive: iso(Date.now() - 2 * 3600000), pay: { type: "hourly", rate: 31 } },
       { id: "st-inv", name: "Jordan Kim", email: `jordan@${dom}`, role: "Front desk", twoStep: false, status: "invited", pay: { type: "hourly", rate: 22 } },
     );
@@ -292,8 +292,8 @@ export function addExtras(d: PracticeData): PracticeData {
   if (!d.audit) {
     const ev: [number, string, string, string][] = [
       [4, "Maria Lopez", "Opened chart", pts[0].name], [9, prov.name, "Signed note", pts[1].name], [16, "Ana Ruiz", "Submitted claims", "6 claims"],
-      [27, "Devon Price", "Recorded vitals", pts[2].name], [41, prov.name, "Sent prescription", pts[3].name], [58, "Maria Lopez", "Exported", "Today's schedule (PDF)"],
-      [75, "Ana Ruiz", "Viewed", "Owner view"], [96, prov.name, "Changed role", "Devon Price to Medical assistant"], [130, "Maria Lopez", "Signed in", "Two-step code"],
+      [27, "Devon Shaw", "Recorded vitals", pts[2].name], [41, prov.name, "Sent prescription", pts[3].name], [58, "Maria Lopez", "Exported", "Today's schedule (PDF)"],
+      [75, "Ana Ruiz", "Viewed", "Owner view"], [96, prov.name, "Changed role", "Devon Shaw to Medical assistant"], [130, "Maria Lopez", "Signed in", "Two-step code"],
     ];
     d.audit = ev.map(([min, who, action, target], i): AuditEvent => ({ id: `au${i}`, at: iso(Date.now() - min * 60000), who, action, target, device: i % 3 ? "Mac · Safari" : "iPhone · Arrow app" }));
   }

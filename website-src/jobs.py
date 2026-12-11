@@ -272,7 +272,7 @@ JOBS["primary-care"] = dict(
                          [("b", "Ruth Allen", "I10, E78.5, N18.3"), ("meter", 41, 20, "ok", "41 min"), ("pill", "ok", "99490 + 99439")],
                          [("b", "Margaret Chen", "E11.9, E03.9"), ("meter", 14, 20, "warn", "14 min · 6 to go"), ("pill", "warn", "Not yet")],
                          [("b", "Leonard Brooks", "J44.9, I10"), ("meter", 22, 20, "ok", "22 min"), ("pill", "ok", "99490 ready")],
-                         [("b", "Grace Park", "I50.9, E11.9"), ("meter", 8, 20, "warn", "8 min · 12 to go"), ("pill", "warn", "Not yet")]], (), "ok")],
+                         [("b", "Grace Han", "I50.9, E11.9"), ("meter", 8, 20, "warn", "8 min · 12 to go"), ("pill", "warn", "Not yet")]], (), "ok")],
                      side=[("stats", [("Ready to bill", "31", "of 42 enrolled"), ("Est. this month", "$1,950", "99490 and 99439")]),
                            ("rows", "Logged for Margaret Chen", "", [("Dec 2 · Care plan update", "6 min"), ("Dec 4 · Phone call", "5 min"), ("Dec 7 · Secure message", "3 min")])])),
     ])
@@ -304,7 +304,7 @@ JOBS["med-spa"] = dict(
              alt="Arrow's rebooking list for a med spa: clients due by treatment, with the text that goes out and who has already booked",
              ui=dict(nav="growth", title="Due to rebook", sub="This week", tags=[("23 due", "info"), ("9 booked", "ok")],
                      main=[("table", "", "", ["Client", "Last treatment", "Status"], [
-                         [("b", "Ruth MacLeod"), ("b", "Neurotoxin", "Sep 9 · due at 12 weeks"), ("pill", "ok", "Booked Dec 12")],
+                         [("b", "Ruth Fraser"), ("b", "Neurotoxin", "Sep 9 · due at 12 weeks"), ("pill", "ok", "Booked Dec 12")],
                          [("b", "Tamara Kaplan"), ("b", "HydraFacial", "Nov 6 · due at 4 weeks"), ("pill", "info", "Text sent")],
                          [("b", "Wesley Novak"), ("b", "Neurotoxin", "Sep 2 · due at 12 weeks"), ("pill", "warn", "No reply")],
                          [("b", "Renata Underwood"), ("b", "Lip filler", "Jan 14 · due at 11 months"), ("pill", "info", "Text sent")]])],
@@ -372,7 +372,7 @@ JOBS["physical-therapy"] = dict(
         dict(t="The plan of care, with the recert date in view.", mod="ehr",
              p="Every visit adds its measures to the plan of care: range of motion, strength and the functional score you track. The chart counts visits against the plan and shows when the progress note and the recertification are due, so the signed plan goes back to the referring provider on time.",
              alt="A physical therapy plan of care in Arrow: knee range of motion and LEFS scores by visit, with the progress note and recert due dates",
-             ui=dict(nav="patients", crumb="Andre Silva's chart", title="Plan of care", sub="Post-op ACL reconstruction, right knee",
+             ui=dict(nav="patients", crumb="Andre Costa's chart", title="Plan of care", sub="Post-op ACL reconstruction, right knee",
                      tags=[("Visit 9 of 12", "info"), ("Recert due Dec 18", "warn")],
                      main=[("table", "Measures by visit", "", ["", "Eval", "Visit 5", "Visit 9"], [
                          ["Knee flexion", "85°", "110°", ("b", "124°")], ["Extension", "−6°", "−2°", ("b", "0°")],
@@ -384,7 +384,7 @@ JOBS["physical-therapy"] = dict(
              alt="Arrow's list of physical therapy authorizations: visits used against approved visits, with alerts for patients near their limit",
              ui=dict(nav="billing", title="Authorizations and visit limits", tags=[("3 need a request", "warn")],
                      main=[("table", "", "", ["Patient", "Visits used", ""], [
-                         [("b", "Andre Silva", "UHC · auth to Dec 31"), ("meter", 9, 12, "", "9 of 12"), ("pill", "ok", "On track")],
+                         [("b", "Andre Costa", "UHC · auth to Dec 31"), ("meter", 9, 12, "", "9 of 12"), ("pill", "ok", "On track")],
                          [("b", "Deborah Cohen", "Aetna · auth to Dec 19"), ("meter", 11, 12, "warn", "11 of 12"), ("pill", "warn", "Request more")],
                          [("b", "Caleb Murphy", "BCBS · plan-year limit"), ("meter", 18, 20, "warn", "18 of 20"), ("pill", "warn", "2 left")],
                          [("b", "Ingrid Rossi", "Medicare · KX tracked"), ("meter", 6, 12, "", "6 of 12"), ("pill", "ok", "On track")]])],
@@ -392,13 +392,13 @@ JOBS["physical-therapy"] = dict(
         dict(t="Home exercises by text link, with what they did.", mod="portal",
              p="Build the home program from your exercise library with sets, reps and a short video for each. Patients check exercises off in the Arrow app, and you see the week's completion on the chart before the next visit. Patients who stop coming get a text to rebook.",
              alt="A home exercise program in Arrow: exercises with sets and reps, and how many days this week the patient completed them",
-             ui=dict(nav="patients", crumb="Andre Silva's chart", title="Home exercise program", sub="Week 7", tags=[("Sent as a link", "ok")],
+             ui=dict(nav="patients", crumb="Andre Costa's chart", title="Home exercise program", sub="Week 7", tags=[("Sent as a link", "ok")],
                      main=[("table", "", "", ["Exercise", "Dose", "This week"], [
                          [("b", "Quad sets"), "3 × 10, hold 5 s", ("meter", 6, 7, "ok", "6 of 7 days")],
                          [("b", "Heel slides"), "3 × 15", ("meter", 6, 7, "ok", "6 of 7 days")],
                          [("b", "Step-ups, 6 in"), "3 × 12", ("meter", 4, 7, "warn", "4 of 7 days")],
                          [("b", "Single-leg balance"), "3 × 30 s", ("meter", 5, 7, "", "5 of 7 days")]])],
-                     side=[("thread", "Andre Silva", [("in", "Step-ups still sting a bit on the way down. Normal?", "Mon 7:42 PM"), ("out", "Some soreness is expected. Keep the step at 6 inches and we'll look at it Thursday.", "Mon 8:05 PM · Jordan, PT")], "Text")])),
+                     side=[("thread", "Andre Costa", [("in", "Step-ups still sting a bit on the way down. Normal?", "Mon 7:42 PM"), ("out", "Some soreness is expected. Keep the step at 6 inches and we'll look at it Thursday.", "Mon 8:05 PM · Jordan, PT")], "Text")])),
     ])
 
 import jobs_more  # noqa: E402,F401  (adds the other specialties to JOBS)
