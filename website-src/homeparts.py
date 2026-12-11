@@ -69,7 +69,7 @@ def hero():
 # the screen with the video playing (muted, looping), then it settles back and the module tour runs as before. "Play
 # with sound" restarts it with the voiceover; when it ends, or a module is picked, the window shows the modules. Reduced
 # motion: no zoom and no autoplay, just the still with the play button.
-FILM_V = "20261211b"
+FILM_V = "20261211c"
 def film():
     v = "/img/video/arrow-tour"
     play = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.5v9l7.5-4.5z"/></svg>'
