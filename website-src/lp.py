@@ -459,11 +459,11 @@ def close_src(a, w):
         return f"{CLOSE_REMOTE[a]}?tr=w-{w},f-webp,q-80"
     return f"/img/land/{a}-{w}.webp"
 
-def close(h="Run tomorrow's clinic day on Arrow.", a=CLOSE_ART):
+def close(h="Run tomorrow's clinic day on Arrow.", a=CLOSE_ART, quiet_trial=False):
     # Fernand-style closing band: centred two-tone head, two buttons, a painted golden-hour landscape fading up from white.
     src = lambda w: close_src(a, w)
     return f'''<section class="lp lp-close"><div class="frame"><h2>{E(h)}</h2>
-<p class="lc-btns"><a class="fb fb-dark" href="/demo">Book a demo{ARROW}</a><a class="fb fb-white" href="/trial">Start 14-day free trial</a></p></div>
+<p class="lc-btns"><a class="fb fb-dark" href="/demo">Book a demo{ARROW}</a>{'<a class="hq-link hq-quiet" href="/trial">or start a free trial</a>' if quiet_trial else '<a class="fb fb-white" href="/trial">Start 14-day free trial</a>'}</p></div>
 <div class="lc-art" aria-hidden="true"><img src="{src(1200)}" srcset="{src(1200)} 1200w, {src(2400)} 2400w, {src(3168)} 3168w" sizes="100vw" width="3168" height="1344" alt="" loading="lazy" decoding="async"></div></section>'''
 
 def faq(items):
@@ -508,9 +508,12 @@ def home(pgrid, mess_html, n_spec, faq_html="", stack_html=""):
     # Dec 10, Yaniv: "move the see our hub thing to other pages that it's relevant on". Explore the hubs now lives on
     # /platform (under the six hubs diagram) and /features (under the hero), not on the home page.
     # Dec 9 (night), Yaniv: "Questions, move to bottom". The FAQ is the last section before the closing call to action.
+    # Dec 11, Yaniv ("push all" on the August Health review; no proof section until there is traction): the 40-tool list
+    # leaves the home page (it stays on /platform and /features), Book a demo is the one button, and a founder line
+    # (homeparts.FOUNDER_LINE, hidden until set) sits just above the close.
     return (hp.hero() + stack_html + hp.shared_day() + calls(pick=HOME_PICK, lang=True, one=True)
-            + built_with() + f'<section class="lp lp-fp"><div class="frame">{fp_section(sec="fp")}</div></section>'
-            + oldway(mess_html) + (faq(faq_html) if faq_html else "") + close(a="santamonica"))
+            + built_with() + oldway(mess_html) + (faq(faq_html) if faq_html else "") + hp.founder_band()
+            + close(a="santamonica", quiet_trial=True))
 
 # Home "feature by feature": one feature from each product, each swapping in the real app screen for it.
 TOUR = [("Ambient AI scribe", "Listens with consent and drafts the note in your template, with codes suggested and orders queued for you to sign.", "visit"),

@@ -50,9 +50,9 @@ def hero():
     # Dec 10 (Yaniv: "make the header aligned better"): the eyebrow and EMR + RCM + CRM pills sit over the headline, so the
     # copy column (line and buttons) can rest on the headline's baseline, and phones read eyebrow, headline, line, buttons.
     return f"""<section class="hq" data-hq><div class="hq-w">
-<div class="hq-top"><div class="hq-main"><p class="hq-cat">{E(POSITIONING)}{trio}</p><h1 class="hq-h1">{E(h1).replace(" for your ", "<br class=\"hq-br\"> for your ", 1)}</h1></div>
+<div class="hq-top"><div class="hq-main"><p class="hq-cat">{E(HZ_FOR)}{trio}</p><h1 class="hq-h1">{E(h1).replace(" its day ", "<br class=\"hq-br\"> its day ", 1)}</h1></div>
 <div class="hq-side"><p class="hq-sub"><b class="hq-lead">{E(HZ_LEAD)}</b> {E(sub)}</p>
-<p class="hq-btn"><a class="fb fb-blue" href="/demo">Book a demo{ARROW}</a><a class="hq-link" href="/trial">Start 14-day free trial{ARROW}</a></p></div></div></div>
+<p class="hq-btn"><a class="fb fb-blue" href="/demo">Book a demo{ARROW}</a><a class="hq-link hq-quiet" href="/trial">or start a free trial</a></p></div></div></div>
 <div class="hq-stage" data-hm style="--n:{n}"><div class="hm">
 <div class="hm-side"><ol class="hm-groups" aria-label="Arrow's modules">{"".join(groups)}</ol></div>
 <div class="hm-dev"><div class="hm-win"><div class="hm-bar"><i></i><i></i><i></i><span>app.runonarrow.com</span></div>
@@ -105,7 +105,11 @@ HQ_MODULES = [
 # Dec 11, Yaniv: "admin work handled end to end is great line ... i dont need that as its own section, just good line".
 # It leads the hero line, in place of the separate section that briefly followed the tour.
 HZ_LEAD = "Admin work, handled end to end."
-HZ_HEAD = ("One unified platform for your entire practice", "Charts, calls, claims and payments share one patient record.")
+# Dec 11, Yaniv ("push all" on the August Health review): the hero leads with the people it helps, names who Arrow is
+# for, and keeps one main button. The old headline, "One unified platform for your entire practice", now lives in the
+# line under it as "one patient record". Book a demo is the only button; the trial is a quiet text link.
+HZ_FOR = "For surgical and specialty practices and surgery centers"
+HZ_HEAD = ("Give your whole team its day back", "The AI-native EHR, billing and front office, with charts, calls, claims and payments on one patient record.")
 
 
 # Dec 9 (evening), Yaniv: "modernize this section too". The hub list sits left like the hero's module tour (icon, name,
@@ -382,3 +386,16 @@ def cfo():
             '<div class="cfo-g"><figure class="cfo-card"><figcaption><b>Cash flow forecast</b><span>Sample data</span></figcaption>'
             f'<ul class="cfo-lg">{legend}</ul>{svg}</figure><div class="cfo-acc">{acc}</div></div></div></section>')
 
+
+
+# Founder line near the close (Dec 11, from the August Health review). Set FOUNDER_LINE to one true sentence about who
+# builds Arrow, e.g. "Built by <who> and <who>". Nothing renders until it is set.
+FOUNDER_LINE = None
+FOUNDER_LINK = ("Our story", "/company")
+
+def founder_band():
+    if not FOUNDER_LINE:
+        return ""
+    t, href = FOUNDER_LINK
+    return (f'<section class="fd" aria-label="Who builds Arrow"><div class="fd-w"><p class="fd-t">{E(FOUNDER_LINE)}</p>'
+            f'<a class="hq-link" href="{href}">{E(t)}{ARROW}</a></div></section>')
