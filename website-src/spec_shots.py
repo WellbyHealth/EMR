@@ -5,7 +5,7 @@ size), one paragraph, two buttons, and one picture of that specialty on the righ
 
 The picture is, in order of preference:
   1. a FLORA illustration (build.SPEC_ART, dental today),
-  2. a real Arrow screen from the specialty's sample practice in the app, in a MacBook Pro, light or dark to match
+  2. a real Arrow screen from the specialty's sample practice in the app, in a plain app window (devices.desk), light or dark to match
      the visitor (APP below; captured by capture_app.cjs with SPEC=<practice type> [DARK=1]),
   3. the specialty's own screen drawn for its workflow tabs (jobs.py), for specialties the app has no sample
      practice for yet.

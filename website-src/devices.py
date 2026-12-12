@@ -144,7 +144,7 @@ def has_shot(name, kind="d"):
 
 def duo(name, kind, sizes, alt, eager=False, phone=False):
     """A capture in light mode, switching to its dark capture (<name>~dark) when the visitor's device is in dark mode.
-    kind "d" is the MacBook Pro, "m" the iPhone, "web" the screen on its own.
+    kind "d" is the MacBook Pro (no longer used on the site, Dec 12), "m" the iPhone, "web" the screen on its own.
     phone=True: on phone-width screens, show the same screen's iPhone capture instead, when there is one."""
     w, h, ws = KIND[kind]
     fk = FILE_KIND.get(kind, kind)
@@ -161,3 +161,32 @@ def duo(name, kind, sizes, alt, eager=False, phone=False):
     dev = f" on {DEVICE[kind]}" if kind in DEVICE else ""
     return (f'<picture>{dark}<img src="/img/app/{name}-{fk}-{ws[0]}.webp?v={SHOTS_V}" srcset="{src(name)}" sizes="{sizes}" '
             f'width="{w}" height="{h}" alt="Arrow{dev}: {E(alt)}" {load} decoding="async"></picture>')
+
+def desk(name, sizes="(max-width: 900px) 92vw, 760px", alt=None, eager=False, cls=""):
+    """Dec 12 (Yaniv: "avoid macbooks mostly for now when just sharing screenshots, and use desktop instead"): the Arrow
+    desktop screen in a plain light app window, no Apple device around it. The window is the screen capture itself
+    (2400/1600/960 wide, so it stays sharp at 2x and 3x) under a slim title bar, with a hairline and a soft shadow.
+    Its dark capture (<name>~dark) is shown when the visitor's device is in dark mode, and on phones the app's own phone
+    layout (<name>-mob) replaces the desktop screen, which would be too small to read there."""
+    base = name.split("--")[0]
+    if PRACTICE[0] and "--" not in name and has_shot(f"{name}--{PRACTICE[0]}", "web"):
+        name = f"{name}--{PRACTICE[0]}"
+    alt = alt or ALT[base]
+    def src(n, k):
+        xs = [x for x in KIND[k][2] if os.path.exists(os.path.join(_IMG, f"{n}-{k}-{x}.webp"))]
+        return ", ".join(f"/img/app/{n}-{k}-{x}.webp?v={SHOTS_V} {x}w" for x in xs)
+    w, h, ws = KIND["web"]
+    mw, mh, _ = KIND["mob"]
+    mq, ms = "(max-width: 600px)", "min(78vw, 320px)"
+    s = ""
+    if has_shot(name, "mob"):
+        if has_shot(name + "~dark", "mob"):
+            s += f'<source media="{mq} and (prefers-color-scheme: dark)" srcset="{src(name + "~dark", "mob")}" sizes="{ms}" width="{mw}" height="{mh}">'
+        s += f'<source media="{mq}" srcset="{src(name, "mob")}" sizes="{ms}" width="{mw}" height="{mh}">'
+    dark = has_shot(name + "~dark", "web")
+    if dark:
+        s += f'<source media="(prefers-color-scheme: dark)" srcset="{src(name + "~dark", "web")}" sizes="{sizes}" width="{w}" height="{h}">'
+    load = 'fetchpriority="high"' if eager else 'loading="lazy"'
+    return (f'<div class="dsk{" dsk-dk" if dark else ""} {cls}"><span class="dsk-bar" aria-hidden="true"><i></i><i></i><i></i></span>'
+            f'<picture>{s}<img src="/img/app/{name}-web-1600.webp?v={SHOTS_V}" srcset="{src(name, "web")}" sizes="{sizes}" '
+            f'width="{w}" height="{h}" alt="Arrow: {E(alt)}" {load} decoding="async"></picture></div>')

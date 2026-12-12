@@ -6120,3 +6120,25 @@ html.vha .vh-p{display:block}
 .fd{background:#fff;font-family:var(--sys)}
 .fd-w{max-width:760px;margin:0 auto;padding:clamp(64px,7vw,96px) 24px;text-align:center}
 .fd-t{margin:0 0 12px;font-size:clamp(22px,2.4vw,30px);line-height:1.3;font-weight:500;color:#1A2035;text-wrap:balance}
+/* Dec 12 (Yaniv: no MacBook around screenshots, just the screen): a plain light app window (devices.desk).
+   Slim title bar with three quiet dots, 12px corners, hairline and soft shadow. Dark capture brings dark chrome. */
+.dsk{position:relative;margin:0;background:#fff;border-radius:12px;overflow:hidden;
+  box-shadow:0 0 0 1px rgba(26,32,53,.10),0 2px 6px -2px rgba(26,32,53,.08),0 34px 70px -30px rgba(26,32,53,.32)}
+.dsk-bar{display:flex;align-items:center;gap:7px;height:clamp(22px,2.2vw,30px);padding:0 clamp(10px,1.1vw,14px);background:#F5F6F8;border-bottom:1px solid rgba(26,32,53,.07)}
+.dsk-bar i{width:clamp(8px,.75vw,11px);aspect-ratio:1;border-radius:50%;background:#D9DCE2}
+.dsk picture,.dsk img{display:block;width:100%;height:auto}
+@media (prefers-color-scheme:dark){
+  .dsk.dsk-dk{background:#1C1C1E;box-shadow:0 0 0 1px rgba(255,255,255,.10),0 34px 70px -30px rgba(0,0,0,.6)}
+  .dsk.dsk-dk .dsk-bar{background:#2C2C2E;border-bottom-color:rgba(255,255,255,.06)}
+  .dsk.dsk-dk .dsk-bar i{background:#48484A}
+}
+.sx-split .sx-dev:has(.dsk){margin:20px 0 44px}  /* room for the window shadow: .sx-hero clips overflow */
+.vx-rm .dsk{width:100%}
+.ft-media .dsk{flex:0 1 800px;min-width:0;align-self:flex-end}
+@media (max-width:600px){
+  /* phones show the app's phone layout: a rounded screen, no title bar */
+  .dsk{width:min(78vw,320px);margin-left:auto;margin-right:auto;border-radius:22px}
+  .dsk-bar{display:none}
+  .ft-media .dsk{flex:0 1 60%;width:auto;margin:0}
+}
+@media (max-width:600px){.sx-split .sx-dev:has(.dsk){width:auto;margin:12px 0 36px}.sx-split .dsk{max-height:560px}}

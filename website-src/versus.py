@@ -186,7 +186,7 @@ def an(n):
 def build(g):
     E_, page, ctaband, BRAND, lp = g["E"], g["page"], g["ctaband"], g["BRAND"], g["lp"]
     import devices
-    from devices import laptop, phone
+    from devices import desk, phone
     ext = ' rel="noopener" target="_blank"'
     chk = lp.si("check", "ok")
 
@@ -243,7 +243,7 @@ def build(g):
             elif key == "phone":
                 media = f'<div class="vx-phones">{phone("inbox", "(max-width: 600px) 46vw, 250px")}{phone("book", "(max-width: 600px) 46vw, 250px")}</div>'
             else:
-                media = laptop(shot, "(max-width: 900px) 92vw, 640px")
+                media = desk(shot, "(max-width: 900px) 92vw, 640px")  # Dec 12: plain window, no MacBook
             rs += (f'<div class="vx-r{" flip" if k % 2 else ""}"><div class="vx-rt"><p class="vx-num">0{k+1}</p><h3>{E(h)}</h3><p>{E(txt(c))}</p>{vs}</div>'
                    f'<div class="vx-rm">{media}</div></div>')
         reasons = f'<section class="vx-sec"><div class="vx-head"><h2>Why practices choose {BRAND} over {n}</h2></div>{rs}</section>'
