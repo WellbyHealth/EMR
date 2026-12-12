@@ -389,7 +389,7 @@ dict(
            ("Billing company", "A share of collections"), ("Payouts", "Excel, every month"), ("Phones and texting", "Another login")],
     one=["One login for the clinic and the cases", "One record from referral to payout", "Billing built in, not a separate company", "One vendor to call",
          "Free data migration, and live in under a week", "Independent: no network to join, no ownership to give up"],
-    why=("Orthopedic surgeons do some of the most valuable work in medicine, then lose hours and real money to faxes, portals and spreadsheets. "
+    why=("Orthopedic surgeons do some of the most valuable work in medicine, then lose hours and money to faxes, portals and spreadsheets. "
          "We're building Arrow so the referral, the auth, the note, the claim and the payout live in one place."),
     faq=[
         ("Does Arrow track prior auths?", "Yes. Cases that need a prior auth are flagged, the request is drafted from the chart, and its status is tracked on the claims board."),

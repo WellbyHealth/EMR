@@ -16,7 +16,7 @@ ICON.update({
  "template": '<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/>',
  "video": '<rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10.5l5-3v9l-5-3z"/>',
  "or": '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v4.5l3 2"/>',
- "spark": '<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M18.5 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/>',
+ "spark": '<path d="M5 20 12 4l7 16"/>',
  "leaf": '<path d="M5 19c0-8 5-14 15-14 0 10-6 15-14 15"/><path d="M5 19l8-8"/>',
  "star": '<path d="M12 3l2.6 5.5 6 .8-4.4 4.2 1.1 6L12 16.6 6.7 19.5l1.1-6L3.4 9.3l6-.8z"/>',
  "hash": '<path d="M9 3L7 21M17 3l-2 18M4 8.5h16M3.5 15.5h16"/>',
@@ -128,7 +128,7 @@ def section(sec="fp", h_tag="h2", head=True):
         live = sum(1 for t in TOOLS[k] if not t[4])
         groups += (f'<div class="fp-g fpt-{tone}" data-g="{k}"><h3 class="fp-gh"><span>{E(n)}</span><small>{live:02d}</small></h3>'
                    f'<ul class="fp-l">{rows}</ul></div>')
-    top = (f'<div class="fp-head"><div><p class="eyebrow">The whole platform</p>'
+    top = (f'<div class="fp-head"><div>'
            f'<{h_tag} class="fp-h">{LIVE} tools you’d otherwise buy one by one. <span class="mute">One login, one patient record.</span></{h_tag}></div>'
            f'<a class="fb fb-blue fp-cta" href="/demo">Book a demo<svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></div>') if head else ""
     return (f'<section class="{sec}" id="all-features" data-fp><div class="fp-w">{top}'

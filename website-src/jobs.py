@@ -220,7 +220,7 @@ def section(s):
         tid, pid = f"sj-{slug}-t{i}", f"sj-{slug}-p{i}"
         on = i == 0
         tabs += (f'<button type="button" role="tab" class="sj-tab" style="--o:{2*i}" id="{tid}" aria-controls="{pid}" aria-selected="{"true" if on else "false"}"{"" if on else " tabindex=-1"}>'
-                 f'<span class="sj-n">0{i+1}</span><span class="sj-tx"><span class="sj-tt">{E(j["t"])}</span><span class="sj-mod">{_ic(ic)}{E(lbl)}</span></span></button>')
+                 f'<span class="sj-tx"><span class="sj-tt">{E(j["t"])}</span><span class="sj-mod">{_ic(ic)}{E(lbl)}</span></span></button>')
         if j.get("shot") and has_shot(j["shot"], "web"):  # a real capture from the app's sample practice (dental tooth chart)
             stage = f'<div class="sj-stage sj-real">{land(d.get("land", 0) + i)}<div class="sj-shot">{duo(j["shot"], "web", "(max-width: 900px) 92vw, 720px", j["alt"])}</div></div>'
         else:

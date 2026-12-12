@@ -150,3 +150,6 @@
   .sg-site .mcta.sg-mcta{transition:none}
   .sg-mt-row{scroll-behavior:auto}
 }
+/* Dec 12: labels in sentence case, not tracked capitals (fewer eyebrows) */
+.sg-k{text-transform:none;letter-spacing:0;font-size:15px;font-weight:600;color:var(--ariya-ink)}
+.sg-new .sg-k{color:#fff}

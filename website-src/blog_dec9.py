@@ -181,14 +181,14 @@ desc="What an AI phone receptionist can do well at a medical practice, where a p
 date="2026-12-09", updated="2026-12-09", tag="Patient engagement", minutes=8,
 related=["crm", "ai-assistant"],
 body="""
-<p>The phone is still how most patients reach a practice, and it's still the job the front desk has the least time for. AI receptionists, voice agents that answer the practice line, have become good enough to take a real share of those calls. The useful question isn't whether one can talk. It's which calls it should finish on its own, and which it should hand to a person.</p>
+<p>The phone is still how most patients reach a practice, and it's still the job the front desk has the least time for. AI receptionists, voice agents that answer the practice line, have become good enough to take a meaningful share of those calls. The useful question isn't whether one can talk. It's which calls it should finish on its own, and which it should hand to a person.</p>
 
 <h2>The short answer</h2>
 <p>An AI receptionist should finish routine, rule-based calls: booking, rescheduling and canceling visits, answering questions about hours, location, prices and what to bring, taking refill requests and messages, and collecting new patient details. It should hand off anything clinical, anything urgent, and any caller who asks for a person. It works well only when it can see the live schedule and the patient's record, and when every call lands in the same inbox as the practice's other messages.</p>
 
 <h2>What it should handle</h2>
 <ul>
-<li><b>Scheduling.</b> Booking, moving and canceling visits on the real calendar, using your visit types, provider rules and booking windows.</li>
+<li><b>Scheduling.</b> Booking, moving and canceling visits on your calendar, using your visit types, provider rules and booking windows.</li>
 <li><b>Practice questions.</b> Hours, directions, parking, accepted insurance, cash prices, what to bring and how to prepare for a visit.</li>
 <li><b>Refill requests.</b> Taking the medication, pharmacy and patient details and putting the request in front of the clinical team. Not approving it.</li>
 <li><b>New patient intake.</b> Capturing name, date of birth, contact details and insurance, and texting a link to intake forms.</li>

@@ -300,7 +300,7 @@ def section(eyebrow="AI receptionist", h2="Every call answered.", mute="Booked o
     lst = "" if mini else f'<div class="ac-list"><p class="ac-k">{len(calls)} kinds of calls</p><ul>{items}</ul></div>'
     voiced = any(c["mix"] for c in json.loads(data))
     return f'''<section class="ac{" ac-mini" if mini else ""}" id="{sid}" data-ac>
-<div class="ac-head"><div><p class="eyebrow">{E(eyebrow)}</p><h2>{E(h2)} <span class="mute">{E(mute)}</span></h2></div>
+<div class="ac-head"><div><h2>{E(h2)} <span class="mute">{E(mute)}</span></h2></div>
 <div class="ac-cta"><span class="ac-meta">Voice AI billed by usage</span><a class="fb fb-blue" href="/demo">Book a demo{ARROW}</a><a class="fb fb-white" href="{link[1]}">{E(link[0])}</a></div></div>
 <div class="ac-stage"><div class="ac-grid">
 {lst}
@@ -435,7 +435,7 @@ def strip(eyebrow="AI receptionist", h2="Every call answered.", mute="Booked on 
                        f'{"" if i == 0 else " tabindex=-1"} data-i="{i}" title="{E(c["kind"])}">{E(SHORT.get(c["kind"], c["kind"]))}</button>' for i, c in enumerate(calls))
         langs = __import__("langs")
         return (f'<section class="cs cs-one" id="{sid}" data-cs data-one><div class="cs-pin"><div class="cs-panel">{land("clouds")}'
-                f'<div class="cs-side"><p class="eyebrow">{E(eyebrow)}</p><h2>{E(h2)} <span class="mute">{E(mute)}</span></h2>'
+                f'<div class="cs-side"><h2>{E(h2)} <span class="mute">{E(mute)}</span></h2>'
                 f'<p class="cs-lede">{E(LEDE)}</p>'
                 + (f'<a class="cs-lang1" href="/platform/ai-receptionist#languages">Answers in {E(langs.COUNT)} languages</a>' if lang else '')
                 + f'<div class="cs-cta"><a class="fb fb-blue" href="/demo">Book a demo{ARROW}</a><a class="cs-more" href="{link[1]}">{E(link[0])}<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 4l4 4-4 4"/></svg></a></div></div>'
@@ -443,7 +443,7 @@ def strip(eyebrow="AI receptionist", h2="Every call answered.", mute="Booked on 
                 f'<ol class="cs-track" aria-label="{len(calls)} calls Anna answered after hours">{cards}</ol></div>'
                 f'</div></div><script type="application/json" class="cs-data">{data}</script></section>')
     return (f'<section class="cs" id="{sid}" data-cs><div class="cs-pin"><div class="cs-panel">{land("clouds")}'
-            f'<div class="cs-side"><p class="eyebrow">{E(eyebrow)}</p><h2>{E(h2)} <span class="mute">{E(mute)}</span></h2>'
+            f'<div class="cs-side"><h2>{E(h2)} <span class="mute">{E(mute)}</span></h2>'
             f'<p class="cs-k cs-kk">How a call goes</p><ol class="cs-steps">{steps}</ol>{__import__("langs").mention() if lang else ""}'
             f'<div class="cs-cta"><a class="fb fb-blue" href="/demo">Book a demo{ARROW}</a><a class="fb fb-white" href="{link[1]}">{E(link[0])}</a></div></div>'
             f'<div class="cs-vp"><ol class="cs-track" aria-label="{len(calls)} calls Anna answered after hours">{cards}</ol></div>'
@@ -521,7 +521,7 @@ def page_body(screen, land, ctaband):
 <div class="sx-stage sx-photo">{land("bluff", eager=True)}{screen("calls", "(max-width: 900px) 94vw, 1100px", "win")}</div>
 </section>
 {strip("Sample calls", "Press play on thirteen calls.", "Every one came in after hours.", ("See pricing", "/pricing"))}
-<section class="sx-sec rx-sec"><div class="sx-head"><h2>What it does</h2><p>Everything here is in the Arrow app today, on your real phone line.</p></div>
+<section class="sx-sec rx-sec"><div class="sx-head"><h2>What it does</h2><p>Everything here is in the Arrow app today, on your own phone line.</p></div>
 <div class="rx-grid">{feats}</div></section>
 {langs.section()}
 <section class="sx-sec sx-faq"><h2>AI receptionist questions</h2><div class="faq">{faq_html}</div></section>

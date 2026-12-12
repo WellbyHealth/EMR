@@ -1,6 +1,6 @@
 // About page story. Fades each chapter and its illustration in once as they arrive. Reduced motion: nothing moves.
 (function(){
-  var root=document.querySelector('.st');if(!root)return;
+  var root=document.querySelector('.st');if(!root||true)return; // chapters render in place, no fade on scroll
   if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
   if(!('IntersectionObserver' in window))return;
   root.classList.add('st-js');
