@@ -69,14 +69,19 @@ def hero():
 # the screen, still on its poster (Yaniv: "it starts moving before I hit play"). Play starts it with the voiceover; when it
 # ends, or a module is picked, the window shows the modules. Reduced motion: no zoom, just the still with the play button.
 # The surgery site (surgery-src) shows its own film through the same markup.
-FILM_V = "20261211d"
+# Dec 12, Yaniv: "looks low res and wrong font". Re-recorded at 3x with SF Pro (the app's type on a Mac) and rendered at
+# 2880 px, so Retina screens get a 2x file (-2880) and smaller screens keep the lighter 1080 and 720 cuts.
+FILM_V = "20261212a"
 FILM_LABEL = "Arrow product tour: one patient, Emily Carter, from her after-hours call to her paid claim"
-def film(name="arrow-tour", label=FILM_LABEL, ver=FILM_V):
+FILM_HI = "(min-width: 1100px) and (min-resolution: 2dppx), (min-width: 1100px) and (-webkit-min-device-pixel-ratio: 2)"
+def film(name="arrow-tour", label=FILM_LABEL, ver=FILM_V, hi=None):
     v = f"/img/video/{name}"
+    if hi is None: hi = name == "arrow-tour"
+    hi_src = f'<source src="{v}-2880.mp4?v={ver}" type="video/mp4" media="{FILM_HI}">' if hi else ""
     play = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.5v9l7.5-4.5z"/></svg>'
     return (f'<div class="hm-v on" data-hv><video class="hm-vid" muted loop playsinline preload="metadata" poster="{v}-poster.webp?v={ver}" '
             f'width="1920" height="1214" aria-label="{E(label)}">'
-            f'<source src="{v}-1080.mp4?v={ver}" type="video/mp4" media="(min-width: 700px)"><source src="{v}-720.mp4?v={ver}" type="video/mp4"></video>'
+            f'{hi_src}<source src="{v}-1080.mp4?v={ver}" type="video/mp4" media="(min-width: 700px)"><source src="{v}-720.mp4?v={ver}" type="video/mp4"></video>'
             f'<button type="button" class="hm-play" data-hv-play>{play}<span>Play</span></button></div>')
 
 
