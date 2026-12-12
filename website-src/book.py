@@ -46,7 +46,6 @@ def book_modal():
 <div class="bk-card">
 <aside class="bk-side">
 <div class="bk-logo">{word_svg("bk-wm")}<span class="sr">Arrow</span></div>
-<p class="bk-eye">Book a demo</p>
 <p class="bk-pitch" id="bk-desc">A live look at Arrow, set up around how your practice runs.</p>
 <ul class="bk-meta"><li>{CLOCK}30 minutes</li><li>{VIDEO}Video call, link sent by email</li><li>{GLOBE}<span data-bk-tz>Your local time</span></li></ul>
 <ul class="bk-perks">{perks}</ul>

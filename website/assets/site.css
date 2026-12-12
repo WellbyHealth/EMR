@@ -5414,3 +5414,17 @@ box-shadow:0 0 0 1px rgba(26,32,53,.10),0 2px 6px -2px rgba(26,32,53,.08),0 34px
 .ft-media .dsk{flex:0 1 60%;width:auto;margin:0}
 }
 @media (max-width:600px){.sx-split .sx-dev:has(.dsk){width:auto;margin:12px 0 36px}.sx-split .dsk{max-height:560px}}
+:is(.fb,.btn,.lbtn,.bk-go)>svg,:is(.fb,.btn,.lbtn,.bk-go)>.ar{display:none!important}
+[data-words] .w{filter:none!important;opacity:1!important;transform:none!important;transition:none!important}
+.lp-h1 .ln,.rise,.hf{animation:none!important;opacity:1!important;filter:none!important;transform:none!important}
+.hf{transform:none!important}
+.sq-hero::before,.ag-sec::before,.hf::after,.pg-t::before,.tp-glow::before{display:none!important}
+.sq-glow,.sky,.ftr-glow{display:none!important}
+.ac-stage,.rx-art,.lg-stage{background:linear-gradient(160deg,var(--ariya-tint) 0%,#F7FAFC 70%)!important}
+.pc-l{background:var(--ariya-tint)!important}
+.cl-stage.mx-stage,.dotbg{background-image:none!important}
+.ac.live .ac-pill::before,.acc-live i,.lg-dot,.lv-st i,.lz-lines .on circle.r{animation:none!important}
+.sq-card{border-left:0!important}
+.ev.a,.ev.v,.ev.h,.lv-msg{border-left:0!important}
+.pp-stream{border-left:0!important;box-shadow:0 0 0 1px var(--ariya-line)!important}
+.hq-cat{font-weight:400}

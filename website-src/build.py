@@ -99,7 +99,7 @@ def header():
     arrow = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 4l4 4-4 4"/></svg>'
     def group(eyebrow, rows, count=False):
         links = "".join(f'<a class="nv-a" href="{u}"><b>{E(n)}</b>{f"<span>{E(d)}</span>" if d else ""}</a>' for n, d, u in rows)
-        num = f'<i aria-hidden="true">{len(rows):02d}</i>' if count else ""
+        num = ""  # Dec 12: no zero-padded counts on menu groups
         return f'<div class="nv-c"><p class="nv-e">{E(eyebrow)}{num}</p>{links}</div>'
     def menu(mid, label, groups, foot, cls=""):
         f = "".join(f'<a href="{u}"{" class=nv-2" if k else ""}>{E(t)}{arrow}</a>' for k, (t, u) in enumerate(foot))
@@ -153,7 +153,7 @@ def footer():
 <div><h2 class="fh">Solutions</h2><ul>{sp}<li><a href="/dental-groups">Ortho and dental groups</a></li><li><a href="/specialties">All {len(SPECIALTIES)} specialties</a></li></ul></div>
 <div><h2 class="fh">Resources</h2><ul><li><a href="/blog">Blog</a></li><li><a href="/versus">Arrow vs others</a></li><li><a href="/roi">ROI calculator</a></li><li><a href="/try">Interactive demo</a></li><li><a href="/releases">Release notes</a></li></ul></div>
 <div><h2 class="fh">Contact</h2><ul><li><a href="/demo">Book a demo</a></li><li><a href="/pricing">Pricing</a></li><li><a href="/trial">14-day free trial</a></li><li><a href="/company">About and contact</a></li><li><a href="/security">Security and HIPAA</a></li><li><a href="/documentation-standards">Documentation standards</a></li></ul></div>
-<div class="legal"><span>© 2026 {BRAND}. Product screens show sample data. <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></span><span>HIPAA compliant · BAA with every practice</span></div>
+<div class="legal"><span>© 2026 {BRAND}. Product screens show sample data. <a href="/privacy">Privacy</a>&ensp;<a href="/terms">Terms</a></span><span>HIPAA compliant, with a BAA for every practice</span></div>
 </div><div class="ftr-word" aria-hidden="true">{logo_html()}</div></footer>'''
 
 import hashlib
@@ -740,7 +740,7 @@ SPEC_ART = {
     # Specialty heroes with one FLORA illustration instead of an app screenshot (Dec 11, Yaniv). Image files live in
     # website/img/spec-art/<slug>-{800,1200,2000}.webp; a specialty without its files keeps the screenshot hero.
     "dental": {
-        "h1": "Full chairs. No missed calls.",
+        "h1": "Full chairs and no missed calls",
         "sub": "Dental and orthodontic practice software that lays out the day by operatory, texts every recall, prices "
                "treatment plans against the patient's plan and answers the phone like your own front desk.",
         "tag": "For dental and ortho",
@@ -1128,7 +1128,7 @@ APP_DEMO_URL = os.environ.get("APP_DEMO_URL", "https://app.runonarrow.com/").str
 def try_page():
     if APP_DEMO_URL:  # old /try links hand off to the live demo app
         u = E(APP_DEMO_URL)
-        body = f'''<section class="band"><div class="wrap center" style="max-width:640px"><h1 style="font-size:40px">Opening the {BRAND} demo</h1><p class="lead" style="margin-top:14px">The real {BRAND} app, running a demo practice with sample patients.</p><p style="margin-top:22px"><a class="btn btn-cta" href="{u}">Open the demo</a></p></div></section>
+        body = f'''<section class="band"><div class="wrap center" style="max-width:640px"><h1 style="font-size:40px">Opening the {BRAND} demo</h1><p class="lead" style="margin-top:14px">The {BRAND} app, running a demo practice with sample patients.</p><p style="margin-top:22px"><a class="btn btn-cta" href="{u}">Open the demo</a></p></div></section>
 <script>location.replace({json.dumps(APP_DEMO_URL)})</script>'''
         return page("/try", f"Interactive demo | {BRAND}", body, "Open the Arrow AI demo app with fictional sample patients and click through the chart, inbox, billing and schedule.", noindex=True)
     body = f'''<section style="background:var(--cream);padding:28px 0 12px"><div class="wrap" style="display:flex;flex-wrap:wrap;gap:16px;align-items:end;justify-content:space-between"><div><h1 style="font-size:clamp(30px,4vw,44px)">Try {BRAND} yourself</h1><p class="muted" style="margin-top:8px">A working demo practice with sample patients. Click anything.</p></div>

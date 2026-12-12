@@ -8,7 +8,7 @@ from content import HEADLINE_LINES, HERO_SUB, TAGLINE, POSITIONING
 
 E = html.escape
 ARROW = '<svg class="ar" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 4l4 4-4 4"/></svg>'
-SPARK = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5l1.5 4.6 4.9 1.9-4.9 1.9L8 14.5l-1.5-4.6L1.6 8l4.9-1.9z"/></svg>'
+SPARK = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5 14.5 14.5h-3.3L8 7.6 4.8 14.5H1.5z"/></svg>'
 CHK = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg>'
 
 
@@ -50,7 +50,7 @@ def hero():
     # Dec 10 (Yaniv: "make the header aligned better"): the eyebrow and EMR + RCM + CRM pills sit over the headline, so the
     # copy column (line and buttons) can rest on the headline's baseline, and phones read eyebrow, headline, line, buttons.
     return f"""<section class="hq" data-hq><div class="hq-w">
-<div class="hq-top"><div class="hq-main"><p class="hq-cat">{E(HZ_FOR)}{trio}</p><h1 class="hq-h1">{E(h1).replace(", and ", ",<br class=\"hq-br\"> and ", 1)}</h1></div>
+<div class="hq-top"><div class="hq-main"><p class="hq-cat">{E(HZ_FOR)}</p><h1 class="hq-h1">{E(h1).replace(", and ", ",<br class=\"hq-br\"> and ", 1)}</h1></div>
 <div class="hq-side"><p class="hq-sub"><b class="hq-lead">{E(HZ_LEAD)}</b> {E(sub)}</p>
 <p class="hq-btn"><a class="fb fb-blue" href="/demo">Book a demo{ARROW}</a><a class="hq-link hq-quiet" href="/trial">or start a free trial</a></p></div></div></div>
 <div class="hq-stage" data-hm style="--n:{n}"><div class="hm">
@@ -327,7 +327,7 @@ def shared_day():
         rec = "".join(f'<li>{_CHK}<span>{E(l)}</span><b>{E(v)}</b></li>' for l, v in _PJ_REC[i])
         ppl = "".join(f'<li><b>{people[k]}</b>{E(d[k])}</li>' for k in ("p", "d") if k in d)
         panels.append(f'<div class="vh-p{" on" if i == 0 else ""}" role="tabpanel" id="vh-p{i}" aria-labelledby="vh-t{i}">'
-                      f'<p class="vh-when"><time>{E(t)}</time> · Step {i + 1} of {n}</p><h3 class="sr-only">{E(h)}</h3>'
+                      f'<p class="vh-when"><time>{E(t)}</time></p><h3 class="sr-only">{E(h)}</h3>'
                       f'<div class="vj-ar"><p class="vj-tag">{_A_MARK}Arrow</p><p class="vj-do">{E(d["a"])}</p><ul class="vj-rm">{rec}</ul></div>'
                       + (f'<ul class="vj-ppl">{ppl}</ul>' if ppl else '') + '</div>')
     rows = "".join(f'<li data-s="{i}">{_CHK}<span>{E(l)}</span><b>{E(v)}</b></li>' for i, r in enumerate(_PJ_REC) for l, v in r)
@@ -335,7 +335,7 @@ def shared_day():
     status = "".join(f'<span data-s="{i}"{cu if i == 0 else ""}>{E(x)}</span>' for i, x in enumerate(_PJ_STATUS))
     chev = lambda d: f'<svg viewBox="0 0 16 16" aria-hidden="true"><path d="{d}"/></svg>'
     return ('<section class="dln vj vh" aria-labelledby="dln-h"><div class="vh-pin"><div class="dln-c">'
-            '<div class="dln-hd"><p class="dln-eye">One patient, start to finish</p><h2 id="dln-h">Emily’s visit, from first call to follow-up</h2>'
+            '<div class="dln-hd"><h2 id="dln-h">Emily’s visit, from first call to follow-up</h2>'
             '<p>Everything in blue is Arrow. Dr. Patel makes every clinical decision and signs what Arrow drafts, '
             'and the front desk gets its day back.</p></div>'
             f'<div class="vh-w" style="--n:{n}"><div class="vh-rw"><ol class="vh-rail" role="tablist" aria-label="Emily’s visit">{"".join(tabs)}</ol>'

@@ -90,7 +90,7 @@ def hero(S):
     ph = S["photo"]
     src = lambda w: f"/img/spec/{ph}-{w}.webp"
     return f"""<section class="hq" data-hq><div class="hq-w">
-<div class="hq-top"><div class="hq-main"><p class="hq-cat">Arrow for {E(S["label"])}{trio}</p><h1 class="hq-h1">{S["h1"]}</h1></div>
+<div class="hq-top"><div class="hq-main"><p class="hq-cat">Arrow for {E(S["label"])}</p><h1 class="hq-h1">{S["h1"]}</h1></div>
 <div class="hq-side"><p class="hq-sub"><b class="hq-lead">{E(S["lead"])}</b> {E(S["para"])}</p>
 <p class="hq-btn"><a class="fb fb-blue" href="/demo">Book a demo{ARROW}</a></p></div></div></div>
 <div class="hq-stage" data-hm style="--n:{len(flat)}"><div class="hm">
@@ -121,8 +121,7 @@ def buyers(S):
     cols = "".join(f'<div class="sg-b"><h3>{E(t)}</h3><p class="sg-bs">{E(s)}</p><ul>' + "".join(f"<li>{CHK}<span>{E(x)}</span></li>" for x in xs) + "</ul></div>"
                    for t, s, xs in S["buyers"])
     h, span = S["buyers_h"]
-    return f'''<section class="sg" id="practices"><div class="sg-w"><div class="sg-h"><p class="sg-eye">Built for {E(S["label"].lower() if S.get("lower", True) else S["label"])}</p>
-<h2>{E(h)} <span>{E(span)}</span></h2></div>
+    return f'''<section class="sg" id="practices"><div class="sg-w"><div class="sg-h"><h2>{E(h)} <span>{E(span)}</span></h2></div>
 <div class="sg-two">{cols}</div></div></section>'''
 
 
@@ -137,8 +136,7 @@ def leaks(S):
         pic = f'<div class="sg-lp"><picture>{src}{shot(n, "web", "(max-width: 900px) 90vw, 560px", a)}</picture></div>' if f else ""
         cards += f'<article class="sg-l{" sg-lx" if not f else ""}"><h3>{E(t)}</h3><p>{E(d)}</p>{pic}</article>'
     h, span = S["leaks_h"]
-    return f'''<section class="sg sg-band" id="money"><div class="sg-w"><div class="sg-h"><p class="sg-eye">Where the money leaks</p>
-<h2>{E(h)} <span>{E(span)}</span></h2></div>
+    return f'''<section class="sg sg-band" id="money"><div class="sg-w"><div class="sg-h"><h2>{E(h)} <span>{E(span)}</span></h2></div>
 <div class="sg-leaks">{cards}</div></div></section>'''
 
 
@@ -158,10 +156,9 @@ def stack(S):
 
 # ------------------------------------------------------------------ one patient, start to finish
 def case(S):
-    steps = "".join(f'<li><span class="sg-n">{i + 1}</span><b>{E(t)}</b><p>{E(d)}</p></li>' for i, (t, d) in enumerate(S["case"]))
+    steps = "".join(f'<li><b>{E(t)}</b><p>{E(d)}</p></li>' for i, (t, d) in enumerate(S["case"]))
     h, span = S["case_h"]
-    return f'''<section class="sg"><div class="sg-w"><div class="sg-h"><p class="sg-eye">{E(S.get("case_eye", "One patient, start to finish"))}</p>
-<h2>{E(h)} <span>{E(span)}</span></h2></div>
+    return f'''<section class="sg"><div class="sg-w"><div class="sg-h"><h2>{E(h)} <span>{E(span)}</span></h2></div>
 <ol class="sg-case">{steps}</ol></div></section>'''
 
 
@@ -169,8 +166,7 @@ def case(S):
 def spotlight(S):
     eye, h, span, pts, f, a = S["spot"]
     li = "".join(f"<li>{CHK}<span>{E(p)}</span></li>" for p in pts)
-    return f'''<section class="sg sg-band"><div class="sg-w sg-split"><div class="sg-h"><p class="sg-eye">{E(eye)}</p>
-<h2>{E(h)} <span>{E(span)}</span></h2>
+    return f'''<section class="sg sg-band"><div class="sg-w sg-split"><div class="sg-h"><h2>{E(h)} <span>{E(span)}</span></h2>
 <ul class="sg-list">{li}</ul><p class="sg-cta"><a class="fb fb-blue" href="/demo">Book a demo{ARROW}</a></p></div>
 <div class="sg-pic">{win(scr(S, f), a, "(max-width: 900px) 92vw, 640px")}</div></div></section>'''
 
@@ -187,8 +183,7 @@ def vendors(S):
     old = "".join(f'<li><b>{E(a)}</b><span>{E(b)}</span></li>' for a, b in S["stack"])
     new = "".join(f"<li>{CHK}<span>{E(x)}</span></li>" for x in S["one"])
     h, span = S["stack_h"]
-    return f'''<section class="sg"><div class="sg-w"><div class="sg-h"><p class="sg-eye">Five or more vendors, or one</p>
-<h2>{E(h)} <span>{E(span)}</span></h2></div>
+    return f'''<section class="sg"><div class="sg-w"><div class="sg-h"><h2>{E(h)} <span>{E(span)}</span></h2></div>
 <div class="sg-vs"><div class="sg-old"><p class="sg-k">Today</p><ul>{old}</ul></div>
 <div class="sg-new"><p class="sg-k">With Arrow</p><div class="sg-wm">{word_svg("sg-wmk")}</div><ul>{new}</ul></div></div></div></section>'''
 
@@ -196,8 +191,7 @@ def vendors(S):
 # ------------------------------------------------------------------ founder
 def founder(S):
     # Same draft as the surgery site, told for the specialty: no claims about customers or results.
-    return f'''<section class="sg sg-band"><div class="sg-w sg-fd"><p class="sg-eye">Why we're building this</p>
-<blockquote><p>{E(S["why"])}</p>
+    return f'''<section class="sg sg-band"><div class="sg-w sg-fd"><blockquote><p>{E(S["why"])}</p>
 <footer><b>Yaniv Sadka</b><span>Founder, Arrow</span></footer></blockquote></div></section>'''
 
 
@@ -244,7 +238,7 @@ def footer(S):
     return f'''<footer class="ftr sg-ftr"><div class="wrap">
 <div class="stack"><a class="logo" href="/" aria-label="Arrow for {E(S["label"])} home">{logo_html()}</a><p class="ftr-tag">Arrow for {E(S["label"])}. {E(S["tagline"])}</p></div>
 <div><h2 class="fh">Arrow</h2><ul><li><a href="/demo">Book a demo</a></li><li><a href="{MAIN_URL}">Arrow for every specialty</a></li><li><a href="{MAIN_URL}/security">Security and HIPAA</a></li><li><a href="{MAIN_URL}/company">About and contact</a></li></ul></div>
-<div class="legal"><span>© 2026 Arrow. Product screens show sample data. <a href="{MAIN_URL}/privacy">Privacy</a> · <a href="{MAIN_URL}/terms">Terms</a></span><span>HIPAA compliant · BAA with every practice</span></div>
+<div class="legal"><span>© 2026 Arrow. Product screens show sample data. <a href="{MAIN_URL}/privacy">Privacy</a>&ensp;<a href="{MAIN_URL}/terms">Terms</a></span><span>HIPAA compliant, with a BAA for every practice</span></div>
 </div></footer>'''
 
 def head(S, title, desc, path):
@@ -302,7 +296,7 @@ var w=cs[0].getBoundingClientRect().width||1,i=Math.round(row.scrollLeft/(w+12))
 
 def demo(S):
     """No-JavaScript fallback for the dialog, which every /demo link opens: the dialog's form, open on the page."""
-    body = (f'<section class="sg"><div class="sg-w sg-h"><p class="sg-eye">Book a demo</p><h1 class="sg-h1">See Arrow on your own {E(S["own"])}.</h1>'
+    body = (f'<section class="sg"><div class="sg-w sg-h"><h1 class="sg-h1">See Arrow on your own {E(S["own"])}.</h1>'
             f'<p>Tell us about your practice. We\'ll send a 30-minute video call invite.</p>'
             f'<p><a class="fb fb-blue" href="/demo" data-bk-open>Open the form{ARROW}</a></p>'
             f'<p>Or email <a href="mailto:hello@runonarrow.com">hello@runonarrow.com</a>.</p></div></section>')

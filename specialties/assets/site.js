@@ -234,25 +234,6 @@ const alertBox = (form, text) => { let p = form.querySelector('.form-err'); if (
   });
 }
 
-// Calm reveal: sections fade, lift 8px and un-blur once as they enter. Siblings stagger by 90ms.
-(() => {
-  if (!('IntersectionObserver' in window)) return;
-  const sel = '.hero-devs,.shead,.fcard,.f3-card,.ch-card,.fshot,.fx-card,.why .pitch,.fsec h2,.feat,.bx,.wcard,.offer,.catcard,.spec,.plan,.step,.ctaband,.lay,.uc-stage,.ctable,.pcard-b,.story';
-  const els = [...document.querySelectorAll(sel)].filter(el => !el.closest('.mega,.hdr'));
-  if (!els.length) return;
-  document.documentElement.classList.add('js');
-  els.forEach(el => el.classList.add('rv'));
-  const io = new IntersectionObserver(es => {
-    es.filter(e => e.isIntersecting).forEach(e => {
-      const el = e.target, sibs = [...el.parentElement.children].filter(c => c.classList.contains('rv'));
-      el.style.transitionDelay = Math.min(sibs.indexOf(el), 5) * 90 + 'ms';
-      el.classList.add('in'); io.unobserve(el);
-    });
-  }, { rootMargin: '0px 0px -8% 0px' });
-  els.forEach(el => io.observe(el));
-  setTimeout(() => els.forEach(el => el.classList.add('in')), 4000); // never leave content hidden
-})();
-
 // Header turns white once the page scrolls; channel rail arrows.
 (() => {
   const h = document.querySelector('.hdr');
@@ -349,12 +330,10 @@ document.querySelectorAll('[data-pgrid]').forEach(g => {
   g.addEventListener('focusout', () => { delete g.dataset.hl; });
 });
 
-// headlines that blur in word by word when they enter the screen
+// headlines split into words (kept static)
 (() => {
   const els = document.querySelectorAll('[data-words]');
-  if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) { els.forEach(e => e.classList.add('in')); return; }
-  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .3 });
-  els.forEach(e => io.observe(e));
+  els.forEach(e => e.classList.add('in')); // shown as-is: no blur-in on scroll
 })();
 
 // scroll sequence: one product scene turns into the next as the page scrolls
