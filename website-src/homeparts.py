@@ -50,7 +50,7 @@ def hero():
     # Dec 10 (Yaniv: "make the header aligned better"): the eyebrow and EMR + RCM + CRM pills sit over the headline, so the
     # copy column (line and buttons) can rest on the headline's baseline, and phones read eyebrow, headline, line, buttons.
     return f"""<section class="hq" data-hq><div class="hq-w">
-<div class="hq-top"><div class="hq-main"><p class="hq-cat">{E(HZ_FOR)}{trio}</p><h1 class="hq-h1">{E(h1).replace(" its day ", "<br class=\"hq-br\"> its day ", 1)}</h1></div>
+<div class="hq-top"><div class="hq-main"><p class="hq-cat">{E(HZ_FOR)}{trio}</p><h1 class="hq-h1">{E(h1).replace(", and ", ",<br class=\"hq-br\"> and ", 1)}</h1></div>
 <div class="hq-side"><p class="hq-sub"><b class="hq-lead">{E(HZ_LEAD)}</b> {E(sub)}</p>
 <p class="hq-btn"><a class="fb fb-blue" href="/demo">Book a demo{ARROW}</a><a class="hq-link hq-quiet" href="/trial">or start a free trial</a></p></div></div></div>
 <div class="hq-stage" data-hm style="--n:{n}"><div class="hm">
@@ -108,8 +108,9 @@ HZ_LEAD = "Admin work, handled end to end."
 # Dec 11, Yaniv ("push all" on the August Health review): the hero leads with the people it helps, names who Arrow is
 # for, and keeps one main button. The old headline, "One unified platform for your entire practice", now lives in the
 # line under it as "one patient record". Book a demo is the only button; the trial is a quiet text link.
-HZ_FOR = "For surgical and specialty practices and surgery centers"
-HZ_HEAD = ("Give your whole team its day back", "The AI-native EHR, billing and front office, with charts, calls, claims and payments on one patient record.")
+# Dec 12, Yaniv: new eyebrow and headline, and the line under it says engaging patients brings in more revenue.
+HZ_FOR = "The AI operating system for healthcare and dental practices"
+HZ_HEAD = ("Take care of your patients, and let Arrow handle the rest", "The AI-native EHR, billing and front office, with charts, calls, claims and payments on one patient record. AI agents keep patients engaged with follow-ups and recalls that bring in new revenue.")
 
 
 # Dec 9 (evening), Yaniv: "modernize this section too". The hub list sits left like the hero's module tour (icon, name,
