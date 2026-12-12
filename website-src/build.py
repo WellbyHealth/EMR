@@ -670,13 +670,13 @@ def groups_band(slug):
             f'<p class="sx-more"><a href="/dental-groups">Arrow for dental groups{lp.ARROW}</a></p></div></section>')
 
 def features_page():
-    from devices import laptop, phone, screen_img
+    from devices import desk, phone, screen_img
     def dev(kind, name):
         if kind == "phseq":  # several phone screens in one iPhone, crossfading in order (features.py, exam room)
             shots = "".join(f'<div class="ft-pq-s" style="--k:{k}">{screen_img(n, "mh", "(max-width: 900px) 34vw, 300px")}</div>'
                             for k, n in enumerate(name))
             return f'<div class="dv dv-ph ft-pq" style="--n:{len(name)}">{shots}</div>'
-        return laptop(name, "(max-width: 900px) 92vw, 680px") if kind == "lap" else phone(name, "(max-width: 600px) 46vw, 240px")
+        return desk(name, "(max-width: 900px) 92vw, 680px") if kind == "lap" else phone(name, "(max-width: 600px) 46vw, 240px")
     d = f"Every Arrow feature in one list: AI receptionist, inbox, scheduling, intake, ambient scribe, e-prescribing, labs, imaging, video visits, referrals and faxes, care plans and CCM, secure patient links, claims, payments, memberships, inventory, team and payroll, and practice finance."
     page("/features", f"Medical practice software features | {BRAND}", _with_hubs(features.page_body(dev, land, ctaband, lp)), d,
          ld=[app_ld(BRAND, d, "/features", [i[1] for g in features.GROUPS for i in g[5]])], crumbs=[("Features", "/features")], priority=0.9)
@@ -760,12 +760,13 @@ def spec_art(s):
 def spec_visual(s):
     """The hero picture when there is no FLORA art: the specialty's own Arrow screen (spec_shots.py)."""
     import spec_shots as ss, jobs
-    from devices import duo, has_shot
+    from devices import desk, has_shot
     slug = s["slug"]
     if slug in ss.APP:
         spec, name, alt = ss.APP[slug]
         if has_shot(f"{name}--{spec}"):
-            return f'<div class="sx-dev">{duo(f"{name}--{spec}", "d", "(max-width: 900px) 94vw, 640px", alt, eager=True, phone=True)}</div>'
+            # Dec 12 (Yaniv): the screen on its own in a plain window, no MacBook (devices.desk)
+            return f'<div class="sx-dev">{desk(f"{name}--{spec}", "(max-width: 900px) 94vw, 640px", alt, eager=True)}</div>'
     d = jobs.JOBS.get(slug)
     if not d:
         return ""
