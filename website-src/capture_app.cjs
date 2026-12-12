@@ -76,6 +76,12 @@ const only = process.argv[2] && process.argv[2] !== 'all' ? process.argv[2] : nu
   for (const [k,[w,h,s]] of Object.entries(sizes)) {
     if (kinds && !kinds.includes(k)) continue;
     const ctx = await b.newContext({ viewport:{width:w,height:h}, deviceScaleFactor:s, hasTouch: k==='m', isMobile: k==='m', colorScheme: DARK ? 'dark' : 'light' });
+    // Draw the app in SF Pro, as a Mac or iPhone shows it (needs SF Pro installed where this runs; SF=0 turns it off).
+    if (process.env.SF !== '0') await ctx.addInitScript(() => document.addEventListener('DOMContentLoaded', () => {
+      const s = document.createElement('style');
+      s.textContent = 'html,body,body :where(*):not(code):not(pre):not(kbd):not(.mono):not([class*="mono"]){font-family:"SF Pro","SF Pro Text",system-ui,sans-serif!important}';
+      document.head.appendChild(s);
+    }));
     const p = await ctx.newPage();
     await p.clock.setFixedTime(new Date('2026-12-03T10:00:00'));  // the demo day is Dec 3; capture it mid-morning
     for (const [name,[path,act]] of Object.entries(shots)) {
