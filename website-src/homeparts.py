@@ -440,7 +440,6 @@ PT_SECTIONS = [
 # Dec 14, Yaniv: "too much text in that subheader". One short line under the headline.
 PT_SUB = "The AI-native EHR, billing and front office, on one patient record."
 
-PT_SHORT = {"Practice Ops & Finance": "Ops & Finance"}  # the segmented control on phones
 
 
 def platform_hero():
@@ -460,21 +459,20 @@ def platform_hero():
     phones = (f'<div class="pt-m on" data-i="-1">{screen_img("today", "mh", "(max-width: 900px) 22vw, 260px", eager=True)}</div>'
               + "".join(f'<div class="pt-m" data-i="{j}">{screen_img(scr, "mh", "(max-width: 900px) 22vw, 260px")}</div>'
                         for j, (_, _, _, scr) in enumerate(flat)))
-    first = {}
-    for j, (si, *_r) in enumerate(flat):
-        first.setdefault(si, j)
-    segs = "".join(f'<button type="button" class="pt-seg-b" data-sec="{si}" data-go="{first[si]}" aria-pressed="false">{E(label) if label == short else f'<span class="pt-lg">{E(label)}</span><span class="pt-sh">{E(short)}</span>'}</button>'
-                   for si, (label, _, _) in enumerate(PT_SECTIONS) for short in [PT_SHORT.get(label, label)])
-    caps = "".join(
-        f'<button type="button" class="pt-c" data-i="{j}" data-sec="{si}" aria-pressed="false"><b>{E(name)}</b><span>{E(line)}</span></button>'
-        for j, (si, name, line, _) in enumerate(flat))
+    # Dec 14 (later), Yaniv: "For post-demo flip through should have same side bar as before" and "still want that list of
+    # features on the home page". The four sections are the groups of a sidebar left of the window, like the old module
+    # tour, with every feature listed under its group. The chosen one opens to its line; tapping any jumps to its screen.
+    groups = ""
+    for si, (label, _, items) in enumerate(PT_SECTIONS):
+        lis = "".join(f'<li><button type="button" class="pt-c" data-i="{j}" data-sec="{si}" aria-pressed="false"><b>{E(name)}</b><span>{E(line)}</span></button></li>'
+                      for j, (s2, name, line, _) in enumerate(flat) if s2 == si)
+        groups += f'<li class="pt-g"><p class="pt-gh">{E(label)}</p><ol>{lis}</ol></li>'
     return f"""<section class="pt" data-pt style="--n:{n}" aria-label="Arrow, the whole platform"><div class="pt-pin">
 <div class="pt-copy"><p class="pt-cat">{E(HZ_FOR)}</p><h1 class="pt-h1">{E(h1).replace(", and ", ",<br class=\"pt-br\"> and ", 1)}</h1>
 <p class="pt-sub">{E(PT_SUB)}</p>
 <p class="pt-btn"><a class="fb fb-blue" href="/demo">Book a demo{ARROW}</a><a class="pt-quiet" href="/trial">or start a free trial</a></p></div>
-<div class="pt-nav" aria-label="Arrow's four parts"><div class="pt-seg" role="group" aria-label="Sections">{segs}<span class="pt-seg-k" aria-hidden="true"></span></div></div>
 <div class="pt-dev"><div class="pt-win"><div class="pt-bar"><i></i><i></i><i></i><span>app.runonarrow.com</span></div>
 <div class="pt-scr">{screens}{film_html}</div></div>
 <div class="pt-ph" aria-hidden="true"><div class="pt-pf">{phones}</div></div></div>
-<div class="pt-caps">{caps}<p class="pt-desc" aria-live="polite"></p></div>
+<nav class="pt-side" aria-label="Arrow's platform"><ol class="pt-gs">{groups}</ol></nav>
 </div></section>"""
