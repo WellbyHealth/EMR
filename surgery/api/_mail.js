@@ -9,6 +9,8 @@ import tls from 'node:tls';
 //   LEAD_EMAIL_TO  optional, defaults to team@runonarrow.com
 // Mail goes out through Google, so the domain's SPF (include:_spf.google.com) already covers it.
 const SITE = 'https://runonarrow.com';
+// Arrow's Google Calendar booking page (same as CAL_LINK in website-src/book.py)
+const CAL_LINK = 'https://calendar.app.google/VtLWgHyG8BKoxRLBA';
 const TEAM = () => process.env.LEAD_EMAIL_TO || 'team@runonarrow.com';
 
 function smtpSend({ user, pass, from, to, raw }) {
@@ -73,6 +75,9 @@ function tzLabel(tz) {
   } catch { return ''; }
 }
 
+// Demo requests that go on to Google Calendar's booking page get Google's own confirmation and invite, so Arrow sends none.
+export const googleBooks = lead => lead.type === 'demo' && lead.schedule === 'google' && !lead.callback;
+
 // What the booker reads, per form.
 export function confirmationCopy(lead) {
   const first = (clean(lead.name).split(/\s+/)[0]) || 'there';
@@ -107,9 +112,9 @@ export function confirmationCopy(lead) {
   return {
     subject: 'We got your request for an Arrow walkthrough',
     eyebrow: 'Request received', title: "Let's find a time.",
-    lead: `Hi ${first}, thanks for asking about Arrow. Reply with a couple of times that work for you and we'll lock one in.`,
+    lead: `Hi ${first}, thanks for asking about Arrow. Pick a time on our calendar and Google Calendar will send you the invite with the video link.`,
     steps: ['A 30-minute walkthrough of Arrow, built around your practice.', 'Nothing to install or prepare.'],
-    after: 'Or book a time yourself:', cta: { label: 'Pick a time', href: SITE + '/demo' },
+    after: "Questions first? Just reply to this email.", cta: { label: 'Pick a time', href: CAL_LINK },
   };
 }
 
@@ -198,12 +203,18 @@ export async function emailLead(lead, kind, rows) {
   const tz = tzLabel(lead.tz);
   const teamRows = rows.map(([k, v]) => [k, k === 'Requested time' && tz ? `${v} (${tz})` : v]);
   const teamText = teamRows.map(([k, v]) => `${k}: ${String(v).replace(/[\r\n]+/g, ' ')}`).join('\n') +
-    `\n\nThey were sent a confirmation email. Reply to this email to answer them directly.\n`;
+    (googleBooks(lead)
+      ? `\n\nThey went on to the Google Calendar booking page; the invite arrives on the calendar once they pick a time. Reply to this email to answer them directly.\n`
+      : `\n\nThey were sent a confirmation email. Reply to this email to answer them directly.\n`);
   const team = message({
     from: addr('Arrow website', user), to: `<${TEAM()}>`, replyTo: addr(clean(lead.name), lead.email),
     subject: `${kind}: ${who}${lead.practice ? ' (' + clean(lead.practice) + ')' : ''}`, text: teamText,
   });
 
+  if (googleBooks(lead)) {
+    const t = await send(TEAM(), team).then(() => true, e => String(e && e.message || e));
+    return { team: t, booker: 'skipped: Google Calendar confirms' };
+  }
   const c = confirmationCopy(lead);
   const booker = message({
     from: addr('Arrow', user), to: addr(clean(lead.name), lead.email), replyTo: `<${TEAM()}>`,

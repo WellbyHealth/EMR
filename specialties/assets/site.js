@@ -91,33 +91,22 @@ const alertBox = (form, text) => { let p = form.querySelector('.form-err'); if (
   // demo booking
   const bf = document.getElementById('book-form');
   if (bf) {
-    const days = document.getElementById('days'), slots = document.getElementById('slots');
-    const names = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
-    const d0 = new Date(); let out = [];
-    for (let k = 1; out.length < 8; k++) { const d = new Date(d0); d.setDate(d0.getDate() + k); if (d.getDay() % 6) out.push(d); }
-    days.innerHTML = out.map((d, k) => `<button type="button" class="day" aria-pressed="${k === 0}" data-d="${d.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' })}">${names[d.getDay()]}<b>${d.getDate()}</b></button>`).join('');
-    const times = ['9:00 am', '9:30 am', '10:30 am', '11:00 am', '1:00 pm', '2:30 pm', '3:00 pm', '4:00 pm', '4:30 pm'];
-    let pickDay = out[0].toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' }), pickTime = '';
-    const drawSlots = () => { slots.innerHTML = times.map(t => `<button type="button" class="slot" aria-pressed="${t === pickTime}">${t}</button>`).join(''); };
-    drawSlots();
-    days.addEventListener('click', e => { const b = e.target.closest('.day'); if (!b) return; days.querySelectorAll('.day').forEach(x => x.setAttribute('aria-pressed', x === b)); pickDay = b.dataset.d; });
-    slots.addEventListener('click', e => { const b = e.target.closest('.slot'); if (!b) return; pickTime = b.textContent; drawSlots(); });
     bf.addEventListener('submit', async e => {
       e.preventDefault();
       const msg = document.getElementById('book-msg'); msg.hidden = true;
       const bad = [...bf.querySelectorAll('[required]')].find(i => !i.value.trim() || (i.type === 'email' && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(i.value)));
       if (bad) { msg.hidden = false; msg.textContent = bad.type === 'email' ? 'Enter a valid work email.' : `Enter your ${bad.labels[0].textContent.toLowerCase()}.`; bad.setAttribute('aria-invalid', 'true'); bad.focus(); return; }
       const callback = document.getElementById('b-callback').checked;
-      if (!pickTime && !callback) { msg.hidden = false; msg.textContent = 'Pick a time for your walkthrough, or tick "Call me back instead".'; slots.querySelector('button').focus(); return; }
-      const data = { type: 'demo', ...Object.fromEntries(new FormData(bf).entries()), day: callback ? '' : pickDay, time: callback ? '' : pickTime, ...ARIYA_ATTR() };
+      const data = { type: 'demo', ...Object.fromEntries(new FormData(bf).entries()), schedule: callback ? '' : 'google', ...ARIYA_ATTR() };
       const btn = bf.querySelector('[type=submit]'); btn.disabled = true; btn.textContent = 'Sending…';
       try { const r = await fetch('/api/lead', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(data) }); if (!r.ok) throw 0; }
-      catch { btn.disabled = false; btn.textContent = 'Book my walkthrough'; msg.hidden = false; msg.textContent = 'Something went wrong. Please try again, or email us.'; return; }
+      catch { btn.disabled = false; btn.textContent = 'Next: pick a time'; msg.hidden = false; msg.textContent = 'Something went wrong. Please try again, or email us.'; return; }
       arrowLead('demo_page', { ...data, callback });
       bf.hidden = true;
-      const ok = document.getElementById('book-ok'); ok.hidden = false;
-      ok.querySelector('[data-when]').textContent = callback ? 'a call back' : `${pickDay} at ${pickTime}`;
-      ok.querySelector('[data-who]').textContent = data.email || '';
+      // step 2: Arrow's Google Calendar booking page (Google sends the invite and Meet link); a call back ends here
+      const ok = document.getElementById(callback ? 'book-ok' : 'book-cal'); ok.hidden = false;
+      if (callback) ok.querySelector('[data-who]').textContent = data.email || '';
+      else { const cal = ok.querySelector('iframe'); if (!cal.src) cal.src = cal.dataset.src; }
       ok.setAttribute('tabindex', '-1'); ok.focus();
     });
   }

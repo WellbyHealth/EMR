@@ -38,7 +38,7 @@
   form.addEventListener('submit', e => { e.preventDefault(); const q = input.value.trim(); if (q) { input.value = ''; ask(q); } });
 
   const leadForm = () => {
-    const d = add('bot', `Great. Leave your details and we'll confirm a time by email. Or <a href="/demo">pick a time yourself</a>.
+    const d = add('bot', `Great. Leave your details and pick a time on our calendar. Or <a href="/demo">use the booking page</a>.
 <form class="chat-lead"><input name="name" placeholder="Your name" aria-label="Your name" autocomplete="name" required><input name="email" type="email" placeholder="Work email" aria-label="Work email" autocomplete="email" required><input name="practice" placeholder="Practice name" aria-label="Practice name"><button type="submit">Request a walkthrough</button></form>`);
     d.querySelector('form').addEventListener('submit', async e => {
       e.preventDefault(); const f = e.target, data = Object.fromEntries(new FormData(f));
@@ -46,7 +46,7 @@
       f.querySelector('button').disabled = true;
       try { const r = await fetch('/api/lead', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...data, type: 'chat-demo', ...(window.ARIYA_ATTR ? window.ARIYA_ATTR() : {}) }) }); if (!r.ok) throw 0;
         if (window.arrowLead) arrowLead('chat', { ...data, type: 'chat-demo' });
-        f.outerHTML = `<p><b>Thanks, ${esc(data.name || 'there')}!</b> We've emailed ${esc(data.email)} a confirmation. Reply to it with a couple of times that work.</p>`;
+        f.outerHTML = `<p><b>Thanks, ${esc(data.name || 'there')}!</b> <a href="https://calendar.app.google/VtLWgHyG8BKoxRLBA" target="_blank" rel="noopener">Pick a time on our calendar</a>. We've emailed ${esc(data.email)} the link too.</p>`;
       } catch { f.querySelector('button').disabled = false; add('bot', 'Something went wrong sending that. You can also book on the <a href="/demo">demo page</a>.'); }
     });
     setQuick(['What does it replace?', 'Try the demo']);

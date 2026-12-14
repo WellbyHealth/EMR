@@ -14,7 +14,7 @@ import more
 from showcase import showcase, feature_index, stack, layers
 from calm import valley
 from pgrid import pgrid
-from book import book_modal
+from book import book_modal, CAL_EMBED, CAL_LINK
 import fullplat
 import features
 from mess import mess
@@ -860,13 +860,14 @@ def demo_page():
 <div class="field"><label for="b-prov">Providers</label><select id="b-prov" name="providers"><option>1</option><option>2–5</option><option>6–15</option><option>16–50</option><option>50+</option></select></div>
 <div class="field full"><label for="b-ehr">Current EHR or systems</label><input id="b-ehr" name="current" placeholder="e.g. athenahealth, Practice Better, spreadsheets"></div>
 </div>
-<div class="field"><label>Pick a day</label><div class="days" id="days"></div></div>
-<div class="field"><label>Pick a time (your local time)</label><div class="slots" id="slots"></div></div>
 <p id="book-msg" class="small" role="alert" style="color:var(--bad)" hidden></p>
-<button class="btn btn-cta" type="submit" style="width:100%">Book my walkthrough</button>
+<button class="btn btn-cta" type="submit" style="width:100%">Next: pick a time</button>
 <label class="small muted" style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="b-callback" name="callback" style="width:24px;height:24px"> Call me back instead</label>
 </form>
-<div id="book-ok" class="ok-msg stack" hidden><h3>Request received</h3><p>We've received your request for <b data-when></b>. We've sent a confirmation to <b data-who></b>.</p><p>In the meantime, <a href="/try">try the interactive demo</a>.</p></div>
+<div id="book-ok" class="ok-msg stack" hidden><h3>We'll call you</h3><p>We've sent a confirmation to <b data-who></b>. Someone from our team will call you to find a time.</p><p>In the meantime, <a href="/try">try the interactive demo</a>.</p></div>
+<div id="book-cal" class="stack" hidden><h3>Pick a time</h3><p class="muted">Choose a slot. Google Calendar sends the invite with the video link to the email you book with.</p>
+<iframe data-src="{CAL_EMBED}" title="Arrow demo times, by Google Calendar" loading="lazy" style="width:100%;min-height:640px;border:1px solid var(--line);border-radius:14px;background:#fff"></iframe>
+<p class="small muted">Calendar not loading? <a href="{CAL_LINK}" target="_blank" rel="noopener">Open it in a new tab</a>.</p></div>
 </div></div></section>
 <script>{{const s=new URLSearchParams(location.search).get('specialty');if(s){{const o=document.querySelector('#b-spec option[value="'+s.replace(/[^a-z-]/g,'')+'"]');if(o)o.selected=true}}}}</script>'''
     page("/demo", f"Book a demo | {BRAND}", body, "Book a 30-minute live walkthrough of Arrow on your own workflows, and plan your free data migration with a product expert.", crumbs=[("Book a demo", "/demo")], priority=0.9)

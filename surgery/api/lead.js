@@ -46,7 +46,9 @@ function e164(raw) {
 
 function leadRows(lead) {
   const kind = FORM_NAMES[lead.type] || 'Website request';
-  const when = lead.callback ? 'Asked for a call back' : [lead.day, lead.time].filter(Boolean).join(' at ');
+  const when = lead.callback ? 'Asked for a call back'
+    : lead.schedule === 'google' ? 'Picking a time on the Google Calendar booking page'
+    : [lead.day, lead.time].filter(Boolean).join(' at ');
   const rows = [
     ['Form', kind], ['Name', lead.name], ['Email', lead.email], ['Phone', lead.phone], ['Practice', lead.practice],
     ['Specialty', lead.specialty], ['Providers', lead.providers], ['Current software', lead.current], ['Requested time', when],
@@ -100,7 +102,7 @@ export default async function handler(req, res) {
   const b = typeof req.body === 'object' && req.body ? req.body : {};
   const pick = k => String(b[k] ?? '').slice(0, 200);
   const keys = ['type', 'email', 'phone', 'practice', 'specialty', 'providers', 'current', 'day', 'time', 'callback',
-    'source', 'tz', 'utm_source', 'utm_medium', 'utm_campaign', 'landing', 'referrer', 'page'];
+    'source', 'tz', 'schedule', 'utm_source', 'utm_medium', 'utm_campaign', 'landing', 'referrer', 'page'];
   const lead = Object.fromEntries(keys.map(k => [k, pick(k)]));
   lead.notes = String(b.notes ?? '').slice(0, 600);
   lead.name = pick('name') || `${pick('first')} ${pick('last')}`.trim();
@@ -112,7 +114,7 @@ export default async function handler(req, res) {
   if (process.env.SMTP_USER && process.env.SMTP_PASS) {
     const { kind, rows } = leadRows(lead);
     jobs.push(emailLead(lead, kind, rows).then(
-      r => (r.team === true && r.booker === true ? console.log : console.error)('LEAD_EMAILS', JSON.stringify(r)),
+      r => (r.team === true && (r.booker === true || String(r.booker).startsWith('skipped')) ? console.log : console.error)('LEAD_EMAILS', JSON.stringify(r)),
       e => console.error('LEAD_NOT_EMAILED', String(e && e.message || e)),
     ));
   }
