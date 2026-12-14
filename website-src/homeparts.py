@@ -71,7 +71,7 @@ def hero():
 # The surgery site (surgery-src) shows its own film through the same markup.
 # Dec 12, Yaniv: "looks low res and wrong font". Re-recorded at 3x with SF Pro (the app's type on a Mac) and rendered at
 # 2880 px, so Retina screens get a 2x file (-2880) and smaller screens keep the lighter 1080 and 720 cuts.
-FILM_V = "20261212a"
+FILM_V = "20261214a"
 FILM_LABEL = "Arrow product tour: one patient, Emily Carter, from her after-hours call to her paid claim"
 FILM_HI = "(min-width: 1100px) and (min-resolution: 2dppx), (min-width: 1100px) and (-webkit-min-device-pixel-ratio: 2)"
 def film(name="arrow-tour", label=FILM_LABEL, ver=FILM_V, hi=None):
@@ -405,3 +405,76 @@ def founder_band():
     t, href = FOUNDER_LINK
     return (f'<section class="fd" aria-label="Who builds Arrow"><div class="fd-w"><p class="fd-t">{E(FOUNDER_LINE)}</p>'
             f'<a class="hq-link" href="{href}">{E(t)}{ARROW}</a></div></section>')
+
+
+# Dec 14, Yaniv: "on home page, should just be the window of the platform that zooms in and is a video to click play,
+# then that turns into 4 sections EMR-RCM-CRM-Practice Ops/Finance (which uses real screenshots), then you can scroll
+# through the whole platform". Modelled on the pattern Yaniv pointed to (ona.health): a centred headline that blurs away
+# as the app window rises and grows to fill the screen, an iPhone over its corner and one big round play button.
+# Once the window fills the screen, a segmented control for the four sections appears above it and the scroll steps
+# through every screen of each section (real captures from the app). Tapping a section or a screen name jumps to it.
+# Narrow screens, short windows and reduced motion get the same parts unpinned: the window with the film, then the
+# segmented control and tap-to-switch screens, with no zoom.
+PT_SECTIONS = [
+    ("EMR", "emr", [
+        ("Charts", "A summary, next steps, vitals with trends and coded diagnoses on one patient record.", "patient"),
+        ("AI scribe", "The note drafts while you talk. You confirm each item and sign.", "visit"),
+        ("Lab results", "Results arrive with abnormal values flagged, ready for your review.", "results"),
+    ]),
+    ("RCM", "rcm", [
+        ("Claims", "Claims checked and submitted from the signed note, with a fix drafted for every denial.", "rcm"),
+        ("Payments", "Card payments, memberships and packages, with each member's next charge.", "members"),
+    ]),
+    ("CRM", "crm", [
+        ("Inbox and AI receptionist", "Calls, texts, WhatsApp, email and secure messages in one inbox.", "inbox"),
+        ("Campaigns", "Recalls, win-backs and review requests, each tied to the visits it books.", "crm"),
+    ]),
+    ("Practice Ops & Finance", "ops", [
+        ("Scheduling", "Staff, AI agents and online booking fill one calendar.", "schedule"),
+        ("Finance", "Bank accounts, payroll, card spend and bills next to the revenue that pays for them.", "finance"),
+        ("Owner view", "Revenue, margin and collections, one question at a time.", "owner"),
+    ]),
+]
+
+
+# Dec 14, Yaniv: "too much text in that subheader". One short line under the headline.
+PT_SUB = "The AI-native EHR, billing and front office, on one patient record."
+
+PT_SHORT = {"Practice Ops & Finance": "Ops & Finance"}  # the segmented control on phones
+
+
+def platform_hero():
+    h1, sub = HZ_HEAD
+    flat = [(si, name, line, scr) for si, (_, _, items) in enumerate(PT_SECTIONS) for name, line, scr in items]
+    n = len(flat)
+    v = f"/img/video/arrow-tour"
+    hi_src = f'<source src="{v}-2880.mp4?v={FILM_V}" type="video/mp4" media="{FILM_HI}">'
+    play = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6L19 12z"/></svg>'
+    film_html = (f'<div class="pt-film on" data-pt-film><video muted playsinline preload="metadata" poster="{v}-poster.webp?v={FILM_V}" '
+                 f'width="1920" height="1214" aria-label="{E(FILM_LABEL)}">{hi_src}'
+                 f'<source src="{v}-1080.mp4?v={FILM_V}" type="video/mp4" media="(min-width: 700px)"><source src="{v}-720.mp4?v={FILM_V}" type="video/mp4"></video>'
+                 f'<button type="button" class="pt-play" data-pt-play aria-label="Play the one-minute product tour, with sound">{play}</button></div>')
+    screens = "".join(
+        f'<div class="pt-s" data-i="{j}">{screen_img(scr, "web", "(max-width: 900px) 100vw, 1240px")}</div>'
+        for j, (_, _, _, scr) in enumerate(flat))
+    phones = (f'<div class="pt-m on" data-i="-1">{screen_img("today", "mh", "(max-width: 900px) 22vw, 260px", eager=True)}</div>'
+              + "".join(f'<div class="pt-m" data-i="{j}">{screen_img(scr, "mh", "(max-width: 900px) 22vw, 260px")}</div>'
+                        for j, (_, _, _, scr) in enumerate(flat)))
+    first = {}
+    for j, (si, *_r) in enumerate(flat):
+        first.setdefault(si, j)
+    segs = "".join(f'<button type="button" class="pt-seg-b" data-sec="{si}" data-go="{first[si]}" aria-pressed="false">{E(label) if label == short else f'<span class="pt-lg">{E(label)}</span><span class="pt-sh">{E(short)}</span>'}</button>'
+                   for si, (label, _, _) in enumerate(PT_SECTIONS) for short in [PT_SHORT.get(label, label)])
+    caps = "".join(
+        f'<button type="button" class="pt-c" data-i="{j}" data-sec="{si}" aria-pressed="false"><b>{E(name)}</b><span>{E(line)}</span></button>'
+        for j, (si, name, line, _) in enumerate(flat))
+    return f"""<section class="pt" data-pt style="--n:{n}" aria-label="Arrow, the whole platform"><div class="pt-pin">
+<div class="pt-copy"><p class="pt-cat">{E(HZ_FOR)}</p><h1 class="pt-h1">{E(h1).replace(", and ", ",<br class=\"pt-br\"> and ", 1)}</h1>
+<p class="pt-sub">{E(PT_SUB)}</p>
+<p class="pt-btn"><a class="fb fb-blue" href="/demo">Book a demo{ARROW}</a><a class="pt-quiet" href="/trial">or start a free trial</a></p></div>
+<div class="pt-nav" aria-label="Arrow's four parts"><div class="pt-seg" role="group" aria-label="Sections">{segs}<span class="pt-seg-k" aria-hidden="true"></span></div></div>
+<div class="pt-dev"><div class="pt-win"><div class="pt-bar"><i></i><i></i><i></i><span>app.runonarrow.com</span></div>
+<div class="pt-scr">{screens}{film_html}</div></div>
+<div class="pt-ph" aria-hidden="true"><div class="pt-pf">{phones}</div></div></div>
+<div class="pt-caps">{caps}<p class="pt-desc" aria-live="polite"></p></div>
+</div></section>"""
