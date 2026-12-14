@@ -46,7 +46,7 @@
       f.querySelector('button').disabled = true;
       try { const r = await fetch('/api/lead', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...data, type: 'chat-demo', ...(window.ARIYA_ATTR ? window.ARIYA_ATTR() : {}) }) }); if (!r.ok) throw 0;
         if (window.arrowLead) arrowLead('chat', { ...data, type: 'chat-demo' });
-        f.outerHTML = `<p><b>Thanks, ${esc(data.name || 'there')}!</b> <a href="https://calendar.app.google/VtLWgHyG8BKoxRLBA" target="_blank" rel="noopener">Pick a time on our calendar</a>. We've emailed ${esc(data.email)} the link too.</p>`;
+        f.outerHTML = `<p><b>Thanks, ${esc(data.name || 'there')}!</b> <a href="https://calendar.app.google/VtLWgHyG8BKoxRLBA" target="_blank" rel="noopener">Pick a time on our calendar</a>, and Google Calendar sends you the invite.</p>`;
       } catch { f.querySelector('button').disabled = false; add('bot', 'Something went wrong sending that. You can also book on the <a href="/demo">demo page</a>.'); }
     });
     setQuick(['What does it replace?', 'Try the demo']);

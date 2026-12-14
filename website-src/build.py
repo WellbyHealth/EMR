@@ -864,7 +864,7 @@ def demo_page():
 <button class="btn btn-cta" type="submit" style="width:100%">Next: pick a time</button>
 <label class="small muted" style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="b-callback" name="callback" style="width:24px;height:24px"> Call me back instead</label>
 </form>
-<div id="book-ok" class="ok-msg stack" hidden><h3>We'll call you</h3><p>We've sent a confirmation to <b data-who></b>. Someone from our team will call you to find a time.</p><p>In the meantime, <a href="/try">try the interactive demo</a>.</p></div>
+<div id="book-ok" class="ok-msg stack" hidden><h3>We'll call you</h3><p>Thanks, we have your details. Someone from our team will call you to find a time, or email you at <b data-who></b>.</p><p>In the meantime, <a href="/try">try the interactive demo</a>.</p></div>
 <div id="book-cal" class="stack" hidden><h3>Pick a time</h3><p class="muted">Choose a slot. Google Calendar sends the invite with the video link to the email you book with.</p>
 <iframe data-src="{CAL_EMBED}" title="Arrow demo times, by Google Calendar" loading="lazy" style="width:100%;min-height:640px;border:1px solid var(--line);border-radius:14px;background:#fff"></iframe>
 <p class="small muted">Calendar not loading? <a href="{CAL_LINK}" target="_blank" rel="noopener">Open it in a new tab</a>.</p></div>
@@ -888,7 +888,7 @@ def trial_page():
 <button class="btn btn-cta" type="submit" style="width:100%">Start free trial</button>
 <p class="small muted">By starting a trial you agree to the <a href="/terms">terms</a> and <a href="/privacy">privacy policy</a>.</p>
 </form>
-<div id="trial-ok" class="ok-msg stack" hidden><h3>Thanks, you're on the list</h3><p>We've sent a confirmation to <b data-who></b>, and your sign-in link for the 14-day trial workspace follows shortly.</p><p>Want a guided tour instead? <a href="/demo">Book a live walkthrough</a>.</p></div>
+<div id="trial-ok" class="ok-msg stack" hidden><h3>Thanks, you're on the list</h3><p>We'll email <b data-who></b> with access to your 14-day trial workspace.</p><p>Want a guided tour instead? <a href="/demo">Book a live walkthrough</a>.</p></div>
 </div></div></section>'''
     page("/trial", f"Start a 14-day free trial | {BRAND}", body, "Try the AI operating system for medical practices free for 14 days. Self-serve, with sample patients pre-loaded so you can explore every feature.", crumbs=[("Free trial", "/trial")], priority=0.8)
 

@@ -66,7 +66,7 @@ def book_modal():
 <div class="bk-calwrap"><iframe data-bk-cal data-src="{CAL_EMBED}" title="Arrow demo times, by Google Calendar" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
 <p class="bk-sub bk-calalt">Calendar not loading? <a href="{CAL_LINK}" target="_blank" rel="noopener">Open it in a new tab</a>.</p></section>
 <section class="bk-pane bk-done" data-bk-pane="3" hidden><div class="bk-ok" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="m5 10.5 3.2 3L15 6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-<h2 class="bk-h" tabindex="-1">We'll call you</h2><p class="bk-sub">We've emailed <b data-bk-who></b> a confirmation. Someone from our team will call you to find a time.</p>
+<h2 class="bk-h" tabindex="-1">We'll call you</h2><p class="bk-sub">Thanks, we have your details. Someone from our team will call you to find a time, or email you at <b data-bk-who></b>.</p>
 <p class="bk-sub">While you wait, you can <a href="/try">click through the demo app</a>.</p></section>
 <div class="bk-foot"><p class="bk-legal" data-bk-legal>By continuing you agree to our <a href="/privacy">Privacy Policy</a>.</p>
 <p class="bk-err bk-err-send" data-bk-senderr role="alert" hidden></p>
