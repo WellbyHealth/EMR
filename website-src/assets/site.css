@@ -6201,27 +6201,21 @@ html.vha .vh-p{display:block}
 .pt-m.on{opacity:1}
 .pt-m img{display:block;width:100%;height:auto}
 
-/* the four sections: an Apple-style segmented control, then the screens of the chosen section */
-.pt-nav{display:flex;justify-content:center;margin:clamp(28px,4vw,44px) 0 0}
-.pt-seg{position:relative;display:inline-flex;padding:3px;border-radius:12px;background:rgba(118,118,128,.12);max-width:100%;overflow-x:auto;scrollbar-width:none}
-.pt-seg::-webkit-scrollbar{display:none}
-.pt-seg-b{all:unset;position:relative;z-index:1;box-sizing:border-box;min-height:38px;padding:0 18px;border-radius:9px;display:inline-flex;align-items:center;white-space:nowrap;
-  font-size:15px;font-weight:500;color:#4A5068;cursor:pointer;transition:color .2s}
-.pt-seg-b[aria-pressed="true"]{color:#1A2035;font-weight:600}
-.pt-seg-b:focus-visible{outline:2px solid #3E5BD8;outline-offset:1px}
-.pt-seg-k{position:absolute;top:3px;bottom:3px;left:0;width:var(--kw,0);transform:translateX(var(--kx,0));border-radius:9px;background:#fff;
-  box-shadow:0 1px 2px rgba(0,0,0,.08),0 3px 8px rgba(0,0,0,.06);opacity:0;transition:transform .35s var(--pt-ease),width .35s var(--pt-ease),opacity .2s}
-.pt-seg.has .pt-seg-k{opacity:1}
-.pt-caps{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 6px;max-width:1000px;margin:18px auto 0}
-.pt-sh{display:none}
-.pt-c{all:unset;box-sizing:border-box;display:none;flex-direction:column;align-items:center;text-align:center;cursor:pointer;min-height:44px;padding:8px 14px;border-radius:10px}
-.pt-c.in{display:inline-flex}
-.pt-c b{font-size:15px;font-weight:600;color:#8A90A3;transition:color .2s}
-.pt-c span{display:none;margin-top:4px;max-width:560px;font-size:15px;line-height:1.45;color:#4A5068}
-.pt-c[aria-pressed="true"] b{color:#3E5BD8}
+/* the sidebar (Dec 14, later): every feature, grouped under the four sections, like the old module tour. The chosen one
+   opens to its line. Unpinned it sits under the window as the list. */
+.pt-side{max-width:640px;margin:clamp(28px,4vw,44px) auto 0;text-align:left}
+.pt-gs,.pt-gs ol{list-style:none;margin:0;padding:0}
+.pt-g+.pt-g{margin-top:14px}
+.pt-gh{margin:0 0 2px;padding:0 12px;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#8A90A3}
+.pt-c{all:unset;box-sizing:border-box;display:flex;flex-direction:column;width:100%;cursor:pointer;min-height:36px;padding:7px 12px;border-radius:10px;transition:background .2s}
+.pt-c b{font-size:15px;font-weight:500;line-height:1.35;color:#4A5068;transition:color .2s}
+.pt-c span{display:none;margin-top:3px;font-size:13.5px;line-height:1.45;color:#5E6478}
+.pt-c[aria-pressed="true"]{background:rgba(62,91,216,.08)}
+.pt-c[aria-pressed="true"] b{color:#1A2035;font-weight:600}
+.pt-c[aria-pressed="true"] span{display:block}
 .pt-c:hover b{color:#1A2035}
-.pt-c:focus-visible{outline:2px solid #3E5BD8}
-.pt-desc{flex-basis:100%;margin:2px 0 0;text-align:center;font-size:15px;line-height:1.45;color:#4A5068}
+.pt-c:focus-visible{outline:2px solid #3E5BD8;outline-offset:-2px}
+@media (hover:none){.pt-c{min-height:44px}}
 
 /* Pinned (wide screens, motion allowed). The section is as tall as the scroll story; the pin fills the screen under
    the header. Geometry comes from site.js: the window's resting rect (--fx --fy --fw), its starting scale and offset
@@ -6231,19 +6225,30 @@ html.vha .vh-p{display:block}
 .pt-pinned .pt-copy{position:absolute;left:0;right:0;top:var(--pt-cy,8vh);padding:0 24px;
   opacity:calc(1 - var(--p,0) * 1.7);filter:blur(calc(var(--p,0) * 14px));transform:translateY(calc(var(--p,0) * -48px)) scale(calc(1 - var(--p,0) * .04))}
 .pt-pinned .pt-dev{position:absolute;left:var(--fx);top:var(--fy);width:var(--fw);margin:0;transform-origin:50% 0;
-  transform:translateY(calc(var(--dy0,0px) * (1 - var(--p,0)))) scale(calc(var(--k0,1) + (1 - var(--k0,1)) * var(--p,0)))}
-.pt-pinned .pt-nav{position:absolute;left:0;right:0;top:14px;margin:0}
-.pt-pinned .pt-caps{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);width:min(1000px,calc(100% - 48px));margin:0;min-height:0}
-.pt-pinned .pt-nav,.pt-pinned .pt-caps{opacity:0;visibility:hidden;transition:opacity .35s var(--pt-ease),visibility 0s .35s}
-.pt-pinned.pt-live .pt-nav,.pt-pinned.pt-live .pt-caps{opacity:1;visibility:visible;transition:opacity .35s var(--pt-ease),visibility 0s}
+  transform:translate(calc(var(--dx0,0px) * (1 - var(--p,0))),calc(var(--dy0,0px) * (1 - var(--p,0)))) scale(calc(var(--k0,1) + (1 - var(--k0,1)) * var(--p,0)))}
+.pt-pinned .pt-side{position:absolute;left:var(--sx);top:var(--fy);width:var(--sw);max-height:calc(var(--pt-ph) - var(--fy) - 12px);margin:0;overflow-y:auto;scrollbar-width:none;
+  opacity:0;visibility:hidden;transform:translateX(-12px);transition:opacity .4s var(--pt-ease),transform .5s var(--pt-ease),visibility 0s .4s}
+.pt-pinned .pt-side::-webkit-scrollbar{display:none}
+.pt-pinned.pt-son .pt-side{opacity:1;visibility:visible;transform:none;transition:opacity .4s var(--pt-ease),transform .5s var(--pt-ease),visibility 0s}
 .pt-pinned .pt-copy,.pt-pinned .pt-dev{will-change:transform}
 .pt-pinned .pt-play{scale:calc(1 / (var(--k0,1) + (1 - var(--k0,1)) * var(--p,0)))}
 @media (max-width:700px){
   .pt-pin{padding:112px 16px 48px}
-  .pt-lg{display:none}.pt-sh{display:inline}
   .pt-ph{right:-2%;bottom:-10%;width:22%}
-  .pt-seg-b{padding:0 12px;font-size:14px;min-height:40px}
-  .pt-c{padding:8px 10px}
   .pt-play{box-shadow:0 0 0 6px rgba(91,123,240,.22),0 12px 30px -10px rgba(30,50,140,.55)}
 }
 @media (prefers-reduced-motion:reduce){.pt *,.pt *::before{transition:none!important}}
+
+/* The chart, the claim and the conversation, clean (Dec 14, home): the whole app window on a quiet panel, nothing behind it
+   and nothing cropped. Every layer shares one grid cell, so the panel is as tall as the window. */
+.stk-clean .stk-r{margin-right:0;overflow:visible}
+.stk-clean .stk-stage{display:grid;place-items:center;aspect-ratio:auto;max-height:none;height:auto;padding:clamp(16px,2.2vw,32px);border-radius:22px;overflow:hidden;
+  background:linear-gradient(160deg,#F5F7FB 0%,#E8EDF6 100%);box-shadow:inset 0 0 0 1px rgba(18,55,105,.06)}
+.stk-clean .stk-s{position:relative;inset:auto;grid-area:1/1;width:100%;display:flex;justify-content:center;transform:none}
+.stk-clean .stk-s:not(.on){opacity:0;visibility:hidden}
+.stk-clean .stk-s .shot,.stk-clean .stk-s .shot.win{position:relative;left:auto;top:auto;right:auto;transform:none;width:100%;max-width:100%;max-height:none;
+  border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 0 0 1px rgba(18,55,105,.09),0 30px 70px -34px rgba(26,40,90,.45)}
+.stk-clean .stk-s .shot img{display:block;width:100%;height:auto}
+@media (min-width:901px){.stk-clean .stk-w{grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:48px;max-width:1440px}.stk-clean.stk-scroll .stk-stage{max-height:none}}
+@media (max-width:600px){.stk-clean .stk-s .shot{width:min(76%,300px);border-radius:22px}}
+@media (max-height:820px){.pt-pinned .pt-c{min-height:30px;padding:5px 12px}.pt-pinned .pt-c b{font-size:14px}.pt-pinned .pt-g+.pt-g{margin-top:8px}}
