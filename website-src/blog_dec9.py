@@ -501,7 +501,7 @@ body=f"""
 
 <h2>How Arrow handles it</h2>
 <p>Arrow's patient payments are built into the chart and powered by Stripe. The front desk collects the copay at check-in from benefits checked that morning, takes a card, phone or watch with Tap to Pay on any iPhone or Android phone, and keeps a card on file with the patient's consent. Balances go out as secure Stripe payment links, and Anna, Arrow's AI receptionist, can text a patient a link during a call when they ask about a bill. Memberships, packages, superbills and checkout links run in the same place, and every payment posts to the visit it pays for.</p>
-<p>Card numbers go straight to Stripe and never touch Arrow's servers. Payment plans and daily payouts to your practice's own Stripe account are coming soon. See <a href="/platform/payments">Arrow patient payments</a> for exactly what's available today.</p>
+<p>Card numbers go straight to Stripe and never touch Arrow's servers. See <a href="/platform/payments">Arrow patient payments</a> for exactly what's available today.</p>
 
 <h2>Frequently asked questions</h2>
 <div class="faq">

@@ -4,7 +4,7 @@
 "2026-12-14"
 ],
 "/blog": [
-"a80d4f128a85f597",
+"aec900ecabea1b4d",
 "2026-12-14"
 ],
 "/blog/agentic-scheduling-ai-agents-book-appointments": [
@@ -27,6 +27,10 @@
 "7ebd212b4cb601f3",
 "2026-12-09"
 ],
+"/blog/ambulatory-surgery-center-operating-metrics": [
+"f0bb7df8e5e44cc5",
+"2026-12-14"
+],
 "/blog/cash-pay-clinic-memberships-packages-dispensing": [
 "e6f64784fa34ebd2",
 "2026-12-09"
@@ -36,8 +40,8 @@
 "2026-12-12"
 ],
 "/blog/collect-patient-balances-without-awkward-conversations": [
-"3cfc90f916750a4d",
-"2026-12-09"
+"8c419eb7647ff714",
+"2026-12-14"
 ],
 "/blog/ehr-migration-checklist-group-practices": [
 "72a690522726030e",
@@ -47,9 +51,13 @@
 "ce6c08f25c33f23c",
 "2026-12-09"
 ],
+"/blog/global-surgery-period-modifiers-guide": [
+"141a2a4305f269a8",
+"2026-12-14"
+],
 "/blog/healthcare-payment-processing-inside-the-emr": [
-"44f8cecfb42c71f2",
-"2026-12-10"
+"4149f2efae4c38fa",
+"2026-12-14"
 ],
 "/blog/hipaa-compliant-patient-texting-reactivation": [
 "4ca1c3650c58c2f1",
@@ -74,6 +82,10 @@
 "/blog/one-ai-system-vs-ai-tool-sprawl-medical-practice": [
 "6cf0ee731c5b885f",
 "2026-12-12"
+],
+"/blog/operative-note-documentation-checklist": [
+"92ee4121fd62ea60",
+"2026-12-14"
 ],
 "/blog/practice-ai-last-mile-not-the-model": [
 "485175332a979565",
@@ -122,6 +134,10 @@
 "/blog/what-an-ai-operating-system-means-for-a-medical-clinic": [
 "82c53c0d434f01a7",
 "2026-12-12"
+],
+"/blog/wiser-medicare-prior-authorization-surgical-practices": [
+"73e7613ee75eaeaf",
+"2026-12-14"
 ],
 "/company": [
 "119b43df7280cc9a",
@@ -208,7 +224,7 @@
 "2026-12-14"
 ],
 "/platform/crm": [
-"aa5b36b5ae33494a",
+"034cb9b8f95cc211",
 "2026-12-14"
 ],
 "/platform/dispensing": [
@@ -216,11 +232,11 @@
 "2026-12-14"
 ],
 "/platform/ehr": [
-"e2b58c043db28096",
+"cee3e126d1fdcc33",
 "2026-12-14"
 ],
 "/platform/finance": [
-"44159faffaddac02",
+"d3befd01f44abecb",
 "2026-12-14"
 ],
 "/platform/payments": [
@@ -228,7 +244,7 @@
 "2026-12-14"
 ],
 "/platform/rcm": [
-"81b08d88d34afa03",
+"4963217e67a9815e",
 "2026-12-14"
 ],
 "/pricing": [

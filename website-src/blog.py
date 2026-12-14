@@ -1191,7 +1191,7 @@ body="""
 </ul>
 
 <h2>One balance, one place</h2>
-<p>Collections get easier when the front desk, the biller and the patient all see the same balance. Arrow AI keeps claims, patient balances, payment links, cards on file and payment plans on one patient record, and balance reminders go out by text from the same inbox your team already uses. See the <a href="/platform/rcm">revenue cycle</a> and the <a href="/platform/crm">patient CRM</a>.</p>
+<p>Collections get easier when the front desk, the biller and the patient all see the same balance. Arrow AI keeps claims, patient balances, payment links and cards on file on one patient record, and balance reminders go out by text from the same inbox your team already uses. See the <a href="/platform/rcm">revenue cycle</a> and the <a href="/platform/crm">patient CRM</a>.</p>
 <p class="small muted">This article is general information, not legal or financial advice. Check federal and state rules, and your payer contracts, before changing billing or collection policies.</p>
 """),
 
@@ -1248,3 +1248,7 @@ body="""
 # Dec 9 batch: eligibility, A/R, scribes, AI receptionist, missed calls, reviews, overhead, credentialing
 from blog_dec9 import POSTS as _DEC9
 POSTS += _DEC9
+
+# Dec 14 batch: surgical practices and surgery centers
+from blog_surgery import POSTS as _SURG
+POSTS += _SURG

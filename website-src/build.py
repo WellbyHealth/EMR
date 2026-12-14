@@ -1154,7 +1154,9 @@ POST_ART = {"how-many-software-tools-does-a-medical-practice-need": ("bigsur", "
             "verify-insurance-eligibility-before-the-visit": ("meadow", "schedule"), "reduce-days-in-accounts-receivable": ("ridge", "rcm"),
             "ai-scribe-vs-human-medical-scribe": ("bloom", "visit"), "ai-receptionist-for-medical-practices-what-it-handles": ("bluff", "calls"),
             "missed-calls-medical-practice-cost": ("clouds", "inbox"), "get-more-google-reviews-medical-practice-hipaa": ("meadow", "crm"),
-            "medical-practice-overhead-benchmarks-where-to-cut": ("ridge", "finance"), "healthcare-payment-processing-inside-the-emr": ("meadow", "rcm"), "provider-credentialing-timeline-new-providers": ("clouds", "today")}
+            "medical-practice-overhead-benchmarks-where-to-cut": ("ridge", "finance"), "healthcare-payment-processing-inside-the-emr": ("meadow", "rcm"), "provider-credentialing-timeline-new-providers": ("clouds", "today"),
+            "global-surgery-period-modifiers-guide": ("ridge", "rcm"), "operative-note-documentation-checklist": ("meadow", "visit"),
+            "wiser-medicare-prior-authorization-surgical-practices": ("clouds", "rcm"), "ambulatory-surgery-center-operating-metrics": ("bluff", "owner")}
 def painted(name, shot, sizes="(max-width: 900px) 92vw, 600px", eager=False):
     from devices import LANDS
     if name not in LANDS: name = LANDS[sum(map(ord, name)) % len(LANDS)]  # older art names map onto the approved photos
@@ -1167,7 +1169,7 @@ def post_art(p, sizes="(max-width: 900px) 92vw, 600px", eager=False):
     return painted(n, sh, sizes, eager)
 
 # Dec 8 design pass: blog cards carry a watercolor per topic instead of near-identical app screenshots
-TAG_ART = {"Clinical AI": "bloom", "Practice operations": "meadow", "Revenue cycle": "ridge", "Switching": "clouds", "Patient engagement": "bluff", "Cash-pay": "bloom"}
+TAG_ART = {"Clinical AI": "bloom", "Practice operations": "meadow", "Revenue cycle": "ridge", "Switching": "clouds", "Patient engagement": "bluff", "Cash-pay": "bloom", "Surgery": "ridge"}
 
 def post_card(p):
     return f'''<a class="pcard-b" href="/blog/{p["slug"]}" data-tag="{E(p["tag"])}"><div class="pimg pimg-wc">{blog_art.art(p["slug"]) or land(TAG_ART.get(p["tag"], "meadow"), "(max-width: 760px) 92vw, 380px")}</div><div class="pbody"><span class="ptag">{E(p["tag"])}</span><h3>{E(p["title"])}</h3><p>{E(p["desc"])}</p><span class="pmeta">{_d(p["date"])} · {p["minutes"]} min read</span></div></a>'''
@@ -1176,7 +1178,7 @@ def blog_index():
     posts = sorted(POSTS, key=lambda p: p["date"], reverse=True)
     tags = sorted({p["tag"] for p in posts})
     feat, rest = posts[0], posts[1:]
-    body = f'''<section class="sx-hero sx-hero-solo"><div class="sx-hc"><p class="sx-eye">Blog</p><h1 class="sx-h1">The {BRAND} blog</h1><p class="sx-sub">Practical guides for practice owners and managers on running a modern medical practice: clinical AI, billing, patient engagement, cash-pay revenue and switching software.</p></div></section>
+    body = f'''<section class="sx-hero sx-hero-solo"><div class="sx-hc"><p class="sx-eye">Blog</p><h1 class="sx-h1">The {BRAND} blog</h1><p class="sx-sub">Practical guides for practice owners and managers on running a modern medical practice: clinical AI, billing, patient engagement, cash-pay revenue, surgery and switching software.</p></div></section>
 <section class="band"><div class="wrap"><a class="pfeat" href="/blog/{feat["slug"]}"><div class="pimg">{post_art(feat, "(max-width: 760px) 92vw, 640px")}</div><div class="pbody"><span class="ptag">{E(feat["tag"])}</span><h2>{E(feat["title"])}</h2><p class="lead">{E(feat["desc"])}</p><span class="pmeta">{_d(feat["date"])} · {feat["minutes"]} min read</span></div></a>
 <div class="bl-f" role="group" aria-label="Filter by topic"><button type="button" class="on" data-f="">All</button>{"".join(f'<button type="button" data-f="{E(t)}">{E(t)}</button>' for t in tags)}</div>
 <div class="pgrid" id="bl-g" style="margin-top:24px">{"".join(post_card(p).replace('class="pcard-b"', 'class="pcard-b bl-x"' if i >= 9 else 'class="pcard-b"', 1) for i, p in enumerate(rest))}</div>{'<p class="bl-m"><button type="button" class="fb fb-white">Show all ' + str(len(rest)) + ' guides</button></p>' if len(rest) > 9 else ''}</div></section>{ctaband(art="blog")}
