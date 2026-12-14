@@ -1172,17 +1172,38 @@ def post_art(p, sizes="(max-width: 900px) 92vw, 600px", eager=False):
 TAG_ART = {"Clinical AI": "bloom", "Practice operations": "meadow", "Revenue cycle": "ridge", "Switching": "clouds", "Patient engagement": "bluff", "Cash-pay": "bloom", "Surgery": "ridge"}
 
 def post_card(p):
-    return f'''<a class="pcard-b" href="/blog/{p["slug"]}" data-tag="{E(p["tag"])}"><div class="pimg pimg-wc">{blog_art.art(p["slug"]) or land(TAG_ART.get(p["tag"], "meadow"), "(max-width: 760px) 92vw, 380px")}</div><div class="pbody"><span class="ptag">{E(p["tag"])}</span><h3>{E(p["title"])}</h3><p>{E(p["desc"])}</p><span class="pmeta">{_d(p["date"])} · {p["minutes"]} min read</span></div></a>'''
+    q = E(" ".join([p["title"], p["desc"], p["tag"]]).lower())
+    return f'''<a class="pcard-b" href="/blog/{p["slug"]}" data-tag="{E(p["tag"])}" data-date="{p["date"]}" data-min="{p["minutes"]}" data-q="{q}"><div class="pimg pimg-wc">{blog_art.art(p["slug"]) or land(TAG_ART.get(p["tag"], "meadow"), "(max-width: 760px) 92vw, 380px")}</div><div class="pbody"><span class="ptag">{E(p["tag"])}</span><h3>{E(p["title"])}</h3><p>{E(p["desc"])}</p><span class="pmeta">{_d(p["date"])} · {p["minutes"]} min read</span></div></a>'''
 
 def blog_index():
     posts = sorted(POSTS, key=lambda p: p["date"], reverse=True)
     tags = sorted({p["tag"] for p in posts})
     feat, rest = posts[0], posts[1:]
+    # Dec 14 (Yaniv: "offer sorting and filtering"): search, sort and topic filter. The featured post is also in the grid
+    # (hidden) so it shows up in results once the reader searches, sorts or picks a topic.
+    cards = "".join(post_card(p).replace('class="pcard-b"', 'class="pcard-b bl-x"' if i >= 9 else 'class="pcard-b"', 1) for i, p in enumerate(rest))
+    feat_card = post_card(feat).replace('class="pcard-b"', 'class="pcard-b bl-fd"', 1)
     body = f'''<section class="sx-hero sx-hero-solo"><div class="sx-hc"><p class="sx-eye">Blog</p><h1 class="sx-h1">The {BRAND} blog</h1><p class="sx-sub">Practical guides for practice owners and managers on running a modern medical practice: clinical AI, billing, patient engagement, cash-pay revenue, surgery and switching software.</p></div></section>
-<section class="band"><div class="wrap"><a class="pfeat" href="/blog/{feat["slug"]}"><div class="pimg">{post_art(feat, "(max-width: 760px) 92vw, 640px")}</div><div class="pbody"><span class="ptag">{E(feat["tag"])}</span><h2>{E(feat["title"])}</h2><p class="lead">{E(feat["desc"])}</p><span class="pmeta">{_d(feat["date"])} · {feat["minutes"]} min read</span></div></a>
-<div class="bl-f" role="group" aria-label="Filter by topic"><button type="button" class="on" data-f="">All</button>{"".join(f'<button type="button" data-f="{E(t)}">{E(t)}</button>' for t in tags)}</div>
-<div class="pgrid" id="bl-g" style="margin-top:24px">{"".join(post_card(p).replace('class="pcard-b"', 'class="pcard-b bl-x"' if i >= 9 else 'class="pcard-b"', 1) for i, p in enumerate(rest))}</div>{'<p class="bl-m"><button type="button" class="fb fb-white">Show all ' + str(len(rest)) + ' guides</button></p>' if len(rest) > 9 else ''}</div></section>{ctaband(art="blog")}
-<script>(function(){{var f=document.querySelector('.bl-f'),g=document.getElementById('bl-g');if(!f||!g)return;f.addEventListener('click',function(e){{var b=e.target.closest('button');if(!b)return;f.querySelectorAll('button').forEach(function(x){{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b)}});var t=b.dataset.f;g.classList.add('all');var mb=document.querySelector('.bl-m');if(mb)mb.remove();g.querySelectorAll('.pcard-b').forEach(function(c){{c.hidden=!!t&&c.dataset.tag!==t}})}});var m=document.querySelector('.bl-m button');if(m)m.addEventListener('click',function(){{g.classList.add('all');m.parentNode.remove()}})}})();</script>'''
+<section class="band"><div class="wrap"><a class="pfeat" id="bl-feat" href="/blog/{feat["slug"]}"><div class="pimg">{post_art(feat, "(max-width: 760px) 92vw, 640px")}</div><div class="pbody"><span class="ptag">{E(feat["tag"])}</span><h2>{E(feat["title"])}</h2><p class="lead">{E(feat["desc"])}</p><span class="pmeta">{_d(feat["date"])} · {feat["minutes"]} min read</span></div></a>
+<div class="bl-tools" hidden><label class="bl-s"><span class="sr">Search guides</span><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14"/></svg><input type="search" id="bl-q" placeholder="Search {len(posts)} guides" autocomplete="off"></label>
+<label class="bl-o"><span>Sort</span><select id="bl-o"><option value="new">Newest first</option><option value="old">Oldest first</option><option value="short">Shortest read</option><option value="long">Longest read</option><option value="az">Title A to Z</option></select></label></div>
+<div class="bl-f" role="group" aria-label="Filter by topic"><button type="button" class="on" aria-pressed="true" data-f="">All</button>{"".join(f'<button type="button" aria-pressed="false" data-f="{E(t)}">{E(t)}</button>' for t in tags)}</div>
+<p class="bl-n" id="bl-n" aria-live="polite"></p>
+<div class="pgrid" id="bl-g" style="margin-top:24px">{feat_card}{cards}</div>
+<div class="bl-e" id="bl-e" hidden><p>No guides match that search.</p><button type="button" class="fb fb-white" id="bl-r">Clear filters</button></div>{'<p class="bl-m"><button type="button" class="fb fb-white">Show all ' + str(len(rest)) + ' guides</button></p>' if len(rest) > 9 else ''}</div></section>{ctaband(art="blog")}
+<script>(function(){{var g=document.getElementById('bl-g');if(!g)return;var f=document.querySelector('.bl-f'),q=document.getElementById('bl-q'),o=document.getElementById('bl-o'),n=document.getElementById('bl-n'),e=document.getElementById('bl-e'),ft=document.getElementById('bl-feat'),tl=document.querySelector('.bl-tools');tl.hidden=false;
+var cs=[].slice.call(g.querySelectorAll('.pcard-b')),t='',more=document.querySelector('.bl-m');
+var ttl=function(c){{return c.querySelector('h3').textContent}};
+var sorts={{'new':function(a,b){{return b.dataset.date.localeCompare(a.dataset.date)}},'old':function(a,b){{return a.dataset.date.localeCompare(b.dataset.date)}},'short':function(a,b){{return a.dataset.min-b.dataset.min}},'long':function(a,b){{return b.dataset.min-a.dataset.min}},'az':function(a,b){{return ttl(a).localeCompare(ttl(b))}}}};
+function run(){{var s=q.value.trim().toLowerCase(),words=s?s.split(/\s+/):[],active=!!(s||t||o.value!=='new');
+if(active){{g.classList.add('all');if(more)more.hidden=true}}ft.hidden=active;g.classList.toggle('bl-on',active);
+cs.slice().sort(sorts[o.value]).forEach(function(c){{g.appendChild(c)}});
+var k=0;cs.forEach(function(c){{var ok=(!t||c.dataset.tag===t)&&words.every(function(w){{return c.dataset.q.indexOf(w)>-1}});c.hidden=!ok;if(ok&&(active||!c.classList.contains('bl-fd')))k++}});
+e.hidden=k>0;n.textContent=active?(k+(k===1?' guide':' guides')):'';}}
+f.addEventListener('click',function(ev){{var b=ev.target.closest('button');if(!b)return;t=b.dataset.f;f.querySelectorAll('button').forEach(function(x){{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b)}});run()}});
+q.addEventListener('input',run);o.addEventListener('change',run);
+document.getElementById('bl-r').addEventListener('click',function(){{q.value='';o.value='new';f.querySelector('button').click()}});
+if(more)more.querySelector('button').addEventListener('click',function(){{g.classList.add('all');more.hidden=true}});}})();</script>'''
     ld = {"@context": "https://schema.org", "@type": "Blog", "name": f"{BRAND} blog", "url": SITE + "/blog", "publisher": {"@id": SITE + "/#org"},
           "blogPost": [{"@type": "BlogPosting", "headline": p["title"], "url": f"{SITE}/blog/{p['slug']}", "datePublished": p["date"]} for p in posts]}
     page("/blog", f"Blog: guides for running a modern medical practice | {BRAND}", body, "Practical guides for practice owners on clinical AI, AI scribes, billing and denials, patient texting, cash-pay revenue, agentic scheduling and switching EHRs.", ld=[ld], crumbs=[("Blog", "/blog")], priority=0.8, lastmod=posts[0]["updated"])
