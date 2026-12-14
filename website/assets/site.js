@@ -1,17 +1,27 @@
-// Lead attribution: first-touch UTM parameters, landing page and referrer, sent with every form.
+// Lead attribution: where the visitor came from, sent with every form. Kept 90 days on this device so a visitor who
+// clicks an ad and books later is still credited. A new ad or campaign link (UTMs or a click id) replaces the old one;
+// a plain visit never overwrites it.
 (() => {
   try {
-    const q = new URLSearchParams(location.search), k = 'ariya_attr';
-    if (!sessionStorage.getItem(k)) sessionStorage.setItem(k, JSON.stringify({ utm_source: q.get('utm_source') || '', utm_medium: q.get('utm_medium') || '', utm_campaign: q.get('utm_campaign') || '', landing: location.pathname, referrer: document.referrer.slice(0, 200) }));
+    const q = new URLSearchParams(location.search), k = 'ariya_attr', DAY = 864e5;
+    const keys = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'fbclid', 'gclid'];
+    const tagged = keys.some(x => q.get(x));
+    let old = null; try { old = JSON.parse(localStorage.getItem(k) || sessionStorage.getItem(k) || 'null'); } catch {}
+    if (old && old.at && Date.now() - old.at > 90 * DAY) old = null;
+    if (!old || tagged) {
+      const a = { at: Date.now(), landing: location.pathname, referrer: document.referrer.slice(0, 200) };
+      keys.forEach(x => { a[x] = (q.get(x) || '').slice(0, 200); });
+      localStorage.setItem(k, JSON.stringify(a));
+    }
   } catch {}
 })();
-window.ARIYA_ATTR = () => { let a = {}; try { a = JSON.parse(sessionStorage.getItem('ariya_attr') || '{}'); } catch {} let tz = ''; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch {} return { ...a, page: location.pathname, tz }; };
+window.ARIYA_ATTR = () => { let a = {}; try { a = JSON.parse(localStorage.getItem('ariya_attr') || '{}'); delete a.at; } catch {} let tz = ''; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch {} return { ...a, page: location.pathname, tz }; };
 // Analytics (PostHog, loaded by /api/ph). arrowTrack queues events until PostHog is ready; arrowLead marks a form
 // that went through and ties the visitor's earlier visits to the email they gave. Only these fields are sent.
 window.arrowTrack = (ev, props) => { try { const ph = window.posthog; if (ph && ph.capture) ph.capture(ev, props); else (window.__phq = window.__phq || []).push([ev, props]); } catch {} };
 window.arrowLead = (form, d) => {
-  try { if (d.email && window.posthog && posthog.identify) posthog.identify(d.email.trim().toLowerCase(), { email: d.email.trim(), name: d.name || undefined, practice: d.practice || undefined }); } catch {}
-  arrowTrack(d.type === 'trial' ? 'trial_signup_submitted' : 'demo_requested', { form, specialty: d.specialty || undefined, providers: d.providers || undefined, current_software: d.current || undefined, callback: d.callback ? true : undefined, site: d.site || undefined, utm_source: d.utm_source || undefined, utm_campaign: d.utm_campaign || undefined, landing: d.landing || undefined });
+  try { if (d.email && window.posthog && posthog.identify) posthog.identify(d.email.trim().toLowerCase(), { email: d.email.trim(), name: d.name || undefined, practice: d.practice || undefined, lead_utm_source: d.utm_source || undefined, lead_utm_campaign: d.utm_campaign || undefined, lead_utm_content: d.utm_content || undefined, lead_click_id: d.gclid ? 'gclid' : d.fbclid ? 'fbclid' : undefined }); } catch {}
+  arrowTrack(d.type === 'trial' ? 'trial_signup_submitted' : 'demo_requested', { form, specialty: d.specialty || undefined, providers: d.providers || undefined, current_software: d.current || undefined, callback: d.callback ? true : undefined, site: d.site || undefined, utm_source: d.utm_source || undefined, utm_medium: d.utm_medium || undefined, utm_campaign: d.utm_campaign || undefined, utm_content: d.utm_content || undefined, utm_term: d.utm_term || undefined, fbclid: d.fbclid || undefined, gclid: d.gclid || undefined, landing: d.landing || undefined });
 };
 // Play buttons: the product tour film, sample calls and walkthrough players.
 document.addEventListener('click', e => {
