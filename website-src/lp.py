@@ -511,8 +511,12 @@ def home(pgrid, mess_html, n_spec, faq_html="", stack_html=""):
     # Dec 11, Yaniv ("push all" on the August Health review; no proof section until there is traction): the 40-tool list
     # leaves the home page (it stays on /platform and /features), Book a demo is the one button, and a founder line
     # (homeparts.FOUNDER_LINE, hidden until set) sits just above the close.
-    return (hp.hero() + stack_html + hp.shared_day() + calls(pick=HOME_PICK, lang=True, one=True)
-            + built_with() + oldway(mess_html) + (faq(faq_html) if faq_html else "") + hp.founder_band()
+    # Dec 14, Yaniv: the hero is just the app window, zooming in to the film and then turning into the four sections
+    # (EMR, RCM, CRM, Practice Ops & Finance) to scroll through the whole platform (hp.platform_hero). The chart, the
+    # claim and the conversation (stack_html) leaves the home page, since the four sections now cover it. Emily's visit
+    # moves down to be the last section before the questions.
+    return (hp.platform_hero() + calls(pick=HOME_PICK, lang=True, one=True)
+            + built_with() + oldway(mess_html) + hp.shared_day() + (faq(faq_html) if faq_html else "") + hp.founder_band()
             + close(a="santamonica", quiet_trial=True))
 
 # Home "feature by feature": one feature from each product, each swapping in the real app screen for it.
