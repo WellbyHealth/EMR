@@ -328,7 +328,7 @@ def modal():
     return m
 
 def scripts():
-    return "".join(f'<script src="/assets/{j}?v={V("assets/" + j)}" defer></script>' for j in ("site.js", "mobile.js", "book.js"))
+    return '<script src="/api/ph" async></script>' + "".join(f'<script src="/assets/{j}?v={V("assets/" + j)}" defer></script>' for j in ("site.js", "mobile.js", "book.js"))
 
 def write(path, html_):
     fp = os.path.join(OUT, path.strip("/"), "index.html") if path != "/" else os.path.join(OUT, "index.html")
@@ -407,6 +407,7 @@ def main():
         shutil.copy2(src, os.path.join(OUT, f))
     os.makedirs(os.path.join(OUT, "api"), exist_ok=True)
     shutil.copy2(os.path.join(MAIN, "api", "lead.js"), os.path.join(OUT, "api", "lead.js"))
+    shutil.copy2(os.path.join(MAIN, "api", "ph.js"), os.path.join(OUT, "api", "ph.js"))
     shutil.copy2(os.path.join(HERE, "vercel.json"), os.path.join(OUT, "vercel.json"))
     write("/", home())
     write("/demo", demo())

@@ -9,6 +9,11 @@
     { "source": "/compare/:slug", "destination": "/versus/:slug", "permanent": true },
     { "source": "/:path*", "has": [{ "type": "host", "value": "ariya-website-three.vercel.app" }], "destination": "https://runonarrow.com/:path*", "permanent": true }
   ],
+  "rewrites": [
+    {"source": "/ingest/static/:path*", "destination": "https://us-assets.i.posthog.com/static/:path*"},
+    {"source": "/ingest/array/:path*", "destination": "https://us-assets.i.posthog.com/array/:path*"},
+    {"source": "/ingest/:path*", "destination": "https://us.i.posthog.com/:path*"}
+  ],
   "headers": [
     { "source": "/assets/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=86400, stale-while-revalidate=604800" }] },
     { "source": "/audio/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }] },
