@@ -360,7 +360,7 @@ def demo():
     body = (f'<section class="sg"><div class="sg-w sg-h"><h1 class="sg-h1">See Arrow on your own cases.</h1>'
             f'<p>Tell us about your practice or surgery center. We\'ll send a 30-minute video call invite.</p>'
             f'<p><a class="fb fb-blue" href="/demo" data-bk-open>Open the form{ARROW}</a></p>'
-            f'<p>Or email <a href="mailto:hello@runonarrow.com">hello@runonarrow.com</a>.</p></div></section>')
+            f'<p>Or email <a href="mailto:team@runonarrow.com">team@runonarrow.com</a>.</p></div></section>')
     return (head("Book a demo | Arrow for Surgery", DESC, "/demo") + '<body class="sg-site">' + header() + f'<main id="content">{body}</main>' + footer()
             + scripts() + modal() + "</body></html>")
 
@@ -407,6 +407,7 @@ def main():
         shutil.copy2(src, os.path.join(OUT, f))
     os.makedirs(os.path.join(OUT, "api"), exist_ok=True)
     shutil.copy2(os.path.join(MAIN, "api", "lead.js"), os.path.join(OUT, "api", "lead.js"))
+    shutil.copy2(os.path.join(MAIN, "api", "_mail.js"), os.path.join(OUT, "api", "_mail.js"))  # booker confirmation + lead to team@
     shutil.copy2(os.path.join(MAIN, "api", "ph.js"), os.path.join(OUT, "api", "ph.js"))
     shutil.copy2(os.path.join(HERE, "vercel.json"), os.path.join(OUT, "vercel.json"))
     write("/", home())

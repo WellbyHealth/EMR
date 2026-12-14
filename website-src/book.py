@@ -1,11 +1,17 @@
 """Book-a-demo dialog: a two-step sheet that every "Book a demo" link opens (assets/book.js wires it up).
-One step: a few questions about the practice and a time. It posts to /api/lead like the /demo page, which stays as
+Step 1: a few questions about the practice. Step 2: Arrow's Google Calendar booking page, embedded, to pick a time
+(Google sends the invite and the Meet link). It posts to /api/lead like the /demo page, which stays as
 the no-JavaScript fallback and the page that search results land on."""
 import html
 from content import SPECIALTIES
 from brand import word_svg
 
 E = lambda s: html.escape(str(s), quote=True)
+
+# Arrow's Google Calendar appointment schedule ("Arrow AI Demo"). CAL_LINK is the short link
+# Google gives out; CAL_EMBED is the same page in its embeddable form.
+CAL_LINK = "https://calendar.app.google/VtLWgHyG8BKoxRLBA"
+CAL_EMBED = "https://calendar.google.com/calendar/appointments/schedules/AcZssZ1bKcvzU-IDw3U2bSGVfmYVwTJ6Uqs2Bhsy63B7Vd07FcaljEO0Wm08CAhrK_Xu6022HJoJqRb5?gv=true"
 
 # Only things the site already promises elsewhere (content.OFFERS, /switch, /security).
 PERKS = ["Live walkthrough with a product expert", "Free data migration, done by our team", "Signed BAA with every workspace"]
@@ -54,14 +60,16 @@ def book_modal():
 <div class="bk-top"><button type="button" class="bk-x" data-bk-close aria-label="Close">{CLOSE}</button></div>
 <form class="bk-form" novalidate><input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
 <section class="bk-pane" data-bk-pane="1"><h2 class="bk-h" id="bk-title" tabindex="-1">Tell us about your practice</h2><div class="bk-grid">{step1}</div>
-<fieldset class="bk-fs" data-bk-when-fs><legend>Pick a time <span class="bk-opt">(<span data-bk-tz>your local time</span>)</span></legend><div class="bk-days" data-bk-days></div><div class="bk-slots" data-bk-slots></div></fieldset>
-<label class="bk-cb"><input type="checkbox" name="callback" value="1" data-bk-callback> Call me instead, I'd rather talk first</label>
-<p class="bk-err" data-bk-timeerr role="alert" hidden></p></section>
-<section class="bk-pane bk-done" data-bk-pane="2" hidden><div class="bk-ok" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="m5 10.5 3.2 3L15 6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-<h2 class="bk-h" tabindex="-1">Your demo request is in</h2><p class="bk-sub">We'll email <b data-bk-who></b> to confirm <b data-bk-when></b>.</p>
+<label class="bk-cb"><input type="checkbox" name="callback" value="1" data-bk-callback> Call me instead, I'd rather talk first</label></section>
+<section class="bk-pane bk-cal" data-bk-pane="2" hidden><h2 class="bk-h" tabindex="-1">Pick a time</h2>
+<p class="bk-sub">Choose a slot below. Google Calendar sends the invite with the video link to the email you book with.</p>
+<div class="bk-calwrap"><iframe data-bk-cal data-src="{CAL_EMBED}" title="Arrow demo times, by Google Calendar" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+<p class="bk-sub bk-calalt">Calendar not loading? <a href="{CAL_LINK}" target="_blank" rel="noopener">Open it in a new tab</a>.</p></section>
+<section class="bk-pane bk-done" data-bk-pane="3" hidden><div class="bk-ok" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="m5 10.5 3.2 3L15 6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+<h2 class="bk-h" tabindex="-1">We'll call you</h2><p class="bk-sub">Thanks, we have your details. Someone from our team will call you to find a time, or email you at <b data-bk-who></b>.</p>
 <p class="bk-sub">While you wait, you can <a href="/try">click through the demo app</a>.</p></section>
 <div class="bk-foot"><p class="bk-legal" data-bk-legal>By continuing you agree to our <a href="/privacy">Privacy Policy</a>.</p>
 <p class="bk-err bk-err-send" data-bk-senderr role="alert" hidden></p>
-<button type="submit" class="bk-go" data-bk-go><span data-bk-golabel>Book my demo</span>{ARROW}</button>
+<button type="submit" class="bk-go" data-bk-go><span data-bk-golabel>Next: pick a time</span>{ARROW}</button>
 <button type="button" class="bk-go" data-bk-close data-bk-donebtn hidden>Done</button></div>
 </form></div></div></div></template>'''

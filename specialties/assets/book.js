@@ -1,13 +1,13 @@
 // Book-a-demo dialog. Every link to /demo opens it (the /demo page stays as the no-JavaScript fallback).
-// One step: details plus a time, posted to /api/lead like the /demo page form.
+// Step 1: details, posted to /api/lead like the /demo page form (Lightfield + an email to team@).
+// Step 2: Arrow's Google Calendar booking page, embedded, to pick a time; Google sends the invite and Meet link.
+// "Call me instead" skips step 2 and ends on a confirmation.
 (() => {
   const tpl = document.getElementById('bk-tpl');
   if (!tpl) return;
-  const TIMES = ['9:00 am', '9:30 am', '10:30 am', '11:00 am', '1:00 pm', '2:30 pm', '3:00 pm', '4:00 pm', '4:30 pm'];
-  const NAMES = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
   const EMAIL = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
-  let root, form, opener, done = false, pickDay = '', pickTime = '';
+  let root, form, opener, done = false;
 
   const tzLabel = () => {
     try {
@@ -17,24 +17,14 @@
       return city ? `${city} time (${abbr})` : `Your local time (${abbr})`;
     } catch { return 'Your local time'; }
   };
-  const longDay = d => d.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
 
   function build() {
     root = tpl.content.firstElementChild.cloneNode(true);
     document.body.append(root);
     form = root.querySelector('.bk-form');
     root.querySelectorAll('[data-bk-tz]').forEach(n => { n.textContent = tzLabel(); });
-    // the next eight weekdays, starting tomorrow
-    const days = root.querySelector('[data-bk-days]'), slots = root.querySelector('[data-bk-slots]');
-    const out = []; const d0 = new Date();
-    for (let k = 1; out.length < 8; k++) { const d = new Date(d0); d.setDate(d0.getDate() + k); if (d.getDay() % 6) out.push(d); }
-    pickDay = longDay(out[0]);
-    days.innerHTML = out.map((d, k) => `<button type="button" class="bk-day" aria-pressed="${k === 0}" data-d="${longDay(d)}" aria-label="${longDay(d)}">${NAMES[d.getDay()]}<b>${d.getDate()}</b></button>`).join('');
-    slots.innerHTML = TIMES.map(t => `<button type="button" class="bk-slot" aria-pressed="false">${t}</button>`).join('');
-    days.addEventListener('click', e => { const b = e.target.closest('.bk-day'); if (!b) return; days.querySelectorAll('.bk-day').forEach(x => x.setAttribute('aria-pressed', x === b)); pickDay = b.dataset.d; });
-    slots.addEventListener('click', e => { const b = e.target.closest('.bk-slot'); if (!b) return; slots.querySelectorAll('.bk-slot').forEach(x => x.setAttribute('aria-pressed', x === b)); pickTime = b.textContent; timeErr(''); });
-    const cb = root.querySelector('[data-bk-callback]'), fs = root.querySelector('[data-bk-when-fs]');
-    cb.addEventListener('change', () => { fs.classList.toggle('off', cb.checked); fs.disabled = cb.checked; if (cb.checked) timeErr(''); });
+    const cb = root.querySelector('[data-bk-callback]');
+    cb.addEventListener('change', () => { root.querySelector('[data-bk-golabel]').textContent = goLabel(); });
 
     root.addEventListener('click', e => { if (e.target.closest('[data-bk-close]')) close(); });
     root.addEventListener('keydown', onKey);
@@ -47,7 +37,8 @@
     if (text) { input.setAttribute('aria-invalid', 'true'); input.setAttribute('aria-describedby', p.id); p.textContent = text; p.hidden = false; }
     else { input.removeAttribute('aria-invalid'); input.removeAttribute('aria-describedby'); p.hidden = true; }
   }
-  function timeErr(text) { const p = root.querySelector('[data-bk-timeerr]'); p.textContent = text; p.hidden = !text; }
+  const goLabel = () => root.querySelector('[data-bk-callback]').checked ? 'Request a call' : 'Next: pick a time';
+  const pane = n => root.querySelectorAll('[data-bk-pane]').forEach(p => { p.hidden = p.dataset.bkPane !== String(n); });
 
   const focusables = () => [...root.querySelectorAll('a[href],button,input,select,textarea,[tabindex]:not([tabindex="-1"])')]
     .filter(n => !n.disabled && n.tabIndex >= 0 && !n.classList.contains('hp') && n.offsetParent !== null);
@@ -61,13 +52,11 @@
   }
 
   function reset() {
-    form.reset(); done = false; pickTime = '';
-    root.querySelectorAll('.bk-slot').forEach(x => x.setAttribute('aria-pressed', 'false'));
-    root.querySelector('[data-bk-when-fs]').classList.remove('off'); root.querySelector('[data-bk-when-fs]').disabled = false;
-    root.querySelector('[data-bk-pane="1"]').hidden = false; root.querySelector('[data-bk-pane="2"]').hidden = true;
+    form.reset(); done = false;
+    pane(1); root.querySelector('.bk-card').classList.remove('bk-wide');
     root.querySelector('[data-bk-legal]').hidden = false; root.querySelector('[data-bk-go]').hidden = false; root.querySelector('[data-bk-donebtn]').hidden = true;
-    const go = root.querySelector('[data-bk-go]'); go.disabled = false; root.querySelector('[data-bk-golabel]').textContent = 'Book my demo';
-    root.querySelector('[data-bk-senderr]').hidden = true; timeErr('');
+    const go = root.querySelector('[data-bk-go]'); go.disabled = false; root.querySelector('[data-bk-golabel]').textContent = goLabel();
+    root.querySelector('[data-bk-senderr]').hidden = true;
     form.querySelectorAll('[aria-invalid]').forEach(i => fieldErr(i, ''));
   }
 
@@ -76,6 +65,7 @@
     if (!root.hidden && root.classList.contains('in')) return;
     if (done) reset();
     params = params || new URLSearchParams();
+    if (window.arrowTrack) arrowTrack('demo_dialog_opened', { page: location.pathname });
     const spec = (params.get('specialty') || '').replace(/[^a-z-]/g, '');
     if (spec) { const o = root.querySelector(`#bk-spec option[value="${spec}"]`); if (o) o.selected = true; }
     if (params.has('callback')) { const cb = root.querySelector('[data-bk-callback]'); cb.checked = true; cb.dispatchEvent(new Event('change')); }
@@ -110,21 +100,27 @@
       fieldErr(i, msg); if (msg && !firstBad) firstBad = i;
     });
     const callback = root.querySelector('[data-bk-callback]').checked;
-    if (!callback && !pickTime) { timeErr('Pick a time, or choose "Call me instead".'); if (!firstBad) firstBad = root.querySelector('.bk-slot'); }
     if (firstBad) { firstBad.focus(); return; }
-    const data = { type: 'demo', ...Object.fromEntries(new FormData(form).entries()), day: callback ? '' : pickDay, time: callback ? '' : pickTime, ...(window.ARIYA_ATTR ? ARIYA_ATTR() : {}) };
+    const data = { type: 'demo', ...Object.fromEntries(new FormData(form).entries()), schedule: callback ? '' : 'google', ...(window.ARIYA_ATTR ? ARIYA_ATTR() : {}) };
     const go = root.querySelector('[data-bk-go]'), label = root.querySelector('[data-bk-golabel]');
     go.disabled = true; label.textContent = 'Sending…';
     try { const r = await fetch('/api/lead', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(data) }); if (!r.ok) throw 0; }
-    catch { go.disabled = false; label.textContent = 'Book my demo'; send.textContent = 'That didn’t go through. Try again, or email hello@runonarrow.com.'; send.hidden = false; return; }
+    catch { go.disabled = false; label.textContent = goLabel(); send.textContent = 'That didn’t go through. Try again, or email team@runonarrow.com.'; send.hidden = false; return; }
     done = true;
-    root.querySelector('[data-bk-pane="1"]').hidden = true;
-    const ok = root.querySelector('[data-bk-pane="2"]'); ok.hidden = false;
-    ok.querySelector('[data-bk-who]').textContent = data.email;
-    ok.querySelector('[data-bk-when]').textContent = callback ? 'a time to call you' : `${pickDay} at ${pickTime}`;
+    if (window.arrowLead) arrowLead('book_dialog', { ...data, callback });
     root.querySelector('[data-bk-legal]').hidden = true; go.hidden = true;
     root.querySelector('[data-bk-donebtn]').hidden = false;
-    ok.querySelector('.bk-h').focus();
+    let next;
+    if (callback) {
+      pane(3); next = root.querySelector('[data-bk-pane="3"]');
+      next.querySelector('[data-bk-who]').textContent = data.email;
+    } else {
+      // the calendar loads only now, so visitors who never get this far don't load Google's page
+      const cal = root.querySelector('[data-bk-cal]'); if (!cal.src) cal.src = cal.dataset.src;
+      pane(2); root.querySelector('.bk-card').classList.add('bk-wide'); next = root.querySelector('[data-bk-pane="2"]');
+      if (window.arrowTrack) arrowTrack('demo_calendar_shown', { page: location.pathname });
+    }
+    next.querySelector('.bk-h').focus();
   }
 
   // every "Book a demo" link on the site: plain clicks open the dialog; new-tab clicks still go to /demo
