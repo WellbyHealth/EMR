@@ -98,28 +98,6 @@ const alertBox = (form, text) => { let p = form.querySelector('.form-err'); if (
     }
   });
 
-  // demo booking
-  const bf = document.getElementById('book-form');
-  if (bf) {
-    bf.addEventListener('submit', async e => {
-      e.preventDefault();
-      const msg = document.getElementById('book-msg'); msg.hidden = true;
-      const bad = [...bf.querySelectorAll('[required]')].find(i => !i.value.trim() || (i.type === 'email' && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(i.value)));
-      if (bad) { msg.hidden = false; msg.textContent = bad.type === 'email' ? 'Enter a valid work email.' : `Enter your ${bad.labels[0].textContent.toLowerCase()}.`; bad.setAttribute('aria-invalid', 'true'); bad.focus(); return; }
-      const callback = document.getElementById('b-callback').checked;
-      const data = { type: 'demo', ...Object.fromEntries(new FormData(bf).entries()), schedule: callback ? '' : 'google', ...ARIYA_ATTR() };
-      const btn = bf.querySelector('[type=submit]'); btn.disabled = true; btn.textContent = 'Sending…';
-      try { const r = await fetch('/api/lead', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(data) }); if (!r.ok) throw 0; }
-      catch { btn.disabled = false; btn.textContent = 'Next: pick a time'; msg.hidden = false; msg.textContent = 'Something went wrong. Please try again, or email us.'; return; }
-      arrowLead('demo_page', { ...data, callback });
-      bf.hidden = true;
-      // step 2: Arrow's Google Calendar booking page (Google sends the invite and Meet link); a call back ends here
-      const ok = document.getElementById(callback ? 'book-ok' : 'book-cal'); ok.hidden = false;
-      if (callback) ok.querySelector('[data-who]').textContent = data.email || '';
-      else { const cal = ok.querySelector('iframe'); if (!cal.src) cal.src = cal.dataset.src; arrowTrack('demo_calendar_shown', { page: location.pathname }); }
-      ok.setAttribute('tabindex', '-1'); ok.focus();
-    });
-  }
   const tf = document.getElementById('trial-form');
   if (tf) tf.addEventListener('submit', async e => {
     e.preventDefault();

@@ -51,7 +51,7 @@ function leadRows(lead) {
     : [lead.day, lead.time].filter(Boolean).join(' at ');
   const rows = [
     ['Form', kind], ['Name', lead.name], ['Email', lead.email], ['Phone', lead.phone], ['Practice', lead.practice],
-    ['Specialty', lead.specialty], ['Providers', lead.providers], ['Current software', lead.current], ['Requested time', when],
+    ['Website', lead.practice_url], ['Specialty', lead.specialty], ['Providers', lead.providers], ['Current software', lead.current], ['Requested time', when],
     ['Heard about us', lead.source], ['Notes', lead.notes],
     ['Page', lead.page], ['Landing page', lead.landing], ['Referrer', lead.referrer],
     ['Campaign', [lead.utm_source, lead.utm_medium, lead.utm_campaign, lead.utm_content, lead.utm_term].filter(Boolean).join(' / ')], ['Ad click', lead.gclid ? 'Google (gclid)' : lead.fbclid ? 'Meta (fbclid)' : ''], ['Received', lead.at],
@@ -80,9 +80,10 @@ export async function toLightfield(lead) {
   }
 
   if (!contactId) {
-    const [firstName, ...rest] = (lead.name || '').split(/\s+/).filter(Boolean);
+    const [first, ...rest] = (lead.name || '').split(/\s+/).filter(Boolean);
+    const firstName = lead.first || first, lastName = lead.first ? lead.last : rest.join(' ');
     const fields = { $email: [lead.email] };
-    if (firstName) fields.$name = { firstName, lastName: rest.join(' ') || undefined };
+    if (firstName) fields.$name = { firstName, lastName: lastName || undefined };
     const phone = lead.phone && e164(lead.phone);
     if (phone) fields.$phone = [phone];
     const c = await lf('/contacts', { fields, ...(accountId ? { relationships: { $account: accountId } } : {}) }, idem + '-contact');
@@ -101,7 +102,7 @@ export default async function handler(req, res) {
   if (req.method !== 'POST') return res.status(405).json({ ok: false });
   const b = typeof req.body === 'object' && req.body ? req.body : {};
   const pick = k => String(b[k] ?? '').slice(0, 200);
-  const keys = ['type', 'email', 'phone', 'practice', 'specialty', 'providers', 'current', 'day', 'time', 'callback',
+  const keys = ['type', 'first', 'last', 'email', 'practice_url', 'phone', 'practice', 'specialty', 'providers', 'current', 'day', 'time', 'callback',
     'source', 'tz', 'schedule', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'fbclid', 'gclid', 'landing', 'referrer', 'page'];
   const lead = Object.fromEntries(keys.map(k => [k, pick(k)]));
   lead.notes = String(b.notes ?? '').slice(0, 600);
