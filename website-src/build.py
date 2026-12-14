@@ -14,7 +14,7 @@ import more
 from showcase import showcase, feature_index, stack, layers
 from calm import valley
 from pgrid import pgrid
-from book import book_modal, CAL_EMBED, CAL_LINK
+from book import book_modal, book_inline
 import fullplat
 import features
 from mess import mess
@@ -846,31 +846,11 @@ def specialties_index():
     page("/specialties", f"EHR and practice software for every specialty | {BRAND}", body, f"The AI operating system for medical practices, with EHR and practice software for {len(SPECIALTIES)} specialties, from primary care, cardiology, dental and surgery centers to med spas, functional medicine and veterinary clinics.", crumbs=[("Specialties", "/specialties")], priority=0.9)
 
 def demo_page():
-    opts = "".join(f'<option value="{s["slug"]}">{E(s["name"])}</option>' for s in SPECIALTIES)
-    body = f'''<section class="phead formpage"><div class="wrap" style="align-items:start">
-<div class="stack"><h1 class="form-h1">Book a live walkthrough</h1><p class="lead">30 minutes with a product expert, on your own workflows. We'll walk through a day in your practice, and plan your free data migration.</p>
-<ul class="after" style="padding:0;list-style:none;display:grid;gap:14px;margin-top:24px">{"".join(f'<li style="display:flex;gap:12px"><span class="check"></span><div><b>{E(a)}</b><div class="muted">{E(b)}</div></div></li>' for a,b in OFFERS)}</ul>
-<p class="muted after" style="margin-top:24px">Prefer to explore alone? <a href="/try">Try the interactive demo</a> or <a href="/trial">start a free trial</a>.</p></div>
-<div class="formcard"><form id="book-form" class="stack" novalidate><input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-<div class="fgrid">
-<div class="field"><label for="b-name">Full name</label><input id="b-name" name="name" required autocomplete="name"></div>
-<div class="field"><label for="b-email">Work email</label><input id="b-email" name="email" type="email" required autocomplete="email"></div>
-<div class="field"><label for="b-phone">Phone</label><input id="b-phone" name="phone" type="tel" autocomplete="tel"></div>
-<div class="field"><label for="b-practice">Practice name</label><input id="b-practice" name="practice" required></div>
-<div class="field"><label for="b-spec">Specialty</label><select id="b-spec" name="specialty">{opts}</select></div>
-<div class="field"><label for="b-prov">Providers</label><select id="b-prov" name="providers"><option>1</option><option>2–5</option><option>6–15</option><option>16–50</option><option>50+</option></select></div>
-<div class="field full"><label for="b-ehr">Current EHR or systems</label><input id="b-ehr" name="current" placeholder="e.g. athenahealth, Practice Better, spreadsheets"></div>
-</div>
-<p id="book-msg" class="small" role="alert" style="color:var(--bad)" hidden></p>
-<button class="btn btn-cta" type="submit" style="width:100%">Next: pick a time</button>
-<label class="small muted" style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="b-callback" name="callback" style="width:24px;height:24px"> Call me back instead</label>
-</form>
-<div id="book-ok" class="ok-msg stack" hidden><h3>We'll call you</h3><p>Thanks, we have your details. Someone from our team will call you to find a time, or email you at <b data-who></b>.</p><p>In the meantime, <a href="/try">try the interactive demo</a>.</p></div>
-<div id="book-cal" class="stack" hidden><h3>Pick a time</h3><p class="muted">Choose a slot. Google Calendar sends the invite with the video link to the email you book with.</p>
-<iframe data-src="{CAL_EMBED}" title="Arrow demo times, by Google Calendar" loading="lazy" style="width:100%;min-height:640px;border:1px solid var(--line);border-radius:14px;background:#fff"></iframe>
-<p class="small muted">Calendar not loading? <a href="{CAL_LINK}" target="_blank" rel="noopener">Open it in a new tab</a>.</p></div>
-</div></div></section>
-<script>{{const s=new URLSearchParams(location.search).get('specialty');if(s){{const o=document.querySelector('#b-spec option[value="'+s.replace(/[^a-z-]/g,'')+'"]');if(o)o.selected=true}}}}</script>'''
+    body = f'''<section class="phead formpage demopage"><div class="wrap demo-wrap">
+<div class="demo-intro"><h1 class="form-h1">Book a live walkthrough</h1><p class="lead">30 minutes with a product expert, on your own workflows. Add your details and pick a time; Google Calendar sends the invite.</p></div>
+{book_inline()}
+<p class="muted demo-alt">Prefer to explore alone? <a href="/try">Try the interactive demo</a> or <a href="/trial">start a free trial</a>.</p>
+</div></section>'''
     page("/demo", f"Book a demo | {BRAND}", body, "Book a 30-minute live walkthrough of Arrow on your own workflows, and plan your free data migration with a product expert.", crumbs=[("Book a demo", "/demo")], priority=0.9)
 
 def trial_page():
