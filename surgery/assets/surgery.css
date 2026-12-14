@@ -123,8 +123,7 @@
   .sg-mt-t{margin:14px 2px 0;font-size:15px;line-height:1.45;color:var(--ariya-ink-2)}
   .sg-mt-t b{display:block;font-size:17px;font-weight:600;letter-spacing:-.01em;color:var(--ariya-ink);margin:0 0 2px}
   /* the product layers: the phone screen sits whole in the middle of its backdrop instead of running off the right */
-  .sg-site .stk-s .shot.win{left:50%!important;right:auto!important;width:min(76%,300px)!important;transform:translateX(-50%);border-radius:22px 22px 0 0!important}
-  .sg-site .stk-s .shot.win img{width:100%;height:auto}
+  .sg-site .stk-s .shot.win{width:min(76%,300px)!important;border-radius:22px!important}
   .sg-site .stk-list button{min-height:44px}
   /* section rhythm on a phone */
   .sg{padding:64px 20px}
@@ -153,3 +152,22 @@
 /* Dec 12: labels in sentence case, not tracked capitals (fewer eyebrows) */
 .sg-k{text-transform:none;letter-spacing:0;font-size:15px;font-weight:600;color:var(--ariya-ink)}
 .sg-new .sg-k{color:#fff}
+
+/* The case, the billing and the payout (Dec 14): the app window sits whole on a quiet panel, like the home page's tour.
+   Every layer shares one grid cell so the panel is as tall as the window and nothing runs off the edge. */
+.sg-site .stk-r{margin-right:0!important;overflow:visible!important}
+.sg-site .stk-stage{display:grid!important;place-items:center;aspect-ratio:auto!important;max-height:none!important;height:auto!important;
+  padding:clamp(20px,4vw,48px)!important;border-radius:22px!important;overflow:hidden;background:linear-gradient(160deg,#F5F7FB 0%,#E8EDF6 100%)!important;
+  box-shadow:inset 0 0 0 1px rgba(18,55,105,.06)}
+.sg-site .stk-s{position:relative!important;inset:auto!important;grid-area:1/1;width:100%;display:flex!important;justify-content:center}
+.sg-site .stk-s:not(.on){opacity:0;visibility:hidden}
+.sg-site .stk-s .shot,.sg-site .stk-s .shot.win{position:relative!important;left:auto!important;top:auto!important;right:auto!important;transform:none!important;
+  width:100%!important;max-width:100%!important;max-height:none!important;border-radius:12px!important;overflow:hidden;background:#fff;
+  box-shadow:0 0 0 1px rgba(18,55,105,.09),0 30px 70px -34px rgba(26,40,90,.45)!important}
+.sg-site .stk-s .shot img{display:block;width:100%;height:auto}
+@media (max-width:700px){.sg-site .stk-s .shot.win{width:min(76%,300px)!important;border-radius:22px!important}}
+@media (prefers-color-scheme:dark){.sg-site.is-dark .stk-stage{background:linear-gradient(160deg,#1B2130,#141925)!important}}
+@media (min-width:901px){
+  .sg-site .stk-w{grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:48px;max-width:1440px}
+  .sg-site .stk-stage{padding:clamp(20px,2.2vw,32px)!important}
+}

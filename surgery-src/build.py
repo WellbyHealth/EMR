@@ -171,10 +171,13 @@ def leaks():
 
 
 # ------------------------------------------------------------------ the case, the claim and the payout (main site's stack)
+# Dec 14 (Yaniv, "fix"): a clean app window, whole and undimmed, on a quiet panel like the home page's tour. No meadow photo
+# behind it, nothing cropped off the right edge, and the Payout layer shows the month close (the statement capture had a
+# drawer open, so the screen behind it was greyed out).
 LAYERS = [
     ("Op note", "Drafted from the case", "The preference card and the case record draft the op note: procedure, implants, findings and codes. The surgeon confirms each item and signs. Nothing is filed until then.", f"visit--{SC}", "visit"),
     ("Billing", "Coded and billed from the note", "Billing is built in, not bolted on. AI codes the case from the signed note, builds the facility and professional claims, and checks them against payer rules. Each denial comes back with its fix drafted, and IDR cases are tracked to the award.", f"rcm--{SC}", "rcm"),
-    ("Payout", "Split from what was collected", "Collections split per patient and CPT across surgeon, assistant, anesthesia and the facility, with salary draws, overhead and IDR shares on each line.", "paystmt", "paystmt"),
+    ("Payout", "Split from what was collected", "Collections split per patient and CPT across surgeon, assistant, anesthesia and the facility, with salary draws, overhead and IDR shares on each line.", "payouts", "payouts"),
 ]
 
 def stack():
@@ -186,7 +189,7 @@ def stack():
         shots += f'<div class="stk-s{" on" if on else ""}" data-i="{i}" aria-hidden="{"false" if on else "true"}">{win(f, a)}</div>'
     return (f'<section class="stk stk-home stk-scroll" id="platform"><div class="stk-w" data-stack><div class="stk-l"><h2>The case, the billing and the payout.</h2>'
             f'<p class="stk-lead">Three jobs that usually live in three systems, a billing company and a spreadsheet. In Arrow they share one record, so nothing about the case is typed twice and no dollar falls between systems.</p>'
-            f'<div class="stk-list">{items}</div></div><div class="stk-r"><div class="stk-stage">{land("meadow")}{shots}</div></div></div></section>')
+            f'<div class="stk-list">{items}</div></div><div class="stk-r"><div class="stk-stage">{shots}</div></div></div></section>')
 
 
 # ------------------------------------------------------------------ one case, start to finish
