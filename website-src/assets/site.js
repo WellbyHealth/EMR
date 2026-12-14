@@ -6,6 +6,22 @@
   } catch {}
 })();
 window.ARIYA_ATTR = () => { let a = {}; try { a = JSON.parse(sessionStorage.getItem('ariya_attr') || '{}'); } catch {} return { ...a, page: location.pathname }; };
+// Analytics (PostHog, loaded by /api/ph). arrowTrack queues events until PostHog is ready; arrowLead marks a form
+// that went through and ties the visitor's earlier visits to the email they gave. Only these fields are sent.
+window.arrowTrack = (ev, props) => { try { const ph = window.posthog; if (ph && ph.capture) ph.capture(ev, props); else (window.__phq = window.__phq || []).push([ev, props]); } catch {} };
+window.arrowLead = (form, d) => {
+  try { if (d.email && window.posthog && posthog.identify) posthog.identify(d.email.trim().toLowerCase(), { email: d.email.trim(), name: d.name || undefined, practice: d.practice || undefined }); } catch {}
+  arrowTrack(d.type === 'trial' ? 'trial_signup_submitted' : 'demo_requested', { form, specialty: d.specialty || undefined, providers: d.providers || undefined, current_software: d.current || undefined, callback: d.callback ? true : undefined, site: d.site || undefined, utm_source: d.utm_source || undefined, utm_campaign: d.utm_campaign || undefined, landing: d.landing || undefined });
+};
+// Play buttons: the product tour film, sample calls and walkthrough players.
+document.addEventListener('click', e => {
+  const b = e.target.closest && e.target.closest('[data-pt-play],[data-hv-play],.cs-play,.ac-play,.player button,.hf-pp');
+  if (!b) return;
+  const kind = b.matches('[data-pt-play],[data-hv-play]') ? 'product_tour' : b.matches('.cs-play,.ac-play') ? 'sample_call' : b.matches('.hf-pp') ? 'hero_film' : 'walkthrough';
+  const label = (b.getAttribute('data-lbl') || b.getAttribute('aria-label') || b.textContent || '').trim().slice(0, 120);
+  if (/^(pause|resume)/i.test(label)) return;
+  arrowTrack('media_played', { kind, label });
+}, true);
 const alertBox = (form, text) => { let p = form.querySelector('.form-err'); if (!p) { p = document.createElement('p'); p.className = 'form-err small'; p.setAttribute('role', 'alert'); p.style.color = 'var(--bad)'; form.append(p); } p.textContent = text; };
 {
   // mega menus
@@ -97,6 +113,7 @@ const alertBox = (form, text) => { let p = form.querySelector('.form-err'); if (
       const btn = bf.querySelector('[type=submit]'); btn.disabled = true; btn.textContent = 'Sending…';
       try { const r = await fetch('/api/lead', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(data) }); if (!r.ok) throw 0; }
       catch { btn.disabled = false; btn.textContent = 'Book my walkthrough'; msg.hidden = false; msg.textContent = 'Something went wrong. Please try again, or email us.'; return; }
+      arrowLead('demo_page', { ...data, callback });
       bf.hidden = true;
       const ok = document.getElementById('book-ok'); ok.hidden = false;
       ok.querySelector('[data-when]').textContent = callback ? 'a call back' : `${pickDay} at ${pickTime}`;
@@ -111,6 +128,7 @@ const alertBox = (form, text) => { let p = form.querySelector('.form-err'); if (
     const btn = tf.querySelector('[type=submit]'); btn.disabled = true;
     try { const r = await fetch('/api/lead', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(data) }); if (!r.ok) throw 0; }
     catch { btn.disabled = false; alertBox(tf, 'Something went wrong. Please check your email and try again.'); return; }
+    arrowLead('trial_page', data);
     tf.hidden = true; const ok = document.getElementById('trial-ok'); ok.hidden = false; ok.querySelector('[data-who]').textContent = data.email || ''; ok.setAttribute('tabindex', '-1'); ok.focus();
   });
   // pricing estimator

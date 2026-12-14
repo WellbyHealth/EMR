@@ -45,6 +45,7 @@
       if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(data.email || '')) { f.email.focus(); return; }
       f.querySelector('button').disabled = true;
       try { const r = await fetch('/api/lead', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...data, type: 'chat-demo', ...(window.ARIYA_ATTR ? window.ARIYA_ATTR() : {}) }) }); if (!r.ok) throw 0;
+        if (window.arrowLead) arrowLead('chat', { ...data, type: 'chat-demo' });
         f.outerHTML = `<p><b>Thanks, ${esc(data.name || 'there')}!</b> We'll email ${esc(data.email)} to confirm your walkthrough.</p>`;
       } catch { f.querySelector('button').disabled = false; add('bot', 'Something went wrong sending that. You can also book on the <a href="/demo">demo page</a>.'); }
     });
