@@ -58,7 +58,7 @@ def book_modal():
 <label class="bk-cb"><input type="checkbox" name="callback" value="1" data-bk-callback> Call me instead, I'd rather talk first</label>
 <p class="bk-err" data-bk-timeerr role="alert" hidden></p></section>
 <section class="bk-pane bk-done" data-bk-pane="2" hidden><div class="bk-ok" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="m5 10.5 3.2 3L15 6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-<h2 class="bk-h" tabindex="-1">Your demo request is in</h2><p class="bk-sub">We'll email <b data-bk-who></b> to confirm <b data-bk-when></b>.</p>
+<h2 class="bk-h" tabindex="-1">Your demo request is in</h2><p class="bk-sub">We've emailed <b data-bk-who></b> a confirmation for <b data-bk-when></b>.</p>
 <p class="bk-sub">While you wait, you can <a href="/try">click through the demo app</a>.</p></section>
 <div class="bk-foot"><p class="bk-legal" data-bk-legal>By continuing you agree to our <a href="/privacy">Privacy Policy</a>.</p>
 <p class="bk-err bk-err-send" data-bk-senderr role="alert" hidden></p>

@@ -4,7 +4,7 @@
 // into Lightfield CRM: the contact is found by email or created, the practice is found by name or created as an
 // account, and a note with everything the visitor sent is attached to both.
 // The key needs these scopes: contacts:read, contacts:create, accounts:read, accounts:create, notes:create.
-// When SMTP_USER and SMTP_PASS are set, the lead is also emailed to team@runonarrow.com (see _mail.js).
+// When SMTP_USER and SMTP_PASS are set, the person gets a confirmation email and team@runonarrow.com gets the lead (see _mail.js).
 
 import { emailLead } from './_mail.js';
 
@@ -100,7 +100,7 @@ export default async function handler(req, res) {
   const b = typeof req.body === 'object' && req.body ? req.body : {};
   const pick = k => String(b[k] ?? '').slice(0, 200);
   const keys = ['type', 'email', 'phone', 'practice', 'specialty', 'providers', 'current', 'day', 'time', 'callback',
-    'source', 'utm_source', 'utm_medium', 'utm_campaign', 'landing', 'referrer', 'page'];
+    'source', 'tz', 'utm_source', 'utm_medium', 'utm_campaign', 'landing', 'referrer', 'page'];
   const lead = Object.fromEntries(keys.map(k => [k, pick(k)]));
   lead.notes = String(b.notes ?? '').slice(0, 600);
   lead.name = pick('name') || `${pick('first')} ${pick('last')}`.trim();
@@ -112,7 +112,7 @@ export default async function handler(req, res) {
   if (process.env.SMTP_USER && process.env.SMTP_PASS) {
     const { kind, rows } = leadRows(lead);
     jobs.push(emailLead(lead, kind, rows).then(
-      () => console.log('LEAD_EMAILED'),
+      r => (r.team === true && r.booker === true ? console.log : console.error)('LEAD_EMAILS', JSON.stringify(r)),
       e => console.error('LEAD_NOT_EMAILED', String(e && e.message || e)),
     ));
   }

@@ -866,7 +866,7 @@ def demo_page():
 <button class="btn btn-cta" type="submit" style="width:100%">Book my walkthrough</button>
 <label class="small muted" style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="b-callback" name="callback" style="width:24px;height:24px"> Call me back instead</label>
 </form>
-<div id="book-ok" class="ok-msg stack" hidden><h3>Request received</h3><p>We've received your request for <b data-when></b>. We'll email <b data-who></b> to confirm the time.</p><p>In the meantime, <a href="/try">try the interactive demo</a>.</p></div>
+<div id="book-ok" class="ok-msg stack" hidden><h3>Request received</h3><p>We've received your request for <b data-when></b>. We've sent a confirmation to <b data-who></b>.</p><p>In the meantime, <a href="/try">try the interactive demo</a>.</p></div>
 </div></div></section>
 <script>{{const s=new URLSearchParams(location.search).get('specialty');if(s){{const o=document.querySelector('#b-spec option[value="'+s.replace(/[^a-z-]/g,'')+'"]');if(o)o.selected=true}}}}</script>'''
     page("/demo", f"Book a demo | {BRAND}", body, "Book a 30-minute live walkthrough of Arrow on your own workflows, and plan your free data migration with a product expert.", crumbs=[("Book a demo", "/demo")], priority=0.9)
@@ -887,7 +887,7 @@ def trial_page():
 <button class="btn btn-cta" type="submit" style="width:100%">Start free trial</button>
 <p class="small muted">By starting a trial you agree to the <a href="/terms">terms</a> and <a href="/privacy">privacy policy</a>.</p>
 </form>
-<div id="trial-ok" class="ok-msg stack" hidden><h3>Thanks, you're on the list</h3><p>We'll email <b data-who></b> with access to your 14-day trial workspace.</p><p>Want a guided tour instead? <a href="/demo">Book a live walkthrough</a>.</p></div>
+<div id="trial-ok" class="ok-msg stack" hidden><h3>Thanks, you're on the list</h3><p>We've sent a confirmation to <b data-who></b>, and your sign-in link for the 14-day trial workspace follows shortly.</p><p>Want a guided tour instead? <a href="/demo">Book a live walkthrough</a>.</p></div>
 </div></div></section>'''
     page("/trial", f"Start a 14-day free trial | {BRAND}", body, "Try the AI operating system for medical practices free for 14 days. Self-serve, with sample patients pre-loaded so you can explore every feature.", crumbs=[("Free trial", "/trial")], priority=0.8)
 

@@ -123,7 +123,7 @@
     root.querySelector('[data-bk-pane="1"]').hidden = true;
     const ok = root.querySelector('[data-bk-pane="2"]'); ok.hidden = false;
     ok.querySelector('[data-bk-who]').textContent = data.email;
-    ok.querySelector('[data-bk-when]').textContent = callback ? 'a time to call you' : `${pickDay} at ${pickTime}`;
+    ok.querySelector('[data-bk-when]').textContent = callback ? 'a call back' : `${pickDay} at ${pickTime}`;
     root.querySelector('[data-bk-legal]').hidden = true; go.hidden = true;
     root.querySelector('[data-bk-donebtn]').hidden = false;
     ok.querySelector('.bk-h').focus();
