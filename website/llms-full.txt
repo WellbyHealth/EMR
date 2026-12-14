@@ -3899,9 +3899,7 @@ What Medicare's 0, 10 and 90-day global packages include, what you can still bil
 
 Published 2026-12-14, updated 2026-12-14. By the Arrow AI team.
 
-Every surgical practice has had the conversation. A patient comes back three weeks after a knee scope with a new problem, the surgeon sees them, and the claim is denied as part of the global package. Or the opposite happens: a visit that really was included gets billed, gets paid, and turns up later in an audit. Global surgery rules aren't hard once they're laid out, but they're easy to get wrong in a busy clinic.
-
-This guide uses Medicare's rules, from the CMS Global Surgery booklet (MLN907166, December 2025). Many commercial payers follow the same framework, but check each payer's own policy, because their periods and modifier rules can differ.
+A patient comes back three weeks after surgery with a new problem, and the visit is denied as part of the global package. Or an included visit gets billed and turns up later in an audit. This guide covers Medicare's rules, from the CMS Global Surgery booklet (MLN907166, December 2025). Many commercial payers follow the same framework, but check each payer's policy.
 
 ## The short answer
 
@@ -3915,79 +3913,41 @@ A global surgery payment covers the procedure plus the routine care around it fo
 
 - 90-day (090). Major procedures. The window starts the day before surgery and runs 90 days after it, 92 days in all.
 
-Each CPT code's global period is listed in the Medicare Physician Fee Schedule. Codes marked YYY are priced by the Medicare Administrative Contractor, which also sets their period.
+## What's in, what's out
 
-## What the package includes
+Included: pre-op visits after the decision to operate, the surgery, complications that don't need a return to the OR, routine follow-up and post-op pain management, and minor care like dressing changes and suture removal.
 
-- Pre-operative visits after the decision to operate, starting the day before a major procedure.
-
-- The surgery itself and the usual intra-operative services.
-
-- Care for complications that don't need a return to the operating room.
-
-- Routine follow-up visits and post-operative pain management by the surgeon.
-
-- Minor care such as dressing changes, suture and staple removal, and catheter or drain care.
-
-## What you can still bill
-
-- The visit where the decision for major surgery was made.
-
-- Visits for problems unrelated to the surgery.
-
-- Treatment of the underlying condition, or a new course of treatment that isn't part of normal recovery.
-
-- Diagnostic tests and imaging.
-
-- A distinct procedure during the post-op period, a planned staged procedure, or a return to the operating room for a complication.
-
-- Related care by a different provider, unless there is a formal transfer of care.
+Billable separately: the decision-for-surgery visit, unrelated problems, treatment of the underlying condition, diagnostic tests and imaging, distinct or staged procedures, returns to the OR, and related care by another provider without a formal transfer of care.
 
 ## The modifiers, one by one
 
-### Modifier 57: decision for surgery
+- 57, decision for surgery. The visit on the day before or day of a major procedure where the decision to operate was made. Not for 0 or 10-day codes.
 
-For an evaluation and management (E/M) visit on the day before or the day of a major procedure that resulted in the decision to operate. It doesn't apply to 0 or 10-day procedures. The note should show the evaluation and the decision.
+- 25, separate visit on the procedure day. A significant, separately identifiable visit beyond the usual pre-procedure assessment. One of the most scrutinized modifiers in billing.
 
-### Modifier 25: separate visit on the procedure day
+- 24, unrelated visit in the post-op period. The diagnosis and note should show it's unrelated to the surgery.
 
-For a significant, separately identifiable E/M visit on the same day as a minor procedure. The work has to go beyond the usual pre-procedure assessment, and the note should make that plain. This is one of the most scrutinized modifiers in all of billing.
+- 58, staged or related procedure. Planned at the first surgery, more extensive, or therapy after a diagnostic procedure. Starts a new global period.
 
-### Modifier 24: unrelated visit in the post-op period
+- 78, unplanned return to the OR. A related procedure, usually for a complication. No new global period, and Medicare pays the intra-operative portion only.
 
-For an E/M visit during the global period for a problem unrelated to the surgery. The diagnosis should point somewhere other than the surgical condition, and Medicare asks for documentation showing the visit was unrelated.
+- 79, unrelated procedure. Starts a new global period.
 
-### Modifier 58: staged or related procedure
-
-For a procedure during the global period that was planned at the time of the first one, is more extensive than the original, or is therapy that follows a diagnostic procedure. A new global period starts with the second procedure.
-
-### Modifier 78: unplanned return to the operating room
-
-For a related procedure by the same surgeon that needs a return to the OR during the global period, usually for a complication. No new global period starts. Medicare pays the intra-operative portion only.
-
-### Modifier 79: unrelated procedure in the post-op period
-
-For a procedure during the global period that's unrelated to the original surgery. A new global period starts.
-
-### Modifiers 54, 55 and 56: split care
-
-When one provider does the surgery and another handles pre-op or post-op care, the package is split: 54 for surgical care only, 55 for post-operative management only, and 56 for pre-operative care only. Both providers should keep a copy of the written transfer-of-care agreement in the record, and the post-op provider must see the patient before billing.
+- 54, 55 and 56, split care. Surgical care only, post-op only, and pre-op only. Both providers keep the written transfer agreement on file.
 
 ## Where practices get it wrong
 
-- Using 25 by habit. If every minor procedure day carries a 25, expect questions. Use it when the note shows separate work, not because the patient was also seen.
+- Using 25 by habit instead of when the note shows separate work.
 
-- Using 57 on minor procedures. It's for major surgery only. On a 0 or 10-day code, the right modifier is usually 25.
+- Using 57 on minor procedures, where 25 is usually right.
 
-- Mixing up 58, 78 and 79. Ask two questions: was it planned or more extensive (58), was it a complication that needed the OR (78), or was it unrelated (79)?
+- Mixing up 58, 78 and 79. Planned or bigger is 58, a complication back in the OR is 78, unrelated is 79.
 
-- Losing track of the window. Front desk staff who can't see that a patient is in a 90-day global will book a billable-looking visit that isn't.
-
-- No transfer agreement. A 54/55 split without a written agreement on file is hard to defend.
+- Losing track of the window, so the front desk books a visit that looks billable but isn't.
 
 ## Why global surgery is in the news
 
-Medicare has questioned for years whether the post-op visits built into 10 and 90-day packages actually happen. In June 2025, the HHS Office of Inspector General reported that fees for 91 of 105 sampled global surgeries didn't reflect the number of post-op visits provided. In its 2027 Physician Fee Schedule final rule, CMS said it has several years of data showing that post-operative visits in the global period are not occurring, paused the related data collection, and published estimated values for those visits without finalizing a policy. It's worth watching. If the way packages are valued changes, the documentation of what happens in the post-op period will matter even more.
+In June 2025, the HHS Office of Inspector General reported that fees for 91 of 105 sampled global surgeries didn't match the post-op visits actually provided. In its 2027 Physician Fee Schedule final rule, CMS said its data show post-op visits in the global period are not occurring, and published estimated values for those visits without finalizing a policy. If package values change, post-op documentation will matter even more.
 
 ## How Arrow helps
 
@@ -3997,13 +3957,9 @@ In Arrow, the schedule, the chart and the claim share one patient record, so the
 
 **How long is a 90-day global period?** For Medicare, 92 days: the day before surgery, the day of surgery and the 90 days that follow.
 
-**What is the difference between modifier 25 and modifier 57?** Both apply to an E/M visit around a procedure. Modifier 57 is for the visit that led to the decision for major surgery, on the day before or the day of a 90-day procedure. Modifier 25 is for a significant, separately identifiable visit on the same day as a minor procedure.
+**What is the difference between modifier 25 and modifier 57?** Modifier 57 is for the visit that led to the decision for major surgery. Modifier 25 is for a significant, separately identifiable visit on the same day as a minor procedure.
 
 **Does modifier 78 start a new global period?** No. A return to the OR for a related problem keeps the original global period. Modifiers 58 and 79 start a new one.
-
-**Do commercial payers follow Medicare's global surgery rules?** Many use the same framework, but periods, included services and modifier rules can differ. Check each payer's reimbursement policy.
-
-**Can a different provider bill for post-op care?** Yes, with modifier 55, when there is a written transfer-of-care agreement and the surgeon bills with modifier 54. The post-op provider must see the patient before billing.
 
 ---
 
@@ -4015,79 +3971,51 @@ The elements every op note should carry so coders can code it, payers can pay it
 
 Published 2026-12-14, updated 2026-12-14. By the Arrow AI team.
 
-An operative note has three readers. The next clinician needs to know what was done. The coder needs enough detail to pick the right codes and modifiers. And months later, a payer or an auditor may read it to decide whether the claim should have been paid. A note that works for the first reader often falls short for the other two.
-
-This checklist is general guidance drawn from public Medicare sources, including the NCCI Policy Manual and the Global Surgery booklet. Specialty societies and your payers may expect more.
+An operative note has three readers: the next clinician, the coder, and months later, maybe a payer or auditor. A note that works for the first often falls short for the other two. This checklist draws on public Medicare guidance, including the NCCI Policy Manual. Your specialty society and payers may expect more.
 
 ## The short answer
 
-A complete operative note identifies the patient, the surgeon and the team, states the pre-operative and post-operative diagnoses, names every procedure performed, and describes the indications, findings, technique, implants, complications and condition at the end of the case. It should be dictated or written promptly and signed by the surgeon. Coders can only code what the note says, so anything left out is, for billing purposes, not done.
+Name every procedure, state the diagnoses and the indication, and describe the findings, technique, implants and complications. Write it promptly and sign it. Coders can only code what the note says, so for billing, anything left out wasn't done.
 
 ## The core elements
 
-- Patient, date and setting. Including the facility and whether it's a hospital, an ASC or the office.
+- Patient, date and setting, whether hospital, ASC or office.
 
-- Surgeon, assistants and anesthesia. Name the assistant and why one was needed if you bill for assistant-at-surgery, and the anesthesia type.
+- Surgeon, assistants and anesthesia, with why an assistant was needed if you bill for one.
 
-- Pre-operative and post-operative diagnoses. Update the post-op diagnosis when findings change it. This is often what supports medical necessity.
+- Pre-op and post-op diagnoses, updated when findings change them.
 
-- Procedures performed. Each one listed, with laterality and level or site.
+- Every procedure performed, with laterality and level or site.
 
-- Indications. Why the surgery was needed, including what was tried first when that matters to the payer.
+- Indications, including what was tried first when the payer cares.
 
-- Findings. What the surgeon saw.
+- Findings and technique, in enough detail to tell one code from its neighbor.
 
-- Technique. The approach and the steps, in enough detail to tell one code from its neighbor.
+- Implants, grafts and specimens.
 
-- Implants, grafts and specimens. What was placed or removed, with lot or device details where the facility tracks them.
+- Blood loss, drains and complications, including "none".
 
-- Estimated blood loss, drains and complications. Including "none" when there were none.
+- Condition and disposition.
 
-- Condition and disposition. How the patient left the room and where they went.
-
-- Signature and date. Medicare requires a legible signature or a valid electronic one. See the CMS signature requirements.
+- Signature and date, per the CMS signature requirements.
 
 ## The gaps that cause the most trouble
 
-### Procedures done but not named
+- Procedures in the narrative but not the list. Coders miss them. Make the two match.
 
-A secondary procedure described in the narrative but missing from the procedure list is easy for a coder to miss. Make the list complete, and make the narrative match it.
+- Missing laterality, levels or sites. Many codes, add-ons and modifiers depend on them.
 
-### Missing laterality, levels or sites
+- Vague approach or extent. Open or scope, partial or complete: neighboring codes often differ by one word.
 
-Right or left, how many levels, which digits, which compartments. Many codes and add-on codes depend on it, and so do modifiers that show distinct sites.
+- Unusual work with no reason given. If the case was much harder or longer than usual, say why.
 
-### Approach and extent left vague
+- Medical necessity only in other notes. State the indication in the op note itself.
 
-Open versus arthroscopic or endoscopic, partial versus complete, simple versus complex. Neighboring codes often differ only by these words.
-
-### No reason for unusual work
-
-If a case took far longer or was much harder than usual, say why. Without it, there's nothing to support a claim that the work was beyond the standard procedure.
-
-### Medical necessity left in another document
-
-Conservative treatment, imaging findings and functional limits often live in clinic notes, not the op note. If a payer needs to see them, make sure the record ties them together and the indication is stated in the op note itself.
-
-### Late or unsigned notes
-
-A note that sits unsigned holds up the claim, and a note dictated long after the case is less reliable. Set a standard, such as same day, and track it.
+- Late or unsigned notes. They hold up the claim. Set a same-day standard and track it.
 
 ## Why it matters more each year
 
-Payers are reviewing more surgical claims before and after payment, and more of that review is automated. In traditional Medicare, the WISeR model now requires prior authorization in six states for a list of services that includes several surgical procedures (see our guide to WISeR for surgical practices). When a claim is reviewed, the operative note and the records around it are the evidence. A clear note is the cheapest protection a practice has.
-
-## A simple review routine
-
-- Pull a sample each month. Ten op notes per surgeon is enough to spot patterns.
-
-- Have a coder read them cold. Could they code the case from the note alone, without asking the surgeon?
-
-- Compare the note to the claim. Every billed code and modifier should be traceable to a sentence.
-
-- Share findings as examples, not scores. Surgeons respond better to "this phrase would have supported the add-on code" than to a percentage.
-
-- Update templates. When the same gap shows up twice, fix the template so it can't happen a third time.
+Payers are reviewing more surgical claims, and traditional Medicare now requires prior authorization for some procedures in six states (see WISeR for surgical practices). In any review, the op note is the evidence. A simple habit helps: each month, have a coder read ten notes per surgeon cold and check that every billed code traces to a sentence. When a gap shows up twice, fix the template.
 
 ## How Arrow helps
 
@@ -4097,11 +4025,7 @@ Arrow's EHR keeps the op note on the same patient record as the clinic notes, im
 
 **What should an operative note include?** Patient and date, surgeon and team, anesthesia, pre-operative and post-operative diagnoses, each procedure performed, indications, findings, technique, implants and specimens, blood loss, complications, condition at the end of the case and the surgeon's signature.
 
-**How soon should an op note be completed?** As soon as possible after the case. Many hospitals and surgery centers require it the same day or before the patient moves to the next level of care. Check your facility's bylaws and payer rules.
-
 **Can a coder add a procedure that isn't in the op note?** No. Coders code from the documentation. If a procedure was performed but not documented, the surgeon needs to amend the note following the practice's amendment policy before it can be billed.
-
-**Does the op note need to show medical necessity?** It should state the indication for surgery. Supporting details such as conservative treatment and imaging may be in other notes, but the record as a whole needs to show why the surgery was needed.
 
 ---
 
@@ -4113,71 +4037,35 @@ Traditional Medicare now requires prior authorization for some procedures in six
 
 Published 2026-12-14, updated 2026-12-14. By the Arrow AI team.
 
-For most of its history, traditional Medicare has rarely asked for prior authorization. That changed on January 1, 2026, when CMS began the Wasteful and Inappropriate Service Reduction model, or WISeR, in six states. If your practice performs any of the services on its list in those states, prior authorization is now part of the case, and the documentation behind each request carries more weight.
+Traditional Medicare has rarely asked for prior authorization. That changed on January 1, 2026, when CMS began the Wasteful and Inappropriate Service Reduction model, or WISeR, in six states.
 
 ## The short answer
 
-WISeR is a CMS Innovation Center model that requires prior authorization, or detailed review after the fact, for a set list of services in traditional Medicare in Arizona, New Jersey, Ohio, Oklahoma, Texas and Washington. Requests go to CMS contractors that use technology including AI to help decide, with a clinician reviewing every denial. The model is set to run through 2031. Practices in those states should know which of their procedures are on the list, submit requests with complete documentation, and track every request to a decision before the case.
-
-## Where and when
-
-According to the Congressional Research Service's overview of WISeR, the model runs from January 1, 2026 to December 31, 2031 in Arizona, New Jersey, Ohio, Oklahoma, Texas and Washington, covering about 6.4 million Medicare beneficiaries. It applies to traditional Medicare, not Medicare Advantage, which has its own prior authorization rules.
+WISeR requires prior authorization, or detailed review before payment, for a list of services in traditional Medicare in Arizona, New Jersey, Ohio, Oklahoma, Texas and Washington. Contractors use technology including AI to help decide, and a clinician reviews every denial. According to the Congressional Research Service's overview, it runs through 2031 and covers about 6.4 million beneficiaries. It doesn't apply to Medicare Advantage.
 
 ## Which services are on the list
 
-CMS's provider fact sheet and the CRS overview list services that CMS considers at higher risk of overuse, including:
-
-- Nerve stimulation, including deep brain stimulation and other neurostimulators
-
-- Destruction of nerve tissue
-
-- Steroid injections for pain
-
-- Bone cement injections for vertebral compression fractures
-
-- Cervical fusion
-
-- Knee arthroscopy for osteoarthritis
-
-- Spinal decompression for spinal stenosis
-
-- Incontinence control devices
-
-- Impotence treatments
-
-- Skin substitutes
-
-CMS says the list is subject to change, and the exact procedure codes are on the WISeR model pages. In April 2026, CMS delayed prior authorization for two services, deep brain stimulation for essential tremor and Parkinson's disease, and percutaneous image-guided lumbar decompression, with a new start date to come in a future Federal Register notice. Check the current list before you assume a code is in or out.
+Per CMS's provider fact sheet: nerve stimulation, destruction of nerve tissue, steroid injections for pain, bone cement injections for compression fractures, cervical fusion, knee arthroscopy for osteoarthritis, spinal decompression for stenosis, incontinence devices, impotence treatments and skin substitutes. In April 2026, CMS delayed two services: deep brain stimulation, and percutaneous image-guided lumbar decompression. The list can change, so check the codes on the model pages.
 
 ## How a request works
 
-- The practice or facility submits a request to the WISeR contractor for its region before the service, with the supporting records.
-
-- The contractor reviews it using its own technology, which can include AI. Under the model, a licensed clinician must review any denial.
-
-- If it's not affirmed, the provider can resubmit with more information and request a peer-to-peer discussion. Normal Medicare appeal rights still apply after a claim is denied.
-
-- If no request is made, the service can still be billed, but the claim goes to detailed medical review before payment.
-
-Providers and patients can't opt out of the model in the participating states.
+The practice submits a request with supporting records to the regional contractor. If it isn't affirmed, you can resubmit and ask for a peer-to-peer, and normal appeal rights still apply. If you skip the request, you can still bill, but the claim gets detailed review before payment. No one in the six states can opt out.
 
 ## The politics, briefly
 
-WISeR has been controversial. Physician groups have raised concerns about delays, and critics have pointed to the contractors being paid partly based on savings from denials. In May 2026, the Government Accountability Office found the model counted as a rule under federal law, which opened the door to a Congressional Review Act challenge. In July 2026, the Senate voted 46 to 50 against the resolution to overturn it, and the model continues. Watch for changes, but plan for it to stay.
+Critics object that contractors are paid partly from denied dollars. In July 2026, the Senate voted 46 to 50 against overturning the model, so plan for it to stay.
 
 ## How to prepare your practice
 
-- Map your procedures to the list. Pull last year's Medicare cases in the six states and flag the codes that would now need a request.
+- Map last year's Medicare cases to the list and flag the codes that now need a request.
 
-- Name one owner. Prior auth works when one person owns the queue, with a backup. Our prior authorization workflow guide covers the basics.
+- Name one owner for the queue. See our prior authorization workflow.
 
-- Build the packet from the record. Conservative treatment, imaging, functional limits and the surgeon's rationale should already be in the chart. Make them easy to find and attach.
+- Build the packet from the chart: conservative treatment, imaging, functional limits and the surgeon's rationale.
 
-- Don't schedule the case on hope. Book provisionally if you must, but confirm the decision before the patient takes time off work.
+- Confirm the decision before the case, and tell patients early that a review is part of the process.
 
-- Track turnaround and outcomes. Time to decision, approval rate and reasons for non-affirmation by procedure tell you where your documentation is thin.
-
-- Talk to patients early. A patient who knows a Medicare review is part of the process is far less frustrated by the wait.
+- Track turnaround and denial reasons by procedure to see where documentation is thin.
 
 ## How Arrow helps
 
@@ -4187,13 +4075,7 @@ In Arrow, the chart, the schedule and the claim share one record, so the clinica
 
 **What is the WISeR model?** The Wasteful and Inappropriate Service Reduction model is a CMS Innovation Center model that requires prior authorization, or detailed review before payment, for a list of services in traditional Medicare in six states. It started January 1, 2026.
 
-**Which states are in WISeR?** Arizona, New Jersey, Ohio, Oklahoma, Texas and Washington.
-
-**Does WISeR apply to Medicare Advantage?** No. It applies to traditional Medicare. Medicare Advantage plans have their own prior authorization requirements.
-
 **What happens if a practice doesn't request prior authorization under WISeR?** The service can still be billed, but the claim will go through detailed medical review before Medicare pays it.
-
-**Is AI making the decisions?** Contractors may use AI and other technology to help review requests, but a licensed clinician must review any denial.
 
 ---
 
@@ -4201,84 +4083,48 @@ In Arrow, the chart, the schedule and the claim share one record, so the clinica
 
 URL: https://runonarrow.com/blog/ambulatory-surgery-center-operating-metrics
 
-Block utilization, first-case on-time starts, turnover time, cancellations, cost per case and days to bill: the numbers ASC leaders review, how to measure them, and what 2027 Medicare rates mean.
+Block utilization, on-time starts, turnover, cancellations, cost per case and days to bill: the numbers ASC leaders review each week, and what 2027 Medicare rates mean.
 
 Published 2026-12-14, updated 2026-12-14. By the Arrow AI team.
 
-An ambulatory surgery center makes money in a narrow band. Rooms, staff and anesthesia are expensive whether a case is running or not, and Medicare's facility rates for many procedures rise more slowly than costs. The centers that do well usually aren't doing anything exotic. They measure a small set of operating numbers every week and act on them.
+A surgery center's rooms, staff and anesthesia cost the same whether a case is running or not. The centers that do well measure a few operating numbers every week and act on them.
 
 ## The short answer
 
-Track how fully your rooms are used (block and room utilization), how reliably the day starts and flows (first-case on-time starts and turnover time), how often cases fall off (same-day cancellations), what each case costs (supplies and staff per case), and how fast the money comes in (days to bill and days in accounts receivable). Review them weekly by surgeon and by room, and fix one thing at a time.
+Track room use, on-time starts, turnover, cancellations, cost per case and how fast you bill. Review them weekly by surgeon and room, and fix one thing at a time.
 
 ## 2027 Medicare rates in brief
 
-In its CY 2027 outpatient and ASC final rule, released November 4, 2026, CMS finalized a 2.3 percent update to ASC rates for centers that meet quality reporting requirements, and continued the three-year phase-out of the hospital inpatient-only list by removing 637 more services. According to Becker's ASC Review, CMS is also adding several hundred surgical procedures to the ASC covered procedures list, while the Ambulatory Surgery Center Association warned that the update won't offset falling rates for some high-volume procedures. More eligible cases and tighter rates per case make operating discipline more important, not less.
+CMS's CY 2027 ASC final rule raises ASC rates 2.3 percent for centers that meet quality reporting. Per Becker's ASC Review, it also adds several hundred procedures to the ASC list, while ASCA warns rates for some high-volume cases will still fall. More cases at tighter margins make efficiency matter more.
 
 ## The metrics
 
-### 1. Block utilization
+- Block utilization. The share of each surgeon's block actually used, measured over weeks. Low numbers mean release or reassign the block.
 
-The share of a surgeon's allocated block time that's actually used for cases, including turnover. Measure it by surgeon over several weeks, not one day. Low utilization usually means a block should be released earlier or reassigned.
+- Block release lead time. Time given back 72 hours out can be filled. The night before, it rarely is.
 
-### 2. Block release lead time
+- First-case on-time starts. A late first case delays the whole day. Usual causes: missing paperwork, late arrivals, incomplete workups.
 
-How far ahead unused block time is given back. Time released 72 hours out can be filled. Time released the night before rarely is.
+- Turnover time. Wheels out to wheels in, by room and procedure type.
 
-### 3. Room utilization
+- Same-day cancellations, by reason. Many are preventable with a confirmation call and pre-op checklist the week before.
 
-Total case and turnover minutes as a share of staffed room minutes. This tells you whether you have the right number of rooms and staffed hours open.
+- Supply cost per case, by procedure and surgeon. Preference cards drift.
 
-### 4. First-case on-time starts
+- Staff hours per case. Overtime often points to late starts or slow turnovers, not too few staff.
 
-The share of first cases where the incision or procedure starts at the scheduled time, within a set grace window. A late first case delays every case after it. Common causes are missing paperwork, late arrivals and incomplete pre-op workups.
+- Days to bill and days in A/R. Coding delays usually trace to late op notes. See reducing days in A/R.
 
-### 5. Turnover time
+- Net revenue per case, by payer and procedure, against cost per case.
 
-Wheels out of one case to wheels in of the next, by room and by procedure type. Turnover is a team effort among environmental services, nursing and anesthesia, and small changes, like opening the next case's supplies during closing, add up.
-
-### 6. Same-day cancellations
-
-Cases cancelled on the day, by reason: the patient didn't show, ate or drank, wasn't cleared, had an authorization or insurance problem, or was ill. Many of these can be prevented the week before with a confirmation call and a pre-op checklist.
-
-### 7. Supply cost per case
-
-By procedure and by surgeon. Preference cards drift over time. Comparing surgeons doing the same procedure often finds savings without touching outcomes.
-
-### 8. Staff hours per case
-
-Paid staff hours divided by cases, adjusted for case mix. Watch overtime in particular. It often points to late starts or long turnovers rather than too few staff.
-
-### 9. Days to bill and days in A/R
-
-Days from date of service to claim submission, and the average time to get paid. Coding delays usually come from missing or late op notes and implant logs. Our guide to reducing days in A/R covers the billing side.
-
-### 10. Net revenue per case
-
-What you actually collect per case, by payer and procedure, compared with cost per case. This is the number that tells you which cases, surgeons and payer contracts carry the center.
-
-## Running the weekly review
-
-- Same day, same format. A short meeting with the administrator, the nursing lead, an anesthesia representative and a billing lead.
-
-- Look at trends, not single days. A bad Tuesday is noise. Four bad Tuesdays is a pattern.
-
-- Break it down by surgeon and room. Center-wide averages hide where the problem is.
-
-- Choose one fix and an owner. Re-measure it in two weeks.
-
-- Share results with surgeons. Most surgeons want an efficient day and respond to clear, fair data about their own blocks.
+Review them in a short weekly meeting with the administrator, nursing, anesthesia and billing. Look at trends, break them down by surgeon and room, and pick one fix with an owner.
 
 ## How Arrow helps
 
-Arrow puts the schedule, patient messages, billing and the center's finances on one record, so reminders and pre-op instructions go out from the same inbox as everything else, and owners can see collections and spend by surgeon and location in one place. They can also ask Anna, Arrow's AI assistant, plain-language questions about the numbers. See operations and finance and the patient CRM.
+Arrow puts the schedule, patient messages, billing and finances on one record, so owners can see collections and spend by surgeon and location in one place, and ask Anna, Arrow's AI assistant, about the numbers. See operations and finance and the patient CRM.
 
 ## Frequently asked questions
 
 **What is block utilization in a surgery center?** The share of a surgeon's or group's reserved operating time that is actually used for cases, usually including turnover time. It's measured over several weeks to smooth out daily swings.
 
-**How is turnover time measured?** Most centers measure from wheels out of one case to wheels in of the next case in the same room. Track it by room and procedure type so comparisons are fair.
-
 **How much did Medicare raise ASC rates for 2027?** CMS finalized a 2.3 percent update to ASC payment rates for 2027 for centers that meet quality reporting requirements.
-
-**What causes most same-day cancellations?** Common reasons include patients not arriving, not following fasting instructions, missing medical clearance, insurance or authorization problems, and acute illness. Confirmation calls and a pre-op checklist the week before prevent many of them.
