@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import posthog from "posthog-js";
 import { PageHead } from "@/components/ui";
 import { useStore } from "@/lib/store";
 import { billingStatus, confirmCheckout, mySubscription, openPortal, startTrial, type BillingStatus, type Subscription } from "@/lib/billing-client";
@@ -35,7 +36,7 @@ export default function Billing() {
     const session = q.get("session");
     const clean = () => window.history.replaceState(null, "", "/billing");
     if (session) {
-      confirmCheckout(session).then((s) => { setSub(s); if (s) toast(`Your ${s.status === "trialing" ? "free trial has started" : "subscription is active"}`); clean(); });
+      confirmCheckout(session).then((s) => { setSub(s); if (s) posthog.capture("subscription_trial_started", { status: s.status, seats: s.seats }); if (s) toast(`Your ${s.status === "trialing" ? "free trial has started" : "subscription is active"}`); clean(); });
     } else {
       if (q.get("canceled")) { setErr("Checkout was canceled. Nothing was charged."); clean(); }
       mySubscription(q.get("from") === "portal").then(setSub);
@@ -83,7 +84,7 @@ export default function Billing() {
           {sub.status === "past_due" && <div className="note-warn small">Your last payment didn&apos;t go through. Update your card to keep Arrow running.</div>}
           {sub.cancelAtPeriodEnd && <div className="note-warn small">This plan is set to cancel on {day(sub.periodEnd)}. You can turn it back on in the billing portal.</div>}
           <div className="row wrap">
-            <button className="btn cta" disabled={busy} onClick={() => go(openPortal)}>Manage billing</button>
+            <button className="btn cta" disabled={busy} onClick={() => { posthog.capture("billing_portal_opened", { status: sub.status }); go(openPortal); }}>Manage billing</button>
             <span className="small muted">Change practitioners, update your card, see invoices, or cancel.</span>
           </div>
         </div>
@@ -97,7 +98,7 @@ export default function Billing() {
             <div className="kpi"><span className="l">After the trial</span><span className="v">{money(seats * per)}<span className="small muted">/mo</span></span></div>
           </div>
           <div className="row wrap">
-            <button className="btn cta" disabled={!on || busy} onClick={() => go(() => startTrial({ seats, email: email || undefined, practice: data.practice }))}>{busy ? "Opening Stripe…" : "Start free trial"}</button>
+            <button className="btn cta" disabled={!on || busy} onClick={() => { posthog.capture("subscription_checkout_started", { seats }); go(() => startTrial({ seats, email: email || undefined, practice: data.practice })); }}>{busy ? "Opening Stripe…" : "Start free trial"}</button>
             <span className="small muted">Secure checkout by Stripe.</span>
           </div>
         </div>

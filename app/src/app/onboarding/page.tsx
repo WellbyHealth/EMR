@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
+import posthog from "posthog-js";
 import { useStore } from "@/lib/store";
 import { SPECIALTIES, SPECIALTY_LIST } from "@/lib/specialties";
 import { stripeStatus, type StripeStatus } from "@/lib/pay-client";
@@ -87,6 +88,7 @@ export default function Onboarding() {
 
   const counts = { patients: 1840 + parsed.rows.length, appointments: 9620, notes: 14210, balances: 312, documents: 4480 };
   function migrate() {
+    posthog.capture("onboarding_migration_started", { source, specialty: spec, csv_record_count: parsed.rows.length });
     setMigrating(0);
     let p = 0;
     const t = window.setInterval(() => {
@@ -100,6 +102,7 @@ export default function Onboarding() {
 
   function goLive() {
     const inviteList = invites.split(/[\s,;]+/).filter((e) => /@/.test(e)).slice(0, 20);
+    posthog.capture("onboarding_completed", { specialty: spec, practice_kind: cfg.kind, providers, source: source || "Spreadsheet", imported_count: parsed.rows.length, payments_mode: stripe?.mode === "test" ? "stripe-test" : "simulated", agents_enabled: Object.entries(agents).filter(([, v]) => v).map(([k]) => k), invited_count: inviteList.length });
     setSpecialty(spec);
     update((d) => {
       d.practice = name.trim();

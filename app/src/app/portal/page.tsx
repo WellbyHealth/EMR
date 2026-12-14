@@ -9,6 +9,7 @@ import { SPECIALTIES } from "@/lib/specialties";
 import { ago, date, money, time, uid } from "@/lib/format";
 import { openSlots } from "@/lib/slots";
 import { startCheckout, stripeStatus, verifySession, type StripeStatus } from "@/lib/pay-client";
+import posthog from "posthog-js";
 import type { Appointment, Patient } from "@/lib/types";
 import { Icon } from "@/components/Icon";
 import { Wordmark } from "@/components/Brand";
@@ -65,6 +66,7 @@ export default function Portal() {
         recordPayment(d, { patientId: p.id, amount: v.amount!, method: "Online (Stripe test)", kind: "Balance", ref: sid });
         d.activity.unshift({ at: new Date().toISOString(), text: `${p.pet?.owner ?? p.name} paid ${money(v.amount!, true)} online (Stripe test mode)`, module: "Payments" });
       });
+      posthog.capture("patient_payment_completed", { amount: v.amount, source: "portal" });
       setTab("pay");
       toast(`Payment of ${money(v.amount, true)} confirmed by Stripe (test mode)`);
       window.history.replaceState(null, "", `/portal?p=${v.patientId}&tab=pay${q.get("via") ? "&via=link" : ""}`);
