@@ -71,7 +71,7 @@ def hero():
 # The surgery site (surgery-src) shows its own film through the same markup.
 # Dec 12, Yaniv: "looks low res and wrong font". Re-recorded at 3x with SF Pro (the app's type on a Mac) and rendered at
 # 2880 px, so Retina screens get a 2x file (-2880) and smaller screens keep the lighter 1080 and 720 cuts.
-FILM_V = "20261212a"
+FILM_V = "20261214a"
 FILM_LABEL = "Arrow product tour: one patient, Emily Carter, from her after-hours call to her paid claim"
 FILM_HI = "(min-width: 1100px) and (min-resolution: 2dppx), (min-width: 1100px) and (-webkit-min-device-pixel-ratio: 2)"
 def film(name="arrow-tour", label=FILM_LABEL, ver=FILM_V, hi=None):
@@ -437,6 +437,9 @@ PT_SECTIONS = [
 ]
 
 
+# Dec 14, Yaniv: "too much text in that subheader". One short line under the headline.
+PT_SUB = "The AI-native EHR, billing and front office, on one patient record."
+
 PT_SHORT = {"Practice Ops & Finance": "Ops & Finance"}  # the segmented control on phones
 
 
@@ -467,7 +470,7 @@ def platform_hero():
         for j, (si, name, line, _) in enumerate(flat))
     return f"""<section class="pt" data-pt style="--n:{n}" aria-label="Arrow, the whole platform"><div class="pt-pin">
 <div class="pt-copy"><p class="pt-cat">{E(HZ_FOR)}</p><h1 class="pt-h1">{E(h1).replace(", and ", ",<br class=\"pt-br\"> and ", 1)}</h1>
-<p class="pt-sub"><b>{E(HZ_LEAD)}</b> {E(sub)}</p>
+<p class="pt-sub">{E(PT_SUB)}</p>
 <p class="pt-btn"><a class="fb fb-blue" href="/demo">Book a demo{ARROW}</a><a class="pt-quiet" href="/trial">or start a free trial</a></p></div>
 <div class="pt-nav" aria-label="Arrow's four parts"><div class="pt-seg" role="group" aria-label="Sections">{segs}<span class="pt-seg-k" aria-hidden="true"></span></div></div>
 <div class="pt-dev"><div class="pt-win"><div class="pt-bar"><i></i><i></i><i></i><span>app.runonarrow.com</span></div>
