@@ -1502,10 +1502,10 @@ function arrowWatch(a, from, live, giveUp){
 // next holds it on the film's poster with the Play button, and the rest steps through every screen of the four sections.
 // Anywhere else nothing moves on its own: the film shows first and the sections switch on tap.
 (function(){var sec=document.querySelector('[data-pt]');if(!sec)return;
-  var pin=sec.querySelector('.pt-pin'),copy=sec.querySelector('.pt-copy'),dev=sec.querySelector('.pt-dev'),win=sec.querySelector('.pt-win'),
-    nav=sec.querySelector('.pt-nav'),caps=sec.querySelector('.pt-caps'),desc=sec.querySelector('.pt-desc'),
-    seg=sec.querySelector('.pt-seg'),knob=sec.querySelector('.pt-seg-k'),
-    segs=[].slice.call(sec.querySelectorAll('.pt-seg-b')),cs=[].slice.call(sec.querySelectorAll('.pt-c')),
+  // Dec 14 (later): the four sections are a sidebar left of the window (every feature listed under EMR, RCM, CRM and
+  // Ops & Finance). Pinned, the window zooms from under the headline to its spot right of the sidebar, which fades in.
+  var copy=sec.querySelector('.pt-copy'),side=sec.querySelector('.pt-side'),
+    cs=[].slice.call(sec.querySelectorAll('.pt-c')),
     scs=[].slice.call(sec.querySelectorAll('.pt-s')),phs=[].slice.call(sec.querySelectorAll('.pt-m')),
     film=sec.querySelector('[data-pt-film]'),vid=film.querySelector('video'),play=film.querySelector('[data-pt-play]'),
     hdr=document.querySelector('.hdr'),rm=window.matchMedia?matchMedia('(prefers-reduced-motion: reduce)'):{matches:false},
@@ -1513,31 +1513,30 @@ function arrowWatch(a, from, live, giveUp){
   function ok(x){return typeof x==='number'&&isFinite(x);}
   function hdrH(){return hdr?hdr.getBoundingClientRect().height:64;}
   function warmUp(i){if(i<0||i>=n||warm[i])return;warm[i]=1;[scs[i],phs[i+1]].forEach(function(el){var im=el&&el.querySelector('img');if(im&&im.loading==='lazy')im.loading='eager';});}
-  function knobTo(b){if(!b){seg.classList.remove('has');return;}seg.classList.add('has');knob.style.setProperty('--kx',b.offsetLeft-3+'px');knob.style.setProperty('--kw',b.offsetWidth+'px');}
   // i = -1 shows the film; 0..n-1 a screen
-  function show(i){if(i===cur)return;cur=i;var s=i<0?-1:+cs[i].dataset.sec;
+  function show(i){if(i===cur)return;cur=i;
     film.classList.toggle('on',i<0);scs.forEach(function(el,j){el.classList.toggle('on',j===i);});
     phs.forEach(function(el){el.classList.toggle('on',+el.dataset.i===i);});
-    segs.forEach(function(b,j){b.setAttribute('aria-pressed',j===s?'true':'false');});knobTo(s<0?null:segs[s]);
-    cs.forEach(function(c,j){c.classList.toggle('in',+c.dataset.sec===(s<0?0:s));c.setAttribute('aria-pressed',j===i?'true':'false');});
-    desc.textContent=i<0?'':cs[i].querySelector('span').textContent;
+    cs.forEach(function(c,j){c.setAttribute('aria-pressed',j===i?'true':'false');});
     if(i>=0&&loud)quiet();warmUp(Math.max(0,i));warmUp(i+1);}
-  function off(){on=false;copy.style.visibility='';sec.classList.remove('pt-pinned','pt-live');['--pt-h','--pt-top','--pt-ph','--pt-cy','--fx','--fy','--fw','--k0','--dy0','--p'].forEach(function(k){sec.style.removeProperty(k);});}
+  function off(){on=false;copy.style.visibility='';sec.classList.remove('pt-pinned','pt-live','pt-son');['--pt-h','--pt-top','--pt-ph','--pt-cy','--fx','--fy','--fw','--fh','--k0','--dy0','--dx0','--sx','--sw','--p'].forEach(function(k){sec.style.removeProperty(k);});}
   function measure(){try{
     var hd=hdrH(),wide=innerWidth>900&&innerHeight>560&&!rm.matches;
     if(!wide){off();if(cur<-1)show(-1);return;}
     H=Math.floor(innerHeight-hd);
     sec.classList.add('pt-pinned');on=true;
     sec.style.setProperty('--pt-top',hd+'px');sec.style.setProperty('--pt-ph',H+'px');
-    // the window at rest: between the segmented control (top) and the caption (bottom), as wide as fits
-    var topR=64,botR=92,side=Math.max(48,innerWidth*.06),bar=30,ar=3024/1912;
-    var fh=H-topR-botR,fw=Math.min(innerWidth-2*side,(fh-bar)*ar,1400);fh=fw/ar+bar;
-    var fx=Math.round((innerWidth-fw)/2),fy=Math.round(topR+(H-topR-botR-fh)/2);
-    sec.style.setProperty('--fw',Math.round(fw)+'px');sec.style.setProperty('--fx',fx+'px');sec.style.setProperty('--fy',fy+'px');
-    // where it starts: under the headline, a little narrower (like a page you are about to open)
+    // the window at rest: right of the sidebar, as big as fits, the pair centred on the screen
+    var topR=28,botR=60,mar=Math.max(32,innerWidth*.04),sw=Math.round(Math.max(220,Math.min(290,innerWidth*.2))),gap=40,bar=30,ar=3024/1912;
+    var oh=.06;  // the iPhone hangs past the window's right edge by about 3% of its width
+    var fh=H-topR-botR,fw=Math.min((innerWidth-2*mar-sw-gap)/(1+oh),(fh-bar)*ar,1400);fh=fw/ar+bar;
+    var x0=Math.round((innerWidth-(sw+gap+fw*(1+oh)))/2),fx=x0+sw+gap,fy=Math.round(topR+(H-topR-botR-fh)/2);
+    sec.style.setProperty('--fw',Math.round(fw)+'px');sec.style.setProperty('--fx',fx+'px');sec.style.setProperty('--fy',fy+'px');sec.style.setProperty('--fh',Math.round(fh)+'px');
+    sec.style.setProperty('--sx',x0+'px');sec.style.setProperty('--sw',sw+'px');
+    // where it starts: under the headline, centred, a little narrower (like a page you are about to open)
     var cy=Math.max(24,Math.round(H*.07));sec.style.setProperty('--pt-cy',cy+'px');sec.style.setProperty('--p',0);
-    var cb=cy+copy.offsetHeight,w0=Math.min(fw*.86,innerWidth-2*side),k0=w0/fw,dy0=Math.max(0,cb+40-fy);
-    sec.style.setProperty('--k0',k0.toFixed(4));sec.style.setProperty('--dy0',Math.round(dy0)+'px');
+    var cb=cy+copy.offsetHeight,w0=Math.min(fw*.96,innerWidth-2*mar),k0=w0/fw,dy0=Math.max(0,cb+40-fy),dx0=Math.round(innerWidth/2-(fx+fw/2));
+    sec.style.setProperty('--k0',k0.toFixed(4));sec.style.setProperty('--dy0',Math.round(dy0)+'px');sec.style.setProperty('--dx0',dx0+'px');
     Z=Math.round(H*.9);T0=Math.round(H*1.6);S=Math.round(H*.5);
     // the header sits over the top of the page, so the section is already pinned at the very top: count from there
     D0=Math.max(0,hdrH()-(sec.getBoundingClientRect().top+scrollY));
@@ -1546,6 +1545,7 @@ function arrowWatch(a, from, live, giveUp){
   function dist(){return hdrH()-sec.getBoundingClientRect().top-D0;}
   function tick(){raf=0;if(!on)return;try{var d=dist();
     var f=Math.max(0,Math.min(1,d/Z));f=.5-.5*Math.cos(Math.PI*f);sec.style.setProperty('--p',f.toFixed(4));copy.style.visibility=f>.62?'hidden':'';
+    sec.classList.toggle('pt-son',f>.7);
     sec.classList.toggle('pt-live',d>=T0-H*.12&&!loud);
     if(loud&&d>T0+S*.5){quiet();}
     if(loud||d<T0)show(-1);else{var i=Math.floor((d-T0)/S);show(ok(i)?Math.max(0,Math.min(n-1,i)):0);}
@@ -1553,7 +1553,6 @@ function arrowWatch(a, from, live, giveUp){
   function go(j){
     if(on){var y=scrollY+sec.getBoundingClientRect().top-hdrH()+D0+T0+j*S+2;scrollTo({top:y,behavior:rm.matches?'auto':'smooth'});}
     else show(j);}
-  segs.forEach(function(b){b.addEventListener('click',function(){go(+b.dataset.go);});});
   cs.forEach(function(c,j){c.addEventListener('click',function(){go(j);});});
   function quiet(){loud=false;vid.pause();vid.controls=false;vid.muted=true;film.classList.remove('loud');}
   play.addEventListener('click',function(){
@@ -1564,10 +1563,10 @@ function arrowWatch(a, from, live, giveUp){
     if(on){var d=dist(),t=Math.round((Z+T0)/2);if(Math.abs(d-t)>H*.3)scrollTo({top:scrollY+(t-d),behavior:rm.matches?'auto':'smooth'});}
     sec.classList.remove('pt-live');});
   document.addEventListener('arrow:play',function(e){if(e.detail!==film&&loud)quiet();});
-  // when the film ends, the window becomes the four sections, starting with EMR
+  // when the film ends, the window turns to the first screen (EMR, Charts)
   vid.addEventListener('ended',function(){if(!loud)return;quiet();try{vid.currentTime=0;}catch(e){}go(0);if(on)tick();});
   addEventListener('scroll',function(){if(!raf)raf=requestAnimationFrame(tick);},{passive:true});
-  addEventListener('resize',function(){requestAnimationFrame(function(){measure();if(cur>=0)knobTo(segs[+cs[cur].dataset.sec]);});});
+  addEventListener('resize',function(){requestAnimationFrame(measure);});
   addEventListener('load',measure);addEventListener('pageshow',measure);
   if(rm.addEventListener)rm.addEventListener('change',measure);
   show(-1);measure();})();
