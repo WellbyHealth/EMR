@@ -7,7 +7,7 @@ import { useQuery } from "@/lib/useQuery";
 import { ago, date, money, time, uid } from "@/lib/format";
 import { callAi } from "@/lib/ai-client";
 import type { Channel, Thread } from "@/lib/types";
-import { AiChip, Avatar, CHANNEL_ICON, ChannelPill, EmptyState, LiveTag, channelLabel } from "@/components/ui";
+import { AiChip, Avatar, CHANNEL_ICON, EmptyState, LiveTag, channelLabel } from "@/components/ui";
 import { Icon } from "@/components/Icon";
 import { TH, TIco } from "@/components/Tone";
 import { checkRx } from "@/lib/safety";
@@ -274,17 +274,20 @@ export default function Inbox() {
         </div>
         {list.map((t) => {
           const lm = last(t);
-          const [il, ic, ii] = intent(t);
+          const [il] = intent(t);
           return (
             <button key={t.id} data-thr={t.id} className={`thr ${t.id === sel ? "on" : ""} ${t.unread ? "unread" : ""} ${t.priority === "high" ? "urgent" : ""}`} aria-current={t.id === sel ? "true" : undefined} onClick={() => { autoSel.current = null; if (t.id === sel && t.unread) update((d) => { d.threads.find((x) => x.id === t.id)!.unread = false; }); setSel(t.id); }}>
+              {/* Three quiet lines: who and when, what it is about, the last words. Color only for urgent or overdue. */}
               <div className="row sb">
                 <span className="n">{pt(t.patientId).pet?.owner ?? pt(t.patientId).name}</span>
-                <span className="tiny muted nowrap">{t.assignee} · {lm ? ago(lm.at) : ""}</span>
+                <span className="tiny muted nowrap">{lm ? ago(lm.at) : ""}</span>
               </div>
-              <div className="row thr-tags">
-                <ChannelPill ch={threadChannel(t)} />
-                {t.priority === "high" ? <span className="pill bad"><Icon name="alert" size={12} /> Urgent</span> : <span className={`pill ${ic}`}><Icon name={ii} size={12} /> {il}</span>}
-                {t.status === "open" && waiting(t) > 0 && <span className={`tiny nowrap ${waiting(t) > target(t) ? "late" : "muted"}`}>{waiting(t) > target(t) ? `${dur(waiting(t))}, over ${dur(target(t))}` : dur(waiting(t))}</span>}
+              <div className="thr-meta tiny">
+                <Icon name={CHANNEL_ICON[threadChannel(t)]} size={12} />
+                <span>{channelLabel(threadChannel(t))}</span>
+                <span>{il}</span>
+                {t.priority === "high" ? <span className="urg"><Icon name="alert" size={12} /> Urgent</span> : <span>{t.assignee}</span>}
+                {t.status === "open" && waiting(t) > target(t) && <span className="late">{dur(waiting(t))}, over {dur(target(t))}</span>}
               </div>
               <div className="s">{t.unread && <span className="dot-new" aria-label="Unread" />}{lm ? lm.body : t.subject}</div>
             </button>

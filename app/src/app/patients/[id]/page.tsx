@@ -58,7 +58,7 @@ export default function PatientPage({ params }: { params: Promise<{ id: string }
   const rxs = data.prescriptions.filter((x) => x.patientId === p.id);
   const orders = data.orders.filter((x) => x.patientId === p.id);
   const contactName = p.pet ? p.pet.owner : p.name;
-  const showProc = !p.pet && hasProcedures(specialty);
+  const showProc = hasProcedures(specialty);
   const procs = (data.procedures ?? []).filter((x) => x.patientId === p.id);
 
   type Ev = { at: string; icon: string; color: string; title: string; sub: string; href?: string; ai?: boolean; kind: "visits" | "messages" | "billing" | "rx" };
@@ -118,9 +118,9 @@ export default function PatientPage({ params }: { params: Promise<{ id: string }
           <div className="pt-chips">
             {p.allergies.length > 0
               ? <span className="pill bad" role="note"><Icon name="alert" size={12} /> Allergies: {p.allergies.join(", ")}</span>
-              : <span className="pill ok"><Icon name="shield" size={12} /> No known allergies</span>}
+              : <span className="small muted">No known allergies</span>}
             <DirectiveChips p={p} />
-            <span className="pill med"><Icon name="shield" size={12} /> {p.membership ?? <PayerMark payer={p.payer} size={12} />}</span>
+            <span className="small muted pt-plan">{p.membership ?? <PayerMark payer={p.payer} size={12} />}</span>
             {p.tags.map((t) => <span key={t} className="pill notec"><Icon name="tag" size={12} /> {t}</span>)}
             {!p.consentMarketing && <span className="pill warn"><Icon name="send" size={12} /> No marketing consent</span>}
             {p.consentMarketing && !!p.optOuts?.length && <span className="pill warn"><Icon name="send" size={12} /> Opted out of {p.optOuts.map((c) => (c === "sms" ? "texts" : c)).join(" and ")}</span>}
@@ -290,14 +290,14 @@ export default function PatientPage({ params }: { params: Promise<{ id: string }
             <div className="ch"><TH as="h2" tone="med">Prescriptions</TH><Link className="btn sm" href={`/pharmacy?new=${p.id}`}>New Rx</Link></div>
             <div className="list">
               {rxs.map((r) => <div key={r.id} className="row sb"><div><div className="b">{r.drug}</div><div className="tiny muted">{r.sig} · Qty {r.qty} · {r.refills} refills · <BrandName name={r.pharmacy} size={14} /></div></div><span className={`pill ${r.status === "draft" ? "warn" : "ok"}`}>{label(r.status)}</span></div>)}
-              {rxs.length === 0 && <EmptyState icon="pill" title="No prescriptions" />}
+              {rxs.length === 0 && <EmptyState art="pill" title="No prescriptions" />}
             </div>
           </div>
           <div className="card">
             <div className="ch"><TH as="h2" tone="bill" icon="box">Dispensary orders</TH><Link className="btn sm" href={`/pharmacy?tab=store&p=${p.id}`}>Recommend</Link></div>
             <div className="list">
               {orders.map((o) => <div key={o.id} className="row sb"><div><div className="b">{o.id} · {money(o.total)}</div><div className="tiny muted">{o.items.map((it) => data.products.find((x) => x.id === it.productId)?.name).join(", ")}{o.autoship ? " · Autoship" : ""}</div></div><span className="pill">{label(o.status)}</span></div>)}
-              {orders.length === 0 && <EmptyState icon="box" title="No dispensary orders" />}
+              {orders.length === 0 && <EmptyState art="box" title="No dispensary orders" />}
             </div>
           </div>
         </div>

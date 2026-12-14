@@ -123,7 +123,7 @@ CATEGORIES = [
     {
         "slug": "finance", "name": "Finance", "short": "Run the business side, too",
         "menu": "Bank accounts, payroll, card spend, bills, purchasing",
-        "lead": "See your real margins after payroll and card spend, pay vendors and reorder supplies, in the same platform that knows every visit and every payment.",
+        "lead": "See your margins after payroll and card spend, pay vendors and reorder supplies, in the same platform that knows every visit and every payment.",
         "problem": "Practice owners run finance on spreadsheets, three bank portals and a bookkeeper who sees the numbers a month late.",
         "features": [
             ("Vendor contracts and BAAs", "Every vendor in one place with its contract, BAA, renewal date and spend, and a flag when a renewal is near or a BAA is missing. Coming soon."),

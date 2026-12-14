@@ -99,7 +99,7 @@ def header():
     arrow = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 4l4 4-4 4"/></svg>'
     def group(eyebrow, rows, count=False):
         links = "".join(f'<a class="nv-a" href="{u}"><b>{E(n)}</b>{f"<span>{E(d)}</span>" if d else ""}</a>' for n, d, u in rows)
-        num = f'<i aria-hidden="true">{len(rows):02d}</i>' if count else ""
+        num = ""  # Dec 12: no zero-padded counts on menu groups
         return f'<div class="nv-c"><p class="nv-e">{E(eyebrow)}{num}</p>{links}</div>'
     def menu(mid, label, groups, foot, cls=""):
         f = "".join(f'<a href="{u}"{" class=nv-2" if k else ""}>{E(t)}{arrow}</a>' for k, (t, u) in enumerate(foot))
@@ -153,7 +153,7 @@ def footer():
 <div><h2 class="fh">Solutions</h2><ul>{sp}<li><a href="/dental-groups">Ortho and dental groups</a></li><li><a href="/specialties">All {len(SPECIALTIES)} specialties</a></li></ul></div>
 <div><h2 class="fh">Resources</h2><ul><li><a href="/blog">Blog</a></li><li><a href="/versus">Arrow vs others</a></li><li><a href="/roi">ROI calculator</a></li><li><a href="/try">Interactive demo</a></li><li><a href="/releases">Release notes</a></li></ul></div>
 <div><h2 class="fh">Contact</h2><ul><li><a href="/demo">Book a demo</a></li><li><a href="/pricing">Pricing</a></li><li><a href="/trial">14-day free trial</a></li><li><a href="/company">About and contact</a></li><li><a href="/security">Security and HIPAA</a></li><li><a href="/documentation-standards">Documentation standards</a></li></ul></div>
-<div class="legal"><span>© 2026 {BRAND}. Product screens show sample data. <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></span><span>HIPAA compliant · BAA with every practice</span></div>
+<div class="legal"><span>© 2026 {BRAND}. Product screens show sample data. <a href="/privacy">Privacy</a>&ensp;<a href="/terms">Terms</a></span><span>HIPAA compliant, with a BAA for every practice</span></div>
 </div><div class="ftr-word" aria-hidden="true">{logo_html()}</div></footer>'''
 
 import hashlib
@@ -387,7 +387,7 @@ def page(path, title, body, desc=SUBHEAD, ld=None, crumbs=None, image=None, og_t
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@300..700&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300..700&display=swap" rel="stylesheet"></noscript>
 <link rel="stylesheet" href="/assets/tokens.css?v={V('tokens.css')}"><link rel="stylesheet" href="/assets/site.css?v={V('site.css')}"><link rel="stylesheet" href="/assets/system.css?v={V('system.css')}"><link rel="stylesheet" href="/assets/book.css?v={V('book.css')}"><link rel="stylesheet" href="/assets/mobile.css?v={V('mobile.css')}"><meta name="color-scheme" content="light only"><link rel="icon" href="/assets/arrow-icon.ico?v=a2" sizes="48x48"><link rel="icon" href="/assets/arrow-icon.svg?v=a2" type="image/svg+xml"><link rel="icon" href="/assets/arrow-icon-32.png?v=a2" type="image/png" sizes="32x32"><link rel="icon" href="/assets/arrow-icon-16.png?v=a2" type="image/png" sizes="16x16"><link rel="apple-touch-icon" href="/assets/arrow-touch-icon.png?v=a4" sizes="180x180"><link rel="manifest" href="/site.webmanifest?v=a4"><meta name="apple-mobile-web-app-title" content="{SITE_NAME}"><meta name="application-name" content="{SITE_NAME}"><meta name="format-detection" content="telephone=no">{ldtags}</head><body{' class="home v3"' if path == "/" else ""}>
-<a class="skip" href="#content">Skip to content</a>{header()}<main id="content">{body}</main>{footer()}<div class="mcta"><a class="btn btn-ghost" href="/trial">14-day free trial</a><a class="btn btn-cta" href="/demo">Book a demo</a></div><script src="/assets/site.js?v={V('site.js')}" defer></script><script src="/assets/mobile.js?v={V('mobile.js')}" defer></script><script src="/assets/chat.js?v={V('chat.js')}" defer></script>{book_modal()}<script src="/assets/book.js?v={V('book.js')}" defer></script></body></html>'''
+<a class="skip" href="#content">Skip to content</a>{header()}<main id="content">{body}</main>{footer()}<div class="mcta"><a class="btn btn-ghost" href="/trial">14-day free trial</a><a class="btn btn-cta" href="/demo">Book a demo</a></div><script src="/api/ph" async></script><script src="/assets/site.js?v={V('site.js')}" defer></script><script src="/assets/mobile.js?v={V('mobile.js')}" defer></script><script src="/assets/chat.js?v={V('chat.js')}" defer></script>{book_modal()}<script src="/assets/book.js?v={V('book.js')}" defer></script></body></html>'''
     fp = os.path.join(OUT, path.strip("/"), "index.html") if path != "/" else os.path.join(OUT, "index.html")
     if path == "/404": fp = os.path.join(OUT, "404.html")
     os.makedirs(os.path.dirname(fp), exist_ok=True)
@@ -670,13 +670,13 @@ def groups_band(slug):
             f'<p class="sx-more"><a href="/dental-groups">Arrow for dental groups{lp.ARROW}</a></p></div></section>')
 
 def features_page():
-    from devices import laptop, phone, screen_img
+    from devices import desk, phone, screen_img
     def dev(kind, name):
         if kind == "phseq":  # several phone screens in one iPhone, crossfading in order (features.py, exam room)
             shots = "".join(f'<div class="ft-pq-s" style="--k:{k}">{screen_img(n, "mh", "(max-width: 900px) 34vw, 300px")}</div>'
                             for k, n in enumerate(name))
             return f'<div class="dv dv-ph ft-pq" style="--n:{len(name)}">{shots}</div>'
-        return laptop(name, "(max-width: 900px) 92vw, 680px") if kind == "lap" else phone(name, "(max-width: 600px) 46vw, 240px")
+        return desk(name, "(max-width: 900px) 92vw, 680px") if kind == "lap" else phone(name, "(max-width: 600px) 46vw, 240px")
     d = f"Every Arrow feature in one list: AI receptionist, inbox, scheduling, intake, ambient scribe, e-prescribing, labs, imaging, video visits, referrals and faxes, care plans and CCM, secure patient links, claims, payments, memberships, inventory, team and payroll, and practice finance."
     page("/features", f"Medical practice software features | {BRAND}", _with_hubs(features.page_body(dev, land, ctaband, lp)), d,
          ld=[app_ld(BRAND, d, "/features", [i[1] for g in features.GROUPS for i in g[5]])], crumbs=[("Features", "/features")], priority=0.9)
@@ -740,7 +740,7 @@ SPEC_ART = {
     # Specialty heroes with one FLORA illustration instead of an app screenshot (Dec 11, Yaniv). Image files live in
     # website/img/spec-art/<slug>-{800,1200,2000}.webp; a specialty without its files keeps the screenshot hero.
     "dental": {
-        "h1": "Full chairs. No missed calls.",
+        "h1": "Full chairs and no missed calls",
         "sub": "Dental and orthodontic practice software that lays out the day by operatory, texts every recall, prices "
                "treatment plans against the patient's plan and answers the phone like your own front desk.",
         "tag": "For dental and ortho",
@@ -760,12 +760,13 @@ def spec_art(s):
 def spec_visual(s):
     """The hero picture when there is no FLORA art: the specialty's own Arrow screen (spec_shots.py)."""
     import spec_shots as ss, jobs
-    from devices import duo, has_shot
+    from devices import desk, has_shot
     slug = s["slug"]
     if slug in ss.APP:
         spec, name, alt = ss.APP[slug]
         if has_shot(f"{name}--{spec}"):
-            return f'<div class="sx-dev">{duo(f"{name}--{spec}", "d", "(max-width: 900px) 94vw, 640px", alt, eager=True, phone=True)}</div>'
+            # Dec 12 (Yaniv): the screen on its own in a plain window, no MacBook (devices.desk)
+            return f'<div class="sx-dev">{desk(f"{name}--{spec}", "(max-width: 900px) 94vw, 640px", alt, eager=True)}</div>'
     d = jobs.JOBS.get(slug)
     if not d:
         return ""
@@ -1127,7 +1128,7 @@ APP_DEMO_URL = os.environ.get("APP_DEMO_URL", "https://app.runonarrow.com/").str
 def try_page():
     if APP_DEMO_URL:  # old /try links hand off to the live demo app
         u = E(APP_DEMO_URL)
-        body = f'''<section class="band"><div class="wrap center" style="max-width:640px"><h1 style="font-size:40px">Opening the {BRAND} demo</h1><p class="lead" style="margin-top:14px">The real {BRAND} app, running a demo practice with sample patients.</p><p style="margin-top:22px"><a class="btn btn-cta" href="{u}">Open the demo</a></p></div></section>
+        body = f'''<section class="band"><div class="wrap center" style="max-width:640px"><h1 style="font-size:40px">Opening the {BRAND} demo</h1><p class="lead" style="margin-top:14px">The {BRAND} app, running a demo practice with sample patients.</p><p style="margin-top:22px"><a class="btn btn-cta" href="{u}">Open the demo</a></p></div></section>
 <script>location.replace({json.dumps(APP_DEMO_URL)})</script>'''
         return page("/try", f"Interactive demo | {BRAND}", body, "Open the Arrow AI demo app with fictional sample patients and click through the chart, inbox, billing and schedule.", noindex=True)
     body = f'''<section style="background:var(--cream);padding:28px 0 12px"><div class="wrap" style="display:flex;flex-wrap:wrap;gap:16px;align-items:end;justify-content:space-between"><div><h1 style="font-size:clamp(30px,4vw,44px)">Try {BRAND} yourself</h1><p class="muted" style="margin-top:8px">A working demo practice with sample patients. Click anything.</p></div>
@@ -1153,7 +1154,9 @@ POST_ART = {"how-many-software-tools-does-a-medical-practice-need": ("bigsur", "
             "verify-insurance-eligibility-before-the-visit": ("meadow", "schedule"), "reduce-days-in-accounts-receivable": ("ridge", "rcm"),
             "ai-scribe-vs-human-medical-scribe": ("bloom", "visit"), "ai-receptionist-for-medical-practices-what-it-handles": ("bluff", "calls"),
             "missed-calls-medical-practice-cost": ("clouds", "inbox"), "get-more-google-reviews-medical-practice-hipaa": ("meadow", "crm"),
-            "medical-practice-overhead-benchmarks-where-to-cut": ("ridge", "finance"), "healthcare-payment-processing-inside-the-emr": ("meadow", "rcm"), "provider-credentialing-timeline-new-providers": ("clouds", "today")}
+            "medical-practice-overhead-benchmarks-where-to-cut": ("ridge", "finance"), "healthcare-payment-processing-inside-the-emr": ("meadow", "rcm"), "provider-credentialing-timeline-new-providers": ("clouds", "today"),
+            "global-surgery-period-modifiers-guide": ("ridge", "rcm"), "operative-note-documentation-checklist": ("meadow", "visit"),
+            "wiser-medicare-prior-authorization-surgical-practices": ("clouds", "rcm"), "ambulatory-surgery-center-operating-metrics": ("bluff", "owner")}
 def painted(name, shot, sizes="(max-width: 900px) 92vw, 600px", eager=False):
     from devices import LANDS
     if name not in LANDS: name = LANDS[sum(map(ord, name)) % len(LANDS)]  # older art names map onto the approved photos
@@ -1166,20 +1169,41 @@ def post_art(p, sizes="(max-width: 900px) 92vw, 600px", eager=False):
     return painted(n, sh, sizes, eager)
 
 # Dec 8 design pass: blog cards carry a watercolor per topic instead of near-identical app screenshots
-TAG_ART = {"Clinical AI": "bloom", "Practice operations": "meadow", "Revenue cycle": "ridge", "Switching": "clouds", "Patient engagement": "bluff", "Cash-pay": "bloom"}
+TAG_ART = {"Clinical AI": "bloom", "Practice operations": "meadow", "Revenue cycle": "ridge", "Switching": "clouds", "Patient engagement": "bluff", "Cash-pay": "bloom", "Surgery": "ridge"}
 
 def post_card(p):
-    return f'''<a class="pcard-b" href="/blog/{p["slug"]}" data-tag="{E(p["tag"])}"><div class="pimg pimg-wc">{blog_art.art(p["slug"]) or land(TAG_ART.get(p["tag"], "meadow"), "(max-width: 760px) 92vw, 380px")}</div><div class="pbody"><span class="ptag">{E(p["tag"])}</span><h3>{E(p["title"])}</h3><p>{E(p["desc"])}</p><span class="pmeta">{_d(p["date"])} · {p["minutes"]} min read</span></div></a>'''
+    q = E(" ".join([p["title"], p["desc"], p["tag"]]).lower())
+    return f'''<a class="pcard-b" href="/blog/{p["slug"]}" data-tag="{E(p["tag"])}" data-date="{p["date"]}" data-min="{p["minutes"]}" data-q="{q}"><div class="pimg pimg-wc">{blog_art.art(p["slug"]) or land(TAG_ART.get(p["tag"], "meadow"), "(max-width: 760px) 92vw, 380px")}</div><div class="pbody"><span class="ptag">{E(p["tag"])}</span><h3>{E(p["title"])}</h3><p>{E(p["desc"])}</p><span class="pmeta">{_d(p["date"])} · {p["minutes"]} min read</span></div></a>'''
 
 def blog_index():
     posts = sorted(POSTS, key=lambda p: p["date"], reverse=True)
     tags = sorted({p["tag"] for p in posts})
     feat, rest = posts[0], posts[1:]
-    body = f'''<section class="sx-hero sx-hero-solo"><div class="sx-hc"><p class="sx-eye">Blog</p><h1 class="sx-h1">The {BRAND} blog</h1><p class="sx-sub">Practical guides for practice owners and managers on running a modern medical practice: clinical AI, billing, patient engagement, cash-pay revenue and switching software.</p></div></section>
-<section class="band"><div class="wrap"><a class="pfeat" href="/blog/{feat["slug"]}"><div class="pimg">{post_art(feat, "(max-width: 760px) 92vw, 640px")}</div><div class="pbody"><span class="ptag">{E(feat["tag"])}</span><h2>{E(feat["title"])}</h2><p class="lead">{E(feat["desc"])}</p><span class="pmeta">{_d(feat["date"])} · {feat["minutes"]} min read</span></div></a>
-<div class="bl-f" role="group" aria-label="Filter by topic"><button type="button" class="on" data-f="">All</button>{"".join(f'<button type="button" data-f="{E(t)}">{E(t)}</button>' for t in tags)}</div>
-<div class="pgrid" id="bl-g" style="margin-top:24px">{"".join(post_card(p).replace('class="pcard-b"', 'class="pcard-b bl-x"' if i >= 9 else 'class="pcard-b"', 1) for i, p in enumerate(rest))}</div>{'<p class="bl-m"><button type="button" class="fb fb-white">Show all ' + str(len(rest)) + ' guides</button></p>' if len(rest) > 9 else ''}</div></section>{ctaband(art="blog")}
-<script>(function(){{var f=document.querySelector('.bl-f'),g=document.getElementById('bl-g');if(!f||!g)return;f.addEventListener('click',function(e){{var b=e.target.closest('button');if(!b)return;f.querySelectorAll('button').forEach(function(x){{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b)}});var t=b.dataset.f;g.classList.add('all');var mb=document.querySelector('.bl-m');if(mb)mb.remove();g.querySelectorAll('.pcard-b').forEach(function(c){{c.hidden=!!t&&c.dataset.tag!==t}})}});var m=document.querySelector('.bl-m button');if(m)m.addEventListener('click',function(){{g.classList.add('all');m.parentNode.remove()}})}})();</script>'''
+    # Dec 14 (Yaniv: "offer sorting and filtering"): search, sort and topic filter. The featured post is also in the grid
+    # (hidden) so it shows up in results once the reader searches, sorts or picks a topic.
+    cards = "".join(post_card(p).replace('class="pcard-b"', 'class="pcard-b bl-x"' if i >= 9 else 'class="pcard-b"', 1) for i, p in enumerate(rest))
+    feat_card = post_card(feat).replace('class="pcard-b"', 'class="pcard-b bl-fd"', 1)
+    body = f'''<section class="sx-hero sx-hero-solo"><div class="sx-hc"><p class="sx-eye">Blog</p><h1 class="sx-h1">The {BRAND} blog</h1><p class="sx-sub">Practical guides for practice owners and managers on running a modern medical practice: clinical AI, billing, patient engagement, cash-pay revenue, surgery and switching software.</p></div></section>
+<section class="band"><div class="wrap"><a class="pfeat" id="bl-feat" href="/blog/{feat["slug"]}"><div class="pimg">{post_art(feat, "(max-width: 760px) 92vw, 640px")}</div><div class="pbody"><span class="ptag">{E(feat["tag"])}</span><h2>{E(feat["title"])}</h2><p class="lead">{E(feat["desc"])}</p><span class="pmeta">{_d(feat["date"])} · {feat["minutes"]} min read</span></div></a>
+<div class="bl-tools" hidden><label class="bl-s"><span class="sr">Search guides</span><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14"/></svg><input type="search" id="bl-q" placeholder="Search {len(posts)} guides" autocomplete="off"></label>
+<label class="bl-o"><span>Sort</span><select id="bl-o"><option value="new">Newest first</option><option value="old">Oldest first</option><option value="short">Shortest read</option><option value="long">Longest read</option><option value="az">Title A to Z</option></select></label></div>
+<div class="bl-f" role="group" aria-label="Filter by topic"><button type="button" class="on" aria-pressed="true" data-f="">All</button>{"".join(f'<button type="button" aria-pressed="false" data-f="{E(t)}">{E(t)}</button>' for t in tags)}</div>
+<p class="bl-n" id="bl-n" aria-live="polite"></p>
+<div class="pgrid" id="bl-g" style="margin-top:24px">{feat_card}{cards}</div>
+<div class="bl-e" id="bl-e" hidden><p>No guides match that search.</p><button type="button" class="fb fb-white" id="bl-r">Clear filters</button></div>{'<p class="bl-m"><button type="button" class="fb fb-white">Show all ' + str(len(rest)) + ' guides</button></p>' if len(rest) > 9 else ''}</div></section>{ctaband(art="blog")}
+<script>(function(){{var g=document.getElementById('bl-g');if(!g)return;var f=document.querySelector('.bl-f'),q=document.getElementById('bl-q'),o=document.getElementById('bl-o'),n=document.getElementById('bl-n'),e=document.getElementById('bl-e'),ft=document.getElementById('bl-feat'),tl=document.querySelector('.bl-tools');tl.hidden=false;
+var cs=[].slice.call(g.querySelectorAll('.pcard-b')),t='',more=document.querySelector('.bl-m');
+var ttl=function(c){{return c.querySelector('h3').textContent}};
+var sorts={{'new':function(a,b){{return b.dataset.date.localeCompare(a.dataset.date)}},'old':function(a,b){{return a.dataset.date.localeCompare(b.dataset.date)}},'short':function(a,b){{return a.dataset.min-b.dataset.min}},'long':function(a,b){{return b.dataset.min-a.dataset.min}},'az':function(a,b){{return ttl(a).localeCompare(ttl(b))}}}};
+function run(){{var s=q.value.trim().toLowerCase(),words=s?s.split(/\s+/):[],active=!!(s||t||o.value!=='new');
+if(active){{g.classList.add('all');if(more)more.hidden=true}}ft.hidden=active;g.classList.toggle('bl-on',active);
+cs.slice().sort(sorts[o.value]).forEach(function(c){{g.appendChild(c)}});
+var k=0;cs.forEach(function(c){{var ok=(!t||c.dataset.tag===t)&&words.every(function(w){{return c.dataset.q.indexOf(w)>-1}});c.hidden=!ok;if(ok&&(active||!c.classList.contains('bl-fd')))k++}});
+e.hidden=k>0;n.textContent=active?(k+(k===1?' guide':' guides')):'';}}
+f.addEventListener('click',function(ev){{var b=ev.target.closest('button');if(!b)return;t=b.dataset.f;f.querySelectorAll('button').forEach(function(x){{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b)}});run()}});
+q.addEventListener('input',run);o.addEventListener('change',run);
+document.getElementById('bl-r').addEventListener('click',function(){{q.value='';o.value='new';f.querySelector('button').click()}});
+if(more)more.querySelector('button').addEventListener('click',function(){{g.classList.add('all');more.hidden=true}});}})();</script>'''
     ld = {"@context": "https://schema.org", "@type": "Blog", "name": f"{BRAND} blog", "url": SITE + "/blog", "publisher": {"@id": SITE + "/#org"},
           "blogPost": [{"@type": "BlogPosting", "headline": p["title"], "url": f"{SITE}/blog/{p['slug']}", "datePublished": p["date"]} for p in posts]}
     page("/blog", f"Blog: guides for running a modern medical practice | {BRAND}", body, "Practical guides for practice owners on clinical AI, AI scribes, billing and denials, patient texting, cash-pay revenue, agentic scheduling and switching EHRs.", ld=[ld], crumbs=[("Blog", "/blog")], priority=0.8, lastmod=posts[0]["updated"])

@@ -8,7 +8,7 @@ from content import HEADLINE_LINES, HERO_SUB, TAGLINE, POSITIONING
 
 E = html.escape
 ARROW = '<svg class="ar" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 4l4 4-4 4"/></svg>'
-SPARK = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5l1.5 4.6 4.9 1.9-4.9 1.9L8 14.5l-1.5-4.6L1.6 8l4.9-1.9z"/></svg>'
+SPARK = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5 14.5 14.5h-3.3L8 7.6 4.8 14.5H1.5z"/></svg>'
 CHK = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg>'
 
 
@@ -50,9 +50,9 @@ def hero():
     # Dec 10 (Yaniv: "make the header aligned better"): the eyebrow and EMR + RCM + CRM pills sit over the headline, so the
     # copy column (line and buttons) can rest on the headline's baseline, and phones read eyebrow, headline, line, buttons.
     return f"""<section class="hq" data-hq><div class="hq-w">
-<div class="hq-top"><div class="hq-main"><p class="hq-cat">{E(POSITIONING)}{trio}</p><h1 class="hq-h1">{E(h1).replace(" for your ", "<br class=\"hq-br\"> for your ", 1)}</h1></div>
+<div class="hq-top"><div class="hq-main"><p class="hq-cat">{E(HZ_FOR)}</p><h1 class="hq-h1">{E(h1).replace(", and ", ",<br class=\"hq-br\"> and ", 1)}</h1></div>
 <div class="hq-side"><p class="hq-sub"><b class="hq-lead">{E(HZ_LEAD)}</b> {E(sub)}</p>
-<p class="hq-btn"><a class="fb fb-blue" href="/demo">Book a demo{ARROW}</a><a class="hq-link" href="/trial">Start 14-day free trial{ARROW}</a></p></div></div></div>
+<p class="hq-btn"><a class="fb fb-blue" href="/demo">Book a demo{ARROW}</a><a class="hq-link hq-quiet" href="/trial">or start a free trial</a></p></div></div></div>
 <div class="hq-stage" data-hm style="--n:{n}"><div class="hm">
 <div class="hm-side"><ol class="hm-groups" aria-label="Arrow's modules">{"".join(groups)}</ol></div>
 <div class="hm-dev"><div class="hm-win"><div class="hm-bar"><i></i><i></i><i></i><span>app.runonarrow.com</span></div>
@@ -64,19 +64,25 @@ def hero():
 
 
 # The film (Dec 11, Yaniv: "as you scroll turns into a video, then you can click around in this menu" and "you click play
-# then after the video you can click through everything"). The 46-second product tour, recorded from the app, sits in the
+# then after the video you can click through everything"). The one-minute product tour, recorded from the app, sits in the
 # tour's app window over the module screens. On wide screens the first stretch of scrolling zooms the window up to fill
-# the screen with the video playing (muted, looping), then it settles back and the module tour runs as before. "Play
-# with sound" restarts it with the voiceover; when it ends, or a module is picked, the window shows the modules. Reduced
-# motion: no zoom and no autoplay, just the still with the play button.
-FILM_V = "20261211"
-def film():
-    v = "/img/video/arrow-tour"
+# the screen, still on its poster (Yaniv: "it starts moving before I hit play"). Play starts it with the voiceover; when it
+# ends, or a module is picked, the window shows the modules. Reduced motion: no zoom, just the still with the play button.
+# The surgery site (surgery-src) shows its own film through the same markup.
+# Dec 12, Yaniv: "looks low res and wrong font". Re-recorded at 3x with SF Pro (the app's type on a Mac) and rendered at
+# 2880 px, so Retina screens get a 2x file (-2880) and smaller screens keep the lighter 1080 and 720 cuts.
+FILM_V = "20261214a"
+FILM_LABEL = "Arrow product tour: one patient, Emily Carter, from her after-hours call to her paid claim"
+FILM_HI = "(min-width: 1100px) and (min-resolution: 2dppx), (min-width: 1100px) and (-webkit-min-device-pixel-ratio: 2)"
+def film(name="arrow-tour", label=FILM_LABEL, ver=FILM_V, hi=None):
+    v = f"/img/video/{name}"
+    if hi is None: hi = name == "arrow-tour"
+    hi_src = f'<source src="{v}-2880.mp4?v={ver}" type="video/mp4" media="{FILM_HI}">' if hi else ""
     play = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.5v9l7.5-4.5z"/></svg>'
-    return (f'<div class="hm-v on" data-hv><video class="hm-vid" muted loop playsinline preload="metadata" poster="{v}-poster.webp?v={FILM_V}" '
-            f'width="1920" height="1214" aria-label="Arrow product tour: one patient, Emily Carter, from her after-hours call to her paid claim">'
-            f'<source src="{v}-1080.mp4?v={FILM_V}" type="video/mp4" media="(min-width: 700px)"><source src="{v}-720.mp4?v={FILM_V}" type="video/mp4"></video>'
-            f'<button type="button" class="hm-play" data-hv-play>{play}<span>Play with sound</span><small>0:46</small></button></div>')
+    return (f'<div class="hm-v on" data-hv><video class="hm-vid" muted loop playsinline preload="metadata" poster="{v}-poster.webp?v={ver}" '
+            f'width="1920" height="1214" aria-label="{E(label)}">'
+            f'{hi_src}<source src="{v}-1080.mp4?v={ver}" type="video/mp4" media="(min-width: 700px)"><source src="{v}-720.mp4?v={ver}" type="video/mp4"></video>'
+            f'<button type="button" class="hm-play" data-hv-play>{play}<span>Play</span></button></div>')
 
 
 # The module tour (Dec 9): three groups of three (Yaniv: "categorize those modules ... like 3x3"). Name, one line, and the
@@ -104,7 +110,12 @@ HQ_MODULES = [
 # Dec 11, Yaniv: "admin work handled end to end is great line ... i dont need that as its own section, just good line".
 # It leads the hero line, in place of the separate section that briefly followed the tour.
 HZ_LEAD = "Admin work, handled end to end."
-HZ_HEAD = ("One unified platform for your entire practice", "Charts, calls, claims and payments share one patient record.")
+# Dec 11, Yaniv ("push all" on the August Health review): the hero leads with the people it helps, names who Arrow is
+# for, and keeps one main button. The old headline, "One unified platform for your entire practice", now lives in the
+# line under it as "one patient record". Book a demo is the only button; the trial is a quiet text link.
+# Dec 12, Yaniv: new eyebrow and headline, and the line under it says engaging patients brings in more revenue.
+HZ_FOR = "The AI operating system for healthcare and dental practices"
+HZ_HEAD = ("Take care of your patients, and let Arrow handle the rest", "The AI-native EHR, billing and front office, with charts, calls, claims and payments on one patient record. AI agents keep patients engaged with follow-ups and recalls that bring in new revenue.")
 
 
 # Dec 9 (evening), Yaniv: "modernize this section too". The hub list sits left like the hero's module tour (icon, name,
@@ -316,7 +327,7 @@ def shared_day():
         rec = "".join(f'<li>{_CHK}<span>{E(l)}</span><b>{E(v)}</b></li>' for l, v in _PJ_REC[i])
         ppl = "".join(f'<li><b>{people[k]}</b>{E(d[k])}</li>' for k in ("p", "d") if k in d)
         panels.append(f'<div class="vh-p{" on" if i == 0 else ""}" role="tabpanel" id="vh-p{i}" aria-labelledby="vh-t{i}">'
-                      f'<p class="vh-when"><time>{E(t)}</time> · Step {i + 1} of {n}</p><h3 class="sr-only">{E(h)}</h3>'
+                      f'<p class="vh-when"><time>{E(t)}</time></p><h3 class="sr-only">{E(h)}</h3>'
                       f'<div class="vj-ar"><p class="vj-tag">{_A_MARK}Arrow</p><p class="vj-do">{E(d["a"])}</p><ul class="vj-rm">{rec}</ul></div>'
                       + (f'<ul class="vj-ppl">{ppl}</ul>' if ppl else '') + '</div>')
     rows = "".join(f'<li data-s="{i}">{_CHK}<span>{E(l)}</span><b>{E(v)}</b></li>' for i, r in enumerate(_PJ_REC) for l, v in r)
@@ -324,7 +335,7 @@ def shared_day():
     status = "".join(f'<span data-s="{i}"{cu if i == 0 else ""}>{E(x)}</span>' for i, x in enumerate(_PJ_STATUS))
     chev = lambda d: f'<svg viewBox="0 0 16 16" aria-hidden="true"><path d="{d}"/></svg>'
     return ('<section class="dln vj vh" aria-labelledby="dln-h"><div class="vh-pin"><div class="dln-c">'
-            '<div class="dln-hd"><p class="dln-eye">One patient, start to finish</p><h2 id="dln-h">Emily’s visit, from first call to follow-up</h2>'
+            '<div class="dln-hd"><h2 id="dln-h">Emily’s visit, from first call to follow-up</h2>'
             '<p>Everything in blue is Arrow. Dr. Patel makes every clinical decision and signs what Arrow drafts, '
             'and the front desk gets its day back.</p></div>'
             f'<div class="vh-w" style="--n:{n}"><div class="vh-rw"><ol class="vh-rail" role="tablist" aria-label="Emily’s visit">{"".join(tabs)}</ol>'
@@ -381,3 +392,89 @@ def cfo():
             '<div class="cfo-g"><figure class="cfo-card"><figcaption><b>Cash flow forecast</b><span>Sample data</span></figcaption>'
             f'<ul class="cfo-lg">{legend}</ul>{svg}</figure><div class="cfo-acc">{acc}</div></div></div></section>')
 
+
+
+# Founder line near the close (Dec 11, from the August Health review). Set FOUNDER_LINE to one true sentence about who
+# builds Arrow, e.g. "Built by <who> and <who>". Nothing renders until it is set.
+FOUNDER_LINE = None
+FOUNDER_LINK = ("Our story", "/company")
+
+def founder_band():
+    if not FOUNDER_LINE:
+        return ""
+    t, href = FOUNDER_LINK
+    return (f'<section class="fd" aria-label="Who builds Arrow"><div class="fd-w"><p class="fd-t">{E(FOUNDER_LINE)}</p>'
+            f'<a class="hq-link" href="{href}">{E(t)}{ARROW}</a></div></section>')
+
+
+# Dec 14, Yaniv: "on home page, should just be the window of the platform that zooms in and is a video to click play,
+# then that turns into 4 sections EMR-RCM-CRM-Practice Ops/Finance (which uses real screenshots), then you can scroll
+# through the whole platform". Modelled on the pattern Yaniv pointed to (ona.health): a centred headline that blurs away
+# as the app window rises and grows to fill the screen, an iPhone over its corner and one big round play button.
+# Once the window fills the screen, a segmented control for the four sections appears above it and the scroll steps
+# through every screen of each section (real captures from the app). Tapping a section or a screen name jumps to it.
+# Narrow screens, short windows and reduced motion get the same parts unpinned: the window with the film, then the
+# segmented control and tap-to-switch screens, with no zoom.
+PT_SECTIONS = [
+    ("EMR", "emr", [
+        ("Charts", "A summary, next steps, vitals with trends and coded diagnoses on one patient record.", "patient"),
+        ("AI scribe", "The note drafts while you talk. You confirm each item and sign.", "visit"),
+        ("Lab results", "Results arrive with abnormal values flagged, ready for your review.", "results"),
+    ]),
+    ("RCM", "rcm", [
+        ("Claims", "Claims checked and submitted from the signed note, with a fix drafted for every denial.", "rcm"),
+        ("Payments", "Card payments, memberships and packages, with each member's next charge.", "members"),
+    ]),
+    ("CRM", "crm", [
+        ("Inbox and AI receptionist", "Calls, texts, WhatsApp, email and secure messages in one inbox.", "inbox"),
+        ("Campaigns", "Recalls, win-backs and review requests, each tied to the visits it books.", "crm"),
+    ]),
+    ("Practice Ops & Finance", "ops", [
+        ("Scheduling", "Staff, AI agents and online booking fill one calendar.", "schedule"),
+        ("Finance", "Bank accounts, payroll, card spend and bills next to the revenue that pays for them.", "finance"),
+        ("Owner view", "Revenue, margin and collections, one question at a time.", "owner"),
+    ]),
+]
+
+
+# Dec 14, Yaniv: "too much text in that subheader". One short line under the headline.
+PT_SUB = "The AI-native EHR, billing and front office, on one patient record."
+
+PT_SHORT = {"Practice Ops & Finance": "Ops & Finance"}  # the segmented control on phones
+
+
+def platform_hero():
+    h1, sub = HZ_HEAD
+    flat = [(si, name, line, scr) for si, (_, _, items) in enumerate(PT_SECTIONS) for name, line, scr in items]
+    n = len(flat)
+    v = f"/img/video/arrow-tour"
+    hi_src = f'<source src="{v}-2880.mp4?v={FILM_V}" type="video/mp4" media="{FILM_HI}">'
+    play = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6L19 12z"/></svg>'
+    film_html = (f'<div class="pt-film on" data-pt-film><video muted playsinline preload="metadata" poster="{v}-poster.webp?v={FILM_V}" '
+                 f'width="1920" height="1214" aria-label="{E(FILM_LABEL)}">{hi_src}'
+                 f'<source src="{v}-1080.mp4?v={FILM_V}" type="video/mp4" media="(min-width: 700px)"><source src="{v}-720.mp4?v={FILM_V}" type="video/mp4"></video>'
+                 f'<button type="button" class="pt-play" data-pt-play aria-label="Play the one-minute product tour, with sound">{play}</button></div>')
+    screens = "".join(
+        f'<div class="pt-s" data-i="{j}">{screen_img(scr, "web", "(max-width: 900px) 100vw, 1240px")}</div>'
+        for j, (_, _, _, scr) in enumerate(flat))
+    phones = (f'<div class="pt-m on" data-i="-1">{screen_img("today", "mh", "(max-width: 900px) 22vw, 260px", eager=True)}</div>'
+              + "".join(f'<div class="pt-m" data-i="{j}">{screen_img(scr, "mh", "(max-width: 900px) 22vw, 260px")}</div>'
+                        for j, (_, _, _, scr) in enumerate(flat)))
+    first = {}
+    for j, (si, *_r) in enumerate(flat):
+        first.setdefault(si, j)
+    segs = "".join(f'<button type="button" class="pt-seg-b" data-sec="{si}" data-go="{first[si]}" aria-pressed="false">{E(label) if label == short else f'<span class="pt-lg">{E(label)}</span><span class="pt-sh">{E(short)}</span>'}</button>'
+                   for si, (label, _, _) in enumerate(PT_SECTIONS) for short in [PT_SHORT.get(label, label)])
+    caps = "".join(
+        f'<button type="button" class="pt-c" data-i="{j}" data-sec="{si}" aria-pressed="false"><b>{E(name)}</b><span>{E(line)}</span></button>'
+        for j, (si, name, line, _) in enumerate(flat))
+    return f"""<section class="pt" data-pt style="--n:{n}" aria-label="Arrow, the whole platform"><div class="pt-pin">
+<div class="pt-copy"><p class="pt-cat">{E(HZ_FOR)}</p><h1 class="pt-h1">{E(h1).replace(", and ", ",<br class=\"pt-br\"> and ", 1)}</h1>
+<p class="pt-sub">{E(PT_SUB)}</p>
+<p class="pt-btn"><a class="fb fb-blue" href="/demo">Book a demo{ARROW}</a><a class="pt-quiet" href="/trial">or start a free trial</a></p></div>
+<div class="pt-nav" aria-label="Arrow's four parts"><div class="pt-seg" role="group" aria-label="Sections">{segs}<span class="pt-seg-k" aria-hidden="true"></span></div></div>
+<div class="pt-dev"><div class="pt-win"><div class="pt-bar"><i></i><i></i><i></i><span>app.runonarrow.com</span></div>
+<div class="pt-scr">{screens}{film_html}</div></div>
+<div class="pt-ph" aria-hidden="true"><div class="pt-pf">{phones}</div></div></div>
+<div class="pt-caps">{caps}<p class="pt-desc" aria-live="polite"></p></div>
+</div></section>"""

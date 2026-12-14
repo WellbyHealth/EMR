@@ -29,7 +29,7 @@ export interface SpecialtyConfig {
 
 const FIRST_F = ["Margaret", "Danielle", "Alicia", "Rosalind", "Ivy", "Nina", "Eleanor", "Grace", "Sofia", "Priya", "Hannah", "Josephine", "Leah", "Kathleen", "Aisha", "Mei-Ling", "Olivia", "Camila", "Noor", "Ruth", "Brianna", "Teresa", "Yolanda", "Deborah", "Farah", "Ingrid", "Lucia", "Tamara", "Rosa", "Gwen", "Shauna", "Ada", "Beatriz", "Colleen", "Renata", "Sunita", "Marisol", "Whitney", "Esther", "Heather"];
 const FIRST_M = ["Daniel", "Benjamin", "Samuel", "Jonathan", "Rajesh", "Thomas", "Leonard", "Marcus", "Elias", "Omar", "Douglas", "Kenji", "Luis", "Isaac", "Terrence", "Caleb", "Andre", "Felix", "Hugo", "Victor", "Gregory", "Patrick", "Wesley", "Arjun", "Mateo", "Russell", "Desmond", "Graham", "Tobias", "Chidi", "Rafael", "Stuart", "Kwame", "Bradley", "Ignacio", "Curtis", "Nathaniel", "Malik", "Seth", "Howard"];
-const LAST = ["Patel", "Ruiz", "Lau", "Owens", "Gutierrez", "Carter", "Chen", "Mehta", "Brooks", "Kowalski", "Diaz", "Grant", "Fairbanks", "Stone", "Park", "Alvarez", "Okafor", "Nguyen", "Rossi", "Fischer", "Cohen", "Haddad", "Silva", "Murphy", "Tanaka", "Novak", "Reyes", "Whitfield", "Bauer", "Shapiro", "Abernathy", "Lund", "Moretti", "Osei", "Pruitt", "Delgado", "Hargrove", "Iwasaki", "Jablonski", "Kaplan", "Fraser", "Ferreira", "Nakamura", "Oyelaran", "Quintero", "Ramaswamy", "Sorensen", "Landry", "Underwood", "Vasquez", "Sokol", "Yilmaz", "Zimmerman", "Ashworth", "Bellamy", "Castro", "Dunleavy", "Esposito", "Galloway", "Huang"];
+const LAST = ["Patel", "Ruiz", "Lau", "Owens", "Gutierrez", "Carter", "Chen", "Mehta", "Brooks", "Kowalski", "Diaz", "Grant", "Fairbanks", "Stone", "Park", "Alvarez", "Okafor", "Nguyen", "Rossi", "Fischer", "Cohen", "Harper", "Silva", "Murphy", "Tanaka", "Novak", "Reyes", "Whitfield", "Bauer", "Shapiro", "Abernathy", "Lund", "Moretti", "Osei", "Pruitt", "Delgado", "Hargrove", "Iwasaki", "Jablonski", "Kaplan", "Fraser", "Ferreira", "Nakamura", "Oyelaran", "Quintero", "Ramaswamy", "Sorensen", "Landry", "Underwood", "Vasquez", "Sokol", "Yilmaz", "Zimmerman", "Ashworth", "Bellamy", "Castro", "Dunleavy", "Esposito", "Galloway", "Huang"];
 export const NAMES = { FIRST_F, FIRST_M, LAST };
 
 const INS = ["Blue Cross PPO", "Aetna Choice", "UnitedHealthcare", "Cigna Open Access", "Medicare Part B", "Humana Gold"];
@@ -462,6 +462,7 @@ export const SPECIALTIES: Record<SpecialtyId, SpecialtyConfig> = {
       { code: "H40.1131", label: "Primary open-angle glaucoma, both eyes, mild" },
       { code: "H02.834", label: "Dermatochalasis of left upper eyelid" },
       { code: "H11.001", label: "Pterygium of right eye" },
+      { code: "H35.3211", label: "Exudative age-related macular degeneration, right eye, with active CNV" },
       { code: "E11.9", label: "Type 2 diabetes without complications" },
       { code: "I10", label: "Essential hypertension" },
     ],
@@ -682,6 +683,86 @@ export const SPECIALTIES: Record<SpecialtyId, SpecialtyConfig> = {
       { name: "Six-month recall due", goal: "Book hygiene recalls", message: "Hi {first}, it's time for your cleaning at Harbor Dental. Pick a time here: {link}" },
       { name: "Treatment planned, not scheduled", goal: "Schedule planned treatment", message: "Hi {first}, your treatment plan from Harbor Dental is ready to schedule. Pick a time here: {link}" },
       { name: "Benefits left this year", goal: "Use remaining benefits", message: "Hi {first}, you still have dental benefits left this year. Book before they reset: {link}" },
+    ],
+  },
+  podiatry: {
+    id: "podiatry",
+    name: "Podiatry",
+    practice: "Stride Podiatry",
+    kind: "insurance",
+    patientWord: "patient",
+    providers: [
+      { id: "p1", name: "Dr. Elena Marsh", role: "DPM, Podiatry (owner)", color: "#3E5BD8" },
+      { id: "p2", name: "Dr. Kofi Mensah", role: "DPM, Foot and ankle surgery", color: "#8B6FE0" },
+      { id: "p3", name: "Dr. Priya Raman", role: "DPM, Wound care", color: "#D0558F" },
+    ],
+    visitTypes: [
+      { name: "New patient visit", minutes: 30, price: 210, codes: ["99203"] },
+      { name: "Follow-up visit", minutes: 15, price: 132, codes: ["99213"] },
+      { name: "Routine foot care", minutes: 15, price: 68, codes: ["11721"] },
+      { name: "Diabetic foot exam", minutes: 20, price: 110, codes: ["G0245"] },
+      { name: "Wound care", minutes: 20, price: 195, codes: ["11042"] },
+      { name: "Ingrown nail procedure", minutes: 30, price: 340, codes: ["11750"] },
+      { name: "Heel pain injection", minutes: 15, price: 120, codes: ["20550"] },
+      { name: "Orthotics casting", minutes: 30, price: 450, codes: ["L3000"] },
+    ],
+    diagnoses: [
+      { code: "E11.42", label: "Type 2 diabetes with diabetic polyneuropathy" },
+      { code: "L97.512", label: "Chronic ulcer of right foot with fat layer exposed" },
+      { code: "I73.9", label: "Peripheral vascular disease" },
+      { code: "M72.2", label: "Plantar fasciitis" },
+      { code: "L60.0", label: "Ingrowing nail" },
+      { code: "B35.1", label: "Onychomycosis (tinea unguium)" },
+      { code: "M20.11", label: "Hallux valgus (bunion), right foot" },
+      { code: "G57.62", label: "Morton's neuroma, left foot" },
+      { code: "L84", label: "Corns and callosities" },
+    ],
+    meds: ["Metformin 1000 mg BID", "Gabapentin 300 mg TID", "Atorvastatin 40 mg daily", "Insulin glargine 20 units nightly", "Clopidogrel 75 mg daily", "Meloxicam 15 mg daily", "Ciclopirox 8% nail lacquer daily"],
+    payers: ["Medicare Part B", "Humana Gold (Medicare Advantage)", "Blue Cross PPO", "Aetna Choice", "UnitedHealthcare", "Medicaid"],
+    memberships: [],
+    products: [
+      { name: "Custom orthotics", category: "Orthotics", price: 450 },
+      { name: "Diabetic shoes and inserts", category: "DME", price: 165 },
+      { name: "Night splint", category: "DME", price: 65 },
+      { name: "Post-op shoe", category: "DME", price: 40 },
+      { name: "Urea 40% cream", category: "Retail", price: 28 },
+    ],
+    rx: [
+      { drug: "Cephalexin 500 mg", sig: "1 cap QID x 7 days", qty: "28" },
+      { drug: "Terbinafine 250 mg", sig: "1 tab daily x 12 weeks, liver test at 6 weeks", qty: "84" },
+      { drug: "Mupirocin 2% ointment", sig: "Apply to the nail fold twice daily after soaking", qty: "22 g" },
+      { drug: "Meloxicam 15 mg", sig: "1 tab daily with food", qty: "30" },
+    ],
+    vendors: [
+      { vendor: "Langer Biomechanics", category: "Orthotic lab", amount: 6400 },
+      { vendor: "Henry Schein", category: "Medical supplies", amount: 2850 },
+      { vendor: "Westside Medical Plaza LLC", category: "Rent", amount: 9800 },
+      { vendor: "PICA Group", category: "Malpractice insurance", amount: 2400 },
+      { vendor: "Smith+Nephew", category: "Wound care supplies", amount: 1950 },
+    ],
+    inbound: [
+      { channel: "call", subject: "Red, warm foot", body: "Diabetic patient called: the ulcer under her right big toe is draining more and the foot has been red and warm since last night. No fever yet.", priority: "high" },
+      { channel: "portal", subject: "Diabetic shoes", body: "Medicare says I can get diabetic shoes once a year. Does my primary doctor need to sign something first?" },
+      { channel: "sms", subject: "Toe after nail procedure", body: "Is it normal for my toe to drain a little clear fluid 3 days after the ingrown nail procedure?" },
+      { channel: "email", subject: "Bill for nail care", body: "I got a bill for my nail trimming visit and my plan says it isn't covered. I thought Medicare paid for it because I'm diabetic?" },
+      { channel: "voicemail", subject: "Orthotics ready?", body: "Hi, just checking if my custom orthotics came back from the lab yet." },
+      { channel: "chat", subject: "Heel pain", body: "Sharp heel pain first thing in the morning for about a month. Do I need a referral to see you?" },
+    ],
+    transcript: [
+      "Doctor: How has the spot under your right big toe been since last week?",
+      "Patient: Less drainage. I've been wearing the boot, except around the house.",
+      "Doctor: Let's take a look. It measures 1.2 by 0.9 centimeters and 0.3 deep, down to the fat layer. It doesn't probe to bone and there's no spreading redness.",
+      "Patient: I can't really feel it, which is the scary part.",
+      "Doctor: That's the neuropathy. You missed the monofilament at 6 of 10 sites on both feet. Your pulses on top of the foot are faint but there. I'm going to clean out the callus and dead tissue today.",
+      "Patient: Will that hurt?",
+      "Doctor: You likely won't feel much. Then the boot goes on for every step, at home too. Your last A1c was 8.1, so I'll send a note to Dr. Hale about your sugars.",
+      "Patient: Okay. And my toenails are getting thick again.",
+      "Doctor: We'll trim those today as well. With your diabetes and neuropathy, Medicare covers that, and we'll take care of the paperwork.",
+    ],
+    segments: [
+      { name: "Diabetic foot exam due", goal: "Book yearly diabetic foot exams", message: "Hi {first}, it's time for your yearly diabetic foot exam at Stride Podiatry. Pick a time here: {link}" },
+      { name: "Routine foot care due", goal: "Book routine nail and callus care", message: "Hi {first}, your next nail and callus care visit at Stride Podiatry is due. Pick a time here: {link}" },
+      { name: "Orthotics older than 2 years", goal: "Replace worn orthotics", message: "Hi {first}, custom orthotics usually need replacing every 2 to 3 years. Book a quick check at Stride Podiatry: {link}" },
     ],
   },
 };

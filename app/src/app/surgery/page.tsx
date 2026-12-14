@@ -43,7 +43,7 @@ export default function Surgery() {
       <div className="page stack s16">
         <PageHead title="Surgery" />
         <div className="card">
-          <EmptyState icon="eye" title="The surgery board is for surgery centers" hint="Switch the practice type to see cases by room, preference cards, implant logs and facility claims with sample data."
+          <EmptyState art="surgery" title="The surgery board is for surgery centers" hint="Switch the practice type to see cases by room, preference cards, implant logs and facility claims with sample data."
             action={<button className="btn ink" onClick={() => setSpecialty("surgery-center")}>Switch to a sample surgery center</button>} />
         </div>
       </div>
@@ -117,7 +117,7 @@ function Board() {
                 {s && cs.length > 0 && <div className="or-use" title={`${booked} of ${BLOCK_MIN} block minutes booked`}><div className="bar"><i style={{ width: `${pct}%` }} /></div><span className="tiny">{pct}% of block booked</span></div>}
               </div>
               {cs.length === 0
-                ? <div className="stack s8"><p className="small muted">{s ? `Not ${s.name}'s operating day. The block is open.` : "No cases. This block is open."}</p><button className="btn sm" onClick={() => toast(`Waitlist offered ${room.name} on ${dayName(day).toLowerCase()} (simulated). Surgeons with cases waiting get first pick.`)}>Offer to the waitlist</button></div>
+                ? <div className="or-open"><span className="or-open-art"><img src="/spots/or-open.webp" alt="" width={72} height={72} decoding="async" /></span><p className="small muted">{s ? `Not ${s.name}'s operating day. The block is open.` : "No cases. This block is open."}</p><button className="btn sm" onClick={() => toast(`Waitlist offered ${room.name} on ${dayName(day).toLowerCase()} (simulated). Surgeons with cases waiting get first pick.`)}>Offer to the waitlist</button></div>
                 : <div className="or-cases">{cs.map((c) => {
                     const p = pt(c.patientId);
                     const miss = missingDocs(c).length;

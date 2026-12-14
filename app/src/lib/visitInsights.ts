@@ -46,6 +46,13 @@ export function risks(specialty: SpecialtyId, note: ScribeResult, transcript: st
   return out;
 }
 
+// Procedure codes the scribe can bill, with what they mean in plain words and the words that trigger them.
+const PROC_CODE: Record<string, [label: string, trigger: RegExp]> = {
+  "11042": ["Debridement, subcutaneous tissue, first 20 sq cm", /clean out|debride/i],
+  "11721": ["Nail debridement, 6 or more nails (Q8: class findings in the note)", /toenails|trim/i],
+  "11055": ["Paring of a corn or callus, single lesion", /callus|corn/i],
+};
+
 export function charges(kind: PracticeKind, note: ScribeResult, transcript: string[], fallbackCodes: string[]): Charge[] {
   const lines = transcript.map((l) => l.replace(/^[^:]+:\s*/, ""));
   const find = (re: RegExp) => lines.find((l) => re.test(l)) ?? "";
@@ -59,11 +66,13 @@ export function charges(kind: PracticeKind, note: ScribeResult, transcript: stri
     else if (/cytology/i.test(c)) { label = c; trig = find(/cytology|swab|look under/i); }
     else if (/units/i.test(c)) { label = c; trig = find(/units/i); }
     else if (/exam/i.test(c)) { label = c; trig = lines[0] ?? ""; }
+    else if (PROC_CODE[c.slice(0, 5)]) { [label] = PROC_CODE[c.slice(0, 5)]; trig = find(PROC_CODE[c.slice(0, 5)][1]); }
     else trig = find(new RegExp(c.split(" ")[0], "i"));
     out.push({ key: c, code: c, label, trigger: trig });
   }
   const given = note.orders.filter((o) => /vaccine|injection|cytology/i.test(o));
-  const drawn = note.orders.filter((o) => !/vaccine|injection|cytology/i.test(o) && !/\d+\s*(mg|mcg|g)\b/i.test(o));
+  // Cultures and imaging are ordered, not drawn: they aren't a blood draw charge.
+  const drawn = note.orders.filter((o) => !/vaccine|injection|cytology|culture|x-ray|mri|ultrasound|doppler/i.test(o) && !/\d+\s*(mg|mcg|g)\b/i.test(o));
   for (const o of given) if (!out.some((x) => x.code === o)) out.push({ key: `o-${o}`, code: o, label: "Given today", trigger: find(new RegExp(o.split(" ")[0], "i")) });
   // Labs are billed by the lab; the practice bills one draw.
   if (drawn.length) out.push({ key: "draw", code: kind === "insurance" ? "36415" : "Lab draw", label: `Blood draw for ${drawn.join(", ")}`, trigger: find(/draw|check a|labs?\b|blood/i) });

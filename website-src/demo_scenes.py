@@ -93,7 +93,7 @@ def section():
                    f'<span class="ds-cw{" lft" if float(tx) > 60 else ""}" style="--tx:{tx};--ty:{ty}">{CURSOR}<em>{E(press)}</em></span></div>'
                    f'<div class="ds-cards">{cs}</div></div></article>')
     return f'''<section class="lp ds" id="with-arrow" data-ds style="--n:{n}"><div class="ds-track"><div class="ds-pin">
-<div class="ds-top"><p class="eyebrow">With Arrow · you do the medicine, Arrow handles the admin</p>
+<div class="ds-top">
 <ol class="ds-tabs" aria-label="Demo scenes">{tabs}</ol></div>
 <div class="ds-scenes">{scenes}</div>
 <p class="ds-foot"><a class="fb fb-white" href="/platform">See every feature{ARROW}</a><small>Sample practice and data. Every action shown is in the app today.</small></p>

@@ -55,7 +55,7 @@ def showcase():
     panels = "".join(f'''<div class="uc-panel" role="tabpanel" id="ucp-{c["key"]}" aria-labelledby="uct-{c["key"]}" style="--t:{c["t"]};--a:{c["a"]}"{"" if c["key"] == DEFAULT else " hidden"}>
 <div class="uc-copy"><h3 class="uc-name">{c["tab"]}</h3><p class="uc-lead">{c["lead"]}</p></div><div class="uc-stage"><div class="uc-dev">{screen(UC_SHOT[c["key"]][0], "(max-width: 600px) 1px, (max-width: 900px) 92vw, 1000px")}</div><div class="uc-ph">{mscreen(UC_SHOT[c["key"]][1], "(max-width: 600px) 72vw, 1px")}</div><div class="uc-fl l">{c["left"]}</div></div></div>''' for c in cases)
     return f'''<section class="fsec usecases fuc ux-sec"><div class="wrap">
-<div class="uc ux" data-uc><div class="ux-head"><p class="tagpill"><span>See it work</span></p><h2 data-words>Eight jobs from a normal clinic day.</h2></div><div class="uc-tabs-wrap"><div class="uc-tabs" role="tablist" aria-label="Arrow workflows">{tabs}</div></div>{panels}</div>
+<div class="uc ux" data-uc><div class="ux-head"><h2 data-words>Eight jobs from a normal clinic day.</h2></div><div class="uc-tabs-wrap"><div class="uc-tabs" role="tablist" aria-label="Arrow workflows">{tabs}</div></div>{panels}</div>
 
 </div></section>'''
 

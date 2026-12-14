@@ -45,6 +45,10 @@ const shots = {
   procmap:['/patients', async p => { await openPatient(p, 'procedures', '.an-sheet'); await p.evaluate(() => { const e = document.querySelector('.an-sheet'); if (e) window.scrollTo(0, window.scrollY + e.getBoundingClientRect().top - 175); }); await p.waitForTimeout(400); }],
   compare:['/patients', async p => { await openPatient(p, 'procedures', '.an-li'); const li = p.locator('.an-li', {hasText:/forehead/i}); if (await li.count()) { await li.first().click(); await p.waitForTimeout(700); } const s = p.getByRole('button', {name:'Slider'}); if (await s.count()) { await s.first().click(); await p.waitForTimeout(500); } await p.evaluate(() => { const e = [...document.querySelectorAll('.an-sh')].find(x => /Before and after/.test(x.textContent)); if (e) window.scrollTo(0, window.scrollY + e.getBoundingClientRect().top - 220); }); await p.waitForTimeout(400); }],
   procback:['/patients', async p => { await openPatient(p, 'procedures', '.an-sheet', /facet/i); await p.evaluate(() => { const e = document.querySelector('.an-sheet'); if (e) window.scrollTo(0, window.scrollY + e.getBoundingClientRect().top - 175); }); await p.waitForTimeout(400); }],
+  // Podiatry: the nail procedure on the top-of-foot map.
+  procnail:['/patients', async p => { await openPatient(p, 'procedures', '.an-sheet', /nail avulsion/i); await p.evaluate(() => { const e = document.querySelector('.an-sheet'); if (e) window.scrollTo(0, window.scrollY + e.getBoundingClientRect().top - 175); }); await p.waitForTimeout(400); }],
+  procvax:['/patients', async p => { await openPatient(p, 'procedures', '.an-sheet', /Vaccines, cat/i); await p.evaluate(() => { const e = document.querySelector('.an-sheet'); if (e) window.scrollTo(0, window.scrollY + e.getBoundingClientRect().top - 175); }); await p.waitForTimeout(400); }],
+  procivt:['/patients', async p => { await openPatient(p, 'procedures', '.an-sheet', /bevacizumab/i); await p.evaluate(() => { const e = document.querySelector('.an-sheet'); if (e) window.scrollTo(0, window.scrollY + e.getBoundingClientRect().top - 175); }); await p.waitForTimeout(400); }],
   labreview:['/results', async p => { const b = p.getByRole('button', {name:'Review'}).first(); if (await b.count()) { await b.click(); await p.waitForTimeout(900); } }],
   pets:['/patients'],
   auths:['/rcm', async p => { const b = p.getByRole('button', {name:/^Prior auth$/}).first(); if (await b.count()) { await b.click(); await p.waitForTimeout(600); if (p.viewportSize().width < 500) { await p.evaluate(() => { const e = [...document.querySelectorAll('button')].find(x => x.textContent.trim() === 'All'); if (e) window.scrollTo(0, window.scrollY + e.getBoundingClientRect().top - 190); }); await p.waitForTimeout(400); } } }],  // iPhone: start at the claim summary cards and filters
@@ -72,6 +76,12 @@ const only = process.argv[2] && process.argv[2] !== 'all' ? process.argv[2] : nu
   for (const [k,[w,h,s]] of Object.entries(sizes)) {
     if (kinds && !kinds.includes(k)) continue;
     const ctx = await b.newContext({ viewport:{width:w,height:h}, deviceScaleFactor:s, hasTouch: k==='m', isMobile: k==='m', colorScheme: DARK ? 'dark' : 'light' });
+    // Draw the app in SF Pro, as a Mac or iPhone shows it (needs SF Pro installed where this runs; SF=0 turns it off).
+    if (process.env.SF !== '0') await ctx.addInitScript(() => document.addEventListener('DOMContentLoaded', () => {
+      const s = document.createElement('style');
+      s.textContent = 'html,body,body :where(*):not(code):not(pre):not(kbd):not(.mono):not([class*="mono"]){font-family:"SF Pro","SF Pro Text",system-ui,sans-serif!important}';
+      document.head.appendChild(s);
+    }));
     const p = await ctx.newPage();
     await p.clock.setFixedTime(new Date('2026-12-03T10:00:00'));  // the demo day is Dec 3; capture it mid-morning
     for (const [name,[path,act]] of Object.entries(shots)) {

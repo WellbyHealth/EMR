@@ -124,7 +124,7 @@ export default function Visit({ params }: { params: Promise<{ id: string }> }) {
   const risk = useMemo(() => (note && base && !saved && p ? deriveRisks(specialty, note, transcript, p.meds) : []), [note, base, saved, transcript, specialty, p]);
 
   const cardsDone = useStagger(draftedAt, 4);
-  if (!appt || !p) return <div className="page"><EmptyState icon="visit" title="We couldn't find that visit" hint="It may have been cancelled, or the sample data was reset." action={<Link className="btn sm" href="/">Back to Today</Link>} /></div>;
+  if (!appt || !p) return <div className="page"><EmptyState art="calendar" title="We couldn't find that visit" hint="It may have been cancelled, or the sample data was reset." action={<Link className="btn sm" href="/">Back to Today</Link>} /></div>;
   const prov = data.providers.find((x) => x.id === appt.providerId)!;
   const vt = data.visitTypes.find((v) => v.name === appt.type) ?? data.visitTypes[0];
   const meds = p.meds.filter((m) => m !== "None");
@@ -363,13 +363,14 @@ export default function Visit({ params }: { params: Promise<{ id: string }> }) {
         <div className="ws-top">
           <div className="ws-title">
             <h1>{appt.type}{reason ? <span className="muted">: {reason}</span> : null}</h1>
-            <div className="row wrap ws-meta">
-              <span className="chip"><Icon name="today" size={14} /> {date(appt.start, { weekday: "short", month: "short", day: "numeric" })}, {time(appt.start)} to {time(end)}</span>
-              <span className="chip"><ClinicianAvatar name={prov.name} color={prov.color} size="sm" /> {prov.name}</span>
-              {appt.room && <span className="chip"><Icon name="door" size={14} /> {appt.room}</span>}
-              <span className="chip"><Icon name="dollar" size={14} /> {data.kind === "insurance" ? "Est. " : ""}{money(vt.price)}</span>
+            {/* One quiet line, like a spec sheet: when, who, where, what it bills. Only the status keeps a pill. */}
+            <p className="ws-meta">
+              <span>{date(appt.start, { weekday: "short", month: "short", day: "numeric" })}, {time(appt.start)} to {time(end)}</span>
+              <span className="row" style={{ gap: 6 }}><ClinicianAvatar name={prov.name} color={prov.color} size="sm" /> {prov.name}</span>
+              {appt.room && <span>{appt.room}</span>}
+              <span>{data.kind === "insurance" ? "Est. " : ""}{money(vt.price)}</span>
               <StatusPill s={appt.status} />
-            </div>
+            </p>
           </div>
           <div className="row wrap ws-actions">
             <span className={`pill ${pendingCosign ? "warn" : locked ? "ok" : phase === "listening" ? "bad" : "dark"}`}>{phaseLabel}</span>
@@ -381,13 +382,13 @@ export default function Visit({ params }: { params: Promise<{ id: string }> }) {
         {/* Patient strip */}
         <div className="ws-strip">
           <span className="row ws-who"><Avatar name={p.name} patient={p} /><span><span className="b">{p.name}</span> <span className="muted small">{isVet ? `${p.pet!.species}, ${p.pet!.breed}, ${p.age}y, ${p.pet!.weightLb} lb` : `${p.age}${p.sex}`}</span></span></span>
-          {p.allergies.length ? p.allergies.map((a) => <span key={a} className="pill bad"><Icon name="alert" size={13} /> {a}</span>) : <span className="pill ok"><Icon name="shield" size={13} /> No known allergies</span>}
+          {/* Only what needs attention gets color: allergies and a balance owed. The rest is plain text. */}
+          {p.allergies.length ? p.allergies.map((a) => <span key={a} className="pill bad"><Icon name="alert" size={13} /> {a}</span>) : <span className="small muted">No known allergies</span>}
           <DirectiveChips p={p} />
-          {p.tags.filter((t) => t !== "New").map((t) => <span key={t} className="pill notec"><Icon name="tag" size={13} /> {t}</span>)}
           <span className="grow" />
           <span className="small muted ws-contact">{isVet ? `Owner ${p.pet!.owner} · ` : ""}{p.phone}</span>
-          <span className={`pill ${p.balance > 0 ? "bad" : "ok"}`}><Icon name="card" size={13} /> {p.balance > 0 ? `Owes ${money(p.balance, true)}` : "No balance"}</span>
-          <span className="pill med"><Icon name="shield" size={13} /> {p.membership ?? <PayerMark payer={p.payer} size={12} />}</span>
+          {p.balance > 0 && <span className="pill bad"><Icon name="card" size={13} /> Owes {money(p.balance, true)}</span>}
+          <span className="small muted ws-plan">{p.membership ?? <PayerMark payer={p.payer} size={12} />}</span>
         </div>
       </header>
 
@@ -500,7 +501,7 @@ export default function Visit({ params }: { params: Promise<{ id: string }> }) {
                           const st = obsOk[o.key];
                           return (
                             <tr key={o.key} className={st === true ? "yes" : st === false ? "off" : ""}>
-                              <th scope="row" className="small" style={{ fontWeight: 400, border: 0, padding: "7px 8px 7px 0", color: "var(--ink)" }}>{o.label}</th>
+                              <th scope="row" className="small" style={{ fontWeight: 400, padding: "7px 8px 7px 0", color: "var(--ink)" }}>{o.label}</th>
                               <td className="num"><b className="v hv-t">{o.value}</b>{o.unit && <span className="u">{o.unit}</span>}</td>
                               <td>{t.pts.length > 1 ? <Sparkline pts={t.pts} w={76} h={24} tone={t.tone === "bad" ? "warn" : t.tone === "good" ? "ok" : "brand"} /> : <span className="tiny muted">First</span>}</td>
                               <td className="num"><span className={`dl ${t.tone}`}>{t.change}</span></td>
@@ -772,9 +773,9 @@ function Status({ left, working }: { left: number; working?: boolean }) {
 }
 
 // Sample fee schedule for the charge table: common CPT codes at typical commercial rates; the visit code uses the visit's price.
-const FEES: Record<string, number> = { "36415": 12, "80053": 28, "80061": 32, "82043": 18, "82570": 14, "83036": 24, "84443": 38, "85025": 18, "82607": 36, "93000": 42, "90471": 28, "90686": 42, "G0439": 175, "99396": 245, "99397": 260 };
+const FEES: Record<string, number> = { "36415": 12, "80053": 28, "80061": 32, "82043": 18, "82570": 14, "83036": 24, "84443": 38, "85025": 18, "82607": 36, "93000": 42, "90471": 28, "90686": 42, "G0439": 175, "99396": 245, "99397": 260, "11042": 128, "11721": 52, "11055": 48 };
 function feeFor(code: string, visitPrice: number): number | null {
-  const c = code.split(" ")[0];
+  const c = code.split(" ")[0].replace(/-(Q[789]|59|XS)$/, "");
   if (/^992\d\d/.test(c)) return visitPrice;
   return FEES[c] ?? null;
 }

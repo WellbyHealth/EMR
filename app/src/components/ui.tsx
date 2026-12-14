@@ -159,7 +159,8 @@ export function LiveTag({ live }: { live: boolean | null }) {
 
 /** One empty-state pattern for every list: what is (not) here, why, and the next step. */
 // Spot art for the empty states people see most (FLORA, soft clay in Arrow's periwinkle and lavender): public/spots/<art>.webp.
-export type SpotArt = "caught-up" | "inbox" | "notes" | "care" | "send" | "search" | "error" | "lab";
+export type SpotArt = "caught-up" | "inbox" | "notes" | "care" | "send" | "search" | "error" | "lab"
+  | "calendar" | "pill" | "box" | "syringe" | "surgery" | "or-open" | "coins" | "shield";
 export function EmptyState({ icon, art, title, hint, action }: { icon?: string; art?: SpotArt; title: string; hint?: string; action?: React.ReactNode }) {
   return (
     <div className={`empty-state ${art ? "has-art" : ""}`}>

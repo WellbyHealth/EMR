@@ -150,7 +150,7 @@ export default function Referrals() {
           )}
           <div className="card">
             <div className="ch"><h2>Open <span className="muted">{openOut}</span></h2></div>
-            {openOut === 0 ? <EmptyState icon="check" title="No open referrals" /> : <div className="list">{out.filter((r) => r.status !== "closed").map(refRow)}</div>}
+            {openOut === 0 ? <EmptyState art="caught-up" title="No open referrals" /> : <div className="list">{out.filter((r) => r.status !== "closed").map(refRow)}</div>}
           </div>
           {out.some((r) => r.status === "closed") && <div className="card"><div className="ch"><h2>Closed</h2></div><div className="list">{out.filter((r) => r.status === "closed").map(refRow)}</div></div>}
         </>
@@ -158,7 +158,7 @@ export default function Referrals() {
 
       {tab === "in" && (
         <div className="card">
-          {inc.length === 0 ? <EmptyState icon="inbox" title="No referrals in" hint="Referrals sent to you by fax show up here." /> : <div className="list">{inc.map(refRow)}</div>}
+          {inc.length === 0 ? <EmptyState art="inbox" title="No referrals in" hint="Referrals sent to you by fax show up here." /> : <div className="list">{inc.map(refRow)}</div>}
         </div>
       )}
 

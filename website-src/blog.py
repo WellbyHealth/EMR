@@ -15,7 +15,7 @@ desc="McKinsey calls the AI operating system a company's second brain. What that
 date="2026-12-08", updated="2026-12-08", tag="Clinical AI", image="hero", minutes=8,
 related=["ai-assistant", "ehr", "finance"],
 body=f"""
-<p>In October 2026, McKinsey published <a href="{MCK}" rel="noopener">The AI operating system: A new way for CEOs to run the enterprise</a>. Its argument is simple. Most large companies now use AI, but few are getting real value from it, and the ones that do have stopped adding AI tools and started building one layer that knows the whole business. McKinsey calls that layer an AI operating system, and describes it as a "second brain" for the enterprise.</p>
+<p>In October 2026, McKinsey published <a href="{MCK}" rel="noopener">The AI operating system: A new way for CEOs to run the enterprise</a>. Its argument is simple. Most large companies now use AI, but few are getting measurable value from it, and the ones that do have stopped adding AI tools and started building one layer that knows the whole business. McKinsey calls that layer an AI operating system, and describes it as a "second brain" for the enterprise.</p>
 <p>The article is written for the CEOs of insurers, banks and manufacturers. But the idea fits a medical practice surprisingly well, maybe better, because a practice's knowledge is already scattered across so many places. This post explains what an AI operating system is, what it would mean for a practice, and how to tell whether you have one.</p>
 
 <h2>The short answer</h2>
@@ -133,7 +133,7 @@ body=f"""
 </ol>
 
 <h2>How Arrow approaches it</h2>
-<p>Arrow is one system in place of the EHR, AI scribe, phone system, scheduling, billing, patient texting and the owner's finance tools. Because they share one patient record, Arrow's AI works across all of them: the scribe's codes reach the claim, the AI receptionist books into the real schedule, and Anna, Arrow's AI assistant, can answer questions that cross the chart and the money. Every workspace comes with a signed BAA, and pricing is $249 per clinician per month. See <a href="/replace-your-stack">what Arrow replaces</a>, or read the first post in this series, <a href="/blog/what-an-ai-operating-system-means-for-a-medical-clinic">what an AI operating system means for a medical practice</a>.</p>
+<p>Arrow is one system in place of the EHR, AI scribe, phone system, scheduling, billing, patient texting and the owner's finance tools. Because they share one patient record, Arrow's AI works across all of them: the scribe's codes reach the claim, the AI receptionist books into the schedule, and Anna, Arrow's AI assistant, can answer questions that cross the chart and the money. Every workspace comes with a signed BAA, and pricing is $249 per clinician per month. See <a href="/replace-your-stack">what Arrow replaces</a>, or read the first post in this series, <a href="/blog/what-an-ai-operating-system-means-for-a-medical-clinic">what an AI operating system means for a medical practice</a>.</p>
 
 <h2>Frequently asked questions</h2>
 <div class="faq">
@@ -271,7 +271,7 @@ body=f"""
 </ol>
 
 <h2>How Arrow approaches it</h2>
-<p>Arrow was built clinician-first. The AI scribe drafts the note in your template, and the clinician reviews and signs it. Code suggestions on claims come with the reasoning shown, and every denial gets a drafted appeal for staff to review. The AI receptionist books into your real schedule using the visit types and rules you set up with us, and routes urgent questions to your team. Anna, Arrow's AI assistant, only sees what each team member is allowed to see, and every question and action is logged for review.</p>
+<p>Arrow was built clinician-first. The AI scribe drafts the note in your template, and the clinician reviews and signs it. Code suggestions on claims come with the reasoning shown, and every denial gets a drafted appeal for staff to review. The AI receptionist books into your schedule using the visit types and rules you set up with us, and routes urgent questions to your team. Anna, Arrow's AI assistant, only sees what each team member is allowed to see, and every question and action is logged for review.</p>
 <p>Because all of it runs on one patient record, the guardrails are written once and followed everywhere. Read more about <a href="/platform/ehr">the AI EHR and scribe</a> and <a href="/platform/ai-assistant">the AI assistant</a>, or start the series with <a href="/blog/what-an-ai-operating-system-means-for-a-medical-clinic">what an AI operating system means for a medical practice</a>.</p>
 
 <h2>Frequently asked questions</h2>
@@ -509,7 +509,7 @@ body="""
 </ol>
 
 <h2>What "under one roof" should mean</h2>
-<p>Many vendors call themselves all-in-one when they've bundled separate products behind one invoice. A real single platform has a few properties you can test in a demo:</p>
+<p>Many vendors call themselves all-in-one when they've bundled separate products behind one invoice. A true single platform has a few properties you can test in a demo:</p>
 <ul>
 <li>One patient record that every part of the product reads and writes.</li>
 <li>One login and one permission model for the whole team.</li>
@@ -750,7 +750,7 @@ desc="AI voice agents, chat agents and patients' own AI assistants are starting 
 date="2026-11-30", updated="2026-12-02", tag="Clinical AI", image="hero", minutes=7,
 related=["ai-assistant", "crm"],
 body="""
-<p>For most practices, scheduling still means phones. Patients call, wait on hold, leave voicemails and play phone tag with the front desk. Online booking helped, but only for the simplest visits. A new approach, agentic scheduling, uses AI agents that can hold a real conversation, understand your scheduling rules and book the right visit on their own.</p>
+<p>For most practices, scheduling still means phones. Patients call, wait on hold, leave voicemails and play phone tag with the front desk. Online booking helped, but only for the simplest visits. A new approach, agentic scheduling, uses AI agents that can hold a natural conversation, understand your scheduling rules and book the right visit on their own.</p>
 
 <h2>What agentic scheduling means</h2>
 <p>"Agentic" means the AI doesn't just answer questions. It takes actions within limits you set. In scheduling, that means three kinds of agents:</p>
@@ -1191,7 +1191,7 @@ body="""
 </ul>
 
 <h2>One balance, one place</h2>
-<p>Collections get easier when the front desk, the biller and the patient all see the same balance. Arrow AI keeps claims, patient balances, payment links, cards on file and payment plans on one patient record, and balance reminders go out by text from the same inbox your team already uses. See the <a href="/platform/rcm">revenue cycle</a> and the <a href="/platform/crm">patient CRM</a>.</p>
+<p>Collections get easier when the front desk, the biller and the patient all see the same balance. Arrow AI keeps claims, patient balances, payment links and cards on file on one patient record, and balance reminders go out by text from the same inbox your team already uses. See the <a href="/platform/rcm">revenue cycle</a> and the <a href="/platform/crm">patient CRM</a>.</p>
 <p class="small muted">This article is general information, not legal or financial advice. Check federal and state rules, and your payer contracts, before changing billing or collection policies.</p>
 """),
 
@@ -1248,3 +1248,7 @@ body="""
 # Dec 9 batch: eligibility, A/R, scribes, AI receptionist, missed calls, reviews, overhead, credentialing
 from blog_dec9 import POSTS as _DEC9
 POSTS += _DEC9
+
+# Dec 14 batch: surgical practices and surgery centers
+from blog_surgery import POSTS as _SURG
+POSTS += _SURG

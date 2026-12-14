@@ -56,7 +56,7 @@ SI = {
     "dollar": '<path d="M8 1.5v13M11 4.6C10.4 3.6 9.3 3 8 3 6.2 3 5 3.9 5 5.3 5 8.5 11 7 11 10.4 11 11.9 9.7 13 8 13c-1.4 0-2.6-.6-3.2-1.7"/>',
     "cal": '<rect x="2" y="3" width="12" height="11" rx="1.5"/><path d="M2 6.5h12M5 1.5v3M11 1.5v3"/>',
     "vm": '<circle cx="4.5" cy="9" r="2.5"/><circle cx="11.5" cy="9" r="2.5"/><path d="M4.5 11.5h7"/>',
-    "spark": '<path d="M8 1.5l1.5 4.6 4.9 1.9-4.9 1.9L8 14.5l-1.5-4.6L1.6 8l4.9-1.9z"/>',
+    "spark": '<path d="M3 13.5 8 2.5l5 11"/>',
     "list": '<path d="M6 4h8M6 8h8M6 12h5"/><path d="M2.5 4h.01M2.5 8h.01M2.5 12h.01"/>',
     "pct": '<path d="M12.5 3.5l-9 9"/><circle cx="4.5" cy="4.5" r="1.8"/><circle cx="11.5" cy="11.5" r="1.8"/>',
     "flask": '<path d="M6 1.5h4M6.5 1.5V6l-4 6.5a1.3 1.3 0 0 0 1.1 2h8.8a1.3 1.3 0 0 0 1.1-2L9.5 6V1.5"/>',
@@ -297,7 +297,7 @@ def open_panel():
             f'<span class="op-n">{tag("4 on", "ok", "check")}</span></div><ul>{rows}</ul></div></div>')
 
 def newway(pg):
-    h = ('<div class="lp-head"><p class="eyebrow">The new way</p><h2>Meet Arrow AI. We started with the chart and built the practice around it. '
+    h = ('<div class="lp-head"><h2>Meet Arrow AI. We started with the chart and built the practice around it. '
          '<span class="mute">CRM, EHR and revenue cycle on one record, from the first call to the final payment.</span></h2></div>')
     flex = ('<div class="lp-head split lp-open"><h2>And open by design.</h2>'
             '<p class="lp-osub">Arrow is built API-first, so the tools your practice already uses can connect to the same patient record. '
@@ -437,7 +437,7 @@ def chart():
 
 def proof():
     return ('<section class="lp lp-vel" data-nav-dark><div class="frame">'
-            '<div class="lp-head roomy"><p class="eyebrow">Owner view</p><h2>Know where the practice stands before the month ends. '
+            '<div class="lp-head roomy"><h2>Know where the practice stands before the month ends. '
             '<span class="mute">Every visit, claim and bill lands on the same ledger, so the numbers are current.</span></h2></div>'
             f'<div class="lp-vcell">{chart()}</div><p class="lp-cta"><a class="lbtn ol" href="/demo">Book a demo{ARROW}</a></p></div></section>')
 
@@ -459,11 +459,11 @@ def close_src(a, w):
         return f"{CLOSE_REMOTE[a]}?tr=w-{w},f-webp,q-80"
     return f"/img/land/{a}-{w}.webp"
 
-def close(h="Run tomorrow's clinic day on Arrow.", a=CLOSE_ART):
+def close(h="Run tomorrow's clinic day on Arrow.", a=CLOSE_ART, quiet_trial=False):
     # Fernand-style closing band: centred two-tone head, two buttons, a painted golden-hour landscape fading up from white.
     src = lambda w: close_src(a, w)
     return f'''<section class="lp lp-close"><div class="frame"><h2>{E(h)}</h2>
-<p class="lc-btns"><a class="fb fb-dark" href="/demo">Book a demo{ARROW}</a><a class="fb fb-white" href="/trial">Start 14-day free trial</a></p></div>
+<p class="lc-btns"><a class="fb fb-dark" href="/demo">Book a demo{ARROW}</a>{'<a class="hq-link hq-quiet" href="/trial">or start a free trial</a>' if quiet_trial else '<a class="fb fb-white" href="/trial">Start 14-day free trial</a>'}</p></div>
 <div class="lc-art" aria-hidden="true"><img src="{src(1200)}" srcset="{src(1200)} 1200w, {src(2400)} 2400w, {src(3168)} 3168w" sizes="100vw" width="3168" height="1344" alt="" loading="lazy" decoding="async"></div></section>'''
 
 def faq(items):
@@ -508,9 +508,16 @@ def home(pgrid, mess_html, n_spec, faq_html="", stack_html=""):
     # Dec 10, Yaniv: "move the see our hub thing to other pages that it's relevant on". Explore the hubs now lives on
     # /platform (under the six hubs diagram) and /features (under the hero), not on the home page.
     # Dec 9 (night), Yaniv: "Questions, move to bottom". The FAQ is the last section before the closing call to action.
-    return (hp.hero() + stack_html + hp.shared_day() + calls(pick=HOME_PICK, lang=True, one=True)
-            + built_with() + f'<section class="lp lp-fp"><div class="frame">{fp_section(sec="fp")}</div></section>'
-            + oldway(mess_html) + (faq(faq_html) if faq_html else "") + close(a="santamonica"))
+    # Dec 11, Yaniv ("push all" on the August Health review; no proof section until there is traction): the 40-tool list
+    # leaves the home page (it stays on /platform and /features), Book a demo is the one button, and a founder line
+    # (homeparts.FOUNDER_LINE, hidden until set) sits just above the close.
+    # Dec 14, Yaniv: the hero is just the app window, zooming in to the film and then turning into the four sections
+    # (EMR, RCM, CRM, Practice Ops & Finance) to scroll through the whole platform (hp.platform_hero). The chart, the
+    # claim and the conversation (stack_html) leaves the home page, since the four sections now cover it. Emily's visit
+    # moves down to be the last section before the questions.
+    return (hp.platform_hero() + calls(pick=HOME_PICK, lang=True, one=True)
+            + built_with() + oldway(mess_html) + hp.shared_day() + (faq(faq_html) if faq_html else "") + hp.founder_band()
+            + close(a="santamonica", quiet_trial=True))
 
 # Home "feature by feature": one feature from each product, each swapping in the real app screen for it.
 TOUR = [("Ambient AI scribe", "Listens with consent and drafts the note in your template, with codes suggested and orders queued for you to sign.", "visit"),
@@ -524,7 +531,7 @@ TOUR = [("Ambient AI scribe", "Listens with consent and drafts the note in your 
 def tour():
     from devices import screen
     import fsections as fs
-    head = ('<div class="lp-head split tour-head"><div><p class="eyebrow">See it in the app</p><h2>Arrow, feature by feature. '
+    head = ('<div class="lp-head split tour-head"><div><h2>Arrow, feature by feature. '
             '<span class="mute">From the first call to the deposit, on one patient record.</span></h2></div>'
             f'<a class="fb fb-white" href="/platform">Explore the platform{ARROW}</a></div>')
     ex = fs.explorer([(E(n), E(d), sh) for n, d, sh in TOUR], screen, "Arrow features")
@@ -585,7 +592,7 @@ def lhero(top=True):
 
 def newgrid(pg):
     from pgrid import pgrid as grid, pgroups
-    h = ('<div class="lp-head"><p class="eyebrow">The new way</p><h2>Meet Arrow AI. <span class="mute">The one system that replaces the stack: the chart, the patient inbox, the agents and the billing on one record.</span></h2></div>')
+    h = ('<div class="lp-head"><h2>Meet Arrow AI. <span class="mute">The one system that replaces the stack: the chart, the patient inbox, the agents and the billing on one record.</span></h2></div>')
     if pg == "cards":  # the four cards with their feature lists, now on /platform
         return f'<section class="lp lp-new lp-new-fit"><div class="frame">{pgroups(head=h)}</div></section>'
     return f'<section class="lp lp-new lp-new-grid"><div class="frame">{grid(head=h, sec="pgrid-sec lp-pgrid")}</div></section>'
@@ -622,8 +629,8 @@ def integrate():
         return f'<svg class="ig-wire ig-w{side}" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">{d}</svg>'
     core = (f'<div class="ig-core">{icon_svg("ig-mk")}<b>Arrow</b><span>One patient record</span>'
             '<ul class="ig-rings"><li>EHR</li><li>RCM</li><li>CRM</li></ul></div>')
-    return (f'<section class="ig" data-ig><div class="ig-w"><div class="ig-head"><p class="eyebrow">Everything in one system</p>'
-            '<h2>Six hubs. <span class="mute">One record.</span></h2>'
+    return (f'<section class="ig" data-ig><div class="ig-w"><div class="ig-head">'
+            '<h2>Six hubs, <span class="mute">one record.</span></h2>'
             '<p class="ig-sub">Each part of the practice gets its own hub in the same app. AI takes on the admin in every one of them, and clinicians keep the clinical decisions.</p></div>'
             f'<div class="ig-stage"><ul class="ig-col ig-l" aria-label="Hubs">{left}</ul>{wires("l")}{core}{wires("r")}'
             f'<ul class="ig-col ig-r" aria-label="More hubs">{right}</ul></div>'

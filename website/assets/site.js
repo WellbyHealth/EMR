@@ -6,6 +6,22 @@
   } catch {}
 })();
 window.ARIYA_ATTR = () => { let a = {}; try { a = JSON.parse(sessionStorage.getItem('ariya_attr') || '{}'); } catch {} return { ...a, page: location.pathname }; };
+// Analytics (PostHog, loaded by /api/ph). arrowTrack queues events until PostHog is ready; arrowLead marks a form
+// that went through and ties the visitor's earlier visits to the email they gave. Only these fields are sent.
+window.arrowTrack = (ev, props) => { try { const ph = window.posthog; if (ph && ph.capture) ph.capture(ev, props); else (window.__phq = window.__phq || []).push([ev, props]); } catch {} };
+window.arrowLead = (form, d) => {
+  try { if (d.email && window.posthog && posthog.identify) posthog.identify(d.email.trim().toLowerCase(), { email: d.email.trim(), name: d.name || undefined, practice: d.practice || undefined }); } catch {}
+  arrowTrack(d.type === 'trial' ? 'trial_signup_submitted' : 'demo_requested', { form, specialty: d.specialty || undefined, providers: d.providers || undefined, current_software: d.current || undefined, callback: d.callback ? true : undefined, site: d.site || undefined, utm_source: d.utm_source || undefined, utm_campaign: d.utm_campaign || undefined, landing: d.landing || undefined });
+};
+// Play buttons: the product tour film, sample calls and walkthrough players.
+document.addEventListener('click', e => {
+  const b = e.target.closest && e.target.closest('[data-pt-play],[data-hv-play],.cs-play,.ac-play,.player button,.hf-pp');
+  if (!b) return;
+  const kind = b.matches('[data-pt-play],[data-hv-play]') ? 'product_tour' : b.matches('.cs-play,.ac-play') ? 'sample_call' : b.matches('.hf-pp') ? 'hero_film' : 'walkthrough';
+  const label = (b.getAttribute('data-lbl') || b.getAttribute('aria-label') || b.textContent || '').trim().slice(0, 120);
+  if (/^(pause|resume)/i.test(label)) return;
+  arrowTrack('media_played', { kind, label });
+}, true);
 const alertBox = (form, text) => { let p = form.querySelector('.form-err'); if (!p) { p = document.createElement('p'); p.className = 'form-err small'; p.setAttribute('role', 'alert'); p.style.color = 'var(--bad)'; form.append(p); } p.textContent = text; };
 {
   // mega menus
@@ -97,6 +113,7 @@ const alertBox = (form, text) => { let p = form.querySelector('.form-err'); if (
       const btn = bf.querySelector('[type=submit]'); btn.disabled = true; btn.textContent = 'Sending…';
       try { const r = await fetch('/api/lead', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(data) }); if (!r.ok) throw 0; }
       catch { btn.disabled = false; btn.textContent = 'Book my walkthrough'; msg.hidden = false; msg.textContent = 'Something went wrong. Please try again, or email us.'; return; }
+      arrowLead('demo_page', { ...data, callback });
       bf.hidden = true;
       const ok = document.getElementById('book-ok'); ok.hidden = false;
       ok.querySelector('[data-when]').textContent = callback ? 'a call back' : `${pickDay} at ${pickTime}`;
@@ -111,6 +128,7 @@ const alertBox = (form, text) => { let p = form.querySelector('.form-err'); if (
     const btn = tf.querySelector('[type=submit]'); btn.disabled = true;
     try { const r = await fetch('/api/lead', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(data) }); if (!r.ok) throw 0; }
     catch { btn.disabled = false; alertBox(tf, 'Something went wrong. Please check your email and try again.'); return; }
+    arrowLead('trial_page', data);
     tf.hidden = true; const ok = document.getElementById('trial-ok'); ok.hidden = false; ok.querySelector('[data-who]').textContent = data.email || ''; ok.setAttribute('tabindex', '-1'); ok.focus();
   });
   // pricing estimator
@@ -234,25 +252,6 @@ const alertBox = (form, text) => { let p = form.querySelector('.form-err'); if (
   });
 }
 
-// Calm reveal: sections fade, lift 8px and un-blur once as they enter. Siblings stagger by 90ms.
-(() => {
-  if (!('IntersectionObserver' in window)) return;
-  const sel = '.hero-devs,.shead,.fcard,.f3-card,.ch-card,.fshot,.fx-card,.why .pitch,.fsec h2,.feat,.bx,.wcard,.offer,.catcard,.spec,.plan,.step,.ctaband,.lay,.uc-stage,.ctable,.pcard-b,.story';
-  const els = [...document.querySelectorAll(sel)].filter(el => !el.closest('.mega,.hdr'));
-  if (!els.length) return;
-  document.documentElement.classList.add('js');
-  els.forEach(el => el.classList.add('rv'));
-  const io = new IntersectionObserver(es => {
-    es.filter(e => e.isIntersecting).forEach(e => {
-      const el = e.target, sibs = [...el.parentElement.children].filter(c => c.classList.contains('rv'));
-      el.style.transitionDelay = Math.min(sibs.indexOf(el), 5) * 90 + 'ms';
-      el.classList.add('in'); io.unobserve(el);
-    });
-  }, { rootMargin: '0px 0px -8% 0px' });
-  els.forEach(el => io.observe(el));
-  setTimeout(() => els.forEach(el => el.classList.add('in')), 4000); // never leave content hidden
-})();
-
 // Header turns white once the page scrolls; channel rail arrows.
 (() => {
   const h = document.querySelector('.hdr');
@@ -349,12 +348,10 @@ document.querySelectorAll('[data-pgrid]').forEach(g => {
   g.addEventListener('focusout', () => { delete g.dataset.hl; });
 });
 
-// headlines that blur in word by word when they enter the screen
+// headlines split into words (kept static)
 (() => {
   const els = document.querySelectorAll('[data-words]');
-  if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) { els.forEach(e => e.classList.add('in')); return; }
-  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .3 });
-  els.forEach(e => io.observe(e));
+  els.forEach(e => e.classList.add('in')); // shown as-is: no blur-in on scroll
 })();
 
 // scroll sequence: one product scene turns into the next as the page scrolls
@@ -1385,10 +1382,10 @@ function arrowWatch(a, from, live, giveUp){
     n=btns.length,cur=-2,on=false,raf=0,step=0,warm={},live=false,picked=false,
     // The film (Dec 11): the product tour plays in the window first. zs is the scroll spent zooming into it (wide screens).
     film=st.querySelector('[data-hv]'),vid=film&&film.querySelector('video'),playBtn=film&&film.querySelector('[data-hv-play]'),win=st.querySelector('.hm-win'),
-    zs=0,loud=false,filmVis=!!film,seen=false,rm=window.matchMedia?matchMedia('(prefers-reduced-motion: reduce)'):{matches:false};
+    zs=0,zt=null,zl=-1,loud=false,filmVis=!!film,seen=false,rm=window.matchMedia?matchMedia('(prefers-reduced-motion: reduce)'):{matches:false};
   function vplay(){if(!vid)return;var p=vid.play();if(p&&p.catch)p.catch(function(){});}
-  // Muted autoplay only while the film shows, is on screen and motion is allowed; never while someone is listening.
-  function vsync(){if(!vid||loud)return;if(filmVis&&seen&&!rm.matches)vplay();else vid.pause();}
+  // The film stays still on its poster until someone presses Play; it only ever plays with sound.
+  function vsync(){if(!vid||loud)return;vid.pause();}
   function setFilm(v){v=!!film&&(v||loud);if(v===filmVis)return;filmVis=v;film.classList.toggle('on',v);st.classList.toggle('hm-film',v);if(v)show(-1);else{if(cur<0)show(0);if(!on)setLive(true);}vsync();}
   // The portrait hands off to the iPhone once the tour starts (wide screens; CSS only shows the portrait above 1100px).
   function setLive(v){if(v===live)return;live=v;hm.classList.toggle('hm-live',v);}
@@ -1400,7 +1397,7 @@ function arrowWatch(a, from, live, giveUp){
   // z: the page's CSS zoom (html is zoomed on very wide screens), so layout px and on-screen px can be told apart.
   function zoom(){var r=hm.getBoundingClientRect().width,w=hm.offsetWidth;return w>0&&ok(r)&&r>0?r/w:1;}
   function hdrH(){return hdr?hdr.getBoundingClientRect().height:72;}
-  function off(){on=false;zs=0;root.classList.remove('hmj');['--hh','--step','--hdr','--fill','--ww','--wh','--lift','--zsp','--za','--zx','--zy','--zk'].forEach(function(k){st.style.removeProperty(k);});}
+  function off(){on=false;copy.style.visibility='';zs=0;root.classList.remove('hmj');['--hh','--step','--hdr','--fill','--ww','--wh','--lift','--zsp','--za','--zx','--zy','--zk'].forEach(function(k){st.style.removeProperty(k);});}
   function measure(){try{
     var wide=innerWidth>900&&innerHeight>500&&innerWidth>innerHeight*1.15&&!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
     if(!wide){off();return;}
@@ -1418,25 +1415,37 @@ function arrowWatch(a, from, live, giveUp){
     // The zoom into the film: measured with the window at rest, it scales about its centre until it fills the screen
     // (all of the video stays in view) and moves to the middle of the pinned box.
     if(film){zs=Math.round(fill*1.5);st.style.setProperty('--zsp',zs+'px');st.style.setProperty('--za',0);
-      var wr=win.getBoundingClientRect(),hr=hm.getBoundingClientRect(),k=Math.min(innerWidth/wr.width,(fill-24)*z/wr.height);
-      if(ok(k)&&k>1){st.style.setProperty('--zk',k.toFixed(4));
-        st.style.setProperty('--zx',Math.round((hr.left+hr.width/2-(wr.left+wr.width/2))/z)+'px');
-        st.style.setProperty('--zy',Math.round((hr.top+hr.height/2-(wr.top+wr.height/2))/z)+'px');}else zs=0;}
+      // Dec 11, Yaniv: "the motions are kind of bouncing around". The zoom now lands straight in the tour's own layout:
+      // targets are measured for both layouts (portrait beside the window, and the tour's wider window), and the layout
+      // swaps while the film fills the screen, so nothing grows or shrinks again after the zoom settles.
+      var was=live;hm.classList.add('hm-nt');
+      zt=[false,true].map(function(L){hm.classList.toggle('hm-live',L);
+        var wr=win.getBoundingClientRect(),hr=hm.getBoundingClientRect(),k=Math.min(innerWidth/wr.width,(fill-24)*z/wr.height);
+        return {k:k,w:wr.width,x:Math.round((hr.left+hr.width/2-(wr.left+wr.width/2))/z),y:Math.round((hr.top+hr.height/2-(wr.top+wr.height/2))/z)};});
+      // Same size on screen at full zoom in both layouts, so the swap can't be seen.
+      var fw=Math.min(zt[0].k*zt[0].w,zt[1].k*zt[1].w);zt.forEach(function(t){t.k=fw/t.w;});
+      hm.classList.toggle('hm-live',was);void hm.offsetWidth;hm.classList.remove('hm-nt');zl=-1;
+      if(!zt.every(function(t){return ok(t.k)&&t.k>1&&ok(t.x)&&ok(t.y);}))zs=0;}
     tick();}catch(e){off();}}
+  // Apply one layout's zoom target; swapped while the window covers the screen, so without transitions.
+  function zset(L,still){if(L===zl)return;zl=L;if(still)hm.classList.add('hm-nt');setLive(!!L);var t=zt[L];
+    st.style.setProperty('--zk',t.k.toFixed(4));st.style.setProperty('--zx',t.x+'px');st.style.setProperty('--zy',t.y+'px');
+    if(still){void hm.offsetWidth;requestAnimationFrame(function(){hm.classList.remove('hm-nt');});}}
   function tick(){raf=0;if(!on)return;try{var z=zoom(),d=(hdrH()-st.getBoundingClientRect().top)/z;
     if(d<-step*.5)picked=false;
     // Film phase: up over the first 35% of the zoom span, full screen to 65%, back down by the end.
-    var f=zs?Math.max(0,Math.min(1,d/zs)):1,a=f<.35?f/.35:(f<.65?1:(1-f)/.35);a=Math.max(0,Math.min(1,a));a=a<.5?4*a*a*a:1-Math.pow(-2*a+2,3)/2;
-    st.style.setProperty('--za',(picked&&!loud?0:a).toFixed(4));
+    var f=zs?Math.max(0,Math.min(1,d/zs)):1,a=f<.35?f/.35:(f<.65?1:(1-f)/.35);a=Math.max(0,Math.min(1,a));a=.5-.5*Math.cos(Math.PI*a);
+    var za=picked&&!loud?0:a;st.style.setProperty('--za',za.toFixed(4));
+    if(zs)zset(picked||f>=.5?1:0,za>.98);
     setFilm(loud||(!picked&&d<zs));
     if(!filmVis){var i=Math.floor((d-zs)/step+.35);if(!ok(i))i=0;show(Math.max(0,Math.min(n-1,i)));}
-    setLive(!filmVis&&(picked||d-zs>step*.15));}catch(e){off();}}
+    if(!zs)setLive(!filmVis&&(picked||d-zs>step*.15));}catch(e){off();}}
   btns.forEach(function(b,j){b.addEventListener('click',function(){
     if(loud){loud=false;vid.pause();quiet();}
     if(on){var z=zoom(),y=scrollY+st.getBoundingClientRect().top-hdrH()+(zs+j*step+2)*z;
       scrollTo({top:y,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});}
     picked=true;setFilm(false);setLive(true);show(j);});});
-  function quiet(){if(!vid)return;vid.controls=false;vid.muted=true;vid.loop=true;film.classList.remove('hm-loud');}
+  function quiet(){if(!vid)return;vid.pause();try{vid.currentTime=0;}catch(e){}vid.controls=false;vid.muted=true;vid.loop=true;film.classList.remove('hm-loud');}
   if(film){
     if('IntersectionObserver' in window)new IntersectionObserver(function(es){seen=es[0].isIntersecting;vsync();},{threshold:.2}).observe(win);else{seen=true;vsync();}
     playBtn.addEventListener('click',function(){
@@ -1520,3 +1529,78 @@ function arrowWatch(a, from, live, giveUp){
     lis.forEach(function(li){var ok=!v||norm(li.textContent).indexOf(v)>-1;li.hidden=!ok;if(ok)n++;});none.hidden=n>0;});
 })();
 
+
+// Home platform tour (homeparts.platform_hero, Dec 14). Wide screens with motion allowed: the section pins under the
+// header; the first stretch of scroll blurs the headline away while the window rises and grows to fill the screen, the
+// next holds it on the film's poster with the Play button, and the rest steps through every screen of the four sections.
+// Anywhere else nothing moves on its own: the film shows first and the sections switch on tap.
+(function(){var sec=document.querySelector('[data-pt]');if(!sec)return;
+  var pin=sec.querySelector('.pt-pin'),copy=sec.querySelector('.pt-copy'),dev=sec.querySelector('.pt-dev'),win=sec.querySelector('.pt-win'),
+    nav=sec.querySelector('.pt-nav'),caps=sec.querySelector('.pt-caps'),desc=sec.querySelector('.pt-desc'),
+    seg=sec.querySelector('.pt-seg'),knob=sec.querySelector('.pt-seg-k'),
+    segs=[].slice.call(sec.querySelectorAll('.pt-seg-b')),cs=[].slice.call(sec.querySelectorAll('.pt-c')),
+    scs=[].slice.call(sec.querySelectorAll('.pt-s')),phs=[].slice.call(sec.querySelectorAll('.pt-m')),
+    film=sec.querySelector('[data-pt-film]'),vid=film.querySelector('video'),play=film.querySelector('[data-pt-play]'),
+    hdr=document.querySelector('.hdr'),rm=window.matchMedia?matchMedia('(prefers-reduced-motion: reduce)'):{matches:false},
+    n=scs.length,cur=-2,on=false,raf=0,H=0,Z=0,T0=0,S=0,D0=0,loud=false,warm={};
+  function ok(x){return typeof x==='number'&&isFinite(x);}
+  function hdrH(){return hdr?hdr.getBoundingClientRect().height:64;}
+  function warmUp(i){if(i<0||i>=n||warm[i])return;warm[i]=1;[scs[i],phs[i+1]].forEach(function(el){var im=el&&el.querySelector('img');if(im&&im.loading==='lazy')im.loading='eager';});}
+  function knobTo(b){if(!b){seg.classList.remove('has');return;}seg.classList.add('has');knob.style.setProperty('--kx',b.offsetLeft-3+'px');knob.style.setProperty('--kw',b.offsetWidth+'px');}
+  // i = -1 shows the film; 0..n-1 a screen
+  function show(i){if(i===cur)return;cur=i;var s=i<0?-1:+cs[i].dataset.sec;
+    film.classList.toggle('on',i<0);scs.forEach(function(el,j){el.classList.toggle('on',j===i);});
+    phs.forEach(function(el){el.classList.toggle('on',+el.dataset.i===i);});
+    segs.forEach(function(b,j){b.setAttribute('aria-pressed',j===s?'true':'false');});knobTo(s<0?null:segs[s]);
+    cs.forEach(function(c,j){c.classList.toggle('in',+c.dataset.sec===(s<0?0:s));c.setAttribute('aria-pressed',j===i?'true':'false');});
+    desc.textContent=i<0?'':cs[i].querySelector('span').textContent;
+    if(i>=0&&loud)quiet();warmUp(Math.max(0,i));warmUp(i+1);}
+  function off(){on=false;copy.style.visibility='';sec.classList.remove('pt-pinned','pt-live');['--pt-h','--pt-top','--pt-ph','--pt-cy','--fx','--fy','--fw','--k0','--dy0','--p'].forEach(function(k){sec.style.removeProperty(k);});}
+  function measure(){try{
+    var hd=hdrH(),wide=innerWidth>900&&innerHeight>560&&!rm.matches;
+    if(!wide){off();if(cur<-1)show(-1);return;}
+    H=Math.floor(innerHeight-hd);
+    sec.classList.add('pt-pinned');on=true;
+    sec.style.setProperty('--pt-top',hd+'px');sec.style.setProperty('--pt-ph',H+'px');
+    // the window at rest: between the segmented control (top) and the caption (bottom), as wide as fits
+    var topR=64,botR=92,side=Math.max(48,innerWidth*.06),bar=30,ar=3024/1912;
+    var fh=H-topR-botR,fw=Math.min(innerWidth-2*side,(fh-bar)*ar,1400);fh=fw/ar+bar;
+    var fx=Math.round((innerWidth-fw)/2),fy=Math.round(topR+(H-topR-botR-fh)/2);
+    sec.style.setProperty('--fw',Math.round(fw)+'px');sec.style.setProperty('--fx',fx+'px');sec.style.setProperty('--fy',fy+'px');
+    // where it starts: under the headline, a little narrower (like a page you are about to open)
+    var cy=Math.max(24,Math.round(H*.07));sec.style.setProperty('--pt-cy',cy+'px');sec.style.setProperty('--p',0);
+    var cb=cy+copy.offsetHeight,w0=Math.min(fw*.86,innerWidth-2*side),k0=w0/fw,dy0=Math.max(0,cb+40-fy);
+    sec.style.setProperty('--k0',k0.toFixed(4));sec.style.setProperty('--dy0',Math.round(dy0)+'px');
+    Z=Math.round(H*.9);T0=Math.round(H*1.6);S=Math.round(H*.5);
+    // the header sits over the top of the page, so the section is already pinned at the very top: count from there
+    D0=Math.max(0,hdrH()-(sec.getBoundingClientRect().top+scrollY));
+    sec.style.setProperty('--pt-h',(H+D0+T0+n*S+Math.round(H*.1))+'px');
+    tick();}catch(e){off();}}
+  function dist(){return hdrH()-sec.getBoundingClientRect().top-D0;}
+  function tick(){raf=0;if(!on)return;try{var d=dist();
+    var f=Math.max(0,Math.min(1,d/Z));f=.5-.5*Math.cos(Math.PI*f);sec.style.setProperty('--p',f.toFixed(4));copy.style.visibility=f>.62?'hidden':'';
+    sec.classList.toggle('pt-live',d>=T0-H*.12&&!loud);
+    if(loud&&d>T0+S*.5){quiet();}
+    if(loud||d<T0)show(-1);else{var i=Math.floor((d-T0)/S);show(ok(i)?Math.max(0,Math.min(n-1,i)):0);}
+    }catch(e){off();}}
+  function go(j){
+    if(on){var y=scrollY+sec.getBoundingClientRect().top-hdrH()+D0+T0+j*S+2;scrollTo({top:y,behavior:rm.matches?'auto':'smooth'});}
+    else show(j);}
+  segs.forEach(function(b){b.addEventListener('click',function(){go(+b.dataset.go);});});
+  cs.forEach(function(c,j){c.addEventListener('click',function(){go(j);});});
+  function quiet(){loud=false;vid.pause();vid.controls=false;vid.muted=true;film.classList.remove('loud');}
+  play.addEventListener('click',function(){
+    try{if(typeof arrowSound==='function')arrowSound();}catch(e){}
+    document.dispatchEvent(new CustomEvent('arrow:play',{detail:film}));  // only one recording plays at a time
+    loud=true;film.classList.add('loud');cur=-2;show(-1);vid.muted=false;vid.controls=true;try{vid.currentTime=0;}catch(e){}
+    var p=vid.play();if(p&&p.catch)p.catch(function(){});
+    if(on){var d=dist(),t=Math.round((Z+T0)/2);if(Math.abs(d-t)>H*.3)scrollTo({top:scrollY+(t-d),behavior:rm.matches?'auto':'smooth'});}
+    sec.classList.remove('pt-live');});
+  document.addEventListener('arrow:play',function(e){if(e.detail!==film&&loud)quiet();});
+  // when the film ends, the window becomes the four sections, starting with EMR
+  vid.addEventListener('ended',function(){if(!loud)return;quiet();try{vid.currentTime=0;}catch(e){}go(0);if(on)tick();});
+  addEventListener('scroll',function(){if(!raf)raf=requestAnimationFrame(tick);},{passive:true});
+  addEventListener('resize',function(){requestAnimationFrame(function(){measure();if(cur>=0)knobTo(segs[+cs[cur].dataset.sec]);});});
+  addEventListener('load',measure);addEventListener('pageshow',measure);
+  if(rm.addEventListener)rm.addEventListener('change',measure);
+  show(-1);measure();})();

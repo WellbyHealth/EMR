@@ -72,7 +72,7 @@ export default function Payouts() {
       <div className="page stack s16">
         <PageHead title="Physician payouts" />
         <div className="card">
-          <EmptyState icon="dollar" title="Physician payouts are for surgical groups" hint="Each surgeon is paid from what the practice collects on their cases, under their own contract: primary and assistant splits, IDR cases, overhead, salary draws and expenses. Switch to the sample spine and orthopedic group to try it."
+          <EmptyState art="coins" title="Physician payouts are for surgical groups" hint="Each surgeon is paid from what the practice collects on their cases, under their own contract: primary and assistant splits, IDR cases, overhead, salary draws and expenses. Switch to the sample spine and orthopedic group to try it."
             action={<button className="btn ink" onClick={() => setSpecialty("spine-ortho")}>Switch to a sample spine and ortho group</button>} />
         </div>
       </div>

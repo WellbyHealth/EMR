@@ -76,6 +76,7 @@
     if (!root.hidden && root.classList.contains('in')) return;
     if (done) reset();
     params = params || new URLSearchParams();
+    if (window.arrowTrack) arrowTrack('demo_dialog_opened', { page: location.pathname });
     const spec = (params.get('specialty') || '').replace(/[^a-z-]/g, '');
     if (spec) { const o = root.querySelector(`#bk-spec option[value="${spec}"]`); if (o) o.selected = true; }
     if (params.has('callback')) { const cb = root.querySelector('[data-bk-callback]'); cb.checked = true; cb.dispatchEvent(new Event('change')); }
@@ -118,6 +119,7 @@
     try { const r = await fetch('/api/lead', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(data) }); if (!r.ok) throw 0; }
     catch { go.disabled = false; label.textContent = 'Book my demo'; send.textContent = 'That didn’t go through. Try again, or email team@runonarrow.com.'; send.hidden = false; return; }
     done = true;
+    if (window.arrowLead) arrowLead('book_dialog', { ...data, callback });
     root.querySelector('[data-bk-pane="1"]').hidden = true;
     const ok = root.querySelector('[data-bk-pane="2"]'); ok.hidden = false;
     ok.querySelector('[data-bk-who]').textContent = data.email;

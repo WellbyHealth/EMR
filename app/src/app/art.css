@@ -25,3 +25,9 @@
 .wel-art { border-radius: var(--r-lg, 16px); overflow: hidden; background: #fff; margin-bottom: 4px }
 .wel-art img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 1; object-fit: cover; object-position: 70% center }
 @media (max-width: 600px) { .wel-art img { aspect-ratio: 16 / 9 } }
+
+/* Surgery board: an open OR block shows a small empty-table spot above the waitlist offer. */
+.or-open { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px; padding: 12px 8px 4px }
+.or-open-art { width: 72px; height: 72px; border-radius: 18px; overflow: hidden; background: #fff; display: block; flex: none }
+.or-open-art img { width: 100%; height: 100%; display: block; transform: scale(1.3) }
+@media (prefers-color-scheme: dark) { .or-open-art { box-shadow: 0 0 0 .5px rgba(255, 255, 255, .12), 0 4px 12px rgba(0, 0, 0, .35) } }

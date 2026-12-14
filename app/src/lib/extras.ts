@@ -51,6 +51,11 @@ const IMAGING: Record<string, { study: string; reason: string; facility: string;
     { study: "Radiographs, thorax 3 views", reason: "Cough and exercise intolerance", facility: "In-house digital X-ray", report: "Mild generalized cardiomegaly. Lungs clear.", impression: "Cardiomegaly. Recommend echocardiogram.", abnormal: true },
     { study: "Abdominal ultrasound", reason: "Vomiting, elevated liver values", facility: "Mobile Vet Imaging" },
   ],
+  podiatry: [
+    { study: "X-ray, right foot, 3 views", reason: "Ulcer under the 1st metatarsal head, rule out osteomyelitis", facility: "Westside Imaging", report: "No cortical erosion or periosteal reaction. Soft tissue swelling plantar to the 1st MTP joint.", impression: "No radiographic sign of osteomyelitis." },
+    { study: "MRI, left forefoot without contrast", reason: "3rd interspace pain, suspected Morton's neuroma", facility: "Westside Imaging", report: "8 mm dumbbell-shaped mass in the 3rd intermetatarsal space.", impression: "Consistent with Morton's neuroma.", abnormal: true },
+    { study: "Arterial Doppler with ABI, both legs", reason: "Faint pedal pulses with a diabetic foot ulcer", facility: "Mercy Vascular Lab" },
+  ],
   "surgery-center": [
     { study: "Optical biometry (IOLMaster)", reason: "Cataract surgery planning", facility: "Riverbend Eye Surgery Center", report: "Axial length 23.6 mm, K1 43.25, K2 44.00.", impression: "Biometry complete for lens selection." },
   ],
@@ -64,6 +69,7 @@ const STOCK: Record<string, [string, string, string, number, number, string][]> 
   "functional-medicine": [["Vitamin B12 (cyanocobalamin) 1000 mcg/mL", "Injectables", "mL", 1.8, 30, "Empower Pharmacy"], ["NAD+ 500 mg", "IV", "vial", 64, 8, "Olympia Pharmacy"], ["Myers' cocktail kit", "IV", "kit", 28, 10, "Olympia Pharmacy"], ["Glutathione 200 mg/mL", "Injectables", "mL", 5, 20, "Empower Pharmacy"]],
   veterinary: [["Rabies vaccine (1 year)", "Vaccines", "dose", 3.2, 30, "Covetrus"], ["DHPP vaccine", "Vaccines", "dose", 4.1, 30, "Covetrus"], ["Cerenia 10 mg/mL", "Injectables", "mL", 7.5, 20, "Zoetis"], ["Convenia", "Injectables", "mL", 22, 10, "Zoetis"]],
   "surgery-center": [["Viscoelastic (Healon)", "OR supplies", "syringe", 42, 20, "Johnson & Johnson Vision"], ["Phaco pack", "OR supplies", "kit", 95, 15, "Alcon"], ["Trypan blue", "OR supplies", "syringe", 38, 10, "Alcon"], ["Moxifloxacin intracameral", "Injectables", "mL", 12, 20, "ImprimisRx"]],
+  podiatry: [["Dexamethasone sodium phosphate 4 mg/mL", "Injectables", "mL", 1.2, 30, "Henry Schein"], ["Lidocaine 1%", "Injectables", "mL", 0.4, 100, "McKesson"], ["Silver alginate dressing 4x4", "Wound care", "each", 6.5, 40, "Smith+Nephew"], ["Felt offloading pads", "Wound care", "sheet", 4.2, 20, "Hapad"], ["Sterile nail nippers, single use", "Supplies", "each", 3.8, 50, "Henry Schein"]],
 };
 
 // Two sites per sample practice, so multi-location views have something to show.
@@ -75,6 +81,7 @@ const SITES: Record<string, [string, string][]> = {
   veterinary: [["Oak Street", "Sacramento, CA"], ["Midtown", "Sacramento, CA"]],
   "surgery-center": [["Riverbend ASC", "Columbus, OH"], ["Eastside Clinic", "Columbus, OH"]],
   "spine-ortho": [["Midtown", "New York, NY"], ["Great Neck", "Great Neck, NY"]],
+  podiatry: [["Westside", "Phoenix, AZ"], ["Scottsdale", "Scottsdale, AZ"]],
 };
 
 export function addLocations(d: PracticeData): PracticeData {
@@ -215,15 +222,30 @@ export function addExtras(d: PracticeData): PracticeData {
 
   // Faxes and referrals.
   if (!d.faxes) {
+    const spine = d.specialty === "spine-ortho";
+    const pod = d.specialty === "podiatry";
     const docs = isVet
       ? [["Riverside Animal ER", "Emergency visit summary"], ["IDEXX Reference Labs", "Lab report"], ["Pawsome Boarding", "Vaccine record request"]]
+      : pod
+      ? [["Dr. Robert Hale, Family Medicine", "Referral letter"], ["Westside Imaging", "Imaging report"], ["Humana Gold", "Prior authorization decision"], ["Dr. Robert Hale, Family Medicine", "Diabetic shoe certification"], ["UnitedHealthcare", "Records request"]]
+      : spine
+      ? [["Lenox Hill Radiology", "MRI report"], ["Dr. Robert Hale, Family Medicine", "Referral letter"], ["Aetna Open Access", "Prior authorization decision"], ["Workers' comp carrier", "Records request"], ["Hudson Physical Therapy", "Progress note"]]
       : [["Mercy Hospital", "Discharge summary"], ["Dr. Linda Park, Cardiology", "Consult note"], ["CVS Pharmacy #4471", "Prior authorization request"], ["Blue Cross PPO", "Records request"], ["Valley Imaging Center", "Imaging report"]];
     d.faxes = docs.map(([from, docType], i): Fax => {
       const p = pts[(i * 5 + 1) % pts.length];
       return {
         id: `FX-${720 + i}`, from, fromNumber: `(555) ${int(200, 899)}-${int(1000, 9999)}`, pages: int(1, 9), receivedAt: iso(Math.min(new Date(at(i < 3 ? 0 : 1, 8 + i * 2, 15)).getTime(), Date.now() - (3 - Math.min(i, 2)) * 40 * 60000)),
         docType, patientId: i === docs.length - 1 && !isVet ? undefined : p.id, status: i < 3 ? "new" : "filed", dir: "in",
-        summary: docType === "Discharge summary" ? `Admitted 3 days for community-acquired pneumonia. Discharged on amoxicillin-clavulanate. Follow-up with primary care within 7 days.`
+        summary: pod && docType === "Referral letter" ? "Diabetic patient with a new ulcer under the right great toe. Asking for wound care and a diabetic foot exam."
+          : pod && docType === "Imaging report" ? "Right foot X-ray: no cortical erosion or periosteal reaction. Soft tissue swelling under the 1st MTP joint."
+          : pod && docType === "Prior authorization decision" ? "Custom molded orthotics (L3000) approved, one pair. Valid for 90 days."
+          : docType === "Diabetic shoe certification" ? "Signed certifying statement for therapeutic shoes and inserts (A5500, A5512). Diabetes with peripheral neuropathy and callus formation."
+          : docType === "MRI report" ? "Lumbar MRI: L4-5 disc herniation with moderate central stenosis and right L5 nerve root contact. No fracture."
+          : docType === "Referral letter" ? "Six weeks of right leg pain despite PT and NSAIDs. Asking for a spine surgery consult."
+          : docType === "Prior authorization decision" ? "L4-5 transforaminal epidural steroid injection approved. Valid for 60 days, one level."
+          : docType === "Progress note" ? "8 of 12 PT visits done. Back pain down from 7 to 4. Still limited sitting more than 30 minutes."
+          : docType === "Records request" && spine ? "Carrier requests the op note and last 2 visit notes for a claim review."
+          : docType === "Discharge summary" ? `Admitted 3 days for community-acquired pneumonia. Discharged on amoxicillin-clavulanate. Follow-up with primary care within 7 days.`
           : docType === "Consult note" ? "Echo shows preserved EF 60%. Recommends continuing current BP medicines and a lipid recheck in 3 months."
           : docType === "Prior authorization request" ? "Pharmacy asks for prior authorization for a GLP-1 refill. Needs last A1c and BMI."
           : docType === "Records request" ? "Payer requests the last 2 visit notes for a claim review. No patient named on the cover sheet."
@@ -237,6 +259,8 @@ export function addExtras(d: PracticeData): PracticeData {
     const outTo = isVet
       ? [["Animal Specialty Center", "Cardiology"], ["Veterinary Dermatology Clinic", "Dermatology"]]
       : d.specialty === "surgery-center" ? [["Retina Associates", "Retina"]]
+      : d.specialty === "podiatry" ? [["Westside Imaging", "MRI"], ["Mercy Vascular Surgery", "Vascular surgery"], ["Desert Physical Therapy", "Physical therapy"]]
+      : d.specialty === "spine-ortho" ? [["Lenox Hill Radiology", "MRI"], ["Manhattan Pain Management", "Pain management"], ["Hudson Physical Therapy", "Physical therapy"], ["Midtown Neurology", "EMG and nerve study"]]
       : [["Dr. Linda Park, Cardiology", "Cardiology"], ["Lakeside Endocrinology", "Endocrinology"], ["Northside Physical Therapy", "Physical therapy"], ["Valley Gastroenterology", "Gastroenterology"]];
     const statuses: Referral["status"][] = ["sent", "scheduled", "seen", "draft"];
     d.referrals = [
@@ -247,11 +271,11 @@ export function addExtras(d: PracticeData): PracticeData {
         if (st !== "draft") hist.push({ at: at(14 - i * 3, 11, 20), text: `Sent by fax to ${party} with the last note, problem list and medicines` });
         if (st === "scheduled" || st === "seen") hist.push({ at: at(9 - i, 9), text: `${party} booked the visit` });
         if (st === "seen") hist.push({ at: at(2, 16), text: "Consult note received and filed to the chart" });
-        return { id: `REF-${530 + i}`, patientId: p.id, dir: "out", party, specialty, reason: specialty === "Cardiology" ? "Palpitations and abnormal ECG" : specialty === "Endocrinology" ? "A1c above goal on two medicines" : specialty === "Physical therapy" ? "Low back pain, 6 weeks" : `Evaluation by ${specialty.toLowerCase()}`, status: st, at: hist[0].at, via: "fax", urgency: i === 0 ? "urgent" : "routine", history: hist };
+        return { id: `REF-${530 + i}`, patientId: p.id, dir: "out", party, specialty, reason: d.specialty === "podiatry" ? (specialty === "MRI" ? "Left forefoot pain, rule out Morton's neuroma" : specialty === "Vascular surgery" ? "ABI 0.82 with a nonhealing diabetic foot ulcer" : "Plantar fasciitis, 8 weeks, stretching and gait training") : specialty === "MRI" ? "Lumbar MRI before surgical consult" : specialty === "Pain management" ? "L4-5 epidural steroid injection" : specialty === "EMG and nerve study" ? "Right leg numbness, rule out radiculopathy" : specialty === "Physical therapy" && d.specialty === "spine-ortho" ? "Post-op rehab after L4-5 microdiscectomy" : specialty === "Cardiology" ? "Palpitations and abnormal ECG" : specialty === "Endocrinology" ? "A1c above goal on two medicines" : specialty === "Physical therapy" ? "Low back pain, 6 weeks" : `Evaluation by ${specialty.toLowerCase()}`, status: st, at: hist[0].at, via: "fax", urgency: i === 0 ? "urgent" : "routine", history: hist };
       }),
       ...[0, 1].map((i): Referral => {
         const p = pts[(i * 6 + 7) % pts.length];
-        return { id: `REF-${560 + i}`, patientId: p.id, dir: "in", party: i ? "Maple Urgent Care" : "Dr. Robert Hale, Family Medicine", specialty: d.specialty === "surgery-center" ? "Cataract evaluation" : "New patient", reason: i ? "Follow-up after urgent care visit" : "Establish care, moving to the area", status: i ? "booked" : "received", at: at(i + 1, 10), via: "fax", urgency: "routine", history: [{ at: at(i + 1, 10), text: "Referral received by fax and matched to the patient" }, ...(i ? [{ at: at(0, 9), text: "Visit booked" }] : [])] };
+        return { id: `REF-${560 + i}`, patientId: p.id, dir: "in", party: i ? (d.specialty === "spine-ortho" ? "Midtown Urgent Care" : d.specialty === "podiatry" ? "Desert Urgent Care" : "Maple Urgent Care") : "Dr. Robert Hale, Family Medicine", specialty: d.specialty === "surgery-center" ? "Cataract evaluation" : d.specialty === "podiatry" ? (i ? "Ingrown toenail" : "Diabetic foot ulcer") : d.specialty === "spine-ortho" ? (i ? "Orthopedic consult" : "Spine surgery consult") : "New patient", reason: d.specialty === "podiatry" ? (i ? "Infected ingrown toenail, started on cephalexin" : "New ulcer under the right great toe, A1c 8.1") : d.specialty === "spine-ortho" ? (i ? "Knee injury at work, MRI shows meniscus tear" : "Lumbar stenosis, failed 6 weeks of PT") : i ? "Follow-up after urgent care visit" : "Establish care, moving to the area", status: i ? "booked" : "received", at: at(i + 1, 10), via: "fax", urgency: "routine", history: [{ at: at(i + 1, 10), text: "Referral received by fax and matched to the patient" }, ...(i ? [{ at: at(0, 9), text: "Visit booked" }] : [])] };
       }),
     ];
   }

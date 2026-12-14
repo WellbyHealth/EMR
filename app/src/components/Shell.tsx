@@ -66,6 +66,8 @@ export function Shell({ children }: { children: React.ReactNode }) {
 
   // Three groups in the order a day runs: the work that needs me, the people I care for, the practice as a business.
   // Setup and demo tools live in the workspace menu at the top, not beside daily work.
+  // Surgical practices (a surgery center, a surgeon group) leave out the clinic-only screens: care management and the dispensary.
+  const surgical = !!(data.asc || data.payouts);
   const nav: { href: string; label: string; icon: string; badge?: number; group?: string }[] = [
     { href: "/", label: "Today", icon: "today", group: "Work" },
     { href: "/inbox", label: "Inbox", icon: "inbox", badge: unread },
@@ -73,9 +75,9 @@ export function Shell({ children }: { children: React.ReactNode }) {
     { href: "/patients", label: cfg.kind === "vet" ? "Patients and owners" : cfg.patientWord === "client" ? "Clients" : "Patients", icon: "patients", group: "Patients" },
     ...(data.asc ? [{ href: "/surgery", label: "Surgery", icon: "eye", badge: data.asc.cases.filter((c) => c.claim === "waiting" && !c.opNote?.signedAt && (c.stage === "pacu" || c.stage === "discharged")).length || undefined }] : []),
     { href: "/results", label: "Results", icon: "lab", badge: ((data.labs ?? []).filter((l) => l.status === "resulted").length + (data.imaging ?? []).filter((x) => x.status === "resulted").length) || undefined },
-    ...(cfg.kind === "vet" ? [] : [{ href: "/care", label: "Care management", icon: "heart" }]),
+    ...(cfg.kind === "vet" || surgical ? [] : [{ href: "/care", label: "Care management", icon: "heart" }]),
     { href: "/referrals", label: "Referrals and faxes", icon: "fax", badge: (data.faxes ?? []).filter((f) => f.status === "new").length || undefined },
-    { href: "/pharmacy", label: cfg.kind === "vet" ? "Pharmacy and store" : "Prescriptions", icon: "pharmacy" },
+    ...(surgical ? [] : [{ href: "/pharmacy", label: cfg.kind === "vet" ? "Pharmacy and store" : "Prescriptions", icon: "pharmacy" }]),
     { href: "/rcm", label: isRcm ? "Billing" : "Payments", icon: "rcm", badge: isRcm ? denied : undefined, group: "Practice" },
     { href: "/finance", label: "Finance", icon: "finance", badge: approve },
     ...(data.payouts ? [{ href: "/payouts", label: "Physician payouts", icon: "dollar", badge: data.payouts.periods.some((p) => p.status === "review") ? 1 : undefined }] : []),

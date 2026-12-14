@@ -145,7 +145,7 @@ export default function Today() {
             </div>
           )}
           {today.length > 0 && shown.length === 0 && <p className="small muted" style={{ padding: "10px 0" }}>No patients on your schedule today. <button className="ul linkish" onClick={() => pickWhose("all")}>See everyone&apos;s</button></p>}
-          {today.length === 0 && <EmptyState icon="today" title={`No ${cfg.kind === "vet" ? "appointments" : "visits"} today`} hint="Open slots are on the calendar, and the AI agents keep booking into them." action={<Link href="/schedule" className="btn sm">Open calendar</Link>} />}
+          {today.length === 0 && <EmptyState art="calendar" title={`No ${cfg.kind === "vet" ? "appointments" : "visits"} today`} hint="Open slots are on the calendar, and the AI agents keep booking into them." action={<Link href="/schedule" className="btn sm">Open calendar</Link>} />}
           {nowList.length > 0 && <h3 className="sec-h"><span className="live-dot" aria-hidden="true" />In the clinic now <span className="muted">{nowList.length}</span></h3>}
           {nowList.map((a) => row(a))}
           {comingUp.length > 0 && <h3 className="sec-h">Coming up <span className="muted">{comingUp.length}</span></h3>}
@@ -172,7 +172,7 @@ export default function Today() {
             <div className="list">
               {needs.length === 0 && <EmptyState icon="check" art="caught-up" title="You're all caught up" hint="New work from the inbox, billing and the pharmacy shows up here." />}
               {needs.map((t) => (
-                <div key={t.id} className="row needs-row">{(() => { const m = moduleTone(t.module); return <TIco tone={m.tone} icon={m.icon} size={12} />; })()}
+                <div key={t.id} className="row needs-row">
                   <input type="checkbox" checked={t.done} onChange={() => {
                     const flip = () => update((d) => { const x = d.tasks.find((y) => y.id === t.id); if (x) x.done = !x.done; else d.tasks.push({ id: t.id, text: t.text, module: t.module, href: t.href, done: true }); });
                     flip();

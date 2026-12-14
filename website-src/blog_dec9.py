@@ -181,14 +181,14 @@ desc="What an AI phone receptionist can do well at a medical practice, where a p
 date="2026-12-09", updated="2026-12-09", tag="Patient engagement", minutes=8,
 related=["crm", "ai-assistant"],
 body="""
-<p>The phone is still how most patients reach a practice, and it's still the job the front desk has the least time for. AI receptionists, voice agents that answer the practice line, have become good enough to take a real share of those calls. The useful question isn't whether one can talk. It's which calls it should finish on its own, and which it should hand to a person.</p>
+<p>The phone is still how most patients reach a practice, and it's still the job the front desk has the least time for. AI receptionists, voice agents that answer the practice line, have become good enough to take a meaningful share of those calls. The useful question isn't whether one can talk. It's which calls it should finish on its own, and which it should hand to a person.</p>
 
 <h2>The short answer</h2>
 <p>An AI receptionist should finish routine, rule-based calls: booking, rescheduling and canceling visits, answering questions about hours, location, prices and what to bring, taking refill requests and messages, and collecting new patient details. It should hand off anything clinical, anything urgent, and any caller who asks for a person. It works well only when it can see the live schedule and the patient's record, and when every call lands in the same inbox as the practice's other messages.</p>
 
 <h2>What it should handle</h2>
 <ul>
-<li><b>Scheduling.</b> Booking, moving and canceling visits on the real calendar, using your visit types, provider rules and booking windows.</li>
+<li><b>Scheduling.</b> Booking, moving and canceling visits on your calendar, using your visit types, provider rules and booking windows.</li>
 <li><b>Practice questions.</b> Hours, directions, parking, accepted insurance, cash prices, what to bring and how to prepare for a visit.</li>
 <li><b>Refill requests.</b> Taking the medication, pharmacy and patient details and putting the request in front of the clinical team. Not approving it.</li>
 <li><b>New patient intake.</b> Capturing name, date of birth, contact details and insurance, and texting a link to intake forms.</li>
@@ -501,7 +501,7 @@ body=f"""
 
 <h2>How Arrow handles it</h2>
 <p>Arrow's patient payments are built into the chart and powered by Stripe. The front desk collects the copay at check-in from benefits checked that morning, takes a card, phone or watch with Tap to Pay on any iPhone or Android phone, and keeps a card on file with the patient's consent. Balances go out as secure Stripe payment links, and Anna, Arrow's AI receptionist, can text a patient a link during a call when they ask about a bill. Memberships, packages, superbills and checkout links run in the same place, and every payment posts to the visit it pays for.</p>
-<p>Card numbers go straight to Stripe and never touch Arrow's servers. Payment plans and daily payouts to your practice's own Stripe account are coming soon. See <a href="/platform/payments">Arrow patient payments</a> for exactly what's available today.</p>
+<p>Card numbers go straight to Stripe and never touch Arrow's servers. See <a href="/platform/payments">Arrow patient payments</a> for exactly what's available today.</p>
 
 <h2>Frequently asked questions</h2>
 <div class="faq">
