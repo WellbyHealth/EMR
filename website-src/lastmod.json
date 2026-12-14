@@ -4,8 +4,8 @@
 "2026-12-12"
 ],
 "/blog": [
-"7e3d6285fb68c933",
-"2026-12-12"
+"ad9efadfe0ba122b",
+"2026-12-14"
 ],
 "/blog/agentic-scheduling-ai-agents-book-appointments": [
 "24e02bfd03f80f75",
@@ -27,6 +27,10 @@
 "7ebd212b4cb601f3",
 "2026-12-09"
 ],
+"/blog/ambulatory-surgery-center-operating-metrics": [
+"f0bb7df8e5e44cc5",
+"2026-12-14"
+],
 "/blog/cash-pay-clinic-memberships-packages-dispensing": [
 "e6f64784fa34ebd2",
 "2026-12-09"
@@ -36,8 +40,8 @@
 "2026-12-12"
 ],
 "/blog/collect-patient-balances-without-awkward-conversations": [
-"3cfc90f916750a4d",
-"2026-12-09"
+"8c419eb7647ff714",
+"2026-12-14"
 ],
 "/blog/ehr-migration-checklist-group-practices": [
 "72a690522726030e",
@@ -47,9 +51,13 @@
 "ce6c08f25c33f23c",
 "2026-12-09"
 ],
+"/blog/global-surgery-period-modifiers-guide": [
+"141a2a4305f269a8",
+"2026-12-14"
+],
 "/blog/healthcare-payment-processing-inside-the-emr": [
-"44f8cecfb42c71f2",
-"2026-12-10"
+"4149f2efae4c38fa",
+"2026-12-14"
 ],
 "/blog/hipaa-compliant-patient-texting-reactivation": [
 "4ca1c3650c58c2f1",
@@ -74,6 +82,10 @@
 "/blog/one-ai-system-vs-ai-tool-sprawl-medical-practice": [
 "6cf0ee731c5b885f",
 "2026-12-12"
+],
+"/blog/operative-note-documentation-checklist": [
+"92ee4121fd62ea60",
+"2026-12-14"
 ],
 "/blog/practice-ai-last-mile-not-the-model": [
 "485175332a979565",
@@ -122,6 +134,10 @@
 "/blog/what-an-ai-operating-system-means-for-a-medical-clinic": [
 "82c53c0d434f01a7",
 "2026-12-12"
+],
+"/blog/wiser-medicare-prior-authorization-surgical-practices": [
+"73e7613ee75eaeaf",
+"2026-12-14"
 ],
 "/company": [
 "119b43df7280cc9a",
@@ -208,28 +224,28 @@
 "2026-12-12"
 ],
 "/platform/crm": [
-"461288f72f9f5721",
-"2026-12-12"
+"44cdb62a2f75ef99",
+"2026-12-14"
 ],
 "/platform/dispensing": [
 "fe35f0b7690b0eb9",
 "2026-12-12"
 ],
 "/platform/ehr": [
-"715707eab264f9dc",
-"2026-12-12"
+"066061c9149896d6",
+"2026-12-14"
 ],
 "/platform/finance": [
-"21874a425e9f2994",
-"2026-12-12"
+"40afcac47eed662a",
+"2026-12-14"
 ],
 "/platform/payments": [
 "c54b0495dabb1d52",
 "2026-12-12"
 ],
 "/platform/rcm": [
-"0c16118c5b05a35d",
-"2026-12-12"
+"34e579bab3f4e61d",
+"2026-12-14"
 ],
 "/pricing": [
 "bbbe447bf2548cba",
