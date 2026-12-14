@@ -5,7 +5,7 @@
     if (!sessionStorage.getItem(k)) sessionStorage.setItem(k, JSON.stringify({ utm_source: q.get('utm_source') || '', utm_medium: q.get('utm_medium') || '', utm_campaign: q.get('utm_campaign') || '', landing: location.pathname, referrer: document.referrer.slice(0, 200) }));
   } catch {}
 })();
-window.ARIYA_ATTR = () => { let a = {}; try { a = JSON.parse(sessionStorage.getItem('ariya_attr') || '{}'); } catch {} return { ...a, page: location.pathname }; };
+window.ARIYA_ATTR = () => { let a = {}; try { a = JSON.parse(sessionStorage.getItem('ariya_attr') || '{}'); } catch {} let tz = ''; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch {} return { ...a, page: location.pathname, tz }; };
 // Analytics (PostHog, loaded by /api/ph). arrowTrack queues events until PostHog is ready; arrowLead marks a form
 // that went through and ties the visitor's earlier visits to the email they gave. Only these fields are sent.
 window.arrowTrack = (ev, props) => { try { const ph = window.posthog; if (ph && ph.capture) ph.capture(ev, props); else (window.__phq = window.__phq || []).push([ev, props]); } catch {} };

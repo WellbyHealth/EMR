@@ -407,6 +407,7 @@ def main():
         shutil.copy2(src, os.path.join(OUT, f))
     os.makedirs(os.path.join(OUT, "api"), exist_ok=True)
     shutil.copy2(os.path.join(MAIN, "api", "lead.js"), os.path.join(OUT, "api", "lead.js"))
+    shutil.copy2(os.path.join(MAIN, "api", "_mail.js"), os.path.join(OUT, "api", "_mail.js"))  # booker confirmation + lead to team@
     shutil.copy2(os.path.join(MAIN, "api", "ph.js"), os.path.join(OUT, "api", "ph.js"))
     shutil.copy2(os.path.join(HERE, "vercel.json"), os.path.join(OUT, "vercel.json"))
     write("/", home())
