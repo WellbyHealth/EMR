@@ -3,32 +3,50 @@
 // PostHog > Settings > Project), so it is not in the code. Until it is set, this returns an empty script and nothing is sent.
 // Events go through /ingest on our own domain (see the rewrites in vercel.json), which ad blockers leave alone.
 // Optional: POSTHOG_UI_HOST (default https://us.posthog.com) if the PostHog project is ever moved to the EU region.
+//
+// The same script also loads the Meta Pixel when META_PIXEL_ID is set (the dataset ID from Meta Events Manager >
+// Data sources > Arrow website). It sends PageView on every page, ViewContent on the demo, pricing, platform and
+// specialty pages, and Lead when a demo request goes through (see arrowLead in site.js). Visitors with Do Not Track on
+// get no Pixel, as with PostHog. Until META_PIXEL_ID is set, no Meta code loads.
 
 const STUB = `!function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagPayload isFeatureEnabled reloadFeatureFlags onFeatureFlags onSessionId identify setPersonProperties group resetGroups reset get_distinct_id get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording captureException get_property getSessionProperty createPersonProfile opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing debug".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);`;
 
+// Meta Pixel base code (Meta's standard loader), then queued events from site.js (window.arrowMeta).
+const META = id => `!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+if(!(navigator.doNotTrack==='1'||window.doNotTrack==='1')){
+fbq('init',${JSON.stringify(id)});fbq('track','PageView');
+if(/^\\/(demo|pricing|platform|specialties)(\\/|$)/.test(location.pathname))fbq('track','ViewContent',{content_name:location.pathname});
+(function(){var q=window.__fbqq||[];window.__fbqq=null;for(var i=0;i<q.length;i++)fbq.apply(null,q[i]);})();
+}else{window.__fbqq=null;}`;
+
 export default function handler(req, res) {
   const key = (process.env.POSTHOG_KEY || '').trim();
+  const pixel = (process.env.META_PIXEL_ID || '').trim();
   res.setHeader('Content-Type', 'application/javascript; charset=utf-8');
   res.setHeader('X-Robots-Tag', 'noindex');
-  if (!/^phc_[A-Za-z0-9]+$/.test(key)) {
+  const parts = [];
+  if (/^phc_[A-Za-z0-9]+$/.test(key)) {
+    const ui = process.env.POSTHOG_UI_HOST || 'https://us.posthog.com';
+    const cfg = {
+      api_host: '/ingest',
+      ui_host: ui,
+      defaults: '2025-05-24',            // pageviews and pageleaves on every page, including history changes
+      person_profiles: 'identified_only',
+      autocapture: true,                // clicks on links and buttons; never the text typed into fields
+      session_recording: { maskAllInputs: true },
+      respect_dnt: true,
+    };
+    // Events the site sent before this script loaded (window.arrowTrack in site.js) are sent once PostHog is ready.
+    parts.push(`${STUB}
+posthog.init(${JSON.stringify(key)},${JSON.stringify(cfg)});
+(function(){var q=window.__phq||[];window.__phq=null;for(var i=0;i<q.length;i++)posthog.capture(q[i][0],q[i][1]);})();`);
+  }
+  if (/^\d{10,20}$/.test(pixel)) parts.push(META(pixel));
+  if (!parts.length) {
     res.setHeader('Cache-Control', 'public, max-age=300');
     return res.status(200).send('/* analytics off */');
   }
-  const ui = process.env.POSTHOG_UI_HOST || 'https://us.posthog.com';
-  const cfg = {
-    api_host: '/ingest',
-    ui_host: ui,
-    defaults: '2025-05-24',            // pageviews and pageleaves on every page, including history changes
-    person_profiles: 'identified_only',
-    autocapture: true,                // clicks on links and buttons; never the text typed into fields
-    session_recording: { maskAllInputs: true },
-    respect_dnt: true,
-  };
-  // Events the site sent before this script loaded (window.arrowTrack in site.js) are sent once PostHog is ready.
-  const body = `${STUB}
-posthog.init(${JSON.stringify(key)},${JSON.stringify(cfg)});
-(function(){var q=window.__phq||[];window.__phq=null;for(var i=0;i<q.length;i++)posthog.capture(q[i][0],q[i][1]);})();`;
   // Browsers keep it an hour; Vercel's edge keeps it a day and refreshes it in the background.
   res.setHeader('Cache-Control', 'public, max-age=3600, s-maxage=86400, stale-while-revalidate=604800');
-  return res.status(200).send(body);
+  return res.status(200).send(parts.join('\n'));
 }
