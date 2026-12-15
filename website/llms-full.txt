@@ -136,6 +136,10 @@ Switching EHRs is free with Arrow. We migrate your patients, charts, documents, 
 
 **Do we have to stop seeing patients during the switch?** No. You keep working in your current systems while we migrate, and we check the imported data with you before go-live.
 
+**We run several locations. Do they all switch at once?** No. Most groups start with one clinic, check its numbers against the clinics that haven't moved, and then move the next. The other locations keep their current system until it's their turn.
+
+**Who do we call when something breaks?** Us. One platform in place of a separate EHR, eligibility tool, scribe, coding service and payments app means one support team and one contract, instead of a vendor for each tool, each pointing at the others.
+
 **Which systems can you migrate from?** Any system that can export your data, including EHRs, billing systems, texting tools, spreadsheets and supplement stores. Tell us what you use on your walkthrough and we'll confirm what moves.
 
 ---
@@ -191,6 +195,12 @@ Revenue cycle management built into the EHR: eligibility, AI coding, claim scrub
 **How does Arrow handle denials?** Each denial is sorted by reason with the note and claim side by side, and Arrow drafts the correction or appeal for your biller to review and send.
 
 **Can patients pay online?** Yes. Balances go out by text or email as a secure checkout link that opens in one tap and takes Apple Pay, Google Pay or a card. You can also keep cards on file. Payment plans are coming soon.
+
+**Can we keep billing in-house?** Yes. Arrow is built for practices that run their own billing team. The checks, queues and drafted fixes do the repetitive work, and your billers make the calls. If you'd rather hand claims off, our billing team can work them for you.
+
+**Who answers patients' questions about a bill?** Anna, the AI receptionist, can. She reads the payer's ERA on the visit and explains what was billed, what the plan allowed and paid, and what the patient owes, then texts a link to pay. Anything she can't answer goes to your billing team in the inbox.
+
+**Can we move one location at a time?** Yes. Multi-site groups usually start with one clinic and check its numbers, then move the next, while the other locations keep their current system until it's their turn.
 
 ---
 
@@ -276,6 +286,8 @@ Arrow's AI receptionist answers your practice line around the clock in more than
 **What does it cost?** Voice AI is billed by usage. The voice agent uses credits, billed by usage on top of the $249 per clinician a month. The text and chat agents are included.
 
 **Does it give medical advice?** No. When a caller describes a symptom, the voice agent routes the call to nursing as an urgent conversation and tells callers with severe symptoms to call 911. It books, moves visits and takes messages; clinical decisions stay with your team.
+
+**Can Anna answer questions about a bill?** Yes. When a patient calls about a balance, Anna reads the payer's ERA on the visit and explains what was billed, what the plan allowed and paid, and what the patient owes, then texts a secure link to pay. Anything she can't answer goes to your billing team in the inbox.
 
 **Where do the calls end up?** In the Arrow inbox, under Calls and voicemail, threaded on the patient's timeline next to their texts, emails and visits, with a summary and the transcript.
 

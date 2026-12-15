@@ -3512,6 +3512,19 @@ a,button,summary,label,select,[role=button],[role=tab]{-webkit-tap-highlight-col
 .rx-wide .rx-ui0{width:46%;align-self:flex-start;margin-top:8px}.rx-wide .rx-ui1{width:46%;align-self:flex-end;margin-bottom:8px}
 .rx-wide .rx-tx{padding:24px 40px}
 .rx-f:not(.rx-wide) .rx-ui{width:88%}
+/* Explains the bill: the ERA on the visit and Anna's answer (sample data, drawn in HTML) */
+.rx-era{padding:6px 18px 10px;font-size:14px;font-variant-numeric:tabular-nums}
+.rx-eh{display:flex;flex-direction:column;gap:2px;padding:12px 0 10px;border-bottom:.5px solid rgba(26,32,53,.14)}
+.rx-eh b{font-size:15px;font-weight:600;color:#1A2035}.rx-eh span{font-size:13px;color:#6B7186}
+.rx-er{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:.5px solid rgba(26,32,53,.08);color:#4A5068}
+.rx-er:last-child{border-bottom:0}.rx-er b{font-weight:500;color:#1A2035;white-space:nowrap}
+.rx-er.t{color:#1A2035}.rx-er.t b{font-weight:600}
+.rx-er.s{margin-top:4px;padding:10px 12px;border:0;border-radius:10px;background:var(--ariya-tint);color:#1A2035}.rx-er.s b{font-size:17px;font-weight:700;color:var(--ariya-action)}
+.rx-say{padding:16px 18px;font-size:15px;line-height:1.5;color:#1A2035}
+.rx-say p{margin:0 0 10px}.rx-say .rx-sw{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--ariya-action)}
+.rx-si{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:600px){.rx-era{padding:4px 14px 8px;font-size:13px}.rx-say{font-size:14px}}
+.rx-say .rx-tg{display:inline-block;margin:2px 0 0;padding:4px 10px;border-radius:999px;background:#E9F6EE;color:#1F7A4D;font-size:13px;font-weight:600}
 @media (max-width:900px){
   .rx-grid{grid-template-columns:minmax(0,1fr)}
   .rx-wide{display:flex}
