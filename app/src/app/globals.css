@@ -1157,8 +1157,8 @@ table.mini { font-size: var(--fs-base) } table.mini th, table.mini td { padding:
 .wsp-btn svg { flex: none; color: var(--mute) }
 .wsp-menu { position: absolute; z-index: 40; top: calc(100% + 4px); left: 0; right: 0; background: var(--white); border-radius: var(--r-lg); box-shadow: var(--float); padding: 6px; display: flex; flex-direction: column; gap: 1px }
 .wsp-menu .spec { margin-bottom: 4px; padding: 8px 10px; background: var(--cream); box-shadow: none }
-.wsp-menu a { display: flex; align-items: center; gap: 10px; padding: 7px 10px; border-radius: var(--r-md); font-size: var(--fs-base); color: var(--ink) }
-.wsp-menu a:hover { background: var(--cream) }
+.wsp-menu a, .wsp-menu button[role="menuitem"] { display: flex; align-items: center; gap: 10px; padding: 7px 10px; border-radius: var(--r-md); font: inherit; font-size: var(--fs-base); color: var(--ink); background: none; border: 0; text-align: left; cursor: pointer; width: 100% }
+.wsp-menu a:hover, .wsp-menu button[role="menuitem"]:hover { background: var(--cream) }
 .page { max-width: 1600px }
 .phead { margin-bottom: 16px }
 .phead .sub { margin-top: 4px; font-size: var(--fs-base) }
@@ -1553,6 +1553,8 @@ a, button, summary, label, select, [role="button"], [role="tab"] { -webkit-tap-h
 .si { min-height: 100vh; display: grid; place-items: center; background: var(--cream); padding: 24px }
 .si-card { width: 100%; max-width: 400px; background: var(--white); border-radius: 20px; padding: 32px; box-shadow: 0 10px 40px rgba(0,0,0,.08) }
 .si-card h1 { font-size: 24px; margin: 18px 0 6px }
+.si-card a:not(.btn) { color: var(--act); font-weight: 500 }
+.si-card a:not(.btn):hover { text-decoration: underline }
 .si-code { display: flex; gap: 8px; justify-content: space-between }
 .si-code input { width: 48px; height: 56px; text-align: center; font-size: 22px; font-weight: 600; border: 1px solid var(--line2); border-radius: 12px; background: var(--white) }
 .si-code input:focus { outline: 2px solid var(--act); border-color: transparent }
