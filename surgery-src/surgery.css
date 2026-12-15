@@ -173,3 +173,13 @@
   .sg-site .stk-w{grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:48px;max-width:1440px}
   .sg-site .stk-stage{padding:clamp(20px,2.2vw,32px)!important}
 }
+
+/* Dec 15: case readiness section (#coordination), in development */
+.sg-eye{font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:500;color:var(--ariya-mute);margin:0 0 14px}
+.sg-old li b small{font-weight:400;color:var(--ariya-mute)}
+.sg-note{margin:20px 0 0;font-size:16px;line-height:1.5;color:var(--ariya-ink-2,var(--ariya-mute))}
+.sg-new .sg-k .sg-tag{text-transform:none;letter-spacing:0;margin-left:8px}
+.sg-lead{margin:0 0 20px;font-size:17px;line-height:1.5;color:var(--ariya-on-ink)}
+.sg-ask{margin:26px 0 18px;font-size:16px;line-height:1.5;color:var(--ariya-on-ink)}
+#coordination{scroll-margin-top:72px}
+.sg .sg-new .sg-lead,.sg .sg-new .sg-ask{color:var(--ariya-on-ink)}
