@@ -17,11 +17,14 @@
 })();
 window.ARIYA_ATTR = () => { let a = {}; try { a = JSON.parse(localStorage.getItem('ariya_attr') || '{}'); delete a.at; } catch {} let tz = ''; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch {} return { ...a, page: location.pathname, tz }; };
 // Analytics (PostHog, loaded by /api/ph). arrowTrack queues events until PostHog is ready; arrowLead marks a form
-// that went through and ties the visitor's earlier visits to the email they gave. Only these fields are sent.
+// that went through, in PostHog and in Google Tag Manager's dataLayer (demo_requested, trial_signup_submitted), and ties the visitor's earlier visits to the email they gave. Only these fields are sent.
 window.arrowTrack = (ev, props) => { try { const ph = window.posthog; if (ph && ph.capture) ph.capture(ev, props); else (window.__phq = window.__phq || []).push([ev, props]); } catch {} };
 window.arrowLead = (form, d) => {
   try { if (d.email && window.posthog && posthog.identify) posthog.identify(d.email.trim().toLowerCase(), { email: d.email.trim(), name: d.name || undefined, practice: d.practice || undefined, lead_utm_source: d.utm_source || undefined, lead_utm_campaign: d.utm_campaign || undefined, lead_utm_content: d.utm_content || undefined, lead_click_id: d.gclid ? 'gclid' : d.fbclid ? 'fbclid' : undefined }); } catch {}
-  arrowTrack(d.type === 'trial' ? 'trial_signup_submitted' : 'demo_requested', { form, specialty: d.specialty || undefined, providers: d.providers || undefined, current_software: d.current || undefined, callback: d.callback ? true : undefined, site: d.site || undefined, utm_source: d.utm_source || undefined, utm_medium: d.utm_medium || undefined, utm_campaign: d.utm_campaign || undefined, utm_content: d.utm_content || undefined, utm_term: d.utm_term || undefined, fbclid: d.fbclid || undefined, gclid: d.gclid || undefined, landing: d.landing || undefined });
+  const ev = d.type === 'trial' ? 'trial_signup_submitted' : 'demo_requested';
+  // Same event for Google Tag Manager (GTM-MXV5BMX2), where it fires the Google Ads conversion. No personal details.
+  try { (window.dataLayer = window.dataLayer || []).push({ event: ev, lead_form: form }); } catch {}
+  arrowTrack(ev, { form, specialty: d.specialty || undefined, providers: d.providers || undefined, current_software: d.current || undefined, callback: d.callback ? true : undefined, site: d.site || undefined, utm_source: d.utm_source || undefined, utm_medium: d.utm_medium || undefined, utm_campaign: d.utm_campaign || undefined, utm_content: d.utm_content || undefined, utm_term: d.utm_term || undefined, fbclid: d.fbclid || undefined, gclid: d.gclid || undefined, landing: d.landing || undefined });
 };
 // Play buttons: the product tour film, sample calls and walkthrough players.
 document.addEventListener('click', e => {

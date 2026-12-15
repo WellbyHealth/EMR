@@ -17,11 +17,14 @@
 })();
 window.ARIYA_ATTR = () => { let a = {}; try { a = JSON.parse(localStorage.getItem('ariya_attr') || '{}'); delete a.at; } catch {} let tz = ''; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch {} return { ...a, page: location.pathname, tz }; };
 // Analytics (PostHog, loaded by /api/ph). arrowTrack queues events until PostHog is ready; arrowLead marks a form
-// that went through and ties the visitor's earlier visits to the email they gave. Only these fields are sent.
+// that went through, in PostHog and in Google Tag Manager's dataLayer (demo_requested, trial_signup_submitted), and ties the visitor's earlier visits to the email they gave. Only these fields are sent.
 window.arrowTrack = (ev, props) => { try { const ph = window.posthog; if (ph && ph.capture) ph.capture(ev, props); else (window.__phq = window.__phq || []).push([ev, props]); } catch {} };
 window.arrowLead = (form, d) => {
   try { if (d.email && window.posthog && posthog.identify) posthog.identify(d.email.trim().toLowerCase(), { email: d.email.trim(), name: d.name || undefined, practice: d.practice || undefined, lead_utm_source: d.utm_source || undefined, lead_utm_campaign: d.utm_campaign || undefined, lead_utm_content: d.utm_content || undefined, lead_click_id: d.gclid ? 'gclid' : d.fbclid ? 'fbclid' : undefined }); } catch {}
-  arrowTrack(d.type === 'trial' ? 'trial_signup_submitted' : 'demo_requested', { form, specialty: d.specialty || undefined, providers: d.providers || undefined, current_software: d.current || undefined, callback: d.callback ? true : undefined, site: d.site || undefined, utm_source: d.utm_source || undefined, utm_medium: d.utm_medium || undefined, utm_campaign: d.utm_campaign || undefined, utm_content: d.utm_content || undefined, utm_term: d.utm_term || undefined, fbclid: d.fbclid || undefined, gclid: d.gclid || undefined, landing: d.landing || undefined });
+  const ev = d.type === 'trial' ? 'trial_signup_submitted' : 'demo_requested';
+  // Same event for Google Tag Manager (GTM-MXV5BMX2), where it fires the Google Ads conversion. No personal details.
+  try { (window.dataLayer = window.dataLayer || []).push({ event: ev, lead_form: form }); } catch {}
+  arrowTrack(ev, { form, specialty: d.specialty || undefined, providers: d.providers || undefined, current_software: d.current || undefined, callback: d.callback ? true : undefined, site: d.site || undefined, utm_source: d.utm_source || undefined, utm_medium: d.utm_medium || undefined, utm_campaign: d.utm_campaign || undefined, utm_content: d.utm_content || undefined, utm_term: d.utm_term || undefined, fbclid: d.fbclid || undefined, gclid: d.gclid || undefined, landing: d.landing || undefined });
 };
 // Play buttons: the product tour film, sample calls and walkthrough players.
 document.addEventListener('click', e => {
@@ -1519,45 +1522,73 @@ function arrowWatch(a, from, live, giveUp){
     scs=[].slice.call(sec.querySelectorAll('.pt-s')),phs=[].slice.call(sec.querySelectorAll('.pt-m')),
     film=sec.querySelector('[data-pt-film]'),vid=film.querySelector('video'),play=film.querySelector('[data-pt-play]'),
     hdr=document.querySelector('.hdr'),rm=window.matchMedia?matchMedia('(prefers-reduced-motion: reduce)'):{matches:false},
-    n=scs.length,cur=-2,on=false,raf=0,H=0,Z=0,T0=0,S=0,D0=0,loud=false,warm={};
+    pin=sec.querySelector('.pt-pin'),cap=sec.querySelector('.pt-cap'),
+    n=scs.length,cur=-2,on=false,mob=false,raf=0,H=0,Z=0,T0=0,S=0,D0=0,loud=false,warm={};
   function ok(x){return typeof x==='number'&&isFinite(x);}
   function hdrH(){return hdr?hdr.getBoundingClientRect().height:64;}
-  function warmUp(i){if(i<0||i>=n||warm[i])return;warm[i]=1;[scs[i],phs[i+1]].forEach(function(el){var im=el&&el.querySelector('img');if(im&&im.loading==='lazy')im.loading='eager';});}
+  function warmUp(i){if(i<0||i>=n||warm[i])return;warm[i]=1;[scs[i],sec.querySelector('.pt-m[data-i="'+i+'"]')].forEach(function(el){var im=el&&el.querySelector('img');if(im&&im.loading==='lazy')im.loading='eager';});}
   // i = -1 shows the film; 0..n-1 a screen
   function show(i){if(i===cur)return;cur=i;
     film.classList.toggle('on',i<0);scs.forEach(function(el,j){el.classList.toggle('on',j===i);});
-    phs.forEach(function(el){el.classList.toggle('on',+el.dataset.i===i);});
+    if(i<0){cue(true);}else phs.forEach(function(el){el.classList.toggle('on',el.dataset.i!=null&&+el.dataset.i===i);});
     cs.forEach(function(c,j){c.setAttribute('aria-pressed',j===i?'true':'false');});
+    if(cap&&i>=0&&cs[i]){var g=cs[i].closest('.pt-g');cap.firstChild.textContent=(g?g.querySelector('.pt-gh').textContent+' \u00b7 ':'')+cs[i].querySelector('b').textContent;cap.lastChild.textContent=cs[i].querySelector('span').textContent;}
     if(i>=0&&loud)quiet();warmUp(Math.max(0,i));warmUp(i+1);}
-  function off(){on=false;copy.style.visibility='';sec.classList.remove('pt-pinned','pt-live','pt-son');['--pt-h','--pt-top','--pt-ph','--pt-cy','--fx','--fy','--fw','--fh','--k0','--dy0','--dx0','--sx','--sw','--p'].forEach(function(k){sec.style.removeProperty(k);});}
+  // the iPhone follows the film: data-cues lists "second:screen" pairs, the last one reached is shown
+  var cues=(sec.dataset.cues||'').split(',').map(function(c){var p=c.split(':');return {t:+p[0],f:p[1]};}).filter(function(c){return ok(c.t)&&c.f;}),cf='';
+  function cue(force){if(cur>=0||!cues.length)return;var t=vid.currentTime||0,f=cues[0].f;
+    for(var k=0;k<cues.length;k++){if(cues[k].t<=t+.05)f=cues[k].f;}
+    if(f===cf&&!force)return;cf=f;phs.forEach(function(el){el.classList.toggle('on',el.dataset.f===f);});
+    var nx=sec.querySelector('.pt-mf.on'),im=nx&&nx.querySelector('img');if(im&&im.loading==='lazy')im.loading='eager';
+    cues.forEach(function(c){var el=sec.querySelector('.pt-mf[data-f="'+c.f+'"] img');if(el&&el.loading==='lazy'&&c.t<=t+12)el.loading='eager';});}
+  vid.addEventListener('timeupdate',function(){cue(false);});vid.addEventListener('seeked',function(){cue(false);});
+  // Dec 15, Yaniv: "the iphone should also be live with the video". Phones get the same pinned film, big and centred,
+  // with the screens stepping by under it (a caption names each one). The feature list moves just below the section
+  // so it reads as a normal list after the tour.
+  function outSide(o){if(o){if(side.parentNode!==sec.parentNode){sec.parentNode.insertBefore(side,sec.nextSibling);side.classList.add('pt-out');}}
+    else if(side.parentNode!==pin){pin.appendChild(side);side.classList.remove('pt-out');}}
+  function off(){on=false;mob=false;outSide(false);copy.style.visibility='';sec.classList.remove('pt-pinned','pt-live','pt-son','pt-mob');['--pt-h','--pt-top','--pt-ph','--pt-cy','--fx','--fy','--fw','--fh','--sx','--sw','--sy','--p','--q','--s','--tx','--ty'].forEach(function(k){sec.style.removeProperty(k);});}
+  // Dec 15, Yaniv: "I want the video demo still centered like Ona when you scroll down and watch the video, then if you
+  // keep scrolling you get the menu on the left and the photo on the right". Two resting places for the window: big and
+  // centred for the film (C), then smaller and right of the feature menu for the screens (R). The scroll drives both
+  // moves: --p zooms from under the headline to C, --q slides from C to R while the menu fades in.
+  var G={};
+  function lerp(a,b,t){return a+(b-a)*t;}
+  function ease(t){t=Math.max(0,Math.min(1,t));return .5-.5*Math.cos(Math.PI*t);}
   function measure(){try{
-    var hd=hdrH(),wide=innerWidth>900&&innerHeight>560&&!rm.matches;
-    if(!wide){off();if(cur<-1)show(-1);return;}
-    H=Math.floor(innerHeight-hd);
-    sec.classList.add('pt-pinned');on=true;
+    var hd=hdrH(),wide=innerWidth>900&&innerHeight>560&&!rm.matches,ph=!wide&&innerHeight>=560&&!rm.matches;
+    if(!wide&&!ph){off();if(cur<-1)show(-1);return;}
+    H=Math.floor(innerHeight-hd);mob=ph;outSide(mob);
+    sec.classList.add('pt-pinned');sec.classList.toggle('pt-mob',mob);on=true;
     sec.style.setProperty('--pt-top',hd+'px');sec.style.setProperty('--pt-ph',H+'px');
-    // the window at rest: right of the sidebar, as big as fits, the pair centred on the screen
-    var topR=28,botR=60,mar=Math.max(32,innerWidth*.04),sw=Math.round(Math.max(220,Math.min(290,innerWidth*.2))),gap=40,bar=30,ar=3024/1912;
-    var oh=.06;  // the iPhone hangs past the window's right edge by about 3% of its width
-    var fh=H-topR-botR,fw=Math.min((innerWidth-2*mar-sw-gap)/(1+oh),(fh-bar)*ar,1400);fh=fw/ar+bar;
-    var x0=Math.round((innerWidth-(sw+gap+fw*(1+oh)))/2),fx=x0+sw+gap,fy=Math.round(topR+(H-topR-botR-fh)/2);
-    sec.style.setProperty('--fw',Math.round(fw)+'px');sec.style.setProperty('--fx',fx+'px');sec.style.setProperty('--fy',fy+'px');sec.style.setProperty('--fh',Math.round(fh)+'px');
-    sec.style.setProperty('--sx',x0+'px');sec.style.setProperty('--sw',sw+'px');
-    // where it starts: under the headline, centred, a little narrower (like a page you are about to open)
-    var cy=Math.max(24,Math.round(H*.07));sec.style.setProperty('--pt-cy',cy+'px');sec.style.setProperty('--p',0);
-    var cb=cy+copy.offsetHeight,w0=Math.min(fw*.96,innerWidth-2*mar),k0=w0/fw,dy0=Math.max(0,cb+40-fy),dx0=Math.round(innerWidth/2-(fx+fw/2));
-    sec.style.setProperty('--k0',k0.toFixed(4));sec.style.setProperty('--dy0',Math.round(dy0)+'px');sec.style.setProperty('--dx0',dx0+'px');
-    Z=Math.round(H*.9);T0=Math.round(H*1.6);S=Math.round(H*.5);
+    var topR=mob?16:28,botR=mob?110:60,mar=mob?12:Math.max(32,innerWidth*.04),sw=Math.round(Math.max(220,Math.min(290,innerWidth*.2))),gap=40,bar=30,ar=3024/1912,
+      oh=mob?.03:.06,room=H-topR-botR;  // phones keep room under the window for the caption  // the iPhone hangs past the window's right edge by about 3% of its width
+    // C: centred, as big as fits
+    var fwC=Math.min((innerWidth-2*mar)/(1+oh),(room-bar)*ar,1400),fhC=fwC/ar+bar,fxC=Math.round((innerWidth-fwC)/2),fyC=Math.round(topR+(room-fhC)/2);
+    // R: right of the menu, the pair centred on the screen
+    var fw=Math.min((innerWidth-2*mar-sw-gap)/(1+oh),(room-bar)*ar,1400),fh=fw/ar+bar,x0=Math.round((innerWidth-(sw+gap+fw*(1+oh)))/2),fx=x0+sw+gap,fy=Math.round(topR+(room-fh)/2);
+    sec.style.setProperty('--fw',Math.round(fwC)+'px');sec.style.setProperty('--fx',fxC+'px');sec.style.setProperty('--fy',fyC+'px');sec.style.setProperty('--fh',Math.round(mob?fhC:fh)+'px');
+    sec.style.setProperty('--sx',x0+'px');sec.style.setProperty('--sw',sw+'px');sec.style.setProperty('--sy',fy+'px');
+    var ks=fw/fwC;G={ks:ks,txs:fx-fxC-fwC*(1-ks)/2,tys:fy-fyC};
+    // the start: under the headline, a little narrower (like a page you are about to open)
+    var cy=Math.max(24,Math.round(H*.07));sec.style.setProperty('--pt-cy',cy+'px');
+    var cb=cy+copy.offsetHeight,w0=Math.min(fwC*.9,innerWidth-2*mar);G.k0=w0/fwC;G.dy0=Math.max(0,cb+40-fyC);
+    // the scroll story: zoom (Z), watch, slide to the menu (Q0 to Q1), then one step (S) per screen from T0
+    Z=Math.round(H*.9);T0=Math.round(H*1.95);S=Math.round(H*.5);G.q0=Math.round(H*1.45);G.q1=Math.round(H*1.85);
     // the header sits over the top of the page, so the section is already pinned at the very top: count from there
     D0=Math.max(0,hdrH()-(sec.getBoundingClientRect().top+scrollY));
     sec.style.setProperty('--pt-h',(H+D0+T0+n*S+Math.round(H*.1))+'px');
     tick();}catch(e){off();}}
   function dist(){return hdrH()-sec.getBoundingClientRect().top-D0;}
   function tick(){raf=0;if(!on)return;try{var d=dist();
-    var f=Math.max(0,Math.min(1,d/Z));f=.5-.5*Math.cos(Math.PI*f);sec.style.setProperty('--p',f.toFixed(4));copy.style.visibility=f>.62?'hidden':'';
-    sec.classList.toggle('pt-son',f>.7);
+    var f=ease(d/Z),q=(loud||mob)?0:ease((d-G.q0)/(G.q1-G.q0));
+    var sc=lerp(lerp(G.k0,1,f),G.ks,q),tx=q*G.txs,ty=lerp(G.dy0*(1-f),G.tys,q);
+    sec.style.setProperty('--p',f.toFixed(4));sec.style.setProperty('--q',q.toFixed(4));
+    sec.style.setProperty('--s',sc.toFixed(4));sec.style.setProperty('--tx',tx.toFixed(1)+'px');sec.style.setProperty('--ty',ty.toFixed(1)+'px');
+    copy.style.visibility=f>.62?'hidden':'';
+    sec.classList.toggle('pt-son',q>.02);
     sec.classList.toggle('pt-live',d>=T0-H*.12&&!loud);
-    if(loud&&d>T0+S*.5){quiet();}
+    if(loud&&d>G.q0){quiet();}
     if(loud||d<T0)show(-1);else{var i=Math.floor((d-T0)/S);show(ok(i)?Math.max(0,Math.min(n-1,i)):0);}
     }catch(e){off();}}
   function go(j){
@@ -1570,7 +1601,7 @@ function arrowWatch(a, from, live, giveUp){
     document.dispatchEvent(new CustomEvent('arrow:play',{detail:film}));  // only one recording plays at a time
     loud=true;film.classList.add('loud');cur=-2;show(-1);vid.muted=false;vid.controls=true;try{vid.currentTime=0;}catch(e){}
     var p=vid.play();if(p&&p.catch)p.catch(function(){});
-    if(on){var d=dist(),t=Math.round((Z+T0)/2);if(Math.abs(d-t)>H*.3)scrollTo({top:scrollY+(t-d),behavior:rm.matches?'auto':'smooth'});}
+    if(on){var d=dist(),t=Math.round((Z+G.q0)/2);if(Math.abs(d-t)>H*.3)scrollTo({top:scrollY+(t-d),behavior:rm.matches?'auto':'smooth'});}
     sec.classList.remove('pt-live');});
   document.addEventListener('arrow:play',function(e){if(e.detail!==film&&loud)quiet();});
   // when the film ends, the window turns to the first screen (EMR, Charts)
