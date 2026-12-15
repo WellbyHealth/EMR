@@ -1523,14 +1523,22 @@ function arrowWatch(a, from, live, giveUp){
     n=scs.length,cur=-2,on=false,mob=false,raf=0,H=0,Z=0,T0=0,S=0,D0=0,loud=false,warm={};
   function ok(x){return typeof x==='number'&&isFinite(x);}
   function hdrH(){return hdr?hdr.getBoundingClientRect().height:64;}
-  function warmUp(i){if(i<0||i>=n||warm[i])return;warm[i]=1;[scs[i],phs[i+1]].forEach(function(el){var im=el&&el.querySelector('img');if(im&&im.loading==='lazy')im.loading='eager';});}
+  function warmUp(i){if(i<0||i>=n||warm[i])return;warm[i]=1;[scs[i],sec.querySelector('.pt-m[data-i="'+i+'"]')].forEach(function(el){var im=el&&el.querySelector('img');if(im&&im.loading==='lazy')im.loading='eager';});}
   // i = -1 shows the film; 0..n-1 a screen
   function show(i){if(i===cur)return;cur=i;
     film.classList.toggle('on',i<0);scs.forEach(function(el,j){el.classList.toggle('on',j===i);});
-    phs.forEach(function(el){el.classList.toggle('on',+el.dataset.i===i);});
+    if(i<0){cue(true);}else phs.forEach(function(el){el.classList.toggle('on',el.dataset.i!=null&&+el.dataset.i===i);});
     cs.forEach(function(c,j){c.setAttribute('aria-pressed',j===i?'true':'false');});
     if(cap&&i>=0&&cs[i]){var g=cs[i].closest('.pt-g');cap.firstChild.textContent=(g?g.querySelector('.pt-gh').textContent+' \u00b7 ':'')+cs[i].querySelector('b').textContent;cap.lastChild.textContent=cs[i].querySelector('span').textContent;}
     if(i>=0&&loud)quiet();warmUp(Math.max(0,i));warmUp(i+1);}
+  // the iPhone follows the film: data-cues lists "second:screen" pairs, the last one reached is shown
+  var cues=(sec.dataset.cues||'').split(',').map(function(c){var p=c.split(':');return {t:+p[0],f:p[1]};}).filter(function(c){return ok(c.t)&&c.f;}),cf='';
+  function cue(force){if(cur>=0||!cues.length)return;var t=vid.currentTime||0,f=cues[0].f;
+    for(var k=0;k<cues.length;k++){if(cues[k].t<=t+.05)f=cues[k].f;}
+    if(f===cf&&!force)return;cf=f;phs.forEach(function(el){el.classList.toggle('on',el.dataset.f===f);});
+    var nx=sec.querySelector('.pt-mf.on'),im=nx&&nx.querySelector('img');if(im&&im.loading==='lazy')im.loading='eager';
+    cues.forEach(function(c){var el=sec.querySelector('.pt-mf[data-f="'+c.f+'"] img');if(el&&el.loading==='lazy'&&c.t<=t+12)el.loading='eager';});}
+  vid.addEventListener('timeupdate',function(){cue(false);});vid.addEventListener('seeked',function(){cue(false);});
   // Dec 15, Yaniv: "the iphone should also be live with the video". Phones get the same pinned film, big and centred,
   // with the screens stepping by under it (a caption names each one). The feature list moves just below the section
   // so it reads as a normal list after the tour.
