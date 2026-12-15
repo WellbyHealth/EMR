@@ -121,6 +121,27 @@ def mobile_tour():
             f'<ol class="sg-mt-row" aria-label="Arrow for Surgery, screen by screen" tabindex="0">{cards}</ol></div>')
 
 
+# ------------------------------------------------------------------ case readiness across systems (in development)
+# Dec 15, Yaniv: ASC cold emails ask how coordinators manage the stack today and link here (/#coordination).
+# Being built, not live, so the section says so.
+COORD_STACK = [("Surgical platform", "SIS, Provation", "No outbound data"), ("Referring clinic EMR", "athena, eCW, PrognoCIS", "No outbound data"),
+               ("Labs and imaging", "", "Fax only"), ("Payer auth portals", "", "Checked by hand"), ("Medical clearances", "", "Fax only")]
+COORD_GAPS = ["What documentation this procedure requires", "What this payer and this facility actually need", "What's still outstanding, and when to follow up"]
+
+def coordination():
+    """Dec 15, Yaniv: one major product within the platform, not the whole story. It sits after the platform tour.
+    Framing is Yaniv's (starting point per case, work queue, AI agents). His 44% unused OR time and 20% cancellation figures could not be verified (published ASC day-of-surgery cancellation rates run about 3-5%), so no numbers here."""
+    old = "".join(f'<li><b>{E(a)}{f" <small>({E(b)})</small>" if b else ""}</b><span>{E(c)}</span></li>' for a, b, c in COORD_STACK)
+    gaps = "".join(f"<li>{CHK}<span>{E(g)}</span></li>" for g in COORD_GAPS)
+    return f'''<section class="sg sg-band" id="coordination"><div class="sg-w"><div class="sg-h"><p class="sg-eye">Coming to Arrow for Surgery</p><h2>Every case, every requirement, surfaced days before surgery. <span>We're building it into Arrow for Surgery.</span></h2></div>
+<div class="sg-vs"><div class="sg-old"><p class="sg-k">Today</p><ul>{old}</ul><p class="sg-note">None of these talk to each other. Coordinators juggle payer rules, facility requirements, physician preferences and patient calls, and open cases often live in a spreadsheet with no priority and no deadlines. A clearance never ordered, an auth still pending or a lab faxed to the wrong number can cancel a case, and the gap was there days before.</p></div>
+<div class="sg-new"><p class="sg-k">Case readiness <span class="sg-tag">In development</span></p>
+<p class="sg-lead">Arrow replaces the spreadsheet with a work queue sorted by day of surgery and urgency, so your team always knows what needs attention right now. For every case it shows:</p>
+<ul>{gaps}</ul>
+<p class="sg-ask">AI agents do as much of the follow-up as they can. We're building this with ASC teams and would love to learn how you manage it today.</p>
+<p class="sg-cta"><a class="fb fb-white" href="/demo">Talk to us{ARROW}</a></p></div></div></div></section>'''
+
+
 # ------------------------------------------------------------------ two buyers
 BUYERS = [
     ("For surgical practices", "Orthopedics, spine, ENT, plastics, podiatry and other surgical groups.", [
@@ -244,7 +265,8 @@ def vendors():
 # are not built yet, so every card says Coming. Grouped like the case: before, in the OR, after, and the business.
 NEXT = [
     ("Before surgery", "Global period tracking", "Each surgery starts its 10 or 90 day global period, so follow-ups inside it are flagged before a claim goes out."),
-    ("In the OR", "Hands-free op notes", "Arrow listens in the OR during the case and drafts the op note as it happens, so the surgeon only reviews and signs."),
+    ("Before surgery", "A work queue for every open case", "Every case sorted by day of surgery and urgency, with what the procedure, payer and facility need and what is still outstanding."),
+    ("In the OR", "Real-time op notes, coded to payer policy", "Arrow listens during the case, drafts the op note as it happens and codes it against each payer's current policy, so the surgeon only reviews and signs."),
     ("After surgery", "Recovery and outcomes", "Patient-reported outcomes and recovery check-ins by text, linked back to the procedure that started them."),
     ("The business", "Surgeon scorecards", "Case time, cost per case, complications and readmissions by surgeon and procedure, side by side."),
     ("The business", "Underpayment reports", "What each payer pays per CPT code, tracked over time, with short payments gathered into one report per payer."),
@@ -344,7 +366,7 @@ def write(path, html_):
     open(fp, "w").write(html_)
 
 def home():
-    body = hero() + buyers() + leaks() + stack() + case() + payouts() + call() + vendors() + coming() + founder() + faq() + close()
+    body = hero() + buyers() + leaks() + stack() + coordination() + case() + payouts() + call() + vendors() + coming() + founder() + faq() + close()
     return (head(TITLE, DESC, "/") + '<body class="home v3 sg-site"><a class="skip" href="#content">Skip to content</a>' + header()
             + f'<main id="content">{body}</main>' + footer()
             + '<div class="mcta sg-mcta"><a class="btn btn-cta" href="/demo">Book a demo</a></div>' + scripts() + MOBILE_JS + modal() + "</body></html>")
