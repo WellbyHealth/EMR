@@ -22,8 +22,12 @@ window.arrowTrack = (ev, props) => { try { const ph = window.posthog; if (ph && 
 window.arrowLead = (form, d) => {
   try { if (d.email && window.posthog && posthog.identify) posthog.identify(d.email.trim().toLowerCase(), { email: d.email.trim(), name: d.name || undefined, practice: d.practice || undefined, lead_utm_source: d.utm_source || undefined, lead_utm_campaign: d.utm_campaign || undefined, lead_utm_content: d.utm_content || undefined, lead_click_id: d.gclid ? 'gclid' : d.fbclid ? 'fbclid' : undefined }); } catch {}
   const ev = d.type === 'trial' ? 'trial_signup_submitted' : 'demo_requested';
-  // Same event for Google Tag Manager (GTM-MXV5BMX2), where it fires the Google Ads conversion. No personal details.
-  try { (window.dataLayer = window.dataLayer || []).push({ event: ev, lead_form: form }); } catch {}
+  // The same moment for Google: the Google Ads conversion (tag in gtag.py) and a dataLayer event for Tag Manager
+  // (GTM-MXV5BMX2). No personal details. Google Ads counts one conversion per ad click, so repeats don't inflate it.
+  try {
+    (window.dataLayer = window.dataLayer || []).push({ event: ev, lead_form: form });
+    if (window.gtag) gtag('event', 'conversion', { send_to: d.type === 'trial' ? 'AW-18636973277/k5CpCLPXns0dEN3J5rZF' : 'AW-18636973277/KrJbCLDXns0dEN3J5rZF', value: 1.0, currency: 'USD' });
+  } catch {}
   arrowTrack(ev, { form, specialty: d.specialty || undefined, providers: d.providers || undefined, current_software: d.current || undefined, callback: d.callback ? true : undefined, site: d.site || undefined, utm_source: d.utm_source || undefined, utm_medium: d.utm_medium || undefined, utm_campaign: d.utm_campaign || undefined, utm_content: d.utm_content || undefined, utm_term: d.utm_term || undefined, fbclid: d.fbclid || undefined, gclid: d.gclid || undefined, landing: d.landing || undefined });
 };
 // Play buttons: the product tour film, sample calls and walkthrough players.
