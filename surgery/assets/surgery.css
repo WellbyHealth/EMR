@@ -20,6 +20,8 @@
 .sg-leaks{display:grid;grid-template-columns:repeat(6,1fr);gap:20px}
 .sg-l{grid-column:span 2;background:#fff;border-radius:20px;box-shadow:0 0 0 1px var(--ariya-line);padding:28px 28px 0;display:flex;flex-direction:column;overflow:hidden;min-height:220px}
 .sg-l:nth-child(-n+2){grid-column:span 3}
+/* seven cards: two wide on top, three, then two wide so the last row is full */
+.sg-l:nth-child(6):nth-last-child(2),.sg-l:nth-child(7):last-child{grid-column:span 3}
 .sg-l.sg-lx{padding-bottom:28px}
 .sg-l p{margin:0 0 20px;font-size:15px}
 .sg-lp{margin:auto -28px 0;padding:0 0 0 28px}

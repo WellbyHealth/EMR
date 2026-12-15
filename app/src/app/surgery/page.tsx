@@ -13,6 +13,7 @@ import { ClinicianAvatar, EmptyState, Kpi, Modal, PageHead } from "@/components/
 import { Icon } from "@/components/Icon";
 import { TH, TIco } from "@/components/Tone";
 import { DocChip, StagePill } from "@/components/Surgery";
+import { eligState, openFlags } from "@/lib/eligibility";
 
 type Tab = "board" | "prep" | "cards" | "implants";
 const DAY = 86400000;
@@ -128,6 +129,7 @@ function Board() {
                         <div className="tiny muted">{c.procedure}{c.eye !== "Both" ? `, ${c.eye.toLowerCase()} eye` : ""} · {c.minutes} min</div>
                         <div className="row wrap" style={{ gap: 6 }}>
                           {c.stage === "booked" && (miss ? <span className="pill bad"><Icon name="alert" size={12} /> {miss} missing</span> : <span className="pill ok"><Icon name="check" size={12} /> Chart ready</span>)}
+                          {c.stage === "booked" && (() => { const e = data.eligibility?.find((x) => x.apptId === c.apptId); const st = e ? eligState(e) : null; return st === "blocked" ? <span className="pill bad"><Icon name="alert" size={12} /> Coverage problem</span> : st === "action" ? <span className="pill warn"><Icon name="dollar" size={12} /> {openFlags(e!)[0]?.code === "estimate" ? "Estimate to send" : "Coverage to review"}</span> : null; })()}
                           {c.plannedLens?.premium && <span className="pill bill"><Icon name="tag" size={12} /> {c.plannedLens.model.split(",")[0]}</span>}
                           {c.firstEyeOn && <span className="pill lab"><Icon name="eye" size={12} /> Second eye</span>}
                           {(c.stage === "pacu" || c.stage === "discharged") && !c.opNote?.signedAt && <span className="pill notec"><Icon name="note" size={12} /> Note to sign</span>}

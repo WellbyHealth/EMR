@@ -47,7 +47,7 @@ CATEGORIES = [
         # Pain-first cards and the end-to-end stages (Dec 8, Yaniv: buyer language, in Arrow's own words).
         "pains": [
             ("shield", "Eligibility and intake", "An eligibility miss today is a denial next month.",
-             "Arrow checks coverage, benefits and prior auth at booking and again the day before, and flags missing intake before the claim is built. Fewer denials, less aging."),
+             "Arrow checks coverage, benefits and prior auth a week before, 72 hours before and the morning of, catches a Medicare Advantage plan that replaced original Medicare or a plan that ended, and collects the copay up front. Fewer denials, less aging."),
             ("eye", "Visibility", "Nobody can say where AR stands today.",
              "When claims are split between an outside biller, an inbox and a spreadsheet, no one knows what's submitted, pending or denied. Arrow puts every claim on one live board."),
             ("alert", "Payer follow-up", "Denials get worked when someone remembers.",
@@ -59,7 +59,7 @@ CATEGORIES = [
         "stages_p": "Eligibility, authorization, claims, denials, appeals, payments and reconciliation all run on the same record as the visit. Nothing is handed off and nothing is typed twice.",
         "stages": [
             ("shield", "Eligibility and authorization", "Coverage and prior auth confirmed before the visit, not after the denial."),
-            ("doc", "Claim build and validation", "Codes come from the signed note, and every claim is scrubbed before it goes out."),
+            ("doc", "Claim build and validation", "Codes come from the signed note, every diagnosis is coded to its most specific level, and every claim is scrubbed before it goes out."),
             ("alert", "Denial recovery and appeals", "Appeals drafted for you, and the patterns caught so the same denial doesn't come back."),
             ("bank", "Payments and reconciliation", "Payer and patient payments posted to the right visit and matched to your deposits."),
             ("pct", "Reporting and analytics", "Collections, open claims and payer mix, with each month's changes traced back to the claims and bills behind them."),
@@ -69,8 +69,11 @@ CATEGORIES = [
         "lead": "Billing that starts in the exam room. Because Arrow owns the chart, codes, claims and patient balances come straight from the visit, with no re-keying and no separate billing system.",
         "problem": "Codes are re-keyed from the chart into a separate billing system, denials surface weeks later, and patient balances sit until someone has time to chase them.",
         "features": [
-            ("Eligibility checks", "Real-time insurance verification at booking and again the day before the visit."),
+            ("Eligibility checks", "Every visit and surgery case checked with the payer a week before, 72 hours before and the morning of: active coverage, the right member ID, deductible, prior auth and which plan pays first."),
+            ("Replacement plans found", "When a Medicare Advantage plan has replaced original Medicare, or a plan ended and a new one began, Arrow finds the plan that pays and moves the visit and its claim to it before the patient arrives."),
+            ("Copays and estimates up front", "The patient's copay or share comes straight from the payer's reply. Arrow texts the estimate with a pay link or charges the card on file, so it's paid before the visit, not chased after."),
             ("AI coding assist", "Suggests CPT and ICD-10 codes from the note, with the reasoning shown."),
+            ("Diagnosis specificity check", "Unspecified diagnosis codes are a top reason payers deny. Arrow checks every ICD-10 code for side, type and stage, swaps in the most specific code the note supports, and holds the claim or asks the clinician when the note doesn't say."),
             ("Claims and clearinghouse", "Scrub, submit and track claims from one queue, with ERAs posted automatically."),
             ("Denials and appeals", "Every denial is sorted by reason, with a drafted appeal ready to send."),
             ("Underpayments, reported in batches", "Arrow tracks what each payer paid for each CPT code over time and gathers every claim that came in short into one report per payer, so sixty underpaid patients become one conversation instead of sixty calls. Coming soon."),

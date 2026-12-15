@@ -223,7 +223,7 @@ DAY = [
     ("7:52 AM", "Anna, AI receptionist", "Call answered, visit booked", "Mateo called about back pain. Anna checked his Cigna plan and booked a new patient visit for 1:40 PM.", False),
     ("1:40 PM", "Dr. Jess Moreno", "The visit", "Dr. Moreno examines Mateo, makes the diagnosis and decides the plan.", True),
     ("1:52 PM", "AI scribe", "Note drafted for review", "Drafted from the visit recording. Dr. Moreno edits and signs it.", False),
-    ("1:58 PM", "Claims agent", "Claim sent", "Built from the signed note: 99204, M54.50. Eligibility active, sent to Cigna.", False),
+    ("1:58 PM", "Claims agent", "Claim sent", "Built from the signed note: 99204 and M54.16, coded to the most specific level the note supports. Eligibility active, sent to Cigna.", False),
     ("2:01 PM", "Payments", "$40 copay collected", "Tap to Pay at checkout, posted to his balance.", False),
     ("6:00 PM", "Owner brief", "Day closed", "38 visits, $12,480 collected, 2 denials fixed. Bank feed reconciled.", False),
 ]

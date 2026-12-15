@@ -27,6 +27,7 @@ import { chartFor, ensureChart, loadedWords, neutralize, recAge } from "@/lib/ch
 import type { ProblemStatus } from "@/lib/chart";
 import { ReviewDrawer } from "@/components/ReviewDrawer";
 import { PayerMark } from "@/components/PayerMark";
+import { optionsFor, scrubDx } from "@/lib/specificity";
 import { BrandIcon, BrandName } from "@/components/BrandIcon";
 
 type Phase = "ready" | "listening" | "paused" | "drafting" | "review" | "signed";
@@ -153,6 +154,8 @@ export default function Visit({ params }: { params: Promise<{ id: string }> }) {
   const chk = rxPick !== null ? rxChecks[rxPick] : null;
   const isDx = (c: string) => /^[A-Z]\d/.test(c);
   const dx = note?.codes.filter(isDx) ?? [];
+  // Unspecified diagnoses (no side, type or stage) are the most common avoidable denial. Catch them before signing.
+  const dxIssues = data.kind === "insurance" && note ? scrubDx(dx, noteText) : [];
   const chargeList = note ? deriveCharges(data.kind, note, transcript, vt.codes) : [];
   const keptCharges = chargeList.filter((c) => !chargeOff.includes(c.key));
   const riskOrders = risk.filter((r) => riskOk[r.key]).flatMap((r) => r.suggest);
@@ -172,6 +175,7 @@ export default function Visit({ params }: { params: Promise<{ id: string }> }) {
     { ok: !emptySec.length, text: emptySec.length ? `Empty section: ${emptySec.join(", ")}` : "Every note section is filled in" },
     { ok: hasPlan, text: "Plan is written" },
     { ok: data.kind === "insurance" ? dx.length > 0 : (note?.codes.length ?? 0) > 0, text: data.kind === "insurance" ? "At least one diagnosis (ICD-10) supports the claim" : "At least one finding or service recorded" },
+    ...(data.kind === "insurance" && dx.length ? [{ ok: !dxIssues.length, text: dxIssues.length ? `${dxIssues.length} diagnosis${dxIssues.length === 1 ? " is" : "es are"} unspecified and would deny` : "Diagnoses coded to the most specific level" }] : []),
     { ok: !chk?.allergy, text: chk?.allergy ? "Allergy conflict: pick another drug or no prescription" : "Prescription clears the allergy check" },
     { ok: !chk?.interactions.length || ack, text: chk?.interactions.length ? "Interaction reviewed" : "No drug interactions" },
     { ok: !consentNeeded || consentOk, soft: true, text: !consentNeeded ? "No consent form needed" : consentOk ? "Consent signed in the patient app" : "Consent not on file yet" },
@@ -292,7 +296,8 @@ export default function Visit({ params }: { params: Promise<{ id: string }> }) {
         d.claims.unshift({
           id: `CLM-${3000 + d.claims.length}`, patientId: pt.id, payer: pt.payer, dos: appt!.start, codes: cpt.length ? cpt : vt.codes,
           icd: note.codes.filter(isDx).slice(0, 4), billed: vt.price, allowed: 0, paid: 0, patientResp: appt!.copay ?? 30, status: "ready",
-          aiNote: "Coded from the signed note. Each service is linked to a diagnosis; eligibility checked.",
+          aiNote: "Coded from the signed note. Each service is linked to a diagnosis at the most specific level; eligibility checked.",
+          ...(dxIssues.length ? { dxCheck: { at: now, issues: dxIssues } } : {}),
           history: [{ at: now, text: `Note signed by ${prov.name}; charges captured` }, { at: now, text: "Eligibility verified (270/271): active coverage" }, ...(appt!.copay ? [{ at: appt!.start, text: `Copay ${money(appt!.copay)} collected at check-in` }] : [])],
         });
       } else {
@@ -334,6 +339,7 @@ export default function Visit({ params }: { params: Promise<{ id: string }> }) {
         const claim: Claim = {
           id: `CLM-${3000 + d.claims.length}`, patientId: pt.id, payer: pt.payer, dos: appt!.start, codes,
           icd: n.codes.filter(isDx).slice(0, 4), billed: vt.price, allowed: 0, paid: 0, patientResp: appt!.copay ?? 30, status: "ready",
+          ...((() => { const iss = scrubDx(n.codes.filter(isDx).slice(0, 4), n.sections.map((x) => x.body).join("\n")); return iss.length ? { dxCheck: { at: now, issues: iss } } : {}; })()),
           aiNote: `Coded from the cosigned note. Written by ${n.cosign.by}, attested and cosigned by ${prov.name}.`,
           history: [{ at: now, text: `Note cosigned by ${prov.name}; charges captured` }],
         };
@@ -349,6 +355,7 @@ export default function Visit({ params }: { params: Promise<{ id: string }> }) {
   const mm = `${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, "0")}`;
   const setSecBody = (i: number, body: string) => { if (!note) return; setEdited(true); setNote({ ...note, sections: note.sections.map((x, j) => (j === i ? { ...x, body } : x)) }); };
   const fixWords = () => { if (!note) return; setEdited(true); setNote({ ...note, sections: note.sections.map((x) => ({ ...x, body: neutralize(x.body) })) }); setBase((b) => b && { ...b, sections: b.sections.map((x) => ({ ...x, body: neutralize(x.body) })) }); toast("Wording updated"); };
+  const swapCode = (from: string, to: string) => note && setNote({ ...note, codes: note.codes.map((x) => (x === from ? to : x)) });
   const dropCode = (c: string) => note && setNote({ ...note, codes: note.codes.filter((x) => x !== c) });
   const history = p.notes.filter((n) => n.apptId !== appt.id).filter((n) => !hq.trim() || [n.visitType, ...n.sections.map((s) => s.body), data.providers.find((x) => x.id === n.providerId)?.name ?? ""].join(" ").toLowerCase().includes(hq.toLowerCase()));
   const upcoming = data.appointments.filter((a) => a.patientId === p.id && a.id !== appt.id && new Date(a.start).getTime() > Date.now() && a.status === "scheduled").length;
@@ -644,6 +651,10 @@ export default function Visit({ params }: { params: Promise<{ id: string }> }) {
                     <TH tone="ok" icon="check">Before you sign</TH>
                     <ul className="checks">
                       {checks.slice(0, -1).map((c) => <li key={c.text} className={c.ok ? "ok" : c.soft ? "soft" : "no"}><span aria-hidden="true">{c.ok ? "✓" : c.soft ? "!" : "○"}</span> {c.text}
+                        {!c.ok && !locked && c.text.includes("unspecified and would deny") && <span className="stack s8 check-act">{dxIssues.map((i) => (
+                          <span key={i.code} className="tiny"><span className="mono b">{i.code}</span> needs {i.needs.toLowerCase()}.{i.evidence ? <> The note says: “{i.evidence}”</> : null}
+                            <span className="row wrap" style={{ gap: 6, marginTop: 4 }}>{(i.suggest ? [i.suggest] : optionsFor(i.code)).map((o) => <button key={o.code} className={`btn sm ${i.suggest ? "cta" : ""}`} title={o.label} onClick={() => swapCode(i.code, o.code)}>Use {o.code}</button>)}</span>
+                          </span>))}</span>}
                         {!c.ok && !locked && c.text.includes("scribe suggestion") && <span className="row check-act"><button className="btn sm" onClick={() => { setTab("confirm"); requestAnimationFrame(() => document.getElementById("to-confirm")?.scrollIntoView({ block: "start" })); }}>Review</button><button className="btn sm ghost" onClick={acceptAll}>Accept all</button></span>}</li>)}
                     </ul>
                     {!locked && <label className="row small attest"><input type="checkbox" checked={attest} onChange={() => setAttest(!attest)} /> I reviewed the draft note, codes and orders</label>}
