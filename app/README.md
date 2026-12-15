@@ -37,7 +37,7 @@ npm run dev
 
 Env vars (set in Vercel, never in code):
 - `STRIPE_TEST_SECRET_KEY`: `sk_test_…`, used while developing.
-- `STRIPE_SECRET_KEY` (or `STRIPE_API_KEY`): the live key. Ignored unless `ARROW_BILLING_LIVE=true`; then it replaces the test key.
+- `STRIPE_SECRET_KEY`: the live key (the old `STRIPE_API_KEY` is no longer read). Ignored unless `ARROW_BILLING_LIVE=true`; then it replaces the test key.
 - `STRIPE_WEBHOOK_SECRET`: `whsec_…` from the webhook endpoint `https://<app>/api/billing/webhook`, listening to `checkout.session.completed`, `customer.subscription.*`, `invoice.paid`, `invoice.payment_failed`.
 - `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY`: not needed by hosted Checkout today; reserved for embedded payment UI.
 - Optional: `STRIPE_PRICE_ID` to pin a price, `ARROW_BILLING_SECRET` to sign account tokens.

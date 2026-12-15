@@ -20,17 +20,17 @@ export type BillingMode = "test" | "live" | "off";
 
 /**
  * The Stripe secret key. STRIPE_TEST_SECRET_KEY (sk_test_) is used until ARROW_BILLING_LIVE=true; then the live key
- * from STRIPE_SECRET_KEY, or STRIPE_API_KEY as it's named in the team's Vercel settings.
+ * from STRIPE_SECRET_KEY. (STRIPE_API_KEY, from the old Stripe account's Vercel integration, is deliberately not read.)
  */
 export const stripeSecretKey = () => {
-  const main = process.env.STRIPE_SECRET_KEY || process.env.STRIPE_API_KEY || "";
+  const main = process.env.STRIPE_SECRET_KEY || "";
   return process.env.ARROW_BILLING_LIVE === "true" ? main : process.env.STRIPE_TEST_SECRET_KEY || main;
 };
 
 export function billingStatus(): { mode: BillingMode; reason: string; webhook: boolean } {
   const k = stripeSecretKey();
   const webhook = !!process.env.STRIPE_WEBHOOK_SECRET;
-  if (!k) return { mode: "off", webhook, reason: "No Stripe secret key (STRIPE_SECRET_KEY or STRIPE_API_KEY) is set, so subscriptions can't start yet." };
+  if (!k) return { mode: "off", webhook, reason: "No Stripe secret key (STRIPE_SECRET_KEY) is set, so subscriptions can't start yet." };
   if (/^(sk|rk)_test_/.test(k)) return { mode: "test", webhook, reason: "No real cards are charged. Use card 4242 4242 4242 4242, any future date, any CVC." };
   if (/^(sk|rk)_live_/.test(k)) {
     return process.env.ARROW_BILLING_LIVE === "true"
