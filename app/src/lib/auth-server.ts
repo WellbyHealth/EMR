@@ -65,7 +65,7 @@ export async function verifyPassword(pw: string, stored: string | null | undefin
 // Session cookie: "<customer id>.<expiry seconds>.<HMAC>". Only the server can mint one.
 
 function sessionKey(): string {
-  return process.env.ARROW_AUTH_SECRET || process.env.ARROW_BILLING_SECRET || process.env.STRIPE_WEBHOOK_SECRET || process.env.STRIPE_TEST_SECRET_KEY || process.env.STRIPE_SECRET_KEY || process.env.STRIPE_API_KEY || "";
+  return process.env.ARROW_AUTH_SECRET || process.env.ARROW_BILLING_SECRET || process.env.STRIPE_WEBHOOK_SECRET || process.env.STRIPE_TEST_SECRET_KEY || process.env.STRIPE_SECRET_KEY || "";
 }
 const mac = (body: string) => createHmac("sha256", sessionKey()).update(`arrow-session:${body}`).digest("base64url");
 
