@@ -467,7 +467,7 @@ GROUP_ART = {"Primary care": "meadow", "Specialty medicine": "bluff", "Surgical 
 TOOLS = ["EHR", "AI scribe", "Billing", "Clearinghouse", "Patient CRM", "Texting", "Phones and voicemail", "Fax", "Patient portal", "Online booking", "E-prescribing", "Supplement dispensary", "Bill pay", "Procurement", "Business banking", "Reporting"]
 
 HOME_FAQ = [
-    (f"What is {BRAND}?", f"{BRAND} is the AI operating system for medical practices. It runs the whole practice on one patient record: the EHR with an ambient AI scribe, billing and claims, a patient CRM with a unified inbox, e-prescribing and dispensing, practice finances, and AI agents that answer and book."),
+    (f"What is {BRAND}?", f"{BRAND} is the AI operating system for medical practices. It runs the whole practice on one patient record: the EHR with an ambient AI scribe, billing and claims, a patient CRM with a unified inbox, e-prescribing and dispensing, practice finances, and AI agents that answer and book. It replaces the outdated EHR and the billing, phone, scheduling and messaging tools bolted onto it with one platform."),
     (f"Who is {BRAND} for?", f"Independent practices, from a solo clinician to multi-location groups such as orthodontic and dental groups, across {len(SPECIALTIES)} specialties. It works for insurance-based practices, cash-pay clinics and hybrids, with memberships, packages and retail alongside claims."),
     (f"How much does {BRAND} cost?", "$249 per clinician, per month, for the platform, the same price for a solo practice or a multi-site group, with custom Enterprise pricing for large organizations. Billing and revenue cycle management is an optional add-on, and voice AI is billed by usage in credits. Data migration and onboarding are free, and there is a 14-day free trial."),
     (f"Do I pay extra for the AI?", "Only for voice AI, which is billed by usage in credits. The ambient scribe, AI coding suggestions, the assistant and the text and chat agents are part of the $249."),
@@ -512,7 +512,7 @@ def home():
     body = lp.home(pgrid, mess(screen), len(SPECIALTIES), home_faq(), layers_html)
     soft = app_ld(BRAND, TAGLINE, "/", [c["name"] for c in CATEGORIES] + ["Ambient AI scribe", "AI receptionist", "Agentic scheduling", "Patient payments", "Free data migration"])
     site_ld = {"@context": "https://schema.org", "@type": "WebSite", "@id": SITE + "/#website", "name": SITE_NAME, "alternateName": [BRAND, "runonarrow.com"], "url": SITE + "/", "inLanguage": "en-US", "description": POSITIONING, "publisher": {"@id": SITE + "/#org"}}
-    page("/", f"{BRAND} | {POSITIONING}", body, f"{SITE_NAME} is {POSITIONING[0].lower()}{POSITIONING[1:]}. One system in place of your EHR, phone system, billing and patient tools.", ld=[ORG_LD, site_ld, soft], priority=1.0)
+    page("/", f"{BRAND} | {POSITIONING}", body, "Replace your outdated EHR and the billing, phone and texting tools bolted onto it with one AI-native platform. AI agents code visits and scrub claims.", ld=[ORG_LD, site_ld, soft], priority=1.0)
 
 CAT_FAQ = {
     "ehr": [("What is an ambient AI scribe?", "An ambient scribe listens to the visit, with the patient's consent, and drafts a structured note in your template. In Arrow it also suggests codes and queues orders, and the clinician reviews and signs everything."),
@@ -697,7 +697,7 @@ def _with_hubs(body):
     return body[:i] + homeparts.hubs() + body[i:]
 
 def platform_index():
-    body = f'''<section class="sx-hero"><div class="sx-hc"><p class="sx-eye">Platform</p><h1 class="sx-h1">One platform for the whole practice</h1><p class="sx-sub">The AI operating system for medical practices: six products that would each be a company on their own, built as one.</p><p class="sx-btns"><a class="lbtn" href="/demo">Book a demo{lp.ARROW}</a><a class="sx-ghost" href="/trial">Start 14-day free trial</a></p></div><div class="sx-stage sx-photo">{land("bigsur", eager=True)}{screen("owner", "(max-width: 900px) 94vw, 1100px", "win")}</div></section>
+    body = f'''<section class="sx-hero"><div class="sx-hc"><p class="sx-eye">Platform</p><h1 class="sx-h1">One platform for the whole practice</h1><p class="sx-sub">The AI operating system for medical practices: Not another tool bolted onto an old EHR. The EHR, billing, phones, scheduling and patient messaging, built as one platform, with AI agents doing the admin.</p><p class="sx-btns"><a class="lbtn" href="/demo">Book a demo{lp.ARROW}</a><a class="sx-ghost" href="/trial">Start 14-day free trial</a></p></div><div class="sx-stage sx-photo">{land("bigsur", eager=True)}{screen("owner", "(max-width: 900px) 94vw, 1100px", "win")}</div></section>
 {lp.integrate()}{__import__("homeparts").hubs()}{ftour.section()}
 {fullplat.section(sec="fp fp-band")}
 <section class="band"><div class="wrap"><div class="grid g3">{"".join(f'<a class="catcard c-{c["slug"]}" href="/platform/{c["slug"]}"><h3>{E(c["name"])}</h3><p>{E(c["short"])}</p><ul class="small" style="margin:0;padding-left:18px;color:var(--ink2)">{"".join(f"<li>{E(f[0])}</li>" for f in c["features"])}</ul><span class="arrow">See features</span></a>' for c in CATEGORIES)}</div></div></section>{ctaband(art="platform")}'''
@@ -989,7 +989,7 @@ EMAIL = "team@runonarrow.com"
 
 # The story so far: five chapters, each beside a photo (FLORA, images.txt story-*) with an Arrow UI card floating on it (story.css / story.js, this page only).
 STORY = [
-    ("The problem", "A practice shouldn't need six logins to see one patient.",
+    ("The problem", "An outdated EHR in the middle, and everything else bolted on.",
      "<strong>Most independent practices run on tools that were never meant to meet.</strong> An EHR, a billing system, a texting app, a phone service, a patient portal, and a spreadsheet for the money. Each one fine on its own. Together, a maze your staff walks every day."),
     ("What it costs", "Each gap between tools is where time slips and revenue leaks.",
      "<strong>The gaps don't show up on an invoice.</strong> They show up as a phone number typed twice, a note copied into billing, a claim that waits on a fax, and a clinician finishing charts after dinner. Small on any one day. Large over a year."),
@@ -1311,6 +1311,7 @@ def llms_txt():
     txt = (f"# {BRAND}\n\n> {POSITIONING}. {TAGLINE.split('. ', 1)[1] if '. ' in TAGLINE else ''}\n\n"
            f"{BRAND} (formerly ARIYA) is the AI operating system for independent medical practices: an AI-native EHR with an ambient AI scribe, billing and revenue cycle, "
            f"a patient CRM with a unified inbox and AI receptionist, e-prescribing and dispensing, patient payments, practice finances and an AI assistant, all on one patient record. "
+           f"It replaces the outdated EHR and the billing, phone, scheduling and messaging tools bolted onto it with one platform. "
            f"It serves {len(SPECIALTIES)} specialties, from solo clinicians to multi-location groups, insurance-based and cash-pay. "
            f"It costs ${PRICE} per clinician per month, with free data migration and a 14-day free trial.\n\n"
            f"## Key facts\n\n{facts}\n## Product\n\n{links(under('/platform'))}\n## Pricing, switching and trust\n\n{links(core)}\n"

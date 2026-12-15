@@ -10,10 +10,10 @@ This file collects every page's summary and questions, and the full text of ever
 
 URL: https://runonarrow.com/
 
-Arrow is the AI operating system for medical practices. One system in place of your EHR, phone system, billing and patient tools.
+Replace your outdated EHR and the billing, phone and texting tools bolted onto it with one AI-native platform. AI agents code visits and scrub claims.
 
 
-**What is Arrow AI?** Arrow AI is the AI operating system for medical practices. It runs the whole practice on one patient record: the EHR with an ambient AI scribe, billing and claims, a patient CRM with a unified inbox, e-prescribing and dispensing, practice finances, and AI agents that answer and book.
+**What is Arrow AI?** Arrow AI is the AI operating system for medical practices. It runs the whole practice on one patient record: the EHR with an ambient AI scribe, billing and claims, a patient CRM with a unified inbox, e-prescribing and dispensing, practice finances, and AI agents that answer and book. It replaces the outdated EHR and the billing, phone, scheduling and messaging tools bolted onto it with one platform.
 
 **Who is Arrow AI for?** Independent practices, from a solo clinician to multi-location groups such as orthodontic and dental groups, across 42 specialties. It works for insurance-based practices, cash-pay clinics and hybrids, with memberships, packages and retail alongside claims.
 

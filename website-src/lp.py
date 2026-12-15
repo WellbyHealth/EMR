@@ -263,8 +263,8 @@ def oldway(mess_html=None):
     pts = "".join(f'<li>{ck}{E(t)}</li>' for t in ["EHR, AI scribe and e-prescribing", "Phones, texting, booking and reviews",
                                                   "Claims, payments and bill pay", "Your revenue cycle, from the claim to the payment"])
     return f'''<section class="lp lp-vs" id="all-features"><div class="frame">
-<div class="vs-head hq-top"><h2 class="vs-h">From a dozen vendors to one system</h2>
-<div class="hq-side"><p class="hq-cat">The old way, then Arrow</p><p class="hq-sub">An EHR, a scribe, a clearinghouse, texting, phones and booking, each with its own login and its own bill. Arrow runs all of it on one patient record, and runs your revenue cycle too, from the claim to the payment.</p></div></div>
+<div class="vs-head hq-top"><h2 class="vs-h">Replace the whole stack, not just the EHR</h2>
+<div class="hq-side"><p class="hq-cat">The old way, then Arrow</p><p class="hq-sub">Today it's an outdated EHR in the middle, with a scribe, billing, texting, phones and booking bolted on around it, each with its own login and its own bill. Arrow replaces all of it with one platform on one patient record.</p></div></div>
 <div class="vc">
 <div class="vc-c vc-old"><p class="vc-k">Today</p><p class="vc-t">{n} vendors, {n} logins, {n} bills</p>
 <ul class="vc-grid" aria-label="Tools a practice typically pays for">{tiles}</ul>

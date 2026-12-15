@@ -250,7 +250,7 @@ def chat_kb(BRAND, CATEGORIES, SPECIALTIES, POSTS):
         (["save", "roi", "return", "worth it", "tools", "stack", "replace"], "Most practices run 15 or more tools. The ROI calculator adds up your current tools and time, and estimates what changes on one platform.", [("ROI calculator", "/roi"), ("Replace your stack", "/replace-your-stack")]),
         (["telehealth", "video", "virtual"], "Telehealth video is built in. You start it from the schedule, and the patient joins from a text link in their browser, with no app to install.", [("Platform", "/platform")]),
         (["mobile", "ipad", "app", "phone app", "tablet", "patient app", "portal"], f"{BRAND} works on desktop, iPad and phone, so you can chart, message and approve bills from anywhere. Patients don't need an app at all: booking, intake, payments and visit notes reach them as secure links by text or email.", [("Try the demo", "/try")]),
-        (["who are you", "company", "founder", "about"], f"{BRAND} is the AI operating system for medical practices: one platform in place of the 15-tool stack practices run on today.", [("Company", "/company")]),
+        (["who are you", "company", "founder", "about"], f"{BRAND} is the AI operating system for medical practices: one platform in place of the 15-tool stack practices run on today. It replaces the outdated EHR and the billing, phone, scheduling and messaging tools bolted onto it.", [("Company", "/company")]),
     ]
     spec = [s for s in SPECIALTIES]
     return {"kb": [{"k": k, "a": a, "l": l} for k, a, l in kb],
