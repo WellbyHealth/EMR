@@ -6,7 +6,7 @@ import { SPECIALTIES } from "@/lib/specialties";
 import { PracticeLogo } from "./PracticeLogo";
 import { date, money, time } from "@/lib/format";
 import { startCheckout, stripeStatus, verifySession, type StripeStatus } from "@/lib/pay-client";
-import { STEP_TITLE, back, book, callerName, checkCoverage, chooseProvider, chooseTime, companionPath, dueFor, finishIntake, findCall, goTo, opened, payBalance, slotsFor, stepsFor, visitFor } from "@/lib/companion";
+import { STEP_TITLE, back, book, callerName, checkCoverage, chooseProvider, chooseTime, companionPath, dueFor, eraFor, finishIntake, findCall, goTo, opened, payBalance, slotsFor, stepsFor, visitFor } from "@/lib/companion";
 import type { CallLink, CallStep, PracticeData } from "@/lib/types";
 import { ClinicianAvatar } from "./ui";
 
@@ -272,6 +272,7 @@ function PayStep({ l, d, autoplay, stripe }: { l: CallLink; d: PracticeData; aut
   const [err, setErr] = useState("");
   const amt = p.balance;
   const last = d.appointments.filter((a) => a.patientId === p.id && a.status === "done").sort((a, b) => b.start.localeCompare(a.start))[0];
+  const era = eraFor(d, p);
   useAuto(autoplay && amt > 0, () => update((dd) => payBalance(dd, l.id, amt, "Apple Pay (simulated)")), 4200);
   async function stripePay() {
     setErr(""); setBusy(true);
@@ -284,6 +285,12 @@ function PayStep({ l, d, autoplay, stripe }: { l: CallLink; d: PracticeData; aut
       <div className="cc-sum">
         <div className="cc-due big"><small>Balance due</small><b>{money(amt, true)}</b></div>
         {last && <div><small>For</small><b>{last.type} · {date(last.start, { month: "short", day: "numeric" })}</b></div>}
+        {era && <>
+          <div><small>Billed</small><b>{money(era.billed, true)}</b></div>
+          <div><small>Plan discount</small><b>−{money(era.adjusted, true)}</b></div>
+          <div><small>{era.claim.payer} paid</small><b>−{money(era.paid, true)}</b></div>
+          <div><small>Your share</small><b>{money(era.share, true)}</b></div>
+        </>}
       </div>
       <div className="cc-btns">
         <button className="cc-btn apple" disabled={!amt} onClick={() => update((dd) => payBalance(dd, l.id, amt, "Apple Pay (simulated)"))}><AppleMark />Pay</button>

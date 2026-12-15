@@ -13,6 +13,8 @@ STACK = [
     ("Practice management", "Scheduling, registration and front desk", "rcm", 200),
     ("Clearinghouse", "Claim submission and remittances", "rcm", 100),
     ("Billing service portal", "An outsourced biller's separate system", "rcm", 0),
+    ("Eligibility and estimates", "A front-desk tool for coverage checks and patient estimates", "rcm", 250),
+    ("Coding service", "Outsourced or AI coding, with modifiers often left to your team", "rcm", 0),
     ("Patient payments", "Card terminal, payment links and statements", "rcm", 80),
     ("Texting and two-way SMS", "Reminders and patient conversations", "crm", 150),
     ("Phone and voicemail", "Calls, voicemail and call routing", "crm", 120),
@@ -140,6 +142,8 @@ def build(g):
 <div class="rs-arrow" aria-hidden="true"><span></span></div>
 <div><h2 class="rs-h">With {BRAND}: one platform</h2><div class="rs-roof"><div class="rs-top">{BRAND}<small>One record for the whole team</small></div><div class="rs-mods">{mods}</div></div></div>
 </div></div></section>
+<section class="band"><div class="wrap"><div class="shead"><h2>The cost you don't see on the invoices</h2><p class="lead">A revenue cycle leader at a multi-location group we spoke with counts five vendors behind a single claim: the EHR, an eligibility tool, a scribe, a coding service and an AI add-on. Together they cost hundreds of thousands of dollars a year, plus hours every week on calls with those vendors. Their verdict was that one system would be worth it even at a higher price.</p></div>
+<div class="grid g3">{"".join(f'<div class="wcard"><span class="ico">{i+1}</span><h3 class="h4">{E(t)}</h3><p>{E(d)}</p></div>' for i, (t, d) in enumerate([("A contract per tool", "Each vendor has its own renewal, its own BAA and its own price increase to negotiate."), ("Hours on vendor calls", "When a claim breaks between two tools, your team calls both, and each points at the other."), ("Work that falls between tools", "The eligibility tool knows the plan changed, the EHR doesn't, and the claim denies a month later.")]))}</div></div></section>
 <section class="band cream"><div class="wrap"><div class="shead"><h2>Why one record matters more than one invoice</h2><p class="lead">Bundling separate products behind one bill doesn't remove the re-keying. These are the things to test in any all-in-one demo.</p></div>
 <div class="grid g3">{"".join(f'<div class="wcard"><span class="ico">{i+1}</span><h3 class="h4">{E(t)}</h3><p>{E(d)}</p></div>' for i, (t, d) in enumerate([("Codes flow from note to claim", "Sign the note and the claim is already built, with no copy and paste."), ("One timeline per patient", "Visits, texts, calls, payments and orders appear in one place."), ("One login and permission model", "One login, roles and one audit log for the whole team."), ("Products dispensed from the chart", "Protocols go straight to checkout and auto-ship."), ("Money next to the medicine", "Vendor bills, cards and budgets sit beside revenue."), ("Questions across everything", "Ask about the chart and the money in one sentence.")]))}</div></div></section>{ctaband()}'''
     page("/replace-your-stack", f"Replace 15+ practice tools with one platform | {BRAND}", body, "See the 15+ tools a typical medical practice runs, from the EHR and clearinghouse to texting, dispensing and bill pay, and how Arrow replaces them with one platform.", crumbs=[("Replace your stack", "/replace-your-stack")], priority=0.8)
