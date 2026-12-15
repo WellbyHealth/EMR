@@ -46,6 +46,17 @@ The product, the $249 monthly price (lookup key `arrow_practitioner_monthly`) an
 
 Local webhook testing: `stripe listen --forward-to localhost:3000/api/billing/webhook`.
 
+## Accounts, sign-up and sign-in
+`/signup` takes the practice name, work email, a password and the number of clinicians, then opens Stripe Checkout for the plan ($249 per clinician per month, 14-day free trial, card required). When Checkout returns, the practice is signed in and sent to setup. `/signin` checks the email and password on the server. Code: `src/lib/auth-server.ts`, `src/app/api/auth/*`, `src/proxy.ts`.
+
+Until the app has a database, the account lives on the practice's Stripe customer: email, practice name and a scrypt hash of the password in metadata. Sign-in needs a subscription that is trialing, active or past due. The session is a signed, HttpOnly cookie that lasts 12 hours.
+
+Env vars:
+- `STRIPE_TEST_SECRET_KEY`: sign-up and sign-in run in Stripe test mode with this key. Without it, and without the next one, both are off.
+- `ARROW_SIGNUP_LIVE=true`: sign-up and sign-in use the same Stripe key and mode as subscription billing (live when `ARROW_BILLING_LIVE=true`). Test and live accounts never mix.
+- `ARROW_AUTH_SECRET`: signs session cookies. Set a long random value; it falls back to the billing secrets.
+- `ARROW_REQUIRE_SIGNIN=true`: locks every staff page and API behind sign-in. Patient links (portal, booking, payment, intake, messages, video) stay open. Leave it unset while app.runonarrow.com is the public sample-data demo.
+
 ## Payroll and cards
 Until Arrow runs payroll and issues cards itself, Finance reads them from the practice's providers. Payroll runs (wages, employer taxes, benefits) and card transactions feed the P&L, the owner view and the cash forecast. Each payroll run is also a Payroll bill, so it ties out to the transfer to the payroll account in the bank feed. Code: `src/lib/finconnect.ts`, `src/lib/finconnect-server.ts`, `src/app/api/finance/*`, `src/components/FinConnect.tsx`.
 

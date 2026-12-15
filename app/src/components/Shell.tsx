@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
+import { me, signOut, type Me } from "@/lib/auth-client";
 import { useStore } from "@/lib/store";
 import { useDialog } from "@/lib/useDialog";
 import { SPECIALTY_LIST, SPECIALTIES } from "@/lib/specialties";
@@ -93,6 +94,9 @@ export function Shell({ children }: { children: React.ReactNode }) {
     { href: "/onboarding", label: "New practice setup", icon: "spark" },
   ];
   const [ws, setWs] = useState(false);
+  // Signed in with a real Arrow account, or just looking at the demo.
+  const [acct, setAcct] = useState<Me | null>(null);
+  useEffect(() => { me().then(setAcct); }, []);
   useEffect(() => {
     if (!ws) return;
     const close = (e: MouseEvent | KeyboardEvent) => {
@@ -106,7 +110,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
 
   const on = (href: string) => (href === "/" ? path === "/" : path.startsWith(href));
   // The patient app and onboarding are full-screen experiences without the staff navigation.
-  const bare = /^\/(portal|video\/|signin|onboarding|book|tracker|pay\/|intake\/|msg\/|p\/|c\/)/.test(path);
+  const bare = /^\/(portal|video\/|signin|signup|onboarding|book|tracker|pay\/|intake\/|msg\/|p\/|c\/)/.test(path);
 
   if (bare) {
     return (
@@ -145,6 +149,9 @@ export function Shell({ children }: { children: React.ReactNode }) {
               {setup.map((n) => (
                 <Link key={n.href} href={n.href} role="menuitem" onClick={() => { setWs(false); setMenu(false); }}><Icon name={n.icon} size={16} /> {n.label}</Link>
               ))}
+              {acct?.signedIn
+                ? <button type="button" role="menuitem" onClick={async () => { await signOut(); location.assign("/signin"); }}><Icon name="lock" size={16} /> Sign out{acct.email ? ` (${acct.email})` : ""}</button>
+                : <Link href="/signin" role="menuitem" onClick={() => { setWs(false); setMenu(false); }}><Icon name="lock" size={16} /> Sign in</Link>}
             </div>
           )}
         </div>

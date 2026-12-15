@@ -8,7 +8,7 @@ export interface Subscription {
 }
 
 export const billingToken = () => { try { return localStorage.getItem(KEY); } catch { return null; } };
-const setToken = (t: string | null) => { try { if (t) localStorage.setItem(KEY, t); else localStorage.removeItem(KEY); } catch {} };
+export const setToken = (t: string | null) => { try { if (t) localStorage.setItem(KEY, t); else localStorage.removeItem(KEY); } catch {} };
 const auth = (): HeadersInit => { const t = billingToken(); return t ? { "x-arrow-billing": t } : {}; };
 
 export async function billingStatus(): Promise<BillingStatus> {
