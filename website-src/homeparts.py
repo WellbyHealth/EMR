@@ -337,7 +337,7 @@ def shared_day():
     return ('<section class="dln vj vh" aria-labelledby="dln-h"><div class="vh-pin"><div class="dln-c">'
             '<div class="dln-hd"><h2 id="dln-h">Emily’s visit, from first call to follow-up</h2>'
             '<p>Everything in blue is Arrow. Dr. Patel makes every clinical decision and signs what Arrow drafts, '
-            'and the front desk gets its day back.</p></div>'
+            'and the front desk gets its day back. Payer connections for eligibility, claims and ERAs are coming soon.</p></div>'
             f'<div class="vh-w" style="--n:{n}"><div class="vh-rw"><ol class="vh-rail" role="tablist" aria-label="Emily’s visit">{"".join(tabs)}</ol>'
             '<span class="vh-bar" aria-hidden="true"><i></i></span></div>'
             f'<div class="vh-st"><div class="vh-l"><div class="vh-ps">{"".join(panels)}</div>'

@@ -63,7 +63,7 @@
   .sg{padding:72px 20px}
   .sg-two,.sg-vs,.sg-split{grid-template-columns:1fr}
   .sg-leaks{grid-template-columns:1fr}
-  .sg-l,.sg-l:nth-child(-n+2){grid-column:auto}
+  .sg-l,.sg-l:nth-child(-n+2),.sg-l:nth-child(6):nth-last-child(2),.sg-l:nth-child(7):last-child{grid-column:auto}
   .sg-case{grid-template-columns:1fr 1fr}
   .sg-case li:nth-child(n){padding-left:0;border-right:0}
   .sg-case li:nth-child(odd){border-right:1px solid var(--ariya-line);padding-right:16px}

@@ -32,7 +32,7 @@ FT = [
      "inbox", "bluff"),
     ("Billing hub", "claims", "Claims and denials", "Clean claims from the signed note.",
      "Claims built from the signed note",
-     "Eligibility is checked before the visit, the claim is built from the note, and denials come back with a suggested fix and an appeal ready to send.",
+     "The claim is built from the note and scrubbed, and denials come back with a suggested fix and an appeal ready to send. Clearinghouse submission is coming soon.",
      "rcm", "bloom"),
     ("CFO hub", "bank", "Bank feeds and bills", "Bank feeds, payroll and bills in one view.",
      "Your practice's finances, in one view",
