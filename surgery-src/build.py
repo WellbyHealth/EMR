@@ -20,6 +20,7 @@ from devices import KIND, ALT, SHOTS_V, land
 from brand import logo_html, word_svg
 from book import book_modal
 import calls, lp
+from gtag import GTAG
 from homeparts import film
 
 E = html.escape
@@ -314,7 +315,7 @@ DESC = ("The AI-native operating system for surgical practices and ASCs: EHR, sc
 
 def head(title, desc, path):
     css = "".join(f'<link rel="stylesheet" href="/assets/{c}?v={V("assets/" + c)}">' for c in ("tokens.css", "site.css", "system.css", "book.css", "mobile.css", "surgery.css"))
-    return f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><script>/Mac|iPhone|iPad|iPod/.test(navigator.platform)||(document.documentElement.classList.add('nf'),document.documentElement.style.setProperty('--apl','Inter'))</script>
+    return f'''<!DOCTYPE html><html lang="en"><head>{GTAG}<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><script>/Mac|iPhone|iPad|iPod/.test(navigator.platform)||(document.documentElement.classList.add('nf'),document.documentElement.style.setProperty('--apl','Inter'))</script>
 <title>{E(title)}</title><meta name="description" content="{E(desc)}"><meta name="robots" content="noindex,follow"><link rel="canonical" href="{SITE}{path}">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Arrow for Surgery"><meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta property="og:url" content="{SITE}{path}"><meta property="og:image" content="{SITE}/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{SITE}/og.png">
 <meta name="theme-color" content="#FFFFFF"><meta name="color-scheme" content="light only">

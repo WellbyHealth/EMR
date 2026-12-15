@@ -6,6 +6,7 @@ from content import BRAND, SITE_NAME, HEADLINE, KICKER, SUBHEAD, TAGLINE, POSITI
 import ui
 import cards
 import brand
+from gtag import GTAG
 from brand import logo_html, icon_svg, draw_icon, draw_word, FAVICON_SVG, LOGO_SVG, word_svg
 from blog import POSTS
 import seo as _seo; _seo.add_post_faqs(POSTS)  # answer-first FAQs on the older guides
@@ -379,7 +380,7 @@ def page(path, title, body, desc=SUBHEAD, ld=None, crumbs=None, image=None, og_t
     blocks = [b for b in blocks if b]
     ldtags = "".join(f'<script type="application/ld+json">{json.dumps(b, ensure_ascii=False).replace("</", "<\\/")}</script>' for b in blocks)
     robots = '<meta name="robots" content="noindex,follow">' if noindex else '<meta name="robots" content="index,follow,max-image-preview:large">'
-    doc = f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><script>/Mac|iPhone|iPad|iPod/.test(navigator.platform)||(document.documentElement.classList.add('nf'),document.documentElement.style.setProperty('--apl','Inter'))</script>
+    doc = f'''<!DOCTYPE html><html lang="en"><head>{GTAG}<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><script>/Mac|iPhone|iPad|iPod/.test(navigator.platform)||(document.documentElement.classList.add('nf'),document.documentElement.style.setProperty('--apl','Inter'))</script>
 <title>{E(title)}</title><meta name="description" content="{E(desc)}">{robots}<link rel="canonical" href="{url}">
 <meta property="og:type" content="{og_type}"><meta property="og:site_name" content="{SITE_NAME}"><meta property="og:title" content="{E(og_t)}"><meta property="og:description" content="{E(og_d)}"><meta property="og:url" content="{url}"><meta property="og:image" content="{E(image)}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/png"><meta property="og:image:alt" content="{E(headline)}"><meta name="twitter:image:alt" content="{E(headline)}"><meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{E(og_t)}"><meta name="twitter:description" content="{E(og_d)}"><meta name="twitter:image" content="{E(image)}">
@@ -1072,9 +1073,10 @@ def company_page():
 
 LEGAL = {
     "Privacy policy": ("How this website handles the details you send us.", [
-        ("What this covers", "This notice covers runonarrow.com, the Arrow AI website. Patient information that a practice keeps in the Arrow app is handled under that practice's own agreement with Arrow AI, not under this notice."),
+        ("What this covers", "This notice covers runonarrow.com, the Arrow AI website, and its sites such as surgery.runonarrow.com. Patient information that a practice keeps in the Arrow app is handled under that practice's own agreement with Arrow AI, not under this notice."),
         ("What we collect", "Only what you type into a form or the chat on this site: your name, work email, phone number, practice name, specialty, number of providers, the software you use today and the time you would like to talk. With it we keep where your visit came from (campaign tags in the link, the page you landed on and the referring site) so we know which page brought you here."),
-        ("What we do not collect", "This website does not ask for or store patient health information. We do not use advertising cookies or cross-site trackers, and we do not sell or rent your details."),
+        ("What we do not collect", "This website does not ask for or store patient health information. We do not sell or rent your details."),
+        ("Analytics and advertising", "We use PostHog to see how people use this site (pages visited, clicks and session recordings with everything typed into fields hidden). If your browser sends a Do Not Track signal, PostHog does not run. We also use Google tags, managed in Google Tag Manager, which let Google Analytics and Google Ads measure visits to this site and the results of our Google ads. They can set cookies and send Google your IP address, browser details and the pages you view. They do not send what you type into our forms. You can block these cookies in your browser settings, opt out of Google Analytics with Google's browser add-on (tools.google.com/dlpage/gaoptout), and control the ads Google shows you at myadcenter.google.com."),
         ("How we use it", "To reply to you, schedule the walkthrough or call back you asked for, set up a trial you started, and send the information you requested."),
         ("Who else is involved", "The site is hosted on Vercel, which keeps standard server logs such as IP address and browser type. Page fonts load from Google Fonts, which receives your IP address when a page loads."),
         ("Your choices", "Write to team@runonarrow.com to see, correct or delete what you have sent us, and we will do it."),
@@ -1089,11 +1091,13 @@ LEGAL = {
     ]),
 }
 
+LEGAL_DATE = {"Privacy policy": "December 15, 2026"}  # Dec 15: Google tags added
+
 def legal(path, title):
     lead, parts = LEGAL[title]
     secs = "".join(f'<h2>{E(h)}</h2><p>{E(t)}</p>' for h, t in parts)
     body = f'''<section class="sx-hero sx-hero-solo"><div class="sx-hc"><p class="sx-eye">Legal</p><h1 class="sx-h1">{title}</h1><p class="sx-sub">{lead}</p></div></section>
-<section class="legal"><div class="legal-w"><p class="legal-d">Last updated December 4, 2026</p>{secs}</div></section>'''
+<section class="legal"><div class="legal-w"><p class="legal-d">Last updated {LEGAL_DATE.get(title, "December 4, 2026")}</p>{secs}</div></section>'''
     page(path, f"{title} | {BRAND}", body, f"{BRAND} {title.lower()}: {lead[0].lower() + lead[1:]}", noindex=True)
 
 def releases_page():
