@@ -13,6 +13,8 @@ import type { Claim, ClaimStatus } from "@/lib/types";
 import { BarList, Columns, StackBar, trendTo } from "@/components/charts";
 import { AiChip, Avatar, Drawer, Kpi, LiveTag, PageHead } from "@/components/ui";
 import { PayerMark } from "@/components/PayerMark";
+import { applyDxFixes, dxHeld, openDx, queriedDx } from "@/lib/specificity";
+import { eligState } from "@/lib/eligibility";
 
 const COLS: { k: ClaimStatus; label: string; hint: string }[] = [
   { k: "eligibility", label: "Eligibility", hint: "Verify coverage" },
@@ -37,7 +39,7 @@ function Claims() {
   // Billers work in a table with bulk actions; the board stays one click away.
   const [view, setView] = useState<"queue" | "board">("queue");
   // Opens on every claim, latest first: mostly clean, submitted and paid, with the few that need the team mixed in.
-  const [filter, setFilter] = useState<"work" | "all" | ClaimStatus>("all");
+  const [filter, setFilter] = useState<"work" | "all" | "dx" | ClaimStatus>("all");
   const [picked, setPicked] = useState<Set<string>>(new Set());
   useEffect(() => { if (qc) setSel(qc); }, [qc]);
   useEffect(() => { setPicked(new Set()); }, [filter, view]);
@@ -47,8 +49,12 @@ function Claims() {
     setFlash(k);
     window.setTimeout(() => setFlash((f) => (f === k ? null : f)), 1600);
   };
+  // A claim with an unspecified diagnosis is held: it counts under "Diagnoses to fix", not "Ready to submit".
+  const held = (x: Claim) => x.status !== "denied" && x.status !== "paid" && x.status !== "submitted" && dxHeld(x);
+  const heldClaims = data.claims.filter(held);
+  const sendable = data.claims.filter((x) => x.status === "ready" && !held(x));
   const queue = (["denied", "prior-auth", "eligibility", "ready"] as ClaimStatus[]).map((k) => {
-    const items = data.claims.filter((x) => x.status === k);
+    const items = data.claims.filter((x) => x.status === k && !(k === "ready" && held(x)));
     return { k, n: items.length, amt: items.reduce((s, x) => s + x.billed, 0), label: k === "denied" ? "Denials with AI fixes" : k === "prior-auth" ? "Prior auths to send" : k === "eligibility" ? "Coverage to verify" : "Ready to submit" };
   });
   const pt = (id: string) => data.patients.find((p) => p.id === id)!;
@@ -80,7 +86,8 @@ function Claims() {
   function move(id: string, status: ClaimStatus, text: string, patch: Partial<Claim> = {}) {
     update((d) => {
       const x = d.claims.find((y) => y.id === id)!;
-      Object.assign(x, patch);
+      // A held claim keeps its scrubber note until the diagnosis is fixed.
+      Object.assign(x, status === "ready" && dxHeld(x) ? { ...patch, aiNote: x.aiNote } : patch);
       x.status = status;
       x.history.push({ at: new Date().toISOString(), text });
       if (status === "paid") {
@@ -90,17 +97,35 @@ function Claims() {
     });
   }
   const WORK: ClaimStatus[] = ["denied", "prior-auth", "eligibility", "ready"];
+  const elig = data.eligibility ?? [];
+  const eligBlocked = elig.filter((x) => eligState(x) === "blocked");
   const lastAt = (x: Claim) => x.history[x.history.length - 1]?.at ?? x.dos;
   const rank = (st: ClaimStatus) => { const i = WORK.indexOf(st); return i < 0 ? 9 : i; };
   const rows = data.claims
-    .filter((x) => filter === "all" || (filter === "work" ? WORK.includes(x.status) : x.status === filter))
+    .filter((x) => filter === "all" || (filter === "work" ? WORK.includes(x.status) || held(x) : filter === "dx" ? held(x) || (x.status === "denied" && dxHeld(x)) : x.status === filter))
     .sort((a, b) => filter === "all" ? lastAt(b).localeCompare(lastAt(a)) || rank(a.status) - rank(b.status) : rank(a.status) - rank(b.status) || b.billed - a.billed);
   const pickedRows = rows.filter((x) => picked.has(x.id));
   const toggle = (id: string) => setPicked((s) => { const n = new Set(s); if (n.has(id)) n.delete(id); else n.add(id); return n; });
-  function bulk(kind: "submit" | "fix" | "verify") {
-    const target = pickedRows.filter((x) => (kind === "submit" ? x.status === "ready" : kind === "fix" ? x.status === "denied" : x.status === "eligibility"));
+  function recode(id: string) {
+    let n = 0;
+    update((d) => {
+      const x = d.claims.find((y) => y.id === id)!;
+      n = applyDxFixes(x);
+      if (!dxHeld(x) && x.status !== "denied") x.aiNote = "Diagnoses coded to the highest specificity. No scrubber errors.";
+    });
+    return n;
+  }
+  function bulk(kind: "submit" | "fix" | "verify" | "recode") {
+    if (kind === "recode") {
+      const target = pickedRows.filter((x) => held(x) && openDx(x).some((i) => i.suggest));
+      target.forEach((x) => recode(x.id));
+      setPicked(new Set());
+      toast(`${target.length} claim${target.length === 1 ? "" : "s"} recoded to the most specific diagnosis`);
+      return;
+    }
+    const target = pickedRows.filter((x) => (kind === "submit" ? x.status === "ready" && !held(x) : kind === "fix" ? x.status === "denied" : x.status === "eligibility"));
     target.forEach((x) => kind === "submit" ? move(x.id, "submitted", "Claim scrubbed and submitted (837P) in batch")
-      : kind === "fix" ? move(x.id, "submitted", "Corrected claim resubmitted with AI fix", { denialReason: undefined, aiNote: undefined })
+      : kind === "fix" ? (recode(x.id), move(x.id, "submitted", "Corrected claim resubmitted with AI fix", { denialReason: undefined, aiNote: undefined }))
       : move(x.id, "ready", "Eligibility verified (270/271): active coverage", { aiNote: "Codes validated. No scrubber errors." }));
     setPicked(new Set());
     toast(`${target.length} claim${target.length === 1 ? "" : "s"} ${kind === "submit" ? "submitted" : kind === "fix" ? "fixed and resubmitted" : "verified"} (simulated)`);
@@ -110,9 +135,8 @@ function Claims() {
   const ageDays = (iso: string) => Math.max(0, Math.round((now - new Date(iso).getTime()) / 86400000));
 
   function batchSubmit() {
-    const ready = data.claims.filter((x) => x.status === "ready");
-    ready.forEach((x) => move(x.id, "submitted", "Claim scrubbed and submitted (837P) in batch"));
-    toast(`${ready.length} claims submitted to the clearinghouse (simulated)`);
+    sendable.forEach((x) => move(x.id, "submitted", "Claim scrubbed and submitted (837P) in batch"));
+    toast(`${sendable.length} claims submitted to the clearinghouse (simulated)${heldClaims.length ? `. ${heldClaims.length} held for a diagnosis fix` : ""}`);
   }
   function payerResponses() {
     const subs = data.claims.filter((x) => x.status === "submitted");
@@ -129,7 +153,7 @@ function Claims() {
     <div className="page">
       <PageHead title="Billing and claims" sub="Eligibility, prior auth, coding, claims, denials, and payment posting, run by Arrow with your team in the loop.">
         <button className="btn" onClick={payerResponses}>Simulate payer responses</button>
-        <button className="btn cta" onClick={batchSubmit} disabled={!data.claims.some((x) => x.status === "ready")}>Submit all ready ({data.claims.filter((x) => x.status === "ready").length})</button>
+        <button className="btn cta" onClick={batchSubmit} disabled={!sendable.length}>Submit all ready ({sendable.length})</button>
       </PageHead>
       <div className={`grid ${surgical ? "g3" : "g4"}`} style={{ marginBottom: 16 }}>
         <Kpi label="Insurance collected, 30 days" value={money(paid30.reduce((s, x) => s + x.paid, 0))} delta={`${paid30.length} claims paid`} up trend={weekly.map((w) => w.values[0])} bars />
@@ -157,10 +181,18 @@ function Claims() {
             <span><span className="b">{q.label}</span><span className="tiny muted" style={{ display: "block" }}>{q.n ? `${money(q.amt)} billed` : "All clear"}</span></span>
           </button>
         ))}
+        <button className={`wq-i ${heldClaims.length ? "hot" : ""}`} disabled={!heldClaims.length} onClick={() => { setFilter("dx"); setView("queue"); }}>
+          <span className="wq-n">{heldClaims.length}</span>
+          <span><span className="b">Unspecified diagnoses</span><span className="tiny muted" style={{ display: "block" }}>{heldClaims.length ? "Held before they deny" : "All coded to the max"}</span></span>
+        </button>
+        {elig.length > 0 && <Link href="/eligibility" className={`wq-i ${eligBlocked.length ? "hot" : ""}`}>
+          <span className="wq-n">{eligBlocked.length}</span>
+          <span><span className="b">Coverage before visits</span><span className="tiny muted" style={{ display: "block" }}>{eligBlocked.length ? `${money(eligBlocked.reduce((s2, x) => s2 + x.billed, 0))} would deny` : `${elig.length} upcoming checked`}</span></span>
+        </Link>}
       </div>
       <div className="row sb wrap" style={{ marginBottom: 10 }}>
         <div className="seg wrapping" aria-label="Show claims">
-          {([["all", "All"], ["work", "Needs work"], ["denied", "Denied"], ["prior-auth", "Prior auth"], ["eligibility", "Eligibility"], ["ready", "Ready"], ["submitted", "Submitted"], ["paid", "Paid"]] as const).map(([k, l]) => (
+          {([["all", "All"], ["work", "Needs work"], ["dx", "Diagnosis"], ["denied", "Denied"], ["prior-auth", "Prior auth"], ["eligibility", "Eligibility"], ["ready", "Ready"], ["submitted", "Submitted"], ["paid", "Paid"]] as const).map(([k, l]) => (
             <button key={k} className={filter === k ? "on" : ""} aria-pressed={filter === k} onClick={() => { setFilter(k); setView("queue"); }}>{l}</button>
           ))}
         </div>
@@ -176,7 +208,8 @@ function Claims() {
               <div className="bulk" role="toolbar" aria-label="Bulk actions">
                 <span className="b">{picked.size} selected</span>
                 {pickedRows.some((x) => x.status === "denied") && <button className="btn sm cta" onClick={() => bulk("fix")}>Apply AI fixes and resubmit</button>}
-                {pickedRows.some((x) => x.status === "ready") && <button className="btn sm cta" onClick={() => bulk("submit")}>Submit</button>}
+                {pickedRows.some((x) => held(x) && openDx(x).some((i) => i.suggest)) && <button className="btn sm cta" onClick={() => bulk("recode")}>Apply specific codes</button>}
+                {pickedRows.some((x) => x.status === "ready" && !held(x)) && <button className="btn sm cta" onClick={() => bulk("submit")}>Submit</button>}
                 {pickedRows.some((x) => x.status === "eligibility") && <button className="btn sm" onClick={() => bulk("verify")}>Verify coverage</button>}
                 <button className="btn sm ghost" onClick={() => setPicked(new Set())}>Clear</button>
               </div>
@@ -194,8 +227,8 @@ function Claims() {
                       <td className="b">{pt(x.patientId).name}</td>
                       <td className="mono">{x.id}</td>
                       <td><PayerMark payer={x.payer} /></td>
-                      <td className="mono">{x.codes.join(", ")}</td>
-                      <td><span className={`pill ${STATUS_TONE[x.status]}`}>{STATUS_LABEL[x.status]}</span></td>
+                      <td className="mono">{x.codes.join(", ")}{x.icd.length ? <span className="tiny muted"> · {x.icd.join(", ")}</span> : null}</td>
+                      <td>{held(x) ? <span className="pill bad">{queriedDx(x).length && !openDx(x).length ? "Query sent" : "Fix diagnosis"}</span> : <span className={`pill ${STATUS_TONE[x.status]}`}>{STATUS_LABEL[x.status]}</span>}</td>
                       <td className="small" title={[x.denialReason, x.aiNote].filter(Boolean).join(" · ")}>{x.denialReason ? <span className="down">{x.denialReason}</span> : null}{x.aiNote && x.status !== "paid" && x.status !== "submitted" ? <span className="ai-line">{x.aiNote}</span> : x.denialReason ? null : <span className="muted">{x.status === "submitted" ? "Waiting on payer" : x.status === "paid" ? "Posted from ERA" : "-"}</span>}</td>
                       <td className="right muted">{ageDays(x.dos)}d</td>
                       <td className="right">{money(x.billed)}</td>
@@ -244,13 +277,25 @@ function Claims() {
         })}
       </div>
       )}
-      {c && <ClaimDrawer c={c} onClose={() => setSel(null)} move={move} />}
+      {c && <ClaimDrawer c={c} onClose={() => setSel(null)} move={move} recode={recode} />}
     </div>
   );
 }
 
-function ClaimDrawer({ c, onClose, move }: { c: Claim; onClose: () => void; move: (id: string, s: ClaimStatus, t: string, p?: Partial<Claim>) => void }) {
-  const { data, toast } = useStore();
+function ClaimDrawer({ c, onClose, move, recode }: { c: Claim; onClose: () => void; move: (id: string, s: ClaimStatus, t: string, p?: Partial<Claim>) => void; recode: (id: string) => number }) {
+  const { data, update, toast } = useStore();
+  const isHeld = c.status !== "denied" && dxHeld(c);
+  function query(code: string) {
+    update((d) => {
+      const x = d.claims.find((y) => y.id === c.id)!;
+      const i = x.dxCheck!.issues.find((y) => y.code === code)!;
+      const at = new Date().toISOString();
+      i.queried = at;
+      x.history.push({ at, text: `Coding query sent to the clinician: ${i.code} needs ${i.needs.toLowerCase()}` });
+      d.tasks.unshift({ id: uid("task"), text: `Coding query on ${x.id} for ${data.patients.find((p) => p.id === x.patientId)?.name}: ${i.code} needs ${i.needs.toLowerCase()}. Add it to the note to release the claim.`, module: "RCM", href: `/rcm?c=${x.id}`, done: false });
+    });
+    toast("Query sent to the clinician's tasks");
+  }
   const p = data.patients.find((x) => x.id === c.patientId)!;
   const [appeal, setAppeal] = useState("");
   const [busy, setBusy] = useState(false);
@@ -276,13 +321,32 @@ function ClaimDrawer({ c, onClose, move }: { c: Claim; onClose: () => void; move
             : <div className="row sb"><span className="muted">Billed</span><span>{money(c.billed)}</span></div>}
           <div className="row sb"><span className="muted">Patient responsibility</span><span>{money(c.patientResp)}</span></div>
         </div>
+        {(c.dxCheck?.issues ?? []).length > 0 && (
+          <div className="stack s8">
+            <h4 style={{ margin: 0 }}>Diagnosis specificity</h4>
+            {c.dxCheck!.issues.map((i) => (
+              <div key={i.code} className="stack s8" style={{ padding: 14, borderRadius: 14, background: i.fixed ? "var(--sand)" : "var(--bad2)" }}>
+                {i.fixed ? <div className="small"><span className="mono">{i.code}</span> recoded to <span className="mono b">{i.fixed}</span>{i.suggest ? ` · ${i.suggest.label}` : ""}</div> : <>
+                  <div className="small"><span className="mono b">{i.code}</span> {i.label}. {i.billable ? "Unspecified" : "Not billable"}: needs {i.needs.toLowerCase()}. Payers deny this as CO-16 (M76).</div>
+                  {i.suggest ? <>
+                    <div className="small">Most specific code the note supports: <span className="mono b">{i.suggest.code}</span> {i.suggest.label}</div>
+                    {i.evidence && <div className="tiny muted">{i.evidence}</div>}
+                    <div><button className="btn sm cta" onClick={() => { recode(c.id); toast(`Recoded to ${i.suggest!.code}`); }}>Use {i.suggest.code}</button></div>
+                  </> : i.queried
+                    ? <div className="small">Query sent {date(i.queried)}. The claim goes out once the clinician adds the detail to the note.</div>
+                    : <><div className="small">The note doesn&apos;t say enough to pick the code. Ask the clinician to add it.</div><div><button className="btn sm ink" onClick={() => query(i.code)}>Send coding query</button></div></>}
+                </>}
+              </div>
+            ))}
+          </div>
+        )}
         {c.aiNote && <div className="card row top" style={{ gap: 10, background: "var(--peri3)", borderColor: "var(--peri2)" }}><span style={{ flex: "none" }}><AiChip label="Arrow" /></span><span className="small">{c.aiNote.replace(/^Fix: (.)/, (_, a: string) => a.toUpperCase())}</span></div>}
         <div className="row wrap">
           {c.status === "eligibility" && <button className="btn ink" onClick={() => { move(c.id, "ready", "Eligibility verified (270/271): active coverage, $30 copay", { aiNote: "Codes validated. No scrubber errors." }); toast("Eligibility verified"); }}>Verify eligibility</button>}
           {c.status === "prior-auth" && <button className="btn ink" onClick={() => { move(c.id, "ready", "Prior authorization approved, auth #PA" + Math.floor(Math.random() * 900000 + 100000), { aiNote: "Auth approved and attached." }); toast("Prior auth submitted and approved (simulated)"); }}>Submit prior auth</button>}
-          {c.status === "ready" && <button className="btn cta" onClick={() => { move(c.id, "submitted", "Claim scrubbed and submitted (837P)"); toast("Submitted"); }}>Submit claim</button>}
+          {c.status === "ready" && <button className="btn cta" disabled={isHeld} title={isHeld ? "Held until every diagnosis is coded to the most specific level" : undefined} onClick={() => { move(c.id, "submitted", "Claim scrubbed and submitted (837P)"); toast("Submitted"); }}>Submit claim</button>}
           {c.status === "submitted" && <button className="btn" onClick={() => { const allowed = Math.round(c.billed * 0.74); move(c.id, "paid", `ERA received, ${money(allowed - c.patientResp)} posted automatically`, { allowed, paid: allowed - c.patientResp }); }}>Simulate payment</button>}
-          {c.status === "denied" && <button className="btn cta" style={{ flex: "1 1 200px" }} onClick={() => { move(c.id, "submitted", "Corrected claim resubmitted with AI fix", { denialReason: undefined, aiNote: undefined }); toast("Fixed and resubmitted"); onClose(); }}>Apply fix and resubmit</button>}
+          {c.status === "denied" && <button className="btn cta" style={{ flex: "1 1 200px" }} onClick={() => { recode(c.id); move(c.id, "submitted", "Corrected claim resubmitted with AI fix", { denialReason: undefined, aiNote: undefined }); toast("Fixed and resubmitted"); onClose(); }}>Apply fix and resubmit</button>}
           {c.status === "denied" && <button className="btn" style={{ flex: "1 1 200px" }} onClick={draftAppeal} disabled={busy}>{busy ? <span className="dots">Writing</span> : "Draft appeal letter"}</button>}
         </div>
         {appeal && (

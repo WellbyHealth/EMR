@@ -480,7 +480,25 @@ FEATS = [
      "When a caller describes a symptom, the call goes to nursing as an urgent conversation, with a callback timer and a reminder to send severe cases to 911. Refill requests reach the clinician to review.",
      ["Urgent symptoms routed to nursing", "Callback timer on every urgent call", "Refill requests queued for review"],
      [("voice-urgent", 1200, "an urgent call in the inbox, assigned to nursing with a callback timer")]),
+    # Dec 15 expert call: balance calls ("why do I owe this?") take up a billing team's afternoons. Anna reads the payer's
+    # ERA on the visit and explains it (app: lib/companion.ts eraFor and the Pay step of the call link).
+    ("Explains the bill.",
+     "When a patient calls about a balance, Anna reads the payer's ERA on that visit and explains it in plain words: what was billed, what the plan allowed and paid, and what's left as the patient's share. The caller sees the same breakdown on the link she texts, and pays from it.",
+     ["Answers “didn't my insurance cover this?” from the ERA", "The breakdown on the caller's phone, with Apple Pay or a card", "Payment posted to the visit, call filed on the timeline"],
+     "era"),
 ]
+
+def _era_art():
+    """Product visual for 'Explains the bill': the ERA on the visit, and the link on the caller's phone. Sample data."""
+    rows = "".join(f'<div class="rx-er{" " + c if c else ""}"><span>{E(k)}</span><b>{E(v)}</b></div>' for k, v, c in [
+        ("Billed", "$240.00", ""), ("Plan discount (CO-45)", "−$96.00", ""), ("Allowed", "$144.00", "t"),
+        ("Deductible (PR-1)", "$60.00", ""), ("Coinsurance 20% (PR-2)", "$16.80", ""), ("Aetna paid", "$67.20", ""), ("Patient share", "$76.80", "s")])
+    return (f'<div class="rx-ui rx-ui0 rx-era" role="img" aria-label="Arrow showing the ERA for a visit: billed $240, allowed $144, $60 to the deductible, $16.80 coinsurance, Aetna paid $67.20, patient share $76.80">'
+            f'<div class="rx-eh"><b>ERA · Aetna Choice</b><span>Office visit · Nov 18</span></div>{rows}</div>'
+            f'<div class="rx-ui rx-ui1 rx-say" aria-hidden="true"><p class="rx-sw">{_ic("card", "rx-si")}Anna, on the call</p>'
+            '<p>“Your plan allowed $144 for that visit. $60 of it went to your deductible, which you\'ve now met for the year, and 20% of the rest is $16.80. So your share is $76.80, and Aetna paid $67.20.”</p>'
+            '<p class="rx-tg">Payment link texted</p></div>')
+
 
 def _img(name, w, alt, sizes):
     ws = [w, 600 if w == 900 else 700]
@@ -499,14 +517,15 @@ def page_body(screen, land, ctaband):
     chk = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg>'
     feats = ""
     for i, (h, d, pts, imgs) in enumerate(FEATS):
-        shots = "".join(f'<div class="rx-ui rx-ui{k}">{_img(n, w, a, "(max-width: 900px) 86vw, 560px")}</div>' for k, (n, w, a) in enumerate(imgs))
+        shots = _era_art() if imgs == "era" else "".join(f'<div class="rx-ui rx-ui{k}">{_img(n, w, a, "(max-width: 900px) 86vw, 560px")}</div>' for k, (n, w, a) in enumerate(imgs))
         lis = "".join(f"<li>{chk}{E(x)}</li>" for x in pts)
-        feats += (f'<article class="rx-f{" rx-wide" if i == 0 else ""}"><div class="rx-art">{shots}</div>'
+        feats += (f'<article class="rx-f{" rx-wide" if i in (0, 3) else ""}"><div class="rx-art">{shots}</div>'
                   f'<div class="rx-tx"><p class="rx-n">{i + 1:02d}</p><h3>{E(h)}</h3><p>{E(d)}</p><ul>{lis}</ul></div></article>')
     faq = [
         ("Is the AI receptionist answering real calls today?", "Yes. Arrow's voice agent answers your practice number on a real phone line. The sample calls on this page are scripted, with fictional patients, so you can hear how it works."),
         ("What does it cost?", "Voice AI is billed by usage. The voice agent uses credits, billed by usage on top of the $249 per clinician a month. The text and chat agents are included."),
         ("Does it give medical advice?", "No. When a caller describes a symptom, the voice agent routes the call to nursing as an urgent conversation and tells callers with severe symptoms to call 911. It books, moves visits and takes messages; clinical decisions stay with your team."),
+        ("Can Anna answer questions about a bill?", "Yes. When a patient calls about a balance, Anna reads the payer's ERA on the visit and explains what was billed, what the plan allowed and paid, and what the patient owes, then texts a secure link to pay. Anything she can't answer goes to your billing team in the inbox."),
         ("Where do the calls end up?", "In the Arrow inbox, under Calls and voicemail, threaded on the patient's timeline next to their texts, emails and visits, with a summary and the transcript."),
         ("Which languages does Anna speak?", "More than 90, including Spanish, Mandarin, Cantonese, Vietnamese, Filipino, Arabic, Korean and Russian. She answers in the language the caller speaks, and your team reads the summary in English. The full list is under Speaks your patients’ language on this page."),
         ("Can patients still book other ways?", "Yes. The voice agent, the chat agent, online booking, booking links you text, your front desk and outside AI assistants all book into the same calendar."),
@@ -516,7 +535,7 @@ def page_body(screen, land, ctaband):
 <section class="sx-hero rx-hero"><div class="sx-hc">
 <p class="sx-eye"><a href="/platform">Platform</a><span>/</span><a href="/platform/crm">Patient CRM</a><span>/</span>AI receptionist</p>
 <h1 class="sx-h1">An AI receptionist that books the visit before the caller hangs up.</h1>
-<p class="sx-sub">Anna, Arrow's voice agent, answers your practice line around the clock, books and moves visits on your live schedule, sends urgent symptoms to nursing and files every call in the inbox.</p>
+<p class="sx-sub">Anna, Arrow's voice agent, answers your practice line around the clock, books and moves visits on your live schedule, explains a bill from the payer's ERA, sends urgent symptoms to nursing and files every call in the inbox.</p>
 <p class="sx-btns"><a class="lbtn" href="/demo">Book a demo{ARROW}</a><a class="sx-ghost" href="#calls">Hear a sample call</a></p></div>
 <div class="sx-stage sx-photo">{land("bluff", eager=True)}{screen("calls", "(max-width: 900px) 94vw, 1100px", "win")}</div>
 </section>

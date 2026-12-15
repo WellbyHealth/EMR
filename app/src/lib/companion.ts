@@ -64,7 +64,7 @@ export function annaLine(d: PracticeData, l: CallLink, step: CallStep): string {
   const vt = visitFor(d, l);
   switch (step) {
     case "sent":
-      if (l.kind === "pay") return "I can help with that. I just texted you a secure link to pay. It should pop up in a second.";
+      if (l.kind === "pay") return eraFor(d, p) ? "Let me pull up what your insurance sent us for that visit. I just texted you a secure link, so you can see it on screen too." : "I can help with that. I just texted you a secure link to pay. It should pop up in a second.";
       if (l.kind === "intake") return "Let's get you checked in. I just texted you a link so you can do it on screen while we talk.";
       return "I can set that up. I just texted you a secure link so you can follow along while we talk.";
     case "connected":
@@ -95,8 +95,14 @@ export function annaLine(d: PracticeData, l: CallLink, step: CallStep): string {
       const due = dueFor(d, l);
       return `Here's your visit: ${/^[aeiou]/i.test(vt.name) ? "an" : "a"} ${visitWord(vt.name)} with ${pr ? shortDr(pr.name) : "us"} on ${date(l.start!, { weekday: "long", month: "long", day: "numeric" })} at ${time(l.start!)}. ${d.kind === "insurance" ? (due ? `Your estimated copay is ${money(due)}.` : "There's no copay for this visit.") : `It's ${money(due)}.`} Tap Book appointment when it looks right.`;
     }
-    case "pay":
-      return `It's ${money(p.balance, true)}, ${lastVisit(d, p)}. You can pay with Apple Pay or a card.`;
+    case "pay": {
+      // Read from the payer's ERA on the visit, so the caller hears why they owe it, not just what.
+      const e = eraFor(d, p);
+      if (!e) return `It's ${money(p.balance, true)}, ${lastVisit(d, p)}. You can pay with Apple Pay or a card.`;
+      const on = date(e.claim.dos, { month: "long", day: "numeric" });
+      const rest = p.balance === e.share ? "That's the balance on your account." : `With anything else on your account, your balance is ${money(p.balance, true)}.`;
+      return `Your ${planName(e.claim.payer)} plan processed your visit on ${on}. It allowed ${money(e.allowed, true)} of the ${money(e.billed, true)} billed and paid ${money(e.paid, true)}. The other ${money(e.share, true)} is your share under the plan. ${rest} You can pay with Apple Pay or a card.`;
+    }
     case "intake":
       return "Take your time. I'm right here if anything's unclear.";
     case "done": {
@@ -114,6 +120,14 @@ const visitWord = (n: string) => `${n.toLowerCase()}${/visit|exam|consult|check|
 function list(xs: string[]) {
   return xs.length <= 1 ? xs.join("") : `${xs.slice(0, -1).join(", ")}, and ${xs[xs.length - 1]}`;
 }
+
+/** What the payer's ERA says about a balance: the caller's latest paid claim that left them a share. */
+export function eraFor(d: PracticeData, p: Patient) {
+  const claim = d.claims.filter((c) => c.patientId === p.id && c.status === "paid" && c.patientResp > 0 && c.allowed > 0).sort((a, b) => b.dos.localeCompare(a.dos))[0];
+  return claim ? { claim, billed: claim.billed, adjusted: claim.billed - claim.allowed, allowed: claim.allowed, paid: claim.paid, share: claim.patientResp } : undefined;
+}
+
+const planName = (payer: string) => payer.replace(/\s+(PPO|HMO|EPO|POS|plan)$/i, "");
 
 function lastVisit(d: PracticeData, p: Patient) {
   const a = d.appointments.filter((x) => x.patientId === p.id && x.status === "done").sort((a, b) => b.start.localeCompare(a.start))[0];
@@ -142,10 +156,11 @@ export function startCall(d: PracticeData, kind: CallLinkKind, id = uid("cl")): 
     newPatient = true;
     opener = p.pet ? `Hi, I just moved here and I need a vet for ${p.name}, my ${p.pet.species.toLowerCase()}. Can I book a first visit?` : "Hi, I just moved to the area and I need a new doctor. Can I book a first visit?";
   } else if (kind === "pay") {
-    const p = d.patients.find((x) => x.balance > 0) ?? d.patients[0];
+    // Prefer a caller whose balance came back on an ERA, so Anna can explain it line by line.
+    const p = d.patients.find((x) => x.balance > 0 && eraFor(d, x)?.share === x.balance) ?? d.patients.find((x) => x.balance > 0) ?? d.patients[0];
     if (!p.balance) p.balance = 45;
     patientId = p.id;
-    opener = "Hi, I got a bill from you and I'd like to pay it.";
+    opener = eraFor(d, p) ? "Hi, I got a bill from you and I'm not sure why I owe this. Didn't my insurance cover it?" : "Hi, I got a bill from you and I'd like to pay it.";
   } else {
     const soon = d.appointments.filter((a) => a.status === "scheduled" && !a.intake && new Date(a.start).getTime() > Date.now()).sort((a, b) => a.start.localeCompare(b.start));
     const a = soon[0];

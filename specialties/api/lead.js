@@ -54,7 +54,7 @@ function leadRows(lead) {
     ['Website', lead.practice_url], ['Specialty', lead.specialty], ['Providers', lead.providers], ['Current software', lead.current], ['Requested time', when],
     ['Heard about us', lead.source], ['Notes', lead.notes],
     ['Page', lead.page], ['Landing page', lead.landing], ['Referrer', lead.referrer],
-    ['Campaign', [lead.utm_source, lead.utm_medium, lead.utm_campaign].filter(Boolean).join(' / ')], ['Received', lead.at],
+    ['Campaign', [lead.utm_source, lead.utm_medium, lead.utm_campaign, lead.utm_content, lead.utm_term].filter(Boolean).join(' / ')], ['Ad click', lead.gclid ? 'Google (gclid)' : lead.fbclid ? 'Meta (fbclid)' : ''], ['Received', lead.at],
   ].filter(([, v]) => v);
   return { kind, rows };
 }
@@ -103,7 +103,7 @@ export default async function handler(req, res) {
   const b = typeof req.body === 'object' && req.body ? req.body : {};
   const pick = k => String(b[k] ?? '').slice(0, 200);
   const keys = ['type', 'first', 'last', 'email', 'practice_url', 'phone', 'practice', 'specialty', 'providers', 'current', 'day', 'time', 'callback',
-    'source', 'tz', 'schedule', 'utm_source', 'utm_medium', 'utm_campaign', 'landing', 'referrer', 'page'];
+    'source', 'tz', 'schedule', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'fbclid', 'gclid', 'landing', 'referrer', 'page'];
   const lead = Object.fromEntries(keys.map(k => [k, pick(k)]));
   lead.notes = String(b.notes ?? '').slice(0, 600);
   lead.name = pick('name') || `${pick('first')} ${pick('last')}`.trim();

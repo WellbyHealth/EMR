@@ -524,7 +524,10 @@ CAT_FAQ = {
             ("Does the EHR include scheduling and patient self-service?", "Yes. Multi-provider scheduling, online booking and reminders are part of the EHR. Patients book, fill in intake, pay and read their notes from secure links sent by text or email, with no app to download, all on the same record as billing and messages.")],
     "rcm": [("Do I need separate billing software?", "No. Arrow builds the claim from the signed note, checks eligibility, scrubs the claim and tracks it to payment, so codes are never re-keyed into a second system."),
             ("How does Arrow handle denials?", "Each denial is sorted by reason with the note and claim side by side, and Arrow drafts the correction or appeal for your biller to review and send."),
-            ("Can patients pay online?", "Yes. Balances go out by text or email as a secure checkout link that opens in one tap and takes Apple Pay, Google Pay or a card. You can also keep cards on file. Payment plans are coming soon.")],
+            ("Can patients pay online?", "Yes. Balances go out by text or email as a secure checkout link that opens in one tap and takes Apple Pay, Google Pay or a card. You can also keep cards on file. Payment plans are coming soon."),
+            ("Can we keep billing in-house?", "Yes. Arrow is built for practices that run their own billing team. The checks, queues and drafted fixes do the repetitive work, and your billers make the calls. If you'd rather hand claims off, our billing team can work them for you."),
+            ("Who answers patients' questions about a bill?", "Anna, the AI receptionist, can. She reads the payer's ERA on the visit and explains what was billed, what the plan allowed and paid, and what the patient owes, then texts a link to pay. Anything she can't answer goes to your billing team in the inbox."),
+            ("Can we move one location at a time?", "Yes. Multi-site groups usually start with one clinic and check its numbers, then move the next, while the other locations keep their current system until it's their turn.")],
     "crm": [("What is a patient CRM?", "A patient CRM keeps every conversation and relationship detail on one timeline per patient, and helps you bring patients back with recalls and campaigns. In Arrow it shares the record with the chart and billing."),
             ("Which channels land in the unified inbox?", "Texts, calls, voicemail, email, secure messages and internal notes, threaded under each patient."),
             ("Are calls and texts live today?", "Yes. Calls, texts and voicemails run on real phone numbers, with two-way SMS, all threaded per patient in one inbox. The public demo still uses sample patients."),
@@ -554,7 +557,7 @@ CAT_PAINT = {'ehr': 'feat-sky', 'rcm': 'feat-sunset', 'crm': 'feat-valley', 'dis
 
 # product screen for each feature in the explorer, in the order of CATEGORIES[...]["features"]
 FEAT_SHOT = {"ehr": ["visit", "chart", "results", "reminders", "book", "book"],
-             "rcm": ["schedule", "rcm", "rcm", "rcm", "rcm", "rcm", "inbox", "owner", "payouts"],
+             "rcm": ["schedule", "schedule", "inbox", "rcm", "rcm", "rcm", "rcm", "rcm", "rcm", "rcm", "inbox", "calls", "owner", "payouts"],
              "crm": ["leads", "calls", "leads", "campaign", "crm", "inbox"],
              "dispensing": ["pharmacy", "pharmacy", "pharmacy", "chart", "pharmacy", "pharmacy"],
              "finance": ["finance", "finance", "finance", "finance", "finance", "finance", "owner"],
@@ -611,6 +614,9 @@ def cat_story(c):
     if c.get("pains"):
         cards = "".join(f'<div class="sx-g sx-pn">{lp.si(i, "bill tile")}<small>{E(k)}</small><b>{E(h)}</b><span>{E(t)}</span></div>' for i, k, h, t in c["pains"])
         out += f'<section class="sx-sec"><div class="sx-head"><h2>Where billing breaks, and how Arrow fixes it</h2><p>The problems practices bring us most, and what changes on day one.</p></div><div class="sx-grid sx-grid4">{cards}</div></section>'
+    if c.get("scale"):
+        cards = "".join(f'<div class="sx-g sx-pn">{lp.si(i, "bill tile")}<b>{E(h)}</b><span>{E(t)}</span></div>' for i, h, t in c["scale"])
+        out += f'<section class="sx-sec"><div class="sx-head"><h2>{E(c["scale_h"])}</h2><p>{E(c["scale_p"])}</p></div><div class="sx-grid sx-grid4">{cards}</div></section>'
     if c.get("stages"):
         cards = "".join(f'<li class="sx-g sx-st">{lp.si(i, "bill tile")}<small>Step {n}</small><b>{E(h)}</b><span>{E(t)}</span></li>' for n, (i, h, t) in enumerate(c["stages"], 1))
         out += f'<section class="sx-sec"><div class="sx-head"><h2>{E(c["stages_h"])}</h2><p>{E(c["stages_p"])}</p></div><ol class="sx-grid sx-stages">{cards}</ol></section>'
@@ -942,6 +948,20 @@ def pricing_page():
 </div></section>{ctaband("See what Arrow would cost your practice.")}'''
     page("/pricing", f"EHR and practice software pricing | {BRAND}", body, f"The AI operating system for medical practices, ${PRICE} per clinician per month: EHR and scribe, CRM, dispensing, finance and AI assistant. Billing available as an add-on. Free migration and a 14-day trial. Independent, Multi-site and Enterprise plans.", ld=[app_ld(BRAND, TAGLINE, "/pricing")], crumbs=[("Pricing", "/pricing")], priority=0.8)
 
+# Clinic-by-clinic rollout (Dec 15 expert call: a multi-site group switches one location at a time to keep the risk small).
+ROLLOUT = [
+    ("Pick a first clinic", "Usually one with a typical payer mix and a team that wants to try it. Every other location keeps its current system."),
+    ("Move that clinic", "We migrate its patients, balances and schedules. New claims go out from Arrow, and older claims finish in your old system."),
+    ("Check the numbers", "Clean claim rate, denials by reason, days in A/R and patient collections at the first clinic, side by side with the clinics that haven't moved."),
+    ("Move the next one", "When the numbers hold, the next location moves with the same templates, payer setup and training. No all-at-once cutover."),
+]
+
+def rollout_section():
+    steps = "".join(f'<li><span class="dg-n">{n}</span><b>{E(h)}</b><span>{E(d)}</span></li>' for n, (h, d) in enumerate(ROLLOUT, 1))
+    return (f'<section class="sx-sec" id="rollout"><div class="sx-head"><h2>Running several locations? Go live one clinic at a time.</h2>'
+            f"<p>Switching doesn't have to be all at once. Start with one clinic, prove it on your own numbers, then move the rest on your schedule.</p></div>"
+            f'<ol class="dg-steps">{steps}</ol></section>')
+
 def switch_page():
     body = f'''<section class="sx-hero sx-hero-solo"><div class="sx-hc"><p class="sx-eye">Switching</p><h1 class="sx-h1">Switch EHRs for free. We do the work.</h1><p class="sx-sub">Our team moves your data and trains every role, at no cost.</p><p class="sx-btns"><a class="lbtn" href="/demo">Plan my migration{lp.ARROW}</a></p></div></section>
 {fs.letter(screen, h2='<span class="u-block">Everything you run today,</span> <span class="u-subtle">moved into one place.</span>', sub="We export, map and import it all. Watch it happen.", labels=("Before migration", "After go-live"), shot="chart")}
@@ -950,11 +970,14 @@ def switch_page():
 <div class="step"><div class="n">2</div><h3 class="h4">We migrate your data</h3><p>Patients, charts, documents, medications, balances, appointments, vendors and templates.</p></div>
 <div class="step"><div class="n">3</div><h3 class="h4">Train and go live</h3><p>Role-based training for clinicians, front desk, billing and owners. Then one login.</p></div>
 </div></div></section>
+{rollout_section()}
 <section class="band cream"><div class="wrap"><h2>What we move for you</h2><div class="chips" style="margin-top:24px">{"".join(f'<span class="chip">{t}</span>' for t in ["Demographics","Charts and notes","Problem lists","Medications and allergies","Lab results","Documents and images","Appointments","Balances and ledgers","Insurance details","Memberships and packages","Supplement protocols","Vendors and bills","Templates and forms"])}</div></div></section>
 <section class="band"><div class="wrap" style="max-width:900px"><h2>Switching FAQ</h2><div class="faq" style="margin-top:20px">
 <details><summary>How much does switching cost?</summary><p>Nothing. Data migration, template setup and training are included.</p></details>
 <details><summary>How long does it take?</summary><p>It depends on how much data you have and how many tools you're replacing. We agree a go-live date with you on your walkthrough and plan backwards from it.</p></details>
 <details><summary>Do we have to stop seeing patients during the switch?</summary><p>No. You keep working in your current systems while we migrate, and we check the imported data with you before go-live.</p></details>
+<details><summary>We run several locations. Do they all switch at once?</summary><p>No. Most groups start with one clinic, check its numbers against the clinics that haven't moved, and then move the next. The other locations keep their current system until it's their turn.</p></details>
+<details><summary>Who do we call when something breaks?</summary><p>Us. One platform in place of a separate EHR, eligibility tool, scribe, coding service and payments app means one support team and one contract, instead of a vendor for each tool, each pointing at the others.</p></details>
 <details><summary>Which systems can you migrate from?</summary><p>Any system that can export your data, including EHRs, billing systems, texting tools, spreadsheets and supplement stores. Tell us what you use on your walkthrough and we'll confirm what moves.</p></details>
 </div></div></section>{ctaband()}'''
     page("/switch", f"Switch EHRs with free data migration | {BRAND}", body, "Switching EHRs is free with Arrow. We migrate your patients, charts, documents, balances and schedules, and train your team before go-live.", crumbs=[("Switching", "/switch")], priority=0.8)
