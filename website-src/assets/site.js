@@ -1519,7 +1519,8 @@ function arrowWatch(a, from, live, giveUp){
     scs=[].slice.call(sec.querySelectorAll('.pt-s')),phs=[].slice.call(sec.querySelectorAll('.pt-m')),
     film=sec.querySelector('[data-pt-film]'),vid=film.querySelector('video'),play=film.querySelector('[data-pt-play]'),
     hdr=document.querySelector('.hdr'),rm=window.matchMedia?matchMedia('(prefers-reduced-motion: reduce)'):{matches:false},
-    n=scs.length,cur=-2,on=false,raf=0,H=0,Z=0,T0=0,S=0,D0=0,loud=false,warm={};
+    pin=sec.querySelector('.pt-pin'),cap=sec.querySelector('.pt-cap'),
+    n=scs.length,cur=-2,on=false,mob=false,raf=0,H=0,Z=0,T0=0,S=0,D0=0,loud=false,warm={};
   function ok(x){return typeof x==='number'&&isFinite(x);}
   function hdrH(){return hdr?hdr.getBoundingClientRect().height:64;}
   function warmUp(i){if(i<0||i>=n||warm[i])return;warm[i]=1;[scs[i],phs[i+1]].forEach(function(el){var im=el&&el.querySelector('img');if(im&&im.loading==='lazy')im.loading='eager';});}
@@ -1528,8 +1529,14 @@ function arrowWatch(a, from, live, giveUp){
     film.classList.toggle('on',i<0);scs.forEach(function(el,j){el.classList.toggle('on',j===i);});
     phs.forEach(function(el){el.classList.toggle('on',+el.dataset.i===i);});
     cs.forEach(function(c,j){c.setAttribute('aria-pressed',j===i?'true':'false');});
+    if(cap&&i>=0&&cs[i]){var g=cs[i].closest('.pt-g');cap.firstChild.textContent=(g?g.querySelector('.pt-gh').textContent+' \u00b7 ':'')+cs[i].querySelector('b').textContent;cap.lastChild.textContent=cs[i].querySelector('span').textContent;}
     if(i>=0&&loud)quiet();warmUp(Math.max(0,i));warmUp(i+1);}
-  function off(){on=false;copy.style.visibility='';sec.classList.remove('pt-pinned','pt-live','pt-son');['--pt-h','--pt-top','--pt-ph','--pt-cy','--fx','--fy','--fw','--fh','--sx','--sw','--sy','--p','--q','--s','--tx','--ty'].forEach(function(k){sec.style.removeProperty(k);});}
+  // Dec 15, Yaniv: "the iphone should also be live with the video". Phones get the same pinned film, big and centred,
+  // with the screens stepping by under it (a caption names each one). The feature list moves just below the section
+  // so it reads as a normal list after the tour.
+  function outSide(o){if(o){if(side.parentNode!==sec.parentNode){sec.parentNode.insertBefore(side,sec.nextSibling);side.classList.add('pt-out');}}
+    else if(side.parentNode!==pin){pin.appendChild(side);side.classList.remove('pt-out');}}
+  function off(){on=false;mob=false;outSide(false);copy.style.visibility='';sec.classList.remove('pt-pinned','pt-live','pt-son','pt-mob');['--pt-h','--pt-top','--pt-ph','--pt-cy','--fx','--fy','--fw','--fh','--sx','--sw','--sy','--p','--q','--s','--tx','--ty'].forEach(function(k){sec.style.removeProperty(k);});}
   // Dec 15, Yaniv: "I want the video demo still centered like Ona when you scroll down and watch the video, then if you
   // keep scrolling you get the menu on the left and the photo on the right". Two resting places for the window: big and
   // centred for the film (C), then smaller and right of the feature menu for the screens (R). The scroll drives both
@@ -1538,18 +1545,18 @@ function arrowWatch(a, from, live, giveUp){
   function lerp(a,b,t){return a+(b-a)*t;}
   function ease(t){t=Math.max(0,Math.min(1,t));return .5-.5*Math.cos(Math.PI*t);}
   function measure(){try{
-    var hd=hdrH(),wide=innerWidth>900&&innerHeight>560&&!rm.matches;
-    if(!wide){off();if(cur<-1)show(-1);return;}
-    H=Math.floor(innerHeight-hd);
-    sec.classList.add('pt-pinned');on=true;
+    var hd=hdrH(),wide=innerWidth>900&&innerHeight>560&&!rm.matches,ph=!wide&&innerHeight>=560&&!rm.matches;
+    if(!wide&&!ph){off();if(cur<-1)show(-1);return;}
+    H=Math.floor(innerHeight-hd);mob=ph;outSide(mob);
+    sec.classList.add('pt-pinned');sec.classList.toggle('pt-mob',mob);on=true;
     sec.style.setProperty('--pt-top',hd+'px');sec.style.setProperty('--pt-ph',H+'px');
-    var topR=28,botR=60,mar=Math.max(32,innerWidth*.04),sw=Math.round(Math.max(220,Math.min(290,innerWidth*.2))),gap=40,bar=30,ar=3024/1912,
-      oh=.06,room=H-topR-botR;  // the iPhone hangs past the window's right edge by about 3% of its width
+    var topR=mob?16:28,botR=mob?110:60,mar=mob?12:Math.max(32,innerWidth*.04),sw=Math.round(Math.max(220,Math.min(290,innerWidth*.2))),gap=40,bar=30,ar=3024/1912,
+      oh=mob?.03:.06,room=H-topR-botR;  // phones keep room under the window for the caption  // the iPhone hangs past the window's right edge by about 3% of its width
     // C: centred, as big as fits
     var fwC=Math.min((innerWidth-2*mar)/(1+oh),(room-bar)*ar,1400),fhC=fwC/ar+bar,fxC=Math.round((innerWidth-fwC)/2),fyC=Math.round(topR+(room-fhC)/2);
     // R: right of the menu, the pair centred on the screen
     var fw=Math.min((innerWidth-2*mar-sw-gap)/(1+oh),(room-bar)*ar,1400),fh=fw/ar+bar,x0=Math.round((innerWidth-(sw+gap+fw*(1+oh)))/2),fx=x0+sw+gap,fy=Math.round(topR+(room-fh)/2);
-    sec.style.setProperty('--fw',Math.round(fwC)+'px');sec.style.setProperty('--fx',fxC+'px');sec.style.setProperty('--fy',fyC+'px');sec.style.setProperty('--fh',Math.round(fh)+'px');
+    sec.style.setProperty('--fw',Math.round(fwC)+'px');sec.style.setProperty('--fx',fxC+'px');sec.style.setProperty('--fy',fyC+'px');sec.style.setProperty('--fh',Math.round(mob?fhC:fh)+'px');
     sec.style.setProperty('--sx',x0+'px');sec.style.setProperty('--sw',sw+'px');sec.style.setProperty('--sy',fy+'px');
     var ks=fw/fwC;G={ks:ks,txs:fx-fxC-fwC*(1-ks)/2,tys:fy-fyC};
     // the start: under the headline, a little narrower (like a page you are about to open)
@@ -1563,7 +1570,7 @@ function arrowWatch(a, from, live, giveUp){
     tick();}catch(e){off();}}
   function dist(){return hdrH()-sec.getBoundingClientRect().top-D0;}
   function tick(){raf=0;if(!on)return;try{var d=dist();
-    var f=ease(d/Z),q=loud?0:ease((d-G.q0)/(G.q1-G.q0));
+    var f=ease(d/Z),q=(loud||mob)?0:ease((d-G.q0)/(G.q1-G.q0));
     var sc=lerp(lerp(G.k0,1,f),G.ks,q),tx=q*G.txs,ty=lerp(G.dy0*(1-f),G.tys,q);
     sec.style.setProperty('--p',f.toFixed(4));sec.style.setProperty('--q',q.toFixed(4));
     sec.style.setProperty('--s',sc.toFixed(4));sec.style.setProperty('--tx',tx.toFixed(1)+'px');sec.style.setProperty('--ty',ty.toFixed(1)+'px');
