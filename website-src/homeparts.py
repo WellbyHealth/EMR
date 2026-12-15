@@ -437,6 +437,10 @@ PT_SECTIONS = [
 ]
 
 
+# Where the film is, second by second, and the phone screen that matches it (patient chart, inbox, today, the visit and
+# scribe, lab results, claims, then the morning briefing).
+PT_FILM_PHONE = [(0, "patient"), (6, "inbox"), (12, "today"), (16, "visit"), (24, "results"), (28, "rcm"), (42, "today")]
+
 # Dec 14, Yaniv: "too much text in that subheader". One short line under the headline.
 PT_SUB = "The AI-native EHR, billing and front office, on one patient record."
 
@@ -456,7 +460,11 @@ def platform_hero():
     screens = "".join(
         f'<div class="pt-s" data-i="{j}">{screen_img(scr, "web", "(max-width: 900px) 100vw, 1240px")}</div>'
         for j, (_, _, _, scr) in enumerate(flat))
-    phones = (f'<div class="pt-m on" data-i="-1">{screen_img("today", "mh", "(max-width: 900px) 22vw, 260px", eager=True)}</div>'
+    # Dec 15, Yaniv: "iphone needs to update in the video too". While the film runs, the iPhone follows it: each cue is
+    # the second the film reaches a part of the app, and the phone shows that same screen.
+    phones = ("".join(f'<div class="pt-m pt-mf{" on" if k == 0 else ""}" data-f="{scr}">'
+                      f'{screen_img(scr, "mh", "(max-width: 900px) 22vw, 260px", eager=k == 0)}</div>'
+                      for k, scr in enumerate(dict.fromkeys(scr for _, scr in PT_FILM_PHONE)))
               + "".join(f'<div class="pt-m" data-i="{j}">{screen_img(scr, "mh", "(max-width: 900px) 22vw, 260px")}</div>'
                         for j, (_, _, _, scr) in enumerate(flat)))
     # Dec 14 (later), Yaniv: "For post-demo flip through should have same side bar as before" and "still want that list of
@@ -467,7 +475,7 @@ def platform_hero():
         lis = "".join(f'<li><button type="button" class="pt-c" data-i="{j}" data-sec="{si}" aria-pressed="false"><b>{E(name)}</b><span>{E(line)}</span></button></li>'
                       for j, (s2, name, line, _) in enumerate(flat) if s2 == si)
         groups += f'<li class="pt-g"><p class="pt-gh">{E(label)}</p><ol>{lis}</ol></li>'
-    return f"""<section class="pt" data-pt style="--n:{n}" aria-label="Arrow, the whole platform"><div class="pt-pin">
+    return f"""<section class="pt" data-pt data-cues="{",".join(f"{t}:{scr}" for t, scr in PT_FILM_PHONE)}" style="--n:{n}" aria-label="Arrow, the whole platform"><div class="pt-pin">
 <div class="pt-copy"><p class="pt-cat">{E(HZ_FOR)}</p><h1 class="pt-h1">{E(h1).replace(", and ", ",<br class=\"pt-br\"> and ", 1)}</h1>
 <p class="pt-sub">{E(PT_SUB)}</p>
 <p class="pt-btn"><a class="fb fb-blue" href="/demo">Book a demo{ARROW}</a><a class="pt-quiet" href="/trial">or start a free trial</a></p></div>
