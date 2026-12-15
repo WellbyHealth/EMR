@@ -317,6 +317,14 @@
         }
       ],
       "destination": "/og/ophthalmology.png"
+    },
+    {
+      "source": "/",
+      "destination": "/sites/"
+    },
+    {
+      "source": "/demo",
+      "destination": "/podiatry/demo/"
     }
   ]
 }

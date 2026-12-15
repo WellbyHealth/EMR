@@ -133,7 +133,7 @@ MENU = {
  "payments": "Copays, cards on file, Tap to Pay",
  "memberships": "Monthly plans and prepaid packages",
  "coding": "Codes suggested from the signed note",
- "claims": "Checked before sending, ERAs posted",
+ "claims": "Scrubbed before sending, ERAs coming soon",
  "denials": "Sorted by reason, appeals drafted",
  "prior-auth": "Flagged and tracked until sent",
  "superbills": "Receipts for out-of-network patients",

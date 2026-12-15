@@ -5,6 +5,9 @@ import { useEffect, useState } from "react";
 import { BrandLogo } from "@/components/Brand";
 import { me, safeNext, signIn, type Me } from "@/lib/auth-client";
 
+// The open sample-data demo lives on its own host; "/" here is the signed-in app and would loop back to this page.
+const DEMO_URL = process.env.NEXT_PUBLIC_ARROW_DEMO_URL || "https://demo.runonarrow.com";
+
 /** Staff sign-in: work email and password, checked on the server against the practice's Arrow account. */
 export default function SignIn() {
   const [cfg, setCfg] = useState<Me | null>(null);
@@ -45,7 +48,7 @@ export default function SignIn() {
             <button className="btn cta" type="submit" disabled={busy || off || !cfg}>{busy ? "Signing in…" : "Sign in"}</button>
           </form>
           <p className="small muted">New to Arrow? <Link href="/signup">Start your 14-day free trial</Link></p>
-          <p className="tiny muted">Forgot your password? Email <a href="mailto:team@runonarrow.com?subject=Password%20reset">team@runonarrow.com</a>. Just looking? <Link href="/">Open the demo</Link> with sample patients.</p>
+          <p className="tiny muted">Forgot your password? Email <a href="mailto:team@runonarrow.com?subject=Password%20reset">team@runonarrow.com</a>. Just looking? <a href={DEMO_URL}>Open the demo</a> with sample patients.</p>
           {cfg?.mode === "test" && <p className="tiny muted">Test mode: accounts here are separate from live billing.</p>}
         </div>
       </div>

@@ -139,7 +139,7 @@ ROLES = [
       "Confirmations and running-late texts handled without a phone call"]),
     ("billing", "Billing", "rcm", "Work denials with the note open beside them.",
      "Codes are re-keyed from the chart, denials surface weeks later, and patient balances are chased by phone.",
-     ["Eligibility is checked at booking and again the day before the visit",
+     ["Eligibility checks at booking and the day before the visit, once the clearinghouse connection is live (coming soon)",
       "Claims are built from the signed note and scrubbed before they go",
       "Denials are sorted by reason, with an appeal drafted and ready to send",
       "Online payment links, cards on file and payment plans for patient balances"]),
