@@ -1133,8 +1133,8 @@ def releases_page():
 <section class="rel">{out}<p class="note" style="margin-top:40px">Have a request? <a href="mailto:team@runonarrow.com?subject=Feature%20request">Tell us what's missing</a>.</p></section>'''
     page("/releases", f"Release notes | {BRAND}", body, lead, crumbs=[("Release notes", "/releases")], priority=0.5)
 
-APP_DEMO_URL = os.environ.get("APP_DEMO_URL", "https://app.runonarrow.com/").strip()  # public demo deployment of the real app, once approved
-APP_SIGNIN_URL = os.environ.get("APP_SIGNIN_URL", APP_DEMO_URL.rstrip("/") + "/signin").strip()  # where the header's "Log in" goes
+APP_DEMO_URL = os.environ.get("APP_DEMO_URL", "https://demo.runonarrow.com/").strip()  # open sample-data demo of the real app (no sign-in)
+APP_SIGNIN_URL = os.environ.get("APP_SIGNIN_URL", "https://app.runonarrow.com/signin").strip()  # where the header's "Log in" goes
 
 def try_page():
     if APP_DEMO_URL:  # old /try links hand off to the live demo app

@@ -56,6 +56,7 @@ Env vars:
 - `ARROW_SIGNUP_LIVE=true`: sign-up and sign-in use the same Stripe key and mode as subscription billing (live when `ARROW_BILLING_LIVE=true`). Test and live accounts never mix.
 - `ARROW_AUTH_SECRET`: signs session cookies. Set a long random value; it falls back to the billing secrets.
 - `ARROW_REQUIRE_SIGNIN=true`: locks every staff page and API behind sign-in. Patient links (portal, booking, payment, intake, messages, video) stay open. Leave it unset while app.runonarrow.com is the public sample-data demo.
+- `ARROW_DEMO_HOSTS=demo.runonarrow.com`: hosts that serve the open sample-data demo. No sign-in there, sign-in and sign-up hand off to `ARROW_APP_URL` (default https://app.runonarrow.com), and every API except the AI assistant answers "not available in the demo", so the demo never touches a real account.
 
 ## Payroll and cards
 Until Arrow runs payroll and issues cards itself, Finance reads them from the practice's providers. Payroll runs (wages, employer taxes, benefits) and card transactions feed the P&L, the owner view and the cash forecast. Each payroll run is also a Payroll bill, so it ties out to the transfer to the payroll account in the bank feed. Code: `src/lib/finconnect.ts`, `src/lib/finconnect-server.ts`, `src/app/api/finance/*`, `src/components/FinConnect.tsx`.
