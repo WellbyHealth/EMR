@@ -573,7 +573,7 @@ def lhero(top=True):
         ("c1", "2,27.5", job("7:52 AM", "Anna, AI receptionist", "Call answered, visit booked", "Checked his Cigna plan and booked a new patient visit for 1:40 PM.",
               who("mateo", "Mateo Reyes", "62 · New patient"))),
         ("c2", "34.6,39.2", job("1:52 PM", "AI scribe", "Note drafted for review", "Drafted from the visit recording for Dr. Moreno, who edited and signed it.")),
-        ("c3", "2,46.9", job("1:58 PM", "Claims agent", "Claim sent", '<code>99204</code> <code>M54.50</code> Eligibility active.')),
+        ("c3", "2,46.9", job("1:58 PM", "Claims agent", "Claim sent", '<code>99204</code> <code>M54.16</code> Eligibility active.')),
         ("c4", "2,50.2", job("2:01 PM", "Payments", "$40 copay collected", "Tap to Pay at checkout, posted to the practice's books.")),
         ("c5", "100.1,51.4", job("6:00 PM", "Owner brief", "Day closed", "38 visits, $12,480 collected, 2 denials fixed. Bank feed reconciled.")),
     ]

@@ -9,6 +9,8 @@ import { addCampaignData } from "./campaigns";
 import { addLeads } from "./leads";
 import { addFinanceConnections } from "./finconnect";
 import { addProcedures } from "./procedures";
+import { addEligibility } from "./eligibility";
+import { addDxHolds } from "./specificity";
 
 const DAY = 86400000;
 
@@ -325,6 +327,8 @@ export function addExtras(d: PracticeData): PracticeData {
   // Finance: the payroll provider and card program behind the sample payroll bills and card spend.
   addFinanceConnections(d);
   addProcedures(d);
+  addDxHolds(d);
+  addEligibility(d);
   return d;
 }
 

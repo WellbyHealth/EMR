@@ -152,6 +152,8 @@ def buyers():
 LEAKS = [
     ("The auth is missing when the claim goes out.", "Arrow catches each case that needs a prior auth when it is booked and drafts the request from the chart, before the denial, not after.", "auths--spine-ortho", "auths", ""),
     ("Implants nobody reconciles.", "Preference cards, the implant log and supply costs sit on the case, so cost per case is known the day it happens.", "inventory", "inventory", ""),
+    ("Claims denied for an unspecified diagnosis.", "Every ICD-10 code is checked for side, type and stage before the claim goes out. Arrow swaps in the most specific code the note supports, or asks the surgeon when it doesn't.", "", "", ""),
+    ("Medicare was replaced and nobody knew.", "Each case is checked with the payer a week, 72 hours and the morning before. When a Medicare Advantage plan replaced original Medicare, Arrow moves the case to the plan that pays, and the copay is collected before the patient arrives.", "", "", ""),
     ("Post-op visits billed inside the global period.", "Each surgery starts its 10 or 90 day global period, so the follow-ups inside it are flagged before a claim goes out.", "", "", "Coming"),
     ("Out-of-network money arrives months later.", "Out-of-network benefits are checked before the case, and IDR cases are tracked to the award and split in payouts.", "", "", ""),
     ("Underpayments found a year late.", "What each payer pays per CPT code, tracked over time, with short payments gathered into one report per payer.", "", "", "Coming"),
