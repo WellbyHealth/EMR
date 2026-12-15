@@ -393,7 +393,8 @@ def page(path, title, body, desc=SUBHEAD, ld=None, crumbs=None, image=None, og_t
     os.makedirs(os.path.dirname(fp), exist_ok=True)
     if APP_DEMO_URL:  # demo CTAs link straight into the real app
         doc = doc.replace('href="/try"', f'href="{E(APP_DEMO_URL)}"')
-        doc = doc.replace('<a class="signin" href="/trial">', f'<a class="signin" href="{E(APP_DEMO_URL)}">')
+        # "Log in" opens the app's sign-in screen, never the app itself: the demo CTAs are the way in without signing in.
+        doc = doc.replace('<a class="signin" href="/trial">', f'<a class="signin" href="{E(APP_SIGNIN_URL)}">')
     open(fp, "w").write(doc)
     if not noindex:
         PAGES.append((path, mod, priority))
@@ -1106,6 +1107,7 @@ def releases_page():
     page("/releases", f"Release notes | {BRAND}", body, lead, crumbs=[("Release notes", "/releases")], priority=0.5)
 
 APP_DEMO_URL = os.environ.get("APP_DEMO_URL", "https://app.runonarrow.com/").strip()  # public demo deployment of the real app, once approved
+APP_SIGNIN_URL = os.environ.get("APP_SIGNIN_URL", APP_DEMO_URL.rstrip("/") + "/signin").strip()  # where the header's "Log in" goes
 
 def try_page():
     if APP_DEMO_URL:  # old /try links hand off to the live demo app
