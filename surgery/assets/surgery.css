@@ -183,3 +183,14 @@
 .sg-ask{margin:26px 0 18px;font-size:16px;line-height:1.5;color:var(--ariya-on-ink)}
 #coordination{scroll-margin-top:72px}
 .sg .sg-new .sg-lead,.sg .sg-new .sg-ask{color:var(--ariya-on-ink)}
+/* Dec 15: FLORA illustrations and icons (soft 3D on white). On the light band they multiply, so their white melts into it. */
+.sg-fig{margin:0 0 32px;text-align:center}
+.sg-fig .sg-art{display:block;margin:0 auto;width:100%;max-width:880px;height:auto;mix-blend-mode:multiply;-webkit-mask-image:radial-gradient(ellipse 72% 70% at 50% 50%,#000 62%,transparent 100%);mask-image:radial-gradient(ellipse 72% 70% at 50% 50%,#000 62%,transparent 100%)}
+.sg-bimg{display:block;width:calc(100% + 72px);max-width:none;height:auto;margin:-36px -36px 20px;border-radius:20px 20px 0 0;aspect-ratio:1000/682}
+.sg-ico{display:block;width:64px;height:64px;margin:0 0 14px -6px;mix-blend-mode:multiply}
+.sg-tile{display:block;width:56px;height:56px;border-radius:14px;box-shadow:0 1px 2px rgba(28,35,64,.08)}
+.sg-case b{margin-top:16px}
+.sg-old-art .sg-art{display:block;width:100%;height:auto;mix-blend-mode:multiply;margin:4px 0 0;-webkit-mask-image:radial-gradient(ellipse 72% 70% at 50% 50%,#000 62%,transparent 100%);mask-image:radial-gradient(ellipse 72% 70% at 50% 50%,#000 62%,transparent 100%)}
+.sg-tiles{list-style:none;display:flex;flex-wrap:wrap;gap:12px;margin:32px 0 0;padding:0}
+.sg-tiles img{display:block;width:56px;height:56px;border-radius:14px;box-shadow:0 1px 2px rgba(28,35,64,.08)}
+@media (max-width:900px){.sg-bimg{width:calc(100% + 48px);margin:-24px -24px 16px}.sg-ico{width:56px;height:56px}.sg-tile{width:48px;height:48px;border-radius:12px}}
