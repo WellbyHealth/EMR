@@ -19,7 +19,7 @@ SITES = [
         slug="podiatry", sub="podiatry", label="Podiatry", app="podiatry", call=None, demo_spec="podiatry",
         photo="podiatry", photo_x="50%", photo_alt="A podiatrist examining a patient's bare foot on a padded exam chair",
         tagline="The AI-native operating system for podiatry practices.",
-        desc="The AI-native operating system for podiatry: the EHR and scribe, eligibility checks, coding, claims and denials, foot charting, wound care and the front desk on one platform. Stay independent and replace five or more vendors with Arrow.",
+        desc="The AI-native operating system for podiatry: the EHR and scribe, eligibility checks, coding, claims and denials, foot charting, wound care and the front desk on one platform, in place of your outdated EHR and everything bolted onto it. Stay independent.",
         own="claims",
         h1='The AI-native operating system<br class="hq-br"> for podiatry practices',
         trio=["Wound care", "Nail care"],
@@ -127,7 +127,7 @@ dict(
     photo="primary-care", photo_x="30%", photo_alt="A family doctor listening to a patient's lungs in a bright exam room",
     tagline="The AI-native operating system for primary care practices.",
     desc=("The AI-native operating system for primary care: EHR and ambient scribe, scheduling, claims and collections, "
-          "chronic care management and an AI front desk on one platform. Stay independent and replace five or more vendors with Arrow."),
+          "chronic care management and an AI front desk on one platform, in place of your outdated EHR and everything bolted onto it. Stay independent."),
     own="patients",
     h1='The AI-native operating system<br class="hq-br"> for primary care',
     trio=("Family medicine", "Internal medicine"),
@@ -313,7 +313,7 @@ dict(
     photo="orthopedics", photo_x="40%", photo_alt="An orthopedic surgeon examining a patient's knee in a bright exam room",
     tagline="The AI-native operating system for orthopedic and spine practices.",
     desc=("The AI-native operating system for orthopedic and spine practices: the EHR and scribe, referrals and faxes, prior auths, "
-          "injections, claims and surgeon payouts on one platform. Stay independent and replace five or more vendors with Arrow."),
+          "injections, claims and surgeon payouts on one platform, in place of your outdated EHR and everything bolted onto it. Stay independent."),
     own="cases",
     h1='The AI-native operating system<br class="hq-br"> for orthopedic practices',
     trio=("Joints", "Spine"),

@@ -20,7 +20,7 @@ PRACTICE = "Maple Family Health"
 
 STEPS = [
     ("Anna picks up", "On every call, nights and weekends included. It answers in your practice's name and checks who's calling against the record."),
-    ("Takes care of it", "Books, moves or cancels visits on the live schedule, takes refill requests, and texts forms, confirmations and payment links."),
+    ("Takes care of it", "Books, moves or cancels visits on the live schedule, routes medication questions to your team, and texts forms, confirmations and payment links."),
     ("Routes what's urgent", "Symptoms go to nursing as an urgent conversation, with the details attached and a callback timer running."),
     ("Files the call", "A summary and the transcript land on the patient's timeline in the inbox, next to their texts and visits."),
 ]
@@ -370,8 +370,11 @@ SPEC_STRIP = {
 # Dec 9, Yaniv: the home page shows four calls, one per kind of job and one per kind of practice: a new patient booking at
 # a family practice (first), a refill at a functional medicine clinic, a cleaning moved at a dental office, and a booking
 # with a deposit paid by text at a med spa. No symptom triage here (too clinical for the home page).
-# /platform/ai-receptionist keeps all thirteen.
+# /platform/ai-receptionist keeps the rest (RX_PICK).
 HOME_PICK = (0, 11, 8, 10)
+# Dec 15 (Google Ads): /platform/ai-receptionist leaves out the two refill calls, since Google disapproves ads whose
+# landing page offers prescription refills. They stay on the home page and the functional medicine page.
+RX_PICK = tuple(k for k in range(13) if k not in (1, 11))
 _PRAC = re.compile(r"^(.*?), this is Anna")
 
 def _strip_calls():
@@ -465,7 +468,7 @@ def spec_section(slug):
 
 # The AI receptionist page (/platform/ai-receptionist). Every claim matches the app's Voice agent card
 # (Dec 10: languages, see langs.py, also on the card)
-# (app/src/app/schedule/page.tsx): answers every call 24/7, books and reschedules, takes refill requests,
+# (app/src/app/schedule/page.tsx): answers every call 24/7, books and reschedules, routes medication questions,
 # routes urgent symptoms to nursing, and calls and transcripts land in the Inbox.
 FEATS = [
     ("Answers every call, day and night.",
@@ -477,8 +480,8 @@ FEATS = [
      ["Books, reschedules and cancels", "Each booking is tagged voice agent on the calendar", "Shares open slots with the chat agent and online booking"],
      [("voice-sched", 1200, "the schedule with visits labelled voice agent next to visits booked by staff and online")]),
     ("Sends what's urgent to a person.",
-     "When a caller describes a symptom, the call goes to nursing as an urgent conversation, with a callback timer and a reminder to send severe cases to 911. Refill requests reach the clinician to review.",
-     ["Urgent symptoms routed to nursing", "Callback timer on every urgent call", "Refill requests queued for review"],
+     "When a caller describes a symptom, the call goes to nursing as an urgent conversation, with a callback timer and a reminder to send severe cases to 911. Medication questions are routed to your team.",
+     ["Urgent symptoms routed to nursing", "Callback timer on every urgent call", "Medication questions routed to your team"],
      [("voice-urgent", 1200, "an urgent call in the inbox, assigned to nursing with a callback timer")]),
     # Dec 15 expert call: balance calls ("why do I owe this?") take up a billing team's afternoons. Anna reads the payer's
     # ERA on the visit and explains it (app: lib/companion.ts eraFor and the Pay step of the call link).
@@ -539,7 +542,7 @@ def page_body(screen, land, ctaband):
 <p class="sx-btns"><a class="lbtn" href="/demo">Book a demo{ARROW}</a><a class="sx-ghost" href="#calls">Hear a sample call</a></p></div>
 <div class="sx-stage sx-photo">{land("bluff", eager=True)}{screen("calls", "(max-width: 900px) 94vw, 1100px", "win")}</div>
 </section>
-{strip("Sample calls", "Press play on thirteen calls.", "Every one came in after hours.", ("See pricing", "/pricing"))}
+{strip("Sample calls", "Press play on eleven calls.", "Every one came in after hours.", ("See pricing", "/pricing"), pick=RX_PICK)}
 <section class="sx-sec rx-sec"><div class="sx-head"><h2>What it does</h2><p>Everything here is in the Arrow app today, on your own phone line.</p></div>
 <div class="rx-grid">{feats}</div></section>
 {langs.section()}

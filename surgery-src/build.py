@@ -94,7 +94,7 @@ def hero():
     phones = "".join(phone(f, a, j) for j, (_, _, f, a) in enumerate(flat))
     return f"""<section class="hq" data-hq><div class="hq-w">
 <div class="hq-top"><div class="hq-main"><p class="hq-cat">Arrow for Surgery</p><h1 class="hq-h1">The AI-native operating system<br class="hq-br"> for surgical practices and ASCs</h1></div>
-<div class="hq-side"><p class="hq-sub"><b class="hq-lead">Run more cases with the same staff, and collect every dollar.</b> One platform for the clinic and the surgery center: the EHR, scheduling, billing and collections, the front desk and payouts, built AI-first. You stay independent, with no network to join.</p>
+<div class="hq-side"><p class="hq-sub"><b class="hq-lead">Run more cases with the same staff, and collect every dollar.</b> Replace the old EHR and the scheduling, billing and phone tools bolted onto it with one AI-first platform for the clinic and the surgery center, with collections, the front desk and payouts built in. You stay independent, with no network to join.</p>
 <p class="hq-btn"><a class="fb fb-blue" href="/demo">Book a demo{ARROW}</a></p></div></div></div>
 <div class="hq-stage" data-hm style="--n:{len(flat)}"><div class="hm">
 <div class="hm-side"><ol class="hm-groups" aria-label="Arrow for surgery">{"".join(groups)}</ol></div>
@@ -313,7 +313,7 @@ def footer():
 
 TITLE = "Arrow for Surgery | The AI-native operating system for surgical practices and ASCs"
 DESC = ("The AI-native operating system for surgical practices and ASCs: EHR, scheduling, billing and collections, "
-        "front desk and physician payouts on one platform. Stay independent and replace five or more vendors with Arrow.")
+        "front desk and physician payouts on one platform, in place of your outdated EHR and everything bolted onto it. Stay independent.")
 
 def head(title, desc, path):
     css = "".join(f'<link rel="stylesheet" href="/assets/{c}?v={V("assets/" + c)}">' for c in ("tokens.css", "site.css", "system.css", "book.css", "mobile.css", "surgery.css"))

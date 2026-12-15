@@ -13,14 +13,16 @@ ARROW = '<svg class="ar" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 4l4 
 
 SECTIONS = [("S", "Subjective"), ("O", "Objective"), ("A", "Assessment"), ("P", "Plan")]
 
+# Dec 15: no drug names in this sample (Google Ads limits ads whose landing page names a prescription drug).
+# Voices: Dr. Lee is ElevenLabs "Claire", Rafael is "Nate" (eleven_v4), levels matched with loudnorm.
 # who: d = clinician, p = patient. Then the spoken line, then what the scribe adds to the note: [(section, text), ...].
 VISIT = [
-    ("d", "Hi Rafael, good to see you. How have your blood pressure readings been since we started lisinopril?", []),
-    ("p", "Better. Mostly 128 to 134 over the low 80s at home.", [(0, "Follow-up for hypertension, 4 weeks on lisinopril 10 mg daily."), (0, "Home BP 128 to 134 over low 80s.")]),
-    ("d", "That's a real improvement. Any side effects?", []),
-    ("p", "A dry cough, mostly at night. It started about two weeks ago.", [(0, "Dry, nonproductive cough at night for 2 weeks.")]),
+    ("d", "Hi Rafael, good to see you. How have your blood pressure readings been since our last visit?", []),
+    ("p", "Better. Mostly 128 to 134 over the low 80s at home.", [(0, "Follow-up for hypertension after lifestyle changes."), (0, "Home BP 128 to 134 over low 80s.")]),
+    ("d", "That's a real improvement. How's the walking going?", []),
+    ("p", "Thirty minutes most mornings, and I've cut way back on salt.", [(0, "Walking 30 minutes most mornings. Lower-salt diet.")]),
     ("d", "Your pressure today is 132 over 82, and your lungs sound clear.", [(1, "BP 132/82."), (1, "Lungs clear to auscultation.")]),
-    ("d", "That cough is a known side effect of lisinopril, so let's switch you to losartan, 50 milligrams once a day.", [(2, "Hypertension, improved on treatment."), (2, "Cough, likely ACE inhibitor related."), (3, "Stop lisinopril. Start losartan 50 mg daily.")]),
+    ("d", "You're close to goal, so let's keep the same plan, and keep logging your readings at home.", [(2, "Hypertension, improving with lifestyle changes."), (3, "Continue current plan. Log home BP readings.")]),
     ("p", "Okay, that sounds good.", []),
     ("d", "We'll recheck your blood pressure and a basic metabolic panel in four weeks.", [(3, "Recheck BP and basic metabolic panel in 4 weeks.")]),
     ("p", "Will do. Thanks, Dr. Lee.", []),

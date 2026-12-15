@@ -1,11 +1,11 @@
 {
 "/": [
-"d1fde56d03de90aa",
+"afd6d09ca98b155b",
 "2026-12-15"
 ],
 "/blog": [
-"ff5d4845444f2248",
-"2026-12-14"
+"e6cfde5f680f12b2",
+"2026-12-15"
 ],
 "/blog/agentic-scheduling-ai-agents-book-appointments": [
 "24e02bfd03f80f75",
@@ -140,8 +140,8 @@
 "2026-12-14"
 ],
 "/company": [
-"b6913fe3f2dd7e84",
-"2026-12-14"
+"4a0910dd2dc42e1d",
+"2026-12-15"
 ],
 "/compare": [
 "306fa77e2509e6c2",
@@ -200,51 +200,51 @@
 "2026-12-09"
 ],
 "/features": [
-"3b5e430c1bd0813e",
+"d17ab2e7321729af",
 "2026-12-15"
 ],
 "/features/physician-payouts": [
-"f81ca946261478f7",
-"2026-12-14"
+"62d7859363a046b7",
+"2026-12-15"
 ],
 "/integrations": [
 "048b290be532c246",
 "2026-12-09"
 ],
 "/platform": [
-"735b3ea096901ede",
+"6310ac3fa086534c",
 "2026-12-15"
 ],
 "/platform/ai-assistant": [
-"46537e10ddbdea26",
-"2026-12-14"
+"f102d9df013c784a",
+"2026-12-15"
 ],
 "/platform/ai-receptionist": [
-"533fa7c99583e578",
+"b2c4fb09d4b26594",
 "2026-12-15"
 ],
 "/platform/crm": [
-"ce95deabd214d71c",
-"2026-12-14"
+"1367531ac5d8fa48",
+"2026-12-15"
 ],
 "/platform/dispensing": [
-"2b38c2f0f2deccaf",
+"971156433d22e1ac",
 "2026-12-15"
 ],
 "/platform/ehr": [
-"a796d6ca80167b11",
-"2026-12-14"
+"96765ac8e3dd4e36",
+"2026-12-15"
 ],
 "/platform/finance": [
-"042d9296165a815b",
-"2026-12-14"
+"e5f7c1de484cc6c4",
+"2026-12-15"
 ],
 "/platform/payments": [
-"64cba7268a1b20f8",
-"2026-12-14"
+"22b9223fbcd40eee",
+"2026-12-15"
 ],
 "/platform/rcm": [
-"92f84580a370de8a",
+"fbd3f19491c8e8e2",
 "2026-12-15"
 ],
 "/pricing": [
@@ -280,12 +280,12 @@
 "2026-12-14"
 ],
 "/specialties/asc": [
-"db1fde8be6b48255",
-"2026-12-14"
+"f80b04aa4cfe4b56",
+"2026-12-15"
 ],
 "/specialties/behavioral-health": [
-"eaa8f25c3938494d",
-"2026-12-14"
+"6a1e2594ef81afbb",
+"2026-12-15"
 ],
 "/specialties/cardiology": [
 "ccf6b1534a5b6972",
@@ -300,12 +300,12 @@
 "2026-12-14"
 ],
 "/specialties/dental": [
-"332cff96df4116ac",
-"2026-12-14"
+"a02729fe10e2dc81",
+"2026-12-15"
 ],
 "/specialties/dermatology": [
-"fd833467cf35a792",
-"2026-12-14"
+"24a12d901e380d82",
+"2026-12-15"
 ],
 "/specialties/endocrinology": [
 "89262de7e33b54d8",
@@ -316,44 +316,44 @@
 "2026-12-14"
 ],
 "/specialties/family-medicine": [
-"58f60f124ceb7c77",
-"2026-12-14"
+"0dfe2c29fa73b502",
+"2026-12-15"
 ],
 "/specialties/fertility": [
 "fc67e83714d27353",
 "2026-12-14"
 ],
 "/specialties/functional-medicine": [
-"8ecfd248721d8c60",
-"2026-12-14"
+"701df0829960fdeb",
+"2026-12-15"
 ],
 "/specialties/gastroenterology": [
 "ba082e9f024b3609",
 "2026-12-14"
 ],
 "/specialties/geriatrics": [
-"f8a96ffcde4a6eb2",
-"2026-12-14"
+"d9f0c29037b58ea8",
+"2026-12-15"
 ],
 "/specialties/hormone-longevity": [
 "af22746a88b6b636",
 "2026-12-14"
 ],
 "/specialties/internal-medicine": [
-"41747de78a5395d7",
-"2026-12-14"
+"7ca3b4e22f1adc8d",
+"2026-12-15"
 ],
 "/specialties/iv-therapy": [
 "f9be571fbbee6cda",
 "2026-12-14"
 ],
 "/specialties/med-spa": [
-"0e719589fb2ebf49",
-"2026-12-14"
+"192e2e49b2a23c9d",
+"2026-12-15"
 ],
 "/specialties/naturopathy": [
-"76bbd081b9c47ed2",
-"2026-12-14"
+"df07244a1bb24b5e",
+"2026-12-15"
 ],
 "/specialties/nephrology": [
 "f22ea06915d3ab48",
@@ -372,36 +372,36 @@
 "2026-12-14"
 ],
 "/specialties/ophthalmology": [
-"7161c9150f543175",
-"2026-12-14"
+"a4edc8e8d107a376",
+"2026-12-15"
 ],
 "/specialties/orthopedics": [
-"9d5a226253ef4223",
-"2026-12-14"
+"c5fccab8acd415ce",
+"2026-12-15"
 ],
 "/specialties/pain-management": [
-"34b40572c49261b9",
+"25a52e91d0570c53",
 "2026-12-15"
 ],
 "/specialties/pediatrics": [
-"78056191ea6fd4e4",
-"2026-12-14"
+"e2ce51bc3438408b",
+"2026-12-15"
 ],
 "/specialties/physical-therapy": [
 "5689c97d7aa9d998",
 "2026-12-14"
 ],
 "/specialties/plastic-surgery": [
-"c26adaa76cadd523",
-"2026-12-14"
+"f41102dbd8381d24",
+"2026-12-15"
 ],
 "/specialties/podiatry": [
 "97df37b4291e8525",
 "2026-12-14"
 ],
 "/specialties/primary-care": [
-"20556bd5c7d8584e",
-"2026-12-14"
+"fac0cf1d22627e1b",
+"2026-12-15"
 ],
 "/specialties/pulmonology": [
 "93a9dfe224075ab5",
@@ -428,8 +428,8 @@
 "2026-12-14"
 ],
 "/specialties/veterinary": [
-"c2bf2e49b74df125",
-"2026-12-14"
+"29eb084d4b0607c3",
+"2026-12-15"
 ],
 "/specialties/weight-loss": [
 "99856819f590f4d2",
@@ -440,7 +440,7 @@
 "2026-12-14"
 ],
 "/switch": [
-"845a6da0d66484b8",
+"815262e5c3c8415e",
 "2026-12-15"
 ],
 "/trial": [
@@ -452,55 +452,55 @@
 "2026-12-09"
 ],
 "/versus/athenahealth": [
-"ed0c6f7da5668570",
-"2026-12-14"
+"aaec698a0d3997d2",
+"2026-12-15"
 ],
 "/versus/drchrono": [
-"63c9305ee3f72976",
-"2026-12-14"
+"c11737381d73e083",
+"2026-12-15"
 ],
 "/versus/eclinicalworks": [
-"0ec3572d0e5f8ad9",
-"2026-12-14"
+"2fa9fa1d61e74edc",
+"2026-12-15"
 ],
 "/versus/elation": [
-"a92b3d746dc9847a",
-"2026-12-14"
+"6f7ab95ad0d7eb28",
+"2026-12-15"
 ],
 "/versus/epic": [
-"2d1f36f683212ce9",
-"2026-12-14"
+"d69eae6f0eaa3e1f",
+"2026-12-15"
 ],
 "/versus/jane": [
-"c23149868d33830b",
-"2026-12-14"
+"f49e57b09adefb6a",
+"2026-12-15"
 ],
 "/versus/modmed": [
-"762193519519a9ad",
-"2026-12-14"
+"cf0b429b2b220da2",
+"2026-12-15"
 ],
 "/versus/nextgen": [
-"5e495576fd7cefd7",
-"2026-12-14"
+"0fd2fe71247477cf",
+"2026-12-15"
 ],
 "/versus/practice-better": [
-"85956d640855b093",
-"2026-12-14"
+"091d75f39557edb5",
+"2026-12-15"
 ],
 "/versus/practice-fusion": [
-"c63e5916a1dd650f",
-"2026-12-14"
+"19c4310242b1eb2b",
+"2026-12-15"
 ],
 "/versus/simplepractice": [
-"b0ba0fc68d514283",
-"2026-12-14"
+"26b1693c2d603560",
+"2026-12-15"
 ],
 "/versus/sis": [
-"bf41aa87582d8ae2",
-"2026-12-14"
+"401618b5ec6f1a88",
+"2026-12-15"
 ],
 "/versus/tebra": [
-"5816dbbebc9de165",
-"2026-12-14"
+"335624832f8d9b64",
+"2026-12-15"
 ]
 }

@@ -113,9 +113,10 @@ HZ_LEAD = "Admin work, handled end to end."
 # Dec 11, Yaniv ("push all" on the August Health review): the hero leads with the people it helps, names who Arrow is
 # for, and keeps one main button. The old headline, "One unified platform for your entire practice", now lives in the
 # line under it as "one patient record". Book a demo is the only button; the trial is a quiet text link.
-# Dec 12, Yaniv: new eyebrow and headline, and the line under it says engaging patients brings in more revenue.
+# Dec 12, Yaniv: new eyebrow and headline. Dec 15, Yaniv (full-stack messaging): the line under it names the outdated EHR
+# with tools bolted on, and says Arrow replaces the whole stack.
 HZ_FOR = "The AI operating system for healthcare and dental practices"
-HZ_HEAD = ("Take care of your patients, and let Arrow handle the rest", "The AI-native EHR, billing and front office, with charts, calls, claims and payments on one patient record. AI agents keep patients engaged with follow-ups and recalls that bring in new revenue.")
+HZ_HEAD = ("Take care of your patients, and let Arrow handle the rest", "Most practices run an outdated EHR with billing, phones, scheduling and texting bolted on around it. Arrow replaces that whole stack with one AI-native platform, where AI agents code the visit, scrub the claim and draft the fix for every denial.")
 
 
 # Dec 9 (evening), Yaniv: "modernize this section too". The hub list sits left like the hero's module tour (icon, name,
@@ -442,7 +443,8 @@ PT_SECTIONS = [
 PT_FILM_PHONE = [(0, "patient"), (6, "inbox"), (12, "today"), (16, "visit"), (24, "results"), (28, "rcm"), (42, "today")]
 
 # Dec 14, Yaniv: "too much text in that subheader". One short line under the headline.
-PT_SUB = "The AI-native EHR, billing and front office, on one patient record."
+# Dec 15, Yaniv (full-stack messaging): the short line names the stack it replaces.
+PT_SUB = "One AI-native platform in place of your outdated EHR and everything bolted onto it."
 
 
 
