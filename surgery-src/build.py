@@ -143,6 +143,50 @@ def coordination():
 <p class="sg-cta"><a class="fb fb-white" href="/demo">Talk to us{ARROW}</a></p></div></div></div></section>'''
 
 
+# ------------------------------------------------------------------ IDR and coding review
+# Dec 16, Yaniv: "read through Krystal's workflow and improve our website and app accordingly with IDR", then "with IDR and
+# billing optimization". From the call with Krystal (an out-of-network billing consultant who runs IDR for surgeons): the
+# clock starts at the EOB, 30 business days of open negotiation, then 4 business days to file; every CPT line is its own
+# dispute; the package wins; self-funded vs fully insured decides where it goes; today it lives in a 15-tab spreadsheet.
+# Dec 16, Yaniv: don't say In development on these sections.
+ALT["idrcase"] = "out-of-network disputes for a spine and orthopedic group, with one case in its four-day filing window, each CPT line's charge, payment and offer, and the evidence package"
+IDR_OLD = [("Tracking", "A spreadsheet with a tab for every step"), ("Deadlines", "Counted by hand from each EOB"),
+           ("A six-code surgery", "Six separate disputes"), ("Self-funded or fully insured", "Found out after the payment"),
+           ("The evidence", "Pulled from three systems")]
+IDR_STEPS = [
+    ("Before the case", "Arrow checks whether the plan is self-funded or fully insured, whether the facility is in network and whether a consent waiver applies, so you know before surgery if a low payment can go to IDR."),
+    ("The EOB posts", "Every out-of-network line paid far under your charge is flagged, and its 30 business days to open negotiation start counting."),
+    ("Open negotiation", "The notice goes out with your counteroffer. Arrow logs the plan's response and the day negotiation ends."),
+    ("Four days to file", "Lines with the same plan and code are batched into one dispute, and the package is built from the chart, the EOB and the negotiation record."),
+    ("The offer", "Each CPT line asks for your full charge, up to the area 80th percentile, with the case's complexity and the surgeon's experience behind it."),
+    ("The award", "Arrow watches the 30 days the plan has to pay, posts the award from the ERA and splits it in physician payouts."),
+]
+
+def idr():
+    old = "".join(f'<li><b>{E(a)}</b><span>{E(b)}</span></li>' for a, b in IDR_OLD)
+    steps = "".join(f'<li><span class="sg-n">{i + 1}</span><b>{E(t)}</b><p>{E(d)}</p></li>' for i, (t, d) in enumerate(IDR_STEPS))
+    return f'''<section class="sg sg-band" id="idr"><div class="sg-w"><div class="sg-h"><p class="sg-eye">IDR</p><h2>Out-of-network surgery, paid what it's worth. <span>IDR runs inside Arrow, from the EOB to the award.</span></h2></div>
+<div class="sg-vs"><div class="sg-old"><p class="sg-k">Today</p><ul>{old}</ul><p class="sg-note">The No Surprises Act gives surgeons a way to dispute a low out-of-network payment, and every step has a deadline. Miss the four-day filing window and that line can't go to IDR at all.</p></div>
+<div class="sg-new"><p class="sg-k">With Arrow</p><p class="sg-lead">Each CPT line is its own dispute with its own clock. Arrow keeps every date, builds the package from the record you already have and tells your team what to do today.</p>
+<ol class="sg-idr">{steps}</ol></div></div>
+<div class="sg-pic sg-pic-w">{win("idrcase", "idrcase")}</div>
+<p class="sg-fine">Disputes are filed in the federal IDR portal, and plans under a state&#39;s own surprise billing law, like fully insured New York plans, are flagged for that process.</p></div></section>'''
+
+
+CODING = ["Codes the op note supports but the claim left out, like a distal clavicle excision done with a cuff repair",
+          "A higher code when the note supports it, like bone graft taken through a separate incision",
+          "Lines the note won't hold up, sent back to the surgeon for an addendum while there's still time",
+          "An auth that covers one level when two were done, caught while the payer still accepts an update",
+          "Unrelated work inside the 90-day global period, billed with the right modifier",
+          "Your charges against the area, so a fee schedule nobody has touched in years doesn't cap what you collect"]
+
+def coding():
+    li = "".join(f"<li>{CHK}<span>{E(p)}</span></li>" for p in CODING)
+    return f'''<section class="sg" id="coding"><div class="sg-w sg-split"><div class="sg-h"><p class="sg-eye">Coding review</p><h2>Bill for all the work that was done. <span>Each op note checked before the claim goes out.</span></h2>
+<ul class="sg-list">{li}</ul><p class="sg-cta"><a class="fb fb-blue" href="/demo">See it on a demo{ARROW}</a></p></div>
+<div class="sg-pic">{win("optimize", "optimize", "(max-width: 900px) 92vw, 640px")}</div></div></section>'''
+
+
 # Dec 15, Yaniv ("use flora to make more graphical"): one matching set of soft 3D illustrations, made in FLORA in Arrow's
 # indigo and navy, in website/img/surgery/. Each is decorative next to text that already says the same thing, so alt is empty
 # unless the picture carries meaning on its own.
@@ -161,7 +205,7 @@ BUYERS = [
         "Op notes drafted from the case, signed in two clicks",
         "Cases that need a prior auth caught at booking, with the request drafted",
         "Copays and balances collected by text before the case",
-        "Out-of-network benefits checked and IDR cases tracked",
+        "Out-of-network benefits checked and each IDR deadline tracked to the award",
         "Payouts split across surgeon, assistant and anesthesia",
         "Replaces ModMed, athena or Exscribe plus the tools around them",
     ]),
@@ -191,7 +235,7 @@ LEAKS = [
     ("Claims denied for an unspecified diagnosis.", "Every ICD-10 code is checked for side, type and stage before the claim goes out. Arrow swaps in the most specific code the note supports, or asks the surgeon when it doesn't.", "", "", ""),
     ("Medicare was replaced and nobody knew.", "Each case is checked with the payer a week, 72 hours and the morning before. When a Medicare Advantage plan replaced original Medicare, Arrow moves the case to the plan that pays, and the copay is collected before the patient arrives.", "", "", ""),
     ("Post-op visits billed inside the global period.", "Each surgery starts its 10 or 90 day global period, so the follow-ups inside it are flagged before a claim goes out.", "", "", "Coming"),
-    ("Out-of-network money arrives months later.", "Out-of-network benefits are checked before the case, and IDR cases are tracked to the award and split in payouts.", "", "", ""),
+    ("Out-of-network money arrives months later.", "Out-of-network benefits and the odds a case can go to IDR are checked before surgery. Each underpaid line is tracked against its deadlines to the award, and the award is split in payouts.", "", "", ""),
     ("Underpayments found a year late.", "What each payer pays per CPT code, tracked over time, with short payments gathered into one report per payer.", "", "", "Coming"),
 ]
 ALT["auths"] = "billing and claims for a spine and orthopedic group, filtered to the cases that need a prior auth, each with the request drafted"
@@ -312,7 +356,8 @@ FAQ = [
     ("We use ModMed or athena today. What does switching look like?", "We export your data, map it and import it into Arrow at no cost: patients, charts, appointments and balances. Your team is trained by role, and you can be live in under a week. You can also start with one location or one service line."),
     ("Can Arrow replace SIS or HST at our surgery center?", "Arrow runs the case board, chart prep, preference cards, implant log, case record and facility claim on the same record as the practice. Tell us how your center runs today and we'll show you, on a demo, which parts move first."),
     ("Does Arrow track global periods?", "Global period tracking is coming. Each surgery will start its 10 or 90 day period, and follow-up visits inside it will be flagged before a claim goes out."),
-    ("How does Arrow handle out-of-network cases and IDR?", "Arrow checks out-of-network benefits before the case and tracks each IDR case from the day it opens. When the award arrives, payouts split it by each physician's contract. Arrow doesn't file IDR disputes for you."),
+    ("How does Arrow handle out-of-network cases and IDR?", "Before the case, Arrow checks out-of-network benefits and whether the plan is self-funded or fully insured, which decides where a dispute goes. When the EOB posts, each underpaid CPT line gets its own clock for open negotiation and the four-day filing window. Arrow builds the evidence package from the chart, batches lines that can go together and tracks the offer and the award, which payouts then split by each physician's contract. Disputes are filed in the federal IDR portal."),
+    ("Does Arrow check our coding?", "Yes. Arrow reads each signed op note against the codes billed and the patient's plan, and flags codes the note supports but the claim left out, notes that won't support a billed line, auth mismatches and charges priced under the area. The surgeon confirms every change, and nothing is billed that the note doesn't support."),
     ("Are claims submitted electronically today?", "Claims are built and checked in Arrow today. The clearinghouse connection that submits them and posts remittances is in progress, and we'll walk you through its status on the demo."),
     ("Is Arrow HIPAA compliant?", "Yes. We sign a BAA with every practice and surgery center, data is encrypted in transit and at rest, and every action is recorded in an audit log."),
 ]
@@ -386,7 +431,7 @@ def write(path, html_):
     open(fp, "w").write(html_)
 
 def home():
-    body = hero() + buyers() + leaks() + stack() + coordination() + case() + payouts() + call() + vendors() + coming() + founder() + faq() + close()
+    body = hero() + buyers() + leaks() + stack() + coordination() + idr() + coding() + case() + payouts() + call() + vendors() + coming() + founder() + faq() + close()
     return (head(TITLE, DESC, "/") + '<body class="home v3 sg-site"><a class="skip" href="#content">Skip to content</a>' + header()
             + f'<main id="content">{body}</main>' + footer()
             + '<div class="mcta sg-mcta"><a class="btn btn-cta" href="/demo">Book a demo</a></div>' + scripts() + MOBILE_JS + modal() + "</body></html>")

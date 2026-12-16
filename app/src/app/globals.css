@@ -1966,3 +1966,20 @@ pre.edi { max-height: 180px; overflow: auto; font-size: 12px; background: var(--
 @media (max-width: 760px) { .ws-meta { gap: 4px 14px } .ws-meta > * + *::before { display: none } .ws-meta > .pill { margin-left: 0 } }
 /* Phones: the claims table becomes cards, so the next step wraps in full instead of clamping over the age row */
 @media (max-width: 640px) { .rcm-q .t td:nth-child(7) { max-width: none } .rcm-q .t td:nth-child(7) > span { display: block; -webkit-line-clamp: unset; overflow: visible } }
+
+/* ---------- IDR package: a printable document ---------- */
+.idr-pack .doc { max-width: 860px; margin: 0 auto; background: var(--paper, #fff); border-radius: 16px; padding: 40px 44px; box-shadow: 0 1px 2px rgba(0,0,0,.06), 0 8px 28px rgba(0,0,0,.06); display: flex; flex-direction: column; gap: 26px }
+.idr-pack .doc h1 { font-size: 26px; letter-spacing: -0.02em; margin: 4px 0 6px }
+.idr-pack .doc h2 { font-size: 15px; margin: 0 0 8px; letter-spacing: -0.01em }
+.idr-pack .doc p { margin: 0 0 8px; line-height: 1.55; max-width: 68ch }
+.idr-pack .doc-h { display: flex; justify-content: space-between; gap: 20px; align-items: flex-start; padding-bottom: 18px; border-bottom: 1px solid var(--line) }
+.idr-pack .doc-kv { display: grid; grid-template-columns: 140px 1fr; gap: 6px 14px; margin: 12px 0 0; font-size: 14px }
+.idr-pack .doc-kv dt { color: var(--mute) } .idr-pack .doc-kv dd { margin: 0 }
+.idr-pack .doc-ex { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; font-size: 14px }
+.idr-pack .doc-ex li { display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; border-bottom: 1px solid var(--line) }
+.idr-pack .doc footer { border-top: 1px solid var(--line); padding-top: 12px }
+@media (max-width: 640px) { .idr-pack .doc { padding: 24px 18px } .idr-pack .doc-h { flex-direction: column } .idr-pack .doc-kv { grid-template-columns: 1fr } }
+@media print {
+  .idr-pack .doc { box-shadow: none; padding: 0; max-width: none; background: #fff; color: #000 }
+  .idr-pack section { break-inside: avoid }
+}

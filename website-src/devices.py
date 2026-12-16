@@ -37,6 +37,8 @@ ALT = {
     "finance": "bank balances, payroll and vendor bills waiting for approval",
     "owner": "the owner view with revenue, cash flow and payer mix",
     "surgery": "the surgery case board with rooms, surgeons, block use and each case's stage",
+    "idr": "out-of-network disputes for a spine and ortho group, with each underpaid claim's CPT lines, plan, stage and next No Surprises Act deadline",
+    "optimize": "coding review for a spine and ortho group, with each signed op note checked against the claim and the codes it supports",
     "payouts": "physician payouts for a spine and ortho group, with the month's collections split into surgery, anesthesia and ASC facility fee, and each physician's payout",
     "paystmt": "a surgeon's monthly statement by patient and CPT, with one line's formula, contract and split across the case",
     "paysplit": "how each case's money divides between surgery, anesthesia and the surgery center, with each physician's contract",

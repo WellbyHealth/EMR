@@ -2,6 +2,7 @@ import { sampleFeed } from "./bankfeed";
 import { NAMES, PET_NAMES, SPECIALTIES } from "./specialties";
 import { buildAsc } from "./asc";
 import { buildPayouts } from "./payouts";
+import { buildIdr } from "./idr";
 import { signatureName } from "./format";
 import { traineeLine } from "./cosign";
 import { addExtras } from "./extras";
@@ -633,7 +634,7 @@ export function generate(specialty: SpecialtyId): PracticeData {
     threads, claims, payments, campaigns, prescriptions, labs, orders, bills, accounts, spend, tasks, activity,
   };
   if (specialty === "surgery-center") out.asc = buildAsc(out, r);
-  if (specialty === "spine-ortho") out.payouts = buildPayouts(out);
+  if (specialty === "spine-ortho") { out.payouts = buildPayouts(out); out.idr = buildIdr(out); }
   out.bankTxns = sampleFeed(out);
   return addExtras(out);
 }

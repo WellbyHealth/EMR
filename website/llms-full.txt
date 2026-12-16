@@ -190,6 +190,8 @@ URL: https://runonarrow.com/platform/rcm
 Revenue cycle management built into the EHR: eligibility, AI coding, claim scrubbing, denial management, patient payments and online payments.
 
 
+**Can Arrow help with IDR on out-of-network claims?** Yes. For each underpaid out-of-network CPT line, Arrow keeps the No Surprises Act dates from the EOB to the award, batches lines that can go together and builds the evidence package from the chart. Disputes are filed in the federal IDR portal.
+
 **Do I need separate billing software?** No. Arrow builds the claim from the signed note, checks eligibility, scrubs the claim and tracks it to payment, so codes are never re-keyed into a second system.
 
 **How does Arrow handle denials?** Each denial is sorted by reason with the note and claim side by side, and Arrow drafts the correction or appeal for your biller to review and send.
