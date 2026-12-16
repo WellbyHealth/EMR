@@ -22,6 +22,8 @@ export const GO: { key: string; href: string; label: string; icon: string }[] = 
   { key: "r", href: "/results", label: "Results", icon: "lab" },
   { key: "x", href: "/pharmacy", label: "Prescriptions and dispensary", icon: "pharmacy" },
   { key: "b", href: "/rcm", label: "Billing", icon: "rcm" },
+  { key: "d", href: "/idr", label: "IDR disputes", icon: "flag" },
+  { key: "k", href: "/optimize", label: "Coding and charges", icon: "claim" },
   { key: "f", href: "/finance", label: "Finance", icon: "finance" },
   { key: "g", href: "/crm", label: "Growth", icon: "crm" },
   { key: "o", href: "/owner", label: "Owner view", icon: "owner" },

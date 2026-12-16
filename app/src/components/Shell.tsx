@@ -1,6 +1,7 @@
 "use client";
 
 import { eligState } from "@/lib/eligibility";
+import { stageOf } from "@/lib/idr";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -82,6 +83,10 @@ export function Shell({ children }: { children: React.ReactNode }) {
     ...(surgical ? [] : [{ href: "/pharmacy", label: cfg.kind === "vet" ? "Pharmacy and store" : "Prescriptions", icon: "pharmacy" }]),
     { href: "/rcm", label: isRcm ? "Billing" : "Payments", icon: "rcm", badge: isRcm ? denied : undefined, group: "Practice" },
     ...(isRcm ? [{ href: "/eligibility", label: "Eligibility", icon: "shield", badge: (data.eligibility ?? []).filter((c) => eligState(c) === "blocked").length || undefined }] : []),
+    ...(data.payouts ? [
+      { href: "/idr", label: "IDR", icon: "flag", badge: (data.idr?.disputes ?? []).filter((d) => { const st = stageOf(d); return st === "file" || st === "offers"; }).length || undefined },
+      { href: "/optimize", label: "Coding and charges", icon: "claim", badge: (data.idr?.gaps ?? []).filter((g) => g.status === "open").length || undefined },
+    ] : []),
     { href: "/finance", label: "Finance", icon: "finance", badge: approve },
     ...(data.payouts ? [{ href: "/payouts", label: "Physician payouts", icon: "dollar", badge: data.payouts.periods.some((p) => p.status === "review") ? 1 : undefined }] : []),
     { href: "/crm", label: "Growth", icon: "crm" },

@@ -522,7 +522,8 @@ CAT_FAQ = {
             ("Which note formats does Arrow support?", "SOAP, APSO, annual physical, procedure, phone, telehealth, BIRP and DAP for therapy, and SBAR for handoffs. Switch formats on the draft and the scribe's content moves into the new sections."),
             ("Does Arrow use standard codes and FHIR?", "Diagnoses carry ICD-10 codes and services carry CPT codes on every note and claim. A FHIR API for sharing records with other systems is not available yet."),
             ("Does the EHR include scheduling and patient self-service?", "Yes. Multi-provider scheduling, online booking and reminders are part of the EHR. Patients book, fill in intake, pay and read their notes from secure links sent by text or email, with no app to download, all on the same record as billing and messages.")],
-    "rcm": [("Do I need separate billing software?", "No. Arrow builds the claim from the signed note, checks eligibility, scrubs the claim and tracks it to payment, so codes are never re-keyed into a second system."),
+    "rcm": [("Can Arrow help with IDR on out-of-network claims?", "It's in development. For each underpaid out-of-network CPT line, Arrow keeps the No Surprises Act dates from the EOB to the award, batches lines that can go together and builds the evidence package from the chart. Disputes are filed in the federal IDR portal."),
+            ("Do I need separate billing software?", "No. Arrow builds the claim from the signed note, checks eligibility, scrubs the claim and tracks it to payment, so codes are never re-keyed into a second system."),
             ("How does Arrow handle denials?", "Each denial is sorted by reason with the note and claim side by side, and Arrow drafts the correction or appeal for your biller to review and send."),
             ("Can patients pay online?", "Yes. Balances go out by text or email as a secure checkout link that opens in one tap and takes Apple Pay, Google Pay or a card. You can also keep cards on file. Payment plans are coming soon."),
             ("Can we keep billing in-house?", "Yes. Arrow is built for practices that run their own billing team. The checks, queues and drafted fixes do the repetitive work, and your billers make the calls. If you'd rather hand claims off, our billing team can work them for you."),
@@ -557,7 +558,7 @@ CAT_PAINT = {'ehr': 'feat-sky', 'rcm': 'feat-sunset', 'crm': 'feat-valley', 'dis
 
 # product screen for each feature in the explorer, in the order of CATEGORIES[...]["features"]
 FEAT_SHOT = {"ehr": ["visit", "chart", "results", "reminders", "book", "book"],
-             "rcm": ["schedule", "schedule", "inbox", "rcm", "rcm", "rcm", "rcm", "rcm", "rcm", "rcm", "inbox", "calls", "owner", "payouts"],
+             "rcm": ["schedule", "schedule", "inbox", "rcm", "rcm", "optimize", "rcm", "rcm", "rcm", "rcm", "idr", "rcm", "inbox", "calls", "owner", "payouts"],
              "crm": ["leads", "calls", "leads", "campaign", "crm", "inbox"],
              "dispensing": ["pharmacy", "pharmacy", "pharmacy", "chart", "pharmacy", "pharmacy"],
              "finance": ["finance", "finance", "finance", "finance", "finance", "finance", "owner"],

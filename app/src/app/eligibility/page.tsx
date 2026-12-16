@@ -11,6 +11,7 @@ import type { PracticeData } from "@/lib/types";
 import { AiChip, Avatar, Drawer, EmptyState, Kpi, PageHead } from "@/components/ui";
 import { PayerMark } from "@/components/PayerMark";
 import { Icon } from "@/components/Icon";
+import { nsaOutlook } from "@/lib/idr";
 
 const RANK: Record<EligState, number> = { blocked: 0, action: 1, clear: 2 };
 
@@ -115,7 +116,7 @@ export default function Eligibility() {
                     <td className="nowrap">{date(x.start, { weekday: "short", month: "short", day: "numeric" })} <span className="muted">{time(x.start)}</span></td>
                     <td className="b">{pt(x.patientId).name}</td>
                     <td>{x.service}{x.cpt[0] ? <span className="tiny muted mono"> · {x.cpt.join(", ")}</span> : null}</td>
-                    <td><PayerMark payer={x.payer} /></td>
+                    <td><PayerMark payer={x.payer} />{surgical && x.network === "out" && !x.cpt.every((k) => /^99/.test(k)) && (() => { const o = nsaOutlook(x); return o.pct ? <div className="tiny muted">IDR likely, {o.pct}%</div> : null; })()}</td>
                     <td><span className={`pill ${STATE_TONE[st]}`}>{STATE_LABEL[st]}</span></td>
                     <td className="small">{f ? <span className={f.severity === "block" ? "down" : ""}>{f.title}</span> : done ? <span className="ai-line">{done.fixedText}</span> : <span className="muted">Active{x.auth === "on-file" ? `, auth ${x.authNo}` : ""}{x.copay ? `, ${money(x.copay)} copay` : ""}</span>}</td>
                     <td className="right nowrap">{money(x.estimate.patient)} {collectState(x) === "paid" ? <span className="pill ok">Paid</span> : collectState(x) === "requested" ? <span className="pill">Link sent</span> : null}</td>
@@ -194,6 +195,16 @@ function CheckDrawer({ c, onClose }: { c: EligCheck; onClose: () => void }) {
           {c.copay > 0 && <div className="row sb"><span className="muted">Copay</span><span>{money(c.copay)}</span></div>}
           {c.coinsurance > 0 && <div className="row sb"><span className="muted">Coinsurance</span><span>{Math.round(c.coinsurance * 100)}%</span></div>}
         </div>
+        {(data.asc || data.payouts) && c.network === "out" && !c.cpt.every((k) => /^99/.test(k)) && (() => {
+          const o = nsaOutlook(c);
+          return (
+            <div className="stack s8" style={{ padding: 14, borderRadius: 14, background: "var(--sand)" }}>
+              <div className="row sb"><span className="b small">If the plan underpays: IDR {o.pct ? `likely, about ${o.pct}%` : "not available"}</span><span className="tiny muted">Estimate</span></div>
+              <div className="list small">{o.reasons.map((r, i) => <div key={i}>{r.ok ? <Icon name="check" size={12} /> : <Icon name="alert" size={12} />} {r.text}</div>)}</div>
+              {o.pct > 0 && <span className="tiny muted">Arrow starts the 30-business-day clock when the EOB posts. <Link href="/idr">Open IDR</Link></span>}
+            </div>
+          );
+        })()}
         {(c.deductible.total > 0 || c.oop.total > 0) && <div className="stack s8">
           {c.deductible.total > 0 && <Meter label="Deductible" total={c.deductible.total} met={c.deductible.met} />}
           {c.oop.total > 0 ? <Meter label="Out-of-pocket max" total={c.oop.total} met={c.oop.met} /> : null}

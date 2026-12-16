@@ -456,6 +456,8 @@ export interface PracticeData {
   asc?: AscData;
   /** Physician payouts for surgical practices (see payouts.ts). */
   payouts?: import("./payouts").PayoutBook;
+  /** Out-of-network disputes (No Surprises Act IDR), coding gaps and charge benchmarks for surgical groups (see idr.ts). */
+  idr?: import("./idr").IdrBook;
   /** In-call links: pages Anna (the voice agent) texts to a caller mid-call, kept in step with the call. */
   calls?: CallLink[];
   imaging?: ImagingOrder[];
