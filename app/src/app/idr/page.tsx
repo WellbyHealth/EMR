@@ -9,7 +9,7 @@ import { parseCsv } from "@/lib/payouts";
 import { readXlsx } from "@/lib/xlsx";
 import {
   batchFile, batches, billedOf, buildIdr, businessDaysLeft, chaseAward, confirmEntity, DOCS, docsReady, fileIdr, importTracker, logResponse,
-  missingDocs, nextDeadline, paidOf, postAward, recommend, requestDoc, settle, stageOf, STAGES, STAGE_LABEL, STAGE_TONE, startNegotiation,
+  missingDocs, negEnd, nextDeadline, paidOf, postAward, recommend, requestDoc, settle, stageOf, STAGES, STAGE_LABEL, STAGE_TONE, startNegotiation,
   submitOffer, timeline, TRACKER_TEMPLATE, type Dispute, type Stage,
 } from "@/lib/idr";
 import { Avatar, Drawer, EmptyState, Kpi, Modal, PageHead } from "@/components/ui";
@@ -68,6 +68,7 @@ export default function Idr() {
     <div className="page">
       <PageHead title="Out-of-network disputes (IDR)" sub="Every underpaid out-of-network claim, from the EOB to the award. Arrow tracks each CPT line against the No Surprises Act deadlines, builds the evidence package from the chart, batches what can go together and posts the award when it arrives.">
         <button className="btn" onClick={() => setImp(true)}>Import a tracker spreadsheet</button>
+        <button className="btn" onClick={() => exportTracker(all)}>Export to spreadsheet</button>
         <button className="btn cta" disabled={!cands.length} onClick={() => { let n = 0; update((x) => { x.idr!.disputes.forEach((y) => { if (stageOf(y) === "candidate" && y.route === "federal") { startNegotiation(x, y.id); n++; } }); }); toast(`Open negotiation started on ${n} claim${n === 1 ? "" : "s"} (simulated)`); }}>
           Start negotiation on all ({cands.filter((x) => x.route === "federal").length})
         </button>
@@ -161,6 +162,9 @@ function DisputeDrawer({ d, surgeon, onClose }: { d: Dispute; surgeon: string; o
     <Drawer title={d.ref ? `Dispute ${d.ref}` : d.negStartedAt ? "Out-of-network dispute" : "Underpaid claim"} onClose={onClose}>
       <div className="stack s16">
         <div className="row">{p ? <Avatar name={p.name} patient={p} /> : null}<div>{p ? <Link href={`/patients/${p.id}`} className="b">{d.patientName}</Link> : <span className="b">{d.patientName}</span>}<div className="tiny muted">{d.procedure} · {surgeon ? `${surgeon} · ` : ""}{d.facility} · {date(d.dos, { month: "short", day: "numeric", year: "numeric" })}</div></div><span className={`pill ${STAGE_TONE[s]}`} style={{ marginLeft: "auto", flex: "none" }}>{STAGE_LABEL[s]}</span></div>
+        <div className="row wrap" style={{ gap: 8 }}>
+          <Link className="btn sm" href={`/idr/package?d=${d.id}`}>{d.filedAt ? "Open the IDR package" : "Open the notice and package"}</Link>
+        </div>
 
         {n && <div className="stack s8" style={{ padding: 14, borderRadius: 14, background: businessDaysLeft(n.at) <= 2 ? "var(--bad2)" : "var(--peri3)" }}>
           <div className="b small"><Icon name="clock" size={13} /> {n.what}: {date(n.at, { weekday: "short", month: "short", day: "numeric" })}</div>
@@ -249,6 +253,22 @@ function DisputeDrawer({ d, surgeon, onClose }: { d: Dispute; surgeon: string; o
       </div>
     </Drawer>
   );
+}
+
+/** One row per CPT line, the way billing teams keep their IDR trackers. */
+function exportTracker(all: Dispute[]) {
+  const iso = (x?: string) => (x ? x.slice(0, 10) : "");
+  const head = ["Patient", "DOS", "Payer", "Plan", "Funding", "Route", "CPT", "Modifier", "Billed", "Paid (QPA)", "EOB date", "Negotiation notice sent", "Negotiation ends", "Plan response", "Filed", "IDR ref", "Entity", "Offer", "Outcome", "Award", "Award paid", "Stage", "Next deadline", "Next step"];
+  const rows = [head];
+  for (const d of all) {
+    const n = nextDeadline(d);
+    for (const i of d.items) rows.push([d.patientName, iso(d.dos), d.payer, d.plan, d.funding, d.route, i.cpt, i.mod ?? "", String(i.billed), String(i.paid), iso(d.eobAt), iso(d.negStartedAt), iso(negEnd(d)), d.response?.text ?? "", iso(d.filedAt), d.ref ?? "", d.entity ?? "", d.offer ? String(Math.round(d.offer)) : "", d.outcome ?? "", d.award ? String(Math.round(d.award)) : "", iso(d.paidAt), STAGE_LABEL[stageOf(d)], iso(n?.at), n?.what ?? ""]);
+  }
+  const csv = rows.map((r) => r.map((c) => `"${String(c).replace(/"/g, '""')}"`).join(",")).join("\n");
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" }));
+  a.download = `idr-tracker-${new Date().toISOString().slice(0, 10)}.csv`;
+  a.click(); URL.revokeObjectURL(a.href);
 }
 
 const lateText = (left: number) => (left === 0 ? "Due today." : left < 0 ? `${-left} business day${left === -1 ? "" : "s"} past due.` : `${left} business day${left === 1 ? "" : "s"} left.`);
