@@ -173,3 +173,33 @@
   .sg-site .stk-w{grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:48px;max-width:1440px}
   .sg-site .stk-stage{padding:clamp(20px,2.2vw,32px)!important}
 }
+
+/* Dec 15: case readiness section (#coordination) */
+.sg-eye{font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:500;color:var(--ariya-mute);margin:0 0 14px}
+.sg-old li b small{font-weight:400;color:var(--ariya-mute)}
+.sg-note{margin:20px 0 0;font-size:16px;line-height:1.5;color:var(--ariya-ink-2,var(--ariya-mute))}
+.sg-new .sg-k .sg-tag{text-transform:none;letter-spacing:0;margin-left:8px}
+.sg-lead{margin:0 0 20px;font-size:17px;line-height:1.5;color:var(--ariya-on-ink)}
+.sg-ask{margin:26px 0 18px;font-size:16px;line-height:1.5;color:var(--ariya-on-ink)}
+#coordination{scroll-margin-top:72px}
+.sg .sg-new .sg-lead,.sg .sg-new .sg-ask{color:var(--ariya-on-ink)}
+/* Dec 15: FLORA illustrations and icons (soft 3D on white). On the light band they multiply, so their white melts into it. */
+.sg-fig{margin:0 0 32px;text-align:center}
+.sg-fig .sg-art{display:block;margin:0 auto;width:100%;max-width:880px;height:auto;mix-blend-mode:multiply;-webkit-mask-image:radial-gradient(ellipse 72% 70% at 50% 50%,#000 62%,transparent 100%);mask-image:radial-gradient(ellipse 72% 70% at 50% 50%,#000 62%,transparent 100%)}
+.sg-bimg{display:block;width:calc(100% + 72px);max-width:none;height:auto;margin:-36px -36px 20px;border-radius:20px 20px 0 0;aspect-ratio:1000/682}
+.sg-ico{display:block;width:64px;height:64px;margin:0 0 14px -6px;mix-blend-mode:multiply}
+.sg-tile{display:block;width:56px;height:56px;border-radius:14px;box-shadow:0 1px 2px rgba(28,35,64,.08)}
+.sg-case b{margin-top:16px}
+.sg-old-art .sg-art{display:block;width:100%;height:auto;mix-blend-mode:multiply;margin:4px 0 0;-webkit-mask-image:radial-gradient(ellipse 72% 70% at 50% 50%,#000 62%,transparent 100%);mask-image:radial-gradient(ellipse 72% 70% at 50% 50%,#000 62%,transparent 100%)}
+.sg-tiles{list-style:none;display:flex;flex-wrap:wrap;gap:12px;margin:32px 0 0;padding:0}
+.sg-tiles img{display:block;width:56px;height:56px;border-radius:14px;box-shadow:0 1px 2px rgba(28,35,64,.08)}
+@media (max-width:900px){.sg-bimg{width:calc(100% + 48px);margin:-24px -24px 16px}.sg-ico{width:56px;height:56px}.sg-tile{width:48px;height:48px;border-radius:12px}}
+/* Dec 16: IDR steps and the coding review */
+.sg-eye .sg-tag{margin-left:10px;vertical-align:1px;text-transform:none;letter-spacing:0}
+.sg-idr{list-style:none;margin:0;padding:0;display:grid;gap:18px}
+.sg-idr li{display:grid;grid-template-columns:32px 1fr;column-gap:12px;row-gap:4px;align-items:start}
+.sg-idr .sg-n{grid-row:span 2;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:14px;font-weight:600;background:rgba(157,178,255,.18);color:#C9D5FF}
+.sg-idr b{font-size:16px;font-weight:600;color:var(--ariya-on-ink)}
+.sg-idr p{margin:0;font-size:15px;line-height:1.5;color:var(--ariya-on-ink-2)}
+.sg-pic-w{margin-top:40px}
+.sg-fine{margin:18px 0 0;font-size:14px;line-height:1.5;color:var(--ariya-mute);max-width:820px}
