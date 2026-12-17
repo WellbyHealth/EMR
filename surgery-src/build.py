@@ -67,7 +67,7 @@ MODULES = [
     ]),
     ("The case", [
         ("Op notes", "The note drafts from the preference card and the case. The surgeon confirms and signs.", f"visit--{SC}", "visit"),
-        ("Patient chart", "History, imaging, consents and the plan on one record.", f"chart--{SC}", "chart"),
+        ("Patient chart", "History, imaging, consents and the plan for each case, pulled together from your EMR.", f"chart--{SC}", "chart"),
         ("Post-op inbox", "Calls, texts and portal messages after surgery, sorted so nurses see the urgent ones first.", f"inbox--{SC}", "inbox"),
     ]),
     ("Getting paid", [
@@ -94,8 +94,8 @@ def hero():
         return f'<div class="hm-m{" on" if j == 0 else ""}" data-i="{j}">{shot(f2, "mh", "(max-width: 900px) 24vw, 320px", a, eager=(j == 0))}</div>'
     phones = "".join(phone(f, a, j) for j, (_, _, f, a) in enumerate(flat))
     return f"""<section class="hq" data-hq><div class="hq-w">
-<div class="hq-top"><div class="hq-main"><p class="hq-cat">Arrow for Surgery</p><h1 class="hq-h1">The AI-native operating system<br class="hq-br"> for surgical practices and ASCs</h1></div>
-<div class="hq-side"><p class="hq-sub"><b class="hq-lead">Run more cases with the staff you have, and collect what each case is owed.</b> One AI-first platform for the clinic and the surgery center, in place of your old EHR and everything bolted onto it.</p>
+<div class="hq-top"><div class="hq-main"><p class="hq-cat">Arrow for Surgery</p><h1 class="hq-h1">The AI operating system for surgery,<br class="hq-br"> inside the EMR you already use</h1></div>
+<div class="hq-side"><p class="hq-sub"><b class="hq-lead">Your team keeps the EMR it knows, and Arrow takes on the work around it.</b> Arrow answers the phones, gets each case ready, drafts the op note, checks the coding and follows the claim until it is paid, for surgical practices and surgery centers in any specialty.</p>
 <p class="hq-btn"><a class="fb fb-blue" href="/demo">Book a demo{ARROW}</a></p></div></div></div>
 <div class="hq-stage" data-hm style="--n:{len(flat)}"><div class="hm">
 <div class="hm-side"><ol class="hm-groups" aria-label="Arrow for surgery">{"".join(groups)}</ol></div>
@@ -202,13 +202,13 @@ def icon(name, cls="sg-ico"):
 
 # ------------------------------------------------------------------ two buyers
 BUYERS = [
-    ("For surgical practices", "Orthopedics, spine, ENT, plastics, podiatry and other surgical groups.", [
+    ("For surgical practices", "Orthopedics, spine, ENT, plastics, podiatry, ophthalmology and other surgical groups.", [
         "Op notes drafted from the case, signed in two clicks",
         "Cases that need a prior auth caught at booking, with the request drafted",
         "Copays and balances collected by text before the case",
         "Out-of-network benefits checked and each IDR deadline tracked to the award",
         "Payouts split across surgeon, assistant and anesthesia",
-        "Replaces ModMed, athena or Exscribe plus the tools around them",
+        "Works with the EMR you have, such as ModMed, athena or Exscribe",
     ]),
     ("For surgery centers", "Single and multi-specialty ASCs, including surgeon-owned centers.", [
         "Case board by room, surgeon and block, with open blocks offered to the waitlist",
@@ -216,7 +216,7 @@ BUYERS = [
         "Preference cards, implant log and cost per case",
         "Facility claim built when the op note is signed",
         "Day-before calls and post-op check-ins handled by Anna",
-        "Replaces SIS or HST plus the add-ons bolted onto them",
+        "Works with the center's software, such as SIS, HST or Provation",
     ]),
 ]
 
@@ -263,7 +263,7 @@ def leaks():
 # drawer open, so the screen behind it was greyed out).
 LAYERS = [
     ("Op note", "Drafted from the case", "The preference card and the case record draft the op note: procedure, implants, findings and codes. The surgeon confirms each item and signs. Nothing is filed until then.", f"visit--{SC}", "visit"),
-    ("Billing", "Coded and billed from the note", "Billing is built in, not bolted on. AI codes the case from the signed note, builds the facility and professional claims, and checks them against payer rules. Each denial comes back with its fix drafted, and IDR cases are tracked to the award.", f"rcm--{SC}", "rcm"),
+    ("Billing", "Coded and billed from the note", "AI codes the case from the signed note, builds the facility and professional claims, and checks them against payer rules. Each denial comes back with its fix drafted, and IDR cases are tracked to the award.", f"rcm--{SC}", "rcm"),
     ("Payout", "Split from what was collected", "Collections split per patient and CPT across surgeon, assistant, anesthesia and the facility, with salary draws, overhead and IDR shares on each line.", "payouts", "payouts"),
 ]
 
@@ -310,18 +310,63 @@ def payouts():
 <div class="sg-pic">{win("payouts", "payouts", "(max-width: 900px) 92vw, 640px")}</div></div></section>'''
 
 
-# ------------------------------------------------------------------ five or more vendors
-STACK = [("EHR", "ModMed, athena, Exscribe"), ("ASC software", "SIS, HST"), ("AI scribe", "A separate subscription"),
-         ("Prior auths", "Payer portals and phone calls"), ("Billing company", "A share of collections"), ("Clearinghouse", "Another contract"),
-         ("Payouts", "Excel, every month"), ("Phones and texting", "Another login")]
+# ------------------------------------------------------------------ inside your EMR
+# Dec 17, Yaniv: "adapt our arrow for surgery page to be this: mirahealth.care ... instead of replacing EMR for now it's a
+# solution that directly integrates into those EMRs". Arrow's integrations page lists no live EMR connection yet, so the
+# copy says the connection is set up and tested during onboarding and names systems without calling any connector live.
+EMRS = [("Surgical practices", ["Epic", "athenahealth", "ModMed", "eClinicalWorks", "NextGen", "DrChrono", "Exscribe"]),
+        ("Surgery centers", ["SIS", "HST Pathways", "Provation"])]
+EMR_STEPS = [
+    ("We connect under a BAA", "We sign a BAA first, then connect Arrow to your EMR and your surgery center's software with the access your administrator approves."),
+    ("Arrow reads what it needs", "The schedule, charts, referrals, insurance and preference cards come from your systems, so nobody types a case in twice."),
+    ("The work goes back to your EMR", "Signed op notes, documents, appointment changes and claim updates are written back where your staff already look. Your EMR stays the record."),
+]
 
-def vendors():
-    names = "An EHR (ModMed, athena, Exscribe), ASC software (SIS, HST), an AI scribe, payer portals for auths, a billing company, a clearinghouse, payout spreadsheets and a separate phone system."
-    new = "".join(f"<li>{CHK}<span>{E(x)}</span></li>" for x in ["One login for the practice and the surgery center", "One record from referral to payout",
-                                                               "Billing built in, not a separate company", "One vendor to call", "Free data migration, and live in under a week", "Independent: no network to join, no ownership to give up"])
-    return f'''<section class="sg"><div class="sg-w"><div class="sg-h"><h2>Most surgical groups and ASCs run on five or more systems, <span>and staff retype the same case into each one.</span></h2></div>
-<div class="sg-vs"><div class="sg-old sg-old-art"><p class="sg-k">Today</p>{art("systems", (800, 1200), "(max-width: 900px) 88vw, 520px", 1200, 665, "Old software windows and a fax machine tangled together, next to one clean screen")}<p class="sg-note">{E(names)}</p></div>
-<div class="sg-new"><p class="sg-k">With Arrow</p><div class="sg-wm">{word_svg("sg-wmk")}</div><ul>{new}</ul></div></div></div></section>'''
+def emr():
+    groups = "".join(f'<div class="sg-eg"><p class="sg-k">{E(k)}</p><ul class="sg-chips">' + "".join(f"<li>{E(x)}</li>" for x in xs) + "</ul></div>" for k, xs in EMRS)
+    steps = "".join(f'<li><span class="sg-n">{i + 1}</span><h3>{E(t)}</h3><p>{E(d)}</p></li>' for i, (t, d) in enumerate(EMR_STEPS))
+    return f'''<section class="sg sg-band" id="emr"><div class="sg-w"><div class="sg-h"><p class="sg-eye">Your EMR</p><h2>Arrow works inside the EMR you already use. <span>You don't have to move your data or retrain your staff on a new system.</span></h2></div>
+<div class="sg-emr"><div class="sg-egs">{groups}<p class="sg-fine">Don't see yours? Tell us on the demo. We set up and test the connection to your system with you during onboarding, and tell you before you start what syncs in each direction. Product names are trademarks of their owners and don't imply partnership.</p></div>
+<ol class="sg-steps">{steps}</ol></div></div></section>'''
+
+
+SPECIALTIES = ["Orthopedics", "Spine", "Neurosurgery", "ENT", "Plastic surgery", "Podiatry", "Ophthalmology", "GI and endoscopy",
+               "General surgery", "Urology", "Pain management", "Gynecologic surgery"]
+
+def specialties():
+    chips = "".join(f"<li>{E(x)}</li>" for x in SPECIALTIES)
+    return f'''<section class="sg sg-strip"><div class="sg-w"><div class="sg-h"><h2>Arrow is built for every surgical specialty. <span>Most of the examples on this page come from orthopedics and spine.</span></h2></div>
+<ul class="sg-chips">{chips}</ul></div></section>'''
+
+
+# ------------------------------------------------------------------ getting started (replaces "five or more systems")
+START = [
+    ("Show us a normal week", "We look at how calls, cases, auths and claims move through your practice or center today, and where they get stuck."),
+    ("We connect your systems", "We sign a BAA and connect Arrow to your EMR and surgery center software. Your data stays where it is."),
+    ("We set it up with your team", "Call scripts, intake forms, preference cards, payer rules and payout contracts are set up with the people who use them."),
+    ("Start with one piece", "Most groups start with the phones, case readiness or billing at one location, and add the rest once it's working."),
+]
+
+def start():
+    steps = "".join(f'<li><span class="sg-n">{i + 1}</span><h3>{E(t)}</h3><p>{E(d)}</p></li>' for i, (t, d) in enumerate(START))
+    return f'''<section class="sg" id="start"><div class="sg-w"><div class="sg-h"><p class="sg-eye">Getting started</p><h2>You can start without switching systems or moving your data. <span>We do most of the setup work ourselves.</span></h2></div>
+<ol class="sg-steps sg-steps-4">{steps}</ol><p class="sg-cta"><a class="fb fb-blue" href="/demo">Book a demo{ARROW}</a></p></div></section>'''
+
+
+SECURITY = ["We sign a BAA with every practice and surgery center before any patient data is shared",
+            "Data is encrypted in transit and at rest",
+            "Every view and change is recorded in an audit log",
+            "Patient data isn't used to train AI models for anyone else, and a clinician reviews every AI draft"]
+
+def security():
+    li = "".join(f"<li>{CHK}<span>{E(x)}</span></li>" for x in SECURITY)
+    return f'''<section class="sg sg-band" id="security"><div class="sg-w sg-split"><div class="sg-h"><p class="sg-eye">Security</p><h2>Arrow is HIPAA compliant. <span>Your patients' data stays under your control.</span></h2>
+<p><a href="{MAIN_URL}/security">How Arrow protects patient data{ARROW}</a></p></div><ul class="sg-list">{li}</ul></div></section>'''
+
+
+def full_ehr():
+    return f'''<section class="sg"><div class="sg-w sg-ehr"><div class="sg-h"><h2>If you decide to replace your EMR later, Arrow has a full EHR too. <span>We move your charts, schedule and balances over at no cost, and the parts of Arrow you already use carry on as before.</span></h2>
+<p class="sg-cta"><a class="fb fb-blue" href="{MAIN_URL}/platform/ehr">See the Arrow EHR{ARROW}</a></p></div></div></section>'''
 
 
 # ------------------------------------------------------------------ coming next
@@ -346,16 +391,18 @@ def coming():
 # ------------------------------------------------------------------ founder
 def founder():
     # Draft for Yaniv to edit (Dec 11): no claims about customers or results, since Arrow has none to show yet.
-    return '''<section class="sg sg-band"><div class="sg-w sg-fd"><blockquote><p>Surgical practices do some of the hardest work in medicine, then lose hours and money to systems that were never built for a case. We're building Arrow so the auth, the op note, the claim and the payout live in one place, and so your staff can spend their day on patients instead of portals.</p>
+    return '''<section class="sg sg-band"><div class="sg-w sg-fd"><blockquote><p>Surgical practices do some of the hardest work in medicine, then lose hours and money to systems that were never built for a case. We're building Arrow to handle the auth, the op note, the claim and the payout inside the systems your practice already runs on, so your staff can spend their day on patients instead of portals.</p>
 <footer><b>Yaniv Sadka</b><span>Founder, Arrow</span></footer></blockquote></div></section>'''
 
 
 # ------------------------------------------------------------------ FAQ
 FAQ = [
-    ("Does Arrow do our billing?", "Yes. Billing is the core of Arrow, not an add-on. AI codes each case from the signed note, builds the facility and professional claims, works denials with the fix drafted, and tracks IDR cases. Your team reviews the work instead of keying it in, and you don't need a separate billing company."),
+    ("Do we have to switch EMRs?", "No. Arrow works with the EMR and surgery center software you use today. Your team keeps logging in to the system it knows, and the notes, documents and claim updates Arrow produces are written back to it."),
+    ("Which EMRs does Arrow work with?", "Surgical practices usually run Epic, athenahealth, ModMed, eClinicalWorks, NextGen, DrChrono or Exscribe, and surgery centers usually run SIS, HST Pathways or Provation. We set up and test the connection to your system with you during onboarding, and tell you before you start exactly what syncs in each direction."),
+    ("Can we replace our EMR with Arrow later?", "Yes. Arrow also has a full EHR for practices and surgery centers. If you decide to move, we migrate your patients, charts, appointments and balances at no cost, and the parts of Arrow you already use carry on as before."),
+    ("Does Arrow do our billing?", "Yes. AI codes each case from the signed note, builds the facility and professional claims, works denials with the fix drafted, and tracks IDR cases. Your team reviews the work instead of keying it in, and you don't need a separate billing company."),
     ("Do we have to join a network or sell to anyone?", "No. Arrow is software. You keep your practice and your surgery center, your payer contracts and your referral relationships. There is no network to join and no ownership to give up."),
-    ("We use ModMed or athena today. What does switching look like?", "We export your data, map it and import it into Arrow at no cost: patients, charts, appointments and balances. Your team is trained by role, and you can be live in under a week. You can also start with one location or one service line."),
-    ("Can Arrow replace SIS or HST at our surgery center?", "Arrow runs the case board, chart prep, preference cards, implant log, case record and facility claim on the same record as the practice. Tell us how your center runs today and we'll show you, on a demo, which parts move first."),
+    ("Where do we start?", "Most groups start with one piece, such as the phones, case readiness or billing, at one location. We connect it to your systems, set it up with the people who will use it, and add the rest once it is working."),
     ("Does Arrow track global periods?", "Global period tracking is coming. Each surgery will start its 10 or 90 day period, and follow-up visits inside it will be flagged before a claim goes out."),
     ("How does Arrow handle out-of-network cases and IDR?", "Before the case, Arrow checks out-of-network benefits and whether the plan is self-funded or fully insured, which decides where a dispute goes. When the EOB posts, each underpaid CPT line gets its own clock for open negotiation and the four-day filing window. Arrow builds the evidence package from the chart, batches lines that can go together and tracks the offer and the award, which payouts then split by each physician's contract. Disputes are filed in the federal IDR portal."),
     ("Does Arrow check our coding?", "Yes. Arrow reads each signed op note against the codes billed and the patient's plan, and flags codes the note supports but the claim left out, notes that won't support a billed line, auth mismatches and charges priced under the area. The surgeon confirms every change, and nothing is billed that the note doesn't support."),
@@ -385,7 +432,7 @@ def V(path):
     return hashlib.md5(open(os.path.join(OUT, path.lstrip("/")), "rb").read()).hexdigest()[:8]
 
 def header():
-    links = "".join(f'<a href="{u}">{t}</a>' for t, u in (("Practices", "#practices"), ("Surgery centers", "#ascs"), ("Platform", "#platform"), ("Questions", "#faq")))
+    links = "".join(f'<a href="{u}">{t}</a>' for t, u in (("Your EMR", "#emr"), ("Practices", "#practices"), ("Surgery centers", "#ascs"), ("Platform", "#platform"), ("Questions", "#faq")))
     return f'''<header class="hdr sg-hdr"><div class="wrap">
 <a class="logo" href="/" aria-label="Arrow for Surgery home">{logo_html()}<span class="sg-for">for Surgery</span></a>
 <nav class="nav" aria-label="Main">{links}</nav>
@@ -394,14 +441,14 @@ def header():
 
 def footer():
     return f'''<footer class="ftr sg-ftr"><div class="wrap">
-<div class="stack"><a class="logo" href="/" aria-label="Arrow for Surgery home">{logo_html()}</a><p class="ftr-tag">Arrow for Surgery. The AI-native operating system for surgical practices and ASCs.</p></div>
+<div class="stack"><a class="logo" href="/" aria-label="Arrow for Surgery home">{logo_html()}</a><p class="ftr-tag">Arrow for Surgery is the AI operating system for surgical practices and ASCs, and it works inside the EMR you already use.</p></div>
 <div><h2 class="fh">Arrow</h2><ul><li><a href="/demo">Book a demo</a></li><li><a href="{MAIN_URL}">Arrow for every specialty</a></li><li><a href="{MAIN_URL}/security">Security and HIPAA</a></li><li><a href="{MAIN_URL}/company">About and contact</a></li></ul></div>
 <div class="legal"><span>© 2026 Arrow. Product screens show sample data. <a href="{MAIN_URL}/privacy">Privacy</a>&ensp;<a href="{MAIN_URL}/terms">Terms</a></span><span>HIPAA compliant, with a BAA for every practice</span></div>
 </div></footer>'''
 
-TITLE = "Arrow for Surgery | The AI-native operating system for surgical practices and ASCs"
-DESC = ("The AI-native operating system for surgical practices and ASCs: EHR, scheduling, billing and collections, "
-        "front desk and physician payouts on one platform, in place of your outdated EHR and everything bolted onto it. Stay independent.")
+TITLE = "Arrow for Surgery | The AI operating system for surgical practices and ASCs, inside your EMR"
+DESC = ("Arrow is the AI operating system for surgical practices and surgery centers in any specialty. It works inside the EMR "
+        "you already use and handles the phones, case readiness, op notes, coding, claims, IDR and physician payouts.")
 
 def head(title, desc, path):
     css = "".join(f'<link rel="stylesheet" href="/assets/{c}?v={V("assets/" + c)}">' for c in ("tokens.css", "site.css", "system.css", "book.css", "mobile.css", "surgery.css"))
@@ -438,7 +485,7 @@ def write(path, html_):
     open(fp, "w").write(html_)
 
 def home():
-    body = hero() + buyers() + leaks() + stack() + coordination() + idr() + coding() + case() + payouts() + call() + vendors() + coming() + founder() + faq() + close()
+    body = hero() + emr() + specialties() + buyers() + leaks() + stack() + coordination() + idr() + coding() + case() + payouts() + call() + start() + security() + full_ehr() + coming() + founder() + faq() + close()
     return (head(TITLE, DESC, "/") + '<body class="home v3 sg-site"><a class="skip" href="#content">Skip to content</a>' + header()
             + f'<main id="content">{body}</main>' + footer()
             + '<div class="mcta sg-mcta"><a class="btn btn-cta" href="/demo">Book a demo</a></div>' + scripts() + MOBILE_JS + modal() + "</body></html>")
