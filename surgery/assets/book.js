@@ -19,11 +19,11 @@
   };
 
   // Open times from /api/booking (Arrow's own picker, Google Calendar behind it). Fetched once per page, early.
-  // { enabled:false } or no answer within 4 s → Google's booking page in the frame, as before.
+  // { enabled:false } or no answer within 6 s → Google's booking page in the frame, as before.
   let slotsP;
   const getSlots = () => slotsP || (slotsP = Promise.race([
     fetch('/api/booking', { headers: { accept: 'application/json' } }).then(r => r.ok ? r.json() : { enabled: false }),
-    new Promise(r => setTimeout(() => r({ enabled: false, slow: true }), 4000)),
+    new Promise(r => setTimeout(() => r({ enabled: false, slow: true }), 6000)),
   ]).catch(() => ({ enabled: false })));
   const vtz = (() => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone; } catch { return undefined; } })();
   const fmt = (iso, o) => new Date(iso).toLocaleString('en-US', { timeZone: vtz, ...o });
@@ -32,6 +32,13 @@
   const track = (ev, p) => { if (window.arrowTrack) arrowTrack(ev, { page: location.pathname, ...p }); };
   const gcalLink = (s, e, meet) => 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent('Arrow demo')
     + '&dates=' + [s, e].map(x => new Date(x).toISOString().replace(/[-:]|\.\d{3}/g, '')).join('/') + '&details=' + encodeURIComponent(meet ? 'Google Meet: ' + meet : 'Arrow demo');
+  // details a visitor typed before (this browser only), so a second visit is one tap after the time
+  const MEMO = 'arrow-demo-details', KEEP = ['name', 'email', 'practice', 'phone', 'current'];
+  const recall = () => { try { return JSON.parse(localStorage.getItem(MEMO)) || {}; } catch { return {}; } };
+  const remember = v => { try { localStorage.setItem(MEMO, JSON.stringify(Object.fromEntries(KEEP.map(k => [k, (v[k] || '').trim()])))); } catch {} };
+  // the practice, guessed from a work email's domain (lakesidederm.com), so the form can be just name and email
+  const FREE = /^(gmail|googlemail|yahoo|ymail|hotmail|outlook|live|msn|icloud|me|mac|aol|proton|protonmail|pm|gmx|zoho|mail|comcast|verizon|att|sbcglobal|bellsouth|cox|charter)\./i;
+  const domainOf = e => { const d = (e.split('@')[1] || '').trim().toLowerCase(); return d && !FREE.test(d) ? d : ''; };
   const CHECK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
   // wires one booker (the dialog's or the /demo page's); returns what the dialog code needs
@@ -55,7 +62,7 @@
 
     // --- Arrow's picker: step 1 pick a time (month calendar + that day's times), step 2 a short details form ---
     const steps = el.querySelector('[data-bk-steps]'), stepl = el.querySelector('[data-bk-stepl]');
-    let st = null; // { byDay: Map(dayKey → slots), keys, month: 'YYYY-MM', day, pick, f: saved form values, guests }
+    let st = null; // { byDay: Map(dayKey → slots), keys, month: 'YYYY-MM', day, pick, f: saved form values, guests, more }
     const ymd = k => { const [m, d, y] = k.split('/'); return `${y}-${m}-${d}`; }; // dayKey is MM/DD/YYYY
     const stepUI = (n, title) => {
       steps.hidden = !n; if (n) { stepl.textContent = `Step ${n} of 2`; steps.dataset.step = n; }
@@ -63,12 +70,16 @@
     };
     const focusH = () => { const h = nat.querySelector('.bkn-h, .bkn-done'); if (h) h.focus({ preventScroll: true }); nat.scrollTop = 0; };
     const foot = html => { alt.innerHTML = html; };
+    // step 2 opens with the cursor in the first empty field (or on Book when everything is remembered)
+    const focusForm = () => { nat.scrollTop = 0; const f = nat.querySelector('form'); if (!f) return;
+      const n = !f.name.value.trim() ? f.name : !EMAIL.test(f.email.value.trim()) ? f.email : alt.querySelector('.bkn-book');
+      if (n) n.focus({ preventScroll: true }); };
 
     function native(d) {
       const byDay = new Map();
       d.slots.forEach(s => { const k = ymd(dayKey(s.start)); if (!byDay.has(k)) byDay.set(k, []); byDay.get(k).push(s); });
       const keys = [...byDay.keys()].sort();
-      st = { byDay, keys, day: keys[0], month: keys[0].slice(0, 7), pick: null, f: st ? st.f : {}, guests: st ? st.guests : false };
+      st = { byDay, keys, day: keys[0], month: keys[0].slice(0, 7), pick: null, f: st ? st.f : recall(), guests: st ? st.guests : false, more: st ? st.more : false };
       if (pre.slot) { const k = keys.find(k => byDay.get(k).some(s => s.start === pre.slot)); if (k) { st.day = k; st.month = k.slice(0, 7); st.pick = byDay.get(k).find(s => s.start === pre.slot); } }
       load.hidden = true; cal.remove(); nat.hidden = false;
       track('demo_calendar_shown', { form: where, picker: 'arrow', slots: d.slots.length });
@@ -110,17 +121,21 @@
     }
     function details(msg) {
       const s = st.pick, v = k => esc(st.f[k] || (k === 'email' ? pre.email : '') || '');
-      nat.innerHTML = stepUI(2, 'Tell us about your practice')
+      // only name and work email are asked for; everything else sits behind two optional buttons
+      const more = st.more || ['practice', 'phone', 'current', 'message'].some(k => st.f[k] && k !== 'practice');
+      nat.innerHTML = stepUI(2, 'Where should we send the invite?')
         + `<p class="bkn-when"><span>${esc(fmt(s.start, { weekday: 'long', month: 'long', day: 'numeric' }))} \u00b7 ${esc(fmt(s.start, { hour: 'numeric', minute: '2-digit' }))} \u2013 ${esc(fmt(s.end, { hour: 'numeric', minute: '2-digit' }))}</span><button type="button" class="bkn-chg" data-back>Change</button></p>
 <form class="bkn-form" id="${el.id || where}-f" novalidate><input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-<div class="bkn-row"><label class="bkn-f"><span>Full name <em aria-hidden="true">*</em></span><input name="name" autocomplete="name" required value="${v('name')}"></label>
-<label class="bkn-f"><span>Work email <em aria-hidden="true">*</em></span><input name="email" type="email" inputmode="email" autocomplete="email" spellcheck="false" required value="${v('email')}"></label></div>
-<label class="bkn-f"><span>Practice name or website <em aria-hidden="true">*</em></span><input name="practice" autocomplete="organization" required placeholder="Lakeside Dermatology, or lakesidederm.com" value="${v('practice')}"></label>
+<div class="bkn-row"><label class="bkn-f"><span>Full name</span><input name="name" autocomplete="name" required enterkeyhint="next" value="${v('name')}"></label>
+<label class="bkn-f"><span>Work email</span><input name="email" type="email" inputmode="email" autocomplete="email" spellcheck="false" required enterkeyhint="go" value="${v('email')}"></label></div>
+<div class="bkn-guests"${st.guests ? '' : ' hidden'}><label class="bkn-f"><span>Guests <i>(their work emails, we\u2019ll invite them too)</i></span><textarea name="guests" rows="2" inputmode="email" spellcheck="false" placeholder="sam@practice.com, alex@practice.com">${v('guests')}</textarea></label></div>
+<div class="bkn-more"${more ? '' : ' hidden'}>
+<label class="bkn-f"><span>Practice name or website <i>(optional)</i></span><input name="practice" autocomplete="organization" placeholder="Lakeside Dermatology, or lakesidederm.com" value="${v('practice')}"></label>
 <div class="bkn-row"><label class="bkn-f"><span>Phone <i>(optional)</i></span><input name="phone" type="tel" inputmode="tel" autocomplete="tel" value="${v('phone')}"></label>
 <label class="bkn-f"><span>Systems you use today <i>(optional)</i></span><input name="current" placeholder="Epic, athenahealth, paper\u2026" value="${v('current')}"></label></div>
-<div class="bkn-guests"${st.guests ? '' : ' hidden'}><label class="bkn-f"><span>Guests <i>(their work emails, we\u2019ll invite them too)</i></span><textarea name="guests" rows="2" inputmode="email" spellcheck="false" placeholder="sam@practice.com, alex@practice.com">${v('guests')}</textarea></label></div>
-<button type="button" class="bkn-addg" data-guests${st.guests ? ' hidden' : ''}><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8 9.5a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM2.5 16.5c.6-2.8 2.8-4.5 5.5-4.5s4.9 1.7 5.5 4.5M15.5 7v5M13 9.5h5"/></svg>Add guests</button>
-<label class="bkn-f"><span>Anything we should know? <i>(optional)</i></span><input name="message" value="${v('message')}"></label>
+<label class="bkn-f"><span>Anything we should know? <i>(optional)</i></span><input name="message" value="${v('message')}"></label></div>
+<div class="bkn-opts"><button type="button" class="bkn-addg" data-guests${st.guests ? ' hidden' : ''}><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8 9.5a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM2.5 16.5c.6-2.8 2.8-4.5 5.5-4.5s4.9 1.7 5.5 4.5M15.5 7v5M13 9.5h5"/></svg>Add guests</button>
+<button type="button" class="bkn-addg" data-more${more ? ' hidden' : ''}><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12"/></svg>Add details</button></div>
 <p class="bkn-err" role="alert"${msg ? '' : ' hidden'}>${esc(msg || '')}</p></form>`;
       foot(`<p class="bkn-legal">By booking you agree to our <a href="/privacy">Privacy Policy</a>.</p><span class="bkn-acts"><button type="button" class="bkn-backb" data-back>Back</button><button type="submit" form="${el.id || where}-f" class="bkn-book">Book demo<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 4l4 4-4 4"/></svg></button></span>`);
     }
@@ -142,7 +157,8 @@
       const d = e.target.closest('[data-day]');
       if (d) { st.day = d.dataset.day; pickTime(); const b = nat.querySelector('.bkn-time'); if (b) b.focus(); return; }
       const t = e.target.closest('[data-start]');
-      if (t) { st.pick = st.byDay.get(st.day).find(s => s.start === t.dataset.start); track('demo_time_clicked', { form: where }); details(); focusH(); return; }
+      if (t) { st.pick = st.byDay.get(st.day).find(s => s.start === t.dataset.start); track('demo_time_clicked', { form: where }); details(); focusForm(); return; }
+      if (e.target.closest('[data-more]')) { st.more = true; nat.querySelector('.bkn-more').hidden = false; e.target.closest('[data-more]').hidden = true; nat.querySelector('input[name=practice]').focus(); track('demo_details_opened', { form: where }); return; }
       if (e.target.closest('[data-guests]')) { st.guests = true; nat.querySelector('.bkn-guests').hidden = false; e.target.closest('[data-guests]').hidden = true; nat.querySelector('textarea[name=guests]').focus(); track('demo_guests_opened', { form: where }); }
     });
     el.addEventListener('click', e => { if (e.target.closest('[data-back]') && st && st.pick) { save(); st.pick = null; pickTime(); focusH(); } });
@@ -154,17 +170,18 @@
       f.querySelectorAll('[aria-invalid]').forEach(n => n.removeAttribute('aria-invalid'));
       if (!v.name.trim()) return say('Add your name.', 'name');
       if (!EMAIL.test(v.email.trim())) return say('Enter a valid email, like name@practice.com.', 'email');
-      if (!v.practice.trim()) return say('Add your practice\u2019s name or website.', 'practice');
+      if (!(v.practice || '').trim()) v.practice = domainOf(v.email);
       const bad = (v.guests || '').split(/[\s,;]+/).filter(x => x && !EMAIL.test(x));
       if (bad.length) return say(`Check this guest email: ${bad[0]}`, 'guests');
-      st.f = v; btn.disabled = true; btn.firstChild.textContent = 'Booking\u2026'; err.hidden = true;
+      st.f = v; remember(v); btn.disabled = true; btn.firstChild.textContent = 'Booking\u2026'; err.hidden = true;
       const body = { ...(window.ARIYA_ATTR ? ARIYA_ATTR() : {}), ...v, specialty: pre.spec, start: st.pick.start, tz: vtz };
       let r = {};
       try { r = await (await fetch('/api/booking', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) })).json(); } catch {}
       if (r.ok) { track('demo_booked', { form: where, guests: (r.guests || []).length, phone: !!v.phone, current: !!v.current }); done(r, v.name.trim(), r.guests); return; }
       btn.disabled = false; btn.firstChild.textContent = 'Book demo';
       if (r.error === 'taken') {
-        slotsP = null; const d = await getSlots();
+        const gone = st.pick.start; slotsP = null; const d = await getSlots();
+        if (d.slots) d.slots = d.slots.filter(x => x.start !== gone); // the edge may still list it for a minute
         if (d.enabled && d.slots && d.slots.length) { native(d); st.pick = null; pickTime('That time was just taken. Pick another one, your details are saved.'); focusH(); return; }
       }
       if (r.error === 'email') return say('Enter a valid email, like name@practice.com.', 'email');
@@ -183,7 +200,7 @@
       const slot = params.get('slot') || '';
       if (slot && slot !== pre.slot) {
         pre.slot = slot;
-        if (st) { const k = st.keys.find(k => st.byDay.get(k).some(s => s.start === slot)); if (k) { st.day = k; st.month = k.slice(0, 7); st.pick = st.byDay.get(k).find(s => s.start === slot); details(); } }
+        if (st) { const k = st.keys.find(k => st.byDay.get(k).some(s => s.start === slot)); if (k) { st.day = k; st.month = k.slice(0, 7); st.pick = st.byDay.get(k).find(s => s.start === slot); details(); focusForm(); } }
       }
     }
     const api = { el, loadCal, preset };
@@ -287,6 +304,9 @@
     } else open(u.searchParams);
   });
   window.ARROW_BOOK = { open, close };
+  // fetch the open times as soon as the page is idle, so they are on screen the moment the window opens
+  const idle = window.requestIdleCallback || (f => setTimeout(f, 1200));
+  if (page || document.querySelector('a[href*="/demo"]')) idle(() => getSlots(), { timeout: 2500 });
   // arriving at any page with #book opens it too (handy for ads and emails)
   if (location.hash === '#book' && !page) open(new URLSearchParams(location.search));
 })();
