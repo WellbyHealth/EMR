@@ -28,7 +28,7 @@ def request_form(site="", p="rq"):
         _f(f"{p}-phone", 'Phone <span class="muted">(optional)</span>', f'<input id="{p}-phone" name="phone" type="tel" autocomplete="tel">', full=False),
         _f(f"{p}-prov", 'Clinicians <span class="muted">(optional)</span>', f'<input id="{p}-prov" name="providers" inputmode="numeric" placeholder="e.g. 4">', full=False),
         _f(f"{p}-times", 'Times that work <span class="muted">(optional)</span>',
-           f'<textarea id="{p}-times" name="preferred_times" rows="3" aria-describedby="{p}-times-hint" placeholder="e.g. Tue Jan 6, 10 am to noon Eastern; or any weekday afternoon"></textarea>',
+           f'<textarea id="{p}-times" name="preferred_times" rows="3" aria-describedby="{p}-times-hint" placeholder="e.g. Wed Jan 6, 10 am to noon Eastern; or any weekday afternoon"></textarea>',
            "A few days and times, with your time zone. We confirm one by email within one business day."),
         _f(f"{p}-cur", 'Current EHR or software <span class="muted">(optional)</span>', f'<input id="{p}-cur" name="current">'),
         _f(f"{p}-notes", 'Anything we should know <span class="muted">(optional)</span>', f'<textarea id="{p}-notes" name="notes" rows="3"></textarea>'),
