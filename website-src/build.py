@@ -158,7 +158,7 @@ def footer():
     top = ["primary-care", "dental", "dermatology", "med-spa"]
     sp = "".join(f'<li><a href="/specialties/{s}">{E(next(x["name"] for x in SPECIALTIES if x["slug"] == s))}</a></li>' for s in top)
     return f'''<footer class="ftr"><div class="wrap">
-<div class="stack"><a class="logo" href="/" aria-label="{BRAND} home">{logo_html()}<span class="sr">{BRAND}</span></a><p class="ftr-tag">{POSITIONING}. One system for the chart, the inbox and the billing office.</p></div>
+<div class="stack"><a class="logo" href="/" aria-label="{BRAND} home">{logo_html()}<span class="sr">{BRAND}</span></a><p class="ftr-tag">{POSITIONING}. Charting, patient messages and billing all run in the same app.</p></div>
 <div><h2 class="fh">Platform</h2><ul>{plat}<li><a href="/features">All features</a></li></ul></div>
 <div><h2 class="fh">Solutions</h2><ul>{sp}<li><a href="/dental-groups">Ortho and dental groups</a></li><li><a href="/specialties">All {len(SPECIALTIES)} specialties</a></li></ul></div>
 <div><h2 class="fh">Resources</h2><ul><li><a href="/blog">Blog</a></li><li><a href="/versus">Arrow vs others</a></li><li><a href="/roi">ROI calculator</a></li><li><a href="/try">Interactive demo</a></li><li><a href="/releases">Release notes</a></li></ul></div>
@@ -512,7 +512,7 @@ def home():
     # Dec 9, Yaniv: "bring back" the chart, the claim and the conversation, straight after the hero. Mac and iPad landscape keep
     # the sticky scroll (list left, screen right); iPhone and iPad portrait get each layer as its own block, headline,
     # short line and its own screen, one after another.
-    h2, lead = "The chart, the claim and the conversation.", "Three jobs that usually live in three systems. In Arrow they share one record, so a visit, its claim and the follow-up text are never typed twice."
+    h2, lead = "Charting, billing and patient messages in the same system", "Most practices use a separate product for each of these. In Arrow they share one patient record, so nobody types a visit, its claim or the follow-up text in twice."
     # Dec 10, Yaniv: the full screens here were "a bit too busy". Each layer now shows one real panel, large:
     # what the scribe drafted to confirm, one denied claim with its fix, one lead answered and booked.
     # Dec 14, Yaniv: "I wanted a second section on home page that's EMR, CRM, RCM like we had before", with "proper window
@@ -834,13 +834,13 @@ def specialty(s):
         hero = f'''<section class="sx-hero"><div class="sx-hc">
 <p class="sx-eye"><a href="/specialties">Specialties</a><span>/</span>{E(s["group"])}</p>
 <h1 class="sx-h1">{E(h1)}</h1>
-<p class="sx-sub">{E(s["hero"])} The chart, billing, patient texts and prescribing share one record, so your day goes to patients.</p>
+<p class="sx-sub">{E(s["hero"])} Charting, billing, patient texts and prescribing all happen in Arrow, so nobody copies information from one system to another.</p>
 <p class="sx-btns"><a class="lbtn" href="/demo?specialty={s["slug"]}">Book a demo{lp.ARROW}</a><a class="sx-ghost" href="/trial">Start 14-day free trial</a></p></div>
 {spec_hero(s)}</section>'''
     body = f'''
 {hero}
 {spec_jobs(s)}
-<section class="sx-sec sx-row sx-wf"><div><h2>{E(s.get("how") or "Built for how " + short + " works")}</h2><ul class="sx-list">{wf}<li>{lp.si("dollar", "ok")}<span><b>Getting paid:</b> {money}</span></li></ul>
+<section class="sx-sec sx-row sx-wf"><div><h2>{E(s.get("how") or "What Arrow does for your team each day")}</h2><ul class="sx-list">{wf}<li>{lp.si("dollar", "ok")}<span><b>Getting paid:</b> {money}</span></li></ul>
 <p class="sx-more"><a href="/try">Try the {E(s.get("low") or s["name"].lower())} demo{lp.ARROW}</a></p></div>
 <div class="sx-tint">{player([("scribe","Your " + note + " note draft, ready to review"),("timeline","Every visit, message and payment in one timeline"),("claims" if not s["cash"] else "payment","Getting paid, automatically"),("assistant","Ask Anna about your practice")], s["name"] + " walkthrough", slug=s["slug"])}</div></section>
 {payouts_band(s["slug"])}{groups_band(s["slug"])}{rm}{spec_call(s["slug"])}{frontdesk(s["slug"]) if s["slug"] != "veterinary" else ""}
@@ -1023,8 +1023,8 @@ def rollout_section():
             f'<ol class="dg-steps">{steps}</ol></section>')
 
 def switch_page():
-    body = f'''<section class="sx-hero sx-hero-solo"><div class="sx-hc"><p class="sx-eye">Switching</p><h1 class="sx-h1">Switch EHRs for free. We do the work.</h1><p class="sx-sub">Our team moves your data and trains every role, at no cost.</p><p class="sx-btns"><a class="lbtn" href="/demo">Plan my migration{lp.ARROW}</a></p></div></section>
-{fs.letter(screen, h2='<span class="u-block">Everything you run today,</span> <span class="u-subtle">moved into one place.</span>', sub="We export, map and import it all. Watch it happen.", labels=("Before migration", "After go-live"), shot="chart")}
+    body = f'''<section class="sx-hero sx-hero-solo"><div class="sx-hc"><p class="sx-eye">Switching</p><h1 class="sx-h1">Switch EHRs for free, and let our team do the work</h1><p class="sx-sub">Our team moves your data and trains every role, at no cost.</p><p class="sx-btns"><a class="lbtn" href="/demo">Plan my migration{lp.ARROW}</a></p></div></section>
+{fs.letter(screen, h2='<span class="u-block">We move everything you run today</span> <span class="u-subtle">into Arrow for you.</span>', sub="Our team exports your data, maps it and imports it, and you can follow the progress as we go.", labels=("Before migration", "After go-live"), shot="chart")}
 <section class="band"><div class="wrap"><div class="steps">
 <div class="step"><div class="n">1</div><h3 class="h4">Map your stack</h3><p>On your walkthrough we list every tool you use today and what moves where.</p></div>
 <div class="step"><div class="n">2</div><h3 class="h4">We migrate your data</h3><p>Patients, charts, documents, medications, balances, appointments, vendors and templates.</p></div>
@@ -1050,14 +1050,14 @@ EMAIL = "team@runonarrow.com"
 # The story so far: five chapters, each beside a photo (FLORA, images.txt story-*) with an Arrow UI card floating on it (story.css / story.js, this page only).
 STORY = [
     ("The problem", "An outdated EHR in the middle, and everything else bolted on.",
-     "<strong>Most independent practices run on tools that were never meant to meet.</strong> An EHR, a billing system, a texting app, a phone service, a patient portal, and a spreadsheet for the money. Each one fine on its own. Together, a maze your staff walks every day."),
+     "<strong>Most independent practices run on tools that were never meant to meet.</strong> An EHR, a billing system, a texting app, a phone service, a patient portal, and a spreadsheet for the money. Each one works on its own, but together they have your staff switching between systems all day."),
     ("What it costs", "Each gap between tools is where time slips and revenue leaks.",
-     "<strong>The gaps don't show up on an invoice.</strong> They show up as a phone number typed twice, a note copied into billing, a claim that waits on a fax, and a clinician finishing charts after dinner. Small on any one day. Large over a year."),
+     "<strong>The gaps don't show up on an invoice.</strong> They show up as a phone number typed twice, a note copied into billing, a claim that waits on a fax, and a clinician finishing charts after dinner. Each one is small on a given day, and they add up over a year."),
     ("What we believe", "Clinicians should spend their hours on patients, not paperwork.",
      "<strong>AI should carry the admin and leave the medicine to you.</strong> The scribe drafts, the agents prepare, and a person on your team reviews and signs. Arrow does the busywork in the open, so you can see every step and change any of it."),
-    ("What we built", "So we put the whole practice on one record.",
+    ("What we built", "So we built one system where every part of the practice uses the same patient record.",
      "<strong>We rebuilt the EHR from the ground up as an AI-native system.</strong> Then we put the patient CRM, the revenue cycle, prescribing and the practice finances on the same record. A patient's first call, the visit note, the claim and the final payment are one connected history, with nothing copied between systems."),
-    ("Where it's going", "One record. One practice. Time given back.",
+    ("Where it's going", "We want every practice to spend less of its day on admin.",
      "<strong>Arrow is live and HIPAA compliant, with a signed BAA for every practice.</strong> We ship what practices ask for, and we're only getting started. <a href=\"/try\">Click through the app</a> or <a href=\"/demo\">book a walkthrough</a>.<span class=\"st-sign\">The Arrow team</span>"),
 ]
 ARROW_MARK = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 18 18h-4.2L10 9.6 6.2 18H2z"/></svg>'
@@ -1140,7 +1140,7 @@ def company_page():
 <section class="sx-hero"><div class="sx-hc">
 <p class="sx-eye">About {BRAND}</p>
 <h1 class="sx-h1">We started at the center: the chart.</h1>
-<p class="sx-sub">Then we built the rest of the practice around it, on one record.</p></div></section>
+<p class="sx-sub">Then we built billing, patient messaging and the practice's finances around it, all using the same patient record.</p></div></section>
 {story()}
 <section class="sx-sec"><div class="rps rps3">
 <div class="rp co-p">{lp.si("doc", "note tile")}<b>One record for all of it</b><span>When the note, the messages and the payments sit on one record, nobody retypes them.</span></div>

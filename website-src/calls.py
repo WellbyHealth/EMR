@@ -272,7 +272,7 @@ def _initials(n):
     return "".join(w[0] for w in n.split()[:2])
 
 
-def section(eyebrow="AI receptionist", h2="Every call answered.", mute="Booked on the same record.", link=("Meet the AI receptionist", "/platform/ai-receptionist"), calls=None, results=None, sid="calls", aud="call", order=None):
+def section(eyebrow="AI receptionist", h2="Anna answers the calls your front desk can't get to.", mute="", link=("Meet the AI receptionist", "/platform/ai-receptionist"), calls=None, results=None, sid="calls", aud="call", order=None):
     """The sample calls listed on the left, the live call on an iPhone in the middle, and what Anna did on the right,
     ticking off as the call goes. `order` lists the calls by their index in `calls` to show them in another order
     (the first one is the default call); each call keeps its own recordings and outcome."""
@@ -300,7 +300,7 @@ def section(eyebrow="AI receptionist", h2="Every call answered.", mute="Booked o
     lst = "" if mini else f'<div class="ac-list"><p class="ac-k">{len(calls)} kinds of calls</p><ul>{items}</ul></div>'
     voiced = any(c["mix"] for c in json.loads(data))
     return f'''<section class="ac{" ac-mini" if mini else ""}" id="{sid}" data-ac>
-<div class="ac-head"><div><h2>{E(h2)} <span class="mute">{E(mute)}</span></h2></div>
+<div class="ac-head"><div><h2>{E(h2)}{(' <span class="mute">' + E(mute) + '</span>') if mute else ""}</h2></div>
 <div class="ac-cta"><span class="ac-meta">Voice AI billed by usage</span><a class="fb fb-blue" href="/demo">Book a demo{ARROW}</a><a class="fb fb-white" href="{link[1]}">{E(link[0])}</a></div></div>
 <div class="ac-stage"><div class="ac-grid">
 {lst}
@@ -396,9 +396,9 @@ BAT = '<svg viewBox="0 0 27 13" aria-hidden="true"><rect x=".5" y=".5" width="23
 # Dec 10, Yaniv ("a bit too busy"): the home page shows one iPhone with a switcher for its four calls, one short line
 # in place of the numbered steps, the languages as one link, and one button. The AI receptionist page keeps the row.
 SHORT = {"New patient booking": "New patient", "Thyroid refill": "Refill", "Dental cleaning moved": "Reschedule", "Booking with a deposit": "Deposit"}
-LEDE = "Anna answers nights and weekends, books on your live schedule and files every call on the patient's record."
+LEDE = "She picks up nights, weekends and lunch hours, books the visit while the caller is still on the line, and puts a summary of each call on the patient's chart."
 
-def strip(eyebrow="AI receptionist", h2="Every call answered.", mute="Booked on the same record.", link=("Meet the AI receptionist", "/platform/ai-receptionist"), sid="calls", pick=None, lang=False, one=False):
+def strip(eyebrow="AI receptionist", h2="Anna answers the calls your front desk can't get to.", mute="", link=("Meet the AI receptionist", "/platform/ai-receptionist"), sid="calls", pick=None, lang=False, one=False):
     """All thirteen sample calls on a row of iPhones that slides sideways as the page scrolls (site.js pins it).
     With reduced motion, or without script, it is a plain row you swipe or step through with the arrows.
     `pick` lists which calls to show, by their place on the full strip (see HOME_PICK)."""
@@ -438,7 +438,7 @@ def strip(eyebrow="AI receptionist", h2="Every call answered.", mute="Booked on 
                        f'{"" if i == 0 else " tabindex=-1"} data-i="{i}" title="{E(c["kind"])}">{E(SHORT.get(c["kind"], c["kind"]))}</button>' for i, c in enumerate(calls))
         langs = __import__("langs")
         return (f'<section class="cs cs-one" id="{sid}" data-cs data-one><div class="cs-pin"><div class="cs-panel">{land("clouds")}'
-                f'<div class="cs-side"><h2>{E(h2)} <span class="mute">{E(mute)}</span></h2>'
+                f'<div class="cs-side"><h2>{E(h2)}{(' <span class="mute">' + E(mute) + '</span>') if mute else ""}</h2>'
                 f'<p class="cs-lede">{E(LEDE)}</p>'
                 + (f'<a class="cs-lang1" href="/platform/ai-receptionist#languages">Answers in {E(langs.COUNT)} languages</a>' if lang else '')
                 + f'<div class="cs-cta"><a class="fb fb-blue" href="/demo">Book a demo{ARROW}</a><a class="cs-more" href="{link[1]}">{E(link[0])}<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 4l4 4-4 4"/></svg></a></div></div>'
@@ -446,7 +446,7 @@ def strip(eyebrow="AI receptionist", h2="Every call answered.", mute="Booked on 
                 f'<ol class="cs-track" aria-label="{len(calls)} calls Anna answered after hours">{cards}</ol></div>'
                 f'</div></div><script type="application/json" class="cs-data">{data}</script></section>')
     return (f'<section class="cs" id="{sid}" data-cs><div class="cs-pin"><div class="cs-panel">{land("clouds")}'
-            f'<div class="cs-side"><h2>{E(h2)} <span class="mute">{E(mute)}</span></h2>'
+            f'<div class="cs-side"><h2>{E(h2)}{(' <span class="mute">' + E(mute) + '</span>') if mute else ""}</h2>'
             f'<p class="cs-k cs-kk">How a call goes</p><ol class="cs-steps">{steps}</ol>{__import__("langs").mention() if lang else ""}'
             f'<div class="cs-cta"><a class="fb fb-blue" href="/demo">Book a demo{ARROW}</a><a class="fb fb-white" href="{link[1]}">{E(link[0])}</a></div></div>'
             f'<div class="cs-vp"><ol class="cs-track" aria-label="{len(calls)} calls Anna answered after hours">{cards}</ol></div>'
@@ -462,7 +462,7 @@ def spec_section(slug):
     c = SPEC_CALLS.get(slug)
     if not c:
         return ""
-    return section("AI receptionist", f"Hear Anna answer the phone at {PLACE[slug]}.", "Booked before they hang up." if c["icon"] != "alert" else "Urgent calls go to a person.",
+    return section("AI receptionist", f"Hear Anna answer the phone at {PLACE[slug]}.", "She books the visit before the caller hangs up." if c["icon"] != "alert" else "Urgent calls go to a person.",
                    calls=[dict(c, cap="")], results=[c["result"]], sid="call", aud=f"{slug}-")
 
 
@@ -471,21 +471,21 @@ def spec_section(slug):
 # (app/src/app/schedule/page.tsx): answers every call 24/7, books and reschedules, routes medication questions,
 # routes urgent symptoms to nursing, and calls and transcripts land in the Inbox.
 FEATS = [
-    ("Answers every call, day and night.",
+    ("Answers the phone day and night",
      "Turn on Anna, the voice agent, when you set up Arrow, and she picks up your practice line around the clock in your practice's name. The Schedule shows how many calls she took this week, how many she booked and how many she handed to your team.",
      ["Answers at 2 am on a Sunday the same way it answers at 2 pm on a Tuesday", "Counts calls answered, booked and routed to staff", "Voice AI billed by usage, on top of the plan"],
      [("voice-agent", 900, "the Voice agent card: calls answered this week, booked or rescheduled, routed to staff"), ("voice-sources", 900, "where bookings come from, with the Arrow voice agent next to the front desk and online booking")]),
-    ("Books on the live schedule.",
+    ("Books on your real schedule",
      "The voice agent reads the same calendar your front desk uses, offers open times and books or moves the visit while the caller is still on the line. Every visit it books is labelled, so you always know who put it there.",
      ["Books, reschedules and cancels", "Each booking is tagged voice agent on the calendar", "Shares open slots with the chat agent and online booking"],
      [("voice-sched", 1200, "the schedule with visits labelled voice agent next to visits booked by staff and online")]),
-    ("Sends what's urgent to a person.",
+    ("Sends urgent calls to a person",
      "When a caller describes a symptom, the call goes to nursing as an urgent conversation, with a callback timer and a reminder to send severe cases to 911. Medication questions are routed to your team.",
      ["Urgent symptoms routed to nursing", "Callback timer on every urgent call", "Medication questions routed to your team"],
      [("voice-urgent", 1200, "an urgent call in the inbox, assigned to nursing with a callback timer")]),
     # Dec 15 expert call: balance calls ("why do I owe this?") take up a billing team's afternoons. Anna reads the payer's
     # ERA on the visit and explains it (app: lib/companion.ts eraFor and the Pay step of the call link).
-    ("Explains the bill.",
+    ("Explains the bill to the patient",
      "When a patient calls about a balance, Anna reads the payer's ERA on that visit and explains it in plain words: what was billed, what the plan allowed and paid, and what's left as the patient's share. The caller sees the same breakdown on the link she texts, and pays from it.",
      ["Answers “didn't my insurance cover this?” from the ERA", "The breakdown on the caller's phone, with Apple Pay or a card", "Payment posted to the visit, call filed on the timeline"],
      "era"),
@@ -542,7 +542,7 @@ def page_body(screen, land, ctaband):
 <p class="sx-btns"><a class="lbtn" href="/demo">Book a demo{ARROW}</a><a class="sx-ghost" href="#calls">Hear a sample call</a></p></div>
 <div class="sx-stage sx-photo">{land("bluff", eager=True)}{screen("calls", "(max-width: 900px) 94vw, 1100px", "win")}</div>
 </section>
-{strip("Sample calls", "Press play on eleven calls.", "Every one came in after hours.", ("See pricing", "/pricing"), pick=RX_PICK)}
+{strip("Sample calls", "Listen to eleven calls Anna answered", "after the office had closed.", ("See pricing", "/pricing"), pick=RX_PICK)}
 <section class="sx-sec rx-sec"><div class="sx-head"><h2>What it does</h2><p>Everything here is in the Arrow app today, on your own phone line.</p></div>
 <div class="rx-grid">{feats}</div></section>
 {langs.section()}

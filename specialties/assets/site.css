@@ -5344,6 +5344,7 @@ box-shadow:0 1px 2px rgba(16,24,40,.04),0 24px 56px -24px rgba(16,24,40,.28);ove
 @media (max-width:900px){.dg-qs{grid-template-columns:minmax(0,1fr)}.dg-qs-sec{padding-top:32px}}
 .nv-list .nv-p{padding:28px 32px 10px}
 #m-prod.nv-list .nv-g{width:690px;gap:0 36px}
+#m-sol.nv-list .nv-g{width:780px;gap:0 36px}
 .nv-list .nv-e{display:flex;align-items:baseline;justify-content:space-between;margin:0 0 10px;padding:0 0 10px;border-bottom:1px solid rgba(26,32,53,.08);font:500 13px/18px var(--sys);letter-spacing:0;color:#1A2035}
 .nv-list .nv-e i{font:400 12px/18px var(--sys);font-style:normal;font-variant-numeric:tabular-nums;color:#9A9EAB}
 .nv-list .nv-a{min-height:44px;padding:8px 0;margin:0;border-radius:0}
@@ -5353,7 +5354,7 @@ box-shadow:0 1px 2px rgba(16,24,40,.04),0 24px 56px -24px rgba(16,24,40,.28);ove
 .nv-list .nv-f{margin:18px -32px 0;padding:4px 32px}
 @media (max-width:920px){
 .nv-list .nv-p{padding:4px 0 12px}
-#m-prod.nv-list .nv-g{width:auto;gap:12px}
+#m-prod.nv-list .nv-g,#m-sol.nv-list .nv-g{width:auto;gap:12px}
 .nv-list .nv-e{margin:8px 0 0;padding:0 2px 2px;border:0;font-size:13px;color:#8A8F9C}
 .nv-list .nv-a{min-height:48px;padding:0 2px}
 .nv-list .nv-f{margin:4px 0 0;padding:0 2px}
@@ -5538,3 +5539,10 @@ border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 0 0 1px rgba(18,
 @media (min-width:901px){.stk-clean .stk-w{grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:48px;max-width:1440px}.stk-clean.stk-scroll .stk-stage{max-height:none}}
 @media (max-width:600px){.stk-clean .stk-s .shot{width:min(76%,300px);border-radius:22px}}
 @media (max-height:820px){.pt-pinned .pt-c{min-height:30px;padding:5px 12px}.pt-pinned .pt-c b{font-size:14px}.pt-pinned .pt-g+.pt-g{margin-top:8px}}
+.prose .ptable{margin:8px 0 24px;overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:16px}
+.prose table{width:100%;border-collapse:collapse;font-size:16px;line-height:1.45}
+.prose th,.prose td{padding:12px 16px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+.prose thead th{font-weight:600;background:#F6F7F9;white-space:nowrap}
+.prose tbody tr:last-child td{border-bottom:0}
+.prose td+td{white-space:nowrap}
+@media(max-width:600px){.prose table{font-size:15px}.prose th,.prose td{padding:10px 10px}.prose thead th,.prose td+td{white-space:normal}}

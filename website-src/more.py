@@ -135,7 +135,7 @@ def build(g):
     for n, d, k, _ in STACK: by.setdefault(k, []).append((n, d))
     tiles = "".join(f'<li class="rs-tool" style="--i:{i}"><b>{E(n)}</b><small>{E(d)}</small></li>' for i, (n, d, _, _) in enumerate(STACK))
     mods = "".join(f'<a class="rs-mod c-{k}" href="/platform/{k}">{g["dot"](k)}<span><b>{E(CAT[k]["name"])}</b><small>Replaces {", ".join(E(n if n.split()[0].isupper() else n[0].lower() + n[1:]) for n, _ in by.get(k, []))}</small></span></a>' for k in ["ehr", "rcm", "crm", "dispensing", "finance", "ai-assistant"])
-    body = head(f"Replace your stack with one roof", f"Most practices run {len(STACK)-2} or more separate tools, each with its own login, its own copy of the patient and its own bill. {BRAND} replaces them with one platform and one patient record.", [("Replace your stack", "/replace-your-stack")],
+    body = head(f"Replace your stack of tools with one platform", f"Most practices run {len(STACK)-2} or more separate tools, each with its own login, its own copy of the patient and its own bill. {BRAND} replaces them with one platform and one patient record.", [("Replace your stack", "/replace-your-stack")],
                 '<div class="btn-row"><a class="btn btn-cta" href="/demo">Book a demo</a><a class="btn btn-ghost" href="/roi">Calculate your savings</a></div>') + f'''
 <section class="band"><div class="wrap"><div class="rs">
 <div><h2 class="rs-h">Today: {len(STACK)} tools</h2><ul class="rs-tools">{tiles}</ul></div>

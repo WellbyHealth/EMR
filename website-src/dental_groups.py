@@ -171,7 +171,7 @@ def page_body(land, ctaband, css_link):
     return f'''{css_link}
 <section class="sx-hero"><div class="sx-hc">
 <p class="sx-eye"><a href="/specialties">Solutions</a><span>/</span>Orthodontic and dental groups</p>
-<h1 class="sx-h1">More locations. Same head office.</h1>
+<h1 class="sx-h1">Add locations without adding head office staff</h1>
 <p class="sx-sub">Arrow is the AI operating system for orthodontic and pediatric dental groups. It answers every location's phones like an ortho front desk, drafts tooth-movement notes at the chair, and keeps collections at every location in front of the head office. Your locations keep their practice systems.</p>
 <p class="sx-btns"><a class="lbtn" href="/demo?specialty=dental">Book a group walkthrough{ARROW}</a><a class="sx-ghost" href="#pilot">How a pilot works</a></p></div>
 <div class="sj-stage dg-hero">{land("meadow", eager=True)}<div class="sj-frame" role="img" aria-label="Arrow's group view for a fictional orthodontic group with six locations: visits, collections, balances and aging claims by location, with two flagged for a look">{hero_screen()}</div></div>
