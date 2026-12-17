@@ -26,8 +26,10 @@
 .tr-k{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--ariya-action);font-weight:600;margin:0 0 8px}
 .tr-txt h3{font-size:20px;line-height:1.25;letter-spacing:-.02em;font-weight:600;margin:0 0 10px}
 .tr-p{font-size:15px;line-height:1.55;color:var(--ariya-ink-2);margin:0}
-.tr-hint{font-size:14px;color:var(--ariya-action);margin:12px 0 0;font-weight:500}
-.tr-hint:empty{display:none}
+.tr-foot{display:flex;flex-direction:column;gap:12px}
+.tr-hint{all:unset;box-sizing:border-box;display:flex;align-items:center;min-height:44px;padding:0 16px;border-radius:12px;background:var(--ariya-action);color:#fff;font-size:15px;font-weight:500;cursor:pointer}
+.tr-hint[hidden]{display:none}
+.tr-hint:focus-visible{outline:3px solid var(--ariya-blue);outline-offset:2px}
 .tr-nav{display:flex;gap:8px}
 .tr-b{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border-radius:999px;background:#fff;box-shadow:0 0 0 1px var(--ariya-line);font-size:15px;font-weight:500;cursor:pointer;color:var(--ariya-ink)}
 .tr-b svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.8}
@@ -268,8 +270,15 @@ html.film .tv-cap{display:block;position:absolute;left:50%;bottom:22px;transform
 
 /* phones and narrow windows */
 @media (max-width:1000px){
-  .tr-g{grid-template-columns:1fr}
-  .tr-side{position:static;order:2}
+  /* phones and tablets: the step's text above the stage, and Back, Next and the hint pinned to the bottom of the screen
+     while the demo is in view (Dec 17, Yaniv: "make sure easy to see demo on mobile too") */
+  .tr-g{display:flex;flex-direction:column;align-items:stretch;gap:16px}
+  .tr-g>*,.tr-side>*{min-width:0}
+  .tr-side{display:contents}
+  .tr-steps{order:1}
+  .tr-txt{order:2;scroll-margin-top:84px}
+  .tr-stage{order:3}
+  .tr-foot{order:4;position:sticky;bottom:0;z-index:5;gap:8px;margin:-8px -32px 0;padding:12px 32px calc(12px + env(safe-area-inset-bottom));background:rgba(255,255,255,.92);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:0 -1px 0 var(--ariya-line)}
   .tr-steps{display:flex;overflow-x:auto;gap:6px;scrollbar-width:none;margin:0 -32px;padding:0 32px}
   .tr-steps li{flex:none}
   .tr-steps button{white-space:nowrap}
@@ -277,6 +286,9 @@ html.film .tv-cap{display:block;position:absolute;left:50%;bottom:22px;transform
 @media (max-width:700px){
   .tr-w{padding:0 20px}
   .tr-steps{margin:0 -20px;padding:0 20px}
+  .tr-foot{margin:-8px -20px 0;padding:10px 20px calc(10px + env(safe-area-inset-bottom))}
+  .tr-txt{padding:18px}
+  .tr-txt h3{font-size:18px}
   .tr-hero{padding:104px 0 24px}
   .tr-demo{padding:56px 0 64px}
   .tr-btns .fb{flex:1 1 0;justify-content:center}
@@ -309,6 +321,35 @@ html.film .tv-cap{display:block;position:absolute;left:50%;bottom:22px;transform
   .em-a{order:-1}
   .on-s{grid-template-columns:1fr;gap:2px}
   .cs-f{grid-template-columns:96px 1fr}
+}
+/* the payer-aware scribe: the surgeon's texts with Arrow, and the payer's checks beside the draft */
+.sx-ph{padding:18px 14px;gap:10px;min-height:0;overflow:hidden}
+.sx-ph .on-k{gap:10px;padding:0 4px 8px;border-bottom:1px solid #262b40}
+.sx-ph .on-k b{display:block;color:#fff;font-size:14px}
+.sx-av{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--ariya-ai-edge,var(--act));color:#fff;font-weight:700;font-size:14px;flex:none}
+.sx-log{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;justify-content:flex-end;gap:8px;flex:1;min-height:0;overflow:hidden}
+.sx-b{max-width:90%;align-self:flex-start;background:#262b40;color:#F2F3F7;border-radius:16px;border-bottom-left-radius:5px;padding:9px 12px;font-size:13.5px;line-height:1.4;display:flex;flex-direction:column;gap:8px}
+.sx-me{align-self:flex-end;background:var(--act);color:#fff;border-radius:16px;border-bottom-right-radius:5px}
+.sx-me small{display:flex;align-items:center;gap:6px;font-size:11px;color:rgba(255,255,255,.75)}
+.sx-b .on-opts span{box-shadow:0 0 0 1px #3a4058;min-height:34px;font-size:13px}
+.sx-b .tv-go{align-self:flex-start}
+.sx-ok{display:inline-flex;gap:6px;align-items:center;color:#7FD9A8;font-weight:600;font-size:13px;margin-top:-42px}
+.sx-r{display:flex;flex-direction:column;gap:14px;min-height:0}
+.sx-rules{border-radius:16px;box-shadow:0 0 0 1px var(--line);padding:16px 20px}
+.sx-rules ol{list-style:none;margin:0;padding:0}
+.sx-rules li{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
+.sx-rules li:last-child{border-bottom:0}
+.sx-rules small{display:block;font-size:11.5px;color:var(--act);margin-top:1px}
+.sx-st{position:relative;flex:none;width:170px;height:26px}
+.sx-st .pill{position:absolute;right:0;top:0}
+.dn-t{display:flex;gap:12px;align-items:flex-start;background:var(--warnbg);border-radius:14px;padding:12px 16px;margin:0 0 14px}
+.dn-t p{margin:0;font-size:14px;line-height:1.45}
+.dn-t b{color:var(--warn)}
+.dn-q span small{display:block}
+@container tv (max-width:760px){
+  .sx-ph{min-height:560px}
+  .sx-rules li{flex-wrap:wrap}
+  .sx-st{width:100%}.sx-st .pill{left:0;right:auto}
 }
 @media (prefers-reduced-motion:reduce){.tv-go.wait,.cl-ico,.cl-live i,.tv-rec{animation:none}}
 @media (min-width:701px){.tr-demo .tv{height:760px}.tr-g{grid-template-columns:270px minmax(0,1fr)}}

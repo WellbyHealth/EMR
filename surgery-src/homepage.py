@@ -12,14 +12,17 @@ website/img/video/<name>-1080.mp4, -720.mp4, -poster.webp and -poster-960.webp a
 interactive demo has a link, set DEMO_URL and the hero's second button becomes "Try the demo"."""
 import html, os
 import pgrid as pg
+from tour import FILM_V as HERO_FILM_V
 
 E = html.escape
 ARROW = '<svg class="ar" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 4l4 4-4 4"/></svg>'
 CHK = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg>'
 
-HERO_FILM = "surgery-tour"
-HERO_FILM_V = "20261211s"
-HERO_FILM_LABEL = "Arrow for Surgery tour: a spine case from the referral fax to the surgeon's payout, and a day at the surgery center"
+# Dec 17, Yaniv: "make sure video on surgery.runonarrow.com is updated". The hero plays the same film as /tour (tour.py),
+# a day at a surgery center. It is 16:9 and the window is a little taller, so it is fitted inside on the film's own background
+# rather than cropped. Its captions are part of the picture, so the caption track is there for players but is off by default.
+HERO_FILM = "surgery-asc"
+HERO_FILM_LABEL = "Arrow for Surgery: a day at a surgery center, with Arrow working inside the center's EMR. Narrated, with captions."
 DEMO_URL = "/tour"  # Dec 17: the surgery center video and click-through demo (tour.py)
 
 
@@ -38,8 +41,9 @@ def hero(modules, shot, img_dir):
     play = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6L19 12z"/></svg>'
     pick = "<script>(function(v){v.poster=innerWidth<700?v.dataset.posterSm:v.dataset.poster})(document.currentScript.previousElementSibling)</script>"
     film = (f'<div class="pt-film on" data-pt-film><video muted playsinline preload="metadata" data-poster="{v}-poster.webp?v={HERO_FILM_V}" '
-            f'data-poster-sm="{v}-poster-960.webp?v={HERO_FILM_V}" width="1920" height="1214" aria-label="{E(HERO_FILM_LABEL)}">'
-            f'<source src="{v}-1080.mp4?v={HERO_FILM_V}" type="video/mp4" media="(min-width: 700px)"><source src="{v}-720.mp4?v={HERO_FILM_V}" type="video/mp4"></video>{pick}'
+            f'data-poster-sm="{v}-poster-960.webp?v={HERO_FILM_V}" width="1920" height="1080" style="object-fit:contain;background:#F0F5FA" aria-label="{E(HERO_FILM_LABEL)}">'
+            f'<source src="{v}-1080.mp4?v={HERO_FILM_V}" type="video/mp4" media="(min-width: 700px)"><source src="{v}-720.mp4?v={HERO_FILM_V}" type="video/mp4">'
+            f'<track kind="captions" src="/img/video/surgery-asc.vtt?v={HERO_FILM_V}" srclang="en" label="English"></video>{pick}'
             f'<button type="button" class="pt-play" data-pt-play aria-label="Play the product tour">{play}</button></div>')
     screens = "".join(f'<div class="pt-s" data-i="{j}">{shot(f, "web", "(max-width: 900px) 100vw, 1240px", a)}</div>' for j, (_, _, _, f, a) in enumerate(flat))
 
@@ -305,8 +309,8 @@ def walk():
 # Dec 17, Yaniv: the interactive scribe with real-time, per-patient payer intelligence is the centerpiece, and Arrow is
 # the biller. From the Dec 16 Gramercy call: independent surgeons won't take a new login, denials come from changing payer
 # policy, thin op notes and procedures that changed in the room. So the questions go to the surgeon by text, and the
-# answers are written into the note in the center's EMR. SCRIBE_TAG marks it Coming until it is live for customers.
-SCRIBE_TAG = "Coming"
+# answers are written into the note in the center's EMR. Dec 17, Yaniv: "this is all developed", so it carries no Coming tag.
+SCRIBE_TAG = ""
 SCRIBE_STEPS = [
     ("Arrow reads this patient's own policy", "Before the case, Arrow pulls what this patient's plan requires for this procedure: the auth, the documentation the payer's medical policy asks for, and the codes it covers."),
     ("It checks the op note as soon as it is dictated", "Arrow reads the note against that policy and the auth. It finds the gaps that cause denials, like a missing measurement or a step done in the room that the auth doesn't cover."),

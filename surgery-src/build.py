@@ -239,7 +239,7 @@ def buyers():
 # and a worry about what happens when automation breaks. Unbuilt parts carry a Coming tag.
 CENTERS = [
     ("j-claim", "Arrow does your billing.", "Arrow replaces the outside billing company, so no share of collections goes to a vendor working from offshore queues. It codes each case from the signed note, builds the facility and professional claims, and works every denial. Your staff still see every claim and can step in on any of them.", ""),
-    ("j-surgery", "Your surgeons answer a text, not a login.", "Many surgeons who operate at a center are independent, and nobody can make them learn a new portal. The payer-aware scribe checks each dictated op note against the patient's plan and texts the surgeon a short question when something is missing. The answer goes into the note in SIS or HST Pathways.", "Coming"),
+    ("j-surgery", "Your surgeons answer a text, not a login.", "Many surgeons who operate at a center are independent, and nobody can make them learn a new portal. The payer-aware scribe checks each dictated op note against the patient's plan and texts the surgeon a short question when something is missing. The answer goes into the note in SIS or HST Pathways.", ""),
     ("i-denial-240", "A denial pattern is caught at the third denial, not the fifth month.", "Denials are grouped by payer, code and reason as they come in. When the same one repeats, Arrow flags the pattern and the upcoming cases with that payer and code, so the fix reaches scheduling before the next claim goes out. Every denied claim is worked at least every 30 days, and a payer policy change updates the checks for every case after it.", ""),
     ("j-booked", "The procedure changed in the room.", "When the signed op note doesn't match what was authorized, such as an added level or an open repair instead of an arthroscopic one, Arrow flags it the same day and drafts the auth update while the payer still accepts it.", ""),
     ("j-auth", "Prior auths are built from the referral.", "When a referral comes in, Arrow lists what this patient's plan needs for the auth, requests the missing labs or imaging and tracks the request until the payer answers. Calls to payers on your behalf, including the time on hold, are coming.", ""),
@@ -459,7 +459,7 @@ FAQ = [
         ("Does Arrow handle prior auths?", "Arrow catches each case that needs a prior auth when it is booked, drafts the request from the chart and tracks it until the payer answers. If the procedure changes, such as a second level, the auth is flagged while the payer still accepts an update."),
     ]),
     ("Op notes and documentation", [
-        ("Does Arrow write op notes?", "Arrow drafts the op note from the preference card and the case record: procedure, implants, findings and codes. The surgeon confirms each item and signs, and the signed note is written back to your EMR. The payer-aware scribe, coming soon, also checks the note against the patient's plan and texts the surgeon when something the payer needs is missing. Op notes drafted live while Arrow listens in the OR are coming too."),
+        ("Does Arrow write op notes?", "Arrow drafts the op note from the preference card and the case record: procedure, implants, findings and codes. The surgeon confirms each item and signs, and the signed note is written back to your EMR. The payer-aware scribe also checks the note against the patient's plan and texts the surgeon when something the payer needs is missing. Op notes drafted live while Arrow listens in the OR are coming too."),
         ("Does Arrow write clinic notes too?", "Yes. In clinic, the note drafts from the conversation in the room, with the exam, imaging and plan, and the surgeon reviews and signs it."),
         ("Who is responsible for what goes in the note?", "The surgeon. Arrow drafts and checks, and nothing is filed or billed until the surgeon signs."),
     ]),
@@ -476,7 +476,7 @@ FAQ = [
     ]),
     ("Surgery centers", [
         ("Our billing is outsourced today. Can Arrow replace that company?", "Yes. Arrow takes over the billing from the outside company, so no share of collections goes to a vendor. Denial patterns are flagged at the third denial instead of months later, every denied claim is worked at least every 30 days, and your billing manager sees each one, its reason and how long since it was last worked."),
-        ("Do our surgeons have to use Arrow?", "No. Arrow works from the op notes and schedule already in your center's software, so independent surgeons don't need a login. The payer-aware scribe, coming soon, texts the surgeon a short question when the op note leaves out something the patient's plan requires, and the answer goes into the note in your EMR."),
+        ("Do our surgeons have to use Arrow?", "No. Arrow works from the op notes and schedule already in your center's software, so independent surgeons don't need a login. The payer-aware scribe texts the surgeon a short question when the op note leaves out something the patient's plan requires, and the answer goes into the note in your EMR."),
         ("We run more than one center. Does Arrow handle that?", "Yes. Case boards, claims and the owner view can be filtered by location, so you see each center on its own and all of them together."),
         ("Can we start a new center on Arrow?", "Yes. If you're opening a new center, you can run it on the Arrow EHR from the first case instead of setting up separate systems for scheduling, charting and billing."),
         ("Does Arrow replace our ASC's software?", "No. Arrow works inside SIS, HST Pathways or Provation. Your staff keep the system they use, and Arrow takes on the billing, case readiness, auths and the follow-up calls."),
@@ -543,7 +543,7 @@ def head(title, desc, path):
     # Dec 17, mobile pass: the film's poster is the largest thing on the home page's first screen, so it is fetched early,
     # the 960 px cut on phones and the full one elsewhere (homeparts.film picks the same one).
     if path == "/":
-        pv = f"/img/video/surgery-tour-poster{{}}.webp?v={SURG_FILM_V}"
+        pv = f"/img/video/{hpg.HERO_FILM}-poster{{}}.webp?v={hpg.HERO_FILM_V}"  # the hero film's poster (homepage.py)
         css += (f'<link rel="preload" as="image" href="{pv.format("-960")}" media="(max-width: 699px)" fetchpriority="high">'
                 f'<link rel="preload" as="image" href="{pv.format("")}" media="(min-width: 700px)">')
     return f'''<!DOCTYPE html><html lang="en"><head>{GTAG}<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><script>/Mac|iPhone|iPad|iPod/.test(navigator.platform)||(document.documentElement.classList.add('nf'),document.documentElement.style.setProperty('--apl','Inter'))</script>
