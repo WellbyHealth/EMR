@@ -1,55 +1,37 @@
 WEBVTT
 
-00:00:02.800 --> 00:00:10.910
-It's Tuesday afternoon at Crestline Surgery Center. Arrow reads tomorrow's schedule from the center's EMR, and checks every case for what it still needs.
+00:00:00.300 --> 00:00:10.430
+Arrow works inside the EMR your surgery center already uses. The afternoon before, it checks every case on tomorrow's schedule, and it's already fixing the three that aren't ready.
 
-00:00:11.400 --> 00:00:28.060
-Nineteen cases are ready, and three aren't. One is missing a cardiac clearance, one has a prior auth that's still pending, and one has an H&P that's more than 30 days old. Arrow is already following up on all three, so your team finds out today, instead of at six tomorrow morning.
+00:00:11.800 --> 00:00:14.630
+That evening, Anna takes a patient's pre-op call.
 
-00:00:29.000 --> 00:00:35.000
-That evening, a patient calls with a question about her surgery. Anna, Arrow's receptionist, picks up.
-
-00:00:35.500 --> 00:00:38.580
-Anna: Crestline Surgery Center, this is Anna. How can I help?
-
-00:00:38.900 --> 00:00:44.710
-Maria: Hi, um, I'm having my knee done tomorrow, and I totally forgot what time I'm supposed to get there.
-
-00:00:45.000 --> 00:00:48.150
-Anna: No problem. Can I have your first name and date of birth?
-
-00:00:48.450 --> 00:00:51.860
-Maria: It's Maria. June 2nd, 1968.
-
-00:00:52.200 --> 00:01:02.560
+00:00:15.000 --> 00:00:25.360
 Anna: Thanks, Maria. You're with Dr. Hale at 7:30, so please be here by 6:15, and nothing to eat or drink after midnight. Who's driving you home afterward?
 
-00:01:02.900 --> 00:01:04.640
+00:00:25.700 --> 00:00:27.440
 Maria: Oh, my husband, Tom.
 
-00:01:04.950 --> 00:01:10.240
+00:00:27.750 --> 00:00:33.040
 Anna: Great. I've added Tom as your ride, and I'm texting you the address and parking details now.
 
-00:01:10.550 --> 00:01:12.660
+00:00:33.350 --> 00:00:35.460
 Maria: Perfect. Thank you so much.
 
-00:01:13.200 --> 00:01:17.010
-Maria's ride home is on her chart now, and her case moves to ready.
+00:00:38.300 --> 00:00:42.800
+After surgery, Arrow drafts the op note and asks the surgeon what's missing.
 
-00:01:18.200 --> 00:01:31.140
-The next morning, after Maria's knee scope, Dr. Hale dictates a few sentences on his phone. Arrow drafts the op note from his preference card, and asks about the one thing he left out: whether he treated one meniscus or both.
+00:00:43.100 --> 00:00:47.430
+Then it codes the claim from the signed note, and checks it before your biller sees it.
 
-00:01:32.400 --> 00:01:46.910
-He answers, signs, and the note goes back into the EMR. Because both were treated, Arrow codes the case as 29880, not 29881, and checks the facility claim against the payer's rules before your biller ever sees it.
+00:00:48.800 --> 00:00:53.300
+If a payer denies a claim, Arrow finds the fix in the chart and drafts the appeal.
 
-00:01:48.000 --> 00:01:55.430
-When a payer denies a claim anyway, Arrow reads the reason, finds the missing piece in the chart, and drafts the appeal for your team to send.
+00:00:54.600 --> 00:00:57.140
+And you see the whole center in one place.
 
-00:01:56.600 --> 00:02:05.940
-And as the owner, you see the whole center in one place: this week's cases, the ones that were fixed ahead of time, and what each payer and each surgeon has collected.
+00:00:58.400 --> 00:01:03.700
+Arrow works with SIS, HST, Provation, and your surgeons' EMRs.
 
-00:02:07.000 --> 00:02:19.750
-Arrow works inside SIS, HST Pathways, Provation, and the EMRs your surgeons already use, so your staff keep the system they know. Most centers start with one piece, like case readiness or the phones.
-
-00:02:20.900 --> 00:02:25.760
-See it on your own cases. Book a demo at surgery.runonarrow.com.
+00:01:03.800 --> 00:01:06.920
+Book a demo at surgery.runonarrow.com.
