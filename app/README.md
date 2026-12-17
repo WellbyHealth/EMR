@@ -37,7 +37,7 @@ npm run dev
 
 Env vars (set in Vercel, never in code):
 - `STRIPE_TEST_SECRET_KEY`: `sk_test_…`, used while developing.
-- `STRIPE_SECRET_KEY` (or `STRIPE_API_KEY`): the live key. Ignored unless `ARROW_BILLING_LIVE=true`; then it replaces the test key.
+- `STRIPE_SECRET_KEY`: the live key (the old `STRIPE_API_KEY` is no longer read). Ignored unless `ARROW_BILLING_LIVE=true`; then it replaces the test key.
 - `STRIPE_WEBHOOK_SECRET`: `whsec_…` from the webhook endpoint `https://<app>/api/billing/webhook`, listening to `checkout.session.completed`, `customer.subscription.*`, `invoice.paid`, `invoice.payment_failed`.
 - `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY`: not needed by hosted Checkout today; reserved for embedded payment UI.
 - Optional: `STRIPE_PRICE_ID` to pin a price, `ARROW_BILLING_SECRET` to sign account tokens.
@@ -45,6 +45,18 @@ Env vars (set in Vercel, never in code):
 The product, the $249 monthly price (lookup key `arrow_practitioner_monthly`) and the Billing portal settings are created in Stripe on first use. Subscription status is stored as a snapshot on the Stripe customer's metadata, kept current by the webhook, until the app has a database.
 
 Local webhook testing: `stripe listen --forward-to localhost:3000/api/billing/webhook`.
+
+## Accounts, sign-up and sign-in
+`/signup` takes the practice name, work email, a password and the number of clinicians, then opens Stripe Checkout for the plan ($249 per clinician per month, 14-day free trial, card required). When Checkout returns, the practice is signed in and sent to setup. `/signin` checks the email and password on the server. Code: `src/lib/auth-server.ts`, `src/app/api/auth/*`, `src/proxy.ts`.
+
+Until the app has a database, the account lives on the practice's Stripe customer: email, practice name and a scrypt hash of the password in metadata. Sign-in needs a subscription that is trialing, active or past due. The session is a signed, HttpOnly cookie that lasts 12 hours.
+
+Env vars:
+- `STRIPE_TEST_SECRET_KEY`: sign-up and sign-in run in Stripe test mode with this key. Without it, and without the next one, both are off.
+- `ARROW_SIGNUP_LIVE=true`: sign-up and sign-in use the same Stripe key and mode as subscription billing (live when `ARROW_BILLING_LIVE=true`). Test and live accounts never mix.
+- `ARROW_AUTH_SECRET`: signs session cookies. Set a long random value; it falls back to the billing secrets.
+- `ARROW_REQUIRE_SIGNIN=true`: locks every staff page and API behind sign-in. Patient links (portal, booking, payment, intake, messages, video) stay open. Leave it unset while app.runonarrow.com is the public sample-data demo.
+- `ARROW_DEMO_HOSTS=demo.runonarrow.com`: hosts that serve the open sample-data demo. No sign-in there, sign-in and sign-up hand off to `ARROW_APP_URL` (default https://app.runonarrow.com), and every API except the AI assistant answers "not available in the demo", so the demo never touches a real account.
 
 ## Payroll and cards
 Until Arrow runs payroll and issues cards itself, Finance reads them from the practice's providers. Payroll runs (wages, employer taxes, benefits) and card transactions feed the P&L, the owner view and the cash forecast. Each payroll run is also a Payroll bill, so it ties out to the transfer to the payroll account in the bank feed. Code: `src/lib/finconnect.ts`, `src/lib/finconnect-server.ts`, `src/app/api/finance/*`, `src/components/FinConnect.tsx`.

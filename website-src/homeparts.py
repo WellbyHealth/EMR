@@ -71,7 +71,7 @@ def hero():
 # The surgery site (surgery-src) shows its own film through the same markup.
 # Dec 12, Yaniv: "looks low res and wrong font". Re-recorded at 3x with SF Pro (the app's type on a Mac) and rendered at
 # 2880 px, so Retina screens get a 2x file (-2880) and smaller screens keep the lighter 1080 and 720 cuts.
-FILM_V = "20261214a"
+FILM_V = "20261217b"
 FILM_LABEL = "Arrow product tour: one patient, Emily Carter, from her after-hours call to her paid claim"
 FILM_HI = "(min-width: 1100px) and (min-resolution: 2dppx), (min-width: 1100px) and (-webkit-min-device-pixel-ratio: 2)"
 def film(name="arrow-tour", label=FILM_LABEL, ver=FILM_V, hi=None):
@@ -113,9 +113,10 @@ HZ_LEAD = "Admin work, handled end to end."
 # Dec 11, Yaniv ("push all" on the August Health review): the hero leads with the people it helps, names who Arrow is
 # for, and keeps one main button. The old headline, "One unified platform for your entire practice", now lives in the
 # line under it as "one patient record". Book a demo is the only button; the trial is a quiet text link.
-# Dec 12, Yaniv: new eyebrow and headline, and the line under it says engaging patients brings in more revenue.
+# Dec 12, Yaniv: new eyebrow and headline. Dec 15, Yaniv (full-stack messaging): the line under it names the outdated EHR
+# with tools bolted on, and says Arrow replaces the whole stack.
 HZ_FOR = "The AI operating system for healthcare and dental practices"
-HZ_HEAD = ("Take care of your patients, and let Arrow handle the rest", "The AI-native EHR, billing and front office, with charts, calls, claims and payments on one patient record. AI agents keep patients engaged with follow-ups and recalls that bring in new revenue.")
+HZ_HEAD = ("Take care of your patients, and let Arrow handle the rest", "Most practices run an outdated EHR with billing, phones, scheduling and texting bolted on around it. Arrow replaces that whole stack with one AI-native platform, where AI agents code the visit, scrub the claim and draft the fix for every denial.")
 
 
 # Dec 9 (evening), Yaniv: "modernize this section too". The hub list sits left like the hero's module tour (icon, name,
@@ -223,7 +224,7 @@ DAY = [
     ("7:52 AM", "Anna, AI receptionist", "Call answered, visit booked", "Mateo called about back pain. Anna checked his Cigna plan and booked a new patient visit for 1:40 PM.", False),
     ("1:40 PM", "Dr. Jess Moreno", "The visit", "Dr. Moreno examines Mateo, makes the diagnosis and decides the plan.", True),
     ("1:52 PM", "AI scribe", "Note drafted for review", "Drafted from the visit recording. Dr. Moreno edits and signs it.", False),
-    ("1:58 PM", "Claims agent", "Claim sent", "Built from the signed note: 99204, M54.50. Eligibility active, sent to Cigna.", False),
+    ("1:58 PM", "Claims agent", "Claim sent", "Built from the signed note: 99204 and M54.16, coded to the most specific level the note supports. Eligibility active, sent to Cigna.", False),
     ("2:01 PM", "Payments", "$40 copay collected", "Tap to Pay at checkout, posted to his balance.", False),
     ("6:00 PM", "Owner brief", "Day closed", "38 visits, $12,480 collected, 2 denials fixed. Bank feed reconciled.", False),
 ]
@@ -337,7 +338,7 @@ def shared_day():
     return ('<section class="dln vj vh" aria-labelledby="dln-h"><div class="vh-pin"><div class="dln-c">'
             '<div class="dln-hd"><h2 id="dln-h">Emily’s visit, from first call to follow-up</h2>'
             '<p>Everything in blue is Arrow. Dr. Patel makes every clinical decision and signs what Arrow drafts, '
-            'and the front desk gets its day back.</p></div>'
+            'and the front desk has far less to type. Payer connections for eligibility, claims and ERAs are coming soon.</p></div>'
             f'<div class="vh-w" style="--n:{n}"><div class="vh-rw"><ol class="vh-rail" role="tablist" aria-label="Emily’s visit">{"".join(tabs)}</ol>'
             '<span class="vh-bar" aria-hidden="true"><i></i></span></div>'
             f'<div class="vh-st"><div class="vh-l"><div class="vh-ps">{"".join(panels)}</div>'
@@ -437,10 +438,14 @@ PT_SECTIONS = [
 ]
 
 
-# Dec 14, Yaniv: "too much text in that subheader". One short line under the headline.
-PT_SUB = "The AI-native EHR, billing and front office, on one patient record."
+# Where the film is, second by second, and the phone screen that matches it (patient chart, inbox, today, the visit and
+# scribe, lab results, claims, then the morning briefing).
+PT_FILM_PHONE = [(0, "patient"), (6, "inbox"), (12, "today"), (16, "visit"), (24, "results"), (28, "rcm"), (42, "today")]
 
-PT_SHORT = {"Practice Ops & Finance": "Ops & Finance"}  # the segmented control on phones
+# Dec 14, Yaniv: "too much text in that subheader". One short line under the headline.
+# Dec 15, Yaniv (full-stack messaging): the short line names the stack it replaces.
+PT_SUB = "One AI-native platform in place of your outdated EHR and everything bolted onto it."
+
 
 
 def platform_hero():
@@ -457,24 +462,32 @@ def platform_hero():
     screens = "".join(
         f'<div class="pt-s" data-i="{j}">{screen_img(scr, "web", "(max-width: 900px) 100vw, 1240px")}</div>'
         for j, (_, _, _, scr) in enumerate(flat))
-    phones = (f'<div class="pt-m on" data-i="-1">{screen_img("today", "mh", "(max-width: 900px) 22vw, 260px", eager=True)}</div>'
+    # Dec 15, Yaniv: "iphone needs to update in the video too". While the film runs, the iPhone follows it: each cue is
+    # the second the film reaches a part of the app, and the phone shows that same screen.
+    phones = ("".join(f'<div class="pt-m pt-mf{" on" if k == 0 else ""}" data-f="{scr}">'
+                      f'{screen_img(scr, "mh", "(max-width: 900px) 22vw, 260px", eager=k == 0)}</div>'
+                      for k, scr in enumerate(dict.fromkeys(scr for _, scr in PT_FILM_PHONE)))
               + "".join(f'<div class="pt-m" data-i="{j}">{screen_img(scr, "mh", "(max-width: 900px) 22vw, 260px")}</div>'
                         for j, (_, _, _, scr) in enumerate(flat)))
-    first = {}
-    for j, (si, *_r) in enumerate(flat):
-        first.setdefault(si, j)
-    segs = "".join(f'<button type="button" class="pt-seg-b" data-sec="{si}" data-go="{first[si]}" aria-pressed="false">{E(label) if label == short else f'<span class="pt-lg">{E(label)}</span><span class="pt-sh">{E(short)}</span>'}</button>'
-                   for si, (label, _, _) in enumerate(PT_SECTIONS) for short in [PT_SHORT.get(label, label)])
-    caps = "".join(
-        f'<button type="button" class="pt-c" data-i="{j}" data-sec="{si}" aria-pressed="false"><b>{E(name)}</b><span>{E(line)}</span></button>'
-        for j, (si, name, line, _) in enumerate(flat))
-    return f"""<section class="pt" data-pt style="--n:{n}" aria-label="Arrow, the whole platform"><div class="pt-pin">
+    # Dec 14 (later), Yaniv: "For post-demo flip through should have same side bar as before" and "still want that list of
+    # features on the home page". The four sections are the groups of a sidebar left of the window, like the old module
+    # tour, with every feature listed under its group. The chosen one opens to its line; tapping any jumps to its screen.
+    groups = ""
+    for si, (label, _, items) in enumerate(PT_SECTIONS):
+        lis = "".join(f'<li><button type="button" class="pt-c" data-i="{j}" data-sec="{si}" aria-pressed="false"><b>{E(name)}</b><span>{E(line)}</span></button></li>'
+                      for j, (s2, name, line, _) in enumerate(flat) if s2 == si)
+        groups += f'<li class="pt-g"><p class="pt-gh">{E(label)}</p><ol>{lis}</ol></li>'
+    # Dec 17, Yaniv (Ona's hero as the reference: "their opening image is compelling"; "make it just book demo or see
+    # pricing"): the headline and the window sit on one rounded Arrow-blue panel, with Book a demo and See pricing (the
+    # calculator further down the page) as the only two buttons, and a short trust row under them.
+    return f"""<section class="pt" data-pt data-cues="{",".join(f"{t}:{scr}" for t, scr in PT_FILM_PHONE)}" style="--n:{n}" aria-label="Arrow, the whole platform"><div class="pt-pin">
 <div class="pt-copy"><p class="pt-cat">{E(HZ_FOR)}</p><h1 class="pt-h1">{E(h1).replace(", and ", ",<br class=\"pt-br\"> and ", 1)}</h1>
 <p class="pt-sub">{E(PT_SUB)}</p>
-<p class="pt-btn"><a class="fb fb-blue" href="/demo">Book a demo{ARROW}</a><a class="pt-quiet" href="/trial">or start a free trial</a></p></div>
-<div class="pt-nav" aria-label="Arrow's four parts"><div class="pt-seg" role="group" aria-label="Sections">{segs}<span class="pt-seg-k" aria-hidden="true"></span></div></div>
+<p class="pt-btn"><a class="fb pt-go" href="/demo">Book a demo{ARROW}</a><a class="fb pt-see" href="#pricing">See pricing</a></p>
+<ul class="pt-trust"><li>HIPAA compliant</li><li>Free data migration</li><li>14-day free trial</li></ul></div>
 <div class="pt-dev"><div class="pt-win"><div class="pt-bar"><i></i><i></i><i></i><span>app.runonarrow.com</span></div>
 <div class="pt-scr">{screens}{film_html}</div></div>
 <div class="pt-ph" aria-hidden="true"><div class="pt-pf">{phones}</div></div></div>
-<div class="pt-caps">{caps}<p class="pt-desc" aria-live="polite"></p></div>
+<p class="pt-cap" aria-hidden="true"><b></b><span></span></p>
+<nav class="pt-side" aria-label="Arrow's platform"><ol class="pt-gs">{groups}</ol></nav>
 </div></section>"""

@@ -19,11 +19,11 @@ SITES = [
         slug="podiatry", sub="podiatry", label="Podiatry", app="podiatry", call=None, demo_spec="podiatry",
         photo="podiatry", photo_x="50%", photo_alt="A podiatrist examining a patient's bare foot on a padded exam chair",
         tagline="The AI-native operating system for podiatry practices.",
-        desc="The AI-native operating system for podiatry: the EHR and scribe, eligibility checks, coding, claims and denials, foot charting, wound care and the front desk on one platform. Stay independent and replace five or more vendors with Arrow.",
+        desc="The AI-native operating system for podiatry: the EHR and scribe, eligibility checks, coding, claims and denials, foot charting, wound care and the front desk on one platform, in place of your outdated EHR and everything bolted onto it. Stay independent.",
         own="claims",
         h1='The AI-native operating system<br class="hq-br"> for podiatry practices',
         trio=["Wound care", "Nail care"],
-        lead="From the eligibility check to the paid claim, on one record.",
+        lead="Arrow checks coverage before the visit and builds the claim from your note.",
         para="One platform for the clinic and the billing: the EHR and scribe, coverage checks, coding, claims and denials, foot charting and the front desk, built AI-first. You stay independent, with no network to join.",
         modules=[
             ("Before the visit", [
@@ -42,7 +42,7 @@ SITES = [
                 ("Results", "Wound cultures, nail PCR and ABIs matched to the patient for review.", "labreview", "results to review: a wound culture, a nail PCR and an A1c"),
             ]),
         ],
-        buyers_h=("Nails, wounds and surgery, one record.", "The front desk, the treatment rooms and billing see the same patient."),
+        buyers_h=("For routine foot care, wound care and surgery.", "Everyone works from the same patient chart."),
         buyers=[
             ("For podiatry practices", "Solo DPMs and multi-doctor groups.", [
                 "Foot care, nail procedures and injections on one calendar",
@@ -61,7 +61,7 @@ SITES = [
                 "Diabetic shoe certifications filed from the fax",
             ]),
         ],
-        leaks_h=("Podiatry pays per visit.", "Too much of it is lost between the portal and the claim."),
+        leaks_h=("Podiatry is paid visit by visit,", "and a lot of it gets lost in payer portals."),
         leaks=[
             ("Eligibility checked by hand, payer by payer.", "Arrow checks coverage before each visit and reads new insurance cards at check-in, so a lapsed plan is caught before the claim, not after.", "rcm", "a coverage check running on a new insurance card"),
             ("Codes keyed in from memory.", "The scribe drafts the ICD-10 and CPT codes from the visit, with modifiers like 25 and Q8 when the note supports them. You confirm each line.", "visit", "debridement, nail care and the visit coded from what was said"),
@@ -69,13 +69,13 @@ SITES = [
             ("A login for every payer portal.", "Claims, their status and denials are tracked on one board, instead of across payer portals and spreadsheets.", "", ""),
             ("Denials worked weeks later, or not at all.", "Each denial comes back with its fix drafted, ready to resubmit the same week.", "", ""),
         ],
-        layers_h=("The visit, the foot and the claim.", "Three jobs that usually live in three systems and a billing company. In Arrow they share one record."),
+        layers_h=("Charting, billing and follow-up in the same system", "Most podiatry practices use a separate product for each of these, plus an outside billing company. In Arrow the claim and the follow-up come from the note you already wrote."),
         layers=[
             ("Note", "Drafted from the visit", "The scribe drafts the note, the wound measurements and the codes while you talk. Orders and prescriptions wait for you to confirm, and nothing is filed until you sign.", "visit", "a diabetic foot follow-up with the drafted note"),
             ("Foot", "Charted where it happened", "Injections and nail procedures are placed on a top and sole view of both feet, each point with its drug, dose and lot, taken from inventory.", "procmap", "a plantar fascia injection charted on the sole of the right heel"),
             ("Claim", "Coded and billed from the note", "Billing is built in, not bolted on. The signed note becomes a claim checked against payer rules, coverage is verified, and each denial comes back with its fix drafted.", "rcm", "the claims board with coverage checks, denials and fixes"),
         ],
-        case_h=("A diabetic foot ulcer, from the referral fax to the paid claim.", "Your doctors make every clinical call. Arrow does the paperwork around it."),
+        case_h=("A diabetic foot ulcer, from the referral fax to the paid claim.", "Your doctors decide the care, and Arrow does the paperwork."),
         case=[
             ("Referral", "The primary doctor's referral arrives by fax and is matched to the patient."),
             ("Coverage", "Eligibility is checked before the visit, not on the phone with the payer."),
@@ -86,14 +86,14 @@ SITES = [
             ("Claim", "The claim goes out checked. A denial comes back with its fix drafted."),
             ("Shoes", "The diabetic shoe certification comes back by fax and is filed to the chart."),
         ],
-        spot=("Foot charting", "Every injection and nail procedure, on the foot.", "Drawn for Arrow as you see the patient: top and sole, right foot on the left.", [
+        spot=("Foot charting", "Chart injections and nail procedures on a drawing of the foot.", "It shows the top and the sole, with the right foot on the left, the way you face the patient.", [
             "Plantar fascia, neuroma and 1st MTP injections by site",
             "Nail borders for avulsions and phenol matrixectomy",
             "Drug, dose and lot at each point, taken from inventory",
             "Mirror a point to the other foot in one tap",
             "Named sites for keyboard and VoiceOver placement",
         ], "procmap", "a plantar fascia injection charted on the sole of the right heel with dexamethasone and lidocaine"),
-        stack_h=("Most podiatry practices run on five or more systems.", "None of them share the patient, and money leaks at every handoff."),
+        stack_h=("Most podiatry practices run on five or more systems,", "and staff retype the same patient into each one."),
         stack=[
             ("EHR", "ModMed or another podiatry EHR"),
             ("AI scribe", "A separate subscription"),
@@ -113,7 +113,7 @@ SITES = [
         ],
         why="Podiatrists keep people walking, then lose hours to payer portals, eligibility checks and denials over a missing modifier. We're building Arrow so the coverage check, the note, the codes and the claim live in one place.",
         faq=[
-            ("Does Arrow check eligibility?", "Yes. Coverage is checked before each visit and when a new card is scanned at check-in. A lapsed plan shows up on the claims board before the claim goes out."),
+            ("Does Arrow check eligibility?", "The coverage check is built in: before each visit and when a new card is scanned at check-in, so a lapsed plan shows up on the claims board before the claim goes out. Live checks with payers start with the clearinghouse connection, which is coming soon."),
             ("Does Arrow handle routine foot care rules?", "Yes. When the note documents class findings, nail and callus care is coded with the Q modifier. If a claim is denied anyway, the fix is drafted for your team to send."),
             ("Can we chart injections and nail procedures?", "Yes. Procedures are placed on a top and sole view of both feet, with the drug, dose and lot at each point. Completing one takes the product out of inventory."),
         ],
@@ -127,11 +127,11 @@ dict(
     photo="primary-care", photo_x="30%", photo_alt="A family doctor listening to a patient's lungs in a bright exam room",
     tagline="The AI-native operating system for primary care practices.",
     desc=("The AI-native operating system for primary care: EHR and ambient scribe, scheduling, claims and collections, "
-          "chronic care management and an AI front desk on one platform. Stay independent and replace five or more vendors with Arrow."),
+          "chronic care management and an AI front desk on one platform, in place of your outdated EHR and everything bolted onto it. Stay independent."),
     own="patients",
     h1='The AI-native operating system<br class="hq-br"> for primary care',
     trio=("Family medicine", "Internal medicine"),
-    lead="Full panels, shorter days, and every visit billed.",
+    lead="Arrow drafts the note, sends the claim and handles the follow-up calls, so clinicians can see a full panel and still go home on time.",
     para=("One platform for the whole practice: the EHR and ambient scribe, scheduling, billing and collections, "
          "chronic care management and the front desk, built AI-first. You stay independent, with no network to join."),
     modules=[
@@ -151,7 +151,7 @@ dict(
             ("Owner view", "Revenue, expenses and margin, one question at a time.", "owner", "the owner view with revenue, expenses, margin and cash"),
         ]),
     ],
-    buyers_h=("Every age, every payer, one record.", "From the annual physical to the chronic care call between visits."),
+    buyers_h=("For family and internal medicine, with any mix of payers.", "Physicals, sick visits and chronic care calls share one chart."),
     buyers=[
         ("For family medicine", "Independent family practices, from a solo doctor to several locations.", [
             "Annual wellness and sick visits on one schedule, booked by staff, Anna or online",
@@ -170,7 +170,7 @@ dict(
             "Medicare, commercial and self-pay on one ledger",
         ]),
     ],
-    leaks_h=("Primary care runs on thin margins.", "Small leaks add up across thousands of visits."),
+    leaks_h=("Primary care margins are thin,", "so missed codes and unbilled care calls add up."),
     leaks=[
         ("Care gaps nobody bills for.", "Arrow flags the overdue A1c, eye exam or screening while the patient is in the room, and adds the order when you confirm.", "visit", "the scribe flagging an A1c above goal and an overdue diabetic eye exam"),
         ("Chronic care minutes never counted.", "Time spent between visits is logged by patient, so each month's CCM claims are ready to build, not lost.", "care", "chronic care minutes by patient toward each billing code"),
@@ -178,13 +178,13 @@ dict(
         ("Phones that ring out.", "Anna answers every call, books on the live schedule and sends symptoms to a nurse.", "", ""),
         ("Lapsed patients nobody calls.", "Recall campaigns find who is overdue and text them a link to book.", "", ""),
     ],
-    layers_h=("The visit, the claim and the follow-up.", "Three jobs that usually live in three systems and a billing company. In Arrow they share one record, so nothing is typed twice."),
+    layers_h=("Charting, billing and follow-up in the same system", "Most practices run these in three systems plus a billing company. In Arrow the claim and the follow-up come straight from the signed note, so nobody types the visit in twice."),
     layers=[
         ("Note", "Drafted while you talk", "The scribe listens to the visit and drafts the note, the orders and the codes. Vitals, care gaps and prescriptions wait for you to confirm. Nothing is filed until you sign.", "visit", "a drafted visit note with vitals and care gaps waiting to be confirmed"),
         ("Billing", "Coded and billed from the note", "Billing is built in, not bolted on. The signed note becomes a claim, checked against payer rules, and each denial comes back with its fix drafted.", "rcm", "the claims board, from coverage check to paid"),
         ("Follow-up", "Between visits, counted", "Results, care plans and chronic care minutes stay on the chart, so the follow-up happens and the time is billed.", "care", "chronic care management with minutes toward each code"),
     ],
-    case_h=("A diabetes follow-up, from the first call to the paid claim.", "Your clinicians make every clinical call. Arrow does the paperwork around it."),
+    case_h=("A diabetes follow-up, from the first call to the paid claim.", "Your clinicians decide the care, and Arrow does the paperwork."),
     case=[
         ("Call", "Anna answers at 6:40 am and books the visit on the live schedule."),
         ("Intake", "A text link collects medicines, insurance and the reason for the visit."),
@@ -195,10 +195,10 @@ dict(
         ("Between visits", "Care management minutes are logged toward the month's CCM claim."),
         ("Recall", "Three months later, a text asks the patient to book the next check-in."),
     ],
-    spot=("Chronic care management", "Bill for the care you already give between visits.", "Most practices do the work and never claim it.",
+    spot=("Chronic care management", "Bill for the care you already give between visits.", "Most practices do this work and never bill for it.",
           ["Enrolled patients, consent and care plans on one list", "Minutes logged by patient, with a timer", "Each code's threshold tracked through the month",
            "Claims built when the minutes are reached", "Medicare rates shown before you build the claim"], "care", "chronic care management with minutes and claims ready to build"),
-    stack_h=("Most practices run on five or more systems.", "None of them share the patient, and time leaks at every handoff."),
+    stack_h=("Most practices run on five or more systems,", "and staff retype the same patient into each one."),
     stack=[("EHR", "athenahealth, eClinicalWorks"), ("AI scribe", "A separate subscription"), ("Phones", "Another login"), ("Texting and reminders", "Another vendor"),
            ("Billing company", "A share of collections"), ("Clearinghouse", "Another contract"), ("CCM tracking", "A spreadsheet")],
     one=["One login for the whole practice", "One record from the first call to the paid claim", "Billing built in, not a separate company", "One vendor to call",
@@ -224,7 +224,7 @@ dict(
     own="schedule",
     h1='The AI-native operating system<br class="hq-br"> for dental practices',
     trio=("General", "Ortho"),
-    lead="Full chairs, no missed calls, and every plan priced before the patient says yes.",
+    lead="Arrow answers the phone, fills the schedule and prices each treatment plan with the patient's insurance before they say yes.",
     para=("One platform for the whole office: the tooth chart and notes, scheduling by provider, insurance and patient balances, "
          "recalls and the front desk, built AI-first. You stay independent, with no DSO to join."),
     modules=[
@@ -244,7 +244,7 @@ dict(
             ("Owner view", "Production, collections and margin, one question at a time.", "owner", "the owner view with revenue, expenses and margin"),
         ]),
     ],
-    buyers_h=("General dentistry and orthodontics, one schedule.", "Hygiene, restorative and ortho adjustments, all on the same record."),
+    buyers_h=("For general dentistry and orthodontic offices.", "Hygiene, fillings and ortho adjustments share one schedule."),
     buyers=[
         ("For general dentistry", "Independent offices with dentists and hygienists, one location or several.", [
             "Operatory schedule with hygiene and restorative side by side",
@@ -263,7 +263,7 @@ dict(
             "Starts and stalled cases visible to the doctor",
         ]),
     ],
-    leaks_h=("Dentistry is a full schedule business.", "Every empty chair and unscheduled plan is money left behind."),
+    leaks_h=("A dental office earns its money when the chairs are full,", "so every empty slot is lost production."),
     leaks=[
         ("Treatment planned, never scheduled.", "The plan is priced against the patient's plan in the chair, so they see their share before they leave, and the unscheduled ones get a text.", "tooth", "the treatment plan priced against the patient's remaining benefit"),
         ("Recalls that slip a season.", "Hygiene recalls are worked by text until the patient books, and the campaign shows what it brought in.", "crm", "recall campaigns with the visits they booked"),
@@ -271,13 +271,13 @@ dict(
         ("Calls that go to voicemail at 8 pm.", "Anna answers after hours, moves cleanings and books emergencies on the live schedule.", "", ""),
         ("Denials nobody works.", "Each denied claim comes back with the reason and a drafted fix the same week.", "", ""),
     ],
-    layers_h=("The chart, the claim and the recall.", "Three jobs that usually live in practice management software, a billing service and a texting tool. In Arrow they share one record."),
+    layers_h=("Charting, insurance claims and recalls in the same system", "Most offices split these across practice management software, a billing service and a texting tool. In Arrow they all work from the same patient chart."),
     layers=[
         ("Chart", "Charted in the chair", "Decay, existing work and the plan go on the tooth chart. The exam note drafts from the visit, and the dentist confirms each item and signs.", "tooth", "the tooth chart and the treatment plan"),
         ("Billing", "Coded and billed from the note", "Billing is built in. The signed note becomes a claim with its CDT codes, and each denial comes back with the fix drafted.", "rcm", "dental claims, from coverage check to paid"),
         ("Recall", "Back in the chair in six months", "Recall and unscheduled treatment campaigns text the patient until they book, and show the visits they booked.", "crm", "recall campaigns and where bookings came from"),
     ],
-    case_h=("A cracked molar, from the evening call to the crown seat.", "Your dentists make every clinical call. Arrow does the paperwork around it."),
+    case_h=("A cracked molar, from the evening call to the crown seat.", "Your dentists decide the care, and Arrow does the paperwork."),
     case=[
         ("Call", "A patient bites down on something and calls at 8 pm. Anna books the first opening."),
         ("Inbox", "The message is marked urgent, with the patient's plan beside it."),
@@ -288,10 +288,10 @@ dict(
         ("Seat", "The lab case returns and the seat visit is booked."),
         ("Recall", "Six months later, a text asks them to book their cleaning."),
     ],
-    spot=("The tooth chart", "Chart the mouth, price the plan, book the work.", "In one screen, in the chair.",
+    spot=("The tooth chart", "Chart the mouth, price the treatment plan and book the appointments from one screen.", "You can do it chairside, with the patient looking at the same plan.",
           ["Decay, fillings, crowns, root canals and missing teeth by tooth", "Probing depths on the same chart", "Treatment plan phased by priority",
            "Each line priced against the patient's dental plan", "The plan's remaining benefit for the year in view"], "tooth", "the tooth chart with the treatment plan priced"),
-    stack_h=("Most dental offices run on five or more systems.", "None of them share the patient, and production leaks at every handoff."),
+    stack_h=("Most dental offices run on five or more systems,", "and the front desk retypes the same patient into each one."),
     stack=[("Practice software", "Dentrix, Eaglesoft, Open Dental"), ("Phones", "Another login"), ("Reminders and texting", "Another vendor"),
            ("Insurance verification", "Payer portals and phone calls"), ("Billing service", "A share of collections"), ("Reviews and marketing", "Another subscription")],
     one=["One login for the whole office", "One record from the first call to the crown seat", "Insurance and patient balances built in", "One vendor to call",
@@ -313,11 +313,11 @@ dict(
     photo="orthopedics", photo_x="40%", photo_alt="An orthopedic surgeon examining a patient's knee in a bright exam room",
     tagline="The AI-native operating system for orthopedic and spine practices.",
     desc=("The AI-native operating system for orthopedic and spine practices: the EHR and scribe, referrals and faxes, prior auths, "
-          "injections, claims and surgeon payouts on one platform. Stay independent and replace five or more vendors with Arrow."),
+          "injections, claims and surgeon payouts on one platform, in place of your outdated EHR and everything bolted onto it. Stay independent."),
     own="cases",
     h1='The AI-native operating system<br class="hq-br"> for orthopedic practices',
     trio=("Joints", "Spine"),
-    lead="From the referral fax to the surgeon's payout, on one record.",
+    lead="Arrow files the referral fax, tracks the prior auth, bills the case and works out each surgeon's pay.",
     para=("One platform for the clinic and the cases: the EHR and scribe, referrals, prior auths, billing and collections, "
          "the front desk and physician payouts, built AI-first. You stay independent, with no network to join."),
     modules=[
@@ -337,7 +337,7 @@ dict(
             ("Physician payouts", "Each surgeon's pay worked out from what was collected.", "payouts", "physician payouts split across surgery, anesthesia and the facility"),
         ]),
     ],
-    buyers_h=("Joints, spine and sports, one record.", "The clinic, the injection suite and the OR see the same patient."),
+    buyers_h=("For joint, spine and sports medicine practices.", "The clinic, the injection suite and the OR share one chart."),
     buyers=[
         ("For orthopedic groups", "Joint replacement, sports medicine and general orthopedics.", [
             "Consults, follow-ups and post-op checks on one calendar",
@@ -356,7 +356,7 @@ dict(
             "Physical therapy referrals sent from the chart",
         ]),
     ],
-    leaks_h=("Orthopedics pays well.", "Getting all of it is the hard part."),
+    leaks_h=("Orthopedic cases pay well,", "but collecting all of it takes a lot of chasing."),
     leaks=[
         ("The auth is missing when the claim goes out.", "Arrow catches each case that needs a prior auth and drafts the request from the chart, before the denial, not after.", "auths", "prior auths drafted from the chart"),
         ("Referrals sitting in the fax tray.", "Faxes are read and matched to the patient, so a new referral becomes a booked consult instead of a stack.", "referrals", "a referral fax matched to a patient"),
@@ -364,13 +364,13 @@ dict(
         ("Out-of-network money that arrives months later.", "Out-of-network benefits are checked before the case, and IDR cases are tracked to the award.", "", ""),
         ("Surgeon pay in a spreadsheet.", "Payouts split collections by contract, so month end isn't one person's weekend.", "", ""),
     ],
-    layers_h=("The visit, the billing and the payout.", "Three jobs that usually live in three systems, a billing company and a spreadsheet. In Arrow they share one record."),
+    layers_h=("Visits, billing and surgeon pay in the same system", "Most groups split these across three systems, a billing company and a spreadsheet. In Arrow the claim and each surgeon's pay come from the same case."),
     layers=[
         ("Note", "Drafted from the visit", "The scribe drafts the note, the exam and the codes while you talk. Orders, injections and prescriptions wait for you to confirm, and nothing is filed until you sign.", "visit", "a spine follow-up with the drafted note"),
         ("Billing", "Coded and billed from the note", "Billing is built in, not bolted on. The signed note becomes a claim checked against payer rules, prior auths are tracked, and each denial comes back with its fix drafted.", "rcm", "the claims board with prior auths, denials and fixes"),
         ("Payout", "Split from what was collected", "Collections split per patient and CPT across surgeon, assistant, anesthesia and the facility, with draws and overhead on each line.", "payouts", "physician payouts from collections"),
     ],
-    case_h=("A lumbar stenosis patient, from the MRI fax to the surgeon's payout.", "Your surgeons make every clinical call. Arrow does the paperwork around it."),
+    case_h=("A lumbar stenosis patient, from the MRI fax to the surgeon's payout.", "Your surgeons decide the care, and Arrow does the paperwork."),
     case=[
         ("Referral", "The MRI report arrives by fax and is matched to the patient."),
         ("Consult", "The surgeon talks; the note drafts, with the exam and the plan."),
@@ -381,10 +381,10 @@ dict(
         ("Claim", "Claims go out from the signed notes, with denials fixed the same week."),
         ("Payout", "When the money lands, the surgeon's share is split by contract."),
     ],
-    spot=("Physician payouts", "Every surgeon's pay, worked out from what came in.", "No more month-end spreadsheet only one person understands.",
+    spot=("Physician payouts", "Arrow works out each surgeon's pay from what was actually collected.", "Nobody has to keep a month-end spreadsheet that only they understand.",
           ["14 contract formulas, from flat percentages to tiered splits", "Primary and assistant surgeon splits", "IDR awards split from the day the dispute opens",
            "Salary draws carried forward, expenses owed back", "A statement every surgeon can follow line by line"], "payouts", "physician payouts with each surgeon's share"),
-    stack_h=("Most orthopedic groups run on five or more systems.", "None of them share the patient, and money leaks at every handoff."),
+    stack_h=("Most orthopedic groups run on five or more systems,", "and staff retype the same patient into each one."),
     stack=[("EHR", "ModMed, athena"), ("AI scribe", "A separate subscription"), ("Prior auths", "Payer portals and phone calls"), ("Faxes", "A fax server and a tray"),
            ("Billing company", "A share of collections"), ("Payouts", "Excel, every month"), ("Phones and texting", "Another login")],
     one=["One login for the clinic and the cases", "One record from referral to payout", "Billing built in, not a separate company", "One vendor to call",
@@ -410,7 +410,7 @@ dict(
     own="clinic",
     h1='The AI-native operating system<br class="hq-br"> for dermatology',
     trio=("Medical", "Cosmetic"),
-    lead="Medical and cosmetic dermatology on one schedule and one bill.",
+    lead="Run medical and cosmetic dermatology on one schedule, with one bill for the patient.",
     para=("One platform for the whole practice: charting on the face and body map, pathology, scheduling, insurance and cash-pay billing, "
          "and the front desk, built AI-first. You stay independent, with no private equity roll-up to join."),
     modules=[
@@ -430,7 +430,7 @@ dict(
             ("Owner view", "Medical and cosmetic revenue, expenses and margin in one view.", "owner", "the owner view with revenue, expenses and margin"),
         ]),
     ],
-    buyers_h=("Medical and cosmetic, one record.", "The skin check, the biopsy and the Botox touch-up share the same chart."),
+    buyers_h=("For medical and cosmetic dermatology.", "The skin check, the biopsy and the Botox touch-up share one chart."),
     buyers=[
         ("For medical dermatology", "General and surgical dermatology, Mohs and PAs.", [
             "Biopsies charted on the body map, with pathology tracked to the lesion",
@@ -449,7 +449,7 @@ dict(
             "Campaigns for cosmetic launches and touch-ups",
         ]),
     ],
-    leaks_h=("Dermatology runs on volume and follow-through.", "A missed path result or recall costs more than the visit."),
+    leaks_h=("Dermatology depends on volume and follow-through,", "and a missed path result costs more than the visit."),
     leaks=[
         ("Path results nobody closes out.", "Each biopsy result is listed for review, abnormal first, and tied back to the lesion on the map.", "results", "an abnormal shave biopsy waiting for review"),
         ("Cosmetic product that walks out the door.", "Each injection point is charted with its units and lot, so inventory and the invoice match the chart.", "procmap", "units per point charted with the lot"),
@@ -457,13 +457,13 @@ dict(
         ("Skin checks that never get booked.", "Recall campaigns text patients due for a full skin exam until they book.", "", ""),
         ("Denials worked months later.", "Each denied claim comes back with the reason and a drafted fix the same week.", "", ""),
     ],
-    layers_h=("The map, the bill and the recall.", "Three jobs that usually live in an EMR, a cosmetic booking tool and a billing company. In Arrow they share one record."),
+    layers_h=("Charting, billing and recalls in the same system", "Most practices split these across an EMR, a cosmetic booking tool and a billing company. In Arrow they all work from the same patient chart."),
     layers=[
         ("Chart", "On the map, as you work", "Biopsy sites and injection points go on the face and body map, with the dose and lot. The note drafts from the visit, and you confirm each item and sign.", "procmap", "the face map with injection points"),
         ("Billing", "Insurance and cash-pay, one invoice", "Billing is built in. Medical visits become checked claims, cosmetic services are charged at checkout, and each denial comes back with its fix drafted.", "rcm", "dermatology claims from coverage check to paid"),
         ("Recall", "Back for the next check", "Skin check recalls and cosmetic touch-up campaigns text patients until they book, and show what each one brought in.", "crm", "recall and cosmetic campaigns"),
     ],
-    case_h=("A changing mole, from the photo in the inbox to the clear margin.", "Your clinicians make every clinical call. Arrow does the paperwork around it."),
+    case_h=("A changing mole, from the photo in the inbox to the clear margin.", "Your clinicians decide the care, and Arrow does the paperwork."),
     case=[
         ("Message", "A patient sends a photo of a mole that's changing. It's marked for a nurse."),
         ("Booked", "Anna offers the first skin check opening, and the patient taps to confirm."),
@@ -474,10 +474,10 @@ dict(
         ("Follow-up", "The excision is booked, and the patient is texted the details."),
         ("Recall", "A year later, a text asks them to book their full skin exam."),
     ],
-    spot=("The face and body map", "Chart where you treat, not in a text box.", "Every point, dose and lot, on the patient.",
+    spot=("The face and body map", "Chart each treatment on a map of the face and body instead of in a text box.", "Each injection point keeps its dose and lot number.",
           ["Injection points with units or mL at each", "Biopsy and treatment sites on the body map", "Lots taken from inventory, first to expire first",
            "Totals by product for the invoice", "Before and after photos on a slider"], "procmap", "the face map with points, doses and lots"),
-    stack_h=("Most dermatology practices run on five or more systems.", "Medical and cosmetic rarely share the patient."),
+    stack_h=("Most dermatology practices run on five or more systems,", "and the medical and cosmetic sides usually keep separate records."),
     stack=[("EMR", "ModMed EMA, Nextech"), ("Cosmetic booking", "A separate tool"), ("AI scribe", "A separate subscription"), ("Retail and inventory", "Another system"),
            ("Billing company", "A share of collections"), ("Phones and texting", "Another login")],
     one=["One login for medical and cosmetic", "One record from the first photo to the path result", "Insurance and cash-pay on one invoice", "One vendor to call",
@@ -503,7 +503,7 @@ dict(
     own="books",
     h1='The AI-native operating system<br class="hq-br"> for med spas',
     trio=("Injectables", "Aesthetics"),
-    lead="Booked chairs, charted units and members who come back.",
+    lead="Arrow books your clients, charts the units for each treatment and runs your memberships.",
     para=("One platform for the whole spa: booking, the face map, inventory by lot, memberships, payments and the front desk, "
          "built AI-first, with a medical director's sign-off built in."),
     modules=[
@@ -523,7 +523,7 @@ dict(
             ("Owner view", "Revenue, expenses and margin, one question at a time.", "owner", "the owner view with revenue, expenses and margin"),
         ]),
     ],
-    buyers_h=("Injectables and aesthetics, one book.", "The injector, the esthetician and the medical director work from the same client record."),
+    buyers_h=("For injectables and aesthetic treatments.", "The injector, the esthetician and the medical director share one client record."),
     buyers=[
         ("For injectors", "Nurse injectors, PAs and physicians doing neurotoxin and filler.", [
             "Units and mL charted on the face map by point",
@@ -542,7 +542,7 @@ dict(
             "Replaces Boulevard, Zenoti or AestheticsPro",
         ]),
     ],
-    leaks_h=("Aesthetics is a repeat business.", "The money is in the second visit, and the fifth."),
+    leaks_h=("Aesthetics is a repeat business,", "so most revenue comes from clients who book again."),
     leaks=[
         ("Units nobody reconciles.", "Each point is charted with its units and lot, so inventory, the chart and the invoice match.", "procmap", "units per point with the lot"),
         ("Touch-ups that never get booked.", "Campaigns text clients when their next touch-up is due, and show the visits they booked.", "crm", "touch-up campaigns with bookings"),
@@ -550,13 +550,13 @@ dict(
         ("Members who quietly cancel.", "Membership charges and credits are tracked per client, so a lapsed member is visible before they leave.", "", ""),
         ("Expired product on the shelf.", "Inventory by lot puts the first-to-expire lot up front.", "", ""),
     ],
-    layers_h=("The treatment, the payment and the return visit.", "Three jobs that usually live in a booking app, a charting tool and a spreadsheet. In Arrow they share one record."),
+    layers_h=("Treatments, payments and rebooking in the same system", "Most med spas split these across a booking app, a charting tool and a spreadsheet. In Arrow they all work from the same client record."),
     layers=[
         ("Chart", "On the face map", "Units and mL go on the face map by point, with the lot from inventory. Photos and consent are on the visit, and the note drafts for you to sign.", "procmap", "the face map with filler points"),
         ("Payment", "Memberships, packages and deposits", "Payments are built in: card on file, deposits, memberships, packages and credits, all reconciled to the chart.", "members", "memberships and their next charges"),
         ("Return", "Back on schedule", "Touch-up and win-back campaigns text clients when they're due, and show the visits each one booked.", "crm", "campaigns with bookings"),
     ],
-    case_h=("A first-time filler client, from the Instagram message to the membership.", "Your injectors make every clinical call. Arrow does the paperwork around it."),
+    case_h=("A first-time filler client, from the Instagram message to the membership.", "Your injectors decide the care, and Arrow does the paperwork."),
     case=[
         ("Message", "A client asks about lip filler on Instagram. The reply is drafted for the front desk."),
         ("Booked", "Anna books the consult and texts a deposit link."),
@@ -567,10 +567,10 @@ dict(
         ("Photos", "After photos sit beside the before on a slider."),
         ("Member", "The client joins the monthly membership, and the touch-up is booked."),
     ],
-    spot=("Memberships and packages", "Recurring revenue, tracked per client.", "Every member, every credit, every next charge.",
+    spot=("Memberships and packages", "See each client's membership, credits and next charge.", "Credits come off automatically at checkout.",
           ["Monthly memberships with the next charge in view", "Packages with sessions used and left", "Credits applied at checkout",
            "Card on file and text-to-pay", "Lapsed members ready for a win-back"], "members", "memberships and packages with next charges"),
-    stack_h=("Most med spas run on five or more apps.", "None of them share the client."),
+    stack_h=("Most med spas run on five or more apps,", "and each one keeps its own copy of the client."),
     stack=[("Booking", "Boulevard, Zenoti, Vagaro"), ("Charting", "Paper or a separate app"), ("Inventory", "A spreadsheet"), ("Memberships", "Another app"),
            ("Texting and marketing", "Another subscription"), ("Phones", "Another login")],
     one=["One login for the whole spa", "One client record from the first message to the membership", "Payments and memberships built in", "One vendor to call",
@@ -596,7 +596,7 @@ dict(
     own="members",
     h1='The AI-native operating system<br class="hq-br"> for functional medicine',
     trio=("Memberships", "Labs"),
-    lead="Labs trended, protocols kept and members who stay.",
+    lead="Arrow trends each lab panel, keeps protocols on track and runs your memberships.",
     para=("One platform for the whole practice: the chart and scribe, lab panels, protocols and the dispensary, memberships, "
          "superbills and the front desk, built AI-first."),
     modules=[
@@ -616,7 +616,7 @@ dict(
             ("Today", "The morning briefing: results to read, notes to sign, messages waiting.", "today", "the morning briefing and the day's schedule"),
         ]),
     ],
-    buyers_h=("Long visits, deep labs, one record.", "The doctor, the ND and the health coach see the same member."),
+    buyers_h=("For long visits and large lab panels.", "The doctor, the ND and the health coach share one chart."),
     buyers=[
         ("For the clinicians", "MDs, DOs, NDs and nurse practitioners.", [
             "Lab panels trended before every visit",
@@ -635,7 +635,7 @@ dict(
             "Campaigns for check-ins and new services",
         ]),
     ],
-    leaks_h=("Functional medicine runs on memberships.", "Every member who drifts is a year of revenue."),
+    leaks_h=("Functional medicine runs on memberships,", "so each member who drifts away costs a year of revenue."),
     leaks=[
         ("Labs read late, or not at all.", "Panels come back into one list, abnormal first, and each is read and acted on before the next visit.", "labreview", "an abnormal iron panel to review"),
         ("Supplements bought elsewhere.", "Protocols are prescribed from the chart and dispensed to the patient's door, so the revenue stays with the practice.", "pharmacy", "dispensary orders from the chart"),
@@ -643,13 +643,13 @@ dict(
         ("Members who drift away.", "Check-in reminders go out on schedule, and lapsed members are visible before they cancel.", "", ""),
         ("Hours of notes after long visits.", "The scribe drafts the note from the conversation, so it's done when the visit is.", "", ""),
     ],
-    layers_h=("The labs, the protocol and the membership.", "Three jobs that usually live in an EMR, a supplement store and a billing app. In Arrow they share one record."),
+    layers_h=("Labs, protocols and memberships in the same system", "Most practices split these across an EMR, a supplement store and a billing app. In Arrow they all work from the same member chart."),
     layers=[
         ("Labs", "Read before the visit", "Panels come in, trend on the chart and wait for review. The summary is written before you walk in.", "labreview", "labs to review"),
         ("Protocol", "Prescribed and dispensed", "Medicines and supplements are prescribed from the chart and shipped to the patient's door from the dispensary.", "pharmacy", "prescriptions and the dispensary"),
         ("Payment", "Memberships and superbills", "Payments are built in: memberships, visits, IV therapy and superbills, reconciled to the chart.", "rcm", "payments with memberships"),
     ],
-    case_h=("A tired new member, from the first consult to the three-month check-in.", "Your clinicians make every clinical call. Arrow does the paperwork around it."),
+    case_h=("A tired new member, from the first consult to the three-month check-in.", "Your clinicians decide the care, and Arrow does the paperwork."),
     case=[
         ("Inquiry", "A web chat asks about memberships. Anna books the initial consult."),
         ("Intake", "A text link collects history, medicines and goals before the visit."),
@@ -660,10 +660,10 @@ dict(
         ("Member", "The membership is charged monthly, and a superbill is ready if they need one."),
         ("Check-in", "At three months, a text asks them to book the recheck."),
     ],
-    spot=("Lab review", "Every panel read, every abnormal acted on.", "Before the patient walks in.",
+    spot=("Lab review", "Read each panel and act on the abnormal results before the patient comes in.", "Arrow trends each panel on the chart, so you can see what changed.",
           ["Results in one list, abnormal first", "Each panel trended on the chart", "Waiting-on-the-lab list, so nothing is lost",
            "Follow-up orders drafted from the result", "Reviewed results signed and filed"], "labreview", "lab results to review"),
-    stack_h=("Most functional medicine practices run on five or more apps.", "None of them share the member."),
+    stack_h=("Most functional medicine practices run on five or more apps,", "and each one keeps its own copy of the member."),
     stack=[("EMR", "Practice Better, Cerbo"), ("Labs", "Portals for each lab"), ("Supplements", "Fullscript or a separate store"), ("Memberships", "Another app"),
            ("Superbills", "By hand"), ("Phones and texting", "Another login")],
     one=["One login for the whole practice", "One record from the first consult to the next check-in", "Payments, memberships and superbills built in",
@@ -689,7 +689,7 @@ dict(
     own="clinic",
     h1='The AI-native operating system<br class="hq-br"> for veterinary clinics',
     trio=("Dogs", "Cats"),
-    lead="Happy pets, quieter phones and every visit paid.",
+    lead="Arrow answers the phones, drafts the exam notes and makes sure each visit is invoiced.",
     para=("One platform for the whole clinic: every pet's chart, the exam note, scheduling, wellness plans, payments, reminders "
          "and the front desk, built AI-first. You stay independent, with no corporate group to join."),
     modules=[
@@ -709,7 +709,7 @@ dict(
             ("Owner view", "Revenue, expenses and margin, one question at a time.", "owner", "the owner view with revenue, expenses and margin"),
         ]),
     ],
-    buyers_h=("Every pet, every owner, one record.", "The front desk, the techs and the vets see the same visit."),
+    buyers_h=("Each pet and its owner have one record.", "The front desk, the techs and the vets all see the same visit."),
     buyers=[
         ("For veterinarians", "General practice vets, surgery and techs.", [
             "Exam notes drafted from the visit, ready to sign",
@@ -728,7 +728,7 @@ dict(
             "Every location's numbers side by side",
         ]),
     ],
-    leaks_h=("Veterinary clinics run full and short-staffed.", "The phone and the paperwork take the time the pets need."),
+    leaks_h=("Most clinics are full and short-staffed,", "and the phones and paperwork eat into time with the animals."),
     leaks=[
         ("Charges missed in the exam room.", "The scribe catches vaccines, cytology and meds from what was said, so they're on the invoice when the owner checks out.", "visit", "charges captured from the exam"),
         ("Vaccines that lapse.", "Reminders go out on schedule by text and email until the owner books.", "reminders", "the reminder sequence"),
@@ -736,13 +736,13 @@ dict(
         ("Balances that sit for months.", "Text-to-pay and card on file collect balances without a phone call.", "", ""),
         ("Wellness plans nobody tracks.", "Each plan's members and next charge are on one list.", "", ""),
     ],
-    layers_h=("The exam, the invoice and the reminder.", "Three jobs that usually live in practice software, a reminder service and a payment terminal. In Arrow they share one record."),
+    layers_h=("Exams, invoices and reminders in the same system", "Most clinics split these across practice software, a reminder service and a payment terminal. In Arrow they all work from the same pet record."),
     layers=[
         ("Exam", "Drafted from the visit", "The scribe drafts the history, exam and plan while you talk to the owner. Vaccines, meds and charges wait for you to confirm.", "visit", "an exam with the drafted note"),
         ("Payment", "Paid at checkout or by text", "Payments are built in: card on file, text-to-pay, wellness plans and balances, reconciled to the chart.", "rcm", "payments and wellness plans"),
         ("Reminder", "Back for the next vaccine", "Booking, intake and day-before reminders go out by text and email, and recalls bring pets back when they're due.", "reminders", "reminders by text"),
     ],
-    case_h=("A dog with itchy ears, from the owner's call to the recheck.", "Your vets make every clinical call. Arrow does the paperwork around it."),
+    case_h=("A dog with itchy ears, from the owner's call to the recheck.", "Your vets decide the care, and Arrow does the paperwork."),
     case=[
         ("Call", "The owner calls at lunch. Anna books the first opening that afternoon."),
         ("Intake", "A text link collects the history and the pet's current meds."),
@@ -753,10 +753,10 @@ dict(
         ("Recheck", "A reminder goes out to book the two-week recheck."),
         ("Recall", "Vaccines due next spring are already on the reminder schedule."),
     ],
-    spot=("Exam notes", "The note is done when the exam is.", "And nothing said in the room is left off the invoice.",
+    spot=("Exam notes", "Arrow drafts the note during the exam, so it's ready when you finish.", "Anything given or done in the room is added to the invoice.",
           ["History, exam, assessment and plan drafted from the visit", "Vaccines and meds captured from what was said", "Charges listed with what triggered them",
            "Weight and vitals trended on the chart", "Nothing filed until the vet signs"], "visit", "an exam with the drafted note and charges"),
-    stack_h=("Most clinics run on five or more systems.", "None of them share the pet."),
+    stack_h=("Most clinics run on five or more systems,", "and each one keeps its own copy of the pet and the owner."),
     stack=[("Practice software", "Cornerstone, ezyVet, AVImark"), ("Reminders", "Another service"), ("Phones", "Another login"), ("Payments", "A separate terminal"),
            ("Online booking", "Another app"), ("Reviews", "Another subscription")],
     one=["One login for the whole clinic", "One record from the first call to the recheck", "Payments and wellness plans built in", "One vendor to call",
@@ -782,7 +782,7 @@ dict(
     own="surgery days",
     h1='The AI-native operating system<br class="hq-br"> for eye care',
     trio=("Clinic", "Surgery center"),
-    lead="Full cataract days, calm post-op nights and clean claims.",
+    lead="Arrow keeps cataract days full, answers post-op calls at night and checks each claim before it goes out.",
     para=("One platform for the eye clinic and the surgery center: the chart, cataract and glaucoma days, the case board, billing and collections, "
          "and the front desk, built AI-first. You stay independent, with no network to join."),
     modules=[
@@ -802,7 +802,7 @@ dict(
             ("Inventory", "Phaco packs, viscoelastic and intracameral drugs by lot.", "inventory", "surgery center inventory by lot"),
         ]),
     ],
-    buyers_h=("The eye clinic and the surgery center, one record.", "The exam, the case and the post-op call share the same patient."),
+    buyers_h=("For an eye clinic with a surgery center.", "The exam, the surgery and the post-op call share one chart."),
     buyers=[
         ("For ophthalmology practices", "Cataract, glaucoma, retina and oculoplastics.", [
             "Exams and post-op visits on one calendar",
@@ -821,7 +821,7 @@ dict(
             "Open blocks offered to the waitlist",
         ]),
     ],
-    leaks_h=("Cataract days are tight.", "One missing form or empty slot costs a case."),
+    leaks_h=("Cataract days are tightly scheduled,", "so one missing form or empty slot can cost you a case."),
     leaks=[
         ("Cases that stall on paperwork.", "The case board shows which charts are missing paperwork days ahead, so the case isn't cancelled on the morning.", "surgery", "the case board with charts ready and missing"),
         ("Denials on routine cases.", "Each claim is checked before it goes out, and each denial comes back with its fix drafted.", "rcm", "claims with a denial and its fix"),
@@ -829,13 +829,13 @@ dict(
         ("Second eyes never booked.", "Patients due for their second eye get a text to book.", "", ""),
         ("Supplies counted by hand.", "Phaco packs, viscoelastic and trypan blue are tracked by lot, first to expire first.", "", ""),
     ],
-    layers_h=("The case, the claim and the follow-up.", "Three jobs that usually live in an EHR, ASC software and a billing company. In Arrow they share one record."),
+    layers_h=("Surgery cases, claims and follow-up in the same system", "Most practices split these across an EHR, ASC software and a billing company. In Arrow they all work from the same patient chart."),
     layers=[
         ("Case", "On the board", "Every case sits on the board by room and surgeon, with its stage, its lens and anything missing.", "surgery", "the surgery case board"),
         ("Billing", "Claims checked before they go out", "Billing is built in. Claims are checked against payer rules, and each denial comes back with its fix drafted.", "rcm", "the claims board"),
         ("Follow-up", "After surgery", "Post-op calls reach a nurse first, and the follow-up and second-eye visits are booked by text.", "inbox", "the post-op inbox"),
     ],
-    case_h=("A cataract patient, from the referral to the second eye.", "Your surgeons make every clinical call. Arrow does the paperwork around it."),
+    case_h=("A cataract patient, from the referral to the second eye.", "Your surgeons decide the care, and Arrow does the paperwork."),
     case=[
         ("Referral", "The optometrist's referral is matched to the patient."),
         ("Exam", "The surgeon talks; the note drafts, with the cataract and the plan."),
@@ -846,10 +846,10 @@ dict(
         ("Post-op", "A pain call that night reaches a nurse in minutes."),
         ("Second eye", "The second eye is booked by text when the first has healed."),
     ],
-    spot=("The case board", "Every room, every surgeon, every case's stage.", "Missing paperwork caught days ahead, not the morning of.",
+    spot=("The case board", "See every room, surgeon and case on one board, with the stage each case is at.", "Arrow flags missing paperwork days ahead instead of the morning of surgery.",
           ["Cases by room and block, with each surgeon's day", "Lens tags like toric and second eye", "Charts ready for the next three days",
            "Released blocks offered to the waitlist", "Op notes waiting to be signed"], "surgery", "the surgery case board"),
-    stack_h=("Most eye practices run on five or more systems.", "None of them share the patient."),
+    stack_h=("Most eye practices run on five or more systems,", "and staff retype the same patient into each one."),
     stack=[("EHR", "NextGen, ModMed, Nextech"), ("ASC software", "SIS, HST"), ("Phones", "Another login"), ("Texting", "Another vendor"),
            ("Billing company", "A share of collections"), ("Inventory", "A spreadsheet")],
     one=["One login for the clinic and the surgery center", "One record from referral to the second eye", "Billing built in, not a separate company", "One vendor to call",

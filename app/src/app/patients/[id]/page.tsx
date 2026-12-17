@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { use, useEffect, useState } from "react";
+import { use, useEffect, useRef, useState } from "react";
 import { useStore } from "@/lib/store";
 import { shortLink } from "@/lib/links";
 import { recordPayment } from "@/lib/ledger";
@@ -13,7 +13,7 @@ import { Icon } from "@/components/Icon";
 import { HlText, TH, TIco } from "@/components/Tone";
 import { AllergyRail, DirectiveChips, DirectivesCard, MedRail, PreventionRail, ProblemRail } from "@/components/ChartData";
 import { NoteMeta } from "@/components/NoteMeta";
-import { PatientCare } from "@/components/PatientCare";
+import { PatientCare, PatientImaging, PatientLabs, PatientReferrals } from "@/components/PatientCare";
 import { ChartOverview } from "@/components/ChartOverview";
 import { PayerMark } from "@/components/PayerMark";
 import { BrandIcon, BrandName } from "@/components/BrandIcon";
@@ -22,7 +22,9 @@ import { hasProcedures } from "@/lib/procedures";
 import { ToothChart } from "@/components/ToothChart";
 import { chartFor } from "@/lib/dental";
 
-type Tab = "overview" | "teeth" | "timeline" | "chart" | "procedures" | "care" | "billing" | "orders";
+type Tab = "overview" | "timeline" | "chart" | "teeth" | "procedures" | "care" | "orders" | "labs" | "imaging" | "messages" | "referrals" | "billing";
+const TABS: Tab[] = ["overview", "timeline", "chart", "teeth", "procedures", "care", "orders", "labs", "imaging", "messages", "referrals", "billing"];
+const TAB_ICON: Record<Tab, string> = { overview: "layers", timeline: "clock", chart: "note", teeth: "tooth", procedures: "syringe", care: "heart", orders: "pill", labs: "lab", imaging: "scan", messages: "chat", referrals: "send", billing: "dollar" };
 
 export default function PatientPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = use(params);
@@ -34,14 +36,25 @@ export default function PatientPage({ params }: { params: Promise<{ id: string }
   // Keep the open tab in the address, so Back and shared links return to the same place.
   useEffect(() => {
     const t = new URLSearchParams(window.location.search).get("tab") as Tab | null;
-    if (t && ["overview", "teeth", "timeline", "chart", "procedures", "care", "billing", "orders"].includes(t)) setTabState(t);
+    if (t && TABS.includes(t)) setTabState(t);
   }, []);
+  // In the one-row layout on phones and tablets, keep the open section's pill in view.
+  useEffect(() => { document.querySelector(".pt-nav button.on")?.scrollIntoView({ block: "nearest", inline: "nearest" }); }, [tab]);
   const setTab = (t: Tab) => {
     setTabState(t);
     const u = new URL(window.location.href);
     if (t === "overview") u.searchParams.delete("tab"); else u.searchParams.set("tab", t);
     window.history.replaceState(window.history.state, "", u);
   };
+  // The record header sticks to the top; the section column sticks just under it, whatever its height.
+  const pageRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = pageRef.current, head = el?.querySelector<HTMLElement>(".pt-head");
+    if (!el || !head) return;
+    const ro = new ResizeObserver(() => el.style.setProperty("--pt-head", `${head.offsetHeight}px`));
+    ro.observe(head);
+    return () => ro.disconnect();
+  });
   const [openNote, setOpenNote] = useState<string | null>(null);
   const [addText, setAddText] = useState("");
   const p = data.patients.find((x) => x.id === id);
@@ -71,7 +84,36 @@ export default function PatientPage({ params }: { params: Promise<{ id: string }
     ...rxs.map((x) => ({ kind: "rx" as const, at: x.at, icon: "pill", color: "med", title: `Prescription ${label(x.status).toLowerCase()}: ${x.drug}`, sub: `${x.sig} · ${x.pharmacy}` })),
     ...orders.map((o) => ({ kind: "rx" as const, at: o.at, icon: "box", color: "med", title: `Dispensary order ${o.id} ${o.status}`, sub: o.items.map((it) => data.products.find((pr) => pr.id === it.productId)?.name).join(", ") })),
   ].sort((a, b) => b.at.localeCompare(a.at));
-  const shown = kind === "all" ? events : events.filter((e) => e.kind === kind);
+  // The Messages section is the timeline narrowed to messages.
+  const k = tab === "messages" ? "messages" : kind;
+  const shown = k === "all" ? events : events.filter((e) => e.kind === k);
+
+  // The record's sections, grouped the way care runs: the whole picture, then care, diagnostics, communication and billing.
+  const count = {
+    overview: 0,
+    timeline: events.length,
+    chart: p.notes.length,
+    teeth: specialty === "dental" ? chartFor(data, p).plan.filter((x) => x.status !== "done").length : 0,
+    procedures: procs.length,
+    care: (data.carePlans?.some((c) => c.patientId === p.id) ? 1 : 0) + (data.journals ?? []).filter((j) => j.patientId === p.id).length,
+    orders: rxs.length + orders.length,
+    labs: (data.labs ?? []).filter((l) => l.patientId === p.id).length,
+    imaging: (data.imaging ?? []).filter((x) => x.patientId === p.id).length,
+    messages: threads.length,
+    referrals: (data.referrals ?? []).filter((x) => x.patientId === p.id).length,
+    billing: claims.length + pays.length,
+  } satisfies Record<Tab, number>;
+  const tabLabel: Record<Tab, string> = {
+    overview: "Overview", timeline: "Timeline", chart: "Chart & notes", teeth: "Tooth chart", procedures: "Procedures", care: "Care plan", orders: cfg.kind === "vet" ? "Rx & store" : "Rx & orders",
+    labs: "Labs", imaging: "Imaging", messages: "Messages", referrals: "Referrals", billing: cfg.kind === "insurance" ? "Claims & payments" : "Payments",
+  };
+  const groups: { label?: string; items: Tab[] }[] = [
+    { items: ["overview", "timeline"] },
+    { label: "Care", items: ["chart", ...(specialty === "dental" ? ["teeth" as const] : []), ...(showProc ? ["procedures" as const] : []), "care", "orders"] },
+    { label: "Diagnostics", items: ["labs", "imaging"] },
+    { label: "Communication", items: ["messages", "referrals"] },
+    { label: "Billing", items: ["billing"] },
+  ];
 
   function addAddendum(noteId: string) {
     const by = data.providers.find((x) => x.id === p!.notes.find((n) => n.id === noteId)?.providerId)?.name ?? data.providers[0].name;
@@ -106,7 +148,7 @@ export default function PatientPage({ params }: { params: Promise<{ id: string }
   }
 
   return (
-    <div className="page stack s16">
+    <div className="page stack s16" ref={pageRef}>
       <Link href="/patients" className="crumb"><Icon name="back" size={16} /> {cfg.kind === "vet" ? "Patients" : cfg.patientWord === "client" ? "Clients" : "Patients"}</Link>
       <header className="pt-head" aria-label="Patient">
         <div className="pt-id">
@@ -141,38 +183,49 @@ export default function PatientPage({ params }: { params: Promise<{ id: string }
         </div>
       </header>
 
-      <div className={`pt-body ${tab === "overview" ? "wide" : ""}`}>
-      {tab !== "overview" && <aside className="pt-rail" aria-label="Chart summary">
-        <ProblemRail p={p} />
-        <AllergyRail p={p} />
-        <MedRail p={p} />
-        <PreventionRail p={p} />
-        <section>
-          <h2><TIco tone="lab" icon="thermo" size={12} />Vitals</h2>
-          <dl className="vitals">{p.vitals.map((v) => <div key={v.label}><dt>{v.label}</dt><dd>{v.value}</dd></div>)}</dl>
-          {!p.vitals.length && <p className="muted">None recorded</p>}
-        </section>
-        <section>
-          <h2><TIco tone="lab" icon="lab" size={12} />Labs<Link className="more" href="/results">All</Link></h2>
-          <ul>
-            {(data.labs ?? []).filter((l) => l.patientId === p.id).map((l) => (
-              <li key={l.id}><Link className="grow" href={`/results?l=${l.id}`}>{l.test}</Link>
-                <span className={`pill ${l.status === "resulted" ? (l.abnormal ? "bad" : "warn") : l.status === "reviewed" ? "ok" : ""}`}>{l.status === "resulted" ? (l.abnormal ? "Abnormal" : "Review") : l.status === "reviewed" ? "Reviewed" : "Pending"}</span></li>
-            ))}
-            {!(data.labs ?? []).some((l) => l.patientId === p.id) && <li className="muted">No labs ordered</li>}
-          </ul>
-        </section>
-      </aside>}
-      <div className="pt-main stack s16">
-      <div className="tabs" role="tablist" aria-label="Record">
-        {(["overview", ...(specialty === "dental" ? ["teeth"] : []), "timeline", "chart", ...(showProc ? ["procedures"] : []), "care", "billing", "orders"] as Tab[]).map((t) => (
-          <button key={t} role="tab" aria-selected={tab === t} className={tab === t ? "on" : ""} onClick={() => setTab(t)}>
-            {t === "overview" ? "Overview" : t === "teeth" ? "Tooth chart" : t === "timeline" ? "Timeline" : t === "chart" ? "Chart & notes" : t === "procedures" ? "Procedures" : t === "care" ? "Care" : t === "billing" ? (cfg.kind === "insurance" ? "Claims & payments" : "Payments") : "Rx & orders"}
-            {t !== "overview" && <span className="tab-n">{t === "teeth" ? chartFor(data, p).plan.filter((x) => x.status !== "done").length : t === "timeline" ? events.length : t === "chart" ? p.notes.length : t === "procedures" ? procs.length : t === "care" ? (data.carePlans?.some((c) => c.patientId === p.id) ? 1 : 0) + (data.journals ?? []).filter((j) => j.patientId === p.id).length + (data.imaging ?? []).filter((x) => x.patientId === p.id).length + (data.referrals ?? []).filter((x) => x.patientId === p.id).length : t === "billing" ? claims.length + pays.length : rxs.length + orders.length}</span>}
-          </button>
-        ))}
+      <div className="pt-body">
+      <div className="pt-side">
+        <nav className="pt-nav" aria-label="Record">
+          {groups.map((g, i) => (
+            <div key={i} className="pt-nav-g">
+              {g.label && <h2>{g.label}</h2>}
+              <ul>
+                {g.items.map((t) => (
+                  <li key={t}>
+                    <button type="button" className={tab === t ? "on" : ""} aria-current={tab === t ? "page" : undefined} onClick={() => setTab(t)}>
+                      <Icon name={TAB_ICON[t]} size={16} />
+                      <span className="lbl">{tabLabel[t]}</span>
+                      {t !== "overview" && count[t] > 0 && <span className="n">{count[t]}</span>}
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </nav>
+        {tab !== "overview" && <aside className="pt-rail" aria-label="Chart summary">
+          <ProblemRail p={p} />
+          <AllergyRail p={p} />
+          <MedRail p={p} />
+          <PreventionRail p={p} />
+          <section>
+            <h2><TIco tone="lab" icon="thermo" size={12} />Vitals</h2>
+            <dl className="vitals">{p.vitals.map((v) => <div key={v.label}><dt>{v.label}</dt><dd>{v.value}</dd></div>)}</dl>
+            {!p.vitals.length && <p className="muted">None recorded</p>}
+          </section>
+          <section>
+            <h2><TIco tone="lab" icon="lab" size={12} />Labs<Link className="more" href="/results">All</Link></h2>
+            <ul>
+              {(data.labs ?? []).filter((l) => l.patientId === p.id).map((l) => (
+                <li key={l.id}><Link className="grow" href={`/results?l=${l.id}`}>{l.test}</Link>
+                  <span className={`pill ${l.status === "resulted" ? (l.abnormal ? "bad" : "warn") : l.status === "reviewed" ? "ok" : ""}`}>{l.status === "resulted" ? (l.abnormal ? "Abnormal" : "Review") : l.status === "reviewed" ? "Reviewed" : "Pending"}</span></li>
+              ))}
+              {!(data.labs ?? []).some((l) => l.patientId === p.id) && <li className="muted">No labs ordered</li>}
+            </ul>
+          </section>
+        </aside>}
       </div>
-
+      <div className="pt-main stack s16">
       {tab === "overview" && <ChartOverview p={p} onOpenNote={(id) => { setTab("chart"); setOpenNote(id); window.scrollTo({ top: 0 }); }} />}
 
       {tab === "timeline" && threads.some((t) => t.status === "open") && (
@@ -182,16 +235,24 @@ export default function PatientPage({ params }: { params: Promise<{ id: string }
         </div>
       )}
 
-      {tab === "timeline" && (
+      {tab === "messages" && (
         <div className="card">
-          <div className="ch"><TH as="h2" tone="note" icon="clock">Everything, in one timeline</TH><span className="muted small">{shown.length} of {events.length}</span></div>
-          <div className="seg" style={{ marginBottom: 6 }} aria-label="Show">
-            {([["all", "All"], ["visits", "Visits & notes"], ["messages", "Messages"], ["billing", "Billing"], ["rx", "Rx & orders"]] as const).map(([k, l]) => (
-              <button key={k} className={kind === k ? "on" : ""} aria-pressed={kind === k} onClick={() => setKind(k)}>{l}</button>
+          <div className="ch"><TH as="h2" tone="info" icon="inbox">Conversations</TH><Link className="btn sm" href={`/inbox?p=${p.id}`}><Icon name="send" size={14} /> Message</Link></div>
+          {threads.length === 0 && <EmptyState icon="chat" title="No conversations yet" hint="Texts, email, calls, voicemail and portal messages with this patient land here." />}
+          <div className="list">{[...threads].sort((a, b) => (a.status === "open" ? 0 : 1) - (b.status === "open" ? 0 : 1) || b.messages[b.messages.length - 1].at.localeCompare(a.messages[a.messages.length - 1].at)).map((t) => <Link key={t.id} href={`/inbox?t=${t.id}`} className="row sb"><span className="row"><ChannelPill ch={t.messages[t.messages.length - 1].channel} /> {t.subject}{t.priority === "high" && <span className="pill bad"><Icon name="alert" size={12} /> Urgent</span>}{t.status !== "open" && <span className="pill">Closed</span>}</span><span className="tiny muted">{ago(t.messages[t.messages.length - 1].at)}</span></Link>)}</div>
+        </div>
+      )}
+
+      {(tab === "timeline" || (tab === "messages" && shown.length > 0)) && (
+        <div className="card">
+          <div className="ch"><TH as="h2" tone="note" icon="clock">{tab === "messages" ? "Every message" : "Everything, in one timeline"}</TH><span className="muted small">{tab === "messages" ? shown.length : `${shown.length} of ${events.length}`}</span></div>
+          {tab === "timeline" && <div className="seg" style={{ marginBottom: 6 }} aria-label="Show">
+            {([["all", "All"], ["visits", "Visits & notes"], ["messages", "Messages"], ["billing", "Billing"], ["rx", "Rx & orders"]] as const).map(([v, l]) => (
+              <button key={v} className={kind === v ? "on" : ""} aria-pressed={kind === v} onClick={() => setKind(v)}>{l}</button>
             ))}
-          </div>
+          </div>}
           <div className="timeline">
-            {(kind === "all" || kind === "visits") && upcoming.slice(0, 2).map((a) => (
+            {(k === "all" || k === "visits") && upcoming.slice(0, 2).map((a) => (
               <div key={a.id}>
                 <span className="tico t-warn"><Icon name="today" size={15} /></span>
                 <div><div className="b small">Upcoming: {a.type} with {prov(a.providerId)}</div><div className="tiny muted">{date(a.start, { weekday: "long", month: "short", day: "numeric" })} at {time(a.start)} · booked via {a.source}</div>{a.intake && <div className="tiny">Intake: {a.intake.reason || "no reason given"}</div>}</div>
@@ -255,6 +316,9 @@ export default function PatientPage({ params }: { params: Promise<{ id: string }
       {tab === "procedures" && showProc && <PatientProcedures p={p} />}
 
       {tab === "care" && <PatientCare p={p} />}
+      {tab === "labs" && <PatientLabs p={p} />}
+      {tab === "imaging" && <PatientImaging p={p} />}
+      {tab === "referrals" && <PatientReferrals p={p} />}
 
       {tab === "billing" && (
         <div className="stack s16">

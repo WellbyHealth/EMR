@@ -1,11 +1,44 @@
-// Lead attribution: first-touch UTM parameters, landing page and referrer, sent with every form.
+// Lead attribution: where the visitor came from, sent with every form. Kept 90 days on this device so a visitor who
+// clicks an ad and books later is still credited. A new ad or campaign link (UTMs or a click id) replaces the old one;
+// a plain visit never overwrites it.
 (() => {
   try {
-    const q = new URLSearchParams(location.search), k = 'ariya_attr';
-    if (!sessionStorage.getItem(k)) sessionStorage.setItem(k, JSON.stringify({ utm_source: q.get('utm_source') || '', utm_medium: q.get('utm_medium') || '', utm_campaign: q.get('utm_campaign') || '', landing: location.pathname, referrer: document.referrer.slice(0, 200) }));
+    const q = new URLSearchParams(location.search), k = 'ariya_attr', DAY = 864e5;
+    const keys = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'fbclid', 'gclid'];
+    const tagged = keys.some(x => q.get(x));
+    let old = null; try { old = JSON.parse(localStorage.getItem(k) || sessionStorage.getItem(k) || 'null'); } catch {}
+    if (old && old.at && Date.now() - old.at > 90 * DAY) old = null;
+    if (!old || tagged) {
+      const a = { at: Date.now(), landing: location.pathname, referrer: document.referrer.slice(0, 200) };
+      keys.forEach(x => { a[x] = (q.get(x) || '').slice(0, 200); });
+      localStorage.setItem(k, JSON.stringify(a));
+    }
   } catch {}
 })();
-window.ARIYA_ATTR = () => { let a = {}; try { a = JSON.parse(sessionStorage.getItem('ariya_attr') || '{}'); } catch {} return { ...a, page: location.pathname }; };
+window.ARIYA_ATTR = () => { let a = {}; try { a = JSON.parse(localStorage.getItem('ariya_attr') || '{}'); delete a.at; } catch {} let tz = ''; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch {} return { ...a, page: location.pathname, tz }; };
+// Analytics (PostHog, loaded by /api/ph). arrowTrack queues events until PostHog is ready; arrowLead marks a form
+// that went through, in PostHog and in Google Tag Manager's dataLayer (demo_requested, trial_signup_submitted), and ties the visitor's earlier visits to the email they gave. Only these fields are sent.
+window.arrowTrack = (ev, props) => { try { const ph = window.posthog; if (ph && ph.capture) ph.capture(ev, props); else (window.__phq = window.__phq || []).push([ev, props]); } catch {} };
+window.arrowLead = (form, d) => {
+  try { if (d.email && window.posthog && posthog.identify) posthog.identify(d.email.trim().toLowerCase(), { email: d.email.trim(), name: d.name || undefined, practice: d.practice || undefined, lead_utm_source: d.utm_source || undefined, lead_utm_campaign: d.utm_campaign || undefined, lead_utm_content: d.utm_content || undefined, lead_click_id: d.gclid ? 'gclid' : d.fbclid ? 'fbclid' : undefined }); } catch {}
+  const ev = d.type === 'trial' ? 'trial_signup_submitted' : 'demo_requested';
+  // The same moment for Google: the Google Ads conversion (tag in gtag.py) and a dataLayer event for Tag Manager
+  // (GTM-MXV5BMX2). No personal details. Google Ads counts one conversion per ad click, so repeats don't inflate it.
+  try {
+    (window.dataLayer = window.dataLayer || []).push({ event: ev, lead_form: form });
+    if (window.gtag) gtag('event', 'conversion', { send_to: d.type === 'trial' ? 'AW-18636973277/k5CpCLPXns0dEN3J5rZF' : 'AW-18636973277/KrJbCLDXns0dEN3J5rZF', value: 1.0, currency: 'USD' });
+  } catch {}
+  arrowTrack(ev, { form, specialty: d.specialty || undefined, providers: d.providers || undefined, current_software: d.current || undefined, callback: d.callback ? true : undefined, site: d.site || undefined, utm_source: d.utm_source || undefined, utm_medium: d.utm_medium || undefined, utm_campaign: d.utm_campaign || undefined, utm_content: d.utm_content || undefined, utm_term: d.utm_term || undefined, fbclid: d.fbclid || undefined, gclid: d.gclid || undefined, landing: d.landing || undefined });
+};
+// Play buttons: the product tour film, sample calls and walkthrough players.
+document.addEventListener('click', e => {
+  const b = e.target.closest && e.target.closest('[data-pt-play],[data-hv-play],.cs-play,.ac-play,.player button,.hf-pp');
+  if (!b) return;
+  const kind = b.matches('[data-pt-play],[data-hv-play]') ? 'product_tour' : b.matches('.cs-play,.ac-play') ? 'sample_call' : b.matches('.hf-pp') ? 'hero_film' : 'walkthrough';
+  const label = (b.getAttribute('data-lbl') || b.getAttribute('aria-label') || b.textContent || '').trim().slice(0, 120);
+  if (/^(pause|resume)/i.test(label)) return;
+  arrowTrack('media_played', { kind, label });
+}, true);
 const alertBox = (form, text) => { let p = form.querySelector('.form-err'); if (!p) { p = document.createElement('p'); p.className = 'form-err small'; p.setAttribute('role', 'alert'); p.style.color = 'var(--bad)'; form.append(p); } p.textContent = text; };
 {
   // mega menus
@@ -72,38 +105,6 @@ const alertBox = (form, text) => { let p = form.querySelector('.form-err'); if (
     }
   });
 
-  // demo booking
-  const bf = document.getElementById('book-form');
-  if (bf) {
-    const days = document.getElementById('days'), slots = document.getElementById('slots');
-    const names = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
-    const d0 = new Date(); let out = [];
-    for (let k = 1; out.length < 8; k++) { const d = new Date(d0); d.setDate(d0.getDate() + k); if (d.getDay() % 6) out.push(d); }
-    days.innerHTML = out.map((d, k) => `<button type="button" class="day" aria-pressed="${k === 0}" data-d="${d.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' })}">${names[d.getDay()]}<b>${d.getDate()}</b></button>`).join('');
-    const times = ['9:00 am', '9:30 am', '10:30 am', '11:00 am', '1:00 pm', '2:30 pm', '3:00 pm', '4:00 pm', '4:30 pm'];
-    let pickDay = out[0].toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' }), pickTime = '';
-    const drawSlots = () => { slots.innerHTML = times.map(t => `<button type="button" class="slot" aria-pressed="${t === pickTime}">${t}</button>`).join(''); };
-    drawSlots();
-    days.addEventListener('click', e => { const b = e.target.closest('.day'); if (!b) return; days.querySelectorAll('.day').forEach(x => x.setAttribute('aria-pressed', x === b)); pickDay = b.dataset.d; });
-    slots.addEventListener('click', e => { const b = e.target.closest('.slot'); if (!b) return; pickTime = b.textContent; drawSlots(); });
-    bf.addEventListener('submit', async e => {
-      e.preventDefault();
-      const msg = document.getElementById('book-msg'); msg.hidden = true;
-      const bad = [...bf.querySelectorAll('[required]')].find(i => !i.value.trim() || (i.type === 'email' && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(i.value)));
-      if (bad) { msg.hidden = false; msg.textContent = bad.type === 'email' ? 'Enter a valid work email.' : `Enter your ${bad.labels[0].textContent.toLowerCase()}.`; bad.setAttribute('aria-invalid', 'true'); bad.focus(); return; }
-      const callback = document.getElementById('b-callback').checked;
-      if (!pickTime && !callback) { msg.hidden = false; msg.textContent = 'Pick a time for your walkthrough, or tick "Call me back instead".'; slots.querySelector('button').focus(); return; }
-      const data = { type: 'demo', ...Object.fromEntries(new FormData(bf).entries()), day: callback ? '' : pickDay, time: callback ? '' : pickTime, ...ARIYA_ATTR() };
-      const btn = bf.querySelector('[type=submit]'); btn.disabled = true; btn.textContent = 'Sending…';
-      try { const r = await fetch('/api/lead', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(data) }); if (!r.ok) throw 0; }
-      catch { btn.disabled = false; btn.textContent = 'Book my walkthrough'; msg.hidden = false; msg.textContent = 'Something went wrong. Please try again, or email us.'; return; }
-      bf.hidden = true;
-      const ok = document.getElementById('book-ok'); ok.hidden = false;
-      ok.querySelector('[data-when]').textContent = callback ? 'a call back' : `${pickDay} at ${pickTime}`;
-      ok.querySelector('[data-who]').textContent = data.email || '';
-      ok.setAttribute('tabindex', '-1'); ok.focus();
-    });
-  }
   const tf = document.getElementById('trial-form');
   if (tf) tf.addEventListener('submit', async e => {
     e.preventDefault();
@@ -111,6 +112,7 @@ const alertBox = (form, text) => { let p = form.querySelector('.form-err'); if (
     const btn = tf.querySelector('[type=submit]'); btn.disabled = true;
     try { const r = await fetch('/api/lead', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(data) }); if (!r.ok) throw 0; }
     catch { btn.disabled = false; alertBox(tf, 'Something went wrong. Please check your email and try again.'); return; }
+    arrowLead('trial_page', data);
     tf.hidden = true; const ok = document.getElementById('trial-ok'); ok.hidden = false; ok.querySelector('[data-who]').textContent = data.email || ''; ok.setAttribute('tabindex', '-1'); ok.focus();
   });
   // pricing estimator
@@ -1233,7 +1235,10 @@ function arrowWatch(a, from, live, giveUp){
   function navH(){var h=document.querySelector('header');if(!h)return 0;var p=getComputedStyle(h).position;return p==='sticky'||p==='fixed'?h.offsetHeight:0;}
   // Dec 9 (night), Yaniv: the pinned block sits centred in the space under the header, not stuck to the top with the
   // empty space all below it. Taller than the screen, it pins with its bottom on the screen's bottom, as before.
-  function pinTop(h){var nh=navH(),room=innerHeight-nh-h;return room>=0?nh+Math.round(room/2):innerHeight-h;}
+  // Dec 17: a little taller than the screen (a phone), it keeps the heading in view and lets up to 60px of the bottom
+  // padding and card run off instead, so the title no longer tucks under the menu bar. Much taller, bottom-aligned.
+  function pinTop(h){var nh=navH(),room=innerHeight-nh-h;if(room>=0)return nh+Math.round(room/2);
+    var pt=parseFloat(getComputedStyle(pin).paddingTop)||0,keep=nh-pt;return innerHeight-(keep+h)>=-60?Math.round(keep):innerHeight-h;}
   function layout(){if(!pinned)return;S=Math.round(innerHeight*.5);var h=pin.offsetHeight;
     top=pinTop(h);pin.style.setProperty('--vht',top+'px');sec.style.height=(h+(n-1)*S+Math.round(S*.6))+'px';}
   function tick(){raf=0;var d=top-sec.getBoundingClientRect().top,raw=d/S,
@@ -1379,7 +1384,7 @@ function arrowWatch(a, from, live, giveUp){
   // z: the page's CSS zoom (html is zoomed on very wide screens), so layout px and on-screen px can be told apart.
   function zoom(){var r=hm.getBoundingClientRect().width,w=hm.offsetWidth;return w>0&&ok(r)&&r>0?r/w:1;}
   function hdrH(){return hdr?hdr.getBoundingClientRect().height:72;}
-  function off(){on=false;copy.style.visibility='';zs=0;root.classList.remove('hmj');['--hh','--step','--hdr','--fill','--ww','--wh','--lift','--zsp','--za','--zx','--zy','--zk'].forEach(function(k){st.style.removeProperty(k);});}
+  function off(){on=false;zs=0;root.classList.remove('hmj');['--hh','--step','--hdr','--fill','--ww','--wh','--lift','--zsp','--za','--zx','--zy','--zk'].forEach(function(k){st.style.removeProperty(k);});}
   function measure(){try{
     var wide=innerWidth>900&&innerHeight>500&&innerWidth>innerHeight*1.15&&!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
     if(!wide){off();return;}
@@ -1517,72 +1522,110 @@ function arrowWatch(a, from, live, giveUp){
 // next holds it on the film's poster with the Play button, and the rest steps through every screen of the four sections.
 // Anywhere else nothing moves on its own: the film shows first and the sections switch on tap.
 (function(){var sec=document.querySelector('[data-pt]');if(!sec)return;
-  var pin=sec.querySelector('.pt-pin'),copy=sec.querySelector('.pt-copy'),dev=sec.querySelector('.pt-dev'),win=sec.querySelector('.pt-win'),
-    nav=sec.querySelector('.pt-nav'),caps=sec.querySelector('.pt-caps'),desc=sec.querySelector('.pt-desc'),
-    seg=sec.querySelector('.pt-seg'),knob=sec.querySelector('.pt-seg-k'),
-    segs=[].slice.call(sec.querySelectorAll('.pt-seg-b')),cs=[].slice.call(sec.querySelectorAll('.pt-c')),
+  // Dec 14 (later): the four sections are a sidebar left of the window (every feature listed under EMR, RCM, CRM and
+  // Ops & Finance). Pinned, the window zooms from under the headline to its spot right of the sidebar, which fades in.
+  var copy=sec.querySelector('.pt-copy'),side=sec.querySelector('.pt-side'),
+    cs=[].slice.call(sec.querySelectorAll('.pt-c')),
     scs=[].slice.call(sec.querySelectorAll('.pt-s')),phs=[].slice.call(sec.querySelectorAll('.pt-m')),
     film=sec.querySelector('[data-pt-film]'),vid=film.querySelector('video'),play=film.querySelector('[data-pt-play]'),
     hdr=document.querySelector('.hdr'),rm=window.matchMedia?matchMedia('(prefers-reduced-motion: reduce)'):{matches:false},
-    n=scs.length,cur=-2,on=false,raf=0,H=0,Z=0,T0=0,S=0,D0=0,loud=false,warm={};
+    pin=sec.querySelector('.pt-pin'),cap=sec.querySelector('.pt-cap'),
+    n=scs.length,cur=-2,on=false,mob=false,raf=0,H=0,Z=0,T0=0,S=0,D0=0,loud=false,warm={};
   function ok(x){return typeof x==='number'&&isFinite(x);}
   function hdrH(){return hdr?hdr.getBoundingClientRect().height:64;}
-  function warmUp(i){if(i<0||i>=n||warm[i])return;warm[i]=1;[scs[i],phs[i+1]].forEach(function(el){var im=el&&el.querySelector('img');if(im&&im.loading==='lazy')im.loading='eager';});}
-  function knobTo(b){if(!b){seg.classList.remove('has');return;}seg.classList.add('has');knob.style.setProperty('--kx',b.offsetLeft-3+'px');knob.style.setProperty('--kw',b.offsetWidth+'px');}
+  // Dec 17: html gets zoom:1.15 from 1920px up, so a CSS px is no longer a viewport px (and 100vh is zoomed too). Do the layout maths in the
+  // units getBoundingClientRect and scrollY use, and divide by U when writing lengths into CSS, or the window drifts
+  // off the centre line of the headline and buttons.
+  var U=1,VW=0,VH=0,prb=null;
+  function units(){if(!prb){prb=document.createElement('div');prb.setAttribute('aria-hidden','true');prb.style.cssText='position:fixed;left:0;top:0;width:100px;height:100vh;visibility:hidden;pointer-events:none';document.body.appendChild(prb);}
+    var b=prb.getBoundingClientRect();U=b.width/100||1;VH=b.height/U||innerHeight;VW=document.documentElement.getBoundingClientRect().width||innerWidth;}
+  function px(v){return (v/U).toFixed(2)+'px';}
+  function warmUp(i){if(i<0||i>=n||warm[i])return;warm[i]=1;[scs[i],sec.querySelector('.pt-m[data-i="'+i+'"]')].forEach(function(el){var im=el&&el.querySelector('img');if(im&&im.loading==='lazy')im.loading='eager';});}
   // i = -1 shows the film; 0..n-1 a screen
-  function show(i){if(i===cur)return;cur=i;var s=i<0?-1:+cs[i].dataset.sec;
+  function show(i){if(i===cur)return;cur=i;
     film.classList.toggle('on',i<0);scs.forEach(function(el,j){el.classList.toggle('on',j===i);});
-    phs.forEach(function(el){el.classList.toggle('on',+el.dataset.i===i);});
-    segs.forEach(function(b,j){b.setAttribute('aria-pressed',j===s?'true':'false');});knobTo(s<0?null:segs[s]);
-    cs.forEach(function(c,j){c.classList.toggle('in',+c.dataset.sec===(s<0?0:s));c.setAttribute('aria-pressed',j===i?'true':'false');});
-    desc.textContent=i<0?'':cs[i].querySelector('span').textContent;
+    if(i<0){cue(true);}else phs.forEach(function(el){el.classList.toggle('on',el.dataset.i!=null&&+el.dataset.i===i);});
+    cs.forEach(function(c,j){c.setAttribute('aria-pressed',j===i?'true':'false');});
+    if(cap&&i>=0&&cs[i]){var g=cs[i].closest('.pt-g');cap.firstChild.textContent=(g?g.querySelector('.pt-gh').textContent+' \u00b7 ':'')+cs[i].querySelector('b').textContent;cap.lastChild.textContent=cs[i].querySelector('span').textContent;}
     if(i>=0&&loud)quiet();warmUp(Math.max(0,i));warmUp(i+1);}
-  function off(){on=false;copy.style.visibility='';sec.classList.remove('pt-pinned','pt-live');['--pt-h','--pt-top','--pt-ph','--pt-cy','--fx','--fy','--fw','--k0','--dy0','--p'].forEach(function(k){sec.style.removeProperty(k);});}
+  // the iPhone follows the film: data-cues lists "second:screen" pairs, the last one reached is shown
+  var cues=(sec.dataset.cues||'').split(',').map(function(c){var p=c.split(':');return {t:+p[0],f:p[1]};}).filter(function(c){return ok(c.t)&&c.f;}),cf='';
+  function cue(force){if(cur>=0||!cues.length)return;var t=vid.currentTime||0,f=cues[0].f;
+    for(var k=0;k<cues.length;k++){if(cues[k].t<=t+.05)f=cues[k].f;}
+    if(f===cf&&!force)return;cf=f;phs.forEach(function(el){el.classList.toggle('on',el.dataset.f===f);});
+    var nx=sec.querySelector('.pt-mf.on'),im=nx&&nx.querySelector('img');if(im&&im.loading==='lazy')im.loading='eager';
+    cues.forEach(function(c){var el=sec.querySelector('.pt-mf[data-f="'+c.f+'"] img');if(el&&el.loading==='lazy'&&c.t<=t+12)el.loading='eager';});}
+  // Dec 17, Yaniv ("takes some time to load the video"): start buffering as soon as someone heads for the play
+  // button (pointer over the window, focus or a touch), so the first frames are in by the time they click.
+  function warmFilm(){if(vid.preload!=='auto'){vid.preload='auto';try{vid.load();}catch(e){}}}
+  ['pointerenter','touchstart','focusin'].forEach(function(t){film.addEventListener(t,warmFilm,{passive:true,once:true});});
+  vid.addEventListener('timeupdate',function(){cue(false);});vid.addEventListener('seeked',function(){cue(false);});
+  // Dec 15, Yaniv: "the iphone should also be live with the video". Phones get the same pinned film, big and centred,
+  // with the screens stepping by under it (a caption names each one). The feature list moves just below the section
+  // so it reads as a normal list after the tour.
+  function outSide(o){if(o){if(side.parentNode!==sec.parentNode){sec.parentNode.insertBefore(side,sec.nextSibling);side.classList.add('pt-out');}}
+    else if(side.parentNode!==pin){pin.appendChild(side);side.classList.remove('pt-out');}}
+  function off(){on=false;mob=false;outSide(false);copy.style.visibility='';sec.classList.remove('pt-pinned','pt-live','pt-son','pt-mob');['--pt-h','--pt-top','--pt-ph','--pt-cy','--fx','--fy','--fw','--fh','--sx','--sw','--sy','--p','--q','--s','--tx','--ty'].forEach(function(k){sec.style.removeProperty(k);});}
+  // Dec 15, Yaniv: "I want the video demo still centered like Ona when you scroll down and watch the video, then if you
+  // keep scrolling you get the menu on the left and the photo on the right". Two resting places for the window: big and
+  // centred for the film (C), then smaller and right of the feature menu for the screens (R). The scroll drives both
+  // moves: --p zooms from under the headline to C, --q slides from C to R while the menu fades in.
+  var G={};
+  function lerp(a,b,t){return a+(b-a)*t;}
+  function ease(t){t=Math.max(0,Math.min(1,t));return .5-.5*Math.cos(Math.PI*t);}
   function measure(){try{
-    var hd=hdrH(),wide=innerWidth>900&&innerHeight>560&&!rm.matches;
-    if(!wide){off();if(cur<-1)show(-1);return;}
-    H=Math.floor(innerHeight-hd);
-    sec.classList.add('pt-pinned');on=true;
-    sec.style.setProperty('--pt-top',hd+'px');sec.style.setProperty('--pt-ph',H+'px');
-    // the window at rest: between the segmented control (top) and the caption (bottom), as wide as fits
-    var topR=64,botR=92,side=Math.max(48,innerWidth*.06),bar=30,ar=3024/1912;
-    var fh=H-topR-botR,fw=Math.min(innerWidth-2*side,(fh-bar)*ar,1400);fh=fw/ar+bar;
-    var fx=Math.round((innerWidth-fw)/2),fy=Math.round(topR+(H-topR-botR-fh)/2);
-    sec.style.setProperty('--fw',Math.round(fw)+'px');sec.style.setProperty('--fx',fx+'px');sec.style.setProperty('--fy',fy+'px');
-    // where it starts: under the headline, a little narrower (like a page you are about to open)
-    var cy=Math.max(24,Math.round(H*.07));sec.style.setProperty('--pt-cy',cy+'px');sec.style.setProperty('--p',0);
-    var cb=cy+copy.offsetHeight,w0=Math.min(fw*.86,innerWidth-2*side),k0=w0/fw,dy0=Math.max(0,cb+40-fy);
-    sec.style.setProperty('--k0',k0.toFixed(4));sec.style.setProperty('--dy0',Math.round(dy0)+'px');
-    Z=Math.round(H*.9);T0=Math.round(H*1.6);S=Math.round(H*.5);
+    var hd=hdrH(),wide=innerWidth>900&&innerHeight>560&&!rm.matches,ph=!wide&&innerHeight>=560&&!rm.matches;
+    if(!wide&&!ph){off();if(cur<-1)show(-1);return;}
+    units();H=Math.floor(VH-hd);mob=ph;outSide(mob);
+    sec.classList.add('pt-pinned');sec.classList.toggle('pt-mob',mob);on=true;
+    sec.style.setProperty('--pt-top',px(hd));sec.style.setProperty('--pt-ph',px(H));
+    var topR=mob?16:28,botR=mob?110:60,mar=mob?12:Math.max(32,VW*.04),sw=Math.round(Math.max(220,Math.min(290,VW*.2))),gap=40,bar=30,ar=3024/1912,
+      oh=mob?.03:.13,ohC=mob?.03:.04,room=H-topR-botR,ks0=mob?1:.88;  // phones keep room under the window for the caption  // the iPhone hangs past the window's right edge by about 3% of its width
+    // C: centred, as big as fits
+    var fwC=Math.min((VW-2*mar)/(1+ohC),ks0*(room-bar)*ar,ks0*1400*U),fhC=fwC/ar+bar,fxC=Math.round((VW-fwC)/2),fyC=Math.round(topR+(room-fhC)/2);
+    // R: right of the menu, the pair centred on the screen
+    var fw=Math.min((VW-2*mar-sw-gap)/(1+oh),ks0*(room-bar)*ar,ks0*1400*U),fh=fw/ar+bar,x0=Math.round((VW-(sw+gap+fw*(1+oh)))/2),fx=x0+sw+gap,fy=Math.round(topR+(room-fh)/2);
+    sec.style.setProperty('--fw',px(fwC));sec.style.setProperty('--fx',px(fxC));sec.style.setProperty('--fy',px(fyC));sec.style.setProperty('--fh',px(mob?fhC:fh));
+    sec.style.setProperty('--sx',px(x0));sec.style.setProperty('--sw',px(sw));sec.style.setProperty('--sy',px(fy));
+    var ks=fw/fwC;G={ks:ks,txs:fx-fxC-fwC*(1-ks)/2,tys:fy-fyC};
+    // the start: under the headline, a little narrower (like a page you are about to open)
+    var cy=Math.max(24,Math.round(H*.07));sec.style.setProperty('--pt-cy',px(cy));
+    var cb=cy+copy.getBoundingClientRect().height,w0=Math.min(fwC*.9,VW-2*mar);G.k0=w0/fwC;G.dy0=Math.max(0,cb+40-fyC);
+    // the scroll story: zoom (Z), watch, slide to the menu (Q0 to Q1), then one step (S) per screen from T0
+    Z=Math.round(H*.9);T0=Math.round(H*1.95);S=Math.round(H*.5);G.q0=Math.round(H*1.45);G.q1=Math.round(H*1.85);
     // the header sits over the top of the page, so the section is already pinned at the very top: count from there
     D0=Math.max(0,hdrH()-(sec.getBoundingClientRect().top+scrollY));
-    sec.style.setProperty('--pt-h',(H+D0+T0+n*S+Math.round(H*.1))+'px');
+    sec.style.setProperty('--pt-h',px(H+D0+T0+n*S+Math.round(H*.1)));
     tick();}catch(e){off();}}
   function dist(){return hdrH()-sec.getBoundingClientRect().top-D0;}
   function tick(){raf=0;if(!on)return;try{var d=dist();
-    var f=Math.max(0,Math.min(1,d/Z));f=.5-.5*Math.cos(Math.PI*f);sec.style.setProperty('--p',f.toFixed(4));copy.style.visibility=f>.62?'hidden':'';
+    var f=ease(d/Z),q=(loud||mob)?0:ease((d-G.q0)/(G.q1-G.q0));
+    var sc=lerp(lerp(G.k0,1,f),G.ks,q),tx=q*G.txs,ty=lerp(G.dy0*(1-f),G.tys,q);
+    sec.style.setProperty('--p',f.toFixed(4));sec.style.setProperty('--q',q.toFixed(4));
+    sec.style.setProperty('--s',sc.toFixed(4));sec.style.setProperty('--tx',px(tx));sec.style.setProperty('--ty',px(ty));
+    copy.style.visibility=f>.62?'hidden':'';
+    sec.classList.toggle('pt-son',q>.02);
     sec.classList.toggle('pt-live',d>=T0-H*.12&&!loud);
-    if(loud&&d>T0+S*.5){quiet();}
+    if(loud&&d>G.q0){quiet();}
     if(loud||d<T0)show(-1);else{var i=Math.floor((d-T0)/S);show(ok(i)?Math.max(0,Math.min(n-1,i)):0);}
     }catch(e){off();}}
   function go(j){
     if(on){var y=scrollY+sec.getBoundingClientRect().top-hdrH()+D0+T0+j*S+2;scrollTo({top:y,behavior:rm.matches?'auto':'smooth'});}
     else show(j);}
-  segs.forEach(function(b){b.addEventListener('click',function(){go(+b.dataset.go);});});
   cs.forEach(function(c,j){c.addEventListener('click',function(){go(j);});});
-  function quiet(){loud=false;vid.pause();vid.controls=false;vid.muted=true;film.classList.remove('loud');}
+  function quiet(){loud=false;vid.pause();vid.controls=false;vid.muted=true;film.classList.remove('loud');sec.classList.remove('pt-playing');}
   play.addEventListener('click',function(){
     try{if(typeof arrowSound==='function')arrowSound();}catch(e){}
     document.dispatchEvent(new CustomEvent('arrow:play',{detail:film}));  // only one recording plays at a time
-    loud=true;film.classList.add('loud');cur=-2;show(-1);vid.muted=false;vid.controls=true;try{vid.currentTime=0;}catch(e){}
+    loud=true;film.classList.add('loud');sec.classList.add('pt-playing');cur=-2;show(-1);vid.muted=false;vid.controls=true;try{vid.currentTime=0;}catch(e){}
     var p=vid.play();if(p&&p.catch)p.catch(function(){});
-    if(on){var d=dist(),t=Math.round((Z+T0)/2);if(Math.abs(d-t)>H*.3)scrollTo({top:scrollY+(t-d),behavior:rm.matches?'auto':'smooth'});}
+    if(on){var d=dist(),t=Math.round((Z+G.q0)/2);if(Math.abs(d-t)>H*.3)scrollTo({top:scrollY+(t-d),behavior:rm.matches?'auto':'smooth'});}
     sec.classList.remove('pt-live');});
   document.addEventListener('arrow:play',function(e){if(e.detail!==film&&loud)quiet();});
-  // when the film ends, the window becomes the four sections, starting with EMR
+  // when the film ends, the window turns to the first screen (EMR, Charts)
   vid.addEventListener('ended',function(){if(!loud)return;quiet();try{vid.currentTime=0;}catch(e){}go(0);if(on)tick();});
   addEventListener('scroll',function(){if(!raf)raf=requestAnimationFrame(tick);},{passive:true});
-  addEventListener('resize',function(){requestAnimationFrame(function(){measure();if(cur>=0)knobTo(segs[+cs[cur].dataset.sec]);});});
+  addEventListener('resize',function(){requestAnimationFrame(measure);});
   addEventListener('load',measure);addEventListener('pageshow',measure);
   if(rm.addEventListener)rm.addEventListener('change',measure);
   show(-1);measure();})();

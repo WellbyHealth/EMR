@@ -1,83 +1,56 @@
 "use client";
 
 import Link from "next/link";
-import { useRef, useState } from "react";
-import { useStore } from "@/lib/store";
-import { logAudit } from "@/lib/extras";
+import { useEffect, useState } from "react";
 import { BrandLogo } from "@/components/Brand";
-import { Icon } from "@/components/Icon";
+import { me, safeNext, signIn, type Me } from "@/lib/auth-client";
 
-/** Staff sign-in with a second step: a code from an authenticator app, or a passkey. */
+// The open sample-data demo lives on its own host; "/" here is the signed-in app and would loop back to this page.
+const DEMO_URL = process.env.NEXT_PUBLIC_ARROW_DEMO_URL || "https://demo.runonarrow.com";
+
+/** Staff sign-in: work email and password, checked on the server against the practice's Arrow account. */
 export default function SignIn() {
-  const { data, update } = useStore();
-  const me = data.team?.[0];
-  const [step, setStep] = useState<"pw" | "code" | "done">("pw");
-  const [email, setEmail] = useState(me?.email ?? "");
+  const [cfg, setCfg] = useState<Me | null>(null);
+  const [email, setEmail] = useState("");
   const [pw, setPw] = useState("");
-  const [code, setCode] = useState(["", "", "", "", "", ""]);
   const [err, setErr] = useState("");
-  const refs = useRef<(HTMLInputElement | null)[]>([]);
+  const [busy, setBusy] = useState(false);
 
-  function next(e: React.FormEvent) {
+  useEffect(() => {
+    me().then((m) => {
+      if (m.signedIn) location.replace(safeNext(new URLSearchParams(location.search).get("next")));
+      else setCfg(m);
+    });
+  }, []);
+
+  async function submit(e: React.FormEvent) {
     e.preventDefault();
-    if (!email.includes("@") || pw.length < 4) { setErr("Enter your work email and password."); return; }
-    setErr(""); setStep("code");
-    setTimeout(() => refs.current[0]?.focus(), 50);
-  }
-  function type(i: number, v: string) {
-    const digits = v.replace(/\D/g, "");
-    const c = [...code];
-    if (digits.length > 1) { digits.slice(0, 6).split("").forEach((d, k) => { if (i + k < 6) c[i + k] = d; }); }
-    else c[i] = digits;
-    setCode(c);
-    const nx = Math.min(5, i + Math.max(1, digits.length));
-    if (digits) refs.current[nx]?.focus();
-    if (c.every((x) => x)) verify();
-  }
-  function verify() {
-    update((d) => logAudit(d, "Signed in", "Two-step code", me?.name));
-    setStep("done");
+    if (!email.includes("@") || !pw) { setErr("Enter your work email and password."); return; }
+    setBusy(true); setErr("");
+    const r = await signIn(email, pw);
+    if (r.ok) { location.replace(safeNext(new URLSearchParams(location.search).get("next"))); return; }
+    setBusy(false); setPw(""); setErr(r.reason ?? "Couldn't sign in.");
   }
 
+  const off = cfg?.mode === "off";
   return (
     <main className="si with-art">
       <div className="si-art" aria-hidden="true"><img src="/welcome/signin.webp" alt="" /></div>
       <div className="si-pane">
-      <div className="si-card stack">
-        <BrandLogo size={30} />
-        {step === "pw" && (
-          <form onSubmit={next} className="stack">
-            <h1>Sign in to {data.practice}</h1>
-            <label className="stack tiny">Work email<input className="in" type="email" autoComplete="username" value={email} onChange={(e) => setEmail(e.target.value)} /></label>
-            <label className="stack tiny">Password<input className="in" type="password" autoComplete="current-password" value={pw} onChange={(e) => setPw(e.target.value)} placeholder="Any password works in the demo" /></label>
+        <div className="si-card stack">
+          <BrandLogo size={30} />
+          <form onSubmit={submit} className="stack" aria-busy={busy}>
+            <h1>Sign in to Arrow</h1>
+            {off && <p className="small muted" role="status">Sign-in isn&apos;t switched on yet. You can still open the demo below.</p>}
+            <label className="stack tiny">Work email<input className="in" type="email" autoComplete="username" required value={email} onChange={(e) => setEmail(e.target.value)} disabled={off} /></label>
+            <label className="stack tiny">Password<input className="in" type="password" autoComplete="current-password" required value={pw} onChange={(e) => setPw(e.target.value)} disabled={off} /></label>
             {err && <p className="small" role="alert" style={{ color: "var(--bad)" }}>{err}</p>}
-            <button className="btn cta" type="submit">Continue</button>
-            <button className="btn" type="button" onClick={() => { setEmail(me?.email ?? email); verify(); }}><Icon name="lock" /> Sign in with a passkey</button>
+            <button className="btn cta" type="submit" disabled={busy || off || !cfg}>{busy ? "Signing in…" : "Sign in"}</button>
           </form>
-        )}
-        {step === "code" && (
-          <div className="stack">
-            <h1>Enter your code</h1>
-            <p className="small muted">Open your authenticator app and type the 6-digit code for {data.practice}.</p>
-            <div className="si-code" role="group" aria-label="6-digit code">
-              {code.map((c, i) => (
-                <input key={i} ref={(el) => { refs.current[i] = el; }} inputMode="numeric" autoComplete={i === 0 ? "one-time-code" : "off"} maxLength={6} value={c} aria-label={`Digit ${i + 1}`}
-                  onChange={(e) => type(i, e.target.value)} onKeyDown={(e) => { if (e.key === "Backspace" && !c && i) refs.current[i - 1]?.focus(); }} />
-              ))}
-            </div>
-            <p className="tiny muted">Any 6 digits work in the demo. Lost your phone? An owner can reset two-step sign-in from Team.</p>
-            <button className="btn ghost" onClick={() => setStep("pw")}>Back</button>
-          </div>
-        )}
-        {step === "done" && (
-          <div className="stack">
-            <h1>You&apos;re signed in</h1>
-            <p className="small muted">This device stays signed in until {data.security?.sessionMinutes ?? 30} minutes without activity.</p>
-            <Link className="btn cta" href="/">Go to Today</Link>
-            <Link className="btn ghost" href="/team?tab=roles">Back to sign-in settings</Link>
-          </div>
-        )}
-      </div>
+          <p className="small muted">New to Arrow? <Link href="/signup">Start your 14-day free trial</Link></p>
+          <p className="tiny muted">Forgot your password? Email <a href="mailto:team@runonarrow.com?subject=Password%20reset">team@runonarrow.com</a>. Just looking? <a href={DEMO_URL}>Open the demo</a> with sample patients.</p>
+          {cfg?.mode === "test" && <p className="tiny muted">Test mode: accounts here are separate from live billing.</p>}
+        </div>
       </div>
     </main>
   );

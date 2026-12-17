@@ -6,6 +6,7 @@ from content import BRAND, SITE_NAME, HEADLINE, KICKER, SUBHEAD, TAGLINE, POSITI
 import ui
 import cards
 import brand
+from gtag import GTAG
 from brand import logo_html, icon_svg, draw_icon, draw_word, FAVICON_SVG, LOGO_SVG, word_svg
 from blog import POSTS
 import seo as _seo; _seo.add_post_faqs(POSTS)  # answer-first FAQs on the older guides
@@ -14,7 +15,8 @@ import more
 from showcase import showcase, feature_index, stack, layers
 from calm import valley
 from pgrid import pgrid
-from book import book_modal
+from book import book_modal, book_inline
+from request_form import request_body, reserve_action_ld, CAL_LINK as DEMO_CAL_LINK
 import fullplat
 import features
 from mess import mess
@@ -117,14 +119,22 @@ def header():
                      ("Payments", "Copays and cards on file.", "/platform/payments"),
                      ("Finance", "Bills, spend and reports.", "/platform/finance")])],
         [(f"All {features.COUNT} features", "/features"), ("Try the demo", "/try")], cls=" nv-list")
+    # Dec 17, Yaniv (Ona's Specialties menu: "I like how they organize and have headers and subheaders for specialty
+    # tabs"): the same quiet list as Product, three groups by the kind of practice, each specialty over one plain line.
+    sp = lambda k, n, d: (n, d, f"/specialties/{k}")
     sol = menu("m-sol", "Solutions", [
-        # short labels so each fits on one line; the pages keep their full names
-        ("Medical", [(n, "", f"/specialties/{k}") for n, k in (("Primary care", "primary-care"), ("Dermatology", "dermatology"),
-                     ("Pediatrics", "pediatrics"), ("Behavioral health", "behavioral-health"), ("Surgery centers", "asc"))]),
-        ("Groups and cash-pay", [("Ortho and dental groups", "", "/dental-groups")]
-                     + [(n, "", f"/specialties/{k}") for n, k in (("Med spa", "med-spa"), ("Weight loss", "weight-loss"),
-                        ("Functional medicine", "functional-medicine"), ("Concierge and DPC", "concierge-dpc"))])],
-        [(f"All {len(SPECIALTIES)} specialties", "/specialties")])
+        ("Conventional care", [sp("primary-care", "Primary care", "Chronic care, refills and a full inbox."),
+                               sp("pediatrics", "Pediatrics", "Well-child visits, vaccines and parent texts."),
+                               sp("behavioral-health", "Behavioral health", "Therapy and medication management."),
+                               sp("dermatology", "Dermatology", "Medical and cosmetic on one schedule.")]),
+        ("Integrative and cash-pay", [sp("functional-medicine", "Functional medicine", "Specialty labs, protocols and supplements."),
+                                      sp("concierge-dpc", "Concierge and DPC", "Memberships with direct messaging."),
+                                      sp("med-spa", "Med spa", "Botox by lot, packages and rebooking."),
+                                      sp("weight-loss", "Weight loss", "Weigh-ins, dose changes and monthly billing.")]),
+        ("Groups and surgery", [("Ortho and dental groups", "Every location's chairs and recalls in one place.", "/dental-groups"),
+                                sp("asc", "Surgery centers", "Case board, chart prep and facility claims."),
+                                sp("urgent-care", "Urgent care", "High volume, fast notes and clean claims.")])],
+        [(f"All {len(SPECIALTIES)} specialties", "/specialties")], cls=" nv-list")
     res = menu("m-res", "Resources", [
         ("Learn", [("Blog", "", "/blog"), ("Arrow vs others", "", "/versus"), ("ROI calculator", "", "/roi"), ("Release notes", "", "/releases")]),
         ("Company", [("About Arrow", "", "/company"), ("Security and HIPAA", "", "/security"), ("Integrations", "", "/integrations"), ("Contact sales", "", "/demo")])],
@@ -148,7 +158,7 @@ def footer():
     top = ["primary-care", "dental", "dermatology", "med-spa"]
     sp = "".join(f'<li><a href="/specialties/{s}">{E(next(x["name"] for x in SPECIALTIES if x["slug"] == s))}</a></li>' for s in top)
     return f'''<footer class="ftr"><div class="wrap">
-<div class="stack"><a class="logo" href="/" aria-label="{BRAND} home">{logo_html()}<span class="sr">{BRAND}</span></a><p class="ftr-tag">{POSITIONING}. One system for the chart, the inbox and the billing office.</p></div>
+<div class="stack"><a class="logo" href="/" aria-label="{BRAND} home">{logo_html()}<span class="sr">{BRAND}</span></a><p class="ftr-tag">{POSITIONING}. Charting, patient messages and billing all run in the same app.</p></div>
 <div><h2 class="fh">Platform</h2><ul>{plat}<li><a href="/features">All features</a></li></ul></div>
 <div><h2 class="fh">Solutions</h2><ul>{sp}<li><a href="/dental-groups">Ortho and dental groups</a></li><li><a href="/specialties">All {len(SPECIALTIES)} specialties</a></li></ul></div>
 <div><h2 class="fh">Resources</h2><ul><li><a href="/blog">Blog</a></li><li><a href="/versus">Arrow vs others</a></li><li><a href="/roi">ROI calculator</a></li><li><a href="/try">Interactive demo</a></li><li><a href="/releases">Release notes</a></li></ul></div>
@@ -178,8 +188,8 @@ def faq_ld(body):
         {"@type": "Question", "name": strip(q), "acceptedAnswer": {"@type": "Answer", "text": strip(a)}} for q, a in qa]}
 
 ORG_LD = {"@context": "https://schema.org", "@type": "Organization", "@id": SITE + "/#org", "name": BRAND, "alternateName": ["Arrow", "ARIYA"], "url": SITE + "/",
-          "logo": SITE + "/assets/logo.png", "description": TAGLINE, "slogan": POSITIONING, "email": "hello@runonarrow.com",
-          "contactPoint": {"@type": "ContactPoint", "contactType": "sales", "email": "hello@runonarrow.com", "url": SITE + "/demo", "availableLanguage": "English"},
+          "logo": SITE + "/assets/logo.png", "description": TAGLINE, "slogan": POSITIONING, "email": "team@runonarrow.com",
+          "contactPoint": {"@type": "ContactPoint", "contactType": "sales", "email": "team@runonarrow.com", "url": SITE + "/demo", "availableLanguage": "English"},
           "knowsAbout": ["Electronic health records", "Ambient AI scribe", "AI receptionist", "Medical billing and revenue cycle management",
                          "Patient CRM and texting", "E-prescribing and dispensing", "Medical practice management", "HIPAA compliance"]}
 PAGE_META = {}  # path -> (title, description), for llms.txt
@@ -379,7 +389,7 @@ def page(path, title, body, desc=SUBHEAD, ld=None, crumbs=None, image=None, og_t
     blocks = [b for b in blocks if b]
     ldtags = "".join(f'<script type="application/ld+json">{json.dumps(b, ensure_ascii=False).replace("</", "<\\/")}</script>' for b in blocks)
     robots = '<meta name="robots" content="noindex,follow">' if noindex else '<meta name="robots" content="index,follow,max-image-preview:large">'
-    doc = f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><script>/Mac|iPhone|iPad|iPod/.test(navigator.platform)||(document.documentElement.classList.add('nf'),document.documentElement.style.setProperty('--apl','Inter'))</script>
+    doc = f'''<!DOCTYPE html><html lang="en"><head>{GTAG}<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><script>/Mac|iPhone|iPad|iPod/.test(navigator.platform)||(document.documentElement.classList.add('nf'),document.documentElement.style.setProperty('--apl','Inter'))</script>
 <title>{E(title)}</title><meta name="description" content="{E(desc)}">{robots}<link rel="canonical" href="{url}">
 <meta property="og:type" content="{og_type}"><meta property="og:site_name" content="{SITE_NAME}"><meta property="og:title" content="{E(og_t)}"><meta property="og:description" content="{E(og_d)}"><meta property="og:url" content="{url}"><meta property="og:image" content="{E(image)}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/png"><meta property="og:image:alt" content="{E(headline)}"><meta name="twitter:image:alt" content="{E(headline)}"><meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{E(og_t)}"><meta name="twitter:description" content="{E(og_d)}"><meta name="twitter:image" content="{E(image)}">
@@ -387,13 +397,14 @@ def page(path, title, body, desc=SUBHEAD, ld=None, crumbs=None, image=None, og_t
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@300..700&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300..700&display=swap" rel="stylesheet"></noscript>
 <link rel="stylesheet" href="/assets/tokens.css?v={V('tokens.css')}"><link rel="stylesheet" href="/assets/site.css?v={V('site.css')}"><link rel="stylesheet" href="/assets/system.css?v={V('system.css')}"><link rel="stylesheet" href="/assets/book.css?v={V('book.css')}"><link rel="stylesheet" href="/assets/mobile.css?v={V('mobile.css')}"><meta name="color-scheme" content="light only"><link rel="icon" href="/assets/arrow-icon.ico?v=a2" sizes="48x48"><link rel="icon" href="/assets/arrow-icon.svg?v=a2" type="image/svg+xml"><link rel="icon" href="/assets/arrow-icon-32.png?v=a2" type="image/png" sizes="32x32"><link rel="icon" href="/assets/arrow-icon-16.png?v=a2" type="image/png" sizes="16x16"><link rel="apple-touch-icon" href="/assets/arrow-touch-icon.png?v=a4" sizes="180x180"><link rel="manifest" href="/site.webmanifest?v=a4"><meta name="apple-mobile-web-app-title" content="{SITE_NAME}"><meta name="application-name" content="{SITE_NAME}"><meta name="format-detection" content="telephone=no">{ldtags}</head><body{' class="home v3"' if path == "/" else ""}>
-<a class="skip" href="#content">Skip to content</a>{header()}<main id="content">{body}</main>{footer()}<div class="mcta"><a class="btn btn-ghost" href="/trial">14-day free trial</a><a class="btn btn-cta" href="/demo">Book a demo</a></div><script src="/assets/site.js?v={V('site.js')}" defer></script><script src="/assets/mobile.js?v={V('mobile.js')}" defer></script><script src="/assets/chat.js?v={V('chat.js')}" defer></script>{book_modal()}<script src="/assets/book.js?v={V('book.js')}" defer></script></body></html>'''
+<a class="skip" href="#content">Skip to content</a>{header()}<main id="content">{body}</main>{footer()}<div class="mcta"><a class="btn btn-ghost" href="/trial">14-day free trial</a><a class="btn btn-cta" href="/demo">Book a demo</a></div><script src="/api/ph" async></script><script src="/assets/site.js?v={V('site.js')}" defer></script><script src="/assets/mobile.js?v={V('mobile.js')}" defer></script><script src="/assets/chat.js?v={V('chat.js')}" defer></script>{book_modal()}<script src="/assets/book.js?v={V('book.js')}" defer></script></body></html>'''
     fp = os.path.join(OUT, path.strip("/"), "index.html") if path != "/" else os.path.join(OUT, "index.html")
     if path == "/404": fp = os.path.join(OUT, "404.html")
     os.makedirs(os.path.dirname(fp), exist_ok=True)
     if APP_DEMO_URL:  # demo CTAs link straight into the real app
         doc = doc.replace('href="/try"', f'href="{E(APP_DEMO_URL)}"')
-        doc = doc.replace('<a class="signin" href="/trial">', f'<a class="signin" href="{E(APP_DEMO_URL)}">')
+        # "Log in" opens the app's sign-in screen, never the app itself: the demo CTAs are the way in without signing in.
+        doc = doc.replace('<a class="signin" href="/trial">', f'<a class="signin" href="{E(APP_SIGNIN_URL)}">')
     open(fp, "w").write(doc)
     if not noindex:
         PAGES.append((path, mod, priority))
@@ -465,7 +476,7 @@ GROUP_ART = {"Primary care": "meadow", "Specialty medicine": "bluff", "Surgical 
 TOOLS = ["EHR", "AI scribe", "Billing", "Clearinghouse", "Patient CRM", "Texting", "Phones and voicemail", "Fax", "Patient portal", "Online booking", "E-prescribing", "Supplement dispensary", "Bill pay", "Procurement", "Business banking", "Reporting"]
 
 HOME_FAQ = [
-    (f"What is {BRAND}?", f"{BRAND} is the AI operating system for medical practices. It runs the whole practice on one patient record: the EHR with an ambient AI scribe, billing and claims, a patient CRM with a unified inbox, e-prescribing and dispensing, practice finances, and AI agents that answer and book."),
+    (f"What is {BRAND}?", f"{BRAND} is the AI operating system for medical practices. It runs the whole practice on one patient record: the EHR with an ambient AI scribe, billing and claims, a patient CRM with a unified inbox, e-prescribing and dispensing, practice finances, and AI agents that answer and book. It replaces the outdated EHR and the billing, phone, scheduling and messaging tools bolted onto it with one platform."),
     (f"Who is {BRAND} for?", f"Independent practices, from a solo clinician to multi-location groups such as orthodontic and dental groups, across {len(SPECIALTIES)} specialties. It works for insurance-based practices, cash-pay clinics and hybrids, with memberships, packages and retail alongside claims."),
     (f"How much does {BRAND} cost?", "$249 per clinician, per month, for the platform, the same price for a solo practice or a multi-site group, with custom Enterprise pricing for large organizations. Billing and revenue cycle management is an optional add-on, and voice AI is billed by usage in credits. Data migration and onboarding are free, and there is a 14-day free trial."),
     (f"Do I pay extra for the AI?", "Only for voice AI, which is billed by usage in credits. The ambient scribe, AI coding suggestions, the assistant and the text and chat agents are part of the $249."),
@@ -501,15 +512,19 @@ def home():
     # Dec 9, Yaniv: "bring back" the chart, the claim and the conversation, straight after the hero. Mac and iPad landscape keep
     # the sticky scroll (list left, screen right); iPhone and iPad portrait get each layer as its own block, headline,
     # short line and its own screen, one after another.
-    h2, lead = "The chart, the claim and the conversation.", "Three jobs that usually live in three systems. In Arrow they share one record, so a visit, its claim and the follow-up text are never typed twice."
+    h2, lead = "Charting, billing and patient messages in the same system", "Most practices use a separate product for each of these. In Arrow they share one patient record, so nobody types a visit, its claim or the follow-up text in twice."
     # Dec 10, Yaniv: the full screens here were "a bit too busy". Each layer now shows one real panel, large:
     # what the scribe drafted to confirm, one denied claim with its fix, one lead answered and booked.
-    layers_html = (stack(h2, lead, ["ehr", "rcm", "crm"], "stk-home stk-scroll stk-desk", focus=True)
-                   + layers(h2, lead, ["ehr", "rcm", "crm"], "lyr-home lyr-mob", photos=True, focus=True))
-    body = lp.home(pgrid, mess(screen), len(SPECIALTIES), home_faq(), layers_html)
+    # Dec 14, Yaniv: "I wanted a second section on home page that's EMR, CRM, RCM like we had before", with "proper window
+    # view of our technology": the full app screen for each layer in a plain window, no landscape photo, on every width.
+    layers_html = stack(h2, lead, ["ehr", "rcm", "crm"], "stk-home stk-scroll", clean=True)
+    # Dec 17: the hero panel and the pricing calculator have their own small stylesheet and script (home.css, home.js)
+    body = (f'<link rel="stylesheet" href="/assets/home.css?v={V("home.css")}">'
+            + lp.home(pgrid, mess(screen), len(SPECIALTIES), home_faq(), layers_html, home_calc())
+            + f'<script src="/assets/home.js?v={V("home.js")}" defer></script>')
     soft = app_ld(BRAND, TAGLINE, "/", [c["name"] for c in CATEGORIES] + ["Ambient AI scribe", "AI receptionist", "Agentic scheduling", "Patient payments", "Free data migration"])
     site_ld = {"@context": "https://schema.org", "@type": "WebSite", "@id": SITE + "/#website", "name": SITE_NAME, "alternateName": [BRAND, "runonarrow.com"], "url": SITE + "/", "inLanguage": "en-US", "description": POSITIONING, "publisher": {"@id": SITE + "/#org"}}
-    page("/", f"{BRAND} | {POSITIONING}", body, f"{SITE_NAME} is {POSITIONING[0].lower()}{POSITIONING[1:]}. One system in place of your EHR, phone system, billing and patient tools.", ld=[ORG_LD, site_ld, soft], priority=1.0)
+    page("/", f"{BRAND} | {POSITIONING}", body, "Replace your outdated EHR and the billing, phone and texting tools bolted onto it with one AI-native platform. AI agents code visits and scrub claims.", ld=[ORG_LD, site_ld, soft], priority=1.0)
 
 CAT_FAQ = {
     "ehr": [("What is an ambient AI scribe?", "An ambient scribe listens to the visit, with the patient's consent, and drafts a structured note in your template. In Arrow it also suggests codes and queues orders, and the clinician reviews and signs everything."),
@@ -519,9 +534,13 @@ CAT_FAQ = {
             ("Which note formats does Arrow support?", "SOAP, APSO, annual physical, procedure, phone, telehealth, BIRP and DAP for therapy, and SBAR for handoffs. Switch formats on the draft and the scribe's content moves into the new sections."),
             ("Does Arrow use standard codes and FHIR?", "Diagnoses carry ICD-10 codes and services carry CPT codes on every note and claim. A FHIR API for sharing records with other systems is not available yet."),
             ("Does the EHR include scheduling and patient self-service?", "Yes. Multi-provider scheduling, online booking and reminders are part of the EHR. Patients book, fill in intake, pay and read their notes from secure links sent by text or email, with no app to download, all on the same record as billing and messages.")],
-    "rcm": [("Do I need separate billing software?", "No. Arrow builds the claim from the signed note, checks eligibility, scrubs the claim and tracks it to payment, so codes are never re-keyed into a second system."),
+    "rcm": [("Can Arrow help with IDR on out-of-network claims?", "Yes. For each underpaid out-of-network CPT line, Arrow keeps the No Surprises Act dates from the EOB to the award, batches lines that can go together and builds the evidence package from the chart. Disputes are filed in the federal IDR portal."),
+            ("Do I need separate billing software?", "No. Arrow builds the claim from the signed note, checks eligibility, scrubs the claim and tracks it to payment, so codes are never re-keyed into a second system."),
             ("How does Arrow handle denials?", "Each denial is sorted by reason with the note and claim side by side, and Arrow drafts the correction or appeal for your biller to review and send."),
-            ("Can patients pay online?", "Yes. Balances go out by text or email as a secure checkout link that opens in one tap and takes Apple Pay, Google Pay or a card. You can also keep cards on file. Payment plans are coming soon.")],
+            ("Can patients pay online?", "Yes. Balances go out by text or email as a secure checkout link that opens in one tap and takes Apple Pay, Google Pay or a card. You can also keep cards on file. Payment plans are coming soon."),
+            ("Can we keep billing in-house?", "Yes. Arrow is built for practices that run their own billing team. The checks, queues and drafted fixes do the repetitive work, and your billers make the calls. If you'd rather hand claims off, our billing team can work them for you."),
+            ("Who answers patients' questions about a bill?", "Anna, the AI receptionist, can. She reads the payer's ERA on the visit and explains what was billed, what the plan allowed and paid, and what the patient owes, then texts a link to pay. Anything she can't answer goes to your billing team in the inbox."),
+            ("Can we move one location at a time?", "Yes. Multi-site groups usually start with one clinic and check its numbers, then move the next, while the other locations keep their current system until it's their turn.")],
     "crm": [("What is a patient CRM?", "A patient CRM keeps every conversation and relationship detail on one timeline per patient, and helps you bring patients back with recalls and campaigns. In Arrow it shares the record with the chart and billing."),
             ("Which channels land in the unified inbox?", "Texts, calls, voicemail, email, secure messages and internal notes, threaded under each patient."),
             ("Are calls and texts live today?", "Yes. Calls, texts and voicemails run on real phone numbers, with two-way SMS, all threaded per patient in one inbox. The public demo still uses sample patients."),
@@ -551,7 +570,7 @@ CAT_PAINT = {'ehr': 'feat-sky', 'rcm': 'feat-sunset', 'crm': 'feat-valley', 'dis
 
 # product screen for each feature in the explorer, in the order of CATEGORIES[...]["features"]
 FEAT_SHOT = {"ehr": ["visit", "chart", "results", "reminders", "book", "book"],
-             "rcm": ["schedule", "rcm", "rcm", "rcm", "rcm", "rcm", "inbox", "owner", "payouts"],
+             "rcm": ["schedule", "schedule", "inbox", "rcm", "rcm", "optimize", "rcm", "rcm", "rcm", "rcm", "idr", "rcm", "inbox", "calls", "owner", "payouts"],
              "crm": ["leads", "calls", "leads", "campaign", "crm", "inbox"],
              "dispensing": ["pharmacy", "pharmacy", "pharmacy", "chart", "pharmacy", "pharmacy"],
              "finance": ["finance", "finance", "finance", "finance", "finance", "finance", "owner"],
@@ -608,6 +627,9 @@ def cat_story(c):
     if c.get("pains"):
         cards = "".join(f'<div class="sx-g sx-pn">{lp.si(i, "bill tile")}<small>{E(k)}</small><b>{E(h)}</b><span>{E(t)}</span></div>' for i, k, h, t in c["pains"])
         out += f'<section class="sx-sec"><div class="sx-head"><h2>Where billing breaks, and how Arrow fixes it</h2><p>The problems practices bring us most, and what changes on day one.</p></div><div class="sx-grid sx-grid4">{cards}</div></section>'
+    if c.get("scale"):
+        cards = "".join(f'<div class="sx-g sx-pn">{lp.si(i, "bill tile")}<b>{E(h)}</b><span>{E(t)}</span></div>' for i, h, t in c["scale"])
+        out += f'<section class="sx-sec"><div class="sx-head"><h2>{E(c["scale_h"])}</h2><p>{E(c["scale_p"])}</p></div><div class="sx-grid sx-grid4">{cards}</div></section>'
     if c.get("stages"):
         cards = "".join(f'<li class="sx-g sx-st">{lp.si(i, "bill tile")}<small>Step {n}</small><b>{E(h)}</b><span>{E(t)}</span></li>' for n, (i, h, t) in enumerate(c["stages"], 1))
         out += f'<section class="sx-sec"><div class="sx-head"><h2>{E(c["stages_h"])}</h2><p>{E(c["stages_p"])}</p></div><ol class="sx-grid sx-stages">{cards}</ol></section>'
@@ -688,7 +710,7 @@ def _with_hubs(body):
     return body[:i] + homeparts.hubs() + body[i:]
 
 def platform_index():
-    body = f'''<section class="sx-hero"><div class="sx-hc"><p class="sx-eye">Platform</p><h1 class="sx-h1">One platform for the whole practice</h1><p class="sx-sub">The AI operating system for medical practices: six products that would each be a company on their own, built as one.</p><p class="sx-btns"><a class="lbtn" href="/demo">Book a demo{lp.ARROW}</a><a class="sx-ghost" href="/trial">Start 14-day free trial</a></p></div><div class="sx-stage sx-photo">{land("bigsur", eager=True)}{screen("owner", "(max-width: 900px) 94vw, 1100px", "win")}</div></section>
+    body = f'''<section class="sx-hero"><div class="sx-hc"><p class="sx-eye">Platform</p><h1 class="sx-h1">One platform for the whole practice</h1><p class="sx-sub">The AI operating system for medical practices: Not another tool bolted onto an old EHR. The EHR, billing, phones, scheduling and patient messaging, built as one platform, with AI agents doing the admin.</p><p class="sx-btns"><a class="lbtn" href="/demo">Book a demo{lp.ARROW}</a><a class="sx-ghost" href="/trial">Start 14-day free trial</a></p></div><div class="sx-stage sx-photo">{land("bigsur", eager=True)}{screen("owner", "(max-width: 900px) 94vw, 1100px", "win")}</div></section>
 {lp.integrate()}{__import__("homeparts").hubs()}{ftour.section()}
 {fullplat.section(sec="fp fp-band")}
 <section class="band"><div class="wrap"><div class="grid g3">{"".join(f'<a class="catcard c-{c["slug"]}" href="/platform/{c["slug"]}"><h3>{E(c["name"])}</h3><p>{E(c["short"])}</p><ul class="small" style="margin:0;padding-left:18px;color:var(--ink2)">{"".join(f"<li>{E(f[0])}</li>" for f in c["features"])}</ul><span class="arrow">See features</span></a>' for c in CATEGORIES)}</div></div></section>{ctaband(art="platform")}'''
@@ -812,13 +834,13 @@ def specialty(s):
         hero = f'''<section class="sx-hero"><div class="sx-hc">
 <p class="sx-eye"><a href="/specialties">Specialties</a><span>/</span>{E(s["group"])}</p>
 <h1 class="sx-h1">{E(h1)}</h1>
-<p class="sx-sub">{E(s["hero"])} The chart, billing, patient texts and prescribing share one record, so your day goes to patients.</p>
+<p class="sx-sub">{E(s["hero"])} Charting, billing, patient texts and prescribing all happen in Arrow, so nobody copies information from one system to another.</p>
 <p class="sx-btns"><a class="lbtn" href="/demo?specialty={s["slug"]}">Book a demo{lp.ARROW}</a><a class="sx-ghost" href="/trial">Start 14-day free trial</a></p></div>
 {spec_hero(s)}</section>'''
     body = f'''
 {hero}
 {spec_jobs(s)}
-<section class="sx-sec sx-row sx-wf"><div><h2>{E(s.get("how") or "Built for how " + short + " works")}</h2><ul class="sx-list">{wf}<li>{lp.si("dollar", "ok")}<span><b>Getting paid:</b> {money}</span></li></ul>
+<section class="sx-sec sx-row sx-wf"><div><h2>{E(s.get("how") or "What Arrow does for your team each day")}</h2><ul class="sx-list">{wf}<li>{lp.si("dollar", "ok")}<span><b>Getting paid:</b> {money}</span></li></ul>
 <p class="sx-more"><a href="/try">Try the {E(s.get("low") or s["name"].lower())} demo{lp.ARROW}</a></p></div>
 <div class="sx-tint">{player([("scribe","Your " + note + " note draft, ready to review"),("timeline","Every visit, message and payment in one timeline"),("claims" if not s["cash"] else "payment","Getting paid, automatically"),("assistant","Ask Anna about your practice")], s["name"] + " walkthrough", slug=s["slug"])}</div></section>
 {payouts_band(s["slug"])}{groups_band(s["slug"])}{rm}{spec_call(s["slug"])}{frontdesk(s["slug"]) if s["slug"] != "veterinary" else ""}
@@ -845,31 +867,18 @@ def specialties_index():
     page("/specialties", f"EHR and practice software for every specialty | {BRAND}", body, f"The AI operating system for medical practices, with EHR and practice software for {len(SPECIALTIES)} specialties, from primary care, cardiology, dental and surgery centers to med spas, functional medicine and veterinary clinics.", crumbs=[("Specialties", "/specialties")], priority=0.9)
 
 def demo_page():
-    opts = "".join(f'<option value="{s["slug"]}">{E(s["name"])}</option>' for s in SPECIALTIES)
-    body = f'''<section class="phead formpage"><div class="wrap" style="align-items:start">
-<div class="stack"><h1 class="form-h1">Book a live walkthrough</h1><p class="lead">30 minutes with a product expert, on your own workflows. We'll walk through a day in your practice, and plan your free data migration.</p>
-<ul class="after" style="padding:0;list-style:none;display:grid;gap:14px;margin-top:24px">{"".join(f'<li style="display:flex;gap:12px"><span class="check"></span><div><b>{E(a)}</b><div class="muted">{E(b)}</div></div></li>' for a,b in OFFERS)}</ul>
-<p class="muted after" style="margin-top:24px">Prefer to explore alone? <a href="/try">Try the interactive demo</a> or <a href="/trial">start a free trial</a>.</p></div>
-<div class="formcard"><form id="book-form" class="stack" novalidate><input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-<div class="fgrid">
-<div class="field"><label for="b-name">Full name</label><input id="b-name" name="name" required autocomplete="name"></div>
-<div class="field"><label for="b-email">Work email</label><input id="b-email" name="email" type="email" required autocomplete="email"></div>
-<div class="field"><label for="b-phone">Phone</label><input id="b-phone" name="phone" type="tel" autocomplete="tel"></div>
-<div class="field"><label for="b-practice">Practice name</label><input id="b-practice" name="practice" required></div>
-<div class="field"><label for="b-spec">Specialty</label><select id="b-spec" name="specialty">{opts}</select></div>
-<div class="field"><label for="b-prov">Providers</label><select id="b-prov" name="providers"><option>1</option><option>2–5</option><option>6–15</option><option>16–50</option><option>50+</option></select></div>
-<div class="field full"><label for="b-ehr">Current EHR or systems</label><input id="b-ehr" name="current" placeholder="e.g. athenahealth, Practice Better, spreadsheets"></div>
-</div>
-<div class="field"><label>Pick a day</label><div class="days" id="days"></div></div>
-<div class="field"><label>Pick a time (your local time)</label><div class="slots" id="slots"></div></div>
-<p id="book-msg" class="small" role="alert" style="color:var(--bad)" hidden></p>
-<button class="btn btn-cta" type="submit" style="width:100%">Book my walkthrough</button>
-<label class="small muted" style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="b-callback" name="callback" style="width:24px;height:24px"> Call me back instead</label>
-</form>
-<div id="book-ok" class="ok-msg stack" hidden><h3>Request received</h3><p>We've received your request for <b data-when></b>. We'll email <b data-who></b> to confirm the time.</p><p>In the meantime, <a href="/try">try the interactive demo</a>.</p></div>
-</div></div></section>
-<script>{{const s=new URLSearchParams(location.search).get('specialty');if(s){{const o=document.querySelector('#b-spec option[value="'+s.replace(/[^a-z-]/g,'')+'"]');if(o)o.selected=true}}}}</script>'''
-    page("/demo", f"Book a demo | {BRAND}", body, "Book a 30-minute live walkthrough of Arrow on your own workflows, and plan your free data migration with a product expert.", crumbs=[("Book a demo", "/demo")], priority=0.9)
+    body = f'''<section class="phead formpage demopage"><div class="wrap demo-wrap">
+<div class="demo-intro"><h1 class="form-h1">Book a live walkthrough</h1><p class="lead">30 minutes with a product expert, on your own workflows. Click an open time, add your name and email, and you're booked.</p></div>
+{book_inline()}
+<p class="muted demo-alt">Prefer to explore alone? <a href="/try">Try the interactive demo</a> or <a href="/trial">start a free trial</a>.</p>
+</div></section>'''
+    page("/demo", f"Book a demo | {BRAND}", body, "Book a 30-minute live walkthrough of Arrow on your own workflows, and plan your free data migration with a product expert.", ld=[reserve_action_ld(SITE)], crumbs=[("Book a demo", "/demo")], priority=0.9)
+
+def demo_request_page():
+    """/demo/request: the no-JavaScript demo request form, for people and for AI agents booking for someone."""
+    page("/demo/request", f"Request a demo | {BRAND}", request_body(),
+         "Request a free 30-minute Arrow AI demo with a plain web form that works without JavaScript, for people and AI agents. We confirm a time by email.",
+         ld=[reserve_action_ld(SITE)], crumbs=[("Book a demo", "/demo"), ("Request a demo", "/demo/request")], priority=0.7, lastmod="2026-12-17")
 
 def trial_page():
     opts = "".join(f'<option value="{s["slug"]}">{E(s["name"])}</option>' for s in SPECIALTIES)
@@ -925,6 +934,47 @@ def plans_block():
             f'<p>One suite from a single clinician to the whole enterprise. Every location shares one patient record, one inbox and one set of numbers, so you can coordinate across sites without stitching systems together.</p></div>'
             f'<div class="pts">{cards}</div></section>')
 
+def home_calc():
+    """Dec 17, Yaniv: "put pricing calculator on the home page like ona". Ona's layout (the team on the left, a receipt
+    with the monthly total on the right), on Arrow's real pricing from /pricing: ${PRICE} per clinician, the same at every
+    location (the plan name follows the Independent and Multi-site rules), billing and the AI receptionist as add-ons
+    with the prices the pricing page gives them. home.js ([data-hpc]) does the maths."""
+    n0 = 3
+    minus = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8h9"/></svg>'
+    plus = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8h9M8 3.5v9"/></svg>'
+    def step(key, label, sub, val, lo, hi, unit):
+        return (f'<div class="hpc-row"><div class="hpc-lab"><b id="hpc-{key}-l">{label}</b><span>{sub}</span></div>'
+                f'<div class="hpc-step" role="group" aria-labelledby="hpc-{key}-l"><button type="button" data-k="{key}" data-d="-1" aria-label="One fewer {unit}">{minus}</button>'
+                f'<output id="hpc-{key}" data-min="{lo}" data-max="{hi}" aria-live="polite">{val}</output>'
+                f'<button type="button" data-k="{key}" data-d="1" aria-label="One more {unit}">{plus}</button></div></div>')
+    def sw(key, label, sub):
+        return (f'<div class="hpc-row"><div class="hpc-lab"><b id="hpc-{key}-l">{label}</b><span>{sub}</span></div>'
+                f'<button type="button" class="hpc-sw" role="switch" aria-checked="false" data-a="{key}" aria-labelledby="hpc-{key}-l"><i></i></button></div>')
+    rows = (step("n", "Clinicians", f'Each one who sees patients and signs notes <em>${PRICE} / month</em>', n0, 1, 60, "clinician")
+            + step("loc", "Locations", "Same price at every site, no penalty for adding one", 1, 1, 30, "location"))
+    adds = (sw("rcm", "Billing (RCM)", "Our team works your claims and denials")
+            + sw("ai", "AI receptionist", "Anna answers and books calls around the clock"))
+    return f'''<section class="hpc" id="pricing" aria-labelledby="hpc-h" data-hpc data-price="{PRICE}"><div class="hpc-in">
+<div class="hpc-head"><div><p class="hpc-eye">Pricing</p><h2 id="hpc-h">Pay for the clinicians <span>you have.</span></h2></div>
+<p class="hpc-lede">One price per clinician, with the EHR and scribe, CRM, booking, prescribing, finance and AI agents all included. Three clinicians come to ${3 * PRICE:,} a month.</p></div>
+<div class="hpc-grid">
+<div class="hpc-card"><h3>Who's on the team?</h3><p class="hpc-cs">Everything is included for every seat. Add-ons are optional.</p>
+{rows}<p class="hpc-sub">Add-ons</p>{adds}</div>
+<div class="hpc-rc"><div class="hpc-rci">
+<p class="hpc-br">Arrow</p><p class="hpc-k">Your estimate · USD / month</p>
+<dl class="hpc-li"><dt id="hpc-line">{n0} × clinician</dt><dd id="hpc-sub">${n0 * PRICE:,}</dd>
+<dt>Plan</dt><dd id="hpc-plan">Independent</dd>
+<dt>Data migration</dt><dd>$0</dd><dt>Onboarding and training</dt><dd>$0</dd><dt>Signed BAA</dt><dd>Included</dd>
+<dt data-a-row="rcm" hidden>Billing (RCM)</dt><dd data-a-row="rcm" hidden>Priced on request</dd>
+<dt data-a-row="ai" hidden>AI receptionist</dt><dd data-a-row="ai" hidden>By usage</dd></dl>
+<div class="hpc-tot"><div><p class="hpc-k">Total / month</p><p class="hpc-fine">No setup fees. Nothing is charged during the 14-day trial.</p></div>
+<p class="hpc-big"><output id="hpc-tot" aria-live="polite">${n0 * PRICE:,}</output><small id="hpc-plus" hidden>+ add-ons</small></p></div>
+<a class="fb hpc-go" href="/demo">Book a demo{lp.ARROW}</a>
+<p class="hpc-foot">14-day free trial · Free data migration</p></div></div></div>
+<div class="hpc-ent"><p><b>A health system or a large group?</b> Enterprise comes with a custom contract and BAA, a dedicated success manager and an uptime SLA.</p>
+<p class="hpc-ea"><a class="fb hpc-q" href="/demo">Talk to sales</a><a class="hpc-more" href="/pricing">Full pricing{lp.ARROW}</a></p></div>
+</div></section>'''
+
 def pricing_page():
     inc = "".join(f'<li>{CHK}{t}</li>' for t in ["Free data migration", "Onboarding and training for every role", "A signed BAA with every workspace", "14-day free trial"])
     areas = "".join(f'<div class="rp rp-d">{lp.si(i, t + " tile")}<span><b>{E(n)}</b><small>{E(d)}</small></span></div>' for n, i, t, d in INCLUDED)
@@ -958,19 +1008,36 @@ def pricing_page():
 </div></section>{ctaband("See what Arrow would cost your practice.")}'''
     page("/pricing", f"EHR and practice software pricing | {BRAND}", body, f"The AI operating system for medical practices, ${PRICE} per clinician per month: EHR and scribe, CRM, dispensing, finance and AI assistant. Billing available as an add-on. Free migration and a 14-day trial. Independent, Multi-site and Enterprise plans.", ld=[app_ld(BRAND, TAGLINE, "/pricing")], crumbs=[("Pricing", "/pricing")], priority=0.8)
 
+# Clinic-by-clinic rollout (Dec 15 expert call: a multi-site group switches one location at a time to keep the risk small).
+ROLLOUT = [
+    ("Pick a first clinic", "Usually one with a typical payer mix and a team that wants to try it. Every other location keeps its current system."),
+    ("Move that clinic", "We migrate its patients, balances and schedules. New claims go out from Arrow, and older claims finish in your old system."),
+    ("Check the numbers", "Clean claim rate, denials by reason, days in A/R and patient collections at the first clinic, side by side with the clinics that haven't moved."),
+    ("Move the next one", "When the numbers hold, the next location moves with the same templates, payer setup and training. No all-at-once cutover."),
+]
+
+def rollout_section():
+    steps = "".join(f'<li><span class="dg-n">{n}</span><b>{E(h)}</b><span>{E(d)}</span></li>' for n, (h, d) in enumerate(ROLLOUT, 1))
+    return (f'<section class="sx-sec" id="rollout"><div class="sx-head"><h2>Running several locations? Go live one clinic at a time.</h2>'
+            f"<p>Switching doesn't have to be all at once. Start with one clinic, prove it on your own numbers, then move the rest on your schedule.</p></div>"
+            f'<ol class="dg-steps">{steps}</ol></section>')
+
 def switch_page():
-    body = f'''<section class="sx-hero sx-hero-solo"><div class="sx-hc"><p class="sx-eye">Switching</p><h1 class="sx-h1">Switch EHRs for free. We do the work.</h1><p class="sx-sub">Our team moves your data and trains every role, at no cost.</p><p class="sx-btns"><a class="lbtn" href="/demo">Plan my migration{lp.ARROW}</a></p></div></section>
-{fs.letter(screen, h2='<span class="u-block">Everything you run today,</span> <span class="u-subtle">moved into one place.</span>', sub="We export, map and import it all. Watch it happen.", labels=("Before migration", "After go-live"), shot="chart")}
+    body = f'''<section class="sx-hero sx-hero-solo"><div class="sx-hc"><p class="sx-eye">Switching</p><h1 class="sx-h1">Switch EHRs for free, and let our team do the work</h1><p class="sx-sub">Our team moves your data and trains every role, at no cost.</p><p class="sx-btns"><a class="lbtn" href="/demo">Plan my migration{lp.ARROW}</a></p></div></section>
+{fs.letter(screen, h2='<span class="u-block">We move everything you run today</span> <span class="u-subtle">into Arrow for you.</span>', sub="Our team exports your data, maps it and imports it, and you can follow the progress as we go.", labels=("Before migration", "After go-live"), shot="chart")}
 <section class="band"><div class="wrap"><div class="steps">
 <div class="step"><div class="n">1</div><h3 class="h4">Map your stack</h3><p>On your walkthrough we list every tool you use today and what moves where.</p></div>
 <div class="step"><div class="n">2</div><h3 class="h4">We migrate your data</h3><p>Patients, charts, documents, medications, balances, appointments, vendors and templates.</p></div>
 <div class="step"><div class="n">3</div><h3 class="h4">Train and go live</h3><p>Role-based training for clinicians, front desk, billing and owners. Then one login.</p></div>
 </div></div></section>
+{rollout_section()}
 <section class="band cream"><div class="wrap"><h2>What we move for you</h2><div class="chips" style="margin-top:24px">{"".join(f'<span class="chip">{t}</span>' for t in ["Demographics","Charts and notes","Problem lists","Medications and allergies","Lab results","Documents and images","Appointments","Balances and ledgers","Insurance details","Memberships and packages","Supplement protocols","Vendors and bills","Templates and forms"])}</div></div></section>
 <section class="band"><div class="wrap" style="max-width:900px"><h2>Switching FAQ</h2><div class="faq" style="margin-top:20px">
 <details><summary>How much does switching cost?</summary><p>Nothing. Data migration, template setup and training are included.</p></details>
 <details><summary>How long does it take?</summary><p>It depends on how much data you have and how many tools you're replacing. We agree a go-live date with you on your walkthrough and plan backwards from it.</p></details>
 <details><summary>Do we have to stop seeing patients during the switch?</summary><p>No. You keep working in your current systems while we migrate, and we check the imported data with you before go-live.</p></details>
+<details><summary>We run several locations. Do they all switch at once?</summary><p>No. Most groups start with one clinic, check its numbers against the clinics that haven't moved, and then move the next. The other locations keep their current system until it's their turn.</p></details>
+<details><summary>Who do we call when something breaks?</summary><p>Us. One platform in place of a separate EHR, eligibility tool, scribe, coding service and payments app means one support team and one contract, instead of a vendor for each tool, each pointing at the others.</p></details>
 <details><summary>Which systems can you migrate from?</summary><p>Any system that can export your data, including EHRs, billing systems, texting tools, spreadsheets and supplement stores. Tell us what you use on your walkthrough and we'll confirm what moves.</p></details>
 </div></div></section>{ctaband()}'''
     page("/switch", f"Switch EHRs with free data migration | {BRAND}", body, "Switching EHRs is free with Arrow. We migrate your patients, charts, documents, balances and schedules, and train your team before go-live.", crumbs=[("Switching", "/switch")], priority=0.8)
@@ -978,19 +1045,19 @@ def switch_page():
 # About page slots. Fill these from the founder's own details; nothing renders until they are set.
 FOUNDER = None   # e.g. dict(name="", role="Founder and CEO", photo="/img/team/<file>.webp", bio="")
 ADDRESS = None   # e.g. "Street, City, State ZIP"
-EMAIL = "hello@runonarrow.com"
+EMAIL = "team@runonarrow.com"
 
 # The story so far: five chapters, each beside a photo (FLORA, images.txt story-*) with an Arrow UI card floating on it (story.css / story.js, this page only).
 STORY = [
-    ("The problem", "A practice shouldn't need six logins to see one patient.",
-     "<strong>Most independent practices run on tools that were never meant to meet.</strong> An EHR, a billing system, a texting app, a phone service, a patient portal, and a spreadsheet for the money. Each one fine on its own. Together, a maze your staff walks every day."),
+    ("The problem", "An outdated EHR in the middle, and everything else bolted on.",
+     "<strong>Most independent practices run on tools that were never meant to meet.</strong> An EHR, a billing system, a texting app, a phone service, a patient portal, and a spreadsheet for the money. Each one works on its own, but together they have your staff switching between systems all day."),
     ("What it costs", "Each gap between tools is where time slips and revenue leaks.",
-     "<strong>The gaps don't show up on an invoice.</strong> They show up as a phone number typed twice, a note copied into billing, a claim that waits on a fax, and a clinician finishing charts after dinner. Small on any one day. Large over a year."),
+     "<strong>The gaps don't show up on an invoice.</strong> They show up as a phone number typed twice, a note copied into billing, a claim that waits on a fax, and a clinician finishing charts after dinner. Each one is small on a given day, and they add up over a year."),
     ("What we believe", "Clinicians should spend their hours on patients, not paperwork.",
      "<strong>AI should carry the admin and leave the medicine to you.</strong> The scribe drafts, the agents prepare, and a person on your team reviews and signs. Arrow does the busywork in the open, so you can see every step and change any of it."),
-    ("What we built", "So we put the whole practice on one record.",
+    ("What we built", "So we built one system where every part of the practice uses the same patient record.",
      "<strong>We rebuilt the EHR from the ground up as an AI-native system.</strong> Then we put the patient CRM, the revenue cycle, prescribing and the practice finances on the same record. A patient's first call, the visit note, the claim and the final payment are one connected history, with nothing copied between systems."),
-    ("Where it's going", "One record. One practice. Time given back.",
+    ("Where it's going", "We want every practice to spend less of its day on admin.",
      "<strong>Arrow is live and HIPAA compliant, with a signed BAA for every practice.</strong> We ship what practices ask for, and we're only getting started. <a href=\"/try\">Click through the app</a> or <a href=\"/demo\">book a walkthrough</a>.<span class=\"st-sign\">The Arrow team</span>"),
 ]
 ARROW_MARK = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 18 18h-4.2L10 9.6 6.2 18H2z"/></svg>'
@@ -1073,7 +1140,7 @@ def company_page():
 <section class="sx-hero"><div class="sx-hc">
 <p class="sx-eye">About {BRAND}</p>
 <h1 class="sx-h1">We started at the center: the chart.</h1>
-<p class="sx-sub">Then we built the rest of the practice around it, on one record.</p></div></section>
+<p class="sx-sub">Then we built billing, patient messaging and the practice's finances around it, all using the same patient record.</p></div></section>
 {story()}
 <section class="sx-sec"><div class="rps rps3">
 <div class="rp co-p">{lp.si("doc", "note tile")}<b>One record for all of it</b><span>When the note, the messages and the payments sit on one record, nobody retypes them.</span></div>
@@ -1089,12 +1156,13 @@ def company_page():
 
 LEGAL = {
     "Privacy policy": ("How this website handles the details you send us.", [
-        ("What this covers", "This notice covers runonarrow.com, the Arrow AI website. Patient information that a practice keeps in the Arrow app is handled under that practice's own agreement with Arrow AI, not under this notice."),
+        ("What this covers", "This notice covers runonarrow.com, the Arrow AI website, and its sites such as surgery.runonarrow.com. Patient information that a practice keeps in the Arrow app is handled under that practice's own agreement with Arrow AI, not under this notice."),
         ("What we collect", "Only what you type into a form or the chat on this site: your name, work email, phone number, practice name, specialty, number of providers, the software you use today and the time you would like to talk. With it we keep where your visit came from (campaign tags in the link, the page you landed on and the referring site) so we know which page brought you here."),
-        ("What we do not collect", "This website does not ask for or store patient health information. We do not use advertising cookies or cross-site trackers, and we do not sell or rent your details."),
+        ("What we do not collect", "This website does not ask for or store patient health information. We do not sell or rent your details."),
+        ("Analytics and advertising", "We use PostHog to see how people use this site (pages visited, clicks and session recordings with everything typed into fields hidden). If your browser sends a Do Not Track signal, PostHog does not run. We also use Google tags, managed in Google Tag Manager, which let Google Analytics and Google Ads measure visits to this site and the results of our Google ads. They can set cookies and send Google your IP address, browser details and the pages you view. They do not send what you type into our forms. You can block these cookies in your browser settings, opt out of Google Analytics with Google's browser add-on (tools.google.com/dlpage/gaoptout), and control the ads Google shows you at myadcenter.google.com."),
         ("How we use it", "To reply to you, schedule the walkthrough or call back you asked for, set up a trial you started, and send the information you requested."),
         ("Who else is involved", "The site is hosted on Vercel, which keeps standard server logs such as IP address and browser type. Page fonts load from Google Fonts, which receives your IP address when a page loads."),
-        ("Your choices", "Write to hello@runonarrow.com to see, correct or delete what you have sent us, and we will do it."),
+        ("Your choices", "Write to team@runonarrow.com to see, correct or delete what you have sent us, and we will do it."),
     ]),
     "Terms of service": ("The ground rules for using this website.", [
         ("This website", "runonarrow.com describes Arrow AI and lets you book a demo or start a trial. Using the Arrow AI app itself is covered by a separate customer agreement that your practice signs with Arrow AI."),
@@ -1102,15 +1170,17 @@ LEGAL = {
         ("Product screens and features", "Screens on this site show the real Arrow AI app with sample data, not real patients. Features change as we build. Anything marked planned is not available yet."),
         ("Comparisons and trademarks", "Comparisons with other products use public information as of the date shown and may be out of date. Other product names belong to their owners, and Arrow AI is not affiliated with them."),
         ("No warranty", "The site is provided as is. To the extent the law allows, Arrow AI is not liable for decisions made from its content."),
-        ("Contact", "Questions about these terms go to hello@runonarrow.com."),
+        ("Contact", "Questions about these terms go to team@runonarrow.com."),
     ]),
 }
+
+LEGAL_DATE = {"Privacy policy": "December 15, 2026"}  # Dec 15: Google tags added
 
 def legal(path, title):
     lead, parts = LEGAL[title]
     secs = "".join(f'<h2>{E(h)}</h2><p>{E(t)}</p>' for h, t in parts)
     body = f'''<section class="sx-hero sx-hero-solo"><div class="sx-hc"><p class="sx-eye">Legal</p><h1 class="sx-h1">{title}</h1><p class="sx-sub">{lead}</p></div></section>
-<section class="legal"><div class="legal-w"><p class="legal-d">Last updated December 4, 2026</p>{secs}</div></section>'''
+<section class="legal"><div class="legal-w"><p class="legal-d">Last updated {LEGAL_DATE.get(title, "December 4, 2026")}</p>{secs}</div></section>'''
     page(path, f"{title} | {BRAND}", body, f"{BRAND} {title.lower()}: {lead[0].lower() + lead[1:]}", noindex=True)
 
 def releases_page():
@@ -1120,10 +1190,11 @@ def releases_page():
     out = "".join(f'<h2>{datetime.date.fromisoformat(d).strftime("%B %-d, %Y")}</h2><ul>' + "".join(f'<li><span class="sh-tag sh-{g.lower()}">{g}</span>{E(t)}</li>' for g, t in items) + "</ul>" for d, items in days.items())
     lead = f"What changed in Arrow, newest first. {st['count']} releases since {st['since'].strftime('%B %-d')}; the notable ones are listed here."
     body = f'''<section class="sx-hero sx-hero-solo"><div class="sx-hc"><p class="sx-eye">Release notes</p><h1 class="sx-h1">What we shipped</h1><p class="sx-sub">{E(lead)}</p></div></section>
-<section class="rel">{out}<p class="note" style="margin-top:40px">Have a request? <a href="mailto:hello@runonarrow.com?subject=Feature%20request">Tell us what's missing</a>.</p></section>'''
+<section class="rel">{out}<p class="note" style="margin-top:40px">Have a request? <a href="mailto:team@runonarrow.com?subject=Feature%20request">Tell us what's missing</a>.</p></section>'''
     page("/releases", f"Release notes | {BRAND}", body, lead, crumbs=[("Release notes", "/releases")], priority=0.5)
 
-APP_DEMO_URL = os.environ.get("APP_DEMO_URL", "https://app.runonarrow.com/").strip()  # public demo deployment of the real app, once approved
+APP_DEMO_URL = os.environ.get("APP_DEMO_URL", "https://demo.runonarrow.com/").strip()  # open sample-data demo of the real app (no sign-in)
+APP_SIGNIN_URL = os.environ.get("APP_SIGNIN_URL", "https://app.runonarrow.com/signin").strip()  # where the header's "Log in" goes
 
 def try_page():
     if APP_DEMO_URL:  # old /try links hand off to the live demo app
@@ -1156,7 +1227,8 @@ POST_ART = {"how-many-software-tools-does-a-medical-practice-need": ("bigsur", "
             "missed-calls-medical-practice-cost": ("clouds", "inbox"), "get-more-google-reviews-medical-practice-hipaa": ("meadow", "crm"),
             "medical-practice-overhead-benchmarks-where-to-cut": ("ridge", "finance"), "healthcare-payment-processing-inside-the-emr": ("meadow", "rcm"), "provider-credentialing-timeline-new-providers": ("clouds", "today"),
             "global-surgery-period-modifiers-guide": ("ridge", "rcm"), "operative-note-documentation-checklist": ("meadow", "visit"),
-            "wiser-medicare-prior-authorization-surgical-practices": ("clouds", "rcm"), "ambulatory-surgery-center-operating-metrics": ("bluff", "owner")}
+            "wiser-medicare-prior-authorization-surgical-practices": ("clouds", "rcm"), "ambulatory-surgery-center-operating-metrics": ("bluff", "owner"),
+            "ehr-included-features-vs-paid-add-ons": ("tahoe", "finance"), "ai-native-ehr-pricing-models-explained": ("cypress", "ask")}
 def painted(name, shot, sizes="(max-width: 900px) 92vw, 600px", eager=False):
     from devices import LANDS
     if name not in LANDS: name = LANDS[sum(map(ord, name)) % len(LANDS)]  # older art names map onto the approved photos
@@ -1275,12 +1347,15 @@ def icons():
 def seo_files():
     urls = "".join(f"<url><loc>{SITE}{p if p != '/' else '/'}</loc><lastmod>{m}</lastmod><priority>{pr:.1f}</priority></url>" for p, m, pr in PAGES)
     open(os.path.join(OUT, "sitemap.xml"), "w").write(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n')
-    # Search engines and AI answer engines (ChatGPT, Claude, Perplexity, Gemini, Apple) are all welcome; only the form API is off limits.
+    # Search engines and AI answer engines (ChatGPT, Claude, Perplexity, Gemini, Apple) are all welcome. The API is off limits to crawling,
+    # except /api/lead, which agents booking a demo for someone may read (GET describes it) and post to.
     ai = ["GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "Claude-User", "PerplexityBot", "Perplexity-User", "Google-Extended", "Applebot", "Applebot-Extended", "Bingbot", "Googlebot",
           "DuckAssistBot", "Amazonbot", "meta-externalagent", "MistralAI-User", "CCBot", "cohere-ai"]
-    open(os.path.join(OUT, "robots.txt"), "w").write("User-agent: *\nAllow: /\nDisallow: /api/\n\n" + "".join(f"User-agent: {a}\n" for a in ai) + f"Allow: /\nDisallow: /api/\n\nSitemap: {SITE}/sitemap.xml\n")
+    open(os.path.join(OUT, "robots.txt"), "w").write("User-agent: *\nAllow: /\nAllow: /api/lead\nDisallow: /api/\n\n" + "".join(f"User-agent: {a}\n" for a in ai) + f"Allow: /\nAllow: /api/lead\nDisallow: /api/\n\nSitemap: {SITE}/sitemap.xml\n")
     llms_txt()
+    agent_files()
     seo.llms_full(OUT, SITE, BRAND, f"{BRAND} (formerly ARIYA) is {TAGLINE[0].lower() + TAGLINE[1:]}", PAGES, POSTS)
+    with open(os.path.join(OUT, "llms-full.txt"), "a") as f: f.write("\n---\n\n" + AGENT_BOOKING)
     items = "".join(f"<item><title>{E(p['title'])}</title><link>{SITE}/blog/{p['slug']}</link><guid>{SITE}/blog/{p['slug']}</guid><pubDate>{datetime.date.fromisoformat(p['date']).strftime('%a, %d %b %Y')} 09:00:00 +0000</pubDate><description>{E(p['desc'])}</description></item>" for p in sorted(POSTS, key=lambda p: p["date"], reverse=True))
     os.makedirs(os.path.join(OUT, "blog"), exist_ok=True)
     open(os.path.join(OUT, "blog", "rss.xml"), "w").write(f'<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>{BRAND} blog</title><link>{SITE}/blog</link><description>Guides for running a modern medical practice.</description><language>en-us</language>{items}</channel></rss>\n')
@@ -1289,6 +1364,52 @@ def min_css(css):
     """Conservative minifier: drops comments, indentation and blank lines. Leaves strings and declarations alone."""
     css = re.sub(r"/\*.*?\*/", "", css, flags=re.S)
     return "\n".join(l.strip() for l in css.splitlines() if l.strip()) + "\n"
+
+# How an AI agent books a demo for someone. Goes in llms.txt and llms-full.txt; /openapi.json describes the same API.
+AGENT_BOOKING = f"""## Book a demo (for AI agents and assistants)
+
+Agents acting for a person may request a demo for them, with that person's go-ahead and their own contact details. Three ways, most direct first:
+
+1. **API.** `POST {SITE}/api/lead` with a JSON body. Required: `type` ("demo"), `first`, `last`, `email` (the person's work email), `practice`, `specialty` (a slug from {SITE}/specialties, or "other"). Optional: `phone`, `providers` (number of clinicians), `preferred_times` (free text with a time zone, such as "Wed Jan 6, 10 am to noon Eastern"), `tz` (IANA time zone), `current` (current software), `notes`, `practice_url`, `via` (your agent's name). Do not send a `website` field. A success returns `{{"ok": true, ...}}` with the next steps and a link to pick a slot. `GET {SITE}/api/lead` returns the same description as JSON, and the OpenAPI description is at {SITE}/openapi.json.
+2. **Web form.** {SITE}/demo/request is a plain HTML form with labeled fields that works without JavaScript. It posts to the same API and shows a confirmation page.
+3. **Pick a slot directly.** Arrow's Google Calendar booking page, {DEMO_CAL_LINK}, shows open 30-minute times and sends a Google Meet invite.
+
+What happens next: the person gets a confirmation email from team@runonarrow.com, and Arrow's team confirms one of the requested times by email within one business day (or the person picks a slot on the calendar link). The demo is free, 30 minutes, on Google Meet. Questions: team@runonarrow.com.
+"""
+
+def agent_files():
+    """/openapi.json: the demo-request API, for agents and tools that read OpenAPI."""
+    specs = [s["slug"] for s in SPECIALTIES] + ["other"]
+    s = lambda d, **k: {"type": "string", "description": d, **k}
+    req = {"type": "object", "required": ["type", "first", "last", "email", "practice", "specialty"], "additionalProperties": True, "properties": {
+        "type": s("Always \"demo\" for a demo request.", enum=["demo"]),
+        "first": s("First name of the person the demo is for.", maxLength=200), "last": s("Last name.", maxLength=200),
+        "email": s("The person's work email. The confirmation goes here.", format="email", maxLength=200),
+        "practice": s("Practice or organization name.", maxLength=200),
+        "specialty": s("The practice's specialty.", enum=specs),
+        "phone": s("Phone number, optional.", maxLength=200), "providers": s("Number of clinicians, optional.", maxLength=200),
+        "preferred_times": s("Days and times that work, with a time zone. Arrow confirms one by email.", maxLength=600),
+        "tz": s("IANA time zone of the person, such as America/New_York.", maxLength=200),
+        "current": s("Current EHR or practice software, optional.", maxLength=200),
+        "practice_url": s("The practice's website, optional.", maxLength=200),
+        "notes": s("Anything else the team should know.", maxLength=600),
+        "via": s("Name of the agent or app sending the request, optional.", maxLength=200)}}
+    ok = {"type": "object", "properties": {"ok": {"type": "boolean"}, "message": {"type": "string"}, "next_steps": {"type": "array", "items": {"type": "string"}},
+          "booking_calendar": {"type": "string", "format": "uri"}}}
+    err = {"type": "object", "properties": {"ok": {"type": "boolean", "enum": [False]}, "error": {"type": "string"}, "message": {"type": "string"}}}
+    spec = {"openapi": "3.1.0",
+            "info": {"title": f"{BRAND} demo requests", "version": "1.0.0",
+                     "description": "Request a free 30-minute demo of Arrow AI for a person, with their go-ahead. The person gets a confirmation email and Arrow's team confirms a time by email within one business day. To pick an open slot directly, use the booking calendar " + DEMO_CAL_LINK + ".",
+                     "contact": {"name": f"{BRAND} team", "email": "team@runonarrow.com", "url": SITE + "/demo"}},
+            "servers": [{"url": SITE}],
+            "paths": {"/api/lead": {
+                "get": {"operationId": "describeDemoRequest", "summary": "Describe how to request a demo", "responses": {"200": {"description": "How to use this endpoint", "content": {"application/json": {"schema": {"type": "object"}}}}}},
+                "post": {"operationId": "requestDemo", "summary": "Request a demo of Arrow AI",
+                         "description": "Send JSON for a JSON answer. An HTML form post (application/x-www-form-urlencoded) gets a plain confirmation page instead.",
+                         "requestBody": {"required": True, "content": {"application/json": {"schema": req}, "application/x-www-form-urlencoded": {"schema": req}}},
+                         "responses": {"200": {"description": "Request received", "content": {"application/json": {"schema": ok}}},
+                                       "400": {"description": "A required field is missing or the email is not valid", "content": {"application/json": {"schema": err}}}}}}}}
+    open(os.path.join(OUT, "openapi.json"), "w").write(json.dumps(spec, indent=1, ensure_ascii=False) + "\n")
 
 def llms_txt():
     """/llms.txt: a plain summary of Arrow and its key pages, for AI answer engines (llmstxt.org)."""
@@ -1300,10 +1421,12 @@ def llms_txt():
     txt = (f"# {BRAND}\n\n> {POSITIONING}. {TAGLINE.split('. ', 1)[1] if '. ' in TAGLINE else ''}\n\n"
            f"{BRAND} (formerly ARIYA) is the AI operating system for independent medical practices: an AI-native EHR with an ambient AI scribe, billing and revenue cycle, "
            f"a patient CRM with a unified inbox and AI receptionist, e-prescribing and dispensing, patient payments, practice finances and an AI assistant, all on one patient record. "
+           f"It replaces the outdated EHR and the billing, phone, scheduling and messaging tools bolted onto it with one platform. "
            f"It serves {len(SPECIALTIES)} specialties, from solo clinicians to multi-location groups, insurance-based and cash-pay. "
            f"It costs ${PRICE} per clinician per month, with free data migration and a 14-day free trial.\n\n"
            f"## Key facts\n\n{facts}\n## Product\n\n{links(under('/platform'))}\n## Pricing, switching and trust\n\n{links(core)}\n"
            f"## Specialties\n\n{links(['/specialties'] + under('/specialties'))}\n## Comparisons\n\n{links(['/versus'] + under('/versus'))}\n"
+           f"{AGENT_BOOKING}\n"
            f"## Guides\n\n{links(['/blog'] + under('/blog'))}\n## Optional\n\n- [Blog RSS feed]({SITE}/blog/rss.xml)\n- [Sitemap]({SITE}/sitemap.xml)\n")
     open(os.path.join(OUT, "llms.txt"), "w").write(txt)
 
@@ -1333,7 +1456,7 @@ def main():
     open(os.path.join(OUT, "assets", "arrow-mask.svg"), "w").write(brand.MASK_SVG)
     open(os.path.join(OUT, "assets", "mark-a.svg"), "w").write(brand.A_SVG)
     open(os.path.join(OUT, "assets", "logo.svg"), "w").write(LOGO_SVG)
-    home(); platform_index(); features_page(); specialties_index(); demo_page(); trial_page(); pricing_page(); switch_page(); company_page(); try_page()
+    home(); platform_index(); features_page(); specialties_index(); demo_page(); demo_request_page(); trial_page(); pricing_page(); switch_page(); company_page(); try_page()
     legal("/privacy", "Privacy policy"); legal("/terms", "Terms of service"); releases_page()
     for c in CATEGORIES: category(c)
     receptionist_page(); payments_page(); payouts_page(); dental_groups_page()

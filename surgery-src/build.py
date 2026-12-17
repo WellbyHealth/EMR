@@ -19,7 +19,9 @@ import devices
 from devices import KIND, ALT, SHOTS_V, land
 from brand import logo_html, word_svg
 from book import book_modal
+from request_form import request_form
 import calls, lp
+from gtag import GTAG
 from homeparts import film
 
 E = html.escape
@@ -93,7 +95,7 @@ def hero():
     phones = "".join(phone(f, a, j) for j, (_, _, f, a) in enumerate(flat))
     return f"""<section class="hq" data-hq><div class="hq-w">
 <div class="hq-top"><div class="hq-main"><p class="hq-cat">Arrow for Surgery</p><h1 class="hq-h1">The AI-native operating system<br class="hq-br"> for surgical practices and ASCs</h1></div>
-<div class="hq-side"><p class="hq-sub"><b class="hq-lead">Run more cases with the same staff, and collect every dollar.</b> One platform for the clinic and the surgery center: the EHR, scheduling, billing and collections, the front desk and payouts, built AI-first. You stay independent, with no network to join.</p>
+<div class="hq-side"><p class="hq-sub"><b class="hq-lead">Run more cases with the staff you have, and collect what each case is owed.</b> One AI-first platform for the clinic and the surgery center, in place of your old EHR and everything bolted onto it.</p>
 <p class="hq-btn"><a class="fb fb-blue" href="/demo">Book a demo{ARROW}</a></p></div></div></div>
 <div class="hq-stage" data-hm style="--n:{len(flat)}"><div class="hm">
 <div class="hm-side"><ol class="hm-groups" aria-label="Arrow for surgery">{"".join(groups)}</ol></div>
@@ -120,13 +122,91 @@ def mobile_tour():
             f'<ol class="sg-mt-row" aria-label="Arrow for Surgery, screen by screen" tabindex="0">{cards}</ol></div>')
 
 
+# ------------------------------------------------------------------ case readiness across systems (in development)
+# Dec 15, Yaniv: ASC cold emails ask how coordinators manage the stack today and link here (/#coordination).
+# Being built, not live, so the section says so.
+COORD_STACK = [("Surgical platform", "SIS, Provation", "No outbound data"), ("Referring clinic EMR", "athena, eCW, PrognoCIS", "No outbound data"),
+               ("Labs and imaging", "", "Fax only"), ("Payer auth portals", "", "Checked by hand"), ("Medical clearances", "", "Fax only")]
+COORD_GAPS = ["What documentation this procedure requires", "What this payer and this facility actually need", "What's still outstanding, and when to follow up"]
+
+def coordination():
+    """Dec 15, Yaniv: one major product within the platform, not the whole story. Dec 15 later: it's real (built outside this repo), so no 'coming' or 'In development'. It sits after the platform tour.
+    Framing is Yaniv's (starting point per case, work queue, AI agents). His 44% unused OR time and 20% cancellation figures could not be verified (published ASC day-of-surgery cancellation rates run about 3-5%), so no numbers here."""
+    old = "".join(f'<li><b>{E(a)}{f" <small>({E(b)})</small>" if b else ""}</b><span>{E(c)}</span></li>' for a, b, c in COORD_STACK)
+    gaps = "".join(f"<li>{CHK}<span>{E(g)}</span></li>" for g in COORD_GAPS)
+    return f'''<section class="sg sg-band" id="coordination"><div class="sg-w"><div class="sg-h"><p class="sg-eye">Case readiness</p><h2>Arrow shows what each case still needs, days before surgery. <span>Missing auths, consents and clearances turn up early.</span></h2></div>
+<figure class="sg-fig sg-fig-w">''' + art("readiness", (1000, 1600), "(max-width: 900px) 92vw, 1100px", 1600, 756, "Loose faxes, forms and cards on one side, one ordered stack of cases on the other") + f'''</figure>
+<div class="sg-vs"><div class="sg-old"><p class="sg-k">Today</p><ul>{old}</ul><p class="sg-note">None of these talk to each other. Coordinators juggle payer rules, facility requirements, physician preferences and patient calls, and open cases often live in a spreadsheet with no priority and no deadlines. A clearance never ordered, an auth still pending or a lab faxed to the wrong number can cancel a case, and the gap was there days before.</p></div>
+<div class="sg-new"><p class="sg-k">With Arrow</p>
+<p class="sg-lead">Arrow replaces the spreadsheet with a work queue sorted by day of surgery and urgency, so your team always knows what needs attention right now. For every case it shows:</p>
+<ul>{gaps}</ul>
+<p class="sg-ask">AI agents do as much of the follow-up as they can. We'd love to learn how your team manages it today.</p>
+<p class="sg-cta"><a class="fb fb-white" href="/demo">Talk to us{ARROW}</a></p></div></div></div></section>'''
+
+
+# ------------------------------------------------------------------ IDR and coding review
+# Dec 16, Yaniv: "read through Krystal's workflow and improve our website and app accordingly with IDR", then "with IDR and
+# billing optimization". From the call with Krystal (an out-of-network billing consultant who runs IDR for surgeons): the
+# clock starts at the EOB, 30 business days of open negotiation, then 4 business days to file; every CPT line is its own
+# dispute; the package wins; self-funded vs fully insured decides where it goes; today it lives in a 15-tab spreadsheet.
+# Dec 16, Yaniv: don't say In development on these sections.
+ALT["idrcase"] = "out-of-network disputes for a spine and orthopedic group, with one case in its four-day filing window, each CPT line's charge, payment and offer, and the evidence package"
+IDR_OLD = [("Tracking", "A spreadsheet with a tab for every step"), ("Deadlines", "Counted by hand from each EOB"),
+           ("A six-code surgery", "Six separate disputes"), ("Self-funded or fully insured", "Found out after the payment"),
+           ("The evidence", "Pulled from three systems")]
+IDR_STEPS = [
+    ("Before the case", "Arrow checks whether the plan is self-funded or fully insured, whether the facility is in network and whether a consent waiver applies, so you know before surgery if a low payment can go to IDR."),
+    ("The EOB posts", "Every out-of-network line paid far under your charge is flagged, and its 30 business days to open negotiation start counting."),
+    ("Open negotiation", "The notice goes out with your counteroffer. Arrow logs the plan's response and the day negotiation ends."),
+    ("Four days to file", "Lines with the same plan and code are batched into one dispute, and the package is built from the chart, the EOB and the negotiation record."),
+    ("The offer", "Each CPT line asks for your full charge, up to the area 80th percentile, with the case's complexity and the surgeon's experience behind it."),
+    ("The award", "Arrow watches the 30 days the plan has to pay, posts the award from the ERA and splits it in physician payouts."),
+]
+
+def idr():
+    old = "".join(f'<li><b>{E(a)}</b><span>{E(b)}</span></li>' for a, b in IDR_OLD)
+    steps = "".join(f'<li><span class="sg-n">{i + 1}</span><b>{E(t)}</b><p>{E(d)}</p></li>' for i, (t, d) in enumerate(IDR_STEPS))
+    return f'''<section class="sg sg-band" id="idr"><div class="sg-w"><div class="sg-h"><p class="sg-eye">IDR</p><h2>Get paid fairly for out-of-network surgery. <span>Arrow tracks each IDR dispute from the EOB to the award.</span></h2></div>
+<div class="sg-vs"><div class="sg-old"><p class="sg-k">Today</p><ul>{old}</ul><p class="sg-note">The No Surprises Act gives surgeons a way to dispute a low out-of-network payment, and every step has a deadline. Miss the four-day filing window and that line can't go to IDR at all.</p></div>
+<div class="sg-new"><p class="sg-k">With Arrow</p><p class="sg-lead">Each CPT line is its own dispute with its own clock. Arrow keeps every date, builds the package from the record you already have and tells your team what to do today.</p>
+<ol class="sg-idr">{steps}</ol></div></div>
+<div class="sg-pic sg-pic-w">{win("idrcase", "idrcase")}</div>
+<p class="sg-fine">Disputes are filed in the federal IDR portal, and plans under a state&#39;s own surprise billing law, like fully insured New York plans, are flagged for that process.</p></div></section>'''
+
+
+CODING = ["Codes the op note supports but the claim left out, like a distal clavicle excision done with a cuff repair",
+          "A higher code when the note supports it, like bone graft taken through a separate incision",
+          "Lines the note won't hold up, sent back to the surgeon for an addendum while there's still time",
+          "An auth that covers one level when two were done, caught while the payer still accepts an update",
+          "Unrelated work inside the 90-day global period, billed with the right modifier",
+          "Your charges against the area, so a fee schedule nobody has touched in years doesn't cap what you collect"]
+
+def coding():
+    li = "".join(f"<li>{CHK}<span>{E(p)}</span></li>" for p in CODING)
+    return f'''<section class="sg" id="coding"><div class="sg-w sg-split"><div class="sg-h"><p class="sg-eye">Coding review</p><h2>Bill for all the work that was done. <span>Arrow checks each op note against the codes before the claim goes out.</span></h2>
+<ul class="sg-list">{li}</ul><p class="sg-cta"><a class="fb fb-blue" href="/demo">See it on a demo{ARROW}</a></p></div>
+<div class="sg-pic">{win("optimize", "optimize", "(max-width: 900px) 92vw, 640px")}</div></div></section>'''
+
+
+# Dec 15, Yaniv ("use flora to make more graphical"): one matching set of soft 3D illustrations, made in FLORA in Arrow's
+# indigo and navy, in website/img/surgery/. Each is decorative next to text that already says the same thing, so alt is empty
+# unless the picture carries meaning on its own.
+ART_V = "20261215b"
+def art(name, widths, sizes, w, h, alt="", cls="sg-art"):
+    srcset = ", ".join(f"/img/surgery/{name}-{x}.webp?v={ART_V} {x}w" for x in widths)
+    return (f'<img class="{cls}" src="/img/surgery/{name}-{widths[-1]}.webp?v={ART_V}" srcset="{srcset}" sizes="{sizes}" '
+            f'width="{w}" height="{h}" alt="{E(alt)}" loading="lazy" decoding="async">')
+def icon(name, cls="sg-ico"):
+    return f'<img class="{cls}" src="/img/surgery/{name}-240.webp?v={ART_V}" width="120" height="120" alt="" loading="lazy" decoding="async">'
+
+
 # ------------------------------------------------------------------ two buyers
 BUYERS = [
     ("For surgical practices", "Orthopedics, spine, ENT, plastics, podiatry and other surgical groups.", [
         "Op notes drafted from the case, signed in two clicks",
         "Cases that need a prior auth caught at booking, with the request drafted",
         "Copays and balances collected by text before the case",
-        "Out-of-network benefits checked and IDR cases tracked",
+        "Out-of-network benefits checked and each IDR deadline tracked to the award",
         "Payouts split across surgeon, assistant and anesthesia",
         "Replaces ModMed, athena or Exscribe plus the tools around them",
     ]),
@@ -141,9 +221,11 @@ BUYERS = [
 ]
 
 def buyers():
-    cols = "".join(f'<div class="sg-b"><h3>{E(t)}</h3><p class="sg-bs">{E(s)}</p><ul>' + "".join(f"<li>{CHK}<span>{E(x)}</span></li>" for x in xs) + "</ul></div>"
+    pics = {"For surgical practices": art("clinic", (640, 1000), "(max-width: 900px) 88vw, 520px", 1000, 682, "", "sg-bimg"),
+            "For surgery centers": art("asc", (640, 1000), "(max-width: 900px) 88vw, 520px", 1000, 682, "", "sg-bimg")}
+    cols = "".join(f'<div class="sg-b">{pics[t]}<h3>{E(t)}</h3><p class="sg-bs">{E(s)}</p><ul>' + "".join(f"<li>{CHK}<span>{E(x)}</span></li>" for x in xs) + "</ul></div>"
                    for t, s, xs in BUYERS)
-    return f'''<section class="sg" id="practices"><div class="sg-w"><div class="sg-h"><h2>Two buyers, one record. <span>The practice and the surgery center see the same case.</span></h2></div>
+    return f'''<section class="sg" id="practices"><div class="sg-w"><div class="sg-h"><h2>For surgical practices and surgery centers. <span>Both work from the same case.</span></h2></div>
 <div class="sg-two" id="ascs">{cols}</div></div></section>'''
 
 
@@ -151,30 +233,38 @@ def buyers():
 LEAKS = [
     ("The auth is missing when the claim goes out.", "Arrow catches each case that needs a prior auth when it is booked and drafts the request from the chart, before the denial, not after.", "auths--spine-ortho", "auths", ""),
     ("Implants nobody reconciles.", "Preference cards, the implant log and supply costs sit on the case, so cost per case is known the day it happens.", "inventory", "inventory", ""),
+    ("Claims denied for an unspecified diagnosis.", "Every ICD-10 code is checked for side, type and stage before the claim goes out. Arrow swaps in the most specific code the note supports, or asks the surgeon when it doesn't.", "", "", ""),
+    ("Medicare was replaced and nobody knew.", "Each case is checked with the payer a week, 72 hours and the morning before. When a Medicare Advantage plan replaced original Medicare, Arrow moves the case to the plan that pays, and the copay is collected before the patient arrives.", "", "", ""),
     ("Post-op visits billed inside the global period.", "Each surgery starts its 10 or 90 day global period, so the follow-ups inside it are flagged before a claim goes out.", "", "", "Coming"),
-    ("Out-of-network money arrives months later.", "Out-of-network benefits are checked before the case, and IDR cases are tracked to the award and split in payouts.", "", "", ""),
+    ("Out-of-network money arrives months later.", "Out-of-network benefits and the odds a case can go to IDR are checked before surgery. Each underpaid line is tracked against its deadlines to the award, and the award is split in payouts.", "", "", ""),
     ("Underpayments found a year late.", "What each payer pays per CPT code, tracked over time, with short payments gathered into one report per payer.", "", "", "Coming"),
 ]
 ALT["auths"] = "billing and claims for a spine and orthopedic group, filtered to the cases that need a prior auth, each with the request drafted"
 
+LEAK_ICONS = {2: "i-denial", 3: "i-medicare", 4: "i-global", 5: "i-oon", 6: "i-underpay"}
+
 def leaks():
     cards = ""
-    for t, d, f, a, tag in LEAKS:
+    for n, (t, d, f, a, tag) in enumerate(LEAKS):
         # phones get the app's phone layout, cropped to its top, instead of a Mac screen too small to read (Dec 11)
         mob = ", ".join(f"/img/app/{f}-mob-{x}.webp?v={SHOTS_V} {x}w" for x in (900, 600, 390) if f and os.path.exists(os.path.join(IMG, f"{f}-mob-{x}.webp")))
         src = f'<source media="(max-width: 700px)" srcset="{mob}" sizes="88vw">' if mob else ""
         pic = f'<div class="sg-lp"><picture>{src}{shot(f, "web", "(max-width: 900px) 90vw, 560px", a)}</picture></div>' if f else ""
         badge = f'<span class="sg-tag">{E(tag)}</span>' if tag else ""
-        cards += f'<article class="sg-l{" sg-lx" if not f else ""}"><h3>{E(t)}{badge}</h3><p>{E(d)}</p>{pic}</article>'
-    return f'''<section class="sg sg-band" id="money"><div class="sg-w"><div class="sg-h"><h2>Surgery pays well. <span>Getting all of it is the hard part.</span></h2></div>
+        ico = icon(LEAK_ICONS[n]) if n in LEAK_ICONS else ""
+        cards += f'<article class="sg-l{" sg-lx" if not f else ""}">{ico}<h3>{E(t)}{badge}</h3><p>{E(d)}</p>{pic}</article>'
+    return f'''<section class="sg sg-band" id="money"><div class="sg-w"><div class="sg-h"><h2>Surgery pays well, <span>but collecting all of it takes a lot of chasing.</span></h2></div>
 <div class="sg-leaks">{cards}</div></div></section>'''
 
 
 # ------------------------------------------------------------------ the case, the claim and the payout (main site's stack)
+# Dec 14 (Yaniv, "fix"): a clean app window, whole and undimmed, on a quiet panel like the home page's tour. No meadow photo
+# behind it, nothing cropped off the right edge, and the Payout layer shows the month close (the statement capture had a
+# drawer open, so the screen behind it was greyed out).
 LAYERS = [
     ("Op note", "Drafted from the case", "The preference card and the case record draft the op note: procedure, implants, findings and codes. The surgeon confirms each item and signs. Nothing is filed until then.", f"visit--{SC}", "visit"),
     ("Billing", "Coded and billed from the note", "Billing is built in, not bolted on. AI codes the case from the signed note, builds the facility and professional claims, and checks them against payer rules. Each denial comes back with its fix drafted, and IDR cases are tracked to the award.", f"rcm--{SC}", "rcm"),
-    ("Payout", "Split from what was collected", "Collections split per patient and CPT across surgeon, assistant, anesthesia and the facility, with salary draws, overhead and IDR shares on each line.", "paystmt", "paystmt"),
+    ("Payout", "Split from what was collected", "Collections split per patient and CPT across surgeon, assistant, anesthesia and the facility, with salary draws, overhead and IDR shares on each line.", "payouts", "payouts"),
 ]
 
 def stack():
@@ -184,9 +274,9 @@ def stack():
         items += (f'<div class="stk-i{" on" if on else ""}" data-i="{i}"><button type="button" aria-expanded="{"true" if on else "false"}" aria-controls="stk-p{i}">'
                   f'<b>{E(b)}</b><span>{E(s)}</span></button><div class="stk-p" id="stk-p{i}"{"" if on else " hidden"}><p>{E(p)}</p></div></div>')
         shots += f'<div class="stk-s{" on" if on else ""}" data-i="{i}" aria-hidden="{"false" if on else "true"}">{win(f, a)}</div>'
-    return (f'<section class="stk stk-home stk-scroll" id="platform"><div class="stk-w" data-stack><div class="stk-l"><h2>The case, the billing and the payout.</h2>'
-            f'<p class="stk-lead">Three jobs that usually live in three systems, a billing company and a spreadsheet. In Arrow they share one record, so nothing about the case is typed twice and no dollar falls between systems.</p>'
-            f'<div class="stk-list">{items}</div></div><div class="stk-r"><div class="stk-stage">{land("meadow")}{shots}</div></div></div></section>')
+    return (f'<section class="stk stk-home stk-scroll" id="platform"><div class="stk-w" data-stack><div class="stk-l"><h2>Case scheduling, billing and surgeon pay in the same system</h2>'
+            f'<p class="stk-lead">Most groups split these across three systems, a billing company and a spreadsheet. In Arrow they all work from the same case, so nobody types it in twice and no payment gets lost between systems.</p>'
+            f'<div class="stk-list">{items}</div></div><div class="stk-r"><div class="stk-stage">{shots}</div></div></div></section>')
 
 
 # ------------------------------------------------------------------ one case, start to finish
@@ -202,8 +292,9 @@ CASE = [
 ]
 
 def case():
-    steps = "".join(f'<li><b>{E(t)}</b><p>{E(d)}</p></li>' for i, (t, d) in enumerate(CASE))
-    return f'''<section class="sg"><div class="sg-w"><div class="sg-h"><h2>A knee replacement, from the first fax to the final payout. <span>Your team makes every clinical call. Arrow does the paperwork around it.</span></h2></div>
+    tiles = ["referral", "consult", "auth", "booked", "daybefore", "surgery", "claim", "payout"]
+    steps = "".join(f'<li><img class="sg-tile" src="/img/surgery/j-{tiles[i]}.webp?v={ART_V}" width="64" height="64" alt="" loading="lazy" decoding="async"><b>{E(t)}</b><p>{E(d)}</p></li>' for i, (t, d) in enumerate(CASE))
+    return f'''<section class="sg"><div class="sg-w"><div class="sg-h"><h2>A knee replacement, from the first fax to the final payout. <span>Your team decides the care, and Arrow does the paperwork.</span></h2></div>
 <ol class="sg-case">{steps}</ol></div></section>'''
 
 
@@ -214,7 +305,7 @@ def payouts():
            "Month close with sign-offs, and a statement every surgeon can follow line by line",
            "Runs beside your current EHR from CSV, Excel or 835 files"]
     li = "".join(f"<li>{CHK}<span>{E(p)}</span></li>" for p in pts)
-    return f'''<section class="sg sg-band"><div class="sg-w sg-split"><div class="sg-h"><h2>Every surgeon's pay, worked out from what came in. <span>No more month-end spreadsheet only one person understands.</span></h2>
+    return f'''<section class="sg sg-band"><div class="sg-w sg-split"><div class="sg-h"><h2>Arrow works out each surgeon's pay from what was actually collected. <span>Nobody has to keep a month-end spreadsheet that only they understand.</span></h2>
 <ul class="sg-list">{li}</ul><p class="sg-cta"><a class="fb fb-blue" href="/demo">Book a demo{ARROW}</a></p></div>
 <div class="sg-pic">{win("payouts", "payouts", "(max-width: 900px) 92vw, 640px")}</div></div></section>'''
 
@@ -225,11 +316,11 @@ STACK = [("EHR", "ModMed, athena, Exscribe"), ("ASC software", "SIS, HST"), ("AI
          ("Payouts", "Excel, every month"), ("Phones and texting", "Another login")]
 
 def vendors():
-    old = "".join(f'<li><b>{E(a)}</b><span>{E(b)}</span></li>' for a, b in STACK)
+    names = "An EHR (ModMed, athena, Exscribe), ASC software (SIS, HST), an AI scribe, payer portals for auths, a billing company, a clearinghouse, payout spreadsheets and a separate phone system."
     new = "".join(f"<li>{CHK}<span>{E(x)}</span></li>" for x in ["One login for the practice and the surgery center", "One record from referral to payout",
                                                                "Billing built in, not a separate company", "One vendor to call", "Free data migration, and live in under a week", "Independent: no network to join, no ownership to give up"])
-    return f'''<section class="sg"><div class="sg-w"><div class="sg-h"><h2>Most surgical groups and ASCs run on five or more systems. <span>None of them share the case, and money leaks at every handoff.</span></h2></div>
-<div class="sg-vs"><div class="sg-old"><p class="sg-k">Today</p><ul>{old}</ul></div>
+    return f'''<section class="sg"><div class="sg-w"><div class="sg-h"><h2>Most surgical groups and ASCs run on five or more systems, <span>and staff retype the same case into each one.</span></h2></div>
+<div class="sg-vs"><div class="sg-old sg-old-art"><p class="sg-k">Today</p>{art("systems", (800, 1200), "(max-width: 900px) 88vw, 520px", 1200, 665, "Old software windows and a fax machine tangled together, next to one clean screen")}<p class="sg-note">{E(names)}</p></div>
 <div class="sg-new"><p class="sg-k">With Arrow</p><div class="sg-wm">{word_svg("sg-wmk")}</div><ul>{new}</ul></div></div></div></section>'''
 
 
@@ -238,15 +329,17 @@ def vendors():
 # are not built yet, so every card says Coming. Grouped like the case: before, in the OR, after, and the business.
 NEXT = [
     ("Before surgery", "Global period tracking", "Each surgery starts its 10 or 90 day global period, so follow-ups inside it are flagged before a claim goes out."),
-    ("In the OR", "Hands-free op notes", "Arrow listens in the OR during the case and drafts the op note as it happens, so the surgeon only reviews and signs."),
+    ("In the OR", "Real-time op notes, coded to payer policy", "Arrow listens during the case, drafts the op note as it happens and codes it against each payer's current policy, so the surgeon only reviews and signs."),
     ("After surgery", "Recovery and outcomes", "Patient-reported outcomes and recovery check-ins by text, linked back to the procedure that started them."),
     ("The business", "Surgeon scorecards", "Case time, cost per case, complications and readmissions by surgeon and procedure, side by side."),
     ("The business", "Underpayment reports", "What each payer pays per CPT code, tracked over time, with short payments gathered into one report per payer."),
 ]
 
 def coming():
-    cards = "".join(f'<article class="sg-c"><h3>{E(t)}</h3><p>{E(d)}</p></article>' for k, t, d in NEXT)
-    return f'''<section class="sg" id="next"><div class="sg-w"><div class="sg-h"><h2>What we're building for surgery. <span>Not live yet. Tell us on a demo which one matters most to you.</span></h2></div>
+    ico = {"Global period tracking": "r-global", "Real-time op notes, coded to payer policy": "r-opnote", "Recovery and outcomes": "r-recovery",
+           "Surgeon scorecards": "r-scorecard", "Underpayment reports": "i-underpay"}
+    cards = "".join(f'<article class="sg-c">{icon(ico[t]) if t in ico else ""}<h3>{E(t)}</h3><p>{E(d)}</p></article>' for k, t, d in NEXT)
+    return f'''<section class="sg" id="next"><div class="sg-w"><div class="sg-h"><h2>These surgery features are still in development. <span>Tell us on your demo which one matters most.</span></h2></div>
 <div class="sg-next">{cards}</div></div></section>'''
 
 
@@ -264,7 +357,8 @@ FAQ = [
     ("We use ModMed or athena today. What does switching look like?", "We export your data, map it and import it into Arrow at no cost: patients, charts, appointments and balances. Your team is trained by role, and you can be live in under a week. You can also start with one location or one service line."),
     ("Can Arrow replace SIS or HST at our surgery center?", "Arrow runs the case board, chart prep, preference cards, implant log, case record and facility claim on the same record as the practice. Tell us how your center runs today and we'll show you, on a demo, which parts move first."),
     ("Does Arrow track global periods?", "Global period tracking is coming. Each surgery will start its 10 or 90 day period, and follow-up visits inside it will be flagged before a claim goes out."),
-    ("How does Arrow handle out-of-network cases and IDR?", "Arrow checks out-of-network benefits before the case and tracks each IDR case from the day it opens. When the award arrives, payouts split it by each physician's contract. Arrow doesn't file IDR disputes for you."),
+    ("How does Arrow handle out-of-network cases and IDR?", "Before the case, Arrow checks out-of-network benefits and whether the plan is self-funded or fully insured, which decides where a dispute goes. When the EOB posts, each underpaid CPT line gets its own clock for open negotiation and the four-day filing window. Arrow builds the evidence package from the chart, batches lines that can go together and tracks the offer and the award, which payouts then split by each physician's contract. Disputes are filed in the federal IDR portal."),
+    ("Does Arrow check our coding?", "Yes. Arrow reads each signed op note against the codes billed and the patient's plan, and flags codes the note supports but the claim left out, notes that won't support a billed line, auth mismatches and charges priced under the area. The surgeon confirms every change, and nothing is billed that the note doesn't support."),
     ("Are claims submitted electronically today?", "Claims are built and checked in Arrow today. The clearinghouse connection that submits them and posts remittances is in progress, and we'll walk you through its status on the demo."),
     ("Is Arrow HIPAA compliant?", "Yes. We sign a BAA with every practice and surgery center, data is encrypted in transit and at rest, and every action is recorded in an audit log."),
 ]
@@ -276,7 +370,7 @@ def faq():
 
 def close():
     src = lambda w: lp.close_src(lp.CLOSE_ART, w)
-    return f'''<section class="lp lp-close"><div class="frame"><h2>Book a demo and we'll show you your own leakage.</h2>
+    return f'''<section class="lp lp-close"><div class="frame"><h2>Book a demo and we'll show you where your practice is losing money.</h2>
 <p class="lc-btns"><a class="fb fb-dark" href="/demo">Book a demo{ARROW}</a></p></div>
 <div class="lc-art" aria-hidden="true"><img src="{src(1200)}" srcset="{src(1200)} 1200w, {src(2400)} 2400w, {src(3168)} 3168w" sizes="100vw" width="3168" height="1344" alt="" loading="lazy" decoding="async"></div></section>'''
 
@@ -307,11 +401,11 @@ def footer():
 
 TITLE = "Arrow for Surgery | The AI-native operating system for surgical practices and ASCs"
 DESC = ("The AI-native operating system for surgical practices and ASCs: EHR, scheduling, billing and collections, "
-        "front desk and physician payouts on one platform. Stay independent and replace five or more vendors with Arrow.")
+        "front desk and physician payouts on one platform, in place of your outdated EHR and everything bolted onto it. Stay independent.")
 
 def head(title, desc, path):
     css = "".join(f'<link rel="stylesheet" href="/assets/{c}?v={V("assets/" + c)}">' for c in ("tokens.css", "site.css", "system.css", "book.css", "mobile.css", "surgery.css"))
-    return f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><script>/Mac|iPhone|iPad|iPod/.test(navigator.platform)||(document.documentElement.classList.add('nf'),document.documentElement.style.setProperty('--apl','Inter'))</script>
+    return f'''<!DOCTYPE html><html lang="en"><head>{GTAG}<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><script>/Mac|iPhone|iPad|iPod/.test(navigator.platform)||(document.documentElement.classList.add('nf'),document.documentElement.style.setProperty('--apl','Inter'))</script>
 <title>{E(title)}</title><meta name="description" content="{E(desc)}"><meta name="robots" content="noindex,follow"><link rel="canonical" href="{SITE}{path}">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Arrow for Surgery"><meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta property="og:url" content="{SITE}{path}"><meta property="og:image" content="{SITE}/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{SITE}/og.png">
 <meta name="theme-color" content="#FFFFFF"><meta name="color-scheme" content="light only">
@@ -328,7 +422,7 @@ def modal():
     return m
 
 def scripts():
-    return "".join(f'<script src="/assets/{j}?v={V("assets/" + j)}" defer></script>' for j in ("site.js", "mobile.js", "book.js"))
+    return '<script src="/api/ph" async></script>' + "".join(f'<script src="/assets/{j}?v={V("assets/" + j)}" defer></script>' for j in ("site.js", "mobile.js", "book.js"))
 
 def write(path, html_):
     fp = os.path.join(OUT, path.strip("/"), "index.html") if path != "/" else os.path.join(OUT, "index.html")
@@ -338,7 +432,7 @@ def write(path, html_):
     open(fp, "w").write(html_)
 
 def home():
-    body = hero() + buyers() + leaks() + stack() + case() + payouts() + call() + vendors() + coming() + founder() + faq() + close()
+    body = hero() + buyers() + leaks() + stack() + coordination() + idr() + coding() + case() + payouts() + call() + vendors() + coming() + founder() + faq() + close()
     return (head(TITLE, DESC, "/") + '<body class="home v3 sg-site"><a class="skip" href="#content">Skip to content</a>' + header()
             + f'<main id="content">{body}</main>' + footer()
             + '<div class="mcta sg-mcta"><a class="btn btn-cta" href="/demo">Book a demo</a></div>' + scripts() + MOBILE_JS + modal() + "</body></html>")
@@ -360,7 +454,10 @@ def demo():
     body = (f'<section class="sg"><div class="sg-w sg-h"><h1 class="sg-h1">See Arrow on your own cases.</h1>'
             f'<p>Tell us about your practice or surgery center. We\'ll send a 30-minute video call invite.</p>'
             f'<p><a class="fb fb-blue" href="/demo" data-bk-open>Open the form{ARROW}</a></p>'
-            f'<p>Or email <a href="mailto:hello@runonarrow.com">hello@runonarrow.com</a>.</p></div></section>')
+            f'<p>Or email <a href="mailto:team@runonarrow.com">team@runonarrow.com</a>.</p>'
+            # the plain form works without JavaScript, for people and for AI agents booking for someone
+            f'<h2 class="h4" style="margin-top:28px">Or request a time with this short form</h2>' + request_form(site="surgery", p="sq")
+            + '<ul class="sg-tiles" aria-hidden="true">' + "".join(f'<li><img src="/img/surgery/j-{t}.webp?v={ART_V}" width="56" height="56" alt=""></li>' for t in ("referral", "consult", "auth", "booked", "daybefore", "surgery", "claim", "payout")) + '</ul></div></section>')
     return (head("Book a demo | Arrow for Surgery", DESC, "/demo") + '<body class="sg-site">' + header() + f'<main id="content">{body}</main>' + footer()
             + scripts() + modal() + "</body></html>")
 
@@ -407,6 +504,8 @@ def main():
         shutil.copy2(src, os.path.join(OUT, f))
     os.makedirs(os.path.join(OUT, "api"), exist_ok=True)
     shutil.copy2(os.path.join(MAIN, "api", "lead.js"), os.path.join(OUT, "api", "lead.js"))
+    shutil.copy2(os.path.join(MAIN, "api", "_mail.js"), os.path.join(OUT, "api", "_mail.js"))  # booker confirmation + lead to team@
+    shutil.copy2(os.path.join(MAIN, "api", "ph.js"), os.path.join(OUT, "api", "ph.js"))
     shutil.copy2(os.path.join(HERE, "vercel.json"), os.path.join(OUT, "vercel.json"))
     write("/", home())
     write("/demo", demo())

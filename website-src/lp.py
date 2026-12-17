@@ -263,14 +263,14 @@ def oldway(mess_html=None):
     pts = "".join(f'<li>{ck}{E(t)}</li>' for t in ["EHR, AI scribe and e-prescribing", "Phones, texting, booking and reviews",
                                                   "Claims, payments and bill pay", "Your revenue cycle, from the claim to the payment"])
     return f'''<section class="lp lp-vs" id="all-features"><div class="frame">
-<div class="vs-head hq-top"><h2 class="vs-h">From a dozen vendors to one system</h2>
-<div class="hq-side"><p class="hq-cat">The old way, then Arrow</p><p class="hq-sub">An EHR, a scribe, a clearinghouse, texting, phones and booking, each with its own login and its own bill. Arrow runs all of it on one patient record, and runs your revenue cycle too, from the claim to the payment.</p></div></div>
+<div class="vs-head hq-top"><h2 class="vs-h">Replace the whole stack, not just the EHR</h2>
+<div class="hq-side"><p class="hq-cat">The old way, then Arrow</p><p class="hq-sub">Today it's an outdated EHR in the middle, with a scribe, billing, texting, phones and booking bolted on around it, each with its own login and its own bill. Arrow replaces all of it with one platform on one patient record.</p></div></div>
 <div class="vc">
-<div class="vc-c vc-old"><p class="vc-k">Today</p><p class="vc-t">{n} vendors, {n} logins, {n} bills</p>
+<div class="vc-c vc-old"><p class="vc-k">Today</p><p class="vc-t">{n} vendors, each with its own login and bill</p>
 <ul class="vc-grid" aria-label="Tools a practice typically pays for">{tiles}</ul>
 <dl class="vc-sum"><div><dt>Software</dt><dd>${total:,}<small>/mo</small></dd></div><div><dt>Revenue cycle</dt><dd>4–10%<small> of collections</small></dd></div></dl></div>
-<div class="vc-c vc-new"><p class="vc-k">With Arrow</p><p class="vc-t">1 system, 1 login, 1 bill</p>
-<div class="vc-ar"><span class="vc-mk">{icon_svg("vc-a-mk")}</span><p><b>Arrow</b><span>All twelve, on one patient record</span></p></div>
+<div class="vc-c vc-new"><p class="vc-k">With Arrow</p><p class="vc-t">One system with one login and one bill</p>
+<div class="vc-ar"><span class="vc-mk">{icon_svg("vc-a-mk")}</span><p><b>Arrow</b><span>Replaces all twelve, with one patient record</span></p></div>
 <ul class="vc-pts">{pts}</ul>
 <dl class="vc-sum"><div><dt>Software</dt><dd>$249<small>/clinician/mo</small></dd></div><div><dt>Revenue cycle</dt><dd>Run in Arrow</dd></div></dl></div>
 </div>
@@ -469,7 +469,7 @@ def close(h="Run tomorrow's clinic day on Arrow.", a=CLOSE_ART, quiet_trial=Fals
 def faq(items):
     return f'''<section class="lp lp-faq"><div class="sx-sec sx-faq"><h2>Questions</h2><div class="faq">{items}</div></div></section>'''
 
-def home(pgrid, mess_html, n_spec, faq_html="", stack_html=""):
+def home(pgrid, mess_html, n_spec, faq_html="", stack_html="", calc_html=""):
     # Order set by Yaniv (Dec 4): zoom hero, EHR/RCM/CRM scroll, the old way, the new way grid, everything moving into one system.
     # Dec 7: the AI phone agent's sample calls follow the new way grid.
     # Dec 7: "Arrow, feature by feature" (the platform pages' explorer, one feature per product) follows the sample calls.
@@ -515,8 +515,15 @@ def home(pgrid, mess_html, n_spec, faq_html="", stack_html=""):
     # (EMR, RCM, CRM, Practice Ops & Finance) to scroll through the whole platform (hp.platform_hero). The chart, the
     # claim and the conversation (stack_html) leaves the home page, since the four sections now cover it. Emily's visit
     # moves down to be the last section before the questions.
-    return (hp.platform_hero() + calls(pick=HOME_PICK, lang=True, one=True)
-            + built_with() + oldway(mess_html) + hp.shared_day() + (faq(faq_html) if faq_html else "") + hp.founder_band()
+    # Dec 14 (later), Yaniv: the chart, the claim and the conversation (EMR, RCM, CRM) is back as the second section, with
+    # real app windows (stack_html).
+    # Dec 17, Yaniv: "put pricing calculator on the home page like ona". It sits after Emily's visit, before the
+    # questions, and the hero's See pricing button lands on it (build.home_calc).
+    # Dec 17, Yaniv (Lupa's feature grid: "can we bring this to home page too with that feature that when you scroll
+    # over a feature it has the animation", "make it for medicine"): the medical feature grid (pgrid.pgrid) comes back
+    # right after the chart, the claim and the conversation.
+    return (hp.platform_hero() + stack_html + pgrid(sec="fsec pgrid-sec hpg") + calls(pick=HOME_PICK, lang=True, one=True)
+            + built_with() + oldway(mess_html) + hp.shared_day() + calc_html + (faq(faq_html) if faq_html else "") + hp.founder_band()
             + close(a="santamonica", quiet_trial=True))
 
 # Home "feature by feature": one feature from each product, each swapping in the real app screen for it.
@@ -571,7 +578,7 @@ def lhero(top=True):
         ("c1", "2,27.5", job("7:52 AM", "Anna, AI receptionist", "Call answered, visit booked", "Checked his Cigna plan and booked a new patient visit for 1:40 PM.",
               who("mateo", "Mateo Reyes", "62 · New patient"))),
         ("c2", "34.6,39.2", job("1:52 PM", "AI scribe", "Note drafted for review", "Drafted from the visit recording for Dr. Moreno, who edited and signed it.")),
-        ("c3", "2,46.9", job("1:58 PM", "Claims agent", "Claim sent", '<code>99204</code> <code>M54.50</code> Eligibility active.')),
+        ("c3", "2,46.9", job("1:58 PM", "Claims agent", "Claim sent", '<code>99204</code> <code>M54.16</code> Eligibility active.')),
         ("c4", "2,50.2", job("2:01 PM", "Payments", "$40 copay collected", "Tap to Pay at checkout, posted to the practice's books.")),
         ("c5", "100.1,51.4", job("6:00 PM", "Owner brief", "Day closed", "38 visits, $12,480 collected, 2 denials fixed. Bank feed reconciled.")),
     ]
@@ -585,14 +592,14 @@ def lhero(top=True):
 <ul class="lh-badges">{badges}</ul></div>'''
     return f'''<section class="lh{"" if top else " lh-solo"}">{top_html if top else ""}
 <div class="lz" data-lz><div class="lz-pin">
-<h2 class="lz-tag">One patient, one day. <span>Dr. Moreno saw Mateo. Arrow handled the admin around the visit.</span></h2>
+<h2 class="lz-tag">Follow one patient through one day. <span>Dr. Moreno saw Mateo, and Arrow handled the admin around the visit.</span></h2>
 <div class="lz-stage"><div class="lz-win"><div class="lz-bar"><i></i><i></i><i></i><span>app.runonarrow.com</span></div><img src="/img/app/hero-chart-1600.webp?v=20261207c" srcset="/img/app/hero-chart-1600.webp?v=20261207c 1600w, /img/app/hero-chart-2400.webp?v=20261207c 2400w, /img/app/hero-chart-3200.webp?v=20261207c 3200w" sizes="(max-width: 900px) 94vw, 1080px" width="3200" height="1936" alt="Arrow AI: a patient's chart with the full app menu, a signed visit note, the problem list, medications, vitals and an abnormal lab" fetchpriority="high" decoding="async"></div>
 <div class="lz-ph">{screen_img("today", "m", "(max-width: 900px) 40vw, 250px")}</div>{cs}</div>
 </div></div></section>'''
 
 def newgrid(pg):
     from pgrid import pgrid as grid, pgroups
-    h = ('<div class="lp-head"><h2>Meet Arrow AI. <span class="mute">The one system that replaces the stack: the chart, the patient inbox, the agents and the billing on one record.</span></h2></div>')
+    h = ('<div class="lp-head"><h2>Meet Arrow AI. <span class="mute">It replaces your stack of tools with one system for the chart, the patient inbox, the AI agents and billing.</span></h2></div>')
     if pg == "cards":  # the four cards with their feature lists, now on /platform
         return f'<section class="lp lp-new lp-new-fit"><div class="frame">{pgroups(head=h)}</div></section>'
     return f'<section class="lp lp-new lp-new-grid"><div class="frame">{grid(head=h, sec="pgrid-sec lp-pgrid")}</div></section>'
@@ -600,17 +607,17 @@ def newgrid(pg):
 # "Everything in one system": the practice's six hubs sit in two calm columns around Arrow, joined to it by hairlines
 # (Dec 8, Yaniv: name each function a hub, e.g. a CFO hub for Plaid, an Owner hub; keep it clean and on one screen).
 # Hub names match the home hero tabs. Every feature listed is in the app today; icons are pgrid.I keys.
-IG = [("Clinical hub", "ehr", "scribe", "The scribe drafts the note. The clinician signs it.",
+IG = [("Clinical hub", "ehr", "scribe", "The scribe drafts the note and the clinician signs it.",
        [("Ambient scribe", "scribe"), ("E-prescribing", "erx"), ("Lab results", "labs")]),
       ("Front desk hub", "crm", "agent", "Calls answered and visits booked, nights and weekends too.",
        [("AI receptionist", "agent"), ("Online booking", "booking"), ("Texts", "sms")]),
-      ("Marketing hub", "mkt", "recall", "Recalls, reviews and the patients worth a nudge.",
+      ("Marketing hub", "mkt", "recall", "Recalls, review requests and reminders for patients who are due back.",
        [("Recall campaigns", "recall"), ("Review requests", "star"), ("Smart audiences", "waitlist")]),
-      ("Billing hub", "rcm", "claims", "Claims built from the signed note. Denials worked for you.",
+      ("Billing hub", "rcm", "claims", "Claims are built from the signed note, and denials come back with a fix drafted.",
        [("Eligibility", "elig"), ("Claims and ERAs", "claims"), ("Denial queue", "denials")]),
-      ("CFO hub", "fin", "bank", "Bank feeds, payments and cash in one place.",
+      ("CFO hub", "fin", "bank", "Bank feeds and payments, with your cash position next to them.",
        [("Plaid bank feeds", "bank"), ("Online payments", "pay"), ("Tap to Pay", "tap")]),
-      ("Owner hub", "own", "owner", "The whole practice at a glance, with answers on request.",
+      ("Owner hub", "own", "owner", "See how the practice is doing, and ask Anna about any number.",
        [("Owner view", "owner"), ("Ask Anna", "ask"), ("Booking sources", "noshow")])]
 
 def integrate():
@@ -630,8 +637,8 @@ def integrate():
     core = (f'<div class="ig-core">{icon_svg("ig-mk")}<b>Arrow</b><span>One patient record</span>'
             '<ul class="ig-rings"><li>EHR</li><li>RCM</li><li>CRM</li></ul></div>')
     return (f'<section class="ig" data-ig><div class="ig-w"><div class="ig-head">'
-            '<h2>Six hubs, <span class="mute">one record.</span></h2>'
-            '<p class="ig-sub">Each part of the practice gets its own hub in the same app. AI takes on the admin in every one of them, and clinicians keep the clinical decisions.</p></div>'
+            '<h2>The app has six hubs, <span class="mute">one for each part of the practice.</span></h2>'
+            '<p class="ig-sub">They all read and write the same patient record. AI handles the admin in each hub, and clinicians keep the clinical decisions.</p></div>'
             f'<div class="ig-stage"><ul class="ig-col ig-l" aria-label="Hubs">{left}</ul>{wires("l")}{core}{wires("r")}'
             f'<ul class="ig-col ig-r" aria-label="More hubs">{right}</ul></div>'
             f'<p class="ig-cta"><a class="fb fb-dark" href="/platform">Explore the platform{ARROW}</a></p></div></section>')
@@ -677,6 +684,6 @@ def shipping():
             '<h2>Tell us what’s missing. Watch it ship.</h2>'
             '<p class="sh-p">Arrow is shaped by the practices that use it. Requests go straight to the people building the product, and every change is written up, dated, in the release notes.</p>'
             f'<div class="sh-stats">{stat}</div>'
-            f'<p class="sh-btns"><a class="sh-b" href="mailto:hello@runonarrow.com?subject=Feature%20request">Request a feature</a><a class="sh-link" href="/releases">All release notes{ARROW}</a></p></div>'
+            f'<p class="sh-btns"><a class="sh-b" href="mailto:team@runonarrow.com?subject=Feature%20request">Request a feature</a><a class="sh-link" href="/releases">All release notes{ARROW}</a></p></div>'
             f'<div class="sh-card" aria-label="Recent releases"><div class="sh-hd"><span><i></i>Shipping</span><span>{st["count"]} releases</span></div><ol class="sh-list">{rows}</ol></div>'
             '</div></section>')

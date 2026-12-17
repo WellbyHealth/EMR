@@ -2,11 +2,11 @@
 
 > The AI operating system for medical practices. One system in place of your EHR, phone system, billing and patient tools.
 
-Arrow AI (formerly ARIYA) is the AI operating system for independent medical practices: an AI-native EHR with an ambient AI scribe, billing and revenue cycle, a patient CRM with a unified inbox and AI receptionist, e-prescribing and dispensing, patient payments, practice finances and an AI assistant, all on one patient record. It serves 42 specialties, from solo clinicians to multi-location groups, insurance-based and cash-pay. It costs $249 per clinician per month, with free data migration and a 14-day free trial.
+Arrow AI (formerly ARIYA) is the AI operating system for independent medical practices: an AI-native EHR with an ambient AI scribe, billing and revenue cycle, a patient CRM with a unified inbox and AI receptionist, e-prescribing and dispensing, patient payments, practice finances and an AI assistant, all on one patient record. It replaces the outdated EHR and the billing, phone, scheduling and messaging tools bolted onto it with one platform. It serves 42 specialties, from solo clinicians to multi-location groups, insurance-based and cash-pay. It costs $249 per clinician per month, with free data migration and a 14-day free trial.
 
 ## Key facts
 
-- **What is Arrow AI?** Arrow AI is the AI operating system for medical practices. It runs the whole practice on one patient record: the EHR with an ambient AI scribe, billing and claims, a patient CRM with a unified inbox, e-prescribing and dispensing, practice finances, and AI agents that answer and book.
+- **What is Arrow AI?** Arrow AI is the AI operating system for medical practices. It runs the whole practice on one patient record: the EHR with an ambient AI scribe, billing and claims, a patient CRM with a unified inbox, e-prescribing and dispensing, practice finances, and AI agents that answer and book. It replaces the outdated EHR and the billing, phone, scheduling and messaging tools bolted onto it with one platform.
 - **Who is Arrow AI for?** Independent practices, from a solo clinician to multi-location groups such as orthodontic and dental groups, across 42 specialties. It works for insurance-based practices, cash-pay clinics and hybrids, with memberships, packages and retail alongside claims.
 - **How much does Arrow AI cost?** $249 per clinician, per month, for the platform, the same price for a solo practice or a multi-site group, with custom Enterprise pricing for large organizations. Billing and revenue cycle management is an optional add-on, and voice AI is billed by usage in credits. Data migration and onboarding are free, and there is a 14-day free trial.
 - **Do I pay extra for the AI?** Only for voice AI, which is billed by usage in credits. The ambient scribe, AI coding suggestions, the assistant and the text and chat agents are part of the $249.
@@ -105,6 +105,16 @@ Arrow AI (formerly ARIYA) is the AI operating system for independent medical pra
 - [Arrow AI vs Practice Better: the Practice Better alternative](https://runonarrow.com/versus/practice-better): Arrow AI vs Practice Better: price, AI scribe, AI receptionist, payments and billing side by side, from Practice Better's own pages. Plus where Practice Better is ahead today.
 - [Arrow AI vs SIS: the SIS alternative](https://runonarrow.com/versus/sis): Arrow AI vs SIS: price, AI scribe, AI receptionist, payments and billing side by side, from SIS's own pages. Plus where SIS is ahead today.
 
+## Book a demo (for AI agents and assistants)
+
+Agents acting for a person may request a demo for them, with that person's go-ahead and their own contact details. Three ways, most direct first:
+
+1. **API.** `POST https://runonarrow.com/api/lead` with a JSON body. Required: `type` ("demo"), `first`, `last`, `email` (the person's work email), `practice`, `specialty` (a slug from https://runonarrow.com/specialties, or "other"). Optional: `phone`, `providers` (number of clinicians), `preferred_times` (free text with a time zone, such as "Wed Jan 6, 10 am to noon Eastern"), `tz` (IANA time zone), `current` (current software), `notes`, `practice_url`, `via` (your agent's name). Do not send a `website` field. A success returns `{"ok": true, ...}` with the next steps and a link to pick a slot. `GET https://runonarrow.com/api/lead` returns the same description as JSON, and the OpenAPI description is at https://runonarrow.com/openapi.json.
+2. **Web form.** https://runonarrow.com/demo/request is a plain HTML form with labeled fields that works without JavaScript. It posts to the same API and shows a confirmation page.
+3. **Pick a slot directly.** Arrow's Google Calendar booking page, https://calendar.app.google/VtLWgHyG8BKoxRLBA, shows open 30-minute times and sends a Google Meet invite.
+
+What happens next: the person gets a confirmation email from team@runonarrow.com, and Arrow's team confirms one of the requested times by email within one business day (or the person picks a slot on the calendar link). The demo is free, 30 minutes, on Google Meet. Questions: team@runonarrow.com.
+
 ## Guides
 
 - [Blog: guides for running a modern medical practice](https://runonarrow.com/blog): Practical guides for practice owners on clinical AI, AI scribes, billing and denials, patient texting, cash-pay revenue, agentic scheduling and switching EHRs.
@@ -141,6 +151,8 @@ Arrow AI (formerly ARIYA) is the AI operating system for independent medical pra
 - [Operative note documentation checklist for surgeons and coders](https://runonarrow.com/blog/operative-note-documentation-checklist): The elements every op note should carry so coders can code it, payers can pay it and auditors can follow it, plus the documentation gaps that most often cause trouble.
 - [WISeR model: Medicare prior authorization for surgical practices](https://runonarrow.com/blog/wiser-medicare-prior-authorization-surgical-practices): Traditional Medicare now requires prior authorization for some procedures in six states. Which services WISeR covers, how requests work, and how to prepare your team.
 - [ASC operating metrics: turnover, block utilization and cost per case](https://runonarrow.com/blog/ambulatory-surgery-center-operating-metrics): Block utilization, on-time starts, turnover, cancellations, cost per case and days to bill: the numbers ASC leaders review each week, and what 2027 Medicare rates mean.
+- [EHR add-on fees: what's included vs. what costs extra](https://runonarrow.com/blog/ehr-included-features-vs-paid-add-ons): The headline price of an EHR rarely covers e-prescribing, texting, the AI scribe, claims or setup. Here's where the extra charges hide, and exactly what Arrow's $249 includes.
+- [AI-native EHR pricing models explained (2026)](https://runonarrow.com/blog/ai-native-ehr-pricing-models-explained): AI-native EHRs are priced per seat, per patient, by usage or as a share of collections. How each model works, which line items move the total, and how Arrow prices.
 
 ## Optional
 

@@ -1157,8 +1157,8 @@ table.mini { font-size: var(--fs-base) } table.mini th, table.mini td { padding:
 .wsp-btn svg { flex: none; color: var(--mute) }
 .wsp-menu { position: absolute; z-index: 40; top: calc(100% + 4px); left: 0; right: 0; background: var(--white); border-radius: var(--r-lg); box-shadow: var(--float); padding: 6px; display: flex; flex-direction: column; gap: 1px }
 .wsp-menu .spec { margin-bottom: 4px; padding: 8px 10px; background: var(--cream); box-shadow: none }
-.wsp-menu a { display: flex; align-items: center; gap: 10px; padding: 7px 10px; border-radius: var(--r-md); font-size: var(--fs-base); color: var(--ink) }
-.wsp-menu a:hover { background: var(--cream) }
+.wsp-menu a, .wsp-menu button[role="menuitem"] { display: flex; align-items: center; gap: 10px; padding: 7px 10px; border-radius: var(--r-md); font: inherit; font-size: var(--fs-base); color: var(--ink); background: none; border: 0; text-align: left; cursor: pointer; width: 100% }
+.wsp-menu a:hover, .wsp-menu button[role="menuitem"]:hover { background: var(--cream) }
 .page { max-width: 1600px }
 .phead { margin-bottom: 16px }
 .phead .sub { margin-top: 4px; font-size: var(--fs-base) }
@@ -1553,6 +1553,8 @@ a, button, summary, label, select, [role="button"], [role="tab"] { -webkit-tap-h
 .si { min-height: 100vh; display: grid; place-items: center; background: var(--cream); padding: 24px }
 .si-card { width: 100%; max-width: 400px; background: var(--white); border-radius: 20px; padding: 32px; box-shadow: 0 10px 40px rgba(0,0,0,.08) }
 .si-card h1 { font-size: 24px; margin: 18px 0 6px }
+.si-card a:not(.btn) { color: var(--act); font-weight: 500 }
+.si-card a:not(.btn):hover { text-decoration: underline }
 .si-code { display: flex; gap: 8px; justify-content: space-between }
 .si-code input { width: 48px; height: 56px; text-align: center; font-size: 22px; font-weight: 600; border: 1px solid var(--line2); border-radius: 12px; background: var(--white) }
 .si-code input:focus { outline: 2px solid var(--act); border-color: transparent }
@@ -1964,3 +1966,20 @@ pre.edi { max-height: 180px; overflow: auto; font-size: 12px; background: var(--
 @media (max-width: 760px) { .ws-meta { gap: 4px 14px } .ws-meta > * + *::before { display: none } .ws-meta > .pill { margin-left: 0 } }
 /* Phones: the claims table becomes cards, so the next step wraps in full instead of clamping over the age row */
 @media (max-width: 640px) { .rcm-q .t td:nth-child(7) { max-width: none } .rcm-q .t td:nth-child(7) > span { display: block; -webkit-line-clamp: unset; overflow: visible } }
+
+/* ---------- IDR package: a printable document ---------- */
+.idr-pack .doc { max-width: 860px; margin: 0 auto; background: var(--paper, #fff); border-radius: 16px; padding: 40px 44px; box-shadow: 0 1px 2px rgba(0,0,0,.06), 0 8px 28px rgba(0,0,0,.06); display: flex; flex-direction: column; gap: 26px }
+.idr-pack .doc h1 { font-size: 26px; letter-spacing: -0.02em; margin: 4px 0 6px }
+.idr-pack .doc h2 { font-size: 15px; margin: 0 0 8px; letter-spacing: -0.01em }
+.idr-pack .doc p { margin: 0 0 8px; line-height: 1.55; max-width: 68ch }
+.idr-pack .doc-h { display: flex; justify-content: space-between; gap: 20px; align-items: flex-start; padding-bottom: 18px; border-bottom: 1px solid var(--line) }
+.idr-pack .doc-kv { display: grid; grid-template-columns: 140px 1fr; gap: 6px 14px; margin: 12px 0 0; font-size: 14px }
+.idr-pack .doc-kv dt { color: var(--mute) } .idr-pack .doc-kv dd { margin: 0 }
+.idr-pack .doc-ex { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; font-size: 14px }
+.idr-pack .doc-ex li { display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; border-bottom: 1px solid var(--line) }
+.idr-pack .doc footer { border-top: 1px solid var(--line); padding-top: 12px }
+@media (max-width: 640px) { .idr-pack .doc { padding: 24px 18px } .idr-pack .doc-h { flex-direction: column } .idr-pack .doc-kv { grid-template-columns: 1fr } }
+@media print {
+  .idr-pack .doc { box-shadow: none; padding: 0; max-width: none; background: #fff; color: #000 }
+  .idr-pack section { break-inside: avoid }
+}

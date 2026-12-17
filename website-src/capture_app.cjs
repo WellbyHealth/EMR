@@ -40,6 +40,10 @@ const shots = {
   payouts:['/payouts?specialty=spine-ortho', async p => { await p.waitForTimeout(600); }],
   paystmt:['/payouts?specialty=spine-ortho&tab=statements', async p => { await p.waitForTimeout(500); if (p.viewportSize().width < 500) return; const r = p.locator('tr.sub').first(); if (await r.count()) { await r.click(); await p.waitForTimeout(700); } }],
   paysplit:['/payouts?specialty=spine-ortho&tab=contracts', async p => { await p.waitForTimeout(500); }],
+  // IDR and coding review (Dec 16, from Krystal's out-of-network workflow): the dispute desk, one dispute in its filing window, and the op note review.
+  idr:['/idr?specialty=spine-ortho', async p => { await p.waitForTimeout(700); }],
+  idrcase:['/idr?specialty=spine-ortho', async p => { await p.waitForTimeout(600); if (p.viewportSize().width < 500) return; const r = p.locator('tbody tr.click', { hasText: 'File now' }).first(); if (await r.count()) { await r.click(); await p.waitForTimeout(800); } }],
+  optimize:['/optimize?specialty=spine-ortho', async p => { await p.waitForTimeout(600); }],
   // Specialty pages (Dec 11): each specialty's own screen from its sample practice. Run with SPEC=<practice type>, and DARK=1 for dark mode.
   tooth:['/patients', async p => { const h = await openPatient(p, 'teeth', '.dt-arches'); if (h) await p.evaluate(m => { const e = m && document.querySelector('.dt-tools, .dt-arches'); window.scrollTo(0, e ? window.scrollY + e.getBoundingClientRect().top - 120 : 0); }, p.viewportSize().width < 500); await p.waitForTimeout(400); }],  // iPhone: start at the chart, under the patient header
   procmap:['/patients', async p => { await openPatient(p, 'procedures', '.an-sheet'); await p.evaluate(() => { const e = document.querySelector('.an-sheet'); if (e) window.scrollTo(0, window.scrollY + e.getBoundingClientRect().top - 175); }); await p.waitForTimeout(400); }],

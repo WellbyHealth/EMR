@@ -3512,6 +3512,19 @@ a,button,summary,label,select,[role=button],[role=tab]{-webkit-tap-highlight-col
 .rx-wide .rx-ui0{width:46%;align-self:flex-start;margin-top:8px}.rx-wide .rx-ui1{width:46%;align-self:flex-end;margin-bottom:8px}
 .rx-wide .rx-tx{padding:24px 40px}
 .rx-f:not(.rx-wide) .rx-ui{width:88%}
+/* Explains the bill: the ERA on the visit and Anna's answer (sample data, drawn in HTML) */
+.rx-era{padding:6px 18px 10px;font-size:14px;font-variant-numeric:tabular-nums}
+.rx-eh{display:flex;flex-direction:column;gap:2px;padding:12px 0 10px;border-bottom:.5px solid rgba(26,32,53,.14)}
+.rx-eh b{font-size:15px;font-weight:600;color:#1A2035}.rx-eh span{font-size:13px;color:#6B7186}
+.rx-er{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:.5px solid rgba(26,32,53,.08);color:#4A5068}
+.rx-er:last-child{border-bottom:0}.rx-er b{font-weight:500;color:#1A2035;white-space:nowrap}
+.rx-er.t{color:#1A2035}.rx-er.t b{font-weight:600}
+.rx-er.s{margin-top:4px;padding:10px 12px;border:0;border-radius:10px;background:var(--ariya-tint);color:#1A2035}.rx-er.s b{font-size:17px;font-weight:700;color:var(--ariya-action)}
+.rx-say{padding:16px 18px;font-size:15px;line-height:1.5;color:#1A2035}
+.rx-say p{margin:0 0 10px}.rx-say .rx-sw{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--ariya-action)}
+.rx-si{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:600px){.rx-era{padding:4px 14px 8px;font-size:13px}.rx-say{font-size:14px}}
+.rx-say .rx-tg{display:inline-block;margin:2px 0 0;padding:4px 10px;border-radius:999px;background:#E9F6EE;color:#1F7A4D;font-size:13px;font-weight:600}
 @media (max-width:900px){
   .rx-grid{grid-template-columns:minmax(0,1fr)}
   .rx-wide{display:flex}
@@ -4307,6 +4320,9 @@ main .lbtn:hover,main .btn-cta:hover,.btn-cta:hover,.lbtn:hover,.fb-blue:hover{b
 
 /* The whole clinic day (C2 shared day circle) */
 .sd{background:#F7FAFC;font-family:var(--sys);padding:clamp(72px,9vw,120px) 0 clamp(48px,6vw,80px);overflow:hidden}
+/* the EHR page's scribe demo is also .sd (class clash): keep its side gutters so the heading and stage never touch the screen edge on iPad and iPhone */
+.ac.sd{padding-left:32px;padding-right:32px}
+@media (max-width:760px){.ac.sd{padding-left:16px;padding-right:16px}}
 .sd-hd{max-width:760px;margin:0 auto;padding:0 20px;text-align:center}
 .sd-eye{margin:0 0 12px;font-size:15px;font-weight:600;color:#3E5BD8}
 .sd-hd h2{margin:0;font-size:clamp(34px,4.2vw,56px);font-weight:600;letter-spacing:-.03em;line-height:1.06;color:#1A2035}
@@ -4411,6 +4427,7 @@ main .lbtn:hover,main .btn-cta:hover,.btn-cta:hover,.lbtn:hover,.fb-blue:hover{b
 .vh .dln-c{display:block}
 .vhp .vh{padding:0}
 .vhp .vh-pin{position:sticky;top:var(--vht,64px);padding:clamp(40px,4.5vw,56px) 0}
+@media (max-width:700px){.vhp .vh-pin{padding:12px 0 16px}}
 .vhp .vh-bar i{transform:scaleX(calc((var(--kf,0) + 1) / var(--n)));transition:none}
 .vh-w{max-width:1060px;margin:0 auto}
 .vh-rw{position:relative}
@@ -5328,7 +5345,7 @@ img.acc-mark{background:none;padding:0;object-fit:cover}
 
 /* Pricing plans: Independent, Multi-site, Enterprise */
 .pts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:stretch}
-.pt{position:relative;display:flex;flex-direction:column;padding:28px 28px 24px;border:1px solid var(--ariya-line);border-radius:16px;background:#fff}
+.pts .pt{position:relative;display:flex;flex-direction:column;padding:28px 28px 24px;border:1px solid var(--ariya-line);border-radius:16px;background:#fff;font-family:var(--sys)}
 .pt-hi{border-color:var(--ariya-action);box-shadow:0 24px 60px -30px rgba(62,91,216,.45)}
 .pt-tag{position:absolute;top:-12px;left:28px;margin:0;padding:3px 10px;border-radius:999px;background:var(--ariya-action);color:#fff;font-size:12px;font-weight:600}
 .pt h3{margin:0;font-size:22px;font-weight:600;color:#1A2035}
@@ -5336,6 +5353,9 @@ img.acc-mark{background:none;padding:0;object-fit:cover}
 .pt-p{margin:0 0 20px;font:600 40px/1 Inter,system-ui,sans-serif;letter-spacing:-.03em;color:#1A2035;font-variant-numeric:tabular-nums}
 .pt-p small{display:block;margin-top:8px;font-size:14px;font-weight:400;letter-spacing:0;color:#6A7186}
 .pt .pc-inc{margin-bottom:24px}
+/* Dec 17: wrapped plan lines hang under the text, not the tick; the three plan buttons are one height */
+.pts .pc-inc li{display:flex;align-items:flex-start;gap:6px}.pts .pc-inc li>.si{margin:calc((1.5em - 15px) / 2) 0 0}
+.pts .pt-b .lbtn,.pts .pt-b .sx-ghost{box-sizing:border-box;height:48px;min-height:48px}
 .pt-b{margin:auto 0 0}.pt-b .lbtn,.pt-b .sx-ghost{width:100%;justify-content:center;min-height:44px}
 @media (max-width:900px){.pts{grid-template-columns:minmax(0,1fr)}.pt-who{min-height:0}}
 /* documentation standards: guideline-by-guideline map */
@@ -5819,6 +5839,8 @@ html.vha .vh-p{display:block}
 .hdr .mega.nv{left:50%;right:auto;transform:none;width:max-content;max-width:calc(100vw - 32px);padding:0;border-radius:18px;background:#fff;border:1px solid rgba(26,32,53,.08);
   box-shadow:0 1px 2px rgba(16,24,40,.04),0 24px 56px -24px rgba(16,24,40,.28);overflow:visible;max-height:none}
 .hdr .mega.nv.open{animation:nv-in .18s var(--ease-ios,ease-out) both}
+/* a closed panel still sat at left:50% and pushed the page 36px wider than the window: take it out of layout */
+@media (min-width:921px){.hdr .mega.nv:not(.open){display:none}}
 @keyframes nv-in{from{opacity:0;translate:0 -4px}to{opacity:1;translate:0 0}}
 .nv-p{padding:20px 20px 8px;font-family:var(--sys)}
 .nv-g{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:0 12px}
@@ -5892,6 +5914,12 @@ html.vha .vh-p{display:block}
 .vh .vj-card{display:flex;flex-direction:column;height:100%;box-sizing:border-box;padding:20px 20px 16px;border-radius:22px}
 .vh .vj-st{margin-top:14px}
 .vh .vj-ft{margin-top:auto;padding-top:10px}
+/* Dec 17, Yaniv ("fix the spacing"): record rows get air between them and keep their values off the card edge */
+.vh .vj-rl{display:grid;gap:4px;margin-top:8px}
+.vh .vj-rl li{padding:7px 12px;border-top:0;border-radius:9px;min-width:0}
+.vh .vj-rl span{flex:none}.vh .vj-rl b{min-width:0;padding-left:12px;white-space:normal;text-wrap:balance}
+.vh .vj-earl{padding:7px 12px}
+.vh .vj-ft{padding:12px 12px 0}
 @media (min-width:1000px){
   .vh .vh-w{max-width:1040px}
   .vh-st{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:stretch;margin-top:28px}
@@ -6030,6 +6058,7 @@ html.vha .vh-p{display:block}
    sentence. No hover fills; the name turns Arrow blue. Wider gutters and more air between rows. */
 .nv-list .nv-p{padding:28px 32px 10px}
 #m-prod.nv-list .nv-g{width:690px;gap:0 36px}
+#m-sol.nv-list .nv-g{width:780px;gap:0 36px}  /* Dec 17: Solutions, Ona-style (build.header) */
 .nv-list .nv-e{display:flex;align-items:baseline;justify-content:space-between;margin:0 0 10px;padding:0 0 10px;border-bottom:1px solid rgba(26,32,53,.08);font:500 13px/18px var(--sys);letter-spacing:0;color:#1A2035}
 .nv-list .nv-e i{font:400 12px/18px var(--sys);font-style:normal;font-variant-numeric:tabular-nums;color:#9A9EAB}
 .nv-list .nv-a{min-height:44px;padding:8px 0;margin:0;border-radius:0}
@@ -6039,7 +6068,7 @@ html.vha .vh-p{display:block}
 .nv-list .nv-f{margin:18px -32px 0;padding:4px 32px}
 @media (max-width:920px){
   .nv-list .nv-p{padding:4px 0 12px}
-  #m-prod.nv-list .nv-g{width:auto;gap:12px}
+  #m-prod.nv-list .nv-g,#m-sol.nv-list .nv-g{width:auto;gap:12px}
   .nv-list .nv-e{margin:8px 0 0;padding:0 2px 2px;border:0;font-size:13px;color:#8A8F9C}
   .nv-list .nv-a{min-height:48px;padding:0 2px}
   .nv-list .nv-f{margin:4px 0 0;padding:0 2px}
@@ -6165,7 +6194,9 @@ html.vha .vh-p{display:block}
    One app window: it rises and grows as the headline blurs away, plays the film on Play, then becomes the four sections.
    Pinned mode (.pt-pinned, set by site.js on wide screens without reduced motion) drives everything from --p and the
    active index; otherwise the parts sit in a normal column. */
-.pt{--pt-ease:cubic-bezier(.25,.1,.25,1);position:relative;font-family:var(--sys);
+/* the pricing cards also use .pt (padding, border): reset those here so the window's geometry starts at the page edge */
+.pt[data-pt]{display:block;padding:0;border:0;border-radius:0}
+.pt[data-pt]{--pt-ease:cubic-bezier(.25,.1,.25,1);position:relative;font-family:var(--sys);
   background:radial-gradient(90% 60% at 50% 0%,#EEF2FE 0%,rgba(238,242,254,0) 70%),radial-gradient(60% 50% at 85% 70%,rgba(202,241,254,.55) 0%,rgba(202,241,254,0) 70%),#fff;overflow-x:clip}
 .pt-pin{position:relative;padding:clamp(120px,10vw,150px) 24px clamp(48px,6vw,80px);box-sizing:border-box}
 .pt-copy{max-width:1240px;margin:0 auto;text-align:center}
@@ -6195,33 +6226,45 @@ html.vha .vh-p{display:block}
 .pt-play:hover{background:#334DC0;transform:scale(1.05)}
 .pt-play:focus-visible{outline:3px solid #1A2035;outline-offset:6px}
 .pt-film.loud .pt-play{opacity:0;pointer-events:none}
+/* Dec 17, Yaniv: "when they click play you can just play the video and get rid of the iphone", "then bring it back as they
+   scroll through the platform". While the film plays with sound the iPhone steps away; scrolling on to the platform
+   screens (or the film ending) stops the film and brings it back. */
+.pt-ph{transition:opacity .35s ease,transform .45s var(--pt-ease,ease)}
+.pt.pt-playing .pt-ph{opacity:0;transform:translateY(24px) scale(.96)}
+@media (prefers-reduced-motion:reduce){.pt-ph{transition:none}}
 .pt-ph{position:absolute;right:-3.2%;bottom:-7%;width:17%;aspect-ratio:1318/2717;z-index:3;pointer-events:none;filter:drop-shadow(0 24px 34px rgba(26,40,90,.28))}
+/* Dec 17, Yaniv ("this looks bad", "too zoomed"): pinned on desktop the window is drawn a size smaller and the
+   iPhone stands beside it, overlapping only its edge, so it never hides a button or a card */
+.pt-pinned:not(.pt-mob) .pt-ph{right:-4%;bottom:4%;width:19%;transition:right .45s var(--pt-ease),bottom .45s var(--pt-ease),width .45s var(--pt-ease),opacity .35s ease,transform .45s var(--pt-ease)}
+/* Dec 17, Yaniv (Ona's hero as the reference for proportions): with the film, the iPhone is a real companion to the
+   window, about two thirds its height, standing inside its right edge above the baseline. Once the feature screens
+   take over (pt-son) it steps out beside the window so it never covers a button (site.js ohC=.04, oh=.13) */
+.pt-pinned.pt-son:not(.pt-mob) .pt-ph{right:-13%;bottom:0;width:16%}
+@media (prefers-reduced-motion:reduce){.pt-pinned .pt-ph{transition:none}}
+/* the play button waits on a soft scrim, so it reads as the one thing centred in the window ("the play button is off") */
+.pt-film::after{content:"";position:absolute;inset:0;z-index:1;background:rgba(244,246,251,.38);pointer-events:none;transition:opacity .3s}
+.pt-film.loud::after{opacity:0}
+.pt-play{z-index:2}
 .pt-pf{position:relative;width:100%;height:100%}
 .pt-m{position:absolute;inset:0;opacity:0;transition:opacity .4s var(--pt-ease)}
 .pt-m.on{opacity:1}
 .pt-m img{display:block;width:100%;height:auto}
 
-/* the four sections: an Apple-style segmented control, then the screens of the chosen section */
-.pt-nav{display:flex;justify-content:center;margin:clamp(28px,4vw,44px) 0 0}
-.pt-seg{position:relative;display:inline-flex;padding:3px;border-radius:12px;background:rgba(118,118,128,.12);max-width:100%;overflow-x:auto;scrollbar-width:none}
-.pt-seg::-webkit-scrollbar{display:none}
-.pt-seg-b{all:unset;position:relative;z-index:1;box-sizing:border-box;min-height:38px;padding:0 18px;border-radius:9px;display:inline-flex;align-items:center;white-space:nowrap;
-  font-size:15px;font-weight:500;color:#4A5068;cursor:pointer;transition:color .2s}
-.pt-seg-b[aria-pressed="true"]{color:#1A2035;font-weight:600}
-.pt-seg-b:focus-visible{outline:2px solid #3E5BD8;outline-offset:1px}
-.pt-seg-k{position:absolute;top:3px;bottom:3px;left:0;width:var(--kw,0);transform:translateX(var(--kx,0));border-radius:9px;background:#fff;
-  box-shadow:0 1px 2px rgba(0,0,0,.08),0 3px 8px rgba(0,0,0,.06);opacity:0;transition:transform .35s var(--pt-ease),width .35s var(--pt-ease),opacity .2s}
-.pt-seg.has .pt-seg-k{opacity:1}
-.pt-caps{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 6px;max-width:1000px;margin:18px auto 0}
-.pt-sh{display:none}
-.pt-c{all:unset;box-sizing:border-box;display:none;flex-direction:column;align-items:center;text-align:center;cursor:pointer;min-height:44px;padding:8px 14px;border-radius:10px}
-.pt-c.in{display:inline-flex}
-.pt-c b{font-size:15px;font-weight:600;color:#8A90A3;transition:color .2s}
-.pt-c span{display:none;margin-top:4px;max-width:560px;font-size:15px;line-height:1.45;color:#4A5068}
-.pt-c[aria-pressed="true"] b{color:#3E5BD8}
+/* the sidebar (Dec 14, later): every feature, grouped under the four sections, like the old module tour. The chosen one
+   opens to its line. Unpinned it sits under the window as the list. */
+.pt-side{max-width:640px;margin:clamp(28px,4vw,44px) auto 0;text-align:left}
+.pt-gs,.pt-gs ol{list-style:none;margin:0;padding:0}
+.pt-g+.pt-g{margin-top:14px}
+.pt-gh{margin:0 0 2px;padding:0 12px;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#8A90A3}
+.pt-c{all:unset;box-sizing:border-box;display:flex;flex-direction:column;width:100%;cursor:pointer;min-height:36px;padding:7px 12px;border-radius:10px;transition:background .2s}
+.pt-c b{font-size:15px;font-weight:500;line-height:1.35;color:#4A5068;transition:color .2s}
+.pt-c span{display:none;margin-top:3px;font-size:13.5px;line-height:1.45;color:#5E6478}
+.pt-c[aria-pressed="true"]{background:rgba(62,91,216,.08)}
+.pt-c[aria-pressed="true"] b{color:#1A2035;font-weight:600}
+.pt-c[aria-pressed="true"] span{display:block}
 .pt-c:hover b{color:#1A2035}
-.pt-c:focus-visible{outline:2px solid #3E5BD8}
-.pt-desc{flex-basis:100%;margin:2px 0 0;text-align:center;font-size:15px;line-height:1.45;color:#4A5068}
+.pt-c:focus-visible{outline:2px solid #3E5BD8;outline-offset:-2px}
+@media (hover:none){.pt-c{min-height:44px}}
 
 /* Pinned (wide screens, motion allowed). The section is as tall as the scroll story; the pin fills the screen under
    the header. Geometry comes from site.js: the window's resting rect (--fx --fy --fw), its starting scale and offset
@@ -6230,20 +6273,58 @@ html.vha .vh-p{display:block}
 .pt-pinned .pt-pin{position:sticky;top:var(--pt-top,64px);height:var(--pt-ph,calc(100vh - 64px));padding:0;overflow:hidden}
 .pt-pinned .pt-copy{position:absolute;left:0;right:0;top:var(--pt-cy,8vh);padding:0 24px;
   opacity:calc(1 - var(--p,0) * 1.7);filter:blur(calc(var(--p,0) * 14px));transform:translateY(calc(var(--p,0) * -48px)) scale(calc(1 - var(--p,0) * .04))}
-.pt-pinned .pt-dev{position:absolute;left:var(--fx);top:var(--fy);width:var(--fw);margin:0;transform-origin:50% 0;
-  transform:translateY(calc(var(--dy0,0px) * (1 - var(--p,0)))) scale(calc(var(--k0,1) + (1 - var(--k0,1)) * var(--p,0)))}
-.pt-pinned .pt-nav{position:absolute;left:0;right:0;top:14px;margin:0}
-.pt-pinned .pt-caps{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);width:min(1000px,calc(100% - 48px));margin:0;min-height:0}
-.pt-pinned .pt-nav,.pt-pinned .pt-caps{opacity:0;visibility:hidden;transition:opacity .35s var(--pt-ease),visibility 0s .35s}
-.pt-pinned.pt-live .pt-nav,.pt-pinned.pt-live .pt-caps{opacity:1;visibility:visible;transition:opacity .35s var(--pt-ease),visibility 0s}
+.pt-pinned .pt-dev{position:absolute;left:var(--fx);top:var(--fy);width:var(--fw);max-width:none;margin:0;transform-origin:50% 0;
+  transform:translate(var(--tx,0px),var(--ty,0px)) scale(var(--s,1))}
+.pt-pinned .pt-side{position:absolute;left:var(--sx);top:var(--sy);width:var(--sw);max-height:calc(var(--pt-ph) - var(--sy) - 12px);margin:0;overflow-y:auto;scrollbar-width:none;
+  opacity:var(--q,0);visibility:hidden;transform:translateX(calc((1 - var(--q,0)) * -24px))}
+.pt-pinned .pt-side::-webkit-scrollbar{display:none}
+.pt-pinned.pt-son .pt-side{visibility:visible}
+/* Dec 17, Yaniv ("make sure the left side column with the sections is aligned and height and size make sense"): beside
+   the window, the menu spans exactly the window's height. The first group heading lines up with the window's top edge,
+   the last item with its bottom, and the four groups share the space between, so the pair reads as one block. */
+.pt-pinned:not(.pt-mob) .pt-side{height:var(--fh);max-height:var(--fh);display:flex;flex-direction:column}
+.pt-pinned:not(.pt-mob) .pt-gs{flex:1 0 auto;display:flex;flex-direction:column;justify-content:space-between;gap:10px}
+.pt-pinned:not(.pt-mob) .pt-g+.pt-g{margin-top:0}
+.pt-pinned:not(.pt-mob) .pt-gh{padding-top:2px}
 .pt-pinned .pt-copy,.pt-pinned .pt-dev{will-change:transform}
-.pt-pinned .pt-play{scale:calc(1 / (var(--k0,1) + (1 - var(--k0,1)) * var(--p,0)))}
+.pt-pinned .pt-play{scale:calc(1 / var(--s,1))}
+.pt-cap{display:none}
+/* Phones, pinned (Dec 15): the window stays centred for the film and the screens; a caption under it names each screen,
+   and the feature list sits just below the section. */
+.pt-mob .pt-cap{display:block;position:absolute;left:16px;right:16px;top:calc(var(--fy) + var(--fh) + 22px);margin:0;text-align:center;
+  opacity:0;transform:translateY(8px);transition:opacity .35s var(--pt-ease),transform .35s var(--pt-ease)}
+.pt-mob.pt-live .pt-cap{opacity:1;transform:none}
+.pt-cap b{display:block;font-size:16px;font-weight:600;color:#1A2035}
+.pt-cap span{display:block;max-width:420px;margin:4px auto 0;font-size:14px;line-height:1.45;color:#5E6478;text-wrap:pretty}
+.pt-side.pt-out{font-family:var(--sys);padding:0 16px clamp(40px,8vw,64px);box-sizing:border-box}
 @media (max-width:700px){
   .pt-pin{padding:112px 16px 48px}
-  .pt-lg{display:none}.pt-sh{display:inline}
   .pt-ph{right:-2%;bottom:-10%;width:22%}
-  .pt-seg-b{padding:0 12px;font-size:14px;min-height:40px}
-  .pt-c{padding:8px 10px}
   .pt-play{box-shadow:0 0 0 6px rgba(91,123,240,.22),0 12px 30px -10px rgba(30,50,140,.55)}
 }
 @media (prefers-reduced-motion:reduce){.pt *,.pt *::before{transition:none!important}}
+
+/* The chart, the claim and the conversation, clean (Dec 14, home): the whole app window on a quiet panel, nothing behind it
+   and nothing cropped. Every layer shares one grid cell, so the panel is as tall as the window. */
+.stk-clean .stk-r{margin-right:0;overflow:visible}
+.stk-clean .stk-stage{display:grid;place-items:center;aspect-ratio:auto;max-height:none;height:auto;padding:clamp(16px,2.2vw,32px);border-radius:22px;overflow:hidden;
+  background:linear-gradient(160deg,#F5F7FB 0%,#E8EDF6 100%);box-shadow:inset 0 0 0 1px rgba(18,55,105,.06)}
+.stk-clean .stk-s{position:relative;inset:auto;grid-area:1/1;width:100%;display:flex;justify-content:center;transform:none}
+.stk-clean .stk-s:not(.on){opacity:0;visibility:hidden}
+.stk-clean .stk-s .shot,.stk-clean .stk-s .shot.win{position:relative;left:auto;top:auto;right:auto;transform:none;width:100%;max-width:100%;max-height:none;
+  border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 0 0 1px rgba(18,55,105,.09),0 30px 70px -34px rgba(26,40,90,.45)}
+.stk-clean .stk-s .shot img{display:block;width:100%;height:auto}
+@media (min-width:901px){.stk-clean .stk-w{grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:48px;max-width:1440px}.stk-clean.stk-scroll .stk-stage{max-height:none}}
+@media (max-width:600px){.stk-clean .stk-s .shot{width:min(76%,300px);border-radius:22px}}
+@media (max-height:820px){.pt-pinned .pt-c{min-height:30px;padding:5px 12px}.pt-pinned .pt-c b{font-size:14px}.pt-pinned .pt-g+.pt-g{margin-top:8px}}
+/* Dec 17: tables in blog posts (pricing comparisons); scroll sideways on narrow phones instead of squeezing */
+.prose .ptable{margin:8px 0 24px;overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:16px}
+.prose table{width:100%;border-collapse:collapse;font-size:16px;line-height:1.45}
+.prose th,.prose td{padding:12px 16px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+.prose thead th{font-weight:600;background:#F6F7F9;white-space:nowrap}
+.prose tbody tr:last-child td{border-bottom:0}
+.prose td+td{white-space:nowrap}
+@media(max-width:600px){.prose table{font-size:15px}.prose th,.prose td{padding:10px 10px}.prose thead th,.prose td+td{white-space:normal}}
+
+/* QA pass (Dec 17): on iPad portrait the stacked story heading kept its 13ch desktop measure and wrapped to four short lines; give it the width */
+@media (min-width:600px) and (max-width:900px){.stk .stk-l h2{max-width:22ch}}

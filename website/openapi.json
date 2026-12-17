@@ -1,0 +1,368 @@
+{
+ "openapi": "3.1.0",
+ "info": {
+  "title": "Arrow AI demo requests",
+  "version": "1.0.0",
+  "description": "Request a free 30-minute demo of Arrow AI for a person, with their go-ahead. The person gets a confirmation email and Arrow's team confirms a time by email within one business day. To pick an open slot directly, use the booking calendar https://calendar.app.google/VtLWgHyG8BKoxRLBA.",
+  "contact": {
+   "name": "Arrow AI team",
+   "email": "team@runonarrow.com",
+   "url": "https://runonarrow.com/demo"
+  }
+ },
+ "servers": [
+  {
+   "url": "https://runonarrow.com"
+  }
+ ],
+ "paths": {
+  "/api/lead": {
+   "get": {
+    "operationId": "describeDemoRequest",
+    "summary": "Describe how to request a demo",
+    "responses": {
+     "200": {
+      "description": "How to use this endpoint",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     }
+    }
+   },
+   "post": {
+    "operationId": "requestDemo",
+    "summary": "Request a demo of Arrow AI",
+    "description": "Send JSON for a JSON answer. An HTML form post (application/x-www-form-urlencoded) gets a plain confirmation page instead.",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "required": [
+         "type",
+         "first",
+         "last",
+         "email",
+         "practice",
+         "specialty"
+        ],
+        "additionalProperties": true,
+        "properties": {
+         "type": {
+          "type": "string",
+          "description": "Always \"demo\" for a demo request.",
+          "enum": [
+           "demo"
+          ]
+         },
+         "first": {
+          "type": "string",
+          "description": "First name of the person the demo is for.",
+          "maxLength": 200
+         },
+         "last": {
+          "type": "string",
+          "description": "Last name.",
+          "maxLength": 200
+         },
+         "email": {
+          "type": "string",
+          "description": "The person's work email. The confirmation goes here.",
+          "format": "email",
+          "maxLength": 200
+         },
+         "practice": {
+          "type": "string",
+          "description": "Practice or organization name.",
+          "maxLength": 200
+         },
+         "specialty": {
+          "type": "string",
+          "description": "The practice's specialty.",
+          "enum": [
+           "primary-care",
+           "family-medicine",
+           "internal-medicine",
+           "pediatrics",
+           "concierge-dpc",
+           "urgent-care",
+           "womens-health",
+           "geriatrics",
+           "cardiology",
+           "dermatology",
+           "endocrinology",
+           "gastroenterology",
+           "neurology",
+           "oncology",
+           "pulmonology",
+           "rheumatology",
+           "nephrology",
+           "allergy-immunology",
+           "orthopedics",
+           "podiatry",
+           "plastic-surgery",
+           "ophthalmology",
+           "ent",
+           "urology",
+           "pain-management",
+           "dental",
+           "asc",
+           "functional-medicine",
+           "med-spa",
+           "weight-loss",
+           "hormone-longevity",
+           "iv-therapy",
+           "naturopathy",
+           "chiropractic",
+           "acupuncture",
+           "behavioral-health",
+           "physical-therapy",
+           "speech-therapy",
+           "nutrition",
+           "fertility",
+           "sleep-medicine",
+           "veterinary",
+           "other"
+          ]
+         },
+         "phone": {
+          "type": "string",
+          "description": "Phone number, optional.",
+          "maxLength": 200
+         },
+         "providers": {
+          "type": "string",
+          "description": "Number of clinicians, optional.",
+          "maxLength": 200
+         },
+         "preferred_times": {
+          "type": "string",
+          "description": "Days and times that work, with a time zone. Arrow confirms one by email.",
+          "maxLength": 600
+         },
+         "tz": {
+          "type": "string",
+          "description": "IANA time zone of the person, such as America/New_York.",
+          "maxLength": 200
+         },
+         "current": {
+          "type": "string",
+          "description": "Current EHR or practice software, optional.",
+          "maxLength": 200
+         },
+         "practice_url": {
+          "type": "string",
+          "description": "The practice's website, optional.",
+          "maxLength": 200
+         },
+         "notes": {
+          "type": "string",
+          "description": "Anything else the team should know.",
+          "maxLength": 600
+         },
+         "via": {
+          "type": "string",
+          "description": "Name of the agent or app sending the request, optional.",
+          "maxLength": 200
+         }
+        }
+       }
+      },
+      "application/x-www-form-urlencoded": {
+       "schema": {
+        "type": "object",
+        "required": [
+         "type",
+         "first",
+         "last",
+         "email",
+         "practice",
+         "specialty"
+        ],
+        "additionalProperties": true,
+        "properties": {
+         "type": {
+          "type": "string",
+          "description": "Always \"demo\" for a demo request.",
+          "enum": [
+           "demo"
+          ]
+         },
+         "first": {
+          "type": "string",
+          "description": "First name of the person the demo is for.",
+          "maxLength": 200
+         },
+         "last": {
+          "type": "string",
+          "description": "Last name.",
+          "maxLength": 200
+         },
+         "email": {
+          "type": "string",
+          "description": "The person's work email. The confirmation goes here.",
+          "format": "email",
+          "maxLength": 200
+         },
+         "practice": {
+          "type": "string",
+          "description": "Practice or organization name.",
+          "maxLength": 200
+         },
+         "specialty": {
+          "type": "string",
+          "description": "The practice's specialty.",
+          "enum": [
+           "primary-care",
+           "family-medicine",
+           "internal-medicine",
+           "pediatrics",
+           "concierge-dpc",
+           "urgent-care",
+           "womens-health",
+           "geriatrics",
+           "cardiology",
+           "dermatology",
+           "endocrinology",
+           "gastroenterology",
+           "neurology",
+           "oncology",
+           "pulmonology",
+           "rheumatology",
+           "nephrology",
+           "allergy-immunology",
+           "orthopedics",
+           "podiatry",
+           "plastic-surgery",
+           "ophthalmology",
+           "ent",
+           "urology",
+           "pain-management",
+           "dental",
+           "asc",
+           "functional-medicine",
+           "med-spa",
+           "weight-loss",
+           "hormone-longevity",
+           "iv-therapy",
+           "naturopathy",
+           "chiropractic",
+           "acupuncture",
+           "behavioral-health",
+           "physical-therapy",
+           "speech-therapy",
+           "nutrition",
+           "fertility",
+           "sleep-medicine",
+           "veterinary",
+           "other"
+          ]
+         },
+         "phone": {
+          "type": "string",
+          "description": "Phone number, optional.",
+          "maxLength": 200
+         },
+         "providers": {
+          "type": "string",
+          "description": "Number of clinicians, optional.",
+          "maxLength": 200
+         },
+         "preferred_times": {
+          "type": "string",
+          "description": "Days and times that work, with a time zone. Arrow confirms one by email.",
+          "maxLength": 600
+         },
+         "tz": {
+          "type": "string",
+          "description": "IANA time zone of the person, such as America/New_York.",
+          "maxLength": 200
+         },
+         "current": {
+          "type": "string",
+          "description": "Current EHR or practice software, optional.",
+          "maxLength": 200
+         },
+         "practice_url": {
+          "type": "string",
+          "description": "The practice's website, optional.",
+          "maxLength": 200
+         },
+         "notes": {
+          "type": "string",
+          "description": "Anything else the team should know.",
+          "maxLength": 600
+         },
+         "via": {
+          "type": "string",
+          "description": "Name of the agent or app sending the request, optional.",
+          "maxLength": 200
+         }
+        }
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Request received",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "ok": {
+           "type": "boolean"
+          },
+          "message": {
+           "type": "string"
+          },
+          "next_steps": {
+           "type": "array",
+           "items": {
+            "type": "string"
+           }
+          },
+          "booking_calendar": {
+           "type": "string",
+           "format": "uri"
+          }
+         }
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "A required field is missing or the email is not valid",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "ok": {
+           "type": "boolean",
+           "enum": [
+            false
+           ]
+          },
+          "error": {
+           "type": "string"
+          },
+          "message": {
+           "type": "string"
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ }
+}

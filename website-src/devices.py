@@ -11,7 +11,7 @@ from html import escape as E
 # capture viewport and the widths written to /img/app/<name>-<kind>-<w>.webp
 # composited image size and the widths written to /img/app/<name>-<kind>-<w>.webp
 # Bump when the app screens are recaptured: images are cached for a week, so new captures need new URLs.
-SHOTS_V = "20261214a"
+SHOTS_V = "20261217a"
 KIND = {"d": (3664, 2245, (1600, 960)), "t": (2936, 2249, (1200, 720)), "m": (1318, 2717, (900, 600, 390)),
         "i": (4718, 3976, (1400, 900)), "s": (5357, 4115, (1400, 900)),
         "web": (3024, 1912, (2400, 1600, 960)), "mob": (1206, 2436, (900, 600, 390)),
@@ -37,6 +37,8 @@ ALT = {
     "finance": "bank balances, payroll and vendor bills waiting for approval",
     "owner": "the owner view with revenue, cash flow and payer mix",
     "surgery": "the surgery case board with rooms, surgeons, block use and each case's stage",
+    "idr": "out-of-network disputes for a spine and ortho group, with each underpaid claim's CPT lines, plan, stage and next No Surprises Act deadline",
+    "optimize": "coding review for a spine and ortho group, with each signed op note checked against the claim and the codes it supports",
     "payouts": "physician payouts for a spine and ortho group, with the month's collections split into surgery, anesthesia and ASC facility fee, and each physician's payout",
     "paystmt": "a surgeon's monthly statement by patient and CPT, with one line's formula, contract and split across the case",
     "paysplit": "how each case's money divides between surgery, anesthesia and the surgery center, with each physician's contract",

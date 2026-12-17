@@ -197,6 +197,8 @@ export interface Claim {
   denialReason?: string;
   aiNote?: string;
   history: ClaimEvent[];
+  /** Diagnosis specificity scrub (see specificity.ts). Open issues hold the claim before it goes out. */
+  dxCheck?: { at: string; issues: import("./specificity").DxIssue[] };
 }
 
 export interface Payment {
@@ -454,6 +456,8 @@ export interface PracticeData {
   asc?: AscData;
   /** Physician payouts for surgical practices (see payouts.ts). */
   payouts?: import("./payouts").PayoutBook;
+  /** Out-of-network disputes (No Surprises Act IDR), coding gaps and charge benchmarks for surgical groups (see idr.ts). */
+  idr?: import("./idr").IdrBook;
   /** In-call links: pages Anna (the voice agent) texts to a caller mid-call, kept in step with the call. */
   calls?: CallLink[];
   imaging?: ImagingOrder[];
@@ -477,6 +481,10 @@ export interface PracticeData {
   leads?: Lead[];
   /** Always-on campaigns that work leads from first reply to first visit. */
   leadSequences?: LeadSequence[];
+  /** Pre-visit eligibility and benefits checks (270/271) for upcoming visits and cases (see eligibility.ts). */
+  eligibility?: import("./eligibility").EligCheck[];
+  /** Set once sample claims have been through the diagnosis specificity scrub (see specificity.ts). */
+  dxScrubbed?: boolean;
 }
 
 // ---------- Added Dec 10: leads, worked by campaigns until they become patients.

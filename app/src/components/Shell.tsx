@@ -1,8 +1,11 @@
 "use client";
 
+import { eligState } from "@/lib/eligibility";
+import { stageOf } from "@/lib/idr";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
+import { me, signOut, type Me } from "@/lib/auth-client";
 import { useStore } from "@/lib/store";
 import { useDialog } from "@/lib/useDialog";
 import { SPECIALTY_LIST, SPECIALTIES } from "@/lib/specialties";
@@ -64,28 +67,48 @@ export function Shell({ children }: { children: React.ReactNode }) {
     return () => window.removeEventListener("keydown", onKey);
   }, [setAskOpen, router]);
 
-  // Three groups in the order a day runs: the work that needs me, the people I care for, the practice as a business.
+  // Grouped like a practice is run: Today on its own, then care, communication, revenue and the business.
+  // Each group is labeled in the sidebar; the collapsed rail separates them with a hairline.
   // Setup and demo tools live in the workspace menu at the top, not beside daily work.
   // Surgical practices (a surgery center, a surgeon group) leave out the clinic-only screens: care management and the dispensary.
   const surgical = !!(data.asc || data.payouts);
-  const nav: { href: string; label: string; icon: string; badge?: number; group?: string }[] = [
-    { href: "/", label: "Today", icon: "today", group: "Work" },
-    { href: "/inbox", label: "Inbox", icon: "inbox", badge: unread },
-    { href: "/schedule", label: "Schedule", icon: "schedule" },
-    { href: "/patients", label: cfg.kind === "vet" ? "Patients and owners" : cfg.patientWord === "client" ? "Clients" : "Patients", icon: "patients", group: "Patients" },
-    ...(data.asc ? [{ href: "/surgery", label: "Surgery", icon: "eye", badge: data.asc.cases.filter((c) => c.claim === "waiting" && !c.opNote?.signedAt && (c.stage === "pacu" || c.stage === "discharged")).length || undefined }] : []),
-    { href: "/results", label: "Results", icon: "lab", badge: ((data.labs ?? []).filter((l) => l.status === "resulted").length + (data.imaging ?? []).filter((x) => x.status === "resulted").length) || undefined },
-    ...(cfg.kind === "vet" || surgical ? [] : [{ href: "/care", label: "Care management", icon: "heart" }]),
-    { href: "/referrals", label: "Referrals and faxes", icon: "fax", badge: (data.faxes ?? []).filter((f) => f.status === "new").length || undefined },
-    ...(surgical ? [] : [{ href: "/pharmacy", label: cfg.kind === "vet" ? "Pharmacy and store" : "Prescriptions", icon: "pharmacy" }]),
-    { href: "/rcm", label: isRcm ? "Billing" : "Payments", icon: "rcm", badge: isRcm ? denied : undefined, group: "Practice" },
-    { href: "/finance", label: "Finance", icon: "finance", badge: approve },
-    ...(data.payouts ? [{ href: "/payouts", label: "Physician payouts", icon: "dollar", badge: data.payouts.periods.some((p) => p.status === "review") ? 1 : undefined }] : []),
-    { href: "/crm", label: "Growth", icon: "crm" },
-    { href: "/owner", label: "Owner view", icon: "owner" },
-    { href: "/inventory", label: "Inventory", icon: "box" },
-    { href: "/team", label: "Team", icon: "team" },
+  type NavItem = { href: string; label: string; icon: string; badge?: number; group?: string };
+  const sections: { label?: string; items: NavItem[] }[] = [
+    { items: [{ href: "/", label: "Today", icon: "today" }] },
+    { label: "Care", items: [
+      { href: "/patients", label: cfg.kind === "vet" ? "Patients and owners" : cfg.patientWord === "client" ? "Clients" : "Patients", icon: "patients" },
+      { href: "/schedule", label: "Schedule", icon: "schedule" },
+      ...(data.asc ? [{ href: "/surgery", label: "Surgery", icon: "eye", badge: data.asc.cases.filter((c) => c.claim === "waiting" && !c.opNote?.signedAt && (c.stage === "pacu" || c.stage === "discharged")).length || undefined }] : []),
+      { href: "/results", label: "Results", icon: "lab", badge: ((data.labs ?? []).filter((l) => l.status === "resulted").length + (data.imaging ?? []).filter((x) => x.status === "resulted").length) || undefined },
+      ...(cfg.kind === "vet" || surgical ? [] : [{ href: "/care", label: "Care management", icon: "heart" }]),
+      ...(surgical ? [] : [{ href: "/pharmacy", label: cfg.kind === "vet" ? "Pharmacy and store" : "Prescriptions", icon: "pharmacy" }]),
+    ] },
+    { label: "Communication", items: [
+      { href: "/inbox", label: "Inbox", icon: "inbox", badge: unread },
+      { href: "/referrals", label: "Referrals and faxes", icon: "fax", badge: (data.faxes ?? []).filter((f) => f.status === "new").length || undefined },
+      { href: "/crm", label: "Growth", icon: "crm" },
+    ] },
+    { label: "Revenue", items: [
+      { href: "/rcm", label: isRcm ? "Billing" : "Payments", icon: "rcm", badge: isRcm ? denied : undefined },
+      ...(isRcm ? [{ href: "/eligibility", label: "Eligibility", icon: "shield", badge: (data.eligibility ?? []).filter((c) => eligState(c) === "blocked").length || undefined }] : []),
+      ...(data.payouts ? [
+        { href: "/idr", label: "IDR", icon: "flag", badge: (data.idr?.disputes ?? []).filter((d) => { const st = stageOf(d); return st === "file" || st === "offers"; }).length || undefined },
+        { href: "/optimize", label: "Coding and charges", icon: "claim", badge: (data.idr?.gaps ?? []).filter((g) => g.status === "open").length || undefined },
+      ] : []),
+    ] },
+    { label: "Business", items: [
+      { href: "/finance", label: "Finance", icon: "finance", badge: approve },
+      ...(data.payouts ? [{ href: "/payouts", label: "Physician payouts", icon: "dollar", badge: data.payouts.periods.some((p) => p.status === "review") ? 1 : undefined }] : []),
+      { href: "/owner", label: "Owner view", icon: "owner" },
+      { href: "/inventory", label: "Inventory", icon: "box" },
+      { href: "/team", label: "Team", icon: "team" },
+    ] },
   ];
+  const nav: NavItem[] = sections.flatMap((s) => s.items.map((n, i) => (i === 0 && s.label ? { ...n, group: s.label } : n)));
+  // The phone tab bar keeps the four screens used all day; everything else is under More.
+  const TABS = ["/", "/inbox", "/schedule", "/patients"];
+  const tabs = TABS.map((h) => nav.find((n) => n.href === h)!);
+  const more = nav.filter((n) => !TABS.includes(n.href));
   const setup = [
     { href: "/settings", label: "Integrations", icon: "settings" },
     { href: "/billing", label: "Plan and billing", icon: "finance" },
@@ -93,6 +116,9 @@ export function Shell({ children }: { children: React.ReactNode }) {
     { href: "/onboarding", label: "New practice setup", icon: "spark" },
   ];
   const [ws, setWs] = useState(false);
+  // Signed in with a real Arrow account, or just looking at the demo.
+  const [acct, setAcct] = useState<Me | null>(null);
+  useEffect(() => { me().then(setAcct); }, []);
   useEffect(() => {
     if (!ws) return;
     const close = (e: MouseEvent | KeyboardEvent) => {
@@ -106,7 +132,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
 
   const on = (href: string) => (href === "/" ? path === "/" : path.startsWith(href));
   // The patient app and onboarding are full-screen experiences without the staff navigation.
-  const bare = /^\/(portal|video\/|signin|onboarding|book|tracker|pay\/|intake\/|msg\/|p\/|c\/)/.test(path);
+  const bare = /^\/(portal|video\/|signin|signup|onboarding|book|tracker|pay\/|intake\/|msg\/|p\/|c\/)/.test(path);
 
   if (bare) {
     return (
@@ -145,6 +171,9 @@ export function Shell({ children }: { children: React.ReactNode }) {
               {setup.map((n) => (
                 <Link key={n.href} href={n.href} role="menuitem" onClick={() => { setWs(false); setMenu(false); }}><Icon name={n.icon} size={16} /> {n.label}</Link>
               ))}
+              {acct?.signedIn
+                ? <button type="button" role="menuitem" onClick={async () => { await signOut(); location.assign("/signin"); }}><Icon name="lock" size={16} /> Sign out{acct.email ? ` (${acct.email})` : ""}</button>
+                : <Link href="/signin" role="menuitem" onClick={() => { setWs(false); setMenu(false); }}><Icon name="lock" size={16} /> Sign in</Link>}
             </div>
           )}
         </div>
@@ -191,14 +220,14 @@ export function Shell({ children }: { children: React.ReactNode }) {
         <main id="main" tabIndex={-1}>{children}</main>
       </div>
       <nav className="tabbar" aria-label="Main">
-        {[nav[0], nav[1], nav[2], nav[3]].map((n) => (
+        {tabs.map((n) => (
           <Link key={n.href} href={n.href} className={on(n.href) ? "on" : ""} aria-current={on(n.href) ? "page" : undefined}>
             <span className="ti"><Icon name={n.icon} />{!!n.badge && <span className="badge">{n.badge}</span>}</span>
             <span>{n.href === "/patients" ? (cfg.kind === "vet" ? "Patients" : n.label) : n.label}</span>
           </Link>
         ))}
         <button className={menu ? "on" : ""} onClick={() => setMenu(true)} aria-expanded={menu} aria-label="More: all modules and settings">
-          <span className="ti"><Icon name="menu" />{!!nav.slice(4).reduce((n, x) => n + (x.badge ?? 0), 0) && <span className="badge dot" />}</span>
+          <span className="ti"><Icon name="menu" />{!!more.reduce((n, x) => n + (x.badge ?? 0), 0) && <span className="badge dot" />}</span>
           <span>More</span>
         </button>
       </nav>

@@ -575,7 +575,7 @@ JOBS["urology"] = dict(practice="Harbor Urology", kind="Urology", land=1, jobs=[
 
 JOBS["pain-management"] = dict(practice="Ridgeline Pain Center", kind="Pain management", land=2, jobs=[
     job("EPCS with the PDMP checked first.", "rx",
-        "Before a controlled substance goes out, Arrow pulls the state PDMP report into the chart, with fills from other prescribers and the morphine equivalent dose. You review it, then sign with two-factor EPCS.",
+        "Before a controlled substance goes out, Arrow pulls the state PDMP report into the chart, with fills from other prescribers and the morphine equivalent dose. You review it, then sign with two-factor EPCS. EPCS and the PDMP connection are coming soon.",
         "An EPCS prescription in Arrow with the PDMP report and morphine equivalent dose shown before signing",
         nav="rx", crumb="Terrence Park", title="Prescription", sub="Oxycodone 5 mg", tags=[("PDMP checked", "ok"), ("EPCS", "info")],
         main=[("rows", "PDMP, pulled today", "", [("Other prescribers, 12 mo", "0"), ("Pharmacies", "1"), ("Last fill", "Nov 10, #60"), ("MME", "30 mg/day")])],
@@ -729,7 +729,7 @@ JOBS["chiropractic"] = dict(practice="Align Chiropractic", kind="Chiropractic", 
         "A chiropractic SOAP note in Arrow drafted from the visit, with segments and technique",
         nav="patients", crumb="Caleb Murphy's chart", title="Adjustment visit", tags=[("Draft from visit", "ai")],
         main=[("note", "SOAP", [("S", "Low back pain 4/10, down from 6/10. Sitting tolerance better."), ("O", "Restricted L4, L5, right SI. Hypertonic right QL."),
-                                ("A", "M99.03, M54.50. Improving."), ("P", "Diversified to L4, L5, SI. 98941. Next visit Thursday.")])]),
+                                ("A", "M99.03, M54.59. Improving."), ("P", "Diversified to L4, L5, SI. 98941. Next visit Thursday.")])]),
     job("Care plans and prepaid packages.", "payments",
         "Lay out the care plan by frequency and number of visits, offer it as a prepaid package, and each visit is redeemed at check-in. The patient sees visits left from the link on each receipt.",
         "A chiropractic care plan in Arrow with visits used from a prepaid package",

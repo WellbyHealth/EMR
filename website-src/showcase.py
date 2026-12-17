@@ -87,7 +87,7 @@ def feature_index(cls="fx"):
 # Short name, full name and what the layer concretely does, for the stacked layers section.
 LAYER_DESC = {
     "ehr": ("EHR", "Electronic health record", "The ambient scribe records the visit with consent, drafts the note in your template and suggests billing codes for the clinician to confirm. Nothing it adds is filed until a clinician signs, and signing sends the charges to billing."),
-    "rcm": ("RCM", "Revenue cycle management", "Eligibility is checked at booking and again before the visit. Codes come from the signed note, claims are scrubbed and tracked in one queue, payments post from the ERA, and each denial arrives with an appeal drafted."),
+    "rcm": ("RCM", "Revenue cycle management", "Codes come from the signed note, claims are scrubbed and tracked in one queue, and each denial arrives with an appeal drafted. Live eligibility checks, claim submission and ERA posting through a clearinghouse are coming soon."),
     "crm": ("CRM", "Patient relationship management", "Every call, form, chat and ad inquiry becomes a lead that Arrow answers in a minute. Campaigns work it by text and email until it books, one click makes it a patient, and you see the revenue each campaign brings in."),
     "dispensing": ("Rx", "Prescribing and dispensing", "Prescriptions, supplement protocols and retail products go out from the chart. The patient pays from a link, the order ships to their door, and refills run on a schedule."),
     "finance": ("Finance", "Practice finance", "Payroll from your payroll provider, card spend, vendor bills and purchase orders sit beside visits and payments. Bills are approved and paid in the same place, so the owner sees margins without a spreadsheet."),
@@ -109,8 +109,9 @@ def layers(h2, lead, keys=None, cls="", photos=False, focus=False):
     return (f'<section class="lyr {cls}"><div class="lyr-w"><div class="lyr-h"><h2>{h2}</h2><p>{lead}</p></div>{out}'
             f'</div></section>')
 
-def stack(h2, lead, keys=None, cls="", focus=False):
-    """Product layers: a list on the left, the real screen for the chosen layer large on the right."""
+def stack(h2, lead, keys=None, cls="", focus=False, clean=False):
+    """Product layers: a list on the left, the real screen for the chosen layer large on the right.
+    clean (Dec 14, home page): the whole app window on a quiet panel, no landscape photo behind it."""
     rows = [l for l in LAYERS if keys is None or l[0] in keys]
     items, shots = "", ""
     for i, (slug, name, sub, para) in enumerate(rows):
@@ -121,6 +122,6 @@ def stack(h2, lead, keys=None, cls="", focus=False):
                   f'<b>{label}</b><span>{sub}</span></button><div class="stk-p" id="stk-p{slug}"{"" if on else " hidden"}><p>{para}</p>'
                   f'<a href="/platform/{slug}">See {name.split(" and ")[0] if slug != "ai-assistant" else "the AI assistant"}<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 4l4 4-4 4"/></svg></a></div></div>')
         shots += f'<div class="stk-s{" on" if on else ""}" data-i="{i}" aria-hidden="{"false" if on else "true"}">{focus_panel(slug, "(max-width: 900px) 84vw, 540px") if focus else screen(LAYER_TAB[slug], "(max-width: 900px) 92vw, 1100px", "win")}</div>'
-    return (f'<section class="stk {cls}{" stk-focus" if focus else ""}"><div class="stk-w" data-stack><div class="stk-l"><h2>{h2}</h2><p class="stk-lead">{lead}</p>'
-            f'<div class="stk-list">{items}</div></div><div class="stk-r"><div class="stk-stage{" stk-fx" if focus else ""}">{land(0)}{shots}</div>'
+    return (f'<section class="stk {cls}{" stk-focus" if focus else ""}{" stk-clean" if clean else ""}"><div class="stk-w" data-stack><div class="stk-l"><h2>{h2}</h2><p class="stk-lead">{lead}</p>'
+            f'<div class="stk-list">{items}</div></div><div class="stk-r"><div class="stk-stage{" stk-fx" if focus else ""}">{"" if clean else land(0)}{shots}</div>'
             f'</div></div></section>')

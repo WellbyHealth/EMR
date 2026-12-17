@@ -65,3 +65,17 @@
   body.roi-mbar-on .chat-fab{transform:translateY(140%);opacity:0;pointer-events:none}
 }
 @media (prefers-reduced-motion:reduce){.roi-mbar{transition:none}.chat-fab.mob-tuck{transition:none}}
+
+/* ── Mobile pass 2 (Dec 17, Yaniv: "optimize everything for mobile now"). An audit of every page at iPhone 17 Pro
+   width (402pt) found no sideways scrolling left; these are the last controls under 44pt. */
+@media (pointer:coarse){
+  .pt-quiet{display:inline-flex;align-items:center;min-height:44px}/* "or start a free trial" next to Book a demo */
+  .cs-lang1{min-height:44px}
+  .cs-snd,.cs-end{min-width:44px;min-height:44px}
+  #bl-q{min-height:44px}
+}
+/* iOS Safari zooms the page when a field under 16px is focused. site.css sets 16px on touch screens; the blog's sort
+   menu overrode it with 15px. */
+@media (pointer:coarse){#bl-o{font-size:16px}}
+/* Ask Anna steps aside while a field has the keyboard up, so it never sits on what you're typing (mobile.js). */
+body.mob-typing .chat-fab{transform:translateY(140%);opacity:0;pointer-events:none}

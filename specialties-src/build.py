@@ -299,12 +299,12 @@ def demo(S):
     body = (f'<section class="sg"><div class="sg-w sg-h"><h1 class="sg-h1">See Arrow on your own {E(S["own"])}.</h1>'
             f'<p>Tell us about your practice. We\'ll send a 30-minute video call invite.</p>'
             f'<p><a class="fb fb-blue" href="/demo" data-bk-open>Open the form{ARROW}</a></p>'
-            f'<p>Or email <a href="mailto:hello@runonarrow.com">hello@runonarrow.com</a>.</p></div></section>')
+            f'<p>Or email <a href="mailto:team@runonarrow.com">team@runonarrow.com</a>.</p></div></section>')
     return (head(S, f"Book a demo | Arrow for {S['label']}", S["desc"], "/demo") + '<body class="sg-site">' + header(S) + f'<main id="content">{body}</main>' + footer(S)
             + scripts() + modal(S) + "</body></html>")
 
 def index():
-    """The project's own URL (previews): a plain list of the sites. Each subdomain opens its site at /."""
+    """The project's own URL (previews): a plain list of the sites, served at / by a rewrite. Each subdomain opens its site at /."""
     li = "".join(f'<li><a href="/{S["slug"]}/"><b>Arrow for {E(S["label"])}</b></a><span>{E(S["sub"])}.{DOMAIN}</span></li>' for S in SITES)
     return f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Arrow for every specialty</title>
 <style>body{{font:16px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,sans-serif;color:#1A2035;max-width:720px;margin:64px auto;padding:0 24px}}h1{{font-weight:600;letter-spacing:-.02em}}ul{{list-style:none;padding:0}}li{{display:flex;justify-content:space-between;padding:14px 0;border-bottom:1px solid #E4E7EF}}a{{color:#3E5BD8;text-decoration:none}}span{{color:#6B7185}}</style></head>
@@ -319,6 +319,11 @@ def vercel_json():
             rewrites += [{"source": "/", "has": hv, "destination": f"/{S['slug']}/"},
                          {"source": "/demo", "has": hv, "destination": f"/{S['slug']}/demo/"},
                          {"source": "/og.png", "has": hv, "destination": f"/og/{S['slug']}.png"}]
+    # Without a subdomain (the project's own URL, previews), / lists the sites and /demo opens the first site's form.
+    # Nothing may sit at the root as /index.html or /demo/index.html: Vercel serves a real file before any rewrite,
+    # so a root page would win over every subdomain's rewrite (Dec 15: dental. and eye. showed this list).
+    rewrites += [{"source": "/", "destination": "/sites/"},
+                 {"source": "/demo", "destination": f"/{SITES[0]['slug']}/demo/"}]
     base = json.load(open(os.path.join(HERE, "vercel.base.json")))
     base["rewrites"] = rewrites
     return json.dumps(base, indent=2)
@@ -378,8 +383,10 @@ def main():
     shutil.copy2(os.path.join(HERE, "robots.txt"), os.path.join(OUT, "robots.txt"))
     os.makedirs(os.path.join(OUT, "api"), exist_ok=True)
     shutil.copy2(os.path.join(MAIN, "api", "lead.js"), os.path.join(OUT, "api", "lead.js"))
+    shutil.copy2(os.path.join(MAIN, "api", "_mail.js"), os.path.join(OUT, "api", "_mail.js"))  # booker confirmation + lead to team@
     open(os.path.join(OUT, "vercel.json"), "w").write(vercel_json() + "\n")
-    open(os.path.join(OUT, "index.html"), "w").write(index())
+    os.makedirs(os.path.join(OUT, "sites"), exist_ok=True)
+    open(os.path.join(OUT, "sites", "index.html"), "w").write(index())
     pages = []
     for S in SITES:
         if only and S["slug"] not in only: continue
@@ -387,8 +394,6 @@ def main():
         write(f"/{S['slug']}", home(S))
         write(f"/{S['slug']}/demo", demo(S))
         pages += [f"{S['slug']}/index.html", f"{S['slug']}/demo/index.html"]
-    # the project's own /demo (previews without a subdomain) opens the first site's form
-    write("/demo", demo(SITES[0])); pages.append("demo/index.html")
     for p in pages:  # no link may lead to a page these sites don't have
         for u in re.findall(r'href="(/[^"#?]*)', open(os.path.join(OUT, p)).read()):
             assert u in ("/", "/demo") or u.startswith(("/assets/", "/img/")), f"{p}: link to {u}"

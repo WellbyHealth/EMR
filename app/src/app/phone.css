@@ -1,0 +1,28 @@
+/* iPhone pass (Dec 17, Yaniv: "optimize everything for mobile now"). Loaded last, phones only, so the Mac and iPad
+   layouts don't move. An audit of every screen at iPhone 17 Pro width (402pt) found no sideways scrolling; what was
+   left was a few layouts that read as squeezed desktop, plus one control under Apple's 44pt touch target. */
+
+@media (max-width: 760px) and (pointer: coarse) {
+  /* ── 44pt touch targets: apple-hig.css already gives compact buttons an invisible 44pt hit area. The one control it
+     missed is the underlined text button (a patient's name in a list, "Show more"). */
+  .link-btn { min-height: 44px }
+
+  /* ── Page actions ("Import", "Export", "Start negotiation"): a tidy two-column grid with the main action full width
+     at the bottom, in place of a ragged run of pills. One or two actions keep their natural width. */
+  .phead > .row.wrap:has(> .btn:nth-child(3)) { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: 100% }
+  .phead > .row.wrap:has(> .btn:nth-child(3)) > .btn { width: 100%; justify-content: center; text-align: center; white-space: normal }
+  .phead > .row.wrap:has(> .btn:nth-child(3)) > .btn.cta { grid-column: 1 / -1; order: 9 }
+
+  /* ── Tables shown as stacked rows: a cell with a value and a note under it (a deadline and what's due, a payer
+     and its plan type) keeps the note under the value instead of squeezing it into a third column. */
+  table.resp td:not(:first-child) { flex-wrap: wrap; row-gap: 0 }
+  table.resp td:not(:first-child) > div.tiny { flex-basis: 100%; text-align: right; margin-top: -1px }
+
+  /* ── Coding review cards: the dollar amount and code sit on one line under the title, left aligned, and the actions
+     are full-width buttons that are easy to hit, with Dismiss last. */
+  .cr-gap > .row.sb > .right { display: flex; align-items: baseline; gap: 8px; text-align: left; width: 100% }
+  .cr-acts { display: grid; grid-template-columns: 1fr; gap: 8px }
+  .cr-acts > .btn { width: 100%; min-height: 44px; justify-content: center }
+  .cr-acts > .btn.cta { order: -1 }
+  .cr-acts > .btn.ghost { order: 9 }
+}
