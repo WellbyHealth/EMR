@@ -25,6 +25,7 @@ import tour
 from gtag import GTAG
 from homeparts import film
 import homepage as hpg
+import products as prd
 
 E = html.escape
 SITE = "https://surgery.runonarrow.com"
@@ -248,7 +249,7 @@ CENTERS = [
 
 def centers():
     cards = ""
-    for ico, t, d, tag in CENTERS:
+    for ico, t, d, tag in [CENTERS[i] for i in (0, 1, 2, 5)]:  # the procedure-change and auth cards live on the product pages
         src = f"/img/surgery/{ico}.webp?v={ART_V}"
         badge = f'<span class="sg-tag">{E(tag)}</span>' if tag else ""
         cards += f'<li><img class="sg-tile" src="{src}" width="56" height="56" alt="" loading="lazy" decoding="async"><h3>{E(t)}{badge}</h3><p>{E(d)}</p></li>'
@@ -493,14 +494,25 @@ FAQ = [
     ]),
 ]
 
-def faq():
+# Dec 17 rework: the home page keeps the questions a practice or center owner asks first; each product page has its own.
+HOME_FAQ = ["Do we have to switch EMRs?", "Which EMRs does Arrow integrate with?", "Which surgical specialties is Arrow for?",
+            "Does Arrow do our billing?", "Our billing is outsourced today. Can Arrow replace that company?", "Do our surgeons have to use Arrow?",
+            "What if our EMR vendor blocks outside software?", "Can we start with one piece?", "How long does it take to go live?",
+            "What does Arrow cost?", "Is Arrow HIPAA compliant?", "Do you train AI on our patients' data?"]
+
+def home_faq():
+    qa = {q: a for _, qs in FAQ for q, a in qs}
+    return [("", [(q, qa[q]) for q in HOME_FAQ])]
+
+def faq(groups_=None, title="Questions"):
+    groups_ = groups_ or FAQ
     groups = ""
-    for g, qs in FAQ:
+    for g, qs in groups_:
         items = "".join(f"<details><summary>{E(q)}</summary><p>{E(a)}</p></details>" for q, a in qs)
-        groups += f'<h3 class="sg-fq-h">{E(g)}</h3><div class="faq">{items}</div>'
+        groups += (f'<h3 class="sg-fq-h">{E(g)}</h3>' if g and len(groups_) > 1 else "") + f'<div class="faq">{items}</div>'
     ld = json.dumps({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
-        {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for _, qs in FAQ for q, a in qs]})
-    return (f'<section class="lp lp-faq" id="faq"><div class="sx-sec sx-faq"><h2>Questions</h2><div class="sg-fq">{groups}</div></div></section>'
+        {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for _, qs in groups_ for q, a in qs]})
+    return (f'<section class="lp lp-faq" id="faq"><div class="sx-sec sx-faq"><h2>{E(title)}</h2><div class="sg-fq">{groups}</div></div></section>'
             f'<script type="application/ld+json">{ld.replace("</", "<\\/")}</script>')
 
 
@@ -521,12 +533,14 @@ def V(path):
     return hashlib.md5(open(os.path.join(OUT, path.lstrip("/")), "rb").read()).hexdigest()[:8]
 
 def header():
-    links = "".join(f'<a href="{u}">{t}</a>' for t, u in (("Your EMR", "/#emr"), ("Scribe", "/#scribe"), ("Practices", "/#practices"), ("Surgery centers", "/#centers"), ("Tour", "/tour"), ("Questions", "/#faq")))
+    # Dec 17, Yaniv: a Products menu with Front office, Visit and Back office, and a page for each product (products.py)
+    links = ('<button type="button" data-mega="m-prod" aria-expanded="false" aria-controls="m-prod">Products</button>'
+             + "".join(f'<a href="{u}">{t}</a>' for t, u in (("Surgery centers", "/#centers"), ("Your EMR", "/#emr"), ("Tour", "/tour"), ("Questions", "/#faq"))))
     return f'''<header class="hdr sg-hdr"><div class="wrap">
 <a class="logo" href="/" aria-label="Arrow for Surgery home">{logo_html()}<span class="sg-for">for Surgery</span></a>
 <nav class="nav" aria-label="Main">{links}</nav>
 <div class="hdr-cta"><a class="btn btn-cta" href="/demo">Book a demo</a></div>
-<button class="burger" type="button" aria-label="Menu" aria-expanded="false"><span></span></button></div></header>'''
+<button class="burger" type="button" aria-label="Menu" aria-expanded="false"><span></span></button></div>{prd.menu()}</header>'''
 
 def footer():
     return f'''<footer class="ftr sg-ftr"><div class="wrap">
@@ -543,7 +557,7 @@ def head(title, desc, path):
     css = "".join(f'<link rel="stylesheet" href="/assets/{c}?v={V("assets/" + c)}">' for c in ("tokens.css", "site.css", "system.css", "book.css", "mobile.css", "surgery.css"))
     # Dec 17, mobile pass: the film's poster is the largest thing on the home page's first screen, so it is fetched early,
     # the 960 px cut on phones and the full one elsewhere (homeparts.film picks the same one).
-    if path == "/":
+    if False:  # Dec 17 rework: the home page no longer opens on the film
         pv = f"/img/video/surgery-tour-poster{{}}.webp?v={SURG_FILM_V}"
         css += (f'<link rel="preload" as="image" href="{pv.format("-960")}" media="(max-width: 699px)" fetchpriority="high">'
                 f'<link rel="preload" as="image" href="{pv.format("")}" media="(min-width: 700px)">')
@@ -591,29 +605,45 @@ def modal():
 def scripts():
     return '<script src="/api/ph" async></script>' + "".join(f'<script src="/assets/{j}?v={V("assets/" + j)}" defer></script>' for j in ("site.js", "mobile.js", "book.js"))
 
+def PAGES():
+    return ["index.html", "demo/index.html", "tour/index.html"] + [f"{p['slug']}/index.html" for p in prd.PRODUCTS]
+
+LOCAL = "|".join(['demo"', 'tour"'] + [p["slug"] + '"' for p in prd.PRODUCTS])
+
 def write(path, html_):
     fp = os.path.join(OUT, path.strip("/"), "index.html") if path != "/" else os.path.join(OUT, "index.html")
     os.makedirs(os.path.dirname(fp), exist_ok=True)
     # links into the main site's pages (privacy, terms, the AI receptionist page) go to runonarrow.com
-    html_ = re.sub(r'href="(/(?!assets/|img/|demo"|tour"|#|")[^"]*)"', lambda m: f'href="{MAIN_URL}{m.group(1)}"', html_)
+    html_ = re.sub(r'href="(/(?!assets/|img/|' + LOCAL + r'|#|")[^"]*)"', lambda m: f'href="{MAIN_URL}{m.group(1)}"', html_)
     open(fp, "w").write(html_)
 
+HOME_H1 = "Get paid for every case, without changing your EMR."
+HOME_P = ("Arrow does the billing for surgical practices and surgery centers, inside the EMR you already use. Its payer-aware scribe "
+          "checks each case against the patient's own plan, so the claim goes out with what the payer needs.")
+HOME_FACTS = [("Works inside your EMR", "SIS, HST Pathways, ModMed, Epic and more"), ("Replaces your billing company", "Arrow is the biller"),
+              ("Every surgical specialty", "Ortho, spine, ENT, plastics and more")]
+
 def home():
-    # Dec 17, Yaniv: the main home page's parts, adapted (homepage.py): hero and platform tour, the case, billing and pay
-    # stack, the feature grid, sample calls, the old way, one case start to finish. Then the surgery-specific depth.
-    body = (f'<link rel="stylesheet" href="/assets/home.css?v={V("assets/home.css")}">'
-            + hpg.hero(MODULES, shot, IMG) + emr() + hpg.scribe() + stack() + hpg.grid() + call() + hpg.oldway() + hpg.walk()
-            + specialties() + buyers() + centers() + leaks() + coordination() + coding() + idr() + payouts()
-            + start() + security() + full_ehr() + coming() + faq() + close()
-            + f'<script src="/assets/home.js?v={V("assets/home.js")}" defer></script>')
-    return (head(TITLE, DESC, "/") + '<body class="home v3 sg-site"><a class="skip" href="#content">Skip to content</a>' + header()
+    # Dec 17, Yaniv: "rework our entire surgery site, it's too complicated". One promise, then a few short sections: the
+    # hero with the payer-aware scribe playing a case, how Arrow fits your EMR, the products, what changes for a center,
+    # questions and the close. The film and click-through demo stay on /tour.
+    body = (prd.hero("Arrow for Surgery", HOME_H1, HOME_P, HOME_FACTS, prd.BY["scribe"]["panel"]) + emr() + prd.tiles() + centers()
+            + faq(home_faq()) + close() + prd.PANEL_JS)
+    return page_shell(TITLE, DESC, "/", body, "home")
+
+def page_shell(title, desc, path, body, cls=""):
+    return (head(title, desc, path) + f'<body class="{cls} sg-site sg-v4"><a class="skip" href="#content">Skip to content</a>' + header()
             + f'<main id="content">{body}</main>' + footer()
             + '<div class="mcta sg-mcta"><a class="btn btn-cta" href="/demo">Book a demo</a></div>' + scripts() + MOBILE_JS + modal() + "</body></html>")
+
+def product_page(slug):
+    p = prd.BY[slug]
+    return page_shell(f'{p["name"]} | Arrow for Surgery', p["p"], f"/{slug}", prd.page_body(slug, faq, close()))
 
 # Phones (Dec 11): the Book a demo bar shows once the hero's button has scrolled away, and hides again at the closing
 # band (which has its own button) and while the menu is open. The tour row counts which screen is showing.
 MOBILE_JS = """<script>(function(){var bar=document.querySelector('.sg-mcta');if(bar&&'IntersectionObserver' in window){
-var heroIn=true,closeIn=false,b=document.querySelector('.hq-btn'),c=document.querySelector('.lp-close');
+var heroIn=true,closeIn=false,b=document.querySelector('.hq-btn'),c=document.querySelector('.lp-close');b=b||document.querySelector('.xh-btn');
 function set(){bar.classList.toggle('sg-on',!heroIn&&!closeIn);}
 if(b)new IntersectionObserver(function(e){heroIn=e[0].isIntersecting||e[0].boundingClientRect.top>0;set();}).observe(b);
 if(c)new IntersectionObserver(function(e){closeIn=e[0].isIntersecting;set();},{rootMargin:'0px 0px 0px 0px'}).observe(c);}
@@ -643,7 +673,7 @@ def demo():
 
 def copy_used():
     """Copy the main site's files that the pages reference, and nothing else."""
-    for p in ("index.html", "demo/index.html", "tour/index.html"):
+    for p in PAGES():
         doc = open(os.path.join(OUT, p)).read()
         refs = set(re.findall(r'(?:src|href|srcset|poster)="([^"]+)"', doc))
         refs |= set(u for s in re.findall(r'srcset="([^"]+)"', doc) for u in re.findall(r"(/[^\s,]+)", s))
@@ -702,11 +732,13 @@ def main():
     write("/", home())
     write("/demo", demo())
     write("/tour", tour_page())
+    for p in prd.PRODUCTS:
+        write(f"/{p['slug']}", product_page(p["slug"]))
     os.makedirs(os.path.join(OUT, "img", "video"), exist_ok=True)
     open(os.path.join(OUT, "img", "video", "surgery-asc.vtt"), "w").write(tour.vtt())
-    for p in ("index.html", "demo/index.html", "tour/index.html"):  # no link may lead to a page this site doesn't have
+    for p in PAGES():  # no link may lead to a page this site doesn't have
         for u in re.findall(r'href="(/[^"#?]*)', open(os.path.join(OUT, p)).read()):
-            assert u in ("/", "/demo", "/tour") or u.startswith(("/assets/", "/img/")), f"{p}: link to {u}"
+            assert u in ("/", "/demo", "/tour") or u.strip("/") in prd.BY or u.startswith(("/assets/", "/img/")), f"{p}: link to {u}"
     copy_used()
     n = sum(len(fs) for _, _, fs in os.walk(OUT))
     print(f"surgery site: {n} files in {OUT}")
