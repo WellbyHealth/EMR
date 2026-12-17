@@ -617,17 +617,18 @@ def write(path, html_):
     html_ = re.sub(r'href="(/(?!assets/|img/|' + LOCAL + r'|#|")[^"]*)"', lambda m: f'href="{MAIN_URL}{m.group(1)}"', html_)
     open(fp, "w").write(html_)
 
-HOME_H1 = "Get paid for every case, without changing your EMR."
-HOME_P = ("Arrow does the billing for surgical practices and surgery centers, inside the EMR you already use. Its payer-aware scribe "
-          "checks each case against the patient's own plan, so the claim goes out with what the payer needs.")
-HOME_FACTS = [("Works inside your EMR", "SIS, HST Pathways, ModMed, Epic and more"), ("Replaces your billing company", "Arrow is the biller"),
+HOME_H1 = "Arrow runs the front office, the visit and the billing for surgery, inside your EMR."
+HOME_P = ("Arrow answers your phones, turns each referral into a case that is authorized and ready for surgery, checks every op note "
+          "against the patient's plan and does your billing in place of an outside billing company. It all happens inside the EMR "
+          "you already use, so your staff and surgeons keep working where they do today.")
+HOME_FACTS = [("Works inside your EMR", "SIS, HST Pathways, ModMed, Epic and more"), ("Arrow is the biller", "In place of your billing company"),
               ("Every surgical specialty", "Ortho, spine, ENT, plastics and more")]
 
 def home():
     # Dec 17, Yaniv: "rework our entire surgery site, it's too complicated". One promise, then a few short sections: the
     # hero with the payer-aware scribe playing a case, how Arrow fits your EMR, the products, what changes for a center,
     # questions and the close. The film and click-through demo stay on /tour.
-    body = (prd.hero("Arrow for Surgery", HOME_H1, HOME_P, HOME_FACTS, prd.BY["scribe"]["panel"]) + emr() + prd.tiles() + centers()
+    body = (prd.hero("Arrow for Surgery", HOME_H1, HOME_P, HOME_FACTS, prd.CASE_PANEL) + prd.tiles() + emr() + centers()
             + faq(home_faq()) + close() + prd.PANEL_JS)
     return page_shell(TITLE, DESC, "/", body, "home")
 

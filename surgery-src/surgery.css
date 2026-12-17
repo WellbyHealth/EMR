@@ -463,3 +463,5 @@
   .sg-hdr:not(.mopen) .hdr-cta .btn-cta::after{content:"Demo";font-size:15px}
 }
 @media (max-width:369px){.sg-hdr .sg-for{display:none}.sg-hdr .logo .wm{width:117px;height:24px}}
+/* phones hide the step names, so the current step's name shows under the numbers */
+@media (max-width:700px){.dp-steps{position:relative;padding-bottom:26px}.dp-s.on .dp-l{display:block;position:absolute;left:0;right:0;bottom:0;text-align:center;font-size:13px;color:var(--ariya-ink)}}

@@ -321,3 +321,21 @@ def page_body(slug, faq_fn, close_html):
             + faq_fn([(p["name"], p["faq"])], "Questions")
             + f'<section class="sg"><div class="sg-w"><div class="sg-h"><h2>The rest of Arrow for Surgery. <span>Every product works from the same case.</span></h2></div><div class="pt-nxs">{others}</div></div></section>'
             + close_html + PANEL_JS)
+
+
+# Dec 17, Yaniv: the home page "just looks like a scribe company". The home hero follows one case through all of Arrow,
+# front office to visit to back office, so the scribe reads as one part of the whole.
+CASE_PANEL = ("dp-case", "Maria L. · right knee arthroscopy", "One case through Arrow, inside the center's EMR", [
+    ("Front office: booked", "rows", [("Call from Maria L.", "Anna answered and booked a consult with Dr. Hale", "Booked", "ok"),
+                                      ("Referral fax from Dr. Lee", "Read and filed on Maria's chart", "Filed", "ok"),
+                                      ("Intake forms", "Texted to Maria and returned the same day", "Done", "ok")]),
+    ("Before surgery: authorized", "rows", [("Coverage", "UnitedHealthcare, checked at booking and again the week of surgery", "Active", "ok"),
+                                            ("Prior auth for 29881", "Built from the signed consult note", "Approved", "ok"),
+                                            ("Case readiness", "Consent, H&P and imaging on file", "Ready", "ok")]),
+    ("Visit: note checked", "rows", [("Op note from Dr. Hale's dictation", "Checked against Maria's plan and the auth on file", "Checked", "ok"),
+                                     ("Which meniscus was trimmed?", "Asked Dr. Hale by text, and he answered", "Answered", "blue"),
+                                     ("Note back in SIS", "Coded 29880-RT and ready to sign", "Ready", "ok")]),
+    ("Back office: paid", "rows", [("Facility and professional claims", "Built from the signed note and sent", "Sent", "blue"),
+                                   ("UnitedHealthcare", "Paid on the first submission", "Paid", "ok"),
+                                   ("Dr. Hale's statement", "His share split by his contract", "Posted", "ok")]),
+], "Sample patient and data. Everything Arrow does here is written back to the center's EMR.")
