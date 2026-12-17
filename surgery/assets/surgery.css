@@ -359,3 +359,17 @@
 
 .xh .xh-e{margin:0 0 12px;font-size:15px;font-weight:600;letter-spacing:-.005em;color:#3E5BD8}
 @media (max-width:700px){.xh .xh-e{font-size:13px;margin-bottom:8px}}
+
+/* Dec 17, Yaniv: "takes up too little of the hero". While pinned, the headline, wave and columns fill the first screen
+   and the product window only peeks in at the bottom until you scroll; the wave takes whatever height is left. */
+.xh{max-width:1280px}
+.xh .xh-h1{font-size:clamp(30px,2.9vw,44px)}
+.pt-pinned .xh{display:flex;flex-direction:column;height:calc(var(--pt-ph) - var(--pt-cy) - 110px);min-height:420px;box-sizing:border-box;padding-bottom:12px}
+.pt-pinned .xh .xh-w{flex:1 1 auto;height:auto;min-height:120px;max-height:380px;margin-top:clamp(12px,2vh,28px)}
+.pt-pinned .xh .xh-c{flex:none;margin-top:clamp(12px,2.4vh,32px)}
+.pt-pinned .xh .xh-c b{font-size:clamp(18px,1.5vw,23px)}
+.pt-pinned .xh .xh-c span{font-size:15px;max-width:240px}
+.pt-pinned.pt-mob .xh{height:calc(var(--pt-ph) - var(--pt-cy) - 70px);min-height:0}
+.pt-pinned.pt-mob .xh .xh-w{min-height:80px;max-height:220px}
+.pt-pinned.pt-mob .xh .xh-c b{font-size:16px}
+.pt-pinned.pt-mob .xh .xh-c span{font-size:13px}
