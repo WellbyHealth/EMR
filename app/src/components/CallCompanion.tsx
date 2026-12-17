@@ -5,6 +5,7 @@ import { useStore } from "@/lib/store";
 import { SPECIALTIES } from "@/lib/specialties";
 import { PracticeLogo } from "./PracticeLogo";
 import { date, money, time } from "@/lib/format";
+import posthog from "posthog-js";
 import { startCheckout, stripeStatus, verifySession, type StripeStatus } from "@/lib/pay-client";
 import { STEP_TITLE, back, book, callerName, checkCoverage, chooseProvider, chooseTime, companionPath, dueFor, eraFor, finishIntake, findCall, goTo, opened, payBalance, slotsFor, stepsFor, visitFor } from "@/lib/companion";
 import type { CallLink, CallStep, PracticeData } from "@/lib/types";
@@ -45,6 +46,7 @@ export function CallCompanion({ id, embedded = false, autoplay = false }: { id: 
     verifySession(sid).then((v) => {
       window.history.replaceState(null, "", companionPath(id, specialty));
       if (!v.paid || !v.amount) return;
+      posthog.capture("patient_payment_completed", { amount: v.amount, source: "call_companion" });
       update((d) => {
         const x = findCall(d, id);
         if (!x || x.paid) return;

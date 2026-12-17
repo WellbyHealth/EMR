@@ -1,5 +1,7 @@
 import Anthropic from "@anthropic-ai/sdk";
-import { NextResponse } from "next/server";
+import { Anthropic as PostHogAnthropic } from "@posthog/ai/anthropic";
+import { PostHog } from "posthog-node";
+import { NextResponse, after } from "next/server";
 import { getVercelOidcToken } from "@vercel/oidc";
 import { fallback } from "@/lib/ai-fallback";
 import type { AiRequest, AiResponse } from "@/lib/ai-types";
@@ -9,13 +11,21 @@ import { clientIp, rateLimit } from "@/lib/ratelimit";
 export const runtime = "nodejs";
 export const maxDuration = 60;
 
+// PostHog AI Observability: each live Claude call below is captured as an $ai_generation event by the wrapper client.
+// Short-lived handler, so send immediately (flushed after the response via after(), never awaited by the call).
+// Prompts and answers can hold patient health information, so privacyMode stays on: only model, tokens, latency and errors are sent.
+const phToken = process.env.NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN;
+if (!phToken && process.env.NODE_ENV !== "production") console.warn("NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN variable required by PostHog is missing or un-configured, this causes events to be silently missed. This error stops appearing once NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN is configured");
+const posthog = phToken ? new PostHog(phToken, { host: process.env.NEXT_PUBLIC_POSTHOG_HOST, flushAt: 1, flushInterval: 0, requestTimeout: 2000, fetchRetryCount: 0, privacyMode: true }) : null;
+const makeClient = (opts: NonNullable<ConstructorParameters<typeof Anthropic>[0]> & { apiKey: string }): Anthropic => (posthog ? new PostHogAnthropic({ ...opts, posthog }) : new Anthropic(opts));
+
 // Credentials: ANTHROPIC_API_KEY calls Claude directly. Otherwise AI_GATEWAY_API_KEY (or the Vercel
 // OIDC token on Vercel deployments) routes through Vercel AI Gateway's Anthropic-compatible endpoint.
 // With neither, every mode returns a canned response so the prototype still works.
 async function client(): Promise<{ c: Anthropic; model: string } | null> {
   if (process.env.ARIYA_AI === "off") return null;
   if (process.env.ANTHROPIC_API_KEY) {
-    return { c: new Anthropic({ maxRetries: 1 }), model: process.env.ARIYA_MODEL || "claude-opus-5-5" };
+    return { c: makeClient({ apiKey: process.env.ANTHROPIC_API_KEY, maxRetries: 1 }), model: process.env.ARIYA_MODEL || "claude-opus-5-5" };
   }
   let gw = process.env.AI_GATEWAY_API_KEY;
   if (!gw && process.env.VERCEL) {
@@ -23,7 +33,7 @@ async function client(): Promise<{ c: Anthropic; model: string } | null> {
   }
   if (gw) {
     return {
-      c: new Anthropic({ apiKey: gw, baseURL: "https://ai-gateway.vercel.sh", maxRetries: 1 }),
+      c: makeClient({ apiKey: gw, baseURL: "https://ai-gateway.vercel.sh", maxRetries: 1 }),
       model: process.env.ARIYA_MODEL || "anthropic/claude-opus-5.5",
     };
   }
@@ -149,9 +159,13 @@ export async function POST(request: Request) {
   if (blocked && !blocked.ok) return out({ live: false, reason: blocked === checks[0] ? "rate-limited" : "demo-limit", ...fallback(req) }, { headers: { "retry-after": String(blocked.retryAfter) } });
 
   const b = build(req);
+  // One trace per request (turn); the session is the visitor (ariya_vid), since the app has no conversation id or login, so events stay anonymous.
+  const phParams = posthog ? { posthogTraceId: crypto.randomUUID(), posthogProperties: { $ai_session_id: vid, ariya_mode: req.mode } } : {};
+  if (posthog) after(() => posthog.flush().catch(() => {}));
   try {
     const res = await ai.c.messages.create(
       {
+        ...phParams,
         model: ai.model,
         max_tokens: b.maxTokens,
         system: b.system,

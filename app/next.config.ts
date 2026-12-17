@@ -2,6 +2,10 @@ import type { NextConfig } from "next";
 
 const dev = process.env.NODE_ENV !== "production";
 
+// Proxy PostHog through /ingest, to the region in NEXT_PUBLIC_POSTHOG_HOST: us.i.posthog.com or eu.i.posthog.com
+const posthogApiHost = new URL(process.env.NEXT_PUBLIC_POSTHOG_HOST || "https://us.i.posthog.com").hostname;
+const posthogAssetHost = posthogApiHost.replace(".i.posthog.com", "-assets.i.posthog.com");
+
 // Baseline browser protections. vercel.live is the preview toolbar on Vercel preview deployments.
 // cdn.plaid.com and *.plaid.com are Plaid Link, the bank picker in Ops & finance (script, its iframe, and its API calls).
 const csp = [
@@ -12,6 +16,8 @@ const csp = [
   "img-src 'self' data: blob: https:",
   "connect-src 'self' https://vercel.live wss://*.pusher.com https://*.plaid.com",
   "frame-src https://vercel.live https://cdn.plaid.com https://*.plaid.com",
+  // PostHog session replay runs its recorder in a blob: worker. Events and scripts go through same-origin /ingest, covered by 'self'.
+  "worker-src 'self' blob:",
   "frame-ancestors 'none'",
   "base-uri 'self'",
   "form-action 'self'",
@@ -21,6 +27,24 @@ const csp = [
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
+  // This is required to support PostHog trailing slash API requests
+  skipTrailingSlashRedirect: true,
+  async rewrites() {
+    return [
+      {
+        source: "/ingest/static/:path*",
+        destination: `https://${posthogAssetHost}/static/:path*`,
+      },
+      {
+        source: "/ingest/array/:path*",
+        destination: `https://${posthogAssetHost}/array/:path*`,
+      },
+      {
+        source: "/ingest/:path*",
+        destination: `https://${posthogApiHost}/:path*`,
+      },
+    ];
+  },
   // The old address forwards to the app's own domain. Preview and branch addresses are unaffected.
   async redirects() {
     return [

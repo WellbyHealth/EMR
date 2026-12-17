@@ -1,10 +1,15 @@
 "use client";
 
+import { useEffect } from "react";
 import Link from "next/link";
+import posthog from "posthog-js";
 import { EmptyState } from "@/components/ui";
 
 /** Friendly recovery screen when a page fails, instead of the framework's default error. */
-export default function Error({ reset }: { error: Error & { digest?: string }; reset: () => void }) {
+export default function Error({ error, reset }: { error: Error & { digest?: string }; reset: () => void }) {
+  useEffect(() => {
+    posthog.captureException(error);
+  }, [error]);
   return (
     <div className="page">
       <div className="card">
