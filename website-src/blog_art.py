@@ -39,6 +39,8 @@ ART = {
     "ehr-included-features-vs-paid-add-ons": ("m173q28xvq8b8ebs139sncc28d8m8rnr", "a summer wildflower meadow below Mount Shasta"),
     "operative-note-documentation-checklist": ("m1777bmp92mvrckyc6ernb49bs8m9cgx", "the old stone water mill on the Nahal Amud stream in the Galilee"),
     "wiser-medicare-prior-authorization-surgical-practices": ("m172gq2fgvtw6n12x68n3k045h8m9mb4", "the sandstone sea arch at Natural Bridges in Santa Cruz"),
+    # Dec 17 2026: the payer-aware scribe post.
+    "payer-aware-ai-scribe": ("m17fny4r27nx1eyy93xgh1vkk18m8ksx", "fishing boats on the shore of the Sea of Galilee"),
     "provider-credentialing-timeline-new-providers": ("m17crmxpq9g78dsya3nt0mj74n8ksv7h", "the limestone tufa towers of Mono Lake"),
 }
 WIDTHS = (640, 960, 1440, 1920)
@@ -46,7 +48,7 @@ WIDTHS = (640, 960, 1440, 1920)
 def url(slug, w=960):
     return f"/img/blog/{slug}-{w}.webp"
 
-DEC17 = {"ambulatory-surgery-center-operating-metrics", "global-surgery-period-modifiers-guide", "ai-native-ehr-pricing-models-explained", "ehr-included-features-vs-paid-add-ons", "operative-note-documentation-checklist", "wiser-medicare-prior-authorization-surgical-practices"}
+DEC17 = {"ambulatory-surgery-center-operating-metrics", "global-surgery-period-modifiers-guide", "ai-native-ehr-pricing-models-explained", "ehr-included-features-vs-paid-add-ons", "operative-note-documentation-checklist", "wiser-medicare-prior-authorization-surgical-practices", "payer-aware-ai-scribe"}
 
 def source(slug):
     day = 17 if slug in DEC17 else 9

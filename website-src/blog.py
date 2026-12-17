@@ -1256,3 +1256,7 @@ POSTS += _SURG
 # Dec 17 batch: what an EHR includes vs. paid add-ons, and AI-native EHR pricing models
 from blog_dec17 import POSTS as _DEC17
 POSTS += _DEC17
+
+# Dec 17: the payer-aware scribe
+from blog_scribe import POSTS as _SCRIBE
+POSTS += _SCRIBE
