@@ -136,8 +136,8 @@
 <div class="bkn-row"><label class="bkn-f"><span>Full name</span><input name="name" autocomplete="name" required enterkeyhint="next" value="${v('name')}"></label>
 <label class="bkn-f"><span>Work email</span><input name="email" type="email" inputmode="email" autocomplete="email" spellcheck="false" required enterkeyhint="go" value="${v('email')}"></label></div>
 <div class="bkn-guests"${st.guests ? '' : ' hidden'}><label class="bkn-f"><span>Guests <i>(their work emails, we\u2019ll invite them too)</i></span><textarea name="guests" rows="2" inputmode="email" spellcheck="false" placeholder="sam@practice.com, alex@practice.com">${v('guests')}</textarea></label></div>
-<div class="bkn-row"><label class="bkn-f"><span>Practice name or website</span><input name="practice" autocomplete="organization" required placeholder="Lakeside Dermatology, or lakesidederm.com" value="${v('practice') || esc(domainOf(st.f.email || pre.email || ''))}"></label>
-<label class="bkn-f"><span>Systems you use today</span><input name="current" required placeholder="EHR and billing, e.g. athenahealth, Kareo" value="${v('current')}"></label></div>
+<div class="bkn-row"><label class="bkn-f"><span>Practice name or website</span><input name="practice" autocomplete="organization" required placeholder="Lakeside Dermatology or its website" value="${v('practice') || esc(domainOf(st.f.email || pre.email || ''))}"></label>
+<label class="bkn-f"><span>Systems you use today</span><input name="current" required placeholder="EHR and billing, e.g. athenahealth" value="${v('current')}"></label></div>
 <div class="bkn-more"${more ? '' : ' hidden'}>
 <div class="bkn-row"><label class="bkn-f"><span>Phone <i>(optional)</i></span><input name="phone" type="tel" inputmode="tel" autocomplete="tel" value="${v('phone')}"></label>
 <label class="bkn-f"><span>How did you hear about us? <i>(optional)</i></span><input name="source" placeholder="Facebook, a colleague, Google\u2026" value="${v('source')}"></label></div>
