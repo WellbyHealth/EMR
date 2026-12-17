@@ -32,10 +32,12 @@ HERO_FOR = "The AI operating system for surgical practices and surgery centers"
 # progress line. Ours: three braided strands in Arrow's blues (one per group), and the scroll-into-the-film window below.
 HERO_H1 = "Arrow runs your practice from the first call to the paid claim"
 HERO_EYEBROW = "The AI operating system for orthopedic practices"
-HERO_COLS = [("Admin", "Arrow answers every call and books the visit.", "#call"),
-             ("Operations", "Arrow reads intake and faxes and gets each case ready.", "#coordination"),
-             ("Scribe", "Arrow drafts the note while you talk with the patient.", "#scribe"),
-             ("RCM", "Arrow codes each claim and follows it until it is paid.", "#coding")]
+# Dec 17, Yaniv: "we have all this AND live payer data". It is what sets Arrow apart, so it gets its own line under the headline.
+HERO_LIVE = "Every step uses live data from each patient's insurance plan, so you know what the payer needs before the visit, the surgery and the claim."
+HERO_COLS = [("Admin", "Arrow answers every call, checks coverage and books the visit.", "#call"),
+             ("Operations", "Arrow checks each case against the patient's plan and gets the auth.", "#coordination"),
+             ("Scribe", "Arrow drafts the note with what the patient's plan requires.", "#scribe"),
+             ("RCM", "Arrow checks each claim against live payer rules and follows it until it is paid.", "#coding")]
 HERO_SUB = "Arrow works inside the EMR you already use and does your billing. It answers the phones, gets each case ready, drafts the op note, checks the coding and follows every claim until it is paid."
 HERO_TRUST = ["HIPAA compliant", "Works inside your EMR", "Every surgical specialty"]
 
@@ -66,7 +68,7 @@ def hero(modules, shot, img_dir):
         groups += f'<li class="pt-g"><p class="pt-gh">{E(label)}</p><ol>{lis}</ol></li>'
     cols = "".join(f'<li data-x="{i}"><a href="{h}"><b>{E(t)}{ARROW}</b><span>{E(d)}</span></a></li>' for i, (t, d, h) in enumerate(HERO_COLS))
     return f"""<section class="pt" id="video" data-pt data-lead="1.2" data-cues="0:tour" style="--n:{n}" aria-label="Arrow for Surgery, the whole platform"><div class="pt-pin">
-<div class="pt-copy xh"><p class="pt-cat xh-e">{E(HERO_EYEBROW)}</p><h1 class="pt-h1 xh-h1">{E(HERO_H1)}</h1><p class="sr-only">{E(HERO_FOR)}. {E(HERO_SUB)}</p>
+<div class="pt-copy xh"><p class="pt-cat xh-e">{E(HERO_EYEBROW)}</p><h1 class="pt-h1 xh-h1">{E(HERO_H1)}</h1><p class="xh-s">{E(HERO_LIVE)}</p><p class="sr-only">{E(HERO_FOR)}. {E(HERO_SUB)}</p>
 <div class="xh-w" aria-hidden="true"><canvas data-xp="wave"></canvas></div>
 <ol class="xh-c" data-xc>{cols}</ol></div>
 <div class="pt-dev"><div class="pt-win"><div class="pt-bar"><i></i><i></i><i></i><span>app.runonarrow.com</span></div>

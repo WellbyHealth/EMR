@@ -373,3 +373,7 @@
 .pt-pinned.pt-mob .xh .xh-w{min-height:80px;max-height:220px}
 .pt-pinned.pt-mob .xh .xh-c b{font-size:16px}
 .pt-pinned.pt-mob .xh .xh-c span{font-size:13px}
+
+/* Dec 17: the live payer data line under the hero headline */
+.xh .xh-s{margin:12px auto 0;max-width:760px;font-size:clamp(16px,1.25vw,19px);line-height:1.45;color:#4A5468;text-wrap:balance}
+@media (max-width:700px){.xh .xh-s{font-size:15px;margin-top:10px}}
