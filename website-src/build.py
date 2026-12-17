@@ -936,39 +936,28 @@ def plans_block():
 
 def home_calc():
     """Dec 17, Yaniv: "put pricing calculator on the home page like ona". Ona's layout (the team on the left, a receipt
-    with the monthly total on the right), on Arrow's real pricing from /pricing: ${PRICE} per clinician, the same at every
-    location (the plan name follows the Independent and Multi-site rules), billing and the AI receptionist as add-ons
-    with the prices the pricing page gives them. home.js ([data-hpc]) does the maths."""
+    with the monthly total on the right), on Arrow's real pricing from /pricing: ${PRICE} per clinician.
+    Dec 17 (later), Yaniv: "pricing calculator doesn't need all the locations, billing etc., just # of clinicians".
+    home.js ([data-hpc]) does the maths."""
     n0 = 3
     minus = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8h9"/></svg>'
     plus = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8h9M8 3.5v9"/></svg>'
-    def step(key, label, sub, val, lo, hi, unit):
-        return (f'<div class="hpc-row"><div class="hpc-lab"><b id="hpc-{key}-l">{label}</b><span>{sub}</span></div>'
-                f'<div class="hpc-step" role="group" aria-labelledby="hpc-{key}-l"><button type="button" data-k="{key}" data-d="-1" aria-label="One fewer {unit}">{minus}</button>'
-                f'<output id="hpc-{key}" data-min="{lo}" data-max="{hi}" aria-live="polite">{val}</output>'
-                f'<button type="button" data-k="{key}" data-d="1" aria-label="One more {unit}">{plus}</button></div></div>')
-    def sw(key, label, sub):
-        return (f'<div class="hpc-row"><div class="hpc-lab"><b id="hpc-{key}-l">{label}</b><span>{sub}</span></div>'
-                f'<button type="button" class="hpc-sw" role="switch" aria-checked="false" data-a="{key}" aria-labelledby="hpc-{key}-l"><i></i></button></div>')
-    rows = (step("n", "Clinicians", f'Each one who sees patients and signs notes <em>${PRICE} / month</em>', n0, 1, 60, "clinician")
-            + step("loc", "Locations", "Same price at every site, no penalty for adding one", 1, 1, 30, "location"))
-    adds = (sw("rcm", "Billing (RCM)", "Our team works your claims and denials")
-            + sw("ai", "AI receptionist", "Anna answers and books calls around the clock"))
+    row = (f'<div class="hpc-row"><div class="hpc-lab"><b id="hpc-n-l">Clinicians</b><span>Each one who sees patients and signs notes <em>${PRICE} / month</em></span></div>'
+           f'<div class="hpc-step" role="group" aria-labelledby="hpc-n-l"><button type="button" data-k="n" data-d="-1" aria-label="One fewer clinician">{minus}</button>'
+           f'<output id="hpc-n" data-min="1" data-max="60" aria-live="polite">{n0}</output>'
+           f'<button type="button" data-k="n" data-d="1" aria-label="One more clinician">{plus}</button></div></div>')
     return f'''<section class="hpc" id="pricing" aria-labelledby="hpc-h" data-hpc data-price="{PRICE}"><div class="hpc-in">
 <div class="hpc-head"><div><p class="hpc-eye">Pricing</p><h2 id="hpc-h">Pay for the clinicians <span>you have.</span></h2></div>
 <p class="hpc-lede">One price per clinician, with the EHR and scribe, CRM, booking, prescribing, finance and AI agents all included. Three clinicians come to ${3 * PRICE:,} a month.</p></div>
 <div class="hpc-grid">
-<div class="hpc-card"><h3>Who's on the team?</h3><p class="hpc-cs">Everything is included for every seat. Add-ons are optional.</p>
-{rows}<p class="hpc-sub">Add-ons</p>{adds}</div>
+<div class="hpc-card"><h3>How many clinicians?</h3><p class="hpc-cs">Everything is included for every clinician.</p>
+{row}</div>
 <div class="hpc-rc"><div class="hpc-rci">
 <p class="hpc-br">Arrow</p><p class="hpc-k">Your estimate · USD / month</p>
 <dl class="hpc-li"><dt id="hpc-line">{n0} × clinician</dt><dd id="hpc-sub">${n0 * PRICE:,}</dd>
-<dt>Plan</dt><dd id="hpc-plan">Independent</dd>
-<dt>Data migration</dt><dd>$0</dd><dt>Onboarding and training</dt><dd>$0</dd><dt>Signed BAA</dt><dd>Included</dd>
-<dt data-a-row="rcm" hidden>Billing (RCM)</dt><dd data-a-row="rcm" hidden>Priced on request</dd>
-<dt data-a-row="ai" hidden>AI receptionist</dt><dd data-a-row="ai" hidden>By usage</dd></dl>
+<dt>Data migration</dt><dd>$0</dd><dt>Onboarding and training</dt><dd>$0</dd><dt>Signed BAA</dt><dd>Included</dd></dl>
 <div class="hpc-tot"><div><p class="hpc-k">Total / month</p><p class="hpc-fine">No setup fees. Nothing is charged during the 14-day trial.</p></div>
-<p class="hpc-big"><output id="hpc-tot" aria-live="polite">${n0 * PRICE:,}</output><small id="hpc-plus" hidden>+ add-ons</small></p></div>
+<p class="hpc-big"><output id="hpc-tot" aria-live="polite">${n0 * PRICE:,}</output></p></div>
 <a class="fb hpc-go" href="/demo">Book a demo{lp.ARROW}</a>
 <p class="hpc-foot">14-day free trial · Free data migration</p></div></div></div>
 <div class="hpc-ent"><p><b>A health system or a large group?</b> Enterprise comes with a custom contract and BAA, a dedicated success manager and an uptime SLA.</p>
