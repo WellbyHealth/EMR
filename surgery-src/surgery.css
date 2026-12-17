@@ -300,3 +300,4 @@
 @keyframes psIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.ps-wait .ps-msgs li{opacity:1;transform:none}.ps-go .ps-msgs li{animation:none}}
 @media (max-width:900px){.ps-g{grid-template-columns:1fr;gap:28px}.ps-steps h3{font-size:18px}}
+@media (min-width:1001px){.sg-steps-5{grid-template-columns:repeat(5,1fr)}}

@@ -29,7 +29,7 @@ DEMO_URL = "/tour"  # Dec 17: the surgery center video and click-through demo (t
 # ------------------------------------------------------------------ hero (homeparts.platform_hero, for surgery)
 HERO_FOR = "The AI operating system for surgical practices and surgery centers"
 HERO_H1 = "Focus on the surgery,<br class=\"pt-br\"> and let Arrow handle the rest"
-HERO_SUB = "Arrow works inside the EMR you already use. It answers the phones, gets each case ready, drafts the op note, checks the coding and follows the claim until it is paid."
+HERO_SUB = "Arrow works inside the EMR you already use and does your billing. It answers the phones, gets each case ready, drafts the op note, checks the coding and follows every claim until it is paid."
 HERO_TRUST = ["HIPAA compliant", "Works inside your EMR", "Every surgical specialty"]
 
 
@@ -309,7 +309,7 @@ def walk():
 # Dec 17, Yaniv: the interactive scribe with real-time, per-patient payer intelligence is the centerpiece, and Arrow is
 # the biller. From the Dec 16 Gramercy call: independent surgeons won't take a new login, denials come from changing payer
 # policy, thin op notes and procedures that changed in the room. So the questions go to the surgeon by text, and the
-# answers are written into the note in the center's EMR. Dec 17, Yaniv: "this is all developed", so it carries no Coming tag.
+# answers are written into the note in the center's EMR. Live (Yaniv, Dec 17: "this is all developed").
 SCRIBE_TAG = ""
 SCRIBE_STEPS = [
     ("Arrow reads this patient's own policy", "Before the case, Arrow pulls what this patient's plan requires for this procedure: the auth, the documentation the payer's medical policy asks for, and the codes it covers."),

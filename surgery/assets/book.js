@@ -137,8 +137,8 @@
 <form class="bkn-form" id="${el.id || where}-f" novalidate><input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
 <div class="bkn-row"><label class="bkn-f"><span>Full name</span><input name="name" autocomplete="name" required enterkeyhint="next" value="${v('name')}"></label>
 <label class="bkn-f"><span>Work email</span><input name="email" type="email" inputmode="email" autocomplete="email" spellcheck="false" required enterkeyhint="next" value="${v('email')}"></label></div>
-<div class="bkn-row"><label class="bkn-f"><span>Practice name or website</span><input name="practice" autocomplete="organization" required enterkeyhint="next" placeholder="Lakeside Dermatology, or lakesidederm.com" value="${v('practice')}"></label>
-<label class="bkn-f"><span>Systems you use today</span><input name="current" required enterkeyhint="go" placeholder="Your EMR and billing, like Epic, athenahealth" value="${v('current')}"></label></div>
+<div class="bkn-row"><label class="bkn-f"><span>Practice or surgery center</span><input name="practice" autocomplete="organization" required enterkeyhint="next" placeholder="Midtown Orthopedics, or midtownortho.com" value="${v('practice')}"></label>
+<label class="bkn-f"><span>Systems you use today</span><input name="current" required enterkeyhint="go" placeholder="Your EMR and ASC software, like ModMed or SIS" value="${v('current')}"></label></div>
 <div class="bkn-guests"${st.guests ? '' : ' hidden'}><label class="bkn-f"><span>Guests <i>(their work emails, we\u2019ll invite them too)</i></span><textarea name="guests" rows="2" inputmode="email" spellcheck="false" placeholder="sam@practice.com, alex@practice.com">${v('guests')}</textarea></label></div>
 <div class="bkn-more"${more ? '' : ' hidden'}>
 <div class="bkn-row"><label class="bkn-f"><span>Phone <i>(optional)</i></span><input name="phone" type="tel" inputmode="tel" autocomplete="tel" value="${v('phone')}"></label>
