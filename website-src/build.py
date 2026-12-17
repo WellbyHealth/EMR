@@ -1024,7 +1024,7 @@ def rollout_section():
             f'<ol class="dg-steps">{steps}</ol></section>')
 
 def switch_page():
-    body = f'''<section class="sx-hero sx-hero-solo"><div class="sx-hc"><p class="sx-eye">Switching</p><h1 class="sx-h1">Switch EHRs for free, and let our team do the work</h1><p class="sx-sub">Our team moves your data and trains every role, at no cost.</p><p class="sx-btns"><a class="lbtn" href="/demo">Plan my migration{lp.ARROW}</a></p>{adlp.proof(("Migration and training at no cost", "You keep working while we move your data", "A signed BAA with every practice"))}</div></section>
+    body = f'''<section class="sx-hero"><div class="sx-hc"><p class="sx-eye">Switching</p><h1 class="sx-h1">Switch EHRs for free, and let our team do the work</h1><p class="sx-sub">Our team moves your data and trains every role, at no cost.</p><p class="sx-btns"><a class="lbtn" href="/demo">Plan my migration{lp.ARROW}</a></p>{adlp.proof(("Migration and training at no cost", "You keep working while we move your data", "A signed BAA with every practice"))}</div><div class="sx-stage sx-photo">{land("meadow", eager=True)}{screen("today", "(max-width: 900px) 94vw, 1100px", "win")}</div></section>
 {fs.letter(screen, h2='<span class="u-block">We move everything you run today</span> <span class="u-subtle">into Arrow for you.</span>', sub="Our team exports your data, maps it and imports it, and you can follow the progress as we go.", labels=("Before migration", "After go-live"), shot="chart")}
 <section class="band"><div class="wrap"><div class="steps">
 <div class="step"><div class="n">1</div><h3 class="h4">Map your stack</h3><p>On your walkthrough we list every tool you use today and what moves where.</p></div>

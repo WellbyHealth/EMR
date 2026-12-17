@@ -6340,4 +6340,18 @@ html.vha .vh-p{display:block}
 .ad-rb .lbtn{height:44px;padding:0 18px 0 20px;font-size:15px}
 .pc-hb{margin-top:24px}
 @media(max-width:900px){.ad-row{padding:56px 20px 0}.ad-rc{flex-direction:column;align-items:flex-start;gap:18px;padding:24px}}
-@media(max-width:640px){.ad-proof{flex-direction:column;align-items:center;gap:6px;font-size:13.5px}.ad-rb{width:100%;flex-direction:column;align-items:stretch;gap:12px}.ad-rb .lbtn{justify-content:center}.ad-rb .sx-ghost{align-self:center}}
+@media(max-width:640px){.ad-proof{gap:4px 14px;margin-top:14px;font-size:13px}.ad-rb{width:100%;flex-direction:column;align-items:stretch;gap:12px}.ad-rb .lbtn{justify-content:center}.ad-rb .sx-ghost{align-self:center}}
+/* Phones: a tighter hero on the ad landing pages, so the product screen starts inside the first screen (Dec 17) */
+@media(max-width:640px){
+  .sx-hero:has(.ad-proof){padding-top:32px}
+  .sx-hero:has(.ad-proof) .sx-eye{margin-bottom:12px}
+  .sx-hero:has(.ad-proof) .sx-h1{font-size:min(34px,8.8vw);line-height:1.08}
+  .sx-hero:has(.ad-proof) .sx-sub{font-size:16px;margin-top:12px}
+  .sx-hero:has(.ad-proof) .sx-btns{flex-direction:row;flex-wrap:wrap;justify-content:center;gap:10px 20px;margin-top:20px}
+  .sx-hero:has(.ad-proof) .sx-stage{margin-top:24px}
+  .vx-hero:has(.ad-proof){padding-top:32px}
+  .vx-hero:has(.ad-proof) .vx-h1{font-size:min(34px,8.8vw);line-height:1.08}
+  .vx-hero:has(.ad-proof) .vx-pitch{font-size:16px}
+  .vx-hero:has(.ad-proof) .vx-btns{flex-direction:row;flex-wrap:wrap;justify-content:center;gap:10px 20px;margin-top:20px}
+  .vx-hero:has(.ad-proof) .sx-stage{margin-top:24px}
+}
