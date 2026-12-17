@@ -10,6 +10,13 @@
     { "source": "/:path*", "has": [{ "type": "host", "value": "ariya-website-three.vercel.app" }], "destination": "https://runonarrow.com/:path*", "permanent": true }
   ],
   "rewrites": [
+    {"source": "/arw/static/:v/rec.js", "destination": "https://us-assets.i.posthog.com/static/:v/posthog-recorder.js"},
+    {"source": "/arw/static/:v/wva.js", "destination": "https://us-assets.i.posthog.com/static/:v/web-vitals-with-attribution.js"},
+    {"source": "/arw/static/:v/wv.js", "destination": "https://us-assets.i.posthog.com/static/:v/web-vitals.js"},
+    {"source": "/arw/static/:path*", "destination": "https://us-assets.i.posthog.com/static/:path*"},
+    {"source": "/arw/array/:path*", "destination": "https://us-assets.i.posthog.com/array/:path*"},
+    {"source": "/arw/ev", "destination": "https://us.i.posthog.com/i/v0/e/"},
+    {"source": "/arw/:path*", "destination": "https://us.i.posthog.com/:path*"},
     {"source": "/ingest/static/:path*", "destination": "https://us-assets.i.posthog.com/static/:path*"},
     {"source": "/ingest/array/:path*", "destination": "https://us-assets.i.posthog.com/array/:path*"},
     {"source": "/ingest/:path*", "destination": "https://us.i.posthog.com/:path*"}
