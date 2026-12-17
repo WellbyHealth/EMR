@@ -1158,7 +1158,7 @@ img.cta-scene{width:100%;height:clamp(220px,30vw,420px)}
 .field input,.field select,.field textarea,.formcard input:not(.hp),.formcard select{min-height:44px}
 .faq summary{min-height:44px;display:flex;align-items:center}
 .f3-body .f3-more,.arrow{display:inline-flex;align-items:center;min-height:44px}
-body:has(#book-form,#trial-form) .chat-fab{display:none}
+body:has(#book-form,#trial-form,[data-bk-inline]) .chat-fab{display:none}
 }
 :where(a,button,summary,input,select,textarea,[tabindex]):focus-visible{outline:2px solid var(--act);outline-offset:2px}
 img.fhero-fg{mix-blend-mode:multiply}
@@ -5566,4 +5566,18 @@ border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 0 0 1px rgba(18,
 .ad-rb .lbtn{height:44px;padding:0 18px 0 20px;font-size:15px}
 .pc-hb{margin-top:24px}
 @media(max-width:900px){.ad-row{padding:56px 20px 0}.ad-rc{flex-direction:column;align-items:flex-start;gap:18px;padding:24px}}
-@media(max-width:640px){.ad-proof{flex-direction:column;align-items:center;gap:6px;font-size:13.5px}.ad-rb{width:100%;flex-direction:column;align-items:stretch;gap:12px}.ad-rb .lbtn{justify-content:center}.ad-rb .sx-ghost{align-self:center}}
+@media(max-width:640px){.ad-proof{gap:4px 14px;margin-top:14px;font-size:13px}.ad-rb{width:100%;flex-direction:column;align-items:stretch;gap:12px}.ad-rb .lbtn{justify-content:center}.ad-rb .sx-ghost{align-self:center}}
+@media(max-width:640px){
+.sx-hero:has(.ad-proof){padding-top:32px}
+.sx-hero:has(.ad-proof) .sx-eye{margin-bottom:12px}
+.sx-hero:has(.ad-proof) .sx-h1{font-size:min(34px,8.8vw);line-height:1.08}
+.sx-hero:has(.ad-proof) .sx-sub{font-size:16px;margin-top:12px}
+.sx-hero:has(.ad-proof) .sx-btns{flex-direction:row;flex-wrap:wrap;justify-content:center;gap:10px 20px;margin-top:20px}
+.sx-hero:has(.ad-proof) .sx-stage{margin-top:24px}
+.vx-hero:has(.ad-proof){padding-top:32px}
+.vx-hero:has(.ad-proof) .vx-h1{font-size:min(34px,8.8vw);line-height:1.08}
+.vx-hero:has(.ad-proof) .vx-pitch{font-size:16px}
+.vx-hero:has(.ad-proof) .vx-btns,.vx-hero-i:has(.ad-proof) .vx-btns{display:flex;flex-direction:row;flex-wrap:wrap;justify-content:center;gap:10px 12px;margin-top:20px}
+.vx-hero:has(.ad-proof) .vx-btns .lbtn,.vx-hero:has(.ad-proof) .vx-btns .sx-ghost{height:44px;padding:0 16px;font-size:15px}
+.vx-hero:has(.ad-proof) .sx-stage{margin-top:24px}
+}

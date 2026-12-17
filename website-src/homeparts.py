@@ -79,9 +79,12 @@ def film(name="arrow-tour", label=FILM_LABEL, ver=FILM_V, hi=None):
     if hi is None: hi = name == "arrow-tour"
     hi_src = f'<source src="{v}-2880.mp4?v={ver}" type="video/mp4" media="{FILM_HI}">' if hi else ""
     play = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.5v9l7.5-4.5z"/></svg>'
-    return (f'<div class="hm-v on" data-hv><video class="hm-vid" muted loop playsinline preload="metadata" poster="{v}-poster.webp?v={ver}" '
+    # Dec 17, mobile pass: phones get a 960 px poster (about 35 KB instead of 100 KB), picked before the first paint.
+    # The poster is the largest thing on a phone's first screen, so this shortens the wait for it on a slow connection.
+    pick = "<script>(function(v){v.poster=innerWidth<700?v.dataset.posterSm:v.dataset.poster})(document.currentScript.previousElementSibling)</script>"
+    return (f'<div class="hm-v on" data-hv><video class="hm-vid" muted loop playsinline preload="metadata" data-poster="{v}-poster.webp?v={ver}" data-poster-sm="{v}-poster-960.webp?v={ver}" '
             f'width="1920" height="1214" aria-label="{E(label)}">'
-            f'{hi_src}<source src="{v}-1080.mp4?v={ver}" type="video/mp4" media="(min-width: 700px)"><source src="{v}-720.mp4?v={ver}" type="video/mp4"></video>'
+            f'{hi_src}<source src="{v}-1080.mp4?v={ver}" type="video/mp4" media="(min-width: 700px)"><source src="{v}-720.mp4?v={ver}" type="video/mp4"></video>{pick}'
             f'<button type="button" class="hm-play" data-hv-play>{play}<span>Play</span></button></div>')
 
 

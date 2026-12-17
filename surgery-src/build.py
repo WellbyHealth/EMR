@@ -405,6 +405,12 @@ DESC = ("The AI-native operating system for surgical practices and ASCs: EHR, sc
 
 def head(title, desc, path):
     css = "".join(f'<link rel="stylesheet" href="/assets/{c}?v={V("assets/" + c)}">' for c in ("tokens.css", "site.css", "system.css", "book.css", "mobile.css", "surgery.css"))
+    # Dec 17, mobile pass: the film's poster is the largest thing on the home page's first screen, so it is fetched early,
+    # the 960 px cut on phones and the full one elsewhere (homeparts.film picks the same one).
+    if path == "/":
+        pv = f"/img/video/surgery-tour-poster{{}}.webp?v={SURG_FILM_V}"
+        css += (f'<link rel="preload" as="image" href="{pv.format("-960")}" media="(max-width: 699px)" fetchpriority="high">'
+                f'<link rel="preload" as="image" href="{pv.format("")}" media="(min-width: 700px)">')
     return f'''<!DOCTYPE html><html lang="en"><head>{GTAG}<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><script>/Mac|iPhone|iPad|iPod/.test(navigator.platform)||(document.documentElement.classList.add('nf'),document.documentElement.style.setProperty('--apl','Inter'))</script>
 <title>{E(title)}</title><meta name="description" content="{E(desc)}"><meta name="robots" content="noindex,follow"><link rel="canonical" href="{SITE}{path}">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Arrow for Surgery"><meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta property="og:url" content="{SITE}{path}"><meta property="og:image" content="{SITE}/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{SITE}/og.png">
