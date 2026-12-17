@@ -522,7 +522,8 @@ def V(path):
     return hashlib.md5(open(os.path.join(OUT, path.lstrip("/")), "rb").read()).hexdigest()[:8]
 
 def header():
-    links = "".join(f'<a href="{u}">{t}</a>' for t, u in (("Your EMR", "/#emr"), ("Scribe", "/#scribe"), ("Practices", "/#practices"), ("Surgery centers", "/#centers"), ("Tour", "/tour"), ("Questions", "/#faq")))
+    # Dec 17, Yaniv: the menu follows the hero's four parts (Admin, Operations, Scribe, RCM), then centers and questions
+    links = "".join(f'<a href="{u}">{t}</a>' for t, u in (("Admin", "/#call"), ("Operations", "/#coordination"), ("Scribe", "/#scribe"), ("RCM", "/#money"), ("Surgery centers", "/#centers"), ("Questions", "/#faq")))
     return f'''<header class="hdr sg-hdr"><div class="wrap">
 <a class="logo" href="/" aria-label="Arrow for Surgery home">{logo_html()}<span class="sg-for">for Surgery</span></a>
 <nav class="nav" aria-label="Main">{links}</nav>
@@ -532,7 +533,7 @@ def header():
 def footer():
     return f'''<footer class="ftr sg-ftr"><div class="wrap">
 <div class="stack"><a class="logo" href="/" aria-label="Arrow for Surgery home">{logo_html()}</a><p class="ftr-tag">Arrow for Surgery is the AI operating system for surgical practices and ASCs. It works inside the EMR you already use and does your billing.</p></div>
-<div><h2 class="fh">Arrow</h2><ul><li><a href="/demo">Book a demo</a></li><li><a href="{MAIN_URL}">Arrow for every specialty</a></li><li><a href="{MAIN_URL}/security">Security and HIPAA</a></li><li><a href="{MAIN_URL}/company">About and contact</a></li></ul></div>
+<div><h2 class="fh">Arrow</h2><ul><li><a href="/demo">Book a demo</a></li><li><a href="/tour">Product tour</a></li><li><a href="{MAIN_URL}">Arrow for every specialty</a></li><li><a href="{MAIN_URL}/security">Security and HIPAA</a></li><li><a href="{MAIN_URL}/company">About and contact</a></li></ul></div>
 <div class="legal"><span>© 2026 Arrow. Product screens show sample data. <a href="{MAIN_URL}/privacy">Privacy</a>&ensp;<a href="{MAIN_URL}/terms">Terms</a></span><span>HIPAA compliant, with a BAA for every practice</span></div>
 </div></footer>'''
 
