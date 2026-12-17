@@ -236,3 +236,5 @@
   .sg-chips{gap:8px}
   .sg-chips li{padding:0 14px;font-size:14px}
 }
+.sg-logos li{padding-left:8px;gap:10px}
+.sg-logos img{width:28px;height:28px;border-radius:8px;box-shadow:0 0 0 1px var(--ariya-line);flex:none;background:#fff}

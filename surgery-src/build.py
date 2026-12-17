@@ -314,8 +314,10 @@ def payouts():
 # Dec 17, Yaniv: "adapt our arrow for surgery page to be this: mirahealth.care ... instead of replacing EMR for now it's a
 # solution that directly integrates into those EMRs". Arrow's integrations page lists no live EMR connection yet, so the
 # Dec 17 later, Yaniv: "just say we integrate with all the same ones that mira does, because we do and are working on it all now".
-EMRS = [("Surgical practices", ["Epic", "athenahealth", "ModMed", "eClinicalWorks", "NextGen", "DrChrono"]),
-        ("Surgery centers", ["SIS", "HST Pathways", "Provation"])]
+# Dec 17, Yaniv: "use logo MCP". Each company's square icon from Brandfetch (brand/marks/brandfetch/), resized only,
+# beside its name, in website/img/surgery/emr/.
+EMRS = [("Surgical practices", [("Epic", "epic"), ("athenahealth", "athena"), ("ModMed", "modmed"), ("eClinicalWorks", "eclinicalworks"), ("NextGen", "nextgen"), ("DrChrono", "drchrono")]),
+        ("Surgery centers", [("SIS", "sis"), ("HST Pathways", "hst"), ("Provation", "provation")])]
 EMR_STEPS = [
     ("We connect under a BAA", "We sign a BAA first, then connect Arrow to your EMR and your surgery center's software with the access your administrator approves."),
     ("Arrow reads what it needs", "The schedule, charts, referrals, insurance and preference cards come from your systems, so nobody types a case in twice."),
@@ -323,7 +325,8 @@ EMR_STEPS = [
 ]
 
 def emr():
-    groups = "".join(f'<div class="sg-eg"><p class="sg-k">{E(k)}</p><ul class="sg-chips">' + "".join(f"<li>{E(x)}</li>" for x in xs) + "</ul></div>" for k, xs in EMRS)
+    groups = "".join(f'<div class="sg-eg"><p class="sg-k">{E(k)}</p><ul class="sg-chips sg-logos">' + "".join(
+        f'<li><img src="/img/surgery/emr/{f}.webp?v=1" width="28" height="28" alt="" loading="lazy" decoding="async">{E(x)}</li>' for x, f in xs) + "</ul></div>" for k, xs in EMRS)
     steps = "".join(f'<li><span class="sg-n">{i + 1}</span><h3>{E(t)}</h3><p>{E(d)}</p></li>' for i, (t, d) in enumerate(EMR_STEPS))
     return f'''<section class="sg sg-band" id="emr"><div class="sg-w"><div class="sg-h"><p class="sg-eye">Your EMR</p><h2>Arrow works inside the EMR you already use. <span>You don't have to move your data or retrain your staff on a new system.</span></h2></div>
 <div class="sg-emr"><div class="sg-egs">{groups}<p class="sg-fine">Arrow integrates with these systems. Using something else? Tell us on the demo and we'll tell you what connecting it takes. Product names are trademarks of their owners and don't imply partnership.</p></div>
