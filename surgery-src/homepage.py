@@ -30,7 +30,7 @@ DEMO_URL = "/tour"  # Dec 17: the surgery center video and click-through demo (t
 HERO_FOR = "The AI operating system for surgical practices and surgery centers"
 # Dec 17, Yaniv liked Mira's calm hero ("how about this as the hero?"): one line, a particle wave, and the products on a
 # progress line. Ours: three braided strands in Arrow's blues (one per group), and the scroll-into-the-film window below.
-HERO_H1 = "Arrow handles everything but the surgery"
+HERO_H1 = "Arrow runs your practice while you operate"
 HERO_COLS = [("Front office", "Arrow answers the phones and gets each case booked and ready.", "#call"),
              ("Visit", "Arrow drafts the note and checks it against the patient's plan.", "#scribe"),
              ("Back office", "Arrow does the billing and splits the pay for each surgeon.", "#money")]
