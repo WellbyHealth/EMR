@@ -27,6 +27,10 @@ OFFERS = [
 CATEGORIES = [
     {
         "slug": "ehr", "name": "AI EHR", "short": "Notes drafted in the room",
+        # Dec 17 (ad landing pages): the "EHR for small practice" ads promise an EHR for independent practices,
+        # so the hero says that first, then what Arrow is in one sentence.
+        "h1": "An AI EHR for independent practices, with the scribe built in",
+        "intro": "Arrow is the EHR, billing and front desk for small practices, in one cloud system. The scribe drafts the note while you talk, and you review and sign it.",
         "menu": "Ambient scribe, charting, scheduling, patient links",
         "lead": "An EHR built around AI from the first line of code. The scribe listens, drafts the note, suggests codes and queues the orders, so clinicians finish the visit with the chart done.",
         "problem": "Providers finish their notes after dinner, in EHRs that were designed around billing rather than the visit. Orders get typed twice and results hide in tabs and fax queues.",
