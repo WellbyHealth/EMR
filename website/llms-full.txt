@@ -4252,7 +4252,7 @@ A price is only useful if you know what it buys today. Arrow's calls, texts and 
 
 - Ask what's capped. Scribe notes, texts, storage and users are the common ones. Find out what happens at the cap.
 
-- Add the one-time costs: setup, migration, training and any early-termination terms.
+- Add the one-time costs, such as setup, migration, training and any early-termination terms.
 
 - Ask what's live today versus on the roadmap, for each feature you're paying for.
 
@@ -4308,45 +4308,45 @@ Good, better and best plans with features unlocked at each tier, plus usage char
 
 ## Where the AI shows up on the bill
 
-- The AI scribe. Included in the seat, sold per clinician, or capped by note count. This is the line to check first, because it's the AI feature clinicians use every day.
+- The AI scribe. Some vendors include it in the seat, some sell it per clinician, and some cap the number of notes. Check this line first, because it's the AI feature clinicians use every day.
 
 - Voice AI. An agent that answers and places calls is usually billed by the minute or in credits. It's fair to meter it, since every call costs the vendor to run. Ask for the rate and what happens past the allowance.
 
-- Text and chat agents. Sometimes included, sometimes metered per conversation.
+- Text and chat agents. These are sometimes included and sometimes metered per conversation.
 
-- Coding and billing AI. Often part of a billing add-on or bundled into a percentage of collections.
+- Coding and billing AI. This is often part of a billing add-on, or bundled into a percentage of collections.
 
-- The assistant. Asking questions across your schedule, charts, claims and spend is sometimes a premium tier.
+- The assistant. Asking questions across your schedule, charts, claims and spend is sometimes sold as a premium tier.
 
 ## The line items that decide the total
 
-- Voice minutes or credits, if you plan to let AI answer the phone. Estimate calls per day times average length.
+- Voice minutes or credits matter if you plan to let AI answer the phone. Estimate calls per day times the average call length.
 
-- E-prescribing and controlled substances, often per prescriber, per month, with possible setup fees.
+- E-prescribing and controlled substances are often billed per prescriber, per month, sometimes with setup fees.
 
-- Message allowances for reminders, recalls and campaigns.
+- Message allowances cap how many reminders, recalls and campaign texts you can send before a per-message charge starts.
 
-- The clearinghouse, billed per claim, per remittance or per eligibility check, or as a separate account.
+- The clearinghouse may bill per claim, per remittance or per eligibility check, or as a separate account.
 
-- Setup, migration and training, which can equal months of subscription.
+- Setup, migration and training fees can add up to several months of subscription.
 
-- Contract terms: length, auto-renewal, price increases at renewal and what leaving costs. See questions to ask before you sign.
+- Contract terms decide the rest: the length, auto-renewal, price increases at renewal and what it costs to leave. See questions to ask before you sign.
 
 ## How Arrow prices
 
 Arrow uses per-seat pricing with three published extras, so the base price and the total stay close together.
 
-- $249 per clinician, per month. A clinician is anyone who sees patients and signs notes. Front desk, billing and admin staff don't need a seat.
+- The price is $249 per clinician, per month. A clinician is anyone who sees patients and signs notes. Front desk, billing and admin staff don't need a seat.
 
-- Included in that price: the EHR and ambient scribe, AI coding suggestions, the Ask Anna assistant, the text and chat agents, the patient CRM and texting, online booking and patient links, video visits, prescribing and dispensing, and finance.
+- That price includes the EHR and ambient scribe, AI coding suggestions, the Ask Anna assistant, the text and chat agents, the patient CRM and texting, online booking and patient links, video visits, prescribing and dispensing, and finance.
 
-- Free: data migration, onboarding and training for every role, and a signed BAA. No setup fee.
+- Data migration, onboarding and training are free, every workspace gets a signed BAA, and there is no setup fee.
 
-- Billed separately: the billing and revenue cycle add-on (priced on request), voice AI that answers and places calls (billed by usage in credits), and card processing (per transaction through Stripe).
+- Three things are billed separately: the billing and revenue cycle add-on (priced on request), voice AI that answers and places calls (billed by usage in credits), and card processing (per transaction through Stripe).
 
-- Same price as you grow. Multi-site groups pay the same $249 per clinician with no cap, and Enterprise plans are priced to fit.
+- The price stays the same as you grow. Multi-site groups pay the same $249 per clinician with no cap, and Enterprise plans are priced to fit.
 
-- A 14-day free trial. Nothing is charged until day 15.
+- There's a 14-day free trial, and nothing is charged until day 15.
 
 In claims, eligibility and e-prescribing, Arrow does the work inside the product but isn't yet connected to a real clearinghouse or the Surescripts network. The pricing page and integrations page keep that list current.
 
@@ -4363,7 +4363,7 @@ These are the seat totals before the optional billing add-on, voice AI usage and
 
 ## How to compare two quotes
 
-- Write down your volumes: clinicians, prescribers, locations, active patients, collections, texts per month, claims per month and calls per day.
+- Write down your volumes, including clinicians, prescribers, locations, active patients, collections, texts per month, claims per month and calls per day.
 
 - Price each quote at those volumes, including every meter, for twelve months.
 
