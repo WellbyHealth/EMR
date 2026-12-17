@@ -13,7 +13,7 @@ import { TH } from "./Tone";
 const KIND_LABEL: Record<JournalEntry["kind"], string> = { food: "Food", sleep: "Sleep", symptom: "Symptom", mood: "Mood", activity: "Activity" };
 const NEXT: Record<CareGoal["status"], CareGoal["status"]> = { "on track": "needs attention", "needs attention": "met", met: "on track" };
 
-/** The patient record's Care tab: care plan, chronic care time, journal, imaging and referrals. */
+/** The patient record's Care plan section: care plan, chronic care time and journal. Imaging and referrals have their own sections. */
 export function PatientCare({ p }: { p: Patient }) {
   const { data, update, toast } = useStore();
   const me = data.providers[0].name;
@@ -21,8 +21,6 @@ export function PatientCare({ p }: { p: Patient }) {
   const enrolled = data.ccm?.find((e) => e.patientId === p.id);
   const month = ccmMonth(data, p.id);
   const journal = (data.journals ?? []).filter((j) => j.patientId === p.id).sort((a, b) => b.at.localeCompare(a.at));
-  const imaging = (data.imaging ?? []).filter((x) => x.patientId === p.id);
-  const refs = (data.referrals ?? []).filter((x) => x.patientId === p.id);
   const [goal, setGoal] = useState("");
   const [target, setTarget] = useState("");
   const [action, setAction] = useState("");
@@ -143,23 +141,52 @@ export function PatientCare({ p }: { p: Patient }) {
         )}
       </div>
 
-      <div className="grid g2">
-        <div className="card">
-          <div className="ch"><TH as="h2" tone="lab" icon="scan">Imaging</TH><Link className="btn sm" href={`/results?tab=imaging&new=${p.id}`}>Order imaging</Link></div>
-          <div className="list">
-            {imaging.map((x) => <Link key={x.id} href={`/results?tab=imaging&i=${x.id}`} className="row sb"><span className="small"><b>{x.study}</b><span className="tiny muted"> · {x.facility}</span></span><span className={`pill ${x.status === "resulted" ? (x.abnormal ? "bad" : "warn") : x.status === "reviewed" ? "ok" : ""}`}>{x.status === "resulted" ? "Report in" : x.status[0].toUpperCase() + x.status.slice(1)}</span></Link>)}
-            {!imaging.length && <p className="small muted">No imaging ordered.</p>}
-          </div>
-        </div>
-        <div className="card">
-          <div className="ch"><TH as="h2" tone="bill" icon="send">Referrals</TH><Link className="btn sm" href={`/referrals?new=${p.id}`}>Refer</Link></div>
-          <div className="list">
-            {refs.map((x) => <Link key={x.id} href={`/referrals?r=${x.id}`} className="row sb"><span className="small"><b>{x.dir === "out" ? `To ${x.party}` : `From ${x.party}`}</b><span className="tiny muted"> · {x.reason}</span></span><span className="pill">{x.status[0].toUpperCase() + x.status.slice(1)}</span></Link>)}
-            {!refs.length && <p className="small muted">No referrals.</p>}
-          </div>
-        </div>
-      </div>
       <p className="tiny muted"><Icon name="shield" size={12} /> Every change here is saved to the activity log.</p>
+    </div>
+  );
+}
+
+/** The patient record's Imaging section. */
+export function PatientImaging({ p }: { p: Patient }) {
+  const { data } = useStore();
+  const imaging = (data.imaging ?? []).filter((x) => x.patientId === p.id);
+  return (
+    <div className="card">
+      <div className="ch"><TH as="h2" tone="lab" icon="scan">Imaging</TH><Link className="btn sm" href={`/results?tab=imaging&new=${p.id}`}>Order imaging</Link></div>
+      <div className="list">
+        {imaging.map((x) => <Link key={x.id} href={`/results?tab=imaging&i=${x.id}`} className="row sb"><span className="small"><b>{x.study}</b><span className="tiny muted"> · {x.facility}</span></span><span className={`pill ${x.status === "resulted" ? (x.abnormal ? "bad" : "warn") : x.status === "reviewed" ? "ok" : ""}`}>{x.status === "resulted" ? "Report in" : x.status[0].toUpperCase() + x.status.slice(1)}</span></Link>)}
+        {!imaging.length && <EmptyState icon="scan" title="No imaging ordered" />}
+      </div>
+    </div>
+  );
+}
+
+/** The patient record's Labs section. */
+export function PatientLabs({ p }: { p: Patient }) {
+  const { data } = useStore();
+  const labs = (data.labs ?? []).filter((l) => l.patientId === p.id);
+  return (
+    <div className="card">
+      <div className="ch"><TH as="h2" tone="lab" icon="lab">Labs</TH><Link className="btn sm" href="/results">All results</Link></div>
+      <div className="list">
+        {labs.map((l) => <Link key={l.id} href={`/results?l=${l.id}`} className="row sb"><span className="small"><b>{l.test}</b></span><span className={`pill ${l.status === "resulted" ? (l.abnormal ? "bad" : "warn") : l.status === "reviewed" ? "ok" : ""}`}>{l.status === "resulted" ? (l.abnormal ? "Abnormal" : "Review") : l.status === "reviewed" ? "Reviewed" : "Pending"}</span></Link>)}
+        {!labs.length && <EmptyState icon="lab" title="No labs ordered" />}
+      </div>
+    </div>
+  );
+}
+
+/** The patient record's Referrals section. */
+export function PatientReferrals({ p }: { p: Patient }) {
+  const { data } = useStore();
+  const refs = (data.referrals ?? []).filter((x) => x.patientId === p.id);
+  return (
+    <div className="card">
+      <div className="ch"><TH as="h2" tone="bill" icon="send">Referrals</TH><Link className="btn sm" href={`/referrals?new=${p.id}`}>Refer</Link></div>
+      <div className="list">
+        {refs.map((x) => <Link key={x.id} href={`/referrals?r=${x.id}`} className="row sb"><span className="small"><b>{x.dir === "out" ? `To ${x.party}` : `From ${x.party}`}</b><span className="tiny muted"> · {x.reason}</span></span><span className="pill">{x.status[0].toUpperCase() + x.status.slice(1)}</span></Link>)}
+        {!refs.length && <EmptyState icon="send" title="No referrals" />}
+      </div>
     </div>
   );
 }
