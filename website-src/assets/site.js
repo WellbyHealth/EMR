@@ -1381,7 +1381,7 @@ function arrowWatch(a, from, live, giveUp){
   // z: the page's CSS zoom (html is zoomed on very wide screens), so layout px and on-screen px can be told apart.
   function zoom(){var r=hm.getBoundingClientRect().width,w=hm.offsetWidth;return w>0&&ok(r)&&r>0?r/w:1;}
   function hdrH(){return hdr?hdr.getBoundingClientRect().height:72;}
-  function off(){on=false;copy.style.visibility='';zs=0;root.classList.remove('hmj');['--hh','--step','--hdr','--fill','--ww','--wh','--lift','--zsp','--za','--zx','--zy','--zk'].forEach(function(k){st.style.removeProperty(k);});}
+  function off(){on=false;zs=0;root.classList.remove('hmj');['--hh','--step','--hdr','--fill','--ww','--wh','--lift','--zsp','--za','--zx','--zy','--zk'].forEach(function(k){st.style.removeProperty(k);});}
   function measure(){try{
     var wide=innerWidth>900&&innerHeight>500&&innerWidth>innerHeight*1.15&&!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
     if(!wide){off();return;}
