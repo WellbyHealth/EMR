@@ -318,7 +318,6 @@
 .ls-d:focus-visible{outline:2px solid var(--ariya-blue,#3b5bdb);outline-offset:-4px;border-radius:8px}
 @media (max-width:700px){.ls{margin:18px 0 2px}.ls-st{min-height:96px}.ls-t{font-size:14px}.ls-f{grid-template-columns:1fr}.ls-f .oc-p{margin-top:8px;justify-self:start}}
 @media (prefers-reduced-motion:reduce){.ls-f,.ls-d i{transition:none}}
-@media (max-width:440px){.sg-hdr:not(.mopen) .hdr-cta{display:none!important}}  /* the hero has Book a demo, and the sticky bar takes over after it */
 
 /* ---------------------------------------------------------------- Dec 17 rework: product heroes and the live panel
    Each page opens with copy on the left (eyebrow, one-sentence headline, one paragraph, three facts, two buttons) and a
@@ -452,3 +451,15 @@
 /* stack the frames in one grid cell, so the stage is as tall as its tallest frame and no taller */
 .dp-st,.sg-v4 .dp-st{display:grid;min-height:0}
 .dp-f{position:relative;inset:auto;grid-area:1/1;display:flex;flex-direction:column;justify-content:center}
+
+/* Phone header (Dec 17): the shared "Book a demo" header button from the main site's mobile pass, fitted beside the
+   wider "for Surgery" logo. The button never shrinks; under 440pt it reads "Demo" with a slightly smaller wordmark,
+   and on the narrowest iPhones the "for Surgery" tag steps out of the header (the page says it everywhere else). */
+@media (max-width:920px){.sg-hdr:not(.mopen) .hdr-cta .btn-cta{flex:none}.sg-hdr .logo{min-width:0}}
+@media (max-width:440px){
+  .sg-hdr .wrap{gap:10px}
+  .sg-hdr .logo{gap:7px}.sg-hdr .logo .wm{width:93px;height:19px}.sg-hdr .sg-for{padding-left:7px;font-size:12.5px}
+  .sg-hdr:not(.mopen) .hdr-cta .btn-cta{padding:0 16px;font-size:0}
+  .sg-hdr:not(.mopen) .hdr-cta .btn-cta::after{content:"Demo";font-size:15px}
+}
+@media (max-width:369px){.sg-hdr .sg-for{display:none}.sg-hdr .logo .wm{width:117px;height:24px}}

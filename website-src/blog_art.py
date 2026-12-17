@@ -34,6 +34,11 @@ ART = {
     # Dec 17 2026: the two surgery guides (same FLORA project and prompt style).
     "ambulatory-surgery-center-operating-metrics": ("m176v8v0h1psb4jwex70jmkbsh8m9gg6", "the red sandstone pillars of the Timna Valley in the Negev"),
     "global-surgery-period-modifiers-guide": ("m17c4g70w14w7n2hbyzps66t7d8m9bcc", "Joshua trees and granite boulders in Joshua Tree"),
+    # Dec 17 2026: the last four posts without a painting.
+    "ai-native-ehr-pricing-models-explained": ("m17fb6qv6732z0kcrrdx373xa18m8f6h", "a grassy coastal bluff above Santa Barbara with the Channel Islands on the horizon"),
+    "ehr-included-features-vs-paid-add-ons": ("m173q28xvq8b8ebs139sncc28d8m8rnr", "a summer wildflower meadow below Mount Shasta"),
+    "operative-note-documentation-checklist": ("m1777bmp92mvrckyc6ernb49bs8m9cgx", "the old stone water mill on the Nahal Amud stream in the Galilee"),
+    "wiser-medicare-prior-authorization-surgical-practices": ("m172gq2fgvtw6n12x68n3k045h8m9mb4", "the sandstone sea arch at Natural Bridges in Santa Cruz"),
     "provider-credentialing-timeline-new-providers": ("m17crmxpq9g78dsya3nt0mj74n8ksv7h", "the limestone tufa towers of Mono Lake"),
 }
 WIDTHS = (640, 960, 1440, 1920)
@@ -41,8 +46,10 @@ WIDTHS = (640, 960, 1440, 1920)
 def url(slug, w=960):
     return f"/img/blog/{slug}-{w}.webp"
 
+DEC17 = {"ambulatory-surgery-center-operating-metrics", "global-surgery-period-modifiers-guide", "ai-native-ehr-pricing-models-explained", "ehr-included-features-vs-paid-add-ons", "operative-note-documentation-checklist", "wiser-medicare-prior-authorization-surgical-practices"}
+
 def source(slug):
-    day = 17 if slug in ("ambulatory-surgery-center-operating-metrics", "global-surgery-period-modifiers-guide") else 9
+    day = 17 if slug in DEC17 else 9
     return f"{_B.format(day=day)}{ART[slug][0]}-0.png"
 
 def art(slug, sizes="(max-width: 760px) 92vw, 380px", eager=False):

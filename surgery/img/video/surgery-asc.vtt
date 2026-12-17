@@ -1,37 +1,31 @@
 WEBVTT
 
-00:00:00.300 --> 00:00:10.430
-Arrow works inside the EMR your surgery center already uses. The afternoon before, it checks every case on tomorrow's schedule, and it's already fixing the three that aren't ready.
+00:00:00.300 --> 00:00:10.040
+Arrow does your surgery center's billing, and it works inside SIS. The day before surgery, it checks every case, and chases the prior auths and clearances that aren't in yet.
 
-00:00:11.800 --> 00:00:14.630
-That evening, Anna takes a patient's pre-op call.
+00:00:10.900 --> 00:00:20.660
+After a knee scope, Dr. Hale dictates a few sentences on his phone. Arrow drafts the op note, checks it against this patient's UnitedHealthcare rules, and texts him what's missing.
 
-00:00:15.000 --> 00:00:25.360
-Anna: Thanks, Maria. You're with Dr. Hale at 7:30, so please be here by 6:15, and nothing to eat or drink after midnight. Who's driving you home afterward?
+00:00:21.400 --> 00:00:30.360
+Both menisci were treated, so the case codes as 29880, and Arrow asks UnitedHealthcare to update the auth before the claim goes out.
 
-00:00:25.700 --> 00:00:27.440
-Maria: Oh, my husband, Tom.
+00:00:30.440 --> 00:00:32.950
+He signs, and the note goes back into SIS.
 
-00:00:27.750 --> 00:00:33.040
-Anna: Great. I've added Tom as your ride, and I'm texting you the address and parking details now.
+00:00:33.300 --> 00:00:41.800
+Then Arrow bills it. Once the auth update is approved, it submits a clean claim, follows it with the payer, and posts the payment back to SIS.
 
-00:00:33.350 --> 00:00:35.460
-Maria: Perfect. Thank you so much.
+00:00:42.500 --> 00:00:47.700
+When denials come back, Arrow catches the pattern at the third one, not months later.
 
-00:00:38.300 --> 00:00:42.800
-After surgery, Arrow drafts the op note and asks the surgeon what's missing.
+00:00:47.780 --> 00:00:53.550
+It fixes the cause on the cases still to come, and follows up on every open denial every thirty days.
 
-00:00:43.100 --> 00:00:47.430
-Then it codes the claim from the signed note, and checks it before your biller sees it.
+00:00:54.200 --> 00:00:57.150
+And you see every claim and payment in one place.
 
-00:00:48.800 --> 00:00:53.300
-If a payer denies a claim, Arrow finds the fix in the chart and drafts the appeal.
+00:00:57.800 --> 00:01:04.340
+Arrow works inside SIS, HST, and Provation, so your surgeons and staff keep the system they know.
 
-00:00:54.600 --> 00:00:57.140
-And you see the whole center in one place.
-
-00:00:58.400 --> 00:01:03.700
-Arrow works with SIS, HST, Provation, and your surgeons' EMRs.
-
-00:01:03.800 --> 00:01:06.920
-Book a demo at surgery.runonarrow.com.
+00:01:04.800 --> 00:01:09.420
+Arrow does your billing. Book a demo at surgery.runonarrow.com.
