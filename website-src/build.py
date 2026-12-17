@@ -1175,7 +1175,8 @@ POST_ART = {"how-many-software-tools-does-a-medical-practice-need": ("bigsur", "
             "missed-calls-medical-practice-cost": ("clouds", "inbox"), "get-more-google-reviews-medical-practice-hipaa": ("meadow", "crm"),
             "medical-practice-overhead-benchmarks-where-to-cut": ("ridge", "finance"), "healthcare-payment-processing-inside-the-emr": ("meadow", "rcm"), "provider-credentialing-timeline-new-providers": ("clouds", "today"),
             "global-surgery-period-modifiers-guide": ("ridge", "rcm"), "operative-note-documentation-checklist": ("meadow", "visit"),
-            "wiser-medicare-prior-authorization-surgical-practices": ("clouds", "rcm"), "ambulatory-surgery-center-operating-metrics": ("bluff", "owner")}
+            "wiser-medicare-prior-authorization-surgical-practices": ("clouds", "rcm"), "ambulatory-surgery-center-operating-metrics": ("bluff", "owner"),
+            "ehr-included-features-vs-paid-add-ons": ("tahoe", "finance"), "ai-native-ehr-pricing-models-explained": ("cypress", "ask")}
 def painted(name, shot, sizes="(max-width: 900px) 92vw, 600px", eager=False):
     from devices import LANDS
     if name not in LANDS: name = LANDS[sum(map(ord, name)) % len(LANDS)]  # older art names map onto the approved photos
