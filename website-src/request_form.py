@@ -23,14 +23,15 @@ def request_form(site="", p="rq"):
         _f(f"{p}-first", "First name", f'<input id="{p}-first" name="first" required autocomplete="given-name">', full=False),
         _f(f"{p}-last", "Last name", f'<input id="{p}-last" name="last" required autocomplete="family-name">', full=False),
         _f(f"{p}-email", "Work email", f'<input id="{p}-email" name="email" type="email" required autocomplete="email" inputmode="email" spellcheck="false">'),
-        _f(f"{p}-practice", "Practice name", f'<input id="{p}-practice" name="practice" required autocomplete="organization">'),
+        _f(f"{p}-practice", "Practice name or website", f'<input id="{p}-practice" name="practice" required autocomplete="organization" placeholder="Lakeside Dermatology, or lakesidederm.com">'),
         _f(f"{p}-spec", "Specialty", f'<select id="{p}-spec" name="specialty" required><option value="">Choose one</option>{opts}<option value="other">Something else</option></select>'),
         _f(f"{p}-phone", 'Phone <span class="muted">(optional)</span>', f'<input id="{p}-phone" name="phone" type="tel" autocomplete="tel">', full=False),
         _f(f"{p}-prov", 'Clinicians <span class="muted">(optional)</span>', f'<input id="{p}-prov" name="providers" inputmode="numeric" placeholder="e.g. 4">', full=False),
         _f(f"{p}-times", 'Times that work <span class="muted">(optional)</span>',
            f'<textarea id="{p}-times" name="preferred_times" rows="3" aria-describedby="{p}-times-hint" placeholder="e.g. Wed Jan 6, 10 am to noon Eastern; or any weekday afternoon"></textarea>',
            "A few days and times, with your time zone. We confirm one by email within one business day."),
-        _f(f"{p}-cur", 'Current EHR or software <span class="muted">(optional)</span>', f'<input id="{p}-cur" name="current">'),
+        _f(f"{p}-cur", "Systems you use today", f'<input id="{p}-cur" name="current" required placeholder="EHR and billing, e.g. athenahealth, Kareo">'),
+        _f(f"{p}-src", 'How did you hear about us? <span class="muted">(optional)</span>', f'<input id="{p}-src" name="source" placeholder="Facebook, a colleague, Google…">'),
         _f(f"{p}-notes", 'Anything we should know <span class="muted">(optional)</span>', f'<textarea id="{p}-notes" name="notes" rows="3"></textarea>'),
     ])
     return f'''<div class="formcard"><form class="stack" action="/api/lead" method="post" accept-charset="utf-8" aria-label="Request a demo">
