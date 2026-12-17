@@ -5577,6 +5577,7 @@ border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 0 0 1px rgba(18,
 .vx-hero:has(.ad-proof){padding-top:32px}
 .vx-hero:has(.ad-proof) .vx-h1{font-size:min(34px,8.8vw);line-height:1.08}
 .vx-hero:has(.ad-proof) .vx-pitch{font-size:16px}
-.vx-hero:has(.ad-proof) .vx-btns{flex-direction:row;flex-wrap:wrap;justify-content:center;gap:10px 20px;margin-top:20px}
+.vx-hero:has(.ad-proof) .vx-btns,.vx-hero-i:has(.ad-proof) .vx-btns{display:flex;flex-direction:row;flex-wrap:wrap;justify-content:center;gap:10px 12px;margin-top:20px}
+.vx-hero:has(.ad-proof) .vx-btns .lbtn,.vx-hero:has(.ad-proof) .vx-btns .sx-ghost{height:44px;padding:0 16px;font-size:15px}
 .vx-hero:has(.ad-proof) .sx-stage{margin-top:24px}
 }
