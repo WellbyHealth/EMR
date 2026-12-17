@@ -30,6 +30,13 @@
   const dayKey = iso => fmt(iso, { year: 'numeric', month: '2-digit', day: '2-digit' });
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const track = (ev, p) => { if (window.arrowTrack) arrowTrack(ev, { page: location.pathname, ...p }); };
+  // A booked demo is the conversion ads optimise for: Google Ads (same conversion as a demo request), a dataLayer event
+  // for Tag Manager, and a Meta Lead. No personal details are sent.
+  const booked = where => { try {
+    (window.dataLayer = window.dataLayer || []).push({ event: 'demo_booked', lead_form: where });
+    if (window.gtag) gtag('event', 'conversion', { send_to: 'AW-18636973277/KrJbCLDXns0dEN3J5rZF', value: 1.0, currency: 'USD' });
+    if (window.arrowMeta) arrowMeta('track', 'Lead', { content_name: 'demo_booked' }, { eventID: 'demo_booked-' + Date.now().toString(36) });
+  } catch {} };
   const gcalLink = (s, e, meet) => 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent('Arrow demo')
     + '&dates=' + [s, e].map(x => new Date(x).toISOString().replace(/[-:]|\.\d{3}/g, '')).join('/') + '&details=' + encodeURIComponent(meet ? 'Google Meet: ' + meet : 'Arrow demo');
   // details a visitor typed before (this browser only), so a second visit is one tap after the time
@@ -177,7 +184,7 @@
       const body = { ...(window.ARIYA_ATTR ? ARIYA_ATTR() : {}), ...v, specialty: pre.spec, start: st.pick.start, tz: vtz };
       let r = {};
       try { r = await (await fetch('/api/booking', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) })).json(); } catch {}
-      if (r.ok) { track('demo_booked', { form: where, guests: (r.guests || []).length, phone: !!v.phone, current: !!v.current }); done(r, v.name.trim(), r.guests); return; }
+      if (r.ok) { booked(where); track('demo_booked', { form: where, guests: (r.guests || []).length, phone: !!v.phone, current: !!v.current }); done(r, v.name.trim(), r.guests); return; }
       btn.disabled = false; btn.firstChild.textContent = 'Book demo';
       if (r.error === 'taken') {
         const gone = st.pick.start; slotsP = null; const d = await getSlots();
