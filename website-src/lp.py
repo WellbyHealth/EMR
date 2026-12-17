@@ -551,10 +551,11 @@ PATIENT_FACE = {"Mateo Reyes": "m-08", "Rafael Nakamura": "m-10", "Yolanda Okafo
 # Apple, University of Wisconsin Biomedical Engineering, Deloitte, Uber, UCLA medicine, Westchester medical center", like
 # Ona's "Built by a team and experts from" strip. Official logo files from Brandfetch in website/img/team/, shown in
 # grey. (name, file, height in px so the marks look the same size)
-BUILT_WITH = [("Cedars-Sinai", "cedars-sinai.svg", 38), ("Stony Brook Medicine", "stony-brook-medicine.png", 42),
-              ("Apple", "apple.svg", 34), ("University of Wisconsin-Madison", "uw-madison.svg", 42),
-              ("Deloitte", "deloitte.svg", 24), ("Uber", "uber.svg", 26), ("UCLA", "ucla.svg", 28),
-              ("Westchester Medical Center", "westchester-medical-center.svg", 40)]
+BUILT_WITH = [  # health systems alternate with tech and universities, strongest names first; no two of a kind touch, even across the loop
+    ("Cedars-Sinai", "cedars-sinai.svg", 38), ("Apple", "apple.svg", 34), ("Novant Health", "novant-health.svg", 28),
+    ("UCLA", "ucla.svg", 28), ("Stony Brook Medicine", "stony-brook-medicine.png", 42), ("Uber", "uber.svg", 26),
+    ("Westchester Medical Center", "westchester-medical-center.svg", 40), ("Deloitte", "deloitte.svg", 24),
+    ("University of Wisconsin-Madison", "uw-madison.svg", 42)]
 
 def built_with():
     """Ribbon under the hero: the places the team and its experts come from, scrolling slowly. The list is drawn twice
