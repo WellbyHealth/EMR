@@ -154,7 +154,7 @@ export default async function handler(req, res) {
     ev = await g(`/calendars/${encodeURIComponent(process.env.GOOGLE_CALENDAR_ID)}/events?conferenceDataVersion=1&sendUpdates=all`, {
       summary: `Arrow demo: ${name}${practice ? ' (' + practice + ')' : ''}`,
       description: [`Booked on runonarrow.com.`, `Name: ${name}`, `Email: ${email}`, phone && `Phone: ${phone}`, practice && `Practice: ${practice}`,
-        pick('specialty') && `Specialty: ${pick('specialty')}`, current && `Systems today: ${current}`, guests.length && `Guests: ${guests.join(', ')}`,
+        pick('specialty') && `Specialty: ${pick('specialty')}`, current && `Systems today: ${current}`, pick('source') && `Heard about us: ${pick('source')}`, guests.length && `Guests: ${guests.join(', ')}`,
         message && `Notes: ${message}`].filter(Boolean).join('\n'),
       start: { dateTime: new Date(slot.start).toISOString() }, end: { dateTime: new Date(slot.end).toISOString() },
       attendees: [{ email, displayName: name }, ...guests.map(x => ({ email: x }))],
@@ -169,7 +169,7 @@ export default async function handler(req, res) {
 
   // the lead: Lightfield, plus Arrow's confirmation to the visitor and the lead to team@
   const vtz = pick('tz') || r.tz;
-  const keys = ['practice', 'specialty', 'practice_url', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'fbclid', 'gclid', 'landing', 'referrer', 'page'];
+  const keys = ['practice', 'specialty', 'practice_url', 'source', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'fbclid', 'gclid', 'landing', 'referrer', 'page'];
   const lead = { type: 'demo', schedule: 'arrow', name, email, tz: vtz, ...Object.fromEntries(keys.map(k => [k, pick(k)])),
     day: fmt(slot.start, vtz, { weekday: 'long', month: 'long', day: 'numeric' }), time: fmt(slot.start, vtz, { hour: 'numeric', minute: '2-digit' }),
     phone, current, notes: [message, guests.length && `Guests invited: ${guests.join(', ')}`, meet && `Google Meet: ${meet}`].filter(Boolean).join('\n'), at: new Date().toISOString() };

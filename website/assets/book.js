@@ -40,7 +40,7 @@
   const gcalLink = (s, e, meet) => 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent('Arrow demo')
     + '&dates=' + [s, e].map(x => new Date(x).toISOString().replace(/[-:]|\.\d{3}/g, '')).join('/') + '&details=' + encodeURIComponent(meet ? 'Google Meet: ' + meet : 'Arrow demo');
   // details a visitor typed before (this browser only), so a second visit is one tap after the time
-  const MEMO = 'arrow-demo-details', KEEP = ['name', 'email', 'practice', 'phone', 'current'];
+  const MEMO = 'arrow-demo-details', KEEP = ['name', 'email', 'practice', 'phone', 'current', 'source'];
   const recall = () => { try { return JSON.parse(localStorage.getItem(MEMO)) || {}; } catch { return {}; } };
   const remember = v => { try { localStorage.setItem(MEMO, JSON.stringify(Object.fromEntries(KEEP.map(k => [k, (v[k] || '').trim()])))); } catch {} };
   // the practice, guessed from a work email's domain (lakesidederm.com), so the form can be just name and email
@@ -128,18 +128,19 @@
     }
     function details(msg) {
       const s = st.pick, v = k => esc(st.f[k] || (k === 'email' ? pre.email : '') || '');
-      // only name and work email are asked for; everything else sits behind two optional buttons
-      const more = st.more || ['practice', 'phone', 'current', 'message'].some(k => st.f[k] && k !== 'practice');
+      // name, work email, practice and today's systems are asked for; the rest sits behind two optional buttons
+      const more = st.more || ['phone', 'source', 'message'].some(k => st.f[k]);
       nat.innerHTML = stepUI(2, 'Where should we send the invite?')
         + `<p class="bkn-when"><span>${esc(fmt(s.start, { weekday: 'long', month: 'long', day: 'numeric' }))} \u00b7 ${esc(fmt(s.start, { hour: 'numeric', minute: '2-digit' }))} \u2013 ${esc(fmt(s.end, { hour: 'numeric', minute: '2-digit' }))}</span><button type="button" class="bkn-chg" data-back>Change</button></p>
 <form class="bkn-form" id="${el.id || where}-f" novalidate><input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
 <div class="bkn-row"><label class="bkn-f"><span>Full name</span><input name="name" autocomplete="name" required enterkeyhint="next" value="${v('name')}"></label>
 <label class="bkn-f"><span>Work email</span><input name="email" type="email" inputmode="email" autocomplete="email" spellcheck="false" required enterkeyhint="go" value="${v('email')}"></label></div>
 <div class="bkn-guests"${st.guests ? '' : ' hidden'}><label class="bkn-f"><span>Guests <i>(their work emails, we\u2019ll invite them too)</i></span><textarea name="guests" rows="2" inputmode="email" spellcheck="false" placeholder="sam@practice.com, alex@practice.com">${v('guests')}</textarea></label></div>
+<div class="bkn-row"><label class="bkn-f"><span>Practice name or website</span><input name="practice" autocomplete="organization" required placeholder="Lakeside Dermatology, or lakesidederm.com" value="${v('practice') || esc(domainOf(st.f.email || pre.email || ''))}"></label>
+<label class="bkn-f"><span>Systems you use today</span><input name="current" required placeholder="EHR and billing, e.g. athenahealth, Kareo" value="${v('current')}"></label></div>
 <div class="bkn-more"${more ? '' : ' hidden'}>
-<label class="bkn-f"><span>Practice name or website <i>(optional)</i></span><input name="practice" autocomplete="organization" placeholder="Lakeside Dermatology, or lakesidederm.com" value="${v('practice')}"></label>
 <div class="bkn-row"><label class="bkn-f"><span>Phone <i>(optional)</i></span><input name="phone" type="tel" inputmode="tel" autocomplete="tel" value="${v('phone')}"></label>
-<label class="bkn-f"><span>Systems you use today <i>(optional)</i></span><input name="current" placeholder="Epic, athenahealth, paper\u2026" value="${v('current')}"></label></div>
+<label class="bkn-f"><span>How did you hear about us? <i>(optional)</i></span><input name="source" placeholder="Facebook, a colleague, Google\u2026" value="${v('source')}"></label></div>
 <label class="bkn-f"><span>Anything we should know? <i>(optional)</i></span><input name="message" value="${v('message')}"></label></div>
 <div class="bkn-opts"><button type="button" class="bkn-addg" data-guests${st.guests ? ' hidden' : ''}><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8 9.5a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM2.5 16.5c.6-2.8 2.8-4.5 5.5-4.5s4.9 1.7 5.5 4.5M15.5 7v5M13 9.5h5"/></svg>Add guests</button>
 <button type="button" class="bkn-addg" data-more${more ? ' hidden' : ''}><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12"/></svg>Add details</button></div>
@@ -165,7 +166,7 @@
       if (d) { st.day = d.dataset.day; pickTime(); const b = nat.querySelector('.bkn-time'); if (b) b.focus(); return; }
       const t = e.target.closest('[data-start]');
       if (t) { st.pick = st.byDay.get(st.day).find(s => s.start === t.dataset.start); track('demo_time_clicked', { form: where }); details(); focusForm(); return; }
-      if (e.target.closest('[data-more]')) { st.more = true; nat.querySelector('.bkn-more').hidden = false; e.target.closest('[data-more]').hidden = true; nat.querySelector('input[name=practice]').focus(); track('demo_details_opened', { form: where }); return; }
+      if (e.target.closest('[data-more]')) { st.more = true; nat.querySelector('.bkn-more').hidden = false; e.target.closest('[data-more]').hidden = true; nat.querySelector('input[name=phone]').focus(); track('demo_details_opened', { form: where }); return; }
       if (e.target.closest('[data-guests]')) { st.guests = true; nat.querySelector('.bkn-guests').hidden = false; e.target.closest('[data-guests]').hidden = true; nat.querySelector('textarea[name=guests]').focus(); track('demo_guests_opened', { form: where }); }
     });
     el.addEventListener('click', e => { if (e.target.closest('[data-back]') && st && st.pick) { save(); st.pick = null; pickTime(); focusH(); } });
@@ -177,7 +178,8 @@
       f.querySelectorAll('[aria-invalid]').forEach(n => n.removeAttribute('aria-invalid'));
       if (!v.name.trim()) return say('Add your name.', 'name');
       if (!EMAIL.test(v.email.trim())) return say('Enter a valid email, like name@practice.com.', 'email');
-      if (!(v.practice || '').trim()) v.practice = domainOf(v.email);
+      if (!(v.practice || '').trim()) return say('Add your practice name or website.', 'practice');
+      if (!(v.current || '').trim()) return say('Add the systems you use today, like your EHR and billing.', 'current');
       const bad = (v.guests || '').split(/[\s,;]+/).filter(x => x && !EMAIL.test(x));
       if (bad.length) return say(`Check this guest email: ${bad[0]}`, 'guests');
       st.f = v; remember(v); btn.disabled = true; btn.firstChild.textContent = 'Booking\u2026'; err.hidden = true;
