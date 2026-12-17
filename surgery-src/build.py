@@ -23,6 +23,7 @@ from request_form import request_form
 import calls, lp
 from gtag import GTAG
 from homeparts import film
+import homepage as hpg
 
 E = html.escape
 SITE = "https://surgery.runonarrow.com"
@@ -570,7 +571,13 @@ def write(path, html_):
     open(fp, "w").write(html_)
 
 def home():
-    body = hero() + emr() + specialties() + buyers() + centers() + leaks() + stack() + coordination() + idr() + coding() + case() + payouts() + call() + start() + security() + full_ehr() + coming() + founder() + faq() + close()
+    # Dec 17, Yaniv: the main home page's parts, adapted (homepage.py): hero and platform tour, the case, billing and pay
+    # stack, the feature grid, sample calls, the old way, one case start to finish. Then the surgery-specific depth.
+    body = (f'<link rel="stylesheet" href="/assets/home.css?v={V("assets/home.css")}">'
+            + hpg.hero(MODULES, shot, IMG) + emr() + stack() + hpg.grid() + call() + hpg.oldway() + hpg.walk()
+            + specialties() + buyers() + centers() + leaks() + coordination() + coding() + idr() + payouts()
+            + start() + security() + full_ehr() + coming() + faq() + close()
+            + f'<script src="/assets/home.js?v={V("assets/home.js")}" defer></script>')
     return (head(TITLE, DESC, "/") + '<body class="home v3 sg-site"><a class="skip" href="#content">Skip to content</a>' + header()
             + f'<main id="content">{body}</main>' + footer()
             + '<div class="mcta sg-mcta"><a class="btn btn-cta" href="/demo">Book a demo</a></div>' + scripts() + MOBILE_JS + modal() + "</body></html>")
