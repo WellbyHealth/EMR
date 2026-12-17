@@ -1,6 +1,7 @@
 // Arrow's own demo booker, with Google Calendar behind it.
 //   GET  /api/booking        → { enabled, tz, slots: [{ start, end }] } open demo times for the next BOOK_DAYS days
-//   POST /api/booking        → books one: { start, name, email, practice?, specialty?, ... } → { ok, start, end, meet }
+//   POST /api/booking        → books one: { start, name, email, practice, phone?, current?, guests?, message?, specialty?, ... }
+//                              → { ok, start, end, meet }. guests: up to 5 colleague emails (comma, space or newline separated), invited too.
 // It switches on only when these are set in Vercel > Project > Settings > Environment Variables:
 //   GOOGLE_SERVICE_ACCOUNT_JSON  the service account's JSON key (whole file contents)
 //   GOOGLE_CALENDAR_ID           the demo calendar's ID, e.g. team@runonarrow.com
@@ -135,6 +136,9 @@ export default async function handler(req, res) {
   if (!name) return res.status(400).json({ ok: false, error: 'name' });
   if (!EMAIL.test(email)) return res.status(400).json({ ok: false, error: 'email' });
   if (!Number.isFinite(start)) return res.status(400).json({ ok: false, error: 'start' });
+  const guests = [...new Set(String(b.guests ?? '').slice(0, 600).split(/[\s,;]+/).map(x => x.trim().toLowerCase())
+    .filter(x => EMAIL.test(x) && x !== email.toLowerCase()))].slice(0, 5);
+  const phone = pick('phone'), current = pick('current'), message = String(b.message ?? '').trim().slice(0, 1000);
 
   const r = rules();
   // the time has to be one we offer, and still free right now
@@ -146,9 +150,11 @@ export default async function handler(req, res) {
     const practice = pick('practice');
     ev = await g(`/calendars/${encodeURIComponent(process.env.GOOGLE_CALENDAR_ID)}/events?conferenceDataVersion=1&sendUpdates=all`, {
       summary: `Arrow demo: ${name}${practice ? ' (' + practice + ')' : ''}`,
-      description: [`Booked on runonarrow.com.`, `Name: ${name}`, `Email: ${email}`, practice && `Practice: ${practice}`, pick('specialty') && `Specialty: ${pick('specialty')}`].filter(Boolean).join('\n'),
+      description: [`Booked on runonarrow.com.`, `Name: ${name}`, `Email: ${email}`, phone && `Phone: ${phone}`, practice && `Practice: ${practice}`,
+        pick('specialty') && `Specialty: ${pick('specialty')}`, current && `Systems today: ${current}`, guests.length && `Guests: ${guests.join(', ')}`,
+        message && `Notes: ${message}`].filter(Boolean).join('\n'),
       start: { dateTime: new Date(slot.start).toISOString() }, end: { dateTime: new Date(slot.end).toISOString() },
-      attendees: [{ email, displayName: name }],
+      attendees: [{ email, displayName: name }, ...guests.map(x => ({ email: x }))],
       conferenceData: { createRequest: { requestId: crypto.randomUUID(), conferenceSolutionKey: { type: 'hangoutsMeet' } } },
       reminders: { useDefault: true },
     });
@@ -163,7 +169,7 @@ export default async function handler(req, res) {
   const keys = ['practice', 'specialty', 'practice_url', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'fbclid', 'gclid', 'landing', 'referrer', 'page'];
   const lead = { type: 'demo', schedule: 'arrow', name, email, tz: vtz, ...Object.fromEntries(keys.map(k => [k, pick(k)])),
     day: fmt(slot.start, vtz, { weekday: 'long', month: 'long', day: 'numeric' }), time: fmt(slot.start, vtz, { hour: 'numeric', minute: '2-digit' }),
-    notes: meet ? `Google Meet: ${meet}` : '', at: new Date().toISOString() };
+    phone, current, notes: [message, guests.length && `Guests invited: ${guests.join(', ')}`, meet && `Google Meet: ${meet}`].filter(Boolean).join('\n'), at: new Date().toISOString() };
   console.log('BOOKED', JSON.stringify({ ...lead, event: ev.id }));
   const jobs = [];
   if (process.env.SMTP_USER && process.env.SMTP_PASS) {
@@ -172,5 +178,5 @@ export default async function handler(req, res) {
   }
   if (process.env.LIGHTFIELD_API_KEY) jobs.push(toLightfield(lead).then(x => console.log('BOOKING_IN_LIGHTFIELD', JSON.stringify(x)), e => console.error('BOOKING_NOT_IN_LIGHTFIELD', String(e && e.message || e))));
   await Promise.all(jobs);
-  return res.status(200).json({ ok: true, start: new Date(slot.start).toISOString(), end: new Date(slot.end).toISOString(), meet });
+  return res.status(200).json({ ok: true, start: new Date(slot.start).toISOString(), end: new Date(slot.end).toISOString(), meet, guests });
 }
