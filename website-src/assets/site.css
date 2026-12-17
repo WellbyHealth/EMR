@@ -1375,7 +1375,7 @@ img.cta-scene{width:100%;height:clamp(220px,30vw,420px)}
   .field input,.field select,.field textarea,.formcard input:not(.hp),.formcard select{min-height:44px}
   .faq summary{min-height:44px;display:flex;align-items:center}
   .f3-body .f3-more,.arrow{display:inline-flex;align-items:center;min-height:44px}
-  body:has(#book-form,#trial-form) .chat-fab{display:none}
+  body:has(#book-form,#trial-form,[data-bk-inline]) .chat-fab{display:none}
 }
 :where(a,button,summary,input,select,textarea,[tabindex]):focus-visible{outline:2px solid var(--act);outline-offset:2px}
 /* Foreground flowers were painted on plain white; multiply drops the white so they sit in front of the window. */

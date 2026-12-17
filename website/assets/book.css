@@ -116,6 +116,12 @@ button.bkn-d.sel{background:var(--bk-blue);color:#fff}
 .bkn-acts{flex:1;justify-content:flex-end}.bkn-legal{flex-basis:100%;order:2;text-align:center}
 .bk-inline .bk-card{height:820px;border-radius:18px}
 }
+@media (max-width:440px){
+.bkn-wk,.bkn-grid{gap:0}
+.bkn-grid{row-gap:0}
+.bkn-d{border:2px solid transparent;background-clip:padding-box;height:48px}
+.bk-inline .bk-card{width:100vw;margin-left:calc(50% - 50vw);border-radius:0;box-shadow:0 0 0 1px rgba(26,32,53,.08)}
+}
 @media (prefers-reduced-motion:reduce){
 .bk-scrim,.bk-card,.bk-calwrap iframe,.bk-pips i,button.bkn-d,.bkn-time,.bkn-book{transition:none}
 .bk-card{transform:none}

@@ -80,6 +80,7 @@
     const foot = html => { alt.innerHTML = html; };
     // step 2 opens with the cursor in the first empty field (or on Book when everything is remembered)
     const focusForm = () => { nat.scrollTop = 0; const f = nat.querySelector('form'); if (!f) return;
+      if (where !== 'book_dialog') { const r = el.getBoundingClientRect(); if (r.top < 0 || r.bottom > innerHeight) el.scrollIntoView({ block: r.top < 0 || r.height > innerHeight ? 'start' : 'end', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }
       const n = !f.name.value.trim() ? f.name : !EMAIL.test(f.email.value.trim()) ? f.email : !f.practice.value.trim() ? f.practice : !f.current.value.trim() ? f.current : alt.querySelector('.bkn-book');
       if (n) n.focus({ preventScroll: true }); };
 
@@ -173,7 +174,12 @@
     el.addEventListener('click', e => { if (e.target.closest('[data-back]') && st && st.pick) { save(); st.pick = null; pickTime(); focusH(); } });
     nat.addEventListener('focusout', e => {
       if (e.target.name !== 'email') return; const f = e.target.form, d = domainOf(e.target.value);
-      if (f && d && !f.practice.value.trim()) f.practice.value = d;
+      if (f && d && !f.practice.value.trim()) { f.practice.value = d; f.practice.dataset.guess = d; }
+    });
+    // the practice guessed from the email is selected when the visitor taps into it, so typing the real name replaces it
+    nat.addEventListener('focusin', e => {
+      const i = e.target; if (i.name !== 'practice' || !i.dataset.guess || i.value !== i.dataset.guess) return;
+      setTimeout(() => { try { i.setSelectionRange(0, i.value.length); } catch {} }, 0);
     });
     nat.addEventListener('submit', async e => {
       e.preventDefault();
