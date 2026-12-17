@@ -1530,6 +1530,13 @@ function arrowWatch(a, from, live, giveUp){
     n=scs.length,cur=-2,on=false,mob=false,raf=0,H=0,Z=0,T0=0,S=0,D0=0,loud=false,warm={};
   function ok(x){return typeof x==='number'&&isFinite(x);}
   function hdrH(){return hdr?hdr.getBoundingClientRect().height:64;}
+  // Dec 17: html gets zoom:1.15 from 1920px up, so a CSS px is no longer a viewport px (and 100vh is zoomed too). Do the layout maths in the
+  // units getBoundingClientRect and scrollY use, and divide by U when writing lengths into CSS, or the window drifts
+  // off the centre line of the headline and buttons.
+  var U=1,VW=0,VH=0,prb=null;
+  function units(){if(!prb){prb=document.createElement('div');prb.setAttribute('aria-hidden','true');prb.style.cssText='position:fixed;left:0;top:0;width:100px;height:100vh;visibility:hidden;pointer-events:none';document.body.appendChild(prb);}
+    var b=prb.getBoundingClientRect();U=b.width/100||1;VH=b.height/U||innerHeight;VW=document.documentElement.getBoundingClientRect().width||innerWidth;}
+  function px(v){return (v/U).toFixed(2)+'px';}
   function warmUp(i){if(i<0||i>=n||warm[i])return;warm[i]=1;[scs[i],sec.querySelector('.pt-m[data-i="'+i+'"]')].forEach(function(el){var im=el&&el.querySelector('img');if(im&&im.loading==='lazy')im.loading='eager';});}
   // i = -1 shows the film; 0..n-1 a screen
   function show(i){if(i===cur)return;cur=i;
@@ -1562,33 +1569,33 @@ function arrowWatch(a, from, live, giveUp){
   function measure(){try{
     var hd=hdrH(),wide=innerWidth>900&&innerHeight>560&&!rm.matches,ph=!wide&&innerHeight>=560&&!rm.matches;
     if(!wide&&!ph){off();if(cur<-1)show(-1);return;}
-    H=Math.floor(innerHeight-hd);mob=ph;outSide(mob);
+    units();H=Math.floor(VH-hd);mob=ph;outSide(mob);
     sec.classList.add('pt-pinned');sec.classList.toggle('pt-mob',mob);on=true;
-    sec.style.setProperty('--pt-top',hd+'px');sec.style.setProperty('--pt-ph',H+'px');
-    var topR=mob?16:28,botR=mob?110:60,mar=mob?12:Math.max(32,innerWidth*.04),sw=Math.round(Math.max(220,Math.min(290,innerWidth*.2))),gap=40,bar=30,ar=3024/1912,
-      oh=mob?.03:.06,room=H-topR-botR;  // phones keep room under the window for the caption  // the iPhone hangs past the window's right edge by about 3% of its width
+    sec.style.setProperty('--pt-top',px(hd));sec.style.setProperty('--pt-ph',px(H));
+    var topR=mob?16:28,botR=mob?110:60,mar=mob?12:Math.max(32,VW*.04),sw=Math.round(Math.max(220,Math.min(290,VW*.2))),gap=40,bar=30,ar=3024/1912,
+      oh=mob?.03:.12,room=H-topR-botR,ks0=mob?1:.88;  // phones keep room under the window for the caption  // the iPhone hangs past the window's right edge by about 3% of its width
     // C: centred, as big as fits
-    var fwC=Math.min((innerWidth-2*mar)/(1+oh),(room-bar)*ar,1400),fhC=fwC/ar+bar,fxC=Math.round((innerWidth-fwC)/2),fyC=Math.round(topR+(room-fhC)/2);
+    var fwC=Math.min((VW-2*mar)/(1+oh),ks0*(room-bar)*ar,ks0*1400*U),fhC=fwC/ar+bar,fxC=Math.round((VW-fwC)/2),fyC=Math.round(topR+(room-fhC)/2);
     // R: right of the menu, the pair centred on the screen
-    var fw=Math.min((innerWidth-2*mar-sw-gap)/(1+oh),(room-bar)*ar,1400),fh=fw/ar+bar,x0=Math.round((innerWidth-(sw+gap+fw*(1+oh)))/2),fx=x0+sw+gap,fy=Math.round(topR+(room-fh)/2);
-    sec.style.setProperty('--fw',Math.round(fwC)+'px');sec.style.setProperty('--fx',fxC+'px');sec.style.setProperty('--fy',fyC+'px');sec.style.setProperty('--fh',Math.round(mob?fhC:fh)+'px');
-    sec.style.setProperty('--sx',x0+'px');sec.style.setProperty('--sw',sw+'px');sec.style.setProperty('--sy',fy+'px');
+    var fw=Math.min((VW-2*mar-sw-gap)/(1+oh),ks0*(room-bar)*ar,ks0*1400*U),fh=fw/ar+bar,x0=Math.round((VW-(sw+gap+fw*(1+oh)))/2),fx=x0+sw+gap,fy=Math.round(topR+(room-fh)/2);
+    sec.style.setProperty('--fw',px(fwC));sec.style.setProperty('--fx',px(fxC));sec.style.setProperty('--fy',px(fyC));sec.style.setProperty('--fh',px(mob?fhC:fh));
+    sec.style.setProperty('--sx',px(x0));sec.style.setProperty('--sw',px(sw));sec.style.setProperty('--sy',px(fy));
     var ks=fw/fwC;G={ks:ks,txs:fx-fxC-fwC*(1-ks)/2,tys:fy-fyC};
     // the start: under the headline, a little narrower (like a page you are about to open)
-    var cy=Math.max(24,Math.round(H*.07));sec.style.setProperty('--pt-cy',cy+'px');
-    var cb=cy+copy.offsetHeight,w0=Math.min(fwC*.9,innerWidth-2*mar);G.k0=w0/fwC;G.dy0=Math.max(0,cb+40-fyC);
+    var cy=Math.max(24,Math.round(H*.07));sec.style.setProperty('--pt-cy',px(cy));
+    var cb=cy+copy.getBoundingClientRect().height,w0=Math.min(fwC*.9,VW-2*mar);G.k0=w0/fwC;G.dy0=Math.max(0,cb+40-fyC);
     // the scroll story: zoom (Z), watch, slide to the menu (Q0 to Q1), then one step (S) per screen from T0
     Z=Math.round(H*.9);T0=Math.round(H*1.95);S=Math.round(H*.5);G.q0=Math.round(H*1.45);G.q1=Math.round(H*1.85);
     // the header sits over the top of the page, so the section is already pinned at the very top: count from there
     D0=Math.max(0,hdrH()-(sec.getBoundingClientRect().top+scrollY));
-    sec.style.setProperty('--pt-h',(H+D0+T0+n*S+Math.round(H*.1))+'px');
+    sec.style.setProperty('--pt-h',px(H+D0+T0+n*S+Math.round(H*.1)));
     tick();}catch(e){off();}}
   function dist(){return hdrH()-sec.getBoundingClientRect().top-D0;}
   function tick(){raf=0;if(!on)return;try{var d=dist();
     var f=ease(d/Z),q=(loud||mob)?0:ease((d-G.q0)/(G.q1-G.q0));
     var sc=lerp(lerp(G.k0,1,f),G.ks,q),tx=q*G.txs,ty=lerp(G.dy0*(1-f),G.tys,q);
     sec.style.setProperty('--p',f.toFixed(4));sec.style.setProperty('--q',q.toFixed(4));
-    sec.style.setProperty('--s',sc.toFixed(4));sec.style.setProperty('--tx',tx.toFixed(1)+'px');sec.style.setProperty('--ty',ty.toFixed(1)+'px');
+    sec.style.setProperty('--s',sc.toFixed(4));sec.style.setProperty('--tx',px(tx));sec.style.setProperty('--ty',px(ty));
     copy.style.visibility=f>.62?'hidden':'';
     sec.classList.toggle('pt-son',q>.02);
     sec.classList.toggle('pt-live',d>=T0-H*.12&&!loud);
