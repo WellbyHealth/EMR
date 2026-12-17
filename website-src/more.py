@@ -45,14 +45,15 @@ INTEGRATIONS = [
     ("Payroll", "planned", [("Gusto", "Payroll runs with wages, employer taxes and benefits, in your P&L and cash forecast", "testing"), ("ADP RUN", "Payroll runs into your P&L"), ("Rippling", "Payroll runs into your P&L"), ("Paychex Flex", "Payroll runs into your P&L")]),
     ("Cards and spend", "planned", [("Ramp", "Card transactions with merchant, category, cardholder and receipt", "testing"), ("Brex", "Card transactions from your primary card account", "testing"), ("American Express", "Business card transactions, through Plaid with your bank accounts", "testing"), ("Bank-issued business cards", "Chase, Bank of America, Capital One and others, through Plaid", "testing")]),
     ("Accounting", "planned", [("QuickBooks", "Journal entries and sync"), ("Xero", "Journal entries and sync")]),
-    ("Calendars and communication", "planned", [("Google Calendar", "Provider calendar sync"), ("Microsoft 365", "Calendar and email"), ("Fax", "Inbound and outbound eFax")]),
+    ("Calendars and communication", "planned", [("Google Calendar", "Calendar sync for each provider"), ("Microsoft 365", "Outlook calendar and email"), ("Fax", "Inbound and outbound eFax")]),
     ("Devices and wearables", "planned", [("Apple Health", "Patient-shared data"), ("Continuous glucose monitors", "Patient-shared data"), ("Smart scales and BP cuffs", "Remote monitoring")]),
     ("Interoperability", "planned", [("FHIR API", "Standards-based data access"), ("HIE and record networks", "Outside records and care summaries"), ("CSV and bulk import", "Used for free data migration")]),
 ]
 
 # Each partner's own logo from Brandfetch (brand/marks/brandfetch/), resized only, in place of the name on /integrations.
 # Heights are set per logo so the marks read at about the same weight (Gusto keeps its 30px minimum). Products with
-# no mark of their own (Google Calendar, Microsoft 365, Apple Health and the like) stay as text.
+# no mark of their own (Apple Health, fax and the like) stay as text. Google Calendar and Microsoft 365 show the
+# company logo, with the product named in the line below it.
 def _mark(src, w, h, ht, a):
     return f'<img class="ig-mark" src="/img/{src}?v=20261209b" width="{round(ht * w / h)}" height="{ht}" style="height:{ht}px" alt="{a}" loading="lazy">'
 
@@ -72,6 +73,8 @@ PARTNER_MARKS = {
     'Paychex Flex': _mark('integrations/paychex.svg', 646.8, 104, 20, 'Paychex'),
     'QuickBooks': _mark('integrations/quickbooks.svg', 162, 31, 27, 'QuickBooks'),
     'Xero': _mark('integrations/xero.svg', 210, 60, 24, 'Xero'),
+    'Google Calendar': _mark('integrations/google.svg', 139.9, 44, 26, 'Google Calendar'),
+    'Microsoft 365': _mark('integrations/microsoft.svg', 604, 129, 22, 'Microsoft 365'),
 }
 
 # --------------------------------------------------------------- sample customer stories (clearly illustrative)

@@ -1,7 +1,7 @@
 """One watercolor per blog post (FLORA, project "ARIYA website paintings", Dec 9 2026).
 Golden-hour California and Israel scenes in the same style as the closing-band paintings; no scene repeats.
 Self-hosted as website/img/blog/<slug>-<width>.webp; the FLORA run ids are kept as the source record."""
-_B = "https://media.flora.ai/node-inputs/2026/12/9/px7f8y72vp0w6y64bac1g7tfp58gtdrb/gen-"
+_B = "https://media.flora.ai/node-inputs/2026/12/{day}/px7f8y72vp0w6y64bac1g7tfp58gtdrb/gen-"
 ART = {
     "what-an-ai-operating-system-means-for-a-medical-clinic": ("m175sabdtbx6ty9n1savgt7jwx8krc19", "a white lighthouse on a grassy headland at Point Reyes"),
     "one-ai-system-vs-ai-tool-sprawl-medical-practice": ("m17bp2ex0jjh0fmyvw90xmzm6d8ksam5", "the long arched stone Roman aqueduct at Caesarea"),
@@ -31,6 +31,9 @@ ART = {
     "get-more-google-reviews-medical-practice-hipaa": ("m17a5djf8vn4jn9b1wfz7akte58ksmbp", "a desert fan palm oasis near Palm Springs"),
     "medical-practice-overhead-benchmarks-where-to-cut": ("m17bd8z6vskqck8x0p94cdsetd8ksx0e", "a field of sunflowers in the Jezreel Valley"),
     "healthcare-payment-processing-inside-the-emr": ("m1730zgm0fnd8zyx2j1fmafka98krp2n", "the Golden Gate Bridge from the grassy Marin Headlands"),
+    # Dec 17 2026: the two surgery guides (same FLORA project and prompt style).
+    "ambulatory-surgery-center-operating-metrics": ("m176v8v0h1psb4jwex70jmkbsh8m9gg6", "the red sandstone pillars of the Timna Valley in the Negev"),
+    "global-surgery-period-modifiers-guide": ("m17c4g70w14w7n2hbyzps66t7d8m9bcc", "Joshua trees and granite boulders in Joshua Tree"),
     "provider-credentialing-timeline-new-providers": ("m17crmxpq9g78dsya3nt0mj74n8ksv7h", "the limestone tufa towers of Mono Lake"),
 }
 WIDTHS = (640, 960, 1440, 1920)
@@ -39,7 +42,8 @@ def url(slug, w=960):
     return f"/img/blog/{slug}-{w}.webp"
 
 def source(slug):
-    return f"{_B}{ART[slug][0]}-0.png"
+    day = 17 if slug in ("ambulatory-surgery-center-operating-metrics", "global-surgery-period-modifiers-guide") else 9
+    return f"{_B.format(day=day)}{ART[slug][0]}-0.png"
 
 def art(slug, sizes="(max-width: 760px) 92vw, 380px", eager=False):
     """<img> of the post's painting, or "" when the post has none yet."""
