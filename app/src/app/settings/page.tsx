@@ -62,7 +62,7 @@ export default function Settings() {
         <span className={`pill ${pay?.mode === "test" ? "ok" : ""}`}>{pay?.mode === "test" ? "Stripe test mode" : "Simulated"}</span>
       </div>
       <div className="card row sb wrap">
-        <div className="int-src"><Wordmark light="/partners/plaid.svg" dark="/partners/plaid-white.svg" alt="Plaid" w={126} h={48} height={22} /><div><div className="b">Bank feeds status</div><div className="small muted">{plaid ? plaid.reason : "Checking…"}</div></div></div>
+        <div className="int-src"><span className="int-icons" aria-hidden="true" /><div><div className="b">Bank feeds status</div><div className="small muted">{plaid ? plaid.reason : "Checking…"}</div></div></div>
         <span className={`pill ${plaid && plaid.mode !== "off" ? "ok" : ""}`}>{plaid?.mode === "sandbox" ? "Plaid sandbox" : plaid?.mode === "production" ? "Plaid live" : "Sample banks"}</span>
       </div>
       <div className="card row sb wrap">

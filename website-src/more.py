@@ -52,7 +52,8 @@ INTEGRATIONS = [
 
 # Each partner's own logo from Brandfetch (brand/marks/brandfetch/), resized only, in place of the name on /integrations.
 # Heights are set per logo so the marks read at about the same weight (Gusto keeps its 30px minimum). Products with
-# no mark of their own (Apple Health, fax and the like) stay as text. Google Calendar and Microsoft 365 show the
+# no mark of their own (Apple Health, fax and the like) stay as text, and so does Plaid
+# (Dec 17, Yaniv: no Plaid logo). Google Calendar and Microsoft 365 show the
 # company logo, with the product named in the line below it.
 def _mark(src, w, h, ht, a):
     return f'<img class="ig-mark" src="/img/{src}?v=20261209b" width="{round(ht * w / h)}" height="{ht}" style="height:{ht}px" alt="{a}" loading="lazy">'
@@ -63,7 +64,6 @@ PARTNER_MARKS = {
     'Ramp': _mark('partners/ramp.svg', 113, 30, 30, 'Ramp'),
     'Brex': _mark('partners/brex.svg', 114, 30, 30, 'Brex'),
     'Stripe': _mark('integrations/stripe.svg', 468, 222.5, 40, 'Stripe'),
-    'Plaid': _mark('integrations/plaid.svg', 126, 48, 30, 'Plaid'),
     'Zocdoc and booking marketplaces': _mark('integrations/zocdoc.svg', 195.3, 75, 38, 'Zocdoc'),
     'Quest Diagnostics': _mark('integrations/quest.png', 206, 67, 36, 'Quest Diagnostics'),
     'Labcorp': _mark('integrations/labcorp.svg', 196, 52, 26, 'Labcorp'),
