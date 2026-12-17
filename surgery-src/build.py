@@ -229,6 +229,33 @@ def buyers():
 <div class="sg-two" id="ascs">{cols}</div></div></section>'''
 
 
+# ------------------------------------------------------------------ how a surgery center runs
+# Dec 17, Yaniv: "think through what the ASC owner at gramercy would want to see and improve it". From his Dec 16 call with
+# Gramercy's CEO: two multi-specialty centers, about 200 independent surgeons who can't be made to use a new portal,
+# billing outsourced to a company the center oversees with a small internal team, denial trends caught months late,
+# denied accounts not worked on a steady 30-day cycle, prior auths done by phone, procedures that change in the room,
+# and a worry about what happens when automation breaks. Unbuilt parts carry a Coming tag.
+CENTERS = [
+    ("j-surgery", "Your surgeons don't need another login.", "Many surgeons who operate at a center are independent, and nobody can make them learn a new portal. Arrow works from the op note they already dictate and the schedule in SIS or HST Pathways. Short questions sent to the surgeon's phone right after the case, when the note leaves out something the claim needs, are coming.", ""),
+    ("j-claim", "Your billing company keeps the billing.", "If an outside company works your claims, Arrow sits beside them instead of replacing them. Your billing manager sees each denied claim, its reason and how many days since anyone worked it, so a 60-day-old denial shows up today instead of in next month's report.", "Coming"),
+    ("i-denial-240", "Denial patterns are caught after a few denials, not a few months.", "Denials are grouped by payer, code and reason as they come in. When the same one repeats, Arrow flags the pattern and the upcoming cases with that payer and code, so the fix reaches scheduling before the next claim goes out.", ""),
+    ("j-booked", "The procedure changed in the room.", "When the signed op note doesn't match what was authorized, such as an added level or an open repair instead of an arthroscopic one, Arrow flags it the same day, while the payer still accepts an update to the auth.", ""),
+    ("j-auth", "Prior auths are drafted and tracked for you.", "Arrow catches each case that needs an auth when it is booked, drafts the request from the chart and tracks it until the payer answers. Calls to payers on your behalf, including the time on hold, are coming.", ""),
+    ("j-daybefore", "Your team can see and take over anything Arrow does.", "Every task sits in a queue your staff can open, so someone always knows where a case or a claim stands. Mail that arrives on paper, escalated calls and anything else that needs a person still go to a person.", ""),
+]
+
+def centers():
+    cards = ""
+    for ico, t, d, tag in CENTERS:
+        src = f"/img/surgery/{ico}.webp?v={ART_V}"
+        badge = f'<span class="sg-tag">{E(tag)}</span>' if tag else ""
+        cards += f'<li><img class="sg-tile" src="{src}" width="56" height="56" alt="" loading="lazy" decoding="async"><h3>{E(t)}{badge}</h3><p>{E(d)}</p></li>'
+    return f'''<section class="sg" id="centers"><div class="sg-w"><div class="sg-h"><p class="sg-eye">Surgery centers</p><h2>Arrow is built for a center where most surgeons don't work for you. <span>They don't get a new login, and your billing company keeps doing the billing.</span></h2></div>
+<ul class="sg-ctr">{cards}</ul>
+<p class="sg-fine">Running more than one center? Case boards, claims and the owner view can be filtered by location, so each site's cases, collections and margin are shown on their own and together.</p>
+<p class="sg-cta"><a class="fb fb-blue" href="/demo">See it with your center's cases{ARROW}</a></p></div></section>'''
+
+
 # ------------------------------------------------------------------ where the money leaks
 LEAKS = [
     ("The auth is missing when the claim goes out.", "Arrow catches each case that needs a prior auth when it is booked and drafts the request from the chart, before the denial, not after.", "auths--spine-ortho", "auths", ""),
@@ -368,7 +395,7 @@ def security():
 
 
 def full_ehr():
-    return f'''<section class="sg"><div class="sg-w sg-ehr"><div class="sg-h"><h2>If you decide to replace your EMR later, Arrow has a full EHR too. <span>We move your charts, schedule and balances over at no cost, and the parts of Arrow you already use carry on as before.</span></h2>
+    return f'''<section class="sg"><div class="sg-w sg-ehr"><div class="sg-h"><h2>If you decide to replace your EMR later, Arrow has a full EHR too. <span>We move your charts, schedule and balances over at no cost, and the parts of Arrow you already use carry on as before. A new center can run on it from the first case.</span></h2>
 <p class="sg-cta"><a class="fb fb-blue" href="{MAIN_URL}/platform/ehr">See the Arrow EHR{ARROW}</a></p></div></div></section>'''
 
 
@@ -399,28 +426,83 @@ def founder():
 
 
 # ------------------------------------------------------------------ FAQ
+# Dec 17, Yaniv: "Look how they built their pages and q&a we will need to answer much of the same". The questions surgical
+# practices and ASCs ask about this kind of product (as mirahealth.care's product, ASC and trust pages answer them), grouped
+# by topic and answered from what Arrow does today. Facts come from the main site's own answers (AI receptionist, billing,
+# pricing, security and switching pages). Anything not built yet says so.
 FAQ = [
-    ("Do we have to switch EMRs?", "No. Arrow works with the EMR and surgery center software you use today. Your team keeps logging in to the system it knows, and the notes, documents and claim updates Arrow produces are written back to it."),
-    ("Which EMRs does Arrow integrate with?", "Arrow integrates with Epic, athenahealth, ModMed, eClinicalWorks, NextGen and DrChrono for practices, and with SIS, HST Pathways and Provation for surgery centers. If you use something else, tell us on the demo and we'll tell you what connecting it takes."),
-    ("Can we replace our EMR with Arrow later?", "Yes. Arrow also has a full EHR for practices and surgery centers. If you decide to move, we migrate your patients, charts, appointments and balances at no cost, and the parts of Arrow you already use carry on as before."),
-    ("Does Arrow do our billing?", "Yes. AI codes each case from the signed note, builds the facility and professional claims, works denials with the fix drafted, and tracks IDR cases. Your team reviews the work instead of keying it in, and you don't need a separate billing company."),
-    ("Do we have to join a network or sell to anyone?", "No. Arrow is software. You keep your practice and your surgery center, your payer contracts and your referral relationships. There is no network to join and no ownership to give up."),
-    ("Where do we start?", "Most groups start with one piece, such as the phones, case readiness or billing, at one location. We connect it to your systems, set it up with the people who will use it, and add the rest once it is working."),
-    ("Does Arrow track global periods?", "Global period tracking is coming. Each surgery will start its 10 or 90 day period, and follow-up visits inside it will be flagged before a claim goes out."),
-    ("How does Arrow handle out-of-network cases and IDR?", "Before the case, Arrow checks out-of-network benefits and whether the plan is self-funded or fully insured, which decides where a dispute goes. When the EOB posts, each underpaid CPT line gets its own clock for open negotiation and the four-day filing window. Arrow builds the evidence package from the chart, batches lines that can go together and tracks the offer and the award, which payouts then split by each physician's contract. Disputes are filed in the federal IDR portal."),
-    ("Does Arrow check our coding?", "Yes. Arrow reads each signed op note against the codes billed and the patient's plan, and flags codes the note supports but the claim left out, notes that won't support a billed line, auth mismatches and charges priced under the area. The surgeon confirms every change, and nothing is billed that the note doesn't support."),
-    ("Are claims submitted electronically today?", "Claims are built and checked in Arrow today. The clearinghouse connection that submits them and posts remittances is in progress, and we'll walk you through its status on the demo."),
-    ("Is Arrow HIPAA compliant?", "Yes. We sign a BAA with every practice and surgery center, data is encrypted in transit and at rest, and every action is recorded in an audit log."),
+    ("Arrow and your EMR", [
+        ("Do we have to switch EMRs?", "No. Arrow works with the EMR and surgery center software you use today. Your team keeps logging in to the system it knows, and the notes, documents and claim updates Arrow produces are written back to it."),
+        ("Which EMRs does Arrow integrate with?", "Arrow integrates with Epic, athenahealth, ModMed, eClinicalWorks, NextGen and DrChrono for practices, and with SIS, HST Pathways and Provation for surgery centers. If you use something else, tell us on the demo and we'll tell you what connecting it takes."),
+        ("What does Arrow read from our EMR, and what does it write back?", "Arrow reads the schedule, charts, referrals, insurance and preference cards. It writes back signed notes, documents, appointment changes and claim updates. We go through the exact list for your system with you before anything is switched on."),
+        ("Which surgical specialties is Arrow for?", "Any surgical specialty, including orthopedics, spine, neurosurgery, ENT, plastics, podiatry, ophthalmology, GI, general surgery, urology and pain. Most of the examples on this page come from orthopedics and spine, where coding, global periods and implants take the most work."),
+        ("Can we start with one piece?", "Yes. Most groups start with the phones, case readiness or billing at one location. We connect it to your systems, set it up with the people who will use it, and add the rest once it's working."),
+        ("How long does it take to go live?", "We agree a go-live date with you on the walkthrough and plan backwards from it. Most of the setup work is ours: connecting your systems, setting up call scripts, forms, payer rules and payout contracts, and testing with your team before anything reaches a patient."),
+        ("What does Arrow cost?", "We price Arrow for Surgery by the pieces you use and the number of surgeons, and give you a number on the demo. There are no setup or onboarding fees. The voice agent is billed by usage."),
+        ("Can we replace our EMR with Arrow later?", "Yes. Arrow also has a full EHR for practices and surgery centers. If you decide to move, we migrate your patients, charts, appointments and balances at no cost, and the parts of Arrow you already use carry on as before."),
+        ("Do we have to join a network or sell to anyone?", "No. Arrow is software. You keep your practice and your surgery center, your payer contracts and your referral relationships. There is no network to join and no ownership to give up."),
+    ]),
+    ("Phones and the front desk", [
+        ("What does Anna do on the phone?", "Anna is Arrow's AI receptionist. She answers your practice number at any hour, books, moves and cancels visits, checks insurance, answers questions about a bill and takes messages. Each call lands in the inbox with a summary and the transcript."),
+        ("Can Anna book into our EMR's schedule?", "Yes. Anna books into the same schedule your front desk uses, so a visit she books shows up in your EMR like any other."),
+        ("How does Anna handle a post-op call?", "A patient who describes a symptom after surgery goes to your nurses as an urgent conversation, with a summary so they don't have to repeat themselves. Anyone with severe symptoms is told to call 911. Anna doesn't give medical advice."),
+        ("Can Anna take over from our after-hours answering service?", "She can take most of its work. Anna answers at any hour, books and moves visits and takes messages, and calls about symptoms reach your nurses as urgent first thing."),
+        ("Which languages does Anna speak?", "More than 90, including Spanish, Mandarin, Cantonese, Vietnamese, Filipino, Arabic, Korean and Russian. She answers in the language the caller speaks, and your team reads the summary in English."),
+        ("Does Anna work with our phone system?", "Anna answers on your practice's existing number on a real phone line. Tell us your phone provider on the demo and we'll show you how calls reach her."),
+    ]),
+    ("Referrals, faxes and intake", [
+        ("Can Arrow sort the faxes we get?", "Yes. A referral fax is read, matched to the patient and filed on the chart, and Anna texts the patient to book a consult. Records, clearances and labs that arrive by fax are attached to the case they belong to."),
+        ("Do patients fill out intake forms online?", "Yes. Patients get a link by text or email for intake, consents and payment, and they can finish it on their phone before the visit."),
+        ("Does Arrow check insurance before the case?", "Yes. Each case is checked with the payer a week, 72 hours and the morning before. If a Medicare Advantage plan has replaced original Medicare, Arrow moves the case to the plan that pays and the copay is collected before the patient arrives."),
+        ("Does Arrow handle prior auths?", "Arrow catches each case that needs a prior auth when it is booked, drafts the request from the chart and tracks it until the payer answers. If the procedure changes, such as a second level, the auth is flagged while the payer still accepts an update."),
+    ]),
+    ("Op notes and documentation", [
+        ("Does Arrow write op notes?", "Arrow drafts the op note from the preference card and the case record: procedure, implants, findings and codes. The surgeon confirms each item and signs, and the signed note is written back to your EMR. Op notes drafted live while Arrow listens in the OR are coming."),
+        ("Does Arrow write clinic notes too?", "Yes. In clinic, the note drafts from the conversation in the room, with the exam, imaging and plan, and the surgeon reviews and signs it."),
+        ("Who is responsible for what goes in the note?", "The surgeon. Arrow drafts and checks, and nothing is filed or billed until the surgeon signs."),
+    ]),
+    ("Billing, coding and denials", [
+        ("Does Arrow do our billing?", "Yes. AI codes each case from the signed note, builds the facility and professional claims, works denials with the fix drafted, and tracks IDR cases. Your team reviews the work instead of keying it in."),
+        ("We have our own billers. Is this for us?", "Yes. Arrow is built for practices that run their own billing team. The checks, queues and drafted fixes do the repetitive work, and your billers make the calls. If you'd rather hand claims off, our billing team can work them for you."),
+        ("How does Arrow reduce denials?", "Each claim is checked before it goes out: the auth, eligibility, the specificity of each diagnosis code, modifiers and the payer's rules. When a denial still comes back, it is sorted by reason with the note and claim side by side, and the correction or appeal is drafted for your biller."),
+        ("Does Arrow check our coding?", "Yes. Arrow reads each signed op note against the codes billed and the patient's plan, and flags codes the note supports but the claim left out, notes that won't support a billed line, auth mismatches and charges priced under the area. The surgeon confirms every change, and nothing is billed that the note doesn't support."),
+        ("Does Arrow track global periods?", "Global period tracking is coming. Each surgery will start its 10 or 90 day period, and follow-up visits inside it will be flagged before a claim goes out."),
+        ("Does Arrow find underpayments?", "Underpayment reports are coming. They will track what each payer pays per CPT code over time and gather short payments into one report per payer."),
+        ("How does Arrow handle out-of-network cases and IDR?", "Before the case, Arrow checks out-of-network benefits and whether the plan is self-funded or fully insured, which decides where a dispute goes. When the EOB posts, each underpaid CPT line gets its own clock for open negotiation and the four-day filing window. Arrow builds the evidence package from the chart, batches lines that can go together and tracks the offer and the award, which payouts then split by each physician's contract. Disputes are filed in the federal IDR portal."),
+        ("Can Arrow work out what each surgeon is paid?", "Yes. Collections are split per patient and CPT code across surgeon, assistant, anesthesia and the facility, using each physician's contract, with salary draws, overhead and IDR shares on each line and a statement every surgeon can follow."),
+        ("Are claims submitted electronically today?", "Claims are built and checked in Arrow today. The clearinghouse connection that submits them and posts remittances is in progress, and we'll walk you through its status on the demo."),
+    ]),
+    ("Surgery centers", [
+        ("Our billing is outsourced. Is Arrow still for us?", "Yes. Arrow sits beside your billing company instead of replacing it. Case readiness, auths and the coding check happen before the claim reaches them, so they get cleaner claims. A view for your billing manager of each denied claim, its reason and how long since it was worked is coming."),
+        ("Do our surgeons have to use Arrow?", "No. Arrow works from the op notes and schedule already in your center's software, so independent surgeons don't need a login. Short post-op questions sent to the surgeon's phone, when the note leaves out something the claim needs, are coming."),
+        ("We run more than one center. Does Arrow handle that?", "Yes. Case boards, claims and the owner view can be filtered by location, so you see each center on its own and all of them together."),
+        ("Can we start a new center on Arrow?", "Yes. If you're opening a new center, you can run it on the Arrow EHR from the first case instead of setting up separate systems for scheduling, charting and billing."),
+        ("Does Arrow replace our ASC's software?", "No. Arrow works alongside SIS, HST Pathways or Provation. Your staff keep the system they use, and Arrow takes on case readiness, auths, the facility claim and the follow-up calls."),
+        ("How is the facility claim different from the professional claim?", "The facility claim covers the center's part of the case: the room, nursing, recovery, supplies and implants. The surgeon and anesthesia bill their professional claims separately. Arrow builds both from the same signed note and keeps them apart."),
+        ("How does Arrow handle implants and supplies?", "Preference cards, the implant log and supply costs sit on the case, so implants reach the facility claim and cost per case is known the day of surgery."),
+        ("How does Arrow know a case is ready?", "Arrow keeps a work queue sorted by day of surgery and urgency. For every case it shows what this procedure, payer and facility require, what is still outstanding, and when to follow up, so a missing H&P, consent, clearance or auth turns up days before surgery."),
+    ]),
+    ("Security and privacy", [
+        ("Is Arrow HIPAA compliant?", "Yes. We sign a BAA with every practice and surgery center before any patient data is shared."),
+        ("How is our data protected?", "Data is encrypted in transit and at rest on HIPAA-eligible hosting, with role-based permissions, two-step sign-in for every user, an audit log of every view and change, and automated backups with tested restores."),
+        ("Do you train AI on our patients' data?", "No. Patient data is used to provide the service to your practice and isn't used to train models for anyone else. A clinician reviews every AI draft."),
+    ]),
 ]
 
 def faq():
-    items = "".join(f"<details><summary>{E(q)}</summary><p>{E(a)}</p></details>" for q, a in FAQ)
-    return f'<section class="lp lp-faq" id="faq"><div class="sx-sec sx-faq"><h2>Questions</h2><div class="faq">{items}</div></div></section>'
+    groups = ""
+    for g, qs in FAQ:
+        items = "".join(f"<details><summary>{E(q)}</summary><p>{E(a)}</p></details>" for q, a in qs)
+        groups += f'<h3 class="sg-fq-h">{E(g)}</h3><div class="faq">{items}</div>'
+    ld = json.dumps({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+        {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for _, qs in FAQ for q, a in qs]})
+    return (f'<section class="lp lp-faq" id="faq"><div class="sx-sec sx-faq"><h2>Questions</h2><div class="sg-fq">{groups}</div></div></section>'
+            f'<script type="application/ld+json">{ld.replace("</", "<\\/")}</script>')
 
 
 def close():
     src = lambda w: lp.close_src(lp.CLOSE_ART, w)
-    return f'''<section class="lp lp-close"><div class="frame"><h2>Book a demo and we'll show you where your practice is losing money.</h2>
+    return f'''<section class="lp lp-close"><div class="frame"><h2>Book a demo and we'll show you where your practice or surgery center is losing money.</h2>
 <p class="lc-btns"><a class="fb fb-dark" href="/demo">Book a demo{ARROW}</a></p></div>
 <div class="lc-art" aria-hidden="true"><img src="{src(1200)}" srcset="{src(1200)} 1200w, {src(2400)} 2400w, {src(3168)} 3168w" sizes="100vw" width="3168" height="1344" alt="" loading="lazy" decoding="async"></div></section>'''
 
@@ -435,7 +517,7 @@ def V(path):
     return hashlib.md5(open(os.path.join(OUT, path.lstrip("/")), "rb").read()).hexdigest()[:8]
 
 def header():
-    links = "".join(f'<a href="{u}">{t}</a>' for t, u in (("Your EMR", "#emr"), ("Practices", "#practices"), ("Surgery centers", "#ascs"), ("Platform", "#platform"), ("Questions", "#faq")))
+    links = "".join(f'<a href="{u}">{t}</a>' for t, u in (("Your EMR", "#emr"), ("Practices", "#practices"), ("Surgery centers", "#centers"), ("Platform", "#platform"), ("Questions", "#faq")))
     return f'''<header class="hdr sg-hdr"><div class="wrap">
 <a class="logo" href="/" aria-label="Arrow for Surgery home">{logo_html()}<span class="sg-for">for Surgery</span></a>
 <nav class="nav" aria-label="Main">{links}</nav>
@@ -488,7 +570,7 @@ def write(path, html_):
     open(fp, "w").write(html_)
 
 def home():
-    body = hero() + emr() + specialties() + buyers() + leaks() + stack() + coordination() + idr() + coding() + case() + payouts() + call() + start() + security() + full_ehr() + coming() + founder() + faq() + close()
+    body = hero() + emr() + specialties() + buyers() + centers() + leaks() + stack() + coordination() + idr() + coding() + case() + payouts() + call() + start() + security() + full_ehr() + coming() + founder() + faq() + close()
     return (head(TITLE, DESC, "/") + '<body class="home v3 sg-site"><a class="skip" href="#content">Skip to content</a>' + header()
             + f'<main id="content">{body}</main>' + footer()
             + '<div class="mcta sg-mcta"><a class="btn btn-cta" href="/demo">Book a demo</a></div>' + scripts() + MOBILE_JS + modal() + "</body></html>")
