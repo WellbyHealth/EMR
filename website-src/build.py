@@ -16,6 +16,7 @@ from showcase import showcase, feature_index, stack, layers
 from calm import valley
 from pgrid import pgrid
 from book import book_modal, book_inline
+from request_form import request_body, reserve_action_ld, CAL_LINK as DEMO_CAL_LINK
 import fullplat
 import features
 from mess import mess
@@ -856,11 +857,17 @@ def specialties_index():
 
 def demo_page():
     body = f'''<section class="phead formpage demopage"><div class="wrap demo-wrap">
-<div class="demo-intro"><h1 class="form-h1">Book a live walkthrough</h1><p class="lead">30 minutes with a product expert, on your own workflows. Pick an open time below; Google Calendar sends the invite with the Meet link.</p></div>
+<div class="demo-intro"><h1 class="form-h1">Book a live walkthrough</h1><p class="lead">30 minutes with a product expert, on your own workflows. Click an open time, add your name and email, and you're booked.</p></div>
 {book_inline()}
 <p class="muted demo-alt">Prefer to explore alone? <a href="/try">Try the interactive demo</a> or <a href="/trial">start a free trial</a>.</p>
 </div></section>'''
-    page("/demo", f"Book a demo | {BRAND}", body, "Book a 30-minute live walkthrough of Arrow on your own workflows, and plan your free data migration with a product expert.", crumbs=[("Book a demo", "/demo")], priority=0.9)
+    page("/demo", f"Book a demo | {BRAND}", body, "Book a 30-minute live walkthrough of Arrow on your own workflows, and plan your free data migration with a product expert.", ld=[reserve_action_ld(SITE)], crumbs=[("Book a demo", "/demo")], priority=0.9)
+
+def demo_request_page():
+    """/demo/request: the no-JavaScript demo request form, for people and for AI agents booking for someone."""
+    page("/demo/request", f"Request a demo | {BRAND}", request_body(),
+         "Request a free 30-minute Arrow AI demo with a plain web form that works without JavaScript, for people and AI agents. We confirm a time by email.",
+         ld=[reserve_action_ld(SITE)], crumbs=[("Book a demo", "/demo"), ("Request a demo", "/demo/request")], priority=0.7, lastmod="2026-12-17")
 
 def trial_page():
     opts = "".join(f'<option value="{s["slug"]}">{E(s["name"])}</option>' for s in SPECIALTIES)
@@ -1287,12 +1294,15 @@ def icons():
 def seo_files():
     urls = "".join(f"<url><loc>{SITE}{p if p != '/' else '/'}</loc><lastmod>{m}</lastmod><priority>{pr:.1f}</priority></url>" for p, m, pr in PAGES)
     open(os.path.join(OUT, "sitemap.xml"), "w").write(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n')
-    # Search engines and AI answer engines (ChatGPT, Claude, Perplexity, Gemini, Apple) are all welcome; only the form API is off limits.
+    # Search engines and AI answer engines (ChatGPT, Claude, Perplexity, Gemini, Apple) are all welcome. The API is off limits to crawling,
+    # except /api/lead, which agents booking a demo for someone may read (GET describes it) and post to.
     ai = ["GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "Claude-User", "PerplexityBot", "Perplexity-User", "Google-Extended", "Applebot", "Applebot-Extended", "Bingbot", "Googlebot",
           "DuckAssistBot", "Amazonbot", "meta-externalagent", "MistralAI-User", "CCBot", "cohere-ai"]
-    open(os.path.join(OUT, "robots.txt"), "w").write("User-agent: *\nAllow: /\nDisallow: /api/\n\n" + "".join(f"User-agent: {a}\n" for a in ai) + f"Allow: /\nDisallow: /api/\n\nSitemap: {SITE}/sitemap.xml\n")
+    open(os.path.join(OUT, "robots.txt"), "w").write("User-agent: *\nAllow: /\nAllow: /api/lead\nDisallow: /api/\n\n" + "".join(f"User-agent: {a}\n" for a in ai) + f"Allow: /\nAllow: /api/lead\nDisallow: /api/\n\nSitemap: {SITE}/sitemap.xml\n")
     llms_txt()
+    agent_files()
     seo.llms_full(OUT, SITE, BRAND, f"{BRAND} (formerly ARIYA) is {TAGLINE[0].lower() + TAGLINE[1:]}", PAGES, POSTS)
+    with open(os.path.join(OUT, "llms-full.txt"), "a") as f: f.write("\n---\n\n" + AGENT_BOOKING)
     items = "".join(f"<item><title>{E(p['title'])}</title><link>{SITE}/blog/{p['slug']}</link><guid>{SITE}/blog/{p['slug']}</guid><pubDate>{datetime.date.fromisoformat(p['date']).strftime('%a, %d %b %Y')} 09:00:00 +0000</pubDate><description>{E(p['desc'])}</description></item>" for p in sorted(POSTS, key=lambda p: p["date"], reverse=True))
     os.makedirs(os.path.join(OUT, "blog"), exist_ok=True)
     open(os.path.join(OUT, "blog", "rss.xml"), "w").write(f'<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>{BRAND} blog</title><link>{SITE}/blog</link><description>Guides for running a modern medical practice.</description><language>en-us</language>{items}</channel></rss>\n')
@@ -1301,6 +1311,52 @@ def min_css(css):
     """Conservative minifier: drops comments, indentation and blank lines. Leaves strings and declarations alone."""
     css = re.sub(r"/\*.*?\*/", "", css, flags=re.S)
     return "\n".join(l.strip() for l in css.splitlines() if l.strip()) + "\n"
+
+# How an AI agent books a demo for someone. Goes in llms.txt and llms-full.txt; /openapi.json describes the same API.
+AGENT_BOOKING = f"""## Book a demo (for AI agents and assistants)
+
+Agents acting for a person may request a demo for them, with that person's go-ahead and their own contact details. Three ways, most direct first:
+
+1. **API.** `POST {SITE}/api/lead` with a JSON body. Required: `type` ("demo"), `first`, `last`, `email` (the person's work email), `practice`, `specialty` (a slug from {SITE}/specialties, or "other"). Optional: `phone`, `providers` (number of clinicians), `preferred_times` (free text with a time zone, such as "Tue Jan 6, 10 am to noon Eastern"), `tz` (IANA time zone), `current` (current software), `notes`, `practice_url`, `via` (your agent's name). Do not send a `website` field. A success returns `{{"ok": true, ...}}` with the next steps and a link to pick a slot. `GET {SITE}/api/lead` returns the same description as JSON, and the OpenAPI description is at {SITE}/openapi.json.
+2. **Web form.** {SITE}/demo/request is a plain HTML form with labeled fields that works without JavaScript. It posts to the same API and shows a confirmation page.
+3. **Pick a slot directly.** Arrow's Google Calendar booking page, {DEMO_CAL_LINK}, shows open 30-minute times and sends a Google Meet invite.
+
+What happens next: the person gets a confirmation email from team@runonarrow.com, and Arrow's team confirms one of the requested times by email within one business day (or the person picks a slot on the calendar link). The demo is free, 30 minutes, on Google Meet. Questions: team@runonarrow.com.
+"""
+
+def agent_files():
+    """/openapi.json: the demo-request API, for agents and tools that read OpenAPI."""
+    specs = [s["slug"] for s in SPECIALTIES] + ["other"]
+    s = lambda d, **k: {"type": "string", "description": d, **k}
+    req = {"type": "object", "required": ["type", "first", "last", "email", "practice", "specialty"], "additionalProperties": True, "properties": {
+        "type": s("Always \"demo\" for a demo request.", enum=["demo"]),
+        "first": s("First name of the person the demo is for.", maxLength=200), "last": s("Last name.", maxLength=200),
+        "email": s("The person's work email. The confirmation goes here.", format="email", maxLength=200),
+        "practice": s("Practice or organization name.", maxLength=200),
+        "specialty": s("The practice's specialty.", enum=specs),
+        "phone": s("Phone number, optional.", maxLength=200), "providers": s("Number of clinicians, optional.", maxLength=200),
+        "preferred_times": s("Days and times that work, with a time zone. Arrow confirms one by email.", maxLength=600),
+        "tz": s("IANA time zone of the person, such as America/New_York.", maxLength=200),
+        "current": s("Current EHR or practice software, optional.", maxLength=200),
+        "practice_url": s("The practice's website, optional.", maxLength=200),
+        "notes": s("Anything else the team should know.", maxLength=600),
+        "via": s("Name of the agent or app sending the request, optional.", maxLength=200)}}
+    ok = {"type": "object", "properties": {"ok": {"type": "boolean"}, "message": {"type": "string"}, "next_steps": {"type": "array", "items": {"type": "string"}},
+          "booking_calendar": {"type": "string", "format": "uri"}}}
+    err = {"type": "object", "properties": {"ok": {"type": "boolean", "enum": [False]}, "error": {"type": "string"}, "message": {"type": "string"}}}
+    spec = {"openapi": "3.1.0",
+            "info": {"title": f"{BRAND} demo requests", "version": "1.0.0",
+                     "description": "Request a free 30-minute demo of Arrow AI for a person, with their go-ahead. The person gets a confirmation email and Arrow's team confirms a time by email within one business day. To pick an open slot directly, use the booking calendar " + DEMO_CAL_LINK + ".",
+                     "contact": {"name": f"{BRAND} team", "email": "team@runonarrow.com", "url": SITE + "/demo"}},
+            "servers": [{"url": SITE}],
+            "paths": {"/api/lead": {
+                "get": {"operationId": "describeDemoRequest", "summary": "Describe how to request a demo", "responses": {"200": {"description": "How to use this endpoint", "content": {"application/json": {"schema": {"type": "object"}}}}}},
+                "post": {"operationId": "requestDemo", "summary": "Request a demo of Arrow AI",
+                         "description": "Send JSON for a JSON answer. An HTML form post (application/x-www-form-urlencoded) gets a plain confirmation page instead.",
+                         "requestBody": {"required": True, "content": {"application/json": {"schema": req}, "application/x-www-form-urlencoded": {"schema": req}}},
+                         "responses": {"200": {"description": "Request received", "content": {"application/json": {"schema": ok}}},
+                                       "400": {"description": "A required field is missing or the email is not valid", "content": {"application/json": {"schema": err}}}}}}}}
+    open(os.path.join(OUT, "openapi.json"), "w").write(json.dumps(spec, indent=1, ensure_ascii=False) + "\n")
 
 def llms_txt():
     """/llms.txt: a plain summary of Arrow and its key pages, for AI answer engines (llmstxt.org)."""
@@ -1317,6 +1373,7 @@ def llms_txt():
            f"It costs ${PRICE} per clinician per month, with free data migration and a 14-day free trial.\n\n"
            f"## Key facts\n\n{facts}\n## Product\n\n{links(under('/platform'))}\n## Pricing, switching and trust\n\n{links(core)}\n"
            f"## Specialties\n\n{links(['/specialties'] + under('/specialties'))}\n## Comparisons\n\n{links(['/versus'] + under('/versus'))}\n"
+           f"{AGENT_BOOKING}\n"
            f"## Guides\n\n{links(['/blog'] + under('/blog'))}\n## Optional\n\n- [Blog RSS feed]({SITE}/blog/rss.xml)\n- [Sitemap]({SITE}/sitemap.xml)\n")
     open(os.path.join(OUT, "llms.txt"), "w").write(txt)
 
@@ -1346,7 +1403,7 @@ def main():
     open(os.path.join(OUT, "assets", "arrow-mask.svg"), "w").write(brand.MASK_SVG)
     open(os.path.join(OUT, "assets", "mark-a.svg"), "w").write(brand.A_SVG)
     open(os.path.join(OUT, "assets", "logo.svg"), "w").write(LOGO_SVG)
-    home(); platform_index(); features_page(); specialties_index(); demo_page(); trial_page(); pricing_page(); switch_page(); company_page(); try_page()
+    home(); platform_index(); features_page(); specialties_index(); demo_page(); demo_request_page(); trial_page(); pricing_page(); switch_page(); company_page(); try_page()
     legal("/privacy", "Privacy policy"); legal("/terms", "Terms of service"); releases_page()
     for c in CATEGORIES: category(c)
     receptionist_page(); payments_page(); payouts_page(); dental_groups_page()
