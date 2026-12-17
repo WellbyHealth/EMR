@@ -856,7 +856,7 @@ def specialties_index():
 
 def demo_page():
     body = f'''<section class="phead formpage demopage"><div class="wrap demo-wrap">
-<div class="demo-intro"><h1 class="form-h1">Book a live walkthrough</h1><p class="lead">30 minutes with a product expert, on your own workflows. Pick an open time below; Google Calendar sends the invite with the Meet link.</p></div>
+<div class="demo-intro"><h1 class="form-h1">Book a live walkthrough</h1><p class="lead">30 minutes with a product expert, on your own workflows. Click an open time, add your name and email, and you're booked.</p></div>
 {book_inline()}
 <p class="muted demo-alt">Prefer to explore alone? <a href="/try">Try the interactive demo</a> or <a href="/trial">start a free trial</a>.</p>
 </div></section>'''

@@ -1,9 +1,7 @@
-// Book-a-demo booker (book.py markup). One window: Arrow's Google Calendar booking page, live from the first moment,
-// with a short intro and three optional questions beside it. Every link to /demo opens it as a dialog; the /demo page
-// shows the same booker inline. The calendar starts loading as soon as a pointer or focus reaches a "Book a demo" link.
-// Nothing is required here: Google's page asks for name and email once a time is picked, and sends the invite and Meet
-// link. When the visitor also gives a valid work email, the details go to /api/lead (Lightfield, plus team@) as they
-// move into the calendar, close the dialog or leave the page.
+// Book-a-demo booker (book.py markup): one small window with Arrow's Google Calendar booking page, live from the
+// first moment. Every link to /demo opens it as a dialog; the /demo page shows the same window inline. The calendar
+// starts loading as soon as a pointer or focus reaches a "Book a demo" link, so the open times are there on open.
+// The visitor clicks a time; Google's short form takes name and email and sends the invite and Meet link.
 (() => {
   const EMAIL = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
@@ -20,54 +18,20 @@
 
   // wires one booker (the dialog's or the /demo page's); returns what the dialog code needs
   function wire(el, where) {
-    const form = el.querySelector('.bk-form');
     const cal = el.querySelector('[data-bk-cal]');
     const load = el.querySelector('[data-bk-load]');
-    const email = form.querySelector('input[type=email]');
-    let sent = '';
     el.querySelectorAll('[data-bk-tz]').forEach(n => { n.textContent = tzLabel(); });
-
-    const bad = () => { const v = email.value.trim(); return v && !EMAIL.test(v) ? 'Enter a valid email, like name@practice.com' : ''; };
-    const ready = () => EMAIL.test(email.value.trim());
-    function fieldErr(text) {
-      const p = document.getElementById(email.id + '-err');
-      if (text) { email.setAttribute('aria-invalid', 'true'); email.setAttribute('aria-describedby', p.id); p.textContent = text; p.hidden = false; }
-      else { email.removeAttribute('aria-invalid'); email.removeAttribute('aria-describedby'); p.hidden = true; }
-    }
-    // an email error only after the visitor has typed one and moved on, and it clears as soon as it is fixed
-    form.addEventListener('input', e => { if (e.target === email && email.getAttribute('aria-invalid') === 'true' && !bad()) fieldErr(''); });
-    form.addEventListener('focusout', e => { if (e.target === email) fieldErr(bad()); });
-    form.addEventListener('submit', e => { e.preventDefault(); fieldErr(bad()); if (ready()) send(); });
-
     cal.addEventListener('load', () => {
       if (!cal.src) return;
       load.hidden = true; cal.classList.add('on');
       if (!cal.dataset.shown) { cal.dataset.shown = '1'; if (window.arrowTrack) arrowTrack('demo_calendar_shown', { page: location.pathname, form: where }); }
     });
+    // clicking into the calendar moves focus into Google's frame: count it as the visitor engaging with the times
+    window.addEventListener('blur', () => { setTimeout(() => {
+      if (document.activeElement === cal && !cal.dataset.used) { cal.dataset.used = '1'; if (window.arrowTrack) arrowTrack('demo_calendar_used', { page: location.pathname, form: where }); }
+    }, 0); });
     const loadCal = () => { if (!cal.src) cal.src = cal.dataset.src; };
-
-    function send() {
-      if (!ready()) return;
-      const fd = Object.fromEntries(new FormData(form).entries());
-      const key = JSON.stringify(fd);
-      if (key === sent) return;
-      sent = key;
-      const data = { type: 'demo', ...fd, schedule: 'google', ...(window.ARIYA_ATTR ? ARIYA_ATTR() : {}) };
-      // keepalive lets this finish even when the visitor closes the tab right after booking
-      fetch('/api/lead', { method: 'POST', keepalive: true, headers: { 'content-type': 'application/json' }, body: JSON.stringify(data) })
-        .then(r => { if (!r.ok) throw 0; }).catch(() => { sent = ''; });
-      if (window.arrowLead) arrowLead(where, data);
-    }
-    // clicking into the calendar moves focus into Google's frame: that is when the details go in
-    window.addEventListener('blur', () => { setTimeout(() => { if (document.activeElement === cal) send(); }, 0); });
-    addEventListener('pagehide', send);
-
-    function preset(params) {
-      const spec = (params.get('specialty') || '').replace(/[^a-z-]/g, '');
-      const sel = form.querySelector('[data-bk-spec]');
-      if (spec && !sel.value) { const o = sel.querySelector(`option[value="${spec}"]`); if (o) o.selected = true; }
-    }
-    const api = { el, form, loadCal, send, preset };
+    const api = { el, loadCal, preset() {} };
     all.push(api);
     return api;
   }
@@ -119,7 +83,6 @@
   }
   function close() {
     if (!root || root.hidden) return;
-    dlg.send();
     root.classList.remove('in');
     document.querySelectorAll('[data-bk-inert]').forEach(n => { if (n.dataset.bkInert !== 'keep') n.inert = false; delete n.dataset.bkInert; });
     document.documentElement.classList.remove('bk-lock');
