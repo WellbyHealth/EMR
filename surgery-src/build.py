@@ -208,7 +208,7 @@ BUYERS = [
         "Copays and balances collected by text before the case",
         "Out-of-network benefits checked and each IDR deadline tracked to the award",
         "Payouts split across surgeon, assistant and anesthesia",
-        "Works with the EMR you have, such as ModMed, athena or Exscribe",
+        "Integrates with your EMR, such as Epic, athena, ModMed or eClinicalWorks",
     ]),
     ("For surgery centers", "Single and multi-specialty ASCs, including surgeon-owned centers.", [
         "Case board by room, surgeon and block, with open blocks offered to the waitlist",
@@ -216,7 +216,7 @@ BUYERS = [
         "Preference cards, implant log and cost per case",
         "Facility claim built when the op note is signed",
         "Day-before calls and post-op check-ins handled by Anna",
-        "Works with the center's software, such as SIS, HST or Provation",
+        "Integrates with the center's software: SIS, HST Pathways or Provation",
     ]),
 ]
 
@@ -313,9 +313,11 @@ def payouts():
 # ------------------------------------------------------------------ inside your EMR
 # Dec 17, Yaniv: "adapt our arrow for surgery page to be this: mirahealth.care ... instead of replacing EMR for now it's a
 # solution that directly integrates into those EMRs". Arrow's integrations page lists no live EMR connection yet, so the
-# copy says the connection is set up and tested during onboarding and names systems without calling any connector live.
-EMRS = [("Surgical practices", ["Epic", "athenahealth", "ModMed", "eClinicalWorks", "NextGen", "DrChrono", "Exscribe"]),
-        ("Surgery centers", ["SIS", "HST Pathways", "Provation"])]
+# Dec 17 later, Yaniv: "just say we integrate with all the same ones that mira does, because we do and are working on it all now".
+# Dec 17, Yaniv: "use logo MCP". Each company's square icon from Brandfetch (brand/marks/brandfetch/), resized only,
+# beside its name, in website/img/surgery/emr/.
+EMRS = [("Surgical practices", [("Epic", "epic"), ("athenahealth", "athena"), ("ModMed", "modmed"), ("eClinicalWorks", "eclinicalworks"), ("NextGen", "nextgen"), ("DrChrono", "drchrono")]),
+        ("Surgery centers", [("SIS", "sis"), ("HST Pathways", "hst"), ("Provation", "provation")])]
 EMR_STEPS = [
     ("We connect under a BAA", "We sign a BAA first, then connect Arrow to your EMR and your surgery center's software with the access your administrator approves."),
     ("Arrow reads what it needs", "The schedule, charts, referrals, insurance and preference cards come from your systems, so nobody types a case in twice."),
@@ -323,10 +325,11 @@ EMR_STEPS = [
 ]
 
 def emr():
-    groups = "".join(f'<div class="sg-eg"><p class="sg-k">{E(k)}</p><ul class="sg-chips">' + "".join(f"<li>{E(x)}</li>" for x in xs) + "</ul></div>" for k, xs in EMRS)
+    groups = "".join(f'<div class="sg-eg"><p class="sg-k">{E(k)}</p><ul class="sg-chips sg-logos">' + "".join(
+        f'<li><img src="/img/surgery/emr/{f}.webp?v=1" width="28" height="28" alt="" loading="lazy" decoding="async">{E(x)}</li>' for x, f in xs) + "</ul></div>" for k, xs in EMRS)
     steps = "".join(f'<li><span class="sg-n">{i + 1}</span><h3>{E(t)}</h3><p>{E(d)}</p></li>' for i, (t, d) in enumerate(EMR_STEPS))
     return f'''<section class="sg sg-band" id="emr"><div class="sg-w"><div class="sg-h"><p class="sg-eye">Your EMR</p><h2>Arrow works inside the EMR you already use. <span>You don't have to move your data or retrain your staff on a new system.</span></h2></div>
-<div class="sg-emr"><div class="sg-egs">{groups}<p class="sg-fine">Don't see yours? Tell us on the demo. We set up and test the connection to your system with you during onboarding, and tell you before you start what syncs in each direction. Product names are trademarks of their owners and don't imply partnership.</p></div>
+<div class="sg-emr"><div class="sg-egs">{groups}<p class="sg-fine">Arrow integrates with these systems. Using something else? Tell us on the demo and we'll tell you what connecting it takes. Product names are trademarks of their owners and don't imply partnership.</p></div>
 <ol class="sg-steps">{steps}</ol></div></div></section>'''
 
 
@@ -398,7 +401,7 @@ def founder():
 # ------------------------------------------------------------------ FAQ
 FAQ = [
     ("Do we have to switch EMRs?", "No. Arrow works with the EMR and surgery center software you use today. Your team keeps logging in to the system it knows, and the notes, documents and claim updates Arrow produces are written back to it."),
-    ("Which EMRs does Arrow work with?", "Surgical practices usually run Epic, athenahealth, ModMed, eClinicalWorks, NextGen, DrChrono or Exscribe, and surgery centers usually run SIS, HST Pathways or Provation. We set up and test the connection to your system with you during onboarding, and tell you before you start exactly what syncs in each direction."),
+    ("Which EMRs does Arrow integrate with?", "Arrow integrates with Epic, athenahealth, ModMed, eClinicalWorks, NextGen and DrChrono for practices, and with SIS, HST Pathways and Provation for surgery centers. If you use something else, tell us on the demo and we'll tell you what connecting it takes."),
     ("Can we replace our EMR with Arrow later?", "Yes. Arrow also has a full EHR for practices and surgery centers. If you decide to move, we migrate your patients, charts, appointments and balances at no cost, and the parts of Arrow you already use carry on as before."),
     ("Does Arrow do our billing?", "Yes. AI codes each case from the signed note, builds the facility and professional claims, works denials with the fix drafted, and tracks IDR cases. Your team reviews the work instead of keying it in, and you don't need a separate billing company."),
     ("Do we have to join a network or sell to anyone?", "No. Arrow is software. You keep your practice and your surgery center, your payer contracts and your referral relationships. There is no network to join and no ownership to give up."),
