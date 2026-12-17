@@ -97,7 +97,7 @@ function Gap({ g, surgeon, onAct }: { g: CodingGap; surgeon: string; onAct: (how
   const k = KIND[g.kind];
   const needsNote = g.kind === "documentation" || g.kind === "auth";
   return (
-    <div className="card stack s8" style={g.status !== "open" ? { opacity: 0.7 } : undefined}>
+    <div className="card stack s8 cr-gap" style={g.status !== "open" ? { opacity: 0.7 } : undefined}>
       <div className="row sb wrap" style={{ gap: 10, alignItems: "flex-start" }}>
         <div>
           <div className="row wrap" style={{ gap: 8 }}><span className={`pill ${k.tone}`}>{k.label}</span></div>
@@ -109,7 +109,7 @@ function Gap({ g, surgeon, onAct }: { g: CodingGap; surgeon: string; onAct: (how
       <p className="small" style={{ margin: 0 }}>{g.detail}</p>
       <blockquote className="small" style={{ margin: 0, padding: "8px 12px", borderLeft: "3px solid var(--line)", background: "var(--sand)", borderRadius: 8 }}>{g.evidence}</blockquote>
       {g.status === "open" ? (
-        <div className="row wrap" style={{ gap: 8 }}>
+        <div className="row wrap cr-acts" style={{ gap: 8 }}>
           {(needsNote || g.kind === "missed") && <button className={`btn sm ${needsNote ? "cta" : ""}`} onClick={() => onAct("addendum")}>{g.kind === "auth" ? "Request auth update and addendum" : "Ask surgeon for an addendum"}</button>}
           {g.add && <button className="btn sm cta" onClick={() => onAct("fixed")}>{g.replace ? `Change to ${g.replace}` : `Add ${g.add.cpt} to the claim`}</button>}
           {g.kind === "documentation" && <button className="btn sm" onClick={() => onAct("fixed")}>Remove the line before sending</button>}
