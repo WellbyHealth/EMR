@@ -30,7 +30,8 @@ DEMO_URL = "/tour"  # Dec 17: the surgery center video and click-through demo (t
 HERO_FOR = "The AI operating system for surgical practices and surgery centers"
 # Dec 17, Yaniv liked Mira's calm hero ("how about this as the hero?"): one line, a particle wave, and the products on a
 # progress line. Ours: three braided strands in Arrow's blues (one per group), and the scroll-into-the-film window below.
-HERO_H1 = "Arrow syncs your practice around the surgery"
+HERO_H1 = "Arrow runs your practice from the first call to the paid claim"
+HERO_EYEBROW = "The AI operating system for orthopedic practices"
 HERO_COLS = [("Admin", "Arrow answers every call and books the visit.", "#call"),
              ("Operations", "Arrow reads intake and faxes and gets each case ready.", "#coordination"),
              ("Scribe", "Arrow drafts the note while you talk with the patient.", "#scribe"),
@@ -65,7 +66,7 @@ def hero(modules, shot, img_dir):
         groups += f'<li class="pt-g"><p class="pt-gh">{E(label)}</p><ol>{lis}</ol></li>'
     cols = "".join(f'<li data-x="{i}"><a href="{h}"><b>{E(t)}{ARROW}</b><span>{E(d)}</span></a></li>' for i, (t, d, h) in enumerate(HERO_COLS))
     return f"""<section class="pt" id="video" data-pt data-lead="1.2" data-cues="0:tour" style="--n:{n}" aria-label="Arrow for Surgery, the whole platform"><div class="pt-pin">
-<div class="pt-copy xh"><h1 class="pt-h1 xh-h1">{E(HERO_H1)}</h1><p class="sr-only">{E(HERO_FOR)}. {E(HERO_SUB)}</p>
+<div class="pt-copy xh"><p class="pt-cat xh-e">{E(HERO_EYEBROW)}</p><h1 class="pt-h1 xh-h1">{E(HERO_H1)}</h1><p class="sr-only">{E(HERO_FOR)}. {E(HERO_SUB)}</p>
 <div class="xh-w" aria-hidden="true"><canvas data-xp="wave"></canvas></div>
 <ol class="xh-c" data-xc>{cols}</ol></div>
 <div class="pt-dev"><div class="pt-win"><div class="pt-bar"><i></i><i></i><i></i><span>app.runonarrow.com</span></div>
