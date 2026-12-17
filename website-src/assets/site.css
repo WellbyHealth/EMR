@@ -6221,10 +6221,16 @@ html.vha .vh-p{display:block}
 .pt-play:hover{background:#334DC0;transform:scale(1.05)}
 .pt-play:focus-visible{outline:3px solid #1A2035;outline-offset:6px}
 .pt-film.loud .pt-play{opacity:0;pointer-events:none}
+/* Dec 17, Yaniv: "when they click play you can just play the video and get rid of the iphone", "then bring it back as they
+   scroll through the platform". While the film plays with sound the iPhone steps away; scrolling on to the platform
+   screens (or the film ending) stops the film and brings it back. */
+.pt-ph{transition:opacity .35s ease,transform .45s var(--pt-ease,ease)}
+.pt.pt-playing .pt-ph{opacity:0;transform:translateY(24px) scale(.96)}
+@media (prefers-reduced-motion:reduce){.pt-ph{transition:none}}
 .pt-ph{position:absolute;right:-3.2%;bottom:-7%;width:17%;aspect-ratio:1318/2717;z-index:3;pointer-events:none;filter:drop-shadow(0 24px 34px rgba(26,40,90,.28))}
 /* Dec 17, Yaniv ("this looks bad", "too zoomed"): pinned on desktop the window is drawn a size smaller and the
    iPhone stands beside it, overlapping only its edge, so it never hides a button or a card */
-.pt-pinned:not(.pt-mob) .pt-ph{right:-4%;bottom:4%;width:19%;transition:right .45s var(--pt-ease),bottom .45s var(--pt-ease),width .45s var(--pt-ease)}
+.pt-pinned:not(.pt-mob) .pt-ph{right:-4%;bottom:4%;width:19%;transition:right .45s var(--pt-ease),bottom .45s var(--pt-ease),width .45s var(--pt-ease),opacity .35s ease,transform .45s var(--pt-ease)}
 /* Dec 17, Yaniv (Ona's hero as the reference for proportions): with the film, the iPhone is a real companion to the
    window, about two thirds its height, standing inside its right edge above the baseline. Once the feature screens
    take over (pt-son) it steps out beside the window so it never covers a button (site.js ohC=.04, oh=.13) */
@@ -6268,6 +6274,13 @@ html.vha .vh-p{display:block}
   opacity:var(--q,0);visibility:hidden;transform:translateX(calc((1 - var(--q,0)) * -24px))}
 .pt-pinned .pt-side::-webkit-scrollbar{display:none}
 .pt-pinned.pt-son .pt-side{visibility:visible}
+/* Dec 17, Yaniv ("make sure the left side column with the sections is aligned and height and size make sense"): beside
+   the window, the menu spans exactly the window's height. The first group heading lines up with the window's top edge,
+   the last item with its bottom, and the four groups share the space between, so the pair reads as one block. */
+.pt-pinned:not(.pt-mob) .pt-side{height:var(--fh);max-height:var(--fh);display:flex;flex-direction:column}
+.pt-pinned:not(.pt-mob) .pt-gs{flex:1 0 auto;display:flex;flex-direction:column;justify-content:space-between;gap:10px}
+.pt-pinned:not(.pt-mob) .pt-g+.pt-g{margin-top:0}
+.pt-pinned:not(.pt-mob) .pt-gh{padding-top:2px}
 .pt-pinned .pt-copy,.pt-pinned .pt-dev{will-change:transform}
 .pt-pinned .pt-play{scale:calc(1 / var(--s,1))}
 .pt-cap{display:none}

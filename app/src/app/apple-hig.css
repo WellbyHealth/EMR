@@ -233,3 +233,37 @@ td > .btn + .btn, p > .btn + .btn { margin-inline-start: 4px } /* plus the space
 .acct-tab tbody th { text-align: left; font-weight: 400; font-size: var(--fs-base); letter-spacing: 0; color: var(--ink) }
 .acct-tab .acct-av { display: block; font-weight: 400 }
 .acct-tab .v { font-size: var(--fs-md) }
+
+/* ── Patient record: a grouped section list in its own column (Dec 17). Overview and Timeline on top, then
+   Care, Diagnostics, Communication and Billing, each under a quiet sidebar-style heading. The chart summary
+   sits under the list, and the column scrolls on its own beside the record. Under 1024px the list becomes
+   one scrolling row of sections above the record, with the chart summary after it. ── */
+.pt-body, .pt-body.wide { grid-template-columns: 232px minmax(0, 1fr) }
+.pt-side { position: sticky; top: calc(var(--top) + 24px + var(--pt-head, 150px)); max-height: calc(100vh - var(--top) - 40px - var(--pt-head, 150px)); overflow: auto; overscroll-behavior: contain; scrollbar-width: thin; display: flex; flex-direction: column; gap: 12px; min-width: 0; padding: 1px; margin: -1px }
+.pt-side .pt-rail { position: static; max-height: none; overflow: visible; flex: none }
+.pt-nav { flex: none; background: var(--bg-card, var(--white)); border-radius: var(--r-lg); box-shadow: var(--hig-ring, var(--ring)); padding: 6px }
+.pt-nav-g + .pt-nav-g { margin-top: 6px }
+.pt-nav h2 { margin: 10px 10px 4px; font: 600 var(--fs-xs)/1 var(--sys); color: var(--hig-mute); letter-spacing: 0 }
+.pt-nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 1px }
+.pt-nav button { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 32px; padding: 6px 10px; border: 0; border-radius: var(--r-md); background: none; color: var(--hig-ink); font: 400 var(--fs-base)/1.2 var(--sys); text-align: left; cursor: pointer }
+.pt-nav button .ico { color: var(--hig-tint); flex: none }
+.pt-nav button:hover { background: var(--fill-4) }
+.pt-nav button.on { background: var(--fill-2); font-weight: 600 }
+.pt-nav button:focus-visible { outline: 2px solid var(--hig-tint); outline-offset: -2px }
+.pt-nav .lbl { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+.pt-nav .n { color: var(--hig-mute); font-size: var(--fs-sm); font-variant-numeric: tabular-nums }
+@media (prefers-reduced-motion: no-preference) { .pt-nav button { transition: background-color .2s var(--ease-ios) } }
+@media (hover: none) and (pointer: coarse) { .pt-nav button { min-height: 44px } }
+@media (max-width: 1023px) {
+  .pt-body, .pt-body.wide { grid-template-columns: minmax(0, 1fr) }
+  /* Sections first, then the record, then the chart summary, so a tap shows its section right under the row. */
+  .pt-side { display: contents }
+  .pt-nav { order: 0 } .pt-main { order: 1 } .pt-side .pt-rail { order: 2 }
+  .pt-nav { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; padding: 4px }
+  .pt-nav::-webkit-scrollbar { display: none }
+  .pt-nav-g { display: flex; align-items: center; gap: 4px; flex: none }
+  .pt-nav-g + .pt-nav-g { margin-top: 0; padding-left: 4px; border-left: .5px solid var(--sep-strong, var(--line)) }
+  .pt-nav h2 { display: none }
+  .pt-nav ul { flex-direction: row; gap: 2px }
+  .pt-nav button { width: auto; white-space: nowrap; border-radius: 999px; padding: 6px 12px }
+}
