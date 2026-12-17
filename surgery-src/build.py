@@ -21,6 +21,7 @@ from brand import logo_html, word_svg
 from book import book_modal
 from request_form import request_form
 import calls, lp
+import tour
 from gtag import GTAG
 from homeparts import film
 import homepage as hpg
@@ -567,7 +568,7 @@ def write(path, html_):
     fp = os.path.join(OUT, path.strip("/"), "index.html") if path != "/" else os.path.join(OUT, "index.html")
     os.makedirs(os.path.dirname(fp), exist_ok=True)
     # links into the main site's pages (privacy, terms, the AI receptionist page) go to runonarrow.com
-    html_ = re.sub(r'href="(/(?!assets/|img/|demo"|")[^"]*)"', lambda m: f'href="{MAIN_URL}{m.group(1)}"', html_)
+    html_ = re.sub(r'href="(/(?!assets/|img/|demo"|tour"|#|")[^"]*)"', lambda m: f'href="{MAIN_URL}{m.group(1)}"', html_)
     open(fp, "w").write(html_)
 
 def home():
@@ -594,6 +595,12 @@ if(row&&num){var cs=row.children,raf=0;row.addEventListener('scroll',function(){
 var w=cs[0].getBoundingClientRect().width||1,i=Math.round(row.scrollLeft/(w+12));num.textContent=Math.max(1,Math.min(cs.length,i+1));});},{passive:true});}
 })();</script>"""
 
+def tour_page():
+    """/tour: the surgery center film and click-through demo (tour.py). The header's section links point back to the home page."""
+    hdr = header().replace('href="#', 'href="/#')
+    return tour.page(head, hdr, footer(), scripts(), modal(), ARROW)
+
+
 def demo():
     """No-JavaScript fallback for the dialog, which every /demo link opens: the dialog's form, open on the page."""
     body = (f'<section class="sg"><div class="sg-w sg-h"><h1 class="sg-h1">See Arrow on your own cases.</h1>'
@@ -609,7 +616,7 @@ def demo():
 
 def copy_used():
     """Copy the main site's files that the pages reference, and nothing else."""
-    for p in ("index.html", "demo/index.html"):
+    for p in ("index.html", "demo/index.html", "tour/index.html"):
         doc = open(os.path.join(OUT, p)).read()
         refs = set(re.findall(r'(?:src|href|srcset|poster)="([^"]+)"', doc))
         refs |= set(u for s in re.findall(r'srcset="([^"]+)"', doc) for u in re.findall(r"(/[^\s,]+)", s))
@@ -643,6 +650,14 @@ def main():
     os.makedirs(OUT, exist_ok=True)
     shutil.copytree(os.path.join(MAIN, "assets"), os.path.join(OUT, "assets"))
     shutil.copy2(os.path.join(HERE, "surgery.css"), os.path.join(OUT, "assets", "surgery.css"))
+    for f in ("tour.css", "tour.js"):
+        shutil.copy2(os.path.join(HERE, f), os.path.join(OUT, "assets", f))
+    # the surgery center film and its call audio (tour.py); made by film_tour.cjs and kept in surgery-src/media/
+    for d, sub in (("video", "img/video"), ("audio", "audio/tour")):
+        src = os.path.join(HERE, "media", d)
+        if os.path.isdir(src):
+            os.makedirs(os.path.join(OUT, sub), exist_ok=True)
+            for f in os.listdir(src): shutil.copy2(os.path.join(src, f), os.path.join(OUT, sub, f))
     shutil.copy2(os.path.join(HERE, "og.png"), os.path.join(OUT, "og.png")) if os.path.exists(os.path.join(HERE, "og.png")) else None
     for f in ("favicon.ico", "apple-touch-icon.png", "robots.txt"):
         src = os.path.join(HERE, f) if os.path.exists(os.path.join(HERE, f)) else os.path.join(MAIN, f)
@@ -654,9 +669,12 @@ def main():
     shutil.copy2(os.path.join(HERE, "vercel.json"), os.path.join(OUT, "vercel.json"))
     write("/", home())
     write("/demo", demo())
-    for p in ("index.html", "demo/index.html"):  # no link may lead to a page this site doesn't have
+    write("/tour", tour_page())
+    os.makedirs(os.path.join(OUT, "img", "video"), exist_ok=True)
+    open(os.path.join(OUT, "img", "video", "surgery-asc.vtt"), "w").write(tour.vtt())
+    for p in ("index.html", "demo/index.html", "tour/index.html"):  # no link may lead to a page this site doesn't have
         for u in re.findall(r'href="(/[^"#?]*)', open(os.path.join(OUT, p)).read()):
-            assert u in ("/", "/demo") or u.startswith(("/assets/", "/img/")), f"{p}: link to {u}"
+            assert u in ("/", "/demo", "/tour") or u.startswith(("/assets/", "/img/")), f"{p}: link to {u}"
     copy_used()
     n = sum(len(fs) for _, _, fs in os.walk(OUT))
     print(f"surgery site: {n} files in {OUT}")
