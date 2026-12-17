@@ -20,7 +20,7 @@ CHK = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/><
 HERO_FILM = "surgery-tour"
 HERO_FILM_V = "20261211s"
 HERO_FILM_LABEL = "Arrow for Surgery tour: a spine case from the referral fax to the surgeon's payout, and a day at the surgery center"
-DEMO_URL = None
+DEMO_URL = "/tour"  # Dec 17: the surgery center video and click-through demo (tour.py)
 
 
 # ------------------------------------------------------------------ hero (homeparts.platform_hero, for surgery)
