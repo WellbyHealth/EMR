@@ -129,7 +129,7 @@ def section(sec="fp", h_tag="h2", head=True):
         groups += (f'<div class="fp-g fpt-{tone}" data-g="{k}"><h3 class="fp-gh"><span>{E(n)}</span><small>{live:02d}</small></h3>'
                    f'<ul class="fp-l">{rows}</ul></div>')
     top = (f'<div class="fp-head"><div>'
-           f'<{h_tag} class="fp-h">{LIVE} tools you’d otherwise buy one by one. <span class="mute">One login, one patient record.</span></{h_tag}></div>'
+           f'<{h_tag} class="fp-h">{LIVE} tools you’d otherwise buy one by one, <span class="mute">all in one app with one login.</span></{h_tag}></div>'
            f'<a class="fb fb-blue fp-cta" href="/demo">Book a demo<svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></div>') if head else ""
     return (f'<section class="{sec}" id="all-features" data-fp><div class="fp-w">{top}'
             f'<div class="fp-segs" role="group" aria-label="Show tools for">{segs}</div>'

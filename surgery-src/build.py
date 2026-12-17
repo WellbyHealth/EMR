@@ -95,7 +95,7 @@ def hero():
     phones = "".join(phone(f, a, j) for j, (_, _, f, a) in enumerate(flat))
     return f"""<section class="hq" data-hq><div class="hq-w">
 <div class="hq-top"><div class="hq-main"><p class="hq-cat">Arrow for Surgery</p><h1 class="hq-h1">The AI-native operating system<br class="hq-br"> for surgical practices and ASCs</h1></div>
-<div class="hq-side"><p class="hq-sub"><b class="hq-lead">Run more cases with the same staff, and collect every dollar.</b> One AI-first platform for the clinic and the surgery center, in place of your old EHR and everything bolted onto it.</p>
+<div class="hq-side"><p class="hq-sub"><b class="hq-lead">Run more cases with the staff you have, and collect what each case is owed.</b> One AI-first platform for the clinic and the surgery center, in place of your old EHR and everything bolted onto it.</p>
 <p class="hq-btn"><a class="fb fb-blue" href="/demo">Book a demo{ARROW}</a></p></div></div></div>
 <div class="hq-stage" data-hm style="--n:{len(flat)}"><div class="hm">
 <div class="hm-side"><ol class="hm-groups" aria-label="Arrow for surgery">{"".join(groups)}</ol></div>
@@ -134,7 +134,7 @@ def coordination():
     Framing is Yaniv's (starting point per case, work queue, AI agents). His 44% unused OR time and 20% cancellation figures could not be verified (published ASC day-of-surgery cancellation rates run about 3-5%), so no numbers here."""
     old = "".join(f'<li><b>{E(a)}{f" <small>({E(b)})</small>" if b else ""}</b><span>{E(c)}</span></li>' for a, b, c in COORD_STACK)
     gaps = "".join(f"<li>{CHK}<span>{E(g)}</span></li>" for g in COORD_GAPS)
-    return f'''<section class="sg sg-band" id="coordination"><div class="sg-w"><div class="sg-h"><p class="sg-eye">Case readiness</p><h2>Every case, every requirement, surfaced days before surgery. <span>Built into Arrow for Surgery.</span></h2></div>
+    return f'''<section class="sg sg-band" id="coordination"><div class="sg-w"><div class="sg-h"><p class="sg-eye">Case readiness</p><h2>Arrow shows what each case still needs, days before surgery. <span>Missing auths, consents and clearances turn up early.</span></h2></div>
 <figure class="sg-fig sg-fig-w">''' + art("readiness", (1000, 1600), "(max-width: 900px) 92vw, 1100px", 1600, 756, "Loose faxes, forms and cards on one side, one ordered stack of cases on the other") + f'''</figure>
 <div class="sg-vs"><div class="sg-old"><p class="sg-k">Today</p><ul>{old}</ul><p class="sg-note">None of these talk to each other. Coordinators juggle payer rules, facility requirements, physician preferences and patient calls, and open cases often live in a spreadsheet with no priority and no deadlines. A clearance never ordered, an auth still pending or a lab faxed to the wrong number can cancel a case, and the gap was there days before.</p></div>
 <div class="sg-new"><p class="sg-k">With Arrow</p>
@@ -166,7 +166,7 @@ IDR_STEPS = [
 def idr():
     old = "".join(f'<li><b>{E(a)}</b><span>{E(b)}</span></li>' for a, b in IDR_OLD)
     steps = "".join(f'<li><span class="sg-n">{i + 1}</span><b>{E(t)}</b><p>{E(d)}</p></li>' for i, (t, d) in enumerate(IDR_STEPS))
-    return f'''<section class="sg sg-band" id="idr"><div class="sg-w"><div class="sg-h"><p class="sg-eye">IDR</p><h2>Out-of-network surgery, paid what it's worth. <span>IDR runs inside Arrow, from the EOB to the award.</span></h2></div>
+    return f'''<section class="sg sg-band" id="idr"><div class="sg-w"><div class="sg-h"><p class="sg-eye">IDR</p><h2>Get paid fairly for out-of-network surgery. <span>Arrow tracks each IDR dispute from the EOB to the award.</span></h2></div>
 <div class="sg-vs"><div class="sg-old"><p class="sg-k">Today</p><ul>{old}</ul><p class="sg-note">The No Surprises Act gives surgeons a way to dispute a low out-of-network payment, and every step has a deadline. Miss the four-day filing window and that line can't go to IDR at all.</p></div>
 <div class="sg-new"><p class="sg-k">With Arrow</p><p class="sg-lead">Each CPT line is its own dispute with its own clock. Arrow keeps every date, builds the package from the record you already have and tells your team what to do today.</p>
 <ol class="sg-idr">{steps}</ol></div></div>
@@ -183,7 +183,7 @@ CODING = ["Codes the op note supports but the claim left out, like a distal clav
 
 def coding():
     li = "".join(f"<li>{CHK}<span>{E(p)}</span></li>" for p in CODING)
-    return f'''<section class="sg" id="coding"><div class="sg-w sg-split"><div class="sg-h"><p class="sg-eye">Coding review</p><h2>Bill for all the work that was done. <span>Each op note checked before the claim goes out.</span></h2>
+    return f'''<section class="sg" id="coding"><div class="sg-w sg-split"><div class="sg-h"><p class="sg-eye">Coding review</p><h2>Bill for all the work that was done. <span>Arrow checks each op note against the codes before the claim goes out.</span></h2>
 <ul class="sg-list">{li}</ul><p class="sg-cta"><a class="fb fb-blue" href="/demo">See it on a demo{ARROW}</a></p></div>
 <div class="sg-pic">{win("optimize", "optimize", "(max-width: 900px) 92vw, 640px")}</div></div></section>'''
 
@@ -225,7 +225,7 @@ def buyers():
             "For surgery centers": art("asc", (640, 1000), "(max-width: 900px) 88vw, 520px", 1000, 682, "", "sg-bimg")}
     cols = "".join(f'<div class="sg-b">{pics[t]}<h3>{E(t)}</h3><p class="sg-bs">{E(s)}</p><ul>' + "".join(f"<li>{CHK}<span>{E(x)}</span></li>" for x in xs) + "</ul></div>"
                    for t, s, xs in BUYERS)
-    return f'''<section class="sg" id="practices"><div class="sg-w"><div class="sg-h"><h2>Two buyers, one record. <span>The practice and the surgery center see the same case.</span></h2></div>
+    return f'''<section class="sg" id="practices"><div class="sg-w"><div class="sg-h"><h2>For surgical practices and surgery centers. <span>Both work from the same case.</span></h2></div>
 <div class="sg-two" id="ascs">{cols}</div></div></section>'''
 
 
@@ -253,7 +253,7 @@ def leaks():
         badge = f'<span class="sg-tag">{E(tag)}</span>' if tag else ""
         ico = icon(LEAK_ICONS[n]) if n in LEAK_ICONS else ""
         cards += f'<article class="sg-l{" sg-lx" if not f else ""}">{ico}<h3>{E(t)}{badge}</h3><p>{E(d)}</p>{pic}</article>'
-    return f'''<section class="sg sg-band" id="money"><div class="sg-w"><div class="sg-h"><h2>Surgery pays well. <span>Getting all of it is the hard part.</span></h2></div>
+    return f'''<section class="sg sg-band" id="money"><div class="sg-w"><div class="sg-h"><h2>Surgery pays well, <span>but collecting all of it takes a lot of chasing.</span></h2></div>
 <div class="sg-leaks">{cards}</div></div></section>'''
 
 
@@ -274,8 +274,8 @@ def stack():
         items += (f'<div class="stk-i{" on" if on else ""}" data-i="{i}"><button type="button" aria-expanded="{"true" if on else "false"}" aria-controls="stk-p{i}">'
                   f'<b>{E(b)}</b><span>{E(s)}</span></button><div class="stk-p" id="stk-p{i}"{"" if on else " hidden"}><p>{E(p)}</p></div></div>')
         shots += f'<div class="stk-s{" on" if on else ""}" data-i="{i}" aria-hidden="{"false" if on else "true"}">{win(f, a)}</div>'
-    return (f'<section class="stk stk-home stk-scroll" id="platform"><div class="stk-w" data-stack><div class="stk-l"><h2>The case, the billing and the payout.</h2>'
-            f'<p class="stk-lead">Three jobs that usually live in three systems, a billing company and a spreadsheet. In Arrow they share one record, so nothing about the case is typed twice and no dollar falls between systems.</p>'
+    return (f'<section class="stk stk-home stk-scroll" id="platform"><div class="stk-w" data-stack><div class="stk-l"><h2>Case scheduling, billing and surgeon pay in the same system</h2>'
+            f'<p class="stk-lead">Most groups split these across three systems, a billing company and a spreadsheet. In Arrow they all work from the same case, so nobody types it in twice and no payment gets lost between systems.</p>'
             f'<div class="stk-list">{items}</div></div><div class="stk-r"><div class="stk-stage">{shots}</div></div></div></section>')
 
 
@@ -294,7 +294,7 @@ CASE = [
 def case():
     tiles = ["referral", "consult", "auth", "booked", "daybefore", "surgery", "claim", "payout"]
     steps = "".join(f'<li><img class="sg-tile" src="/img/surgery/j-{tiles[i]}.webp?v={ART_V}" width="64" height="64" alt="" loading="lazy" decoding="async"><b>{E(t)}</b><p>{E(d)}</p></li>' for i, (t, d) in enumerate(CASE))
-    return f'''<section class="sg"><div class="sg-w"><div class="sg-h"><h2>A knee replacement, from the first fax to the final payout. <span>Your team makes every clinical call. Arrow does the paperwork around it.</span></h2></div>
+    return f'''<section class="sg"><div class="sg-w"><div class="sg-h"><h2>A knee replacement, from the first fax to the final payout. <span>Your team decides the care, and Arrow does the paperwork.</span></h2></div>
 <ol class="sg-case">{steps}</ol></div></section>'''
 
 
@@ -305,7 +305,7 @@ def payouts():
            "Month close with sign-offs, and a statement every surgeon can follow line by line",
            "Runs beside your current EHR from CSV, Excel or 835 files"]
     li = "".join(f"<li>{CHK}<span>{E(p)}</span></li>" for p in pts)
-    return f'''<section class="sg sg-band"><div class="sg-w sg-split"><div class="sg-h"><h2>Every surgeon's pay, worked out from what came in. <span>No more month-end spreadsheet only one person understands.</span></h2>
+    return f'''<section class="sg sg-band"><div class="sg-w sg-split"><div class="sg-h"><h2>Arrow works out each surgeon's pay from what was actually collected. <span>Nobody has to keep a month-end spreadsheet that only they understand.</span></h2>
 <ul class="sg-list">{li}</ul><p class="sg-cta"><a class="fb fb-blue" href="/demo">Book a demo{ARROW}</a></p></div>
 <div class="sg-pic">{win("payouts", "payouts", "(max-width: 900px) 92vw, 640px")}</div></div></section>'''
 
@@ -319,7 +319,7 @@ def vendors():
     names = "An EHR (ModMed, athena, Exscribe), ASC software (SIS, HST), an AI scribe, payer portals for auths, a billing company, a clearinghouse, payout spreadsheets and a separate phone system."
     new = "".join(f"<li>{CHK}<span>{E(x)}</span></li>" for x in ["One login for the practice and the surgery center", "One record from referral to payout",
                                                                "Billing built in, not a separate company", "One vendor to call", "Free data migration, and live in under a week", "Independent: no network to join, no ownership to give up"])
-    return f'''<section class="sg"><div class="sg-w"><div class="sg-h"><h2>Most surgical groups and ASCs run on five or more systems. <span>None of them share the case, and money leaks at every handoff.</span></h2></div>
+    return f'''<section class="sg"><div class="sg-w"><div class="sg-h"><h2>Most surgical groups and ASCs run on five or more systems, <span>and staff retype the same case into each one.</span></h2></div>
 <div class="sg-vs"><div class="sg-old sg-old-art"><p class="sg-k">Today</p>{art("systems", (800, 1200), "(max-width: 900px) 88vw, 520px", 1200, 665, "Old software windows and a fax machine tangled together, next to one clean screen")}<p class="sg-note">{E(names)}</p></div>
 <div class="sg-new"><p class="sg-k">With Arrow</p><div class="sg-wm">{word_svg("sg-wmk")}</div><ul>{new}</ul></div></div></div></section>'''
 
@@ -339,7 +339,7 @@ def coming():
     ico = {"Global period tracking": "r-global", "Real-time op notes, coded to payer policy": "r-opnote", "Recovery and outcomes": "r-recovery",
            "Surgeon scorecards": "r-scorecard", "Underpayment reports": "i-underpay"}
     cards = "".join(f'<article class="sg-c">{icon(ico[t]) if t in ico else ""}<h3>{E(t)}</h3><p>{E(d)}</p></article>' for k, t, d in NEXT)
-    return f'''<section class="sg" id="next"><div class="sg-w"><div class="sg-h"><h2>What we're building for surgery. <span>Not live yet. Tell us on a demo which one matters most to you.</span></h2></div>
+    return f'''<section class="sg" id="next"><div class="sg-w"><div class="sg-h"><h2>These surgery features are still in development. <span>Tell us on your demo which one matters most.</span></h2></div>
 <div class="sg-next">{cards}</div></div></section>'''
 
 
@@ -370,7 +370,7 @@ def faq():
 
 def close():
     src = lambda w: lp.close_src(lp.CLOSE_ART, w)
-    return f'''<section class="lp lp-close"><div class="frame"><h2>Book a demo and we'll show you your own leakage.</h2>
+    return f'''<section class="lp lp-close"><div class="frame"><h2>Book a demo and we'll show you where your practice is losing money.</h2>
 <p class="lc-btns"><a class="fb fb-dark" href="/demo">Book a demo{ARROW}</a></p></div>
 <div class="lc-art" aria-hidden="true"><img src="{src(1200)}" srcset="{src(1200)} 1200w, {src(2400)} 2400w, {src(3168)} 3168w" sizes="100vw" width="3168" height="1344" alt="" loading="lazy" decoding="async"></div></section>'''
 

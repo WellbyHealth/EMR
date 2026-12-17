@@ -266,11 +266,11 @@ def oldway(mess_html=None):
 <div class="vs-head hq-top"><h2 class="vs-h">Replace the whole stack, not just the EHR</h2>
 <div class="hq-side"><p class="hq-cat">The old way, then Arrow</p><p class="hq-sub">Today it's an outdated EHR in the middle, with a scribe, billing, texting, phones and booking bolted on around it, each with its own login and its own bill. Arrow replaces all of it with one platform on one patient record.</p></div></div>
 <div class="vc">
-<div class="vc-c vc-old"><p class="vc-k">Today</p><p class="vc-t">{n} vendors, {n} logins, {n} bills</p>
+<div class="vc-c vc-old"><p class="vc-k">Today</p><p class="vc-t">{n} vendors, each with its own login and bill</p>
 <ul class="vc-grid" aria-label="Tools a practice typically pays for">{tiles}</ul>
 <dl class="vc-sum"><div><dt>Software</dt><dd>${total:,}<small>/mo</small></dd></div><div><dt>Revenue cycle</dt><dd>4–10%<small> of collections</small></dd></div></dl></div>
-<div class="vc-c vc-new"><p class="vc-k">With Arrow</p><p class="vc-t">1 system, 1 login, 1 bill</p>
-<div class="vc-ar"><span class="vc-mk">{icon_svg("vc-a-mk")}</span><p><b>Arrow</b><span>All twelve, on one patient record</span></p></div>
+<div class="vc-c vc-new"><p class="vc-k">With Arrow</p><p class="vc-t">One system with one login and one bill</p>
+<div class="vc-ar"><span class="vc-mk">{icon_svg("vc-a-mk")}</span><p><b>Arrow</b><span>Replaces all twelve, with one patient record</span></p></div>
 <ul class="vc-pts">{pts}</ul>
 <dl class="vc-sum"><div><dt>Software</dt><dd>$249<small>/clinician/mo</small></dd></div><div><dt>Revenue cycle</dt><dd>Run in Arrow</dd></div></dl></div>
 </div>
@@ -592,14 +592,14 @@ def lhero(top=True):
 <ul class="lh-badges">{badges}</ul></div>'''
     return f'''<section class="lh{"" if top else " lh-solo"}">{top_html if top else ""}
 <div class="lz" data-lz><div class="lz-pin">
-<h2 class="lz-tag">One patient, one day. <span>Dr. Moreno saw Mateo. Arrow handled the admin around the visit.</span></h2>
+<h2 class="lz-tag">Follow one patient through one day. <span>Dr. Moreno saw Mateo, and Arrow handled the admin around the visit.</span></h2>
 <div class="lz-stage"><div class="lz-win"><div class="lz-bar"><i></i><i></i><i></i><span>app.runonarrow.com</span></div><img src="/img/app/hero-chart-1600.webp?v=20261207c" srcset="/img/app/hero-chart-1600.webp?v=20261207c 1600w, /img/app/hero-chart-2400.webp?v=20261207c 2400w, /img/app/hero-chart-3200.webp?v=20261207c 3200w" sizes="(max-width: 900px) 94vw, 1080px" width="3200" height="1936" alt="Arrow AI: a patient's chart with the full app menu, a signed visit note, the problem list, medications, vitals and an abnormal lab" fetchpriority="high" decoding="async"></div>
 <div class="lz-ph">{screen_img("today", "m", "(max-width: 900px) 40vw, 250px")}</div>{cs}</div>
 </div></div></section>'''
 
 def newgrid(pg):
     from pgrid import pgrid as grid, pgroups
-    h = ('<div class="lp-head"><h2>Meet Arrow AI. <span class="mute">The one system that replaces the stack: the chart, the patient inbox, the agents and the billing on one record.</span></h2></div>')
+    h = ('<div class="lp-head"><h2>Meet Arrow AI. <span class="mute">It replaces your stack of tools with one system for the chart, the patient inbox, the AI agents and billing.</span></h2></div>')
     if pg == "cards":  # the four cards with their feature lists, now on /platform
         return f'<section class="lp lp-new lp-new-fit"><div class="frame">{pgroups(head=h)}</div></section>'
     return f'<section class="lp lp-new lp-new-grid"><div class="frame">{grid(head=h, sec="pgrid-sec lp-pgrid")}</div></section>'
@@ -607,17 +607,17 @@ def newgrid(pg):
 # "Everything in one system": the practice's six hubs sit in two calm columns around Arrow, joined to it by hairlines
 # (Dec 8, Yaniv: name each function a hub, e.g. a CFO hub for Plaid, an Owner hub; keep it clean and on one screen).
 # Hub names match the home hero tabs. Every feature listed is in the app today; icons are pgrid.I keys.
-IG = [("Clinical hub", "ehr", "scribe", "The scribe drafts the note. The clinician signs it.",
+IG = [("Clinical hub", "ehr", "scribe", "The scribe drafts the note and the clinician signs it.",
        [("Ambient scribe", "scribe"), ("E-prescribing", "erx"), ("Lab results", "labs")]),
       ("Front desk hub", "crm", "agent", "Calls answered and visits booked, nights and weekends too.",
        [("AI receptionist", "agent"), ("Online booking", "booking"), ("Texts", "sms")]),
-      ("Marketing hub", "mkt", "recall", "Recalls, reviews and the patients worth a nudge.",
+      ("Marketing hub", "mkt", "recall", "Recalls, review requests and reminders for patients who are due back.",
        [("Recall campaigns", "recall"), ("Review requests", "star"), ("Smart audiences", "waitlist")]),
-      ("Billing hub", "rcm", "claims", "Claims built from the signed note. Denials worked for you.",
+      ("Billing hub", "rcm", "claims", "Claims are built from the signed note, and denials come back with a fix drafted.",
        [("Eligibility", "elig"), ("Claims and ERAs", "claims"), ("Denial queue", "denials")]),
-      ("CFO hub", "fin", "bank", "Bank feeds, payments and cash in one place.",
+      ("CFO hub", "fin", "bank", "Bank feeds and payments, with your cash position next to them.",
        [("Plaid bank feeds", "bank"), ("Online payments", "pay"), ("Tap to Pay", "tap")]),
-      ("Owner hub", "own", "owner", "The whole practice at a glance, with answers on request.",
+      ("Owner hub", "own", "owner", "See how the practice is doing, and ask Anna about any number.",
        [("Owner view", "owner"), ("Ask Anna", "ask"), ("Booking sources", "noshow")])]
 
 def integrate():
@@ -637,8 +637,8 @@ def integrate():
     core = (f'<div class="ig-core">{icon_svg("ig-mk")}<b>Arrow</b><span>One patient record</span>'
             '<ul class="ig-rings"><li>EHR</li><li>RCM</li><li>CRM</li></ul></div>')
     return (f'<section class="ig" data-ig><div class="ig-w"><div class="ig-head">'
-            '<h2>Six hubs, <span class="mute">one record.</span></h2>'
-            '<p class="ig-sub">Each part of the practice gets its own hub in the same app. AI takes on the admin in every one of them, and clinicians keep the clinical decisions.</p></div>'
+            '<h2>The app has six hubs, <span class="mute">one for each part of the practice.</span></h2>'
+            '<p class="ig-sub">They all read and write the same patient record. AI handles the admin in each hub, and clinicians keep the clinical decisions.</p></div>'
             f'<div class="ig-stage"><ul class="ig-col ig-l" aria-label="Hubs">{left}</ul>{wires("l")}{core}{wires("r")}'
             f'<ul class="ig-col ig-r" aria-label="More hubs">{right}</ul></div>'
             f'<p class="ig-cta"><a class="fb fb-dark" href="/platform">Explore the platform{ARROW}</a></p></div></section>')

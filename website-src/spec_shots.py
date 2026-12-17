@@ -39,7 +39,7 @@ HERO = {
     "pediatrics": ("Well visits that keep parents calm", "Pediatric practice software with the Bright Futures schedule built in, VFC and private stock by lot, and after-hours parent calls answered."),
     "concierge-dpc": ("Members billed, patients kept close", "Concierge and direct primary care software with monthly memberships, direct texting, and wholesale labs and medicines at cost."),
     "urgent-care": ("Shorter waits and cleaner claims", "Urgent care software with online check-in and a live wait, codes suggested on every visit, and employer accounts for occupational medicine."),
-    "womens-health": ("Every stage on one record", "Women's health software with prenatal flowsheets, sensitive messages handled with consent, and Pap and mammogram recalls on time."),
+    "womens-health": ("Prenatal care, gynecology and screenings in one chart", "Women's health software with prenatal flowsheets, sensitive messages handled with consent, and Pap and mammogram recalls on time."),
     "geriatrics": ("Care plans kept and families informed", "Geriatrics software for care plans, CCM minutes and medication reviews, with caregivers kept up to date by text."),
     "cardiology": ("Echoes in and referrals out", "Cardiology software with echo, ECG and device data in the chart, referral status sent back to the PCP, and an anticoagulation clinic built in."),
     "dermatology": ("Lesions mapped and claims clean", "Dermatology software that charts lesions and injections on a body map, routes pathology, and codes medical and cosmetic visits correctly."),

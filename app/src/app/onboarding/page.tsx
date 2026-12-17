@@ -187,7 +187,7 @@ export default function Onboarding() {
 
         {step === 2 && (
           <div className="stack s16">
-            <div><h1>Get paid in one place</h1><p className="muted" style={{ marginTop: 6 }}>Card on file, text-to-pay, memberships and online payments flow straight into billing. No separate processor.</p></div>
+            <div><h1>Get paid in one place</h1><p className="muted" style={{ marginTop: 6 }}>Card on file, text-to-pay, memberships and online payments go straight into billing, so you don't need a separate card processor.</p></div>
             <div className={`note-${stripe?.mode === "test" ? "ok" : "warn"} small`}>
               <b>{stripe?.mode === "test" ? "Stripe test mode connected." : "Simulated payments."}</b> {stripe?.reason ?? "Checking payments…"}
             </div>
