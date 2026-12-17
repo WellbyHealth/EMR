@@ -54,7 +54,7 @@
     setup(wv,function(c,W,H,t){
       if(!rm&&prog()<0)paint();
       fc+=(tgt<0?0:tgt-fc)*.06;
-      var mid=H*.5,amp=H*.26,th=H*.038,RR=Math.min(120,W*.08),R2=RR*RR,live=mx>-1e3;
+      var mid=H*.5,amp=H*.26,th=H*.038,RR=Math.min(80,W*.06),R2=RR*RR,live=mx>-1e3;
       for(var k=0;k<P.length;k++){var p=P[k];
         var u=(p.u+t*.006*(.6+p.z*.8))%1;
         var env=.45+.55*Math.sin(Math.PI*u);
@@ -63,9 +63,9 @@
         var y=mid+a*Math.sin(6.283*(1.05*u)-t*.42+p.s*1.571)+.16*amp*Math.sin(6.283*2.3*u+t*.27+p.s)
               +p.r*th*(.5+.7*env)+p.j*.8;
         var x=u*W+Math.sin(p.ph+t*.8)*1.5;
-        // the pointer: particles inside the circle are pushed out to its edge and swirl a little, then ease back
+        // the pointer: nearby particles drift gently aside with a slight swirl, strongest at the centre, then ease back
         var ddx=0,ddy=0;
-        if(live){var vx=x-mx,vy=y-my,d2=vx*vx+vy*vy;if(d2<R2){var d=Math.sqrt(d2)||1,push=(RR-d)/RR;ddx=vx/d*push*RR*.9-vy/d*push*18;ddy=vy/d*push*RR*.9+vx/d*push*18;}}
+        if(live){var vx=x-mx,vy=y-my,d2=vx*vx+vy*vy;if(d2<R2){var d=Math.sqrt(d2)||1,q=1-d/RR,push=q*q*q*26;ddx=vx/d*push-vy/d*push*.35;ddy=vy/d*push+vx/d*push*.35;}}
         p.dx+=(ddx-p.dx)*.12;p.dy+=(ddy-p.dy)*.12;x+=p.dx;y+=p.dy;
         var edge=Math.min(1,u*9,(1-u)*9);
         var al=(.5+.45*f)*edge*(.65+.35*p.z),cl=COL[p.s];

@@ -316,35 +316,35 @@
 
 /* Dec 17: the calm hero (one line, a particle wave, the three groups on a progress line) above the scroll-into-the-film
    window, and the particle loop in the EMR section. particles.js draws both canvases. */
-.xh{max-width:1280px}
-.xh .xh-h1{font-size:clamp(32px,3.6vw,56px);line-height:1.06;letter-spacing:-.035em}
+.xh{max-width:1120px}
+.xh .xh-h1{font-size:clamp(28px,2.7vw,42px);line-height:1.06;letter-spacing:-.035em}
 @media (min-width:901px){.xh .xh-h1{white-space:nowrap}}
-.xh-w{position:relative;height:clamp(130px,15vw,220px);margin:clamp(16px,2.4vw,32px) -24px 0;
+.xh-w{position:relative;height:clamp(84px,8vw,128px);margin:clamp(10px,1.4vw,18px) -24px 0;
 -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 7%,#000 93%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 7%,#000 93%,transparent 100%)}
 .xh-w canvas{display:block;width:100%;height:100%}
-.xh-c{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));list-style:none;margin:clamp(12px,1.8vw,24px) auto 0;padding:0;max-width:1200px}
+.xh-c{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));list-style:none;margin:clamp(8px,1.2vw,16px) auto 0;padding:0;max-width:1000px}
 .xh-c::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:#D9DFEE}
-.xh-c li{position:relative;padding-top:18px}
+.xh-c li{position:relative;padding-top:12px}
 .xh-c li::before{content:"";position:absolute;left:0;right:0;top:-1px;height:3px;border-radius:2px;background:#3E5BD8;transform:scaleX(var(--f,0));transform-origin:left center}
 .xh-c a{display:block;min-height:44px;padding:6px 14px 8px;border-radius:14px;color:inherit;text-decoration:none;transition:background .2s}
 .xh-c a:hover{background:rgba(62,91,216,.05)}
 .xh-c a:focus-visible{outline:2px solid #3E5BD8;outline-offset:2px}
-.xh-c b{display:inline-flex;align-items:center;gap:8px;font-size:clamp(21px,2vw,28px);font-weight:600;letter-spacing:-.02em;color:#1A2035;transition:color .3s}
-.xh-c b .ar{display:inline-block!important;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
+.xh-c b{display:inline-flex;align-items:center;gap:8px;font-size:clamp(17px,1.35vw,20px);font-weight:600;letter-spacing:-.02em;color:#1A2035;transition:color .3s}
+.xh-c b .ar{display:inline-block!important;width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
 .xh-c a:hover b .ar{transform:translateX(3px)}
 .xh-c li.on b{color:#3E5BD8}
-.xh-c span{display:block;max-width:250px;margin:6px auto 0;font-size:16px;line-height:1.45;color:#5E6478;text-wrap:pretty}
+.xh-c span{display:block;max-width:220px;margin:4px auto 0;font-size:14px;line-height:1.45;color:#5E6478;text-wrap:pretty}
 @media (max-width:1000px) and (min-width:701px){.xh-c{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:18px}}
 @media (max-width:700px){
-.xh .xh-h1{font-size:clamp(30px,8.4vw,38px)}
-.xh-w{height:104px;margin-top:10px}
+.xh .xh-h1{font-size:clamp(26px,7.4vw,32px)}
+.xh-w{height:76px;margin-top:8px}
 .xh-c{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:14px;margin-top:6px}
 .xh-c::before{display:none}
 .xh-c li{padding-top:12px;border-top:1px solid #D9DFEE}
 .xh-c a{padding:4px 6px 6px}
-.xh-c b{font-size:18px;gap:4px}
+.xh-c b{font-size:16px;gap:4px}
 .xh-c b .ar{width:14px;height:14px}
-.xh-c span{margin-top:3px;font-size:13.5px;line-height:1.4}
+.xh-c span{margin-top:3px;font-size:13px;line-height:1.4}
 }
 
 @media (prefers-reduced-motion:reduce){.xh-c li::before{display:none}.xh-c li.on b{color:#1A2035}.xh-c li::before,.xh-c b,.xh-c b .ar{transition:none!important}}
