@@ -368,6 +368,27 @@ Arrow for orthodontic and pediatric dental groups: an AI front desk that knows o
 
 ---
 
+## AI medical scribe built into your EHR
+
+URL: https://runonarrow.com/ai-scribe
+
+Arrow's ambient AI medical scribe drafts the note in your template while you talk, suggests codes and queues orders for you to sign. Built into the EHR, included in $249 per clinician a month.
+
+
+**What is an ambient AI scribe?** An ambient scribe listens to the visit, with the patient's consent, and drafts a structured note in your template. In Arrow it also suggests codes and queues orders, and the clinician reviews and signs everything.
+
+**Does the scribe file anything on its own?** No. The draft note, the codes and the orders all wait for the clinician. Nothing is filed, ordered or sent until you accept it and sign.
+
+**Can I use my own templates?** Yes. Arrow comes with templates for each specialty, and you can edit them or build your own. The scribe writes into whichever template the visit uses.
+
+**Which note formats does it write?** SOAP, APSO, annual physical, procedure, phone, telehealth, BIRP and DAP for therapy, and SBAR for handoffs. Switch formats on the draft and the content moves into the new sections.
+
+**Do I need a separate EHR?** No. The scribe is part of Arrow's EHR, so the signed note is already on the chart and the codes are already on the claim. If you're switching, our team moves your data for free.
+
+**What does it cost?** The scribe is included in Arrow's $249 per clinician a month, with no per-note or per-visit fees.
+
+---
+
 ## Primary care EHR and practice software
 
 URL: https://runonarrow.com/specialties/primary-care

@@ -539,12 +539,13 @@ def page_body(screen, land, ctaband):
 <p class="sx-eye"><a href="/platform">Platform</a><span>/</span><a href="/platform/crm">Patient CRM</a><span>/</span>AI receptionist</p>
 <h1 class="sx-h1">An AI receptionist that books the visit before the caller hangs up.</h1>
 <p class="sx-sub">Anna, Arrow's voice agent, answers your practice line around the clock, books and moves visits on your live schedule, explains a bill from the payer's ERA, sends urgent symptoms to nursing and files every call in the inbox.</p>
-<p class="sx-btns"><a class="lbtn" href="/demo">Book a demo{ARROW}</a><a class="sx-ghost" href="#calls">Hear a sample call</a></p></div>
+<p class="sx-btns"><a class="lbtn" href="/demo">Book a demo{ARROW}</a><a class="sx-ghost" href="#calls">Hear a sample call</a></p>{__import__("adlp").proof(("Answers on your own practice number", "Books into your live schedule", "Speaks more than 90 languages"))}</div>
 <div class="sx-stage sx-photo">{land("bluff", eager=True)}{screen("calls", "(max-width: 900px) 94vw, 1100px", "win")}</div>
 </section>
 {strip("Sample calls", "Listen to eleven calls Anna answered", "after the office had closed.", ("See pricing", "/pricing"), pick=RX_PICK)}
 <section class="sx-sec rx-sec"><div class="sx-head"><h2>What it does</h2><p>Everything here is in the Arrow app today, on your own phone line.</p></div>
 <div class="rx-grid">{feats}</div></section>
+{__import__("adlp").cta_row("Hear Anna answer a call for your practice", "In a 30-minute walkthrough we set Anna up with your hours and visit types, call her, and watch the visit land on the schedule.", "receptionist_after_features")}
 {langs.section()}
 <section class="sx-sec sx-faq"><h2>AI receptionist questions</h2><div class="faq">{faq_html}</div></section>
 {ctaband("Hear Anna answer your practice line.", art="platform")}''')
