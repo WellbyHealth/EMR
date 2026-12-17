@@ -26,7 +26,7 @@ DEMO_URL = "/tour"  # Dec 17: the surgery center video and click-through demo (t
 # ------------------------------------------------------------------ hero (homeparts.platform_hero, for surgery)
 HERO_FOR = "The AI operating system for surgical practices and surgery centers"
 HERO_H1 = "Focus on the surgery,<br class=\"pt-br\"> and let Arrow handle the rest"
-HERO_SUB = "Arrow works inside the EMR you already use. It answers the phones, gets each case ready, drafts the op note, checks the coding and follows the claim until it is paid."
+HERO_SUB = "Arrow works inside the EMR you already use and does your billing. It answers the phones, gets each case ready, drafts the op note, checks the coding and follows every claim until it is paid."
 HERO_TRUST = ["HIPAA compliant", "Works inside your EMR", "Every surgical specialty"]
 
 
