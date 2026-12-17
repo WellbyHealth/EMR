@@ -29,8 +29,8 @@ def booker(p="bk", inline=False):
 <div class="bk-bar"><div class="bk-logo">{word_svg("bk-wm")}<span class="sr">Arrow</span></div>
 <h2 class="bk-h" id="{p}-title" tabindex="-1">Book a demo</h2>
 <p class="bk-sub" id="{p}-desc"><span>{CLOCK}30 min</span><span>{VIDEO}Google Meet</span><span class="bk-tzw">{GLOBE}<span data-bk-tz>Your local time</span></span></p>{close}</div>
-<div class="bk-calwrap"><div class="bk-load" data-bk-load aria-hidden="true"><span class="bk-spin"></span>Loading open times\u2026</div><iframe data-bk-cal data-src="{CAL_EMBED}" title="Open demo times, by Google Calendar" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
-<p class="bk-calalt">Pick a time, then add your name and email. Calendar not loading? <a href="{CAL_LINK}" target="_blank" rel="noopener">Open it in a new tab</a>.</p>
+<div class="bk-calwrap"><div class="bkn" data-bk-native hidden></div><div class="bk-load" data-bk-load aria-hidden="true"><span class="bk-spin"></span>Loading open times\u2026</div><iframe data-bk-cal data-src="{CAL_EMBED}" title="Open demo times, by Google Calendar" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+<p class="bk-calalt" data-bk-alt>Pick a time, then add your name and email. Calendar not loading? <a href="{CAL_LINK}" target="_blank" rel="noopener">Open it in a new tab</a>.</p>
 </div>'''
 
 def book_modal():
