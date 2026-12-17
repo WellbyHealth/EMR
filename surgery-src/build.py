@@ -239,7 +239,7 @@ def buyers():
 # and a worry about what happens when automation breaks. Unbuilt parts carry a Coming tag.
 CENTERS = [
     ("j-claim", "Arrow does your billing.", "Arrow replaces the outside billing company, so no share of collections goes to a vendor working from offshore queues. It codes each case from the signed note, builds the facility and professional claims, and works every denial. Your staff still see every claim and can step in on any of them.", ""),
-    ("j-surgery", "Your surgeons answer a text, not a login.", "Many surgeons who operate at a center are independent, and nobody can make them learn a new portal. The payer-aware scribe checks each dictated op note against the patient's plan and texts the surgeon a short question when something is missing. The answer goes into the note in SIS or HST Pathways.", "Coming"),
+    ("j-surgery", "Your surgeons answer a text, not a login.", "Many surgeons who operate at a center are independent, and nobody can make them learn a new portal. The payer-aware scribe checks each dictated op note against the patient's plan and texts the surgeon a short question when something is missing. The answer goes into the note in SIS or HST Pathways.", ""),
     ("i-denial-240", "A denial pattern is caught at the third denial, not the fifth month.", "Denials are grouped by payer, code and reason as they come in. When the same one repeats, Arrow flags the pattern and the upcoming cases with that payer and code, so the fix reaches scheduling before the next claim goes out. Every denied claim is worked at least every 30 days, and a payer policy change updates the checks for every case after it.", ""),
     ("j-booked", "The procedure changed in the room.", "When the signed op note doesn't match what was authorized, such as an added level or an open repair instead of an arthroscopic one, Arrow flags it the same day and drafts the auth update while the payer still accepts it.", ""),
     ("j-auth", "Prior auths are built from the referral.", "When a referral comes in, Arrow lists what this patient's plan needs for the auth, requests the missing labs or imaging and tracks the request until the payer answers. Calls to payers on your behalf, including the time on hold, are coming.", ""),
@@ -375,14 +375,15 @@ def specialties():
 START = [
     ("Show us a normal week", "We look at how calls, cases, auths and claims move through your practice or center today, and where they get stuck."),
     ("We connect your systems", "We sign a BAA and connect Arrow to your EMR and surgery center software. Your data stays where it is."),
+    ("We take over the billing", "If an outside company does your billing today, we plan the handoff with you so no claim or denial is dropped while it moves to Arrow."),
     ("We set it up with your team", "Call scripts, intake forms, preference cards, payer rules and payout contracts are set up with the people who use them."),
-    ("Start with one piece", "Most groups start with the phones, case readiness or billing at one location, and add the rest once it's working."),
+    ("Start with one piece", "You can start with the billing, the phones or case readiness at one location, and add the rest once it's working."),
 ]
 
 def start():
     steps = "".join(f'<li><span class="sg-n">{i + 1}</span><h3>{E(t)}</h3><p>{E(d)}</p></li>' for i, (t, d) in enumerate(START))
     return f'''<section class="sg" id="start"><div class="sg-w"><div class="sg-h"><p class="sg-eye">Getting started</p><h2>You can start without switching systems or moving your data. <span>We do most of the setup work ourselves.</span></h2></div>
-<ol class="sg-steps sg-steps-4">{steps}</ol><p class="sg-cta"><a class="fb fb-blue" href="/demo">Book a demo{ARROW}</a></p></div></section>'''
+<ol class="sg-steps sg-steps-4 sg-steps-5">{steps}</ol><p class="sg-cta"><a class="fb fb-blue" href="/demo">Book a demo{ARROW}</a></p></div></section>'''
 
 
 SECURITY = ["We sign a BAA with every practice and surgery center before any patient data is shared",
@@ -459,7 +460,7 @@ FAQ = [
         ("Does Arrow handle prior auths?", "Arrow catches each case that needs a prior auth when it is booked, drafts the request from the chart and tracks it until the payer answers. If the procedure changes, such as a second level, the auth is flagged while the payer still accepts an update."),
     ]),
     ("Op notes and documentation", [
-        ("Does Arrow write op notes?", "Arrow drafts the op note from the preference card and the case record: procedure, implants, findings and codes. The surgeon confirms each item and signs, and the signed note is written back to your EMR. The payer-aware scribe, coming soon, also checks the note against the patient's plan and texts the surgeon when something the payer needs is missing. Op notes drafted live while Arrow listens in the OR are coming too."),
+        ("Does Arrow write op notes?", "Arrow drafts the op note from the preference card and the case record: procedure, implants, findings and codes. The surgeon confirms each item and signs, and the signed note is written back to your EMR. The payer-aware scribe also checks the note against the patient's plan and texts the surgeon when something the payer needs is missing. Op notes drafted live while Arrow listens in the OR are coming too."),
         ("Does Arrow write clinic notes too?", "Yes. In clinic, the note drafts from the conversation in the room, with the exam, imaging and plan, and the surgeon reviews and signs it."),
         ("Who is responsible for what goes in the note?", "The surgeon. Arrow drafts and checks, and nothing is filed or billed until the surgeon signs."),
     ]),
@@ -476,7 +477,7 @@ FAQ = [
     ]),
     ("Surgery centers", [
         ("Our billing is outsourced today. Can Arrow replace that company?", "Yes. Arrow takes over the billing from the outside company, so no share of collections goes to a vendor. Denial patterns are flagged at the third denial instead of months later, every denied claim is worked at least every 30 days, and your billing manager sees each one, its reason and how long since it was last worked."),
-        ("Do our surgeons have to use Arrow?", "No. Arrow works from the op notes and schedule already in your center's software, so independent surgeons don't need a login. The payer-aware scribe, coming soon, texts the surgeon a short question when the op note leaves out something the patient's plan requires, and the answer goes into the note in your EMR."),
+        ("Do our surgeons have to use Arrow?", "No. Arrow works from the op notes and schedule already in your center's software, so independent surgeons don't need a login. The payer-aware scribe texts the surgeon a short question when the op note leaves out something the patient's plan requires, and the answer goes into the note in your EMR."),
         ("We run more than one center. Does Arrow handle that?", "Yes. Case boards, claims and the owner view can be filtered by location, so you see each center on its own and all of them together."),
         ("Can we start a new center on Arrow?", "Yes. If you're opening a new center, you can run it on the Arrow EHR from the first case instead of setting up separate systems for scheduling, charting and billing."),
         ("Does Arrow replace our ASC's software?", "No. Arrow works inside SIS, HST Pathways or Provation. Your staff keep the system they use, and Arrow takes on the billing, case readiness, auths and the follow-up calls."),
@@ -520,7 +521,7 @@ def V(path):
     return hashlib.md5(open(os.path.join(OUT, path.lstrip("/")), "rb").read()).hexdigest()[:8]
 
 def header():
-    links = "".join(f'<a href="{u}">{t}</a>' for t, u in (("Your EMR", "#emr"), ("Practices", "#practices"), ("Surgery centers", "#centers"), ("Platform", "#platform"), ("Questions", "#faq")))
+    links = "".join(f'<a href="{u}">{t}</a>' for t, u in (("Your EMR", "/#emr"), ("Scribe", "/#scribe"), ("Practices", "/#practices"), ("Surgery centers", "/#centers"), ("Tour", "/tour"), ("Questions", "/#faq")))
     return f'''<header class="hdr sg-hdr"><div class="wrap">
 <a class="logo" href="/" aria-label="Arrow for Surgery home">{logo_html()}<span class="sg-for">for Surgery</span></a>
 <nav class="nav" aria-label="Main">{links}</nav>
@@ -529,21 +530,21 @@ def header():
 
 def footer():
     return f'''<footer class="ftr sg-ftr"><div class="wrap">
-<div class="stack"><a class="logo" href="/" aria-label="Arrow for Surgery home">{logo_html()}</a><p class="ftr-tag">Arrow for Surgery is the AI operating system for surgical practices and ASCs, and it works inside the EMR you already use.</p></div>
+<div class="stack"><a class="logo" href="/" aria-label="Arrow for Surgery home">{logo_html()}</a><p class="ftr-tag">Arrow for Surgery is the AI operating system for surgical practices and ASCs. It works inside the EMR you already use and does your billing.</p></div>
 <div><h2 class="fh">Arrow</h2><ul><li><a href="/demo">Book a demo</a></li><li><a href="{MAIN_URL}">Arrow for every specialty</a></li><li><a href="{MAIN_URL}/security">Security and HIPAA</a></li><li><a href="{MAIN_URL}/company">About and contact</a></li></ul></div>
 <div class="legal"><span>© 2026 Arrow. Product screens show sample data. <a href="{MAIN_URL}/privacy">Privacy</a>&ensp;<a href="{MAIN_URL}/terms">Terms</a></span><span>HIPAA compliant, with a BAA for every practice</span></div>
 </div></footer>'''
 
 TITLE = "Arrow for Surgery | The AI operating system for surgical practices and ASCs, inside your EMR"
 DESC = ("Arrow is the AI operating system for surgical practices and surgery centers in any specialty. It works inside the EMR "
-        "you already use and handles the phones, case readiness, op notes, coding, claims, IDR and physician payouts.")
+        "you already use, does the billing in place of an outside billing company, and handles the phones, case readiness, op notes, IDR and physician payouts.")
 
 def head(title, desc, path):
     css = "".join(f'<link rel="stylesheet" href="/assets/{c}?v={V("assets/" + c)}">' for c in ("tokens.css", "site.css", "system.css", "book.css", "mobile.css", "surgery.css"))
     # Dec 17, mobile pass: the film's poster is the largest thing on the home page's first screen, so it is fetched early,
     # the 960 px cut on phones and the full one elsewhere (homeparts.film picks the same one).
     if path == "/":
-        pv = f"/img/video/surgery-tour-poster{{}}.webp?v={SURG_FILM_V}"
+        pv = f"/img/video/{hpg.HERO_FILM}-poster{{}}.webp?v={hpg.HERO_FILM_V}"  # the hero film's poster (homepage.py)
         css += (f'<link rel="preload" as="image" href="{pv.format("-960")}" media="(max-width: 699px)" fetchpriority="high">'
                 f'<link rel="preload" as="image" href="{pv.format("")}" media="(min-width: 700px)">')
     return f'''<!DOCTYPE html><html lang="en"><head>{GTAG}<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><script>/Mac|iPhone|iPad|iPod/.test(navigator.platform)||(document.documentElement.classList.add('nf'),document.documentElement.style.setProperty('--apl','Inter'))</script>
@@ -554,12 +555,37 @@ def head(title, desc, path):
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@300..700&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300..700&display=swap" rel="stylesheet"></noscript>
 {css}<link rel="icon" href="/assets/arrow-icon.ico?v=a2" sizes="48x48"><link rel="icon" href="/assets/arrow-icon.svg?v=a2" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/arrow-touch-icon.png?v=a4" sizes="180x180"></head>'''
 
+SPECIALTIES = ["Orthopedics", "Spine", "Neurosurgery", "ENT", "Plastic surgery", "Podiatry", "Ophthalmology", "GI and endoscopy",
+               "General surgery", "Urology", "Pain management", "Gynecologic surgery", "Oral and maxillofacial surgery", "Multi-specialty surgery center", "Something else"]
+BOOK_JS = [('placeholder="Lakeside Dermatology, or lakesidederm.com"', 'placeholder="Midtown Orthopedics, or midtownortho.com"'),
+           ('<span>Practice name or website</span>', '<span>Practice or surgery center</span>'),
+           ('placeholder="Your EMR and billing, like Epic, athenahealth"', 'placeholder="Your EMR and ASC software, like ModMed or SIS"')]
+
+def surgery_form(h):
+    """The demo request form, in surgical terms: surgical specialties, surgeons instead of clinicians, EMR and ASC software."""
+    opts = '<option value="">Choose one</option>' + "".join(f'<option>{E(x)}</option>' for x in SPECIALTIES)
+    h = re.sub(r'(<select[^>]*name="specialty"[^>]*>).*?(</select>)', lambda m: m.group(1) + opts + m.group(2), h, flags=re.S)
+    for old, new in (("Practice name or website", "Practice or surgery center"), (">Clinicians <", ">Surgeons <"),
+                     ('placeholder="EHR and billing, e.g. athenahealth, Kareo"', 'placeholder="Your EMR and ASC software, e.g. ModMed, SIS"')):
+        h = h.replace(old, new)
+    return h
+
 def modal():
     # Demo requests go to the same /api/lead as the main site, marked as coming from the surgery site.
     m = book_modal()
     m = m.replace('<form class="bk-form" novalidate>', '<form class="bk-form" novalidate><input type="hidden" name="site" value="surgery">', 1)
     m = m.replace("A live look at Arrow, set up around how your practice runs.", "A live look at Arrow, set up around your practice or surgery center.")
     m = m.replace('href="/try"', f'href="{MAIN_URL}/try"')
+    # Dec 17 (Yaniv): the left panel spoke to the main site's EHR switch. On the surgery site Arrow plugs into the EMR the
+    # practice already uses and does the billing, so there is no data migration to promise.
+    m = surgery_form(m)
+    for old, new in (("See your practice run on Arrow", "See Arrow work inside your EMR"),
+                     ("A live walkthrough on your own workflows", "A walkthrough on cases like yours, in the EMR you already use"),
+                     ("Your data migrated for you, free", "How Arrow does your billing, from the signed op note to the payment"),
+                     ("Live on your date, with training for every role", "No new login for your surgeons or your staff"),
+                     ("add a few details about your practice.", "add a few details about your practice or surgery center.")):
+        assert old in m, old
+        m = m.replace(old, new)
     return m
 
 def scripts():
@@ -605,11 +631,11 @@ def tour_page():
 def demo():
     """No-JavaScript fallback for the dialog, which every /demo link opens: the dialog's form, open on the page."""
     body = (f'<section class="sg"><div class="sg-w sg-h"><h1 class="sg-h1">See Arrow on your own cases.</h1>'
-            f'<p>Tell us about your practice or surgery center. We\'ll send a 30-minute video call invite.</p>'
+            f'<p>Tell us about your practice or surgery center. We\'ll send a 30-minute video call invite, and on the call we\'ll show Arrow working inside the EMR you use and doing your billing, with no new login for your surgeons.</p>'
             f'<p><a class="fb fb-blue" href="/demo" data-bk-open>Open the form{ARROW}</a></p>'
             f'<p>Or email <a href="mailto:team@runonarrow.com">team@runonarrow.com</a>.</p>'
             # the plain form works without JavaScript, for people and for AI agents booking for someone
-            f'<h2 class="h4" style="margin-top:28px">Or request a time with this short form</h2>' + request_form(site="surgery", p="sq")
+            f'<h2 class="h4" style="margin-top:28px">Or request a time with this short form</h2>' + surgery_form(request_form(site="surgery", p="sq"))
             + '<ul class="sg-tiles" aria-hidden="true">' + "".join(f'<li><img src="/img/surgery/j-{t}.webp?v={ART_V}" width="56" height="56" alt=""></li>' for t in ("referral", "consult", "auth", "booked", "daybefore", "surgery", "claim", "payout")) + '</ul></div></section>')
     return (head("Book a demo | Arrow for Surgery", DESC, "/demo") + '<body class="sg-site">' + header() + f'<main id="content">{body}</main>' + footer()
             + scripts() + modal() + "</body></html>")
@@ -651,6 +677,11 @@ def main():
     os.makedirs(OUT, exist_ok=True)
     shutil.copytree(os.path.join(MAIN, "assets"), os.path.join(OUT, "assets"))
     shutil.copy2(os.path.join(HERE, "surgery.css"), os.path.join(OUT, "assets", "surgery.css"))
+    bj = os.path.join(OUT, "assets", "book.js"); b = open(bj).read()  # the booking details step, in surgical terms
+    for old, new in BOOK_JS:
+        assert old in b, old
+        b = b.replace(old, new)
+    open(bj, "w").write(b)
     for f in ("tour.css", "tour.js"):
         shutil.copy2(os.path.join(HERE, f), os.path.join(OUT, "assets", f))
     # the surgery center film and its call audio (tour.py); made by film_tour.cjs and kept in surgery-src/media/
