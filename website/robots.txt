@@ -1,5 +1,6 @@
 User-agent: *
 Allow: /
+Allow: /api/lead
 Disallow: /api/
 
 User-agent: GPTBot
@@ -22,6 +23,7 @@ User-agent: MistralAI-User
 User-agent: CCBot
 User-agent: cohere-ai
 Allow: /
+Allow: /api/lead
 Disallow: /api/
 
 Sitemap: https://runonarrow.com/sitemap.xml
