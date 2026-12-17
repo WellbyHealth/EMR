@@ -141,11 +141,12 @@ OLD = [("Answering service", "After-hours calls and messages"), ("Fax and referr
        ("Case prep spreadsheet", "Clearances and H&Ps chased by hand"), ("Coding audits", "Op notes checked after the claim is out"),
        ("Billing company", "A share of collections, often 4 to 10%"), ("IDR consultant", "Deadlines counted from each EOB"),
        ("Payout spreadsheet", "Surgeon pay worked out at month end"), ("Patient texting tool", "Reminders and balances")]
-NEW = ["Anna answers the phones and calls patients the day before and after surgery",
+NEW = ["Arrow does the billing in place of the billing company, and denials are worked every 30 days",
+       "Anna answers the phones and calls patients the day before and after surgery",
        "Referral faxes are read and filed on the chart in your EMR",
        "Op notes are drafted from the preference card and the case, and the surgeon signs",
        "Auths are caught at booking and every case's missing pieces show up days ahead",
-       "Each op note is checked against the codes before the facility and professional claims go out",
+       "Each op note is checked against the codes and the patient's plan before the claims go out",
        "Out-of-network lines are tracked through IDR, and surgeon pay is split from what was collected"]
 
 
@@ -298,3 +299,38 @@ def walk():
             'function go(i,f){t.forEach(function(b,j){var on=j===i;b.setAttribute("aria-selected",on);b.tabIndex=on?0:-1;p[j].hidden=!on});if(f){t[i].focus();}'
             't[i].scrollIntoView({block:"nearest",inline:"center",behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})}'
             't.forEach(function(b,i){b.addEventListener("click",function(){go(i)});b.addEventListener("keydown",function(e){var k=e.key==="ArrowRight"?1:e.key==="ArrowLeft"?-1:0;if(k){e.preventDefault();go((i+k+t.length)%t.length,1)}})})})();</script>')
+
+
+# ------------------------------------------------------------------ the payer-aware scribe
+# Dec 17, Yaniv: the interactive scribe with real-time, per-patient payer intelligence is the centerpiece, and Arrow is
+# the biller. From the Dec 16 Gramercy call: independent surgeons won't take a new login, denials come from changing payer
+# policy, thin op notes and procedures that changed in the room. So the questions go to the surgeon by text, and the
+# answers are written into the note in the center's EMR. SCRIBE_TAG marks it Coming until it is live for customers.
+SCRIBE_TAG = "Coming"
+SCRIBE_STEPS = [
+    ("Arrow reads this patient's own policy", "Before the case, Arrow pulls what this patient's plan requires for this procedure: the auth, the documentation the payer's medical policy asks for, and the codes it covers."),
+    ("It checks the op note as soon as it is dictated", "Arrow reads the note against that policy and the auth. It finds the gaps that cause denials, like a missing measurement or a step done in the room that the auth doesn't cover."),
+    ("The surgeon answers a text", "Each gap becomes one short question sent to the surgeon's phone. There is no app or login, and most questions take a word to answer."),
+    ("The claim goes out clean", "The answers are added to the note in your EMR for the surgeon to sign, the auth is updated if the procedure changed, and the claim goes out with what the payer needs."),
+]
+SCRIBE_POLICY = [("Auth on file", "UnitedHealthcare · 27447-RT", "Matches", "ok"),
+                 ("Conservative care, 12 weeks", "PT and injection notes on the chart", "Found", "ok"),
+                 ("BMI in the operative note", "Required by this plan's knee policy", "Missing", "wait"),
+                 ("Lateral release", "Mentioned in the note, not on the auth", "Ask", "wait")]
+SCRIBE_TEXTS = [("a", "Dr. Shah, UnitedHealthcare needs Dana Ruiz's BMI in today's op note for the knee replacement. What was it?"),
+                ("p", "34.2"),
+                ("a", "Thanks. The note also mentions a lateral release. Was one done? Reply YES or NO."),
+                ("p", "Yes"),
+                ("a", "Both are added to the op note in SIS for you to sign, and the auth update is drafted. The claim is ready.")]
+
+
+def scribe():
+    tag = f' <span class="sg-tag">{E(SCRIBE_TAG)}</span>' if SCRIBE_TAG else ""
+    steps = "".join(f'<li><span class="sg-n">{i + 1}</span><div><h3>{E(h)}</h3><p>{E(p)}</p></div></li>' for i, (h, p) in enumerate(SCRIBE_STEPS))
+    texts = "".join(f'<li class="ps-{w}" style="--d:{k * 0.9:.1f}s">{E(t)}</li>' for k, (w, t) in enumerate(SCRIBE_TEXTS))
+    return f'''<section class="sg ps" id="scribe"><div class="sg-w"><div class="sg-h"><p class="sg-eye">The payer-aware scribe{tag}</p><h2>Arrow knows what each patient's plan needs before the claim goes out. <span>When the op note leaves something out, the surgeon answers a text, and the claim goes out clean.</span></h2></div>
+<div class="ps-g"><ol class="ps-steps">{steps}</ol>
+<div class="ps-ui" aria-label="Payer-aware scribe, sample data"><div class="oc-ui"><div class="oc-hd"><p class="oc-k">Dana Ruiz · right total knee · after the case</p><b>What this plan needs</b></div>{_rows(SCRIBE_POLICY)}</div>
+<div class="ps-ph"><p class="ps-from">Text from Arrow · Dr. Shah</p><ul class="ps-msgs">{texts}</ul></div></div></div>
+<p class="sg-fine">Sample patient and data. Arrow does the billing for your practice or center, in place of an outside billing company, and nothing is billed that the signed note doesn't support.</p></div></section>
+<script>(function(){{var s=document.getElementById("scribe");if(!s||!("IntersectionObserver" in window))return;s.classList.add("ps-wait");new IntersectionObserver(function(e,o){{if(e[0].isIntersecting){{s.classList.remove("ps-wait");s.classList.add("ps-go");o.disconnect()}}}},{{threshold:.4}}).observe(s.querySelector(".ps-ph"))}})();</script>'''

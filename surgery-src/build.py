@@ -238,12 +238,12 @@ def buyers():
 # denied accounts not worked on a steady 30-day cycle, prior auths done by phone, procedures that change in the room,
 # and a worry about what happens when automation breaks. Unbuilt parts carry a Coming tag.
 CENTERS = [
-    ("j-surgery", "Your surgeons don't need another login.", "Many surgeons who operate at a center are independent, and nobody can make them learn a new portal. Arrow works from the op note they already dictate and the schedule in SIS or HST Pathways. Short questions sent to the surgeon's phone right after the case, when the note leaves out something the claim needs, are coming.", ""),
-    ("j-claim", "Your billing company keeps the billing.", "If an outside company works your claims, Arrow sits beside them instead of replacing them. Your billing manager sees each denied claim, its reason and how many days since anyone worked it, so a 60-day-old denial shows up today instead of in next month's report.", "Coming"),
-    ("i-denial-240", "Denial patterns are caught after a few denials, not a few months.", "Denials are grouped by payer, code and reason as they come in. When the same one repeats, Arrow flags the pattern and the upcoming cases with that payer and code, so the fix reaches scheduling before the next claim goes out.", ""),
-    ("j-booked", "The procedure changed in the room.", "When the signed op note doesn't match what was authorized, such as an added level or an open repair instead of an arthroscopic one, Arrow flags it the same day, while the payer still accepts an update to the auth.", ""),
-    ("j-auth", "Prior auths are drafted and tracked for you.", "Arrow catches each case that needs an auth when it is booked, drafts the request from the chart and tracks it until the payer answers. Calls to payers on your behalf, including the time on hold, are coming.", ""),
-    ("j-daybefore", "Your team can see and take over anything Arrow does.", "Every task sits in a queue your staff can open, so someone always knows where a case or a claim stands. Mail that arrives on paper, escalated calls and anything else that needs a person still go to a person.", ""),
+    ("j-claim", "Arrow does your billing.", "Arrow replaces the outside billing company, so no share of collections goes to a vendor working from offshore queues. It codes each case from the signed note, builds the facility and professional claims, and works every denial. Your staff still see every claim and can step in on any of them.", ""),
+    ("j-surgery", "Your surgeons answer a text, not a login.", "Many surgeons who operate at a center are independent, and nobody can make them learn a new portal. The payer-aware scribe checks each dictated op note against the patient's plan and texts the surgeon a short question when something is missing. The answer goes into the note in SIS or HST Pathways.", "Coming"),
+    ("i-denial-240", "A denial pattern is caught at the third denial, not the fifth month.", "Denials are grouped by payer, code and reason as they come in. When the same one repeats, Arrow flags the pattern and the upcoming cases with that payer and code, so the fix reaches scheduling before the next claim goes out. Every denied claim is worked at least every 30 days, and a payer policy change updates the checks for every case after it.", ""),
+    ("j-booked", "The procedure changed in the room.", "When the signed op note doesn't match what was authorized, such as an added level or an open repair instead of an arthroscopic one, Arrow flags it the same day and drafts the auth update while the payer still accepts it.", ""),
+    ("j-auth", "Prior auths are built from the referral.", "When a referral comes in, Arrow lists what this patient's plan needs for the auth, requests the missing labs or imaging and tracks the request until the payer answers. Calls to payers on your behalf, including the time on hold, are coming.", ""),
+    ("j-daybefore", "A person is there when something needs one.", "Escalated calls, paper mail and anything else that needs a human go to a person on our billing team, and every task sits in a queue your staff can open. If your EMR vendor ever shuts out outside software, your claims, payer rules and denial history are still in Arrow.", ""),
 ]
 
 def centers():
@@ -252,7 +252,7 @@ def centers():
         src = f"/img/surgery/{ico}.webp?v={ART_V}"
         badge = f'<span class="sg-tag">{E(tag)}</span>' if tag else ""
         cards += f'<li><img class="sg-tile" src="{src}" width="56" height="56" alt="" loading="lazy" decoding="async"><h3>{E(t)}{badge}</h3><p>{E(d)}</p></li>'
-    return f'''<section class="sg" id="centers"><div class="sg-w"><div class="sg-h"><p class="sg-eye">Surgery centers</p><h2>Arrow is built for a center where most surgeons don't work for you. <span>They don't get a new login, and your billing company keeps doing the billing.</span></h2></div>
+    return f'''<section class="sg" id="centers"><div class="sg-w"><div class="sg-h"><p class="sg-eye">Surgery centers</p><h2>Arrow does the billing for your center, and your surgeons never need a login. <span>It is built for a center where most surgeons don't work for you.</span></h2></div>
 <ul class="sg-ctr">{cards}</ul>
 <p class="sg-fine">Running more than one center? Case boards, claims and the owner view can be filtered by location, so each site's cases, collections and margin are shown on their own and together.</p>
 <p class="sg-cta"><a class="fb fb-blue" href="/demo">See it with your center's cases{ARROW}</a></p></div></section>'''
@@ -304,7 +304,7 @@ def stack():
                   f'<b>{E(b)}</b><span>{E(s)}</span></button><div class="stk-p" id="stk-p{i}"{"" if on else " hidden"}><p>{E(p)}</p></div></div>')
         shots += f'<div class="stk-s{" on" if on else ""}" data-i="{i}" aria-hidden="{"false" if on else "true"}">{win(f, a)}</div>'
     return (f'<section class="stk stk-home stk-scroll" id="platform"><div class="stk-w" data-stack><div class="stk-l"><h2>Case scheduling, billing and surgeon pay in the same system</h2>'
-            f'<p class="stk-lead">Most groups split these across three systems, a billing company and a spreadsheet. In Arrow they all work from the same case, so nobody types it in twice and no payment gets lost between systems.</p>'
+            f'<p class="stk-lead">Most groups split these across three systems, an outside billing company and a spreadsheet. In Arrow they all work from the same case, so nobody types it in twice and no payment gets lost between systems.</p>'
             f'<div class="stk-list">{items}</div></div><div class="stk-r"><div class="stk-stage">{shots}</div></div></div></section>')
 
 
@@ -406,14 +406,14 @@ def full_ehr():
 # are not built yet, so every card says Coming. Grouped like the case: before, in the OR, after, and the business.
 NEXT = [
     ("Before surgery", "Global period tracking", "Each surgery starts its 10 or 90 day global period, so follow-ups inside it are flagged before a claim goes out."),
-    ("In the OR", "Real-time op notes, coded to payer policy", "Arrow listens during the case, drafts the op note as it happens and codes it against each payer's current policy, so the surgeon only reviews and signs."),
+    ("In the OR", "Op notes drafted live in the OR", "Arrow listens during the case and drafts the op note as it happens, so the surgeon only reviews and signs."),
     ("After surgery", "Recovery and outcomes", "Patient-reported outcomes and recovery check-ins by text, linked back to the procedure that started them."),
     ("The business", "Surgeon scorecards", "Case time, cost per case, complications and readmissions by surgeon and procedure, side by side."),
     ("The business", "Underpayment reports", "What each payer pays per CPT code, tracked over time, with short payments gathered into one report per payer."),
 ]
 
 def coming():
-    ico = {"Global period tracking": "r-global", "Real-time op notes, coded to payer policy": "r-opnote", "Recovery and outcomes": "r-recovery",
+    ico = {"Global period tracking": "r-global", "Op notes drafted live in the OR": "r-opnote", "Recovery and outcomes": "r-recovery",
            "Surgeon scorecards": "r-scorecard", "Underpayment reports": "i-underpay"}
     cards = "".join(f'<article class="sg-c">{icon(ico[t]) if t in ico else ""}<h3>{E(t)}</h3><p>{E(d)}</p></article>' for k, t, d in NEXT)
     return f'''<section class="sg" id="next"><div class="sg-w"><div class="sg-h"><h2>These surgery features are still in development. <span>Tell us on your demo which one matters most.</span></h2></div>
@@ -459,13 +459,13 @@ FAQ = [
         ("Does Arrow handle prior auths?", "Arrow catches each case that needs a prior auth when it is booked, drafts the request from the chart and tracks it until the payer answers. If the procedure changes, such as a second level, the auth is flagged while the payer still accepts an update."),
     ]),
     ("Op notes and documentation", [
-        ("Does Arrow write op notes?", "Arrow drafts the op note from the preference card and the case record: procedure, implants, findings and codes. The surgeon confirms each item and signs, and the signed note is written back to your EMR. Op notes drafted live while Arrow listens in the OR are coming."),
+        ("Does Arrow write op notes?", "Arrow drafts the op note from the preference card and the case record: procedure, implants, findings and codes. The surgeon confirms each item and signs, and the signed note is written back to your EMR. The payer-aware scribe, coming soon, also checks the note against the patient's plan and texts the surgeon when something the payer needs is missing. Op notes drafted live while Arrow listens in the OR are coming too."),
         ("Does Arrow write clinic notes too?", "Yes. In clinic, the note drafts from the conversation in the room, with the exam, imaging and plan, and the surgeon reviews and signs it."),
         ("Who is responsible for what goes in the note?", "The surgeon. Arrow drafts and checks, and nothing is filed or billed until the surgeon signs."),
     ]),
     ("Billing, coding and denials", [
-        ("Does Arrow do our billing?", "Yes. AI codes each case from the signed note, builds the facility and professional claims, works denials with the fix drafted, and tracks IDR cases. Your team reviews the work instead of keying it in."),
-        ("We have our own billers. Is this for us?", "Yes. Arrow is built for practices that run their own billing team. The checks, queues and drafted fixes do the repetitive work, and your billers make the calls. If you'd rather hand claims off, our billing team can work them for you."),
+        ("Does Arrow do our billing?", "Yes. Arrow is your billing team. It codes each case from the signed note, builds the facility and professional claims, works every denial at least every 30 days and tracks IDR cases. Your staff can see every claim and step in on any of them."),
+        ("We have our own billers. Is this for us?", "Yes. Arrow does the billing either way. If you keep billers on staff, they oversee the queues and make the judgment calls while Arrow does the repetitive work. If you'd rather hand it all off, our billing team works the claims for you."),
         ("How does Arrow reduce denials?", "Each claim is checked before it goes out: the auth, eligibility, the specificity of each diagnosis code, modifiers and the payer's rules. When a denial still comes back, it is sorted by reason with the note and claim side by side, and the correction or appeal is drafted for your biller."),
         ("Does Arrow check our coding?", "Yes. Arrow reads each signed op note against the codes billed and the patient's plan, and flags codes the note supports but the claim left out, notes that won't support a billed line, auth mismatches and charges priced under the area. The surgeon confirms every change, and nothing is billed that the note doesn't support."),
         ("Does Arrow track global periods?", "Global period tracking is coming. Each surgery will start its 10 or 90 day period, and follow-up visits inside it will be flagged before a claim goes out."),
@@ -475,11 +475,12 @@ FAQ = [
         ("Are claims submitted electronically today?", "Claims are built and checked in Arrow today. The clearinghouse connection that submits them and posts remittances is in progress, and we'll walk you through its status on the demo."),
     ]),
     ("Surgery centers", [
-        ("Our billing is outsourced. Is Arrow still for us?", "Yes. Arrow sits beside your billing company instead of replacing it. Case readiness, auths and the coding check happen before the claim reaches them, so they get cleaner claims. A view for your billing manager of each denied claim, its reason and how long since it was worked is coming."),
-        ("Do our surgeons have to use Arrow?", "No. Arrow works from the op notes and schedule already in your center's software, so independent surgeons don't need a login. Short post-op questions sent to the surgeon's phone, when the note leaves out something the claim needs, are coming."),
+        ("Our billing is outsourced today. Can Arrow replace that company?", "Yes. Arrow takes over the billing from the outside company, so no share of collections goes to a vendor. Denial patterns are flagged at the third denial instead of months later, every denied claim is worked at least every 30 days, and your billing manager sees each one, its reason and how long since it was last worked."),
+        ("Do our surgeons have to use Arrow?", "No. Arrow works from the op notes and schedule already in your center's software, so independent surgeons don't need a login. The payer-aware scribe, coming soon, texts the surgeon a short question when the op note leaves out something the patient's plan requires, and the answer goes into the note in your EMR."),
         ("We run more than one center. Does Arrow handle that?", "Yes. Case boards, claims and the owner view can be filtered by location, so you see each center on its own and all of them together."),
         ("Can we start a new center on Arrow?", "Yes. If you're opening a new center, you can run it on the Arrow EHR from the first case instead of setting up separate systems for scheduling, charting and billing."),
-        ("Does Arrow replace our ASC's software?", "No. Arrow works alongside SIS, HST Pathways or Provation. Your staff keep the system they use, and Arrow takes on case readiness, auths, the facility claim and the follow-up calls."),
+        ("Does Arrow replace our ASC's software?", "No. Arrow works inside SIS, HST Pathways or Provation. Your staff keep the system they use, and Arrow takes on the billing, case readiness, auths and the follow-up calls."),
+        ("What if our EMR vendor blocks outside software?", "Your claims, payer rules, denial history and work queues live in Arrow, so the billing keeps going. If you ever decide to leave the EMR, Arrow has its own EHR and we move your charts over at no cost."),
         ("How is the facility claim different from the professional claim?", "The facility claim covers the center's part of the case: the room, nursing, recovery, supplies and implants. The surgeon and anesthesia bill their professional claims separately. Arrow builds both from the same signed note and keeps them apart."),
         ("How does Arrow handle implants and supplies?", "Preference cards, the implant log and supply costs sit on the case, so implants reach the facility claim and cost per case is known the day of surgery."),
         ("How does Arrow know a case is ready?", "Arrow keeps a work queue sorted by day of surgery and urgency. For every case it shows what this procedure, payer and facility require, what is still outstanding, and when to follow up, so a missing H&P, consent, clearance or auth turns up days before surgery."),
@@ -575,7 +576,7 @@ def home():
     # Dec 17, Yaniv: the main home page's parts, adapted (homepage.py): hero and platform tour, the case, billing and pay
     # stack, the feature grid, sample calls, the old way, one case start to finish. Then the surgery-specific depth.
     body = (f'<link rel="stylesheet" href="/assets/home.css?v={V("assets/home.css")}">'
-            + hpg.hero(MODULES, shot, IMG) + emr() + stack() + hpg.grid() + call() + hpg.oldway() + hpg.walk()
+            + hpg.hero(MODULES, shot, IMG) + emr() + hpg.scribe() + stack() + hpg.grid() + call() + hpg.oldway() + hpg.walk()
             + specialties() + buyers() + centers() + leaks() + coordination() + coding() + idr() + payouts()
             + start() + security() + full_ehr() + coming() + faq() + close()
             + f'<script src="/assets/home.js?v={V("assets/home.js")}" defer></script>')
