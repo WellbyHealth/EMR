@@ -149,7 +149,7 @@
     setup(wv,function(c,W,H,t){
       if(!rm&&prog()<0)paint();
       fc+=(tgt<0?0:tgt-fc)*.06;
-      var mid=H*.5,amp=H*.26,th=H*.038,RR=Math.min(80,W*.06),R2=RR*RR,live=mx>-1e3;
+      var mid=H*.5,amp=H*.26,th=H*.038,RR=Math.max(60,Math.min(H*.42,W*.12)),R2=RR*RR,live=mx>-1e3;
       for(var k=0;k<P.length;k++){var p=P[k];
         var u=(p.u+t*.006*(.6+p.z*.8))%1;
         var env=.45+.55*Math.sin(Math.PI*u);
@@ -158,9 +158,9 @@
         var y=mid+a*Math.sin(6.283*(1.05*u)-t*.42+p.s*1.571)+.16*amp*Math.sin(6.283*2.3*u+t*.27+p.s)
               +p.r*th*(.5+.7*env)+p.j*.8;
         var x=u*W+Math.sin(p.ph+t*.8)*1.5;
-        // the pointer: nearby particles drift gently aside with a slight swirl, strongest at the centre, then ease back
+        // the pointer: its reach and push scale with the wave's height (Dec 17, Yaniv: "proportional to the size of the animation"); nearby particles drift gently aside with a slight swirl, strongest at the centre, then ease back
         var ddx=0,ddy=0;
-        if(live){var vx=x-mx,vy=y-my,d2=vx*vx+vy*vy;if(d2<R2){var d=Math.sqrt(d2)||1,q=1-d/RR,push=q*q*q*26;ddx=vx/d*push-vy/d*push*.35;ddy=vy/d*push+vx/d*push*.35;}}
+        if(live){var vx=x-mx,vy=y-my,d2=vx*vx+vy*vy;if(d2<R2){var d=Math.sqrt(d2)||1,q=1-d/RR,push=q*q*RR*.42;ddx=vx/d*push-vy/d*push*.35;ddy=vy/d*push+vx/d*push*.35;}}
         p.dx+=(ddx-p.dx)*.12;p.dy+=(ddy-p.dy)*.12;x+=p.dx;y+=p.dy;
         var edge=Math.min(1,u*9,(1-u)*9);
         var al=(.64+.36*f)*edge*(.65+.35*p.z),cl=COL[p.s];
