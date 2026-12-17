@@ -9,8 +9,8 @@ center already has: case readiness the day before, Anna's pre-op call, the op no
 the owner view, and how Arrow reads from and writes back to the EMR.
 
 The same page is the demo and the film's source. /tour plays each scene on the page, waiting at the highlighted button.
-/tour?film plays the whole timeline on one 16:9 stage, with a cursor pressing each button, and is filmed by
-stepping window.__seek(t) (see surgery-src/film_tour.cjs). Every animation is a function of the scene's own time, so a
+/tour?film plays the scenes on one 16:9 stage on the film's shorter timeline (FILM), with a cursor pressing each button,
+and is filmed by stepping window.__seek(t) (see surgery-src/film_tour.cjs). Every animation is a function of the scene's own time, so a
 frame at a given time always looks the same.
 
 Voices (ElevenLabs): narrator Courtney (Friendly & Conversational, the voice of Arrow's other films), Anna is DeeDee,
@@ -19,24 +19,38 @@ and Maria is Eryn (trained on a real conversation). All levels normalized to -16
 import html, json, os
 
 E = html.escape
-FILM_V = "20261217a"
+FILM_V = "20261217b"
 
-# global start of each scene in the film, and each scene's length (the next start, or the end)
-STARTS = {"title": 0.0, "board": 2.6, "call": 28.6, "note": 77.7, "claim": 96.0, "denial": 107.6, "owner": 116.2, "emr": 126.6, "end": 140.4}
-FILM_END = 148.5
+# each scene's start on the demo's own timeline (one long day) and the end of the last scene. Every scene below is
+# written against these times, and the demo plays each scene from 0 to its length.
+STARTS = {"board": 2.6, "call": 28.6, "note": 77.7, "claim": 96.0, "denial": 107.6, "owner": 116.2, "emr": 126.6, "end": 140.4}
+DEMO_END = 148.5
 
-# narration (global start, text) for the film's captions and the demo's side panel
+# Dec 17, Yaniv: "the video is a bit long, can we make the whole thing no longer than 70 seconds?" The film plays the
+# same scenes faster. Each scene has a film start and a few (film seconds into the scene, scene time) keyframes, and the
+# frames between them are interpolated, so the film skips ahead or speeds up without changing the demo.
+FILM = {
+    "board": (0.0, [(0, 1.4), (11.5, 20.0)]),
+    "call": (11.5, [(0, 20.1), (26.5, 46.6)]),       # starts at Anna's long answer; the call's first lines are on screen
+    "note": (38.0, [(0, 0), (1.8, 12.0), (2.6, 13.2), (4.0, 16.3), (5.4, 18.0)]),
+    "claim": (43.4, [(0, 0), (3.6, 9.4), (5.2, 11.2)]),
+    "denial": (48.6, [(0, 0), (4.6, 7.7), (5.8, 8.6)]),
+    "owner": (54.4, [(0, 0), (3.8, 7.2)]),
+    "emr": (58.2, [(0, 0), (5.6, 11.5)]),
+    "end": (63.8, [(0, 0), (5.2, 5.2)]),
+}
+FILM_END = 69.0
+
+# the film's narration (start, end, text), timed to the recorded lines
 NARR = [
-    (2.8, 10.91, "It's Tuesday afternoon at Crestline Surgery Center. Arrow reads tomorrow's schedule from the center's EMR, and checks every case for what it still needs."),
-    (11.4, 28.06, "Nineteen cases are ready, and three aren't. One is missing a cardiac clearance, one has a prior auth that's still pending, and one has an H&P that's more than 30 days old. Arrow is already following up on all three, so your team finds out today, instead of at six tomorrow morning."),
-    (29.0, 35.0, "That evening, a patient calls with a question about her surgery. Anna, Arrow's receptionist, picks up."),
-    (73.2, 77.01, "Maria's ride home is on her chart now, and her case moves to ready."),
-    (78.2, 91.14, "The next morning, after Maria's knee scope, Dr. Hale dictates a few sentences on his phone. Arrow drafts the op note from his preference card, and asks about the one thing he left out: whether he treated one meniscus or both."),
-    (92.4, 106.91, "He answers, signs, and the note goes back into the EMR. Because both were treated, Arrow codes the case as 29880, not 29881, and checks the facility claim against the payer's rules before your biller ever sees it."),
-    (108.0, 115.43, "When a payer denies a claim anyway, Arrow reads the reason, finds the missing piece in the chart, and drafts the appeal for your team to send."),
-    (116.6, 125.94, "And as the owner, you see the whole center in one place: this week's cases, the ones that were fixed ahead of time, and what each payer and each surgeon has collected."),
-    (127.0, 139.75, "Arrow works inside SIS, HST Pathways, Provation, and the EMRs your surgeons already use, so your staff keep the system they know. Most centers start with one piece, like case readiness or the phones."),
-    (140.9, 145.76, "See it on your own cases. Book a demo at surgery.runonarrow.com."),
+    (0.3, 10.43, "Arrow works inside the EMR your surgery center already uses. The afternoon before, it checks every case on tomorrow's schedule, and it's already fixing the three that aren't ready."),
+    (11.8, 14.63, "That evening, Anna takes a patient's pre-op call."),
+    (38.3, 42.8, "After surgery, Arrow drafts the op note and asks the surgeon what's missing."),
+    (43.1, 47.43, "Then it codes the claim from the signed note, and checks it before your biller sees it."),
+    (48.8, 53.3, "If a payer denies a claim, Arrow finds the fix in the chart and drafts the appeal."),
+    (54.6, 57.14, "And you see the whole center in one place."),
+    (58.4, 63.7, "Arrow works with SIS, HST, Provation, and your surgeons' EMRs."),
+    (63.8, 66.92, "Book a demo at surgery.runonarrow.com."),
 ]
 # the call, in the order it plays (speaker, global start, length in seconds, text). Times are where each line sits in
 # audio/tour/call.mp3 plus the call's start (CALL_AT).
@@ -52,7 +66,7 @@ CALL = [
     ("p", 70.55, 2.11, "Perfect. Thank you so much."),
 ]
 
-# the demo's side panel, one entry per scene that the demo shows (the film's title card is film only)
+# the demo's side panel, one entry per scene
 STEPS = [
     ("board", "The day before", "Arrow checks tomorrow's cases", "Arrow reads tomorrow's schedule from the center's EMR and checks every case for its clearance, prior auth, H&P, consents and pre-op call. Three cases aren't ready, and Arrow is already following up on each one, so your team finds out the afternoon before and not at 6 a.m.", "See what Arrow is doing"),
     ("call", "The evening before", "Anna answers a patient's pre-op call", "Maria calls at 7 p.m. to ask when to arrive. Anna, Arrow's receptionist, checks who she is, reads the center's own pre-op instructions, confirms her ride home and texts her the address. Her case moves to ready, and the call is saved to her chart in the EMR.", "Play the call"),
@@ -88,12 +102,6 @@ def toast(t, text, cls=""):
 
 
 # ------------------------------------------------------------------ scenes
-def s_title():
-    return ('<div class="tv-card"><p class="tv-eye" data-t="0.2">Arrow for Surgery</p>'
-            '<h2 data-t="0.5">A day at a surgery center, with Arrow working inside the EMR it already has</h2>'
-            '<p class="tv-fine" data-t="1.0">Crestline Surgery Center is a sample center. Every patient, surgeon and number is sample data.</p></div>')
-
-
 BOARD = [
     ("7:00", "OR 1", "Daniel R.", "Lumbar microdiscectomy", "Dr. Osei", "Aetna", "ok", "Ready", None),
     ("7:30", "OR 2", "Maria L.", "Right knee arthroscopy", "Dr. Hale", "UnitedHealthcare", "wait", "Pre-op call not done", None),
@@ -259,10 +267,11 @@ def s_emr():
 def s_end():
     return ('<div class="tv-card tv-end"><p class="tv-eye" data-t="0.2">Arrow for Surgery</p><h2 data-t="0.5">See it on your own cases.</h2>'
             '<p data-t="1.0">Arrow works inside the EMR your surgery center already uses.</p>'
-            f'<p data-t="1.5"><a class="tv-book" href="/demo">Book a demo{ARR}</a></p><p class="tv-url" data-t="1.9">surgery.runonarrow.com</p></div>'), []
+            f'<p data-t="1.5"><a class="tv-book" href="/demo">Book a demo{ARR}</a></p><p class="tv-url" data-t="1.9">surgery.runonarrow.com</p>'
+            '<p class="tv-fine" data-t="2.3">Crestline Surgery Center is a sample center. Every patient, surgeon and number is sample data.</p></div>'), []
 
 
-SCENES = [("title", s_title), ("board", s_board), ("call", s_call), ("note", s_note), ("claim", s_claim), ("denial", s_denial), ("owner", s_owner), ("emr", s_emr), ("end", s_end)]
+SCENES = [("board", s_board), ("call", s_call), ("note", s_note), ("claim", s_claim), ("denial", s_denial), ("owner", s_owner), ("emr", s_emr), ("end", s_end)]
 
 
 def stage():
@@ -271,22 +280,33 @@ def stage():
     for i, (k, fn) in enumerate(SCENES):
         r = fn()
         body, gates = (r, []) if isinstance(r, str) else r
-        dur = (STARTS[keys[i + 1]] if i + 1 < len(keys) else FILM_END) - STARTS[k]
-        out += (f'<section class="ts ts-{k}" data-s="{k}" data-start="{STARTS[k]}" data-dur="{round(dur, 2)}" data-gates="{",".join(str(g) for g in gates)}"'
-                f'{" aria-hidden=true" if k == "title" else ""}>{body}</section>')
+        dur = (STARTS[keys[i + 1]] if i + 1 < len(keys) else DEMO_END) - STARTS[k]
+        out += (f'<section class="ts ts-{k}" data-s="{k}" data-start="{STARTS[k]}" data-dur="{round(dur, 2)}" data-gates="{",".join(str(g) for g in gates)}">{body}</section>')
     return f'<div class="tv" data-tv>{out}<div class="tv-cur" aria-hidden="true"></div><p class="tv-cap" aria-hidden="true"></p></div>'
 
 
 def data_js():
     caps = [[a, b, t] for a, b, t in NARR]
-    return json.dumps({"caps": caps, "callAt": CALL_AT, "end": FILM_END})
+    film = [dict(k=k, start=st, keys=[list(x) for x in ks]) for k, (st, ks) in FILM.items()]
+    return json.dumps({"caps": caps, "callAt": CALL_AT, "end": FILM_END, "film": film})
+
+
+def film_call():
+    """The call lines the film plays, at film times: the ones after the film's call scene starts."""
+    st, ks = FILM["call"]
+    out = []
+    for w, g0, d, t in CALL:
+        loc = g0 - STARTS["call"]
+        if loc >= ks[0][1]:
+            out.append((w, round(st + loc - ks[0][1], 2), d, t))
+    return out
 
 
 def page(head, header, footer, scripts, modal, ARROW):
     steps = "".join(f'<li><button type="button" data-go="{k}"><span>{i + 1}</span>{E(t)}</button></li>' for i, (k, _, t, _, _) in enumerate(STEPS))
     hero = (f'<section class="tr-hero"><div class="tr-w"><p class="sg-eye">Arrow for Surgery</p>'
             f'<h1>Watch Arrow run a day at a surgery center, inside the EMR the center already uses.</h1>'
-            f'<p class="tr-lead">One sample surgery center, from the afternoon before a full day in four ORs to the claim and the owner\'s numbers. The center keeps SIS, and Arrow does the work around it. Watch the two-and-a-half-minute video, or click through it yourself below.</p>'
+            f'<p class="tr-lead">One sample surgery center, from the afternoon before a full day in four ORs to the claim and the owner\'s numbers. The center keeps SIS, and Arrow does the work around it. Watch the video, which runs just over a minute, or click through it yourself below.</p>'
             f'<p class="tr-btns"><a class="fb fb-blue" href="#film" data-play-film>Play the video{ARROW}</a><a class="fb fb-white" href="#try">Try the demo{ARROW}</a></p></div></section>')
     film = (f'<section class="tr-film" id="film"><div class="tr-w"><div class="tr-v"><video controls playsinline preload="none" width="1920" height="1080" '
             f'poster="/img/video/surgery-asc-poster.webp?v={FILM_V}" aria-label="Arrow for Surgery: a day at a surgery center, with Arrow working inside the center\'s EMR. Narrated, with captions.">'
@@ -314,6 +334,6 @@ def vtt():
     """Captions for the video: the narration and the call."""
     def ts(x):
         return f"{int(x // 3600):02d}:{int(x % 3600 // 60):02d}:{x % 60:06.3f}"
-    cues = [(a, b, t) for a, b, t in NARR] + [(g, g + d, ("Anna: " if w == "a" else "Maria: ") + t) for w, g, d, t in CALL]
+    cues = [(a, b, t) for a, b, t in NARR] + [(g, g + d, ("Anna: " if w == "a" else "Maria: ") + t) for w, g, d, t in film_call()]
     cues.sort()
     return "WEBVTT\n\n" + "\n".join(f"{ts(a)} --> {ts(b)}\n{t}\n" for a, b, t in cues)

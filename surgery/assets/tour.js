@@ -46,29 +46,50 @@
 
   // ------------------------------------------------------------ film: window.__seek(t) draws the frame at film time t
   if (film) {
-    var lastPos = null;
+    // T.film: each scene's film start and (film seconds into the scene, scene time) keyframes (FILM in tour.py)
+    var F = T.film.map(function (f) {
+      var sc = S.filter(function (s) { return s.k === f.k; })[0], ks = f.keys;
+      return { sc: sc, start: f.start, ks: ks, end: f.start + ks[ks.length - 1][0] };
+    });
+    function lerp(ks, x, a, b) {  // maps column a to column b through the keyframes, clamped at both ends
+      if (x <= ks[0][a]) return ks[0][b];
+      for (var i = 1; i < ks.length; i++) if (x <= ks[i][a]) {
+        var p = (x - ks[i - 1][a]) / (ks[i][a] - ks[i - 1][a]);
+        return ks[i - 1][b] + p * (ks[i][b] - ks[i - 1][b]);
+      }
+      return ks[ks.length - 1][b];
+    }
+    // every gate the film reaches, at film time, with the cursor's lead-in shortened when two come close together
+    var G = [];
+    F.forEach(function (f) {
+      f.sc.gates.forEach(function (gt, i) {
+        if (gt < f.ks[0][1] || !f.sc.btns[i]) return;  // the film starts this scene after the gate
+        G.push({ at: f.start + lerp(f.ks, gt, 1, 0), b: f.sc.btns[i] });
+      });
+    });
+    G.forEach(function (x, j) { x.pre = j ? Math.min(1.4, x.at - G[j - 1].at - .5) : 1.4; });
     window.__dur = T.end;
     window.__seek = function (g) {
-      S.forEach(function (sc, i) {
-        var next = S[i + 1], vis = g >= sc.start && (!next || g < next.start + .5);
-        sc.el.style.opacity = vis ? (i === 0 ? 1 : ease((g - sc.start) / .5)).toFixed(3) : 0;
-        sc.el.style.zIndex = i;
-        sc.el.style.visibility = vis ? 'visible' : 'hidden';
-        if (vis) draw(sc, g - sc.start);
+      S.forEach(function (sc) { sc.el.style.visibility = 'hidden'; sc.el.style.opacity = 0; });
+      F.forEach(function (f, i) {
+        var vis = g >= f.start && g < f.end + .5;
+        if (!vis) return;
+        f.sc.el.style.opacity = (i === 0 ? 1 : ease((g - f.start) / .5)).toFixed(3);
+        f.sc.el.style.zIndex = i;
+        f.sc.el.style.visibility = 'visible';
+        draw(f.sc, lerp(f.ks, g - f.start, 0, 1));
       });
       // the cursor moves to each gate's button and presses it
       var show = 0, x = 0, y = 0, ck = 0;
-      S.forEach(function (sc) {
-        sc.gates.forEach(function (gt, i) {
-          var at = sc.start + gt, b = sc.btns[i];
-          if (!b || g < at - 1.4 || g > at + .7) return;
-          var r = b.getBoundingClientRect(), tr = tv.getBoundingClientRect();
-          var bx = r.left - tr.left + r.width * .55, by = r.top - tr.top + r.height * .6;
-          var p = ease((g - (at - 1.3)) / 1.05);
-          x = bx + (1 - p) * 140; y = by + (1 - p) * 110;
-          show = Math.min(ease((g - (at - 1.4)) / .25), 1 - ease((g - (at + .45)) / .25));
-          ck = g >= at && g < at + .45 ? (g - at) / .45 : 0;
-        });
+      G.forEach(function (q) {
+        var at = q.at, pre = q.pre;
+        if (g < at - pre || g > at + .7) return;
+        var r = q.b.getBoundingClientRect(), tr = tv.getBoundingClientRect();
+        var bx = r.left - tr.left + r.width * .55, by = r.top - tr.top + r.height * .6;
+        var p = ease((g - (at - pre + .1)) / (pre - .35));
+        x = bx + (1 - p) * 140; y = by + (1 - p) * 110;
+        show = Math.min(ease((g - (at - pre)) / .25), 1 - ease((g - (at + .45)) / .25));
+        ck = g >= at && g < at + .45 ? (g - at) / .45 : 0;
       });
       cur.style.opacity = show.toFixed(3);
       cur.style.transform = 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px)';
