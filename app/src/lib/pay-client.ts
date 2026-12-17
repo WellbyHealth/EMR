@@ -1,3 +1,5 @@
+import posthog from "posthog-js";
+
 export interface StripeStatus { mode: "test" | "off"; reason: string; takeRate: number; takeFixed: number }
 
 export async function stripeStatus(): Promise<StripeStatus> {
@@ -14,7 +16,7 @@ export async function startCheckout(body: { patientId: string; payer: string; em
   try {
     const r = await fetch("/api/stripe/checkout", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
     const j = (await r.json()) as { ok: boolean; url?: string; reason?: string };
-    if (j.ok && j.url) { window.location.assign(j.url); return null; }
+    if (j.ok && j.url) { posthog.capture("patient_payment_checkout_started", { amount: body.amount }); window.location.assign(j.url); return null; }
     return j.reason ?? "Checkout couldn't start.";
   } catch (e) {
     return e instanceof Error ? e.message : "Checkout couldn't start.";
