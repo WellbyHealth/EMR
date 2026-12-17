@@ -544,7 +544,7 @@ def head(title, desc, path):
     # Dec 17, mobile pass: the film's poster is the largest thing on the home page's first screen, so it is fetched early,
     # the 960 px cut on phones and the full one elsewhere (homeparts.film picks the same one).
     if path == "/":
-        pv = f"/img/video/surgery-tour-poster{{}}.webp?v={SURG_FILM_V}"
+        pv = f"/img/video/{hpg.HERO_FILM}-poster{{}}.webp?v={hpg.HERO_FILM_V}"  # the hero film's poster (homepage.py)
         css += (f'<link rel="preload" as="image" href="{pv.format("-960")}" media="(max-width: 699px)" fetchpriority="high">'
                 f'<link rel="preload" as="image" href="{pv.format("")}" media="(min-width: 700px)">')
     return f'''<!DOCTYPE html><html lang="en"><head>{GTAG}<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><script>/Mac|iPhone|iPad|iPod/.test(navigator.platform)||(document.documentElement.classList.add('nf'),document.documentElement.style.setProperty('--apl','Inter'))</script>

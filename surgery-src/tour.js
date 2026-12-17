@@ -108,12 +108,16 @@
   var steps = T.steps, idx = 0, t = 0, last = 0, playing = false, sc = null, clicked = [], audio = null, visible = false;
   var side = document.querySelector('.tr-side');
   var stepBtns = [].slice.call(side.querySelectorAll('[data-go]'));
-  var kick = side.querySelector('.tr-k'), h3 = side.querySelector('.tr-txt h3'), para = side.querySelector('.tr-p'), hint = side.querySelector('.tr-hint');
+  var kick = side.querySelector('.tr-k'), h3 = side.querySelector('.tr-txt h3'), para = side.querySelector('.tr-p'), hint = side.querySelector('.tr-hint'), hintFor = null;
+  // the hint names the button the demo is waiting on, and pressing the hint presses it (on a phone that button can be
+  // a scroll away)
+  function setHint(b) { hintFor = b; hint.hidden = !b; hint.textContent = b ? 'Press \u201c' + b.textContent.trim() + '\u201d to continue' : ''; }
+  hint.addEventListener('click', function () { if (hintFor) hintFor.click(); });
   var prev = side.querySelector('[data-prev]'), next = side.querySelector('[data-next]'), replay = side.querySelector('[data-replay]');
   var callAt = null;
 
   function stop() { if (audio) { audio.pause(); audio = null; } }
-  function show(i) {
+  function show(i, user) {
     stop();
     idx = Math.max(0, Math.min(steps.length - 1, i));
     var st = steps[idx];
@@ -122,8 +126,13 @@
     t = 0; clicked = sc.gates.map(function () { return false; });
     callAt = sc.k === 'call' ? T.callAt - sc.start : null;
     kick.textContent = (idx + 1) + ' of ' + steps.length + ' \u00b7 ' + st.kick;
-    h3.textContent = st.title; para.textContent = st.text; hint.textContent = '';
+    h3.textContent = st.title; para.textContent = st.text; setHint(null);
     stepBtns.forEach(function (b, j) { if (j === idx) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); });
+    // on a phone the strip of steps scrolls sideways, and the step's text sits above the stage: keep both in view
+    var cb = stepBtns[idx], strip = cb.closest('.tr-steps');
+    if (strip.scrollWidth > strip.clientWidth) strip.scrollTo({ left: strip.scrollLeft + cb.getBoundingClientRect().left - strip.getBoundingClientRect().left - 20, behavior: 'smooth' });
+    if (user && side.getBoundingClientRect().width === 0 && side.querySelector('.tr-txt').getBoundingClientRect().top < 80)
+      side.querySelector('.tr-txt').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
     prev.disabled = idx === 0; next.disabled = idx === steps.length - 1; next.classList.remove('ready');
     draw(sc, 0);
     playing = true; last = performance.now();
@@ -139,12 +148,12 @@
       if (g >= 0 && nt >= sc.gates[g]) {
         nt = sc.gates[g];
         var b = sc.btns[g];
-        if (b && !b.classList.contains('wait')) { b.classList.add('wait'); hint.textContent = 'Press \u201c' + b.textContent.trim() + '\u201d to continue.'; }
+        if (b && !b.classList.contains('wait')) { b.classList.add('wait'); setHint(b); }
       }
       if (audio && !audio.paused && callAt != null) nt = Math.max(nt, callAt + audio.currentTime);
       t = Math.min(nt, sc.dur);
       draw(sc, t);
-      if (t >= sc.dur - .01) { playing = false; if (idx < steps.length - 1) { next.classList.add('ready'); hint.textContent = ''; } }
+      if (t >= sc.dur - .01) { playing = false; if (idx < steps.length - 1) { next.classList.add('ready'); setHint(null); } }
     }
     requestAnimationFrame(tick);
   }
@@ -156,18 +165,24 @@
     e.preventDefault();
     for (var j = 0; j <= i; j++) clicked[j] = true;
     t = Math.max(t, sc.gates[i]);
-    b.classList.remove('wait'); hint.textContent = '';
+    b.classList.remove('wait'); setHint(null);
     if (sc.k === 'call') {
       audio = new Audio('/audio/tour/call.mp3?v=' + (T.v || 1));
       audio.play().catch(function () { audio = null; });
     }
     playing = true;
   });
-  stepBtns.forEach(function (b, j) { b.addEventListener('click', function () { show(j); }); });
-  prev.addEventListener('click', function () { show(idx - 1); });
-  next.addEventListener('click', function () { show(idx + 1); });
-  replay.addEventListener('click', function () { show(idx); });
-  if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { visible = es[0].isIntersecting; if (!visible) stop(); }, { threshold: .3 }).observe(tv);
+  stepBtns.forEach(function (b, j) { b.addEventListener('click', function () { show(j, true); }); });
+  prev.addEventListener('click', function () { show(idx - 1, true); });
+  next.addEventListener('click', function () { show(idx + 1, true); });
+  replay.addEventListener('click', function () { show(idx, true); });
+  // plays while enough of the stage is on screen. On a phone the stage is taller than the screen, so a share of the
+  // stage (30%) is never reached and the demo would sit still; a third of the screen counts too.
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (es) {
+    var e = es[0];
+    visible = e.isIntersecting && (e.intersectionRatio >= .3 || e.intersectionRect.height >= innerHeight / 3);
+    if (!visible) stop();
+  }, { threshold: [0, .05, .1, .15, .2, .25, .3, .4, .5] }).observe(tv);
   else visible = true;
   var pf = document.querySelector('[data-play-film]');
   if (pf) pf.addEventListener('click', function () { var v = document.querySelector('#film video'); if (v) setTimeout(function () { v.play().catch(function () {}); }, 400); });
