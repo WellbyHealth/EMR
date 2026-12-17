@@ -518,8 +518,8 @@ def faq(groups_=None, title="Questions"):
 
 def close():
     src = lambda w: lp.close_src(lp.CLOSE_ART, w)
-    return f'''<section class="lp lp-close"><div class="frame"><h2>Book a demo and we'll show you where your practice or surgery center is losing money.</h2>
-<p class="lc-btns"><a class="fb fb-dark" href="/demo">Book a demo{ARROW}</a></p></div>
+    return f'''<section class="lp lp-close"><div class="frame"><h2>See Arrow on your own cases.</h2>
+<p class="lc-btns"><a class="fb fb-dark" href="/demo">Book a demo{ARROW}</a><a class="fb lc-tour" href="/tour">Watch the tour</a></p></div>
 <div class="lc-art" aria-hidden="true"><img src="{src(1200)}" srcset="{src(1200)} 1200w, {src(2400)} 2400w, {src(3168)} 3168w" sizes="100vw" width="3168" height="1344" alt="" loading="lazy" decoding="async"></div></section>'''
 
 
@@ -535,7 +535,7 @@ def V(path):
 def header():
     # Dec 17, Yaniv: a Products menu with Front office, Visit and Back office, and a page for each product (products.py)
     links = ('<button type="button" data-mega="m-prod" aria-expanded="false" aria-controls="m-prod">Products</button>'
-             + "".join(f'<a href="{u}">{t}</a>' for t, u in (("Surgery centers", "/#centers"), ("Your EMR", "/#emr"), ("Tour", "/tour"), ("Questions", "/#faq"))))
+             + "".join(f'<a href="{u}">{t}</a>' for t, u in (("How it works", "/#emr"), ("Tour", "/tour"), ("Questions", "/#faq"))))
     return f'''<header class="hdr sg-hdr"><div class="wrap">
 <a class="logo" href="/" aria-label="Arrow for Surgery home">{logo_html()}<span class="sg-for">for Surgery</span></a>
 <nav class="nav" aria-label="Main">{links}</nav>
@@ -617,18 +617,39 @@ def write(path, html_):
     html_ = re.sub(r'href="(/(?!assets/|img/|' + LOCAL + r'|#|")[^"]*)"', lambda m: f'href="{MAIN_URL}{m.group(1)}"', html_)
     open(fp, "w").write(html_)
 
-HOME_H1 = "Arrow runs the front office, the visit and the billing for surgery, inside your EMR."
-HOME_P = ("Arrow answers your phones, turns each referral into a case that is authorized and ready for surgery, checks every op note "
-          "against the patient's plan and does your billing in place of an outside billing company. It all happens inside the EMR "
-          "you already use, so your staff and surgeons keep working where they do today.")
-HOME_FACTS = [("Works inside your EMR", "SIS, HST Pathways, ModMed, Epic and more"), ("Arrow is the biller", "In place of your billing company"),
-              ("Every surgical specialty", "Ortho, spine, ENT, plastics and more")]
+def fits():
+    # Dec 17 clarity pass: a drawing of Arrow sitting on top of the EMR, in place of three numbered paragraphs
+    cols = "".join(f'<div class="fit-g"><p class="sg-k">{E(g)}</p>' + "".join(
+        f'<a class="fit-p" href="/{x["slug"]}">{prd.icon_img(x, 36)}<span>{E(x["name"])}</span></a>' for x in prd.in_group(g)) + "</div>" for g in prd.GROUPS)
+    logos = "".join(f'<li><img src="/img/surgery/emr/{f}.webp?v=1" width="24" height="24" alt="" loading="lazy" decoding="async">{E(x)}</li>' for _, xs in EMRS for x, f in xs)
+    up = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 13V3M4 7l4-4 4 4"/></svg>'
+    dn = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M4 9l4 4 4-4"/></svg>'
+    return f'''<section class="sg" id="emr"><div class="sg-w"><div class="sg-h"><p class="sg-eye">How it works</p><h2>Your EMR stays the record, and Arrow works on top of it.</h2></div>
+<figure class="fit" aria-label="Arrow's six products sit on top of your EMR. Arrow reads the schedule, charts and insurance from it and writes notes, visits and claims back to it.">
+<div class="fit-a"><p class="fit-t">Arrow</p><div class="fit-gs">{cols}</div></div>
+<div class="fit-io"><span>{dn}Reads the schedule, charts and insurance</span><span>{up}Writes back notes, visits and claims</span></div>
+<div class="fit-e"><p class="fit-t">Your EMR</p><ul class="fit-l">{logos}</ul></div></figure>
+<p class="sg-fine">Arrow connects under a BAA. Product names are trademarks of their owners and don't imply partnership.</p></div></section>'''
+
+
+def biller():
+    labels = [("j-claim", "Billing done in Arrow"), ("j-surgery", "Surgeons answer by text"), ("i-denial-240", "Denial patterns caught early"), ("j-daybefore", "A person when you need one")]
+    lis = "".join(f'<li><img src="/img/surgery/{i}.webp?v={ART_V}" width="40" height="40" alt="" loading="lazy" decoding="async">{E(t)}</li>' for i, t in labels)
+    return f'''<section class="sg sg-band" id="centers"><div class="sg-w"><div class="sg-h"><p class="sg-eye">Billing</p><h2>Arrow does your billing, and your surgeons never need a login.</h2></div>
+<figure class="ba"><img src="/img/surgery/readiness-1000.webp?v={ART_V}" srcset="/img/surgery/readiness-1000.webp?v={ART_V} 1000w, /img/surgery/readiness-1600.webp?v={ART_V} 1600w" sizes="(max-width: 1000px) 100vw, 1000px" width="1000" height="472" alt="Loose claim papers on the left and a neat stack of finished claims on the right" loading="lazy" decoding="async">
+<figcaption><span>An outside billing company</span><span>Arrow</span></figcaption></figure>
+<ul class="ba-l">{lis}</ul></div></section>'''
+
+
+HOME_H1 = "Arrow runs the front office, the visit and the billing, inside your EMR."
+HOME_P = "Arrow answers your phones, gets each case authorized, checks every op note and does your billing."
+HOME_FACTS = [("Works inside your EMR", ""), ("Arrow is the biller", ""), ("Every surgical specialty", "")]
 
 def home():
     # Dec 17, Yaniv: "rework our entire surgery site, it's too complicated". One promise, then a few short sections: the
     # hero with the payer-aware scribe playing a case, how Arrow fits your EMR, the products, what changes for a center,
     # questions and the close. The film and click-through demo stay on /tour.
-    body = (prd.hero("Arrow for Surgery", HOME_H1, HOME_P, HOME_FACTS, prd.CASE_PANEL) + prd.tiles() + emr() + centers()
+    body = (prd.hero("Arrow for Surgery", HOME_H1, HOME_P, HOME_FACTS, prd.CASE_PANEL) + prd.tiles() + fits() + biller()
             + faq(home_faq()) + close() + prd.PANEL_JS)
     return page_shell(TITLE, DESC, "/", body, "home")
 

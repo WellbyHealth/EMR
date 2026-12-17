@@ -282,9 +282,9 @@ def menu():
     """The header's Products menu, in the main site's menu markup (site.js opens it; on phones it sits inline)."""
     arrow = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 4l4 4-4 4"/></svg>'
     cols = "".join(f'<div class="nv-c"><p class="nv-e">{E(g)}</p>' + "".join(
-        f'<a class="nv-a" href="/{p["slug"]}"><b>{E(p["name"])}</b><span>{E(p["menu"])}</span></a>' for p in in_group(g)) + "</div>" for g in GROUPS)
+        f'<a class="nv-a nv-ai" href="/{p["slug"]}">{icon_img(p, 40) if "icon" in p else ""}<b>{E(p["name"])}</b><span>{E(p["menu"])}</span></a>' for p in in_group(g)) + "</div>" for g in GROUPS)
     return (f'<div class="mega nv nv-list sg-nv" id="m-prod" role="region" aria-label="Products"><div class="nv-p"><div class="nv-g">{cols}</div>'
-            f'<p class="nv-f"><a href="/tour">Watch the tour{arrow}</a></p></div></div>')
+            "</div></div>")
 
 
 def hero(eyebrow, h1, p, facts, pnl, second=("Watch the tour", "/tour")):
@@ -339,3 +339,89 @@ CASE_PANEL = ("dp-case", "Maria L. · right knee arthroscopy", "One case through
                                    ("UnitedHealthcare", "Paid on the first submission", "Paid", "ok"),
                                    ("Dr. Hale's statement", "His share split by his contract", "Posted", "ok")]),
 ], "Sample patient and data. Everything Arrow does here is written back to the center's EMR.")
+
+
+# ------------------------------------------------------------------ Dec 17 clarity pass (Yaniv: "less words more graphics")
+# Headlines of 12 words or fewer, one sentence under them, the facts as short chips, and three "moments" in place of
+# six feature cards. Each product gets one of the FLORA tiles already on the site (website/img/surgery).
+SHORT = {
+    "phones": ("Anna answers every call and books the visit.",
+               "She picks up on your number at any hour, in the caller's language, and books into your EMR's schedule.",
+               "j-booked",
+               [("Call answered", "Maria L. · new consult", "Picked up on the first ring", "Answered", "ok"),
+                ("Visit booked", "Thursday 2:30 · Dr. Hale", "In your EMR's schedule", "Booked", "ok"),
+                ("Summary filed", "Call summary and transcript", "On Maria's chart", "Filed", "ok")]),
+    "intake": ("Every referral fax becomes a case that is ready for surgery.",
+               "Arrow files the fax, sends the paperwork, checks coverage and builds the auth.",
+               "j-referral",
+               [("Fax read", "Referral from Dr. Lee", "Filed on Maria's chart", "Filed", "ok"),
+                ("Coverage checked", "UnitedHealthcare", "Checked at booking and the week of surgery", "Active", "ok"),
+                ("Auth approved", "Prior auth for 29881", "Built from the signed note", "Approved", "ok")]),
+    "scribe": ("Op notes written the way the patient's plan pays for them.",
+               "The surgeon dictates as usual, and Arrow checks the note against the plan before it is signed.",
+               "r-opnote-240",
+               [("Dictated", "Dr. Hale · right knee", "Partial meniscectomy", "Heard", "blue"),
+                ("Asked by text", "Which meniscus?", "Dr. Hale answered \"Both\"", "Answered", "blue"),
+                ("Back in your EMR", "Coded 29880-RT", "Ready to sign", "Passed", "ok")]),
+    "clinic-notes": ("Arrow drafts the clinic note from the visit.",
+                     "Arrow writes the history, exam, imaging and plan, and the surgeon signs it in your EMR.",
+                     "j-consult",
+                     [("In the room", "Dr. Hale and Maria", "Right knee, three months", "Listening", "blue"),
+                      ("Note drafted", "History, exam, imaging, plan", "Ready for review", "Drafted", "ok"),
+                      ("Signed", "In your EMR", "The auth starts from it", "Signed", "ok")]),
+    "billing": ("Arrow does your billing, in place of a billing company.",
+                "Arrow codes, bills and works every denial, with a person on our team when you need one.",
+                "j-claim",
+                [("Claim built", "Facility and professional", "From the signed note", "Sent", "blue"),
+                 ("Pattern flagged", "Aetna 63030, third denial", "Fixed before the next claim", "Flagged", "wait"),
+                 ("Paid", "UnitedHealthcare", "On the first submission", "Paid", "ok")]),
+    "surgeon-pay": ("Each surgeon's pay, worked out from what was collected.",
+                    "Arrow splits every payment by contract and gives each surgeon a statement they can follow.",
+                    "j-payout",
+                    [("Payment posted", "UnitedHealthcare", "29880-RT · Maria L.", "Posted", "ok"),
+                     ("Split by contract", "Surgeon, assistant, facility", "Tiered split applied", "Split", "blue"),
+                     ("Statement sent", "Dr. Hale · December", "Every line traced to a case", "Sent", "ok")]),
+}
+for _s, (_h, _p, _i, _m) in SHORT.items():
+    BY[_s].update(h1=_h, p=_p, icon=_i, moments=_m)
+
+ART_V = "20261215b"
+def icon_img(p, size=56):
+    return (f'<img class="pt-ico" src="/img/surgery/{p["icon"]}.webp?v={ART_V}" width="{size}" height="{size}" alt="" '
+            f'loading="lazy" decoding="async">')
+
+
+def hero(eyebrow, h1, p, facts, pnl, second=("Watch the tour", "/tour")):
+    fx = "".join(f'<li>{E(a)}</li>' for a, _ in facts)
+    return (f'<section class="xh"><div class="xh-w"><div class="xh-c"><p class="xh-eye">{E(eyebrow)}</p><h1 class="xh-h">{E(h1)}</h1>'
+            f'<p class="xh-p">{E(p)}</p><ul class="xh-chips">{fx}</ul>'
+            f'<p class="xh-btn"><a class="fb fb-blue" href="/demo">Book a demo{ARROW}</a><a class="fb xh-2" href="{second[1]}">{E(second[0])}</a></p></div>'
+            f'<div class="xh-r">{panel(*pnl)}</div></div></section>')
+
+
+def tiles():
+    """The home page's three groups, each product with its FLORA tile and a link to its page."""
+    cards = ""
+    for g in GROUPS:
+        items = "".join(f'<li><a href="/{p["slug"]}">{icon_img(p, 48)}<b>{E(p["name"])}</b><span>{E(p["menu"])}</span>{ARROW}</a></li>' for p in in_group(g))
+        cards += f'<div class="pt3-c"><p class="sg-k">{E(g)}</p><ul class="pt3-ps">{items}</ul></div>'
+    return (f'<section class="sg sg-band" id="products"><div class="sg-w"><div class="sg-h"><p class="sg-eye">Products</p>'
+            f'<h2>Six products that cover a case from the first call to the surgeon\'s pay.</h2></div><div class="pt3">{cards}</div></div></section>')
+
+
+def moments(p):
+    cards = "".join(f'<li><p class="mo-n"><span>{i + 1}</span>{E(cap)}</p><div class="mo-c"><div><b>{E(t)}</b><span>{E(s)}</span></div>'
+                    f'<em class="oc-p oc-{tone}">{E(pill)}</em></div></li>' for i, (cap, t, s, pill, tone) in enumerate(p["moments"]))
+    return (f'<section class="sg sg-band"><div class="sg-w"><div class="sg-h"><h2>How it works, in three steps.</h2></div>'
+            f'<ol class="mo">{cards}</ol></div></section>')
+
+
+def others(slug):
+    items = "".join(f'<li><a href="/{o["slug"]}">{icon_img(o, 64)}<b>{E(o["name"])}</b></a></li>' for o in PRODUCTS if o["slug"] != slug)
+    return f'<section class="sg"><div class="sg-w"><div class="sg-h"><h2>The rest of Arrow for Surgery.</h2></div><ul class="ox">{items}</ul></div></section>'
+
+
+def page_body(slug, faq_fn, close_html):
+    p = BY[slug]
+    return (hero(f'{p["group"]} · {p["name"]}', p["h1"], p["p"], p["facts"], p["panel"]) + moments(p)
+            + others(slug) + faq_fn([(p["name"], p["faq"])], "Questions") + close_html + PANEL_JS)
