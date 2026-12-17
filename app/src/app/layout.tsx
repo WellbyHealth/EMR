@@ -8,6 +8,7 @@ import "./companion.css";
 import "./anatomy.css";
 import "./dental.css";
 import "./art.css";
+import "./phone.css";
 import { StoreProvider } from "@/lib/store";
 import { Shell } from "@/components/Shell";
 

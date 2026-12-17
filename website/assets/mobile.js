@@ -25,6 +25,12 @@
     else if (acc > 24) fab.classList.add('mob-tuck');
   }, { passive: true });
 
+  // Typing on a phone: Ask Anna steps aside while a text field has focus, so it never covers the field or the
+  // Book a demo form above the keyboard. Back as soon as focus leaves the field.
+  function field(t){ return t && t.matches && t.matches('input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=submit]):not([type=button]),select,textarea'); }
+  document.addEventListener('focusin', function(e){ if (phone.matches && field(e.target)) document.body.classList.add('mob-typing'); });
+  document.addEventListener('focusout', function(e){ if (field(e.target)) document.body.classList.remove('mob-typing'); });
+
   // Home hero tour: pin the Mac window and iPhone under the header and show the module that scrolls up to them.
   (function(){
     var hm = document.querySelector('.hq .hm'); if (!hm) return;
