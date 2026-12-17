@@ -13,10 +13,10 @@ export const maxDuration = 60;
 
 // PostHog AI Observability: each live Claude call below is captured as an $ai_generation event by the wrapper client.
 // Short-lived handler, so send immediately (flushed after the response via after(), never awaited by the call).
-// Prompt/completion content is captured (privacyMode false). Set privacyMode: true here to exclude $ai_input and $ai_output_choices.
+// Prompts and answers can hold patient health information, so privacyMode stays on: only model, tokens, latency and errors are sent.
 const phToken = process.env.NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN;
 if (!phToken && process.env.NODE_ENV !== "production") console.warn("NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN variable required by PostHog is missing or un-configured, this causes events to be silently missed. This error stops appearing once NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN is configured");
-const posthog = phToken ? new PostHog(phToken, { host: process.env.NEXT_PUBLIC_POSTHOG_HOST, flushAt: 1, flushInterval: 0, requestTimeout: 2000, fetchRetryCount: 0, privacyMode: false }) : null;
+const posthog = phToken ? new PostHog(phToken, { host: process.env.NEXT_PUBLIC_POSTHOG_HOST, flushAt: 1, flushInterval: 0, requestTimeout: 2000, fetchRetryCount: 0, privacyMode: true }) : null;
 const makeClient = (opts: NonNullable<ConstructorParameters<typeof Anthropic>[0]> & { apiKey: string }): Anthropic => (posthog ? new PostHogAnthropic({ ...opts, posthog }) : new Anthropic(opts));
 
 // Credentials: ANTHROPIC_API_KEY calls Claude directly. Otherwise AI_GATEWAY_API_KEY (or the Vercel

@@ -12,6 +12,13 @@ if (token) {
     defaults: "2026-08-30",
     // Enables capturing unhandled exceptions via Error Tracking
     capture_exceptions: true,
+    // Arrow screens hold patient health information, and PostHog has no BAA here: no autocapture (it records
+    // clicked text), no session replay, all text and attributes masked, and only the named events this app sends.
+    autocapture: false,
+    disable_session_recording: true,
+    mask_all_text: true,
+    mask_all_element_attributes: true,
+    person_profiles: "identified_only",
     // Turn on debug in development mode
     debug: process.env.NODE_ENV === "development",
   });
