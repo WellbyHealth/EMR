@@ -49,3 +49,10 @@ body.roi-mbar-on .chat-fab{transform:translateY(140%);opacity:0;pointer-events:n
 }
 @media (pointer:coarse){#bl-o{font-size:16px}}
 body.mob-typing .chat-fab{transform:translateY(140%);opacity:0;pointer-events:none}
+@media (max-width:920px){
+.hdr:not(.mopen) .hdr-cta{display:flex;margin-left:auto}
+.hdr:not(.mopen) .hdr-cta .signin{display:none}
+.hdr:not(.mopen) .hdr-cta .btn-cta{display:inline-flex;align-items:center;height:44px;min-height:44px;padding:0 16px;border-radius:999px;font:500 15px/1 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;white-space:nowrap}
+.hdr:not(.mopen) .burger{margin-left:0}
+}
+@media (max-width:360px){.hdr:not(.mopen) .hdr-cta .btn-cta{flex:none;padding:0 16px;font-size:0}.hdr:not(.mopen) .hdr-cta .btn-cta::after{content:"Demo";font-size:15px}.hdr .wrap{gap:12px}}
