@@ -301,3 +301,21 @@
 @media (prefers-reduced-motion:reduce){.ps-wait .ps-msgs li{opacity:1;transform:none}.ps-go .ps-msgs li{animation:none}}
 @media (max-width:900px){.ps-g{grid-template-columns:1fr;gap:28px}.ps-steps h3{font-size:18px}}
 @media (min-width:1001px){.sg-steps-5{grid-template-columns:repeat(5,1fr)}}
+
+/* live scribe moment in the hero (Dec 17) */
+.ls{position:relative;max-width:620px;margin:22px auto 4px;background:#fff;border-radius:18px;box-shadow:0 0 0 1px var(--ariya-line),0 14px 34px -22px rgba(28,35,64,.3);padding:14px 18px 6px;text-align:left}
+.ls-tag{position:absolute;top:-11px;left:18px;font-size:12px;font-weight:600;color:#2f4fc9;background:#e8edfc;border-radius:99px;padding:3px 10px}
+.ls-st{position:relative;min-height:74px}
+.ls-f{position:absolute;inset:0;opacity:0;transform:translateY(6px);transition:opacity .35s,transform .35s;pointer-events:none;display:grid;grid-template-columns:1fr auto;column-gap:14px;align-content:start}
+.ls-f.on{opacity:1;transform:none;position:relative}
+.ls-k{grid-column:1/-1;margin:4px 0 4px;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--ariya-mute,#7a8099)}
+.ls-t{margin:0;font-size:15px;line-height:1.45;color:var(--ariya-ink,#1c2340)}
+.ls-f .oc-p{align-self:start}
+.ls-dots{display:flex;justify-content:center;gap:0}
+.ls-d{width:44px;height:30px;border:0;background:none;cursor:pointer;display:grid;place-items:center;padding:0}
+.ls-d i{width:7px;height:7px;border-radius:50%;background:#cfd5e6;transition:background .2s,width .2s}
+.ls-d.on i{background:var(--ariya-blue,#3b5bdb);width:18px;border-radius:99px}
+.ls-d:focus-visible{outline:2px solid var(--ariya-blue,#3b5bdb);outline-offset:-4px;border-radius:8px}
+@media (max-width:700px){.ls{margin:18px 0 2px}.ls-st{min-height:96px}.ls-t{font-size:14px}.ls-f{grid-template-columns:1fr}.ls-f .oc-p{margin-top:8px;justify-self:start}}
+@media (prefers-reduced-motion:reduce){.ls-f,.ls-d i{transition:none}}
+@media (max-width:440px){.sg-hdr:not(.mopen) .hdr-cta{display:none!important}}  /* the hero has Book a demo, and the sticky bar takes over after it */

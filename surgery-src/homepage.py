@@ -59,7 +59,7 @@ def hero(modules, shot, img_dir):
 <div class="pt-copy"><p class="pt-cat">{E(HERO_FOR)}</p><h1 class="pt-h1">{HERO_H1}</h1>
 <p class="pt-sub">{E(HERO_SUB)}</p>
 <p class="pt-btn"><a class="fb pt-go" href="/demo">Book a demo{ARROW}</a>{second}</p>
-<ul class="pt-trust">{trust}</ul></div>
+{live_scribe()}<ul class="pt-trust">{trust}</ul></div>
 <div class="pt-dev"><div class="pt-win"><div class="pt-bar"><i></i><i></i><i></i><span>app.runonarrow.com</span></div>
 <div class="pt-scr">{screens}{film}</div></div>
 <div class="pt-ph" aria-hidden="true"><div class="pt-pf">{phones}</div></div></div>
@@ -334,3 +334,31 @@ def scribe():
 <div class="ps-ph"><p class="ps-from">Text from Arrow · Dr. Shah</p><ul class="ps-msgs">{texts}</ul></div></div></div>
 <p class="sg-fine">Sample patient and data. Arrow does the billing for your practice or center, in place of an outside billing company, and nothing is billed that the signed note doesn't support.</p></div></section>
 <script>(function(){{var s=document.getElementById("scribe");if(!s||!("IntersectionObserver" in window))return;s.classList.add("ps-wait");new IntersectionObserver(function(e,o){{if(e[0].isIntersecting){{s.classList.remove("ps-wait");s.classList.add("ps-go");o.disconnect()}}}},{{threshold:.4}}).observe(s.querySelector(".ps-ph"))}})();</script>'''
+
+
+# ------------------------------------------------------------------ the live scribe moment in the hero
+# Dec 17, Yaniv picked "a live scribe moment in the hero" and asked that it make sense. It is the same case as the /tour
+# film (tour.py): Maria L., right knee arthroscopy, UnitedHealthcare commercial, auth on file for one meniscus (29881).
+# Dr. Hale dictates "partial meniscectomy" without saying which meniscus, and that decides the code: 29881 is one
+# meniscus (medial or lateral), 29880 is both. Arrow texts him, he answers "Both", the note and the auth are updated.
+LIVE = [
+    ("Dr. Hale dictates the op note", "Right knee scope. Partial meniscectomy, trimmed back to a stable rim. No complications.", "", ""),
+    ("Arrow checks it against UnitedHealthcare", "One meniscus codes as 29881 and both code as 29880, and the auth on file is for 29881. The note doesn't say which.", "Which meniscus?", "wait"),
+    ("Arrow texts Dr. Hale", "Did you trim the medial meniscus, the lateral, or both? It changes the code.", "Both", "blue"),
+    ("The note in SIS is updated", "Partial medial and lateral meniscectomy, right knee. Codes as 29880-RT, and the auth update to 29880 is requested.", "Ready to sign", "ok"),
+]
+
+def live_scribe():
+    frames = "".join(f'<div class="ls-f{" on" if i == 0 else ""}" data-i="{i}"><p class="ls-k">{E(k)}</p><p class="ls-t"{" data-type" if i == 0 else ""}>{E(t)}</p>'
+                     + (f'<em class="oc-p oc-{tone}">{E(p)}</em>' if p else "") + "</div>" for i, (k, t, p, tone) in enumerate(LIVE))
+    dots = "".join(f'<button type="button" class="ls-d{" on" if i == 0 else ""}" data-i="{i}" aria-label="Step {i + 1}: {E(k)}"><i></i></button>' for i, (k, _, _, _) in enumerate(LIVE))
+    return (f'<div class="ls" data-ls aria-label="The payer-aware scribe on a sample knee arthroscopy"><span class="ls-tag">Payer-aware scribe</span>'
+            f'<div class="ls-st" aria-live="off">{frames}</div><div class="ls-dots">{dots}</div></div>'
+            '<script>(function(){var r=document.querySelector("[data-ls]");if(!r)return;var f=r.querySelectorAll(".ls-f"),d=r.querySelectorAll(".ls-d"),i=0,t=null,'
+            'rm=matchMedia("(prefers-reduced-motion: reduce)").matches,ty=r.querySelector("[data-type]"),full=ty.textContent;'
+            'function type(){if(rm){ty.textContent=full;return}var n=0;ty.textContent="";var k=setInterval(function(){n+=2;ty.textContent=full.slice(0,n);if(n>=full.length)clearInterval(k)},28)}'
+            'function go(j){i=j;for(var a=0;a<f.length;a++){f[a].classList.toggle("on",a===j);d[a].classList.toggle("on",a===j)}if(j===0)type()}'
+            'function run(){clearInterval(t);if(!rm)t=setInterval(function(){go((i+1)%f.length)},3200)}'
+            'for(var a=0;a<d.length;a++)(function(j){d[j].addEventListener("click",function(){go(j);run()})})(a);'
+            'r.addEventListener("mouseenter",function(){clearInterval(t)});r.addEventListener("mouseleave",run);'
+            'if(rm){go(3)}else if("IntersectionObserver" in window){new IntersectionObserver(function(e){if(e[0].isIntersecting){run()}else clearInterval(t)}).observe(r);type()}})();</script>')
