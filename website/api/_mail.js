@@ -10,7 +10,7 @@ import tls from 'node:tls';
 // Mail goes out through Google, so the domain's SPF (include:_spf.google.com) already covers it.
 const SITE = 'https://runonarrow.com';
 // Arrow's Google Calendar booking page (same as CAL_LINK in website-src/book.py)
-const CAL_LINK = 'https://calendar.app.google/VtLWgHyG8BKoxRLBA';
+export const CAL_LINK = 'https://calendar.app.google/VtLWgHyG8BKoxRLBA';
 const TEAM = () => process.env.LEAD_EMAIL_TO || 'team@runonarrow.com';
 
 function smtpSend({ user, pass, from, to, raw }) {
@@ -82,7 +82,8 @@ export const googleBooks = lead => lead.type === 'demo' && lead.schedule === 'go
 export function confirmationCopy(lead) {
   const first = (clean(lead.name).split(/\s+/)[0]) || 'there';
   const tz = tzLabel(lead.tz);
-  const booked = lead.type === 'demo' && lead.day && lead.time;
+  // Only the site's own time picker sends day and time; an agent or the request form never gets a "you're booked" it didn't earn.
+  const booked = lead.type === 'demo' && lead.day && lead.time && !lead.via && !lead.preferred_times;
   if (booked) return {
     subject: `You're booked: Arrow walkthrough, ${lead.day} at ${lead.time}`,
     eyebrow: 'Walkthrough confirmed', title: "You're booked.",
@@ -94,6 +95,15 @@ export function confirmationCopy(lead) {
       'Bring your questions. Nothing to install or prepare.',
     ],
     after: "Need a different time? Reply to this email and we'll move it.",
+  };
+  // A request with times that suit them (the /demo/request form, or an AI agent booking for them): nothing is on the
+  // calendar yet, so say so, show their times, and offer the booking page.
+  if (lead.type === 'demo' && lead.preferred_times) return {
+    subject: 'We got your request for an Arrow walkthrough',
+    eyebrow: 'Request received', title: "We'll confirm a time.",
+    lead: `Hi ${first}, thanks for asking about Arrow. We'll confirm one of the times you suggested by email within one business day.`,
+    steps: [`Times you suggested: ${clean(lead.preferred_times)}`, 'A 30-minute walkthrough of Arrow on Google Meet, built around your practice.', 'Nothing to install or prepare.'],
+    after: 'Rather pick a slot now? Choose any open time on our calendar, or reply to this email.', cta: { label: 'Pick a time', href: CAL_LINK },
   };
   if (lead.type === 'demo' && lead.callback) return {
     subject: 'We got your request. We will call you.',

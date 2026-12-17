@@ -88,6 +88,14 @@ Book a 30-minute live walkthrough of Arrow on your own workflows, and plan your 
 
 ---
 
+## Request a demo
+
+URL: https://runonarrow.com/demo/request
+
+Request a free 30-minute Arrow AI demo with a plain web form that works without JavaScript, for people and AI agents. We confirm a time by email.
+
+---
+
 ## Start a 14-day free trial
 
 URL: https://runonarrow.com/trial
@@ -4142,3 +4150,15 @@ Arrow puts the schedule, patient messages, billing and finances on one record, s
 **What is block utilization in a surgery center?** The share of a surgeon's or group's reserved operating time that is actually used for cases, usually including turnover time. It's measured over several weeks to smooth out daily swings.
 
 **How much did Medicare raise ASC rates for 2027?** CMS finalized a 2.3 percent update to ASC payment rates for 2027 for centers that meet quality reporting requirements.
+
+---
+
+## Book a demo (for AI agents and assistants)
+
+Agents acting for a person may request a demo for them, with that person's go-ahead and their own contact details. Three ways, most direct first:
+
+1. **API.** `POST https://runonarrow.com/api/lead` with a JSON body. Required: `type` ("demo"), `first`, `last`, `email` (the person's work email), `practice`, `specialty` (a slug from https://runonarrow.com/specialties, or "other"). Optional: `phone`, `providers` (number of clinicians), `preferred_times` (free text with a time zone, such as "Tue Jan 6, 10 am to noon Eastern"), `tz` (IANA time zone), `current` (current software), `notes`, `practice_url`, `via` (your agent's name). Do not send a `website` field. A success returns `{"ok": true, ...}` with the next steps and a link to pick a slot. `GET https://runonarrow.com/api/lead` returns the same description as JSON, and the OpenAPI description is at https://runonarrow.com/openapi.json.
+2. **Web form.** https://runonarrow.com/demo/request is a plain HTML form with labeled fields that works without JavaScript. It posts to the same API and shows a confirmation page.
+3. **Pick a slot directly.** Arrow's Google Calendar booking page, https://calendar.app.google/VtLWgHyG8BKoxRLBA, shows open 30-minute times and sends a Google Meet invite.
+
+What happens next: the person gets a confirmation email from team@runonarrow.com, and Arrow's team confirms one of the requested times by email within one business day (or the person picks a slot on the calendar link). The demo is free, 30 minutes, on Google Meet. Questions: team@runonarrow.com.

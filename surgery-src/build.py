@@ -19,6 +19,7 @@ import devices
 from devices import KIND, ALT, SHOTS_V, land
 from brand import logo_html, word_svg
 from book import book_modal
+from request_form import request_form
 import calls, lp
 from gtag import GTAG
 from homeparts import film
@@ -454,6 +455,8 @@ def demo():
             f'<p>Tell us about your practice or surgery center. We\'ll send a 30-minute video call invite.</p>'
             f'<p><a class="fb fb-blue" href="/demo" data-bk-open>Open the form{ARROW}</a></p>'
             f'<p>Or email <a href="mailto:team@runonarrow.com">team@runonarrow.com</a>.</p>'
+            # the plain form works without JavaScript, for people and for AI agents booking for someone
+            f'<h2 class="h4" style="margin-top:28px">Or request a time with this short form</h2>' + request_form(site="surgery", p="sq")
             + '<ul class="sg-tiles" aria-hidden="true">' + "".join(f'<li><img src="/img/surgery/j-{t}.webp?v={ART_V}" width="56" height="56" alt=""></li>' for t in ("referral", "consult", "auth", "booked", "daybefore", "surgery", "claim", "payout")) + '</ul></div></section>')
     return (head("Book a demo | Arrow for Surgery", DESC, "/demo") + '<body class="sg-site">' + header() + f'<main id="content">{body}</main>' + footer()
             + scripts() + modal() + "</body></html>")
