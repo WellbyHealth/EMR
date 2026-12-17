@@ -229,6 +229,33 @@ def buyers():
 <div class="sg-two" id="ascs">{cols}</div></div></section>'''
 
 
+# ------------------------------------------------------------------ how a surgery center runs
+# Dec 17, Yaniv: "think through what the ASC owner at gramercy would want to see and improve it". From his Dec 16 call with
+# Gramercy's CEO: two multi-specialty centers, about 200 independent surgeons who can't be made to use a new portal,
+# billing outsourced to a company the center oversees with a small internal team, denial trends caught months late,
+# denied accounts not worked on a steady 30-day cycle, prior auths done by phone, procedures that change in the room,
+# and a worry about what happens when automation breaks. Unbuilt parts carry a Coming tag.
+CENTERS = [
+    ("j-surgery", "Your surgeons don't need another login.", "Many surgeons who operate at a center are independent, and nobody can make them learn a new portal. Arrow works from the op note they already dictate and the schedule in SIS or HST Pathways. Short questions sent to the surgeon's phone right after the case, when the note leaves out something the claim needs, are coming.", ""),
+    ("j-claim", "Your billing company keeps the billing.", "If an outside company works your claims, Arrow sits beside them instead of replacing them. Your billing manager sees each denied claim, its reason and how many days since anyone worked it, so a 60-day-old denial shows up today instead of in next month's report.", "Coming"),
+    ("i-denial-240", "Denial patterns are caught after a few denials, not a few months.", "Denials are grouped by payer, code and reason as they come in. When the same one repeats, Arrow flags the pattern and the upcoming cases with that payer and code, so the fix reaches scheduling before the next claim goes out.", ""),
+    ("j-booked", "The procedure changed in the room.", "When the signed op note doesn't match what was authorized, such as an added level or an open repair instead of an arthroscopic one, Arrow flags it the same day, while the payer still accepts an update to the auth.", ""),
+    ("j-auth", "Prior auths are drafted and tracked for you.", "Arrow catches each case that needs an auth when it is booked, drafts the request from the chart and tracks it until the payer answers. Calls to payers on your behalf, including the time on hold, are coming.", ""),
+    ("j-daybefore", "Your team can see and take over anything Arrow does.", "Every task sits in a queue your staff can open, so someone always knows where a case or a claim stands. Mail that arrives on paper, escalated calls and anything else that needs a person still go to a person.", ""),
+]
+
+def centers():
+    cards = ""
+    for ico, t, d, tag in CENTERS:
+        src = f"/img/surgery/{ico}.webp?v={ART_V}"
+        badge = f'<span class="sg-tag">{E(tag)}</span>' if tag else ""
+        cards += f'<li><img class="sg-tile" src="{src}" width="56" height="56" alt="" loading="lazy" decoding="async"><h3>{E(t)}{badge}</h3><p>{E(d)}</p></li>'
+    return f'''<section class="sg" id="centers"><div class="sg-w"><div class="sg-h"><p class="sg-eye">Surgery centers</p><h2>Arrow is built for a center where most surgeons don't work for you. <span>They don't get a new login, and your billing company keeps doing the billing.</span></h2></div>
+<ul class="sg-ctr">{cards}</ul>
+<p class="sg-fine">Running more than one center? Case boards, claims and the owner view can be filtered by location, so each site's cases, collections and margin are shown on their own and together.</p>
+<p class="sg-cta"><a class="fb fb-blue" href="/demo">See it with your center's cases{ARROW}</a></p></div></section>'''
+
+
 # ------------------------------------------------------------------ where the money leaks
 LEAKS = [
     ("The auth is missing when the claim goes out.", "Arrow catches each case that needs a prior auth when it is booked and drafts the request from the chart, before the denial, not after.", "auths--spine-ortho", "auths", ""),
@@ -368,7 +395,7 @@ def security():
 
 
 def full_ehr():
-    return f'''<section class="sg"><div class="sg-w sg-ehr"><div class="sg-h"><h2>If you decide to replace your EMR later, Arrow has a full EHR too. <span>We move your charts, schedule and balances over at no cost, and the parts of Arrow you already use carry on as before.</span></h2>
+    return f'''<section class="sg"><div class="sg-w sg-ehr"><div class="sg-h"><h2>If you decide to replace your EMR later, Arrow has a full EHR too. <span>We move your charts, schedule and balances over at no cost, and the parts of Arrow you already use carry on as before. A new center can run on it from the first case.</span></h2>
 <p class="sg-cta"><a class="fb fb-blue" href="{MAIN_URL}/platform/ehr">See the Arrow EHR{ARROW}</a></p></div></div></section>'''
 
 
@@ -446,6 +473,10 @@ FAQ = [
         ("Are claims submitted electronically today?", "Claims are built and checked in Arrow today. The clearinghouse connection that submits them and posts remittances is in progress, and we'll walk you through its status on the demo."),
     ]),
     ("Surgery centers", [
+        ("Our billing is outsourced. Is Arrow still for us?", "Yes. Arrow sits beside your billing company instead of replacing it. Case readiness, auths and the coding check happen before the claim reaches them, so they get cleaner claims. A view for your billing manager of each denied claim, its reason and how long since it was worked is coming."),
+        ("Do our surgeons have to use Arrow?", "No. Arrow works from the op notes and schedule already in your center's software, so independent surgeons don't need a login. Short post-op questions sent to the surgeon's phone, when the note leaves out something the claim needs, are coming."),
+        ("We run more than one center. Does Arrow handle that?", "Yes. Case boards, claims and the owner view can be filtered by location, so you see each center on its own and all of them together."),
+        ("Can we start a new center on Arrow?", "Yes. If you're opening a new center, you can run it on the Arrow EHR from the first case instead of setting up separate systems for scheduling, charting and billing."),
         ("Does Arrow replace our ASC's software?", "No. Arrow works alongside SIS, HST Pathways or Provation. Your staff keep the system they use, and Arrow takes on case readiness, auths, the facility claim and the follow-up calls."),
         ("How is the facility claim different from the professional claim?", "The facility claim covers the center's part of the case: the room, nursing, recovery, supplies and implants. The surgeon and anesthesia bill their professional claims separately. Arrow builds both from the same signed note and keeps them apart."),
         ("How does Arrow handle implants and supplies?", "Preference cards, the implant log and supply costs sit on the case, so implants reach the facility claim and cost per case is known the day of surgery."),
@@ -471,7 +502,7 @@ def faq():
 
 def close():
     src = lambda w: lp.close_src(lp.CLOSE_ART, w)
-    return f'''<section class="lp lp-close"><div class="frame"><h2>Book a demo and we'll show you where your practice is losing money.</h2>
+    return f'''<section class="lp lp-close"><div class="frame"><h2>Book a demo and we'll show you where your practice or surgery center is losing money.</h2>
 <p class="lc-btns"><a class="fb fb-dark" href="/demo">Book a demo{ARROW}</a></p></div>
 <div class="lc-art" aria-hidden="true"><img src="{src(1200)}" srcset="{src(1200)} 1200w, {src(2400)} 2400w, {src(3168)} 3168w" sizes="100vw" width="3168" height="1344" alt="" loading="lazy" decoding="async"></div></section>'''
 
@@ -486,7 +517,7 @@ def V(path):
     return hashlib.md5(open(os.path.join(OUT, path.lstrip("/")), "rb").read()).hexdigest()[:8]
 
 def header():
-    links = "".join(f'<a href="{u}">{t}</a>' for t, u in (("Your EMR", "#emr"), ("Practices", "#practices"), ("Surgery centers", "#ascs"), ("Platform", "#platform"), ("Questions", "#faq")))
+    links = "".join(f'<a href="{u}">{t}</a>' for t, u in (("Your EMR", "#emr"), ("Practices", "#practices"), ("Surgery centers", "#centers"), ("Platform", "#platform"), ("Questions", "#faq")))
     return f'''<header class="hdr sg-hdr"><div class="wrap">
 <a class="logo" href="/" aria-label="Arrow for Surgery home">{logo_html()}<span class="sg-for">for Surgery</span></a>
 <nav class="nav" aria-label="Main">{links}</nav>
@@ -539,7 +570,7 @@ def write(path, html_):
     open(fp, "w").write(html_)
 
 def home():
-    body = hero() + emr() + specialties() + buyers() + leaks() + stack() + coordination() + idr() + coding() + case() + payouts() + call() + start() + security() + full_ehr() + coming() + founder() + faq() + close()
+    body = hero() + emr() + specialties() + buyers() + centers() + leaks() + stack() + coordination() + idr() + coding() + case() + payouts() + call() + start() + security() + full_ehr() + coming() + founder() + faq() + close()
     return (head(TITLE, DESC, "/") + '<body class="home v3 sg-site"><a class="skip" href="#content">Skip to content</a>' + header()
             + f'<main id="content">{body}</main>' + footer()
             + '<div class="mcta sg-mcta"><a class="btn btn-cta" href="/demo">Book a demo</a></div>' + scripts() + MOBILE_JS + modal() + "</body></html>")
