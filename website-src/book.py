@@ -1,9 +1,8 @@
-"""Book-a-demo booker: Arrow's Google Calendar booking page, open times visible right away, with optional details beside it.
-Every "Book a demo" link opens it as a dialog; the /demo page shows the same booker inline (assets/book.js wires
-both). Google's own page asks for name and email after a time is picked, and sends the invite and Meet link. When the
-visitor also gives a work email here, the details go to /api/lead (Lightfield, plus the team@ email)."""
+"""Book-a-demo booker: one small window with Arrow's Google Calendar booking page, open times visible right away.
+Every "Book a demo" link opens it as a dialog; the /demo page shows the same window inline (assets/book.js wires
+both). The visitor clicks a time and Google's own short form asks for name and email, then sends the invite and the
+Meet link; Google Calendar notifies the team of every booking."""
 import html
-from content import SPECIALTIES
 from brand import word_svg
 
 E = lambda s: html.escape(str(s), quote=True)
@@ -21,39 +20,17 @@ VIDEO = _icon("M3 6.5A1.5 1.5 0 0 1 4.5 5h7A1.5 1.5 0 0 1 13 6.5v7a1.5 1.5 0 0 1
 GLOBE = _icon("M10 17.5a7.5 7.5 0 1 0 0-15 7.5 7.5 0 0 0 0 15ZM2.5 10h15M10 2.5c2 2 3 4.6 3 7.5s-1 5.5-3 7.5c-2-2-3-4.6-3-7.5s1-5.5 3-7.5Z")
 CLOSE = '<svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M5 5l10 10M15 5 5 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>'
 
-def _field(id_, label, inp, req=False, full=False):
-    opt = "" if req else ' <span class="bk-opt">(optional)</span>'
-    return f'<div class="bk-f{" bk-full" if full else ""}"><label for="{id_}">{E(label)}{opt}</label>{inp}<p class="bk-err" id="{id_}-err" hidden></p></div>'
-
 def booker(p="bk", inline=False):
-    """One window: Arrow's Google Calendar booking page, open and live from the first moment, with a short
-    intro on the left and three optional questions under it (stacked on phones: intro, calendar, questions).
-    Nothing is required and nothing shows an error before the visitor types. p prefixes the ids so the /demo
-    page and the dialog can share a page."""
-    specs = ('<option value="">Choose one</option>' + "".join(f'<option value="{s["slug"]}">{E(s["name"])}</option>' for s in SPECIALTIES)
-             + '<option value="other">Something else</option>')
-    inp = lambda f, name, extra="": f'<input id="{p}-{f}" name="{name}" {extra}>'
-    fields = (
-        _field(f"{p}-email", "Work email", inp("email", "email", 'type="email" autocomplete="email" inputmode="email" spellcheck="false" placeholder="name@practice.com"'), full=True)
-        + _field(f"{p}-practice", "Practice name", inp("practice", "practice", 'autocomplete="organization"'), full=True)
-        + _field(f"{p}-spec", "Specialty", f'<select id="{p}-spec" name="specialty" data-bk-spec>{specs}</select>', full=True)
-    )
-    title = "Your demo" if inline else "Book a demo"
+    """One small window: a slim Arrow title bar over Google's booking page, live from the first moment.
+    The visitor clicks an open time, adds name and email in Google's short form, and books.
+    p prefixes the ids so the /demo page and the dialog can share a page."""
     close = "" if inline else f'<button type="button" class="bk-x" data-bk-close aria-label="Close">{CLOSE}</button>'
-    return f'''<div class="bk-card">{close}
-<div class="bk-head"><div class="bk-logo">{word_svg("bk-wm")}<span class="sr">Arrow</span></div>
-<h2 class="bk-h" id="{p}-title" tabindex="-1">{title}</h2>
-<p class="bk-sub" id="{p}-desc">A live look at Arrow, set up around how your practice runs.</p>
-<ul class="bk-meta"><li>{CLOCK}30 minutes</li><li>{VIDEO}Google Meet</li><li>{GLOBE}<span data-bk-tz>Your local time</span></li></ul>
-<ol class="bk-steps"><li><span><b>Pick an open time</b> on the calendar.</span></li><li><span><b>Add your name and email.</b> Google sends the invite and Meet link.</span></li></ol></div>
-<form class="bk-form" novalidate aria-labelledby="{p}-opt-h"><input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-<h3 class="bk-opt-h" id="{p}-opt-h">Tailor your demo <span class="bk-opt">(optional)</span></h3>
-<p class="bk-opt-p">Tell us about your practice and we\u2019ll set the demo up around it.</p>
-<div class="bk-grid">{fields}</div>
-<p class="bk-legal">By booking you agree to our <a href="/privacy">Privacy Policy</a>.</p>
-</form>
-<div class="bk-calcol"><div class="bk-calwrap"><div class="bk-load" data-bk-load aria-hidden="true"><span class="bk-spin"></span>Loading open times\u2026</div><iframe data-bk-cal data-src="{CAL_EMBED}" title="Open demo times, by Google Calendar" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
-<p class="bk-calalt">Calendar not loading? <a href="{CAL_LINK}" target="_blank" rel="noopener">Open it in a new tab</a>.</p></div>
+    return f'''<div class="bk-card">
+<div class="bk-bar"><div class="bk-logo">{word_svg("bk-wm")}<span class="sr">Arrow</span></div>
+<h2 class="bk-h" id="{p}-title" tabindex="-1">Book a demo</h2>
+<p class="bk-sub" id="{p}-desc"><span>{CLOCK}30 min</span><span>{VIDEO}Google Meet</span><span class="bk-tzw">{GLOBE}<span data-bk-tz>Your local time</span></span></p>{close}</div>
+<div class="bk-calwrap"><div class="bk-load" data-bk-load aria-hidden="true"><span class="bk-spin"></span>Loading open times\u2026</div><iframe data-bk-cal data-src="{CAL_EMBED}" title="Open demo times, by Google Calendar" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+<p class="bk-calalt">Pick a time, then add your name and email. Calendar not loading? <a href="{CAL_LINK}" target="_blank" rel="noopener">Open it in a new tab</a>.</p>
 </div>'''
 
 def book_modal():
