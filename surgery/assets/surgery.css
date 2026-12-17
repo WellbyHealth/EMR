@@ -238,3 +238,9 @@
 }
 .sg-logos li{padding-left:8px;gap:10px}
 .sg-logos img{width:28px;height:28px;border-radius:8px;box-shadow:0 0 0 1px var(--ariya-line);flex:none;background:#fff}
+
+/* Dec 17: the questions grouped by topic, like a help page. */
+.sg-fq-h{margin:48px 0 4px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:500;color:var(--ariya-mute)}
+.sg-fq-h:first-child{margin-top:0}
+.sg-fq .faq{margin:0}
+@media (max-width:700px){.sg-fq-h{margin-top:36px}}
