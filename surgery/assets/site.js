@@ -1235,7 +1235,10 @@ function arrowWatch(a, from, live, giveUp){
   function navH(){var h=document.querySelector('header');if(!h)return 0;var p=getComputedStyle(h).position;return p==='sticky'||p==='fixed'?h.offsetHeight:0;}
   // Dec 9 (night), Yaniv: the pinned block sits centred in the space under the header, not stuck to the top with the
   // empty space all below it. Taller than the screen, it pins with its bottom on the screen's bottom, as before.
-  function pinTop(h){var nh=navH(),room=innerHeight-nh-h;return room>=0?nh+Math.round(room/2):innerHeight-h;}
+  // Dec 17: a little taller than the screen (a phone), it keeps the heading in view and lets up to 60px of the bottom
+  // padding and card run off instead, so the title no longer tucks under the menu bar. Much taller, bottom-aligned.
+  function pinTop(h){var nh=navH(),room=innerHeight-nh-h;if(room>=0)return nh+Math.round(room/2);
+    var pt=parseFloat(getComputedStyle(pin).paddingTop)||0,keep=nh-pt;return innerHeight-(keep+h)>=-60?Math.round(keep):innerHeight-h;}
   function layout(){if(!pinned)return;S=Math.round(innerHeight*.5);var h=pin.offsetHeight;
     top=pinTop(h);pin.style.setProperty('--vht',top+'px');sec.style.height=(h+(n-1)*S+Math.round(S*.6))+'px';}
   function tick(){raf=0;var d=top-sec.getBoundingClientRect().top,raw=d/S,
@@ -1552,6 +1555,10 @@ function arrowWatch(a, from, live, giveUp){
     if(f===cf&&!force)return;cf=f;phs.forEach(function(el){el.classList.toggle('on',el.dataset.f===f);});
     var nx=sec.querySelector('.pt-mf.on'),im=nx&&nx.querySelector('img');if(im&&im.loading==='lazy')im.loading='eager';
     cues.forEach(function(c){var el=sec.querySelector('.pt-mf[data-f="'+c.f+'"] img');if(el&&el.loading==='lazy'&&c.t<=t+12)el.loading='eager';});}
+  // Dec 17, Yaniv ("takes some time to load the video"): start buffering as soon as someone heads for the play
+  // button (pointer over the window, focus or a touch), so the first frames are in by the time they click.
+  function warmFilm(){if(vid.preload!=='auto'){vid.preload='auto';try{vid.load();}catch(e){}}}
+  ['pointerenter','touchstart','focusin'].forEach(function(t){film.addEventListener(t,warmFilm,{passive:true,once:true});});
   vid.addEventListener('timeupdate',function(){cue(false);});vid.addEventListener('seeked',function(){cue(false);});
   // Dec 15, Yaniv: "the iphone should also be live with the video". Phones get the same pinned film, big and centred,
   // with the screens stepping by under it (a caption names each one). The feature list moves just below the section
@@ -1573,9 +1580,9 @@ function arrowWatch(a, from, live, giveUp){
     sec.classList.add('pt-pinned');sec.classList.toggle('pt-mob',mob);on=true;
     sec.style.setProperty('--pt-top',px(hd));sec.style.setProperty('--pt-ph',px(H));
     var topR=mob?16:28,botR=mob?110:60,mar=mob?12:Math.max(32,VW*.04),sw=Math.round(Math.max(220,Math.min(290,VW*.2))),gap=40,bar=30,ar=3024/1912,
-      oh=mob?.03:.12,room=H-topR-botR,ks0=mob?1:.88;  // phones keep room under the window for the caption  // the iPhone hangs past the window's right edge by about 3% of its width
+      oh=mob?.03:.13,ohC=mob?.03:.04,room=H-topR-botR,ks0=mob?1:.88;  // phones keep room under the window for the caption  // the iPhone hangs past the window's right edge by about 3% of its width
     // C: centred, as big as fits
-    var fwC=Math.min((VW-2*mar)/(1+oh),ks0*(room-bar)*ar,ks0*1400*U),fhC=fwC/ar+bar,fxC=Math.round((VW-fwC)/2),fyC=Math.round(topR+(room-fhC)/2);
+    var fwC=Math.min((VW-2*mar)/(1+ohC),ks0*(room-bar)*ar,ks0*1400*U),fhC=fwC/ar+bar,fxC=Math.round((VW-fwC)/2),fyC=Math.round(topR+(room-fhC)/2);
     // R: right of the menu, the pair centred on the screen
     var fw=Math.min((VW-2*mar-sw-gap)/(1+oh),ks0*(room-bar)*ar,ks0*1400*U),fh=fw/ar+bar,x0=Math.round((VW-(sw+gap+fw*(1+oh)))/2),fx=x0+sw+gap,fy=Math.round(topR+(room-fh)/2);
     sec.style.setProperty('--fw',px(fwC));sec.style.setProperty('--fx',px(fxC));sec.style.setProperty('--fy',px(fyC));sec.style.setProperty('--fh',px(mob?fhC:fh));

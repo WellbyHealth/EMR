@@ -1235,7 +1235,10 @@ function arrowWatch(a, from, live, giveUp){
   function navH(){var h=document.querySelector('header');if(!h)return 0;var p=getComputedStyle(h).position;return p==='sticky'||p==='fixed'?h.offsetHeight:0;}
   // Dec 9 (night), Yaniv: the pinned block sits centred in the space under the header, not stuck to the top with the
   // empty space all below it. Taller than the screen, it pins with its bottom on the screen's bottom, as before.
-  function pinTop(h){var nh=navH(),room=innerHeight-nh-h;return room>=0?nh+Math.round(room/2):innerHeight-h;}
+  // Dec 17: a little taller than the screen (a phone), it keeps the heading in view and lets up to 60px of the bottom
+  // padding and card run off instead, so the title no longer tucks under the menu bar. Much taller, bottom-aligned.
+  function pinTop(h){var nh=navH(),room=innerHeight-nh-h;if(room>=0)return nh+Math.round(room/2);
+    var pt=parseFloat(getComputedStyle(pin).paddingTop)||0,keep=nh-pt;return innerHeight-(keep+h)>=-60?Math.round(keep):innerHeight-h;}
   function layout(){if(!pinned)return;S=Math.round(innerHeight*.5);var h=pin.offsetHeight;
     top=pinTop(h);pin.style.setProperty('--vht',top+'px');sec.style.height=(h+(n-1)*S+Math.round(S*.6))+'px';}
   function tick(){raf=0;var d=top-sec.getBoundingClientRect().top,raw=d/S,
