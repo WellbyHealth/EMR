@@ -18,6 +18,8 @@
 window.ARIYA_ATTR = () => { let a = {}; try { a = JSON.parse(localStorage.getItem('ariya_attr') || '{}'); delete a.at; } catch {} let tz = ''; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch {} return { ...a, page: location.pathname, tz }; };
 // Analytics (PostHog, loaded by /api/ph). arrowTrack queues events until PostHog is ready; arrowLead marks a form
 // that went through, in PostHog and in Google Tag Manager's dataLayer (demo_requested, trial_signup_submitted), and ties the visitor's earlier visits to the email they gave. Only these fields are sent.
+// arrowMeta queues Meta Pixel calls until the Pixel (also loaded by /api/ph, only when it is configured) is ready.
+window.arrowMeta = (...a) => { try { if (window.fbq) fbq(...a); else if (window.__fbqq !== null) (window.__fbqq = window.__fbqq || []).push(a); } catch {} };
 window.arrowTrack = (ev, props) => { try { const ph = window.posthog; if (ph && ph.capture) ph.capture(ev, props); else (window.__phq = window.__phq || []).push([ev, props]); } catch {} };
 window.arrowLead = (form, d) => {
   try { if (d.email && window.posthog && posthog.identify) posthog.identify(d.email.trim().toLowerCase(), { email: d.email.trim(), name: d.name || undefined, practice: d.practice || undefined, lead_utm_source: d.utm_source || undefined, lead_utm_campaign: d.utm_campaign || undefined, lead_utm_content: d.utm_content || undefined, lead_click_id: d.gclid ? 'gclid' : d.fbclid ? 'fbclid' : undefined }); } catch {}
@@ -27,6 +29,8 @@ window.arrowLead = (form, d) => {
   try {
     (window.dataLayer = window.dataLayer || []).push({ event: ev, lead_form: form });
     if (window.gtag) gtag('event', 'conversion', { send_to: d.type === 'trial' ? 'AW-18636973277/k5CpCLPXns0dEN3J5rZF' : 'AW-18636973277/KrJbCLDXns0dEN3J5rZF', value: 1.0, currency: 'USD' });
+    // Meta: a demo request is a Lead, a trial sign-up is CompleteRegistration. No form fields are sent.
+    arrowMeta('track', d.type === 'trial' ? 'CompleteRegistration' : 'Lead', { content_name: ev }, { eventID: ev + '-' + Date.now().toString(36) });
   } catch {}
   arrowTrack(ev, { form, specialty: d.specialty || undefined, providers: d.providers || undefined, current_software: d.current || undefined, callback: d.callback ? true : undefined, site: d.site || undefined, utm_source: d.utm_source || undefined, utm_medium: d.utm_medium || undefined, utm_campaign: d.utm_campaign || undefined, utm_content: d.utm_content || undefined, utm_term: d.utm_term || undefined, fbclid: d.fbclid || undefined, gclid: d.gclid || undefined, landing: d.landing || undefined });
 };
@@ -1613,11 +1617,11 @@ function arrowWatch(a, from, live, giveUp){
     if(on){var y=scrollY+sec.getBoundingClientRect().top-hdrH()+D0+T0+j*S+2;scrollTo({top:y,behavior:rm.matches?'auto':'smooth'});}
     else show(j);}
   cs.forEach(function(c,j){c.addEventListener('click',function(){go(j);});});
-  function quiet(){loud=false;vid.pause();vid.controls=false;vid.muted=true;film.classList.remove('loud');}
+  function quiet(){loud=false;vid.pause();vid.controls=false;vid.muted=true;film.classList.remove('loud');sec.classList.remove('pt-playing');}
   play.addEventListener('click',function(){
     try{if(typeof arrowSound==='function')arrowSound();}catch(e){}
     document.dispatchEvent(new CustomEvent('arrow:play',{detail:film}));  // only one recording plays at a time
-    loud=true;film.classList.add('loud');cur=-2;show(-1);vid.muted=false;vid.controls=true;try{vid.currentTime=0;}catch(e){}
+    loud=true;film.classList.add('loud');sec.classList.add('pt-playing');cur=-2;show(-1);vid.muted=false;vid.controls=true;try{vid.currentTime=0;}catch(e){}
     var p=vid.play();if(p&&p.catch)p.catch(function(){});
     if(on){var d=dist(),t=Math.round((Z+G.q0)/2);if(Math.abs(d-t)>H*.3)scrollTo({top:scrollY+(t-d),behavior:rm.matches?'auto':'smooth'});}
     sec.classList.remove('pt-live');});
