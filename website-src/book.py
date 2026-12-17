@@ -41,7 +41,7 @@ def booker(p="bk", inline=False):
 <ul class="bk-why">{why}</ul></aside>
 <section class="bk-main"><div class="bk-top"><p class="bk-steps" data-bk-steps hidden><span class="bk-pips" aria-hidden="true"><i></i><i></i></span><span data-bk-stepl>Step 1 of 2</span></p>{close}</div>
 <div class="bk-calwrap"><div class="bkn" data-bk-native hidden></div><div class="bk-load" data-bk-load aria-hidden="true"><span class="bk-spin"></span>Loading open times\u2026</div><iframe data-bk-cal data-src="{CAL_EMBED}" title="Open demo times, by Google Calendar" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
-<div class="bk-foot" data-bk-alt><p class="bk-calalt">Pick a time, then add your name and email. Calendar not loading? <a href="{CAL_LINK}" target="_blank" rel="noopener">Open it in a new tab</a>.</p></div></section>
+<div class="bk-foot" data-bk-alt><p class="bk-calalt">Pick a time, then add a few details about your practice. Calendar not loading? <a href="{CAL_LINK}" target="_blank" rel="noopener">Open it in a new tab</a>.</p></div></section>
 </div>'''
 
 def book_modal():
