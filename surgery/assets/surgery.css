@@ -300,3 +300,15 @@
 @keyframes psIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.ps-wait .ps-msgs li{opacity:1;transform:none}.ps-go .ps-msgs li{animation:none}}
 @media (max-width:900px){.ps-g{grid-template-columns:1fr;gap:28px}.ps-steps h3{font-size:18px}}
+
+/* Phone header (Dec 17): the shared "Book a demo" header button from the main site's mobile pass, fitted beside the
+   wider "for Surgery" logo. The button never shrinks; under 440pt it reads "Demo" with a slightly smaller wordmark,
+   and on the narrowest iPhones the "for Surgery" tag steps out of the header (the page says it everywhere else). */
+@media (max-width:920px){.sg-hdr:not(.mopen) .hdr-cta .btn-cta{flex:none}.sg-hdr .logo{min-width:0}}
+@media (max-width:440px){
+  .sg-hdr .wrap{gap:10px}
+  .sg-hdr .logo{gap:7px}.sg-hdr .logo .wm{width:93px;height:19px}.sg-hdr .sg-for{padding-left:7px;font-size:12.5px}
+  .sg-hdr:not(.mopen) .hdr-cta .btn-cta{padding:0 16px;font-size:0}
+  .sg-hdr:not(.mopen) .hdr-cta .btn-cta::after{content:"Demo";font-size:15px}
+}
+@media (max-width:369px){.sg-hdr .sg-for{display:none}.sg-hdr .logo .wm{width:117px;height:24px}}
