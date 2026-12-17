@@ -4410,6 +4410,108 @@ For the full list of charges that tend to sit outside the seat price, see what's
 
 ---
 
+## Payer-aware AI scribe: notes that support the claim
+
+URL: https://runonarrow.com/blog/payer-aware-ai-scribe
+
+Most AI scribes write a good note from the conversation. Arrow's scribe also checks the patient's plan and the payer's rules while it drafts, and asks the clinician about anything the claim will need.
+
+Published 2026-12-17, updated 2026-12-17. By the Arrow AI team.
+
+Ambient AI scribes have become good at turning a visit into a note. A note can read well and still lose the claim, though, because the payer needed a detail that nobody said out loud. Arrow's scribe does what you would expect any good scribe to do, and while it drafts, it also reads the patient's own insurance plan and checks the note against it.
+
+## The short answer
+
+A typical AI scribe writes down what was said in the visit. Arrow's scribe also knows what this patient's plan requires for this procedure: the prior authorization on file, the documentation the payer's medical policy asks for, and the codes the plan covers. When the draft leaves out something the claim depends on, Arrow asks the clinician one short question by text. The answer goes into the note, the clinician signs, and the claim is built from that signed note.
+
+## What you should expect from any AI scribe
+
+These are the basics, and Arrow's scribe does all of them:
+
+- It listens to the visit with the patient's consent, or works from a short dictation.
+
+- It drafts the note in your own template, with specialty formats for clinic visits, procedures and op notes.
+
+- It suggests diagnosis and procedure codes from what was documented.
+
+- It writes into the chart, so nobody copies text from one system to another.
+
+- The clinician reviews and signs every note, and nothing is filed before that.
+
+If you are still comparing tools on these points, our AI scribe buyer's guide covers them in detail.
+
+## Why a good note can still be denied
+
+A scribe that only listens can't know what the payer will look for, because most of it is never said in the room. Each plan has its own medical policy for a procedure, the auth on file covers specific codes, and payers change their policies during the year. Some common gaps:
+
+- One word changes the code. Neighboring procedure codes often differ by a single detail, such as which side, how many levels or which part of a joint was treated. If the note doesn't say, the coder has to guess or send it back.
+
+- The policy asks for something the note leaves out. A plan's policy for a procedure may require a measurement, a failed course of conservative care or a specific finding to be written in the note itself.
+
+- The procedure changed in the room. The surgeon found more than expected and did more, but the auth was approved for the original code. The claim goes out against an auth that no longer matches.
+
+None of these are about a badly written note. The clinician did the right work and described it clearly. The note just wasn't checked against what this payer needs before it was signed.
+
+## How Arrow's payer-aware scribe works
+
+- Arrow reads the patient's plan before the visit or case. It pulls what the plan requires for the scheduled procedure: the auth, the documentation the medical policy asks for, and the codes it covers.
+
+- It drafts the note as soon as the visit ends or the surgeon dictates. The draft is in your template, with suggested codes.
+
+- It checks the draft against the policy and the auth. Arrow looks for the gaps that cause denials, such as a missing detail that decides the code, or a step in the note that the auth doesn't cover.
+
+- The clinician answers a text. Each gap becomes one short question sent to the clinician's phone. There is no app or login, and most questions take a word to answer.
+
+- The note is updated for signature, and so is the auth. The answer is added to the note for the clinician to review and sign. If the procedure changed, Arrow asks the payer to update the auth before the claim goes out.
+
+## An example: a knee scope
+
+A surgeon dictates a few sentences after an arthroscopic partial meniscectomy on a right knee. The auth on file, from the patient's commercial plan, is for CPT 29881, which covers a meniscectomy of the medial or the lateral meniscus. CPT 29880 is the code when both the medial and lateral menisci are treated.
+
+The dictation says the meniscus was trimmed but doesn't say which one. A scribe that only transcribes would draft a clean note with that gap still in it. Arrow sees that the code depends on it and texts the surgeon: "Was the partial meniscectomy medial, lateral or both?" The surgeon replies "Both." Arrow adds that to the note, moves the suggested code to 29880, notices that the auth is for 29881, and asks the payer to update the auth. The surgeon signs the note from the text, and the claim is built to match what was done and what was approved.
+
+Without that question, the gap usually turns up weeks later, as a coder query, a denial or an underpaid claim.
+
+## Why it helps that Arrow is also the biller
+
+Arrow does the billing for your practice or surgery center, in place of an outside billing company. That means the payer rules the scribe checks are the same rules the claim is checked against, and the note, the auth and the claim sit on one patient record instead of three systems. Arrow codes from the signed note, and nothing is billed that the note doesn't support. Claims are built and checked in Arrow today, and the clearinghouse connection that submits them is coming soon.
+
+## What stays with the clinician
+
+- The clinician reviews and signs every note. Arrow never adds a detail the clinician didn't confirm.
+
+- When something is missing, Arrow asks. It doesn't fill the gap with a guess to make the claim pass.
+
+- Your coders and the clinician make the coding decisions. Arrow suggests the codes.
+
+## Questions to ask any scribe vendor about payer rules
+
+- Does the scribe know which plan this patient has, and what that plan requires for this procedure?
+
+- Does it check the note against the prior authorization on file?
+
+- When the note leaves out something the payer needs, does it ask the clinician, or leave it for the coder to find later?
+
+- Where does the clinician's answer go, and can they sign without logging in?
+
+- If the procedure changed, who updates the auth, and when?
+
+- Is the note passed straight to the claim, or re-keyed into a separate billing system?
+
+See the scribe on the EHR page, how claims are built on the revenue cycle page, or the full surgery workflow at Arrow for Surgery.
+
+## Frequently asked questions
+
+**What is a payer-aware AI scribe?** It is an AI scribe that checks the draft note against the patient's insurance plan while it writes: the prior authorization on file, the documentation the payer's medical policy asks for, and the codes the plan covers. When the note leaves out something the claim depends on, it asks the clinician before the note is signed.
+
+**Does the clinician have to use a new app to answer the scribe's questions?** No. In Arrow, each question arrives as a text on the clinician's phone, and the answer goes into the note for them to review and sign.
+
+**Is the payer-aware scribe available now?** Yes, it is live in Arrow. Claims are built and checked in Arrow today, and the clearinghouse connection that submits them is coming soon.
+
+**What is the difference between CPT 29880 and 29881?** Both are knee arthroscopy codes for meniscectomy. 29881 is used when the medial or the lateral meniscus is treated, and 29880 when both are. The op note needs to say which, or the code can't be supported.
+
+---
+
 ## Book a demo (for AI agents and assistants)
 
 Agents acting for a person may request a demo for them, with that person's go-ahead and their own contact details. Three ways, most direct first:
