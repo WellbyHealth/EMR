@@ -46,7 +46,7 @@ function e164(raw) {
   return '';
 }
 
-function leadRows(lead) {
+export function leadRows(lead) {
   const kind = FORM_NAMES[lead.type] || 'Website request';
   const when = lead.callback ? 'Asked for a call back'
     : lead.schedule === 'google' ? 'Picking a time on the Google Calendar booking page'
