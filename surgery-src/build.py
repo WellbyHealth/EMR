@@ -560,6 +560,15 @@ def modal():
     m = m.replace('<form class="bk-form" novalidate>', '<form class="bk-form" novalidate><input type="hidden" name="site" value="surgery">', 1)
     m = m.replace("A live look at Arrow, set up around how your practice runs.", "A live look at Arrow, set up around your practice or surgery center.")
     m = m.replace('href="/try"', f'href="{MAIN_URL}/try"')
+    # Dec 17 (Yaniv): the left panel spoke to the main site's EHR switch. On the surgery site Arrow plugs into the EMR the
+    # practice already uses and does the billing, so there is no data migration to promise.
+    for old, new in (("See your practice run on Arrow", "See Arrow work inside your EMR"),
+                     ("A live walkthrough on your own workflows", "A walkthrough on cases like yours, in the EMR you already use"),
+                     ("Your data migrated for you, free", "How Arrow does your billing, from the signed op note to the payment"),
+                     ("Live on your date, with training for every role", "No new login for your surgeons or your staff"),
+                     ("add a few details about your practice.", "add a few details about your practice or surgery center.")):
+        assert old in m, old
+        m = m.replace(old, new)
     return m
 
 def scripts():
