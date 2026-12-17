@@ -305,8 +305,8 @@ def walk():
 # Dec 17, Yaniv: the interactive scribe with real-time, per-patient payer intelligence is the centerpiece, and Arrow is
 # the biller. From the Dec 16 Gramercy call: independent surgeons won't take a new login, denials come from changing payer
 # policy, thin op notes and procedures that changed in the room. So the questions go to the surgeon by text, and the
-# answers are written into the note in the center's EMR. SCRIBE_TAG marks it Coming until it is live for customers.
-SCRIBE_TAG = "Coming"
+# answers are written into the note in the center's EMR. Live (Yaniv, Dec 17: "this is all developed").
+SCRIBE_TAG = ""
 SCRIBE_STEPS = [
     ("Arrow reads this patient's own policy", "Before the case, Arrow pulls what this patient's plan requires for this procedure: the auth, the documentation the payer's medical policy asks for, and the codes it covers."),
     ("It checks the op note as soon as it is dictated", "Arrow reads the note against that policy and the auth. It finds the gaps that cause denials, like a missing measurement or a step done in the room that the auth doesn't cover."),
