@@ -469,7 +469,7 @@ def close(h="Run tomorrow's clinic day on Arrow.", a=CLOSE_ART, quiet_trial=Fals
 def faq(items):
     return f'''<section class="lp lp-faq"><div class="sx-sec sx-faq"><h2>Questions</h2><div class="faq">{items}</div></div></section>'''
 
-def home(pgrid, mess_html, n_spec, faq_html="", stack_html=""):
+def home(pgrid, mess_html, n_spec, faq_html="", stack_html="", calc_html=""):
     # Order set by Yaniv (Dec 4): zoom hero, EHR/RCM/CRM scroll, the old way, the new way grid, everything moving into one system.
     # Dec 7: the AI phone agent's sample calls follow the new way grid.
     # Dec 7: "Arrow, feature by feature" (the platform pages' explorer, one feature per product) follows the sample calls.
@@ -517,8 +517,13 @@ def home(pgrid, mess_html, n_spec, faq_html="", stack_html=""):
     # moves down to be the last section before the questions.
     # Dec 14 (later), Yaniv: the chart, the claim and the conversation (EMR, RCM, CRM) is back as the second section, with
     # real app windows (stack_html).
-    return (hp.platform_hero() + stack_html + calls(pick=HOME_PICK, lang=True, one=True)
-            + built_with() + oldway(mess_html) + hp.shared_day() + (faq(faq_html) if faq_html else "") + hp.founder_band()
+    # Dec 17, Yaniv: "put pricing calculator on the home page like ona". It sits after Emily's visit, before the
+    # questions, and the hero's See pricing button lands on it (build.home_calc).
+    # Dec 17, Yaniv (Lupa's feature grid: "can we bring this to home page too with that feature that when you scroll
+    # over a feature it has the animation", "make it for medicine"): the medical feature grid (pgrid.pgrid) comes back
+    # right after the chart, the claim and the conversation.
+    return (hp.platform_hero() + stack_html + pgrid(sec="fsec pgrid-sec hpg") + calls(pick=HOME_PICK, lang=True, one=True)
+            + built_with() + oldway(mess_html) + hp.shared_day() + calc_html + (faq(faq_html) if faq_html else "") + hp.founder_band()
             + close(a="santamonica", quiet_trial=True))
 
 # Home "feature by feature": one feature from each product, each swapping in the real app screen for it.

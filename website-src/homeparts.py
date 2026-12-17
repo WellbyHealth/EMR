@@ -477,10 +477,14 @@ def platform_hero():
         lis = "".join(f'<li><button type="button" class="pt-c" data-i="{j}" data-sec="{si}" aria-pressed="false"><b>{E(name)}</b><span>{E(line)}</span></button></li>'
                       for j, (s2, name, line, _) in enumerate(flat) if s2 == si)
         groups += f'<li class="pt-g"><p class="pt-gh">{E(label)}</p><ol>{lis}</ol></li>'
+    # Dec 17, Yaniv (Ona's hero as the reference: "their opening image is compelling"; "make it just book demo or see
+    # pricing"): the headline and the window sit on one rounded Arrow-blue panel, with Book a demo and See pricing (the
+    # calculator further down the page) as the only two buttons, and a short trust row under them.
     return f"""<section class="pt" data-pt data-cues="{",".join(f"{t}:{scr}" for t, scr in PT_FILM_PHONE)}" style="--n:{n}" aria-label="Arrow, the whole platform"><div class="pt-pin">
 <div class="pt-copy"><p class="pt-cat">{E(HZ_FOR)}</p><h1 class="pt-h1">{E(h1).replace(", and ", ",<br class=\"pt-br\"> and ", 1)}</h1>
 <p class="pt-sub">{E(PT_SUB)}</p>
-<p class="pt-btn"><a class="fb fb-blue" href="/demo">Book a demo{ARROW}</a><a class="pt-quiet" href="/trial">or start a free trial</a></p><p class="bk-next" data-bk-next hidden></p></div>
+<p class="pt-btn"><a class="fb pt-go" href="/demo">Book a demo{ARROW}</a><a class="fb pt-see" href="#pricing">See pricing</a></p>
+<ul class="pt-trust"><li>HIPAA compliant</li><li>Free data migration</li><li>14-day free trial</li></ul></div>
 <div class="pt-dev"><div class="pt-win"><div class="pt-bar"><i></i><i></i><i></i><span>app.runonarrow.com</span></div>
 <div class="pt-scr">{screens}{film_html}</div></div>
 <div class="pt-ph" aria-hidden="true"><div class="pt-pf">{phones}</div></div></div>

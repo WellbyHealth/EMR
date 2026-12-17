@@ -119,14 +119,22 @@ def header():
                      ("Payments", "Copays and cards on file.", "/platform/payments"),
                      ("Finance", "Bills, spend and reports.", "/platform/finance")])],
         [(f"All {features.COUNT} features", "/features"), ("Try the demo", "/try")], cls=" nv-list")
+    # Dec 17, Yaniv (Ona's Specialties menu: "I like how they organize and have headers and subheaders for specialty
+    # tabs"): the same quiet list as Product, three groups by the kind of practice, each specialty over one plain line.
+    sp = lambda k, n, d: (n, d, f"/specialties/{k}")
     sol = menu("m-sol", "Solutions", [
-        # short labels so each fits on one line; the pages keep their full names
-        ("Medical", [(n, "", f"/specialties/{k}") for n, k in (("Primary care", "primary-care"), ("Dermatology", "dermatology"),
-                     ("Pediatrics", "pediatrics"), ("Behavioral health", "behavioral-health"), ("Surgery centers", "asc"))]),
-        ("Groups and cash-pay", [("Ortho and dental groups", "", "/dental-groups")]
-                     + [(n, "", f"/specialties/{k}") for n, k in (("Med spa", "med-spa"), ("Weight loss", "weight-loss"),
-                        ("Functional medicine", "functional-medicine"), ("Concierge and DPC", "concierge-dpc"))])],
-        [(f"All {len(SPECIALTIES)} specialties", "/specialties")])
+        ("Conventional care", [sp("primary-care", "Primary care", "Chronic care, refills and a full inbox."),
+                               sp("pediatrics", "Pediatrics", "Well-child visits, vaccines and parent texts."),
+                               sp("behavioral-health", "Behavioral health", "Therapy and medication management."),
+                               sp("dermatology", "Dermatology", "Medical and cosmetic on one schedule.")]),
+        ("Integrative and cash-pay", [sp("functional-medicine", "Functional medicine", "Specialty labs, protocols and supplements."),
+                                      sp("concierge-dpc", "Concierge and DPC", "Memberships with direct messaging."),
+                                      sp("med-spa", "Med spa", "Botox by lot, packages and rebooking."),
+                                      sp("weight-loss", "Weight loss", "Weigh-ins, dose changes and monthly billing.")]),
+        ("Groups and surgery", [("Ortho and dental groups", "Every location's chairs and recalls in one place.", "/dental-groups"),
+                                sp("asc", "Surgery centers", "Case board, chart prep and facility claims."),
+                                sp("urgent-care", "Urgent care", "High volume, fast notes and clean claims.")])],
+        [(f"All {len(SPECIALTIES)} specialties", "/specialties")], cls=" nv-list")
     res = menu("m-res", "Resources", [
         ("Learn", [("Blog", "", "/blog"), ("Arrow vs others", "", "/versus"), ("ROI calculator", "", "/roi"), ("Release notes", "", "/releases")]),
         ("Company", [("About Arrow", "", "/company"), ("Security and HIPAA", "", "/security"), ("Integrations", "", "/integrations"), ("Contact sales", "", "/demo")])],
@@ -510,7 +518,10 @@ def home():
     # Dec 14, Yaniv: "I wanted a second section on home page that's EMR, CRM, RCM like we had before", with "proper window
     # view of our technology": the full app screen for each layer in a plain window, no landscape photo, on every width.
     layers_html = stack(h2, lead, ["ehr", "rcm", "crm"], "stk-home stk-scroll", clean=True)
-    body = lp.home(pgrid, mess(screen), len(SPECIALTIES), home_faq(), layers_html)
+    # Dec 17: the hero panel and the pricing calculator have their own small stylesheet and script (home.css, home.js)
+    body = (f'<link rel="stylesheet" href="/assets/home.css?v={V("home.css")}">'
+            + lp.home(pgrid, mess(screen), len(SPECIALTIES), home_faq(), layers_html, home_calc())
+            + f'<script src="/assets/home.js?v={V("home.js")}" defer></script>')
     soft = app_ld(BRAND, TAGLINE, "/", [c["name"] for c in CATEGORIES] + ["Ambient AI scribe", "AI receptionist", "Agentic scheduling", "Patient payments", "Free data migration"])
     site_ld = {"@context": "https://schema.org", "@type": "WebSite", "@id": SITE + "/#website", "name": SITE_NAME, "alternateName": [BRAND, "runonarrow.com"], "url": SITE + "/", "inLanguage": "en-US", "description": POSITIONING, "publisher": {"@id": SITE + "/#org"}}
     page("/", f"{BRAND} | {POSITIONING}", body, "Replace your outdated EHR and the billing, phone and texting tools bolted onto it with one AI-native platform. AI agents code visits and scrub claims.", ld=[ORG_LD, site_ld, soft], priority=1.0)
@@ -923,6 +934,47 @@ def plans_block():
             f'<p>One suite from a single clinician to the whole enterprise. Every location shares one patient record, one inbox and one set of numbers, so you can coordinate across sites without stitching systems together.</p></div>'
             f'<div class="pts">{cards}</div></section>')
 
+def home_calc():
+    """Dec 17, Yaniv: "put pricing calculator on the home page like ona". Ona's layout (the team on the left, a receipt
+    with the monthly total on the right), on Arrow's real pricing from /pricing: ${PRICE} per clinician, the same at every
+    location (the plan name follows the Independent and Multi-site rules), billing and the AI receptionist as add-ons
+    with the prices the pricing page gives them. home.js ([data-hpc]) does the maths."""
+    n0 = 3
+    minus = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8h9"/></svg>'
+    plus = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8h9M8 3.5v9"/></svg>'
+    def step(key, label, sub, val, lo, hi, unit):
+        return (f'<div class="hpc-row"><div class="hpc-lab"><b id="hpc-{key}-l">{label}</b><span>{sub}</span></div>'
+                f'<div class="hpc-step" role="group" aria-labelledby="hpc-{key}-l"><button type="button" data-k="{key}" data-d="-1" aria-label="One fewer {unit}">{minus}</button>'
+                f'<output id="hpc-{key}" data-min="{lo}" data-max="{hi}" aria-live="polite">{val}</output>'
+                f'<button type="button" data-k="{key}" data-d="1" aria-label="One more {unit}">{plus}</button></div></div>')
+    def sw(key, label, sub):
+        return (f'<div class="hpc-row"><div class="hpc-lab"><b id="hpc-{key}-l">{label}</b><span>{sub}</span></div>'
+                f'<button type="button" class="hpc-sw" role="switch" aria-checked="false" data-a="{key}" aria-labelledby="hpc-{key}-l"><i></i></button></div>')
+    rows = (step("n", "Clinicians", f'Each one who sees patients and signs notes <em>${PRICE} / month</em>', n0, 1, 60, "clinician")
+            + step("loc", "Locations", "Same price at every site, no penalty for adding one", 1, 1, 30, "location"))
+    adds = (sw("rcm", "Billing (RCM)", "Our team works your claims and denials")
+            + sw("ai", "AI receptionist", "Anna answers and books calls around the clock"))
+    return f'''<section class="hpc" id="pricing" aria-labelledby="hpc-h" data-hpc data-price="{PRICE}"><div class="hpc-in">
+<div class="hpc-head"><div><p class="hpc-eye">Pricing</p><h2 id="hpc-h">Pay for the clinicians <span>you have.</span></h2></div>
+<p class="hpc-lede">One price per clinician, with the EHR and scribe, CRM, booking, prescribing, finance and AI agents all included. Three clinicians come to ${3 * PRICE:,} a month.</p></div>
+<div class="hpc-grid">
+<div class="hpc-card"><h3>Who's on the team?</h3><p class="hpc-cs">Everything is included for every seat. Add-ons are optional.</p>
+{rows}<p class="hpc-sub">Add-ons</p>{adds}</div>
+<div class="hpc-rc"><div class="hpc-rci">
+<p class="hpc-br">Arrow</p><p class="hpc-k">Your estimate · USD / month</p>
+<dl class="hpc-li"><dt id="hpc-line">{n0} × clinician</dt><dd id="hpc-sub">${n0 * PRICE:,}</dd>
+<dt>Plan</dt><dd id="hpc-plan">Independent</dd>
+<dt>Data migration</dt><dd>$0</dd><dt>Onboarding and training</dt><dd>$0</dd><dt>Signed BAA</dt><dd>Included</dd>
+<dt data-a-row="rcm" hidden>Billing (RCM)</dt><dd data-a-row="rcm" hidden>Priced on request</dd>
+<dt data-a-row="ai" hidden>AI receptionist</dt><dd data-a-row="ai" hidden>By usage</dd></dl>
+<div class="hpc-tot"><div><p class="hpc-k">Total / month</p><p class="hpc-fine">No setup fees. Nothing is charged during the 14-day trial.</p></div>
+<p class="hpc-big"><output id="hpc-tot" aria-live="polite">${n0 * PRICE:,}</output><small id="hpc-plus" hidden>+ add-ons</small></p></div>
+<a class="fb hpc-go" href="/demo">Book a demo{lp.ARROW}</a>
+<p class="hpc-foot">14-day free trial · Free data migration</p></div></div></div>
+<div class="hpc-ent"><p><b>A health system or a large group?</b> Enterprise comes with a custom contract and BAA, a dedicated success manager and an uptime SLA.</p>
+<p class="hpc-ea"><a class="fb hpc-q" href="/demo">Talk to sales</a><a class="hpc-more" href="/pricing">Full pricing{lp.ARROW}</a></p></div>
+</div></section>'''
+
 def pricing_page():
     inc = "".join(f'<li>{CHK}{t}</li>' for t in ["Free data migration", "Onboarding and training for every role", "A signed BAA with every workspace", "14-day free trial"])
     areas = "".join(f'<div class="rp rp-d">{lp.si(i, t + " tile")}<span><b>{E(n)}</b><small>{E(d)}</small></span></div>' for n, i, t, d in INCLUDED)
@@ -1175,7 +1227,8 @@ POST_ART = {"how-many-software-tools-does-a-medical-practice-need": ("bigsur", "
             "missed-calls-medical-practice-cost": ("clouds", "inbox"), "get-more-google-reviews-medical-practice-hipaa": ("meadow", "crm"),
             "medical-practice-overhead-benchmarks-where-to-cut": ("ridge", "finance"), "healthcare-payment-processing-inside-the-emr": ("meadow", "rcm"), "provider-credentialing-timeline-new-providers": ("clouds", "today"),
             "global-surgery-period-modifiers-guide": ("ridge", "rcm"), "operative-note-documentation-checklist": ("meadow", "visit"),
-            "wiser-medicare-prior-authorization-surgical-practices": ("clouds", "rcm"), "ambulatory-surgery-center-operating-metrics": ("bluff", "owner")}
+            "wiser-medicare-prior-authorization-surgical-practices": ("clouds", "rcm"), "ambulatory-surgery-center-operating-metrics": ("bluff", "owner"),
+            "ehr-included-features-vs-paid-add-ons": ("tahoe", "finance"), "ai-native-ehr-pricing-models-explained": ("cypress", "ask")}
 def painted(name, shot, sizes="(max-width: 900px) 92vw, 600px", eager=False):
     from devices import LANDS
     if name not in LANDS: name = LANDS[sum(map(ord, name)) % len(LANDS)]  # older art names map onto the approved photos

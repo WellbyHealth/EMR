@@ -1252,3 +1252,7 @@ POSTS += _DEC9
 # Dec 14 batch: surgical practices and surgery centers
 from blog_surgery import POSTS as _SURG
 POSTS += _SURG
+
+# Dec 17 batch: what an EHR includes vs. paid add-ons, and AI-native EHR pricing models
+from blog_dec17 import POSTS as _DEC17
+POSTS += _DEC17

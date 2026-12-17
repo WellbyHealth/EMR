@@ -151,6 +151,8 @@ What happens next: the person gets a confirmation email from team@runonarrow.com
 - [Operative note documentation checklist for surgeons and coders](https://runonarrow.com/blog/operative-note-documentation-checklist): The elements every op note should carry so coders can code it, payers can pay it and auditors can follow it, plus the documentation gaps that most often cause trouble.
 - [WISeR model: Medicare prior authorization for surgical practices](https://runonarrow.com/blog/wiser-medicare-prior-authorization-surgical-practices): Traditional Medicare now requires prior authorization for some procedures in six states. Which services WISeR covers, how requests work, and how to prepare your team.
 - [ASC operating metrics: turnover, block utilization and cost per case](https://runonarrow.com/blog/ambulatory-surgery-center-operating-metrics): Block utilization, on-time starts, turnover, cancellations, cost per case and days to bill: the numbers ASC leaders review each week, and what 2027 Medicare rates mean.
+- [EHR add-on fees: what's included vs. what costs extra](https://runonarrow.com/blog/ehr-included-features-vs-paid-add-ons): The headline price of an EHR rarely covers e-prescribing, texting, the AI scribe, claims or setup. Here's where the extra charges hide, and exactly what Arrow's $249 includes.
+- [AI-native EHR pricing models explained (2026)](https://runonarrow.com/blog/ai-native-ehr-pricing-models-explained): AI-native EHRs are priced per seat, per patient, by usage or as a share of collections. How each model works, which line items move the total, and how Arrow prices.
 
 ## Optional
 
