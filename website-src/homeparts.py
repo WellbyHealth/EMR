@@ -480,7 +480,7 @@ def platform_hero():
     return f"""<section class="pt" data-pt data-cues="{",".join(f"{t}:{scr}" for t, scr in PT_FILM_PHONE)}" style="--n:{n}" aria-label="Arrow, the whole platform"><div class="pt-pin">
 <div class="pt-copy"><p class="pt-cat">{E(HZ_FOR)}</p><h1 class="pt-h1">{E(h1).replace(", and ", ",<br class=\"pt-br\"> and ", 1)}</h1>
 <p class="pt-sub">{E(PT_SUB)}</p>
-<p class="pt-btn"><a class="fb fb-blue" href="/demo">Book a demo{ARROW}</a><a class="pt-quiet" href="/trial">or start a free trial</a></p><p class="bk-next" data-bk-next hidden></p></div>
+<p class="pt-btn"><a class="fb fb-blue" href="/demo">Book a demo{ARROW}</a><a class="pt-quiet" href="/trial">or start a free trial</a></p></div>
 <div class="pt-dev"><div class="pt-win"><div class="pt-bar"><i></i><i></i><i></i><span>app.runonarrow.com</span></div>
 <div class="pt-scr">{screens}{film_html}</div></div>
 <div class="pt-ph" aria-hidden="true"><div class="pt-pf">{phones}</div></div></div>
