@@ -191,7 +191,17 @@
       const body = { ...(window.ARIYA_ATTR ? ARIYA_ATTR() : {}), ...v, specialty: pre.spec, start: st.pick.start, tz: vtz };
       let r = {};
       try { r = await (await fetch('/api/booking', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) })).json(); } catch {}
-      if (r.ok) { booked(where); track('demo_booked', { form: where, guests: (r.guests || []).length, phone: !!v.phone, source: v.source || '' }); done(r, v.name.trim(), r.guests); return; }
+      if (r.ok) {
+        booked(where);
+        // Dec 17: the booking also carries the ad that brought the visitor and which button they clicked, so the demo-booking
+        // rate can be read by landing page, and the person's PostHog profile is tied to the email they booked with.
+        const at = window.ARIYA_ATTR ? ARIYA_ATTR() : {};
+        track('demo_booked', { form: where, cta: where === 'book_dialog' ? via : 'demo_page', guests: (r.guests || []).length, phone: !!v.phone, source: v.source || '',
+          landing: at.landing || undefined, utm_source: at.utm_source || undefined, utm_medium: at.utm_medium || undefined, utm_campaign: at.utm_campaign || undefined,
+          utm_content: at.utm_content || undefined, utm_term: at.utm_term || undefined, gclid: at.gclid ? true : undefined, fbclid: at.fbclid ? true : undefined });
+        try { if (window.posthog && posthog.identify && v.email) posthog.identify(v.email.trim().toLowerCase(), { email: v.email.trim(), name: v.name || undefined, practice: v.practice || undefined, lead_utm_source: at.utm_source || undefined, lead_utm_campaign: at.utm_campaign || undefined, lead_utm_content: at.utm_content || undefined, lead_landing: at.landing || undefined }); } catch {}
+        done(r, v.name.trim(), r.guests); return;
+      }
       btn.disabled = false; btn.firstChild.textContent = 'Book demo';
       if (r.error === 'taken') {
         const gone = st.pick.start; slotsP = null; const d = await getSlots();
@@ -266,13 +276,17 @@
     if (e.shiftKey && (document.activeElement === first || !root.contains(document.activeElement))) { e.preventDefault(); last.focus(); }
     else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
   }
+  // Which "Book a demo" was clicked, for the demo-booking rate by CTA (Dec 17): header, phone bar, hero, a booking row, close band.
+  let via = 'link';
+  const ctaOf = a => { const r = a.closest('[data-cta]'); return r ? r.dataset.cta : a.closest('.mcta') ? 'phone_bar' : a.closest('header') ? 'header'
+    : a.closest('.sx-hero,.vx-hero,.rx-hero,.lp-hero') ? 'hero' : a.closest('.lp-close') ? 'close_band' : 'link'; };
   function open(params) {
     if (!tpl) return;
     if (!root) build();
     if (!root.hidden && root.classList.contains('in')) return;
     dlg.loadCal();
     dlg.preset(params || new URLSearchParams());
-    if (window.arrowTrack) arrowTrack('demo_dialog_opened', { page: location.pathname });
+    if (window.arrowTrack) arrowTrack('demo_dialog_opened', { page: location.pathname, cta: via });
     opener = document.activeElement;
     root.hidden = false;
     [...document.body.children].forEach(n => { if (n !== root && n.tagName !== 'SCRIPT' && n.tagName !== 'TEMPLATE') { n.dataset.bkInert = n.inert ? 'keep' : ''; n.inert = true; } });
@@ -311,6 +325,7 @@
     let u; try { u = new URL(a.href, location.href); } catch { return; }
     if (u.origin !== location.origin || u.pathname.replace(/\/$/, '') !== '/demo') return;
     e.preventDefault();
+    via = ctaOf(a);
     if (page) {
       page.preset(u.searchParams);
       page.el.scrollIntoView({ behavior: reduce.matches ? 'auto' : 'smooth', block: 'start' });

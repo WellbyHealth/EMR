@@ -26,6 +26,7 @@ import ftour
 from agents import agents
 from frontdesk import frontdesk
 from scribes import S as SCRIBES
+import adlp
 from paint import paint
 import fsections as fs
 import seo
@@ -586,6 +587,17 @@ CAT_CLOSE = {"ehr": "See the scribe draft a note in your own template.", "rcm": 
              "crm": "See a lead become a patient in one click.", "dispensing": "See a prescription sent from the note.",
              "finance": "See your margins next to your visits.", "ai-assistant": "Ask Anna about your own practice."}
 
+# Dec 17 (ad landing pages): a booking row after the page's first big section and after the feature list, each saying
+# what the walkthrough shows for this product.
+CAT_ROWS = {
+    "ehr": [("See the scribe draft a note from your specialty", "In a 30-minute walkthrough we run a sample visit in your template and show the note, the codes and the claim it builds."),
+            ("Moving from another EHR?", "Our team moves your patients, charts and schedules for free. We'll plan your go-live date on the call.")],
+    "rcm": [("See where your claims stand on one board", "In a 30-minute walkthrough we follow a claim from the signed note to the payment, including a denial and its appeal."),
+            ("Bring your denial list", "Tell us your top denial reasons and payers, and we'll show how Arrow catches each one before the claim goes out.")],
+    "crm": [("See a lead become a booked visit", "In a 30-minute walkthrough we send a test inquiry, watch Arrow answer it and book the visit, then show what the campaign earned."),
+            ("Bring your recall list", "We'll show how Arrow texts the patients who are due, books them and stops when they reply STOP.")],
+}
+
 CAT_PHOTO = {"ehr": "ridge", "rcm": "meadow", "crm": "bloom", "dispensing": "bluff", "finance": "clouds", "ai-assistant": "ridge"}
 
 def scribe_demo():
@@ -609,11 +621,11 @@ def category(c):
 <p class="sx-eye"><a href="/platform">Platform</a><span>/</span>{lp.si(ic, tn)}{E(name)}</p>
 <h1 class="sx-h1">{E(c.get("h1") or c["short"])}</h1>
 <p class="sx-sub">{E(c.get("intro") or lead)}</p>
-<p class="sx-btns"><a class="lbtn" href="/demo">Book a demo{lp.ARROW}</a><a class="sx-ghost" href="/trial">Start 14-day free trial</a></p></div>
+<p class="sx-btns"><a class="lbtn" href="/demo">Book a demo{lp.ARROW}</a><a class="sx-ghost" href="/trial">Start 14-day free trial</a></p>{adlp.proof()}</div>
 <div class="sx-stage sx-photo">{land(CAT_PHOTO[slug], eager=True)}{screen(CAT_SHOT[slug][0], "(max-width: 900px) 94vw, 1100px", "win")}</div></section>
-{scribe_demo() if slug == "ehr" else ""}{__import__("charting").section() if slug == "ehr" else ""}{cat_story(c)}<section class="sx-sec"><div class="sx-head"><h2>{E(name)}, feature by feature</h2><p>{E(rest) if rest else "Pick a feature to see it in the app."}</p></div>
+{scribe_demo() if slug == "ehr" else ""}{__import__("charting").section() if slug == "ehr" else ""}{cat_story(c)}{adlp.cta_row(*CAT_ROWS[slug][0], where=slug + "_after_story") if slug in CAT_ROWS else ""}<section class="sx-sec"><div class="sx-head"><h2>{E(name)}, feature by feature</h2><p>{E(rest) if rest else "Pick a feature to see it in the app."}</p></div>
 <div class="sx-tint">{fs.explorer([(E(n), E(d), FEAT_SHOT[slug][k]) for k, (n, d) in enumerate(c["features"])], screen, name + " features")}</div></section>
-<section class="sx-sec"><div class="sx-head"><h2>On the same patient record</h2><p>{E(name)} shares one chart with the rest of Arrow, so nothing is typed twice.</p></div>
+{adlp.cta_row(*CAT_ROWS[slug][1], where=slug + "_after_features") if slug in CAT_ROWS else ""}<section class="sx-sec"><div class="sx-head"><h2>On the same patient record</h2><p>{E(name)} shares one chart with the rest of Arrow, so nothing is typed twice.</p></div>
 <div class="sx-grid">{others}</div></section>
 {cat_guides(slug)}<section class="sx-sec sx-faq"><h2>{E(name)} questions</h2><div class="faq">{faq}</div></section>
 {ctaband(CAT_CLOSE[slug], art="platform")}'''
@@ -973,7 +985,7 @@ def pricing_page():
 <section class="sx-hero"><div class="sx-hc">
 <p class="sx-eye">Pricing</p>
 <h1 class="sx-h1">${PRICE} per clinician, per month</h1>
-<p class="sx-sub">One price for the AI operating system for your practice, from a solo clinician to every site of a multi-location group. Enterprise plans are priced to fit. Billing and the AI receptionist are optional add-ons.</p></div>
+<p class="sx-sub">One price for the AI operating system for your practice, from a solo clinician to every site of a multi-location group. Enterprise plans are priced to fit. Billing and the AI receptionist are optional add-ons.</p><p class="sx-btns pc-hb"><a class="lbtn" href="/demo">Book a demo{lp.ARROW}</a><a class="sx-ghost" href="#calc">Price your practice</a></p></div>
 <div class="pc" id="calc" data-price="{PRICE}">
 <div class="pc-l"><p class="pc-k">Clinicians <button type="button" class="pc-i" aria-expanded="false" aria-controls="pc-tip"><span aria-hidden="true">i</span><span class="sr">Who counts as a clinician?</span></button></p><p class="pc-tip" id="pc-tip" hidden>Each clinician who sees patients and signs notes in {BRAND}.</p><div class="pc-step"><button type="button" data-d="-1" aria-label="Fewer clinicians">−</button><output id="pc-n" aria-live="polite">1</output><button type="button" data-d="1" aria-label="More clinicians">+</button></div>
 <p class="pc-k">Every workspace gets</p><ul class="pc-inc">{inc}</ul><p class="pc-roi">Paying for a stack of tools today? <a href="/roi">Compare in the ROI calculator</a>.</p></div>
@@ -1012,13 +1024,14 @@ def rollout_section():
             f'<ol class="dg-steps">{steps}</ol></section>')
 
 def switch_page():
-    body = f'''<section class="sx-hero sx-hero-solo"><div class="sx-hc"><p class="sx-eye">Switching</p><h1 class="sx-h1">Switch EHRs for free, and let our team do the work</h1><p class="sx-sub">Our team moves your data and trains every role, at no cost.</p><p class="sx-btns"><a class="lbtn" href="/demo">Plan my migration{lp.ARROW}</a></p></div></section>
+    body = f'''<section class="sx-hero sx-hero-solo"><div class="sx-hc"><p class="sx-eye">Switching</p><h1 class="sx-h1">Switch EHRs for free, and let our team do the work</h1><p class="sx-sub">Our team moves your data and trains every role, at no cost.</p><p class="sx-btns"><a class="lbtn" href="/demo">Plan my migration{lp.ARROW}</a></p>{adlp.proof(("Migration and training at no cost", "You keep working while we move your data", "A signed BAA with every practice"))}</div></section>
 {fs.letter(screen, h2='<span class="u-block">We move everything you run today</span> <span class="u-subtle">into Arrow for you.</span>', sub="Our team exports your data, maps it and imports it, and you can follow the progress as we go.", labels=("Before migration", "After go-live"), shot="chart")}
 <section class="band"><div class="wrap"><div class="steps">
 <div class="step"><div class="n">1</div><h3 class="h4">Map your stack</h3><p>On your walkthrough we list every tool you use today and what moves where.</p></div>
 <div class="step"><div class="n">2</div><h3 class="h4">We migrate your data</h3><p>Patients, charts, documents, medications, balances, appointments, vendors and templates.</p></div>
 <div class="step"><div class="n">3</div><h3 class="h4">Train and go live</h3><p>Role-based training for clinicians, front desk, billing and owners. Then one login.</p></div>
 </div></div></section>
+{adlp.cta_row("Plan your switch on a 30-minute call", "Tell us what you run today. We'll list what moves, who does each step and a go-live date that works for your clinic.", "switch_after_steps")}
 {rollout_section()}
 <section class="band cream"><div class="wrap"><h2>What we move for you</h2><div class="chips" style="margin-top:24px">{"".join(f'<span class="chip">{t}</span>' for t in ["Demographics","Charts and notes","Problem lists","Medications and allergies","Lab results","Documents and images","Appointments","Balances and ledgers","Insurance details","Memberships and packages","Supplement protocols","Vendors and bills","Templates and forms"])}</div></div></section>
 <section class="band"><div class="wrap" style="max-width:900px"><h2>Switching FAQ</h2><div class="faq" style="margin-top:20px">
@@ -1448,7 +1461,7 @@ def main():
     home(); platform_index(); features_page(); specialties_index(); demo_page(); demo_request_page(); trial_page(); pricing_page(); switch_page(); company_page(); try_page()
     legal("/privacy", "Privacy policy"); legal("/terms", "Terms of service"); releases_page()
     for c in CATEGORIES: category(c)
-    receptionist_page(); payments_page(); payouts_page(); dental_groups_page()
+    receptionist_page(); payments_page(); payouts_page(); dental_groups_page(); adlp.scribe_page(globals())
     import devices
     for s in SPECIALTIES:
         devices.PRACTICE[0] = PRACTICE_TYPE.get(s["slug"], "primary-care")
