@@ -209,8 +209,8 @@ def build(g):
         ("phone", "Anna answers the phone at 2 a.m.", "calls",
          lambda c: "Anna, Arrow's AI receptionist, answers your practice line day and night, books and moves visits on the live calendar and sends urgent symptoms to a nurse. Every call lands in the patient's inbox with a summary."),
         ("scribe", "The scribe is part of the chart, not another bill", "visit",
-         lambda c: "The ambient scribe listens with the patient's consent, drafts the note in your template, suggests codes and queues orders. The clinician reviews and signs. It's included in the $249."),
-        ("money", "The business side is on the same record", "owner",
+         lambda c: "The ambient scribe listens with the patient's consent, drafts the note in your template, suggests codes and queues orders, and the clinician reviews and signs it. It's included in the $249."),
+        ("money", "Payments and the practice finances live next to the chart", "owner",
          lambda c: "Payments with Tap to Pay on iPhone, memberships, vendor bills, card spend and the owner view sit next to the chart. Ask Anna who owes over $200 and has a visit next week, and get the answer from your own records."),
     ]
 

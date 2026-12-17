@@ -12,6 +12,8 @@ Rebuild after any change:
 python3 website-src/build.py website
 ```
 
+Copy: follow `docs/copy-style.md` (plain sentences, no taglines or fragment pairs).
+
 Images: `website/img/<slug>.jpg` overrides the generated `.svg` placeholder for that slug on the next build.
 Product screens show sample data only.
 

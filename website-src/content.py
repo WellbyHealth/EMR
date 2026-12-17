@@ -65,8 +65,8 @@ CATEGORIES = [
             ("msg", "Balance calls handled", "Anna answers the “why do I owe this?” calls from the ERA and texts a link to pay, so billers aren't on the phone all afternoon."),
             ("pct", "The number you watch", "Clean claim rate, days in A/R and denials by reason for each location and rolled up, updated as claims go out."),
         ],
-        "stages_h": "Truly end to end, in one system",
-        "stages_p": "Eligibility, authorization, claims, denials, appeals, payments and reconciliation all run on the same record as the visit. Nothing is handed off and nothing is typed twice.",
+        "stages_h": "Every step of a claim, from eligibility to reconciliation",
+        "stages_p": "Eligibility, authorization, claims, denials, appeals, payments and reconciliation all run on the same record as the visit, so your team doesn't hand work between systems or type anything twice.",
         "stages": [
             ("shield", "Eligibility and authorization", "Coverage and prior auth confirmed before the visit, not after the denial."),
             ("doc", "Claim build and validation", "Codes come from the signed note, every diagnosis is coded to its most specific level, and every claim is scrubbed before it goes out."),
@@ -99,7 +99,7 @@ CATEGORIES = [
         "screen": "claims",
     },
     {
-        "slug": "crm", "name": "Patient CRM", "short": "Leads into patients, campaigns into revenue",
+        "slug": "crm", "name": "Patient CRM", "short": "Turn leads into patients and see what each campaign earns",
         "menu": "Leads, campaigns, unified inbox",
         "lead": "Every call, form, chat and ad inquiry becomes a lead, and Arrow answers it in a minute. Lead campaigns follow up by text and email until they book, one click makes them a patient with the first visit on the schedule, and patient campaigns bring them back. You see the visits and revenue each campaign earned.",
         "problem": "Leads wait hours for a reply and go cold, and nobody can say which campaign actually filled the schedule.",
@@ -287,7 +287,7 @@ SPECIALTIES = [
       "Chairs, recalls, treatment plans and an AI front desk that knows ortho, for one office or every location of a group.",
       ["Phones that ring out after hours, at every location", "Chair-side notes typed after the patient leaves", "Insurance checked by phone, one patient at a time"],
       ["Treatment plans with phased costs and financing options", "An AI front desk that books consults, adjustments, repairs and cleanings at the right location", "Chair-side notes drafted by the scribe for the doctor to sign", "Six-month hygiene recalls booked by text", "Every location's visits, collections and balances side by side"],
-      color="#3a7a7a", short="dental", low="dental and orthodontic practices", note="dental", how="Built for how dental and ortho offices work",
+      color="#3a7a7a", short="dental", low="dental and orthodontic practices", note="dental", how="What Arrow does in a dental office each day",
       h1="Dental and orthodontic practice software",
       faq_extra=[("Does Arrow work for orthodontic and dental groups with many locations?", "Yes. Each location keeps its own schedule and phone line, Anna answers for all of them, and the head office sees every location side by side, with no per-location fees. Arrow doesn't connect to ortho and dental practice systems out of the box yet, so groups usually start with the phones and the scribe at a few locations. The page for dental groups explains how a pilot works."),
                  ("Can the AI receptionist handle ortho calls?", "Anna works from your visit types, hours and instructions, so she books consults, adjustments, repairs and retainer checks, texts the office's care tips, and sends anything she isn't sure of to a person.")]),
@@ -295,7 +295,7 @@ SPECIALTIES = [
       "A case board by room and surgeon, chart prep that chases what's missing, and a facility claim the moment the op note is signed.",
       ["Booking cases across rooms and surgeons", "Day-before calls and missing paperwork", "Facility claims with implants and supplies"],
       ["Case board by OR and surgeon that moves with front-desk check-in, with block use and open blocks offered to the waitlist", "Chart prep that finds missing H&P, consent and biometry and drafts every request", "Preference cards with supplies, implant, drugs and case costing", "Op note drafted from the card, and the facility claim built when it is signed"],
-      color="#3a5a7a", short="ASC", low="ambulatory surgery centers", note="op", how="Built for how surgery centers work", h1="Software for ambulatory surgery centers",
+      color="#3a5a7a", short="ASC", low="ambulatory surgery centers", note="op", how="What Arrow does in a surgery center each day", h1="Software for ambulatory surgery centers",
       roadmap=(
         [("Case board and block time by room and surgeon", "cal"), ("Chart prep: missing documents found and requested", "doc"),
          ("Preference cards and case costing with margin", "list"), ("Implant stock, reorders and lot and serial log", "list"),

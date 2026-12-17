@@ -18,7 +18,7 @@ FT = [
      "Lab results, flagged and ready for review",
      "Results come straight into the chart with abnormal values flagged. The clinician reviews and decides. Arrow drafts the message to the patient.",
      "results", "ridge"),
-    ("Front desk hub", "agent", "AI receptionist", "Every call answered, booked or routed.",
+    ("Front desk hub", "agent", "AI receptionist", "Answers calls, then books or routes them.",
      "An AI receptionist that answers every call",
      "Anna picks up day and night, books and moves visits on your schedule, and routes anything urgent to your nurse with a summary and the recording.",
      "calls", "clouds"),
@@ -62,6 +62,6 @@ def section():
         panes += (f'<article class="ft-p{on}" id="ft-p{i}"><p class="ft-eye">{_svg(icn, "ft-ic", 16)}{E(hub)}</p><h3>{E(h)}</h3><p class="ft-tx">{E(p)}</p>'
                   f'<div class="ft-fr">{land(bg, "(max-width: 1023px) 96vw, 820px")}{screen(scr, "(max-width: 1023px) 88vw, 760px", "ft-shot")}</div></article>')
     return (f'<section class="ft" data-ft style="--n:{len(FT)}"><div class="ft-w"><div class="ft-head">'
-            '<h2>A closer look at each hub. <span class="mute">Real Arrow screens.</span></h2></div>'
+            '<h2>A closer look at each hub, <span class="mute">using real screens from the app.</span></h2></div>'
             f'<div class="ft-run"><div class="ft-pin"><ol class="ft-list" aria-label="Features">{items}</ol><div class="ft-panes">{panes}</div></div></div>'
             '</div></section>')
