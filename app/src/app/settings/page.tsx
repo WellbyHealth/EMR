@@ -6,6 +6,18 @@ import { useStore } from "@/lib/store";
 import { usePlaidStatus } from "@/components/Bank";
 import { useFinStatus } from "@/components/FinConnect";
 
+/* eslint-disable @next/next/no-img-element */
+// Each partner's own logo from Brandfetch (brand/marks/brandfetch/), resized only, with its white file in dark mode.
+function Wordmark({ light, dark, alt, w, h, height = 22 }: { light: string; dark?: string; alt: string; w: number; h: number; height?: number }) {
+  return (
+    <picture>
+      {dark && <source srcSet={dark} media="(prefers-color-scheme: dark)" />}
+      <img className="int-mark" src={light} alt={alt} width={Math.round((w / h) * height)} height={height} style={{ height }} />
+    </picture>
+  );
+}
+const Icon = ({ src, alt }: { src: string; alt: string }) => <img className="int-icon" src={src} alt={alt} width={22} height={22} />;
+
 const ROWS: { area: string; now: string; live: string; needs: string }[] = [
   { area: "AI scribe, Ask Anna, inbox drafts, booking agent", now: "Live Claude calls when an API key is set, canned answers otherwise", live: "Same, with a BAA-covered AI provider and audit logging", needs: "Anthropic or Vercel AI Gateway key; BAA for PHI" },
   { area: "Hosting and data", now: "Vercel preview; sample data stored in your browser only", live: "HIPAA-eligible hosting, encrypted Postgres, backups, access logs", needs: "Choice of HIPAA host (e.g. AWS, Aptible) and signed BAAs" },
@@ -42,19 +54,19 @@ export default function Settings() {
     <div className="page stack s16">
       <PageHead title="Integrations" sub="What is connected today, and what each piece needs." />
       <div className="card row sb wrap">
-        <div><div className="b">AI status</div><div className="small muted">{ai ? (ai.live ? `Live: ${ai.model}` : "Demo mode: canned responses. Add an API key to turn on live AI.") : "Checking…"}</div></div>
+        <div className="int-src"><span className="int-icons" aria-hidden="true" /><div><div className="b">AI status</div><div className="small muted">{ai ? (ai.live ? `Live: ${ai.model}` : "Demo mode: canned responses. Add an API key to turn on live AI.") : "Checking…"}</div></div></div>
         <span className={`pill ${ai?.live ? "ok" : ""}`}>{ai?.live ? "Live AI" : "Demo AI"}</span>
       </div>
       <div className="card row sb wrap">
-        <div><div className="b">Payments status</div><div className="small muted">{pay ? pay.reason : "Checking…"}</div></div>
+        <div className="int-src"><Wordmark light="/partners/stripe.svg" dark="/partners/stripe-white.svg" alt="Stripe" w={468} h={222.5} height={30} /><div><div className="b">Payments status</div><div className="small muted">{pay ? pay.reason : "Checking…"}</div></div></div>
         <span className={`pill ${pay?.mode === "test" ? "ok" : ""}`}>{pay?.mode === "test" ? "Stripe test mode" : "Simulated"}</span>
       </div>
       <div className="card row sb wrap">
-        <div><div className="b">Bank feeds status</div><div className="small muted">{plaid ? plaid.reason : "Checking…"}</div></div>
+        <div className="int-src"><Wordmark light="/partners/plaid.svg" dark="/partners/plaid-white.svg" alt="Plaid" w={126} h={48} height={22} /><div><div className="b">Bank feeds status</div><div className="small muted">{plaid ? plaid.reason : "Checking…"}</div></div></div>
         <span className={`pill ${plaid && plaid.mode !== "off" ? "ok" : ""}`}>{plaid?.mode === "sandbox" ? "Plaid sandbox" : plaid?.mode === "production" ? "Plaid live" : "Sample banks"}</span>
       </div>
       <div className="card row sb wrap">
-        <div><div className="b">Payroll and cards status</div><div className="small muted">{fin ? `Gusto: ${fin.gusto.live ? fin.gusto.reason : "sample payrolls"}. Ramp: ${fin.ramp.live ? "live" : "sample"}. Brex: ${fin.brex.live ? "live" : "sample"}. Amex and bank cards: ${plaid && plaid.mode !== "off" ? "through Plaid" : "sample"}.` : "Checking…"}</div></div>
+        <div className="int-src"><span className="int-icons"><Icon src="/partners/gusto-icon.jpg" alt="Gusto" /><Icon src="/partners/ramp.jpg" alt="Ramp" /><Icon src="/partners/brex.jpg" alt="Brex" /></span><div><div className="b">Payroll and cards status</div><div className="small muted">{fin ? `Gusto: ${fin.gusto.live ? fin.gusto.reason : "sample payrolls"}. Ramp: ${fin.ramp.live ? "live" : "sample"}. Brex: ${fin.brex.live ? "live" : "sample"}. Amex and bank cards: ${plaid && plaid.mode !== "off" ? "through Plaid" : "sample"}.` : "Checking…"}</div></div></div>
         <span className={`pill ${fin && (fin.gusto.live || fin.ramp.live || fin.brex.live) ? "ok" : ""}`}>{fin && (fin.gusto.live || fin.ramp.live || fin.brex.live) ? "Live sources" : "Sample payroll and cards"}</span>
       </div>
       <div className="card row sb wrap">

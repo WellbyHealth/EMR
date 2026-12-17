@@ -1983,3 +1983,12 @@ pre.edi { max-height: 180px; overflow: auto; font-size: 12px; background: var(--
   .idr-pack .doc { box-shadow: none; padding: 0; max-width: none; background: #fff; color: #000 }
   .idr-pack section { break-inside: avoid }
 }
+
+/* Dec 17: Integrations status cards lead with the partner's own logo (Brandfetch). */
+.int-src{display:flex;align-items:center;gap:14px;min-width:0;flex:1 1 320px}
+.int-src>div{min-width:0}
+.int-mark{display:block;width:auto;flex:none}
+.int-src picture{flex:none;width:64px;display:flex;justify-content:center}
+.int-icons{display:flex;flex:none;width:64px;justify-content:center}
+.int-icon{width:22px;height:22px;border-radius:6px;box-shadow:0 0 0 1px var(--line, rgba(0,0,0,.08));background:#fff}
+.int-icon+.int-icon{margin-left:-6px}
