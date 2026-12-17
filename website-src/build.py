@@ -939,7 +939,7 @@ def home_calc():
     with the monthly total on the right), on Arrow's real pricing from /pricing: ${PRICE} per clinician.
     Dec 17 (later), Yaniv: "pricing calculator doesn't need all the locations, billing etc., just # of clinicians".
     home.js ([data-hpc]) does the maths."""
-    n0 = 3
+    n0 = 1  # Dec 17, Yaniv: "start on one clinician"
     minus = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8h9"/></svg>'
     plus = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8h9M8 3.5v9"/></svg>'
     row = (f'<div class="hpc-row"><div class="hpc-lab"><b id="hpc-n-l">Clinicians</b><span>Each one who sees patients and signs notes <em>${PRICE} / month</em></span></div>'
