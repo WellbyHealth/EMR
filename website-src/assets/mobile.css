@@ -79,3 +79,15 @@
 @media (pointer:coarse){#bl-o{font-size:16px}}
 /* Ask Anna steps aside while a field has the keyboard up, so it never sits on what you're typing (mobile.js). */
 body.mob-typing .chat-fab{transform:translateY(140%);opacity:0;pointer-events:none}
+
+/* ── Book a demo stays in the header on iPhone and iPad portrait (Dec 17, Yaniv: "make sure easy to see demo on
+   mobile too"). Before this the header showed only the logo and the menu button, so once the hero scrolled away the
+   demo was two taps deep. A compact 44pt button sits beside the menu button; the open menu keeps its own bottom bar. */
+@media (max-width:920px){
+  .hdr:not(.mopen) .hdr-cta{display:flex;margin-left:auto}
+  .hdr:not(.mopen) .hdr-cta .signin{display:none}
+  .hdr:not(.mopen) .hdr-cta .btn-cta{display:inline-flex;align-items:center;height:44px;min-height:44px;padding:0 16px;border-radius:999px;font:500 15px/1 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;white-space:nowrap}
+  .hdr:not(.mopen) .burger{margin-left:0}
+}
+/* the smallest iPhones (320pt wide) keep the logo whole with a shorter label */
+@media (max-width:360px){.hdr:not(.mopen) .hdr-cta .btn-cta{flex:none;padding:0 16px;font-size:0}.hdr:not(.mopen) .hdr-cta .btn-cta::after{content:"Demo";font-size:15px}.hdr .wrap{gap:12px}}
