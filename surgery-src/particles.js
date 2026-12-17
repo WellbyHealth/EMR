@@ -1,11 +1,11 @@
 // Dec 17, Yaniv ("how about this as the hero?", "cool animation"): particle drawings for the surgery home page, in
-// Arrow's own colours and shapes. data-xp="wave": three braided strands (front office, visit, back office) drifting left
+// Arrow's own colours and shapes. data-xp="wave": four braided strands (front office, visit, surgery, back office) drifting left
 // to right under the headline; the strand section above the highlighted column lifts and brightens, and the columns take
-// turns on the progress line. data-xp="loop": a cloud that gathers into a three-petal loop whose strands all pass
+// turns on the progress line. data-xp="loop": a cloud that gathers into a four-petal loop whose strands all pass
 // through the middle, where "Your EMR" sits. With reduced motion both are drawn once, still, and nothing cycles.
 (function(){
   var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var COL=[[52,78,200],[40,132,214],[88,70,196]];   // Arrow blue, sky, indigo
+  var COL=[[52,78,200],[40,132,214],[88,70,196],[24,150,180]];   // Arrow blue, sky, indigo, teal
   function gauss(){var u=1-Math.random(),v=Math.random();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v);}
   function ease(t){t=Math.max(0,Math.min(1,t));return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;}
 
@@ -24,31 +24,49 @@
   }
 
   // ---------------------------------------------------------------- the hero wave
+  // Dec 17, Yaniv: "when you scroll it goes through the left to right not on time basis" and "when i hover it should move
+  // around that". While the hero is pinned, the first stretch of scroll (data-lead on the section) fills the progress line
+  // column by column, and the wave's bright section follows. The pointer pushes the particles aside as it moves over them.
   var wv=document.querySelector('canvas[data-xp="wave"]');
   if(wv){
-    var cols=[].slice.call(document.querySelectorAll('[data-xc] li')),focus=0,fc=1/6,hold=false,timer=0,DUR=5200;
+    var sec=wv.closest('[data-pt]'),cols=[].slice.call(document.querySelectorAll('[data-xc] li')),K=cols.length||4,
+        fc=.5/K,tgt=.5/K,hov=-1,mx=-1e4,my=-1e4,pmx=-1e4,pmy=-1e4;
     var N=innerWidth<700?3600:8000,P=[];
-    for(var i=0;i<N;i++)P.push({u:Math.random(),s:i%3,r:gauss(),j:gauss(),ph:Math.random()*6.28,z:Math.random()});
-    function pick(k,user){focus=k;cols.forEach(function(li,j){li.classList.toggle('on',j===k);});
-      if(timer)clearTimeout(timer);if(!rm&&!hold)timer=setTimeout(function(){pick((focus+1)%cols.length);},DUR);}
-    if(cols.length){
-      if(rm){cols.forEach(function(li){li.classList.add('on');});}
-      else{pick(0);
-        cols.forEach(function(li,j){li.addEventListener('pointerenter',function(){hold=true;pick(j);});
-          li.addEventListener('pointerleave',function(){hold=false;pick(j);});
-          li.addEventListener('focusin',function(){hold=true;pick(j);});li.addEventListener('focusout',function(){hold=false;pick(j);});});}
+    for(var i=0;i<N;i++)P.push({u:Math.random(),s:i%4,r:gauss(),j:gauss(),ph:Math.random()*6.28,z:Math.random(),dx:0,dy:0});
+    function lead(){return sec&&sec.classList.contains('pt-pinned')?(+sec.dataset.lead||0)*innerHeight:0;}
+    function prog(){var L=lead();if(!L)return -1;var top=sec.getBoundingClientRect().top+scrollY;return Math.max(0,Math.min(1,(scrollY-top+1)/L));}
+    function paint(){
+      var p=prog(),k;
+      if(rm){cols.forEach(function(li){li.classList.add('on');li.style.setProperty('--f',1);});tgt=-1;return;}
+      if(p<0){p=((performance.now()/5200)%K)/K;}            // not pinned (short screens): a slow cycle instead
+      var x=p*K*.999;k=hov>=0?hov:Math.min(K-1,Math.floor(x));
+      cols.forEach(function(li,j){li.classList.toggle('on',j===k);li.style.setProperty('--f',Math.max(0,Math.min(1,x-j+(j===0?0:0))).toFixed(3));});
+      tgt=(k+.5)/K;
+      if(hov<0&&p>0)tgt=Math.max(.5/K,Math.min(1-.5/K,p));     // the bright section slides with the scroll
     }
+    addEventListener('scroll',function(){if(!rm)paint();},{passive:true});
+    cols.forEach(function(li,j){li.addEventListener('pointerenter',function(){hov=j;paint();});li.addEventListener('pointerleave',function(){hov=-1;paint();});
+      li.addEventListener('focusin',function(){hov=j;paint();});li.addEventListener('focusout',function(){hov=-1;paint();});});
+    var box=wv.parentNode.parentNode;   // the hero copy: the pointer counts anywhere over the headline, wave and columns
+    box.addEventListener('pointermove',function(e){var r=wv.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top;});
+    box.addEventListener('pointerleave',function(){mx=my=-1e4;});
+    paint();
     setup(wv,function(c,W,H,t){
-      var tgt=rm?-1:(focus+.5)/3;fc+=(tgt-fc)*.04;
-      var mid=H*.5,amp=H*.26,th=H*.038;
+      if(!rm&&prog()<0)paint();
+      fc+=(tgt<0?0:tgt-fc)*.06;
+      var mid=H*.5,amp=H*.26,th=H*.038,RR=Math.min(120,W*.08),R2=RR*RR,live=mx>-1e3;
       for(var k=0;k<P.length;k++){var p=P[k];
         var u=(p.u+t*.006*(.6+p.z*.8))%1;
         var env=.45+.55*Math.sin(Math.PI*u);
-        var f=rm?.55:Math.exp(-Math.pow(u-fc,2)/.018);
+        var f=rm?.55:Math.exp(-Math.pow(u-fc,2)/.012);
         var a=amp*env*(1+.42*f);
-        var y=mid+a*Math.sin(6.283*(1.05*u)-t*.42+p.s*2.094)+.16*amp*Math.sin(6.283*2.3*u+t*.27+p.s)
+        var y=mid+a*Math.sin(6.283*(1.05*u)-t*.42+p.s*1.571)+.16*amp*Math.sin(6.283*2.3*u+t*.27+p.s)
               +p.r*th*(.5+.7*env)+p.j*.8;
         var x=u*W+Math.sin(p.ph+t*.8)*1.5;
+        // the pointer: particles inside the circle are pushed out to its edge and swirl a little, then ease back
+        var ddx=0,ddy=0;
+        if(live){var vx=x-mx,vy=y-my,d2=vx*vx+vy*vy;if(d2<R2){var d=Math.sqrt(d2)||1,push=(RR-d)/RR;ddx=vx/d*push*RR*.9-vy/d*push*18;ddy=vy/d*push*RR*.9+vx/d*push*18;}}
+        p.dx+=(ddx-p.dx)*.12;p.dy+=(ddy-p.dy)*.12;x+=p.dx;y+=p.dy;
         var edge=Math.min(1,u*9,(1-u)*9);
         var al=(.5+.45*f)*edge*(.65+.35*p.z),cl=COL[p.s];
         c.fillStyle='rgba('+cl[0]+','+cl[1]+','+cl[2]+','+al.toFixed(3)+')';
@@ -59,23 +77,30 @@
   // ---------------------------------------------------------------- the loop around the EMR
   var lp=document.querySelector('canvas[data-xp="loop"]');
   if(lp){
-    var M=innerWidth<700?3600:7000,Q=[],start=-1,R0=0,cx=0,cy=0;
-    for(var i2=0;i2<M;i2++)Q.push({a:Math.random()*Math.PI,r:gauss(),cx:gauss(),cy:gauss(),z:Math.random(),v:.6+Math.random()*.8});
+    var M=innerWidth<700?3600:7000,Q=[],start=-1,R0=0,cx=0,cy=0,fig=lp.parentNode;
+    // the loop's radii: as wide as the box allows but never more than about twice as wide as tall, so the petals stay round
+    function geo(W,H){var ry=H*.36,rx=Math.min(W*.42,ry*1.9);return [rx/.7071,ry/.7071];}
+    // each label sits inside its own petal, so nothing can run off the edge on a narrow screen
+    function place(W,H){var g=geo(W,H),k=.62*.7071,sp=[['.xr-f',-1,-1],['.xr-v',1,-1],['.xr-s',1,1],['.xr-b',-1,1]];
+      sp.forEach(function(a){var el=fig.querySelector(a[0]);if(el){el.style.left=(W/2+a[1]*k*g[0])+'px';el.style.top=(H/2+a[2]*k*g[1])+'px';}});}
+    for(var i2=0;i2<M;i2++)Q.push({a:Math.random()*Math.PI*2,r:gauss(),cx:gauss(),cy:gauss(),z:Math.random(),v:.6+Math.random()*.8});
     setup(lp,function(c,W,H,t){
       var m=rm?1:(start<0?0:ease((performance.now()-start)/2600));
-      cx=W/2;cy=H*.5;R0=Math.min(W,H)*.46;
+      // Dec 17, Yaniv ("gets cut off", "should be good for mac and iphone"): the loop is stretched to its box, wide on a Mac
+      // and tall on an iPhone, with the four petal tips near the corners where the labels sit.
+      cx=W/2;cy=H*.5;var g=geo(W,H),Rx=g[0],Ry=g[1];R0=Math.min(Rx,Ry);
       for(var k=0;k<Q.length;k++){var q=Q[k];
-        var th=q.a+t*.05*q.v,c3=Math.cos(3*th),rr=R0*(c3<0?-1:1)*Math.pow(Math.abs(c3),.55);  // a three-petal rose, petals widened: every strand crosses the middle
-        var ang=th-Math.PI/2;                                   // petals point up, lower right and lower left
-        var w=(.03+.05*Math.abs(c3))*R0*q.r*.55;
-        var nx=Math.cos(ang+Math.PI/2),ny=Math.sin(ang+Math.PI/2);
-        var tx=cx+rr*Math.cos(ang)+nx*w,ty=cy+rr*Math.sin(ang)+ny*w;
-        var sx=cx+q.cx*R0*.55+Math.sin(t*.5+q.z*6)*6,sy=cy+q.cy*R0*.38+Math.cos(t*.4+q.z*6)*6;
+        var th=q.a+t*.05*q.v,c3=Math.cos(2*th),rr=(c3<0?-1:1)*Math.pow(Math.abs(c3),.5);  // a four-petal rose, petals widened: every strand crosses the middle
+        var ang=th+Math.PI/4;                                   // petals point to the four corners
+        var w=(.035+.05*Math.abs(c3))*R0*q.r*.55;
+        var tx=cx+rr*Math.cos(ang)*Rx,ty=cy+rr*Math.sin(ang)*Ry;
+        tx+=Math.cos(ang+Math.PI/2)*w;ty+=Math.sin(ang+Math.PI/2)*w;
+        var sx=cx+q.cx*Rx*.35+Math.sin(t*.5+q.z*6)*6,sy=cy+q.cy*Ry*.3+Math.cos(t*.4+q.z*6)*6;
         var e=Math.max(0,Math.min(1,m*1.25-q.z*.25));e=ease(e);
         var x=sx+(tx-sx)*e,y=sy+(ty-sy)*e;
-        var petal=((Math.round(th/(Math.PI/3))%3)+3)%3,cl=COL[petal];
+        var pa=Math.atan2(ty-cy,tx-cx),petal=((Math.round((pa-Math.PI/4)/(Math.PI/2))%4)+4)%4,cl=COL[petal];
         c.fillStyle='rgba('+cl[0]+','+cl[1]+','+cl[2]+','+((.4+.5*q.z)*(.45+.55*e)).toFixed(3)+')';
         var sz=1.2+1.1*q.z;c.fillRect(x,y,sz,sz);}
-    },{seen:function(){if(start<0)start=performance.now();}});
+    },{seen:function(){if(start<0)start=performance.now();},resize:place});
   }
 })();
