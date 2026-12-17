@@ -28,6 +28,7 @@ mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='
 .pt-mob .pt-cap b{color:#fff}.pt-mob .pt-cap span{color:rgba(255,255,255,.88)}
 .pt:not(.pt-pinned) .pt-pin .pt-side{padding:16px 8px;border-radius:20px;background:#fff;box-shadow:0 20px 50px -30px rgba(18,26,80,.5)}
 .pt:not(.pt-pinned) .pt-pin{padding-bottom:clamp(40px,6vw,72px)}
+@media (min-width:720px){.pt:not(.pt-pinned) .pt-pin .pt-side{max-width:760px;padding:20px 12px}.pt:not(.pt-pinned) .pt-gs{display:grid;grid-template-columns:1fr 1fr;gap:14px 16px}.pt:not(.pt-pinned) .pt-g+.pt-g{margin-top:0}}
 @media (max-width:700px){
 .pt-pin::before,.pt-pinned .pt-pin::before{inset:6px;border-radius:22px}
 .pt:not(.pt-pinned) .pt-pin::before{bottom:0}
