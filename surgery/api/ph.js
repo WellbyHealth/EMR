@@ -16,8 +16,25 @@
 // Data sources > Arrow website). It sends PageView on every page, ViewContent on the demo, pricing, platform and
 // specialty pages, and Lead when a demo is booked or requested (arrowMeta in site.js and book.js). Visitors with Do Not
 // Track on get no Pixel, as with PostHog. Until META_PIXEL_ID is set, no Meta code loads.
+//
+// Internal and automated visits load neither PostHog nor the Pixel, so they never count as visitors (INTERNAL below):
+//   - any host that isn't runonarrow.com or one of its subdomains (Vercel previews on *.vercel.app, localhost);
+//   - automated browsers (navigator.webdriver is set by Playwright, Puppeteer and Selenium) and bot, crawler,
+//     headless, Lighthouse and screenshot user agents;
+//   - a browser that has opened any page with ?internal=1. That sets the arw_internal cookie on .runonarrow.com,
+//     which covers runonarrow.com, surgery.runonarrow.com and the app, and renews it on every visit.
+//     ?internal=0 clears it. The app (app/src/instrumentation-client.ts) reads the same cookie.
 
 const STUB = `!function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagPayload isFeatureEnabled reloadFeatureFlags onFeatureFlags onSessionId identify setPersonProperties group resetGroups reset get_distinct_id get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording captureException get_property getSessionProperty createPersonProfile opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing debug".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);`;
+
+// Decides, in the visitor's browser, whether this visit is internal; sets window.__arwInternal.
+const INTERNAL = `(function(){var on=false;try{var d=document,l=location,h=l.hostname,site=/(^|\\.)runonarrow\\.com$/.test(h),
+dom=site?';domain=.runonarrow.com':'',q=new URLSearchParams(l.search),f=q.get('internal'),ua=navigator.userAgent||'';
+if(f==='0'){d.cookie='arw_internal=;path=/;max-age=0'+dom;console.info('Arrow analytics: this browser counts as a visitor again.');}
+else if(f==='1'||/(^|;\\s*)arw_internal=1(;|$)/.test(d.cookie)){on=true;d.cookie='arw_internal=1;path=/;max-age=34560000;samesite=lax'+dom;if(f)console.info('Arrow analytics: this browser is marked internal and is not tracked. Open any page with ?internal=0 to undo.');}
+if(f!==null&&history.replaceState){q.delete('internal');var s=q.toString();history.replaceState(history.state,'',l.pathname+(s?'?'+s:'')+l.hash);}
+if(!site||navigator.webdriver||/headless|bot\\b|bot\\/|crawl|spider|slurp|lighthouse|pagespeed|playwright|puppeteer|phantom|selenium|screenshot|vercel/i.test(ua))on=true;
+}catch(e){}window.__arwInternal=on;if(on){window.__phq=null;window.__fbqq=null;}})();`;
 
 // Meta Pixel base code (Meta's standard loader), then queued events from site.js (window.arrowMeta).
 const META = id => `!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
@@ -59,5 +76,5 @@ posthog.init(${JSON.stringify(key)},${JSON.stringify(cfg).slice(0, -1)}${fns});
   }
   // Browsers keep it an hour; Vercel's edge keeps it a day and refreshes it in the background.
   res.setHeader('Cache-Control', 'public, max-age=3600, s-maxage=86400, stale-while-revalidate=604800');
-  return res.status(200).send(parts.join('\n'));
+  return res.status(200).send(`${INTERNAL}\nif(!window.__arwInternal){\n${parts.join('\n')}\n}`);
 }
