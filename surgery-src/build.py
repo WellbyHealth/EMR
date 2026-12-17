@@ -357,7 +357,7 @@ def emr():
     groups = "".join(f'<div class="sg-eg"><p class="sg-k">{E(k)}</p><ul class="sg-chips sg-logos">' + "".join(
         f'<li><img src="/img/surgery/emr/{f}.webp?v=1" width="28" height="28" alt="" loading="lazy" decoding="async">{E(x)}</li>' for x, f in xs) + "</ul></div>" for k, xs in EMRS)
     steps = "".join(f'<li><span class="sg-n">{i + 1}</span><h3>{E(t)}</h3><p>{E(d)}</p></li>' for i, (t, d) in enumerate(EMR_STEPS))
-    return f'''<section class="sg sg-band" id="emr"><div class="sg-w"><div class="sg-h"><p class="sg-eye">Your EMR</p><h2>Arrow works inside the EMR you already use. <span>You don't have to move your data or retrain your staff, and every part of Arrow works from live payer data.</span></h2></div>
+    return f'''<section class="sg sg-band" id="emr"><div class="sg-w"><div class="sg-h"><p class="sg-eye">Your EMR</p><h2>Arrow works inside the EMR you already use. <span>You don't have to move your data or retrain your staff on a new system.</span></h2></div>
 <figure class="xr" aria-hidden="true"><canvas data-xp="loop"></canvas><span class="xr-l xr-f">Admin</span><span class="xr-l xr-v">Operations</span><span class="xr-l xr-s">Scribe</span><span class="xr-l xr-b">RCM</span><span class="xr-e">Your EMR</span></figure>
 <div class="sg-emr"><div class="sg-egs">{groups}<p class="sg-fine">Arrow integrates with these systems. Using something else? Tell us on the demo and we'll tell you what connecting it takes. Product names are trademarks of their owners and don't imply partnership.</p></div>
 <ol class="sg-steps">{steps}</ol></div></div></section>'''

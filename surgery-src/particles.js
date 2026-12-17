@@ -84,7 +84,7 @@
     // each label sits inside its own petal, so nothing can run off the edge on a narrow screen
     function place(W,H){var g=geo(W,H),k=.62*.7071,sp=[['.xr-f',-1,-1],['.xr-v',1,-1],['.xr-s',1,1],['.xr-b',-1,1]];
       sp.forEach(function(a){var el=fig.querySelector(a[0]);if(el){el.style.left=(W/2+a[1]*k*g[0])+'px';el.style.top=(H/2+a[2]*k*g[1])+'px';}});}
-    for(var i2=0;i2<M;i2++)Q.push({a:Math.random()*Math.PI*2,r:gauss(),p:i2%4,z:Math.random(),v:.6+Math.random()*.8});
+    for(var i2=0;i2<M;i2++)Q.push({a:Math.random()*Math.PI*2,r:gauss(),z:Math.random(),v:.6+Math.random()*.8});
     // Dec 17, Yaniv: "this should also be as I scroll". The figure's trip through the window drives it: it starts as four rings,
     // merges into the loop as the figure comes into view, then the petals light in the order the work happens
     // (Admin, Operations, Scribe, RCM) as you keep scrolling, and all four stay lit after that.
@@ -106,15 +106,17 @@
         var w=(.035+.05*Math.abs(c3))*R0*q.r*.55;
         var tx=cx+rr*Math.cos(ang)*Rx,ty=cy+rr*Math.sin(ang)*Ry;
         tx+=Math.cos(ang+Math.PI/2)*w;ty+=Math.sin(ang+Math.PI/2)*w;
-        // Dec 17, Yaniv: "each of these is their own circle, then as you scroll they merge into that shape". Before the merge
-        // every dot rides a ring around its own part's label (Admin, Operations, Scribe, RCM), and the scroll pulls the four
-        // rings together into the loop.
-        var own=q.p,sgx=(own===0||own===3)?1:-1,sgy=(own<2)?1:-1,ox=.62*.7071*Rx,oy=.62*.7071*Ry,cr=Math.min(ox,oy)*.9,
-            ph=q.a*2+t*.12*(own%2?-1:1),rad=cr*(1+.09*q.r);
-        var sx=cx+sgx*ox+Math.cos(ph)*rad,sy=cy+sgy*oy+Math.sin(ph)*rad;
+        // Dec 17, Yaniv: "each of these is their own circle, then as you scroll they merge into that shape", then "more like
+        // four ovals". Before the merge every dot sits on an oval around the label of the petal it is headed for (Admin,
+        // Operations, Scribe, RCM), at the same bearing from the label as its spot on the petal, so each oval simply opens
+        // out into its petal as you scroll.
+        var pa=Math.atan2(ty-cy,tx-cx),petal=((Math.round((pa-Math.PI/4)/(Math.PI/2))%4)+4)%4,
+            sgx=(petal===0||petal===3)?1:-1,sgy=(petal<2)?1:-1,ox=.62*.7071*Rx,oy=.62*.7071*Ry,pcx=cx+sgx*ox,pcy=cy+sgy*oy,
+            ph=Math.atan2((ty-pcy)/oy,(tx-pcx)/ox),rad=1+.06*q.r;
+        var sx=pcx+Math.cos(ph)*ox*.8*rad,sy=pcy+Math.sin(ph)*oy*.66*rad;
         var e=Math.max(0,Math.min(1,m*1.25-q.z*.25));e=ease(e);
         var x=sx+(tx-sx)*e,y=sy+(ty-sy)*e;
-        var pa=Math.atan2(ty-cy,tx-cx),petal=e<.5?own:((Math.round((pa-Math.PI/4)/(Math.PI/2))%4)+4)%4,cl=COL[petal],gl=glow[petal];
+        var cl=COL[petal],gl=glow[petal];
         c.fillStyle='rgba('+cl[0]+','+cl[1]+','+cl[2]+','+Math.min(1,(.4+.5*q.z)*(.45+.55*e)*(1+.6*gl)).toFixed(3)+')';
         var sz=(1.2+1.1*q.z)*(1+.35*Math.max(0,gl));c.fillRect(x,y,sz,sz);}
     },{resize:place});
