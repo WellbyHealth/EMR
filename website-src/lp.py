@@ -522,8 +522,9 @@ def home(pgrid, mess_html, n_spec, faq_html="", stack_html="", calc_html=""):
     # Dec 17, Yaniv (Lupa's feature grid: "can we bring this to home page too with that feature that when you scroll
     # over a feature it has the animation", "make it for medicine"): the medical feature grid (pgrid.pgrid) comes back
     # right after the chart, the claim and the conversation.
-    return (hp.platform_hero() + stack_html + pgrid(sec="fsec pgrid-sec hpg") + calls(pick=HOME_PICK, lang=True, one=True)
-            + built_with() + oldway(mess_html) + hp.shared_day() + calc_html + (faq(faq_html) if faq_html else "") + hp.founder_band()
+    # Dec 17: the "Built by a team and experts from" ribbon sits right under the hero, as on Ona's page.
+    return (hp.platform_hero() + built_with() + stack_html + pgrid(sec="fsec pgrid-sec hpg") + calls(pick=HOME_PICK, lang=True, one=True)
+            + oldway(mess_html) + hp.shared_day() + calc_html + (faq(faq_html) if faq_html else "") + hp.founder_band()
             + close(a="santamonica", quiet_trial=True))
 
 # Home "feature by feature": one feature from each product, each swapping in the real app screen for it.
@@ -546,15 +547,25 @@ def tour():
 
 PATIENT_FACE = {"Mateo Reyes": "m-08", "Rafael Nakamura": "m-10", "Yolanda Okafor": "f-10", "Omar Murphy": "m-10", "Rajesh Jablonski": "m-02"}
 
-BUILT_WITH = []  # (name, logo path under /img/partners/) once the logos arrive; while empty the ribbon is not shown
+# Dec 17, Yaniv: "add a ribbon to the home page with logos from Cedars-Sinai Medical center, Stony brook medical center,
+# Apple, University of Wisconsin Biomedical Engineering, Deloitte, Uber, UCLA medicine, Westchester medical center", like
+# Ona's "Built by a team and experts from" strip. Official logo files from Brandfetch in website/img/team/, shown in
+# grey. (name, file, height in px so the marks look the same size)
+BUILT_WITH = [("Cedars-Sinai", "cedars-sinai.svg", 38), ("Stony Brook Medicine", "stony-brook-medicine.png", 42),
+              ("Apple", "apple.svg", 34), ("University of Wisconsin-Madison", "uw-madison.svg", 42),
+              ("Deloitte", "deloitte.svg", 24), ("Uber", "uber.svg", 26), ("UCLA", "ucla.svg", 28),
+              ("Westchester Medical Center", "westchester-medical-center.svg", 40)]
 
 def built_with():
-    """Ribbon under the hero: who builds Arrow, then a row of partner logos."""
+    """Ribbon under the hero: the places the team and its experts come from, scrolling slowly. The list is drawn twice
+    so the loop is seamless; the copy is hidden from screen readers and, with reduced motion, from view."""
     if not BUILT_WITH:
-        return ""  # hidden until the partner logos arrive
-    row = "".join(f'<li><img src="{src}" alt="{E(n)}" loading="lazy" decoding="async"></li>' for n, src in BUILT_WITH)
-    return ('<section class="bw" aria-label="Who builds Arrow"><p class="bw-t">Built by a world-class team of technologists and medical professionals, '
-            f'in collaboration with</p><ul class="bw-l">{row}</ul></section>')
+        return ""
+    def row(hide):
+        lis = "".join(f'<li><img src="/img/team/{f}" alt="{"" if hide else E(n)}" height="{h}" style="height:{h}px" loading="lazy" decoding="async"></li>' for n, f, h in BUILT_WITH)
+        return f'<ul class="bw-l"{" aria-hidden=\"true\"" if hide else ""}>{lis}</ul>'
+    return (f'<section class="bw" aria-label="Built by a team and experts from"><p class="bw-t">Built by a team and experts from</p>'
+            f'<div class="bw-m"><div class="bw-tr">{row(False)}{row(True)}</div></div></section>')
 
 def lhero(top=True):
     """Home hero: dotted page, a big centred headline, one button, then the product. Scrolling zooms the app window
