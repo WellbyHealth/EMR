@@ -4,12 +4,16 @@
 "2026-12-17"
 ],
 "/blog": [
-"e6cfde5f680f12b2",
-"2026-12-15"
+"4cfe440a61fd4ec8",
+"2026-12-17"
 ],
 "/blog/agentic-scheduling-ai-agents-book-appointments": [
 "24e02bfd03f80f75",
 "2026-12-12"
+],
+"/blog/ai-native-ehr-pricing-models-explained": [
+"01977a0e0653ba27",
+"2026-12-17"
 ],
 "/blog/ai-receptionist-for-medical-practices-what-it-handles": [
 "7f78da2c50b4d3f0",
@@ -42,6 +46,10 @@
 "/blog/collect-patient-balances-without-awkward-conversations": [
 "8c419eb7647ff714",
 "2026-12-14"
+],
+"/blog/ehr-included-features-vs-paid-add-ons": [
+"ed1586e595d92e4e",
+"2026-12-17"
 ],
 "/blog/ehr-migration-checklist-group-practices": [
 "72a690522726030e",
@@ -220,8 +228,8 @@
 "2026-12-16"
 ],
 "/platform/ai-assistant": [
-"f102d9df013c784a",
-"2026-12-15"
+"0c7b6b6da9a6ab03",
+"2026-12-17"
 ],
 "/platform/ai-receptionist": [
 "b2c4fb09d4b26594",
@@ -236,20 +244,20 @@
 "2026-12-15"
 ],
 "/platform/ehr": [
-"96765ac8e3dd4e36",
-"2026-12-15"
+"9cd841dc14652c35",
+"2026-12-17"
 ],
 "/platform/finance": [
-"e5f7c1de484cc6c4",
-"2026-12-15"
+"837f8daa12ddd213",
+"2026-12-17"
 ],
 "/platform/payments": [
 "22b9223fbcd40eee",
 "2026-12-15"
 ],
 "/platform/rcm": [
-"19fe8a8d16ab2da9",
-"2026-12-16"
+"8ba857f2a4b80450",
+"2026-12-17"
 ],
 "/pricing": [
 "bbbe447bf2548cba",
