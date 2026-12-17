@@ -6222,6 +6222,9 @@ html.vha .vh-p{display:block}
 .pt-play:focus-visible{outline:3px solid #1A2035;outline-offset:6px}
 .pt-film.loud .pt-play{opacity:0;pointer-events:none}
 .pt-ph{position:absolute;right:-3.2%;bottom:-7%;width:17%;aspect-ratio:1318/2717;z-index:3;pointer-events:none;filter:drop-shadow(0 24px 34px rgba(26,40,90,.28))}
+/* Dec 17, Yaniv ("this looks bad", "too zoomed"): pinned on desktop the window is drawn a size smaller and the
+   iPhone stands beside it, overlapping only its edge, so it never hides a button or a card (site.js oh=.12) */
+.pt-pinned:not(.pt-mob) .pt-ph{right:-12%;bottom:-3%;width:13.5%}
 .pt-pf{position:relative;width:100%;height:100%}
 .pt-m{position:absolute;inset:0;opacity:0;transition:opacity .4s var(--pt-ease)}
 .pt-m.on{opacity:1}
