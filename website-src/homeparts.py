@@ -71,7 +71,7 @@ def hero():
 # The surgery site (surgery-src) shows its own film through the same markup.
 # Dec 12, Yaniv: "looks low res and wrong font". Re-recorded at 3x with SF Pro (the app's type on a Mac) and rendered at
 # 2880 px, so Retina screens get a 2x file (-2880) and smaller screens keep the lighter 1080 and 720 cuts.
-FILM_V = "20261214a"
+FILM_V = "20261217a"
 FILM_LABEL = "Arrow product tour: one patient, Emily Carter, from her after-hours call to her paid claim"
 FILM_HI = "(min-width: 1100px) and (min-resolution: 2dppx), (min-width: 1100px) and (-webkit-min-device-pixel-ratio: 2)"
 def film(name="arrow-tour", label=FILM_LABEL, ver=FILM_V, hi=None):
