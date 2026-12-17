@@ -117,6 +117,8 @@ const fmt = (ms, tz, o) => new Intl.DateTimeFormat('en-US', { timeZone: tz, ...o
 export default async function handler(req, res) {
   res.setHeader('cache-control', 'no-store');
   if (req.method === 'GET') {
+    // open times are shared by everyone: let Vercel's edge serve them for a minute (a taken slot still gets a 409 on POST)
+    res.setHeader('cache-control', 'public, max-age=0, s-maxage=60, stale-while-revalidate=300');
     if (!enabled()) return res.status(200).json({ enabled: false });
     try {
       const { r, slots } = await openSlots();
@@ -124,6 +126,7 @@ export default async function handler(req, res) {
         slots: slots.map(s => ({ start: new Date(s.start).toISOString(), end: new Date(s.end).toISOString() })) });
     } catch (e) {
       console.error('BOOKING_SLOTS_FAILED', String(e && e.message || e));
+      res.setHeader('cache-control', 'no-store');
       return res.status(200).json({ enabled: false, error: 'unavailable' });
     }
   }
