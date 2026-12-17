@@ -77,15 +77,25 @@
   // ---------------------------------------------------------------- the loop around the EMR
   var lp=document.querySelector('canvas[data-xp="loop"]');
   if(lp){
-    var M=innerWidth<700?3600:7000,Q=[],start=-1,R0=0,cx=0,cy=0,fig=lp.parentNode;
+    var M=innerWidth<700?3600:7000,Q=[],R0=0,cx=0,cy=0,fig=lp.parentNode;
     // the loop's radii: as wide as the box allows but never more than about twice as wide as tall, so the petals stay round
     function geo(W,H){var ry=H*.36,rx=Math.min(W*.42,ry*1.9);return [rx/.7071,ry/.7071];}
     // each label sits inside its own petal, so nothing can run off the edge on a narrow screen
     function place(W,H){var g=geo(W,H),k=.62*.7071,sp=[['.xr-f',-1,-1],['.xr-v',1,-1],['.xr-s',1,1],['.xr-b',-1,1]];
       sp.forEach(function(a){var el=fig.querySelector(a[0]);if(el){el.style.left=(W/2+a[1]*k*g[0])+'px';el.style.top=(H/2+a[2]*k*g[1])+'px';}});}
     for(var i2=0;i2<M;i2++)Q.push({a:Math.random()*Math.PI*2,r:gauss(),cx:gauss(),cy:gauss(),z:Math.random(),v:.6+Math.random()*.8});
-    setup(lp,function(c,W,H,t){
-      var m=rm?1:(start<0?0:ease((performance.now()-start)/2600));
+    // Dec 17, Yaniv: "this should also be as I scroll". The figure's trip through the window drives it: the cloud has
+    // gathered into the loop by the time the figure is fully in view, then the petals light in the order the work happens
+    // (Admin, Operations, Scribe, RCM) as you keep scrolling, and all four stay lit after that.
+    var ORDER=[2,3,0,1],LAB=['.xr-f','.xr-v','.xr-s','.xr-b'].map(function(q){return fig.querySelector(q);}),glow=[0,0,0,0],cur=-2;
+    function sp(){var r=fig.getBoundingClientRect(),ih=innerHeight;return Math.max(0,Math.min(1,(ih-r.top)/(ih+r.height)));}
+    function lit(){var p=sp();if(p<.36)return -1;var i=Math.floor((p-.36)/.08);return i>3?4:i;}
+    function mark(){var k=rm?4:lit();if(k===cur)return;cur=k;LAB.forEach(function(el,i){if(el)el.classList.toggle('on',k===i);});}
+    addEventListener('scroll',function(){if(!rm){mark();if(lpk)lpk.kick();}},{passive:true});
+    var lpk=setup(lp,function(c,W,H,t){
+      mark();
+      var m=rm?1:ease(sp()/.34),k4=cur;
+      for(var j=0;j<4;j++){var want=rm||k4>=4?.35:(k4<0?0:(ORDER[k4]===j?1:-.25));glow[j]+=(want-glow[j])*.1;}
       // Dec 17, Yaniv ("gets cut off", "should be good for mac and iphone"): the loop is stretched to its box, wide on a Mac
       // and tall on an iPhone, with the four petal tips near the corners where the labels sit.
       cx=W/2;cy=H*.5;var g=geo(W,H),Rx=g[0],Ry=g[1];R0=Math.min(Rx,Ry);
@@ -98,9 +108,10 @@
         var sx=cx+q.cx*Rx*.35+Math.sin(t*.5+q.z*6)*6,sy=cy+q.cy*Ry*.3+Math.cos(t*.4+q.z*6)*6;
         var e=Math.max(0,Math.min(1,m*1.25-q.z*.25));e=ease(e);
         var x=sx+(tx-sx)*e,y=sy+(ty-sy)*e;
-        var pa=Math.atan2(ty-cy,tx-cx),petal=((Math.round((pa-Math.PI/4)/(Math.PI/2))%4)+4)%4,cl=COL[petal];
-        c.fillStyle='rgba('+cl[0]+','+cl[1]+','+cl[2]+','+((.4+.5*q.z)*(.45+.55*e)).toFixed(3)+')';
-        var sz=1.2+1.1*q.z;c.fillRect(x,y,sz,sz);}
-    },{seen:function(){if(start<0)start=performance.now();},resize:place});
+        var pa=Math.atan2(ty-cy,tx-cx),petal=((Math.round((pa-Math.PI/4)/(Math.PI/2))%4)+4)%4,cl=COL[petal],gl=glow[petal];
+        c.fillStyle='rgba('+cl[0]+','+cl[1]+','+cl[2]+','+Math.min(1,(.4+.5*q.z)*(.45+.55*e)*(1+.6*gl)).toFixed(3)+')';
+        var sz=(1.2+1.1*q.z)*(1+.35*Math.max(0,gl));c.fillRect(x,y,sz,sz);}
+    },{resize:place});
+    mark();
   }
 })();
