@@ -139,8 +139,6 @@
 <div class="bkn-row"><label class="bkn-f"><span>Practice name or website</span><input name="practice" autocomplete="organization" required enterkeyhint="next" placeholder="Lakeside Dermatology, or lakesidederm.com" value="${v('practice')}"></label>
 <label class="bkn-f"><span>Systems you use today</span><input name="current" required enterkeyhint="go" placeholder="Your EMR and billing, like Epic, athenahealth" value="${v('current')}"></label></div>
 <div class="bkn-guests"${st.guests ? '' : ' hidden'}><label class="bkn-f"><span>Guests <i>(their work emails, we\u2019ll invite them too)</i></span><textarea name="guests" rows="2" inputmode="email" spellcheck="false" placeholder="sam@practice.com, alex@practice.com">${v('guests')}</textarea></label></div>
-<div class="bkn-row"><label class="bkn-f"><span>Practice name or website</span><input name="practice" autocomplete="organization" required placeholder="Lakeside Dermatology or its website" value="${v('practice') || esc(domainOf(st.f.email || pre.email || ''))}"></label>
-<label class="bkn-f"><span>Systems you use today</span><input name="current" required placeholder="EHR and billing, e.g. athenahealth" value="${v('current')}"></label></div>
 <div class="bkn-more"${more ? '' : ' hidden'}>
 <div class="bkn-row"><label class="bkn-f"><span>Phone <i>(optional)</i></span><input name="phone" type="tel" inputmode="tel" autocomplete="tel" value="${v('phone')}"></label>
 <label class="bkn-f"><span>How did you hear about us? <i>(optional)</i></span><select name="source">${['', ...SOURCES].map(o => `<option${o === (st.f.source || '') ? ' selected' : ''} value="${esc(o)}">${esc(o || 'Choose one')}</option>`).join('')}</select></label></div>
