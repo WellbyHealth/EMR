@@ -93,7 +93,7 @@ def products(shot):
     cards = ""
     for i, (name, f, alt, outcome, bullets) in enumerate(PRODUCTS):
         lis = "".join(f"<li>{CHK}<span>{E(b)}</span></li>" for b in bullets)
-        cards += (f'<li class="mp-card"><p class="mp-n">{i + 1} of 4</p><h3>{E(name)}</h3><p class="mp-o">{E(outcome)}</p>'
+        cards += (f'<li class="mp-card" id="p-{f.split('--')[0]}"><p class="mp-n">{i + 1} of 4</p><h3>{E(name)}</h3><p class="mp-o">{E(outcome)}</p>'
                   f'<div class="mp-shot">{shot(f, "mob", "(max-width: 700px) 60vw, 1px", alt)}</div><ul>{lis}</ul></li>')
     return (f'<section class="sg mp mp-products" aria-label="The four products"><div class="sg-w"><div class="sg-h"><p class="sg-eye">The platform</p>'
             f'<h2>Four products that follow the patient from the first call to the paid claim.</h2></div>'

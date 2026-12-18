@@ -84,19 +84,25 @@
     return [rx/.7071,ry/.7071];}
     // each label sits inside its own petal, so nothing can run off the edge on a narrow screen
     function place(W,H){var g=geo(W,H),k=.62*.7071,sp=[['.xr-f',-1,-1],['.xr-v',1,-1],['.xr-s',1,1],['.xr-b',-1,1]];
-      sp.forEach(function(a){var el=fig.querySelector(a[0]);if(el){el.style.left=(W/2+a[1]*k*g[0])+'px';el.style.top=(H/2+a[2]*k*g[1])+'px';}});}
+      sp.forEach(function(a){var el=fig.querySelector(a[0]);if(el){el.style.left=(W/2+a[1]*k*g[0])+'px';el.style.top=(H/2+a[2]*k*g[1])+'px';}});
+      var ne=fig.querySelector('.xr-e');if(ne)ne.style.top=(H/2+Math.min(g[0],g[1])*.22*1.1+14)+'px';}
+    var NQ=[],NM=innerWidth<700?1100:2200;for(var i3=0;i3<NM;i3++)NQ.push({a:Math.random()*Math.PI*2,r:Math.abs(gauss())*.55,v:.4+Math.random(),c:i3%4,z:Math.random()});
     for(var i2=0;i2<M;i2++)Q.push({a:Math.random()*Math.PI*2,r:gauss(),z:Math.random(),v:.6+Math.random()*.8});
     // Dec 17, Yaniv: "this should also be as I scroll". The figure's trip through the window drives it: it starts as four rings,
     // merges into the loop as the figure comes into view, then the petals light in the order the work happens
     // (Admin, Operations, Scribe, RCM) as you keep scrolling, and all four stay lit after that.
     var ORDER=[2,3,0,1],LAB=['.xr-f','.xr-v','.xr-s','.xr-b'].map(function(q){return fig.querySelector(q);}),glow=[0,0,0,0],cur=-2;
     function sp(){var r=fig.getBoundingClientRect(),ih=innerHeight;return Math.max(0,Math.min(1,(ih-r.top)/(ih+r.height)));}
-    function lit(){var p=sp();if(p<.52)return -1;var i=Math.floor((p-.52)/.07);return i>3?4:i;}
+    var pv=-1;function prog(){var t=sp();if(rm||pv<0)pv=t;return pv;}
+    function lit(){var p=prog();if(p<.52)return -1;var i=Math.floor((p-.52)/.07);return i>3?4:i;}
     function mark(){var k=rm?4:lit();if(k===cur)return;cur=k;LAB.forEach(function(el,i){if(el)el.classList.toggle('on',k===i);});}
-    addEventListener('scroll',function(){if(!rm){mark();if(lpk)lpk.kick();}},{passive:true});
+    addEventListener('scroll',function(){if(!rm){if(lpk)lpk.kick();}},{passive:true});
     var lpk=setup(lp,function(c,W,H,t){
       mark();
-      var m=rm?1:ease(Math.max(0,Math.min(1,(sp()-.26)/.22))),k4=cur;
+      // Dec 18, Yaniv: "what happened to smooth scroll?". The loop used to jump with each wheel step because it read the scroll
+      // position raw; now it eases toward it every frame, so a mouse wheel and a trackpad both give a smooth merge.
+      if(!rm){pv+=(sp()-pv)*.09;}
+      var m=rm?1:ease(Math.max(0,Math.min(1,(pv-.26)/.22))),k4=cur;
       for(var j=0;j<4;j++){var want=rm||k4>=4?.35:(k4<0?0:(ORDER[k4]===j?1:-.25));glow[j]+=(want-glow[j])*.1;}
       // Dec 17, Yaniv ("gets cut off", "should be good for mac and iphone"): the loop is stretched to its box, wide on a Mac
       // and tall on an iPhone, with the four petal tips near the corners where the labels sit.
@@ -120,6 +126,14 @@
         var cl=COL[petal],gl=glow[petal];
         c.fillStyle='rgba('+cl[0]+','+cl[1]+','+cl[2]+','+Math.min(1,(.4+.5*q.z)*(.45+.55*e)*(1+.6*gl)).toFixed(3)+')';
         var sz=(1.2+1.1*q.z)*(1+.35*Math.max(0,gl));c.fillRect(x,y,sz,sz);}
+      // Dec 18, Yaniv: "can we make it a nucleus instead of just dot in the middle?". The middle is a dense, softly glowing
+      // cluster that gathers as the four ovals merge and slowly turns and breathes, so the petals read as flowing out of it.
+      var nr=R0*.22*(.35+.65*m)*(1+(rm?0:.04*Math.sin(t*1.7))),gg=c.createRadialGradient(cx,cy,0,cx,cy,nr*1.9);
+      gg.addColorStop(0,'rgba(52,78,200,'+(.34*m+.08).toFixed(3)+')');gg.addColorStop(.45,'rgba(40,132,214,'+(.14*m).toFixed(3)+')');gg.addColorStop(1,'rgba(40,132,214,0)');
+      c.fillStyle=gg;c.beginPath();c.arc(cx,cy,nr*1.9,0,Math.PI*2);c.fill();
+      for(var n=0;n<NQ.length;n++){var u=NQ[n],an=u.a+t*.25*u.v*(u.c%2?1:-1),rn=u.r*nr*(1+.08*Math.sin(t*1.3+u.a*3)),cn=COL[u.c];
+        c.fillStyle='rgba('+cn[0]+','+cn[1]+','+cn[2]+','+((.35+.6*(1-Math.min(1,u.r)))*(.3+.7*m)).toFixed(3)+')';
+        var zs=1+1.2*u.z;c.fillRect(cx+Math.cos(an)*rn*1.25,cy+Math.sin(an)*rn,zs,zs);}
     },{resize:place});
     mark();
   }
