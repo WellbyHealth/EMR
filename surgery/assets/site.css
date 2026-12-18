@@ -5515,7 +5515,7 @@ opacity:calc(1 - var(--p,0) * 1.7);filter:blur(calc(var(--p,0) * 14px));transfor
 .pt-pinned .pt-dev{position:absolute;left:var(--fx);top:var(--fy);width:var(--fw);max-width:none;margin:0;transform-origin:50% 0;
 transform:translate(var(--tx,0px),var(--ty,0px)) scale(var(--s,1))}
 .pt-pinned .pt-side{position:absolute;left:var(--sx);top:var(--sy);width:var(--sw);max-height:calc(var(--pt-ph) - var(--sy) - 12px);margin:0;overflow-y:auto;scrollbar-width:none;
-opacity:var(--q,0);visibility:hidden;transform:translateX(calc((1 - var(--q,0)) * -24px))}
+opacity:calc(var(--q,0) * (1 - var(--x,0)));visibility:hidden;transform:translateX(calc((1 - var(--q,0) + var(--x,0)) * -24px))}
 .pt-pinned .pt-side::-webkit-scrollbar{display:none}
 .pt-pinned.pt-son .pt-side{visibility:visible}
 .pt-pinned:not(.pt-mob) .pt-side{height:var(--fh);max-height:var(--fh);display:flex;flex-direction:column}

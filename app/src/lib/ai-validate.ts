@@ -17,7 +17,7 @@ export function validateAi(body: unknown): AiRequest | null {
       const kind = KINDS.find((k) => k === b.kind);
       const transcript = arr(b.transcript, 200, (x) => str(x, 1000) || null);
       if (!specialty || !kind || !transcript.length) return null;
-      return { mode: "scribe", specialty, kind, visitType: str(b.visitType, 80), patient: str(b.patient, 80), transcript, diagnoses: arr(b.diagnoses, 12, (x) => { const o = obj(x); return { code: str(o.code, 20), label: str(o.label, 120) }; }), suggestedCodes: arr(b.suggestedCodes, 12, (x) => str(x, 20) || null) };
+      return { mode: "scribe", specialty, kind, visitType: str(b.visitType, 80), patient: str(b.patient, 80), transcript, diagnoses: arr(b.diagnoses, 12, (x) => { const o = obj(x); return { code: str(o.code, 20), label: str(o.label, 120) }; }), suggestedCodes: arr(b.suggestedCodes, 12, (x) => str(x, 20) || null), source: b.source === "ambient" || b.source === "dictation" ? b.source : "sample" };
     }
     case "reply": {
       const history = arr(b.history, 20, (x) => { const o = obj(x); const body = str(o.body, 2000); return body ? { from: str(o.from, 40), body } : null; });

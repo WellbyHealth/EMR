@@ -28,7 +28,10 @@ import type { ProblemStatus } from "@/lib/chart";
 import { ReviewDrawer } from "@/components/ReviewDrawer";
 import { PayerMark } from "@/components/PayerMark";
 import { optionsFor, scrubDx } from "@/lib/specificity";
+import CodeCheckPanel from "@/components/CodeCheckPanel";
+import { isProcedure } from "@/lib/live-anna";
 import { BrandIcon, BrandName } from "@/components/BrandIcon";
+import { useLiveTranscript } from "@/lib/use-live-transcript";
 
 type Phase = "ready" | "listening" | "paused" | "drafting" | "review" | "signed";
 type Tab = "summary" | "confirm" | "orders" | "results" | "billing";
@@ -74,6 +77,8 @@ export default function Visit({ params }: { params: Promise<{ id: string }> }) {
   const [tab, setTab] = useState<Tab>("summary");
   const [lines, setLines] = useState<string[]>([]);
   const [custom, setCustom] = useState(false);
+  // Real audio: "ambient" listens to the visit, "dictation" takes the clinician's dictated note. Null plays the sample.
+  const [rec, setRec] = useState<null | "ambient" | "dictation">(null);
   const [draft, setDraft] = useState("");
   const [base, setBase] = useState<ScribeResult | null>(saved ? { sections: saved.sections, codes: saved.codes, orders: [], followUp: "", patientSummary: "" } : null);
   const [note, setNote] = useState<ScribeResult | null>(base);
@@ -119,7 +124,13 @@ export default function Visit({ params }: { params: Promise<{ id: string }> }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [phase]);
 
-  const transcript = useMemo(() => (custom ? draft.split("\n").map((s) => s.trim()).filter(Boolean) : lines), [custom, draft, lines]);
+  // Words the speech model should expect: this practice's drugs, procedures, clinicians and anatomy.
+  const keyterms = useMemo(() => Array.from(new Set([
+    ...cfg.meds.map((m) => m.split(" ")[0]), ...cfg.visitTypes.map((v) => v.name), ...cfg.providers.map((x) => x.name.split(" ").pop() ?? ""),
+    ...(cfg.kind === "insurance" ? ["radiculopathy", "spondylolisthesis", "stenosis", "meniscus", "arthroscopy", "rotator cuff", "laminectomy", "foraminotomy", "epidural", "osteoarthritis", "Eliquis", "L4-5", "L5-S1", "C5-6", "McMurray", "Lachman", "straight leg raise"] : []),
+  ].filter((k) => k && k.length <= 20))), [cfg]);
+  const mic = useLiveTranscript(keyterms);
+  const transcript = useMemo(() => (rec ? mic.lines : custom ? draft.split("\n").map((s) => s.trim()).filter(Boolean) : lines), [rec, mic.lines, custom, draft, lines]);
   const obs = useMemo(() => (note && base && !saved ? observations(note, transcript) : []), [note, base, saved, transcript]);
   const noteText = note ? [...note.sections.map((x) => x.body), ...transcript].join(" \n ") : "";
   const risk = useMemo(() => (note && base && !saved && p ? deriveRisks(specialty, note, transcript, p.meds) : []), [note, base, saved, transcript, specialty, p]);
@@ -158,6 +169,15 @@ export default function Visit({ params }: { params: Promise<{ id: string }> }) {
   const dxIssues = data.kind === "insurance" && note ? scrubDx(dx, noteText) : [];
   const chargeList = note ? deriveCharges(data.kind, note, transcript, vt.codes) : [];
   const keptCharges = chargeList.filter((c) => !chargeOff.includes(c.key));
+  // Orthopedic and spine: check the claim against CMS 2027 files (ICD-10-CM, unit limits, fee schedule) before signing.
+  const orthoCheck = data.kind === "insurance" && (specialty === "spine-ortho" || specialty === "surgery-center") && !!note;
+  const claimCodes = note ? (note.codes.some((c) => /^\d{5}/.test(c)) ? note.codes : [...note.codes, ...vt.codes.filter((c) => /^\d{5}/.test(c))]) : [];
+  const priorSurgery = (() => {
+    if (!orthoCheck) return undefined;
+    const prior = data.appointments.filter((a) => a.patientId === appt.patientId && a.id !== appt.id && a.start < appt.start && isProcedure(a, data)).sort((a, b) => b.start.localeCompare(a.start))[0];
+    const code = prior && data.visitTypes.find((v) => v.name === prior.type)?.codes.find((c) => /^\d{5}$/.test(c));
+    return prior && code ? { code, date: prior.start.slice(0, 10) } : undefined;
+  })();
   const riskOrders = risk.filter((r) => riskOk[r.key]).flatMap((r) => r.suggest);
   const allOrders = Array.from(new Set([...labPick, ...riskOrders]));
   const emptySec = note?.sections.filter((s) => !s.body.trim()).map((s) => s.title) ?? [];
@@ -189,10 +209,11 @@ export default function Visit({ params }: { params: Promise<{ id: string }> }) {
 
   async function generate() {
     if (!transcript.length) return;
+    if (mic.listening) mic.stop();
     setPhase("drafting");
     const res = await callAi({
       mode: "scribe", specialty, kind: data.kind, visitType: appt!.type, patient: p!.pet ? `${p!.name} (${p!.pet.species}, ${p!.pet.breed}, ${p!.age}y)` : `${p!.name}, ${p!.age}${p!.sex}`,
-      transcript, diagnoses: p!.problems, suggestedCodes: [...vt.codes, ...p!.problems.slice(0, 2).map((d) => d.code)],
+      transcript, diagnoses: p!.problems, suggestedCodes: [...vt.codes, ...p!.problems.slice(0, 2).map((d) => d.code)], source: rec ?? (custom ? "ambient" : "sample"),
     });
     const n = res.json as ScribeResult;
     setLive(res.live);
@@ -356,6 +377,8 @@ export default function Visit({ params }: { params: Promise<{ id: string }> }) {
   const setSecBody = (i: number, body: string) => { if (!note) return; setEdited(true); setNote({ ...note, sections: note.sections.map((x, j) => (j === i ? { ...x, body } : x)) }); };
   const fixWords = () => { if (!note) return; setEdited(true); setNote({ ...note, sections: note.sections.map((x) => ({ ...x, body: neutralize(x.body) })) }); setBase((b) => b && { ...b, sections: b.sections.map((x) => ({ ...x, body: neutralize(x.body) })) }); toast("Wording updated"); };
   const swapCode = (from: string, to: string) => note && setNote({ ...note, codes: note.codes.map((x) => (x === from ? to : x)) });
+  /** Swap by base code, keeping nothing of the old line (a code check names "99213" even when the line is "99213-25"). */
+  const swapBase = (from: string, to: string) => note && setNote({ ...note, codes: note.codes.map((x) => (x.trim().toUpperCase().split(/[-\s]/)[0] === from ? to : x)) });
   const dropCode = (c: string) => note && setNote({ ...note, codes: note.codes.filter((x) => x !== c) });
   const history = p.notes.filter((n) => n.apptId !== appt.id).filter((n) => !hq.trim() || [n.visitType, ...n.sections.map((s) => s.body), data.providers.find((x) => x.id === n.providerId)?.name ?? ""].join(" ").toLowerCase().includes(hq.toLowerCase()));
   const upcoming = data.appointments.filter((a) => a.patientId === p.id && a.id !== appt.id && new Date(a.start).getTime() > Date.now() && a.status === "scheduled").length;
@@ -645,6 +668,7 @@ export default function Visit({ params }: { params: Promise<{ id: string }> }) {
                       <div className="row sb"><span>{appt.type}</span><b>{money(vt.price)}</b></div>
                       {data.kind === "insurance" ? <div className="row sb"><span>Copay</span><span>{appt.copay ? `${money(appt.copay)} paid at check-in` : "Not collected"}</span></div> : p.membership ? <div className="row sb"><span>Membership credit</span><span>−{money(vt.price)}</span></div> : <div className="row sb"><span>Card on file</span><span>Charged on signing</span></div>}
                     </div>
+                    {orthoCheck && <CodeCheckPanel codes={claimCodes} setting={isProcedure(appt, data) ? "asc" : "office"} dos={appt.start.slice(0, 10)} priorSurgery={priorSurgery} locked={locked} onSwap={swapBase} />}
                     {(allOrders.length > 0 || rx) && <><h4 className="th" style={{ marginTop: 8 }}><TIco tone="info" icon="send" size={12} /> Goes out on signing</h4><ul className="small plain-list">{rx && <li>{rx.drug} to {isVet ? "in-house pharmacy" : "CVS #4410"}</li>}{allOrders.map((o) => <li key={o}>{o}</li>)}</ul></>}
                   </div>
                   <div className="stack">
@@ -696,23 +720,37 @@ export default function Visit({ params }: { params: Promise<{ id: string }> }) {
             )}
             {!locked && !saved && (
               <div className={`recbar ${phase === "listening" ? "on" : ""}`}>
-                {phase === "listening" ? <span className="rec" /> : <Icon name="mic" size={16} />}
-                <Wave on={phase === "listening"} />
-                <span className="small b nowrap">{phase === "ready" ? "Scribe ready" : mm}</span>
+                {phase === "listening" || mic.listening ? <span className="rec" /> : <Icon name="mic" size={16} />}
+                <Wave on={phase === "listening" || mic.listening} />
+                <span className="small b nowrap">{rec ? (mic.listening ? (rec === "dictation" ? "Dictating" : "Listening to the visit") : mic.lines.length ? "Paused" : rec === "dictation" ? "Ready to dictate" : "Ready to listen") : phase === "ready" ? "Scribe ready" : mm}</span>
                 <span className="grow" />
-                {!custom && (phase === "ready" || phase === "paused") && lines.length < cfg.transcript.length && <button className="btn sm cta" onClick={() => setPhase("listening")}>{lines.length ? "Resume" : "Start"}</button>}
-                {!custom && phase === "listening" && <button className="btn sm" onClick={() => setPhase("paused")}>Pause</button>}
-                {!custom && (phase === "paused" || phase === "listening") && lines.length > 2 && <button className="btn sm ink" onClick={generate}>Finish</button>}
+                {rec && !mic.listening && phase !== "drafting" && <button className="btn sm cta" onClick={mic.start}>{mic.lines.length ? "Resume" : "Start"}</button>}
+                {rec && mic.listening && <button className="btn sm" onClick={mic.stop}>Pause</button>}
+                {rec && mic.lines.length > 0 && phase !== "drafting" && <button className="btn sm ink" onClick={generate}>{rec === "dictation" ? "Write the note" : "Finish"}</button>}
+                {!custom && !rec && (phase === "ready" || phase === "paused") && lines.length < cfg.transcript.length && <button className="btn sm cta" onClick={() => setPhase("listening")}>{lines.length ? "Resume" : "Start"}</button>}
+                {!custom && !rec && phase === "listening" && <button className="btn sm" onClick={() => setPhase("paused")}>Pause</button>}
+                {!custom && !rec && (phase === "paused" || phase === "listening") && lines.length > 2 && <button className="btn sm ink" onClick={generate}>Finish</button>}
               </div>
             )}
             {!locked && !saved && !note && (
               <div className="seg" style={{ margin: "10px 0" }}>
-                <button className={!custom ? "on" : ""} onClick={() => setCustom(false)}>Sample visit</button>
-                <button className={custom ? "on" : ""} onClick={() => setCustom(true)}>Paste transcript</button>
+                <button className={!custom && !rec ? "on" : ""} onClick={() => { mic.stop(); setRec(null); setCustom(false); }}>Sample</button>
+                <button className={rec === "ambient" ? "on" : ""} onClick={() => { mic.stop(); mic.reset(); setPhase("ready"); setLines([]); setCustom(false); setRec("ambient"); }}>Live</button>
+                <button className={rec === "dictation" ? "on" : ""} onClick={() => { mic.stop(); mic.reset(); setPhase("ready"); setLines([]); setCustom(false); setRec("dictation"); }}>Dictate</button>
+                <button className={custom && !rec ? "on" : ""} onClick={() => { mic.stop(); setRec(null); setCustom(true); }}>Paste</button>
               </div>
             )}
             {phase === "drafting" && <div className="empty dots">Writing the note</div>}
-            {!note && phase !== "drafting" && (custom ? (
+            {!note && phase !== "drafting" && rec && (
+              <div className="transcript live-t" tabIndex={0} role="log" aria-label={rec === "dictation" ? "Dictation" : "Live transcript"}>
+                {mic.error && <div className="small" role="alert" style={{ color: "var(--bad, #c0392b)" }}>{mic.error}</div>}
+                {!mic.lines.length && !mic.partial && !mic.error && <div className="empty small">{rec === "dictation" ? "Press Start and dictate the note, for example an op note: preoperative diagnosis, procedure, findings, implants, blood loss. Press Write the note when you're done." : "Press Start and talk through the visit out loud, as clinician, patient or both. The scribe hears it for real and writes the note, codes and orders when you press Finish."}</div>}
+                {mic.lines.map((l, i) => <div key={i} className="tline"><HlText text={l} /></div>)}
+                {mic.partial && <div className="tline muted"><span>{mic.partial}</span></div>}
+                {mic.engine && <div className="tiny muted" style={{ marginTop: 6 }}>{mic.engine === "elevenlabs" ? "Transcribed live by ElevenLabs Scribe" : "Transcribed by your browser's speech recognition"}</div>}
+              </div>
+            )}
+            {!note && phase !== "drafting" && !rec && (custom ? (
               <div className="stack">
                 <textarea className="in" style={{ minHeight: 200 }} placeholder={"Doctor: What brings you in today?\nPatient: …"} value={draft} onChange={(e) => setDraft(e.target.value)} aria-label="Transcript" />
                 <button className="btn ink" disabled={!draft.trim()} onClick={generate}>Draft note from transcript</button>

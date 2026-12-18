@@ -1,7 +1,7 @@
 import type { PracticeKind, SpecialtyId } from "./types";
 
 export type AiRequest =
-  | { mode: "scribe"; specialty: SpecialtyId; kind: PracticeKind; visitType: string; patient: string; transcript: string[]; diagnoses: { code: string; label: string }[]; suggestedCodes: string[] }
+  | { mode: "scribe"; specialty: SpecialtyId; kind: PracticeKind; visitType: string; patient: string; transcript: string[]; diagnoses: { code: string; label: string }[]; suggestedCodes: string[]; source?: "sample" | "ambient" | "dictation" }
   | { mode: "reply"; practice: string; firstName: string; channel: string; history: { from: string; body: string }[]; lastMessage: string; context: string }
   | { mode: "ask"; question: string; history: { role: "user" | "assistant"; content: string }[]; snapshot: string }
   | { mode: "book"; practice: string; patient: string; messages: { role: "user" | "assistant"; content: string }[]; slots: { id: string; label: string }[]; services: string[] }

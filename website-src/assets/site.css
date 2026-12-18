@@ -6276,7 +6276,9 @@ html.vha .vh-p{display:block}
 .pt-pinned .pt-dev{position:absolute;left:var(--fx);top:var(--fy);width:var(--fw);max-width:none;margin:0;transform-origin:50% 0;
   transform:translate(var(--tx,0px),var(--ty,0px)) scale(var(--s,1))}
 .pt-pinned .pt-side{position:absolute;left:var(--sx);top:var(--sy);width:var(--sw);max-height:calc(var(--pt-ph) - var(--sy) - 12px);margin:0;overflow-y:auto;scrollbar-width:none;
-  opacity:var(--q,0);visibility:hidden;transform:translateX(calc((1 - var(--q,0)) * -24px))}
+  opacity:calc(var(--q,0) * (1 - var(--x,0)));visibility:hidden;transform:translateX(calc((1 - var(--q,0) + var(--x,0)) * -24px))}
+/* Dec 18: --x (0 to 1, site.js) is the short exit at the end of the pin: the window glides back to the centre and the
+   menu fades out, so the page hands over to the next section without a jump. */
 .pt-pinned .pt-side::-webkit-scrollbar{display:none}
 .pt-pinned.pt-son .pt-side{visibility:visible}
 /* Dec 17, Yaniv ("make sure the left side column with the sections is aligned and height and size make sense"): beside

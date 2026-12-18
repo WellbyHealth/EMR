@@ -379,3 +379,7 @@
 .xh .xh-w,.pt-pinned .xh .xh-w{width:100vw;max-width:none;margin-left:calc(50% - 50vw);margin-right:0}
 .xr{width:100vw;max-width:none;margin-left:calc(50% - 50vw);height:clamp(340px,min(40vw,68vh),640px)}
 @media (max-width:700px){.xr{height:min(460px,118vw)}}
+
+/* Dec 18, Yaniv ("create smoother transition to this"): the hero's foot fades into the "Your EMR" band's own tint rather
+   than white (home.css fades to white for the main site), so the tour hands over to that section with no seam. */
+.sg-site .pt[data-pt]::after{background:linear-gradient(rgba(247,250,252,0),var(--ariya-band))}

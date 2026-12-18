@@ -533,7 +533,7 @@ def header():
 def footer():
     return f'''<footer class="ftr sg-ftr"><div class="wrap">
 <div class="stack"><a class="logo" href="/" aria-label="Arrow for Surgery home">{logo_html()}</a><p class="ftr-tag">Arrow for Surgery is the AI operating system for surgical practices and ASCs. It works inside the EMR you already use and does your billing.</p></div>
-<div><h2 class="fh">Arrow</h2><ul><li><a href="/demo">Book a demo</a></li><li><a href="/tour">Product tour</a></li><li><a href="{MAIN_URL}">Arrow for every specialty</a></li><li><a href="{MAIN_URL}/security">Security and HIPAA</a></li><li><a href="{MAIN_URL}/company">About and contact</a></li></ul></div>
+<div><h2 class="fh">Arrow</h2><ul><li><a href="/demo">Book a demo</a></li><li><a href="{MAIN_URL}">Arrow for every specialty</a></li><li><a href="{MAIN_URL}/security">Security and HIPAA</a></li><li><a href="{MAIN_URL}/company">About and contact</a></li></ul></div>
 <div class="legal"><span>© 2026 Arrow. Product screens show sample data. <a href="{MAIN_URL}/privacy">Privacy</a>&ensp;<a href="{MAIN_URL}/terms">Terms</a></span><span>HIPAA compliant, with a BAA for every practice</span></div>
 </div></footer>'''
 
@@ -543,12 +543,6 @@ DESC = ("Arrow is the AI operating system for surgical practices and surgery cen
 
 def head(title, desc, path):
     css = "".join(f'<link rel="stylesheet" href="/assets/{c}?v={V("assets/" + c)}">' for c in ("tokens.css", "site.css", "system.css", "book.css", "mobile.css", "surgery.css"))
-    # Dec 17, mobile pass: the film's poster is the largest thing on the home page's first screen, so it is fetched early,
-    # the 960 px cut on phones and the full one elsewhere (homeparts.film picks the same one).
-    if path == "/":
-        pv = f"/img/video/{hpg.HERO_FILM}-poster{{}}.webp?v={hpg.HERO_FILM_V}"  # the hero film's poster (homepage.py)
-        css += (f'<link rel="preload" as="image" href="{pv.format("-960")}" media="(max-width: 699px)" fetchpriority="high">'
-                f'<link rel="preload" as="image" href="{pv.format("")}" media="(min-width: 700px)">')
     return f'''<!DOCTYPE html><html lang="en"><head>{GTAG}<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><script>/Mac|iPhone|iPad|iPod/.test(navigator.platform)||(document.documentElement.classList.add('nf'),document.documentElement.style.setProperty('--apl','Inter'))</script>
 <title>{E(title)}</title><meta name="description" content="{E(desc)}"><meta name="robots" content="noindex,follow"><link rel="canonical" href="{SITE}{path}">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Arrow for Surgery"><meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta property="og:url" content="{SITE}{path}"><meta property="og:image" content="{SITE}/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{SITE}/og.png">
@@ -604,7 +598,7 @@ def home():
     # Dec 17, Yaniv: the main home page's parts, adapted (homepage.py): hero and platform tour, the case, billing and pay
     # stack, the feature grid, sample calls, the old way, one case start to finish. Then the surgery-specific depth.
     body = (f'<link rel="stylesheet" href="/assets/home.css?v={V("assets/home.css")}">'
-            + hpg.hero(MODULES, shot, IMG) + emr() + hpg.scribe() + stack() + hpg.grid() + call() + hpg.oldway() + hpg.walk()
+            + hpg.hero(SC, shot, IMG) + emr() + hpg.scribe() + stack() + hpg.grid() + call() + hpg.oldway() + hpg.walk()
             + specialties() + buyers() + centers() + leaks() + coordination() + coding() + idr() + payouts()
             + start() + security() + full_ehr() + coming() + faq() + close()
             + f'<script src="/assets/home.js?v={V("assets/home.js")}" defer></script>'

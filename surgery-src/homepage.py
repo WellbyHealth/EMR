@@ -7,24 +7,13 @@ comparison (lp.oldway) and the one-patient journey (homeparts.shared_day). The m
 site's, so site.js and home.css drive them unchanged. The pricing calculator is left out: surgery pricing is quoted on
 the demo.
 
-Video and demo spot: the hero window plays HERO_FILM. When the surgery product video is ready, put its files in
-website/img/video/<name>-1080.mp4, -720.mp4, -poster.webp and -poster-960.webp and set HERO_FILM and HERO_FILM_V. When an
-interactive demo has a link, set DEMO_URL and the hero's second button becomes "Try the demo"."""
+Dec 18: no video on the home page for now (see TOUR). The surgery center film still lives at /tour (tour.py), unlinked."""
 import html, os
 import pgrid as pg
-from tour import FILM_V as HERO_FILM_V
 
 E = html.escape
 ARROW = '<svg class="ar" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 4l4 4-4 4"/></svg>'
 CHK = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg>'
-
-# Dec 17, Yaniv: "make sure video on surgery.runonarrow.com is updated". The hero plays the same film as /tour (tour.py),
-# a day at a surgery center. It is 16:9 and the window is a little taller, so it is fitted inside on the film's own background
-# rather than cropped. Its captions are part of the picture, so the caption track is there for players but is off by default.
-HERO_FILM = "surgery-asc"
-HERO_FILM_LABEL = "Arrow for Surgery: a day at a surgery center, with Arrow working inside the center's EMR. Narrated, with captions."
-DEMO_URL = "/tour"  # Dec 17: the surgery center video and click-through demo (tour.py)
-
 
 # ------------------------------------------------------------------ hero (homeparts.platform_hero, for surgery)
 HERO_FOR = "The AI operating system for surgical practices and surgery centers"
@@ -40,37 +29,41 @@ HERO_SUB = "Arrow works inside the EMR you already use and does your billing. It
 HERO_TRUST = ["HIPAA compliant", "Works inside your EMR", "Every surgical specialty"]
 
 
-def hero(modules, shot, img_dir):
-    """modules: [(group, [(name, line, screen file, alt key)])], the same tour the old surgery hero used."""
+# Dec 18, Yaniv: "Get rid of the videos for now ... go back to scroll down and into the platform, but don't give me all
+# overwhelming screens ... just make it the home page EMR + RCM + CRM for now then let people keep scrolling into the
+# website." So the window has no film: it rises out of the hero and steps through three screens, one per part of the
+# platform, then fades out as the "Your EMR" section comes up. The /tour page and its film stay built but unlinked.
+TOUR = [
+    ("EMR", [("Op notes", "The note drafts from the preference card and the case, inside your EMR. The surgeon confirms and signs.", "visit--{SC}", "visit")]),
+    ("RCM", [("Claims", "Facility and professional claims built from the signed note, with a fix drafted for each denial.", "rcm--{SC}", "rcm")]),
+    ("CRM", [("Patient calls and texts", "Calls, texts and portal messages after surgery, sorted so nurses see the urgent ones first.", "inbox--{SC}", "inbox")]),
+]
+
+
+def hero(sc, shot, img_dir):
+    """sc: the surgery practice slug the app screenshots are named with (build.SC)."""
+    modules = [(g, [(n, l, f.format(SC=sc), a) for n, l, f, a in items]) for g, items in TOUR]
     flat = [(si, name, line, f, a) for si, (_, items) in enumerate(modules) for name, line, f, a in items]
     n = len(flat)
-    v = f"/img/video/{HERO_FILM}"
-    play = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6L19 12z"/></svg>'
-    pick = "<script>(function(v){v.poster=innerWidth<700?v.dataset.posterSm:v.dataset.poster})(document.currentScript.previousElementSibling)</script>"
-    film = (f'<div class="pt-film on" data-pt-film><video muted playsinline preload="metadata" data-poster="{v}-poster.webp?v={HERO_FILM_V}" '
-            f'data-poster-sm="{v}-poster-960.webp?v={HERO_FILM_V}" width="1920" height="1080" style="object-fit:contain;background:#F0F5FA" aria-label="{E(HERO_FILM_LABEL)}">'
-            f'<source src="{v}-1080.mp4?v={HERO_FILM_V}" type="video/mp4" media="(min-width: 700px)"><source src="{v}-720.mp4?v={HERO_FILM_V}" type="video/mp4">'
-            f'<track kind="captions" src="/img/video/surgery-asc.vtt?v={HERO_FILM_V}" srclang="en" label="English"></video>{pick}'
-            f'<button type="button" class="pt-play" data-pt-play aria-label="Play the product tour">{play}</button></div>')
-    screens = "".join(f'<div class="pt-s" data-i="{j}">{shot(f, "web", "(max-width: 900px) 100vw, 1240px", a)}</div>' for j, (_, _, _, f, a) in enumerate(flat))
+    screens = "".join(f'<div class="pt-s{" on" if j == 0 else ""}" data-i="{j}">{shot(f, "web", "(max-width: 900px) 100vw, 1240px", a, eager=(j == 0))}</div>'
+                      for j, (_, _, _, f, a) in enumerate(flat))
 
     def ph(f):  # the app's phone layout of the same screen, or its plain version when that practice has none
         return f if os.path.exists(os.path.join(img_dir, f"{f}-m-1318.webp")) else f.split("--")[0]
-    first = flat[0][3]
-    phones = (f'<div class="pt-m pt-mf on" data-f="tour">{shot(ph(first), "mh", "(max-width: 900px) 22vw, 260px", flat[0][4], eager=True)}</div>'
-              + "".join(f'<div class="pt-m" data-i="{j}">{shot(ph(f), "mh", "(max-width: 900px) 22vw, 260px", a)}</div>' for j, (_, _, _, f, a) in enumerate(flat)))
+    phones = "".join(f'<div class="pt-m{" on" if j == 0 else ""}" data-i="{j}">{shot(ph(f), "mh", "(max-width: 900px) 22vw, 260px", a, eager=(j == 0))}</div>'
+                     for j, (_, _, _, f, a) in enumerate(flat))
     groups = ""
     for si, (label, _) in enumerate(modules):
-        lis = "".join(f'<li><button type="button" class="pt-c" data-i="{j}" data-sec="{si}" aria-pressed="false"><b>{E(name)}</b><span>{E(line)}</span></button></li>'
+        lis = "".join(f'<li><button type="button" class="pt-c" data-i="{j}" data-sec="{si}" aria-pressed="{"true" if j == 0 else "false"}"><b>{E(name)}</b><span>{E(line)}</span></button></li>'
                       for j, (s2, name, line, _, _) in enumerate(flat) if s2 == si)
         groups += f'<li class="pt-g"><p class="pt-gh">{E(label)}</p><ol>{lis}</ol></li>'
     cols = "".join(f'<li data-x="{i}"><a href="{h}"><b>{E(t)}{ARROW}</b><span>{E(d)}</span></a></li>' for i, (t, d, h) in enumerate(HERO_COLS))
-    return f"""<section class="pt" id="video" data-pt data-lead="1.2" data-cues="0:tour" style="--n:{n}" aria-label="Arrow for Surgery, the whole platform"><div class="pt-pin">
+    return f"""<section class="pt pt-nofilm" id="platform-tour" data-pt data-lead="1.2" style="--n:{n}" aria-label="Arrow for Surgery: EMR, RCM and CRM"><div class="pt-pin">
 <div class="pt-copy xh"><p class="pt-cat xh-e">{E(HERO_EYEBROW)}</p><h1 class="pt-h1 xh-h1">{E(HERO_H1)}</h1><p class="sr-only">{E(HERO_FOR)}. {E(HERO_SUB)}</p>
 <div class="xh-w" aria-hidden="true"><canvas data-xp="wave"></canvas></div>
 <ol class="xh-c" data-xc>{cols}</ol></div>
 <div class="pt-dev"><div class="pt-win"><div class="pt-bar"><i></i><i></i><i></i><span>app.runonarrow.com</span></div>
-<div class="pt-scr">{screens}{film}</div></div>
+<div class="pt-scr">{screens}</div></div>
 <div class="pt-ph" aria-hidden="true"><div class="pt-pf">{phones}</div></div></div>
 <p class="pt-cap" aria-hidden="true"><b></b><span></span></p>
 <nav class="pt-side" aria-label="Arrow for Surgery"><ol class="pt-gs">{groups}</ol></nav>
