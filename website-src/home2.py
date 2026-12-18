@@ -1,0 +1,107 @@
+"""Home page, Dec 18 rebuild (Yaniv: "Build similar strong and clear home page for web", with ona.health as the
+reference). One promise in the hero with one app window, then the three layers of the platform (EMR, RCM, CRM) with a
+short paragraph and a picture each, then plain grouped lists of the rest of the product and the practices it serves.
+Arrow's own words and brand; the copy follows docs/copy-style.md."""
+import html
+from devices import screen_img, land
+
+E = html.escape
+ARROW = '<svg class="ar" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 4l4 4-4 4"/></svg>'
+OUT = '<svg class="h2-go" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5"/></svg>'
+CHECK = '<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.6"/><path d="M5.2 8.2l1.9 1.9 3.8-4"/></svg>'
+PHONE = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.6 2.5H3.8a1.2 1.2 0 0 0-1.2 1.3c.5 5.2 4.4 9.1 9.6 9.6a1.2 1.2 0 0 0 1.3-1.2v-1.8l-2.6-1-1.2 1.2a7.8 7.8 0 0 1-3.9-3.9l1.2-1.2z"/></svg>'
+
+# Small line icons for the list rows (16px grid, stroked).
+ICON = {
+    "phone": '<path d="M5.6 2.5H3.8a1.2 1.2 0 0 0-1.2 1.3c.5 5.2 4.4 9.1 9.6 9.6a1.2 1.2 0 0 0 1.3-1.2v-1.8l-2.6-1-1.2 1.2a7.8 7.8 0 0 1-3.9-3.9l1.2-1.2z"/>',
+    "chat": '<path d="M2.5 3.5h11v7h-6l-3 2.5v-2.5h-2z"/>',
+    "note": '<path d="M4 2.5h6l2 2v9H4z"/><path d="M6 7h4M6 9.5h4"/>',
+    "mic": '<rect x="6" y="2.5" width="4" height="7" rx="2"/><path d="M4 8a4 4 0 0 0 8 0M8 12v1.5"/>',
+    "rx": '<rect x="3" y="6" width="10" height="4" rx="2" transform="rotate(-35 8 8)"/><path d="M6.6 5.9l2.8 4"/>',
+    "spark": '<path d="M8 2.5l1.3 3.7L13 7.5l-3.7 1.3L8 12.5l-1.3-3.7L3 7.5l3.7-1.3z"/>',
+    "claim": '<path d="M4 2.5h8v11l-2-1.2-2 1.2-2-1.2-2 1.2z"/><path d="M6 6h4M6 8.5h3"/>',
+    "card": '<rect x="2.5" y="4" width="11" height="8" rx="1.5"/><path d="M2.5 7h11"/>',
+    "chart": '<path d="M2.5 13.5h11M4.5 11V8M8 11V5M11.5 11V7"/>',
+    "split": '<circle cx="8" cy="8" r="5.5"/><path d="M8 2.5V8l4 3.5"/>',
+    "steth": '<path d="M4 2.5v4a3 3 0 0 0 6 0v-4"/><path d="M7 9.5v1a3 3 0 0 0 6 0V9"/><circle cx="13" cy="8" r="1"/>',
+    "leaf": '<path d="M3 13c0-6 4-9.5 10-10-.5 6-4 10-10 10z"/><path d="M3 13l5-5"/>',
+    "build": '<path d="M2.5 13.5h11M4 13.5V5l4-2.5L12 5v8.5"/><path d="M7 13.5v-3h2v3"/>',
+}
+def ico(k):
+    return f'<svg class="h2-ic" viewBox="0 0 16 16" aria-hidden="true">{ICON[k]}</svg>'
+
+
+def hero(h1, sub, eyebrow):
+    trust = "".join(f"<li>{CHECK}{t}</li>" for t in ["HIPAA compliant", "Free data migration", "14-day free trial"])
+    return f'''<section class="h2-hero" aria-label="Arrow">
+<div class="h2-hc"><p class="h2-eye">{E(eyebrow)}</p><h1 class="h2-h1">{E(h1)}</h1><p class="h2-sub">{E(sub)}</p>
+<p class="h2-btns"><a class="h2-b h2-go1" href="/demo">Book a demo{ARROW}</a><a class="h2-b h2-go2" href="#pricing">See pricing</a></p>
+<p class="h2-call"><a href="/demo?callback=1">{PHONE}Prefer a call? Leave your number</a></p>
+<ul class="h2-trust">{trust}</ul></div>
+<div class="h2-stage">{land("bluff", "(max-width: 900px) 100vw, 1400px", eager=True)}<div class="h2-win"><div class="h2-bar"><i></i><i></i><i></i><span>app.runonarrow.com</span></div>
+{screen_img("patient", "web", "(max-width: 900px) 94vw, 1180px", eager=True)}</div></div>
+</section>'''
+
+
+LAYERS = [
+    ("EMR", "Electronic medical record", "/platform/ehr", "visit", "bloom",
+     "Each patient has one chart with their history, medications, labs and visits. The AI scribe drafts the note while you "
+     "talk and suggests the codes, and nothing is filed until you confirm it."),
+    ("RCM", "Revenue cycle management", "/platform/rcm", "rcm", "meadow",
+     "When you sign the note, the claim is already built. Arrow checks eligibility and coding before it goes out, posts the "
+     "payment when it comes back, and drafts a fix for every denial."),
+    ("CRM", "Patient relationships", "/platform/crm", "inbox", "clouds",
+     "Calls, texts, email and portal messages arrive in one inbox. The AI receptionist answers the phone, books into your "
+     "schedule, and sends recalls and review requests after the visit."),
+]
+
+
+def layers():
+    rows = "".join(f'''<li class="h2-ly">
+<div class="h2-lt"><h3><b>{E(k)}</b><span>{E(name)}</span></h3><p>{E(p)}</p><a class="h2-more" href="{u}">See the {E(k)}{ARROW}</a></div>
+<div class="h2-lp">{land(ph, "(max-width: 900px) 100vw, 760px")}<div class="h2-win h2-win-s">{screen_img(scr, "web", "(max-width: 900px) 90vw, 700px")}</div></div>
+</li>''' for k, name, u, scr, ph, p in LAYERS)
+    return f'''<section class="h2-sec h2-layers" aria-labelledby="h2-lh"><div class="h2-w">
+<div class="h2-head"><h2 id="h2-lh">One platform does the work of three systems.</h2>
+<p>Arrow is your EMR, your revenue cycle and your patient CRM, built on one record. A visit goes from the first phone call to the signed note to the paid claim without anyone copying it from one system into another.</p></div>
+<ol class="h2-lys">{rows}</ol></div></section>'''
+
+
+def rows_list(groups, cls=""):
+    cols = ""
+    for head, items in groups:
+        lis = "".join(f'<li><a href="{u}">{ico(i)}<span>{E(n)}</span>{OUT}</a></li>' for n, u, i in items)
+        cols += f'<div class="h2-g"><p class="h2-gh">{E(head)}</p><ul>{lis}</ul></div>'
+    return f'<div class="h2-gs{cls}">{cols}</div>'
+
+
+def platform_list(count):
+    groups = [
+        ("Front desk", [("AI receptionist", "/platform/ai-receptionist", "phone"), ("Patient inbox and CRM", "/platform/crm", "chat")]),
+        ("Clinical", [("Charting and the EMR", "/platform/ehr", "note"), ("AI scribe", "/ai-scribe", "mic"),
+                      ("Prescribing and dispensing", "/platform/dispensing", "rx"), ("Ask Anna", "/platform/ai-assistant", "spark")]),
+        ("Revenue and the business", [("Claims and denials", "/platform/rcm", "claim"), ("Payments", "/platform/payments", "card"),
+                                      ("Finance", "/platform/finance", "chart"), ("Physician payouts", "/features/physician-payouts", "split")]),
+    ]
+    return f'''<section class="h2-sec h2-plat" aria-labelledby="h2-ph"><div class="h2-w">
+<div class="h2-head h2-head-l"><p class="h2-kick">The full platform</p><h2 id="h2-ph">The rest of the practice runs in Arrow too.</h2>
+<p>Every part below is included in the same subscription and shares the same patient record and login.</p></div>
+{rows_list(groups)}
+<p class="h2-all"><a href="/features">See all {count} features{ARROW}</a></p></div></section>'''
+
+
+def practices_list(n_spec):
+    sp = lambda k, n, i: (n, f"/specialties/{k}", i)
+    groups = [
+        ("Conventional care", [sp("primary-care", "Primary care", "steth"), sp("pediatrics", "Pediatrics", "steth"),
+                               sp("behavioral-health", "Behavioral health", "chat"), sp("dermatology", "Dermatology", "spark")]),
+        ("Integrative and cash-pay", [sp("functional-medicine", "Functional medicine", "leaf"), sp("concierge-dpc", "Concierge and DPC", "phone"),
+                                      sp("med-spa", "Med spa", "spark"), sp("weight-loss", "Weight loss", "chart")]),
+        ("Groups and surgery", [("Ortho and dental groups", "/dental-groups", "build"), sp("asc", "Surgery centers", "build"),
+                                sp("urgent-care", "Urgent care", "steth")]),
+    ]
+    return f'''<section class="h2-sec h2-prac" aria-labelledby="h2-sh"><div class="h2-w">
+<div class="h2-head h2-head-l"><p class="h2-kick">Who it's for</p><h2 id="h2-sh">Arrow is set up for your kind of practice.</h2>
+<p>Each specialty starts with its own templates, codes and visit types, so you don't build them from scratch.</p></div>
+{rows_list(groups)}
+<p class="h2-all"><a href="/specialties">See all {n_spec} specialties{ARROW}</a></p></div></section>'''

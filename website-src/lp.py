@@ -523,9 +523,18 @@ def home(pgrid, mess_html, n_spec, faq_html="", stack_html="", calc_html=""):
     # over a feature it has the animation", "make it for medicine"): the medical feature grid (pgrid.pgrid) comes back
     # right after the chart, the claim and the conversation.
     # Dec 17: the "Built by a team and experts from" ribbon sits right under the hero, as on Ona's page.
-    return (hp.platform_hero() + built_with() + stack_html + pgrid(sec="fsec pgrid-sec hpg") + calls(pick=HOME_PICK, lang=True, one=True)
-            + oldway(mess_html) + hp.shared_day() + calc_html + (faq(faq_html) if faq_html else "") + hp.founder_band()
-            + close(a="santamonica", quiet_trial=True))
+    # Dec 18, Yaniv ("Build similar strong and clear home page for web", ona.health as the reference): one promise and one
+    # app window in the hero, then the three layers (EMR, RCM, CRM) with a paragraph and a picture each, the sample calls,
+    # plain grouped lists of the rest of the platform and of the practices it serves, pricing, questions and the close.
+    # The pinned scroll tour, the chart/claim/conversation stack, the feature grid, the old-way comparison and Emily's
+    # day leave the home page; each still lives on its own page.
+    import home2, features
+    h1, _ = hp.HZ_HEAD
+    sub = ("Arrow answers your phones, drafts your notes and sends your claims from one patient record, so your team "
+           "stops typing the same visit into five systems.")
+    return (home2.hero(h1, sub, hp.HZ_FOR) + home2.layers() + calls(pick=HOME_PICK, lang=True, one=True)
+            + home2.platform_list(features.COUNT) + home2.practices_list(n_spec) + calc_html
+            + (faq(faq_html) if faq_html else "") + hp.founder_band() + close(a="santamonica", quiet_trial=True))
 
 # Home "feature by feature": one feature from each product, each swapping in the real app screen for it.
 TOUR = [("Ambient AI scribe", "Listens with consent and drafts the note in your template, with codes suggested and orders queued for you to sign.", "visit"),
