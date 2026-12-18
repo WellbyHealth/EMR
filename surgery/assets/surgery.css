@@ -383,3 +383,66 @@
 /* Dec 18, Yaniv ("create smoother transition to this"): the hero's foot fades into the "Your EMR" band's own tint rather
    than white (home.css fades to white for the main site), so the tour hands over to that section with no seam. */
 .sg-site .pt[data-pt]::after{background:linear-gradient(rgba(247,250,252,0),var(--ariya-band))}
+
+/* ------------------------------------------------------------------ phone layout (phone.py)
+   Dec 18, Yaniv's mobile review: the phone page was 57 screens. On phones the long desktop sections (.sg-dt) give way to
+   short phone blocks (.sg-ph): the four products as swipeable cards, the surgeon texting example, the old way as one line,
+   three proof points and the deeper topics as expandable rows. Wider screens are unchanged. */
+.sg-ph{display:none}
+@media (max-width:700px){
+  .sg-dt{display:none!important}
+  .sg-ph{display:block}
+  .sg.mp{padding:48px 20px}
+  .mp .sg-h h2{margin-bottom:24px}
+  /* the hero on a phone is the headline and the wave only: no pinned window, and the product cards follow straight on */
+  .sg-site .pt[data-pt],.sg-site .pt[data-pt].pt-pinned{height:auto!important}
+  .sg-site .pt[data-pt] .pt-pin{position:relative!important;height:auto!important;overflow:visible!important;padding:0!important}
+  .sg-site .pt[data-pt] .pt-copy{position:relative!important;top:auto!important;transform:none!important;filter:none!important;opacity:1!important;visibility:visible!important;padding:28px 20px 8px!important}
+  .sg-site .pt[data-pt] .pt-dev,.sg-site .pt[data-pt] .pt-cap,.sg-site .pt[data-pt] .pt-side,.sg-site .pt[data-pt] .xh-c,.sg-site .pt-side.pt-out{display:none!important}
+  .sg-site .pt[data-pt]::after{display:none}
+  /* product cards: one per swipe, the next one peeking in */
+  .mp-row{list-style:none;margin:0 -20px;padding:0 20px 6px;display:grid;grid-auto-flow:column;grid-auto-columns:84%;gap:12px;
+    overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 20px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .mp-row::-webkit-scrollbar{display:none}
+  .mp-card{scroll-snap-align:start;display:flex;flex-direction:column;background:var(--ariya-band);border-radius:22px;padding:20px 20px 22px;box-shadow:0 0 0 1px var(--ariya-line)}
+  .mp-n{margin:0 0 6px;font-size:13px;color:var(--ariya-mute);font-variant-numeric:tabular-nums}
+  .mp-card h3{margin:0 0 6px;font-size:22px;font-weight:600;letter-spacing:-.02em;color:var(--ariya-ink)}
+  .mp-o{margin:0 0 16px;font-size:16px;line-height:1.4;color:var(--ariya-ink-2)}
+  .mp-shot{width:62%;margin:0 auto 18px;border-radius:22px;overflow:hidden;box-shadow:0 10px 30px rgba(26,32,53,.12),0 0 0 1px var(--ariya-line);background:#fff}
+  .mp-shot img{display:block;width:100%;height:auto}
+  .mp-card ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+  .mp-card li{display:flex;gap:8px;font-size:15px;line-height:1.4;color:var(--ariya-ink-2)}
+  .mp-card li svg,.mp-oldl svg{flex:none;width:16px;height:16px;margin-top:2px;fill:none;stroke:var(--ariya-blue,#3b5bdb);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .mp-ctas{display:flex;flex-direction:column;align-items:stretch;gap:6px;margin:24px 0 0}
+  .mp-ctas .fb{min-height:48px;justify-content:center}
+  .mp-lite{display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;font-size:16px;font-weight:500;color:var(--ariya-blue,#3b5bdb);text-decoration:none}
+  .mp-lite .ar{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2}
+  /* the texting example: shown whole, no wait for an animation */
+  .mp-ph .ps-msgs li{opacity:1;transform:none;animation:none}
+  /* the old way in one line */
+  .sg.mp-old{padding-top:40px;padding-bottom:40px}
+  .sg.mp-old .mp-line{margin:0;font-size:22px;line-height:1.3;letter-spacing:-.02em;font-weight:500;color:var(--ariya-ink)}
+  .mp-more{margin:16px 0 0}
+  .mp-more summary{display:inline-flex;align-items:center;min-height:44px;font-size:16px;font-weight:500;color:var(--ariya-blue,#3b5bdb);cursor:pointer;list-style:none}
+  .mp-more summary::-webkit-details-marker{display:none}
+  .mp-more summary::after{content:"";width:8px;height:8px;margin-left:10px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg) translateY(-2px);transition:transform .2s}
+  .mp-more[open] summary::after{transform:rotate(-135deg) translateY(-2px)}
+  .mp-oldl{list-style:none;margin:8px 0 0;padding:0}
+  .mp-oldl li{display:flex;flex-direction:column;gap:2px;padding:10px 0;border-top:1px solid var(--ariya-line);font-size:15px}
+  .mp-oldl b{font-weight:600;color:var(--ariya-ink)}
+  .mp-oldl span{color:var(--ariya-mute)}
+  /* three proof points */
+  .mp-pl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:28px}
+  .mp-pl h3{margin:12px 0 6px;font-size:21px;line-height:1.25;letter-spacing:-.02em;font-weight:600;color:var(--ariya-ink)}
+  .mp-pl p{margin:0;font-size:16px;line-height:1.45;color:var(--ariya-ink-2)}
+  .mp-ico{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:12px;background:#fff;box-shadow:0 0 0 1px var(--ariya-line)}
+  .mp-ico svg{width:22px;height:22px;fill:none;stroke:var(--ariya-blue,#3b5bdb);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  /* the "Your EMR" section keeps the loop and the logos; the three setup steps are in the FAQ and on the demo */
+  #emr .sg-steps{display:none}
+  /* FAQ: the eight questions that come up on sales calls, the rest behind a button */
+  #faq.sg-fq-few .faq details:not(.k),#faq.sg-fq-few .sg-fq-h:not(.k),#faq.sg-fq-few .faq:not(.k){display:none}
+  .sg-fq-allp{margin:20px 0 0}
+  .sg-fq-allp .fb{min-height:48px;width:100%;justify-content:center}
+}
+.sg-fq-allp{display:none}
+@media (max-width:700px){#faq.sg-fq-few .sg-fq-allp{display:block}}
