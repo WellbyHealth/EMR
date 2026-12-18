@@ -968,22 +968,26 @@ def home_calc():
            f'<div class="hpc-step" role="group" aria-labelledby="hpc-n-l"><button type="button" data-k="n" data-d="-1" aria-label="One fewer clinician">{minus}</button>'
            f'<output id="hpc-n" data-min="1" data-max="60" aria-live="polite">{n0}</output>'
            f'<button type="button" data-k="n" data-d="1" aria-label="One more clinician">{plus}</button></div></div>')
+    # Dec 18, Yaniv: "looks a bit too big" and "make a plan to improve the aesthetics of this section". Smaller header,
+    # two top-aligned cards of equal width, a list of what every clinician gets, a quieter receipt, no second button.
+    inc = "".join(f'<li>{CHK}{t}</li>' for t in ["EHR and AI scribe", "Patient CRM and booking", "Prescribing and dispensing",
+                                                 "Claims and payments", "Finance and reporting", "Free data migration"])
     return f'''<section class="hpc" id="pricing" aria-labelledby="hpc-h" data-hpc data-price="{PRICE}"><div class="hpc-in">
-<div class="hpc-head"><div><p class="hpc-eye">Pricing</p><h2 id="hpc-h">Pay for the clinicians <span>you have.</span></h2></div>
-<p class="hpc-lede">One price per clinician, with the EHR and scribe, CRM, booking, prescribing, finance and AI agents all included. Three clinicians come to ${3 * PRICE:,} a month.</p></div>
+<div class="hpc-head"><p class="hpc-eye">Pricing</p><h2 id="hpc-h">Pay for the clinicians <span>you have.</span></h2>
+<p class="hpc-lede">One price per clinician, with everything included. Three clinicians come to ${3 * PRICE:,} a month.</p></div>
 <div class="hpc-grid">
-<div class="hpc-card"><h3>How many clinicians?</h3><p class="hpc-cs">Everything is included for every clinician.</p>
-{row}</div>
+<div class="hpc-card"><h3>How many clinicians?</h3>
+{row}
+<p class="hpc-sub">Included for every clinician</p><ul class="hpc-inc">{inc}</ul></div>
 <div class="hpc-rc"><div class="hpc-rci">
 <p class="hpc-br">Arrow</p><p class="hpc-k">Your estimate · USD / month</p>
 <dl class="hpc-li"><dt id="hpc-line">{n0} × clinician</dt><dd id="hpc-sub">${n0 * PRICE:,}</dd>
 <dt>Data migration</dt><dd>$0</dd><dt>Onboarding and training</dt><dd>$0</dd><dt>Signed BAA</dt><dd>Included</dd></dl>
-<div class="hpc-tot"><div><p class="hpc-k">Total / month</p><p class="hpc-fine">No setup fees. Nothing is charged during the 14-day trial.</p></div>
-<p class="hpc-big"><output id="hpc-tot" aria-live="polite">${n0 * PRICE:,}</output></p></div>
-<a class="fb hpc-go" href="/demo">Book a demo{lp.ARROW}</a>
-<p class="hpc-foot">14-day free trial · Free data migration</p></div></div></div>
-<div class="hpc-ent"><p><b>A health system or a large group?</b> Enterprise comes with a custom contract and BAA, a dedicated success manager and an uptime SLA.</p>
-<p class="hpc-ea"><a class="fb hpc-q" href="/demo">Talk to sales</a><a class="hpc-more" href="/pricing">Full pricing{lp.ARROW}</a></p></div>
+<div class="hpc-tot"><p class="hpc-k">Total / month</p><p class="hpc-big"><output id="hpc-tot" aria-live="polite">${n0 * PRICE:,}</output></p></div>
+<p class="hpc-fine">No setup fees. Nothing is charged during the 14-day trial.</p>
+<a class="fb hpc-go" href="/demo">Book a demo{lp.ARROW}</a></div></div></div>
+<div class="hpc-ent"><p><b>A health system or a large group?</b> Enterprise adds a custom contract, a dedicated success manager and an uptime SLA.</p>
+<a class="hpc-more" href="/pricing">Full pricing{lp.ARROW}</a></div>
 </div></section>'''
 
 def pricing_page():
