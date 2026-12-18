@@ -6401,3 +6401,6 @@ html.vha .vh-p{display:block}
 .sx-stage.sx-photo .shot.win{position:relative;z-index:1;width:100%;max-width:1060px;margin:0 auto;border-radius:12px;overflow:hidden;box-shadow:0 0 0 1px rgba(26,32,53,.10),0 30px 70px -30px rgba(26,32,53,.45)}
 @media (max-width:900px){.sx-stage.sx-photo{height:auto;max-height:none;padding:28px}.sx-stage.sx-photo .shot.win{width:100%;margin:0 auto}}
 @media (max-width:600px){.sx-stage.sx-photo{height:auto;padding:28px 22px}.sx-stage.sx-photo .shot.win{width:min(300px,100%);margin:0 auto;border-radius:22px}}
+
+/* Dec 18 (later): the home hero as one column (data-pt-solo). No side menu: the window zooms in, centred, with the
+   iPhone at its corner, and the page scrolls on into the EMR, RCM and CRM sections. */

@@ -1556,7 +1556,10 @@ function arrowWatch(a, from, live, giveUp){
     // Dec 18, Yaniv ("get rid of the videos for now", "don't give me all overwhelming screens"): the film is optional.
     // Without one the window opens on the first screen, the menu slides in straight after the zoom, and the screens step
     // from there. A short exit at the end of the pin (--x) eases the window down and the menu out before the page moves on.
-    F=film?-1:0;
+    F=film?-1:0,
+    // Dec 18 (later), Yaniv: "The left side is awkward I just want it to be one page you scroll through". With data-pt-solo
+    // the window stays centred the whole way (no side menu): it zooms in, then steps through the screens with a caption under it.
+    SOLO=sec.hasAttribute('data-pt-solo');
   function ok(x){return typeof x==='number'&&isFinite(x);}
   function hdrH(){return hdr?hdr.getBoundingClientRect().height:64;}
   // Dec 17: html gets zoom:1.15 from 1920px up, so a CSS px is no longer a viewport px (and 100vh is zoomed too). Do the layout maths in the
@@ -1591,7 +1594,7 @@ function arrowWatch(a, from, live, giveUp){
   // so it reads as a normal list after the tour.
   function outSide(o){if(o){if(side.parentNode!==sec.parentNode){sec.parentNode.insertBefore(side,sec.nextSibling);side.classList.add('pt-out');}}
     else if(side.parentNode!==pin){pin.appendChild(side);side.classList.remove('pt-out');}}
-  function off(){on=false;mob=false;outSide(false);copy.style.visibility='';sec.classList.remove('pt-pinned','pt-live','pt-son','pt-mob');['--pt-h','--pt-top','--pt-ph','--pt-cy','--fx','--fy','--fw','--fh','--sx','--sw','--sy','--p','--q','--s','--tx','--ty','--x'].forEach(function(k){sec.style.removeProperty(k);});}
+  function off(){on=false;mob=false;outSide(false);copy.style.visibility='';sec.classList.remove('pt-pinned','pt-live','pt-son','pt-mob','pt-solo');['--pt-h','--pt-top','--pt-ph','--pt-cy','--fx','--fy','--fw','--fh','--sx','--sw','--sy','--p','--q','--s','--tx','--ty','--x'].forEach(function(k){sec.style.removeProperty(k);});}
   // Dec 15, Yaniv: "I want the video demo still centered like Ona when you scroll down and watch the video, then if you
   // keep scrolling you get the menu on the left and the photo on the right". Two resting places for the window: big and
   // centred for the film (C), then smaller and right of the feature menu for the screens (R). The scroll drives both
@@ -1602,8 +1605,8 @@ function arrowWatch(a, from, live, giveUp){
   function measure(){try{
     var hd=hdrH(),wide=innerWidth>900&&innerHeight>560&&!rm.matches,ph=!wide&&innerHeight>=560&&!rm.matches;
     if(!wide&&!ph){off();if(cur<-1)show(F);return;}
-    units();H=Math.floor(VH-hd);mob=ph;outSide(mob);
-    sec.classList.add('pt-pinned');sec.classList.toggle('pt-mob',mob);on=true;
+    units();H=Math.floor(VH-hd);mob=ph;outSide(mob||SOLO);
+    sec.classList.add('pt-pinned');sec.classList.toggle('pt-mob',mob);sec.classList.toggle('pt-solo',SOLO&&!mob);on=true;
     sec.style.setProperty('--pt-top',px(hd));sec.style.setProperty('--pt-ph',px(H));
     var topR=mob?16:28,botR=mob?110:60,mar=mob?12:Math.max(32,VW*.04),sw=Math.round(Math.max(220,Math.min(290,VW*.2))),gap=40,bar=30,ar=3024/1912,
       oh=mob?.03:.13,ohC=mob?.03:.04,room=H-topR-botR,ks0=mob?1:.88;  // phones keep room under the window for the caption  // the iPhone hangs past the window's right edge by about 3% of its width
@@ -1611,7 +1614,7 @@ function arrowWatch(a, from, live, giveUp){
     var fwC=Math.min((VW-2*mar)/(1+ohC),ks0*(room-bar)*ar,ks0*1400*U),fhC=fwC/ar+bar,fxC=Math.round((VW-fwC)/2),fyC=Math.round(topR+(room-fhC)/2);
     // R: right of the menu, the pair centred on the screen
     var fw=Math.min((VW-2*mar-sw-gap)/(1+oh),ks0*(room-bar)*ar,ks0*1400*U),fh=fw/ar+bar,x0=Math.round((VW-(sw+gap+fw*(1+oh)))/2),fx=x0+sw+gap,fy=Math.round(topR+(room-fh)/2);
-    sec.style.setProperty('--fw',px(fwC));sec.style.setProperty('--fx',px(fxC));sec.style.setProperty('--fy',px(fyC));sec.style.setProperty('--fh',px(mob?fhC:fh));
+    sec.style.setProperty('--fw',px(fwC));sec.style.setProperty('--fx',px(fxC));sec.style.setProperty('--fy',px(fyC));sec.style.setProperty('--fh',px(mob||SOLO?fhC:fh));
     sec.style.setProperty('--sx',px(x0));sec.style.setProperty('--sw',px(sw));sec.style.setProperty('--sy',px(fy));
     var ks=fw/fwC;G={ks:ks,txs:fx-fxC-fwC*(1-ks)/2,tys:fy-fyC};
     // the start: under the headline, a little narrower (like a page you are about to open)
@@ -1620,13 +1623,14 @@ function arrowWatch(a, from, live, giveUp){
     // the scroll story: zoom (Z), watch, slide to the menu (Q0 to Q1), then one step (S) per screen from T0
     Z=Math.round(H*.9);T0=Math.round(H*1.95);S=Math.round(H*.5);G.q0=Math.round(H*1.45);G.q1=Math.round(H*1.85);X=0;
     if(!film){G.q0=Math.round(H*.95);G.q1=Math.round(H*1.4);T0=G.q1;S=Math.round(H*.7);X=Math.round(H*.45);}
+    if(SOLO&&!mob&&!film){T0=Z;S=Math.round(H*.35);X=0;}  // one screen: zoom in, hold a moment, then the page scrolls on
     // the header sits over the top of the page, so the section is already pinned at the very top: count from there
     D0=Math.max(0,hdrH()-(sec.getBoundingClientRect().top+scrollY));
     sec.style.setProperty('--pt-h',px(H+D0+T0+n*S+X+Math.round(H*.1)));
     tick();}catch(e){off();}}
   function dist(){return hdrH()-sec.getBoundingClientRect().top-D0;}
   function tick(){raf=0;if(!on)return;try{var d=dist();
-    var f=ease(d/Z),q=(loud||mob)?0:ease((d-G.q0)/(G.q1-G.q0));
+    var f=ease(d/Z),q=(loud||mob||SOLO)?0:ease((d-G.q0)/(G.q1-G.q0));
     var xe=X?ease((d-T0-n*S)/X):0,qg=q*(1-xe);  // on the way out the window glides back to the centre as the menu fades
     var sc=lerp(lerp(G.k0,1,f),G.ks,qg),tx=qg*G.txs,ty=lerp(G.dy0*(1-f),G.tys,qg);
     sec.style.setProperty('--p',f.toFixed(4));sec.style.setProperty('--q',q.toFixed(4));

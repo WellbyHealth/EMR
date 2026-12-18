@@ -451,6 +451,12 @@ PT_HOME = [
 ]
 
 
+# Dec 18 (later), Yaniv: "combine that and the next screen so it's like you go down and scroll straight into EMR, RCM,
+# and CRM sections". The home hero zooms into one screen (Today, with the iPhone beside it) and then the page carries on
+# straight into the EMR, RCM and CRM sections (home2.layers), which show each part with its own screen.
+PT_SOLO = [("Arrow", "today", [("Today", "The day at a glance: who is in, what needs you, and what Arrow has drafted.", "today")])]
+
+
 # Where the film is, second by second, and the phone screen that matches it (patient chart, inbox, today, the visit and
 # scribe, lab results, claims, then the morning briefing).
 PT_FILM_PHONE = [(0, "patient"), (6, "inbox"), (12, "today"), (16, "visit"), (24, "results"), (28, "rcm"), (42, "today")]
@@ -461,7 +467,7 @@ PT_SUB = "One AI-native platform in place of your outdated EHR and everything bo
 
 
 
-def platform_hero(sections=None, with_film=False, with_phone=False, sub=None, see_pricing=True):
+def platform_hero(sections=None, with_film=False, with_phone=False, sub=None, see_pricing=True, solo=False):
     sections = sections or PT_HOME
     h1, _ = HZ_HEAD
     flat = [(si, name, line, scr) for si, (_, _, items) in enumerate(sections) for name, line, scr in items]
@@ -494,7 +500,7 @@ def platform_hero(sections=None, with_film=False, with_phone=False, sub=None, se
     # Dec 17, Yaniv (Ona's hero as the reference: "their opening image is compelling"; "make it just book demo or see
     # pricing"): the headline and the window sit on one rounded Arrow-blue panel, with Book a demo and See pricing (the
     # calculator further down the page) as the only two buttons, and a short trust row under them.
-    return f"""<section class="pt" data-pt data-cues="{",".join(f"{t}:{scr}" for t, scr in PT_FILM_PHONE) if with_film else ""}" style="--n:{n}" aria-label="Arrow, the whole platform"><div class="pt-pin">
+    return f"""<section class="pt" data-pt{" data-pt-solo" if solo else ""} data-cues="{",".join(f"{t}:{scr}" for t, scr in PT_FILM_PHONE) if with_film else ""}" style="--n:{n}" aria-label="Arrow, the whole platform"><div class="pt-pin">
 <div class="pt-copy"><p class="pt-cat">{E(HZ_FOR)}</p><h1 class="pt-h1">{E(h1).replace(", and ", ",<br class=\"pt-br\"> and ", 1)}</h1>
 <p class="pt-sub">{E(sub or PT_SUB)}</p>
 <p class="pt-btn"><a class="fb pt-go" href="/demo">Book a demo{ARROW}</a>{'<a class="fb pt-see" href="#pricing">See pricing</a>' if see_pricing else ""}</p>
@@ -502,6 +508,6 @@ def platform_hero(sections=None, with_film=False, with_phone=False, sub=None, se
 <div class="pt-dev"><div class="pt-win"><div class="pt-bar"><i></i><i></i><i></i><span>app.runonarrow.com</span></div>
 <div class="pt-scr">{screens}{film_html if with_film else ""}</div></div>
 {f'<div class="pt-ph" aria-hidden="true"><div class="pt-pf">{phones}</div></div>' if with_phone else ""}</div>
-<p class="pt-cap" aria-hidden="true"><b></b><span></span></p>
+{"" if solo else '<p class="pt-cap" aria-hidden="true"><b></b><span></span></p>'}
 <nav class="pt-side" aria-label="Arrow's platform"><ol class="pt-gs">{groups}</ol></nav>
 </div></section>"""
