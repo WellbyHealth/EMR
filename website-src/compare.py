@@ -12,7 +12,7 @@ CHECKED = "December 3, 2026"
 # What Arrow does today, in one place so every page says the same thing. Keep in step with the app's
 # Settings > Integrations table (app/src/app/settings/page.tsx) and the "What doesn't Arrow do yet?" FAQ.
 A = {
-    "price": "$249 per clinician a month for the platform, AI scribe included. Billing and revenue cycle management is an optional add-on, and voice AI is billed by usage. Staff who don't sign notes aren't charged. Free data migration and a 14-day free trial.",
+    "price": "$249 per clinician a month for the platform, AI scribe included. Billing and revenue cycle management is an optional add-on, and voice AI is billed by usage. Staff who don't sign notes aren't charged. Free data migration and onboarding.",
     "scribe": "Ambient AI scribe drafts the note in your template, suggests codes and queues orders. The clinician reviews and signs. Included in the price.",
     "claims": "Eligibility, claim scrubbing, denials and draft appeals, built from the signed note. No clearinghouse is connected yet.",
     "erx": "E-prescribing with safety checks. Not yet connected to Surescripts, and no EPCS for controlled substances yet.",

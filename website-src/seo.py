@@ -163,7 +163,7 @@ def page_faq(brand, price):
             (f"Does the AI in {brand} make clinical decisions?",
              f"No. {brand}'s AI drafts notes, orders, codes and messages, and handles admin such as booking. Clinicians confirm each item and nothing is filed until they sign."),
             (f"How much does {brand} cost?",
-             f"{p} for the platform, with free data migration and a 14-day free trial. Billing and revenue cycle management is an optional add-on and voice AI is billed by usage."),
+             f"{p} for the platform, with free data migration and onboarding. Billing and revenue cycle management is an optional add-on and voice AI is billed by usage."),
         ],
         "/features": [
             (f"What features does {brand} have?",

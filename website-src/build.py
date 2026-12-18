@@ -163,7 +163,7 @@ def footer():
 <div><h2 class="fh">Platform</h2><ul>{plat}<li><a href="/features">All features</a></li></ul></div>
 <div><h2 class="fh">Solutions</h2><ul>{sp}<li><a href="/dental-groups">Ortho and dental groups</a></li><li><a href="/specialties">All {len(SPECIALTIES)} specialties</a></li></ul></div>
 <div><h2 class="fh">Resources</h2><ul><li><a href="/blog">Blog</a></li><li><a href="/versus">Arrow vs others</a></li><li><a href="/roi">ROI calculator</a></li><li><a href="/try">Interactive demo</a></li><li><a href="/releases">Release notes</a></li></ul></div>
-<div><h2 class="fh">Contact</h2><ul><li><a href="/demo">Book a demo</a></li><li><a href="/pricing">Pricing</a></li><li><a href="/trial">14-day free trial</a></li><li><a href="/company">About and contact</a></li><li><a href="/security">Security and HIPAA</a></li><li><a href="/documentation-standards">Documentation standards</a></li></ul></div>
+<div><h2 class="fh">Contact</h2><ul><li><a href="/demo">Book a demo</a></li><li><a href="/pricing">Pricing</a></li><li><a href="/company">About and contact</a></li><li><a href="/security">Security and HIPAA</a></li><li><a href="/documentation-standards">Documentation standards</a></li></ul></div>
 <div class="legal"><span>© 2026 {BRAND}. Product screens show sample data. <a href="/privacy">Privacy</a>&ensp;<a href="/terms">Terms</a></span><span>HIPAA compliant, with a BAA for every practice</span></div>
 </div><div class="ftr-word" aria-hidden="true">{logo_html()}</div></footer>'''
 
@@ -201,7 +201,7 @@ def app_ld(name, desc, path, features=None, sub="Medical practice management and
          "applicationSubCategory": sub, "operatingSystem": "Web, iOS, Android", "url": SITE + (path if path != "/" else "/"), "description": desc,
          "publisher": {"@id": SITE + "/#org"}, "provider": {"@id": SITE + "/#org"}, "audience": {"@type": "BusinessAudience", "audienceType": "Independent medical practices"},
          "offers": {"@type": "Offer", "price": str(PRICE), "priceCurrency": "USD", "url": SITE + "/pricing",
-                    "description": f"${PRICE} per clinician, per month. Free data migration and a 14-day free trial.",
+                    "description": f"${PRICE} per clinician, per month. Free data migration and onboarding.",
                     "priceSpecification": {"@type": "UnitPriceSpecification", "price": str(PRICE), "priceCurrency": "USD", "unitText": "per clinician per month"}}}
     if features: d["featureList"] = features
     return d
@@ -363,6 +363,9 @@ def og_card(path, headline, kicker):
 # Dec 18, Yaniv: "on all landing pages reduce to one CTA, book a demo". The ad landing pages keep every
 # Book a demo button and lose the second choice next to it (free trial, try the demo, see pricing, ROI).
 LANDING = {"/", "/replace-your-stack", "/platform/ehr", "/platform/rcm", "/platform/ai-receptionist", "/platform/crm", "/switch", "/versus"}
+# Dec 18 (later), Yaniv: "dont need trial that won't be on our site for now". No free trial anywhere: every trial button
+# next to Book a demo is dropped on every page, /trial redirects to /demo (website/vercel.json) and isn't built.
+TRIAL_CTA = re.compile(r'\s*(?:or\s*)?<a class="(?:sx-ghost|hq-link hq-quiet|fb fb-white|btn btn-ghost)" href="/trial"[^>]*>.*?</a>', re.S)
 SECOND_CTA = re.compile(r'\s*(?:or\s*)?<a class="(?:sx-ghost|hq-link hq-quiet|fb fb-white|btn btn-ghost)" href="(?:/trial|/try|/roi|/pricing|https://demo\.runonarrow\.com/)"[^>]*>.*?</a>', re.S)
 
 def is_landing(path):
@@ -372,6 +375,7 @@ def page(path, title, body, desc=SUBHEAD, ld=None, crumbs=None, image=None, og_t
     url = SITE + (path if path != "/" else "/")
     if len(title) > 65 and title.endswith(f" | {BRAND}"): title = title[:-len(f" | {BRAND}")]  # keep search titles from being cut off
     body = seo.add_page_faq(path, body, BRAND, PRICE, len(SPECIALTIES))
+    body = TRIAL_CTA.sub("", body)
     if is_landing(path): body = SECOND_CTA.sub("", body)
     full_desc, desc = " ".join(desc.split()), _clip(desc)
     h1 = re.search(r"<h1[^>]*>(.*?)</h1>", body, re.S)
@@ -407,7 +411,7 @@ def page(path, title, body, desc=SUBHEAD, ld=None, crumbs=None, image=None, og_t
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@300..700&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300..700&display=swap" rel="stylesheet"></noscript>
 <link rel="stylesheet" href="/assets/tokens.css?v={V('tokens.css')}"><link rel="stylesheet" href="/assets/site.css?v={V('site.css')}"><link rel="stylesheet" href="/assets/system.css?v={V('system.css')}"><link rel="stylesheet" href="/assets/book.css?v={V('book.css')}"><link rel="stylesheet" href="/assets/mobile.css?v={V('mobile.css')}"><meta name="color-scheme" content="light only"><link rel="icon" href="/assets/arrow-icon.ico?v=a2" sizes="48x48"><link rel="icon" href="/assets/arrow-icon.svg?v=a2" type="image/svg+xml"><link rel="icon" href="/assets/arrow-icon-32.png?v=a2" type="image/png" sizes="32x32"><link rel="icon" href="/assets/arrow-icon-16.png?v=a2" type="image/png" sizes="16x16"><link rel="apple-touch-icon" href="/assets/arrow-touch-icon.png?v=a4" sizes="180x180"><link rel="manifest" href="/site.webmanifest?v=a4"><meta name="apple-mobile-web-app-title" content="{SITE_NAME}"><meta name="application-name" content="{SITE_NAME}"><meta name="format-detection" content="telephone=no">{ldtags}</head><body{' class="home v3"' if path == "/" else ""}>
-<a class="skip" href="#content">Skip to content</a>{header()}<main id="content">{body}</main>{footer()}<div class="mcta">{'' if is_landing(path) else '<a class="btn btn-ghost" href="/trial">14-day free trial</a>'}<a class="btn btn-cta" href="/demo">Book a demo</a></div><script src="/api/ph" async></script><script src="/assets/site.js?v={V('site.js')}" defer></script><script src="/assets/mobile.js?v={V('mobile.js')}" defer></script><script src="/assets/chat.js?v={V('chat.js')}" defer></script>{book_modal()}<script src="/assets/book.js?v={V('book.js')}" defer></script></body></html>'''
+<a class="skip" href="#content">Skip to content</a>{header()}<main id="content">{body}</main>{footer()}<div class="mcta"><a class="btn btn-cta" href="/demo">Book a demo</a></div><script src="/api/ph" async></script><script src="/assets/site.js?v={V('site.js')}" defer></script><script src="/assets/mobile.js?v={V('mobile.js')}" defer></script><script src="/assets/chat.js?v={V('chat.js')}" defer></script>{book_modal()}<script src="/assets/book.js?v={V('book.js')}" defer></script></body></html>'''
     fp = os.path.join(OUT, path.strip("/"), "index.html") if path != "/" else os.path.join(OUT, "index.html")
     if path == "/404": fp = os.path.join(OUT, "404.html")
     os.makedirs(os.path.dirname(fp), exist_ok=True)
@@ -488,7 +492,7 @@ TOOLS = ["EHR", "AI scribe", "Billing", "Clearinghouse", "Patient CRM", "Texting
 HOME_FAQ = [
     (f"What is {BRAND}?", f"{BRAND} is the AI operating system for medical practices. It runs the whole practice on one patient record: the EHR with an ambient AI scribe, billing and claims, a patient CRM with a unified inbox, e-prescribing and dispensing, practice finances, and AI agents that answer and book. It replaces the outdated EHR and the billing, phone, scheduling and messaging tools bolted onto it with one platform."),
     (f"Who is {BRAND} for?", f"Independent practices, from a solo clinician to multi-location groups such as orthodontic and dental groups, across {len(SPECIALTIES)} specialties. It works for insurance-based practices, cash-pay clinics and hybrids, with memberships, packages and retail alongside claims."),
-    (f"How much does {BRAND} cost?", "$249 per clinician, per month, for the platform, the same price for a solo practice or a multi-site group, with custom Enterprise pricing for large organizations. Billing and revenue cycle management is an optional add-on, and voice AI is billed by usage in credits. Data migration and onboarding are free, and there is a 14-day free trial."),
+    (f"How much does {BRAND} cost?", "$249 per clinician, per month, for the platform, the same price for a solo practice or a multi-site group, with custom Enterprise pricing for large organizations. Billing and revenue cycle management is an optional add-on, and voice AI is billed by usage in credits. Data migration and onboarding are free."),
     (f"Do I pay extra for the AI?", "Only for voice AI, which is billed by usage in credits. The ambient scribe, AI coding suggestions, the assistant and the text and chat agents are part of the $249."),
     (f"How hard is it to switch?", "We do the work. Our team exports your patients, charts, documents, balances and appointments from your current systems, imports them, and trains each role before go-live. We agree a go-live date with you on your walkthrough, based on how much data you have and how many tools you're replacing."),
     (f"Is {BRAND} HIPAA compliant?", "Yes. Arrow is live and HIPAA compliant. We sign a Business Associate Agreement with every practice, and every workspace gets encrypted HIPAA-eligible hosting, role-based access with audit logs, and two-step sign-in."),
@@ -892,7 +896,7 @@ def demo_page():
     body = f'''<section class="phead formpage demopage"><div class="wrap demo-wrap">
 <div class="demo-intro"><h1 class="form-h1">Book a live walkthrough</h1><p class="lead">30 minutes with a product expert, on your own workflows. Click an open time, tell us about your practice, and you're booked.</p></div>
 {book_inline()}
-<p class="muted demo-alt">Prefer to explore alone? <a href="/try">Try the interactive demo</a> or <a href="/trial">start a free trial</a>.</p>
+<p class="muted demo-alt">Prefer to explore alone? <a href="/try">Try the interactive demo</a>.</p>
 </div></section>'''
     page("/demo", f"Book a demo | {BRAND}", body, "Book a 30-minute live walkthrough of Arrow on your own workflows, and plan your free data migration with a product expert.", ld=[reserve_action_ld(SITE)], crumbs=[("Book a demo", "/demo")], priority=0.9)
 
@@ -935,8 +939,8 @@ REPLACES = [("EHR and scribe", "pen", "note"), ("Billing and clearinghouse", "do
 
 PLANS = [
     ("Independent", "1 to 5 clinicians at one location", f"${PRICE}", "per clinician, per month",
-     ["Everything in Arrow included: EHR and scribe, CRM, booking, prescribing, finance and AI agents", "Sign up yourself and start the same day", "Free data migration and onboarding", "14-day free trial"],
-     ("Start 14-day free trial", "/trial"), False),
+     ["Everything in Arrow included: EHR and scribe, CRM, booking, prescribing, finance and AI agents", "Onboarding and training for every role", "Free data migration and onboarding"],
+     ("Book a demo", "/demo"), False),
     ("Multi-site", "6 or more clinicians, or 2 or more locations", f"${PRICE}", "per clinician, per month, no cap",
      ["Everything in Independent", "One patient record and inbox shared across every site", "Schedules for each location, or all at once", "Reporting for each location and rolled up", "Central billing for every site", "Staff assigned to the sites they work at", "Guided onboarding for each location"],
      ("Book a demo", "/demo"), True),
@@ -984,14 +988,14 @@ def home_calc():
 <dl class="hpc-li"><dt id="hpc-line">{n0} × clinician</dt><dd id="hpc-sub">${n0 * PRICE:,}</dd>
 <dt>Data migration</dt><dd>$0</dd><dt>Onboarding and training</dt><dd>$0</dd><dt>Signed BAA</dt><dd>Included</dd></dl>
 <div class="hpc-tot"><p class="hpc-k">Total / month</p><p class="hpc-big"><output id="hpc-tot" aria-live="polite">${n0 * PRICE:,}</output></p></div>
-<p class="hpc-fine">No setup fees. Nothing is charged during the 14-day trial.</p>
+<p class="hpc-fine">No setup fees.</p>
 <a class="fb hpc-go" href="/demo">Book a demo{lp.ARROW}</a></div></div></div>
 <div class="hpc-ent"><p><b>A health system or a large group?</b> Enterprise adds a custom contract, a dedicated success manager and an uptime SLA.</p>
 <a class="hpc-more" href="/pricing">Full pricing{lp.ARROW}</a></div>
 </div></section>'''
 
 def pricing_page():
-    inc = "".join(f'<li>{CHK}{t}</li>' for t in ["Free data migration", "Onboarding and training for every role", "A signed BAA with every workspace", "14-day free trial"])
+    inc = "".join(f'<li>{CHK}{t}</li>' for t in ["Free data migration", "Onboarding and training for every role", "A signed BAA with every workspace"])
     areas = "".join(f'<div class="rp rp-d">{lp.si(i, t + " tile")}<span><b>{E(n)}</b><small>{E(d)}</small></span></div>' for n, i, t, d in INCLUDED)
     rep = "".join(f'<div class="rp">{lp.si(i, t + " tile")}<b>{E(n)}</b></div>' for n, i, t in REPLACES)
     plans = plans_block()
@@ -1006,7 +1010,7 @@ def pricing_page():
 <div class="pc-r"><p class="pc-k">Monthly total</p><p class="pc-tot"><span id="pc-tot">${PRICE:,}</span><small>/mo</small></p>
 <dl class="pc-li"><dt>Plan</dt><dd id="pc-plan">Independent</dd><dt id="pc-line">${PRICE} × 1 clinician</dt><dd id="pc-sub">${PRICE:,}</dd><dt>Data migration</dt><dd>$0</dd><dt>Onboarding and training</dt><dd>$0</dd><dt>Signed BAA</dt><dd>Included</dd><dt>Add-on: Billing (RCM)</dt><dd>Ask us</dd><dt>Add-on: AI receptionist</dt><dd>By usage</dd></dl>
 <p class="sx-btns pc-b"><a class="lbtn" href="/demo">Book a demo{lp.ARROW}</a><a class="sx-ghost" href="/trial">Start 14-day free trial</a></p>
-<p class="pc-note">No setup fees. Nothing is charged during the 14&#8209;day trial. Card processing is billed separately, per transaction.</p><ul class="pc-trust" aria-label="Trust and security"><li>{CHK}HIPAA compliant</li><li>{CHK}Signed BAA</li><li><img src="/assets/powered-by-stripe.svg" width="104" height="23" alt="Powered by Stripe"></li><li>{cards.row("", h=34)}</li></ul></div></div></section>
+<p class="pc-note">No setup fees. Card processing is billed separately, per transaction.</p><ul class="pc-trust" aria-label="Trust and security"><li>{CHK}HIPAA compliant</li><li>{CHK}Signed BAA</li><li><img src="/assets/powered-by-stripe.svg" width="104" height="23" alt="Powered by Stripe"></li><li>{cards.row("", h=34)}</li></ul></div></div></section>
 {plans}
 <section class="sx-sec"><div class="sx-head"><h2>What the ${PRICE} covers</h2><p>One plan. Every part of Arrow works on the same patient record.</p></div><div class="rps rps3">{areas}</div><p class="pc-x">{lp.si("dollar", "bill tile")}<span><b>Billing add-on, priced on request.</b> Revenue cycle management, including claims and billing, is an optional add-on on top of the ${PRICE}. Ask us for pricing.</span></p><p class="pc-x">{lp.si("vm", "info tile")}<span><b>AI receptionist add-on, priced by usage.</b> Anna, the voice agent that answers and places phone calls, uses credits, billed by usage on top of the ${PRICE}.</span></p></section>
 <section class="sx-sec"><div class="sx-head"><h2>One bill instead of these</h2><p>Add up what you pay for these today, then compare. <a href="/roi">Use the calculator</a>.</p></div><div class="rps">{rep}</div></section>
@@ -1015,13 +1019,13 @@ def pricing_page():
 <details><summary>Which plan is right for my practice?</summary><p>Independent is for 1 to 5 clinicians at one location. Multi-site is for 6 or more clinicians or 2 or more locations, at the same ${PRICE} per clinician with no cap, so there is no penalty for adding sites. Enterprise is for health systems and large groups that need a custom contract and BAA, a dedicated success manager, an uptime SLA and integrations. <a href="/demo">Talk to us</a> about Enterprise pricing.</p></details>
 <details><summary>Can we run several locations in one account?</summary><p>Yes. Every location works in the same {BRAND} account, on one shared patient record, inbox and billing. Staff switch between locations or see all of them at once, each site's schedule shows its own clinicians, team members are assigned to the sites they work at, and the owner view puts every location's visits, revenue, no-shows and upcoming bookings side by side.</p></details>
 <details><summary>Are there any hidden fees?</summary><p>No. There are no setup, migration or onboarding fees. Beyond the ${PRICE} per clinician, you only pay for what you choose to add: the billing and revenue cycle management add-on, priced on request, voice AI credits, billed by usage, and card processing, billed per transaction through Stripe. See <a href="/platform/payments">patient payments</a>.</p></details>
-<details><summary>What happens after the free trial?</summary><p>You add a card to start, and nothing is charged until day 15. Cancel any time before then and you pay nothing.</p></details>
+
 <details><summary>How does the free data migration work?</summary><p>Our team exports your patients, charts, documents, balances and appointments from your current systems, maps them and imports them before go-live. There is no charge.</p></details>
 <details><summary>Is {BRAND} HIPAA compliant?</summary><p>Yes. {BRAND} is live and HIPAA compliant. We sign a BAA with every practice, and every workspace gets encrypted HIPAA-eligible hosting, role-based access with audit logs, and two-step sign-in.</p></details>
 <details><summary>Do I pay extra for the AI?</summary><p>Only for voice AI. The ambient scribe, AI coding suggestions, the assistant and the text and chat agents are part of the ${PRICE}. The voice agent that answers and places phone calls uses credits, billed by usage.</p></details>
 <details><summary>{E(HOME_FAQ[-1][0])}</summary><p>{E(HOME_FAQ[-1][1])}</p></details>
 </div></section>{ctaband("See what Arrow would cost your practice.")}'''
-    page("/pricing", f"EHR and practice software pricing | {BRAND}", body, f"The AI operating system for medical practices, ${PRICE} per clinician per month: EHR and scribe, CRM, dispensing, finance and AI assistant. Billing available as an add-on. Free migration and a 14-day trial. Independent, Multi-site and Enterprise plans.", ld=[app_ld(BRAND, TAGLINE, "/pricing")], crumbs=[("Pricing", "/pricing")], priority=0.8)
+    page("/pricing", f"EHR and practice software pricing | {BRAND}", body, f"The AI operating system for medical practices, ${PRICE} per clinician per month: EHR and scribe, CRM, dispensing, finance and AI assistant. Billing available as an add-on. Free data migration and onboarding. Independent, Multi-site and Enterprise plans.", ld=[app_ld(BRAND, TAGLINE, "/pricing")], crumbs=[("Pricing", "/pricing")], priority=0.8)
 
 # Clinic-by-clinic rollout (Dec 15 expert call: a multi-site group switches one location at a time to keep the risk small).
 ROLLOUT = [
@@ -1176,12 +1180,12 @@ LEGAL = {
         ("What we collect", "Only what you type into a form or the chat on this site: your name, work email, phone number, practice name, specialty, number of providers, the software you use today and the time you would like to talk. With it we keep where your visit came from (campaign tags in the link, the page you landed on and the referring site) so we know which page brought you here."),
         ("What we do not collect", "This website does not ask for or store patient health information. We do not sell or rent your details."),
         ("Analytics and advertising", "We use PostHog to see how people use this site (pages visited, clicks and session recordings with everything typed into fields hidden). If your browser sends a Do Not Track signal, PostHog does not run. We also use Google tags, managed in Google Tag Manager, which let Google Analytics and Google Ads measure visits to this site and the results of our Google ads. They can set cookies and send Google your IP address, browser details and the pages you view. They do not send what you type into our forms. You can block these cookies in your browser settings, opt out of Google Analytics with Google's browser add-on (tools.google.com/dlpage/gaoptout), and control the ads Google shows you at myadcenter.google.com. We use the Meta Pixel to measure our Facebook and Instagram ads and to show our ads to people who have visited this site. When you book or request a demo or start a trial, the Pixel tells Meta that it happened; it does not send what you typed. The Pixel does not run if your browser sends a Do Not Track signal, and you can control the ads you see from Meta in your Facebook or Instagram ad settings."),
-        ("How we use it", "To reply to you, schedule the walkthrough or call back you asked for, set up a trial you started, and send the information you requested."),
+        ("How we use it", "To reply to you, schedule the walkthrough or call back you asked for, and send the information you requested."),
         ("Who else is involved", "The site is hosted on Vercel, which keeps standard server logs such as IP address and browser type. Page fonts load from Google Fonts, which receives your IP address when a page loads."),
         ("Your choices", "Write to team@runonarrow.com to see, correct or delete what you have sent us, and we will do it."),
     ]),
     "Terms of service": ("The ground rules for using this website.", [
-        ("This website", "runonarrow.com describes Arrow AI and lets you book a demo or start a trial. Using the Arrow AI app itself is covered by a separate customer agreement that your practice signs with Arrow AI."),
+        ("This website", "runonarrow.com describes Arrow AI and lets you book a demo. Using the Arrow AI app itself is covered by a separate customer agreement that your practice signs with Arrow AI."),
         ("Not professional advice", "Articles, calculators and examples here are general information. They are not medical, legal, coding or billing advice for your practice."),
         ("Product screens and features", "Screens on this site show the real Arrow AI app with sample data, not real patients. Features change as we build. Anything marked planned is not available yet."),
         ("Comparisons and trademarks", "Comparisons with other products use public information as of the date shown and may be out of date. Other product names belong to their owners, and Arrow AI is not affiliated with them."),
@@ -1433,13 +1437,13 @@ def llms_txt():
     def links(paths): return "".join(f"- [{PAGE_META[p][0]}]({SITE}{p}): {PAGE_META[p][1]}\n" for p in paths if p in PAGE_META)
     under = lambda pre: [p for p, _, _ in PAGES if p.startswith(pre + "/")]
     facts = "".join(f"- **{q}** {strip(a)}\n" for q, a in HOME_FAQ)
-    core = ["/platform", "/pricing", "/switch", "/security", "/documentation-standards", "/integrations", "/roi", "/replace-your-stack", "/company", "/demo", "/trial", "/releases"]
+    core = ["/platform", "/pricing", "/switch", "/security", "/documentation-standards", "/integrations", "/roi", "/replace-your-stack", "/company", "/demo", "/releases"]
     txt = (f"# {BRAND}\n\n> {POSITIONING}. {TAGLINE.split('. ', 1)[1] if '. ' in TAGLINE else ''}\n\n"
            f"{BRAND} (formerly ARIYA) is the AI operating system for independent medical practices: an AI-native EHR with an ambient AI scribe, billing and revenue cycle, "
            f"a patient CRM with a unified inbox and AI receptionist, e-prescribing and dispensing, patient payments, practice finances and an AI assistant, all on one patient record. "
            f"It replaces the outdated EHR and the billing, phone, scheduling and messaging tools bolted onto it with one platform. "
            f"It serves {len(SPECIALTIES)} specialties, from solo clinicians to multi-location groups, insurance-based and cash-pay. "
-           f"It costs ${PRICE} per clinician per month, with free data migration and a 14-day free trial.\n\n"
+           f"It costs ${PRICE} per clinician per month, with free data migration and onboarding.\n\n"
            f"## Key facts\n\n{facts}\n## Product\n\n{links(under('/platform'))}\n## Pricing, switching and trust\n\n{links(core)}\n"
            f"## Specialties\n\n{links(['/specialties'] + under('/specialties'))}\n## Comparisons\n\n{links(['/versus'] + under('/versus'))}\n"
            f"{AGENT_BOOKING}\n"
@@ -1472,7 +1476,7 @@ def main():
     open(os.path.join(OUT, "assets", "arrow-mask.svg"), "w").write(brand.MASK_SVG)
     open(os.path.join(OUT, "assets", "mark-a.svg"), "w").write(brand.A_SVG)
     open(os.path.join(OUT, "assets", "logo.svg"), "w").write(LOGO_SVG)
-    home(); platform_index(); features_page(); specialties_index(); demo_page(); demo_request_page(); trial_page(); pricing_page(); switch_page(); company_page(); try_page()
+    home(); platform_index(); features_page(); specialties_index(); demo_page(); demo_request_page(); pricing_page(); switch_page(); company_page(); try_page()
     legal("/privacy", "Privacy policy"); legal("/terms", "Terms of service"); releases_page()
     for c in CATEGORIES: category(c)
     receptionist_page(); payments_page(); payouts_page(); dental_groups_page(); adlp.scribe_page(globals())

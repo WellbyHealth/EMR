@@ -146,7 +146,7 @@ body="""
 <li><b>Data migration, onboarding and training are free,</b> every workspace gets a signed BAA, and there is no setup fee.</li>
 <li><b>Three things are billed separately:</b> the billing and revenue cycle add-on (priced on request), voice AI that answers and places calls (billed by usage in credits), and card processing (per transaction through Stripe).</li>
 <li><b>The price stays the same as you grow.</b> Multi-site groups pay the same $249 per clinician with no cap, and Enterprise plans are priced to fit.</li>
-<li><b>There's a 14-day free trial,</b> and nothing is charged until day 15.</li>
+
 </ul>
 <p>In claims, eligibility and e-prescribing, Arrow does the work inside the product but isn't yet connected to a real clearinghouse or the Surescripts network. The <a href="/pricing">pricing page</a> and <a href="/integrations">integrations page</a> keep that list current.</p>
 
@@ -177,7 +177,7 @@ body="""
 <details><summary>Do AI features cost extra?</summary><p>Often some of them do. The AI scribe may be its own subscription, and voice AI is usually billed by the minute or in credits. In Arrow, only voice AI is billed separately. The scribe, coding suggestions, assistant and text and chat agents are part of the seat.</p></details>
 <details><summary>Is per-seat or per-patient pricing better?</summary><p>Per seat is more predictable for most practices, because cost tracks headcount rather than panel size. Per-patient pricing can suit a small panel or a membership practice, but rises as you grow.</p></details>
 <details><summary>What decides the total cost more than the seat price?</summary><p>Usage and add-ons: voice AI minutes, per-prescriber e-prescribing, message allowances, clearinghouse fees and one-time setup and migration. Price a full year at your real volumes to compare.</p></details>
-<details><summary>Does Arrow offer a free trial?</summary><p>Yes. Arrow has a 14-day free trial. You add a card to start, nothing is charged until day 15, and you can cancel any time before then.</p></details>
+
 </div>
 """),
 ]

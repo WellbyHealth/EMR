@@ -19,7 +19,6 @@ HERO_SUB = "Arrow's AI answers the phone, drafts the note for your review, files
 OFFERS = [
     ("Live walkthrough", "A product expert shows Arrow on your own workflows."),
     ("Free data migration", "We move your charts, patients and balances for you."),
-    ("14-day free trial", "Card required. No charge for 14 days."),
     ("HIPAA and BAA included", "Signed BAA with every workspace."),
 ]
 
