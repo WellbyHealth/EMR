@@ -22,6 +22,7 @@ from book import book_modal
 from request_form import request_form
 import calls, lp
 import tour
+import phone
 from gtag import GTAG
 from homeparts import film
 import homepage as hpg
@@ -497,11 +498,14 @@ FAQ = [
 def faq():
     groups = ""
     for g, qs in FAQ:
-        items = "".join(f"<details><summary>{E(q)}</summary><p>{E(a)}</p></details>" for q, a in qs)
-        groups += f'<h3 class="sg-fq-h">{E(g)}</h3><div class="faq">{items}</div>'
+        items = "".join(f"<details{' class=\"k\"' if q in phone.FAQ_KEEP else ''}><summary>{E(q)}</summary><p>{E(a)}</p></details>" for q, a in qs)
+        k = " k" if any(q in phone.FAQ_KEEP for q, _ in qs) else ""
+        groups += f'<h3 class="sg-fq-h{k}">{E(g)}</h3><div class="faq{k}">{items}</div>'
     ld = json.dumps({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
         {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for _, qs in FAQ for q, a in qs]})
-    return (f'<section class="lp lp-faq" id="faq"><div class="sx-sec sx-faq"><h2>Questions</h2><div class="sg-fq">{groups}</div></div></section>'
+    n = sum(len(qs) for _, qs in FAQ)
+    return (f'<section class="lp lp-faq sg-fq-few" id="faq"><div class="sx-sec sx-faq"><h2>Questions</h2><div class="sg-fq">{groups}</div>'
+            f'<p class="sg-fq-allp"><button type="button" class="fb fb-white" data-fq-all>See all {n} questions</button></p></div></section>{phone.FAQ_JS}'
             f'<script type="application/ld+json">{ld.replace("</", "<\\/")}</script>')
 
 
@@ -594,13 +598,22 @@ def write(path, html_):
     html_ = re.sub(r'href="(/(?!assets/|img/|demo"|tour"|#|")[^"]*)"', lambda m: f'href="{MAIN_URL}{m.group(1)}"', html_)
     open(fp, "w").write(html_)
 
+def dt(*parts):
+    """Sections shown from 701px up only. Phones get phone.py's short blocks instead (Dec 18 mobile review)."""
+    out = ""
+    for h in parts:
+        assert h.startswith('<section class="'), h[:60]
+        out += h.replace('<section class="', '<section class="sg-dt ', 1)
+    return out
+
 def home():
+    ph = {k: v.replace('<section class="', '<section class="sg-ph ') for k, v in phone.blocks(shot).items()}
     # Dec 17, Yaniv: the main home page's parts, adapted (homepage.py): hero and platform tour, the case, billing and pay
     # stack, the feature grid, sample calls, the old way, one case start to finish. Then the surgery-specific depth.
     body = (f'<link rel="stylesheet" href="/assets/home.css?v={V("assets/home.css")}">'
-            + hpg.hero(SC, shot, IMG) + emr() + hpg.scribe() + stack() + hpg.grid() + call() + hpg.oldway() + hpg.walk()
-            + specialties() + buyers() + centers() + leaks() + coordination() + coding() + idr() + payouts()
-            + start() + security() + full_ehr() + coming() + faq() + close()
+            + hpg.hero(SC, shot, IMG) + ph["hero"] + emr() + ph["emr"] + dt(hpg.scribe(), stack(), hpg.grid()) + call() + ph["call"]
+            + dt(hpg.oldway(), hpg.walk(), specialties(), buyers(), centers(), leaks(), coordination(), coding(), idr(), payouts(), start())
+            + security() + dt(full_ehr(), coming()) + faq() + close()
             + f'<script src="/assets/home.js?v={V("assets/home.js")}" defer></script>'
             + '<script>' + open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "particles.js")).read() + '</script>')
     return (head(TITLE, DESC, "/") + '<body class="home v3 sg-site"><a class="skip" href="#content">Skip to content</a>' + header()
