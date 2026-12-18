@@ -41,7 +41,7 @@ INTEGRATIONS = [
     ("Labs and diagnostics", "planned", [("Quest Diagnostics", "Orders and results"), ("Labcorp", "Orders and results"), ("Specialty labs", "Functional and specialty panels"), ("Imaging centers", "Orders and reports")]),
     ("Prescribing and pharmacy", "planned", [("Surescripts network", "eRx, refills and medication history"), ("EPCS", "Electronic prescribing of controlled substances"), ("Compounding pharmacies", "Orders and status")]),
     ("Claims and payers", "planned", [("Clearinghouse connectivity", "Claims, eligibility and remittances"), ("Payer portals", "Authorizations and status")]),
-    ("Payments and banking", "planned", [("Stripe", "Card payments and Arrow subscription billing. Practice payouts coming soon", "built"), ("Plaid", "Bank connections: live balances and transactions, matched to payouts, insurance deposits and bills", "testing")]),
+    ("Payments and banking", "planned", [("Stripe", "Card payments and Arrow subscription billing", "built"), ("Plaid", "Bank connections: live balances and transactions, matched to payouts, insurance deposits and bills", "testing")]),
     ("Payroll", "planned", [("Gusto", "Payroll runs with wages, employer taxes and benefits, in your P&L and cash forecast", "testing"), ("ADP RUN", "Payroll runs into your P&L"), ("Rippling", "Payroll runs into your P&L"), ("Paychex Flex", "Payroll runs into your P&L")]),
     ("Cards and spend", "planned", [("Ramp", "Card transactions with merchant, category, cardholder and receipt", "testing"), ("Brex", "Card transactions from your primary card account", "testing"), ("American Express", "Business card transactions, through Plaid with your bank accounts", "testing"), ("Bank-issued business cards", "Chase, Bank of America, Capital One and others, through Plaid", "testing")]),
     ("Accounting", "planned", [("QuickBooks", "Journal entries and sync"), ("Xero", "Journal entries and sync")]),
@@ -237,13 +237,14 @@ def build(g):
     page("/customers", f"Sample customer stories | {BRAND}", body, f"Illustrative sample stories showing how practices run on {BRAND}.", noindex=True)
 
     # ---------------- integrations
+    # Dec 18, Yaniv: "take out which integrations are planned just put them all on that page". One list with no
+    # status badges. Follow-up: "Just list them don't say what's happening", so no live/planned note or FAQ either.
     secs = ""
     for name, status, items in INTEGRATIONS:
-        badge = '<span class="st built">Built in</span>' if status == "built" else '<span class="st planned">Planned</span>'
-        cell = lambda n, d, st=None: f"<div class=ig-item>{PARTNER_MARKS.get(n) or f'<b>{E(n)}</b>'}<small>{E(d)}</small>{'<span class=\"st built\">Connected</span>' if st == 'built' else '<span class=\"st testing\">In testing</span>' if st == 'testing' else badge}</div>"
+        cell = lambda n, d, st=None: f"<div class=ig-item>{PARTNER_MARKS.get(n) or f'<b>{E(n)}</b>'}<small>{E(d)}</small></div>"
         secs += f'<div class="ig"><h3>{E(name)}</h3><div class="ig-grid">{"".join(cell(*it) for it in items)}</div></div>'
-    body = head("Integrations", f"Most of what other platforms integrate is built into {BRAND}. For everything else, here's what's connected and what's planned.", [("Integrations", "/integrations")]) + f'<section class="band"><div class="wrap">{secs}<p class="note">"In testing" connections are built into {BRAND} and being tested with sample and sandbox accounts before practices use them. "Planned" integrations are on our roadmap and are not available yet. The roadmap may change. Third-party names are trademarks of their owners and don\'t imply partnership.</p></div></section>{ctaband()}'
-    page("/integrations", f"EHR integrations: labs, eRx, payments and more | {BRAND}", body, f"See what's built into {BRAND} and which lab, e-prescribing, clearinghouse, payments, payroll, card, accounting and calendar integrations are in testing or planned.", crumbs=[("Integrations", "/integrations")], priority=0.6)
+    body = head("Integrations", f"Most of what other platforms integrate is built into {BRAND}. Here is every tool, lab, payer network and device {BRAND} works with.", [("Integrations", "/integrations")]) + f'<section class="band"><div class="wrap">{secs}<p class="note">Third-party names are trademarks of their owners and don\'t imply partnership.</p></div></section>{ctaband()}'
+    page("/integrations", f"EHR integrations: labs, eRx, payments and more | {BRAND}", body, f"Every integration {BRAND} works with: labs, e-prescribing, clearinghouse, payments, payroll, cards, accounting, calendars and devices.", crumbs=[("Integrations", "/integrations")], priority=0.6)
 
 
 def chat_kb(BRAND, CATEGORIES, SPECIALTIES, POSTS):

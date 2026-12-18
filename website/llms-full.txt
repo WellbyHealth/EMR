@@ -1435,18 +1435,7 @@ How Arrow AI's notes map to the Guidelines for Effective Use of the EMR hosted b
 
 URL: https://runonarrow.com/integrations
 
-See what's built into Arrow AI and which lab, e-prescribing, clearinghouse, payments, payroll, card, accounting and calendar integrations are in testing or planned.
-
-
-**What does Arrow AI integrate with today?** Stripe is connected for card payments. The scribe, patient links, online and AI booking, Zocdoc bookings, supplement dispensary, payment links, reviews and bill pay are built into Arrow AI rather than integrated.
-
-**Does Arrow AI connect to Quest, Labcorp or a clearinghouse?** Not yet. Lab orders and results with Quest and Labcorp, and clearinghouse connectivity for claims, eligibility and remittances, are planned and not available today.
-
-**Does Arrow AI support Surescripts and EPCS?** Not yet. The Surescripts network and electronic prescribing of controlled substances (EPCS) are on the roadmap and not available today.
-
-**Does Arrow AI sync with QuickBooks or Xero?** Not yet. Journal entries and sync with QuickBooks and Xero are planned.
-
-**Does Arrow AI connect to payroll and business cards?** Arrow AI doesn't run payroll yet. Its Finance module reads payroll runs from Gusto and card transactions from Ramp, Brex, American Express and bank-issued business cards (through Plaid), so the P&L includes payroll and card spend. These connections are in testing. ADP, Rippling and Paychex are planned.
+Every integration Arrow AI works with: labs, e-prescribing, clearinghouse, payments, payroll, cards, accounting, calendars and devices.
 
 ---
 

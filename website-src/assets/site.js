@@ -76,7 +76,22 @@ const alertBox = (form, text) => { let p = form.querySelector('.form-err'); if (
     }
   });
   document.querySelectorAll('.mega').forEach(m => m.addEventListener('click', e => e.stopPropagation()));
-  if (hdr) hdr.addEventListener('mouseleave', () => { if (matchMedia('(min-width:921px)').matches) closeAll(); });
+  // keep a menu open while someone is typing in its search box
+  if (hdr) hdr.addEventListener('mouseleave', () => { if (matchMedia('(min-width:921px)').matches && !(document.activeElement && document.activeElement.closest('.mega input'))) closeAll(); });
+  // Solutions search: typing hides the nine tiles and lists every specialty that matches; Enter opens the first
+  document.querySelectorAll('[data-nvs]').forEach(p => {
+    const i = p.querySelector('input'), nine = p.querySelector('.nv-9:not(.nv-r)'), r = p.querySelector('.nv-r'), none = p.querySelector('.nv-0');
+    const all = [...r.querySelectorAll('a')];
+    const run = () => {
+      const q = i.value.trim().toLowerCase(), words = q.split(/\s+/).filter(Boolean);
+      let n = 0;
+      all.forEach(a => { const hit = words.length && n < 9 && words.every(w => a.dataset.q.includes(w)); a.hidden = !hit; a.classList.remove('on'); if (hit) n++; });
+      const first = all.find(a => !a.hidden); if (first) first.classList.add('on');
+      nine.hidden = !!q; r.hidden = !q || !n; none.hidden = !q || !!n;
+    };
+    i.addEventListener('input', run);
+    i.addEventListener('keydown', e => { if (e.key === 'Enter') { const a = all.find(x => !x.hidden); if (a) { e.preventDefault(); location.href = a.href; } } });
+  });
   document.addEventListener('click', closeAll);
   document.addEventListener('keydown', e => { if (e.key === 'Escape') closeAll(); });
   const burger = document.querySelector('.burger');

@@ -120,22 +120,22 @@ def header():
                      ("Payments", "Copays and cards on file.", "/platform/payments"),
                      ("Finance", "Bills, spend and reports.", "/platform/finance")])],
         [(f"All {features.COUNT} features", "/features"), ("Try the demo", "/try")], cls=" nv-list")
-    # Dec 17, Yaniv (Ona's Specialties menu: "I like how they organize and have headers and subheaders for specialty
-    # tabs"): the same quiet list as Product, three groups by the kind of practice, each specialty over one plain line.
-    sp = lambda k, n, d: (n, d, f"/specialties/{k}")
-    sol = menu("m-sol", "Solutions", [
-        ("Conventional care", [sp("primary-care", "Primary care", "Chronic care, refills and a full inbox."),
-                               sp("pediatrics", "Pediatrics", "Well-child visits, vaccines and parent texts."),
-                               sp("behavioral-health", "Behavioral health", "Therapy and medication management."),
-                               sp("dermatology", "Dermatology", "Medical and cosmetic on one schedule.")]),
-        ("Integrative and cash-pay", [sp("functional-medicine", "Functional medicine", "Specialty labs, protocols and supplements."),
-                                      sp("concierge-dpc", "Concierge and DPC", "Memberships with direct messaging."),
-                                      sp("med-spa", "Med spa", "Botox by lot, packages and rebooking."),
-                                      sp("weight-loss", "Weight loss", "Weigh-ins, dose changes and monthly billing.")]),
-        ("Groups and surgery", [("Ortho and dental groups", "Every location's chairs and recalls in one place.", "/dental-groups"),
-                                sp("asc", "Surgery centers", "Case board, chart prep and facility claims."),
-                                sp("urgent-care", "Urgent care", "High volume, fast notes and clean claims.")])],
-        [(f"All {len(SPECIALTIES)} specialties", "/specialties")], cls=" nv-list")
+    # Dec 18, Yaniv: "turn this into simple 3x3 with search bar". Nine common practice types as tiles, and a search
+    # box that filters every specialty (site.js, [data-nvs]). Typing hides the tiles and lists the matches instead.
+    nine = [("Primary care", "/specialties/primary-care"), ("Pediatrics", "/specialties/pediatrics"),
+            ("Behavioral health", "/specialties/behavioral-health"), ("Dermatology", "/specialties/dermatology"),
+            ("Functional medicine", "/specialties/functional-medicine"), ("Med spa", "/specialties/med-spa"),
+            ("Weight loss", "/specialties/weight-loss"), ("Ortho and dental groups", "/dental-groups"),
+            ("Surgery centers", "/specialties/asc")]
+    tiles = "".join(f'<a class="nv-t" href="{u}">{E(n)}</a>' for n, u in nine)
+    every = "".join(f'<a class="nv-t" href="/specialties/{x["slug"]}" data-q="{E((x["name"] + " " + x["slug"].replace("-", " ")).lower())}" hidden>{E(x["name"])}</a>'
+                    for x in sorted(SPECIALTIES, key=lambda x: x["name"]))
+    glass = '<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14"/></svg>'
+    sol = (f'<div class="mega nv nv-sol" id="m-sol" role="region" aria-label="Solutions"><div class="nv-p" data-nvs>'
+           f'<label class="nv-s">{glass}<input type="search" placeholder="Search {len(SPECIALTIES)} specialties" aria-label="Search specialties" autocomplete="off" enterkeyhint="go"></label>'
+           f'<div class="nv-9">{tiles}</div><div class="nv-9 nv-r" hidden>{every}</div>'
+           f'<p class="nv-0" hidden>No specialty matches that search.</p>'
+           f'<p class="nv-f"><a href="/specialties">All {len(SPECIALTIES)} specialties{arrow}</a></p></div></div>')
     res = menu("m-res", "Resources", [
         ("Learn", [("Blog", "", "/blog"), ("Arrow vs others", "", "/versus"), ("ROI calculator", "", "/roi"), ("Release notes", "", "/releases")]),
         ("Company", [("About Arrow", "", "/company"), ("Security and HIPAA", "", "/security"), ("Integrations", "", "/integrations"), ("Contact sales", "", "/demo")])],
