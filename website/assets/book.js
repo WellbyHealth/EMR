@@ -31,11 +31,11 @@
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const track = (ev, p) => { if (window.arrowTrack) arrowTrack(ev, { page: location.pathname, ...p }); };
   // A booked demo is the conversion ads optimise for: Google Ads (same conversion as a demo request), a dataLayer event
-  // for Tag Manager, and a Meta Lead. No personal details are sent.
+  // for Tag Manager, and Meta's standard Schedule event, which every Meta campaign optimises for. No personal details are sent.
   const booked = where => { try {
     (window.dataLayer = window.dataLayer || []).push({ event: 'demo_booked', lead_form: where });
     if (window.gtag) gtag('event', 'conversion', { send_to: 'AW-18636973277/KrJbCLDXns0dEN3J5rZF', value: 1.0, currency: 'USD' });
-    if (window.arrowMeta) arrowMeta('track', 'Lead', { content_name: 'demo_booked' }, { eventID: 'demo_booked-' + Date.now().toString(36) });
+    if (window.arrowMeta) arrowMeta('track', 'Schedule', { content_name: 'demo_booked' }, { eventID: 'demo_booked-' + Date.now().toString(36) });
   } catch {} };
   const gcalLink = (s, e, meet) => 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent('Arrow demo')
     + '&dates=' + [s, e].map(x => new Date(x).toISOString().replace(/[-:]|\.\d{3}/g, '')).join('/') + '&details=' + encodeURIComponent(meet ? 'Google Meet: ' + meet : 'Arrow demo');
