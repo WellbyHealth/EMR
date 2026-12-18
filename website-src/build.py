@@ -360,10 +360,19 @@ def og_card(path, headline, kicker):
     im.resize((W // S, H // S), Image.LANCZOS).save(fp, optimize=True)
     return f"{SITE}/og/{name}.png?v=5"
 
+# Dec 18, Yaniv: "on all landing pages reduce to one CTA, book a demo". The ad landing pages keep every
+# Book a demo button and lose the second choice next to it (free trial, try the demo, see pricing, ROI).
+LANDING = {"/", "/replace-your-stack", "/platform/ehr", "/platform/rcm", "/platform/ai-receptionist", "/platform/crm", "/switch", "/versus"}
+SECOND_CTA = re.compile(r'\s*(?:or\s*)?<a class="(?:sx-ghost|hq-link hq-quiet|fb fb-white|btn btn-ghost)" href="(?:/trial|/try|/roi|/pricing|https://demo\.runonarrow\.com/)"[^>]*>.*?</a>', re.S)
+
+def is_landing(path):
+    return path in LANDING or path.startswith("/versus/")
+
 def page(path, title, body, desc=SUBHEAD, ld=None, crumbs=None, image=None, og_type="website", noindex=False, priority=0.6, lastmod=TODAY, content=None):
     url = SITE + (path if path != "/" else "/")
     if len(title) > 65 and title.endswith(f" | {BRAND}"): title = title[:-len(f" | {BRAND}")]  # keep search titles from being cut off
     body = seo.add_page_faq(path, body, BRAND, PRICE, len(SPECIALTIES))
+    if is_landing(path): body = SECOND_CTA.sub("", body)
     full_desc, desc = " ".join(desc.split()), _clip(desc)
     h1 = re.search(r"<h1[^>]*>(.*?)</h1>", body, re.S)
     if h1:  # keep heading levels in order for screen readers: no jump from h1 straight to h3
@@ -398,7 +407,7 @@ def page(path, title, body, desc=SUBHEAD, ld=None, crumbs=None, image=None, og_t
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@300..700&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300..700&display=swap" rel="stylesheet"></noscript>
 <link rel="stylesheet" href="/assets/tokens.css?v={V('tokens.css')}"><link rel="stylesheet" href="/assets/site.css?v={V('site.css')}"><link rel="stylesheet" href="/assets/system.css?v={V('system.css')}"><link rel="stylesheet" href="/assets/book.css?v={V('book.css')}"><link rel="stylesheet" href="/assets/mobile.css?v={V('mobile.css')}"><meta name="color-scheme" content="light only"><link rel="icon" href="/assets/arrow-icon.ico?v=a2" sizes="48x48"><link rel="icon" href="/assets/arrow-icon.svg?v=a2" type="image/svg+xml"><link rel="icon" href="/assets/arrow-icon-32.png?v=a2" type="image/png" sizes="32x32"><link rel="icon" href="/assets/arrow-icon-16.png?v=a2" type="image/png" sizes="16x16"><link rel="apple-touch-icon" href="/assets/arrow-touch-icon.png?v=a4" sizes="180x180"><link rel="manifest" href="/site.webmanifest?v=a4"><meta name="apple-mobile-web-app-title" content="{SITE_NAME}"><meta name="application-name" content="{SITE_NAME}"><meta name="format-detection" content="telephone=no">{ldtags}</head><body{' class="home v3"' if path == "/" else ""}>
-<a class="skip" href="#content">Skip to content</a>{header()}<main id="content">{body}</main>{footer()}<div class="mcta"><a class="btn btn-ghost" href="/trial">14-day free trial</a><a class="btn btn-cta" href="/demo">Book a demo</a></div><script src="/api/ph" async></script><script src="/assets/site.js?v={V('site.js')}" defer></script><script src="/assets/mobile.js?v={V('mobile.js')}" defer></script><script src="/assets/chat.js?v={V('chat.js')}" defer></script>{book_modal()}<script src="/assets/book.js?v={V('book.js')}" defer></script></body></html>'''
+<a class="skip" href="#content">Skip to content</a>{header()}<main id="content">{body}</main>{footer()}<div class="mcta">{'' if is_landing(path) else '<a class="btn btn-ghost" href="/trial">14-day free trial</a>'}<a class="btn btn-cta" href="/demo">Book a demo</a></div><script src="/api/ph" async></script><script src="/assets/site.js?v={V('site.js')}" defer></script><script src="/assets/mobile.js?v={V('mobile.js')}" defer></script><script src="/assets/chat.js?v={V('chat.js')}" defer></script>{book_modal()}<script src="/assets/book.js?v={V('book.js')}" defer></script></body></html>'''
     fp = os.path.join(OUT, path.strip("/"), "index.html") if path != "/" else os.path.join(OUT, "index.html")
     if path == "/404": fp = os.path.join(OUT, "404.html")
     os.makedirs(os.path.dirname(fp), exist_ok=True)

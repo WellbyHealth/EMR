@@ -35,8 +35,7 @@ def hero(h1, sub, eyebrow):
     trust = "".join(f"<li>{CHECK}{t}</li>" for t in ["HIPAA compliant", "Free data migration", "14-day free trial"])
     return f'''<section class="h2-hero" aria-label="Arrow">
 <div class="h2-hc"><p class="h2-eye">{E(eyebrow)}</p><h1 class="h2-h1">{E(h1)}</h1><p class="h2-sub">{E(sub)}</p>
-<p class="h2-btns"><a class="h2-b h2-go1" href="/demo">Book a demo{ARROW}</a><a class="h2-b h2-go2" href="#pricing">See pricing</a></p>
-<p class="h2-call"><a href="/demo?callback=1">{PHONE}Prefer a call? Leave your number</a></p>
+<p class="h2-btns"><a class="h2-b h2-go1" href="/demo">Book a demo{ARROW}</a></p>
 <ul class="h2-trust">{trust}</ul></div>
 <div class="h2-stage">{land("bluff", "(max-width: 900px) 100vw, 1400px", eager=True)}<div class="h2-win"><div class="h2-bar"><i></i><i></i><i></i><span>app.runonarrow.com</span></div>
 {screen_img("patient", "web", "(max-width: 900px) 94vw, 1180px", eager=True)}</div></div>
