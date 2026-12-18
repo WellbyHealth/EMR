@@ -835,7 +835,8 @@ def specialty(s):
         # specialty's room. The app screens live in the workflow tabs right below, so the hero carries no screenshot.
         a = SPEC_ART.get(s["slug"]) if spec_art(s) else None
         if not a:
-            h, sub = ss.HERO[s["slug"]]
+            # Dec 18: a specialty without a written hero (dental, when building into a fresh folder) falls back to its plain headline
+            h, sub = ss.HERO.get(s["slug"], (h1, s.get("lead") or s.get("tagline") or ""))
             a = {"h1": h, "sub": sub}
         hero = (f'<section class="sx-hero sx-split"><div class="sx-hc">'
                 f'<p class="sx-eye"><a href="/specialties">Specialties</a><span>/</span>{E(s["group"])}</p>'
