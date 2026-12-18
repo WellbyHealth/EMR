@@ -25,6 +25,10 @@ Switch practice type (primary care, dermatology, med spa, functional medicine, v
 
 Override the model with `ARIYA_MODEL`, or force demo mode with `ARIYA_AI=off`.
 
+## Voice (ElevenLabs)
+- **Talk to Anna live** (Schedule, Booking agents tab): a real voice call with Anna from the browser, run by the ElevenLabs agent "Anna – Arrow demo" (voice DeeDee). Anna gets the practice, the sample patients (with procedures, medications and balances) and the open times as dynamic variables, and her client tools book visits, send post-op red flags to nursing and take messages on the same record. Code: `src/lib/live-anna.ts`, `src/components/LiveAnna.tsx`. The agent only accepts calls from demo.runonarrow.com, app.runonarrow.com, runonarrow.com and localhost (ElevenLabs agent settings, allowlist); add a preview host there to test a preview. Override the agent with `NEXT_PUBLIC_ELEVENLABS_AGENT_ID`.
+- **Live scribe and dictation** (`/visit/[id]`, Live and Dictate): the microphone streams to ElevenLabs realtime Scribe when `ELEVENLABS_API_KEY` is set (the server hands the browser a single-use token from `/api/voice/scribe-token`; optional `ELEVENLABS_SCRIBE_MODEL`, default `scribe_v2_realtime`). Without the key it uses the browser's own speech recognition. The note is written by the scribe mode of `/api/ai`, which adds orthopedic and spine coding rules (laterality, 7th characters, spinal level, modifiers 25/57/24/RT/LT, global period, injection and J-codes) for surgical practices.
+
 ## Develop
 ```
 cd app

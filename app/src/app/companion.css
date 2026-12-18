@@ -136,3 +136,17 @@
 .cc-opt-t b { flex-wrap: wrap }
 .lc-sb .lc-sig { display: inline-flex; gap: 2px; align-items: flex-end; height: 11px } .lc-sb .lc-sig i { width: 3px; background: currentColor; border-radius: 1px }
 .lc-sb .lc-bat { width: 22px; height: 11px; border-radius: 3px; border: 1.2px solid currentColor; opacity: .9; position: relative } .lc-sb .lc-bat::after { content: ""; position: absolute; inset: 1.5px 5px 1.5px 1.5px; background: currentColor; border-radius: 1px }
+
+/* Talk to Anna live (LiveAnna.tsx) */
+.la-try { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px }
+.la-p { display: flex; flex-direction: column; gap: 3px; padding: 12px 14px; border-radius: 12px; background: var(--fill-4); border: 1px solid var(--line) }
+.la-body { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 24px; align-items: start }
+.la-did { border-left: 1px solid var(--line); padding-left: 20px; display: flex; flex-direction: column; gap: 12px }
+.la-a { display: flex; flex-direction: column; gap: 4px; align-items: flex-start }
+.la-a p { margin: 0 }
+.la-orb { width: 12px; height: 12px; border-radius: 50%; background: var(--hig-mute); display: inline-block }
+.la-orb.listen { background: var(--hig-tint); animation: la-pulse 1.6s ease-in-out infinite }
+.la-orb.talk { background: var(--ok, #2e9e5b); animation: la-pulse .7s ease-in-out infinite }
+@keyframes la-pulse { 50% { transform: scale(1.35); opacity: .6 } }
+@media (max-width: 860px) { .la-body { grid-template-columns: 1fr } .la-did { border-left: 0; padding-left: 0; border-top: 1px solid var(--line); padding-top: 14px } }
+@media (prefers-reduced-motion: reduce) { .la-orb.listen, .la-orb.talk { animation: none } }

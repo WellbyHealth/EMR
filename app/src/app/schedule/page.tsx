@@ -16,6 +16,7 @@ import { RoomingDrawer } from "@/components/RoomingDrawer";
 import { Reminders } from "@/components/Reminders";
 import { checkIn, checkedInText, copayDue, undoCheckIn } from "@/lib/workflow";
 import { CallConsole } from "@/components/CallConsole";
+import { LiveAnna } from "@/components/LiveAnna";
 
 const START = 8 * 60, END = 17 * 60, PX = 1.6;
 // Lengths scale by --cal-scale, which is larger on touch screens (apple-hig.css)
@@ -297,6 +298,7 @@ function Agents({ slots, sources, total }: { slots: Slot[]; sources: [string, nu
 
   return (
     <>
+    <LiveAnna />
     <CallConsole />
     <div className="split">
       <div className="card">
