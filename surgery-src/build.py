@@ -525,14 +525,42 @@ def call():
 def V(path):
     return hashlib.md5(open(os.path.join(OUT, path.lstrip("/")), "rb").read()).hexdigest()[:8]
 
+NAV_JS = """<script>document.querySelectorAll('.sg-hdr [data-ph]').forEach(function(a){a.addEventListener('click',function(e){
+var t=document.getElementById(a.getAttribute('href').split('#')[1]),c=document.querySelector(a.dataset.ph);
+if(location.pathname!=='/'||!t||t.getClientRects().length||!c)return;e.preventDefault();
+var row=c.parentNode;row.scrollTo({left:c.offsetLeft-row.offsetLeft,behavior:'instant'});
+c.closest('section').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});});});</script>"""
+
 def header():
-    # Dec 17, Yaniv: the menu follows the hero's four parts (Admin, Operations, Scribe, RCM), then centers and questions
-    links = "".join(f'<a href="{u}">{t}</a>' for t, u in (("Admin", "/#call"), ("Operations", "/#coordination"), ("Scribe", "/#scribe"), ("RCM", "/#money"), ("Surgery centers", "/#centers"), ("Questions", "/#faq")))
+    # Dec 18, Yaniv ("the menu isn't right", then "understand Ona and mira and what makes their menus great then build"):
+    # what works in both is one Products menu that groups the products by where the work happens, each name over one plain
+    # line, then a few plain links and one Book a demo button. Arrow's version uses the same quiet list panel as
+    # runonarrow.com and the four product names from the one-pager. On a phone the product sections are folded into the
+    # swipeable product cards, so each product link falls back to its card there (data-ph).
+    arrow = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 4l4 4-4 4"/></svg>'
+    def row(n, d, u, ph=""):
+        return f'<a class="nv-a" href="{u}"{f' data-ph="{ph}"' if ph else ''}><b>{E(n)}</b><span>{E(d)}</span></a>'
+    groups = [("Front office", [row("AI front desk", "Answers calls and texts and books into your EMR.", "/#call", "#p-inbox"),
+                                row("Admin copilot", "Referrals, prior auths and case prep.", "/#coordination", "#p-surgery")]),
+              ("Visit", [row("Surgery scribe", "Op notes checked against the payer's rules.", "/#scribe", "#p-visit")]),
+              ("Back office", [row("AI RCM", "We code, bill and work every denial.", "/#money", "#p-rcm")])]
+    cols = "".join(f'<div class="nv-c"><p class="nv-e">{E(g)}</p>{r}</div>' for g, rs in groups for r in ["".join(rs)])
+    foot = (f'<a href="/#emr">How Arrow works inside your EMR{arrow}</a>'
+            f'<a class="nv-2" href="/demo">Book a demo{arrow}</a>')
+    prod = (f'<div class="mega nv nv-list" id="m-prod" role="region" aria-label="Products"><div class="nv-p">'
+            f'<div class="nv-g">{cols}</div><p class="nv-f">{foot}</p></div></div>')
     return f'''<header class="hdr sg-hdr"><div class="wrap">
 <a class="logo" href="/" aria-label="Arrow for Surgery home">{logo_html()}<span class="sg-for">for Surgery</span></a>
-<nav class="nav" aria-label="Main">{links}</nav>
+<nav class="nav" aria-label="Main">
+<button type="button" data-mega="m-prod" aria-expanded="false" aria-controls="m-prod">Products</button>
+<a href="/#centers">Surgery centers</a>
+<a href="{MAIN_URL}/security">Security</a>
+<a href="/#faq">Questions</a>
+</nav>
 <div class="hdr-cta"><a class="btn btn-cta" href="/demo">Book a demo</a></div>
-<button class="burger" type="button" aria-label="Menu" aria-expanded="false"><span></span></button></div></header>'''
+<button class="burger" type="button" aria-label="Menu" aria-expanded="false"><span></span></button>
+</div>{prod}</header>
+{NAV_JS}'''
 
 def footer():
     return f'''<footer class="ftr sg-ftr"><div class="wrap">

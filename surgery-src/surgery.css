@@ -446,3 +446,20 @@
 }
 .sg-fq-allp{display:none}
 @media (max-width:700px){#faq.sg-fq-few .sg-fq-allp{display:block}}
+
+/* Dec 18, Yaniv ("make a plan to improve this"): the EMR, RCM and CRM tour on wide screens. The three entries sit together
+   in the middle of the window's height instead of spread top to bottom, each shows its one-line description (the one on
+   screen in full ink, the others lighter), and the iPhone is left off so it no longer covers the window's right edge. */
+@media (min-width:701px){
+  .sg-site .pt-pinned:not(.pt-mob) .pt-gs{justify-content:center;gap:26px}
+  .sg-site .pt-pinned:not(.pt-mob) .pt-gh{padding-top:0;margin-bottom:4px}
+  .sg-site .pt[data-pt] .pt-c span{display:block}
+  .sg-site .pt[data-pt] .pt-c{position:relative;padding:10px 14px 12px;min-height:44px}
+  .sg-site .pt[data-pt] .pt-c[aria-pressed="false"] span{color:#8A90A3}
+  .sg-site .pt[data-pt] .pt-c[aria-pressed="false"] b{color:#5E6478}
+  .sg-site .pt[data-pt] .pt-c[aria-pressed="true"]::before{content:"";position:absolute;left:0;top:12px;bottom:12px;width:3px;border-radius:2px;background:#3E5BD8}
+  .sg-site .pt[data-pt]:not(.pt-mob) .pt-ph{display:none}
+}
+
+/* Dec 18, Yaniv: "make it a nucleus". The label sits just under the glowing cluster in the middle of the loop, without the pill. */
+.sg-site .xr-e{padding:0;background:none;box-shadow:none;color:#1A2035;font-size:15px;font-weight:600;letter-spacing:.01em}
