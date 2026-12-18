@@ -18,7 +18,7 @@ const OBS: { re: RegExp; label: string; unit?: string; fmt?: (m: RegExpMatchArra
   { re: /\b(\d+(?:\.\d)?)\s*lb\b/i, label: "Weight", unit: "lb" },
   { re: /\btemp(?:erature)?\s*(\d{2,3}(?:\.\d)?)/i, label: "Temperature", unit: "°F" },
   { re: /\bHR\s*(\d{2,3})|heart rate (?:is |of )?(\d{2,3})/i, label: "Heart rate", unit: "bpm", fmt: (m) => m[1] ?? m[2] },
-  { re: /(\d{1,3}) units/i, label: "Neurotoxin dose", unit: "units" },
+  { re: /(?<![\d,])([1-9]\d?) units\b/i, label: "Neurotoxin dose", unit: "units" },
 ];
 
 export function observations(note: ScribeResult, transcript: string[]): Obs[] {
@@ -72,7 +72,8 @@ export function charges(kind: PracticeKind, note: ScribeResult, transcript: stri
   }
   const given = note.orders.filter((o) => /vaccine|injection|cytology/i.test(o));
   // Cultures and imaging are ordered, not drawn: they aren't a blood draw charge.
-  const drawn = note.orders.filter((o) => !/vaccine|injection|cytology|culture|x-ray|mri|ultrasound|doppler/i.test(o) && !/\d+\s*(mg|mcg|g)\b/i.test(o));
+  const drawn = note.orders.filter((o) => !/vaccine|injection|cytology|culture|x-ray|mri|ultrasound|doppler/i.test(o) && !/\d+\s*(mg|mcg|g)\b/i.test(o)
+    && /panel|cbc|cmp|bmp|tsh|a1c|lipid|ferritin|vitamin|b12|iron|level|tpo|t3|t4|metabolic|blood|serum|psa|hcg|inr|ttg|lab/i.test(o));  // products and referrals aren't drawn
   for (const o of given) if (!out.some((x) => x.code === o)) out.push({ key: `o-${o}`, code: o, label: "Given today", trigger: find(new RegExp(o.split(" ")[0], "i")) });
   // Labs are billed by the lab; the practice bills one draw.
   if (drawn.length) out.push({ key: "draw", code: kind === "insurance" ? "36415" : "Lab draw", label: `Blood draw for ${drawn.join(", ")}`, trigger: find(/draw|check a|labs?\b|blood/i) });

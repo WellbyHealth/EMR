@@ -608,6 +608,20 @@ export function generate(specialty: SpecialtyId): PracticeData {
   // Payroll is the biggest cost for most practices; two runs in the last 30 days and one coming up.
   const payroll = Math.round((cfg.providers.length * 7200 + 3 * 2300) / 10) * 10;
   [-14, -1, 13].forEach((dd, i) => bills.push({ id: `PAY-${310 + i}`, vendor: "Payroll (Gusto)", category: "Payroll", amount: payroll, due: new Date(today.getTime() + dd * DAY).toISOString(), status: dd < 0 ? "paid" : "scheduled", memo: `Semi-monthly payroll, ${cfg.providers.length} providers and 3 staff`, poMatch: true }));
+  // Dec 18: an ASC's case volume dwarfs the vendor list above, so the owner view showed a 98% margin (97% for the spine group). Real surgery
+  // centers keep roughly 25 to 35 cents of each dollar. Add the month's case costs (implants and supplies, the OR team,
+  // anesthesia, facility and the surgeons' share) sized to what the center actually collected, landing near 30%.
+  if (specialty === "surgery-center" || specialty === "spine-ortho") {
+    const rent = cfg.vendors.find((v) => /rent/i.test(v.category))?.vendor ?? "Medical office landlord";
+    const month = payments.filter((p) => today.getTime() - new Date(p.at).getTime() <= 30 * DAY).reduce((s, p) => s + p.amount, 0);
+    const costs: [string, string, number][] = [
+      ["Stryker", "Joint implants", 0.16], ["Arthrex", "Arthroscopy implants and shavers", 0.06], ["Medline", "Drapes and custom packs", 0.04],
+      ["Payroll (Gusto)", "Payroll", 0.22], ["Summit Anesthesia Partners", "Anesthesia services", 0.07],
+      ["Physician partners", "Surgeon distributions", 0.12], [rent, "Rent and facility", 0.03],
+    ];
+    // two halves of each cost, one in each half of the month, so the 14-day view lands near the same margin
+    costs.forEach(([vendor, category, share], i) => [3 + i, 17 + i].forEach((ago, h) => bills.push({ id: `ASC-${410 + i * 2 + h}`, vendor, category, amount: Math.round((month * share) / 200) * 100, due: new Date(today.getTime() - ago * DAY).toISOString(), status: "paid", memo: category === "Payroll" ? "Semi-monthly payroll, OR nurses, techs and front desk" : "Matched to case log", poMatch: true })));
+  }
   const accounts: BankAccount[] = [
     { id: "acc1", name: "Operating", bank: "First Republic Business", balance: int(84000, 160000), last4: "4471" },
     { id: "acc2", name: "Payroll", bank: "First Republic Business", balance: int(38000, 72000), last4: "9902" },

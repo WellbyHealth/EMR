@@ -203,3 +203,263 @@
 .sg-idr p{margin:0;font-size:15px;line-height:1.5;color:var(--ariya-on-ink-2)}
 .sg-pic-w{margin-top:40px}
 .sg-fine{margin:18px 0 0;font-size:14px;line-height:1.5;color:var(--ariya-mute);max-width:820px}
+
+/* Dec 17 (Yaniv: reposition after mirahealth.care): Arrow works inside the practice's EMR. System and specialty names
+   as chips, numbered steps as cards. Chips are 44pt tall so they read as tappable-sized on a phone, though they aren't links. */
+.sg-chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.sg-chips li{display:flex;align-items:center;min-height:44px;padding:0 18px;border-radius:99px;background:#fff;box-shadow:0 0 0 1px var(--ariya-line);font-size:15px;font-weight:500;color:var(--ariya-ink);letter-spacing:-.01em}
+.sg-band .sg-chips li{background:#fff}
+.sg-emr{display:grid;grid-template-columns:1fr 1.35fr;gap:48px;align-items:start}
+.sg-egs{display:grid;gap:28px}
+.sg-eg .sg-k{margin-bottom:14px}
+.sg-egs .sg-fine{margin:0}
+.sg-steps{list-style:none;margin:0;padding:0;display:grid;gap:16px}
+.sg-steps li{background:#fff;border-radius:20px;box-shadow:0 0 0 1px var(--ariya-line);padding:24px 28px}
+.sg-steps .sg-n{margin:0 0 14px}
+.sg-steps h3{font-size:18px}
+.sg-steps p{margin:0;font-size:15px}
+.sg-steps-4{grid-template-columns:repeat(4,1fr);gap:20px}
+.sg-strip{padding-top:88px;padding-bottom:88px}
+.sg-strip h2{margin-bottom:32px}
+.sg-ehr{max-width:860px}
+.sg-ehr h2{margin-bottom:0}
+#security .sg-h a{color:var(--ariya-action);font-weight:500;text-decoration:none;display:inline-flex;align-items:center;gap:6px;min-height:44px}
+#security .sg-h a svg{width:14px;height:14px}
+@media (max-width:1000px){.sg-steps-4{grid-template-columns:1fr 1fr}}
+@media (max-width:900px){
+  .sg-emr{grid-template-columns:1fr;gap:32px}
+  .sg-strip{padding-top:56px;padding-bottom:56px}
+  .sg-steps li{padding:22px 24px}
+}
+@media (max-width:600px){
+  .sg-steps-4{grid-template-columns:1fr}
+  .sg-chips{gap:8px}
+  .sg-chips li{padding:0 14px;font-size:14px}
+}
+.sg-logos li{padding-left:8px;gap:10px}
+.sg-logos img{width:28px;height:28px;border-radius:8px;box-shadow:0 0 0 1px var(--ariya-line);flex:none;background:#fff}
+
+/* Dec 17: the questions grouped by topic, like a help page. */
+.sg-fq-h{margin:48px 0 4px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:500;color:var(--ariya-mute)}
+.sg-fq-h:first-child{margin-top:0}
+.sg-fq .faq{margin:0}
+@media (max-width:700px){.sg-fq-h{margin-top:36px}}
+/* surgery centers (Dec 17) */
+.sg-ctr{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.sg-ctr li{background:#fff;border-radius:20px;box-shadow:0 0 0 1px var(--ariya-line);padding:26px 28px}
+.sg-ctr .sg-tile{display:block;width:56px;height:56px;margin:0 0 14px}
+.sg-ctr h3{font-size:18px;margin:0 0 8px}
+.sg-ctr p{margin:0;font-size:15px}
+#centers .sg-fine{margin-top:20px}
+@media (max-width:1000px){.sg-ctr{grid-template-columns:1fr 1fr}}
+@media (max-width:700px){.sg-ctr{grid-template-columns:1fr;gap:14px}.sg-ctr li{padding:22px 24px}}
+/* one case, start to finish (Dec 17) */
+.oc-h{text-align:center;margin-left:auto;margin-right:auto}
+.oc-tabs li{flex:none}
+.oc-tabs{list-style:none;margin:0 auto 36px;padding:4px;display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
+.oc-tabs button{min-height:44px;padding:0 18px;border-radius:99px;border:0;background:#fff;box-shadow:0 0 0 1px var(--ariya-line);font:inherit;font-size:15px;font-weight:500;color:var(--ariya-ink,#1c2340);cursor:pointer;white-space:nowrap;transition:background .2s,color .2s}
+.oc-tabs button:hover{background:#eef1fb}
+.oc-tabs button[aria-selected="true"]{background:var(--ariya-blue,#3b5bdb);color:#fff;box-shadow:none}
+.oc-tabs button:focus-visible{outline:2px solid var(--ariya-blue,#3b5bdb);outline-offset:2px}
+.oc-pn{display:grid;grid-template-columns:1fr 1.15fr;gap:48px;align-items:start}
+.oc-pn[hidden]{display:none}
+.oc-n{font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--ariya-blue,#3b5bdb);margin:0 0 12px}
+.oc-copy h3{font-size:28px;line-height:1.2;letter-spacing:-.01em;margin:0 0 14px}
+.oc-copy>p{font-size:17px;line-height:1.55;margin:0 0 20px;color:var(--ariya-ink-2,#4a5170)}
+.oc-ui{background:#fff;border-radius:22px;box-shadow:0 0 0 1px var(--ariya-line),0 18px 40px -24px rgba(28,35,64,.25);padding:22px}
+.oc-hd{padding:2px 4px 16px;border-bottom:1px solid var(--ariya-line);margin-bottom:12px}
+.oc-k{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ariya-mute,#7a8099);margin:0 0 4px}
+.oc-hd b{font-size:19px;font-weight:600}
+.oc-rows{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.oc-rows li{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 16px;border-radius:14px;box-shadow:0 0 0 1px var(--ariya-line)}
+.oc-rows b{display:block;font-size:15px;font-weight:600}
+.oc-rows span{display:block;font-size:13.5px;color:var(--ariya-mute,#7a8099);margin-top:2px}
+.oc-p{flex:none;font-style:normal;font-size:13px;font-weight:500;padding:4px 11px;border-radius:99px;white-space:nowrap}
+.oc-ok{background:var(--ariya-ok-bg,#e7f6ee);color:var(--ariya-ok,#1d7a4a)}.oc-wait{background:var(--ariya-warn-bg,#fdf3dc);color:var(--ariya-warn,#9a6a00)}
+.oc-blue{background:#e8edfc;color:#2f4fc9}.oc-mute{background:#f1f2f6;color:#5d6380}
+@media (max-width:900px){.oc-pn{grid-template-columns:1fr;gap:24px}.oc-copy h3{font-size:23px}
+  .oc-tabs{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scrollbar-width:none;margin:0 -24px 24px;padding:4px 24px;scroll-padding:0 24px}
+  .oc-tabs::-webkit-scrollbar{display:none}.oc-ui{padding:16px}.oc-rows li{padding:12px 14px;align-items:flex-start}}
+@media (prefers-reduced-motion:reduce){.oc-tabs button{transition:none}}
+
+/* payer-aware scribe (Dec 17) */
+.ps-g{display:grid;grid-template-columns:1fr 1.1fr;gap:48px;align-items:start}
+.ps-steps{list-style:none;margin:0;padding:0;display:grid;gap:22px}
+.ps-steps li{display:flex;gap:16px;align-items:flex-start}
+.ps-steps h3{font-size:19px;margin:2px 0 6px}
+.ps-steps p{margin:0;font-size:16px;line-height:1.55;color:var(--ariya-ink-2,#4a5170)}
+.ps-ui{display:grid;gap:16px}
+.ps-ph{background:#f4f5f9;border-radius:22px;padding:18px;box-shadow:0 0 0 1px var(--ariya-line)}
+.ps-from{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ariya-mute,#7a8099);margin:0 0 12px;text-align:center}
+.ps-msgs{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.ps-msgs li{max-width:82%;padding:10px 14px;border-radius:18px;font-size:15px;line-height:1.4}
+.ps-a{align-self:flex-start;background:#fff;box-shadow:0 0 0 1px var(--ariya-line);border-bottom-left-radius:6px}
+.ps-p{align-self:flex-end;background:var(--ariya-blue,#3b5bdb);color:#fff;border-bottom-right-radius:6px}
+.ps-wait .ps-msgs li{opacity:0;transform:translateY(8px)}
+.ps-go .ps-msgs li{animation:psIn .45s ease both;animation-delay:var(--d)}
+@keyframes psIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.ps-wait .ps-msgs li{opacity:1;transform:none}.ps-go .ps-msgs li{animation:none}}
+@media (max-width:900px){.ps-g{grid-template-columns:1fr;gap:28px}.ps-steps h3{font-size:18px}}
+@media (min-width:1001px){.sg-steps-5{grid-template-columns:repeat(5,1fr)}}
+
+/* Phone header (Dec 17): the shared "Book a demo" header button from the main site's mobile pass, fitted beside the
+   wider "for Surgery" logo. The button never shrinks; under 440pt it reads "Demo" with a slightly smaller wordmark,
+   and on the narrowest iPhones the "for Surgery" tag steps out of the header (the page says it everywhere else). */
+@media (max-width:920px){.sg-hdr:not(.mopen) .hdr-cta .btn-cta{flex:none}.sg-hdr .logo{min-width:0}}
+@media (max-width:440px){
+  .sg-hdr .wrap{gap:10px}
+  .sg-hdr .logo{gap:7px}.sg-hdr .logo .wm{width:93px;height:19px}.sg-hdr .sg-for{padding-left:7px;font-size:12.5px}
+  .sg-hdr:not(.mopen) .hdr-cta .btn-cta{padding:0 16px;font-size:0}
+  .sg-hdr:not(.mopen) .hdr-cta .btn-cta::after{content:"Demo";font-size:15px}
+}
+@media (max-width:369px){.sg-hdr .sg-for{display:none}.sg-hdr .logo .wm{width:117px;height:24px}}
+
+/* Dec 17: the calm hero (one line, a particle wave, the three groups on a progress line) above the scroll-into-the-film
+   window, and the particle loop in the EMR section. particles.js draws both canvases. */
+.xh{max-width:1120px}
+.xh .xh-h1{font-size:clamp(28px,2.7vw,42px);line-height:1.06;letter-spacing:-.035em}
+@media (min-width:901px){.xh .xh-h1{white-space:nowrap}}
+.xh-w{position:relative;height:clamp(84px,8vw,128px);margin:clamp(10px,1.4vw,18px) -24px 0;
+-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 7%,#000 93%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 7%,#000 93%,transparent 100%)}
+.xh-w canvas{display:block;width:100%;height:100%}
+.xh-c{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));list-style:none;margin:clamp(8px,1.2vw,16px) auto 0;padding:0;max-width:1000px}
+.xh-c::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:#D9DFEE}
+.xh-c li{position:relative;padding-top:12px}
+.xh-c li::before{content:"";position:absolute;left:0;right:0;top:-1px;height:3px;border-radius:2px;background:#3E5BD8;transform:scaleX(var(--f,0));transform-origin:left center}
+.xh-c a{display:block;min-height:44px;padding:6px 14px 8px;border-radius:14px;color:inherit;text-decoration:none;transition:background .2s}
+.xh-c a:hover{background:rgba(62,91,216,.05)}
+.xh-c a:focus-visible{outline:2px solid #3E5BD8;outline-offset:2px}
+.xh-c b{display:inline-flex;align-items:center;gap:8px;font-size:clamp(17px,1.35vw,20px);font-weight:600;letter-spacing:-.02em;color:#1A2035;transition:color .3s}
+.xh-c b .ar{display:inline-block!important;width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
+.xh-c a:hover b .ar{transform:translateX(3px)}
+.xh-c li.on b{color:#3E5BD8}
+.xh-c span{display:block;max-width:220px;margin:4px auto 0;font-size:14px;line-height:1.45;color:#5E6478;text-wrap:pretty}
+@media (max-width:1000px) and (min-width:701px){.xh-c{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:18px}}
+@media (max-width:700px){
+.xh .xh-h1{font-size:clamp(26px,7.4vw,32px)}
+.xh-w{height:76px;margin-top:8px}
+.xh-c{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:14px;margin-top:6px}
+.xh-c::before{display:none}
+.xh-c li{padding-top:12px;border-top:1px solid #D9DFEE}
+.xh-c a{padding:4px 6px 6px}
+.xh-c b{font-size:16px;gap:4px}
+.xh-c b .ar{width:14px;height:14px}
+.xh-c span{margin-top:3px;font-size:13px;line-height:1.4}
+}
+
+@media (prefers-reduced-motion:reduce){.xh-c li::before{display:none}.xh-c li.on b{color:#1A2035}.xh-c li::before,.xh-c b,.xh-c b .ar{transition:none!important}}
+
+.xr{position:relative;width:min(960px,100%);height:clamp(280px,min(30vw,48vh),400px);margin:clamp(32px,4vw,56px) auto clamp(32px,4vw,56px)}
+.xr canvas{display:block;width:100%;height:100%}
+.xr-l,.xr-e{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:17px;font-weight:600;color:#1A2035;white-space:nowrap}
+.xr-l{transition:color .35s,opacity .35s}.xr-l.on{color:#3E5BD8}
+@media (prefers-reduced-motion:reduce){.xr-l{transition:none}}
+.xr-e{padding:8px 14px;border-radius:999px;background:#fff;font-size:15px;box-shadow:0 0 0 1px rgba(18,55,105,.1),0 8px 24px -10px rgba(26,40,90,.35)}
+@media (max-width:700px){.xr{height:min(400px,105vw);margin:40px auto 48px}.xr-l{font-size:14px}}
+
+.xh .xh-e{margin:0 0 12px;font-size:15px;font-weight:600;letter-spacing:-.005em;color:#3E5BD8}
+@media (max-width:700px){.xh .xh-e{font-size:13px;margin-bottom:8px}}
+
+/* Dec 17, Yaniv: "takes up too little of the hero". While pinned, the headline, wave and columns fill the first screen
+   and the product window only peeks in at the bottom until you scroll; the wave takes whatever height is left. */
+.xh{max-width:1280px}
+.xh .xh-h1{font-size:clamp(30px,2.9vw,44px)}
+.pt-pinned .xh{display:flex;flex-direction:column;height:calc(var(--pt-ph) - var(--pt-cy) - 110px);min-height:420px;box-sizing:border-box;padding-bottom:12px}
+.pt-pinned .xh .xh-w{flex:1 1 auto;height:auto;min-height:120px;max-height:380px;margin-top:clamp(12px,2vh,28px)}
+.pt-pinned .xh .xh-c{flex:none;margin-top:clamp(12px,2.4vh,32px)}
+.pt-pinned .xh .xh-c b{font-size:clamp(18px,1.5vw,23px)}
+.pt-pinned .xh .xh-c span{font-size:15px;max-width:240px}
+.pt-pinned.pt-mob .xh{height:calc(var(--pt-ph) - var(--pt-cy) - 70px);min-height:0}
+.pt-pinned.pt-mob .xh .xh-w{min-height:80px;max-height:220px}
+.pt-pinned.pt-mob .xh .xh-c b{font-size:16px}
+.pt-pinned.pt-mob .xh .xh-c span{font-size:13px}
+
+/* Dec 18, Yaniv: "these graphics should use the entire width of the page". The hero wave and the EMR loop break out of the
+   text column to the full window width; the loop also grows taller so its petals stay round. */
+.xh .xh-w,.pt-pinned .xh .xh-w{width:100vw;max-width:none;margin-left:calc(50% - 50vw);margin-right:0}
+.xr{width:100vw;max-width:none;margin-left:calc(50% - 50vw);height:clamp(340px,min(40vw,68vh),640px)}
+@media (max-width:700px){.xr{height:min(460px,118vw)}}
+
+/* Dec 18, Yaniv ("create smoother transition to this"): the hero's foot fades into the "Your EMR" band's own tint rather
+   than white (home.css fades to white for the main site), so the tour hands over to that section with no seam. */
+.sg-site .pt[data-pt]::after{background:linear-gradient(rgba(247,250,252,0),var(--ariya-band))}
+
+/* ------------------------------------------------------------------ phone layout (phone.py)
+   Dec 18, Yaniv's mobile review: the phone page was 57 screens. On phones the long desktop sections (.sg-dt) give way to
+   short phone blocks (.sg-ph): the four products as swipeable cards, the surgeon texting example, the old way as one line,
+   three proof points and the deeper topics as expandable rows. Wider screens are unchanged. */
+.sg-ph{display:none}
+@media (max-width:700px){
+  .sg-dt{display:none!important}
+  .sg-ph{display:block}
+  .sg.mp{padding:48px 20px}
+  .mp .sg-h h2{margin-bottom:24px}
+  /* the hero on a phone is the headline and the wave only: no pinned window, and the product cards follow straight on */
+  .sg-site .pt[data-pt],.sg-site .pt[data-pt].pt-pinned{height:auto!important}
+  .sg-site .pt[data-pt] .pt-pin{position:relative!important;height:auto!important;overflow:visible!important;padding:0!important}
+  .sg-site .pt[data-pt] .pt-copy{position:relative!important;top:auto!important;transform:none!important;filter:none!important;opacity:1!important;visibility:visible!important;padding:28px 20px 8px!important}
+  .sg-site .pt[data-pt] .pt-dev,.sg-site .pt[data-pt] .pt-cap,.sg-site .pt[data-pt] .pt-side,.sg-site .pt[data-pt] .xh-c,.sg-site .pt-side.pt-out{display:none!important}
+  .sg-site .pt[data-pt]::after{display:none}
+  /* product cards: one per swipe, the next one peeking in */
+  .mp-row{list-style:none;margin:0 -20px;padding:0 20px 6px;display:grid;grid-auto-flow:column;grid-auto-columns:84%;gap:12px;
+    overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 20px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .mp-row::-webkit-scrollbar{display:none}
+  .mp-card{scroll-snap-align:start;display:flex;flex-direction:column;background:var(--ariya-band);border-radius:22px;padding:20px 20px 22px;box-shadow:0 0 0 1px var(--ariya-line)}
+  .mp-n{margin:0 0 6px;font-size:13px;color:var(--ariya-mute);font-variant-numeric:tabular-nums}
+  .mp-card h3{margin:0 0 6px;font-size:22px;font-weight:600;letter-spacing:-.02em;color:var(--ariya-ink)}
+  .mp-o{margin:0 0 16px;font-size:16px;line-height:1.4;color:var(--ariya-ink-2)}
+  .mp-shot{width:62%;margin:0 auto 18px;border-radius:22px;overflow:hidden;box-shadow:0 10px 30px rgba(26,32,53,.12),0 0 0 1px var(--ariya-line);background:#fff}
+  .mp-shot img{display:block;width:100%;height:auto}
+  .mp-card ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+  .mp-card li{display:flex;gap:8px;font-size:15px;line-height:1.4;color:var(--ariya-ink-2)}
+  .mp-card li svg,.mp-oldl svg{flex:none;width:16px;height:16px;margin-top:2px;fill:none;stroke:var(--ariya-blue,#3b5bdb);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .mp-ctas{display:flex;flex-direction:column;align-items:stretch;gap:6px;margin:24px 0 0}
+  .mp-ctas .fb{min-height:48px;justify-content:center}
+  .mp-lite{display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;font-size:16px;font-weight:500;color:var(--ariya-blue,#3b5bdb);text-decoration:none}
+  .mp-lite .ar{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2}
+  /* the texting example: shown whole, no wait for an animation */
+  .mp-ph .ps-msgs li{opacity:1;transform:none;animation:none}
+  /* the old way in one line */
+  .sg.mp-old{padding-top:40px;padding-bottom:40px}
+  .sg.mp-old .mp-line{margin:0;font-size:22px;line-height:1.3;letter-spacing:-.02em;font-weight:500;color:var(--ariya-ink)}
+  .mp-more{margin:16px 0 0}
+  .mp-more summary{display:inline-flex;align-items:center;min-height:44px;font-size:16px;font-weight:500;color:var(--ariya-blue,#3b5bdb);cursor:pointer;list-style:none}
+  .mp-more summary::-webkit-details-marker{display:none}
+  .mp-more summary::after{content:"";width:8px;height:8px;margin-left:10px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg) translateY(-2px);transition:transform .2s}
+  .mp-more[open] summary::after{transform:rotate(-135deg) translateY(-2px)}
+  .mp-oldl{list-style:none;margin:8px 0 0;padding:0}
+  .mp-oldl li{display:flex;flex-direction:column;gap:2px;padding:10px 0;border-top:1px solid var(--ariya-line);font-size:15px}
+  .mp-oldl b{font-weight:600;color:var(--ariya-ink)}
+  .mp-oldl span{color:var(--ariya-mute)}
+  /* three proof points */
+  .mp-pl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:28px}
+  .mp-pl h3{margin:12px 0 6px;font-size:21px;line-height:1.25;letter-spacing:-.02em;font-weight:600;color:var(--ariya-ink)}
+  .mp-pl p{margin:0;font-size:16px;line-height:1.45;color:var(--ariya-ink-2)}
+  .mp-ico{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:12px;background:#fff;box-shadow:0 0 0 1px var(--ariya-line)}
+  .mp-ico svg{width:22px;height:22px;fill:none;stroke:var(--ariya-blue,#3b5bdb);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  /* the "Your EMR" section keeps the loop and the logos; the three setup steps are in the FAQ and on the demo */
+  #emr .sg-steps{display:none}
+  /* FAQ: the eight questions that come up on sales calls, the rest behind a button */
+  #faq.sg-fq-few .faq details:not(.k),#faq.sg-fq-few .sg-fq-h:not(.k),#faq.sg-fq-few .faq:not(.k){display:none}
+  .sg-fq-allp{margin:20px 0 0}
+  .sg-fq-allp .fb{min-height:48px;width:100%;justify-content:center}
+}
+.sg-fq-allp{display:none}
+@media (max-width:700px){#faq.sg-fq-few .sg-fq-allp{display:block}}
+
+/* Dec 18, Yaniv ("make a plan to improve this"): the EMR, RCM and CRM tour on wide screens. The three entries sit together
+   in the middle of the window's height instead of spread top to bottom, each shows its one-line description (the one on
+   screen in full ink, the others lighter), and the iPhone is left off so it no longer covers the window's right edge. */
+@media (min-width:701px){
+  .sg-site .pt-pinned:not(.pt-mob) .pt-gs{justify-content:center;gap:26px}
+  .sg-site .pt-pinned:not(.pt-mob) .pt-gh{padding-top:0;margin-bottom:4px}
+  .sg-site .pt[data-pt] .pt-c span{display:block}
+  .sg-site .pt[data-pt] .pt-c{position:relative;padding:10px 14px 12px;min-height:44px}
+  .sg-site .pt[data-pt] .pt-c[aria-pressed="false"] span{color:#8A90A3}
+  .sg-site .pt[data-pt] .pt-c[aria-pressed="false"] b{color:#5E6478}
+  .sg-site .pt[data-pt] .pt-c[aria-pressed="true"]::before{content:"";position:absolute;left:0;top:12px;bottom:12px;width:3px;border-radius:2px;background:#3E5BD8}
+  .sg-site .pt[data-pt]:not(.pt-mob) .pt-ph{display:none}
+}
+
+/* Dec 18, Yaniv: "make it a nucleus". The label sits just under the glowing cluster in the middle of the loop, without the pill. */
+.sg-site .xr-e{padding:0;background:none;box-shadow:none;color:#1A2035;font-size:15px;font-weight:600;letter-spacing:.01em}
