@@ -30,7 +30,7 @@
   const dayKey = iso => fmt(iso, { year: 'numeric', month: '2-digit', day: '2-digit' });
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const track = (ev, p) => { if (window.arrowTrack) arrowTrack(ev, { page: location.pathname, ...p }); };
-  // A booked demo is the conversion ads optimise for: Google Ads (same conversion as a demo request), a dataLayer event
+  // A booked demo is the one conversion ads optimise for: Google Ads ("Demo booked", the only primary goal), a dataLayer event
   // for Tag Manager, and Meta's standard Schedule event, which every Meta campaign optimises for. No personal details are sent.
   const booked = where => { try {
     (window.dataLayer = window.dataLayer || []).push({ event: 'demo_booked', lead_form: where });

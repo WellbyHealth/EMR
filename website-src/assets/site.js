@@ -28,7 +28,10 @@ window.arrowLead = (form, d) => {
   // (GTM-MXV5BMX2). No personal details. Google Ads counts one conversion per ad click, so repeats don't inflate it.
   try {
     (window.dataLayer = window.dataLayer || []).push({ event: ev, lead_form: form });
-    if (window.gtag) gtag('event', 'conversion', { send_to: d.type === 'trial' ? 'AW-18636973277/k5CpCLPXns0dEN3J5rZF' : 'AW-18636973277/KrJbCLDXns0dEN3J5rZF', value: 1.0, currency: 'USD' });
+    // Google Ads (Dec 18, Yaniv: "my conversion event across all ads needs to be demo booked"): the demo conversion fires
+    // only when a demo is actually booked (book.js), never for a demo request. A trial sign-up still reports to its own
+    // action, kept as a secondary (observe-only) goal in Google Ads so bidding ignores it.
+    if (window.gtag && d.type === 'trial') gtag('event', 'conversion', { send_to: 'AW-18636973277/k5CpCLPXns0dEN3J5rZF', value: 1.0, currency: 'USD' });
     // Meta: a demo request is a Lead, a trial sign-up is CompleteRegistration. No form fields are sent.
     arrowMeta('track', d.type === 'trial' ? 'CompleteRegistration' : 'Lead', { content_name: ev }, { eventID: ev + '-' + Date.now().toString(36) });
   } catch {}
