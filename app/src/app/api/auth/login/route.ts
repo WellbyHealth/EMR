@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { ACTIVE, accountsByEmail, authStatus, authStripe, normEmail, sessionCookie, signSession, validEmail, verifyPassword } from "@/lib/auth-server";
+import { ACTIVE, accountsByEmail, authStatus, authStripe, checkOwnerPassword, isOwnerLogin, normEmail, OWNER_ID, ownerConfigured, sessionCookie, signSession, validEmail, verifyPassword } from "@/lib/auth-server";
 import { sharesBillingStripe } from "@/lib/auth-server";
 import { signAccount, syncCustomer } from "@/lib/billing-server";
 import { rateLimit } from "@/lib/ratelimit";
@@ -11,7 +11,7 @@ const WRONG = "That email and password don't match an Arrow account.";
 // Sign-in: email and password checked against the account stored on the practice's Stripe customer.
 export async function POST(request: Request) {
   const s = authStripe();
-  if (!s) return NextResponse.json({ ok: false, reason: authStatus().reason }, { status: 503 });
+  if (!s && !ownerConfigured()) return NextResponse.json({ ok: false, reason: authStatus().reason }, { status: 503 });
   let b: { email?: unknown; password?: unknown };
   try { b = await request.json(); } catch { return NextResponse.json({ ok: false, reason: "Bad request" }, { status: 400 }); }
   const email = normEmail(b.email);
@@ -21,6 +21,14 @@ export async function POST(request: Request) {
     return NextResponse.json({ ok: false, reason: "Too many attempts. Wait a few minutes and try again." }, { status: 429 });
   }
   if (!validEmail(email) || !password) return NextResponse.json({ ok: false, reason: WRONG }, { status: 401 });
+  // The owner's login is checked first and never falls through to Stripe.
+  if (isOwnerLogin(email)) {
+    if (!(await checkOwnerPassword(password))) return NextResponse.json({ ok: false, reason: WRONG }, { status: 401 });
+    const res = NextResponse.json({ ok: true, practice: "Arrow", billingToken: null });
+    res.cookies.set(sessionCookie(signSession(OWNER_ID)));
+    return res;
+  }
+  if (!s) return NextResponse.json({ ok: false, reason: authStatus().reason }, { status: 503 });
   try {
     const accounts = await accountsByEmail(s, email);
     let match = null;
