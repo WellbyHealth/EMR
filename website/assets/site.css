@@ -5591,3 +5591,24 @@ border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 0 0 1px rgba(18,
 .rsg-was li{padding:6px 12px;border-radius:999px;background:#F4F6FA;font-size:14px;color:#5E6478;text-decoration:line-through;text-decoration-color:rgba(94,100,120,.5)}
 .rsg-now{margin:0;font-size:17px;line-height:1.55;color:#1A2035;text-wrap:pretty}
 @media (max-width:900px){.rsg-r{grid-template-columns:minmax(0,1fr);gap:16px;padding:28px 0}.rsg-k{display:flex;align-items:center;justify-content:space-between;gap:12px}}
+.nv-sol .nv-p{width:600px;padding:20px 20px 8px;box-sizing:border-box}
+.nv-s{display:flex;align-items:center;gap:8px;height:44px;padding:0 14px;border-radius:12px;background:#F2F4F8;color:#7A7F8F;cursor:text}
+.nv-s:focus-within{background:#fff;box-shadow:0 0 0 2px var(--ariya-action)}
+.nv-s svg{flex:none;width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}
+.nv-s input{all:unset;flex:1;min-width:0;font:400 15px/1 var(--sys);color:#1A2035}
+.nv-s input::placeholder{color:#8A90A3}
+.nv-s input::-webkit-search-cancel-button{-webkit-appearance:none}
+.nv-9{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.nv-9[hidden],.nv-t[hidden],.nv-0[hidden]{display:none}
+.nv-t{display:flex;align-items:center;min-height:52px;padding:8px 14px;border-radius:12px;border:1px solid rgba(26,32,53,.08);font:500 14.5px/1.3 var(--sys);letter-spacing:-.01em;color:#1A2035;text-decoration:none;transition:background-color .15s,border-color .15s}
+.nv-t:hover,.nv-t.on{background:rgba(62,91,216,.06);border-color:rgba(62,91,216,.25);color:var(--ariya-action)}
+.nv-t:focus-visible{outline:2px solid var(--ariya-action);outline-offset:1px}
+.nv-0{margin:16px 4px 4px;font:400 14px/1.4 var(--sys);color:#6B7083}
+.nv-sol .nv-f{margin:12px -20px 0;padding:4px 24px}
+@media (max-width:920px){
+.nv-sol .nv-p{width:auto;padding:4px 0 12px}
+.nv-9{grid-template-columns:repeat(2,minmax(0,1fr))}
+.nv-t{min-height:48px;font-size:15px}
+.nv-sol .nv-f{margin:4px 0 0;padding:0 2px}
+}
+@media (prefers-reduced-motion:reduce){.nv-t{transition:none}}
