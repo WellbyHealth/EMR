@@ -67,46 +67,57 @@ export function Shell({ children }: { children: React.ReactNode }) {
     return () => window.removeEventListener("keydown", onKey);
   }, [setAskOpen, router]);
 
-  // Grouped like a practice is run: Today on its own, then care, communication, revenue and the business.
-  // Each group is labeled in the sidebar; the collapsed rail separates them with a hairline.
-  // Setup and demo tools live in the workspace menu at the top, not beside daily work.
+  // Seven places to go (Dec 18 simplify plan). Each one is a section; the screens inside it are tabs along the top of
+  // the page, so nothing was removed, it just sits one level down. Badges only where a person has work waiting today.
   // Surgical practices (a surgery center, a surgeon group) leave out the clinic-only screens: care management and the dispensary.
   const surgical = !!(data.asc || data.payouts);
-  type NavItem = { href: string; label: string; icon: string; badge?: number; group?: string };
-  const sections: { label?: string; items: NavItem[] }[] = [
-    { items: [{ href: "/", label: "Today", icon: "today" }] },
-    { label: "Care", items: [
-      { href: "/patients", label: cfg.kind === "vet" ? "Patients and owners" : cfg.patientWord === "client" ? "Clients" : "Patients", icon: "patients" },
-      { href: "/schedule", label: "Schedule", icon: "schedule" },
-      ...(data.asc ? [{ href: "/surgery", label: "Surgery", icon: "joint", badge: data.asc.cases.filter((c) => c.claim === "waiting" && !c.opNote?.signedAt && (c.stage === "pacu" || c.stage === "discharged")).length || undefined }] : []),
-      { href: "/results", label: "Results", icon: "lab", badge: ((data.labs ?? []).filter((l) => l.status === "resulted").length + (data.imaging ?? []).filter((x) => x.status === "resulted").length) || undefined },
+  type NavItem = { href: string; label: string; icon: string; badge?: number };
+  type Section = NavItem & { tabs: NavItem[] };
+  const resulted = (data.labs ?? []).filter((l) => l.status === "resulted").length + (data.imaging ?? []).filter((x) => x.status === "resulted").length;
+  const newFaxes = (data.faxes ?? []).filter((f) => f.status === "new").length;
+  const blocked = (data.eligibility ?? []).filter((c) => eligState(c) === "blocked").length;
+  const notesToSign = data.asc ? data.asc.cases.filter((c) => c.claim === "waiting" && !c.opNote?.signedAt && (c.stage === "pacu" || c.stage === "discharged")).length : 0;
+  const idrDue = (data.idr?.disputes ?? []).filter((d) => { const st = stageOf(d); return st === "file" || st === "offers"; }).length;
+  const gaps = (data.idr?.gaps ?? []).filter((g) => g.status === "open").length;
+  const patientsLabel = cfg.kind === "vet" ? "Patients and owners" : cfg.patientWord === "client" ? "Clients" : "Patients";
+  const sec = (head: NavItem, tabs: NavItem[]): Section => ({ ...head, tabs });
+  const sections: Section[] = [
+    sec({ href: "/", label: "Today", icon: "today" }, []),
+    data.asc
+      ? sec({ href: "/surgery", label: "Cases", icon: "joint", badge: notesToSign || undefined }, [{ href: "/surgery", label: "Cases", icon: "joint" }, { href: "/schedule", label: "Calendar", icon: "schedule" }])
+      : sec({ href: "/schedule", label: "Schedule", icon: "schedule" }, []),
+    sec({ href: "/patients", label: patientsLabel, icon: "patients" }, [
+      { href: "/patients", label: patientsLabel, icon: "patients" },
       ...(cfg.kind === "vet" || surgical ? [] : [{ href: "/care", label: "Care management", icon: "heart" }]),
       ...(surgical ? [] : [{ href: "/pharmacy", label: cfg.kind === "vet" ? "Pharmacy and store" : "Prescriptions", icon: "pharmacy" }]),
-    ] },
-    { label: "Communication", items: [
-      { href: "/inbox", label: "Inbox", icon: "inbox", badge: unread },
-      { href: "/referrals", label: "Referrals and faxes", icon: "fax", badge: (data.faxes ?? []).filter((f) => f.status === "new").length || undefined },
-      { href: "/crm", label: "Growth", icon: "crm" },
-    ] },
-    { label: "Revenue", items: [
-      { href: "/rcm", label: isRcm ? "Billing" : "Payments", icon: "rcm", badge: isRcm ? denied : undefined },
-      ...(isRcm ? [{ href: "/eligibility", label: "Eligibility", icon: "shield", badge: (data.eligibility ?? []).filter((c) => eligState(c) === "blocked").length || undefined }] : []),
+    ]),
+    sec({ href: "/inbox", label: "Inbox", icon: "inbox", badge: (unread + resulted + newFaxes) || undefined }, [
+      { href: "/inbox", label: "Messages", icon: "inbox", badge: unread || undefined },
+      { href: "/results", label: "Results", icon: "lab", badge: resulted || undefined },
+      { href: "/referrals", label: "Referrals and faxes", icon: "fax", badge: newFaxes || undefined },
+    ]),
+    sec({ href: "/rcm", label: "Revenue", icon: "rcm", badge: isRcm ? (denied + blocked + idrDue) || undefined : undefined }, [
+      { href: "/rcm", label: isRcm ? "Claims" : "Payments", icon: "rcm", badge: isRcm ? denied || undefined : undefined },
+      ...(isRcm ? [{ href: "/eligibility", label: "Eligibility", icon: "shield", badge: blocked || undefined }] : []),
       ...(data.payouts ? [
-        { href: "/idr", label: "IDR", icon: "flag", badge: (data.idr?.disputes ?? []).filter((d) => { const st = stageOf(d); return st === "file" || st === "offers"; }).length || undefined },
-        { href: "/optimize", label: "Coding and charges", icon: "claim", badge: (data.idr?.gaps ?? []).filter((g) => g.status === "open").length || undefined },
+        { href: "/optimize", label: "Coding and charges", icon: "claim", badge: gaps || undefined },
+        { href: "/idr", label: "IDR", icon: "flag", badge: idrDue || undefined },
       ] : []),
-    ] },
-    { label: "Business", items: [
-      { href: "/finance", label: "Finance", icon: "finance", badge: approve },
-      ...(data.payouts ? [{ href: "/payouts", label: "Physician payouts", icon: "dollar", badge: data.payouts.periods.some((p) => p.status === "review") ? 1 : undefined }] : []),
+    ]),
+    sec({ href: "/owner", label: "Business", icon: "owner" }, [
       { href: "/owner", label: "Owner view", icon: "owner" },
+      { href: "/finance", label: "Finance", icon: "finance", badge: approve || undefined },
+      ...(data.payouts ? [{ href: "/payouts", label: "Physician payouts", icon: "dollar", badge: data.payouts.periods.some((p) => p.status === "review") ? 1 : undefined }] : []),
       { href: "/inventory", label: "Inventory", icon: "box" },
+      { href: "/crm", label: "Growth", icon: "crm" },
       { href: "/team", label: "Team", icon: "team" },
-    ] },
+    ]),
   ];
-  const nav: NavItem[] = sections.flatMap((s) => s.items.map((n, i) => (i === 0 && s.label ? { ...n, group: s.label } : n)));
+  const nav: NavItem[] = sections;
+  const tabMatch = (href: string) => (href === "/" ? path === "/" : path === href || path.startsWith(href + "/"));
+  const current = sections.find((s) => s.tabs.some((t) => tabMatch(t.href))) ?? sections.find((s) => tabMatch(s.href));
   // The phone tab bar keeps the four screens used all day; everything else is under More.
-  const TABS = ["/", "/inbox", "/schedule", "/patients"];
+  const TABS = ["/", "/inbox", data.asc ? "/surgery" : "/schedule", "/patients"];
   const tabs = TABS.map((h) => nav.find((n) => n.href === h)!);
   const more = nav.filter((n) => !TABS.includes(n.href));
   const setup = [
@@ -130,7 +141,6 @@ export function Shell({ children }: { children: React.ReactNode }) {
   }, [ws]);
   useEffect(() => { setWs(false); }, [path]);
 
-  const on = (href: string) => (href === "/" ? path === "/" : path.startsWith(href));
   // The patient app and onboarding are full-screen experiences without the staff navigation.
   const bare = /^\/(portal|video\/|signin|signup|onboarding|book|tracker|pay\/|intake\/|msg\/|p\/|c\/)/.test(path);
 
@@ -179,9 +189,8 @@ export function Shell({ children }: { children: React.ReactNode }) {
         </div>
         <nav className="nav" aria-label="Modules">
           {nav.map((n) => (
-            <div key={n.href} className={n.group ? "grp" : undefined}>
-              {n.group && <h5>{n.group}</h5>}
-              <Link href={n.href} className={on(n.href) ? "on" : ""} title={n.label} aria-label={n.badge ? `${n.label}, ${n.badge} need attention` : n.label} aria-current={on(n.href) ? "page" : undefined} onClick={() => setMenu(false)}>
+            <div key={n.href}>
+              <Link href={n.href} className={current?.href === n.href ? "on" : ""} title={n.label} aria-label={n.badge ? `${n.label}, ${n.badge} need attention` : n.label} aria-current={current?.href === n.href ? "page" : undefined} onClick={() => setMenu(false)}>
                 <Icon name={n.icon} />
                 <span className="lbl">{n.label}</span>
                 {!!n.badge && <span className="badge" aria-hidden="true">{n.badge}</span>}
@@ -217,11 +226,22 @@ export function Shell({ children }: { children: React.ReactNode }) {
           </button>
           <ClinicianAvatar name={data.providers[0].name} color={data.providers[0].color} />
         </header>
-        <main id="main" tabIndex={-1}>{children}</main>
+        <main id="main" tabIndex={-1}>
+          {current && current.tabs.length > 1 && (
+            <nav className="subnav" aria-label={current.label}>
+              {current.tabs.map((t) => (
+                <Link key={t.href} href={t.href} className={tabMatch(t.href) ? "on" : ""} aria-current={tabMatch(t.href) ? "page" : undefined}>
+                  {t.label}{!!t.badge && <span className="badge" aria-hidden="true">{t.badge}</span>}
+                </Link>
+              ))}
+            </nav>
+          )}
+          {children}
+        </main>
       </div>
       <nav className="tabbar" aria-label="Main">
         {tabs.map((n) => (
-          <Link key={n.href} href={n.href} className={on(n.href) ? "on" : ""} aria-current={on(n.href) ? "page" : undefined}>
+          <Link key={n.href} href={n.href} className={current?.href === n.href ? "on" : ""} aria-current={current?.href === n.href ? "page" : undefined}>
             <span className="ti"><Icon name={n.icon} />{!!n.badge && <span className="badge">{n.badge}</span>}</span>
             <span>{n.href === "/patients" ? (cfg.kind === "vet" ? "Patients" : n.label) : n.label}</span>
           </Link>

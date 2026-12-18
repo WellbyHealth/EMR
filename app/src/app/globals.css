@@ -1992,3 +1992,14 @@ pre.edi { max-height: 180px; overflow: auto; font-size: 12px; background: var(--
 .int-icons{display:flex;flex:none;width:64px;justify-content:center}
 .int-icon{width:22px;height:22px;border-radius:6px;box-shadow:0 0 0 1px var(--line, rgba(0,0,0,.08));background:#fff}
 .int-icon+.int-icon{margin-left:-6px}
+
+/* Dec 18 simplify plan: the screens inside a section are tabs along the top of the page. */
+.subnav { display: flex; gap: 4px; max-width: 1600px; width: 100%; margin: 0 auto; padding: 14px 24px 0; border-bottom: 1px solid var(--line); overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch }
+.subnav::-webkit-scrollbar { display: none }
+.subnav a { flex: none; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 12px; margin-bottom: -1px; border-bottom: 2px solid transparent; color: var(--ink2); font-size: var(--fs-base); font-weight: 500; text-decoration: none; white-space: nowrap }
+.subnav a:hover { color: var(--ink) }
+.subnav a.on { color: var(--ink); border-bottom-color: var(--ink); font-weight: 600 }
+.subnav .badge { position: static; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 999px; font-size: 11px; line-height: 18px; text-align: center }
+@media (max-width: 1023px) { .subnav { padding: 10px 22px 0 } }
+@media (max-width: 719px) { .subnav { padding: 8px 14px 0 } }
+.brief-t { font-size: var(--fs-lg); font-weight: 600; margin: 0 }

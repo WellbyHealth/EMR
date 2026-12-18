@@ -70,10 +70,9 @@ export default function Finance() {
         <ConnectBank status={plaid} />
         <button className="btn peri" onClick={() => ask("Give me a cash summary: balances, the next payroll, bills due in the next two weeks, and anything unusual in card spending.")}>Cash summary</button>
       </PageHead>
-      <div className="grid g4">
+      <div className="grid g3">
         <Kpi label="Cash on hand" value={money(cash)} delta={`${data.accounts.length} accounts${viaPlaid ? `, ${viaPlaid} live from Plaid` : ""}`} trend={trendTo("cash", cash, cash * 0.06, 8, 0, 1)} />
         <Kpi label="Next payroll" value={nextPay ? money(nextPay.gross + nextPay.employerTaxes + nextPay.benefits) : "None scheduled"} delta={nextPay ? `${date(nextPay.checkDate)} · ${finProvider(nextPay.provider).name}` : "Connect payroll below"} />
-        <Kpi label="Revenue, 30 days" value={money(revenue30)} delta="From Payments and RCM" up trend={trendTo("rev30", revenue30, revenue30 * 0.07, 8, 0, 0.9)} bars />
         <Kpi label="Net, 30 days" value={money(revenue30 - expenses30)} delta={`${margin.toFixed(1)}% margin after payroll and cards`} up={revenue30 > expenses30} trend={trendTo("net30", revenue30 - expenses30, Math.abs(revenue30 - expenses30) * 0.1, 8, 0, 0.9)} trendTone="ok" />
       </div>
 
