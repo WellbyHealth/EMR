@@ -199,18 +199,6 @@ def page_faq(brand, price):
             (f"Is {brand} SOC 2 or HITRUST certified?",
              f"Not yet. {brand} is HIPAA compliant but doesn't hold third-party certifications such as SOC 2 or HITRUST today. HIPAA itself has no official certification."),
         ],
-        "/integrations": [
-            (f"What does {brand} integrate with today?",
-             f"Stripe is connected for card payments. The scribe, patient links, online and AI booking, Zocdoc bookings, supplement dispensary, payment links, reviews and bill pay are built into {brand} rather than integrated."),
-            (f"Does {brand} connect to Quest, Labcorp or a clearinghouse?",
-             "Not yet. Lab orders and results with Quest and Labcorp, and clearinghouse connectivity for claims, eligibility and remittances, are planned and not available today."),
-            (f"Does {brand} support Surescripts and EPCS?",
-             f"Not yet. The Surescripts network and electronic prescribing of controlled substances (EPCS) are on the roadmap and not available today."),
-            (f"Does {brand} sync with QuickBooks or Xero?",
-             "Not yet. Journal entries and sync with QuickBooks and Xero are planned."),
-            (f"Does {brand} connect to payroll and business cards?",
-             f"{brand} doesn't run payroll yet. Its Finance module reads payroll runs from Gusto and card transactions from Ramp, Brex, American Express and bank-issued business cards (through Plaid), so the P&L includes payroll and card spend. These connections are in testing. ADP, Rippling and Paychex are planned."),
-        ],
         "/documentation-standards": [
             (f"Which documentation guidelines does {brand} follow?",
              f"{brand}'s chart is built to follow the Guidelines for Effective Use of the EMR hosted by the AAMC, and the CMS guide to medical record documentation (MLN909160). The page lists each guideline as built, partly built or not yet."),
