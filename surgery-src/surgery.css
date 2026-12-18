@@ -373,3 +373,9 @@
 .pt-pinned.pt-mob .xh .xh-w{min-height:80px;max-height:220px}
 .pt-pinned.pt-mob .xh .xh-c b{font-size:16px}
 .pt-pinned.pt-mob .xh .xh-c span{font-size:13px}
+
+/* Dec 18, Yaniv: "these graphics should use the entire width of the page". The hero wave and the EMR loop break out of the
+   text column to the full window width; the loop also grows taller so its petals stay round. */
+.xh .xh-w,.pt-pinned .xh .xh-w{width:100vw;max-width:none;margin-left:calc(50% - 50vw);margin-right:0}
+.xr{width:100vw;max-width:none;margin-left:calc(50% - 50vw);height:clamp(340px,min(40vw,68vh),640px)}
+@media (max-width:700px){.xr{height:min(460px,118vw)}}

@@ -80,7 +80,8 @@
   if(lp){
     var M=innerWidth<700?3600:7000,Q=[],R0=0,cx=0,cy=0,fig=lp.parentNode;
     // the loop's radii: as wide as the box allows but never more than about twice as wide as tall, so the petals stay round
-    function geo(W,H){var ry=H*.36,rx=Math.min(W*.42,ry*1.9);return [rx/.7071,ry/.7071];}
+    function geo(W,H){var ry=H*.36,rx=Math.min(W*.4,ry*2.4);  // Dec 18: the figure spans the window, so the loop may run wider
+    return [rx/.7071,ry/.7071];}
     // each label sits inside its own petal, so nothing can run off the edge on a narrow screen
     function place(W,H){var g=geo(W,H),k=.62*.7071,sp=[['.xr-f',-1,-1],['.xr-v',1,-1],['.xr-s',1,1],['.xr-b',-1,1]];
       sp.forEach(function(a){var el=fig.querySelector(a[0]);if(el){el.style.left=(W/2+a[1]*k*g[0])+'px';el.style.top=(H/2+a[2]*k*g[1])+'px';}});}
