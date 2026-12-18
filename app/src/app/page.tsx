@@ -9,7 +9,7 @@ import { ago, dayKey, isToday, money, time } from "@/lib/format";
 import { Avatar, EmptyState, Kpi, StatusPill } from "@/components/ui";
 import type { Appointment } from "@/lib/types";
 import { Icon } from "@/components/Icon";
-import { TH, TIco, moduleTone } from "@/components/Tone";
+import { TH, TIco } from "@/components/Tone";
 import { trendTo } from "@/components/charts";
 import { SurgeryToday } from "@/components/Surgery";
 import { BriefingCard } from "@/components/BriefingCard";
@@ -112,8 +112,8 @@ export default function Today() {
 
       <div className="grid g3 today-kpis">
         <Kpi tone="ok" icon="dollar" label="Collected today" value={money(collectedToday)} delta={`${money(sumSince(7))} last 7 days`} trend={dayTotals} bars />
-        <Kpi tone="info" icon="today" label="Booked by AI agents" value={String(agentBooked)} delta="Voice, chat, and partner AI, ±14 days" up trend={trendTo("agents", agentBooked, agentBooked * 0.25, 8, 0, 0.9)} />
-        <Kpi tone="note" icon="mic" label="Notes drafted by AI scribe" value={String(aiNotes)} delta={`~${Math.round(aiNotes * 11 / 60)} provider hours saved`} up trend={trendTo("scribe", aiNotes, Math.max(2, aiNotes * 0.3), 8, 0, 0.9)} bars />
+        <Kpi tone="info" icon="today" label="Booked by Anna" value={String(agentBooked)} delta="Voice, chat, and partner AI, ±14 days" up trend={trendTo("agents", agentBooked, agentBooked * 0.25, 8, 0, 0.9)} />
+        <Kpi tone="note" icon="mic" label="Notes Anna drafted" value={String(aiNotes)} delta={`~${Math.round(aiNotes * 11 / 60)} provider hours saved`} up trend={trendTo("scribe", aiNotes, Math.max(2, aiNotes * 0.3), 8, 0, 0.9)} bars />
       </div>
 
       <div className="split today-main">
@@ -151,18 +151,13 @@ export default function Today() {
         </div>
 
         <div className="stack s16">
-          <div className="card">
-            <div className="ch" style={{ marginBottom: 12 }}><span className="row" style={{ gap: 10 }}><TH as="h2" tone="note" icon="layers">What Arrow did for you</TH></span><span className="ai-tag">Automated</span></div>
+          <div className="card anna-today">
+            <div className="ch" style={{ marginBottom: 12 }}><span className="row" style={{ gap: 10 }}><TH as="h2" tone="note" icon="spark">Anna today</TH></span><span className="pill ok anna-on"><span className="live-dot" aria-hidden="true" /> On duty</span></div>
             <div className="list">
-              {data.activity.slice(0, 6).map((a, i) => (
-                <div key={i} className="row top">
-                  {(() => { const m = moduleTone(a.module); return <TIco tone={m.tone} icon={m.icon} size={12} />; })()}
-                  <div className="grow">
-                    <div className="small">{a.text}</div>
-                    <div className="tiny muted">{a.module} · {ago(a.at)}</div>
-                  </div>
-                </div>
-              ))}
+              <Link href="/anna?tab=receptionist" className="row top anna-row" aria-label={`Receptionist. Booked ${agentBooked} visits by phone, chat and partner AI`}><TIco tone="info" icon="phone" size={12} /><div className="grow"><div className="small b">Receptionist</div><div className="tiny muted">Booked {agentBooked} visits by phone, chat and partner AI</div></div><Icon name="chevron" size={14} /></Link>
+              <Link href="/anna?tab=scribe" className="row top anna-row" aria-label={`${specialty === "surgery-center" || specialty === "spine-ortho" ? "Orthopedic scribe" : "Scribe"}. Drafted ${aiNotes} notes for you to check and sign`}><TIco tone="note" icon="mic" size={12} /><div className="grow"><div className="small b">{specialty === "surgery-center" || specialty === "spine-ortho" ? "Orthopedic scribe" : "Scribe"}</div><div className="tiny muted">Drafted {aiNotes} notes for you to check and sign</div></div><Icon name="chevron" size={14} /></Link>
+              <Link href="/anna?tab=dictation" className="row top anna-row" aria-label="Dictation"><TIco tone="lab" icon="mic" size={12} /><div className="grow"><div className="small b">Dictation</div><div className="tiny muted">{data.asc ? "Op notes drafted from each case, ready to sign" : "Dictate a note and get it back with codes"}</div></div><Icon name="chevron" size={14} /></Link>
+              <Link href="/anna?tab=billing" className="row top anna-row" aria-label="Billing agent"><TIco tone="bill" icon="claim" size={12} /><div className="grow"><div className="small b">Billing agent</div><div className="tiny muted">{data.claims.filter((c) => c.aiNote && c.status !== "paid").length} claims with a fix or request drafted</div></div><Icon name="chevron" size={14} /></Link>
             </div>
           </div>
         </div>

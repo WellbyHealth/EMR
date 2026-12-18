@@ -71,7 +71,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
   // the page, so nothing was removed, it just sits one level down. Badges only where a person has work waiting today.
   // Surgical practices (a surgery center, a surgeon group) leave out the clinic-only screens: care management and the dispensary.
   const surgical = !!(data.asc || data.payouts);
-  type NavItem = { href: string; label: string; icon: string; badge?: number };
+  type NavItem = { href: string; label: string; icon: string; badge?: number; live?: boolean };
   type Section = NavItem & { tabs: NavItem[] };
   const resulted = (data.labs ?? []).filter((l) => l.status === "resulted").length + (data.imaging ?? []).filter((x) => x.status === "resulted").length;
   const newFaxes = (data.faxes ?? []).filter((f) => f.status === "new").length;
@@ -96,6 +96,8 @@ export function Shell({ children }: { children: React.ReactNode }) {
       { href: "/results", label: "Results", icon: "lab", badge: resulted || undefined },
       { href: "/referrals", label: "Referrals and faxes", icon: "fax", badge: newFaxes || undefined },
     ]),
+    // Anna (voice receptionist, scribe, dictation and billing agent) gets her own place, with a dot while she is on duty.
+    sec({ href: "/anna", label: "Anna", icon: "spark", live: true }, []),
     sec({ href: "/rcm", label: "Revenue", icon: "rcm", badge: isRcm ? (denied + blocked + idrDue) || undefined : undefined }, [
       { href: "/rcm", label: isRcm ? "Claims" : "Payments", icon: "rcm", badge: isRcm ? denied || undefined : undefined },
       ...(isRcm ? [{ href: "/eligibility", label: "Eligibility", icon: "shield", badge: blocked || undefined }] : []),
@@ -194,6 +196,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
                 <Icon name={n.icon} />
                 <span className="lbl">{n.label}</span>
                 {!!n.badge && <span className="badge" aria-hidden="true">{n.badge}</span>}
+                {n.live && <span className="live-dot" title="On duty" aria-hidden="true" />}
               </Link>
             </div>
           ))}
