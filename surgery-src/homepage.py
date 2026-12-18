@@ -31,7 +31,7 @@ HERO_FOR = "The AI operating system for surgical practices and surgery centers"
 # Dec 17, Yaniv liked Mira's calm hero ("how about this as the hero?"): one line, a particle wave, and the products on a
 # progress line. Ours: three braided strands in Arrow's blues (one per group), and the scroll-into-the-film window below.
 HERO_H1 = "Arrow runs your practice from the first call to the paid claim"
-HERO_EYEBROW = "The AI operating system for orthopedic practices"
+HERO_EYEBROW = "The AI operating system for surgery"  # Dec 18, Yaniv: "no need just say for surgery"
 HERO_COLS = [("Admin", "Arrow answers every call and books the visit.", "#call"),
              ("Operations", "Arrow reads intake and faxes and gets each case ready.", "#coordination"),
              ("Scribe", "Arrow drafts the note while you talk with the patient.", "#scribe"),
