@@ -150,3 +150,10 @@
 @keyframes la-pulse { 50% { transform: scale(1.35); opacity: .6 } }
 @media (max-width: 860px) { .la-body { grid-template-columns: 1fr } .la-did { border-left: 0; padding-left: 0; border-top: 1px solid var(--line); padding-top: 14px } }
 @media (prefers-reduced-motion: reduce) { .la-orb.listen, .la-orb.talk { animation: none } }
+
+/* Code check on the visit page (CodeCheckPanel) */
+.cc-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.cc-list li { display: grid; gap: 2px; padding: 8px 10px; border-radius: 10px; border-left: 3px solid var(--ariya-line, #d0d5dd); background: rgba(127,127,127,.06); }
+.cc-list li.cc-error { border-left-color: var(--ariya-bad, #d0443e); }
+.cc-list li.cc-warn { border-left-color: var(--ariya-warn, #c98a12); }
+.cc-list li.cc-info { border-left-color: var(--ariya-blue, #3e5bd8); }

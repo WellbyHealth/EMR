@@ -38,7 +38,7 @@ export function dobFor(p: Patient) {
   return new Date(year, month, day).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" });
 }
 
-const isProcedure = (a: Appointment, d: PracticeData) => {
+export const isProcedure = (a: Appointment, d: PracticeData) => {
   const vt = d.visitTypes.find((v) => v.name === a.type);
   return !!vt && (vt.minutes >= 60 || /surgery|replacement|fusion|arthroscopy|repair|decompression|ectomy|plasty|otomy|acdf/i.test(vt.name)) && !/consult|follow|post-op|check/i.test(vt.name);
 };

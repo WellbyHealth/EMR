@@ -27,6 +27,11 @@ const csp = [
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
+  // The CMS coding reference is read from disk by these routes (src/lib/coding-data.ts).
+  outputFileTracingIncludes: {
+    "/api/coding/check": ["./src/data/coding/**/*"],
+    "/api/ai": ["./src/data/coding/**/*"],
+  },
   // This is required to support PostHog trailing slash API requests
   skipTrailingSlashRedirect: true,
   async rewrites() {

@@ -28,6 +28,8 @@ import type { ProblemStatus } from "@/lib/chart";
 import { ReviewDrawer } from "@/components/ReviewDrawer";
 import { PayerMark } from "@/components/PayerMark";
 import { optionsFor, scrubDx } from "@/lib/specificity";
+import CodeCheckPanel from "@/components/CodeCheckPanel";
+import { isProcedure } from "@/lib/live-anna";
 import { BrandIcon, BrandName } from "@/components/BrandIcon";
 import { useLiveTranscript } from "@/lib/use-live-transcript";
 
@@ -167,6 +169,15 @@ export default function Visit({ params }: { params: Promise<{ id: string }> }) {
   const dxIssues = data.kind === "insurance" && note ? scrubDx(dx, noteText) : [];
   const chargeList = note ? deriveCharges(data.kind, note, transcript, vt.codes) : [];
   const keptCharges = chargeList.filter((c) => !chargeOff.includes(c.key));
+  // Orthopedic and spine: check the claim against CMS 2027 files (ICD-10-CM, unit limits, fee schedule) before signing.
+  const orthoCheck = data.kind === "insurance" && (specialty === "spine-ortho" || specialty === "surgery-center") && !!note;
+  const claimCodes = note ? (note.codes.some((c) => /^\d{5}/.test(c)) ? note.codes : [...note.codes, ...vt.codes.filter((c) => /^\d{5}/.test(c))]) : [];
+  const priorSurgery = (() => {
+    if (!orthoCheck) return undefined;
+    const prior = data.appointments.filter((a) => a.patientId === appt.patientId && a.id !== appt.id && a.start < appt.start && isProcedure(a, data)).sort((a, b) => b.start.localeCompare(a.start))[0];
+    const code = prior && data.visitTypes.find((v) => v.name === prior.type)?.codes.find((c) => /^\d{5}$/.test(c));
+    return prior && code ? { code, date: prior.start.slice(0, 10) } : undefined;
+  })();
   const riskOrders = risk.filter((r) => riskOk[r.key]).flatMap((r) => r.suggest);
   const allOrders = Array.from(new Set([...labPick, ...riskOrders]));
   const emptySec = note?.sections.filter((s) => !s.body.trim()).map((s) => s.title) ?? [];
@@ -366,6 +377,8 @@ export default function Visit({ params }: { params: Promise<{ id: string }> }) {
   const setSecBody = (i: number, body: string) => { if (!note) return; setEdited(true); setNote({ ...note, sections: note.sections.map((x, j) => (j === i ? { ...x, body } : x)) }); };
   const fixWords = () => { if (!note) return; setEdited(true); setNote({ ...note, sections: note.sections.map((x) => ({ ...x, body: neutralize(x.body) })) }); setBase((b) => b && { ...b, sections: b.sections.map((x) => ({ ...x, body: neutralize(x.body) })) }); toast("Wording updated"); };
   const swapCode = (from: string, to: string) => note && setNote({ ...note, codes: note.codes.map((x) => (x === from ? to : x)) });
+  /** Swap by base code, keeping nothing of the old line (a code check names "99213" even when the line is "99213-25"). */
+  const swapBase = (from: string, to: string) => note && setNote({ ...note, codes: note.codes.map((x) => (x.trim().toUpperCase().split(/[-\s]/)[0] === from ? to : x)) });
   const dropCode = (c: string) => note && setNote({ ...note, codes: note.codes.filter((x) => x !== c) });
   const history = p.notes.filter((n) => n.apptId !== appt.id).filter((n) => !hq.trim() || [n.visitType, ...n.sections.map((s) => s.body), data.providers.find((x) => x.id === n.providerId)?.name ?? ""].join(" ").toLowerCase().includes(hq.toLowerCase()));
   const upcoming = data.appointments.filter((a) => a.patientId === p.id && a.id !== appt.id && new Date(a.start).getTime() > Date.now() && a.status === "scheduled").length;
@@ -655,6 +668,7 @@ export default function Visit({ params }: { params: Promise<{ id: string }> }) {
                       <div className="row sb"><span>{appt.type}</span><b>{money(vt.price)}</b></div>
                       {data.kind === "insurance" ? <div className="row sb"><span>Copay</span><span>{appt.copay ? `${money(appt.copay)} paid at check-in` : "Not collected"}</span></div> : p.membership ? <div className="row sb"><span>Membership credit</span><span>−{money(vt.price)}</span></div> : <div className="row sb"><span>Card on file</span><span>Charged on signing</span></div>}
                     </div>
+                    {orthoCheck && <CodeCheckPanel codes={claimCodes} setting={isProcedure(appt, data) ? "asc" : "office"} dos={appt.start.slice(0, 10)} priorSurgery={priorSurgery} locked={locked} onSwap={swapBase} />}
                     {(allOrders.length > 0 || rx) && <><h4 className="th" style={{ marginTop: 8 }}><TIco tone="info" icon="send" size={12} /> Goes out on signing</h4><ul className="small plain-list">{rx && <li>{rx.drug} to {isVet ? "in-house pharmacy" : "CVS #4410"}</li>}{allOrders.map((o) => <li key={o}>{o}</li>)}</ul></>}
                   </div>
                   <div className="stack">

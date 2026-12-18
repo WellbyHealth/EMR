@@ -25,6 +25,15 @@ Switch practice type (primary care, dermatology, med spa, functional medicine, v
 
 Override the model with `ARIYA_MODEL`, or force demo mode with `ARIYA_AI=off`.
 
+## Coding data (CMS)
+Orthopedic and spine visits and cases get a code check on the visit page (Plan and billing) and in the scribe's prompt, built from CMS's public files:
+- ICD-10-CM FY2027 (diagnosis codes M, S12-S99, T84, Z47, Z96.6, G56-G57 and related), HCPCS Level II January 2027 (orthotics, casts, ASC implants, injectable drugs).
+- NCCI medically unlikely edits and procedure-to-procedure edits, Q1 2027 (practitioner), Medicare physician fee schedule RVU27A (January 2027) and ASC Addendum AA (October 2026).
+
+The check flags header codes, missing 7th characters, unspecified side, side mismatch with the procedure, unit limits, NCCI bundling, modifier 50/RT/LT/25/57/80 rules, add-on codes without a primary and E/M visits inside a global period, and prices the lines on the Medicare fee schedule (national, multiple-procedure and bilateral rules) and the ASC rate. Code: `src/lib/coding.ts`, `src/lib/coding-data.ts`, `src/app/api/coding/check/route.ts`, `src/components/CodeCheckPanel.tsx`.
+
+To refresh it each quarter, download the files from www.cms.gov (the NCCI edits and ASC addenda need the AMA license click-through), unzip them into one folder and run `node scripts/coding/build.mjs <folder>`. It writes `src/data/coding/ortho.json.gz`. CPT descriptions are AMA copyright, so the data keeps CPT numbers and CMS's payment fields only, and the plain-language labels in `CPT_LABEL` are our own wording. Selling CPT-based features needs an AMA CPT license.
+
 ## Voice (ElevenLabs)
 - **Talk to Anna live** (Schedule, Booking agents tab): a real voice call with Anna from the browser, run by the ElevenLabs agent "Anna – Arrow demo" (voice DeeDee). Anna gets the practice, the sample patients (with procedures, medications and balances) and the open times as dynamic variables, and her client tools book visits, send post-op red flags to nursing and take messages on the same record. Code: `src/lib/live-anna.ts`, `src/components/LiveAnna.tsx`. The agent only accepts calls from demo.runonarrow.com, app.runonarrow.com, runonarrow.com and localhost (ElevenLabs agent settings, allowlist); add a preview host there to test a preview. Override the agent with `NEXT_PUBLIC_ELEVENLABS_AGENT_ID`.
 - **Live scribe and dictation** (`/visit/[id]`, Live and Dictate): the microphone streams to ElevenLabs realtime Scribe when `ELEVENLABS_API_KEY` is set (the server hands the browser a single-use token from `/api/voice/scribe-token`; optional `ELEVENLABS_SCRIBE_MODEL`, default `scribe_v2_realtime`). Without the key it uses the browser's own speech recognition. The note is written by the scribe mode of `/api/ai`, which adds orthopedic and spine coding rules (laterality, 7th characters, spinal level, modifiers 25/57/24/RT/LT, global period, injection and J-codes) for surgical practices.
