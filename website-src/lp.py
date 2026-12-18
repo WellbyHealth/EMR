@@ -532,7 +532,10 @@ def home(pgrid, mess_html, n_spec, faq_html="", stack_html="", calc_html=""):
     h1, _ = hp.HZ_HEAD
     sub = ("Arrow answers your phones, drafts your notes and sends your claims from one patient record, so your team "
            "stops typing the same visit into five systems.")
-    return (home2.hero(h1, sub, hp.HZ_FOR) + home2.layers() + calls(pick=HOME_PICK, lang=True, one=True)
+    # Dec 18 (later), Yaniv: "make it a smaller window that zooms in like before with the phone too". The hero is the
+    # pinned scroll tour again (hp.platform_hero): a smaller window under the headline zooms in as you scroll and steps
+    # through EMR, RCM and CRM, with the iPhone beside it. Book a demo stays the one button.
+    return (hp.platform_hero(with_phone=True, sub=sub, see_pricing=False) + home2.layers() + calls(pick=HOME_PICK, lang=True, one=True)
             + home2.platform_list(features.COUNT) + home2.practices_list(n_spec) + calc_html
             + (faq(faq_html) if faq_html else "") + hp.founder_band() + close(a="santamonica", quiet_trial=True))
 
