@@ -151,7 +151,7 @@ export function runCheck(d: PracticeData, a: Appointment, now = Date.now(), prob
   if (away < 20 * HOUR) { const m = new Date(t); m.setHours(5, 0, 0, 0); runs.push({ at: at(m.getTime()), text: "Re-checked at 5 AM on the day" }); }
   const highDollar = billed >= 1500;
   const c: EligCheck = {
-    id: `elg-${a.id}`, apptId: a.id, caseId: sc?.id, patientId: p.id, start: a.start, service: sc?.procedure ? `${sc.procedure}${sc.eye ? `, ${sc.eye.toLowerCase()} eye` : ""}` : a.type, cpt, billed,
+    id: `elg-${a.id}`, apptId: a.id, caseId: sc?.id, patientId: p.id, start: a.start, service: sc?.procedure ? `${sc.procedure}${sc.side ? `, ${sc.side.toLowerCase()}` : ""}` : a.type, cpt, billed,
     payer: p.payer, memberId: p.memberId, plan: b.plan, group: isOriginalMedicare(p.payer) ? "" : `GRP-${Math.floor(10000 + r() * 89999)}`,
     coverage: "active", network: isOon(p.payer) ? "out" : "in", planStart: `${new Date(now).getFullYear()}-01-01`,
     copay: b.copay, coinsurance: b.coinsurance, deductible: b.deductible, oop: b.oop,

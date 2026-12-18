@@ -19,7 +19,7 @@ const PLAYBOOK: Record<SpecialtyId, { recall: { service: string; days: number; v
   "med-spa": { recall: { service: "next neurotoxin touch-up", days: 90, visit: 0 }, launch: { service: "microneedling", visit: 3 }, seasonal: { name: "Holiday glow", line: "Holiday appointments are filling up. Book your HydraFacial", visit: 2 } },
   "functional-medicine": { recall: { service: "3-month check-in", days: 90, visit: 1 }, launch: { service: "IV nutrient therapy", visit: 4 }, seasonal: { name: "New year reset", line: "Start the year with a lab review. Book a time", visit: 1 } },
   veterinary: { recall: { service: "yearly wellness exam and vaccines", days: 330, visit: 0 }, launch: { service: "dental cleanings with digital X-rays", visit: 3 }, seasonal: { name: "Flea and tick season", line: "Flea and tick season is here. Book a quick visit for {pet}", visit: 1 } },
-  "surgery-center": { recall: { service: "follow-up visit", days: 180, visit: 2 }, launch: { service: "laser trabeculoplasty (SLT)", visit: 4 }, seasonal: { name: "Use your benefits before year end", line: "If you've met your deductible, now is a good time to schedule. Pick a date", visit: 2 } },
+  "surgery-center": { recall: { service: "follow-up visit", days: 180, visit: 2 }, launch: { service: "outpatient joint replacement", visit: 3 }, seasonal: { name: "Use your benefits before year end", line: "If you've met your deductible, now is a good time to schedule. Pick a date", visit: 2 } },
   "spine-ortho": { recall: { service: "6-month spine check", days: 180, visit: 1 }, launch: { service: "same-week injection visits", visit: 3 }, seasonal: { name: "Use your benefits before year end", line: "If you've met your deductible, now is a good time to schedule. Pick a date", visit: 0 } },
   podiatry: { recall: { service: "routine foot care visit", days: 61, visit: 2 }, launch: { service: "same-day ingrown nail visits", visit: 5 }, seasonal: { name: "Sandal season", line: "Sandal season is almost here. Book a nail and heel check", visit: 2 } },
   dental: { recall: { service: "six-month cleaning and exam", days: 180, visit: 0 }, launch: { service: "clear aligner consults", visit: 6 }, seasonal: { name: "Use your dental benefits before they reset", line: "Your dental benefits reset January 1. Book your visit", visit: 2 } },
@@ -62,7 +62,7 @@ export function inferType(c: Pick<Campaign, "name" | "goal" | "segment">): Campa
   if (/lapsed|win back|ex-member|re-engage|miss/.test(s)) return "winback";
   if (/flu|summer|season|holiday|winter|year end/.test(s)) return "seasonal";
   if (/new service|launch|announce/.test(s)) return "launch";
-  if (/care gap|without|due|annual|recall|recheck|check-in|vaccine|wellness|overdue|one-week|second eye/.test(s)) return "recall";
+  if (/care gap|without|due|annual|recall|recheck|check-in|vaccine|wellness|overdue|one-week|two-week|second eye|second side/.test(s)) return "recall";
   return "custom";
 }
 

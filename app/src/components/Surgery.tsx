@@ -35,7 +35,7 @@ export function SurgeryToday() {
   ];
   return (
     <div className="card">
-      <div className="ch"><TH tone="info" icon="eye" as="h2">Surgery day</TH><Link href="/surgery" className="btn sm">Case board</Link></div>
+      <div className="ch"><TH tone="info" icon="joint" as="h2">Surgery day</TH><Link href="/surgery" className="btn sm">Case board</Link></div>
       <div className="row wrap" style={{ gap: 8 }}>
         {cells.map(([l, n, ic, cls]) => <span key={l} className={`pill ${cls}`}><Icon name={ic} size={12} /> {l}: <b>{n}</b></span>)}
       </div>

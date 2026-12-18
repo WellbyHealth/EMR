@@ -114,7 +114,7 @@ export default function Today() {
         </div>
         <div className="row wrap">
           {next && (caseHref(next)
-            ? <Link className="btn cta" href={caseHref(next)!}><Icon name="eye" /> {next.status === "scheduled" ? "Next case" : "Open case"}: {pt(next.patientId).name.split(" ")[0]}</Link>
+            ? <Link className="btn cta" href={caseHref(next)!}><Icon name="joint" /> {next.status === "scheduled" ? "Next case" : "Open case"}: {pt(next.patientId).name.split(" ")[0]}</Link>
             : <Link className="btn cta" href={`/visit/${next.id}`}><Icon name="mic" /> {next.status === "in-room" ? "Start visit" : "Next visit"}: {pt(next.patientId).name.split(" ")[0]}</Link>)}
           <button className="btn" onClick={() => ask("Give me a quick briefing for today: schedule, anything urgent, and money.")}>Ask Anna</button>
         </div>

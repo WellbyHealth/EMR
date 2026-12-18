@@ -4,7 +4,7 @@ import Link from "next/link";
 import { use, useState } from "react";
 import { useStore } from "@/lib/store";
 import { date, money, time } from "@/lib/format";
-import { APPT_FOR_STAGE, cardFor, caseCost, draftOpNote, facilityClaim, isCataract, missingDocs, nextStage, STAGE_LABEL, STAGES } from "@/lib/asc";
+import { APPT_FOR_STAGE, cardFor, caseCost, draftOpNote, facilityClaim, missingDocs, needsImplant, siteLabel, nextStage, STAGE_LABEL, STAGES } from "@/lib/asc";
 import type { CaseStage, PracticeData, SurgCase } from "@/lib/types";
 import { EmptyState, Modal } from "@/components/ui";
 import { Icon } from "@/components/Icon";
@@ -16,8 +16,8 @@ const NEXT_LABEL: Partial<Record<CaseStage, string>> = { booked: "Check in to pr
 
 /** Home medicines that change what happens in the OR, with what the team should know. */
 const MED_FLAGS: [RegExp, string][] = [
-  [/tamsulosin|alfuzosin|silodosin/i, "Can cause a floppy iris during cataract surgery. Surgeon is told; pupil ring on standby."],
-  [/apixaban|warfarin|clopidogrel|rivaroxaban/i, "Blood thinner. Confirm the surgeon's plan before the block or injection."],
+  [/meloxicam|ibuprofen|naproxen|celecoxib/i, "Anti-inflammatory. Confirm it was stopped 7 days before surgery."],
+  [/apixaban|warfarin|clopidogrel|rivaroxaban/i, "Blood thinner. Confirm the surgeon's plan before a spinal or nerve block."],
   [/metformin|insulin|glipizide/i, "Diabetes medicine. Check a fingerstick glucose in pre-op."],
 ];
 
@@ -49,7 +49,7 @@ export default function CasePage({ params }: { params: Promise<{ id: string }> }
   const vt = data.visitTypes.find((v) => v.name === c.procedure);
   const claim = facilityClaim(c, p, vt?.price ?? 0);
   const miss = missingDocs(c);
-  const cat = isCataract(c.procedure);
+  const cat = needsImplant(c.procedure);
   const signed = !!c.opNote?.signedAt;
   const note = c.opNote?.sections.length ? c.opNote.sections : draftOpNote(c, card);
   const stageIdx = STAGES.indexOf(c.stage);
@@ -72,9 +72,9 @@ export default function CasePage({ params }: { params: Promise<{ id: string }> }
     : c.stage === "pacu" && dcItems.some((k) => !dc[k]) ? "Finish the discharge checklist" : "";
 
   const scan = () => edit((x, d) => {
-    const lens = x.plannedLens!;
+    const lens = x.plannedImplant!;
     const lot = `L25-${String(10000 + Math.floor(Math.random() * 89999))}`;
-    x.implant = { model: lens.model, power: lens.power, lot, serial: String(Math.floor(10000000 + Math.random() * 89999999)), expires: new Date(Date.now() + 500 * 86400000).toISOString(), at: new Date().toISOString() };
+    x.implant = { model: lens.model, size: lens.size, lot, serial: String(Math.floor(10000000 + Math.random() * 89999999)), expires: new Date(Date.now() + 500 * 86400000).toISOString(), at: new Date().toISOString() };
     const stock = d.asc!.implants.find((i) => i.item === lens.model); if (stock) stock.onHand = Math.max(0, stock.onHand - 1);
   });
   const sign = () => {
@@ -107,13 +107,13 @@ export default function CasePage({ params }: { params: Promise<{ id: string }> }
       <div className="card case-head">
         <div className="row sb wrap" style={{ alignItems: "flex-start" }}>
           <div>
-            <h1 className="case-title">{p?.name ?? "Patient"} <span className="muted">· {c.procedure}{c.eye !== "Both" ? `, ${c.eye.toLowerCase()} eye` : ""}</span></h1>
-            <div className="small muted">{date(c.start, { weekday: "short", month: "short", day: "numeric" })} at {time(c.start)} · {c.room} · {surgeon?.name} · {c.anesthesia === "Topical" ? "Topical anesthesia" : `${c.anesthesia}, ${c.anesthetist}`} · Family code <b className="mono">{c.code}</b></div>
+            <h1 className="case-title">{p?.name ?? "Patient"} <span className="muted">· {c.procedure}, {siteLabel(c)}</span></h1>
+            <div className="small muted">{date(c.start, { weekday: "short", month: "short", day: "numeric" })} at {time(c.start)} · {c.room} · {surgeon?.name} · {`${c.anesthesia}, ${c.anesthetist}`} · Family code <b className="mono">{c.code}</b></div>
             <div className="row wrap" style={{ gap: 6, marginTop: 8 }}>
               <StagePill c={c} />
               {p && <span className="pill">{p.age} · {p.sex} · {p.payer}</span>}
               {p?.allergies.length ? <span className="pill alert"><Icon name="alert" size={12} /> Allergy: {p.allergies.join(", ")}</span> : <span className="pill ok"><Icon name="check" size={12} /> No known allergies</span>}
-              {c.firstEyeOn && <span className="pill lab"><Icon name="eye" size={12} /> Second eye, first on {date(c.firstEyeOn)}</span>}
+              {c.firstSideOn && <span className="pill lab"><Icon name="check" size={12} /> Second side, first on {date(c.firstSideOn)}</span>}
             </div>
           </div>
           <div className="row wrap">
@@ -159,15 +159,14 @@ export default function CasePage({ params }: { params: Promise<{ id: string }> }
             <div className="ch"><TH tone="lab" icon="shield" as="h2">In the OR</TH></div>
             <div className="irows">
               <div className="irow"><TIco tone={c.timeOutAt ? "ok" : "warn"} icon="shield" />
-                <span className="grow"><span className="b">Time-out</span><span className="tiny muted" style={{ display: "block" }}>Patient, procedure, {c.eye === "Both" ? "both sides" : `${c.eye.toLowerCase()} eye`} marked, {cat ? "lens model and power, " : ""}allergies, anesthesia ready</span></span>
+                <span className="grow"><span className="b">Time-out</span><span className="tiny muted" style={{ display: "block" }}>Patient, procedure, {siteLabel(c)} marked, {cat ? "implant and size, " : ""}allergies, anesthesia ready</span></span>
                 {c.timeOutAt ? <span className="pill ok"><Icon name="check" size={12} /> {time(c.timeOutAt)}</span> : c.stage === "in-or" ? <button className="btn sm ink" onClick={() => edit((x) => { x.timeOutAt = new Date().toISOString(); })}>Complete time-out</button> : <span className="tiny muted">In the OR</span>}
               </div>
               {cat && <div className="irow"><TIco tone={c.implant ? "ok" : "med"} icon="scan" />
-                <span className="grow"><span className="b">{c.implant ? `${c.implant.model}, ${c.implant.power}` : `Planned: ${c.plannedLens?.model}, ${c.plannedLens?.power}`}</span>
+                <span className="grow"><span className="b">{c.implant ? `${c.implant.model}, ${c.implant.size}` : `Planned: ${c.plannedImplant?.model}, ${c.plannedImplant?.size}`}</span>
                   <span className="tiny muted" style={{ display: "block" }}>{c.implant ? `Lot ${c.implant.lot} · serial ${c.implant.serial} · expires ${date(c.implant.expires, { month: "short", year: "numeric" })}` : "Scan the box in the OR. Lot and serial go to the implant log and the op note."}</span></span>
                 {!c.implant && (c.stage === "in-or" ? <button className="btn sm ink" disabled={!c.timeOutAt} onClick={scan}><Icon name="scan" size={14} /> Scan implant</button> : <span className="tiny muted">In the OR</span>)}
               </div>}
-              {c.plannedLens?.premium && <div className="irow"><TIco tone="bill" icon="tag" /><span className="grow"><span className="b">Patient-chosen lens upgrade</span><span className="tiny muted" style={{ display: "block" }}>{money(c.plannedLens.premium)} for the upgrade, collected before surgery. Not billed to insurance.</span></span></div>}
             </div>
             {c.times["in-or"] && (
               <div style={{ marginTop: 12 }}>
@@ -194,7 +193,7 @@ export default function CasePage({ params }: { params: Promise<{ id: string }> }
         <div className="stack s16">
           <div className={`card ${signed ? "" : "ai-edge"}`}>
             <div className="ch"><TH tone="note" icon="note" as="h2">Op note</TH>{signed ? <span className="pill ok"><Icon name="check" size={12} /> Signed {time(c.opNote!.signedAt!)}</span> : <span className="ai-tag">Drafted by Arrow</span>}</div>
-            <p className="tiny muted">{signed ? `Signed by ${c.opNote!.signedBy}.` : `From ${surgeon?.name}'s preference card, filled with this case's times, eye and implant.`}</p>
+            <p className="tiny muted">{signed ? `Signed by ${c.opNote!.signedBy}.` : `From ${surgeon?.name}'s preference card, filled with this case's times, side and implant.`}</p>
             <div className="stack s8 op-note">{note.map((s) => <div key={s.title} className="small"><b>{s.title}.</b> {s.body}</div>)}</div>
             {!signed && (c.stage === "pacu" || c.stage === "discharged" || c.stage === "transferred") && (
               <div className="row" style={{ marginTop: 12 }}>

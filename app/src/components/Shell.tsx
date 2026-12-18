@@ -78,7 +78,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
     { label: "Care", items: [
       { href: "/patients", label: cfg.kind === "vet" ? "Patients and owners" : cfg.patientWord === "client" ? "Clients" : "Patients", icon: "patients" },
       { href: "/schedule", label: "Schedule", icon: "schedule" },
-      ...(data.asc ? [{ href: "/surgery", label: "Surgery", icon: "eye", badge: data.asc.cases.filter((c) => c.claim === "waiting" && !c.opNote?.signedAt && (c.stage === "pacu" || c.stage === "discharged")).length || undefined }] : []),
+      ...(data.asc ? [{ href: "/surgery", label: "Surgery", icon: "joint", badge: data.asc.cases.filter((c) => c.claim === "waiting" && !c.opNote?.signedAt && (c.stage === "pacu" || c.stage === "discharged")).length || undefined }] : []),
       { href: "/results", label: "Results", icon: "lab", badge: ((data.labs ?? []).filter((l) => l.status === "resulted").length + (data.imaging ?? []).filter((x) => x.status === "resulted").length) || undefined },
       ...(cfg.kind === "vet" || surgical ? [] : [{ href: "/care", label: "Care management", icon: "heart" }]),
       ...(surgical ? [] : [{ href: "/pharmacy", label: cfg.kind === "vet" ? "Pharmacy and store" : "Prescriptions", icon: "pharmacy" }]),

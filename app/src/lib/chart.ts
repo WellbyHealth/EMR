@@ -165,7 +165,7 @@ function sampleConsents(p: Patient, specialty: SpecialtyId): ConsentRecord[] {
     { id: "cn-s2", at: iso(380), by, kind: "telehealth", title: "Telehealth consent", detail: "Agreed to video visits from home. Knows they can ask to be seen in person at any time." },
   ];
   if (specialty === "dermatology" || specialty === "surgery-center" || specialty === "med-spa" || specialty === "podiatry") return [
-    { id: "cn-s1", at: iso(92), by, kind: "procedure", title: specialty === "podiatry" ? "Wound debridement, right great toe" : specialty === "dermatology" ? "Shave biopsy, left upper back" : specialty === "med-spa" ? "Botulinum toxin, glabellar lines" : "Cataract surgery with lens implant, right eye", detail: "Risks, benefits and alternatives discussed in plain language, including bleeding, infection and scarring. Questions answered. Signed in the patient app." },
+    { id: "cn-s1", at: iso(92), by, kind: "procedure", title: specialty === "podiatry" ? "Wound debridement, right great toe" : specialty === "dermatology" ? "Shave biopsy, left upper back" : specialty === "med-spa" ? "Botulinum toxin, glabellar lines" : "Right knee arthroscopy with partial meniscectomy", detail: "Risks, benefits and alternatives discussed in plain language, including bleeding, infection and scarring. Questions answered. Signed in the patient app." },
   ];
   if (specialty === "veterinary") return [
     { id: "cn-s1", at: iso(92), by, kind: "procedure", title: "Sedation for ear flush", detail: "Owner agreed to light sedation. Risks of anesthesia discussed. Estimate approved." },

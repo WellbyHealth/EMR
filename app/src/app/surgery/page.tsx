@@ -7,7 +7,7 @@ import { useStore } from "@/lib/store";
 import { SPECIALTIES } from "@/lib/specialties";
 import { useQuery } from "@/lib/useQuery";
 import { date, money, time, uid } from "@/lib/format";
-import { blankDocs, cardFor, caseCost, freeSlot, isActive, isCataract, missingDocs, } from "@/lib/asc";
+import { blankDocs, cardFor, caseCost, freeSlot, isActive, missingDocs, needsImplant, siteLabel } from "@/lib/asc";
 import type { CaseDoc, PracticeData, SurgCase } from "@/lib/types";
 import { ClinicianAvatar, EmptyState, Kpi, Modal, PageHead } from "@/components/ui";
 import { Icon } from "@/components/Icon";
@@ -66,7 +66,7 @@ export default function Surgery() {
       </PageHead>
 
       <div className="grid g4">
-        <Kpi tone="info" icon="eye" label="Cases today" value={String(todays.length)} delta={`${todays.filter((c) => c.stage === "discharged").length} done, ${todays.filter((c) => c.stage === "booked").length} still to come`} />
+        <Kpi tone="info" icon="joint" label="Cases today" value={String(todays.length)} delta={`${todays.filter((c) => c.stage === "discharged").length} done, ${todays.filter((c) => c.stage === "booked").length} still to come`} />
         <Kpi tone="warn" icon="pulse" label="In the building now" value={String(live.length)} delta={`${live.filter((c) => c.stage === "pre-op").length} pre-op · ${live.filter((c) => c.stage === "in-or").length} in surgery · ${live.filter((c) => c.stage === "pacu").length} recovery`} />
         <Kpi tone={ready === next3.length ? "ok" : "alert"} icon="claim" label="Charts ready, next 3 days" value={`${ready} of ${next3.length}`} delta={`${next3.length - ready} cases missing paperwork`} up={ready === next3.length} />
         <Kpi tone="note" icon="note" label="Op notes to sign" value={String(toSign.length)} delta="Signed notes go straight to billing" />
@@ -126,12 +126,11 @@ function Board() {
                       <Link key={c.id} href={`/surgery/${c.id}`} className={`or-case st-${c.stage}`}>
                         <div className="row sb"><span className="b nowrap">{time(c.start)}</span><StagePill c={c} /></div>
                         <div className="b">{p?.name}</div>
-                        <div className="tiny muted">{c.procedure}{c.eye !== "Both" ? `, ${c.eye.toLowerCase()} eye` : ""} · {c.minutes} min</div>
+                        <div className="tiny muted">{c.procedure}, {siteLabel(c)} · {c.minutes} min</div>
                         <div className="row wrap" style={{ gap: 6 }}>
                           {c.stage === "booked" && (miss ? <span className="pill bad"><Icon name="alert" size={12} /> {miss} missing</span> : <span className="pill ok"><Icon name="check" size={12} /> Chart ready</span>)}
                           {c.stage === "booked" && (() => { const e = data.eligibility?.find((x) => x.apptId === c.apptId); const st = e ? eligState(e) : null; return st === "blocked" ? <span className="pill bad"><Icon name="alert" size={12} /> Coverage problem</span> : st === "action" ? <span className="pill warn"><Icon name="dollar" size={12} /> {openFlags(e!)[0]?.code === "estimate" ? "Estimate to send" : "Coverage to review"}</span> : null; })()}
-                          {c.plannedLens?.premium && <span className="pill bill"><Icon name="tag" size={12} /> {c.plannedLens.model.split(",")[0]}</span>}
-                          {c.firstEyeOn && <span className="pill lab"><Icon name="eye" size={12} /> Second eye</span>}
+                          {c.firstSideOn && <span className="pill lab"><Icon name="check" size={12} /> Second side</span>}
                           {(c.stage === "pacu" || c.stage === "discharged") && !c.opNote?.signedAt && <span className="pill notec"><Icon name="note" size={12} /> Note to sign</span>}
                         </div>
                       </Link>
@@ -160,7 +159,7 @@ function Prep() {
       for (const c of d.asc!.cases) for (const doc of c.docs) {
         if (doc.status !== "missing" || !upcoming.some((u) => u.id === c.id)) continue;
         doc.status = "requested"; doc.at = new Date().toISOString();
-        doc.note = doc.key === "hp" ? "Records request faxed to the referring office" : doc.key === "consent" ? "Consent added to the pre-op visit list" : doc.key === "biometry" ? "Requested from the surgeon's clinic" : "Portal reminder sent";
+        doc.note = doc.key === "hp" ? "Records request faxed to the referring office" : doc.key === "consent" ? "Consent added to the pre-op visit list" : doc.key === "imaging" ? "Imaging and implant plan requested from the surgeon's clinic" : "Portal reminder sent";
       }
     });
     toast(`Arrow sent ${gaps.length} requests (simulated). Texts only ask patients to finish forms in the portal; nothing clinical goes by text.`);
@@ -180,7 +179,7 @@ function Prep() {
           : <>
               <p className="small">{gaps.length} documents are missing across {new Set(gaps.map((g) => g.c.id)).size} upcoming cases. Arrow has drafted the requests; you approve them once.</p>
               <div className="irows">
-                <div className="irow"><TIco tone="lab" icon="send" /><span className="grow">Records requests to referring offices for history and physicals</span><b>{byKind(["hp", "biometry"])}</b></div>
+                <div className="irow"><TIco tone="lab" icon="send" /><span className="grow">Records requests to referring offices for history and physicals</span><b>{byKind(["hp", "imaging"])}</b></div>
                 <div className="irow"><TIco tone="info" icon="sms" /><span className="grow">Portal reminders for health questionnaires and medication lists. The text only says the forms are ready.</span><b>{byKind(["questionnaire", "meds"])}</b></div>
                 <div className="irow"><TIco tone="warn" icon="note" /><span className="grow">Consents added to the pre-op nurse&apos;s call list</span><b>{byKind(["consent"])}</b></div>
               </div>
@@ -198,10 +197,10 @@ function Prep() {
                 <div key={c.id} className="prep-row">
                   <div className="grow">
                     <Link href={`/surgery/${c.id}`} className="b ul">{p?.name}</Link>
-                    <div className="tiny muted">{time(c.start)} · {c.procedure}{c.eye !== "Both" ? `, ${c.eye.toLowerCase()} eye` : ""} · {sname(c.surgeonId)} · {c.room}</div>
+                    <div className="tiny muted">{time(c.start)} · {c.procedure}, {siteLabel(c)} · {sname(c.surgeonId)} · {c.room}</div>
                     <div className="row wrap" style={{ gap: 6, marginTop: 6 }}>
                       {c.docs.map((d) => <DocChip key={d.key} d={d} />)}
-                      {c.firstEyeOn && <span className="pill lab" title="Answers carried over from the first eye; a nurse confirms changes by phone"><Icon name="eye" size={12} /> Second eye, forms reused</span>}
+                      {c.firstSideOn && <span className="pill lab" title="Answers carried over from the first side; a nurse confirms changes by phone"><Icon name="check" size={12} /> Second side, forms reused</span>}
                     </div>
                   </div>
                   {open.length > 0 && <button className="btn sm" onClick={() => receive(c.id, open[0].key)}>Mark {open[0].label.toLowerCase()} received</button>}
@@ -264,7 +263,7 @@ function Implants() {
   const reorder = () => {
     update((d) => {
       const amount = low.reduce((s, i) => s + (i.par * 2 - i.onHand) * i.unit, 0);
-      d.bills.unshift({ id: `PO-${1300 + d.bills.length}`, vendor: "Alcon Vision", category: "Intraocular lenses", amount, due: new Date(Date.now() + 14 * DAY).toISOString(), status: "needs approval", memo: `Restock to twice par: ${low.map((i) => i.item).join(", ")}`, poMatch: true });
+      d.bills.unshift({ id: `PO-${1300 + d.bills.length}`, vendor: "Stryker", category: "Joint implants", amount, due: new Date(Date.now() + 14 * DAY).toISOString(), status: "needs approval", memo: `Restock to twice par: ${low.map((i) => i.item).join(", ")}`, poMatch: true });
     });
     toast("Purchase order drafted. It's waiting for approval in Finance.");
   };
@@ -289,7 +288,7 @@ function Implants() {
         <div className="list">
           {logged.map((c) => (
             <Link key={c.id} href={`/surgery/${c.id}`} className="row sb">
-              <span><span className="b">{c.implant!.model}, {c.implant!.power}</span><span className="tiny muted" style={{ display: "block" }}>{data.patients.find((p) => p.id === c.patientId)?.name} · {c.eye.toLowerCase()} eye · {date(c.implant!.at)}</span></span>
+              <span><span className="b">{c.implant!.model}, {c.implant!.size}</span><span className="tiny muted" style={{ display: "block" }}>{data.patients.find((p) => p.id === c.patientId)?.name} · {siteLabel(c)} · {date(c.implant!.at)}</span></span>
               <span className="tiny mono">Lot {c.implant!.lot}</span>
             </Link>
           ))}
@@ -309,7 +308,7 @@ function BookCase({ onClose }: { onClose: () => void }) {
   const surgeons = data.providers.filter((p) => asc.cards.some((c) => c.surgeonId === p.id && c.procedure === proc));
   const [surgeonId, setSurgeonId] = useState(surgeons[0]?.id ?? "p1");
   const sid = surgeons.some((s) => s.id === surgeonId) ? surgeonId : surgeons[0]?.id;
-  const [eye, setEye] = useState<SurgCase["eye"]>("Right");
+  const [side, setSide] = useState<SurgCase["side"]>("Right");
   const days = useMemo(() => {
     const out: Date[] = []; const t = new Date(); t.setHours(0, 0, 0, 0);
     const block = SPECIALTIES[data.specialty].blockDays?.[sid ?? ""];
@@ -320,7 +319,6 @@ function BookCase({ onClose }: { onClose: () => void }) {
   const card = sid ? cardFor(asc, sid, proc) : undefined;
   const slot = card && sid && days[dayI] ? freeSlot(data, sid, card.minutes, days[dayI]) : null;
   const room = asc.rooms.find((r) => r.surgeonId === sid)?.name ?? "Procedure 2";
-  const bothEyes = /bleph|SLT/i.test(proc);
 
   const book = () => {
     if (!card || !slot || !sid) return;
@@ -329,9 +327,9 @@ function BookCase({ onClose }: { onClose: () => void }) {
     update((d) => {
       d.appointments.push({ id: apptId, patientId, providerId: sid, start: slot.toISOString(), minutes: card.minutes, type: proc, status: "scheduled", source: "Front desk", room });
       d.asc!.cases.push({
-        id: caseId, apptId, patientId, surgeonId: sid, procedure: proc, cpt: card.cpt, eye: bothEyes ? "Both" : eye, room, start: slot.toISOString(), minutes: card.minutes,
+        id: caseId, apptId, patientId, surgeonId: sid, procedure: proc, cpt: card.cpt, side, room, start: slot.toISOString(), minutes: card.minutes,
         stage: "booked", times: {}, anesthesia: card.anesthesia, anesthetist: "Dana Whitcomb, CRNA", docs: blankDocs(proc), code: String(1000 + Math.floor(Math.random() * 9000)),
-        plannedLens: isCataract(proc) ? { model: card.implant?.item ?? "Monofocal acrylic lens", power: "Pending biometry" } : undefined,
+        plannedImplant: needsImplant(proc) ? { model: card.implant?.item ?? "Implant", size: "Pending templating" } : undefined,
       });
     });
     onClose();
@@ -353,9 +351,9 @@ function BookCase({ onClose }: { onClose: () => void }) {
           </label>
         </div>
         <div className="grid g2">
-          {!bothEyes && <label className="field"><span>Eye</span>
-            <select className="in" value={eye} onChange={(e) => setEye(e.target.value as SurgCase["eye"])}><option>Right</option><option>Left</option></select>
-          </label>}
+          <label className="field"><span>Side</span>
+            <select className="in" value={side} onChange={(e) => setSide(e.target.value as SurgCase["side"])}><option>Right</option><option>Left</option></select>
+          </label>
           <label className="field"><span>Operating day</span>
             <select className="in" value={dayI} onChange={(e) => setDayI(Number(e.target.value))}>{days.map((d, i) => <option key={i} value={i}>{date(d.toISOString(), { weekday: "short", month: "short", day: "numeric" })}</option>)}</select>
           </label>

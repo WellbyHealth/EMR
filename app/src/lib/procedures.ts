@@ -51,9 +51,6 @@ const FVRCP = P("fvrcp", "FVRCP vaccine", "FVRCP vaccine", "Vaccines", "mL", 1, 
 const FELV = P("felv", "FeLV vaccine", "FeLV vaccine", "Vaccines", "mL", 1, 1, 1, "dose", 5.4, 20, "Covetrus", "#D0558F");
 const CONVENIA = P("convenia", "Convenia (cefovecin 80 mg/mL)", "Convenia", "Injectables", "mL", 0.1, 1, 1, "mL", 22, 10, "Zoetis", "#E07A3E");
 const CERENIA = P("cerenia", "Cerenia (maropitant 10 mg/mL)", "Cerenia 10 mg/mL", "Injectables", "mL", 0.1, 1, 1, "mL", 7.5, 20, "Zoetis", "#7B5CE0");
-const AVASTIN = P("avastin", "Bevacizumab (Avastin) 1.25 mg/0.05 mL", "Bevacizumab 1.25 mg/0.05 mL syringe", "Intravitreal", "mL", 0.05, 0.05, 0.05, "syringe", 65, 20, "Leiters", "#3E5BD8");
-const EYLEA = P("eylea", "Eylea (aflibercept) 2 mg/0.05 mL", "Eylea 2 mg vial", "Intravitreal", "mL", 0.05, 0.05, 0.05, "syringe", 1850, 6, "Regeneron", "#7B5CE0");
-const LIDO2 = P("lido2", "Lidocaine 2% with epinephrine", "Lidocaine 2% with epinephrine", "Injectables", "mL", 0.5, 1, 1, "mL", 0.7, 60, "McKesson", "#8A6D3B");
 const GLUT = P("glut", "Glutathione 200 mg/mL", "Glutathione 200 mg/mL", "Injectables", "mL", 0.5, 1, 1, "mL", 5, 20, "Empower Pharmacy", "#2F8F6B");
 
 export const PROC_PRODUCTS: Partial<Record<SpecialtyId, ProcProduct[]>> = {
@@ -64,7 +61,7 @@ export const PROC_PRODUCTS: Partial<Record<SpecialtyId, ProcProduct[]>> = {
   "functional-medicine": [B12, GLUT],
   podiatry: [DEX, KEN40, LIDO, MARC, PHENOL],
   veterinary: [RABIES, DHPP, FVRCP, FELV, CONVENIA, CERENIA],
-  "surgery-center": [AVASTIN, EYLEA, KEN40, BOTOX, LIDO2],
+  "surgery-center": [KEN40, LIDO, BUPI, HA],
 };
 
 export const procProducts = (s: SpecialtyId) => PROC_PRODUCTS[s] ?? [];
@@ -79,7 +76,6 @@ export const MAP_LABEL: Record<ProcMapKind, string> = {
 /** The maps a specialty offers when adding one. A pet gets the maps for its own species. */
 export function mapsFor(s: SpecialtyId, species?: string): ProcMapKind[] {
   if (s === "podiatry") return ["feet-dorsal", "feet-plantar", "body-front"];
-  if (s === "surgery-center") return ["eyes", "face"];
   if (s === "veterinary") return /cat/i.test(species ?? "") ? ["cat-right", "cat-left"] : /dog/i.test(species ?? "") ? ["dog-right", "dog-left"] : ["dog-right", "dog-left", "cat-right", "cat-left"];
   return ["face", "body-front", "body-back"];
 }
@@ -303,10 +299,10 @@ export const TEMPLATES: Partial<Record<SpecialtyId, ProcTemplate[]>> = {
     { title: "Antibiotic injection, cat (Convenia)", map: "cat-left", productId: "convenia" },
   ],
   "surgery-center": [
-    { title: "Intravitreal injection, bevacizumab", map: "eyes", productId: "avastin", code: "67028" },
-    { title: "Intravitreal injection, aflibercept", map: "eyes", productId: "eylea", code: "67028" },
-    { title: "Chalazion, intralesional steroid", map: "eyes", productId: "ken40", code: "11900" },
-    { title: "Botox for blepharospasm", map: "eyes", productId: "botox", code: "64612" },
+    { title: "Knee injection, intra-articular", map: "body-front", productId: "ken40", code: "20610" },
+    { title: "Shoulder injection, subacromial", map: "body-front", productId: "ken40", code: "20610" },
+    { title: "Viscosupplement, knee", map: "body-front", productId: "ha", code: "20610" },
+    { title: "Carpal tunnel injection", map: "body-front", productId: "ken40", code: "20526" },
   ],
 };
 /** Templates that fit this patient: a pet gets the ones for its own species. */
@@ -402,7 +398,7 @@ export function addProcedures(d: PracticeData): PracticeData {
     }
   }
 
-  if (d.specialty === "spine-ortho" || d.specialty === "primary-care") {
+  if (d.specialty === "spine-ortho" || d.specialty === "surgery-center" || d.specialty === "primary-care") {
     const a = adults[0], b = adults[1] ?? adults[0], c = adults[3] ?? adults[0];
     const knee: Procedure = {
       id: "PR-2001", patientId: a.id, providerId: prov.id, title: "Knee injection, intra-articular", code: "20610", status: "completed",
@@ -413,7 +409,7 @@ export function addProcedures(d: PracticeData): PracticeData {
     };
     done(knee, ["ken40", "lido"]);
     add(knee);
-    if (d.specialty === "spine-ortho") {
+    if (d.specialty === "spine-ortho" || d.specialty === "surgery-center") {
       add({
         id: "PR-2002", patientId: b.id, providerId: prov.id, title: "Lumbar facet injections", code: "64493", status: "planned", createdAt: daysAgo(0, 8),
         maps: [{ id: "m1", kind: "body-back" }],
@@ -498,32 +494,6 @@ export function addProcedures(d: PracticeData): PracticeData {
       done(cv, ["convenia"]);
       add(cv);
     }
-  }
-
-  if (d.specialty === "surgery-center") {
-    const a = adults[0], b = adults[1] ?? adults[0], c = adults[2] ?? adults[0];
-    const retina = d.providers[0], plastics = d.providers.find((x) => /oculoplastic/i.test(x.role)) ?? d.providers[0];
-    const ivt: Procedure = {
-      id: "PR-6001", patientId: a.id, providerId: retina.id, title: "Intravitreal injection, aflibercept", code: "67028", status: "completed",
-      createdAt: daysAgo(28, 9), startedAt: daysAgo(28, 10), completedAt: daysAgo(28, 10), completedBy: retina.name,
-      maps: [{ id: "m1", kind: "eyes" }], points: [pt("m1", "eyes", "eylea", 0.05, 95, 162, 0)],
-      photos: [], notes: "Right eye, wet AMD, injection 3 of the loading series. Topical anesthesia and povidone-iodine 5%, lid speculum. 30 gauge, inferotemporal, 4 mm from the limbus. Counting fingers and optic nerve perfused after. Next injection in 4 weeks.",
-    };
-    done(ivt, ["eylea"]);
-    add(ivt);
-    add({
-      id: "PR-6002", patientId: b.id, providerId: retina.id, title: "Intravitreal injection, bevacizumab", code: "67028", status: "planned", createdAt: daysAgo(0, 8),
-      maps: [{ id: "m1", kind: "eyes" }], points: sym("m1", "eyes", "avastin", [[95, 162, 0.05]]),
-      photos: [], notes: "Both eyes, diabetic macular edema. Bevacizumab 1.25 mg in each eye, inferotemporal pars plana, separate prep and instruments for each eye.",
-    });
-    const chal: Procedure = {
-      id: "PR-6003", patientId: c.id, providerId: plastics.id, title: "Chalazion, intralesional steroid", code: "11900", status: "completed",
-      createdAt: daysAgo(40, 9), startedAt: daysAgo(40, 13), completedAt: daysAgo(40, 13), completedBy: plastics.name,
-      maps: [{ id: "m1", kind: "eyes" }], points: [pt("m1", "eyes", "ken40", 0.1, 290, 128, 0)],
-      photos: [], notes: "Left upper lid chalazion, 6 mm, present 2 months. Triamcinolone 4 mg (0.1 mL of 40 mg/mL) through the conjunctiva. Warm compresses. Recheck in 3 weeks; incision and curettage if it persists.",
-    };
-    done(chal, ["ken40"]);
-    add(chal);
   }
 
   if (d.specialty === "functional-medicine") {
