@@ -117,7 +117,7 @@ export default function Idr() {
       <div className="card pad0">
         <div className="tw">
           <table className="t dense resp">
-            <thead><tr><th>Patient and case</th><th>Lines</th><th>Plan</th><th className="right">Billed</th><th className="right">Paid (QPA)</th><th>Stage</th><th>Next deadline</th></tr></thead>
+            <thead><tr><th>Patient and case</th><th>Plan</th><th className="right">Billed</th><th>Stage</th><th>Next deadline</th></tr></thead>
             <tbody>
               {rows.map((x) => {
                 const s = st(x);
@@ -125,17 +125,15 @@ export default function Idr() {
                 const left = n ? businessDaysLeft(n.at, now) : null;
                 return (
                   <tr key={x.id} className="click" onClick={() => setSel(x.id)}>
-                    <td><div className="b">{x.patientName}</div><div className="tiny muted">{x.procedure} · {date(x.dos, { month: "short", day: "numeric" })}{x.ref ? ` · ${x.ref}` : ""}</div></td>
-                    <td className="mono small">{x.items.slice(0, 3).map((i) => i.cpt).join(", ")}{x.items.length > 3 ? ` +${x.items.length - 3}` : ""}</td>
+                    <td><div className="b">{x.patientName}</div><div className="tiny muted">{x.procedure} · {date(x.dos, { month: "short", day: "numeric" })}{x.ref ? ` · ${x.ref}` : ""}</div><div className="tiny muted mono">{x.items.slice(0, 3).map((i) => i.cpt).join(", ")}{x.items.length > 3 ? ` +${x.items.length - 3}` : ""}</div></td>
                     <td><PayerMark payer={x.payer} size={12} /><div className="tiny muted">{x.funding === "self-funded" ? "Self-funded" : `Fully insured, ${x.state}`}{x.route === "state" ? " · state process" : ""}</div></td>
-                    <td className="right">{money(billedOf(x))}</td>
-                    <td className="right">{money(paidOf(x))}</td>
+                    <td className="right">{money(billedOf(x))}<div className="tiny muted">{money(paidOf(x))} paid</div></td>
                     <td><span className={`pill ${STAGE_TONE[s]}`}>{s === "closed" ? (x.outcome === "won" ? "Won, paid" : x.outcome === "settled" ? "Settled" : "Plan's offer chosen") : STAGE_LABEL[s]}</span></td>
                     <td className="small">{n ? <><span className={left !== null && left <= 2 ? "down b" : ""}>{date(n.at, { month: "short", day: "numeric" })}{left !== null ? `, ${left === 0 ? "today" : left < 0 ? `${-left} late` : `${left} business day${left === 1 ? "" : "s"}`}` : ""}</span><div className="tiny muted">{n.what}</div></> : <span className="muted">{s === "expired" ? "Window closed" : "Done"}</span>}</td>
                   </tr>
                 );
               })}
-              {rows.length === 0 && <tr><td colSpan={7} className="empty">Nothing here right now.</td></tr>}
+              {rows.length === 0 && <tr><td colSpan={5} className="empty">Nothing here right now.</td></tr>}
             </tbody>
           </table>
         </div>
