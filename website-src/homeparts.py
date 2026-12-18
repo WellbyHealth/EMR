@@ -441,6 +441,16 @@ PT_SECTIONS = [
 ]
 
 
+# Dec 18, Yaniv: "Get rid of the videos for now ... go back to scroll down and into the platform, but don't give me all
+# overwhelming screens ... just make it the home page EMR + RCM + CRM for now then let people keep scrolling into the
+# website." The hero scrolls into one app window with three screens, one per part of the platform, and no film or phone.
+PT_HOME = [
+    ("EMR", "emr", [("Patient record", "Charts, the AI scribe and lab results on one record for each patient.", "patient")]),
+    ("RCM", "rcm", [("Claims and payments", "Claims are checked and sent from the signed note, and Arrow drafts a fix for every denial.", "rcm")]),
+    ("CRM", "crm", [("Inbox and AI receptionist", "Calls, texts and email arrive in one inbox, and the AI receptionist answers the phone.", "inbox")]),
+]
+
+
 # Where the film is, second by second, and the phone screen that matches it (patient chart, inbox, today, the visit and
 # scribe, lab results, claims, then the morning briefing).
 PT_FILM_PHONE = [(0, "patient"), (6, "inbox"), (12, "today"), (16, "visit"), (24, "results"), (28, "rcm"), (42, "today")]
@@ -451,9 +461,10 @@ PT_SUB = "One AI-native platform in place of your outdated EHR and everything bo
 
 
 
-def platform_hero():
+def platform_hero(sections=None, with_film=False, with_phone=False):
+    sections = sections or PT_HOME
     h1, sub = HZ_HEAD
-    flat = [(si, name, line, scr) for si, (_, _, items) in enumerate(PT_SECTIONS) for name, line, scr in items]
+    flat = [(si, name, line, scr) for si, (_, _, items) in enumerate(sections) for name, line, scr in items]
     n = len(flat)
     v = f"/img/video/arrow-tour"
     hi_src = f'<source src="{v}-2880.mp4?v={FILM_V}" type="video/mp4" media="{FILM_HI}">'
@@ -463,7 +474,7 @@ def platform_hero():
                  f'<source src="{v}-1080.mp4?v={FILM_V}" type="video/mp4" media="(min-width: 700px)"><source src="{v}-720.mp4?v={FILM_V}" type="video/mp4"></video>'
                  f'<button type="button" class="pt-play" data-pt-play aria-label="Play the one-minute product tour, with sound">{play}</button></div>')
     screens = "".join(
-        f'<div class="pt-s" data-i="{j}">{screen_img(scr, "web", "(max-width: 900px) 100vw, 1240px")}</div>'
+        f'<div class="pt-s" data-i="{j}">{screen_img(scr, "web", "(max-width: 900px) 100vw, 1240px", eager=j == 0 and not with_film)}</div>'
         for j, (_, _, _, scr) in enumerate(flat))
     # Dec 15, Yaniv: "iphone needs to update in the video too". While the film runs, the iPhone follows it: each cue is
     # the second the film reaches a part of the app, and the phone shows that same screen.
@@ -476,21 +487,21 @@ def platform_hero():
     # features on the home page". The four sections are the groups of a sidebar left of the window, like the old module
     # tour, with every feature listed under its group. The chosen one opens to its line; tapping any jumps to its screen.
     groups = ""
-    for si, (label, _, items) in enumerate(PT_SECTIONS):
+    for si, (label, _, items) in enumerate(sections):
         lis = "".join(f'<li><button type="button" class="pt-c" data-i="{j}" data-sec="{si}" aria-pressed="false"><b>{E(name)}</b><span>{E(line)}</span></button></li>'
                       for j, (s2, name, line, _) in enumerate(flat) if s2 == si)
         groups += f'<li class="pt-g"><p class="pt-gh">{E(label)}</p><ol>{lis}</ol></li>'
     # Dec 17, Yaniv (Ona's hero as the reference: "their opening image is compelling"; "make it just book demo or see
     # pricing"): the headline and the window sit on one rounded Arrow-blue panel, with Book a demo and See pricing (the
     # calculator further down the page) as the only two buttons, and a short trust row under them.
-    return f"""<section class="pt" data-pt data-cues="{",".join(f"{t}:{scr}" for t, scr in PT_FILM_PHONE)}" style="--n:{n}" aria-label="Arrow, the whole platform"><div class="pt-pin">
+    return f"""<section class="pt" data-pt data-cues="{",".join(f"{t}:{scr}" for t, scr in PT_FILM_PHONE) if with_film else ""}" style="--n:{n}" aria-label="Arrow, the whole platform"><div class="pt-pin">
 <div class="pt-copy"><p class="pt-cat">{E(HZ_FOR)}</p><h1 class="pt-h1">{E(h1).replace(", and ", ",<br class=\"pt-br\"> and ", 1)}</h1>
 <p class="pt-sub">{E(PT_SUB)}</p>
 <p class="pt-btn"><a class="fb pt-go" href="/demo">Book a demo{ARROW}</a><a class="fb pt-see" href="#pricing">See pricing</a></p>
 <ul class="pt-trust"><li>HIPAA compliant</li><li>Free data migration</li><li>14-day free trial</li></ul></div>
 <div class="pt-dev"><div class="pt-win"><div class="pt-bar"><i></i><i></i><i></i><span>app.runonarrow.com</span></div>
-<div class="pt-scr">{screens}{film_html}</div></div>
-<div class="pt-ph" aria-hidden="true"><div class="pt-pf">{phones}</div></div></div>
+<div class="pt-scr">{screens}{film_html if with_film else ""}</div></div>
+{f'<div class="pt-ph" aria-hidden="true"><div class="pt-pf">{phones}</div></div>' if with_phone else ""}</div>
 <p class="pt-cap" aria-hidden="true"><b></b><span></span></p>
 <nav class="pt-side" aria-label="Arrow's platform"><ol class="pt-gs">{groups}</ol></nav>
 </div></section>"""
