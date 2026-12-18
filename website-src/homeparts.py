@@ -461,9 +461,9 @@ PT_SUB = "One AI-native platform in place of your outdated EHR and everything bo
 
 
 
-def platform_hero(sections=None, with_film=False, with_phone=False):
+def platform_hero(sections=None, with_film=False, with_phone=False, sub=None, see_pricing=True):
     sections = sections or PT_HOME
-    h1, sub = HZ_HEAD
+    h1, _ = HZ_HEAD
     flat = [(si, name, line, scr) for si, (_, _, items) in enumerate(sections) for name, line, scr in items]
     n = len(flat)
     v = f"/img/video/arrow-tour"
@@ -496,8 +496,8 @@ def platform_hero(sections=None, with_film=False, with_phone=False):
     # calculator further down the page) as the only two buttons, and a short trust row under them.
     return f"""<section class="pt" data-pt data-cues="{",".join(f"{t}:{scr}" for t, scr in PT_FILM_PHONE) if with_film else ""}" style="--n:{n}" aria-label="Arrow, the whole platform"><div class="pt-pin">
 <div class="pt-copy"><p class="pt-cat">{E(HZ_FOR)}</p><h1 class="pt-h1">{E(h1).replace(", and ", ",<br class=\"pt-br\"> and ", 1)}</h1>
-<p class="pt-sub">{E(PT_SUB)}</p>
-<p class="pt-btn"><a class="fb pt-go" href="/demo">Book a demo{ARROW}</a><a class="fb pt-see" href="#pricing">See pricing</a></p>
+<p class="pt-sub">{E(sub or PT_SUB)}</p>
+<p class="pt-btn"><a class="fb pt-go" href="/demo">Book a demo{ARROW}</a>{'<a class="fb pt-see" href="#pricing">See pricing</a>' if see_pricing else ""}</p>
 <ul class="pt-trust"><li>HIPAA compliant</li><li>Free data migration</li><li>14-day free trial</li></ul></div>
 <div class="pt-dev"><div class="pt-win"><div class="pt-bar"><i></i><i></i><i></i><span>app.runonarrow.com</span></div>
 <div class="pt-scr">{screens}{film_html if with_film else ""}</div></div>

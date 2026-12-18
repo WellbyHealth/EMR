@@ -5612,3 +5612,7 @@ border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 0 0 1px rgba(18,
 .nv-sol .nv-f{margin:4px 0 0;padding:0 2px}
 }
 @media (prefers-reduced-motion:reduce){.nv-t{transition:none}}
+.sx-stage.sx-photo{height:auto;max-height:none;padding:clamp(28px,4.6vw,64px);display:flex;justify-content:center;align-items:center;overflow:hidden}
+.sx-stage.sx-photo .shot.win{position:relative;z-index:1;width:100%;max-width:1060px;margin:0 auto;border-radius:12px;overflow:hidden;box-shadow:0 0 0 1px rgba(26,32,53,.10),0 30px 70px -30px rgba(26,32,53,.45)}
+@media (max-width:900px){.sx-stage.sx-photo{height:auto;max-height:none;padding:28px}.sx-stage.sx-photo .shot.win{width:100%;margin:0 auto}}
+@media (max-width:600px){.sx-stage.sx-photo{height:auto;padding:28px 22px}.sx-stage.sx-photo .shot.win{width:min(300px,100%);margin:0 auto;border-radius:22px}}
