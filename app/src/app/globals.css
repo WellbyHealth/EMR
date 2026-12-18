@@ -2012,3 +2012,4 @@ pre.edi { max-height: 180px; overflow: auto; font-size: 12px; background: var(--
 .anna-row { min-height: 44px; align-items: center; padding: 6px 4px; border-radius: 10px; color: inherit; text-decoration: none }
 .anna-row:hover { background: var(--paper2, rgba(0,0,0,.04)) }
 .anna-row > svg:last-child { color: var(--muted); transform: rotate(-90deg) }
+.today-role { align-self: flex-start } .today-role button { min-height: 36px }

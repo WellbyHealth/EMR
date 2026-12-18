@@ -12,7 +12,7 @@ import { Icon } from "@/components/Icon";
 import { TH, TIco } from "@/components/Tone";
 import { trendTo } from "@/components/charts";
 import { SurgeryToday } from "@/components/Surgery";
-import { BriefingCard } from "@/components/BriefingCard";
+import { BriefingCard, type TodayRole } from "@/components/BriefingCard";
 import { checkIn, checkedInText, copayDue, undoCheckIn } from "@/lib/workflow";
 import { RoomingDrawer } from "@/components/RoomingDrawer";
 
@@ -25,6 +25,9 @@ export default function Today() {
   const [whose, setWhose] = useState<"mine" | "all">(() => { try { return localStorage.getItem("arrow:today-whose") === "all" ? "all" : "mine"; } catch { return "mine"; } });
   const pickWhose = (w: "mine" | "all") => { setWhose(w); try { localStorage.setItem("arrow:today-whose", w); } catch {} };
   const [allComing, setAllComing] = useState(false);
+  // Today is shaped by who is looking: the clinician's own day, the front desk's whole day, the biller's queue, or the owner's numbers.
+  const [role, setRole] = useState<TodayRole>(() => { try { const r = localStorage.getItem("arrow:today-role"); return (["clinician", "front", "billing", "owner"] as const).find((x) => x === r) ?? "clinician"; } catch { return "clinician"; } });
+  const pickRole = (r: TodayRole) => { setRole(r); try { localStorage.setItem("arrow:today-role", r); } catch {} };
   const cfg = SPECIALTIES[specialty];
   const pt = (id: string) => data.patients.find((p) => p.id === id)!;
   const prov = (id: string) => data.providers.find((p) => p.id === id)!;
@@ -32,7 +35,7 @@ export default function Today() {
   const me = data.providers[0];
   const multi = data.providers.length > 1;
   const mineToday = today.filter((a) => a.providerId === me.id);
-  const shown = multi && whose === "mine" ? mineToday : today;
+  const shown = multi && whose === "mine" && role === "clinician" ? mineToday : today;
   // Next patient for the signed-in clinician: whoever is already in the room, then checked in, then the next on the schedule.
   const nextFor = (list: Appointment[]) => list.find((a) => a.status === "in-room") ?? list.find((a) => a.status === "checked-in") ?? list.find((a) => a.status === "scheduled");
   const next = nextFor(mineToday) ?? nextFor(today);
@@ -53,6 +56,8 @@ export default function Today() {
   const greet = hour < 12 ? "Good morning" : hour < 17 ? "Good afternoon" : "Good evening";
   const n0 = data.providers[0].name;
   const first = n0.startsWith("Dr.") ? `Dr. ${n0.split(" ").slice(-1)[0]}` : n0.split(" ")[0];
+  const unsignedNotes = data.patients.reduce((x, p) => x + p.notes.filter((n) => !n.signed && n.apptId).length, 0) + (data.asc?.cases.filter((c) => (c.stage === "pacu" || c.stage === "discharged") && !c.opNote?.signedAt).length ?? 0);
+  const resultsToReview = (data.labs ?? []).filter((l) => l.status === "resulted").length + (data.imaging ?? []).filter((x) => x.status === "resulted").length;
   const aiNotes = data.patients.reduce((s, p) => s + p.notes.filter((n) => n.aiDrafted).length, 0);
   const agentBooked = data.appointments.filter((a) => (a.source.startsWith("Arrow") || a.source === "Partner AI assistant") && Math.abs(new Date(a.start).getTime() - Date.now()) < 14 * 86400000).length;
 
@@ -100,29 +105,55 @@ export default function Today() {
           </p>
         </div>
         <div className="row wrap">
-          {next && (caseHref(next)
+          {role === "billing" && <Link className="btn cta" href="/rcm"><Icon name="rcm" /> Work the claims queue</Link>}
+          {role === "owner" && <Link className="btn cta" href="/owner"><Icon name="owner" /> Owner view</Link>}
+          {next && (role === "clinician" || role === "front") && (caseHref(next)
             ? <Link className="btn cta" href={caseHref(next)!}><Icon name="joint" /> {next.status === "scheduled" ? "Next case" : "Open case"}: {pt(next.patientId).name.split(" ")[0]}</Link>
             : <Link className="btn cta" href={`/visit/${next.id}`}><Icon name="mic" /> {next.status === "in-room" ? "Start visit" : "Next visit"}: {pt(next.patientId).name.split(" ")[0]}</Link>)}
           <button className="btn" onClick={() => ask("Give me a quick briefing for today: schedule, anything urgent, and money.")}>Ask Anna</button>
         </div>
       </div>
 
-      <BriefingCard />
-      {data.asc && <SurgeryToday />}
-
-      <div className="grid g3 today-kpis">
-        <Kpi tone="ok" icon="dollar" label="Collected today" value={money(collectedToday)} delta={`${money(sumSince(7))} last 7 days`} trend={dayTotals} bars />
-        <Kpi tone="info" icon="today" label="Booked by Anna" value={String(agentBooked)} delta="Voice, chat, and partner AI, ±14 days" up trend={trendTo("agents", agentBooked, agentBooked * 0.25, 8, 0, 0.9)} />
-        <Kpi tone="note" icon="mic" label="Notes Anna drafted" value={String(aiNotes)} delta={`~${Math.round(aiNotes * 11 / 60)} provider hours saved`} up trend={trendTo("scribe", aiNotes, Math.max(2, aiNotes * 0.3), 8, 0, 0.9)} bars />
+      <div className="seg today-role" role="group" aria-label="Show Today for">
+        {([["clinician", data.asc ? "Surgeon" : "Clinician"], ["front", "Front desk"], ["billing", "Billing"], ["owner", "Owner"]] as const).map(([k, l]) => (
+          <button key={k} className={role === k ? "on" : ""} aria-pressed={role === k} onClick={() => pickRole(k)}>{l}</button>
+        ))}
       </div>
 
-      <div className="split today-main">
+      <BriefingCard role={role} />
+      {data.asc && (role === "clinician" || role === "front") && <SurgeryToday />}
+
+      <div className="grid g3 today-kpis">
+        {role === "clinician" && <>
+          <Kpi tone="note" icon="note" label="Notes to sign" value={String(unsignedNotes)} delta={unsignedNotes ? "Claims go out when you sign" : "All signed"} />
+          <Kpi tone="lab" icon="lab" label="Results to review" value={String(resultsToReview)} delta={resultsToReview ? "Open them from the Inbox" : "Nothing waiting"} />
+          <Kpi tone="note" icon="mic" label="Notes Anna drafted" value={String(aiNotes)} delta={`~${Math.round(aiNotes * 11 / 60)} provider hours saved`} up trend={trendTo("scribe", aiNotes, Math.max(2, aiNotes * 0.3), 8, 0, 0.9)} bars />
+        </>}
+        {role === "front" && <>
+          <Kpi tone="info" icon="today" label="Checked in" value={`${today.filter((a) => a.status !== "scheduled").length} of ${today.length}`} delta={`${today.filter((a) => a.status === "scheduled").length} still to arrive`} />
+          <Kpi tone="warn" icon="inbox" label="Unread messages" value={String(openThreads.filter((t) => t.unread).length)} delta="Anna drafted a reply for each" />
+          <Kpi tone="info" icon="today" label="Booked by Anna" value={String(agentBooked)} delta="Voice, chat, and partner AI, ±14 days" up trend={trendTo("agents", agentBooked, agentBooked * 0.25, 8, 0, 0.9)} />
+        </>}
+        {role === "billing" && <>
+          <Kpi tone="ok" icon="dollar" label="Collected today" value={money(collectedToday)} delta={`${money(sumSince(7))} last 7 days`} trend={dayTotals} bars />
+          <Kpi tone="bad" icon="claim" label="Denials with a fix ready" value={String(data.claims.filter((c) => c.status === "denied").length)} delta={money(data.claims.filter((c) => c.status === "denied").reduce((x, c) => x + c.billed, 0)) + " at stake"} />
+          <Kpi tone="ok" icon="send" label="Claims ready to send" value={String(data.claims.filter((c) => c.status === "ready").length)} delta="Scrubbed and coded" />
+        </>}
+        {role === "owner" && <>
+          <Kpi tone="ok" icon="dollar" label="Collected today" value={money(collectedToday)} delta={`${money(sumSince(7))} last 7 days`} trend={dayTotals} bars />
+          <Kpi tone="info" icon="today" label="Booked by Anna" value={String(agentBooked)} delta="Voice, chat, and partner AI, ±14 days" up trend={trendTo("agents", agentBooked, agentBooked * 0.25, 8, 0, 0.9)} />
+          <Kpi tone="note" icon="mic" label="Notes Anna drafted" value={String(aiNotes)} delta={`~${Math.round(aiNotes * 11 / 60)} provider hours saved`} up trend={trendTo("scribe", aiNotes, Math.max(2, aiNotes * 0.3), 8, 0, 0.9)} bars />
+        </>}
+      </div>
+
+      <div className={role === "clinician" || role === "front" ? "split today-main" : "today-main"}>
+        {(role === "clinician" || role === "front") && (
         <div className="card today-sched">
           <div className="ch">
             <TH as="h2" tone="warn" icon="today">Today&apos;s schedule</TH>
             <Link href="/schedule" className="btn sm">Full calendar</Link>
           </div>
-          {multi && today.length > 0 && (
+          {multi && role === "clinician" && today.length > 0 && (
             <div className="seg today-whose" role="group" aria-label="Whose schedule">
               <button className={whose === "mine" ? "on" : ""} aria-pressed={whose === "mine"} onClick={() => pickWhose("mine")}>Mine <span className="muted">{mineToday.length}</span></button>
               <button className={whose === "all" ? "on" : ""} aria-pressed={whose === "all"} onClick={() => pickWhose("all")}>Everyone <span className="muted">{today.length}</span></button>
@@ -149,6 +180,7 @@ export default function Today() {
             </>
           )}
         </div>
+        )}
 
         <div className="stack s16">
           <div className="card anna-today">

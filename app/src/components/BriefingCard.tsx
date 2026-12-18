@@ -16,7 +16,16 @@ import { LiveTag } from "./ui";
  * and the rest of the open to-dos fold underneath with a checkbox each, instead of a second "Needs you" card.
  * The briefing is generated once a day per practice and cached with the practice data.
  */
-export function BriefingCard() {
+export type TodayRole = "clinician" | "front" | "billing" | "owner";
+/** Which to-dos each role sees, by the module Anna tags them with. The owner sees everything. */
+const ROLE_FIT: Record<TodayRole, RegExp> = {
+  clinician: /inbox|note|result|lab|pharm|rx|surg|case|imaging|chart|care|visit/i,
+  front: /inbox|schedul|eligib|payment|intake|fax|referral|check|crm/i,
+  billing: /bill|claim|payment|eligib|financ|rcm|idr|cod|payout/i,
+  owner: /./,
+};
+
+export function BriefingCard({ role = "owner" }: { role?: TodayRole }) {
   const { data, update, toast } = useStore();
   const [busy, setBusy] = useState(false);
   const [more, setMore] = useState(false);
@@ -47,7 +56,9 @@ export function BriefingCard() {
 
   // Everything else that's open, minus what the ranked list already links to.
   const shownHrefs = new Set((b?.items ?? []).map((x) => x.href.split("?")[0]));
-  const rest = needsYou(data).filter((t) => !shownHrefs.has(t.href.split("?")[0]) || t.id.startsWith("camp-"))
+  const fit = (m: string) => ROLE_FIT[role].test(m);
+  const items = (b?.items ?? []).filter((it) => fit(it.module) || /^urgent/i.test(it.title));
+  const rest = needsYou(data).filter((t) => fit(t.module)).filter((t) => !shownHrefs.has(t.href.split("?")[0]) || t.id.startsWith("camp-"))
     .map((t) => ({ ...t, done: !!data.tasks.find((x) => x.id === t.id)?.done })).sort((a, c) => Number(a.done) - Number(c.done));
 
   return (
@@ -65,8 +76,9 @@ export function BriefingCard() {
       ) : (
         <>
           <p className="brief-h">{b.headline}</p>
+          {items.length === 0 && <p className="small muted">Nothing for you here right now. Anna will add anything new as it comes in.</p>}
           <ol className="brief-list rows-in">
-            {b.items.map((it, i) => (
+            {items.map((it, i) => (
               <li key={i}>
                 <Link href={it.href}>
                   <span className={`n ${/^urgent/i.test(it.title) ? "urgent" : ""}`} aria-label={/^urgent/i.test(it.title) ? "Urgent" : undefined}>{/^urgent/i.test(it.title) ? "!" : i + 1}</span>
