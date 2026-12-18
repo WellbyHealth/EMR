@@ -93,6 +93,17 @@ export const sessionCookie = (value: string, maxAge = SESSION_HOURS * 3600) => (
 });
 
 // ---------------------------------------------------------------------------------------------------------
+// Owner login: one staff account for Arrow's own team, set by env vars instead of a Stripe customer, so the owner
+// can sign in without a subscription. ARROW_OWNER_EMAIL is the email; ARROW_OWNER_PW_HASH is a hashPassword()
+// value ("s1$..."), never the password itself. The session carries a reserved id that no Stripe customer can have.
+
+export const OWNER_ID = "cus_arrowowner";
+export const ownerEmail = () => normEmail(process.env.ARROW_OWNER_EMAIL);
+export const ownerConfigured = () => !!ownerEmail() && /^s1\$/.test(process.env.ARROW_OWNER_PW_HASH ?? "");
+export const isOwnerLogin = (email: string) => ownerConfigured() && email === ownerEmail();
+export const checkOwnerPassword = (pw: string) => verifyPassword(pw, process.env.ARROW_OWNER_PW_HASH);
+
+// ---------------------------------------------------------------------------------------------------------
 // Accounts on Stripe customers.
 
 export const normEmail = (e: unknown) => (typeof e === "string" ? e.trim().toLowerCase() : "");

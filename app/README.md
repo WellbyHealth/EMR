@@ -55,6 +55,7 @@ Env vars:
 - `STRIPE_TEST_SECRET_KEY`: sign-up and sign-in run in Stripe test mode with this key. Without it, and without the next one, both are off.
 - `ARROW_SIGNUP_LIVE=true`: sign-up and sign-in use the same Stripe key and mode as subscription billing (live when `ARROW_BILLING_LIVE=true`). Test and live accounts never mix.
 - `ARROW_AUTH_SECRET`: signs session cookies. Set a long random value; it falls back to the billing secrets.
+- `ARROW_OWNER_EMAIL` and `ARROW_OWNER_PW_HASH`: one owner login for Arrow's own team that needs no Stripe customer or subscription. The hash is a `hashPassword()` value (`s1$…`), never the password itself. Change the password by replacing the hash.
 - `ARROW_REQUIRE_SIGNIN=true`: locks every staff page and API behind sign-in. Patient links (portal, booking, payment, intake, messages, video) stay open. Leave it unset while app.runonarrow.com is the public sample-data demo.
 - `ARROW_DEMO_HOSTS=demo.runonarrow.com`: hosts that serve the open sample-data demo. No sign-in there, sign-in and sign-up hand off to `ARROW_APP_URL` (default https://app.runonarrow.com), and every API except the AI assistant answers "not available in the demo", so the demo never touches a real account.
 
