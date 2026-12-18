@@ -569,14 +569,14 @@ export interface CallLink {
 export type CaseStage = "booked" | "pre-op" | "in-or" | "pacu" | "discharged" | "transferred";
 
 export interface CaseDoc {
-  key: "hp" | "consent" | "anes" | "biometry" | "meds" | "questionnaire";
+  key: "hp" | "consent" | "anes" | "imaging" | "meds" | "questionnaire";
   label: string;
   status: "done" | "missing" | "requested";
   note?: string;
   at?: string;
 }
 
-export interface LoggedImplant { model: string; power: string; lot: string; serial: string; expires: string; at: string }
+export interface LoggedImplant { model: string; size: string; lot: string; serial: string; expires: string; at: string }
 
 export interface SurgCase {
   id: string;
@@ -585,21 +585,22 @@ export interface SurgCase {
   surgeonId: string;
   procedure: string;
   cpt: string;
-  eye: "Right" | "Left" | "Both";
+  /** Operative side. */
+  side: "Right" | "Left" | "Both";
   room: string;
   start: string;
   minutes: number;
   stage: CaseStage;
   times: Partial<Record<CaseStage, string>>;
-  anesthesia: "MAC" | "Local with MAC" | "Topical";
+  anesthesia: "General" | "General with nerve block" | "Spinal with nerve block" | "Local with MAC";
   anesthetist: string;
   docs: CaseDoc[];
   /** Four digits shown on the family board instead of a name. */
   code: string;
-  /** Second-eye cases reuse the first eye's questionnaire and paperwork. */
-  firstEyeOn?: string;
-  /** Lens planned from biometry, for cataract cases. */
-  plannedLens?: { model: string; power: string; premium?: number };
+  /** Second-side cases (the other knee, the other hand) reuse the first side's questionnaire and paperwork. */
+  firstSideOn?: string;
+  /** Implant planned from imaging and templating, for joint replacement and repair cases. */
+  plannedImplant?: { model: string; size: string };
   implant?: LoggedImplant;
   timeOutAt?: string;
   medsVerifiedAt?: string;
@@ -619,7 +620,7 @@ export interface PrefCard {
   supplies: { item: string; qty: number; unit: number }[];
   implant?: { item: string; unit: number };
   drugs: string[];
-  /** Op note template; {eye}, {lens}, {power}, {lot}, {anes} and {minutes} are filled from the case. */
+  /** Op note template; {side}, {implant}, {size}, {lot}, {anes} and {minutes} are filled from the case. */
   note: NoteSection[];
   /** Sample facility payment used for case costing. */
   pays: number;
