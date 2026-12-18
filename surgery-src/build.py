@@ -358,6 +358,7 @@ def emr():
         f'<li><img src="/img/surgery/emr/{f}.webp?v=1" width="28" height="28" alt="" loading="lazy" decoding="async">{E(x)}</li>' for x, f in xs) + "</ul></div>" for k, xs in EMRS)
     steps = "".join(f'<li><span class="sg-n">{i + 1}</span><h3>{E(t)}</h3><p>{E(d)}</p></li>' for i, (t, d) in enumerate(EMR_STEPS))
     return f'''<section class="sg sg-band" id="emr"><div class="sg-w"><div class="sg-h"><p class="sg-eye">Your EMR</p><h2>Arrow works inside the EMR you already use. <span>You don't have to move your data or retrain your staff on a new system.</span></h2></div>
+<figure class="xr" aria-hidden="true"><canvas data-xp="loop"></canvas><span class="xr-l xr-f">Admin</span><span class="xr-l xr-v">Operations</span><span class="xr-l xr-s">Scribe</span><span class="xr-l xr-b">RCM</span><span class="xr-e">Your EMR</span></figure>
 <div class="sg-emr"><div class="sg-egs">{groups}<p class="sg-fine">Arrow integrates with these systems. Using something else? Tell us on the demo and we'll tell you what connecting it takes. Product names are trademarks of their owners and don't imply partnership.</p></div>
 <ol class="sg-steps">{steps}</ol></div></div></section>'''
 
@@ -521,7 +522,8 @@ def V(path):
     return hashlib.md5(open(os.path.join(OUT, path.lstrip("/")), "rb").read()).hexdigest()[:8]
 
 def header():
-    links = "".join(f'<a href="{u}">{t}</a>' for t, u in (("Your EMR", "/#emr"), ("Scribe", "/#scribe"), ("Practices", "/#practices"), ("Surgery centers", "/#centers"), ("Tour", "/tour"), ("Questions", "/#faq")))
+    # Dec 17, Yaniv: the menu follows the hero's four parts (Admin, Operations, Scribe, RCM), then centers and questions
+    links = "".join(f'<a href="{u}">{t}</a>' for t, u in (("Admin", "/#call"), ("Operations", "/#coordination"), ("Scribe", "/#scribe"), ("RCM", "/#money"), ("Surgery centers", "/#centers"), ("Questions", "/#faq")))
     return f'''<header class="hdr sg-hdr"><div class="wrap">
 <a class="logo" href="/" aria-label="Arrow for Surgery home">{logo_html()}<span class="sg-for">for Surgery</span></a>
 <nav class="nav" aria-label="Main">{links}</nav>
@@ -531,7 +533,7 @@ def header():
 def footer():
     return f'''<footer class="ftr sg-ftr"><div class="wrap">
 <div class="stack"><a class="logo" href="/" aria-label="Arrow for Surgery home">{logo_html()}</a><p class="ftr-tag">Arrow for Surgery is the AI operating system for surgical practices and ASCs. It works inside the EMR you already use and does your billing.</p></div>
-<div><h2 class="fh">Arrow</h2><ul><li><a href="/demo">Book a demo</a></li><li><a href="{MAIN_URL}">Arrow for every specialty</a></li><li><a href="{MAIN_URL}/security">Security and HIPAA</a></li><li><a href="{MAIN_URL}/company">About and contact</a></li></ul></div>
+<div><h2 class="fh">Arrow</h2><ul><li><a href="/demo">Book a demo</a></li><li><a href="/tour">Product tour</a></li><li><a href="{MAIN_URL}">Arrow for every specialty</a></li><li><a href="{MAIN_URL}/security">Security and HIPAA</a></li><li><a href="{MAIN_URL}/company">About and contact</a></li></ul></div>
 <div class="legal"><span>© 2026 Arrow. Product screens show sample data. <a href="{MAIN_URL}/privacy">Privacy</a>&ensp;<a href="{MAIN_URL}/terms">Terms</a></span><span>HIPAA compliant, with a BAA for every practice</span></div>
 </div></footer>'''
 
@@ -605,7 +607,8 @@ def home():
             + hpg.hero(MODULES, shot, IMG) + emr() + hpg.scribe() + stack() + hpg.grid() + call() + hpg.oldway() + hpg.walk()
             + specialties() + buyers() + centers() + leaks() + coordination() + coding() + idr() + payouts()
             + start() + security() + full_ehr() + coming() + faq() + close()
-            + f'<script src="/assets/home.js?v={V("assets/home.js")}" defer></script>')
+            + f'<script src="/assets/home.js?v={V("assets/home.js")}" defer></script>'
+            + '<script>' + open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "particles.js")).read() + '</script>')
     return (head(TITLE, DESC, "/") + '<body class="home v3 sg-site"><a class="skip" href="#content">Skip to content</a>' + header()
             + f'<main id="content">{body}</main>' + footer()
             + '<div class="mcta sg-mcta"><a class="btn btn-cta" href="/demo">Book a demo</a></div>' + scripts() + MOBILE_JS + modal() + "</body></html>")

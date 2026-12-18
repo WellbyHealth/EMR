@@ -28,7 +28,14 @@ DEMO_URL = "/tour"  # Dec 17: the surgery center video and click-through demo (t
 
 # ------------------------------------------------------------------ hero (homeparts.platform_hero, for surgery)
 HERO_FOR = "The AI operating system for surgical practices and surgery centers"
-HERO_H1 = "Focus on the surgery,<br class=\"pt-br\"> and let Arrow handle the rest"
+# Dec 17, Yaniv liked Mira's calm hero ("how about this as the hero?"): one line, a particle wave, and the products on a
+# progress line. Ours: three braided strands in Arrow's blues (one per group), and the scroll-into-the-film window below.
+HERO_H1 = "Arrow runs your practice from the first call to the paid claim"
+HERO_EYEBROW = "The AI operating system for orthopedic practices"
+HERO_COLS = [("Admin", "Arrow answers every call and books the visit.", "#call"),
+             ("Operations", "Arrow reads intake and faxes and gets each case ready.", "#coordination"),
+             ("Scribe", "Arrow drafts the note while you talk with the patient.", "#scribe"),
+             ("RCM", "Arrow codes each claim and follows it until it is paid.", "#coding")]
 HERO_SUB = "Arrow works inside the EMR you already use and does your billing. It answers the phones, gets each case ready, drafts the op note, checks the coding and follows every claim until it is paid."
 HERO_TRUST = ["HIPAA compliant", "Works inside your EMR", "Every surgical specialty"]
 
@@ -57,13 +64,11 @@ def hero(modules, shot, img_dir):
         lis = "".join(f'<li><button type="button" class="pt-c" data-i="{j}" data-sec="{si}" aria-pressed="false"><b>{E(name)}</b><span>{E(line)}</span></button></li>'
                       for j, (s2, name, line, _, _) in enumerate(flat) if s2 == si)
         groups += f'<li class="pt-g"><p class="pt-gh">{E(label)}</p><ol>{lis}</ol></li>'
-    second = (f'<a class="fb pt-see" href="{DEMO_URL}">Try the demo</a>' if DEMO_URL else '<a class="fb pt-see" href="#case">See a case</a>')
-    trust = "".join(f"<li>{E(t)}</li>" for t in HERO_TRUST)
-    return f"""<section class="pt" id="video" data-pt data-cues="0:tour" style="--n:{n}" aria-label="Arrow for Surgery, the whole platform"><div class="pt-pin">
-<div class="pt-copy"><p class="pt-cat">{E(HERO_FOR)}</p><h1 class="pt-h1">{HERO_H1}</h1>
-<p class="pt-sub">{E(HERO_SUB)}</p>
-<p class="pt-btn"><a class="fb pt-go" href="/demo">Book a demo{ARROW}</a>{second}</p>
-<ul class="pt-trust">{trust}</ul></div>
+    cols = "".join(f'<li data-x="{i}"><a href="{h}"><b>{E(t)}{ARROW}</b><span>{E(d)}</span></a></li>' for i, (t, d, h) in enumerate(HERO_COLS))
+    return f"""<section class="pt" id="video" data-pt data-lead="1.2" data-cues="0:tour" style="--n:{n}" aria-label="Arrow for Surgery, the whole platform"><div class="pt-pin">
+<div class="pt-copy xh"><p class="pt-cat xh-e">{E(HERO_EYEBROW)}</p><h1 class="pt-h1 xh-h1">{E(HERO_H1)}</h1><p class="sr-only">{E(HERO_FOR)}. {E(HERO_SUB)}</p>
+<div class="xh-w" aria-hidden="true"><canvas data-xp="wave"></canvas></div>
+<ol class="xh-c" data-xc>{cols}</ol></div>
 <div class="pt-dev"><div class="pt-win"><div class="pt-bar"><i></i><i></i><i></i><span>app.runonarrow.com</span></div>
 <div class="pt-scr">{screens}{film}</div></div>
 <div class="pt-ph" aria-hidden="true"><div class="pt-pf">{phones}</div></div></div>

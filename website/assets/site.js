@@ -1534,7 +1534,7 @@ function arrowWatch(a, from, live, giveUp){
     film=sec.querySelector('[data-pt-film]'),vid=film.querySelector('video'),play=film.querySelector('[data-pt-play]'),
     hdr=document.querySelector('.hdr'),rm=window.matchMedia?matchMedia('(prefers-reduced-motion: reduce)'):{matches:false},
     pin=sec.querySelector('.pt-pin'),cap=sec.querySelector('.pt-cap'),
-    n=scs.length,cur=-2,on=false,mob=false,raf=0,H=0,Z=0,T0=0,S=0,D0=0,loud=false,warm={};
+    n=scs.length,cur=-2,on=false,mob=false,raf=0,H=0,Z=0,T0=0,S=0,D0=0,L=0,loud=false,warm={};
   function ok(x){return typeof x==='number'&&isFinite(x);}
   function hdrH(){return hdr?hdr.getBoundingClientRect().height:64;}
   // Dec 17: html gets zoom:1.15 from 1920px up, so a CSS px is no longer a viewport px (and 100vh is zoomed too). Do the layout maths in the
@@ -1569,7 +1569,7 @@ function arrowWatch(a, from, live, giveUp){
   // so it reads as a normal list after the tour.
   function outSide(o){if(o){if(side.parentNode!==sec.parentNode){sec.parentNode.insertBefore(side,sec.nextSibling);side.classList.add('pt-out');}}
     else if(side.parentNode!==pin){pin.appendChild(side);side.classList.remove('pt-out');}}
-  function off(){on=false;mob=false;outSide(false);copy.style.visibility='';sec.classList.remove('pt-pinned','pt-live','pt-son','pt-mob');['--pt-h','--pt-top','--pt-ph','--pt-cy','--fx','--fy','--fw','--fh','--sx','--sw','--sy','--p','--q','--s','--tx','--ty'].forEach(function(k){sec.style.removeProperty(k);});}
+  function off(){on=false;mob=false;outSide(false);copy.style.visibility='';sec.classList.remove('pt-pinned','pt-live','pt-son','pt-mob');['--pt-h','--pt-lead','--pt-top','--pt-ph','--pt-cy','--fx','--fy','--fw','--fh','--sx','--sw','--sy','--p','--q','--s','--tx','--ty'].forEach(function(k){sec.style.removeProperty(k);});}
   // Dec 15, Yaniv: "I want the video demo still centered like Ona when you scroll down and watch the video, then if you
   // keep scrolling you get the menu on the left and the photo on the right". Two resting places for the window: big and
   // centred for the film (C), then smaller and right of the feature menu for the screens (R). The scroll drives both
@@ -1599,9 +1599,11 @@ function arrowWatch(a, from, live, giveUp){
     Z=Math.round(H*.9);T0=Math.round(H*1.95);S=Math.round(H*.5);G.q0=Math.round(H*1.45);G.q1=Math.round(H*1.85);
     // the header sits over the top of the page, so the section is already pinned at the very top: count from there
     D0=Math.max(0,hdrH()-(sec.getBoundingClientRect().top+scrollY));
-    sec.style.setProperty('--pt-h',px(H+D0+T0+n*S+Math.round(H*.1)));
+    // data-lead (in screen heights) holds the headline still for that much scroll before the window starts to rise (surgery site, Dec 17)
+    L=Math.round(H*(+sec.dataset.lead||0));sec.style.setProperty('--pt-lead',px(L));
+    sec.style.setProperty('--pt-h',px(H+D0+L+T0+n*S+Math.round(H*.1)));
     tick();}catch(e){off();}}
-  function dist(){return hdrH()-sec.getBoundingClientRect().top-D0;}
+  function dist(){return hdrH()-sec.getBoundingClientRect().top-D0-L;}
   function tick(){raf=0;if(!on)return;try{var d=dist();
     var f=ease(d/Z),q=(loud||mob)?0:ease((d-G.q0)/(G.q1-G.q0));
     var sc=lerp(lerp(G.k0,1,f),G.ks,q),tx=q*G.txs,ty=lerp(G.dy0*(1-f),G.tys,q);
@@ -1614,7 +1616,7 @@ function arrowWatch(a, from, live, giveUp){
     if(loud||d<T0)show(-1);else{var i=Math.floor((d-T0)/S);show(ok(i)?Math.max(0,Math.min(n-1,i)):0);}
     }catch(e){off();}}
   function go(j){
-    if(on){var y=scrollY+sec.getBoundingClientRect().top-hdrH()+D0+T0+j*S+2;scrollTo({top:y,behavior:rm.matches?'auto':'smooth'});}
+    if(on){var y=scrollY+sec.getBoundingClientRect().top-hdrH()+D0+L+T0+j*S+2;scrollTo({top:y,behavior:rm.matches?'auto':'smooth'});}
     else show(j);}
   cs.forEach(function(c,j){c.addEventListener('click',function(){go(j);});});
   function quiet(){loud=false;vid.pause();vid.controls=false;vid.muted=true;film.classList.remove('loud');sec.classList.remove('pt-playing');}
