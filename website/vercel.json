@@ -2,6 +2,7 @@
   "cleanUrls": true,
   "trailingSlash": false,
   "redirects": [
+    { "source": "/trial", "destination": "/demo", "permanent": false },
     { "source": "/compare/ona", "destination": "/versus", "permanent": false },
     { "source": "/versus/ona", "destination": "/versus", "permanent": false },
     { "source": "/compare", "destination": "/versus", "permanent": true },

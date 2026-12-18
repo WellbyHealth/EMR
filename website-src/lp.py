@@ -225,7 +225,7 @@ def hero_tour(headline):
     return f'''<section class="lp lp-hero"><div class="sky" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div class="frame">
 <div class="lp-hc"><h1 class="lp-h1">{lines}</h1>
 <p class="lp-sub rise">{E(SUBHEAD)}</p>
-<p class="rise"><a class="lbtn" href="/demo">Book a demo<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 4l4 4-4 4"/></svg></a></p><p class="lp-alt rise">or <a href="/trial">start a 14-day free trial</a></p></div>
+<p class="rise"><a class="lbtn" href="/demo">Book a demo<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 4l4 4-4 4"/></svg></a></p></div>
 <div class="hf" data-hf role="region" aria-label="Arrow product tour"><div class="hf-stage">{chs}</div>
 <button type="button" class="hf-pp" aria-label="Pause the product tour"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="pa" d="M5 3.5v9M11 3.5v9"/><path class="pl" d="M5 3l8 5-8 5z"/></svg></button></div>
 </div></section>'''

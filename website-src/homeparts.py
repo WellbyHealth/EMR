@@ -52,7 +52,7 @@ def hero():
     return f"""<section class="hq" data-hq><div class="hq-w">
 <div class="hq-top"><div class="hq-main"><p class="hq-cat">{E(HZ_FOR)}</p><h1 class="hq-h1">{E(h1).replace(", and ", ",<br class=\"hq-br\"> and ", 1)}</h1></div>
 <div class="hq-side"><p class="hq-sub"><b class="hq-lead">{E(HZ_LEAD)}</b> {E(sub)}</p>
-<p class="hq-btn"><a class="fb fb-blue" href="/demo">Book a demo{ARROW}</a><a class="hq-link hq-quiet" href="/trial">or start a free trial</a></p></div></div></div>
+<p class="hq-btn"><a class="fb fb-blue" href="/demo">Book a demo{ARROW}</a></p></div></div></div>
 <div class="hq-stage" data-hm style="--n:{n}"><div class="hm">
 <div class="hm-side"><ol class="hm-groups" aria-label="Arrow's modules">{"".join(groups)}</ol></div>
 <div class="hm-dev"><div class="hm-win"><div class="hm-bar"><i></i><i></i><i></i><span>app.runonarrow.com</span></div>
@@ -498,7 +498,7 @@ def platform_hero(sections=None, with_film=False, with_phone=False, sub=None, se
 <div class="pt-copy"><p class="pt-cat">{E(HZ_FOR)}</p><h1 class="pt-h1">{E(h1).replace(", and ", ",<br class=\"pt-br\"> and ", 1)}</h1>
 <p class="pt-sub">{E(sub or PT_SUB)}</p>
 <p class="pt-btn"><a class="fb pt-go" href="/demo">Book a demo{ARROW}</a>{'<a class="fb pt-see" href="#pricing">See pricing</a>' if see_pricing else ""}</p>
-<ul class="pt-trust"><li>HIPAA compliant</li><li>Free data migration</li><li>14-day free trial</li></ul></div>
+<ul class="pt-trust"><li>HIPAA compliant</li><li>Free data migration</li><li>A signed BAA</li></ul></div>
 <div class="pt-dev"><div class="pt-win"><div class="pt-bar"><i></i><i></i><i></i><span>app.runonarrow.com</span></div>
 <div class="pt-scr">{screens}{film_html if with_film else ""}</div></div>
 {f'<div class="pt-ph" aria-hidden="true"><div class="pt-pf">{phones}</div></div>' if with_phone else ""}</div>

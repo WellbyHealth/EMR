@@ -17,7 +17,7 @@ Replace your outdated EHR and the billing, phone and texting tools bolted onto i
 
 **Who is Arrow AI for?** Independent practices, from a solo clinician to multi-location groups such as orthodontic and dental groups, across 42 specialties. It works for insurance-based practices, cash-pay clinics and hybrids, with memberships, packages and retail alongside claims.
 
-**How much does Arrow AI cost?** $249 per clinician, per month, for the platform, the same price for a solo practice or a multi-site group, with custom Enterprise pricing for large organizations. Billing and revenue cycle management is an optional add-on, and voice AI is billed by usage in credits. Data migration and onboarding are free, and there is a 14-day free trial.
+**How much does Arrow AI cost?** $249 per clinician, per month, for the platform, the same price for a solo practice or a multi-site group, with custom Enterprise pricing for large organizations. Billing and revenue cycle management is an optional add-on, and voice AI is billed by usage in credits. Data migration and onboarding are free.
 
 **Do I pay extra for the AI?** Only for voice AI, which is billed by usage in credits. The ambient scribe, AI coding suggestions, the assistant and the text and chat agents are part of the $249.
 
@@ -46,7 +46,7 @@ The AI operating system for medical practices, in one platform: AI EHR and scrib
 
 **Does the AI in Arrow AI make clinical decisions?** No. Arrow AI's AI drafts notes, orders, codes and messages, and handles admin such as booking. Clinicians confirm each item and nothing is filed until they sign.
 
-**How much does Arrow AI cost?** $249 per clinician per month for the platform, with free data migration and a 14-day free trial. Billing and revenue cycle management is an optional add-on and voice AI is billed by usage.
+**How much does Arrow AI cost?** $249 per clinician per month for the platform, with free data migration and onboarding. Billing and revenue cycle management is an optional add-on and voice AI is billed by usage.
 
 ---
 
@@ -96,19 +96,11 @@ Request a free 30-minute Arrow AI demo with a plain web form that works without 
 
 ---
 
-## Start a 14-day free trial
-
-URL: https://runonarrow.com/trial
-
-Try the AI operating system for medical practices free for 14 days. Self-serve, with sample patients pre-loaded so you can explore every feature.
-
----
-
 ## EHR and practice software pricing
 
 URL: https://runonarrow.com/pricing
 
-The AI operating system for medical practices, $249 per clinician per month: EHR and scribe, CRM, dispensing, finance and AI assistant. Billing available as an add-on. Free migration and a 14-day trial. Independent, Multi-site and Enterprise plans.
+The AI operating system for medical practices, $249 per clinician per month: EHR and scribe, CRM, dispensing, finance and AI assistant. Billing available as an add-on. Free data migration and onboarding. Independent, Multi-site and Enterprise plans.
 
 
 **Who counts as a clinician?** Each clinician who sees patients and signs notes in Arrow AI.
@@ -118,8 +110,6 @@ The AI operating system for medical practices, $249 per clinician per month: EHR
 **Can we run several locations in one account?** Yes. Every location works in the same Arrow AI account, on one shared patient record, inbox and billing. Staff switch between locations or see all of them at once, each site's schedule shows its own clinicians, team members are assigned to the sites they work at, and the owner view puts every location's visits, revenue, no-shows and upcoming bookings side by side.
 
 **Are there any hidden fees?** No. There are no setup, migration or onboarding fees. Beyond the $249 per clinician, you only pay for what you choose to add: the billing and revenue cycle management add-on, priced on request, voice AI credits, billed by usage, and card processing, billed per transaction through Stripe. See patient payments.
-
-**What happens after the free trial?** You add a card to start, and nothing is charged until day 15. Cancel any time before then and you pay nothing.
 
 **How does the free data migration work?** Our team exports your patients, charts, documents, balances and appointments from your current systems, maps them and imports them before go-live. There is no charge.
 
@@ -320,7 +310,7 @@ Collect copays at check-in, keep cards on file, send payment links and run membe
 
 **What does processing cost?** Card processing is billed per transaction, separately from the $249 per clinician a month. There's no separate payment processor to sign up with.
 
-**Is this the same as paying for Arrow?** No. This page is about your patients paying your practice. Your Arrow subscription is billed to the practice through Stripe as well, with a 14-day free trial, but the two are kept apart.
+**Is this the same as paying for Arrow?** No. This page is about your patients paying your practice. Your Arrow subscription is billed to the practice through Stripe as well, but the two are kept apart.
 
 **Do payments show up in my reports?** Yes. Every payment is tied to a patient and a visit, so collections, balances and membership revenue appear on the Payments screen and in the owner view without a reconciliation step.
 
@@ -4356,8 +4346,6 @@ Arrow uses per-seat pricing with three published extras, so the base price and t
 
 - The price stays the same as you grow. Multi-site groups pay the same $249 per clinician with no cap, and Enterprise plans are priced to fit.
 
-- There's a 14-day free trial, and nothing is charged until day 15.
-
 In claims, eligibility and e-prescribing, Arrow does the work inside the product but isn't yet connected to a real clearinghouse or the Surescripts network. The pricing page and integrations page keep that list current.
 
 ## Worked examples
@@ -4394,8 +4382,6 @@ For the full list of charges that tend to sit outside the seat price, see what's
 **Is per-seat or per-patient pricing better?** Per seat is more predictable for most practices, because cost tracks headcount rather than panel size. Per-patient pricing can suit a small panel or a membership practice, but rises as you grow.
 
 **What decides the total cost more than the seat price?** Usage and add-ons: voice AI minutes, per-prescriber e-prescribing, message allowances, clearinghouse fees and one-time setup and migration. Price a full year at your real volumes to compare.
-
-**Does Arrow offer a free trial?** Yes. Arrow has a 14-day free trial. You add a card to start, nothing is charged until day 15, and you can cancel any time before then.
 
 ---
 

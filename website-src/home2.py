@@ -32,7 +32,7 @@ def ico(k):
 
 
 def hero(h1, sub, eyebrow):
-    trust = "".join(f"<li>{CHECK}{t}</li>" for t in ["HIPAA compliant", "Free data migration", "14-day free trial"])
+    trust = "".join(f"<li>{CHECK}{t}</li>" for t in ["HIPAA compliant", "Free data migration", "A signed BAA"])
     return f'''<section class="h2-hero" aria-label="Arrow">
 <div class="h2-hc"><p class="h2-eye">{E(eyebrow)}</p><h1 class="h2-h1">{E(h1)}</h1><p class="h2-sub">{E(sub)}</p>
 <p class="h2-btns"><a class="h2-b h2-go1" href="/demo">Book a demo{ARROW}</a></p>
