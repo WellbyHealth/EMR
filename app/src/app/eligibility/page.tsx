@@ -19,7 +19,7 @@ export default function Eligibility() {
   const { data, update, toast, setSpecialty } = useStore();
   const q = useQuery("e");
   const [sel, setSel] = useState<string | null>(null);
-  const [filter, setFilter] = useState<"all" | "work" | EligState>("all");
+  const [filter, setFilter] = useState<"all" | "work" | EligState>("work");
   useEffect(() => { if (q) setSel(q); }, [q]);
 
   if (data.kind !== "insurance") {
@@ -73,8 +73,7 @@ export default function Eligibility() {
         <button className="btn" onClick={recheck}>Re-check all now</button>
         <button className="btn cta" onClick={fixAll} disabled={!blocked.length && !action.length}>Apply all fixes ({blocked.length + action.length})</button>
       </PageHead>
-      <div className="grid g4" style={{ marginBottom: 16 }}>
-        <Kpi label="Checked, next 7 days" value={String(checks.length)} delta={last ? `Last run ${ago(last)}` : "Runs 7 days, 72 hours and the morning before"} icon="shield" />
+      <div className="grid g3" style={{ marginBottom: 16 }}>
         <Kpi label="Clear to go" value={checks.length ? `${Math.round((clear.length / checks.length) * 100)}%` : "-"} delta={`${clear.length} of ${checks.length} visits`} up />
         <Kpi label="Would have been denied" value={money(atRisk)} delta={blocked.length ? `${blocked.length} visit${blocked.length === 1 ? "" : "s"} to fix first` : saved ? `${money(saved)} saved by fixes` : "Nothing at risk"} tone={blocked.length ? "bad" : undefined} />
         <Kpi label="Patient share collected up front" value={money(collected)} delta={`${money(toCollect)} still to collect · copays, deductible and coinsurance`} up={collected > 0} />
@@ -96,7 +95,7 @@ export default function Eligibility() {
       </div>
       <div className="row sb wrap" style={{ marginBottom: 10 }}>
         <div className="seg wrapping" aria-label="Show checks">
-          {([["all", "All"], ["work", "Needs work"], ["blocked", "Will deny"], ["action", "Needs action"], ["clear", "Clear"]] as const).map(([k, l]) => (
+          {([["work", "Needs work"], ["blocked", "Will deny"], ["action", "Needs action"], ["clear", "Clear"], ["all", "All"]] as const).map(([k, l]) => (
             <button key={k} className={filter === k ? "on" : ""} aria-pressed={filter === k} onClick={() => setFilter(k)}>{l}</button>
           ))}
         </div>

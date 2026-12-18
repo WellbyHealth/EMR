@@ -9,11 +9,10 @@ import { ago, dayKey, isToday, money, time } from "@/lib/format";
 import { Avatar, EmptyState, Kpi, StatusPill } from "@/components/ui";
 import type { Appointment } from "@/lib/types";
 import { Icon } from "@/components/Icon";
-import { ModulePill, TH, TIco, moduleTone } from "@/components/Tone";
-import { Columns, trendTo } from "@/components/charts";
+import { TH, TIco, moduleTone } from "@/components/Tone";
+import { trendTo } from "@/components/charts";
 import { SurgeryToday } from "@/components/Surgery";
 import { BriefingCard } from "@/components/BriefingCard";
-import { needsYou } from "@/lib/briefing";
 import { checkIn, checkedInText, copayDue, undoCheckIn } from "@/lib/workflow";
 import { RoomingDrawer } from "@/components/RoomingDrawer";
 
@@ -57,19 +56,8 @@ export default function Today() {
   const aiNotes = data.patients.reduce((s, p) => s + p.notes.filter((n) => n.aiDrafted).length, 0);
   const agentBooked = data.appointments.filter((a) => (a.source.startsWith("Arrow") || a.source === "Partner AI assistant") && Math.abs(new Date(a.start).getTime() - Date.now()) < 14 * 86400000).length;
 
-  // 7-day revenue bars
-  const days = Array.from({ length: 7 }, (_, i) => {
-    const d = new Date();
-    d.setDate(d.getDate() - (6 - i));
-    const k = dayKey(d);
-    return { label: d.toLocaleDateString("en-US", { weekday: "short" }), v: data.payments.filter((p) => dayKey(p.at) === k).reduce((s, p) => s + p.amount, 0) };
-  });
 
   const members = data.patients.filter((p) => p.membership);
-  const mrr = members.reduce((s, p) => s + Number((p.membership!.match(/\$(\d+)/) || [0, 0])[1]), 0);
-  const ar = data.claims.filter((c) => c.status === "submitted").reduce((s, c) => s + c.billed, 0);
-  // Open tasks first; finished ones sink to the bottom.
-  const needs = needsYou(data).map((t) => ({ ...t, done: !!data.tasks.find((x) => x.id === t.id)?.done })).sort((a, b) => Number(a.done) - Number(b.done));
   const advance = (a: Appointment) => {
     if (a.status === "checked-in") { const href = caseHref(a); if (href) { router.push(href); return; } setRooming(a); return; }
     const due = copayDue(data, a.id);
@@ -94,13 +82,12 @@ export default function Today() {
           {(a.status === "scheduled" || (a.status === "checked-in" && !caseHref(a))) && (
             <button className="btn sm" onClick={() => advance(a)} aria-label={`${a.status === "scheduled" ? "Check in" : "Room"} ${p.name}`}>{a.status === "scheduled" ? "Check in" : "Room"}</button>
           )}
-          {a.status !== "scheduled" && a.status !== "done" && a.status !== "no-show" && caseHref(a) && <Link className={`btn sm ${a.status === "in-room" ? "ink" : ""}`} href={caseHref(a)!} aria-label={`Open the surgery case for ${p.name}`}><Icon name="eye" /> Open case</Link>}
+          {a.status !== "scheduled" && a.status !== "done" && a.status !== "no-show" && caseHref(a) && <Link className={`btn sm ${a.status === "in-room" ? "ink" : ""}`} href={caseHref(a)!} aria-label={`Open the surgery case for ${p.name}`}><Icon name="joint" /> Open case</Link>}
           {a.status === "in-room" && !caseHref(a) && <Link className="btn sm ink" href={`/visit/${a.id}`} aria-label={`Start visit for ${p.name}`}><Icon name="mic" /> Start visit</Link>}
         </div>
       </div>
     );
   };
-  const cleanRate = data.claims.length ? Math.round((data.claims.filter((c) => c.status !== "denied").length / data.claims.length) * 100) : 0;
 
   return (
     <div className="page stack s16 today">
@@ -123,11 +110,8 @@ export default function Today() {
       <BriefingCard />
       {data.asc && <SurgeryToday />}
 
-      <div className="grid g4 today-kpis">
+      <div className="grid g3 today-kpis">
         <Kpi tone="ok" icon="dollar" label="Collected today" value={money(collectedToday)} delta={`${money(sumSince(7))} last 7 days`} trend={dayTotals} bars />
-        {data.kind === "insurance"
-          ? <Kpi tone="bill" icon="claim" label="Clean claim rate" value={`${cleanRate}%`} delta={`${money(ar)} in A/R`} up={cleanRate > 90} trend={trendTo("ccr", cleanRate, 3, 8).map((v) => Math.min(100, v))} trendTone="ok" />
-          : <Kpi tone="bill" icon="card" label="Membership revenue" value={`${money(mrr)}/mo`} delta={`${members.length} active members`} up />}
         <Kpi tone="info" icon="today" label="Booked by AI agents" value={String(agentBooked)} delta="Voice, chat, and partner AI, ±14 days" up trend={trendTo("agents", agentBooked, agentBooked * 0.25, 8, 0, 0.9)} />
         <Kpi tone="note" icon="mic" label="Notes drafted by AI scribe" value={String(aiNotes)} delta={`~${Math.round(aiNotes * 11 / 60)} provider hours saved`} up trend={trendTo("scribe", aiNotes, Math.max(2, aiNotes * 0.3), 8, 0, 0.9)} bars />
       </div>
@@ -167,27 +151,6 @@ export default function Today() {
         </div>
 
         <div className="stack s16">
-          <div className="card">
-            <div className="ch"><TH as="h2" tone="alert" icon="flag">Needs you</TH>{needs.length > 0 && <span className="pill">{needs.filter((t) => !t.done).length} open</span>}</div>
-            <div className="list">
-              {needs.length === 0 && <EmptyState icon="check" art="caught-up" title="You're all caught up" hint="New work from the inbox, billing and the pharmacy shows up here." />}
-              {needs.map((t) => (
-                <div key={t.id} className="row needs-row">
-                  <input type="checkbox" checked={t.done} onChange={() => {
-                    const flip = () => update((d) => { const x = d.tasks.find((y) => y.id === t.id); if (x) x.done = !x.done; else d.tasks.push({ id: t.id, text: t.text, module: t.module, href: t.href, done: true }); });
-                    flip();
-                    if (!t.done) toast("Marked done", { label: "Undo", run: flip });
-                  }} aria-label={`Mark done: ${t.text}`} />
-                  <Link href={t.href} className="grow" style={{ textDecoration: t.done ? "line-through" : "none", opacity: t.done ? 0.5 : 1 }}>{t.text}</Link>
-                  <ModulePill m={t.module} />
-                </div>
-              ))}
-            </div>
-          </div>
-          <div className="card">
-            <div className="ch"><TH as="h2" tone="ok" icon="dollar">Collections, last 7 days</TH><span className="b hv-t">{money(sumSince(7))}</span></div>
-            <Columns label="Collections by day, last 7 days" series={[{ name: "Collected", color: "var(--ariya-blue)" }]} data={days.map((d) => ({ label: d.label, values: [d.v] }))} fmt={(v) => (v >= 1000 ? `$${(v / 1000).toFixed(1)}k` : money(v))} height={130} />
-          </div>
           <div className="card">
             <div className="ch" style={{ marginBottom: 12 }}><span className="row" style={{ gap: 10 }}><TH as="h2" tone="note" icon="layers">What Arrow did for you</TH></span><span className="ai-tag">Automated</span></div>
             <div className="list">

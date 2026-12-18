@@ -5,7 +5,7 @@ import { useEffect, useMemo, useState } from "react";
 import { useStore } from "@/lib/store";
 import { shortLink } from "@/lib/links";
 import { recordPayment } from "@/lib/ledger";
-import { cardVolume, paymentsLast, processingFee } from "@/lib/metrics";
+import { paymentsLast, processingFee } from "@/lib/metrics";
 import { useQuery } from "@/lib/useQuery";
 import { date, money, uid } from "@/lib/format";
 import { callAi } from "@/lib/ai-client";
@@ -14,7 +14,6 @@ import { BarList, Columns, StackBar, trendTo } from "@/components/charts";
 import { AiChip, Avatar, Drawer, Kpi, LiveTag, PageHead } from "@/components/ui";
 import { PayerMark } from "@/components/PayerMark";
 import { applyDxFixes, dxHeld, openDx, queriedDx } from "@/lib/specificity";
-import { eligState } from "@/lib/eligibility";
 
 const COLS: { k: ClaimStatus; label: string; hint: string }[] = [
   { k: "eligibility", label: "Eligibility", hint: "Verify coverage" },
@@ -35,28 +34,18 @@ function Claims() {
   const qc = useQuery("c");
   const [sel, setSel] = useState<string | null>(null);
   const [open, setOpen] = useState<Record<string, boolean>>({});
-  const [flash, setFlash] = useState<string | null>(null);
   // Billers work in a table with bulk actions; the board stays one click away.
-  const [view, setView] = useState<"queue" | "board">("queue");
+  const [view, setView] = useState<"queue" | "board" | "summary">("queue");
   // Opens on every claim, latest first: mostly clean, submitted and paid, with the few that need the team mixed in.
-  const [filter, setFilter] = useState<"work" | "all" | "dx" | ClaimStatus>("all");
+  // Opens on the claims that need a person (Dec 18 simplify plan); All is one tap away.
+  const [filter, setFilter] = useState<"work" | "all" | "dx" | ClaimStatus>("work");
   const [picked, setPicked] = useState<Set<string>>(new Set());
   useEffect(() => { if (qc) setSel(qc); }, [qc]);
   useEffect(() => { setPicked(new Set()); }, [filter, view]);
-  const jump = (k: string) => {
-    if (view === "queue") { setFilter(k as ClaimStatus); return; }
-    document.getElementById(`col-${k}`)?.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "start" });
-    setFlash(k);
-    window.setTimeout(() => setFlash((f) => (f === k ? null : f)), 1600);
-  };
   // A claim with an unspecified diagnosis is held: it counts under "Diagnoses to fix", not "Ready to submit".
   const held = (x: Claim) => x.status !== "denied" && x.status !== "paid" && x.status !== "submitted" && dxHeld(x);
   const heldClaims = data.claims.filter(held);
   const sendable = data.claims.filter((x) => x.status === "ready" && !held(x));
-  const queue = (["denied", "prior-auth", "eligibility", "ready"] as ClaimStatus[]).map((k) => {
-    const items = data.claims.filter((x) => x.status === k && !(k === "ready" && held(x)));
-    return { k, n: items.length, amt: items.reduce((s, x) => s + x.billed, 0), label: k === "denied" ? "Denials with AI fixes" : k === "prior-auth" ? "Prior auths to send" : k === "eligibility" ? "Coverage to verify" : "Ready to submit" };
-  });
   const pt = (id: string) => data.patients.find((p) => p.id === id)!;
   const c = data.claims.find((x) => x.id === sel) ?? null;
   const now = Date.now();
@@ -80,8 +69,6 @@ function Claims() {
   }));
   const byStatus = ([["Paid", ["paid"], "var(--ariya-pastel-green)"], ["Waiting on payer", ["submitted"], "var(--ariya-pastel-blue)"], ["Ready to send", ["ready"], "var(--ariya-blue)"], ["Needs work", ["denied", "prior-auth", "eligibility"], "var(--ariya-pastel-pink)"]] as const)
     .map(([label, ks, color]) => ({ label, value: data.claims.filter((x) => (ks as readonly string[]).includes(x.status)).length, color }));
-  const pays30 = paymentsLast(data, 30, now);
-  const volume = cardVolume(pays30);
 
   function move(id: string, status: ClaimStatus, text: string, patch: Partial<Claim> = {}) {
     update((d) => {
@@ -97,8 +84,6 @@ function Claims() {
     });
   }
   const WORK: ClaimStatus[] = ["denied", "prior-auth", "eligibility", "ready"];
-  const elig = data.eligibility ?? [];
-  const eligBlocked = elig.filter((x) => eligState(x) === "blocked");
   const lastAt = (x: Claim) => x.history[x.history.length - 1]?.at ?? x.dos;
   const rank = (st: ClaimStatus) => { const i = WORK.indexOf(st); return i < 0 ? 9 : i; };
   const rows = data.claims
@@ -147,21 +132,31 @@ function Claims() {
     toast(`${subs.length} payer responses received and posted`);
   }
 
-  // Surgical practices bill insurance almost entirely, so the card-payments volume tile stays off their billing board.
-  const surgical = !!(data.asc || data.payouts);
   return (
     <div className="page">
       <PageHead title="Billing and claims" sub="Eligibility, prior auth, coding, claims, denials, and payment posting, run by Arrow with your team in the loop.">
         <button className="btn" onClick={payerResponses}>Simulate payer responses</button>
         <button className="btn cta" onClick={batchSubmit} disabled={!sendable.length}>Submit all ready ({sendable.length})</button>
       </PageHead>
-      <div className={`grid ${surgical ? "g3" : "g4"}`} style={{ marginBottom: 16 }}>
+      <div className="grid g3" style={{ marginBottom: 16 }}>
         <Kpi label="Insurance collected, 30 days" value={money(paid30.reduce((s, x) => s + x.paid, 0))} delta={`${paid30.length} claims paid`} up trend={weekly.map((w) => w.values[0])} bars />
         <Kpi label="Open A/R" value={money(ar)} delta="Avg 11 days to pay" trend={trendTo("ar", ar, ar * 0.12, 8, 0, 1)} trendTone="ok" />
         <Kpi label="Clean claim rate" value={`${clean}%`} delta={denials.length === 1 ? "1 denial, fix ready" : denials.length ? `${denials.length} denials, each with a fix` : "No denials"} up={clean > 90} trend={trendTo("ccr", clean, 2, 8, 0, 0.9).map((v) => Math.min(100, v))} trendTone="ok" />
-        {!surgical && <Kpi label="Arrow Payments volume, 30 days" value={money(volume)} delta={`${money(processingFee(pays30))} in fees, 2.9% + 30¢`} trend={trendTo("vol", volume, volume * 0.08, 8, 0, 0.9)} />}
       </div>
-      <div className="rcm-viz">
+      <div className="row sb wrap" style={{ marginBottom: 10 }}>
+        <div className="seg wrapping" aria-label="Show claims">
+          {([["work", "Needs work"], ["dx", "Diagnosis"], ["denied", "Denied"], ["prior-auth", "Prior auth"], ["eligibility", "Eligibility"], ["ready", "Ready"], ["submitted", "Submitted"], ["paid", "Paid"], ["all", "All"]] as const).map(([k, l]) => (
+            <button key={k} className={filter === k ? "on" : ""} aria-pressed={filter === k} onClick={() => { setFilter(k); setView("queue"); }}>{l}</button>
+          ))}
+        </div>
+        <div className="seg" aria-label="Layout">
+          <button className={view === "queue" ? "on" : ""} aria-pressed={view === "queue"} onClick={() => setView("queue")}>Table</button>
+          <button className={view === "board" ? "on" : ""} aria-pressed={view === "board"} onClick={() => setView("board")}>Board</button>
+          <button className={view === "summary" ? "on" : ""} aria-pressed={view === "summary"} onClick={() => setView("summary")}>Summary</button>
+        </div>
+      </div>
+      {view === "summary" && (
+        <div className="rcm-viz">
         <section className="card" aria-labelledby="rcm-wk-h">
           <div className="ch"><h2 id="rcm-wk-h" className="h3">Insurance paid per week</h2><span className="tiny muted">Last 8 weeks</span></div>
           <Columns data={weekly} series={[{ name: "Paid", color: "var(--ariya-blue)" }]} fmt={(v) => (v >= 1000 ? `$${(v / 1000).toFixed(1)}k` : money(v))} height={104} label="Insurance paid per week, last 8 weeks" />
@@ -173,34 +168,7 @@ function Claims() {
           <StackBar parts={aging} label="Open A/R by age" />
         </section>
       </div>
-      <div className="wq" aria-label="Work queue">
-        <span className="wq-h">Needs your team</span>
-        {queue.map((q) => (
-          <button key={q.k} className={`wq-i ${q.k === "denied" && q.n ? "hot" : ""}`} disabled={!q.n} onClick={() => jump(q.k)}>
-            <span className="wq-n">{q.n}</span>
-            <span><span className="b">{q.label}</span><span className="tiny muted" style={{ display: "block" }}>{q.n ? `${money(q.amt)} billed` : "All clear"}</span></span>
-          </button>
-        ))}
-        <button className={`wq-i ${heldClaims.length ? "hot" : ""}`} disabled={!heldClaims.length} onClick={() => { setFilter("dx"); setView("queue"); }}>
-          <span className="wq-n">{heldClaims.length}</span>
-          <span><span className="b">Unspecified diagnoses</span><span className="tiny muted" style={{ display: "block" }}>{heldClaims.length ? "Held before they deny" : "All coded to the max"}</span></span>
-        </button>
-        {elig.length > 0 && <Link href="/eligibility" className={`wq-i ${eligBlocked.length ? "hot" : ""}`}>
-          <span className="wq-n">{eligBlocked.length}</span>
-          <span><span className="b">Coverage before visits</span><span className="tiny muted" style={{ display: "block" }}>{eligBlocked.length ? `${money(eligBlocked.reduce((s2, x) => s2 + x.billed, 0))} would deny` : `${elig.length} upcoming checked`}</span></span>
-        </Link>}
-      </div>
-      <div className="row sb wrap" style={{ marginBottom: 10 }}>
-        <div className="seg wrapping" aria-label="Show claims">
-          {([["all", "All"], ["work", "Needs work"], ["dx", "Diagnosis"], ["denied", "Denied"], ["prior-auth", "Prior auth"], ["eligibility", "Eligibility"], ["ready", "Ready"], ["submitted", "Submitted"], ["paid", "Paid"]] as const).map(([k, l]) => (
-            <button key={k} className={filter === k ? "on" : ""} aria-pressed={filter === k} onClick={() => { setFilter(k); setView("queue"); }}>{l}</button>
-          ))}
-        </div>
-        <div className="seg" aria-label="Layout">
-          <button className={view === "queue" ? "on" : ""} aria-pressed={view === "queue"} onClick={() => setView("queue")}>Table</button>
-          <button className={view === "board" ? "on" : ""} aria-pressed={view === "board"} onClick={() => setView("board")}>Board</button>
-        </div>
-      </div>
+      )}
       {view === "queue" && (
         <div className="rcm-q">
           <div className="card pad0">
@@ -258,7 +226,7 @@ function Claims() {
         {COLS.map((col) => {
           const items = data.claims.filter((x) => x.status === col.k);
           return (
-            <div key={col.k} id={`col-${col.k}`} className={`kcol ${flash === col.k ? "flash" : ""}`}>
+            <div key={col.k} id={`col-${col.k}`} className="kcol">
               <h4><span>{col.label}</span><span className="muted">{items.length}</span></h4>
               <div className="tiny muted" style={{ padding: "0 4px", marginTop: -6 }}>{col.hint}</div>
               {items.length === 0 && <p className="tiny muted kempty">Nothing here</p>}

@@ -65,9 +65,8 @@ export default function Surgery() {
         <button className="btn ink" onClick={() => setBooking(true)}><Icon name="plus" /> Book a case</button>
       </PageHead>
 
-      <div className="grid g4">
+      <div className="grid g3">
         <Kpi tone="info" icon="joint" label="Cases today" value={String(todays.length)} delta={`${todays.filter((c) => c.stage === "discharged").length} done, ${todays.filter((c) => c.stage === "booked").length} still to come`} />
-        <Kpi tone="warn" icon="pulse" label="In the building now" value={String(live.length)} delta={`${live.filter((c) => c.stage === "pre-op").length} pre-op · ${live.filter((c) => c.stage === "in-or").length} in surgery · ${live.filter((c) => c.stage === "pacu").length} recovery`} />
         <Kpi tone={ready === next3.length ? "ok" : "alert"} icon="claim" label="Charts ready, next 3 days" value={`${ready} of ${next3.length}`} delta={`${next3.length - ready} cases missing paperwork`} up={ready === next3.length} />
         <Kpi tone="note" icon="note" label="Op notes to sign" value={String(toSign.length)} delta="Signed notes go straight to billing" />
       </div>

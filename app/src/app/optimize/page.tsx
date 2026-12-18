@@ -47,11 +47,10 @@ export default function Optimize() {
   return (
     <div className="page">
       <PageHead title="Coding and charges" sub="Get paid for the work that was done. Arrow reads each signed op note against what was billed and the patient's plan, finds codes the note supports but the claim left out, and flags notes that won't hold up, while the surgeon can still add an addendum." />
-      <div className="grid g4" style={{ marginBottom: 16 }}>
+      <div className="grid g3" style={{ marginBottom: 16 }}>
         <Kpi label="Open coding findings" value={String(open.length)} delta={open.length ? `${money(value)} in charges the notes support` : "All worked"} tone={open.length ? "warn" : undefined} icon="claim" />
         <Kpi label="Added to claims" value={money(recovered)} delta={`${gaps.filter((g) => g.status === "fixed").length} fixed, ${gaps.filter((g) => g.status === "addendum").length} waiting on an addendum`} up={recovered > 0 ? true : undefined} />
         <Kpi label="Codes charged under the area median" value={String(low.length)} delta={`of ${book.fees.length} codes on the fee schedule`} tone={low.length ? "bad" : undefined} icon="dollar" />
-        <Kpi label="Charges not reviewed in 3+ years" value={String(old.length)} delta="Low charges cap what you can recover in IDR" icon="clock" />
       </div>
       <div className="row sb wrap" style={{ marginBottom: 10 }}>
         <div className="seg" aria-label="Show">

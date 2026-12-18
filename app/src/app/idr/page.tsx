@@ -73,11 +73,10 @@ export default function Idr() {
           Start negotiation on all ({cands.filter((x) => x.route === "federal").length})
         </button>
       </PageHead>
-      <div className="grid g4" style={{ marginBottom: 16 }}>
+      <div className="grid g3" style={{ marginBottom: 16 }}>
         <Kpi label="Underpaid, not yet disputed" value={money(underpaid)} delta={`${cands.length} claim${cands.length === 1 ? "" : "s"} inside the 30-day window`} tone={cands.length ? "warn" : undefined} icon="alert" />
         <Kpi label="In dispute" value={String(active.length)} delta={`${lines} CPT lines open, each its own case`} icon="flag" />
         <Kpi label="Deadlines in 5 business days" value={String(soon.length)} delta={missed.length ? `${missed.length} window${missed.length === 1 ? "" : "s"} already missed` : "Nothing missed"} tone={soon.length ? "bad" : undefined} icon="clock" />
-        <Kpi label="Awards collected, 12 months" value={money(collected)} delta={decided.length ? `Practice's offer chosen in ${won.length} of ${decided.length} decisions` : "No decisions yet"} up={collected > 0} />
       </div>
       <div className="wq" aria-label="Work queue">
         <span className="wq-h">Do next</span>

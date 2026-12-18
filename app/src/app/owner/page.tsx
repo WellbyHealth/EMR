@@ -128,9 +128,8 @@ export default function Owner() {
       </PageHead>
 
       <h2 className="q-h">Are we profitable?<small>Last {range} days.</small></h2>
-      <div className="grid g4">
+      <div className="grid g3">
         <Kpi label="Revenue" value={money(m.revenue)} delta={`${money(m.revenue / range)} per day`} up />
-        <Kpi label="Expenses" value={money(m.expenses)} delta={[["Payroll", pl.payroll.total], ["cards", pl.cardTotal], ["bills", pl.billTotal]].filter(([, v]) => (v as number) > 0).map(([k, v]) => `${k} ${money(v as number)}`).join(" · ")} />
         <Kpi label="Net" value={money(net)} delta={`${margin}% margin`} up={net > 0} />
         <Kpi label="Cash on hand" value={money(m.cash)} delta={`${data.accounts.length} accounts${data.accounts.some((a) => a.source === "plaid") ? ", live from Plaid" : ""}`} />
       </div>
