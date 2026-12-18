@@ -73,11 +73,10 @@ export default function Crm() {
         {tab === "campaigns" && <button className="btn cta" onClick={() => start("custom")}>New campaign</button>}
       </PageHead>
       {tab === "leads" ? <LeadsView who={who} onPatientCampaigns={() => setTab("campaigns")} /> : <>
-      <div className="grid g4">
+      <div className="grid g3">
         <Kpi label="Booked from campaigns" value={String(booked)} delta="Last 30 days" up trend={bookedWeeks} bars />
         <Kpi label="Campaign revenue" value={money(rev)} delta={`Visits booked within ${ATTRIBUTION_DAYS} days of a message`} up trend={trendTo("camprev", rev, Math.max(200, rev * 0.3), 8, 0, 1)} />
         <Kpi label={`Lapsed ${who}`} value={String(lapsed.length)} delta={`~${money(lapsed.length * avgVisit)} in visits to win back`} trend={trendTo("lapsed", lapsed.length, Math.max(3, lapsed.length * 0.4), 8, 0, -0.4).map((v) => Math.max(0, v))} trendTone="ok" />
-        <Kpi label="Can be reached" value={`${Math.round((consented.length / Math.max(1, data.patients.length)) * 100)}%`} delta={`Marketing consent. ${optSms + optEmail} opted out`} trend={trendTo("reach", Math.round((consented.length / Math.max(1, data.patients.length)) * 100), 3, 8, 0, 0.9).map((v) => Math.min(100, v))} />
       </div>
 
       <div className="grid g2">

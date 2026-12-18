@@ -14,7 +14,7 @@ import { BrandIcon, BrandName } from "@/components/BrandIcon";
 
 export default function Finance() {
   const { data, update, toast, ask } = useStore();
-  const [tab, setTab] = useState<"bank" | "payroll" | "bills" | "spend" | "procurement">("bank");
+  const [tab, setTab] = useState<"bank" | "payroll" | "bills" | "spend" | "procurement" | "summary">("bank");
   const [feedFilter, setFeedFilter] = useState<"all" | "review">("all");
   const plaid = usePlaidStatus();
   const recon = useRecon();
@@ -76,6 +76,36 @@ export default function Finance() {
         <Kpi label="Net, 30 days" value={money(revenue30 - expenses30)} delta={`${margin.toFixed(1)}% margin after payroll and cards`} up={revenue30 > expenses30} trend={trendTo("net30", revenue30 - expenses30, Math.abs(revenue30 - expenses30) * 0.1, 8, 0, 0.9)} trendTone="ok" />
       </div>
 
+      <div className="row sb wrap"><h2 className="q-h" style={{ margin: 0 }}>Bank accounts</h2><BankSync /></div>
+      {/* One table, like a bank statement header: account, bank, where the balance comes from, balance. */}
+      <div className="card acct-card">
+        <table className="dtab acct-tab">
+          <thead><tr><th scope="col">Account</th><th scope="col">Bank</th><th scope="col" className="num">Balance</th></tr></thead>
+          <tbody>
+            {data.accounts.map((a) => (
+              <tr key={a.id}>
+                <th scope="row"><span className="b">{a.name}</span> <span className="tiny muted">··{a.last4}</span></th>
+                <td><span className="muted">{a.bank}</span> {sourcePill(a.source, data.bankLinks?.find((l) => l.id === a.linkId)?.mode)}</td>
+                <td className="num"><span className="v">{money(a.balance)}</span>{a.available != null && a.available !== a.balance && <span className="tiny muted acct-av">{money(a.available)} available</span>}</td>
+              </tr>
+            ))}
+          </tbody>
+          {data.accounts.length > 1 && <tfoot><tr><td colSpan={2}>Total</td><td className="num">{money(data.accounts.reduce((s, a) => s + a.balance, 0))}</td></tr></tfoot>}
+        </table>
+      </div>
+
+      <Connections plaid={plaid} />
+
+      <div className="tabs" id="bank-feed" style={{ scrollMarginTop: 72 }}>
+        <button className={tab === "bank" ? "on" : ""} onClick={() => setTab("bank")}>Bank feed {toReview > 0 && <span className="badge">{toReview}</span>}</button>
+        <button className={tab === "payroll" ? "on" : ""} onClick={() => setTab("payroll")}>Payroll</button>
+        <button className={tab === "bills" ? "on" : ""} onClick={() => setTab("bills")}>Bills ({data.bills.filter((b) => b.status !== "paid").length})</button>
+        <button className={tab === "spend" ? "on" : ""} onClick={() => setTab("spend")}>Card spend</button>
+        <button className={tab === "procurement" ? "on" : ""} onClick={() => setTab("procurement")}>Purchasing {low.length > 0 && <span className="badge">{low.length}</span>}</button>
+        <button className={tab === "summary" ? "on" : ""} onClick={() => setTab("summary")}>Summary</button>
+      </div>
+
+      {tab === "summary" && <>
       <section className="card fin-chg" aria-labelledby="fin-chg-h">
         <div className="ch"><h2 id="fin-chg-h">Since last month</h2><span className="tiny muted">November against October</span></div>
         <div className="fin-chg-g">
@@ -106,26 +136,6 @@ export default function Finance() {
           </div>
         </div>
       </section>
-
-      <div className="row sb wrap"><h2 className="q-h" style={{ margin: 0 }}>Bank accounts</h2><BankSync /></div>
-      {/* One table, like a bank statement header: account, bank, where the balance comes from, balance. */}
-      <div className="card acct-card">
-        <table className="dtab acct-tab">
-          <thead><tr><th scope="col">Account</th><th scope="col">Bank</th><th scope="col" className="num">Balance</th></tr></thead>
-          <tbody>
-            {data.accounts.map((a) => (
-              <tr key={a.id}>
-                <th scope="row"><span className="b">{a.name}</span> <span className="tiny muted">··{a.last4}</span></th>
-                <td><span className="muted">{a.bank}</span> {sourcePill(a.source, data.bankLinks?.find((l) => l.id === a.linkId)?.mode)}</td>
-                <td className="num"><span className="v">{money(a.balance)}</span>{a.available != null && a.available !== a.balance && <span className="tiny muted acct-av">{money(a.available)} available</span>}</td>
-              </tr>
-            ))}
-          </tbody>
-          {data.accounts.length > 1 && <tfoot><tr><td colSpan={2}>Total</td><td className="num">{money(data.accounts.reduce((s, a) => s + a.balance, 0))}</td></tr></tfoot>}
-        </table>
-      </div>
-
-      <Connections plaid={plaid} />
 
       <div className="grid g2">
         <PnLCard />
@@ -163,13 +173,7 @@ export default function Finance() {
         </div>
       </div>
 
-      <div className="tabs" id="bank-feed" style={{ scrollMarginTop: 72 }}>
-        <button className={tab === "bank" ? "on" : ""} onClick={() => setTab("bank")}>Bank feed {toReview > 0 && <span className="badge">{toReview}</span>}</button>
-        <button className={tab === "payroll" ? "on" : ""} onClick={() => setTab("payroll")}>Payroll</button>
-        <button className={tab === "bills" ? "on" : ""} onClick={() => setTab("bills")}>Bills ({data.bills.filter((b) => b.status !== "paid").length})</button>
-        <button className={tab === "spend" ? "on" : ""} onClick={() => setTab("spend")}>Card spend</button>
-        <button className={tab === "procurement" ? "on" : ""} onClick={() => setTab("procurement")}>Purchasing {low.length > 0 && <span className="badge">{low.length}</span>}</button>
-      </div>
+      </>}
 
       {tab === "bank" && <BankFeed recon={recon} filter={feedFilter} setFilter={setFeedFilter} />}
 

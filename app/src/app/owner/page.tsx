@@ -17,6 +17,7 @@ const DAY = 86400000;
 export default function Owner() {
   const { data, ask, site, setSite } = useStore();
   const [range, setRange] = useState<14 | 30>(30);
+  const [q, setQ] = useState<"profit" | "cash" | "sources" | "owed" | "sites" | "arrow">("profit");
   const m = useMemo(() => {
     const now = Date.now();
     const inRange = (iso: string) => now - new Date(iso).getTime() < range * DAY && new Date(iso).getTime() <= now;
@@ -116,6 +117,8 @@ export default function Owner() {
   const pl = pnl(data, range);
   const payProv = payrollConnection(data) ? finProvider(payrollConnection(data)!.provider).name : "";
   const margin = Math.round((net / Math.max(1, m.revenue)) * 100);
+  // One question at a time keeps the page short; the tabs carry the rest.
+  const QS = [["profit", "Profit"], ["cash", "Cash"], ["sources", "Where money comes from"], ["owed", "Who owes us"], ["sites", m.locs.length > 1 ? "Locations and providers" : "Providers"], ["arrow", "Arrow"]] as const;
 
   return (
     <div className="page stack s16">
@@ -127,6 +130,11 @@ export default function Owner() {
         <button className="btn peri" onClick={() => ask(`I'm the owner. In 5 bullets, how is the business doing over the last ${range} days: revenue, collections, payer mix, cash, and the one thing I should change?`)}>Explain my numbers</button>
       </PageHead>
 
+      <div className="seg" role="tablist" aria-label="Question">
+        {QS.map(([k, l]) => <button key={k} role="tab" className={q === k ? "on" : ""} aria-selected={q === k} onClick={() => setQ(k)}>{l}</button>)}
+      </div>
+
+      {q === "profit" && <>
       <h2 className="q-h">Are we profitable?<small>Last {range} days.</small></h2>
       <div className="grid g3">
         <Kpi label="Revenue" value={money(m.revenue)} delta={`${money(m.revenue / range)} per day`} up />
@@ -150,7 +158,8 @@ export default function Owner() {
           <CostMix days={range} />
         </div>
       </div>
-
+      </>}
+      {q === "cash" && <>
       {data.payouts && <><h2 className="q-h">What do we owe our surgeons?<small>From what was collected on their cases, under their contracts.</small></h2><OwnerPayouts /></>}
 
       <h2 className="q-h">Will we have cash next month?<small>Today&apos;s cash, plus what is booked, minus what is due.</small></h2>
@@ -163,7 +172,8 @@ export default function Owner() {
           { label: "Card spend at current pace", value: -m.runRateSpend },
         ]} />
       </div>
-
+      </>}
+      {q === "sources" && <>
       <h2 className="q-h">Where does the money come from?</h2>
       <div className="grid g2">
         <div className="card">
@@ -181,7 +191,8 @@ export default function Owner() {
           <BarList share rows={Object.entries(m.lines).filter(([, v]) => v > 0).sort((a, b) => b[1] - a[1]).map(([k, v]) => ({ label: k, value: v }))} />
         </div>
       </div>
-
+      </>}
+      {q === "owed" && <>
       <h2 className="q-h">Who still owes us?</h2>
       <div className="grid g2">
         {data.kind === "insurance" && (
@@ -202,7 +213,8 @@ export default function Owner() {
           </div>
         </div>
       </div>
-
+      </>}
+      {q === "sites" && <>
       {m.locs.length > 1 && (
         <>
           <h2 className="q-h">How is each location doing?<small>Every site on one record. Last {range} days.</small></h2>
@@ -244,14 +256,15 @@ export default function Owner() {
           </tbody>
         </table>
       </div>
-
+      </>}
+      {q === "arrow" && <>
       <h2 className="q-h">What does Arrow cost and save?</h2>
-      <div className="grid g4">
+      <div className="grid g3">
         <Kpi label={`Payment fees, ${range} days`} value={money(m.fee)} delta="2.9% + 30¢ per card payment" />
         <Kpi label="Visits booked by AI agents" value={String(m.aiBooked)} delta={`Last ${range} days`} up />
         <Kpi label="Notes drafted by AI scribe" value={String(m.aiNotes)} delta={`~${Math.round((m.aiNotes * 11) / 60)} provider hours saved`} up />
-        <Kpi label="Separate tools replaced" value="6" delta="EMR, RCM, CRM, phones, eRx, AP" />
       </div>
+      </>}
     </div>
   );
 }

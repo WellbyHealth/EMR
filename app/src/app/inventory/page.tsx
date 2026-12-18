@@ -89,8 +89,7 @@ export default function Inventory() {
   return (
     <div className="page stack s16">
       <PageHead title="Inventory" sub="Supplies, vaccines and dispensed stock, tracked by lot. Arrow uses the lot that expires first and tells you when to reorder." >{low.length > 0 && <button className="btn cta" onClick={reorder}>Reorder {low.length} low item{low.length === 1 ? "" : "s"}</button>}</PageHead>
-      <div className="grid g4">
-        <Kpi label="Items tracked" value={String(items.length)} />
+      <div className="grid g3">
         <Kpi label="Stock value" value={money(value)} />
         <Kpi label="At or below reorder point" value={String(low.length)} tone={low.length ? "warn" : undefined} icon="box" />
         <Kpi label="Lots expiring in 60 days" value={String(expiring.length)} tone={expiring.length ? "warn" : undefined} icon="clock" />

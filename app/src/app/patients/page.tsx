@@ -18,6 +18,7 @@ export default function Patients() {
   const [q, setQ] = useState("");
   const [sort, setSort] = useState<{ k: "name" | "last" | "next" | "balance" | "ltv"; dir: 1 | -1 }>({ k: "name", dir: 1 });
   const [f, setF] = useState<"all" | "active" | "new" | "lapsed" | "balance" | "members">("all");
+  const [limit, setLimit] = useState(30);
   const nextAppt = (id: string) => data.appointments.filter((a) => a.patientId === id && new Date(a.start).getTime() > Date.now() && a.status === "scheduled").sort((a, b) => a.start.localeCompare(b.start))[0];
 
   const rows = useMemo(() => data.patients.filter((p) => {
@@ -79,11 +80,10 @@ export default function Patients() {
               {th("last", "Last visit")}
               {th("next", "Next visit")}
               {th("balance", "Balance", true)}
-              {th("ltv", "Lifetime value", true)}
             </tr>
           </thead>
           <tbody>
-            {sorted.map((p) => {
+            {sorted.slice(0, limit).map((p) => {
               const n = nextAppt(p.id);
               return (
                 <tr key={p.id} className="click" onClick={() => router.push(`/patients/${p.id}`)}>
@@ -101,13 +101,13 @@ export default function Patients() {
                   <td>{p.lastVisit ? date(p.lastVisit, { month: "short", day: "numeric", year: "numeric" }) : <span className="muted">Never</span>}</td>
                   <td>{n ? date(n.start, { weekday: "short", month: "short", day: "numeric" }) : <span className="muted">None</span>}</td>
                   <td className="right">{p.balance ? <span className="down b">{money(p.balance)}</span> : <span className="muted">$0</span>}</td>
-                  <td className="right">{money(p.ltv)}</td>
                 </tr>
               );
             })}
-            {sorted.length === 0 && <tr><td colSpan={7}>{empty}</td></tr>}
+            {sorted.length === 0 && <tr><td colSpan={6}>{empty}</td></tr>}
           </tbody>
         </table>
+        {sorted.length > limit && <div className="more-row"><button className="btn sm" onClick={() => setLimit((n) => n + 50)}>Show more ({sorted.length - limit} left)</button></div>}
       </div>
     </div>
   );

@@ -2003,3 +2003,7 @@ pre.edi { max-height: 180px; overflow: auto; font-size: 12px; background: var(--
 @media (max-width: 1023px) { .subnav { padding: 10px 22px 0 } }
 @media (max-width: 719px) { .subnav { padding: 8px 14px 0 } }
 .brief-t { font-size: var(--fs-lg); font-weight: 600; margin: 0 }
+.cell-sub { display: block; margin-top: 2px }
+.or-done { align-self: flex-start; min-height: 44px; color: var(--muted) }
+.more-row { display: flex; justify-content: center; padding: 12px; border-top: 1px solid var(--line) }
+.more-row .btn { min-height: 44px }

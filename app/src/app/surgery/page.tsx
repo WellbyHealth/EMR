@@ -91,9 +91,12 @@ function Board() {
   const asc = data.asc!;
   const days = useMemo(() => caseDays(data, 3), [data]);
   const [di, setDi] = useState(0);
+  const [showDone, setShowDone] = useState(false);
   const day = days[di] ?? days[0];
   const pt = (id: string) => data.patients.find((p) => p.id === id);
   const surgeon = (id?: string) => data.providers.find((p) => p.id === id);
+  // Finished cases with a signed note need nothing more, so they fold away.
+  const settled = (c: SurgCase) => c.stage === "discharged" && !!c.opNote?.signedAt;
 
   return (
     <div className="stack s12">
@@ -118,7 +121,7 @@ function Board() {
               </div>
               {cs.length === 0
                 ? <div className="or-open"><span className="or-open-art"><img src="/spots/or-open.webp" alt="" width={72} height={72} decoding="async" /></span><p className="small muted">{s ? `Not ${s.name}'s operating day. The block is open.` : "No cases. This block is open."}</p><button className="btn sm" onClick={() => toast(`Waitlist offered ${room.name} on ${dayName(day).toLowerCase()} (simulated). Surgeons with cases waiting get first pick.`)}>Offer to the waitlist</button></div>
-                : <div className="or-cases">{cs.map((c) => {
+                : <div className="or-cases">{(() => { const done = cs.filter(settled); return done.length > 0 ? <button className="btn sm ghost or-done" aria-expanded={showDone} onClick={() => setShowDone((v) => !v)}><Icon name="check" size={12} /> {showDone ? `Hide ${done.length} finished` : `${done.length} finished, gone home`}</button> : null; })()}{cs.filter((c) => showDone || !settled(c)).map((c) => {
                     const p = pt(c.patientId);
                     const miss = missingDocs(c).length;
                     return (

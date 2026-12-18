@@ -104,7 +104,7 @@ export default function Eligibility() {
       <div className="card pad0">
         <div className="tw">
           <table className="t dense resp">
-            <thead><tr><th>When</th><th>Patient</th><th>{surgical ? "Case or visit" : "Visit"}</th><th>Payer</th><th>Status</th><th>What Arrow found</th><th className="right">Patient owes</th></tr></thead>
+            <thead><tr><th>Patient</th><th>{surgical ? "Case or visit" : "Visit"}</th><th>Payer</th><th>Status</th><th>What Arrow found</th><th className="right">Patient owes</th></tr></thead>
             <tbody>
               {rows.map((x) => {
                 const st = eligState(x);
@@ -112,8 +112,7 @@ export default function Eligibility() {
                 const done = x.flags.filter((y) => y.fixedAt).pop();
                 return (
                   <tr key={x.id} className="click" onClick={() => setSel(x.id)}>
-                    <td className="nowrap">{date(x.start, { weekday: "short", month: "short", day: "numeric" })} <span className="muted">{time(x.start)}</span></td>
-                    <td className="b">{pt(x.patientId).name}</td>
+                    <td><span className="b">{pt(x.patientId).name}</span><span className="tiny muted cell-sub nowrap">{date(x.start, { weekday: "short", month: "short", day: "numeric" })}, {time(x.start)}</span></td>
                     <td>{x.service}{x.cpt[0] ? <span className="tiny muted mono"> · {x.cpt.join(", ")}</span> : null}</td>
                     <td><PayerMark payer={x.payer} />{surgical && x.network === "out" && !x.cpt.every((k) => /^99/.test(k)) && (() => { const o = nsaOutlook(x); return o.pct ? <div className="tiny muted">IDR likely, {o.pct}%</div> : null; })()}</td>
                     <td><span className={`pill ${STATE_TONE[st]}`}>{STATE_LABEL[st]}</span></td>
@@ -122,7 +121,7 @@ export default function Eligibility() {
                   </tr>
                 );
               })}
-              {rows.length === 0 && <tr><td colSpan={7} className="empty">{checks.length ? "Nothing here. Every visit is clear." : "No insured visits in the next 7 days."}</td></tr>}
+              {rows.length === 0 && <tr><td colSpan={6} className="empty">{checks.length ? "Nothing here. Every visit is clear." : "No insured visits in the next 7 days."}</td></tr>}
             </tbody>
           </table>
         </div>

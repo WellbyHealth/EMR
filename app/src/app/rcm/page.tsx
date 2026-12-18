@@ -169,6 +169,20 @@ function Claims() {
         </section>
       </div>
       )}
+      {view === "summary" && (<>
+      {denials.length > 0 && (
+        <div className="card rcm-why">
+          <div className="ch"><h2>Why claims get denied</h2></div>
+          <p className="tiny muted" style={{ marginBottom: 8 }}>{denials.length} open denials · {money(denials.reduce((s, x) => s + x.billed, 0))}</p>
+          <BarList fmt={(v) => `${v} claim${v === 1 ? "" : "s"}`} rows={(() => {
+            const m: Record<string, number> = {};
+            denials.forEach((x) => { const k = x.denialReason ?? "Other"; m[k] = (m[k] ?? 0) + 1; });
+            return Object.entries(m).sort((a, b) => b[1] - a[1]).map(([k, v]) => ({ label: k, value: v, color: "var(--ariya-pastel-pink)" }));
+          })()} />
+          <p className="tiny muted" style={{ marginTop: 10 }}>Arrow has a fix drafted for each one. Fixing the top reason prevents most repeat denials.</p>
+        </div>
+      )}
+      </>)}
       {view === "queue" && (
         <div className="rcm-q">
           <div className="card pad0">
@@ -186,39 +200,25 @@ function Claims() {
               <table className="t dense resp">
                 <thead><tr>
                   <th className="ck"><input type="checkbox" aria-label="Select all" checked={rows.length > 0 && picked.size === rows.length} onChange={(e) => setPicked(e.target.checked ? new Set(rows.map((x) => x.id)) : new Set())} /></th>
-                  <th>Patient</th><th>Claim</th><th>Payer</th><th>Codes</th><th>Status</th><th>Next step</th><th className="right">Age</th><th className="right">Billed</th>
+                  <th>Patient</th><th>Payer</th><th>Status</th><th>Next step</th><th className="right">Age</th><th className="right">Billed</th>
                 </tr></thead>
                 <tbody>
                   {rows.map((x) => (
                     <tr key={x.id} className={`click ${picked.has(x.id) ? "picked" : ""}`} onClick={() => setSel(x.id)}>
                       <td className="ck" onClick={(e) => e.stopPropagation()}><input type="checkbox" aria-label={`Select ${x.id}`} checked={picked.has(x.id)} onChange={() => toggle(x.id)} /></td>
-                      <td className="b">{pt(x.patientId).name}</td>
-                      <td className="mono">{x.id}</td>
+                      <td><span className="b">{pt(x.patientId).name}</span><span className="tiny muted mono cell-sub">{x.id} · {x.codes.join(", ")}</span></td>
                       <td><PayerMark payer={x.payer} /></td>
-                      <td className="mono">{x.codes.join(", ")}{x.icd.length ? <span className="tiny muted"> · {x.icd.join(", ")}</span> : null}</td>
                       <td>{held(x) ? <span className="pill bad">{queriedDx(x).length && !openDx(x).length ? "Query sent" : "Fix diagnosis"}</span> : <span className={`pill ${STATUS_TONE[x.status]}`}>{STATUS_LABEL[x.status]}</span>}</td>
                       <td className="small" title={[x.denialReason, x.aiNote].filter(Boolean).join(" · ")}>{x.denialReason ? <span className="down">{x.denialReason}</span> : null}{x.aiNote && x.status !== "paid" && x.status !== "submitted" ? <span className="ai-line">{x.aiNote}</span> : x.denialReason ? null : <span className="muted">{x.status === "submitted" ? "Waiting on payer" : x.status === "paid" ? "Posted from ERA" : "-"}</span>}</td>
                       <td className="right muted">{ageDays(x.dos)}d</td>
                       <td className="right">{money(x.billed)}</td>
                     </tr>
                   ))}
-                  {rows.length === 0 && <tr><td colSpan={9} className="empty">Nothing here. The queue is clear.</td></tr>}
+                  {rows.length === 0 && <tr><td colSpan={7} className="empty">Nothing here. The queue is clear.</td></tr>}
                 </tbody>
               </table>
             </div>
           </div>
-      {denials.length > 0 && (
-        <div className="card rcm-why">
-          <div className="ch"><h2>Why claims get denied</h2></div>
-          <p className="tiny muted" style={{ marginBottom: 8 }}>{denials.length} open denials · {money(denials.reduce((s, x) => s + x.billed, 0))}</p>
-          <BarList fmt={(v) => `${v} claim${v === 1 ? "" : "s"}`} rows={(() => {
-            const m: Record<string, number> = {};
-            denials.forEach((x) => { const k = x.denialReason ?? "Other"; m[k] = (m[k] ?? 0) + 1; });
-            return Object.entries(m).sort((a, b) => b[1] - a[1]).map(([k, v]) => ({ label: k, value: v, color: "var(--ariya-pastel-pink)" }));
-          })()} />
-          <p className="tiny muted" style={{ marginTop: 10 }}>Arrow has a fix drafted for each one. Fixing the top reason prevents most repeat denials.</p>
-        </div>
-      )}
         </div>
       )}
       {view === "board" && (
