@@ -134,10 +134,23 @@ def build(g):
     page("/roi", f"Medical practice software ROI calculator | {BRAND}", body, "Estimate what your practice could save by replacing 10 to 20 separate tools with one platform: software costs, after-hours charting and staff time spent re-keying data.", crumbs=[("ROI calculator", "/roi")], priority=0.8)
 
     # ---------------- replace your stack
-    by = {}
-    for n, d, k, _ in STACK: by.setdefault(k, []).append((n, d))
-    tiles = "".join(f'<li class="rs-tool" style="--i:{i}"><b>{E(n)}</b><small>{E(d)}</small></li>' for i, (n, d, _, _) in enumerate(STACK))
-    mods = "".join(f'<a class="rs-mod c-{k}" href="/platform/{k}">{g["dot"](k)}<span><b>{E(CAT[k]["name"])}</b><small>Replaces {", ".join(E(n if n.split()[0].isupper() else n[0].lower() + n[1:]) for n, _ in by.get(k, []))}</small></span></a>' for k in ["ehr", "rcm", "crm", "dispensing", "finance", "ai-assistant"])
+    # Dec 18, Yaniv: "replace you stack still just one long list of features". The 19 tools are grouped by the job they
+    # do into four rows (EMR, RCM, CRM, Ops & Finance). Each row names the tools it replaces as small struck-out chips
+    # and says in one sentence what Arrow does instead, so the page reads as four comparisons instead of a long list.
+    RS_GROUPS = [
+        ("EMR", "ehr", ["EHR", "AI scribe", "E-prescribing add-on"],
+         "Charting, the AI scribe and prescribing happen in one chart. The scribe drafts the note while you talk, and you sign it."),
+        ("RCM", "rcm", ["Practice management", "Clearinghouse", "Billing service portal", "Eligibility and estimates", "Coding service", "Patient payments"],
+         "The claim is built from the signed note, checked before it goes out, and tracked to payment. Arrow drafts a fix for every denial."),
+        ("CRM", "crm", ["Texting and two-way SMS", "Phone and voicemail", "Online booking", "Intake forms", "Reviews and email marketing"],
+         "Calls, texts and email arrive in one inbox. The AI receptionist answers the phone and books into the same schedule your staff use."),
+        ("Ops & Finance", "finance", ["Supplement dispensary", "Bill pay and AP", "Cards and expenses", "Inventory spreadsheets", "Reporting and spreadsheets"],
+         "Products, stock, vendor bills and card spend sit next to the revenue that pays for them, and you can ask Anna about any of it."),
+    ]
+    assert sorted(t for _, _, ts, _ in RS_GROUPS for t in ts) == sorted(n for n, _, _, _ in STACK)
+    groups = "".join(f'''<li class="rsg-r"><div class="rsg-k"><b>{E(lbl)}</b><a href="/platform/{k}">See {E(lbl)}{g["lp"].ARROW}</a></div>
+<div class="rsg-was"><p class="rsg-t">Replaces</p><ul>{"".join(f'<li>{E(t)}</li>' for t in ts)}</ul></div>
+<p class="rsg-now"><span class="rsg-t">In {BRAND}</span>{E(line)}</p></li>''' for lbl, k, ts, line in RS_GROUPS)
     # Dec 17 (ad landing pages): the "All-in-one practice software" ads (searches like "medical practice management software"
     # and "ehr and billing software") land here, so the headline names that, and a real screen shows the one system.
     adlp = g["adlp"]
@@ -145,16 +158,13 @@ def build(g):
                 '<div class="btn-row"><a class="btn btn-cta" href="/demo">Book a demo</a><a class="btn btn-ghost" href="/roi">Calculate your savings</a></div>' + adlp.proof()).replace(
                 '</div></section>', f'</div><div class="sx-stage sx-photo">{g["land"]("bigsur", eager=True)}{g["screen"]("owner", "(max-width: 900px) 94vw, 1100px", "win")}</div></section>', 1).replace(
                 'sx-hero sx-hero-solo', 'sx-hero', 1) + f'''
-<section class="band"><div class="wrap"><div class="rs">
-<div><h2 class="rs-h">Today: {len(STACK)} tools</h2><ul class="rs-tools">{tiles}</ul></div>
-<div class="rs-arrow" aria-hidden="true"><span></span></div>
-<div><h2 class="rs-h">With {BRAND}: one platform</h2><div class="rs-roof"><div class="rs-top">{BRAND}<small>One record for the whole team</small></div><div class="rs-mods">{mods}</div></div></div>
-</div></div></section>
+<section class="band"><div class="wrap rsg"><div class="shead"><h2>{len(STACK)} tools become four parts of one platform</h2><p class="lead">Here is what a typical practice pays for today, grouped by the job it does, and the part of {BRAND} that takes over each job.</p></div>
+<ol class="rsg-l">{groups}</ol></div></section>
 {adlp.cta_row("See your own tools mapped onto Arrow", "Bring the list of what you pay for today. On a 30-minute walkthrough we show what Arrow replaces and what the move takes.", "stack_after_map")}
 <section class="band"><div class="wrap"><div class="shead"><h2>The cost you don't see on the invoices</h2><p class="lead">A revenue cycle leader at a multi-location group we spoke with counts five vendors behind a single claim: the EHR, an eligibility tool, a scribe, a coding service and an AI add-on. Together they cost hundreds of thousands of dollars a year, plus hours every week on calls with those vendors. Their verdict was that one system would be worth it even at a higher price.</p></div>
 <div class="grid g3">{"".join(f'<div class="wcard"><span class="ico">{i+1}</span><h3 class="h4">{E(t)}</h3><p>{E(d)}</p></div>' for i, (t, d) in enumerate([("A contract per tool", "Each vendor has its own renewal, its own BAA and its own price increase to negotiate."), ("Hours on vendor calls", "When a claim breaks between two tools, your team calls both, and each points at the other."), ("Work that falls between tools", "The eligibility tool knows the plan changed, the EHR doesn't, and the claim denies a month later.")]))}</div></div></section>
-<section class="band cream"><div class="wrap"><div class="shead"><h2>Why one record matters more than one invoice</h2><p class="lead">Bundling separate products behind one bill doesn't remove the re-keying. These are the things to test in any all-in-one demo.</p></div>
-<div class="grid g3">{"".join(f'<div class="wcard"><span class="ico">{i+1}</span><h3 class="h4">{E(t)}</h3><p>{E(d)}</p></div>' for i, (t, d) in enumerate([("Codes flow from note to claim", "Sign the note and the claim is already built, with no copy and paste."), ("One timeline per patient", "Visits, texts, calls, payments and orders appear in one place."), ("One login and permission model", "One login, roles and one audit log for the whole team."), ("Products dispensed from the chart", "Protocols go straight to checkout and auto-ship."), ("Money next to the medicine", "Vendor bills, cards and budgets sit beside revenue."), ("Questions across everything", "Ask about the chart and the money in one sentence.")]))}</div></div></section>{ctaband("See your whole practice run on one system.")}'''
+<section class="band cream"><div class="wrap"><div class="shead"><h2>Why one record matters more than one invoice</h2><p class="lead">Bundling separate products behind one bill doesn't remove the re-keying. These are the three things to test in any demo of a combined system.</p></div>
+<div class="grid g3">{"".join(f'<div class="wcard"><span class="ico">{i+1}</span><h3 class="h4">{E(t)}</h3><p>{E(d)}</p></div>' for i, (t, d) in enumerate([("Codes flow from note to claim", "When you sign the note, the claim is already built. Nobody copies codes from one system into another."), ("One timeline per patient", "Visits, texts, calls, payments and orders for a patient all appear in one place."), ("One login for the whole team", "Everyone signs in once, with roles and a single audit log.")]))}</div></div></section>{ctaband("See your whole practice run on one system.")}'''
     page("/replace-your-stack", f"Replace 15+ practice tools with one platform | {BRAND}", body, "See the 15+ tools a typical medical practice runs, from the EHR and clearinghouse to texting, dispensing and bill pay, and how Arrow replaces them with one platform.", crumbs=[("Replace your stack", "/replace-your-stack")], priority=0.8)
 
     # ---------------- comparisons (compare.py)
