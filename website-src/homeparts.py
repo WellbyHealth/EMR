@@ -513,39 +513,22 @@ def platform_hero(sections=None, with_film=False, with_phone=False, sub=None, se
 </div></section>"""
 
 
-# Dec 19, Yaniv: "the home page dashboard you scroll through doesnt have that zoom scroll into and scroll out of, looks
-# weird on mobile" and "a carousel you can swipe through left to right to see the EMR as the main piece, CRM and rcm and
-# ai ops/admin to left and right of it". The hero is a row of four app screens that snaps card by card. EMR opens in the
-# middle with CRM peeking on the left and RCM on the right. Tabs above the row move it on a computer, and phones and
-# iPads swipe it. Nothing moves on its own. Phones get the app's own phone layout for each card.
-HC_CARDS = [
-    ("crm", "CRM", "Calls, texts and email in one inbox, and an AI receptionist that answers the phone.", "inbox"),
-    ("emr", "EMR", "The AI scribe drafts the note while you talk, and nothing is filed until you sign it.", "visit"),
-    ("rcm", "RCM", "Claims go out from the signed note, and Arrow drafts the fix for every denial.", "rcm"),
-    ("ops", "AI Ops", "Each morning Arrow ranks what needs you and drafts the work for your team.", "today"),
-]
-HC_START = 1
+# Dec 19, Yaniv: "get rid of the carosel and on mobile go to the fade out they have with the video (but without the
+# video, just a screenshot of one patient home page)", "on desktop also rid of the carosel, just go home hero into the
+# next section" and, with Rogo's hero as the reference, "go with this for hero on desktop but with off white". A tall
+# off-white hero with a large serif headline, one line under it, Book a demo and a plain See pricing link. On phones a
+# single patient chart screen sits under the buttons and fades into the page. Computers go straight on to the next section.
+HB_HEAD = "Built for Healthcare"
+HB_SUB = "The trusted AI-EMR helping the world\u2019s leading clinicians deliver better care to every human"
 
 
-def carousel_hero(sub=None):
+def built_hero():
     from devices import KIND, SHOTS_V
-    h1, _ = HZ_HEAD
     mw, mh, mws = KIND["mob"]
-    cards, tabs = "", ""
-    for i, (key, label, line, scr) in enumerate(HC_CARDS):
-        mob = ", ".join(f"/img/app/{scr}-mob-{x}.webp?v={SHOTS_V} {x}w" for x in mws)
-        pic = (f'<picture><source media="(max-width: 600px)" srcset="{mob}" sizes="80vw" width="{mw}" height="{mh}">'
-               f'{screen_img(scr, "web", "(max-width: 1100px) 84vw, 1040px", eager=i == HC_START)}</picture>')
-        cards += (f'<li class="hcar-c" id="hcar-{key}" data-i="{i}" aria-roledescription="slide" aria-label="{E(label)}, {i + 1} of {len(HC_CARDS)}">'
-                  f'<p class="hcar-t"><b>{E(label)}</b> {E(line)}</p>'
-                  f'<div class="hcar-w"><div class="hcar-bar" aria-hidden="true"><i></i><i></i><i></i><span>app.runonarrow.com</span></div>{pic}</div></li>')
-        tabs += (f'<button type="button" class="hcar-tab" data-i="{i}" aria-controls="hcar-{key}"'
-                 + (' aria-current="true"' if i == HC_START else '') + f'>{E(label)}</button>')
-    return f"""<section class="hcar" data-hcar data-start="{HC_START}" aria-label="Arrow, the whole platform">
-<div class="pt-copy"><p class="pt-cat">{E(HZ_FOR)}</p><h1 class="pt-h1">{E(h1).replace(", and ", ",<br class=\"pt-br\"> and ", 1)}</h1>
-<p class="pt-sub">{E(sub or PT_SUB)}</p>
-<p class="pt-btn"><a class="fb pt-go" href="/demo">Book a demo{ARROW}</a><a class="hcar-see" href="#pricing">See pricing{ARROW}</a></p>
-<ul class="pt-trust"><li>HIPAA compliant</li><li>Free data migration</li><li>A signed BAA</li></ul></div>
-<div class="hcar-tabs" role="group" aria-label="Parts of Arrow">{tabs}</div>
-<ul class="hcar-row" tabindex="0" aria-label="Arrow's EMR, CRM, RCM and AI Ops. Swipe or use the buttons above to move between them.">{cards}</ul>
+    mob = ", ".join(f"/img/app/patient-mob-{x}.webp?v={SHOTS_V} {x}w" for x in mws)
+    return f"""<section class="hb" aria-label="Arrow">
+<div class="hb-in"><h1 class="hb-h1">{E(HB_HEAD)}</h1>
+<p class="hb-sub">{E(HB_SUB)}</p>
+<p class="hb-btn"><a class="fb pt-go" href="/demo">Book a demo{ARROW}</a><a class="hcar-see" href="#pricing">See pricing{ARROW}</a></p></div>
+<div class="hb-shot" aria-hidden="true"><img src="/img/app/patient-mob-600.webp?v={SHOTS_V}" srcset="{mob}" sizes="82vw" width="{mw}" height="{mh}" alt="" loading="lazy" decoding="async"></div>
 </section>"""
