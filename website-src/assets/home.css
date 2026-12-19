@@ -273,3 +273,12 @@
 }
 @media (prefers-reduced-motion:reduce){.hcar-row{scroll-behavior:auto}.hcar-c{transition:none;transform:none}}
 @media (prefers-color-scheme:dark){.hcar-tabs{background:#EEF0F5}}
+/* Dec 19, Yaniv: "see pricing should be just how ona has it set up, not with the pill". A plain text link beside the button. */
+.hcar-see{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 6px;color:#1A2035;font-size:17px;font-weight:600;
+  letter-spacing:-.01em;text-decoration:none}
+.hcar-see .ar{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
+.hcar-see:hover .ar{transform:translateX(3px)}
+.hcar-see:focus-visible{outline:3px solid #1A2035;outline-offset:3px;border-radius:6px}
+.hcar .pt-btn{gap:12px 28px}
+@media (max-width:600px){.hcar-see{font-size:16px}}
+@media (prefers-reduced-motion:reduce){.hcar-see .ar{transition:none}}

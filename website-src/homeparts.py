@@ -544,7 +544,7 @@ def carousel_hero(sub=None):
     return f"""<section class="hcar" data-hcar data-start="{HC_START}" aria-label="Arrow, the whole platform">
 <div class="pt-copy"><p class="pt-cat">{E(HZ_FOR)}</p><h1 class="pt-h1">{E(h1).replace(", and ", ",<br class=\"pt-br\"> and ", 1)}</h1>
 <p class="pt-sub">{E(sub or PT_SUB)}</p>
-<p class="pt-btn"><a class="fb pt-go" href="/demo">Book a demo{ARROW}</a><a class="fb pt-see" href="#pricing">See pricing</a></p>
+<p class="pt-btn"><a class="fb pt-go" href="/demo">Book a demo{ARROW}</a><a class="hcar-see" href="#pricing">See pricing{ARROW}</a></p>
 <ul class="pt-trust"><li>HIPAA compliant</li><li>Free data migration</li><li>A signed BAA</li></ul></div>
 <div class="hcar-tabs" role="group" aria-label="Parts of Arrow">{tabs}</div>
 <ul class="hcar-row" tabindex="0" aria-label="Arrow's EMR, CRM, RCM and AI Ops. Swipe or use the buttons above to move between them.">{cards}</ul>
