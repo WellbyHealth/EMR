@@ -6437,3 +6437,5 @@ html.vha .vh-p{display:block}
 /* Dec 19 (later), Yaniv: "i liked when the Arrow bottom faded too like before". The pale wordmark fades out toward the
    bottom of the page again. */
 .ftr-word{-webkit-mask-image:linear-gradient(to bottom,#000 30%,transparent 92%);mask-image:linear-gradient(to bottom,#000 30%,transparent 92%)}
+/* Dec 19 (later), Yaniv: "make the wordmark just a touch higher". */
+.ftr-word{margin-top:-36px}
