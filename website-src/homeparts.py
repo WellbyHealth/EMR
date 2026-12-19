@@ -530,6 +530,6 @@ def built_hero():
     return f"""<section class="hb" aria-label="Arrow">
 <div class="hb-in"><h1 class="hb-h1">Built for Health<em>care</em></h1>
 <p class="hb-sub">{E(HB_SUB)}</p>
-<p class="hb-btn"><a class="fb pt-go" href="/demo">Book a demo{ARROW}</a><a class="hcar-see" href="#pricing">See pricing{ARROW}</a></p></div>
+<p class="hb-btn"><a class="fb pt-go" href="/demo">Book a demo<svg class="ar" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 3.8 12.7 8l-4.2 4.2"/></svg></a></p></div>
 <div class="hb-shot" aria-hidden="true"><img src="/img/app/patient-mob-600.webp?v={SHOTS_V}" srcset="{mob}" sizes="82vw" width="{mw}" height="{mh}" alt="" loading="lazy" decoding="async"></div>
 </section>"""
