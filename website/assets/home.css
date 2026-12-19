@@ -290,3 +290,20 @@ body.home .hdr:not(.scrolled):not(.mopen) .btn-cta{background:#fff!important;col
 body.home .hdr:not(.scrolled):not(.mopen) .btn-cta:hover{background:#F5F4F2!important}
 body.home .hdr:not(.scrolled):not(.mopen){background:transparent!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 body.home .hdr:not(.scrolled):not(.mopen)::after{display:none}
+body.home .hb{min-height:100svh!important;box-sizing:border-box}
+.hb-btn{gap:12px 24px}
+.hb-btn .pt-go{height:42px!important;min-width:0!important;padding:0 6px 0 20px!important;gap:12px;font-size:16px!important;font-weight:500;letter-spacing:-.01em;
+background:rgba(118,118,128,.24)!important;box-shadow:inset 0 0 0 .5px rgba(230,230,230,.7)!important;
+-webkit-backdrop-filter:blur(20px) saturate(1.8);backdrop-filter:blur(20px) saturate(1.8)}
+.hb-btn .pt-go:hover{background:rgba(118,118,128,.34)!important}
+.hb-btn .pt-go svg{width:12px!important;height:12px!important;padding:8px!important;background:rgba(255,255,255,.14)!important}
+.hb .hcar-see{font-size:16px;font-weight:500}
+@media (min-width:601px) and (max-width:1024px){.hb-btn .pt-go{height:42px!important;font-size:16px!important}}
+@media (max-width:600px){.hb-btn .pt-go{height:44px!important}}
+@media (min-width:740px){
+html body .hdr .nav>a,html body .hdr .nav>button{font-size:14px!important;font-weight:400!important;padding:8px 13px!important}
+html body .hdr .signin{font-size:14px!important;font-weight:400!important}
+html body .hdr .hdr-cta .btn-cta{height:32px!important;min-height:32px!important;padding:0 16px!important;font-size:14px!important;font-weight:500!important}
+}
+@media (min-width:740px) and (max-width:1024px){html body .hdr .nav>a,html body .hdr .nav>button{padding:8px 10px!important}}
+@media (min-width:601px){body.home .hb{min-height:calc(100svh + 27px)!important}}
