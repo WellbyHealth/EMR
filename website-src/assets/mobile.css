@@ -19,7 +19,7 @@
 }
 
 /* ── iPhone in landscape (short screens): a slimmer menu so more of it shows above the buttons. */
-@media (max-width:920px) and (max-height:500px){
+@media (max-width:739px) and (max-height:500px){
   .hdr.mopen>.wrap{height:64px}
   .hdr.mopen .nav{top:64px;padding-bottom:96px}
   .hdr.mopen .nav>a,.hdr.mopen .nav>button{padding-top:13px;padding-bottom:13px}
@@ -83,7 +83,7 @@ body.mob-typing .chat-fab{transform:translateY(140%);opacity:0;pointer-events:no
 /* ── Book a demo stays in the header on iPhone and iPad portrait (Dec 17, Yaniv: "make sure easy to see demo on
    mobile too"). Before this the header showed only the logo and the menu button, so once the hero scrolled away the
    demo was two taps deep. A compact 44pt button sits beside the menu button; the open menu keeps its own bottom bar. */
-@media (max-width:920px){
+@media (max-width:739px){
   .hdr:not(.mopen) .hdr-cta{display:flex;margin-left:auto}
   .hdr:not(.mopen) .hdr-cta .signin{display:none}
   .hdr:not(.mopen) .hdr-cta .btn-cta{display:inline-flex;align-items:center;height:44px;min-height:44px;padding:0 16px;border-radius:999px;font:500 15px/1 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;white-space:nowrap}
