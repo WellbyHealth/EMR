@@ -1,8 +1,8 @@
 """Arrow brand, in the calm Fernand-style system (Dec 2026): flat colour, one blue, navy ink, Inter everywhere.
 The mark is an upward arrowhead with a notched base and softly rounded corners, folded down its spine into two flat
-planes: ARIYA blue #5B7BF0 on the lit side, action blue #3E5BD8 on the other. No gradients, no tile. The wordmark is
+planes: ARIYA blue #0E1A2F on the lit side, action blue #0E1A2F on the other. No gradients, no tile. The wordmark is
 "ARROW" in Montserrat Medium capitals, tracked +70 and converted to outlines, with one custom letter: the A has no
-crossbar, so it reads as an arrowhead. Navy ink #1C2340 (white on dark). Its viewBox is 901 units tall with the capitals centred vertically, so it lines up with the centre of the mark in a row.
+crossbar, so it reads as an arrowhead. Navy ink #0E1A2F (white on dark). Its viewBox is 901 units tall with the capitals centred vertically, so it lines up with the centre of the mark in a row.
 The logo is the wordmark alone (Dec 2026). Since Dec 9 the mark is the wordmark's A on its own (A_SVG), used for the favicon, app icons and in-page icons; the gem arrowhead is kept as gem_* for reference.
 History: ARIYA "a" on a red tile, flat blue arrowhead, gem arrow with Fredoka (PR 66), then this."""
 import math
@@ -12,11 +12,11 @@ APEX, RIGHT, NOTCH, LEFT = (32, 2), (59, 60), (32, 47), (5, 60)
 RADII = [5.5, 6, 3.5, 6]  # corner rounding of the silhouette, per vertex (apex, right, notch, left)
 # Four planes, light to dark: (points, gradient start, gradient end, gradient line x1 y1 x2 y2).
 FACETS = [
-    ([APEX, NOTCH, LEFT], "#5B7BF0", "#5B7BF0", (0, 0, 0, 64)),   # left plane, lit
-    ([APEX, RIGHT, NOTCH], "#3E5BD8", "#3E5BD8", (0, 0, 0, 64)),  # right plane, action blue
+    ([APEX, NOTCH, LEFT], "#0E1A2F", "#0E1A2F", (0, 0, 0, 64)),   # left plane, lit
+    ([APEX, RIGHT, NOTCH], "#0E1A2F", "#0E1A2F", (0, 0, 0, 64)),  # right plane, action blue
 ]
-FLAT = ["#5B7BF0", "#3E5BD8"]
-MARK_BLUE = "#3E5BD8"  # the mark's single-colour fallback
+FLAT = ["#0E1A2F", "#0E1A2F"]
+MARK_BLUE = "#0E1A2F"  # the mark's single-colour fallback
 
 def _rounded(pts, radii):
     out = []
@@ -35,10 +35,10 @@ FACET_D = [_poly(f[0]) for f in FACETS]
 WORD_D = "M-1 0L316 -700L415 -700L733 0L628 0L345 -644L385 -644L102 0ZM907 0L907 -700L1180 -700Q1316 -700 1394 -636Q1472 -571 1472 -456Q1472 -380 1437 -326Q1402 -271 1337 -242Q1272 -213 1180 -213L962 -213L1007 -259L1007 0ZM1375 0L1197 -254L1304 -254L1484 0ZM1007 -249L962 -298L1177 -298Q1273 -298 1322 -340Q1372 -381 1372 -456Q1372 -531 1322 -572Q1273 -613 1177 -613L962 -613L1007 -663ZM1704 0L1704 -700L1977 -700Q2113 -700 2191 -636Q2269 -571 2269 -456Q2269 -380 2234 -326Q2199 -271 2134 -242Q2069 -213 1977 -213L1759 -213L1804 -259L1804 0ZM2172 0L1994 -254L2101 -254L2281 0ZM1804 -249L1759 -298L1974 -298Q2070 -298 2120 -340Q2169 -381 2169 -456Q2169 -531 2120 -572Q2070 -613 1974 -613L1759 -613L1804 -663ZM2817 8Q2737 8 2668 -19Q2600 -46 2550 -94Q2500 -143 2472 -208Q2444 -273 2444 -350Q2444 -427 2472 -492Q2500 -557 2550 -606Q2600 -654 2668 -681Q2736 -708 2817 -708Q2897 -708 2964 -682Q3032 -655 3082 -606Q3133 -558 3160 -493Q3188 -428 3188 -350Q3188 -272 3160 -207Q3133 -142 3082 -94Q3032 -45 2964 -18Q2897 8 2817 8ZM2817 -81Q2875 -81 2924 -101Q2974 -121 3010 -158Q3047 -194 3068 -243Q3088 -292 3088 -350Q3088 -408 3068 -457Q3047 -506 3010 -542Q2974 -579 2924 -599Q2875 -619 2817 -619Q2758 -619 2708 -599Q2659 -579 2622 -542Q2585 -506 2564 -457Q2544 -408 2544 -350Q2544 -292 2564 -243Q2585 -194 2622 -158Q2659 -121 2708 -101Q2758 -81 2817 -81ZM3550 0L3316 -700L3419 -700L3634 -54L3582 -54L3805 -700L3897 -700L4115 -54L4065 -54L4283 -700L4378 -700L4144 0L4039 0L3835 -599L3862 -599L3657 0Z"
 WORD_VB = "-1 -800 4379 901"
 WORD_W, WORD_H = 4379, 901
-INK = "#1C2340"
-SKY = "#5B7BF0"
+INK = "#0E1A2F"
+SKY = "#0E1A2F"
 RED = "#e5131d"  # legacy ARIYA red, kept for reference only
-G1, G2, G3 = "#9DB8FF", "#C9B6F5", "#FFB8D2"  # sky, lavender, pink
+G1, G2, G3 = "#0E1A2F", "#0E1A2F", "#FFB8D2"  # sky, lavender, pink
 
 _n = [0]
 def mark_inner(uid):

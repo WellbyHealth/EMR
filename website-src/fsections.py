@@ -24,9 +24,9 @@ def channels(cats, E):
 <div class="ch-wrap" data-rail><button class="ch-arrow l" type="button" aria-label="Scroll left">‹</button><div class="ch-rail">{cards}</div><button class="ch-arrow r" type="button" aria-label="Scroll right">›</button></div>
 </div></section>'''
 
-TOOLS15 = [("EHR", "#5B7BF0"), ("AI scribe", "#F7B6D2"), ("Billing system", "#CDBDF6"), ("Clearinghouse", "#AFC6FB"), ("Texting app", "#F8C2A2"),
-           ("Phone lines", "#F3DE74"), ("Fax", "#DDE5FD"), ("Patient portal", "#A9D69B"), ("Online booking", "#F7B6D2"), ("Intake forms", "#CAF1FE"),
-           ("E‑prescribing", "#CDBDF6"), ("Supplement store", "#A9D69B"), ("Bill pay", "#F8C2A2"), ("Business bank", "#AFC6FB"), ("Spreadsheets", "#A9D69B")]
+TOOLS15 = [("EHR", "#0E1A2F"), ("AI scribe", "#F7B6D2"), ("Billing system", "#F5F4F2"), ("Clearinghouse", "#9AA3B5"), ("Texting app", "#F8C2A2"),
+           ("Phone lines", "#F3DE74"), ("Fax", "#E9E7E3"), ("Patient portal", "#A9D69B"), ("Online booking", "#F7B6D2"), ("Intake forms", "#F5F4F2"),
+           ("E‑prescribing", "#F5F4F2"), ("Supplement store", "#A9D69B"), ("Bill pay", "#F8C2A2"), ("Business bank", "#9AA3B5"), ("Spreadsheets", "#A9D69B")]
 
 def letter(screen, h2='<span class="u-block">Count the logins</span> <span class="u-subtle">your practice uses today.</span>', sub="A typical list for a small practice. Each one keeps its own copy of the patient and sends its own invoice.", labels=("Today: 15 tools", "With Arrow: one"), shot="today"):
     import math
