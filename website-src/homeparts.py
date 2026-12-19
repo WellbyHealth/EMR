@@ -519,7 +519,8 @@ def platform_hero(sections=None, with_film=False, with_phone=False, sub=None, se
 # off-white hero with a large serif headline, one line under it, Book a demo and a plain See pricing link. On phones a
 # single patient chart screen sits under the buttons and fades into the page. Computers go straight on to the next section.
 HB_HEAD = "Built for Healthcare"
-HB_SUB = "The trusted AI-EMR helping the world\u2019s leading clinicians deliver better care to every human"
+# Dec 19 (later), Yaniv: "Arrow is the EMR that lets doctors practice medicine" ... "Like they always imagined".
+HB_SUB = "Arrow is the EMR that lets doctors practice medicine like they always imagined."
 
 
 def built_hero():
