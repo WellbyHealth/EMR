@@ -5634,3 +5634,4 @@ backdrop-filter:saturate(1.8) blur(20px)!important;-webkit-backdrop-filter:satur
 .ftr-word{color:#EBE9E5;padding-bottom:0;overflow:hidden}
 .ftr-word svg{margin-bottom:-5%;filter:drop-shadow(-.5px -.5px 0 rgba(14,26,47,.10)) drop-shadow(.5px .5px 0 #fff)}
 .ftr-word{-webkit-mask-image:linear-gradient(to bottom,#000 30%,transparent 92%);mask-image:linear-gradient(to bottom,#000 30%,transparent 92%)}
+.ftr-word{margin-top:-36px}
