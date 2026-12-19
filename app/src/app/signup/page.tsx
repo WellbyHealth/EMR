@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import { BrandLogo } from "@/components/Brand";
 import { completeSignup, me, signUp, type Me } from "@/lib/auth-client";
 
-const PRICE = 249, TRIAL = 14, MIN_PW = 10;
+const PRICE = 149, TRIAL = 14, MIN_PW = 10;
 const money = (n: number) => n.toLocaleString(undefined, { style: "currency", currency: "USD", maximumFractionDigits: 0 });
 
 /** Sign-up: practice details and a password, then Stripe Checkout to start the trial. Back here, the account is signed in. */

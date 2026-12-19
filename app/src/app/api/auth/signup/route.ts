@@ -6,7 +6,7 @@ import { rateLimit } from "@/lib/ratelimit";
 export const runtime = "nodejs";
 
 // Sign-up: stores the account on a Stripe customer, then opens Stripe Checkout for the plan
-// ($249 per clinician per month, 14-day free trial, card required). The account can sign in once Checkout completes.
+// ($149 per clinician per month, 14-day free trial, card required). The account can sign in once Checkout completes.
 export async function POST(request: Request) {
   const s = authStripe();
   if (!s) return NextResponse.json({ ok: false, reason: authStatus().reason }, { status: 503 });

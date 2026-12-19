@@ -114,7 +114,7 @@ def build(g):
 <div class="formcard"><h3>1. Your practice</h3><div class="fgrid" style="margin-top:18px">
 <div class="field"><label for="r-prov">Providers</label><input id="r-prov" type="number" min="1" value="3"></div>
 <div class="field"><label for="r-staff">Admin and front-desk staff</label><input id="r-staff" type="number" min="0" value="3"></div>
-<div class="field full"><label for="r-plan">{BRAND} price per clinician, per month</label><input id="r-plan" type="number" value="249" readonly></div></div></div>
+<div class="field full"><label for="r-plan">{BRAND} price per clinician, per month</label><input id="r-plan" type="number" value="149" readonly></div></div></div>
 <div class="formcard"><h3>2. Tools you'd replace</h3><p class="muted small" style="margin-top:6px">Typical costs are filled in. Edit them to match your bills, and untick anything you'd keep.</p><div class="roi-tools">{tools}</div></div>
 <div class="formcard"><h3>3. Time</h3><div class="fgrid" style="margin-top:18px">
 <div class="field"><label for="r-chart">After-hours charting per provider (hours/week)</label><input id="r-chart" type="number" min="0" step="0.5" value="4"></div>
@@ -251,7 +251,7 @@ def build(g):
 def chat_kb(BRAND, CATEGORIES, SPECIALTIES, POSTS):
     """Knowledge base for the on-site assistant: [keywords, answer, links]."""
     kb = [
-        (["price", "pricing", "cost", "how much", "plan", "expensive"], f"$249 per clinician, per month, for the platform, the same price for a solo practice or a multi-site group, with custom Enterprise pricing for large organizations. Billing and revenue cycle management is an optional add-on, and voice AI is billed by usage in credits. Data migration is free.", [("See pricing", "/pricing"), ("ROI calculator", "/roi")]),
+        (["price", "pricing", "cost", "how much", "plan", "expensive"], f"$149 per clinician, per month, for the platform, the same price for a solo practice or a multi-site group, with custom Enterprise pricing for large organizations. Billing and revenue cycle management is an optional add-on, and voice AI is billed by usage in credits. Data migration is free.", [("See pricing", "/pricing"), ("ROI calculator", "/roi")]),
         (["trial", "free trial", "try it", "sign up", "signup"], "There isn't a free trial right now. Book a 30-minute walkthrough on your own workflows, or click through the demo practice with sample patients.", [("Book a demo", "/demo"), ("Try the demo now", "/try")]),
         (["demo", "walkthrough", "talk to", "sales", "meeting", "call me"], "A live walkthrough is 30 minutes with a product expert, on your own workflows. I can take your details here, or you can pick a time on the booking page.", [("Pick a time", "/demo")]),
         (["migrat", "switch", "move my data", "import", "change ehr", "current ehr"], "Switching is free. We export, map and import your patients, charts, documents, balances and appointments, then train your team before go-live. Most small practices switch within a few weeks.", [("How switching works", "/switch"), ("Migration guide", "/blog/switching-ehr-data-migration-plan")]),
