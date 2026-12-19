@@ -13,3 +13,9 @@
 (function(){var g=document.querySelector('.hpg [data-pgrid]');if(!g)return;
   g.addEventListener('pointerdown',function(e){if(e.pointerType==='mouse')return;var c=e.target.closest('.pg-c');
     g.querySelectorAll('.pg-c.tap').forEach(function(x){if(x!==c)x.classList.remove('tap');});if(c)c.classList.add('tap');});})();
+
+/* Dec 19 (later), Yaniv: while the page scrolls through the navy hero, the header is solid navy (Rogo keeps its green);
+   it turns white only once the hero has gone under it. */
+(function(){var hb=document.querySelector('.hb'),hdr=document.querySelector('.hdr');if(!hb||!hdr)return;
+  var t=0;function f(){t=0;var b=hb.getBoundingClientRect().bottom;document.body.classList.toggle('over-hero',b>hdr.offsetHeight)}
+  addEventListener('scroll',function(){if(!t)t=requestAnimationFrame(f)},{passive:true});addEventListener('resize',f);f()})();
