@@ -1,6 +1,7 @@
 """The platform overview page (/platform), laid out in the flow of Rogo's platform page (Dec 19, Yaniv: "I love this flow
 and formatting for the general product overview page, including the integration wheel"). Arrow's own sans, the three
 brand colours (white, paper #F5F4F2, navy #0E1A2F) and only claims that are true today. Styles live in platform.css."""
+import askus
 from html import escape as E
 from devices import desk, focus, SHOTS_V
 
@@ -72,11 +73,16 @@ def wheel():
         if not src:
             return f'<em>{E(nm)}</em>'
         return f'<img src="{src}" alt="{E(nm)}" loading="lazy" decoding="async">'
-    tiles = "".join(f'<li style="--a:{i * 360 / n:.2f}deg"><span>{tile(nm, src)}</span></li>' for i, (nm, src) in enumerate(WHEEL))
+    # Dec 19, Yaniv: "i like that plus in the wheel" (the dashed + tile from the /integrations Ask us banner). One more
+    # place on the ring is a dashed + tile that opens the Request an integration form (askus.py).
+    n += 1
+    plus = (f'<li style="--a:{(n - 1) * 360 / n:.2f}deg"><button class="po-plus" type="button" data-ib-open aria-haspopup="dialog" '
+            f'aria-label="Request an integration"><b></b></button></li>')
+    tiles = "".join(f'<li style="--a:{i * 360 / n:.2f}deg"><span>{tile(nm, src)}</span></li>' for i, (nm, src) in enumerate(WHEEL)) + plus
     return (f'<section class="po-wheel" aria-labelledby="po-wh"><div class="po-rw"><ul class="po-ring" aria-label="Tools Arrow connects to or plans to connect to">{tiles}</ul></div>'
             f'<div class="po-wc"><h2 id="po-wh">Arrow connects to the tools your practice already uses</h2>'
             f'<p>Some of these connections are live, some are in testing and others are planned. The integrations page shows where each one stands.</p>'
-            f'{go("View integrations", "/integrations")}</div></section>')
+            f'{go("View integrations", "/integrations")}</div></section>' + askus.dialog())
 
 def body():
     rows = "".join(

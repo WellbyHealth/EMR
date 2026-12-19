@@ -20,15 +20,10 @@ def tile(src, w, h, a):
     return f'<li><img src="/img/{src}?v=20261209b" width="{round(ht * w / h)}" height="{round(ht)}" alt="" loading="lazy" decoding="async"></li>'
 
 
-def banner():
-    tiles = "".join(tile(*l) for l in LOGOS)
-    return f'''<section class="ib" aria-labelledby="ib-h"><div class="ib-card">
-<div class="ib-tx"><h2 id="ib-h">Using something else? <em class="ib-em">Ask us</em></h2>
-<p>We add new integrations all the time. Tell us which tool you use, and we'll let you know where it stands.</p>
-<button class="ib-btn" type="button" data-ib-open aria-haspopup="dialog">Request an integration</button></div>
-<div class="ib-strip" aria-hidden="true"><div class="ib-run"><ul>{tiles}</ul><ul>{tiles}</ul></div><div class="ib-plus"><span></span></div></div>
-</div>
-<dialog class="ib-dlg" id="ib-dlg" aria-labelledby="ib-dh"><form class="ib-form" id="ib-form" method="post" action="/api/lead" novalidate>
+def dialog():
+    """The Request an integration form. Any button with data-ib-open opens it (the banner here, the + tile in
+    the /platform wheel)."""
+    return f'''<dialog class="ib-dlg" id="ib-dlg" aria-labelledby="ib-dh"><form class="ib-form" id="ib-form" method="post" action="/api/lead" novalidate>
 <button class="ib-x" type="button" data-ib-close aria-label="Close">&times;</button>
 <h2 id="ib-dh">Request an integration</h2><p class="ib-lede">Tell us what you use, and we'll email you where it stands.</p>
 <input type="hidden" name="type" value="integration">
@@ -51,5 +46,16 @@ var data=Object.fromEntries(new FormData(f).entries());data.notes='Integration r
 var s=f.querySelector('.ib-send');s.disabled=true;
 try{{var r=await fetch('/api/lead',{{method:'POST',headers:{{'content-type':'application/json'}},body:JSON.stringify(data)}});if(!r.ok)throw 0}}
 catch(x){{s.disabled=false;err.textContent='Something went wrong. Check your email and try again.';err.hidden=false;return}}
-s.disabled=false;if(window.arrowLead)arrowLead('integration_request',data);f.reset();f.hidden=true;ok.querySelector('[data-ib-who]').textContent=m;ok.hidden=false;ok.focus()}})}})();</script>
+s.disabled=false;if(window.arrowLead)arrowLead('integration_request',data);f.reset();f.hidden=true;ok.querySelector('[data-ib-who]').textContent=m;ok.hidden=false;ok.focus()}})}})();</script>'''
+
+
+def banner():
+    tiles = "".join(tile(*l) for l in LOGOS)
+    return f'''<section class="ib" aria-labelledby="ib-h"><div class="ib-card">
+<div class="ib-tx"><h2 id="ib-h">Using something else? <em class="ib-em">Ask us</em></h2>
+<p>We add new integrations all the time. Tell us which tool you use, and we'll let you know where it stands.</p>
+<button class="ib-btn" type="button" data-ib-open aria-haspopup="dialog">Request an integration</button></div>
+<div class="ib-strip" aria-hidden="true"><div class="ib-run"><ul>{tiles}</ul><ul>{tiles}</ul></div><div class="ib-plus"><span></span></div></div>
+</div>
+{dialog()}
 </section>'''

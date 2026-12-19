@@ -118,3 +118,23 @@ html body .po .po-wc h2{font:600 clamp(30px,4vw,54px)/1.06 var(--sys);letter-spa
   .po-ring,.po-ring span{animation:none}
   .po-endl i,.po-go i{transition:none}
 }
+
+/* Dec 19, Yaniv: "i like that plus in the wheel". The dashed + tile from the /integrations banner, on the ring. It opens
+   the Request an integration form. The ring pauses while the pointer is on the wheel, so the tile is easy to hit. */
+.po-ring .po-plus{position:absolute;left:-60px;top:-30px;width:120px;height:60px;padding:0;border:1.5px dashed rgba(14,26,47,.38);border-radius:16px;
+  background:#fff;display:grid;place-items:center;cursor:pointer;animation:po-spin 120s linear infinite reverse;transition:border-color .2s,box-shadow .2s}
+.po-ring .po-plus b{width:40px;height:40px;border-radius:10px;background:var(--n,#0E1A2F);position:relative}
+.po-ring .po-plus b::before,.po-ring .po-plus b::after{content:"";position:absolute;left:50%;top:50%;background:#fff;transform:translate(-50%,-50%)}
+.po-ring .po-plus b::before{width:16px;height:1.6px}.po-ring .po-plus b::after{width:1.6px;height:16px}
+.po-ring .po-plus:hover{border-color:rgba(14,26,47,.7);box-shadow:0 8px 24px rgba(14,26,47,.12)}
+.po-ring .po-plus:focus-visible{outline:2px solid #0E1A2F;outline-offset:3px}
+.po-wheel:hover .po-ring,.po-wheel:hover .po-ring span,.po-wheel:hover .po-ring .po-plus,.po-wheel:focus-within .po-ring,.po-wheel:focus-within .po-ring span,.po-wheel:focus-within .po-ring .po-plus{animation-play-state:paused}
+@media (max-width:739px){.po-ring .po-plus{left:-44px;top:-22px;width:88px;height:44px;border-radius:12px}.po-ring .po-plus b{width:30px;height:30px;border-radius:8px}.po-ring .po-plus b::before{width:12px}.po-ring .po-plus b::after{height:12px}}
+@media (prefers-reduced-motion:reduce){.po-ring .po-plus{animation:none}}
+/* iPhone: with the + tile there are 22 places on the ring, so the ring is a little wider and the tiles a little smaller */
+@media (max-width:739px){
+  .po-wheel{--d:172vw}
+  .po-ring span,.po-ring .po-plus{left:-40px;top:-20px;width:80px;height:40px;border-radius:11px}
+  .po-ring img{max-width:58px;max-height:18px}
+  .po-ring .po-plus b{width:28px;height:28px}
+}
