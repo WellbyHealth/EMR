@@ -737,7 +737,7 @@ def _with_hubs(body):
 def platform_index():
     # Dec 19 (Yaniv): Rogo's platform page flow, in Arrow's sans and the three brand colours (platpage.py, platform.css).
     import platpage
-    body = f'<link rel="stylesheet" href="/assets/platform.css?v={V("platform.css")}">' + platpage.body()
+    body = f'<link rel="stylesheet" href="/assets/platform.css?v={V("platform.css")}"><link rel="stylesheet" href="/assets/askus.css?v={V("askus.css")}">' + platpage.body()
     page("/platform", f"Medical practice software platform | {BRAND}", body, "Arrow is one system for the chart, billing, phones, patient messages and the books of a medical practice: an AI EHR and scribe, revenue cycle, patient CRM, AI receptionist, prescribing and dispensing, payments, finance and an AI assistant.",
          ld=[app_ld(BRAND, TAGLINE, "/platform", [c["name"] for c in CATEGORIES])], crumbs=[("Platform", "/platform")], priority=0.9)
 
