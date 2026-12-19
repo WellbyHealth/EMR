@@ -44,7 +44,7 @@ export default function Billing() {
     }
   }, [toast]);
 
-  const per = cfg?.plan.perPractitioner ?? 249;
+  const per = cfg?.plan.perPractitioner ?? 149;
   const trial = cfg?.plan.trialDays ?? 14;
   const on = cfg && cfg.mode !== "off";
   const st = STATUS[sub?.status ?? "none"] ?? { label: sub?.status ?? "", tone: "" };

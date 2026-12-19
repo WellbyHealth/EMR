@@ -272,9 +272,9 @@ def oldway(mess_html=None):
 <div class="vc-c vc-new"><p class="vc-k">With Arrow</p><p class="vc-t">One system with one login and one bill</p>
 <div class="vc-ar"><span class="vc-mk">{icon_svg("vc-a-mk")}</span><p><b>Arrow</b><span>Replaces all twelve, with one patient record</span></p></div>
 <ul class="vc-pts">{pts}</ul>
-<dl class="vc-sum"><div><dt>Software</dt><dd>$249<small>/clinician/mo</small></dd></div><div><dt>Revenue cycle</dt><dd>Run in Arrow</dd></div></dl></div>
+<dl class="vc-sum"><div><dt>Software</dt><dd>$149<small>/clinician/mo</small></dd></div><div><dt>Revenue cycle</dt><dd>Run in Arrow</dd></div></dl></div>
 </div>
-<p class="vd-note">Typical monthly costs for a small practice, from our <a href="/roi">ROI calculator</a>. Outside billing services usually take 4 to 10% of collections. Arrow is $249 per clinician, per month, and its revenue cycle service is an add-on, <a href="/pricing">priced on request</a>.</p>
+<p class="vd-note">Typical monthly costs for a small practice, from our <a href="/roi">ROI calculator</a>. Outside billing services usually take 4 to 10% of collections. Arrow is $149 per clinician, per month, and its revenue cycle service is an add-on, <a href="/pricing">priced on request</a>.</p>
 </div></div></section>'''
 
 # the "but open" beat: an integrations panel whose switches turn on one by one, ending on the API row.

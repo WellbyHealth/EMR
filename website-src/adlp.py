@@ -17,7 +17,7 @@ def _chk():
     return lp.si("check", "ok")
 
 # The default facts: the three things a buyer asks before booking, all true for every workspace today.
-FACTS = ("A signed BAA with every practice", "Your data moved over for free", "$249 per clinician a month")
+FACTS = ("A signed BAA with every practice", "Your data moved over for free", "$149 per clinician a month")
 
 def proof(facts=FACTS):
     items = "".join(f"<li>{_chk()}{E(f)}</li>" for f in facts)
@@ -35,7 +35,7 @@ SCRIBE_FAQ = [
     ("Can I use my own templates?", "Yes. Arrow comes with templates for each specialty, and you can edit them or build your own. The scribe writes into whichever template the visit uses."),
     ("Which note formats does it write?", "SOAP, APSO, annual physical, procedure, phone, telehealth, BIRP and DAP for therapy, and SBAR for handoffs. Switch formats on the draft and the content moves into the new sections."),
     ("Do I need a separate EHR?", "No. The scribe is part of Arrow's EHR, so the signed note is already on the chart and the codes are already on the claim. If you're switching, our team moves your data for free."),
-    ("What does it cost?", "The scribe is included in Arrow's $249 per clinician a month, with no per-note or per-visit fees."),
+    ("What does it cost?", "The scribe is included in Arrow's $149 per clinician a month, with no per-note or per-visit fees."),
 ]
 
 def scribe_page(g):
@@ -54,7 +54,7 @@ def scribe_page(g):
 <h1 class="sx-h1">An AI medical scribe that writes the note while you talk</h1>
 <p class="sx-sub">Arrow's ambient scribe listens to the visit with the patient's consent and drafts the note in your template. It's built into Arrow's EHR, so the codes go straight to the claim once you sign.</p>
 <p class="sx-btns"><a class="lbtn" href="/demo">Book a demo{lp.ARROW}</a><a class="sx-ghost" href="/trial">Start 14-day free trial</a></p>
-{proof(("Nothing is filed until a clinician signs", "Included in $249 per clinician a month", "A signed BAA with every practice"))}</div>
+{proof(("Nothing is filed until a clinician signs", "Included in $149 per clinician a month", "A signed BAA with every practice"))}</div>
 <div class="sx-stage sx-photo">{land("ridge", eager=True)}{screen("visit", "(max-width: 900px) 94vw, 1100px", "win")}</div></section>
 {dictate.section()}
 {cta_row("See the scribe write a visit from your specialty", "In a 30-minute walkthrough we run a sample visit in your template and show you the note, the codes and the claim it builds.", "scribe_after_demo")}
@@ -63,7 +63,7 @@ def scribe_page(g):
 {cta_row("Bring your templates to the walkthrough", "Send us a note you wrote last week and we'll show you the same visit drafted by Arrow.", "scribe_after_steps")}
 <section class="sx-sec sx-faq"><h2>AI scribe questions</h2><div class="faq">{faq}</div></section>
 {ctaband("See the scribe draft a note in your own template.", art="platform")}'''
-    d = "Arrow's ambient AI medical scribe drafts the note in your template while you talk, suggests codes and queues orders for you to sign. Built into the EHR, included in $249 per clinician a month."
+    d = "Arrow's ambient AI medical scribe drafts the note in your template while you talk, suggests codes and queues orders for you to sign. Built into the EHR, included in $149 per clinician a month."
     page("/ai-scribe", f"AI medical scribe built into your EHR | {g['BRAND']}", body, d,
          ld=[g["app_ld"](f"{g['BRAND']} AI scribe", d, "/ai-scribe", ["Ambient note drafting in your template", "Code suggestions", "Orders queued for review", "Clinician signs everything"], "Ambient AI medical scribe")],
          crumbs=[("Platform", "/platform"), ("AI EHR", "/platform/ehr"), ("AI scribe", "/ai-scribe")], priority=0.9)

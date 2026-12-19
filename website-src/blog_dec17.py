@@ -1,6 +1,6 @@
 """Blog posts added December 17, 2026: what an EHR includes versus what it bills on top, and how AI-native EHR pricing works.
 Same shape as blog.POSTS. Each post opens with a short answer and ends with an FAQ block (picked up as FAQPage schema).
-Arrow's prices and limits here must match the pricing page (build.py pricing section and its FAQ): $249 per clinician per month,
+Arrow's prices and limits here must match the pricing page (build.py pricing section and its FAQ): $149 per clinician per month,
 billing (RCM) add-on priced on request, voice AI billed by usage in credits, card processing per transaction through Stripe,
 and the honest list of what isn't connected yet. Update these posts whenever pricing changes. No competitor is named."""
 
@@ -9,7 +9,7 @@ dict(
 slug="ehr-included-features-vs-paid-add-ons",
 title="What's included in an EHR, and what's a paid add-on",
 seo_title="EHR add-on fees: what's included vs. what costs extra",
-desc="The headline price of an EHR rarely covers e-prescribing, texting, the AI scribe, claims or setup. Here's where the extra charges hide, and exactly what Arrow's $249 includes.",
+desc="The headline price of an EHR rarely covers e-prescribing, texting, the AI scribe, claims or setup. Here's where the extra charges hide, and exactly what Arrow's $149 includes.",
 date="2026-12-17", updated="2026-12-17", tag="Switching", minutes=8,
 related=["ehr", "rcm", "finance"],
 body="""
@@ -20,7 +20,7 @@ body="""
 <ul>
 <li><b>The seat price is a starting point.</b> The usual extras are e-prescribing and controlled substances, the AI scribe, text messages and reminders, claims and clearinghouse fees, phone and voice AI, setup and migration, and card processing.</li>
 <li><b>Most extras scale with something you don't control,</b> such as the number of prescribers, messages, claims or call minutes. That makes them easy to miss in a demo and hard to forecast.</li>
-<li><b>Arrow is $249 per clinician, per month.</b> The EHR, ambient scribe, patient CRM and texting, online booking, prescribing, finance and the text and chat AI agents are all in that price, with free data migration and onboarding.</li>
+<li><b>Arrow is $149 per clinician, per month.</b> The EHR, ambient scribe, patient CRM and texting, online booking, prescribing, finance and the text and chat AI agents are all in that price, with free data migration and onboarding.</li>
 <li><b>Arrow charges separately for three things:</b> the billing (revenue cycle) add-on, priced on request; voice AI that answers and places phone calls, billed by usage; and card processing, billed per transaction through Stripe.</li>
 </ul>
 
@@ -40,8 +40,8 @@ body="""
 <h3>Card processing</h3>
 <p>Collecting copays and balances by card always carries a processing fee, a percentage plus a fixed amount per transaction. That's normal. What to check is whether the rate is disclosed, and whether you can see each fee next to the payment it came from.</p>
 
-<h2>What Arrow's $249 includes</h2>
-<p>Arrow is one plan: $249 per clinician, per month, from a solo clinician to every location of a multi-site group. A clinician is anyone who sees patients and signs notes. Every part of the system works on the same patient record, and the price is the same whether you have one location or ten.</p>
+<h2>What Arrow's $149 includes</h2>
+<p>Arrow is one plan: $149 per clinician, per month, from a solo clinician to every location of a multi-site group. A clinician is anyone who sees patients and signs notes. Every part of the system works on the same patient record, and the price is the same whether you have one location or ten.</p>
 <div class="ptable"><table>
 <thead><tr><th scope="col">What you need</th><th scope="col">In Arrow</th></tr></thead>
 <tbody>
@@ -88,10 +88,10 @@ body="""
 <h2>Frequently asked questions</h2>
 <div class="faq">
 <details><summary>What does an EHR usually charge extra for?</summary><p>The most common extras are e-prescribing and controlled-substance prescribing, the AI scribe, text messages and reminders, claims and clearinghouse fees, phone lines and voice AI, setup and migration, premium support and card processing. Many of them are billed per prescriber, per message, per claim or per minute.</p></details>
-<details><summary>Is the AI scribe included in Arrow's price?</summary><p>Yes. The ambient scribe, AI coding suggestions, the Ask Anna assistant and the text and chat agents are part of the $249 per clinician, per month. Only voice AI, which answers and places phone calls, is billed by usage.</p></details>
-<details><summary>Does Arrow charge for text messages?</summary><p>No. Two-way texting, reminders, recalls and campaigns are part of the patient CRM in the $249 plan. Beyond the plan, the only charges are the optional billing add-on, voice AI credits and card processing.</p></details>
+<details><summary>Is the AI scribe included in Arrow's price?</summary><p>Yes. The ambient scribe, AI coding suggestions, the Ask Anna assistant and the text and chat agents are part of the $149 per clinician, per month. Only voice AI, which answers and places phone calls, is billed by usage.</p></details>
+<details><summary>Does Arrow charge for text messages?</summary><p>No. Two-way texting, reminders, recalls and campaigns are part of the patient CRM in the $149 plan. Beyond the plan, the only charges are the optional billing add-on, voice AI credits and card processing.</p></details>
 <details><summary>Are there setup or migration fees with Arrow?</summary><p>No. There are no setup, migration or onboarding fees. Arrow's team exports your patients, charts, documents, balances and appointments from your current systems and imports them before go-live at no charge.</p></details>
-<details><summary>Does adding a location cost more?</summary><p>No. Arrow is $249 per clinician, per month whether you have one site or many, with no cap. Every location shares one patient record, inbox and set of numbers.</p></details>
+<details><summary>Does adding a location cost more?</summary><p>No. Arrow is $149 per clinician, per month whether you have one site or many, with no cap. Every location shares one patient record, inbox and set of numbers.</p></details>
 </div>
 """),
 
@@ -107,7 +107,7 @@ body="""
 <p>This guide explains the pricing models you'll meet, the line items that actually decide the total, and how to compare two quotes fairly. It ends with how Arrow prices, with worked examples.</p>
 
 <h2>The short answer</h2>
-<p>AI-native EHRs are priced in four main ways: per seat (per clinician or user), per patient, as a percentage of collections, or as tiered plans with usage meters on top. The seat or base price rarely decides the bill on its own. Voice AI minutes, per-prescriber e-prescribing, message allowances, the clearinghouse and one-time setup move the total more. Arrow is $249 per clinician, per month, with the scribe and text and chat AI included, voice AI billed by usage, and billing as an optional add-on.</p>
+<p>AI-native EHRs are priced in four main ways: per seat (per clinician or user), per patient, as a percentage of collections, or as tiered plans with usage meters on top. The seat or base price rarely decides the bill on its own. Voice AI minutes, per-prescriber e-prescribing, message allowances, the clearinghouse and one-time setup move the total more. Arrow is $149 per clinician, per month, with the scribe and text and chat AI included, voice AI billed by usage, and billing as an optional add-on.</p>
 
 <h2>Four ways AI-native EHRs are priced</h2>
 <h3>Per seat</h3>
@@ -141,11 +141,11 @@ body="""
 <h2>How Arrow prices</h2>
 <p>Arrow uses per-seat pricing with three published extras, so the base price and the total stay close together.</p>
 <ul>
-<li><b>The price is $249 per clinician, per month.</b> A clinician is anyone who sees patients and signs notes. Front desk, billing and admin staff don't need a seat.</li>
+<li><b>The price is $149 per clinician, per month.</b> A clinician is anyone who sees patients and signs notes. Front desk, billing and admin staff don't need a seat.</li>
 <li><b>That price includes</b> the EHR and ambient scribe, AI coding suggestions, the Ask Anna assistant, the text and chat agents, the patient CRM and texting, online booking and patient links, video visits, prescribing and dispensing, and finance.</li>
 <li><b>Data migration, onboarding and training are free,</b> every workspace gets a signed BAA, and there is no setup fee.</li>
 <li><b>Three things are billed separately:</b> the billing and revenue cycle add-on (priced on request), voice AI that answers and places calls (billed by usage in credits), and card processing (per transaction through Stripe).</li>
-<li><b>The price stays the same as you grow.</b> Multi-site groups pay the same $249 per clinician with no cap, and Enterprise plans are priced to fit.</li>
+<li><b>The price stays the same as you grow.</b> Multi-site groups pay the same $149 per clinician with no cap, and Enterprise plans are priced to fit.</li>
 
 </ul>
 <p>In claims, eligibility and e-prescribing, Arrow does the work inside the product but isn't yet connected to a real clearinghouse or the Surescripts network. The <a href="/pricing">pricing page</a> and <a href="/integrations">integrations page</a> keep that list current.</p>
@@ -154,10 +154,10 @@ body="""
 <div class="ptable"><table>
 <thead><tr><th scope="col">Practice</th><th scope="col">Clinicians</th><th scope="col">Per month</th><th scope="col">Per year</th></tr></thead>
 <tbody>
-<tr><td>Solo practice</td><td>1</td><td>$249</td><td>$2,988</td></tr>
-<tr><td>Small group</td><td>3</td><td>$747</td><td>$8,964</td></tr>
-<tr><td>Two-site group</td><td>8</td><td>$1,992</td><td>$23,904</td></tr>
-<tr><td>Larger group</td><td>20</td><td>$4,980</td><td>$59,760</td></tr>
+<tr><td>Solo practice</td><td>1</td><td>$149</td><td>$1,788</td></tr>
+<tr><td>Small group</td><td>3</td><td>$447</td><td>$5,364</td></tr>
+<tr><td>Two-site group</td><td>8</td><td>$1,192</td><td>$14,304</td></tr>
+<tr><td>Larger group</td><td>20</td><td>$2,980</td><td>$35,760</td></tr>
 </tbody></table></div>
 <p>These are the seat totals before the optional billing add-on, voice AI usage and card processing. Front desk and billing staff don't add to them. To compare against what you pay today for an EHR, scribe, texting, phones, booking and bill pay, use the <a href="/roi">ROI calculator</a>.</p>
 
@@ -173,7 +173,7 @@ body="""
 
 <h2>Frequently asked questions</h2>
 <div class="faq">
-<details><summary>How much does an AI-native EHR cost?</summary><p>It depends on the pricing model and your volumes. Per-seat pricing is the easiest to forecast. Arrow is $249 per clinician, per month, with the AI scribe, assistant and text and chat agents included, and voice AI billed by usage.</p></details>
+<details><summary>How much does an AI-native EHR cost?</summary><p>It depends on the pricing model and your volumes. Per-seat pricing is the easiest to forecast. Arrow is $149 per clinician, per month, with the AI scribe, assistant and text and chat agents included, and voice AI billed by usage.</p></details>
 <details><summary>Do AI features cost extra?</summary><p>Often some of them do. The AI scribe may be its own subscription, and voice AI is usually billed by the minute or in credits. In Arrow, only voice AI is billed separately. The scribe, coding suggestions, assistant and text and chat agents are part of the seat.</p></details>
 <details><summary>Is per-seat or per-patient pricing better?</summary><p>Per seat is more predictable for most practices, because cost tracks headcount rather than panel size. Per-patient pricing can suit a small panel or a membership practice, but rises as you grow.</p></details>
 <details><summary>What decides the total cost more than the seat price?</summary><p>Usage and add-ons: voice AI minutes, per-prescriber e-prescribing, message allowances, clearinghouse fees and one-time setup and migration. Price a full year at your real volumes to compare.</p></details>
