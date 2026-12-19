@@ -532,9 +532,9 @@ def home(pgrid, mess_html, n_spec, faq_html="", stack_html="", calc_html=""):
     h1, _ = hp.HZ_HEAD
     sub = ("Arrow answers your phones, drafts your notes and sends your claims from one patient record, so your team "
            "stops typing the same visit into five systems.")
-    # Dec 19, Yaniv: the zoom-on-scroll hero gives way to a swipeable row of EMR, CRM, RCM and AI Ops screens
-    # (hp.carousel_hero), with Book a demo and See pricing side by side ("add pricing next to book a demo").
-    return (hp.carousel_hero(sub=sub) + home2.layers() + calls(pick=HOME_PICK, lang=True, one=True)
+    # Dec 19, Yaniv: no carousel and no zoom. The hero is hp.built_hero (Rogo's layout on off-white), then the page goes
+    # straight on to the EMR, RCM and CRM sections.
+    return (hp.built_hero() + home2.layers() + calls(pick=HOME_PICK, lang=True, one=True)
             + home2.platform_list(features.COUNT) + home2.practices_list(n_spec) + calc_html
             + (faq(faq_html) if faq_html else "") + hp.founder_band() + close(a="santamonica", quiet_trial=True))
 
