@@ -6439,52 +6439,7 @@ html.vha .vh-p{display:block}
 .ftr-word{-webkit-mask-image:linear-gradient(to bottom,#000 30%,transparent 92%);mask-image:linear-gradient(to bottom,#000 30%,transparent 92%)}
 /* Dec 19 (later), Yaniv: "make the wordmark just a touch higher". */
 .ftr-word{margin-top:-36px}
-/* Dec 19 (later), Yaniv's Rogo menu screenshots: "just showing you aesthetic of their menu bar". On desktop each menu opens
-   as a full-width panel joined to the header, with Arrow's own items as large names in Arrow's sans, small grey group
-   labels above them, and the page dimmed underneath. Over the navy home hero the panel is navy with white type; anywhere
-   else it is white with navy type. */
-@media (min-width:740px){
-  .hdr .mega.nv{position:fixed!important;top:64px;left:0!important;right:0!important;width:100%!important;max-width:none!important;
-    border:0!important;border-top:1px solid rgba(14,26,47,.08)!important;border-radius:0!important;background:#fff!important;
-    box-shadow:0 30px 60px -30px rgba(14,26,47,.25)!important;max-height:calc(100dvh - 64px);overflow:auto}
-  .hdr .mega.nv.open{animation:nvw-in .22s var(--ease-ios,ease-out) both}
-  @keyframes nvw-in{from{opacity:0}to{opacity:1}}
-  .hdr:has(.mega.nv.open)::after{content:"";position:fixed;inset:64px 0 0;background:rgba(14,26,47,.28);pointer-events:none;z-index:-1}
-  .hdr:has(.mega.nv.open){background:#fff!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
-  .hdr .mega.nv .nv-p{max-width:1240px;margin:0 auto;padding:56px 40px 48px!important;box-sizing:border-box;width:auto!important}
-  .hdr .mega.nv .nv-g{width:auto!important;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:0 64px;max-width:1000px}
-  .hdr .mega.nv .nv-e{margin:0 0 14px;padding:0;border:0;font:500 13px/18px var(--sys);letter-spacing:0;color:#8A8F9C}
-  .hdr .mega.nv .nv-e i{display:none}
-  .hdr .mega.nv .nv-a{min-height:0;padding:4px 0;margin:0;border-radius:0;background:none}
-  .hdr .mega.nv .nv-a b{font:500 clamp(26px,2.5vw,36px)/1.25 var(--sys);letter-spacing:-.03em;color:#0E1A2F;transition:opacity .15s}
-  .hdr .mega.nv .nv-a span{display:none}
-  .hdr .mega.nv .nv-g:hover .nv-a b{opacity:.45}.hdr .mega.nv .nv-g .nv-a:hover b{opacity:1;color:#0E1A2F}
-  .hdr .mega.nv .nv-f{max-width:1000px;margin:36px 0 0;padding:20px 0 0;border-top:1px solid rgba(14,26,47,.08);display:flex;gap:28px}
-  .hdr .mega.nv .nv-f a{font:500 15px/1 var(--sys);color:#0E1A2F}
-  /* Solutions: the search stays; the nine practice types become large names in three columns */
-  .hdr .nv-sol .nv-p{width:auto!important}
-  .hdr .nv-sol .nv-s{max-width:420px}
-  .hdr .nv-sol .nv-9{max-width:1000px;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 64px;margin-top:28px}
-  .hdr .nv-sol .nv-t{min-height:0;padding:4px 0;border:0;border-radius:0;background:none!important;font:500 clamp(24px,2.2vw,32px)/1.25 var(--sys);letter-spacing:-.03em;color:#0E1A2F}
-  .hdr .nv-sol .nv-r .nv-t{font-size:20px}
-  .hdr .nv-sol .nv-9:hover .nv-t{opacity:.45}.hdr .nv-sol .nv-9 .nv-t:hover{opacity:1}
-  /* over the navy home hero */
-  body.home .hdr:not(.scrolled):has(.mega.nv.open){background:#0E1A2F!important}
-  body.home .hdr:not(.scrolled) .mega.nv{background:#0E1A2F!important;border-top-color:rgba(255,255,255,.1)!important}
-  body.home .hdr:not(.scrolled) .mega.nv .nv-a b,body.home .hdr:not(.scrolled) .mega.nv .nv-f a,body.home .hdr:not(.scrolled) .nv-sol .nv-t,
-  body.home .hdr:not(.scrolled) .mega.nv .nv-a:hover b{color:#fff!important}
-  body.home .hdr:not(.scrolled) .mega.nv .nv-e{color:rgba(255,255,255,.55)}
-  body.home .hdr:not(.scrolled) .mega.nv .nv-f{border-top-color:rgba(255,255,255,.12)}
-  body.home .hdr:not(.scrolled) .nv-sol .nv-s{background:rgba(255,255,255,.08);color:rgba(255,255,255,.6)}
-  body.home .hdr:not(.scrolled) .nv-sol .nv-s input{color:#fff}
-}
-@media (min-width:740px) and (prefers-reduced-motion:reduce){.hdr .mega.nv.open{animation:none}}
-/* the menu panel lines up with the logo, and dims the page below it (the panel's own shadow, clipped above) */
-@media (min-width:740px){
-  .hdr .mega.nv .nv-p{max-width:none!important;padding:56px max(24px,calc((100vw - 1440px)/2 + 58px)) 48px!important}
-  .hdr .mega.nv{box-shadow:0 0 0 100vmax rgba(14,26,47,.28)!important;clip-path:inset(0 -100vmax -100vmax -100vmax)}
-  .hdr:has(.mega.nv.open)::after{display:none}
-}
+/* Dec 19 (later), Yaniv: "I liked the old menus more". The full-width panels are gone; the dropdowns are the earlier cards. */
 /* iPad keeps the full desktop header (Rogo on iPad): a tighter nav between 740px and 1024px */
 @media (min-width:740px) and (max-width:1024px){
   .hdr .wrap{padding-left:20px!important;padding-right:20px!important}
