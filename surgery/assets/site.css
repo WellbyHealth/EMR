@@ -5643,3 +5643,40 @@ backdrop-filter:saturate(1.8) blur(20px)!important;-webkit-backdrop-filter:satur
 .hdr .mega.nv .nv-g{gap:0 32px}
 }
 @media (min-width:740px) and (max-width:1024px){.hdr-cta .signin{white-space:nowrap}}
+@media (min-width:740px){
+html body .hdr>.wrap{padding-left:clamp(28px,2.9vw,44px)!important;padding-right:clamp(28px,2.9vw,44px)!important;max-width:none!important}
+html body .hdr .logo svg{width:86px!important;height:auto!important}
+html body .hdr .nav>a,html body .hdr .nav>button{font-size:14px!important;font-weight:400!important;padding:8px 15px!important;letter-spacing:0!important}
+html body .hdr .signin{font-size:14px!important;font-weight:400!important}
+html body .hdr .hdr-cta .btn-cta{height:30px!important;min-height:30px!important;padding:0 16px!important;font-size:14px!important;font-weight:400!important;letter-spacing:0!important}
+.hdr .mega.nv{position:fixed!important;top:64px;left:0!important;right:0!important;width:100%!important;max-width:none!important;margin:0!important;
+border:0!important;border-top:1px solid rgba(14,26,47,.08)!important;border-radius:0!important;background:#fff!important;
+box-shadow:0 0 0 100vmax rgba(14,26,47,.18)!important;clip-path:inset(0 -100vmax -100vmax -100vmax);max-height:calc(100dvh - 64px);overflow:auto}
+.hdr .mega.nv.open{animation:nvr-in .18s ease-out both}
+@keyframes nvr-in{from{opacity:0}to{opacity:1}}
+.hdr .mega.nv .nv-p{width:auto!important;max-width:none!important;padding:56px 24px 72px 25%!important;box-sizing:border-box}
+.hdr .mega.nv .nv-g{display:grid!important;width:auto!important;max-width:none!important;grid-auto-flow:column;grid-auto-columns:minmax(0,15vw);gap:0 3vw}
+.hdr .mega.nv .nv-c{display:flex;flex-direction:column;gap:0}
+.hdr .mega.nv .nv-e{margin:0 0 14px!important;padding:0!important;border:0!important;font:400 14px/20px var(--sys)!important;letter-spacing:0!important;color:#8A8F9C!important;text-transform:none!important}
+.hdr .mega.nv .nv-e i{display:none}
+.hdr .mega.nv .nv-a{display:block;min-height:0!important;padding:5px 0!important;margin:0!important;border-radius:0!important;background:none!important}
+.hdr .mega.nv .nv-a b{font:400 14px/20px var(--sys)!important;letter-spacing:0!important;color:#0E1A2F!important}
+.hdr .mega.nv .nv-a:hover b{text-decoration:underline;text-underline-offset:3px}
+.hdr .mega.nv .nv-a span,.hdr .mega.nv .nv-f{display:none!important}
+.hdr .nv-sol .nv-s{display:none!important}
+.hdr .nv-sol .nv-0{display:none!important}
+.hdr .nv-sol .nv-9:not(.nv-r){display:grid!important;grid-auto-flow:column;grid-template-rows:repeat(5,auto);grid-auto-columns:minmax(0,15vw);gap:0 3vw;max-width:none!important;margin:0!important}
+.hdr .nv-sol .nv-9:not(.nv-r)::before{content:"Practice types";grid-row:1;display:block;margin:0 0 14px;font:400 14px/20px var(--sys);color:#8A8F9C}
+.hdr .nv-sol .nv-t{display:block!important;min-height:0!important;padding:5px 0!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;font:400 14px/20px var(--sys)!important;letter-spacing:0!important;color:#0E1A2F!important;text-align:left}
+.hdr .nv-sol .nv-t:hover{text-decoration:underline;text-underline-offset:3px}
+.hdr:has(.mega.nv.open){background:#fff!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+body.home .hdr:has(.mega.nv.open) .nav>a,body.home .hdr:has(.mega.nv.open) .nav>button,body.home .hdr:has(.mega.nv.open) .signin,body.home .hdr:has(.mega.nv.open) .logo{color:#0E1A2F!important}
+body.home .hdr:has(.mega.nv.open) .btn-cta{background:#0E1A2F!important;color:#fff!important}
+}
+@media (min-width:740px) and (max-width:1024px){
+html body .hdr .nav>a,html body .hdr .nav>button{padding:8px 11px!important}
+.hdr .mega.nv .nv-p{padding-left:18%!important}
+.hdr .mega.nv .nv-g,.hdr .nv-sol .nv-9:not(.nv-r){grid-auto-columns:minmax(0,20vw)}
+}
+@media (min-width:740px){html body.home .hdr.hdr:has(.mega.nv.open),html body .hdr.hdr:has(.mega.nv.open){background:#fff!important;box-shadow:none!important}}
+@media (min-width:740px){html body .hdr .nav>button,html body .hdr .nav>button[aria-expanded="true"],html body .hdr .nav>a:hover,html body .hdr .nav>button:hover{background:none!important}}

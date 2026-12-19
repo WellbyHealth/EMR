@@ -307,3 +307,9 @@ html body .hdr .hdr-cta .btn-cta{height:32px!important;min-height:32px!important
 }
 @media (min-width:740px) and (max-width:1024px){html body .hdr .nav>a,html body .hdr .nav>button{padding:8px 10px!important}}
 @media (min-width:601px){body.home .hb{min-height:calc(100svh + 27px)!important}}
+.hb .hb-sub{max-width:360px!important;font-size:17px!important;line-height:1.45!important;color:rgba(255,255,255,.74)!important;margin-top:clamp(28px,4vh,56px)!important}
+.hb-btn{margin-top:40px!important}
+.hb .hcar-see{display:none!important}
+.hb-btn .pt-go{height:40px!important;padding:0 7px 0 20px!important;gap:12px;font-size:15px!important;font-weight:400!important}
+.hb-btn .pt-go svg{width:10px!important;height:10px!important;padding:7px!important}
+@media (max-width:600px){.hb-btn .pt-go{height:44px!important}.hb .hb-sub{max-width:300px!important}}
