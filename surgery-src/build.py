@@ -557,7 +557,7 @@ def header():
 <a href="{MAIN_URL}/security">Security</a>
 <a href="/#faq">Questions</a>
 </nav>
-<div class="hdr-cta"><a class="btn btn-cta" href="/demo">Book a demo</a></div>
+<div class="hdr-cta"><a class="btn btn-cta" href="/demo">Book a demo<svg class="ar" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 3.8 12.7 8l-4.2 4.2"/></svg></a></div>
 <button class="burger" type="button" aria-label="Menu" aria-expanded="false"><span></span></button>
 </div>{prod}</header>
 {NAV_JS}'''
@@ -646,7 +646,7 @@ def home():
             + '<script>' + open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "particles.js")).read() + '</script>')
     return (head(TITLE, DESC, "/") + '<body class="home v3 sg-site"><a class="skip" href="#content">Skip to content</a>' + header()
             + f'<main id="content">{body}</main>' + footer()
-            + '<div class="mcta sg-mcta"><a class="btn btn-cta" href="/demo">Book a demo</a></div>' + scripts() + MOBILE_JS + modal() + "</body></html>")
+            + '<div class="mcta sg-mcta"><a class="btn btn-cta" href="/demo">Book a demo<svg class="ar" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 3.8 12.7 8l-4.2 4.2"/></svg></a></div>' + scripts() + MOBILE_JS + modal() + "</body></html>")
 
 # Phones (Dec 11): the Book a demo bar shows once the hero's button has scrolled away, and hides again at the closing
 # band (which has its own button) and while the menu is open. The tour row counts which screen is showing.
