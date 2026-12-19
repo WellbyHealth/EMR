@@ -242,10 +242,10 @@
 
 /* Dec 19: the home hero (homeparts.built_hero), Rogo's layout on off-white. A faint diamond pattern, a large serif
    headline (New York on Apple devices), one line under it, Book a demo and a plain See pricing link. */
-.hb{position:relative;background:#F6F4EF url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18'%3E%3Cpath d='M9 1.5 16.5 9 9 16.5 1.5 9z' fill='%231A2035' fill-opacity='.028'/%3E%3C/svg%3E") 0 0/18px 18px;
+.hb{--hb:#F5F6F8;position:relative;background:var(--hb) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18'%3E%3Cpath d='M9 1.5 16.5 9 9 16.5 1.5 9z' fill='%231A2035' fill-opacity='.03'/%3E%3C/svg%3E") 0 0/18px 18px;
   min-height:calc(100svh - 64px);display:flex;flex-direction:column;justify-content:center;align-items:center;
   padding:clamp(72px,10vh,140px) 24px clamp(80px,12vh,160px);text-align:center;overflow:hidden}
-.hb::after{content:"";position:absolute;inset:auto 0 0;height:120px;background:linear-gradient(to bottom,rgba(246,244,239,0),#F6F4EF);pointer-events:none}
+.hb::after{content:"";position:absolute;inset:auto 0 0;height:120px;background:linear-gradient(to bottom,transparent,var(--hb));pointer-events:none}
 .hb-in{position:relative;z-index:1;max-width:1240px}
 .hb-h1{margin:0;font-weight:400;
   font-size:clamp(54px,9.4vw,168px);line-height:1;letter-spacing:-.035em;color:#1A2035;text-wrap:balance}
@@ -269,4 +269,10 @@ html body .hb .hb-h1.hb-h1{font-family:ui-serif,"New York","Iowan Old Style",Geo
 }
 /* Dec 19 (later), Yaniv's iPhone shots of Rogo: the header sits on the hero's own colour, so the hero reads as one
    full screen. The home page header takes the off-white too. */
-body.home .hdr{background:rgba(246,244,239,.92);border-bottom-color:rgba(26,32,53,.06)}
+/* Dec 19 (later), Yaniv: "I don't love this cream", Rogo's header, "and I like the glass". The hero is a cool
+   gray-white and runs up under the header. At the top of the page the header is clear over the hero; once the page
+   scrolls it turns to frosted glass (site.css). */
+body.home .hb{margin-top:-64px;padding-top:calc(64px + clamp(72px,10vh,140px))}
+body.home .hdr:not(.scrolled):not(.mopen){background:transparent;border-bottom-color:transparent;backdrop-filter:none;-webkit-backdrop-filter:none}
+html body .hb .hb-h1.hb-h1 em{font-family:ui-serif,"New York","Iowan Old Style",Georgia,"Times New Roman",serif!important;font-style:italic!important;font-weight:400!important;color:inherit!important;letter-spacing:-.04em;background:none!important;-webkit-text-fill-color:currentColor}
+@media (max-width:600px){body.home .hb{padding-top:64px}}

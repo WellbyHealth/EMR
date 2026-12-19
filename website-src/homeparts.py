@@ -518,7 +518,7 @@ def platform_hero(sections=None, with_film=False, with_phone=False, sub=None, se
 # next section" and, with Rogo's hero as the reference, "go with this for hero on desktop but with off white". A tall
 # off-white hero with a large serif headline, one line under it, Book a demo and a plain See pricing link. On phones a
 # single patient chart screen sits under the buttons and fades into the page. Computers go straight on to the next section.
-HB_HEAD = "Built for Healthcare"
+HB_HEAD = "Built for Healthcare"  # Dec 19, Yaniv: "make the care italics"
 # Dec 19 (later), Yaniv: "Arrow is the EMR that lets doctors practice medicine" ... "Like they always imagined".
 HB_SUB = "Arrow is the EMR that lets doctors practice medicine like they always imagined."
 
@@ -528,7 +528,7 @@ def built_hero():
     mw, mh, mws = KIND["mob"]
     mob = ", ".join(f"/img/app/patient-mob-{x}.webp?v={SHOTS_V} {x}w" for x in mws)
     return f"""<section class="hb" aria-label="Arrow">
-<div class="hb-in"><h1 class="hb-h1">{E(HB_HEAD)}</h1>
+<div class="hb-in"><h1 class="hb-h1">Built for Health<em>care</em></h1>
 <p class="hb-sub">{E(HB_SUB)}</p>
 <p class="hb-btn"><a class="fb pt-go" href="/demo">Book a demo{ARROW}</a><a class="hcar-see" href="#pricing">See pricing{ARROW}</a></p></div>
 <div class="hb-shot" aria-hidden="true"><img src="/img/app/patient-mob-600.webp?v={SHOTS_V}" srcset="{mob}" sizes="82vw" width="{mw}" height="{mh}" alt="" loading="lazy" decoding="async"></div>
