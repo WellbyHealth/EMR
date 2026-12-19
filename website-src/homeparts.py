@@ -375,7 +375,7 @@ def cfo():
     dots = lambda vals, o, c: "".join(f'<circle class="{c}" cx="{x(i + o):.0f}" cy="{y(v):.0f}" r="4"/>' for i, v in enumerate(vals))
     svg = (f'<svg class="cfo-ch" viewBox="0 0 {W} {H}" role="img" aria-label="Cash flow forecast, sample data: actual cash in rose from $182K in July to $214K in September. '
            f'By December the base case reaches $246K, the target $268K and the worst case $201K.">'
-           f'<defs><linearGradient id="cfoA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5B7BF0" stop-opacity=".22"/><stop offset="1" stop-color="#5B7BF0" stop-opacity="0"/></linearGradient>'
+           f'<defs><linearGradient id="cfoA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0E1A2F" stop-opacity=".22"/><stop offset="1" stop-color="#0E1A2F" stop-opacity="0"/></linearGradient>'
            f'<linearGradient id="cfoB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2BA88A" stop-opacity=".16"/><stop offset="1" stop-color="#2BA88A" stop-opacity="0"/></linearGradient></defs>'
            f'<g class="g">{grid}</g><g class="x">{xs}</g>'
            f'<path d="{area(act, 0)}" fill="url(#cfoA)"/><path d="{area(tgt, 2)}" fill="url(#cfoB)"/>'

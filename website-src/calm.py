@@ -16,9 +16,9 @@ def _grass(r, n, y0, y1, w=1600):
 
 
 PAL = {
-    "dawn": ("#ffffff", "#eef3fb", "#f6e6d6", "#f4cfae", "#fff6e4", "#ffe9c9"),
-    "day":  ("#caf1fe", "#d9f4fd", "#eef6f0", "#f6efdf", "#ffffff", "#fff8e6"),
-    "dusk": ("#e9e4f6", "#f3dfe3", "#f6cdb6", "#f2b48e", "#ffe4c4", "#ffcf9e"),
+    "dawn": ("#ffffff", "#F5F4F2", "#f6e6d6", "#f4cfae", "#fff6e4", "#ffe9c9"),
+    "day":  ("#F5F4F2", "#F5F4F2", "#eef6f0", "#f6efdf", "#ffffff", "#fff8e6"),
+    "dusk": ("#F5F4F2", "#f3dfe3", "#f6cdb6", "#f2b48e", "#ffe4c4", "#ffcf9e"),
 }
 
 def valley(uid="v", house=True, h=700, mood="dawn"):

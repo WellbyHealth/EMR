@@ -221,7 +221,7 @@ def og_home(fp, FH, FS, FM):
     from PIL import Image, ImageDraw, ImageFont, ImageFilter
     S = 2; W, H = 1200 * S, 630 * S
     INK, MUTE, BLUE, CHIP = (26, 32, 53), (74, 80, 104), (62, 91, 216), (238, 242, 254)  # brand guide: Text, Secondary text, Action blue, Tint
-    LOGO = (28, 35, 64)  # Ink #1C2340
+    LOGO = (28, 35, 64)  # Ink #0E1A2F
     im = Image.new("RGB", (W, H), "white")
     # a faint blue wash behind the window, so the white card has depth without a gradient band
     glow = Image.new("L", (W, H), 0); ImageDraw.Draw(glow).ellipse((760 * S, 40 * S, 1500 * S, 820 * S), fill=255)
@@ -304,7 +304,7 @@ def og_card(path, headline, kicker):
         return f"{SITE}/og/home-{tag}.png"
     home = False; sub, pills = "", []
     S = 2; W, H = 1200 * S, 630 * S  # drawn at 2x, then scaled down for crisp text
-    INK, MUTE, LOGO = (26, 32, 53), (74, 80, 104), (28, 35, 64)  # brand guide: Text #1A2035, Secondary #4A5068, Ink #1C2340
+    INK, MUTE, LOGO = (26, 32, 53), (74, 80, 104), (28, 35, 64)  # brand guide: Text #0E1A2F, Secondary #4A5068, Ink #0E1A2F
     # white, with the home card's faint blue wash behind the app window (brand guide: mostly white and soft blue-grey)
     im = Image.new("RGB", (W, H), "white")
     glow = Image.new("L", (W, H), 0); ImageDraw.Draw(glow).ellipse((700 * S, 0, 1500 * S, 800 * S), fill=255)
@@ -335,7 +335,7 @@ def og_card(path, headline, kicker):
     if kicker:
         # the site's eyebrow: sentence case, Action blue on Tint (brand guide), never uppercase or purple
         kf = ImageFont.truetype(FM, 19 * S); k = kicker[:1].upper() + kicker[1:]; kw = d.textlength(k, font=kf) + 32 * S
-        d.rounded_rectangle((72 * S, 150 * S, 72 * S + kw, 186 * S), radius=18 * S, fill="#EEF2FE"); d.text((88 * S, 157 * S), k, font=kf, fill="#3E5BD8")
+        d.rounded_rectangle((72 * S, 150 * S, 72 * S + kw, 186 * S), radius=18 * S, fill="#F5F4F2"); d.text((88 * S, 157 * S), k, font=kf, fill="#0E1A2F")
         top = 210
     room = (530 if not home else 330) - top
     size = 62
@@ -1352,7 +1352,7 @@ def icons():
     for f in (os.path.join(OUT, "favicon.ico"), A("arrow-icon.ico"), A("a-icon-32.ico")):
         ico[-1].save(f, format="ICO", sizes=[(16, 16), (32, 32), (48, 48)], append_images=ico[:-1])
     for n in (16, 32): render_icon(n, FAVICON_FRAC).save(A(f"arrow-icon-{n}.png"))
-    # Home-screen icons (brand guide, Dec 10): the navy avatar, a white A on Ink #1C2340, so a saved Arrow looks like Arrow's
+    # Home-screen icons (brand guide, Dec 10): the navy avatar, a white A on Ink #0E1A2F, so a saved Arrow looks like Arrow's
     # profile picture everywhere. iOS needs an opaque icon. The tab favicon stays the navy A on transparent (white in dark mode).
     NAVY = (28, 35, 64, 255)
     touch = render_icon(180, 0.50, color=WHITE, bg=NAVY).convert("RGB")
@@ -1463,7 +1463,7 @@ def main():
     for f in os.listdir(os.path.join(OUT, "img")):
         b, ext = os.path.splitext(f)
         if ext in (".jpg", ".webp", ".png"): IMG_EXT[b] = ext[1:]
-    extra = {"hero": "#13564e", "team": "#0b413b", "manager": "#3a6b8c"}
+    extra = {"hero": "#13564e", "team": "#0b413b", "manager": "#0E1A2F"}
     for s in SPECIALTIES: extra[s["slug"]] = s["color"]
     for slug, col in extra.items():
         open(os.path.join(OUT, "img", slug + ".svg"), "w").write(placeholder(slug, col, slug))

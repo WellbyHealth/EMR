@@ -235,17 +235,17 @@ def hero_tour(headline):
 # control (and, once, scrolling it into view) folds every tile into the Arrow icon while the three numbers change.
 # With reduced motion nothing plays by itself and the switch is a plain crossfade.
 VX_TOOLS = [  # (name, typical $/month from more.STACK or None for the outside biller's share of collections, tile colour, glyph)
-    ("EHR", 450, "#9DB4FA", '<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h4"/>'),
+    ("EHR", 450, "#0E1A2F", '<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h4"/>'),
     ("AI scribe", 300, "#F7B6D2", '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/>'),
-    ("Scheduling", 200, "#CDBDF6", '<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>'),
-    ("Billing service", None, "#DDE5FD", '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>'),
-    ("Clearinghouse", 100, "#AFC6FB", '<path d="M5 8h13l-3-3M19 16H6l3 3"/>'),
+    ("Scheduling", 200, "#F5F4F2", '<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>'),
+    ("Billing service", None, "#E9E7E3", '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>'),
+    ("Clearinghouse", 100, "#9AA3B5", '<path d="M5 8h13l-3-3M19 16H6l3 3"/>'),
     ("Card payments", 80, "#A9D69B", '<rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18M7 15h3"/>'),
     ("Texting", 150, "#F8C2A2", '<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/>'),
     ("Phones", 120, "#F3DE74", '<path d="M6 3h3l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 4 5a2 2 0 0 1 2-2z"/>'),
-    ("Online booking", 80, "#CAF1FE", '<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 15l2 2 4-4"/>'),
+    ("Online booking", 80, "#F5F4F2", '<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 15l2 2 4-4"/>'),
     ("Reviews", 150, "#F7B6D2", '<path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/>'),
-    ("E\u2011prescribing", 60, "#CDBDF6", '<rect x="4" y="9" width="16" height="6" rx="3" transform="rotate(-45 12 12)"/><path d="M9.5 9.5l5 5"/>'),
+    ("E\u2011prescribing", 60, "#F5F4F2", '<rect x="4" y="9" width="16" height="6" rx="3" transform="rotate(-45 12 12)"/><path d="M9.5 9.5l5 5"/>'),
     ("Bill pay", 50, "#F8C2A2", '<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h3"/>'),
 ]
 
@@ -420,7 +420,7 @@ def chart():
     stats = ('<div class="vc-stats"><div><p class="vc-k">Collected, last 30 days</p><p class="vc-n">$119,695</p></div>'
              '<div><p class="vc-k">Spent</p><p class="vc-n2">$59,027</p></div></div>')
     svg = (f'<svg viewBox="0 0 1000 420" role="img" aria-label="Collected rises from $0 to $119,695 over 30 days, against $59,027 spent. Booked visits take it to $155,014 by Dec 27.">'
-           f'<defs><linearGradient id="vcg" gradientUnits="userSpaceOnUse" x1="{X0}" y1="0" x2="{X1}" y2="0"><stop offset="0" stop-color="#2B4FB0"/><stop offset=".55" stop-color="#5B7BF0"/><stop offset="1" stop-color="#A9C1FF"/></linearGradient>'
+           f'<defs><linearGradient id="vcg" gradientUnits="userSpaceOnUse" x1="{X0}" y1="0" x2="{X1}" y2="0"><stop offset="0" stop-color="#0E1A2F"/><stop offset=".55" stop-color="#0E1A2F"/><stop offset="1" stop-color="#9AA3B5"/></linearGradient>'
            f'<clipPath id="vca"><path d="{area}"/></clipPath>'
            '<linearGradient id="vcf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity=".1"/></linearGradient>'
            '<mask id="vcm"><rect x="0" y="0" width="1000" height="420" fill="url(#vcf)"/></mask></defs>'

@@ -67,7 +67,7 @@ SCENES = [
      ]),
 ]
 
-CURSOR = ('<svg class="ds-cur" viewBox="0 0 28 28" aria-hidden="true"><path d="M5 3l17 9.2-7.4 1.9L11 21z" fill="#1A2035" stroke="#fff" '
+CURSOR = ('<svg class="ds-cur" viewBox="0 0 28 28" aria-hidden="true"><path d="M5 3l17 9.2-7.4 1.9L11 21z" fill="#0E1A2F" stroke="#fff" '
           'stroke-width="1.6" stroke-linejoin="round"/></svg>')
 
 def _shot(name, i):
