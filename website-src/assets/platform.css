@@ -1,0 +1,115 @@
+/* Platform overview (/platform, platpage.py). Dec 19, Yaniv: Rogo's platform page flow, in Arrow's sans and the three
+   brand colours only: white #FFFFFF, paper #F5F4F2 and navy #0E1A2F. */
+.po{--n:#0E1A2F;--p:#F5F4F2;--g:rgba(14,26,47,.62);color:var(--n);background:#fff;overflow-x:clip}
+.po h1,.po h2,.po h3,.po p{margin:0}
+.po-go{display:inline-flex;align-items:center;gap:12px;min-height:44px;color:var(--n);font:500 16px/1 var(--sys);text-decoration:none}
+.po-go i{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--p);transition:transform .25s ease,background .25s ease}
+.po-go:hover i{transform:translateX(3px);background:#E9E7E3}
+.po-go:focus-visible{outline:2px solid var(--n);outline-offset:4px;border-radius:8px}
+.po-go.po-sm{font-size:15px}
+.po-go.po-inv{color:#fff}.po-go.po-inv i{background:rgba(255,255,255,.14)}.po-go.po-inv:hover i{background:rgba(255,255,255,.24)}
+.po-go.po-inv:focus-visible{outline-color:#fff}
+
+/* 1. hero */
+.po-hero{text-align:center;padding:clamp(64px,9vw,120px) 24px clamp(40px,5vw,64px);max-width:1200px;margin:0 auto}
+.po-eye{font:500 15px/1.4 var(--sys);margin-bottom:22px!important}
+html body .po .po-h1{font:600 clamp(44px,7.4vw,104px)/1 var(--sys);letter-spacing:-.045em;max-width:12.5em;margin:0 auto 28px;text-wrap:balance}
+.po-sub{font:400 clamp(17px,1.5vw,20px)/1.5 var(--sys);color:var(--g);max-width:36em;margin:0 auto 30px!important;text-wrap:pretty}
+
+/* 2. the app on the navy relief panel (same diamonds as the home hero) */
+.po-panel{margin:0 clamp(0px,2.6vw,40px);border-radius:clamp(0px,1.4vw,20px);padding:clamp(40px,6vw,96px) clamp(16px,6vw,96px) 0;overflow:hidden;
+  background:var(--n) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='38' height='38'%3E%3Cpath d='M19 3 35 19 19 35 3 19z' fill='%23fff' fill-opacity='.045'/%3E%3Cpath d='M3.6 19 19 3.6 34.4 19' fill='none' stroke='%23fff' stroke-opacity='.10' stroke-width='1.2'/%3E%3Cpath d='M3.6 19 19 34.4 34.4 19' fill='none' stroke='%23000' stroke-opacity='.35' stroke-width='1.2'/%3E%3C/svg%3E") 0 0/38px 38px}
+.po-pin{max-width:1120px;margin:0 auto;transform:translateY(1px)}
+.po-pin>*{margin:0!important;box-shadow:0 30px 80px rgba(0,0,0,.35)}
+.po-pin img{display:block;width:100%;height:auto}
+
+/* 3. the operating system: alternating product rows */
+.po-os{max-width:1240px;margin:0 auto;padding:clamp(88px,11vw,160px) 24px clamp(40px,6vw,80px)}
+html body .po .po-h2{font:600 clamp(34px,5vw,68px)/1.04 var(--sys);letter-spacing:-.04em;text-align:center;max-width:14em;margin:0 auto clamp(56px,8vw,120px);text-wrap:balance}
+.po-row{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:center;gap:clamp(32px,7vw,120px);margin-bottom:clamp(64px,9vw,128px)}
+.po-flip{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}.po-flip .po-card{order:2}
+.po-card{position:relative;aspect-ratio:5/4;background:var(--p);border-radius:6px;overflow:hidden}
+.po-crop{position:absolute;left:var(--l,12%);top:12%;width:calc(var(--z,1.8) * 100%);transform:translate(calc(var(--x,0) * -100%),calc(var(--y,0) * -100%));max-width:none;height:auto;border-radius:14px;box-shadow:0 12px 40px rgba(14,26,47,.14),0 0 0 1px rgba(14,26,47,.06)}
+.po-card .po-focus{position:absolute;inset:12% 10% auto;margin:0}
+.po-card .po-focus img{display:block;width:100%;height:auto;border-radius:16px;box-shadow:0 12px 40px rgba(14,26,47,.14),0 0 0 1px rgba(14,26,47,.06)}
+.po-txt{max-width:26em}
+html body .po .po-txt h3{font:600 clamp(28px,3vw,42px)/1.08 var(--sys);letter-spacing:-.035em;margin-bottom:16px}
+.po-txt p{font:400 clamp(16px,1.3vw,18px)/1.55 var(--sys);color:var(--g);margin-bottom:18px!important;text-wrap:pretty}
+
+/* 4. security band */
+.po-sec{background:var(--n);color:#fff;padding:clamp(72px,9vw,128px) 24px}
+.po-si{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,6vw,96px);align-items:center}
+html body .po .po-sec h2{font:600 clamp(34px,4.4vw,60px)/1.05 var(--sys);letter-spacing:-.04em;color:#fff;margin-bottom:22px;max-width:9em}
+.po-sec p{font:400 clamp(16px,1.3vw,18px)/1.55 var(--sys);color:rgba(255,255,255,.72);max-width:30em;margin-bottom:24px!important}
+.po-sec ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,4vw,56px) 24px}
+.po-sec li{display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px;font:500 15px/1.35 var(--sys);color:rgba(255,255,255,.86)}
+.po-sec ul svg{width:clamp(52px,5vw,72px);height:auto;fill:none;stroke:rgba(255,255,255,.7);stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
+
+/* 5. AI row */
+.po-ai{max-width:1240px;margin:0 auto;padding:clamp(88px,11vw,160px) 24px clamp(40px,6vw,96px)}
+.po-ai ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.po-ai li{border-top:1px solid rgba(14,26,47,.12);padding-top:28px}
+.po-ai svg{width:36px;height:36px;fill:none;stroke:var(--n);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;margin-bottom:20px}
+html body .po .po-ai h3{font:600 21px/1.25 var(--sys);letter-spacing:-.02em;margin-bottom:10px}
+.po-ai p{font:400 16px/1.55 var(--sys);color:var(--g);max-width:24em}
+
+/* 6. the integration wheel */
+.po-wheel{--d:min(1080px,100vw);position:relative;height:calc(var(--d) + 24px);overflow:hidden;display:grid;place-items:center;margin-top:clamp(40px,6vw,80px)}
+.po-rw{position:absolute;inset:0}
+.po-ring{position:absolute;left:50%;top:50%;width:var(--d);height:var(--d);margin:calc(var(--d) / -2) 0 0 calc(var(--d) / -2);padding:0;list-style:none;animation:po-spin 120s linear infinite}
+.po-ring li{position:absolute;left:50%;top:50%;width:0;height:0;transform:rotate(var(--a)) translateY(calc(var(--d) / -2 + 64px)) rotate(calc(var(--a) * -1))}
+.po-ring span{position:absolute;left:-60px;top:-30px;width:120px;height:60px;border-radius:16px;background:#fff;display:grid;place-items:center;
+  box-shadow:0 8px 24px rgba(14,26,47,.10),0 0 0 1px rgba(14,26,47,.06);animation:po-spin 120s linear infinite reverse}
+.po-ring img{grid-area:1/1;max-width:84px;max-height:28px;width:auto;height:auto;object-fit:contain}
+.po-ring em{grid-area:1/1;font:600 14px/1.1 var(--sys);letter-spacing:-.01em;font-style:normal;color:var(--n);text-align:center;padding:0 8px}
+.po-wc{position:relative;text-align:center;max-width:560px;padding:0 24px}
+html body .po .po-wc h2{font:600 clamp(30px,4vw,54px)/1.06 var(--sys);letter-spacing:-.04em;margin-bottom:18px;text-wrap:balance}
+.po-wc p{font:400 16px/1.55 var(--sys);color:var(--g);margin:0 auto 18px!important;max-width:28em}
+@keyframes po-spin{to{transform:rotate(360deg)}}
+
+/* 7. closing line: the arrow circle opens between the words */
+.po-end{padding:clamp(96px,13vw,200px) 24px;text-align:center}
+.po-endl{display:inline-flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:0 .3em;color:var(--n);text-decoration:none;
+  font:600 clamp(38px,6.6vw,96px)/1.1 var(--sys);letter-spacing:-.045em}
+.po-endl i{display:inline-grid;place-items:center;width:0;height:1em;border-radius:50%;background:var(--p);overflow:hidden;opacity:0;margin:0 -.15em;
+  transition:width .7s cubic-bezier(.2,.8,.2,1),opacity .5s ease,margin .7s cubic-bezier(.2,.8,.2,1),background .25s}
+.po-endl i svg{width:.42em;height:.42em}
+.po-end.in .po-endl i{width:1em;opacity:1;margin:0}
+.po-endl:hover i{background:#E9E7E3}
+.po-endl:focus-visible{outline:2px solid var(--n);outline-offset:8px;border-radius:12px}
+
+/* iPad */
+@media (max-width:1024px) and (min-width:740px){
+  .po-row{gap:40px}
+  .po-txt h3{font-size:30px}
+  .po-ring span{left:-48px;top:-24px;width:96px;height:48px;border-radius:13px}
+  .po-ring img{max-width:68px;max-height:22px}
+  .po-ring em{font-size:12px}
+}
+/* iPhone */
+@media (max-width:739px){
+  .po-hero{text-align:left;padding:48px 20px 36px}
+  html body .po .po-h1{font-size:min(13vw,56px);margin:0 0 20px;letter-spacing:-.04em}
+  .po-sub{margin:0 0 22px!important}
+  .po-panel{margin:0;border-radius:0;padding:32px 20px 0;background-size:30px 30px}
+  .po-os{padding:72px 20px 24px}
+  html body .po .po-h2{text-align:left;margin:0 0 48px;font-size:min(10vw,40px)}
+  .po-row,.po-flip{grid-template-columns:1fr;gap:24px;margin-bottom:64px}
+  .po-flip .po-card{order:0}
+  .po-sec{padding:64px 20px}
+  .po-si{grid-template-columns:1fr}
+  .po-ai{padding:72px 20px 32px}
+  .po-ai ul{grid-template-columns:1fr;gap:8px}
+  .po-wheel{--d:150vw;height:auto;display:block;padding:calc(var(--d) * .36) 0 24px}
+  .po-rw{inset:0 0 auto;height:calc(var(--d) + 24px);-webkit-mask-image:linear-gradient(#000 34%,transparent 52%);mask-image:linear-gradient(#000 34%,transparent 52%)}
+  .po-ring{top:calc(var(--d) / 2 + 24px)}
+  .po-ring span{left:-44px;top:-22px;width:88px;height:44px;border-radius:12px}
+  .po-ring img{max-width:62px;max-height:20px}
+  .po-ring em{font-size:11px}
+  .po-ring li{transform:rotate(var(--a)) translateY(calc(var(--d) / -2 + 40px)) rotate(calc(var(--a) * -1))}
+  .po-end{padding:96px 20px}
+}
+@media (prefers-reduced-motion:reduce){
+  .po-ring,.po-ring span{animation:none}
+  .po-endl i,.po-go i{transition:none}
+}

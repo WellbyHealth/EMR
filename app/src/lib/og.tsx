@@ -7,7 +7,7 @@ export const OG_SIZE = { width: 1200, height: 630 };
 export function ogImage({ eyebrow, title, sub, cta }: { eyebrow: string; title: string; sub: string; cta?: string }) {
   return new ImageResponse(
     (
-      <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "space-between", background: "linear-gradient(180deg, #DDE7FD 0%, #F0F6EC 100%)", padding: "64px 72px", fontFamily: "sans-serif" }}>
+      <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "space-between", background: "linear-gradient(180deg, #F5F4F2 0%, #F0F6EC 100%)", padding: "64px 72px", fontFamily: "sans-serif" }}>
         <div style={{ display: "flex", alignItems: "center", gap: 18 }}>
           <svg width={Math.round(50 * WORD_RATIO)} height="50" viewBox={WORD_VIEWBOX}><path fill={BRAND.ink} d={WORD_PATH} /></svg>
           <div style={{ marginLeft: "auto", fontSize: 26, color: "#5B6380" }}>{eyebrow}</div>

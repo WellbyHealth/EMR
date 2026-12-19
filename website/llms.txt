@@ -29,7 +29,7 @@ Arrow AI (formerly ARIYA) is the AI operating system for independent medical pra
 
 ## Pricing, switching and trust
 
-- [All-in-one medical practice software platform](https://runonarrow.com/platform): The AI operating system for medical practices, in one platform: AI EHR and scribe, billing and RCM, patient CRM, e-prescribing and dispensing, ops and finance, and an AI assistant.
+- [Medical practice software platform](https://runonarrow.com/platform): Arrow is one system for the chart, billing, phones, patient messages and the books of a medical practice: an AI EHR and scribe, revenue cycle, patient CRM, AI receptionist, prescribing and dispensing, payments, finance and an AI assistant.
 - [EHR and practice software pricing](https://runonarrow.com/pricing): The AI operating system for medical practices, $249 per clinician per month: EHR and scribe, CRM, dispensing, finance and AI assistant. Billing available as an add-on. Free data migration and onboarding. Independent, Multi-site and Enterprise plans.
 - [Switch EHRs with free data migration](https://runonarrow.com/switch): Switching EHRs is free with Arrow. We migrate your patients, charts, documents, balances and schedules, and train your team before go-live.
 - [Security and HIPAA compliance](https://runonarrow.com/security): How Arrow AI protects patient data: BAAs, encryption, access controls, audit logs, backups and how AI uses your data. Plus our honest certification status.

@@ -33,11 +33,11 @@ Replace your outdated EHR and the billing, phone and texting tools bolted onto i
 
 ---
 
-## All-in-one medical practice software platform
+## Medical practice software platform
 
 URL: https://runonarrow.com/platform
 
-The AI operating system for medical practices, in one platform: AI EHR and scribe, billing and RCM, patient CRM, e-prescribing and dispensing, ops and finance, and an AI assistant.
+Arrow is one system for the chart, billing, phones, patient messages and the books of a medical practice: an AI EHR and scribe, revenue cycle, patient CRM, AI receptionist, prescribing and dispensing, payments, finance and an AI assistant.
 
 
 **What is included in the Arrow AI platform?** Arrow AI includes six hubs on one patient record: a clinical hub with the ambient scribe and e-prescribing, a front desk hub with the AI receptionist, booking and texts, a marketing hub, a billing hub, a CFO hub for payments and cash, and an owner hub with the owner view and Ask Anna.

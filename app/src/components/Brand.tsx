@@ -5,8 +5,8 @@
 export const MARK_SIL_PATH = "M29.68 6.99Q32.00 2.00 34.32 6.99L56.47 54.56Q59.00 60.00 53.59 57.40L35.15 48.52Q32.00 47.00 28.85 48.52L10.41 57.40Q5.00 60.00 7.53 54.56Z";
 /** The two planes: lit left, action-blue right. Same as FACETS in brand.py. */
 export const MARK_FACETS = [
-  { d: "M32 2L32 47L5 60Z", fill: "#5B7BF0" },
-  { d: "M32 2L59 60L32 47Z", fill: "#3E5BD8" },
+  { d: "M32 2L32 47L5 60Z", fill: "#0E1A2F" },
+  { d: "M32 2L59 60L32 47Z", fill: "#0E1A2F" },
 ] as const;
 /** Kept for older imports: the silhouette doubles as the single-colour mark. */
 export const MARK_FILL_PATH = MARK_SIL_PATH;
@@ -15,9 +15,9 @@ export const WORD_PATH = "M-1 0L316 -700L415 -700L733 0L628 0L345 -644L385 -644L
 /** Wordmark box: 901 units tall, capitals centred vertically so it lines up with the icon. */
 export const WORD_VIEWBOX = "-1 -800 4379 901";
 export const WORD_RATIO = 4379 / 901;
-export const BRAND = { mark: "#3E5BD8", tile: "#5B7BF0", ink: "#1C2340", cream: "#EDF2FB", paper: "#F6F8FC", sky: "#9DB8FF", lavender: "#C9B6F5", pink: "#FFB8D2" };
+export const BRAND = { mark: "#0E1A2F", tile: "#0E1A2F", ink: "#0E1A2F", cream: "#F5F4F2", paper: "#F5F4F2", sky: "#0E1A2F", lavender: "#C9B6F5", pink: "#FFB8D2" };
 /** The whole mark as a standalone SVG document (favicon, share cards, anywhere a React SVG can't go). */
-export const MARK_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-81.5 -797.5 895 895"><path fill="#1C2340" d="M-1 0L316 -700L415 -700L733 0L628 0L345 -644L385 -644L102 0Z"/></svg>`;
+export const MARK_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-81.5 -797.5 895 895"><path fill="#0E1A2F" d="M-1 0L316 -700L415 -700L733 0L628 0L345 -644L385 -644L102 0Z"/></svg>`;
 /** Same blend as a CSS background, for places that can't use SVG gradients. */
 export const BRAND_GRADIENT = `linear-gradient(135deg, ${BRAND.sky} 0%, ${BRAND.lavender} 55%, ${BRAND.pink} 100%)`;
 

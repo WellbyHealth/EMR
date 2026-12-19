@@ -24,9 +24,9 @@
   --r: var(--r-lg);
 
   /* elevation: hairlines on things that sit, shadows only on things that float */
-  --ring: 0 0 0 1px rgba(28, 35, 64, .08), 0 1px 2px rgba(28, 35, 64, .04);
+  --ring: 0 0 0 1px rgba(14,26,47, .08), 0 1px 2px rgba(14,26,47, .04);
   --shadow: var(--ring);
-  --float: 0 0 0 1px rgba(28, 35, 64, .08), 0 8px 24px -6px rgba(28, 35, 64, .18);
+  --float: 0 0 0 1px rgba(14,26,47, .08), 0 8px 24px -6px rgba(14,26,47, .18);
   --ease-io: cubic-bezier(.65, 0, .35, 1);
 
   /* layout */
@@ -34,10 +34,10 @@
   --top: 52px;
 
   /* surfaces and text */
-  --white: var(--ariya-bg); --paper: var(--ariya-bg); --cream: var(--ariya-band); --sand: #EEF1F6;
+  --white: var(--ariya-bg); --paper: var(--ariya-bg); --cream: var(--ariya-band); --sand: #F5F4F2;
   --ink: var(--ariya-ink); --ink2: var(--ariya-ink-2); --mute: var(--ariya-mute);
   --line: var(--ariya-line); --line2: #D9DCE8;
-  --night: var(--ariya-ink); --night2: #232B4D; --on-night: #F2F3F7; --on-night2: #A5AABB;
+  --night: var(--ariya-ink); --night2: #0E1A2F; --on-night: #F2F3F7; --on-night2: #A5AABB;
 
   /* brand and actions */
   --blue: var(--ariya-blue); --act: var(--ariya-action); --act2: var(--ariya-action-hover); --tint: var(--ariya-tint);
@@ -45,12 +45,12 @@
   --cta: var(--ariya-ink); --cta2: #2B3355;
 
   /* accent pairs: light fill plus a deep ink of the same hue */
-  --sky: #EAF0FE; --sky-ink: #2B4FB0;
+  --sky: #F5F4F2; --sky-ink: #0E1A2F;
   --lav: #F1ECFD; --lav-ink: #5E45C2;
   --blush: #FDEBF3; --plum: #A23E7E;
   --mint: var(--ariya-pastel-green); --mint2: #EAF5E6; --teal: #2F6B2A;
   --meadow: #E6F1DD; --butter: #FDF5D2; --peach: #FDE8DC;
-  --g-logo: linear-gradient(135deg, #9DB8FF 0%, #C9B6F5 55%, #FFB8D2 100%);
+  --g-logo: linear-gradient(135deg, #0E1A2F 0%, #C9B6F5 55%, #FFB8D2 100%);
 
   /* status */
   --ok: var(--ariya-ok); --ok2: var(--ariya-ok-bg);

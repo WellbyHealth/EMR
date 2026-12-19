@@ -1,6 +1,6 @@
 /* Dental tooth chart and treatment plan (components/ToothChart.tsx). Universal numbering, the patient's right on the left. */
 :root { --dt-root: #F3EFE6; --dt-fill: #8C96AE; --dt-decay: #E5484D; --dt-plan: var(--hig-tint); --dt-surf: var(--bg-card); --dt-edge: rgba(60, 66, 87, .38) }
-@media (prefers-color-scheme: dark) { :root { --dt-root: #3A3A3C; --dt-fill: #8E93A6; --dt-decay: #FF6961; --dt-surf: #2C2C2E; --dt-edge: rgba(235, 235, 245, .34) } }
+@media (prefers-color-scheme: dark) { :root { --dt-root: #3A3A3C; --dt-fill: #8E93A6; --dt-decay: #FF6961; --dt-surf: #2C2C2E; --dt-edge: rgba(245,244,242, .34) } }
 
 .dt-card .ch { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap }
 .dt-tools button { min-height: 32px }
