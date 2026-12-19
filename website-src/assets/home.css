@@ -257,11 +257,16 @@ html body .hb .hb-h1.hb-h1{font-family:ui-serif,"New York","Iowan Old Style",Geo
 .hb-shot{display:none}
 /* iPhone: a single patient chart screen under the buttons that fades into the page, like Ona's hero video */
 @media (max-width:600px){
-  .hb{min-height:0;padding:112px 20px 0;justify-content:flex-start}
+  .hb{min-height:0;padding:0 20px;justify-content:flex-start}
+  .hb-in{min-height:calc(100svh - 64px);display:flex;flex-direction:column;justify-content:center;padding:40px 0 64px}
   .hb::after{display:none}
-  .hb-sub{font-size:17px}
+  .hb-sub{font-size:18px;max-width:320px}
+  html body .hb .hb-h1.hb-h1{font-size:min(18vw,96px);line-height:.98}
   .hb-btn .pt-go{height:50px;font-size:16px}
-  .hb-shot{display:block;position:relative;z-index:1;width:82vw;max-width:360px;margin:40px auto 0;height:min(118vw,520px);overflow:hidden;
+  .hb-shot{display:block;position:relative;z-index:1;width:82vw;max-width:360px;margin:0 auto;height:min(118vw,520px);overflow:hidden;
     -webkit-mask-image:linear-gradient(to bottom,#000 55%,transparent);mask-image:linear-gradient(to bottom,#000 55%,transparent)}
   .hb-shot img{display:block;width:100%;height:auto;border-radius:28px 28px 0 0;box-shadow:0 0 0 1px rgba(26,32,53,.08),0 24px 48px -24px rgba(26,32,53,.3)}
 }
+/* Dec 19 (later), Yaniv's iPhone shots of Rogo: the header sits on the hero's own colour, so the hero reads as one
+   full screen. The home page header takes the off-white too. */
+body.home .hdr{background:rgba(246,244,239,.92);border-bottom-color:rgba(26,32,53,.06)}
