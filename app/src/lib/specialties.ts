@@ -42,7 +42,7 @@ export const SPECIALTIES: Record<SpecialtyId, SpecialtyConfig> = {
     kind: "insurance",
     patientWord: "patient",
     providers: [
-      { id: "p1", name: "Dr. Sarah Lee", role: "MD, Family medicine", color: "#3E5BD8" },
+      { id: "p1", name: "Dr. Sarah Lee", role: "MD, Family medicine", color: "#0E1A2F" },
       { id: "p2", name: "Dr. Robert Milstone", role: "DO, Internal medicine", color: "#8B6FE0" },
       { id: "p3", name: "Jess Moreno", role: "NP-C", color: "#D0558F" },
     ],
@@ -126,7 +126,7 @@ export const SPECIALTIES: Record<SpecialtyId, SpecialtyConfig> = {
     kind: "insurance",
     patientWord: "patient",
     providers: [
-      { id: "p1", name: "Dr. Elena Ortiz", role: "MD, FAAD", color: "#3E5BD8" },
+      { id: "p1", name: "Dr. Elena Ortiz", role: "MD, FAAD", color: "#0E1A2F" },
       { id: "p2", name: "Dr. James Whitfield", role: "MD, Mohs surgeon", color: "#8B6FE0" },
       { id: "p3", name: "Kara Benson", role: "PA-C", color: "#D0558F" },
     ],
@@ -205,7 +205,7 @@ export const SPECIALTIES: Record<SpecialtyId, SpecialtyConfig> = {
     patientWord: "client",
     providers: [
       { id: "p1", name: "Kayla Brooks", role: "RN, Aesthetic injector", color: "#D0558F" },
-      { id: "p2", name: "Dr. Priya Nair", role: "MD, Medical director", color: "#3E5BD8" },
+      { id: "p2", name: "Dr. Priya Nair", role: "MD, Medical director", color: "#0E1A2F" },
       { id: "p3", name: "Mia Torres", role: "Licensed esthetician", color: "#8B6FE0" },
     ],
     visitTypes: [
@@ -281,7 +281,7 @@ export const SPECIALTIES: Record<SpecialtyId, SpecialtyConfig> = {
     patientWord: "patient",
     providers: [
       { id: "p1", name: "Dr. Anjali Shah", role: "MD, IFMCP", color: "#8B6FE0" },
-      { id: "p2", name: "Dr. Ben Lund", role: "ND", color: "#3E5BD8" },
+      { id: "p2", name: "Dr. Ben Lund", role: "ND", color: "#0E1A2F" },
       { id: "p3", name: "Coach Talia Green", role: "Health coach", color: "#D0558F" },
     ],
     visitTypes: [
@@ -357,7 +357,7 @@ export const SPECIALTIES: Record<SpecialtyId, SpecialtyConfig> = {
     patientWord: "pet",
     providers: [
       { id: "p1", name: "Dr. Carmen Reyes", role: "DVM", color: "#8B6FE0" },
-      { id: "p2", name: "Dr. Will Archer", role: "DVM, Surgery", color: "#3E5BD8" },
+      { id: "p2", name: "Dr. Will Archer", role: "DVM, Surgery", color: "#0E1A2F" },
       { id: "p3", name: "Jamie Lin", role: "RVT", color: "#D0558F" },
     ],
     visitTypes: [
@@ -437,7 +437,7 @@ export const SPECIALTIES: Record<SpecialtyId, SpecialtyConfig> = {
     kind: "insurance",
     patientWord: "patient",
     providers: [
-      { id: "p1", name: "Dr. Miriam Kessler", role: "MD, Sports medicine and arthroscopy", color: "#3E5BD8" },
+      { id: "p1", name: "Dr. Miriam Kessler", role: "MD, Sports medicine and arthroscopy", color: "#0E1A2F" },
       { id: "p2", name: "Dr. Paul Okonjo", role: "MD, Joint replacement", color: "#8B6FE0" },
       { id: "p3", name: "Dr. Iris Albers", role: "MD, Hand and upper extremity surgery", color: "#D0558F" },
     ],
@@ -523,7 +523,7 @@ export const SPECIALTIES: Record<SpecialtyId, SpecialtyConfig> = {
     kind: "insurance",
     patientWord: "patient",
     providers: [
-      { id: "p1", name: "Dr. Adrian Vance", role: "MD, Spine surgery (partner)", color: "#3E5BD8" },
+      { id: "p1", name: "Dr. Adrian Vance", role: "MD, Spine surgery (partner)", color: "#0E1A2F" },
       { id: "p2", name: "Dr. Leila Moradi", role: "MD, Spine surgery", color: "#8B6FE0" },
       { id: "p3", name: "Dr. Graham Pierce", role: "MD, Joint replacement", color: "#D0558F" },
       { id: "p4", name: "Dr. Nikhil Rao", role: "DO, Sports medicine and arthroscopy", color: "#2E9E8F" },
@@ -613,7 +613,7 @@ export const SPECIALTIES: Record<SpecialtyId, SpecialtyConfig> = {
     kind: "insurance",
     patientWord: "patient",
     providers: [
-      { id: "p1", name: "Dr. Elena Brooks", role: "DDS, General dentistry", color: "#3E5BD8" },
+      { id: "p1", name: "Dr. Elena Brooks", role: "DDS, General dentistry", color: "#0E1A2F" },
       { id: "p2", name: "Dr. Marcus Lin", role: "DMD, Orthodontics", color: "#8B6FE0" },
       { id: "p3", name: "Anya Torres", role: "RDH, Hygienist", color: "#D0558F" },
       { id: "p4", name: "Ben Walsh", role: "RDH, Hygienist", color: "#2E9E8F" },
@@ -694,7 +694,7 @@ export const SPECIALTIES: Record<SpecialtyId, SpecialtyConfig> = {
     kind: "insurance",
     patientWord: "patient",
     providers: [
-      { id: "p1", name: "Dr. Elena Marsh", role: "DPM, Podiatry (owner)", color: "#3E5BD8" },
+      { id: "p1", name: "Dr. Elena Marsh", role: "DPM, Podiatry (owner)", color: "#0E1A2F" },
       { id: "p2", name: "Dr. Kofi Mensah", role: "DPM, Foot and ankle surgery", color: "#8B6FE0" },
       { id: "p3", name: "Dr. Priya Raman", role: "DPM, Wound care", color: "#D0558F" },
     ],

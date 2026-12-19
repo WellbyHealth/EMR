@@ -735,11 +735,10 @@ def _with_hubs(body):
     return body[:i] + homeparts.hubs() + body[i:]
 
 def platform_index():
-    body = f'''<section class="sx-hero"><div class="sx-hc"><p class="sx-eye">Platform</p><h1 class="sx-h1">One platform for the whole practice</h1><p class="sx-sub">The AI operating system for medical practices: Not another tool bolted onto an old EHR. The EHR, billing, phones, scheduling and patient messaging, built as one platform, with AI agents doing the admin.</p><p class="sx-btns"><a class="lbtn" href="/demo">Book a demo{lp.ARROW}</a><a class="sx-ghost" href="/trial">Start 14-day free trial</a></p></div><div class="sx-stage sx-photo">{land("bigsur", eager=True)}{screen("owner", "(max-width: 900px) 94vw, 1100px", "win")}</div></section>
-{lp.integrate()}{__import__("homeparts").hubs()}{ftour.section()}
-{fullplat.section(sec="fp fp-band")}
-<section class="band"><div class="wrap"><div class="grid g3">{"".join(f'<a class="catcard c-{c["slug"]}" href="/platform/{c["slug"]}"><h3>{E(c["name"])}</h3><p>{E(c["short"])}</p><ul class="small" style="margin:0;padding-left:18px;color:var(--ink2)">{"".join(f"<li>{E(f[0])}</li>" for f in c["features"])}</ul><span class="arrow">See features</span></a>' for c in CATEGORIES)}</div></div></section>{ctaband(art="platform")}'''
-    page("/platform", f"All-in-one medical practice software platform | {BRAND}", body, "The AI operating system for medical practices, in one platform: AI EHR and scribe, billing and RCM, patient CRM, e-prescribing and dispensing, ops and finance, and an AI assistant.",
+    # Dec 19 (Yaniv): Rogo's platform page flow, in Arrow's sans and the three brand colours (platpage.py, platform.css).
+    import platpage
+    body = f'<link rel="stylesheet" href="/assets/platform.css?v={V("platform.css")}">' + platpage.body()
+    page("/platform", f"Medical practice software platform | {BRAND}", body, "Arrow is one system for the chart, billing, phones, patient messages and the books of a medical practice: an AI EHR and scribe, revenue cycle, patient CRM, AI receptionist, prescribing and dispensing, payments, finance and an AI assistant.",
          ld=[app_ld(BRAND, TAGLINE, "/platform", [c["name"] for c in CATEGORIES])], crumbs=[("Platform", "/platform")], priority=0.9)
 
 def spec_posts(s):

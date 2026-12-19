@@ -230,7 +230,7 @@ export default function Owner() {
                     <td className="right">{money(l.rev)}</td>
                     <td className="right">{Math.round(l.noShowRate * 100)}%</td>
                     <td className="right">{l.next7}</td>
-                    <td><div className="bl-track"><i style={{ display: "block", height: "100%", width: `${(l.rev / m.locMax) * 100}%`, background: "var(--peri, #3E5BD8)" }} /></div></td>
+                    <td><div className="bl-track"><i style={{ display: "block", height: "100%", width: `${(l.rev / m.locMax) * 100}%`, background: "var(--peri, #0E1A2F)" }} /></div></td>
                   </tr>
                 ))}
               </tbody>

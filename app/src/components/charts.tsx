@@ -155,7 +155,7 @@ export function LineChart({ data, name, compare, fmt = (v) => money(v), label, h
       <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" aria-hidden="true">
         <defs>
           <linearGradient id={`g${uid}`} gradientUnits="userSpaceOnUse" x1={X0} x2={X1} y1="0" y2="0">
-            <stop offset="0" stopColor="#334DC0" /><stop offset=".55" stopColor="#5B7BF0" /><stop offset="1" stopColor="#9DB4FA" />
+            <stop offset="0" stopColor="#0E1A2F" /><stop offset=".55" stopColor="#0E1A2F" /><stop offset="1" stopColor="#0E1A2F" />
           </linearGradient>
           <linearGradient id={`f${uid}`} x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor="#fff" /><stop offset="1" stopColor="#fff" stopOpacity=".1" /></linearGradient>
           <mask id={`m${uid}`}><rect x="0" y={TOP} width={W} height={BASE - TOP} fill={`url(#f${uid})`} /></mask>

@@ -1,16 +1,16 @@
 :root{
---ariya-logo:#1C2340;
---ariya-blue:#5B7BF0;
---ariya-action:#3E5BD8;
---ariya-action-hover:#334DC0;
---ariya-blue-100:#DDE5FD;
---ariya-tint:#EEF2FE;
---ariya-ink:#1A2035;
+--ariya-logo:#0E1A2F;
+--ariya-blue:#0E1A2F;
+--ariya-action:#0E1A2F;
+--ariya-action-hover:#22314F;
+--ariya-blue-100:#E9E7E3;
+--ariya-tint:#F5F4F2;
+--ariya-ink:#0E1A2F;
 --ariya-ink-2:#4A5068;
 --ariya-mute:#666B7E;
 --ariya-line:#E6E9F0;
 --ariya-bg:#FFFFFF;
---ariya-band:#F7FAFC;
+--ariya-band:#F5F4F2;
 --ariya-sky:#CAF1FE;
 --ariya-on-ink:#F2F3F7;
 --ariya-on-ink-2:#A5AABB;
@@ -21,10 +21,10 @@
 --ariya-warn-500:#E9A23B; --ariya-warn-100:#FBEBD3;
 --ariya-bad-500:#E5484D;  --ariya-bad-100:#FCE0E1;
 --ariya-info-500:#2E9BD6; --ariya-info-100:#DDF0FA;
---ariya-ai-edge:linear-gradient(125deg,#3E5BD8 0%,#5B7BF0 30%,#2E9BD6 62%,#2DB36F 100%);
+--ariya-ai-edge:linear-gradient(125deg,#0E1A2F 0%,#22314F 40%,#5E6478 100%);
 --ariya-cond:#A8321F;  --ariya-cond-bg:#FDE7E4;
 --ariya-alert:#A8321F; --ariya-alert-bg:#FCE0E1;
---ariya-med:#2B4FB0;   --ariya-med-bg:#EAF0FE;
+--ariya-med:#0E1A2F;   --ariya-med-bg:#F5F4F2;
 --ariya-lab:#0E6E80;   --ariya-lab-bg:#E1F4F7;
 --ariya-note:#5E45C2;  --ariya-note-bg:#F1ECFD;
 --ariya-bill:#A23E7E;  --ariya-bill-bg:#FDEBF3;

@@ -37,7 +37,7 @@ export const metadata: Metadata = {
   icons: {
     icon: [{ url: "/icons/icon.svg?v=arrow7", type: "image/svg+xml" }],
     apple: [{ url: "/icons/apple-touch-icon.png?v=arrow7", sizes: "180x180" }],
-    other: [{ rel: "mask-icon", url: "/icons/mask-icon.svg?v=arrow7", color: "#1C2340" }],
+    other: [{ rel: "mask-icon", url: "/icons/mask-icon.svg?v=arrow7", color: "#0E1A2F" }],
   },
   appleWebApp: { capable: true, title: "Arrow AI", statusBarStyle: "default" },
   formatDetection: { telephone: false, email: false, address: false },

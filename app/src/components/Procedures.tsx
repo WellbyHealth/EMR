@@ -343,7 +343,7 @@ function Stepper({ value, unit, step, onChange, label, small }: { value: number;
 function MapCanvas({ map, points, products, sel, onSel, onPlace, locked }: { map: ProcMap; points: ProcPoint[]; products: ProcProduct[]; sel: string | null; onSel: (id: string | null) => void; onPlace: (x: number, y: number) => void; locked: boolean }) {
   const ref = useRef<SVGSVGElement>(null);
   const [w, h] = MAP_SIZE[map.kind];
-  const color = (id: string) => products.find((x) => x.id === id)?.color ?? "#3E5BD8";
+  const color = (id: string) => products.find((x) => x.id === id)?.color ?? "#0E1A2F";
   const unit = (id: string) => products.find((x) => x.id === id)?.unit ?? "U";
   function click(e: React.MouseEvent<SVGSVGElement>) {
     if (locked) return;

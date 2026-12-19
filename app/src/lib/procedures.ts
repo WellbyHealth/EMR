@@ -31,7 +31,7 @@ export interface ProcProduct {
 const P = (id: string, name: string, stockItem: string, category: string, unit: "U" | "mL", step: number, defaultDose: number, perStock: number, stockUnit: string, costPerUnit: number, reorderAt: number, vendor: string, color: string): ProcProduct =>
   ({ id, name, stockItem, category, unit, step, defaultDose, perStock, stockUnit, costPerUnit, reorderAt, vendor, color });
 
-const BOTOX = P("botox", "Botox (onabotulinumtoxinA)", "Botox 100 units", "Neurotoxins", "U", 1, 4, 1, "units", 6.1, 300, "Allergan", "#3E5BD8");
+const BOTOX = P("botox", "Botox (onabotulinumtoxinA)", "Botox 100 units", "Neurotoxins", "U", 1, 4, 1, "units", 6.1, 300, "Allergan", "#0E1A2F");
 const DYSPORT = P("dysport", "Dysport (abobotulinumtoxinA)", "Dysport 300 units", "Neurotoxins", "U", 5, 10, 1, "units", 1.9, 600, "Galderma", "#7B5CE0");
 const JUVEDERM = P("juvederm", "Juvederm Ultra XC", "Juvederm Ultra XC", "Fillers", "mL", 0.05, 0.1, 1, "syringe", 285, 6, "Allergan", "#D0558F");
 const LYFT = P("lyft", "Restylane Lyft", "Restylane Lyft", "Fillers", "mL", 0.05, 0.2, 1, "syringe", 270, 6, "Galderma", "#E07A3E");
@@ -40,12 +40,12 @@ const LIDO_EPI = P("lido-epi", "Lidocaine 1% with epinephrine", "Lidocaine 1% wi
 const KEN40 = P("ken40", "Kenalog-40 (triamcinolone 40 mg/mL)", "Kenalog-40 (triamcinolone)", "Injectables", "mL", 0.25, 1, 1, "mL", 9, 10, "Henry Schein", "#2F8F6B");
 const LIDO = P("lido", "Lidocaine 1% (plain)", "Lidocaine 1%", "Injectables", "mL", 0.5, 2, 1, "mL", 0.4, 100, "McKesson", "#8A6D3B");
 const BUPI = P("bupi", "Bupivacaine 0.25%", "Bupivacaine 0.25%", "Injectables", "mL", 0.5, 2, 1, "mL", 0.9, 60, "McKesson", "#B0569A");
-const HA = P("ha", "Synvisc-One (hylan G-F 20) 6 mL", "Synvisc-One 6 mL", "Viscosupplements", "mL", 6, 6, 6, "syringe", 640, 4, "Sanofi", "#3E5BD8");
+const HA = P("ha", "Synvisc-One (hylan G-F 20) 6 mL", "Synvisc-One 6 mL", "Viscosupplements", "mL", 6, 6, 6, "syringe", 640, 4, "Sanofi", "#0E1A2F");
 const B12 = P("b12", "Vitamin B12 1000 mcg/mL", "Vitamin B12 (cyanocobalamin) 1000 mcg/mL", "Injectables", "mL", 0.5, 1, 1, "mL", 1.8, 30, "Empower Pharmacy", "#D0558F");
-const DEX = P("dex", "Dexamethasone sodium phosphate 4 mg/mL", "Dexamethasone sodium phosphate 4 mg/mL", "Injectables", "mL", 0.25, 0.5, 1, "mL", 1.2, 30, "Henry Schein", "#3E5BD8");
+const DEX = P("dex", "Dexamethasone sodium phosphate 4 mg/mL", "Dexamethasone sodium phosphate 4 mg/mL", "Injectables", "mL", 0.25, 0.5, 1, "mL", 1.2, 30, "Henry Schein", "#0E1A2F");
 const MARC = P("marc", "Bupivacaine 0.5% (Marcaine, plain)", "Bupivacaine 0.5% plain", "Injectables", "mL", 0.5, 2, 1, "mL", 1.1, 60, "McKesson", "#B0569A");
 const PHENOL = P("phenol", "Phenol 89% (matrixectomy)", "Phenol 89% solution", "Nail care", "mL", 0.1, 0.2, 1, "mL", 3.5, 10, "Gordon Labs", "#E07A3E");
-const RABIES = P("rabies", "Rabies vaccine (1 year)", "Rabies vaccine (1 year)", "Vaccines", "mL", 1, 1, 1, "dose", 3.2, 30, "Covetrus", "#3E5BD8");
+const RABIES = P("rabies", "Rabies vaccine (1 year)", "Rabies vaccine (1 year)", "Vaccines", "mL", 1, 1, 1, "dose", 3.2, 30, "Covetrus", "#0E1A2F");
 const DHPP = P("dhpp", "DHPP vaccine", "DHPP vaccine", "Vaccines", "mL", 1, 1, 1, "dose", 4.1, 30, "Covetrus", "#2F8F6B");
 const FVRCP = P("fvrcp", "FVRCP vaccine", "FVRCP vaccine", "Vaccines", "mL", 1, 1, 1, "dose", 3.6, 30, "Covetrus", "#2F8F6B");
 const FELV = P("felv", "FeLV vaccine", "FeLV vaccine", "Vaccines", "mL", 1, 1, 1, "dose", 5.4, 20, "Covetrus", "#D0558F");
