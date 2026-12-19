@@ -319,3 +319,9 @@ body.home .hdr .btn-cta:hover{opacity:.9}
 html body .hb .hb-h1.hb-h1{font-weight:600!important;letter-spacing:-.045em}
 html body .hb .hb-h1.hb-h1 em{font-weight:600!important;letter-spacing:-.045em}
 html body #h2-lh#h2-lh{font-weight:600!important;letter-spacing:-.035em}
+/* iPad: the headline runs nearly the full width on one line, like Rogo's, and the subhead and button scale with it */
+@media (min-width:601px) and (max-width:1024px){
+  html body .hb .hb-h1.hb-h1{font-size:9.6vw;white-space:nowrap}
+  .hb .hb-sub{font-size:clamp(18px,2.3vw,22px);max-width:600px}
+  .hb-btn .pt-go{height:58px!important;font-size:18px}
+}

@@ -56,7 +56,7 @@ const alertBox = (form, text) => { let p = form.querySelector('.form-err'); if (
   const openOne = b => {
     const m = document.getElementById(b.dataset.mega);
     b.setAttribute('aria-expanded', 'true'); m.classList.add('open');
-    if (m.classList.contains('nv') && matchMedia('(min-width:921px)').matches && hdr) {
+    if (m.classList.contains('nv') && matchMedia('(min-width:740px)').matches && hdr) {
       const r = b.getBoundingClientRect(), h = hdr.getBoundingClientRect(), w = m.offsetWidth;
       const x = Math.max(16, Math.min(r.left + r.width / 2 - w / 2, innerWidth - w - 16));
       m.style.left = (x - h.left) + 'px';
@@ -71,13 +71,13 @@ const alertBox = (form, text) => { let p = form.querySelector('.form-err'); if (
       closeAll();
       if (!open) openOne(b);
     });
-    if (matchMedia('(hover:hover) and (min-width:921px)').matches) {
+    if (matchMedia('(hover:hover) and (min-width:740px)').matches) {
       b.addEventListener('mouseenter', () => { closeAll(); b.dataset.hov = '1'; openOne(b); });
     }
   });
   document.querySelectorAll('.mega').forEach(m => m.addEventListener('click', e => e.stopPropagation()));
   // keep a menu open while someone is typing in its search box
-  if (hdr) hdr.addEventListener('mouseleave', () => { if (matchMedia('(min-width:921px)').matches && !(document.activeElement && document.activeElement.closest('.mega input'))) closeAll(); });
+  if (hdr) hdr.addEventListener('mouseleave', () => { if (matchMedia('(min-width:740px)').matches && !(document.activeElement && document.activeElement.closest('.mega input'))) closeAll(); });
   // Solutions search: typing hides the nine tiles and lists every specialty that matches; Enter opens the first
   document.querySelectorAll('[data-nvs]').forEach(p => {
     const i = p.querySelector('input'), nine = p.querySelector('.nv-9:not(.nv-r)'), r = p.querySelector('.nv-r'), none = p.querySelector('.nv-0');
@@ -96,7 +96,7 @@ const alertBox = (form, text) => { let p = form.querySelector('.form-err'); if (
   document.addEventListener('keydown', e => { if (e.key === 'Escape') closeAll(); });
   const burger = document.querySelector('.burger');
   // on small screens each mega menu sits inline under its button; on desktop it floats from the header
-  const mq = matchMedia('(max-width:920px)');
+  const mq = matchMedia('(max-width:739px)');
   const place = () => btns.forEach(b => { const m = document.getElementById(b.dataset.mega); if (mq.matches) b.after(m); else hdr.appendChild(m); });
   const closeMenu = () => { hdr.classList.remove('mopen'); document.body.classList.remove('menu-open'); if (burger) burger.setAttribute('aria-expanded', 'false'); closeAll(); };
   if (hdr) { place(); mq.addEventListener('change', () => { place(); closeMenu(); }); }
