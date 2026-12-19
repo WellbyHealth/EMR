@@ -11,7 +11,7 @@
 import { emailLead, CAL_LINK } from './_mail.js';
 
 const LF = 'https://api.lightfield.app/v1';
-const FORM_NAMES = { demo: 'Demo request', trial: 'Free trial sign-up', chat: 'Chat request' };
+const FORM_NAMES = { demo: 'Demo request', trial: 'Free trial sign-up', chat: 'Chat request', integration: 'Integration request' };
 
 async function lf(path, body, idem) {
   const ctl = new AbortController();
@@ -53,7 +53,7 @@ export function leadRows(lead) {
     : [lead.day, lead.time].filter(Boolean).join(' at ');
   const rows = [
     ['Form', kind], ['Name', lead.name], ['Email', lead.email], ['Phone', lead.phone], ['Practice', lead.practice],
-    ['Website', lead.practice_url], ['Specialty', lead.specialty], ['Providers', lead.providers], ['Current software', lead.current], ['Requested time', when],
+    ['Integration requested', lead.tool], ['Website', lead.practice_url], ['Specialty', lead.specialty], ['Providers', lead.providers], ['Current software', lead.current], ['Requested time', when],
     ['Times that work', lead.preferred_times], ['Time zone', lead.preferred_times && lead.tz],
     ['Heard about us', lead.source], ['Notes', lead.notes], ['Site', lead.site], ['Sent by', lead.via],
     ['Page', lead.page], ['Landing page', lead.landing], ['Referrer', lead.referrer],
@@ -129,7 +129,7 @@ export default async function handler(req, res) {
   const form = /x-www-form-urlencoded|multipart\/form-data/.test(String(req.headers['content-type'] || ''));
   const b = typeof req.body === 'object' && req.body ? req.body : {};
   const pick = k => String(b[k] ?? '').slice(0, 200);
-  const keys = ['type', 'first', 'last', 'email', 'practice_url', 'phone', 'practice', 'specialty', 'providers', 'current', 'day', 'time', 'callback',
+  const keys = ['type', 'tool', 'first', 'last', 'email', 'practice_url', 'phone', 'practice', 'specialty', 'providers', 'current', 'day', 'time', 'callback',
     'source', 'tz', 'schedule', 'site', 'via', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'fbclid', 'gclid', 'landing', 'referrer', 'page'];
   const lead = Object.fromEntries(keys.map(k => [k, pick(k)]));
   lead.notes = String(b.notes ?? '').slice(0, 600);
