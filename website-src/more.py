@@ -1,6 +1,7 @@
 """Extra marketing pages: ROI calculator, replace-your-stack, comparisons,
 security, sample customer stories and integrations. Called from build.py with its globals."""
 import json, re
+import askus
 
 import versus
 
@@ -244,7 +245,7 @@ def build(g):
     for name, status, items in INTEGRATIONS:
         cell = lambda n, d, st=None: f"<div class=ig-item>{PARTNER_MARKS.get(n) or f'<b>{E(n)}</b>'}<small>{E(d)}</small></div>"
         secs += f'<div class="ig"><h3>{E(name)}</h3><div class="ig-grid">{"".join(cell(*it) for it in items)}</div></div>'
-    body = head("Integrations", f"Most of what other platforms integrate is built into {BRAND}. Here is every tool, lab, payer network and device {BRAND} works with.", [("Integrations", "/integrations")]) + f'<section class="band"><div class="wrap">{secs}<p class="note">Third-party names are trademarks of their owners and don\'t imply partnership.</p></div></section>{ctaband()}'
+    body = head("Integrations", f"Most of what other platforms integrate is built into {BRAND}. Here is every tool, lab, payer network and device {BRAND} works with.", [("Integrations", "/integrations")]) + f'<section class="band"><div class="wrap">{secs}<p class="note">Third-party names are trademarks of their owners and don\'t imply partnership.</p></div></section>' + f'<link rel="stylesheet" href="/assets/askus.css?v={g["V"]("askus.css")}">' + askus.banner() + ctaband()
     page("/integrations", f"EHR integrations: labs, eRx, payments and more | {BRAND}", body, f"Every integration {BRAND} works with: labs, e-prescribing, clearinghouse, payments, payroll, cards, accounting, calendars and devices.", crumbs=[("Integrations", "/integrations")], priority=0.6)
 
 

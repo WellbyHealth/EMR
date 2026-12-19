@@ -112,6 +112,14 @@ export function confirmationCopy(lead) {
     steps: ['A short call to find a time that works.', 'Then a 30-minute walkthrough of Arrow, built around your practice.'],
     after: 'Rather pick a time by email? Just reply with a few that work.',
   };
+  // Dec 19: the "Request an integration" form on /integrations
+  if (lead.type === 'integration') return {
+    subject: 'We got your integration request',
+    eyebrow: 'Request received', title: "We'll let you know where it stands.",
+    lead: `Hi ${first}, thanks for telling us what you use. We'll email you about where ${clean(lead.tool) || 'that integration'} stands with Arrow.`,
+    steps: [`Integration requested: ${clean(lead.tool)}`, 'Someone from our team will reply within one business day.'],
+    after: 'Anything else we should know? Just reply to this email.',
+  };
   if (lead.type === 'trial') return {
     subject: 'Your Arrow trial is on its way',
     eyebrow: 'Free trial', title: "You're on the list.",
