@@ -2,13 +2,16 @@ import { isToday, money, time } from "./format";
 import { openSlots } from "./slots";
 import type { PracticeData } from "./types";
 
+// Cut a quote at a word boundary and mark the cut, so a line never ends mid-word.
+const clip = (s: string, n: number) => s.length <= n ? s : s.slice(0, s.lastIndexOf(" ", n)).replace(/[,.;:]$/, "") + "…";
+
 /** Candidate items for the morning briefing, ranked by a simple weight. The AI picks and rewrites; the fallback uses the top ones as-is. */
 export function briefingFacts(d: PracticeData) {
   const f: { title: string; detail: string; href: string; module: string; weight: number }[] = [];
   const pname = (id: string) => { const p = d.patients.find((x) => x.id === id); return p ? (p.pet ? `${p.name} (${p.pet.owner})` : p.name) : "a patient"; };
   const open = d.threads.filter((t) => t.status === "open");
   open.filter((t) => t.priority === "high").forEach((t) =>
-    f.push({ title: `Urgent: ${t.subject}`, detail: `${pname(t.patientId)} reached out: "${t.messages[t.messages.length - 1]?.body.slice(0, 110) ?? ""}"`, href: `/inbox?t=${t.id}`, module: "Inbox", weight: 100 }));
+    f.push({ title: `Urgent: ${t.subject}`, detail: `${pname(t.patientId)} reached out: "${clip(t.messages[t.messages.length - 1]?.body ?? "", 110)}"`, href: `/inbox?t=${t.id}`, module: "Inbox", weight: 100 }));
   const unread = open.filter((t) => t.unread && t.priority !== "high");
   if (unread.length) f.push({ title: `${unread.length} unread messages`, detail: `From ${unread.slice(0, 3).map((t) => pname(t.patientId)).join(", ")}${unread.length > 3 ? " and others" : ""}. Arrow has reply drafts ready.`, href: "/inbox", module: "Inbox", weight: 60 });
   const today = d.appointments.filter((a) => isToday(a.start) && a.status !== "cancelled");
