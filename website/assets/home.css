@@ -313,3 +313,9 @@ html body .hdr .hdr-cta .btn-cta{height:32px!important;min-height:32px!important
 .hb-btn .pt-go{height:40px!important;padding:0 7px 0 20px!important;gap:12px;font-size:15px!important;font-weight:400!important}
 .hb-btn .pt-go svg{width:10px!important;height:10px!important;padding:7px!important}
 @media (max-width:600px){.hb-btn .pt-go{height:44px!important}.hb .hb-sub{max-width:300px!important}}
+body.home.over-hero .hdr.scrolled:not(.mopen):not(:has(.mega.nv.open)){background:#0E1A2F!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+body.home.over-hero .hdr.scrolled:not(.mopen):not(:has(.mega.nv.open)) .nav>a,body.home.over-hero .hdr.scrolled:not(.mopen):not(:has(.mega.nv.open)) .nav>button,
+body.home.over-hero .hdr.scrolled:not(.mopen):not(:has(.mega.nv.open)) .signin,body.home.over-hero .hdr.scrolled:not(.mopen):not(:has(.mega.nv.open)) .logo{color:#fff!important}
+body.home.over-hero .hdr.scrolled:not(.mopen):not(:has(.mega.nv.open)) .burger span,body.home.over-hero .hdr.scrolled:not(.mopen):not(:has(.mega.nv.open)) .burger span::before,body.home.over-hero .hdr.scrolled:not(.mopen):not(:has(.mega.nv.open)) .burger span::after{background:#fff!important}
+body.home.over-hero .hdr.scrolled:not(.mopen):not(:has(.mega.nv.open)) .btn-cta{background:#fff!important;color:#0E1A2F!important}
+body.home.over-hero .hdr.scrolled:not(.mopen)::after{display:none}
