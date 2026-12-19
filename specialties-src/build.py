@@ -231,7 +231,7 @@ def header(S):
     return f'''<header class="hdr sg-hdr"><div class="wrap">
 <a class="logo" href="/" aria-label="Arrow for {E(S["label"])} home">{logo_html()}<span class="sg-for">for {E(S["label"])}</span></a>
 <nav class="nav" aria-label="Main">{links}</nav>
-<div class="hdr-cta"><a class="btn btn-cta" href="/demo">Book a demo</a></div>
+<div class="hdr-cta"><a class="btn btn-cta" href="/demo">Book a demo<svg class="ar" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 3.8 12.7 8l-4.2 4.2"/></svg></a></div>
 <button class="burger" type="button" aria-label="Menu" aria-expanded="false"><span></span></button></div></header>'''
 
 def footer(S):
@@ -280,7 +280,7 @@ def home(S):
     body = hero(S) + buyers(S) + leaks(S) + stack(S) + case(S) + spotlight(S) + call(S) + vendors(S) + founder(S) + faq(S) + close(S)
     return (head(S, title(S), S["desc"], "/") + f'<body class="home v3 sg-site sp-{S["slug"]}"><a class="skip" href="#content">Skip to content</a>' + header(S)
             + f'<main id="content">{body}</main>' + footer(S)
-            + '<div class="mcta sg-mcta"><a class="btn btn-cta" href="/demo">Book a demo</a></div>' + scripts() + MOBILE_JS + modal(S) + "</body></html>")
+            + '<div class="mcta sg-mcta"><a class="btn btn-cta" href="/demo">Book a demo<svg class="ar" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 3.8 12.7 8l-4.2 4.2"/></svg></a></div>' + scripts() + MOBILE_JS + modal(S) + "</body></html>")
 
 # Phones (as on the surgery site): the Book a demo bar shows once the hero's button has scrolled away, and hides again
 # at the closing band (which has its own button). The tour row counts which screen is showing.
