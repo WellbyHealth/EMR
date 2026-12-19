@@ -319,3 +319,7 @@ body.home.over-hero .hdr.scrolled:not(.mopen):not(:has(.mega.nv.open)) .signin,b
 body.home.over-hero .hdr.scrolled:not(.mopen):not(:has(.mega.nv.open)) .burger span,body.home.over-hero .hdr.scrolled:not(.mopen):not(:has(.mega.nv.open)) .burger span::before,body.home.over-hero .hdr.scrolled:not(.mopen):not(:has(.mega.nv.open)) .burger span::after{background:#fff!important}
 body.home.over-hero .hdr.scrolled:not(.mopen):not(:has(.mega.nv.open)) .btn-cta{background:#fff!important;color:#0E1A2F!important}
 body.home.over-hero .hdr.scrolled:not(.mopen)::after{display:none}
+.hb-btn .pt-go svg{fill:none!important;stroke:currentColor!important;stroke-width:1.6!important;stroke-linecap:round;stroke-linejoin:round}
+.hb-btn .pt-go{box-shadow:none!important;background:rgba(255,255,255,.08)!important}
+.hb-btn .pt-go:hover{background:rgba(255,255,255,.13)!important}
+.hb-btn .pt-go svg{width:12px!important;height:12px!important;padding:6px!important;background:rgba(255,255,255,.12)!important}
