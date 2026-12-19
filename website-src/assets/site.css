@@ -6420,3 +6420,11 @@ html.vha .vh-p{display:block}
    raised by a soft shadow below and right and a light edge above and left. */
 .ftr-word{color:#F3F4F7;-webkit-mask-image:none;mask-image:none;padding-top:16px;padding-bottom:28px}
 .ftr-word svg{margin-bottom:0;overflow:visible;filter:drop-shadow(-1px -1px 0 #fff) drop-shadow(2px 3px 2px rgba(26,32,53,.2)) drop-shadow(6px 12px 20px rgba(26,32,53,.12))}
+/* Dec 19 (later), Yaniv: "debossed". The footer wordmark is pressed into the page instead of raised: a dark edge on
+   the top left and a light edge on the bottom right, with a fill a shade darker than the footer. */
+.ftr-word{color:#EEF0F4}
+.ftr-word svg{filter:drop-shadow(-1px -1px 0 rgba(26,32,53,.22)) drop-shadow(1px 1px 0 #fff) drop-shadow(-2px -3px 4px rgba(26,32,53,.08))}
+/* Dec 19 (later), Yaniv sent Rogo's press-kit colours (White #FFFFFF, Paper #F5F4F2, Green #0F362A): "use these and only
+   change the green for blue". The sites use three colours: white, paper for the alternating bands, and Arrow navy
+   #0E1A2F (the home hero) for primary buttons and links in place of the bright blue. The app keeps its own palette. */
+:root{--ariya-action:#0E1A2F;--ariya-action-hover:#22314F;--ariya-band:#F5F4F2;--cream:#F5F4F2;--arrow-navy:#0E1A2F;--arrow-paper:#F5F4F2}

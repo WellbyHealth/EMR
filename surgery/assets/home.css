@@ -238,3 +238,15 @@ html body .hb .hb-h1.hb-h1 em{font-family:ui-serif,"New York","Iowan Old Style",
 @media (max-width:600px){body.home .hb{padding-top:64px}}
 html body #h2-lh#h2-lh{font-family:ui-serif,"New York","Iowan Old Style",Georgia,"Times New Roman",serif!important;font-weight:400!important;
 font-size:clamp(40px,5.6vw,84px)!important;line-height:1.02!important;letter-spacing:-.035em!important;text-wrap:balance}
+.hb{--hb:#0E1A2F;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18'%3E%3Cpath d='M9 1.5 16.5 9 9 16.5 1.5 9z' fill='%23ffffff' fill-opacity='.035'/%3E%3C/svg%3E")}
+html body .hb .hb-h1.hb-h1{color:#fff}
+.hb .hb-sub{color:rgba(255,255,255,.78)}
+.hb .hcar-see{color:#fff}
+.hb-btn .pt-go{background:#fff!important;color:#0E1A2F!important;border-color:#fff!important}
+.hb-btn .pt-go:hover{background:#E8ECF4!important}
+.hb-shot img{box-shadow:0 0 0 1px rgba(255,255,255,.12),0 24px 48px -24px rgba(0,0,0,.5)}
+body.home .hdr:not(.scrolled):not(.mopen) .nav>a,body.home .hdr:not(.scrolled):not(.mopen) .nav>button,body.home .hdr:not(.scrolled):not(.mopen) .signin,body.home .hdr:not(.scrolled):not(.mopen) .logo{color:#fff!important}
+body.home .hdr:not(.scrolled):not(.mopen) .burger span,body.home .hdr:not(.scrolled):not(.mopen) .burger span::before,body.home .hdr:not(.scrolled):not(.mopen) .burger span::after{background:#fff!important}
+body.home .hdr:not(.scrolled):not(.mopen) .btn-cta{background:#fff!important;color:#0E1A2F!important;border-color:#fff!important}
+body.home .hdr .btn-cta{background:#0E1A2F!important;color:#fff!important;border-color:#0E1A2F!important;font-weight:600}
+body.home .hdr .btn-cta:hover{opacity:.9}
