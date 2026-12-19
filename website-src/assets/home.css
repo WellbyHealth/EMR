@@ -305,3 +305,11 @@ body.home .hdr .btn-cta:hover{opacity:.9}
   -webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6)}
 .hb-btn .pt-go:hover,body.home .hdr:not(.scrolled):not(.mopen) .btn-cta:hover{background:rgba(255,255,255,.22)!important}
 @media (prefers-reduced-transparency:reduce){.hb-btn .pt-go,body.home .hdr:not(.scrolled):not(.mopen) .btn-cta{background:#0E1A2F!important}}
+/* Dec 19 (later), Yaniv's close-up of Rogo's hero: larger diamonds in relief (a light top edge, a darker lower half) and a
+   soft translucent pill with the arrow in its own circle. Same navy, same white. */
+.hb{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='38' height='38'%3E%3Cpath d='M19 3 35 19 19 35 3 19z' fill='%23fff' fill-opacity='.045'/%3E%3Cpath d='M3.6 19 19 3.6 34.4 19' fill='none' stroke='%23fff' stroke-opacity='.10' stroke-width='1.2'/%3E%3Cpath d='M3.6 19 19 34.4 34.4 19' fill='none' stroke='%23000' stroke-opacity='.35' stroke-width='1.2'/%3E%3C/svg%3E")!important;background-size:38px 38px!important}
+.hb-btn .pt-go{height:56px!important;padding:0 10px 0 28px!important;gap:16px;background:rgba(255,255,255,.09)!important;border:0!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08)!important;font-weight:500}
+.hb-btn .pt-go:hover{background:rgba(255,255,255,.14)!important}
+.hb-btn .pt-go svg{display:block!important;opacity:1!important;box-sizing:content-box;width:14px;height:14px;padding:10px;border-radius:50%;background:rgba(255,255,255,.16);flex:none}
+@media (max-width:600px){.hb{background-size:30px 30px!important}.hb-btn .pt-go{height:52px!important}}
