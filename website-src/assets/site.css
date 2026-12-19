@@ -6432,5 +6432,8 @@ html.vha .vh-p{display:block}
 :root{--ariya-blue:#0E1A2F;--ariya-ink:#0E1A2F;--ariya-logo:#0E1A2F;--ariya-blue-100:#E9E7E3;--ariya-tint:#F5F4F2;--ariya-sky:#F5F4F2;--blue:#0E1A2F}
 /* Dec 19 (later), Yaniv's Rogo footer: "this is what I wanted for arrow but a little less debossing". The wordmark is a
    pale paper tone pressed lightly into the white footer, and the page edge crops the bottom of the letters. */
-.ftr-word{color:#F2F1EE;padding-bottom:0;overflow:hidden}
+.ftr-word{color:#EBE9E5;padding-bottom:0;overflow:hidden}
 .ftr-word svg{margin-bottom:-5%;filter:drop-shadow(-.5px -.5px 0 rgba(14,26,47,.10)) drop-shadow(.5px .5px 0 #fff)}
+/* Dec 19 (later), Yaniv: "i liked when the Arrow bottom faded too like before". The pale wordmark fades out toward the
+   bottom of the page again. */
+.ftr-word{-webkit-mask-image:linear-gradient(to bottom,#000 30%,transparent 92%);mask-image:linear-gradient(to bottom,#000 30%,transparent 92%)}

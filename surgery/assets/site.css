@@ -5631,5 +5631,6 @@ backdrop-filter:saturate(1.8) blur(20px)!important;-webkit-backdrop-filter:satur
 .ftr-word svg{filter:drop-shadow(-1px -1px 0 rgba(14,26,47,.22)) drop-shadow(1px 1px 0 #fff) drop-shadow(-2px -3px 4px rgba(14,26,47,.08))}
 :root{--ariya-action:#0E1A2F;--ariya-action-hover:#0E1A2F;--ariya-band:#F5F4F2;--cream:#F5F4F2;--arrow-navy:#0E1A2F;--arrow-paper:#F5F4F2}
 :root{--ariya-blue:#0E1A2F;--ariya-ink:#0E1A2F;--ariya-logo:#0E1A2F;--ariya-blue-100:#E9E7E3;--ariya-tint:#F5F4F2;--ariya-sky:#F5F4F2;--blue:#0E1A2F}
-.ftr-word{color:#F2F1EE;padding-bottom:0;overflow:hidden}
+.ftr-word{color:#EBE9E5;padding-bottom:0;overflow:hidden}
 .ftr-word svg{margin-bottom:-5%;filter:drop-shadow(-.5px -.5px 0 rgba(14,26,47,.10)) drop-shadow(.5px .5px 0 #fff)}
+.ftr-word{-webkit-mask-image:linear-gradient(to bottom,#000 30%,transparent 92%);mask-image:linear-gradient(to bottom,#000 30%,transparent 92%)}
