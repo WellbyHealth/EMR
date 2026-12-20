@@ -114,3 +114,31 @@ background:#fff;display:grid;place-items:center;cursor:pointer;animation:po-spin
 .po-ring img{max-width:58px;max-height:18px}
 .po-ring .po-plus b{width:28px;height:28px}
 }
+html body .po-ring li{transform:rotate(var(--a)) translateY(calc(var(--d) / -2 + 64px))}
+html body .po-ring span,html body .po-ring .po-plus{left:-32px;top:-32px;width:64px;height:64px;border-radius:4px;box-shadow:none;border:1px solid rgba(14,26,47,.12);background:#fff;animation:none;overflow:hidden}
+html body .po-ring span{border:1px solid rgba(14,26,47,.12)}
+html body .po-ring img{width:100%;height:100%;max-width:none;max-height:none;object-fit:cover;border-radius:3px}
+html body .po-ring .po-plus{border:1.5px dashed rgba(14,26,47,.38)}
+html body .po-ring .po-plus b{width:36px;height:36px;border-radius:8px}
+.po-rw{-webkit-mask-image:conic-gradient(from 96deg,rgba(0,0,0,.06),rgba(0,0,0,.3) 90deg,#000 160deg);mask-image:conic-gradient(from 96deg,rgba(0,0,0,.06),rgba(0,0,0,.3) 90deg,#000 160deg)}
+.po-lab{position:absolute;left:calc(50% + var(--d) / 2 - 64px + 56px);top:50%;transform:translateY(-50%);margin:0;font:400 22px/1.2 var(--sys);letter-spacing:-.02em;color:var(--n,#0E1A2F);white-space:nowrap;opacity:0;transition:opacity .3s}
+.po-lab.on{opacity:1}
+@media (max-width:1300px){.po-lab{display:none}}
+@media (max-width:1024px) and (min-width:740px){
+html body .po-ring span,html body .po-ring .po-plus{left:-26px;top:-26px;width:52px;height:52px}
+}
+@media (max-width:739px){
+html body .po-ring li{transform:rotate(var(--a)) translateY(calc(var(--d) / -2 + 40px))}
+html body .po-ring span,html body .po-ring .po-plus{left:-22px;top:-22px;width:44px;height:44px;border-radius:3px}
+html body .po-ring .po-plus b{width:24px;height:24px;border-radius:6px}
+.po-rw{-webkit-mask-image:linear-gradient(#000 34%,transparent 52%);mask-image:linear-gradient(#000 34%,transparent 52%)}
+}
+.po.po-close{position:relative;margin:clamp(48px,6vw,96px) 0 0;clear:both}
+.po.po-bleed{width:100vw;max-width:none}
+.po.po-close .po-wheel{margin-top:0}
+.po.po-close .po-end{padding-bottom:clamp(64px,8vw,120px)}
+.po-card .po-phone{position:absolute;left:50%;top:9%;width:auto;height:110%;transform:translateX(-50%);filter:drop-shadow(0 18px 36px rgba(14,26,47,.18))}
+html body .po-close .po-ring{margin:calc(var(--d) / -2) 0 0 calc(var(--d) / -2)!important;padding:0!important;list-style:none!important}
+html body .po-close .po-ring li{margin:0!important;padding:0!important}
+html body .po-close .po-ring li::before,html body .po-close .po-ring li::marker{content:none!important}
+html body .po-close h2,html body .po-close p{max-width:none}

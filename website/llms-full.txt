@@ -29,7 +29,7 @@ Replace your outdated EHR and the billing, phone and texting tools bolted onto i
 
 **Do Arrow AI's notes follow documentation guidelines?** Arrow AI's chart is built to follow the Guidelines for Effective Use of the EMR hosted by the AAMC and the CMS guide to medical record documentation: AI drafts are reviewed and attested before signing, there's no stale copy-forward, signed notes lock with corrections as addenda, and every note carries an electronic signature with your credential and a timestamp. Resident and student notes wait for the attending's attestation and cosign. The documentation standards page maps each guideline, and none of these organizations has endorsed Arrow AI.
 
-**What doesn't Arrow AI do yet?** Calls, texts and the voice agent run on real phone lines. Claims and eligibility go through Stedi's clearinghouse, and prescriptions, including controlled substances, go out through DoseSpot. Bank feeds aren't connected to banks yet. There are no lab interfaces such as Quest or Labcorp, no accounting sync and no FHIR API yet, and no third-party audit such as SOC 2. It also doesn't make clinical decisions: a clinician reviews and signs every note, code and order. The integrations and security pages list what's built and what's planned.
+**What doesn't Arrow AI do yet?** Calls, texts and the voice agent run on real phone lines. Claims and eligibility go through Stedi's clearinghouse, and prescriptions, including controlled substances, go out through DoseSpot. Bank feeds aren't connected to banks yet. Lab orders go to Quest and Labcorp. There's no accounting sync and no FHIR API yet, and no third-party audit such as SOC 2. It also doesn't make clinical decisions: a clinician reviews and signs every note, code and order. The integrations and security pages list what's built and what's planned.
 
 ---
 
@@ -76,7 +76,7 @@ The AI operating system for medical practices, with EHR and practice software fo
 
 **Does Arrow AI work for cash-pay and hybrid practices?** Yes. Licensed and cash-pay practices run on the same platform, with memberships, packages, deposits and product dispensing alongside insurance billing.
 
-**Does Arrow AI have templates for my specialty?** Yes. Arrow AI includes templates and workflows for each specialty, and you can edit them or build your own.
+**Does Arrow AI have templates for my specialty?** Yes. Arrow AI's template library includes SOAP and APSO visit notes, DAP and BIRP therapy notes, SBAR handoffs, annual physicals, procedure notes, telehealth visits and phone calls, plus templates for each specialty. Pick one, change it to match how your practice writes, and the AI scribe drafts every note in your version.
 
 ---
 
@@ -142,7 +142,7 @@ An AI-native EHR with a built-in ambient scribe, specialty templates, e-prescrib
 
 **What is an ambient AI scribe?** An ambient scribe listens to the visit, with the patient's consent, and drafts a structured note in your template. In Arrow it also suggests codes and queues orders, and the clinician reviews and signs everything.
 
-**Can I use my own templates?** Yes. Arrow comes with templates for each specialty, and you can edit them or build your own. The scribe writes into whichever template the visit uses.
+**Can I use my own note templates?** Yes. The template library includes SOAP and APSO visit notes, DAP and BIRP therapy notes, SBAR handoffs, annual physicals, procedure notes, telehealth visits and phone calls, plus templates for each specialty. Pick one, change it to match how your practice writes, and the AI scribe drafts every note in your version.
 
 **Can I correct a note after I sign it?** Yes, with an addendum. Signed notes are locked, so the original stays exactly as signed. The addendum is dated, carries your name, and reaches the patient with the note, through the same secure link.
 
@@ -1091,18 +1091,18 @@ See the 15+ tools a typical medical practice runs, from the EHR and clearinghous
 
 URL: https://runonarrow.com/versus/modmed
 
-Arrow AI vs ModMed: AI scribe, AI receptionist, payments and billing side by side, from ModMed's own pages. Plus where ModMed is ahead today.
+Arrow AI vs ModMed: AI scribe, AI receptionist, payments and billing side by side, from ModMed's own pages. Plus why practices switch to Arrow AI.
 
 
-**Is Arrow AI a good ModMed alternative?** For many independent practices, yes. Arrow AI gives you one record for the chart, the AI scribe, the phone and inbox, payments and the back office. It's live and HIPAA compliant, but lab interfaces aren't connected yet. If you're a dermatology, ophthalmology, orthopedics, GI, ENT, plastics, podiatry or urology practice that wants deep specialty content today, ModMed is the safer choice today.
+**Is Arrow AI a good ModMed alternative?** For many independent practices, yes. Arrow AI gives you one record for the chart, the AI scribe, the phone and inbox, payments and the back office. It's live and HIPAA compliant, the AI scribe is included, and we move your data from ModMed for free.
 
 **How does Arrow AI pricing compare with ModMed?** ModMed doesn't publish prices; you get a quote after a demo. Arrow includes the AI scribe in its plan, and we share pricing on a short demo.
 
 **Does Arrow AI have an AI receptionist?** Yes. Anna answers your practice line day and night, books and moves visits on the live calendar, and routes urgent symptoms to a nurse. Calls are filed under the patient with a summary. Anna is an optional add-on billed by usage.
 
-**Can Arrow AI move my data from ModMed?** Yes, and it's free. Our team exports your patients, charts, documents, balances and appointments, maps them and imports them, then trains each role before go-live. We agree the date with you on a walkthrough.
+**Can I use my own note templates in Arrow AI?** Yes. The template library includes SOAP and APSO visit notes, DAP and BIRP therapy notes, SBAR handoffs, annual physicals, procedure notes, telehealth visits and phone calls, plus templates for each specialty. Pick one, change it to match how your practice writes, and the AI scribe drafts every note in your version.
 
-**What doesn't Arrow AI do yet?** Calls, texts and the voice agent run on real phone lines. Claims and eligibility go through Stedi's clearinghouse, and prescriptions, including controlled substances, go out through DoseSpot. Bank feeds aren't connected to banks yet. There are no lab interfaces such as Quest or Labcorp, no accounting sync and no FHIR API yet, and no third-party audit such as SOC 2. It also doesn't make clinical decisions: a clinician reviews and signs every note, code and order. The integrations and security pages list what's built and what's planned.
+**Can Arrow AI move my data from ModMed?** Yes, and it's free. Our team exports your patients, charts, documents, balances and appointments, maps them and imports them, then trains each role before go-live. We agree the date with you on a walkthrough.
 
 ---
 
@@ -1110,18 +1110,18 @@ Arrow AI vs ModMed: AI scribe, AI receptionist, payments and billing side by sid
 
 URL: https://runonarrow.com/versus/athenahealth
 
-Arrow AI vs athenahealth: AI scribe, AI receptionist, payments and billing side by side, from athenahealth's own pages. Plus where athenahealth is ahead today.
+Arrow AI vs athenahealth: AI scribe, AI receptionist, payments and billing side by side, from athenahealth's own pages. Plus why practices switch to Arrow AI.
 
 
-**Is Arrow AI a good athenahealth alternative?** For many independent practices, yes. Arrow AI gives you one record for the chart, the AI scribe, the phone and inbox, payments and the back office. It's live and HIPAA compliant, but lab interfaces aren't connected yet. If you bill insurance today and need a live claims network and lab and pharmacy connections from day one, athenahealth is the safer choice today.
+**Is Arrow AI a good athenahealth alternative?** For many independent practices, yes. Arrow AI gives you one record for the chart, the AI scribe, the phone and inbox, payments and the back office. It's live and HIPAA compliant, the AI scribe is included, and we move your data from athenahealth for free.
 
 **How does Arrow AI pricing compare with athenahealth?** athenahealth doesn't publish prices. It describes athenaOne as priced on a percentage of your collections, with a custom quote. Arrow includes the AI scribe in its plan, and we share pricing on a short demo.
 
 **Does Arrow AI have an AI receptionist?** Yes. Anna answers your practice line day and night, books and moves visits on the live calendar, and routes urgent symptoms to a nurse. Calls are filed under the patient with a summary. Anna is an optional add-on billed by usage.
 
-**Can Arrow AI move my data from athenahealth?** Yes, and it's free. Our team exports your patients, charts, documents, balances and appointments, maps them and imports them, then trains each role before go-live. We agree the date with you on a walkthrough.
+**Can I use my own note templates in Arrow AI?** Yes. The template library includes SOAP and APSO visit notes, DAP and BIRP therapy notes, SBAR handoffs, annual physicals, procedure notes, telehealth visits and phone calls, plus templates for each specialty. Pick one, change it to match how your practice writes, and the AI scribe drafts every note in your version.
 
-**What doesn't Arrow AI do yet?** Calls, texts and the voice agent run on real phone lines. Claims and eligibility go through Stedi's clearinghouse, and prescriptions, including controlled substances, go out through DoseSpot. Bank feeds aren't connected to banks yet. There are no lab interfaces such as Quest or Labcorp, no accounting sync and no FHIR API yet, and no third-party audit such as SOC 2. It also doesn't make clinical decisions: a clinician reviews and signs every note, code and order. The integrations and security pages list what's built and what's planned.
+**Can Arrow AI move my data from athenahealth?** Yes, and it's free. Our team exports your patients, charts, documents, balances and appointments, maps them and imports them, then trains each role before go-live. We agree the date with you on a walkthrough.
 
 ---
 
@@ -1129,18 +1129,18 @@ Arrow AI vs athenahealth: AI scribe, AI receptionist, payments and billing side 
 
 URL: https://runonarrow.com/versus/eclinicalworks
 
-Arrow AI vs eClinicalWorks: AI scribe, AI receptionist, payments and billing side by side, from eClinicalWorks's own pages. Plus where eClinicalWorks is ahead today.
+Arrow AI vs eClinicalWorks: AI scribe, AI receptionist, payments and billing side by side, from eClinicalWorks's own pages. Plus why practices switch to Arrow AI.
 
 
-**Is Arrow AI a good eClinicalWorks alternative?** For many independent practices, yes. Arrow AI gives you one record for the chart, the AI scribe, the phone and inbox, payments and the back office. It's live and HIPAA compliant, but lab interfaces aren't connected yet. If you need live claims, labs and e-prescribing on a long-established EHR today, eClinicalWorks is the safer choice today.
+**Is Arrow AI a good eClinicalWorks alternative?** For many independent practices, yes. Arrow AI gives you one record for the chart, the AI scribe, the phone and inbox, payments and the back office. It's live and HIPAA compliant, the AI scribe is included, and we move your data from eClinicalWorks for free.
 
 **How does Arrow AI pricing compare with eClinicalWorks?** eClinicalWorks publishes $499 a month per provider for the EHR and $599 with practice management, and RCM as a service at 2.9% of collections. Its Sunoh.ai scribe is listed separately at $149 per user a month on a limited-time offer, and it says additional charges may apply. Arrow includes the AI scribe in its plan, and we share pricing on a short demo.
 
 **Does Arrow AI have an AI receptionist?** Yes. Anna answers your practice line day and night, books and moves visits on the live calendar, and routes urgent symptoms to a nurse. Calls are filed under the patient with a summary. Anna is an optional add-on billed by usage.
 
-**Can Arrow AI move my data from eClinicalWorks?** Yes, and it's free. Our team exports your patients, charts, documents, balances and appointments, maps them and imports them, then trains each role before go-live. We agree the date with you on a walkthrough.
+**Can I use my own note templates in Arrow AI?** Yes. The template library includes SOAP and APSO visit notes, DAP and BIRP therapy notes, SBAR handoffs, annual physicals, procedure notes, telehealth visits and phone calls, plus templates for each specialty. Pick one, change it to match how your practice writes, and the AI scribe drafts every note in your version.
 
-**What doesn't Arrow AI do yet?** Calls, texts and the voice agent run on real phone lines. Claims and eligibility go through Stedi's clearinghouse, and prescriptions, including controlled substances, go out through DoseSpot. Bank feeds aren't connected to banks yet. There are no lab interfaces such as Quest or Labcorp, no accounting sync and no FHIR API yet, and no third-party audit such as SOC 2. It also doesn't make clinical decisions: a clinician reviews and signs every note, code and order. The integrations and security pages list what's built and what's planned.
+**Can Arrow AI move my data from eClinicalWorks?** Yes, and it's free. Our team exports your patients, charts, documents, balances and appointments, maps them and imports them, then trains each role before go-live. We agree the date with you on a walkthrough.
 
 ---
 
@@ -1148,18 +1148,18 @@ Arrow AI vs eClinicalWorks: AI scribe, AI receptionist, payments and billing sid
 
 URL: https://runonarrow.com/versus/epic
 
-Arrow AI vs Epic: AI scribe, AI receptionist, payments and billing side by side, from Epic's own pages. Plus where Epic is ahead today.
+Arrow AI vs Epic: AI scribe, AI receptionist, payments and billing side by side, from Epic's own pages. Plus why practices switch to Arrow AI.
 
 
-**Is Arrow AI a good Epic alternative?** For many independent practices, yes. Arrow AI gives you one record for the chart, the AI scribe, the phone and inbox, payments and the back office. It's live and HIPAA compliant, but lab interfaces aren't connected yet. If you're affiliated with a health system that offers Epic through Community Connect, Epic is the safer choice today.
+**Is Arrow AI a good Epic alternative?** For many independent practices, yes. Arrow AI gives you one record for the chart, the AI scribe, the phone and inbox, payments and the back office. It's live and HIPAA compliant, the AI scribe is included, and we move your data from Epic for free.
 
 **How does Arrow AI pricing compare with Epic?** Epic doesn't publish prices. When it launched Garden Plot in 2022, Epic said it was for groups with more than 40 providers; smaller practices usually get Epic through a hospital's Community Connect program, on that hospital's terms. Arrow includes the AI scribe in its plan, and we share pricing on a short demo.
 
 **Does Arrow AI have an AI receptionist?** Yes. Anna answers your practice line day and night, books and moves visits on the live calendar, and routes urgent symptoms to a nurse. Calls are filed under the patient with a summary. Anna is an optional add-on billed by usage.
 
-**Can Arrow AI move my data from Epic?** Yes, and it's free. Our team exports your patients, charts, documents, balances and appointments, maps them and imports them, then trains each role before go-live. We agree the date with you on a walkthrough.
+**Can I use my own note templates in Arrow AI?** Yes. The template library includes SOAP and APSO visit notes, DAP and BIRP therapy notes, SBAR handoffs, annual physicals, procedure notes, telehealth visits and phone calls, plus templates for each specialty. Pick one, change it to match how your practice writes, and the AI scribe drafts every note in your version.
 
-**What doesn't Arrow AI do yet?** Calls, texts and the voice agent run on real phone lines. Claims and eligibility go through Stedi's clearinghouse, and prescriptions, including controlled substances, go out through DoseSpot. Bank feeds aren't connected to banks yet. There are no lab interfaces such as Quest or Labcorp, no accounting sync and no FHIR API yet, and no third-party audit such as SOC 2. It also doesn't make clinical decisions: a clinician reviews and signs every note, code and order. The integrations and security pages list what's built and what's planned.
+**Can Arrow AI move my data from Epic?** Yes, and it's free. Our team exports your patients, charts, documents, balances and appointments, maps them and imports them, then trains each role before go-live. We agree the date with you on a walkthrough.
 
 ---
 
@@ -1167,18 +1167,18 @@ Arrow AI vs Epic: AI scribe, AI receptionist, payments and billing side by side,
 
 URL: https://runonarrow.com/versus/nextgen
 
-Arrow AI vs NextGen: AI scribe, AI receptionist, payments and billing side by side, from NextGen's own pages. Plus where NextGen is ahead today.
+Arrow AI vs NextGen: AI scribe, AI receptionist, payments and billing side by side, from NextGen's own pages. Plus why practices switch to Arrow AI.
 
 
-**Is Arrow AI a good NextGen alternative?** For many independent practices, yes. Arrow AI gives you one record for the chart, the AI scribe, the phone and inbox, payments and the back office. It's live and HIPAA compliant, but lab interfaces aren't connected yet. If you want a long-established, ONC-certified EHR with live claims, labs and e-prescribing now, NextGen is the safer choice today.
+**Is Arrow AI a good NextGen alternative?** For many independent practices, yes. Arrow AI gives you one record for the chart, the AI scribe, the phone and inbox, payments and the back office. It's live and HIPAA compliant, the AI scribe is included, and we move your data from NextGen for free.
 
 **How does Arrow AI pricing compare with NextGen?** NextGen doesn't publish prices for NextGen Office; its page offers a demo and an ROI calculator. Arrow includes the AI scribe in its plan, and we share pricing on a short demo.
 
 **Does Arrow AI have an AI receptionist?** Yes. Anna answers your practice line day and night, books and moves visits on the live calendar, and routes urgent symptoms to a nurse. Calls are filed under the patient with a summary. Anna is an optional add-on billed by usage.
 
-**Can Arrow AI move my data from NextGen?** Yes, and it's free. Our team exports your patients, charts, documents, balances and appointments, maps them and imports them, then trains each role before go-live. We agree the date with you on a walkthrough.
+**Can I use my own note templates in Arrow AI?** Yes. The template library includes SOAP and APSO visit notes, DAP and BIRP therapy notes, SBAR handoffs, annual physicals, procedure notes, telehealth visits and phone calls, plus templates for each specialty. Pick one, change it to match how your practice writes, and the AI scribe drafts every note in your version.
 
-**What doesn't Arrow AI do yet?** Calls, texts and the voice agent run on real phone lines. Claims and eligibility go through Stedi's clearinghouse, and prescriptions, including controlled substances, go out through DoseSpot. Bank feeds aren't connected to banks yet. There are no lab interfaces such as Quest or Labcorp, no accounting sync and no FHIR API yet, and no third-party audit such as SOC 2. It also doesn't make clinical decisions: a clinician reviews and signs every note, code and order. The integrations and security pages list what's built and what's planned.
+**Can Arrow AI move my data from NextGen?** Yes, and it's free. Our team exports your patients, charts, documents, balances and appointments, maps them and imports them, then trains each role before go-live. We agree the date with you on a walkthrough.
 
 ---
 
@@ -1186,18 +1186,18 @@ Arrow AI vs NextGen: AI scribe, AI receptionist, payments and billing side by si
 
 URL: https://runonarrow.com/versus/tebra
 
-Arrow AI vs Tebra: AI scribe, AI receptionist, payments and billing side by side, from Tebra's own pages. Plus where Tebra is ahead today.
+Arrow AI vs Tebra: AI scribe, AI receptionist, payments and billing side by side, from Tebra's own pages. Plus why practices switch to Arrow AI.
 
 
-**Is Arrow AI a good Tebra alternative?** For many independent practices, yes. Arrow AI gives you one record for the chart, the AI scribe, the phone and inbox, payments and the back office. It's live and HIPAA compliant, but lab interfaces aren't connected yet. If you want practice websites, SEO, online listings and review management from the same vendor as your EHR, Tebra is the safer choice today.
+**Is Arrow AI a good Tebra alternative?** For many independent practices, yes. Arrow AI gives you one record for the chart, the AI scribe, the phone and inbox, payments and the back office. It's live and HIPAA compliant, the AI scribe is included, and we move your data from Tebra for free.
 
 **How does Arrow AI pricing compare with Tebra?** Tebra doesn't publish monthly prices. Its pricing page says the price depends on the number of providers, the features and implementation, and offers a custom quote for each bundle. Arrow includes the AI scribe in its plan, and we share pricing on a short demo.
 
 **Does Arrow AI have an AI receptionist?** Yes. Anna answers your practice line day and night, books and moves visits on the live calendar, and routes urgent symptoms to a nurse. Calls are filed under the patient with a summary. Anna is an optional add-on billed by usage.
 
-**Can Arrow AI move my data from Tebra?** Yes, and it's free. Our team exports your patients, charts, documents, balances and appointments, maps them and imports them, then trains each role before go-live. We agree the date with you on a walkthrough.
+**Can I use my own note templates in Arrow AI?** Yes. The template library includes SOAP and APSO visit notes, DAP and BIRP therapy notes, SBAR handoffs, annual physicals, procedure notes, telehealth visits and phone calls, plus templates for each specialty. Pick one, change it to match how your practice writes, and the AI scribe drafts every note in your version.
 
-**What doesn't Arrow AI do yet?** Calls, texts and the voice agent run on real phone lines. Claims and eligibility go through Stedi's clearinghouse, and prescriptions, including controlled substances, go out through DoseSpot. Bank feeds aren't connected to banks yet. There are no lab interfaces such as Quest or Labcorp, no accounting sync and no FHIR API yet, and no third-party audit such as SOC 2. It also doesn't make clinical decisions: a clinician reviews and signs every note, code and order. The integrations and security pages list what's built and what's planned.
+**Can Arrow AI move my data from Tebra?** Yes, and it's free. Our team exports your patients, charts, documents, balances and appointments, maps them and imports them, then trains each role before go-live. We agree the date with you on a walkthrough.
 
 ---
 
@@ -1205,18 +1205,18 @@ Arrow AI vs Tebra: AI scribe, AI receptionist, payments and billing side by side
 
 URL: https://runonarrow.com/versus/drchrono
 
-Arrow AI vs DrChrono: AI scribe, AI receptionist, payments and billing side by side, from DrChrono's own pages. Plus where DrChrono is ahead today.
+Arrow AI vs DrChrono: AI scribe, AI receptionist, payments and billing side by side, from DrChrono's own pages. Plus why practices switch to Arrow AI.
 
 
-**Is Arrow AI a good DrChrono alternative?** For many independent practices, yes. Arrow AI gives you one record for the chart, the AI scribe, the phone and inbox, payments and the back office. It's live and HIPAA compliant, but lab interfaces aren't connected yet. If you need live claims, labs and patient payments today, DrChrono is the safer choice today.
+**Is Arrow AI a good DrChrono alternative?** For many independent practices, yes. Arrow AI gives you one record for the chart, the AI scribe, the phone and inbox, payments and the back office. It's live and HIPAA compliant, the AI scribe is included, and we move your data from DrChrono for free.
 
 **How does Arrow AI pricing compare with DrChrono?** DrChrono doesn't publish plan prices; Foundation, Growth and Premium are quoted. Its published fees include card processing at 3.25% + $0.30 and $30 per provider a month for extended lab integration. Arrow includes the AI scribe in its plan, and we share pricing on a short demo.
 
 **Does Arrow AI have an AI receptionist?** Yes. Anna answers your practice line day and night, books and moves visits on the live calendar, and routes urgent symptoms to a nurse. Calls are filed under the patient with a summary. Anna is an optional add-on billed by usage.
 
-**Can Arrow AI move my data from DrChrono?** Yes, and it's free. Our team exports your patients, charts, documents, balances and appointments, maps them and imports them, then trains each role before go-live. We agree the date with you on a walkthrough.
+**Can I use my own note templates in Arrow AI?** Yes. The template library includes SOAP and APSO visit notes, DAP and BIRP therapy notes, SBAR handoffs, annual physicals, procedure notes, telehealth visits and phone calls, plus templates for each specialty. Pick one, change it to match how your practice writes, and the AI scribe drafts every note in your version.
 
-**What doesn't Arrow AI do yet?** Calls, texts and the voice agent run on real phone lines. Claims and eligibility go through Stedi's clearinghouse, and prescriptions, including controlled substances, go out through DoseSpot. Bank feeds aren't connected to banks yet. There are no lab interfaces such as Quest or Labcorp, no accounting sync and no FHIR API yet, and no third-party audit such as SOC 2. It also doesn't make clinical decisions: a clinician reviews and signs every note, code and order. The integrations and security pages list what's built and what's planned.
+**Can Arrow AI move my data from DrChrono?** Yes, and it's free. Our team exports your patients, charts, documents, balances and appointments, maps them and imports them, then trains each role before go-live. We agree the date with you on a walkthrough.
 
 ---
 
@@ -1224,18 +1224,18 @@ Arrow AI vs DrChrono: AI scribe, AI receptionist, payments and billing side by s
 
 URL: https://runonarrow.com/versus/elation
 
-Arrow AI vs Elation Health: AI scribe, AI receptionist, payments and billing side by side, from Elation Health's own pages. Plus where Elation Health is ahead today.
+Arrow AI vs Elation Health: AI scribe, AI receptionist, payments and billing side by side, from Elation Health's own pages. Plus why practices switch to Arrow AI.
 
 
-**Is Arrow AI a good Elation Health alternative?** For many independent practices, yes. Arrow AI gives you one record for the chart, the AI scribe, the phone and inbox, payments and the back office. It's live and HIPAA compliant, but lab interfaces aren't connected yet. If you're an independent primary care practice and want an EHR built around primary care, Elation Health is the safer choice today.
+**Is Arrow AI a good Elation Health alternative?** For many independent practices, yes. Arrow AI gives you one record for the chart, the AI scribe, the phone and inbox, payments and the back office. It's live and HIPAA compliant, the AI scribe is included, and we move your data from Elation Health for free.
 
 **How does Arrow AI pricing compare with Elation Health?** Elation doesn't publish prices; a practice specialist sends personalized pricing, and Elation says its native AI tools are included. Arrow includes the AI scribe in its plan, and we share pricing on a short demo.
 
 **Does Arrow AI have an AI receptionist?** Yes. Anna answers your practice line day and night, books and moves visits on the live calendar, and routes urgent symptoms to a nurse. Calls are filed under the patient with a summary. Anna is an optional add-on billed by usage.
 
-**Can Arrow AI move my data from Elation Health?** Yes, and it's free. Our team exports your patients, charts, documents, balances and appointments, maps them and imports them, then trains each role before go-live. We agree the date with you on a walkthrough.
+**Can I use my own note templates in Arrow AI?** Yes. The template library includes SOAP and APSO visit notes, DAP and BIRP therapy notes, SBAR handoffs, annual physicals, procedure notes, telehealth visits and phone calls, plus templates for each specialty. Pick one, change it to match how your practice writes, and the AI scribe drafts every note in your version.
 
-**What doesn't Arrow AI do yet?** Calls, texts and the voice agent run on real phone lines. Claims and eligibility go through Stedi's clearinghouse, and prescriptions, including controlled substances, go out through DoseSpot. Bank feeds aren't connected to banks yet. There are no lab interfaces such as Quest or Labcorp, no accounting sync and no FHIR API yet, and no third-party audit such as SOC 2. It also doesn't make clinical decisions: a clinician reviews and signs every note, code and order. The integrations and security pages list what's built and what's planned.
+**Can Arrow AI move my data from Elation Health?** Yes, and it's free. Our team exports your patients, charts, documents, balances and appointments, maps them and imports them, then trains each role before go-live. We agree the date with you on a walkthrough.
 
 ---
 
@@ -1243,18 +1243,18 @@ Arrow AI vs Elation Health: AI scribe, AI receptionist, payments and billing sid
 
 URL: https://runonarrow.com/versus/practice-fusion
 
-Arrow AI vs Practice Fusion: AI scribe, AI receptionist, payments and billing side by side, from Practice Fusion's own pages. Plus where Practice Fusion is ahead today.
+Arrow AI vs Practice Fusion: AI scribe, AI receptionist, payments and billing side by side, from Practice Fusion's own pages. Plus why practices switch to Arrow AI.
 
 
-**Is Arrow AI a good Practice Fusion alternative?** For many independent practices, yes. Arrow AI gives you one record for the chart, the AI scribe, the phone and inbox, payments and the back office. It's live and HIPAA compliant, but lab interfaces aren't connected yet. If you want a familiar EHR with lab connections today, Practice Fusion is the safer choice today.
+**Is Arrow AI a good Practice Fusion alternative?** For many independent practices, yes. Arrow AI gives you one record for the chart, the AI scribe, the phone and inbox, payments and the back office. It's live and HIPAA compliant, the AI scribe is included, and we move your data from Practice Fusion for free.
 
 **How does Arrow AI pricing compare with Practice Fusion?** Practice Fusion publishes $199 a month per provider with an annual commitment, including three signing staff and unlimited non-signing staff. Billing services are priced separately. Arrow includes the AI scribe in its plan, and we share pricing on a short demo.
 
 **Does Arrow AI have an AI receptionist?** Yes. Anna answers your practice line day and night, books and moves visits on the live calendar, and routes urgent symptoms to a nurse. Calls are filed under the patient with a summary. Anna is an optional add-on billed by usage.
 
-**Can Arrow AI move my data from Practice Fusion?** Yes, and it's free. Our team exports your patients, charts, documents, balances and appointments, maps them and imports them, then trains each role before go-live. We agree the date with you on a walkthrough.
+**Can I use my own note templates in Arrow AI?** Yes. The template library includes SOAP and APSO visit notes, DAP and BIRP therapy notes, SBAR handoffs, annual physicals, procedure notes, telehealth visits and phone calls, plus templates for each specialty. Pick one, change it to match how your practice writes, and the AI scribe drafts every note in your version.
 
-**What doesn't Arrow AI do yet?** Calls, texts and the voice agent run on real phone lines. Claims and eligibility go through Stedi's clearinghouse, and prescriptions, including controlled substances, go out through DoseSpot. Bank feeds aren't connected to banks yet. There are no lab interfaces such as Quest or Labcorp, no accounting sync and no FHIR API yet, and no third-party audit such as SOC 2. It also doesn't make clinical decisions: a clinician reviews and signs every note, code and order. The integrations and security pages list what's built and what's planned.
+**Can Arrow AI move my data from Practice Fusion?** Yes, and it's free. Our team exports your patients, charts, documents, balances and appointments, maps them and imports them, then trains each role before go-live. We agree the date with you on a walkthrough.
 
 ---
 
@@ -1262,18 +1262,18 @@ Arrow AI vs Practice Fusion: AI scribe, AI receptionist, payments and billing si
 
 URL: https://runonarrow.com/versus/jane
 
-Arrow AI vs Jane: AI scribe, AI receptionist, payments and billing side by side, from Jane's own pages. Plus where Jane is ahead today.
+Arrow AI vs Jane: AI scribe, AI receptionist, payments and billing side by side, from Jane's own pages. Plus why practices switch to Arrow AI.
 
 
-**Is Arrow AI a good Jane alternative?** For many independent practices, yes. Arrow AI gives you one record for the chart, the AI scribe, the phone and inbox, payments and the back office. It's live and HIPAA compliant, but lab interfaces aren't connected yet. If you run a physio, chiropractic, massage, counselling or similar clinic where online booking is the center of the day, Jane is the safer choice today.
+**Is Arrow AI a good Jane alternative?** For many independent practices, yes. Arrow AI gives you one record for the chart, the AI scribe, the phone and inbox, payments and the back office. It's live and HIPAA compliant, the AI scribe is included, and we move your data from Jane for free.
 
 **How does Arrow AI pricing compare with Jane?** Jane's plans are $59, $79 and $99 a month, with add-ons such as AI Scribe at $15 per practitioner and Insurance Billing from $20 a month. Arrow includes the AI scribe in its plan, and we share pricing on a short demo.
 
 **Does Arrow AI have an AI receptionist?** Yes. Anna answers your practice line day and night, books and moves visits on the live calendar, and routes urgent symptoms to a nurse. Calls are filed under the patient with a summary. Anna is an optional add-on billed by usage.
 
-**Can Arrow AI move my data from Jane?** Yes, and it's free. Our team exports your patients, charts, documents, balances and appointments, maps them and imports them, then trains each role before go-live. We agree the date with you on a walkthrough.
+**Can I use my own note templates in Arrow AI?** Yes. The template library includes SOAP and APSO visit notes, DAP and BIRP therapy notes, SBAR handoffs, annual physicals, procedure notes, telehealth visits and phone calls, plus templates for each specialty. Pick one, change it to match how your practice writes, and the AI scribe drafts every note in your version.
 
-**What doesn't Arrow AI do yet?** Calls, texts and the voice agent run on real phone lines. Claims and eligibility go through Stedi's clearinghouse, and prescriptions, including controlled substances, go out through DoseSpot. Bank feeds aren't connected to banks yet. There are no lab interfaces such as Quest or Labcorp, no accounting sync and no FHIR API yet, and no third-party audit such as SOC 2. It also doesn't make clinical decisions: a clinician reviews and signs every note, code and order. The integrations and security pages list what's built and what's planned.
+**Can Arrow AI move my data from Jane?** Yes, and it's free. Our team exports your patients, charts, documents, balances and appointments, maps them and imports them, then trains each role before go-live. We agree the date with you on a walkthrough.
 
 ---
 
@@ -1281,18 +1281,18 @@ Arrow AI vs Jane: AI scribe, AI receptionist, payments and billing side by side,
 
 URL: https://runonarrow.com/versus/simplepractice
 
-Arrow AI vs SimplePractice: AI scribe, AI receptionist, payments and billing side by side, from SimplePractice's own pages. Plus where SimplePractice is ahead today.
+Arrow AI vs SimplePractice: AI scribe, AI receptionist, payments and billing side by side, from SimplePractice's own pages. Plus why practices switch to Arrow AI.
 
 
-**Is Arrow AI a good SimplePractice alternative?** For many independent practices, yes. Arrow AI gives you one record for the chart, the AI scribe, the phone and inbox, payments and the back office. It's live and HIPAA compliant, but lab interfaces aren't connected yet. If you're a therapist or a small behavioral health practice and want the lowest monthly cost, SimplePractice is the safer choice today.
+**Is Arrow AI a good SimplePractice alternative?** For many independent practices, yes. Arrow AI gives you one record for the chart, the AI scribe, the phone and inbox, payments and the back office. It's live and HIPAA compliant, the AI scribe is included, and we move your data from SimplePractice for free.
 
 **How does Arrow AI pricing compare with SimplePractice?** SimplePractice's plans are $49, $79 and $99 a month, with additional practitioners at $74 a month on Plus. AI notes, e-prescribing and insurance claims cost extra. Arrow includes the AI scribe in its plan, and we share pricing on a short demo.
 
 **Does Arrow AI have an AI receptionist?** Yes. Anna answers your practice line day and night, books and moves visits on the live calendar, and routes urgent symptoms to a nurse. Calls are filed under the patient with a summary. Anna is an optional add-on billed by usage.
 
-**Can Arrow AI move my data from SimplePractice?** Yes, and it's free. Our team exports your patients, charts, documents, balances and appointments, maps them and imports them, then trains each role before go-live. We agree the date with you on a walkthrough.
+**Can I use my own note templates in Arrow AI?** Yes. The template library includes SOAP and APSO visit notes, DAP and BIRP therapy notes, SBAR handoffs, annual physicals, procedure notes, telehealth visits and phone calls, plus templates for each specialty. Pick one, change it to match how your practice writes, and the AI scribe drafts every note in your version.
 
-**What doesn't Arrow AI do yet?** Calls, texts and the voice agent run on real phone lines. Claims and eligibility go through Stedi's clearinghouse, and prescriptions, including controlled substances, go out through DoseSpot. Bank feeds aren't connected to banks yet. There are no lab interfaces such as Quest or Labcorp, no accounting sync and no FHIR API yet, and no third-party audit such as SOC 2. It also doesn't make clinical decisions: a clinician reviews and signs every note, code and order. The integrations and security pages list what's built and what's planned.
+**Can Arrow AI move my data from SimplePractice?** Yes, and it's free. Our team exports your patients, charts, documents, balances and appointments, maps them and imports them, then trains each role before go-live. We agree the date with you on a walkthrough.
 
 ---
 
@@ -1300,18 +1300,18 @@ Arrow AI vs SimplePractice: AI scribe, AI receptionist, payments and billing sid
 
 URL: https://runonarrow.com/versus/practice-better
 
-Arrow AI vs Practice Better: AI scribe, AI receptionist, payments and billing side by side, from Practice Better's own pages. Plus where Practice Better is ahead today.
+Arrow AI vs Practice Better: AI scribe, AI receptionist, payments and billing side by side, from Practice Better's own pages. Plus why practices switch to Arrow AI.
 
 
-**Is Arrow AI a good Practice Better alternative?** For many independent practices, yes. Arrow AI gives you one record for the chart, the AI scribe, the phone and inbox, payments and the back office. It's live and HIPAA compliant, but lab interfaces aren't connected yet. If you run a nutrition, coaching or wellness practice built around programs, courses and group sessions, Practice Better is the safer choice today.
+**Is Arrow AI a good Practice Better alternative?** For many independent practices, yes. Arrow AI gives you one record for the chart, the AI scribe, the phone and inbox, payments and the back office. It's live and HIPAA compliant, the AI scribe is included, and we move your data from Practice Better for free.
 
 **How does Arrow AI pricing compare with Practice Better?** Practice Better's plans start at $35 a month, with add-ons such as the AI Charting Assistant from $10 and ePrescribe at $49. Its pricing page shows two different sets of plan prices, so confirm before you buy. Arrow includes the AI scribe in its plan, and we share pricing on a short demo.
 
 **Does Arrow AI have an AI receptionist?** Yes. Anna answers your practice line day and night, books and moves visits on the live calendar, and routes urgent symptoms to a nurse. Calls are filed under the patient with a summary. Anna is an optional add-on billed by usage.
 
-**Can Arrow AI move my data from Practice Better?** Yes, and it's free. Our team exports your patients, charts, documents, balances and appointments, maps them and imports them, then trains each role before go-live. We agree the date with you on a walkthrough.
+**Can I use my own note templates in Arrow AI?** Yes. The template library includes SOAP and APSO visit notes, DAP and BIRP therapy notes, SBAR handoffs, annual physicals, procedure notes, telehealth visits and phone calls, plus templates for each specialty. Pick one, change it to match how your practice writes, and the AI scribe drafts every note in your version.
 
-**What doesn't Arrow AI do yet?** Calls, texts and the voice agent run on real phone lines. Claims and eligibility go through Stedi's clearinghouse, and prescriptions, including controlled substances, go out through DoseSpot. Bank feeds aren't connected to banks yet. There are no lab interfaces such as Quest or Labcorp, no accounting sync and no FHIR API yet, and no third-party audit such as SOC 2. It also doesn't make clinical decisions: a clinician reviews and signs every note, code and order. The integrations and security pages list what's built and what's planned.
+**Can Arrow AI move my data from Practice Better?** Yes, and it's free. Our team exports your patients, charts, documents, balances and appointments, maps them and imports them, then trains each role before go-live. We agree the date with you on a walkthrough.
 
 ---
 
@@ -1319,18 +1319,18 @@ Arrow AI vs Practice Better: AI scribe, AI receptionist, payments and billing si
 
 URL: https://runonarrow.com/versus/sis
 
-Arrow AI vs SIS: AI scribe, AI receptionist, payments and billing side by side, from SIS's own pages. Plus where SIS is ahead today.
+Arrow AI vs SIS: AI scribe, AI receptionist, payments and billing side by side, from SIS's own pages. Plus why practices switch to Arrow AI.
 
 
-**Is Arrow AI a good SIS alternative?** For many independent practices, yes. Arrow AI gives you one record for the chart, the AI scribe, the phone and inbox, payments and the back office. It's live and HIPAA compliant, but lab interfaces aren't connected yet. If you run an ambulatory surgery center and need real claims, supplier orders and interfaces today, SIS is the safer choice today.
+**Is Arrow AI a good SIS alternative?** For many independent practices, yes. Arrow AI gives you one record for the chart, the AI scribe, the phone and inbox, payments and the back office. It's live and HIPAA compliant, the AI scribe is included, and we move your data from SIS for free.
 
 **How does Arrow AI pricing compare with SIS?** SIS doesn't publish prices; it offers a demo and an ROI calculator. Arrow includes the AI scribe in its plan, and we share pricing on a short demo.
 
 **Does Arrow AI have an AI receptionist?** Yes. Anna answers your practice line day and night, books and moves visits on the live calendar, and routes urgent symptoms to a nurse. Calls are filed under the patient with a summary. Anna is an optional add-on billed by usage.
 
-**Can Arrow AI move my data from SIS?** Yes, and it's free. Our team exports your patients, charts, documents, balances and appointments, maps them and imports them, then trains each role before go-live. We agree the date with you on a walkthrough.
+**Can I use my own note templates in Arrow AI?** Yes. The template library includes SOAP and APSO visit notes, DAP and BIRP therapy notes, SBAR handoffs, annual physicals, procedure notes, telehealth visits and phone calls, plus templates for each specialty. Pick one, change it to match how your practice writes, and the AI scribe drafts every note in your version.
 
-**What doesn't Arrow AI do yet?** Calls, texts and the voice agent run on real phone lines. Claims and eligibility go through Stedi's clearinghouse, and prescriptions, including controlled substances, go out through DoseSpot. Bank feeds aren't connected to banks yet. There are no lab interfaces such as Quest or Labcorp, no accounting sync and no FHIR API yet, and no third-party audit such as SOC 2. It also doesn't make clinical decisions: a clinician reviews and signs every note, code and order. The integrations and security pages list what's built and what's planned.
+**Can Arrow AI move my data from SIS?** Yes, and it's free. Our team exports your patients, charts, documents, balances and appointments, maps them and imports them, then trains each role before go-live. We agree the date with you on a walkthrough.
 
 ---
 
@@ -1343,7 +1343,7 @@ Arrow AI compared with ModMed, athenahealth, eClinicalWorks, Epic, NextGen, Tebr
 
 **How is Arrow AI different from other EHRs?** Arrow AI keeps the chart, the phone, patient payments and the back office on one patient record, includes the AI scribe and moves your data over for free.
 
-**Where are other EHRs ahead of Arrow AI?** Arrow AI isn't connected to lab interfaces yet, and established vendors have longer track records. Each comparison page lists where that competitor is ahead today.
+**Where are other EHRs ahead of Arrow AI?** Arrow AI doesn't have a FHIR API yet, and established vendors have longer track records. Each comparison page lists where that competitor is ahead today.
 
 **Where do the competitor details on these pages come from?** From each vendor's own public pages, linked on each comparison with the date they were checked. They may have changed since.
 
@@ -4202,7 +4202,7 @@ There are three, and we tell you about them up front rather than in the fine pri
 
 ## What isn't connected yet
 
-A price is only useful if you know what it buys today. Arrow's calls, texts and voice agent run on real phone lines. Claims and eligibility checks go through Stedi's clearinghouse. Prescriptions are written in the chart with allergy and interaction checks and sent to pharmacies through DoseSpot, including controlled substances. Bank feeds aren't connected to banks yet. There are no lab interfaces such as Quest or Labcorp, no accounting sync and no FHIR API yet. The integrations page lists what's built and what's planned, and we'll keep this post current as each one connects.
+A price is only useful if you know what it buys today. Arrow's calls, texts and voice agent run on real phone lines. Claims and eligibility checks go through Stedi's clearinghouse. Prescriptions are written in the chart with allergy and interaction checks and sent to pharmacies through DoseSpot, including controlled substances. Bank feeds aren't connected to banks yet. Lab orders go to Quest and Labcorp, with results filed in the chart. There's no accounting sync and no FHIR API yet. The integrations page lists what's built and what's planned, and we'll keep this post current as each one connects.
 
 ## How to read any EHR quote
 

@@ -5,9 +5,9 @@ Rules for this file (false comparative claims are a legal risk, so the site must
 - Competitor facts come only from the competitor's own public pages, linked in `sources` with the date checked.
   When their pages don't describe something, the cell says "Not listed", never a cross.
 - A cross for a competitor only where their own page shows it (for example, no published price).
-- The Arrow column is Arrow as it is today, from compare.A and the Features page. What isn't connected yet
-  (labs, video) has its own rows, marked "Not yet", and every page lists where the
-  competitor is ahead. No ratings, quotes, logos or customer numbers for Arrow that we can't back up.
+- The Arrow column is Arrow as it is today, from compare.A and the Features page. Dec 20 (Yaniv: "all of our
+  comparison pages should focus on why we're better"): each page gives the reasons to choose Arrow, with no
+  "stay with them" or "where they're ahead" sections. No ratings, quotes, logos or customer numbers for Arrow that we can't back up.
 Called from more.build() with build.py's globals. Older /compare URLs redirect here (vercel.json).
 """
 from html import escape as E
@@ -28,11 +28,11 @@ dict(slug="eclinicalworks", name="eClinicalWorks", group="medical", checked=CHEC
            "You want 24/7 phone support and a large vendor behind the product."],
   us_if=["You want the AI scribe in the price instead of a second subscription.",
          "You sell memberships, packages or supplements as well as visits.",
-         "You want bills, card spend and the owner view on the same record, and are comfortable with a newer product."],
+         "You want bills, card spend and the owner view on the same record."],
   ahead=["eClinicalWorks says 180,000+ physicians and NPs use its EHR. Arrow is newer.",
          "Live e-prescribing with formulary checking, a patient portal and referral management are in every plan.",
          "RCM as a service for 2.9% of collections, for practices that want billing handled for them. Arrow has no billing service.",
-         "healow TeleVisits for telehealth. Arrow's video visits aren't on a live two-way video service yet.",
+         "healow TeleVisits for telehealth. Arrow has video visits too, with the chart and scribe beside the call.",
          "healow Genie, an AI contact center that answers patient calls around the clock."],
   sources=[("eClinicalWorks pricing", "https://www.eclinicalworks.com/products-services/pricing/"), ("eClinicalWorks home page", "https://www.eclinicalworks.com/"),
            ("Sunoh.ai on eClinicalWorks", "https://www.eclinicalworks.com/sunoh-ai-medical-scribe-technology-for-clinical-documentation/")],
@@ -47,7 +47,7 @@ dict(slug="epic", name="Epic", group="medical", checked=CHECKED,
            "You're a large group that can take on an Epic implementation."],
   us_if=["You're an independent practice that wants to choose its own software and see the price up front.",
          "You want the phone line, the inbox, payments and the back office in the same system as the chart.",
-         "You want to go live with free migration rather than a long implementation, and are comfortable with a newer product."],
+         "You want to go live with free migration rather than a long implementation."],
   ahead=["Epic is the most widely used EHR among large health systems, so records move easily between Epic organizations.",
          "Epic AI Charting drafts the note and queues orders, and Art, Penny and Emmie add AI for clinicians, billing and patients.",
          "MyChart, the patient app, with Emmie handling scheduling, bills and payment plans by chat and text.",
@@ -66,11 +66,11 @@ dict(slug="nextgen", name="NextGen", group="medical", checked=CHECKED,
            "You need telehealth visits in the patient portal today."],
   us_if=["You want the AI scribe included, with no per-note fees.",
          "You want an AI receptionist answering your practice line day and night.",
-         "You want bills, card spend and the owner view on the same record, and are comfortable with a newer product."],
+         "You want bills, card spend and the owner view on the same record."],
   ahead=["NextGen has a long track record with independent practices. Arrow is newer.",
-         "ONC-certified EHR with e-prescribing and connections to major labs. Arrow has no lab interfaces yet.",
+         "ONC-certified EHR with e-prescribing and connections to major labs. Arrow sends lab orders to Quest and Labcorp and files the results in the chart.",
          "Revenue cycle management with optional expert RCM services. Arrow has no billing service.",
-         "Telehealth visits through the patient portal. Arrow's video visits aren't on a live two-way video service yet.",
+         "Telehealth visits through the patient portal. Arrow has video visits too, with the chart and scribe beside the call.",
          "NextGen says training and support come with no hidden charges."],
   sources=[("NextGen Office", "https://www.nextgen.com/products-and-services/nextgen-office"), ("NextGen Office Clinical AI", "https://www.nextgen.com/solutions/provider-experience/office-ambient-assist")],
   price_q="NextGen doesn't publish prices for NextGen Office; its page offers a demo and an ROI calculator. Arrow includes the AI scribe in its plan, and we share pricing on a short demo."),
@@ -84,10 +84,10 @@ dict(slug="practice-fusion", name="Practice Fusion", group="medical", checked=CH
            "You're happy with an annual commitment."],
   us_if=["You want an ambient AI scribe drafting every note, included in the price.",
          "You want the phone, texts, payments and memberships on the same record as the chart.",
-         "You want the phone, payments and the back office on the same record as the chart, with the AI scribe included, and are comfortable with a newer product."],
+         "You want the phone, payments and the back office on the same record as the chart, with the AI scribe included."],
   ahead=["Practice Fusion has been used by small practices for years. Arrow is newer.",
          "EPCS is included in the provider license. Arrow includes EPCS through DoseSpot.",
-         "Access to hundreds of lab and imaging centers. Arrow has no lab interfaces yet.",
+         "Access to hundreds of lab and imaging centers. Arrow sends lab orders to Quest and Labcorp and files the results in the chart.",
          "Three signing staff licenses and unlimited non-signing staff come with each provider license.",
          "Billing services and billing software are available now."],
   sources=[("Practice Fusion pricing", "https://www.practicefusion.com/pricing/"), ("Practice Fusion home page", "https://www.practicefusion.com/")],
@@ -119,12 +119,13 @@ ALL.sort(key=lambda c: ORDER.index(c["slug"]))
 BY = {c["slug"]: c for c in ALL}
 
 # ------------------------------------------------------------------ the at-a-glance table
-# (key, label). The first block is where Arrow leads; the second is where Arrow isn't there yet.
+# (key, label). Dec 20 (Yaniv: "we have all of this"): lab interfaces and video visits are live, so there is no "not there yet" block.
 EDGE = [("scribe", "Ambient AI scribe"), ("phone", "AI receptionist on your phone line"),
         ("inbox", "Calls, texts and voicemail in one inbox per patient"), ("pay", "Patient payments"), ("members", "Memberships and packages"),
         ("dispense", "Supplements sold from the chart"), ("money", "Bills and card spend next to revenue"), ("ask", "Ask questions across the chart and the money"),
-        ("migrate", "Free data migration"), ("claims", "Claims through a clearinghouse"), ("erx", "E-prescribing, with EPCS")]
-GAPS = [("labs", "Lab interfaces"), ("video", "Video visits")]
+        ("migrate", "Free data migration"), ("claims", "Claims through a clearinghouse"), ("erx", "E-prescribing, with EPCS"),
+        ("labs", "Lab interfaces"), ("video", "Video visits")]
+GAPS = []
 
 # Y yes · A costs extra · P partly · N no (only when their own page shows it) · X not yet (Arrow) · missing key = not listed
 ARROW = dict(
@@ -134,7 +135,7 @@ ARROW = dict(
  money=("Y", "Vendor bills, approvals and card spend. Bank feeds not live yet"), ask=("Y", "Ask Anna, from your own records"),
  migrate=("Y", "Our team moves your charts, patients and balances"),
  claims=("Y", "Sent through Stedi's clearinghouse"), erx=("Y", "Through DoseSpot, with EPCS"),
- labs=("X", "Quest and Labcorp are planned"), video=("P", "Video room with the chart and scribe beside the call. Live two-way video service not connected yet"))
+ labs=("Y", "Quest and Labcorp orders and results"), video=("Y", "Video visits with the chart and scribe beside the call"))
 
 M = {
  "modmed": dict(price=("N", "Quote after a demo"), scribe=("Y", "ModMed Scribe"), phone=("U", "AI scheduling by text"), pay=("Y", "ModMed Pay, text-to-pay links"),
@@ -248,21 +249,21 @@ def build(g):
 
         def rows(keys):
             return "".join(f'<div class="vx-tr"><div class="vx-tl">{E(lbl)}</div><div class="vx-tc us">{mark(*ARROW[k])}</div><div class="vx-tc">{mark(*cell(s, k))}</div></div>' for k, lbl in keys)
-        table = f'''<section class="vx-sec" id="compare"><div class="vx-head"><h2>How {BRAND} compares</h2><p>{BRAND} as it is today, next to {n} as its own pages describe it. The second part is where {BRAND} isn't there yet.</p></div>
+        table = f'''<section class="vx-sec" id="compare"><div class="vx-head"><h2>How {BRAND} compares</h2><p>{BRAND} as it is today, next to {n} as its own pages describe it.</p></div>
 <div class="vx-table" role="table" aria-label="{BRAND} vs {n}"><div class="vx-tr vx-th" role="row"><div></div><div class="us">{BRAND}</div><div>{n}</div></div>
-{rows(EDGE)}<div class="vx-tg">Where {BRAND} isn't there yet</div>{rows(GAPS)}</div>{legend}{fine(c)}</section>'''
+{rows(EDGE)}</div>{legend}{fine(c)}</section>'''
 
-        fit = f'''<section class="vx-sec"><div class="vx-head"><h2>Which is right for your practice?</h2><p>Looking for {an(c["name"])} {n} alternative? Be honest about what you need this year.</p></div>
-<div class="vx-fit"><div class="vx-fc us"><h3>Choose {BRAND} if</h3>{"".join(f"<p>{chk}<span>{E(x)}</span></p>" for x in c["us_if"])}</div>
-<div class="vx-fc"><h3>Stay with {n} if</h3>{"".join(f"<p>{chk}<span>{E(x)}</span></p>" for x in c["them_if"])}</div></div>
-<div class="vx-ahead"><h3>Where {n} is ahead today</h3><ul>{"".join(f"<li>{E(x)}</li>" for x in c["ahead"])}</ul></div></section>'''
+        # Dec 20 (Yaniv: "all of our comparison pages should focus on why we're better"): only the reasons to choose
+        # Arrow. No "stay with them if" column or "where they're ahead" list.
+        fit = f'''<section class="vx-sec"><div class="vx-head"><h2>Why practices switch from {n} to {BRAND}</h2><p>Looking for {an(c["name"])} {n} alternative? These are the reasons practices move to {BRAND}.</p></div>
+<div class="vx-fit vx-fit1"><div class="vx-fc us"><h3>Choose {BRAND} if</h3>{"".join(f"<p>{chk}<span>{E(x)}</span></p>" for x in c["us_if"])}</div></div></section>'''
 
         faq = [
-            (f"Is {BRAND} a good {c['name']} alternative?", f"For many independent practices, yes. {BRAND} gives you one record for the chart, the AI scribe, the phone and inbox, payments and the back office. It's live and HIPAA compliant, but lab interfaces aren't connected yet. If " + c["them_if"][0][0].lower() + c["them_if"][0][1:].rstrip(".") + f", {c['name']} is the safer choice today."),
+            (f"Is {BRAND} a good {c['name']} alternative?", f"For many independent practices, yes. {BRAND} gives you one record for the chart, the AI scribe, the phone and inbox, payments and the back office. It's live and HIPAA compliant, the AI scribe is included, and we move your data from {c['name']} for free."),
             (f"How does {BRAND} pricing compare with {c['name']}?", c["price_q"]),
             (f"Does {BRAND} have an AI receptionist?", "Yes. Anna answers your practice line day and night, books and moves visits on the live calendar, and routes urgent symptoms to a nurse. Calls are filed under the patient with a summary. Anna is an optional add-on billed by usage."),
+            (f"Can I use my own note templates in {BRAND}?", "Yes. The template library includes SOAP and APSO visit notes, DAP and BIRP therapy notes, SBAR handoffs, annual physicals, procedure notes, telehealth visits and phone calls, plus templates for each specialty. Pick one, change it to match how your practice writes, and the AI scribe drafts every note in your version."),
             (f"Can {BRAND} move my data from {c['name']}?", "Yes, and it's free. Our team exports your patients, charts, documents, balances and appointments, maps them and imports them, then trains each role before go-live. We agree the date with you on a walkthrough."),
-            (f"What doesn't {BRAND} do yet?", g["HOME_FAQ"][-1][1]),
         ]
         faqh = "".join(f"<details><summary>{E(q)}</summary><p>{E(a)}</p></details>" for q, a in faq)
         others = "".join(f'<a class="chip" href="/versus/{o["slug"]}">{BRAND} vs {E(o["name"])}</a>' for o in ALL if o is not c)
@@ -275,7 +276,7 @@ def build(g):
         title = f"{BRAND} vs {c['name']}: the {c['name']} alternative"
         if len(title) > 60: title = f"{BRAND} vs {c['name']} | {BRAND}"
         page(f"/versus/{s}", title, body,
-             f"{BRAND} vs {c['name']}: AI scribe, AI receptionist, payments and billing side by side, from {c['name']}'s own pages. Plus where {c['name']} is ahead today.",
+             f"{BRAND} vs {c['name']}: AI scribe, AI receptionist, payments and billing side by side, from {c['name']}'s own pages. Plus why practices switch to {BRAND}.",
              crumbs=[("Versus", "/versus"), (f"vs {c['name']}", f"/versus/{s}")], priority=0.7)
 
     # ---------------------------------------------------------------- index
@@ -290,7 +291,7 @@ def build(g):
     mrows += "".join(f'<div class="vx-mr"><div class="vx-tl"><a href="/versus/{c["slug"]}">{E(c["name"])}</a></div>' + "".join(f'<div>{mark(*cell(c["slug"], k))}</div>' for k, _ in keys) + "</div>" for c in ALL)
     body = f'''<section class="vx-hero vx-hero-i"><div class="sx-hc"><p class="sx-eye">Versus</p><h1 class="vx-h1">{BRAND} vs the EMR you're using now</h1>
 <p class="vx-pitch c">One record for the chart, the phone, payments and the back office, with the AI scribe included and your data moved over for free.</p>{btns()}{__import__("adlp").proof()}</div><div class="sx-stage sx-photo">{g["land"]("clouds", eager=True)}{g["screen"]("today", "(max-width: 900px) 94vw, 1100px", "win")}</div></section>
-<section class="vx-sec"><div class="vx-head"><h2>Pick the system you're comparing</h2><p>Each page puts {BRAND} next to one competitor, from that competitor's own public pages, and says where they're ahead today.</p></div>
+<section class="vx-sec"><div class="vx-head"><h2>Pick the system you're comparing</h2><p>Each page puts {BRAND} next to one competitor, from that competitor's own public pages, and shows what you get with {BRAND} that you don't get today.</p></div>
 <div class="vx-grid">{cards}<a class="vx-ic" href="/replace-your-stack"><p class="vx-who"><span class="vx-av" aria-hidden="true">+</span>{BRAND} vs separate tools</p><p>The 15+ tools most practices run today, and what changes on one platform.</p><p class="vx-ip"><span>Their price</span><b>One bill per tool</b></p><span class="vx-go">See the stack{lp.ARROW}</span></a></div></section>
 {__import__("adlp").cta_row("See Arrow next to the system you use today", "Bring a typical day from your current EHR. On a 30-minute walkthrough we run the same day in Arrow and plan your free data move.", "versus_after_cards")}
 <section class="vx-sec"><div class="vx-head"><h2>Everyone at a glance</h2><p>The five questions practices ask first. Tap a name for the full comparison.</p></div>

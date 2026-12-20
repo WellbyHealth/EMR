@@ -39,7 +39,7 @@ INTEGRATIONS = [
         ("Patient links", "Booking, intake, payments and notes by text or email."), ("Online and AI booking", "Booking page, voice and chat agents."), ("Zocdoc and booking marketplaces", "Marketplace bookings land on your Arrow calendar."),
         ("Supplement dispensary", "Protocols, checkout and auto-ship."), ("Payments and payment links", "Cards on file, links and Tap to Pay on any phone."), ("Reviews and reputation", "Review requests after the visit, with your rating tracked."),
         ("Bill pay and approvals", "Vendor bills read, coded and approved, with purchase orders."), ("Booking API for AI assistants", "Authenticated booking for patients' own AI assistants (preview).")]),
-    ("Labs and diagnostics", "planned", [("Quest Diagnostics", "Orders and results"), ("Labcorp", "Orders and results"), ("Specialty labs", "Functional and specialty panels"), ("Imaging centers", "Orders and reports")]),
+    ("Labs and diagnostics", "planned", [("Quest Diagnostics", "Orders and results", "built"), ("Labcorp", "Orders and results", "built"), ("Specialty labs", "Functional and specialty panels"), ("Imaging centers", "Orders and reports")]),
     ("Prescribing and pharmacy", "planned", [("DoseSpot", "E-prescribing, refills and controlled substances through the Surescripts network", "built"), ("Surescripts network", "eRx, refills and medication history, through DoseSpot", "built"), ("EPCS", "Electronic prescribing of controlled substances, through DoseSpot", "built"), ("Compounding pharmacies", "Orders and status"), ("Photon Health", "E-prescribing network"), ("Fullscript", "Supplement and product orders")]),
     ("Claims and payers", "planned", [("Stedi", "Claims, eligibility and remittances through Stedi's clearinghouse", "built"), ("Clearinghouse connectivity", "Claims, eligibility and remittances, through Stedi", "built"), ("Payer portals", "Authorizations and status")]),
     ("Clinical reference", "planned", [("OpenEvidence", "Evidence answers for clinical questions, next to the chart")]),
@@ -59,6 +59,15 @@ INTEGRATIONS = [
 # company logo, with the product named in the line below it.
 def _mark(src, w, h, ht, a):
     return f'<img class="ig-mark" src="/img/{src}?v=20261209b" width="{round(ht * w / h)}" height="{ht}" style="height:{ht}px" alt="{a}" loading="lazy">'
+
+# Dec 20 (Yaniv: "and the integrations page"): the same square app icons as the /platform wheel, with the name beside
+# each, for every partner we have an icon for (website/img/integrations/icons, fetched once from Brandfetch).
+ICONS = {"Zocdoc and booking marketplaces": "zocdoc", "Quest Diagnostics": "quest-diagnostics", "Labcorp": "labcorp",
+         "DoseSpot": "dosespot", "Surescripts network": "surescripts", "Photon Health": "photon-health", "Fullscript": "fullscript",
+         "Stedi": "stedi", "OpenEvidence": "openevidence", "Stripe": "stripe", "Gusto": "gusto", "ADP RUN": "adp",
+         "Rippling": "rippling", "Paychex Flex": "paychex", "Ramp": "ramp", "Brex": "brex", "American Express": "american-express",
+         "Bank-issued business cards": "chase", "QuickBooks": "quickbooks", "Xero": "xero", "Google Calendar": "google",
+         "Microsoft 365": "microsoft"}
 
 PARTNER_MARKS = {
     'Gusto': _mark('partners/gusto.svg', 333.8, 127, 30, 'Gusto'),
@@ -243,7 +252,8 @@ def build(g):
     # status badges. Follow-up: "Just list them don't say what's happening", so no live/planned note or FAQ either.
     secs = ""
     for name, status, items in INTEGRATIONS:
-        cell = lambda n, d, st=None: f"<div class=ig-item>{PARTNER_MARKS.get(n) or f'<b>{E(n)}</b>'}<small>{E(d)}</small></div>"
+        cell = lambda n, d, st=None: (f'<div class="ig-item"><span class="ig-h"><img class="ig-ic" src="/img/integrations/icons/{ICONS[n]}.webp" width="40" height="40" alt="" loading="lazy" decoding="async"><b>{E(n)}</b></span><small>{E(d)}</small></div>'
+                                      if n in ICONS else f"<div class=ig-item>{PARTNER_MARKS.get(n) or f'<b>{E(n)}</b>'}<small>{E(d)}</small></div>")
         secs += f'<div class="ig"><h3>{E(name)}</h3><div class="ig-grid">{"".join(cell(*it) for it in items)}</div></div>'
     body = head("Integrations", f"Most of what other platforms integrate is built into {BRAND}. Here is every tool, lab, payer network and device {BRAND} works with.", [("Integrations", "/integrations")]) + f'<section class="band"><div class="wrap">{secs}<p class="note">Third-party names are trademarks of their owners and don\'t imply partnership.</p></div></section>' + f'<link rel="stylesheet" href="/assets/askus.css?v={g["V"]("askus.css")}">' + askus.banner() + ctaband()
     page("/integrations", f"EHR integrations: labs, eRx, payments and more | {BRAND}", body, f"Every integration {BRAND} works with: labs, e-prescribing, clearinghouse, payments, payroll, cards, accounting, calendars and devices.", crumbs=[("Integrations", "/integrations")], priority=0.6)
@@ -267,7 +277,7 @@ def chat_kb(BRAND, CATEGORIES, SPECIALTIES, POSTS):
         (["assistant", "ask ariya", "ask anna", "anna", "question", "report", "analytics", "dashboard"], "Ask Anna answers questions across the chart and the money, like who owes over $200 and has a visit next week, and can act on the answer.", [("AI assistant", "/platform/ai-assistant")]),
         (["cash", "membership", "package", "med spa", "medspa", "deposit", "superbill", "self-pay"], "Cash-pay practices get memberships, packages, deposits, retail and superbills in one checkout, with remaining sessions on the patient record.", [("Med spa", "/specialties/med-spa"), ("Cash-pay guide", "/blog/cash-pay-clinic-memberships-packages-dispensing")]),
         (["stripe", "copay", "card on file", "payment link", "text to pay", "text-to-pay", "tap to pay", "contactless", "take payments", "patient payment", "credit card"], f"Patient payments in {BRAND} are powered by Stripe: copays at check-in, cards on file, payment links, memberships and packages, all posted to the visit. Tap to Pay takes contactless payments at the desk on an iPhone or Android phone. Live card processing for your practice and payment plans are coming soon.", [("Patient payments", "/platform/payments"), ("See pricing", "/pricing")]),
-        (["integrat", "lab", "quest", "labcorp", "quickbooks", "stripe", "api", "fhir"], "Much of what other platforms integrate is built in. Card payments run on Stripe. Lab, eRx network and accounting integrations are on the roadmap, and each one is labeled built in or planned.", [("Integrations", "/integrations")]),
+        (["integrat", "lab", "quest", "labcorp", "quickbooks", "stripe", "api", "fhir"], "Much of what other platforms integrate is built in. Card payments run on Stripe. Lab orders go to Quest and Labcorp, prescriptions go out through DoseSpot and claims through Stedi. Accounting sync is still planned.", [("Integrations", "/integrations")]),
         (["athena", "tebra", "kareo", "modmed", "drchrono", "elation", "simplepractice", "jane", "practice better", "sis", "eclinicalworks", "ecw", "epic", "nextgen", "practice fusion", "compare", "vs", "versus", "competitor", "alternative"], "Here are side-by-side comparisons with ModMed, athenahealth, eClinicalWorks, Epic, NextGen, Tebra, DrChrono, Elation, Practice Fusion, Jane, SimplePractice, Practice Better and SIS, from their own public pages, including where they are ahead today.", [("Versus", "/versus")]),
         (["save", "roi", "return", "worth it", "tools", "stack", "replace"], "Most practices run 15 or more tools. Arrow replaces them with one system and one patient record, and the replace-your-stack page lists each one.", [("Replace your stack", "/replace-your-stack")]),
         (["telehealth", "video", "virtual"], "Telehealth video is built in. You start it from the schedule, and the patient joins from a text link in their browser, with no app to install.", [("Platform", "/platform")]),

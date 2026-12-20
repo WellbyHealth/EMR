@@ -74,7 +74,7 @@ body="""
 </ol>
 
 <h2>What isn't connected yet</h2>
-<p>A price is only useful if you know what it buys today. Arrow's calls, texts and voice agent run on real phone lines. Claims and eligibility checks go through Stedi's clearinghouse. Prescriptions are written in the chart with allergy and interaction checks and sent to pharmacies through DoseSpot, including controlled substances. Bank feeds aren't connected to banks yet. There are no lab interfaces such as Quest or Labcorp, no accounting sync and no FHIR API yet. The <a href="/integrations">integrations page</a> lists what's built and what's planned, and we'll keep this post current as each one connects.</p>
+<p>A price is only useful if you know what it buys today. Arrow's calls, texts and voice agent run on real phone lines. Claims and eligibility checks go through Stedi's clearinghouse. Prescriptions are written in the chart with allergy and interaction checks and sent to pharmacies through DoseSpot, including controlled substances. Bank feeds aren't connected to banks yet. Lab orders go to Quest and Labcorp, with results filed in the chart. There's no accounting sync and no FHIR API yet. The <a href="/integrations">integrations page</a> lists what's built and what's planned, and we'll keep this post current as each one connects.</p>
 
 <h2>How to read any EHR quote</h2>
 <ol>

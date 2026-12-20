@@ -193,15 +193,16 @@ RIBBON = [
     # Dec 20 (Yaniv: "start with medical integrations and scroll through them before all the other vendors").
     # Dec 20 (Yaniv: "if you don't have logo put them off home page for now"): DoseSpot, Stedi, Fullscript and
     # OpenEvidence come back once real logo files are in /img.
-    ("Surescripts", "integrations/surescripts.svg", 182, 48, 22),
+    # Dec 20 (Brandfetch reconnected): DoseSpot, Fullscript and OpenEvidence are back with their real logos. Brandfetch
+    # has no Stedi wordmark (only its square app icon), so Stedi stays off this line of wordmarks.
+    ("DoseSpot", "integrations/dosespot.png", 1725, 411, 28), ("Surescripts", "integrations/surescripts.svg", 182, 48, 22),
     ("Quest Diagnostics", "integrations/quest.png", 206, 67, 30), ("Labcorp", "integrations/labcorp.svg", 196, 52, 22),
-    ("Zocdoc", "integrations/zocdoc.svg", 195.3, 75, 30), 
-    ("Stripe", "integrations/stripe.svg", 468, 222.5, 34), ("Gusto", "partners/gusto.svg", 333.8, 127, 26),
-    ("Ramp", "partners/ramp.svg", 113, 30, 24), ("Brex", "partners/brex.svg", 114, 30, 24),
-    ("QuickBooks", "integrations/quickbooks.svg", 162, 31, 23),
-    ("Xero", "integrations/xero.svg", 210, 60, 22), ("Google Calendar", "integrations/google.svg", 139.9, 44, 22),
-    ("Microsoft 365", "integrations/microsoft.svg", 604, 129, 19), ("ADP", "integrations/adp.svg", 248.3, 112.8, 26),
-    ("Rippling", "integrations/rippling.svg", 772.2, 110, 17), ("Paychex", "integrations/paychex.svg", 646.8, 104, 17),
+    ("Fullscript", "integrations/fullscript.svg", 309, 51, 21), ("OpenEvidence", "integrations/openevidence.svg", 175.51, 31.508, 22),
+    ("Zocdoc", "integrations/zocdoc.svg", 195.3, 75, 30),
+    # Dec 20 (Yaniv: "prioritize healthcare integrations, not things like brex"): the ribbon is the clinical partners,
+    # then only payments and calendars. Payroll, cards and accounting stay on /integrations and the /platform wheel.
+    ("Stripe", "integrations/stripe.svg", 468, 222.5, 34), ("Google Calendar", "integrations/google.svg", 139.9, 44, 22),
+    ("Microsoft 365", "integrations/microsoft.svg", 604, 129, 19),
 ]
 
 
