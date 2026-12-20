@@ -23,6 +23,7 @@ ALT = {
     "today": "the Today dashboard with the morning briefing, collections and the day's schedule",
     "chart": "a patient chart overview with the items Arrow found to add, each with a confirm and dismiss button",
     "patient": "a patient chart overview with a written summary, next steps and vitals as large values with trend lines",
+    "overview": "a patient's chart, with the patient's name, age, allergies and code status at the top and today's vitals below",
     "scribe": "the ambient scribe listening in the exam room, with the conversation transcribed as the doctor and patient talk",
     "confirm": "what the scribe drafted from the visit, vitals and flagged care gaps, each waiting for the clinician to confirm",
     "visit": "the visit workspace with the drafted note and the items the scribe found, each waiting to be confirmed",
