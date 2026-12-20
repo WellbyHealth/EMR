@@ -213,7 +213,7 @@ export default function CasePage({ params }: { params: Promise<{ id: string }> }
               <thead><tr>{!claim.medicare && <th scope="col">Rev</th>}<th scope="col">Code</th><th scope="col">Line</th><th scope="col" className="r">Charge</th></tr></thead>
               <tbody>{claim.lines.map((l, i) => <tr key={i}>{!claim.medicare && <td>{l.rev}</td>}<td className="mono">{l.code || "–"}</td><td>{l.desc}{l.note && <span className="tiny muted" style={{ display: "block" }}>{l.note}</span>}</td><td className="r">{money(l.amount)}</td></tr>)}</tbody>
             </table>
-            <div className="row sb" style={{ marginTop: 8 }}><span className="tiny">Diagnosis <b className="mono">{claim.dx.code}</b> {claim.dx.label}</span><b>{money(claim.total)}</b></div>
+            <div className="row sb wrap" style={{ marginTop: 8, gap: 8 }}><span className="tiny" style={{ minWidth: 0 }}>Diagnosis <b className="mono">{claim.dx.code}</b> {claim.dx.label}</span><b>{money(claim.total)}</b></div>
             {card && <p className="tiny muted" style={{ marginTop: 6 }}>Case cost from the preference card: {money(caseCost(card, c.implant ? data.asc!.implants.find((i) => i.item === c.implant!.model)?.unit : undefined).total)}.</p>}
             {c.claim === "ready" && <button className="btn sm ink" style={{ marginTop: 10 }} onClick={submit}>Submit now</button>}
           </div>
