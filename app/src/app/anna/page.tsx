@@ -40,7 +40,7 @@ export default function AnnaPage() {
     <div className="page stack s16">
       <PageHead title="Anna" sub={`Anna answers your phones, writes ${ortho ? "orthopedic " : ""}notes from the visit or your dictation, and works your claims. Everything she does lands on the same record, and you can check any of it here.`}>
         <span className="pill ok anna-on"><span className="live-dot" aria-hidden="true" /> On duty</span>
-        <button className="btn peri" onClick={() => ask("What did you do for the practice today, and what still needs a person?")}><Icon name="ask" /> Ask Anna</button>
+        <button className="btn ghost" onClick={() => ask("What did you do for the practice today, and what still needs a person?")}>Ask what she did today</button>
       </PageHead>
 
       <div className="grid g3">
