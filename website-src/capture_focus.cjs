@@ -87,10 +87,13 @@ const shots = {
   rcm: async (p, W) => {
     // Ingrid's denied claim: Arrow finds the plan that pays first, resubmits, and the payment posts
     await p.goto(B + '/rcm?specialty=primary-care', { waitUntil: 'networkidle' }); await p.waitForTimeout(800);
-    await p.getByText('Ingrid Sokol').first().click(); await p.waitForTimeout(800);
+    // Dec 20: the claims list opens on Needs work, so show the denied claims first
+    const den = async () => { const d = p.getByRole('button', { name: 'Denied', exact: true }).first(); if (await d.count()) { await d.click(); await p.waitForTimeout(500); } };
+    await den(); await p.getByText('Ingrid Sokol').first().click(); await p.waitForTimeout(800);
     const note = await p.locator('.drawer .card .small').first().innerText();
     await p.getByRole('button', { name: 'Apply fix and resubmit' }).click(); await p.waitForTimeout(800);
     await p.clock.setFixedTime(new Date('2026-12-10T09:20:00'));
+    await p.keyboard.press('Escape'); await p.waitForTimeout(300); if (!(await p.getByText('Ingrid Sokol').first().isVisible())) { const a = p.getByRole('button', { name: 'All', exact: true }).first(); if (await a.count()) { await a.click(); await p.waitForTimeout(500); } }
     await p.getByText('Ingrid Sokol').first().click(); await p.waitForTimeout(800);
     await p.getByRole('button', { name: 'Simulate payment' }).click(); await p.waitForTimeout(800);
     const v = await p.locator('.drawer').evaluate(d => {

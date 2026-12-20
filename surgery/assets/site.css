@@ -5777,3 +5777,8 @@ html body .sg-hdr .burger{margin-left:2px!important}
 }
 @media (max-width:739px){html body .mcta .btn{background:rgba(27,46,82,.94)!important}html body .mcta .btn:hover{background:#243A63!important}}
 @media (max-width:739px) and (prefers-reduced-transparency:reduce){html body .mcta .btn{background:#1B2E52!important}}
+@media (max-width:739px){
+.hdr .mega.nv .nv-a span.nv-x{display:flex!important;flex-direction:column;min-width:0}
+.hdr .mega.nv .nv-a span.nv-x>span{display:none!important}
+.hdr .mega.nv .nv-a span.nv-x>b{display:block;font:500 17px/22px var(--sys,-apple-system,system-ui,sans-serif);color:#0E1A2F}
+}

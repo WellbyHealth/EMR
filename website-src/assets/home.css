@@ -569,3 +569,25 @@ body.home.over-hero .hdr.scrolled:not(.mopen)::after{display:none}
 /* Dec 20 (Yaniv picked #1B2E52): the header Book a demo on the home page uses the button navy once it turns solid */
 body.home .hdr .btn-cta{background:#1B2E52!important;border-color:#1B2E52!important}
 body.home .hdr .btn-cta:hover{background:#243A63!important;border-color:#243A63!important}
+/* Dec 20 (Yaniv: "make sure optimized for mobile and iPad"): the feature chips start on the page margin instead of
+   scrolling flush to the screen edge, and on iPad portrait the app windows show whole, framed on all four sides. */
+@media (max-width:900px){
+  .ftb-l{scroll-padding-inline:24px}
+}
+@media (min-width:600px) and (max-width:900px){
+  .ftb-shot{margin-right:0;padding:28px;border-radius:18px;aspect-ratio:auto}
+  .ftb-win{height:auto;border-radius:10px;overflow:hidden;box-shadow:0 18px 40px -18px rgba(14,26,47,.35)}
+  .ftb-win img{height:auto;object-fit:contain}
+  .ly{padding-right:24px}
+  .ly-l h2,.ly-lede,.ly-list{margin-right:0}
+  .ly-r{aspect-ratio:auto;border-radius:18px}
+  .ly-s{position:relative;inset:auto;padding:28px;display:none}
+  .ly-s.on{display:block}
+  .ly-win{height:auto;border-radius:10px;box-shadow:0 18px 40px -18px rgba(14,26,47,.35)}
+  .ly-win img{width:100%}
+}
+/* Short laptop screens (Safari with its toolbars on a 14-inch MacBook): a slightly smaller screen keeps the whole
+   feature tabs section, heading to last tab, inside one screen. */
+@media (min-width:901px) and (max-height:860px){
+  .ftb-shot{max-width:calc((100svh - 410px) * 1.582 + 64px)}
+}

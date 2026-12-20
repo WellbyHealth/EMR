@@ -2080,3 +2080,8 @@ pre.edi { max-height: 180px; overflow: auto; font-size: 12px; background: var(--
 /* Dec 20 (Yaniv picked #1B2E52): filled buttons use a slightly bluer navy, because #0E1A2F reads as black. */
 .btn.cta, .hero .btn.cta, .btn.ink, .top .btn.peri { background: #1B2E52; box-shadow: 0 0 0 1px #1B2E52, 0 1px 2px rgba(14,26,47, .2) }
 .btn.cta:hover, .btn.ink:hover, .top .btn.peri:hover { background: #243A63; box-shadow: 0 0 0 1px #243A63, 0 4px 10px rgba(14,26,47, .22) }
+/* Dec 20: in dark mode the rail icons follow their label colour instead of staying navy on a dark rail. */
+@media (prefers-color-scheme: dark) {
+  .side .nav a .ico, .side .nav a.on .ico { color: currentColor !important; opacity: 1 }
+  .side:not(.open) .nav a .badge { background: #3A5A94; box-shadow: 0 0 0 2px #1C1C1E }
+}
