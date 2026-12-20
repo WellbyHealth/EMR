@@ -28,7 +28,10 @@ ALT = {
     "confirm": "what the scribe drafted from the visit, vitals and flagged care gaps, each waiting for the clinician to confirm",
     "visit": "the visit workspace with the drafted note and the items the scribe found, each waiting to be confirmed",
     "schedule": "the provider schedule with visits booked by staff and AI agents",
-    "calls": "the inbox's Calls and voicemail tab with an urgent call routed to nursing",
+    "calls": "the inbox's Calls and voicemail tab with a new patient call the AI receptionist answered and booked",
+    "crm": "the unified inbox with every channel in one list and a new patient call the AI receptionist booked",
+    "thread": "the unified inbox with a patient's portal message about booking her next surgery",
+    "rec": "a visit with the scribe recording, the transcript filling in beside the items it found",
     "inbox": "the unified inbox with patient and internal tabs, templates and a drafted reply",
     "rcm": "the claims board, from prior auth to paid, with AI fixes for denials",
     "leads": "Leads: every inquiry with its status, follow-up and the campaign working it, plus lead campaigns with bookings and revenue",
@@ -75,7 +78,7 @@ def screen_img(name, kind, sizes, eager=False):
     srcset = ", ".join(f"/img/app/{name}-{fk}-{x}.webp?v={SHOTS_V} {x}w" for x in ws)
     load = 'fetchpriority="high"' if eager else 'loading="lazy"'
     return (f'<img src="/img/app/{name}-{fk}-{ws[0]}.webp?v={SHOTS_V}" srcset="{srcset}" sizes="{sizes}" '
-            f'width="{w}" height="{h}" alt="Arrow{" on " + DEVICE[kind] if kind in DEVICE else ""}: {E(ALT[base])}" {load} decoding="async">')
+            f'width="{w}" height="{h}" alt="Arrow{" on " + DEVICE[kind] if kind in DEVICE else ""}: {E(ALT[base.removesuffix("_hl")])}" {load} decoding="async">')
 
 def laptop(name, sizes="(max-width: 900px) 92vw, 760px", cls="", eager=False):
     return f'<div class="dv dv-lap {cls}">{screen_img(name, "d", sizes, eager)}</div>'

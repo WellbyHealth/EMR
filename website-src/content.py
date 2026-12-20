@@ -79,7 +79,7 @@ CATEGORIES = [
             ("bank", "Payments and reconciliation", "Payer and patient payments posted to the right visit and matched to your deposits."),
             ("pct", "Reporting and analytics", "Collections, open claims and payer mix, with each month's changes traced back to the claims and bills behind them."),
         ],
-        "intro": "Arrow runs your claims from eligibility through denials, appeals and reconciliation. Our AI flags problems before a claim goes out and learns from every denial, and our billing team handles the exceptions, so you can see where every claim stands.",
+        "intro": "Arrow runs your claims from eligibility to payment. The AI catches problems before a claim goes out, and our billing team handles the exceptions.",
         "menu": "Eligibility, claims, denials, patient billing",
         "lead": "Billing that starts in the exam room. Because Arrow owns the chart, codes, claims and patient balances come straight from the visit, with no re-keying and no separate billing system.",
         "problem": "Codes are re-keyed from the chart into a separate billing system, denials surface weeks later, and patient balances sit until someone has time to chase them.",

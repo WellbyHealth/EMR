@@ -194,7 +194,6 @@ export function DirectiveChips({ p }: { p: Patient }) {
   const d = chartFor(p, specialty).directives;
   return <>
     <span className={`pill ${CODE_PILL[d.codeStatus]}`} title="Code status"><Icon name="heart" size={12} /> {d.codeStatus === "Not discussed" ? "Code status not discussed" : d.codeStatus}</span>
-    {d.advanceDirective && <span className="pill" title={`${d.advanceDirective.kind}, on file since ${day(d.advanceDirective.at)}`}><Icon name="note" size={12} /> {d.polst ? "POLST and " : ""}{d.advanceDirective.kind}</span>}
   </>;
 }
 

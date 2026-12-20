@@ -101,7 +101,8 @@ def header():
     away from that footer link or the site footer."""
     arrow = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 4l4 4-4 4"/></svg>'
     def group(eyebrow, rows, count=False):
-        links = "".join(f'<a class="nv-a" href="{u}"><b>{E(n)}</b>{f"<span>{E(d)}</span>" if d else ""}</a>' for n, d, u in rows)
+        ico = lambda r: f'<i class="nv-i">{features._svg(r[3], 18)}</i>' if len(r) > 3 else ""
+        links = "".join(f'<a class="nv-a{" nv-ai" if len(r) > 3 else ""}" href="{r[2]}">{ico(r)}<span class="nv-x"><b>{E(r[0])}</b>{f"<span>{E(r[1])}</span>" if r[1] else ""}</span></a>' for r in rows)
         num = ""  # Dec 12: no zero-padded counts on menu groups
         return f'<div class="nv-c"><p class="nv-e">{E(eyebrow)}{num}</p>{links}</div>'
     def menu(mid, label, groups, foot, cls=""):
@@ -111,23 +112,28 @@ def header():
     # Dec 11 (Yaniv: "do what Ona did with the list of products"): a quiet list like a spec sheet. Three groups
     # named by where the work happens, a small count beside each, one plain sentence per product.
     prod = menu("m-prod", "Product", [
-        ("Front desk", [("AI receptionist", "Answers calls and books visits.", "/platform/ai-receptionist"),
-                        ("Patient CRM", "Texts, recalls and campaigns.", "/platform/crm")]),
-        ("Clinical", [("AI EHR", "The note drafted in the room.", "/platform/ehr"),
-                      ("Prescribing", "Prescribe and dispense.", "/platform/dispensing"),
-                      ("Ask Anna", "Ask your practice anything.", "/platform/ai-assistant")]),
-        ("Revenue", [("Revenue cycle", "Claims, denials and ERAs.", "/platform/rcm"),
-                     ("Payments", "Copays and cards on file.", "/platform/payments"),
-                     ("Finance", "Bills, spend and reports.", "/platform/finance")])],
+        ("Front desk", [("AI receptionist", "Answers calls and books visits.", "/platform/ai-receptionist", "phone"),
+                        ("Patient CRM", "Texts, recalls and campaigns.", "/platform/crm", "sms")]),
+        ("Clinical", [("AI EHR", "The note drafted in the room.", "/platform/ehr", "scribe"),
+                      ("Prescribing", "Prescribe and dispense.", "/platform/dispensing", "erx"),
+                      ("Ask Anna", "Ask your practice anything.", "/platform/ai-assistant", "ask")]),
+        ("Revenue", [("Revenue cycle", "Claims, denials and ERAs.", "/platform/rcm", "claims"),
+                     ("Payments", "Copays and cards on file.", "/platform/payments", "pay"),
+                     ("Finance", "Bills, spend and reports.", "/platform/finance", "bank")])],
         [(f"All {features.COUNT} features", "/features"), ("Try the demo", "/try")], cls=" nv-list")
     # Dec 18, Yaniv: "turn this into simple 3x3 with search bar". Nine common practice types as tiles, and a search
     # box that filters every specialty (site.js, [data-nvs]). Typing hides the tiles and lists the matches instead.
-    nine = [("Primary care", "/specialties/primary-care"), ("Pediatrics", "/specialties/pediatrics"),
-            ("Behavioral health", "/specialties/behavioral-health"), ("Dermatology", "/specialties/dermatology"),
-            ("Functional medicine", "/specialties/functional-medicine"), ("Med spa", "/specialties/med-spa"),
-            ("Weight loss", "/specialties/weight-loss"), ("Ortho and dental groups", "/dental-groups"),
-            ("Surgery centers", "/specialties/asc")]
-    tiles = "".join(f'<a class="nv-t" href="{u}">{E(n)}</a>' for n, u in nine)
+    # Dec 20 (Yaniv: "this menu is no good"): each practice type gets an icon and one plain line, laid out like Product.
+    nine = [("Primary care", "/specialties/primary-care", "vitals", "Chronic care, refills and recalls."),
+            ("Pediatrics", "/specialties/pediatrics", "newpt", "Well-child visits and parent messages."),
+            ("Behavioral health", "/specialties/behavioral-health", "chat", "Session notes and video visits."),
+            ("Dermatology", "/specialties/dermatology", "sun", "Body maps, photos and biopsies."),
+            ("Functional medicine", "/specialties/functional-medicine", "leaf", "Labs, protocols and memberships."),
+            ("Med spa", "/specialties/med-spa", "star", "Treatments and memberships."),
+            ("Weight loss", "/specialties/weight-loss", "report", "Programs, refills and check-ins."),
+            ("Ortho and dental groups", "/dental-groups", "team", "Several sites on one record."),
+            ("Surgery centers", "/specialties/asc", "or", "Cases, the OR schedule and billing.")]
+    tiles = "".join(f'<a class="nv-t" href="{u}"><i class="nv-i">{features._svg(ic, 18)}</i><span class="nv-x"><b>{E(n)}</b><span>{E(d)}</span></span></a>' for n, u, ic, d in nine)
     every = "".join(f'<a class="nv-t" href="/specialties/{x["slug"]}" data-q="{E((x["name"] + " " + x["slug"].replace("-", " ")).lower())}" hidden>{E(x["name"])}</a>'
                     for x in sorted(SPECIALTIES, key=lambda x: x["name"]))
     glass = '<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14"/></svg>'
@@ -702,7 +708,7 @@ def dental_groups_page():
 def payouts_band(slug):
     """Surgical specialty pages: where the payout engine fits, with a real screen."""
     if slug not in ("asc", "orthopedics"): return ""
-    lead = ("When the group owns the surgery center, every case pays three ways: the surgeons' fee, anesthesia and the facility fee. Arrow pays each under its own rules, and each physician gets a statement by patient and CPT."
+    lead = ("When the group owns the surgery center, each case pays a surgeon's fee, anesthesia and a facility fee. Arrow pays each by its own rules and gives every physician a statement."
             if slug == "asc" else
             "Primary and assistant splits, IDR cases, overhead, salary draws and expenses owed back, calculated per patient and per CPT from what was actually collected. Works beside your current EMR and billing company.")
     return (f'<section class="sx-sec"><div class="pp-band"><div><p class="sx-eye">Physician payouts</p><h2>Pay your surgeons without the spreadsheet</h2>'

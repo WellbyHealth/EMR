@@ -2053,3 +2053,16 @@ pre.edi { max-height: 180px; overflow: auto; font-size: 12px; background: var(--
 .pt-facts .pt-bal-acts { display: block; margin-top: 2px; font-size: var(--fs-sm); font-weight: 400; color: var(--mute) }
 @media (min-width: 640px) { .ov-vitals li { grid-template-columns: minmax(96px, 1fr) minmax(96px, .9fr) minmax(max-content, 1fr) 72px; gap: 14px } .ov-spark { width: 72px } }
 .ov-vv { flex-wrap: nowrap; white-space: nowrap }
+/* Dec 20 (Yaniv: "should have some description of what each header is"): the icon rail shows each module's name
+   under its icon, the way iPadOS tab bars and the Mac sidebar do, and the counts sit as small pills on the icon. */
+@media (min-width: 761px) and (max-width: 1279px) {
+  :root { --side: 84px }
+  .side:not(.open) .nav { gap: 2px }
+  .side:not(.open) .nav a { width: 68px; height: auto; min-height: 56px; padding: 8px 2px 7px; flex-direction: column; gap: 4px; border-radius: var(--r-md) }
+  .side:not(.open) .nav a .lbl { display: block; font-size: 11px; line-height: 1.15; font-weight: 500; letter-spacing: 0; color: inherit; text-align: center; max-width: 64px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+  .side:not(.open) .nav a .badge { top: 3px; right: 8px; left: auto; min-width: 17px; height: 17px; padding: 0 5px; border-radius: 9px; background: var(--ink); color: #fff; font-size: 10.5px; font-weight: 600; line-height: 17px; text-align: center; box-shadow: 0 0 0 2px var(--side-bg, #F5F4F2) }
+  .side:not(.open) .nav a .live-dot { position: absolute; top: 8px; right: 16px; margin: 0 }
+}
+/* Dec 20 (Yaniv: "the scribe should be red, like recording on"): while it listens, the waveform is red too. */
+.recbar.on .wave i { background: var(--bad); opacity: .85 }
+.recbar.on .small.b { color: var(--bad) }

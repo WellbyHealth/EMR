@@ -422,7 +422,7 @@ export function generate(specialty: SpecialtyId): PracticeData {
       const who = a && patients.find((p) => p.id === a.patientId);
       if (who) { pt = who; usedPostOp.add(who.id); }
     }
-    const at = new Date(Date.now() - (i * 47 + 12) * 60000).toISOString();
+    const at = new Date(Date.now() - (m.minsAgo ?? i * 47 + 12) * 60000).toISOString();
     const msgs: Message[] = [];
     // A refill request is for a drug the patient actually takes.
     if (/refill/i.test(m.subject + m.body)) {
@@ -430,14 +430,15 @@ export function generate(specialty: SpecialtyId): PracticeData {
       if (med && !pt.meds.includes(med)) pt.meds = [med, ...pt.meds.filter((x) => x !== "None")];
       if (!pt.lastVisit) pt.lastVisit = daysAgo(64);
     }
-    if (i % 2 === 0) {
-      msgs.push({ id: id("m"), dir: "out", channel: "sms", author: "Arrow", body: `Reminder: your visit at ${cfg.practice} is confirmed. Reply C to confirm or R to reschedule.`, at: daysAgo(6, 9), ai: true });
-      msgs.push({ id: id("m"), dir: "in", channel: "sms", author: pt.name, body: "C", at: daysAgo(6, 9, 4) });
+    if (i % 2 === 0 && !m.reply) {
+      msgs.push({ id: id("m"), dir: "out", channel: "sms", author: "Arrow", body: `Reminder: your visit at ${cfg.practice} is coming up. Reply YES to confirm or call us to reschedule.`, at: daysAgo(6, 9), ai: true });
+      msgs.push({ id: id("m"), dir: "in", channel: "sms", author: pt.name, body: "Yes, see you then.", at: daysAgo(6, 9, 4) });
     }
     if (i === 1) msgs.push({ id: id("m"), dir: "internal", channel: "note", author: team[0], body: "Checked the schedule, Tue 3:15 or Wed 10:00 are open.", at: daysAgo(0, 8, 2) });
     msgs.push({ id: id("m"), dir: "in", channel: m.channel, author: isVet ? pt.pet!.owner : pt.name, body: m.body, at });
+    if (m.reply) msgs.push({ id: id("m"), dir: "out", channel: m.channel, author: "Anna", body: m.reply, at: new Date(Date.parse(at) + 3 * 60000).toISOString(), ai: true });
     threads.push({
-      id: id("th"), patientId: pt.id, subject: m.subject, messages: msgs, unread: i < 4 || !!m.priority, status: "open",
+      id: id("th"), patientId: pt.id, subject: m.subject, messages: msgs, unread: (i < 4 || !!m.priority) && !m.reply, status: "open",
       // Route by what the message needs: billing to billing, symptoms and refills to nursing, results to the ordering provider.
       assignee: /bill|superbill|claim/i.test(m.subject) ? "Billing" : m.priority || /refill|prior auth/i.test(m.subject + m.body) ? "Nursing" : /result|biopsy/i.test(m.subject) ? cfg.providers[0].name : "Front desk",
       priority: m.priority ?? "normal",
