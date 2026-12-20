@@ -94,6 +94,20 @@ def dot(slug):
     return f'<span class="dot" style="background:{bg};color:{fg};font:700 10px Inter,system-ui,-apple-system,sans-serif">{t}</span>'
 
 # ------------------------------------------------------------------ chrome
+def abar():
+    """Dec 20 (Yaniv, beside Rogo's "Announcing our $400M Series E raise" bar: "Add a white banner to the top that says
+    explore our solution, no more disparate vendors to run your practice / all in one and then link to our platform
+    page"): a thin white bar above the header that links to /platform. Its close button hides it for good on that
+    browser, and the inline script hides it before paint on later pages."""
+    ar = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 3.8 12.7 8l-4.2 4.2"/></svg>'
+    x = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg>'
+    return ('<div class="abar" id="abar"><a class="abar-a" href="/platform">'
+            '<span class="abar-l">Replace the separate vendors that run your practice with one platform.</span>'
+            '<span class="abar-s">One platform for your whole practice.</span>'
+            f'<b>Explore<span class="abar-l"> the platform</span></b>{ar}</a>'
+            f'<button type="button" class="abar-x" aria-label="Close this message">{x}</button></div>'
+            '<script>try{if(localStorage.getItem("arrow_abar")==="closed")document.getElementById("abar").remove()}catch(e){}</script>')
+
 def header():
     """Dec 10 (Yaniv: "make our menu less overwhelming"): four calm menus instead of five busy ones.
     Platform and Features merge into Product. Each menu is a small panel under its button with two short
@@ -425,7 +439,7 @@ def page(path, title, body, desc=SUBHEAD, ld=None, crumbs=None, image=None, og_t
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@300..700&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300..700&display=swap" rel="stylesheet"></noscript>
 <link rel="stylesheet" href="/assets/tokens.css?v={V('tokens.css')}"><link rel="stylesheet" href="/assets/site.css?v={V('site.css')}"><link rel="stylesheet" href="/assets/system.css?v={V('system.css')}"><link rel="stylesheet" href="/assets/book.css?v={V('book.css')}"><link rel="stylesheet" href="/assets/mobile.css?v={V('mobile.css')}"><meta name="color-scheme" content="light only"><link rel="icon" href="/assets/arrow-icon.ico?v=a2" sizes="48x48"><link rel="icon" href="/assets/arrow-icon.svg?v=a2" type="image/svg+xml"><link rel="icon" href="/assets/arrow-icon-32.png?v=a2" type="image/png" sizes="32x32"><link rel="icon" href="/assets/arrow-icon-16.png?v=a2" type="image/png" sizes="16x16"><link rel="apple-touch-icon" href="/assets/arrow-touch-icon.png?v=a4" sizes="180x180"><link rel="manifest" href="/site.webmanifest?v=a4"><meta name="apple-mobile-web-app-title" content="{SITE_NAME}"><meta name="application-name" content="{SITE_NAME}"><meta name="format-detection" content="telephone=no">{ldtags}</head><body{' class="home v3"' if path == "/" else ""}>
-<a class="skip" href="#content">Skip to content</a>{header()}<main id="content">{body}</main>{footer()}<div class="mcta"><a class="btn btn-cta" href="/demo">Book a demo<svg class="ar" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 3.8 12.7 8l-4.2 4.2"/></svg></a></div><script src="/api/ph" async></script><script src="/assets/site.js?v={V('site.js')}" defer></script><script src="/assets/mobile.js?v={V('mobile.js')}" defer></script><script src="/assets/chat.js?v={V('chat.js')}" defer></script>{book_modal()}<script src="/assets/book.js?v={V('book.js')}" defer></script></body></html>'''
+<a class="skip" href="#content">Skip to content</a>{abar()}{header()}<main id="content">{body}</main>{footer()}<div class="mcta"><a class="btn btn-cta" href="/demo">Book a demo<svg class="ar" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 3.8 12.7 8l-4.2 4.2"/></svg></a></div><script src="/api/ph" async></script><script src="/assets/site.js?v={V('site.js')}" defer></script><script src="/assets/mobile.js?v={V('mobile.js')}" defer></script><script src="/assets/chat.js?v={V('chat.js')}" defer></script>{book_modal()}<script src="/assets/book.js?v={V('book.js')}" defer></script></body></html>'''
     fp = os.path.join(OUT, path.strip("/"), "index.html") if path != "/" else os.path.join(OUT, "index.html")
     if path == "/404": fp = os.path.join(OUT, "404.html")
     os.makedirs(os.path.dirname(fp), exist_ok=True)

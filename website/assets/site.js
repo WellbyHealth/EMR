@@ -1661,3 +1661,13 @@ function arrowWatch(a, from, live, giveUp){
   addEventListener('load',measure);addEventListener('pageshow',measure);
   if(rm.addEventListener)rm.addEventListener('change',measure);
   show(F);measure();})();
+
+/* Dec 20: the white bar above the header (build.abar). Close hides it for good on this browser. While it is on
+   screen, --abar holds how much of it shows, so the desktop menus open just under the header. */
+(() => {
+  const bar = document.getElementById('abar'); if (!bar) return;
+  const root = document.documentElement;
+  const set = () => { const h = bar.isConnected ? Math.max(0, Math.round(bar.getBoundingClientRect().bottom)) : 0; root.style.setProperty('--abar', h + 'px'); };
+  bar.querySelector('.abar-x').addEventListener('click', () => { try { localStorage.setItem('arrow_abar', 'closed'); } catch {} bar.remove(); set(); });
+  set(); addEventListener('scroll', set, { passive: true }); addEventListener('resize', set);
+})();
