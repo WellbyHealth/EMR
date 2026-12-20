@@ -138,16 +138,24 @@ def header():
     # Dec 18, Yaniv: "turn this into simple 3x3 with search bar". Nine common practice types as tiles, and a search
     # box that filters every specialty (site.js, [data-nvs]). Typing hides the tiles and lists the matches instead.
     # Dec 20 (Yaniv: "this menu is no good"): each practice type gets an icon and one plain line, laid out like Product.
-    nine = [("Primary care", "/specialties/primary-care", "vitals", "Chronic care, refills and recalls."),
-            ("Pediatrics", "/specialties/pediatrics", "newpt", "Well-child visits and parent messages."),
-            ("Behavioral health", "/specialties/behavioral-health", "chat", "Session notes and video visits."),
-            ("Dermatology", "/specialties/dermatology", "sun", "Body maps, photos and biopsies."),
-            ("Functional medicine", "/specialties/functional-medicine", "leaf", "Labs, protocols and memberships."),
-            ("Med spa", "/specialties/med-spa", "star", "Treatments and memberships."),
-            ("Weight loss", "/specialties/weight-loss", "report", "Programs, refills and check-ins."),
-            ("Ortho and dental groups", "/dental-groups", "team", "Several sites on one record."),
-            ("Surgery centers", "/specialties/asc", "or", "Cases, the OR schedule and billing.")]
-    tiles = "".join(f'<a class="nv-t" href="{u}"><i class="nv-i">{features._svg(ic, 18)}</i><span class="nv-x"><b>{E(n)}</b><span>{E(d)}</span></span></a>' for n, u, ic, d in nine)
+    # Dec 20 (Yaniv: "we should still organize these in 3 categories"): the same practice types in three titled
+    # columns, grouped like the home page's practice list. The search still filters every specialty.
+    cats = [("Conventional care", [
+                ("Primary care", "/specialties/primary-care", "vitals", "Chronic care, refills and recalls."),
+                ("Pediatrics", "/specialties/pediatrics", "newpt", "Well-child visits and parent messages."),
+                ("Behavioral health", "/specialties/behavioral-health", "chat", "Session notes and video visits."),
+                ("Dermatology", "/specialties/dermatology", "sun", "Body maps, photos and biopsies.")]),
+            ("Integrative and cash-pay", [
+                ("Functional medicine", "/specialties/functional-medicine", "leaf", "Labs, protocols and memberships."),
+                ("Concierge and DPC", "/specialties/concierge-dpc", "member", "Memberships and direct messages."),
+                ("Med spa", "/specialties/med-spa", "star", "Treatments and memberships."),
+                ("Weight loss", "/specialties/weight-loss", "report", "Programs, refills and check-ins.")]),
+            ("Groups and surgery", [
+                ("Ortho and dental groups", "/dental-groups", "team", "Several sites on one record."),
+                ("Surgery centers", "/specialties/asc", "or", "Cases, the OR schedule and billing."),
+                ("Urgent care", "/specialties/urgent-care", "caretime", "Walk-ins, wait times and visit notes.")])]
+    tile = lambda n, u, ic, d: f'<a class="nv-t" href="{u}"><i class="nv-i">{features._svg(ic, 18)}</i><span class="nv-x"><b>{E(n)}</b><span>{E(d)}</span></span></a>'
+    tiles = "".join(f'<div class="nv-cat"><p class="nv-ce">{E(h)}</p>{"".join(tile(*r) for r in rows)}</div>' for h, rows in cats)
     glass = '<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14"/></svg>'
     every = "".join(f'<a class="nv-t" href="/specialties/{x["slug"]}" data-q="{E((x["name"] + " " + x["slug"].replace("-", " ")).lower())}" hidden><i class="nv-i">{glass}</i><span class="nv-x"><b>{E(x["name"])}</b></span></a>'
                     for x in sorted(SPECIALTIES, key=lambda x: x["name"]))
@@ -399,10 +407,36 @@ SECOND_CTA = re.compile(r'\s*(?:or\s*)?<a class="(?:sx-ghost|hq-link hq-quiet|fb
 def is_landing(path):
     return path in LANDING or path.startswith("/versus/")
 
+FAQ_AT = re.compile(r'<h2 id="frequently-asked-questions"|class="faq[" ]')
+def add_closer(path, body):
+    """Dec 20 (Yaniv: "put this before every q&a on all pages"): the /platform integrations wheel and the big "Run your
+    practice with Arrow" link go right above each page's questions. Blog posts get it as a full-width band above
+    their FAQ heading; other pages above the section that holds the questions."""
+    if path == "/platform" or "po-close" in body: return body
+    m = FAQ_AT.search(body)
+    if not m: return body
+    bleed = m.group(0).startswith("<h2")
+    if bleed:
+        at = m.start()
+    else:
+        at = body.rfind("<section", 0, m.start())
+        if at < 0 or m.start() - at > 700: return body
+    css = (f'<link rel="stylesheet" href="/assets/platform.css?v={V("platform.css")}">'
+           f'<link rel="stylesheet" href="/assets/askus.css?v={V("askus.css")}">')
+    import platpage
+    block = platpage.closer(dialog='id="ib-dlg"' not in body)
+    if bleed:  # inside a blog post's column: stretch the band to the window's full width
+        block = block.replace('class="po po-close"', 'class="po po-close po-bleed"', 1) + (
+            '<script>(function(){var e=document.querySelector(".po-bleed");if(!e)return;function f(){e.style.marginLeft="0";'
+            'var w=document.documentElement.clientWidth;e.style.width=w+"px";e.style.marginLeft=(-e.getBoundingClientRect().left)+"px"}'
+            'f();addEventListener("resize",f)})();</script>')
+    return body[:at] + css + block + body[at:]
+
 def page(path, title, body, desc=SUBHEAD, ld=None, crumbs=None, image=None, og_type="website", noindex=False, priority=0.6, lastmod=TODAY, content=None):
     url = SITE + (path if path != "/" else "/")
     if len(title) > 65 and title.endswith(f" | {BRAND}"): title = title[:-len(f" | {BRAND}")]  # keep search titles from being cut off
     body = seo.add_page_faq(path, body, BRAND, PRICE, len(SPECIALTIES))
+    body = add_closer(path, body)
     body = TRIAL_CTA.sub("", body)
     if is_landing(path): body = SECOND_CTA.sub("", body)
     full_desc, desc = " ".join(desc.split()), _clip(desc)
@@ -526,7 +560,7 @@ HOME_FAQ = [
     (f"Is {BRAND} HIPAA compliant?", "Yes. Arrow is live and HIPAA compliant. We sign a Business Associate Agreement with every practice, and every workspace gets encrypted HIPAA-eligible hosting, role-based access with audit logs, and two-step sign-in."),
     (f"Does the AI make clinical decisions?", "No. The scribe drafts notes, suggests codes and queues orders, and a clinician reviews and signs everything. AI drafts are never sent or filed without a person's approval."),
     (f"Do {BRAND}'s notes follow documentation guidelines?", f"{BRAND}'s chart is built to follow the Guidelines for Effective Use of the EMR hosted by the AAMC and the CMS guide to medical record documentation: AI drafts are reviewed and attested before signing, there's no stale copy-forward, signed notes lock with corrections as addenda, and every note carries an electronic signature with your credential and a timestamp. Resident and student notes wait for the attending's attestation and cosign. The documentation standards page maps each guideline, and none of these organizations has endorsed {BRAND}."),
-    (f"What doesn't {BRAND} do yet?", f"Calls, texts and the voice agent run on real phone lines. Claims and eligibility go through Stedi's clearinghouse, and prescriptions, including controlled substances, go out through DoseSpot. Bank feeds aren't connected to banks yet. There are no lab interfaces such as Quest or Labcorp, no accounting sync and no FHIR API yet, and no third-party audit such as SOC 2. It also doesn't make clinical decisions: a clinician reviews and signs every note, code and order. The integrations and security pages list what's built and what's planned."),
+    (f"What doesn't {BRAND} do yet?", f"Calls, texts and the voice agent run on real phone lines. Claims and eligibility go through Stedi's clearinghouse, and prescriptions, including controlled substances, go out through DoseSpot. Bank feeds aren't connected to banks yet. Lab orders go to Quest and Labcorp. There's no accounting sync and no FHIR API yet, and no third-party audit such as SOC 2. It also doesn't make clinical decisions: a clinician reviews and signs every note, code and order. The integrations and security pages list what's built and what's planned."),
 ]
 
 def home_faq():
@@ -570,7 +604,7 @@ def home():
 
 CAT_FAQ = {
     "ehr": [("What is an ambient AI scribe?", "An ambient scribe listens to the visit, with the patient's consent, and drafts a structured note in your template. In Arrow it also suggests codes and queues orders, and the clinician reviews and signs everything."),
-            ("Can I use my own templates?", "Yes. Arrow comes with templates for each specialty, and you can edit them or build your own. The scribe writes into whichever template the visit uses."),
+            ("Can I use my own note templates?", "Yes. The template library includes SOAP and APSO visit notes, DAP and BIRP therapy notes, SBAR handoffs, annual physicals, procedure notes, telehealth visits and phone calls, plus templates for each specialty. Pick one, change it to match how your practice writes, and the AI scribe drafts every note in your version."),
             ("Can I correct a note after I sign it?", "Yes, with an addendum. Signed notes are locked, so the original stays exactly as signed. The addendum is dated, carries your name, and reaches the patient with the note, through the same secure link."),
             ("Can patients read their notes?", "Yes. As soon as you sign a note, the patient gets a secure link to read it on their phone, with nothing to download or log in to. Notes you mark as psychotherapy notes are never shared and stay out of record releases."),
             ("Which note formats does Arrow support?", "SOAP, APSO, annual physical, procedure, phone, telehealth, BIRP and DAP for therapy, and SBAR for handoffs. Switch formats on the draft and the scribe's content moves into the new sections."),

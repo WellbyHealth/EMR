@@ -17,6 +17,12 @@ def shot(name, alt, x=0.0, y=0.0, z=1.8, l=12):
             f'/img/app/{name}-web-1600.webp?v={SHOTS_V} 1600w, /img/app/{name}-web-2400.webp?v={SHOTS_V} 2400w" '
             f'sizes="(max-width: 739px) 180vw, 1100px" width="1600" height="1012" style="--x:{x};--y:{y};--z:{z};--l:{l}%" alt="Arrow: {E(alt)}" loading="lazy" decoding="async">')
 
+# Dec 20 (Yaniv: "this should be the phone"): the AI receptionist row shows Anna on a call on an iPhone, captured from
+# the live call player on /platform/ai-receptionist, instead of a crop of the inbox.
+def phone():
+    return ('<img class="po-phone" src="/img/app/call-phone.webp?v=1" width="342" height="698" loading="lazy" decoding="async" '
+            'alt="Anna, the AI receptionist, on a call for Maple Family Health, with the caller\'s words shown as she speaks">')
+
 # (title, line, link, vignette)
 ROWS = [
     ("AI EHR", "The scribe listens to the visit and drafts the note, codes and orders, and the clinician reviews and signs them.",
@@ -26,7 +32,7 @@ ROWS = [
     ("Patient CRM", "New leads get a reply within a minute and follow-up texts and emails until they book, and you can see what each campaign earns.",
      "/platform/crm", lambda: focus("crm", "(max-width: 739px) 80vw, 460px", "po-focus")),
     ("AI receptionist", "Anna answers your practice line day and night, books and moves visits on the live schedule and sends urgent calls to your team.",
-     "/platform/ai-receptionist", lambda: shot("calls", "the inbox, with a call Anna answered, why the patient called and what happened next", .31, .26, 1.9)),
+     "/platform/ai-receptionist", lambda: phone()),
     ("Prescribing and dispensing", "Prescriptions, supplement protocols and product orders go out from the chart, and the patient checks out in the same visit.",
      "/platform/dispensing", lambda: shot("pharmacy", "the pharmacy screen, with prescriptions and dispensing orders", .05, .09, 1.8)),
     ("Patient payments", "Copays at check-in, cards on file, payment links and memberships are all posted to the visit they belong to.",
@@ -56,34 +62,57 @@ AI = [
 # The wheel: white tiles with each partner's logo, turning slowly around the heading. Partners whose logo file we
 # don't have yet (no src) show their name in text until one is added to /img. Status for every one of them is on
 # /integrations: some are live, some in testing and the rest planned.
-WHEEL = [("Zocdoc", "/img/integrations/zocdoc.svg"), ("OpenEvidence", ""),
-         ("Gusto", "/img/partners/gusto.svg"), ("DoseSpot", ""), ("Fullscript", ""),
-         ("Stripe", "/img/integrations/stripe.svg"), ("Photon Health", ""),
-         ("Quest Diagnostics", "/img/integrations/quest.png"), ("Stedi", ""),
-         ("Labcorp", "/img/integrations/labcorp.svg"), ("Chase", ""),
-         ("Surescripts", "/img/integrations/surescripts.svg"), ("QuickBooks", "/img/integrations/quickbooks.svg"),
-         ("Ramp", "/img/partners/ramp.svg"), ("Xero", "/img/integrations/xero.svg"), ("Google", "/img/integrations/google.svg"),
-         ("Brex", "/img/partners/brex.svg"), ("Microsoft", "/img/integrations/microsoft.svg"),
-         ("American Express", "/img/partners/amex.svg"), ("ADP", "/img/integrations/adp.svg"),
-         ("Rippling", "/img/integrations/rippling.svg"), ("Paychex", "/img/integrations/paychex.svg")]
+WHEEL = [("Zocdoc", "zocdoc"), ("OpenEvidence", "openevidence"),
+         ("Gusto", "gusto"), ("DoseSpot", "dosespot"), ("Fullscript", "fullscript"),
+         ("Stripe", "stripe"), ("Photon Health", "photon-health"),
+         ("Quest Diagnostics", "quest-diagnostics"), ("Stedi", "stedi"),
+         ("Labcorp", "labcorp"), ("Chase", "chase"),
+         ("Surescripts", "surescripts"), ("Intuit QuickBooks", "quickbooks"),
+         ("Ramp", "ramp"), ("Xero", "xero"), ("Google", "google"),
+         ("Brex", "brex"), ("Microsoft", "microsoft"),
+         ("American Express", "american-express"), ("ADP", "adp"),
+         ("Rippling", "rippling"), ("Paychex", "paychex")]
+# Dec 20 (Yaniv: "use the same exact integration wheel aesthetic as rogo"): square tiles that turn with the ring, a soft
+# fade on the lower right, and the name of the tile passing three o'clock written beside it. Each tile is the partner's
+# app icon, fetched once from Brandfetch (Yaniv approved the credits) and kept in /img/integrations/icons as 128px WebP,
+# so nothing is loaded from Brandfetch's CDN. Fullscript has no icon there, so its tile is the leaf from its own logo.
+def icon(slug):
+    return f"/img/integrations/icons/{slug}.webp"
 
-def wheel():
+def wheel(dialog=True):
     n = len(WHEEL)
-    def tile(nm, src):
-        if not src:
-            return f'<em>{E(nm)}</em>'
-        return f'<img src="{src}" alt="{E(nm)}" loading="lazy" decoding="async">'
+    def tile(nm, dom):
+        return f'<img src="{icon(dom)}" alt="{E(nm)}" width="64" height="64" loading="lazy" decoding="async">'
     # Dec 19, Yaniv: "i like that plus in the wheel" (the dashed + tile from the /integrations Ask us banner). One more
     # place on the ring is a dashed + tile that opens the Request an integration form (askus.py).
     n += 1
     plus = (f'<li style="--a:{(n - 1) * 360 / n:.2f}deg"><button class="po-plus" type="button" data-ib-open aria-haspopup="dialog" '
             f'aria-label="Request an integration"><b></b></button></li>')
-    tiles = "".join(f'<li style="--a:{i * 360 / n:.2f}deg"><span>{tile(nm, src)}</span></li>' for i, (nm, src) in enumerate(WHEEL)) + plus
-    return (f'<section class="po-wheel" aria-labelledby="po-wh"><div class="po-rw"><ul class="po-ring" aria-label="Tools Arrow connects to or plans to connect to">{tiles}</ul></div>'
+    tiles = "".join(f'<li style="--a:{i * 360 / n:.2f}deg" data-n="{E(nm)}"><span>{tile(nm, dom)}</span></li>' for i, (nm, dom) in enumerate(WHEEL)) + plus
+    return (f'<section class="po-wheel" aria-labelledby="po-wh"><div class="po-rw"><ul class="po-ring" aria-label="Tools Arrow connects to or plans to connect to">{tiles}</ul></div><p class="po-lab" aria-hidden="true"></p>'
             f'<div class="po-wc"><h2 id="po-wh">Arrow connects to the tools your practice already uses</h2>'
             f'<p>Some of these connections are live, some are in testing and others are planned. The integrations page shows where each one stands.</p>'
-            f'{go("View integrations", "/integrations")}</div></section>' + askus.dialog())
+            f'{go("View integrations", "/integrations")}</div>'
+            # the tile nearest three o'clock gets its name written beside it, as the ring turns
+            '<script>(function(){var w=document.querySelector(".po-wheel");if(!w)return;var r=w.querySelector(".po-ring"),l=w.querySelector(".po-lab"),'
+            'li=[].slice.call(r.querySelectorAll("li[data-n]")),n=r.querySelectorAll("li").length,cur="";'
+            'function ang(){var m=getComputedStyle(r).transform;if(!m||m==="none")return 0;var v=m.slice(7,-1).split(",");return Math.atan2(+v[1],+v[0])*180/Math.PI}'
+            'function tick(){var a=ang(),best=null,bd=999;li.forEach(function(e){var d=((parseFloat(e.style.getPropertyValue("--a"))+a-90)%360+540)%360-180;d=Math.abs(d);if(d<bd){bd=d;best=e}});'
+            'var t=best&&bd<360/n/2?best.getAttribute("data-n"):"";if(t!==cur){cur=t;l.textContent=t;l.classList.toggle("on",!!t)}}'
+            'setInterval(tick,200);tick()})();</script></section>' + (askus.dialog() if dialog else ""))
 
+def closer_inner(dialog=True):
+    """The integrations wheel and the big "Run your practice with Arrow" link that end /platform."""
+    return (wheel(dialog) + f'<section class="po-end"><a href="/demo" class="po-endl"><span>Run your practice</span><i aria-hidden="true">{ARW}</i><span>with Arrow</span></a></section>'
+            '<script>(function(){var e=document.querySelector(".po-end");if(!e)return;if(!("IntersectionObserver"in window)){e.classList.add("in");return}var o=new IntersectionObserver(function(x){x.forEach(function(i){if(i.isIntersecting){e.classList.add("in");o.disconnect()}})},{threshold:.6});o.observe(e)})();</script>')
+
+# Dec 20 (Yaniv: "put this before every q&a on all pages"): every other page with a questions section gets the same
+# wheel and closing link just above its questions, in a full-width band (build.page adds it, with platform.css).
+def closer(dialog=True):
+    return f'<div class="po po-close">{closer_inner(dialog)}</div>'
+
+# Dec 20 (Yaniv: "the first dashboard of the product page should be the patient home dashboard with the scribe and their
+# name at the top"): the hero shows Renata Rossi's visit with the scribe recording, instead of the owner's dashboard.
 def body():
     rows = "".join(
         f'<article class="po-row{" po-flip" if i % 2 else ""}"><div class="po-card">{vis()}</div>'
@@ -96,13 +125,11 @@ def body():
 <h1 class="po-h1">Built for the real work of running a practice</h1>
 <p class="po-sub">Arrow is one system for the chart, billing, phones, patient messages and the books, with AI handling the admin around each visit.</p>
 {go("Book a demo", "/demo")}</section>
-<div class="po-panel"><div class="po-pin">{desk("owner", "(max-width: 739px) 92vw, (max-width: 1200px) 86vw, 1120px", "the owner's dashboard, with today's visits, collections, open claims and calls for the practice", eager=True)}</div></div>
+<div class="po-panel"><div class="po-pin">{desk("rec_hl", "(max-width: 739px) 92vw, (max-width: 1200px) 86vw, 1120px", "Renata Rossi's visit, with her name, allergies and insurance at the top and the AI scribe recording and writing the visit note", eager=True)}</div></div>
 <section class="po-os"><h2 class="po-h2">The operating system for medical practices</h2>{rows}</section>
 <section class="po-sec"><div class="po-si"><div><h2>Security built for patient data</h2>
 <p>Arrow is HIPAA compliant, and we sign a Business Associate Agreement with every practice. Each workspace has encrypted hosting, role-based access, an audit log and two-step sign-in.</p>
 {go("How we protect patient data", "/security", "po-inv")}</div><ul>{sec}</ul></div></section>
 <section class="po-ai"><h2 class="po-h2">AI built around how your practice works</h2><ul>{ai}</ul></section>
-{wheel()}
-<section class="po-end"><a href="/demo" class="po-endl"><span>Run your practice</span><i aria-hidden="true">{ARW}</i><span>with Arrow</span></a></section>
-</div>
-<script>(function(){{var e=document.querySelector(".po-end");if(!e)return;if(!("IntersectionObserver"in window)){{e.classList.add("in");return}}var o=new IntersectionObserver(function(x){{x.forEach(function(i){{if(i.isIntersecting){{e.classList.add("in");o.disconnect()}}}})}},{{threshold:.6}});o.observe(e)}})();</script>'''
+{closer_inner()}
+</div>'''
