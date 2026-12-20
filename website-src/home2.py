@@ -56,14 +56,18 @@ LAYERS = [
 
 
 def layers():
-    rows = "".join(f'''<li class="h2-ly">
-<div class="h2-lt"><h3><b>{E(k)}</b><span>{E(name)}</span></h3><p>{E(p)}</p><a class="h2-more" href="{u}">See the {E(k)}{ARROW}</a></div>
-<div class="h2-lp">{land(ph, "(max-width: 900px) 100vw, 760px")}<div class="h2-win h2-win-s">{screen_img(scr, "web", "(max-width: 900px) 90vw, 700px")}</div></div>
-</li>''' for k, name, u, scr, ph, p in LAYERS)
-    return f'''<section class="h2-sec h2-layers" aria-labelledby="h2-lh"><div class="h2-w">
-<div class="h2-head"><h2 id="h2-lh">One platform does the work of three systems.</h2>
-<p>Arrow is your EMR, your revenue cycle and your patient CRM, built on one record. A visit goes from the first phone call to the signed note to the paid claim without anyone copying it from one system into another.</p></div>
-<ol class="h2-lys">{rows}</ol></div></section>'''
+    """Dec 20, Yaniv ("go back to this three layered stack", ona.health's "One stack, three layers" as the reference):
+    the heading and the three layers sit on the left as a list, one open at a time, and the open layer's app window
+    sits on its photo on the right. home.js ([data-lys]) moves to the next layer every few seconds until someone picks
+    one, and not at all with reduced motion. Without script the first layer stays open and the others still open on tap."""
+    items = "".join(f'''<li class="ly-i{" on" if i == 0 else ""}"><h3><button type="button" class="ly-b" id="ly-b{i}" aria-expanded="{"true" if i == 0 else "false"}" aria-controls="ly-p{i}" data-i="{i}"><b>{E(k)}</b><span>{E(name)}</span></button></h3>
+<div class="ly-d" id="ly-p{i}" role="region" aria-labelledby="ly-b{i}"{"" if i == 0 else " hidden"}><p>{E(p)}</p><a class="h2-more" href="{u}">See the {E(k)}{ARROW}</a></div></li>''' for i, (k, name, u, scr, ph, p) in enumerate(LAYERS))
+    shots = "".join(f'''<div class="ly-s{" on" if i == 0 else ""}" data-i="{i}"{"" if i == 0 else " aria-hidden=\"true\""}>{land(ph, "(max-width: 900px) 100vw, 900px")}<div class="h2-win ly-win">{screen_img(scr, "web", "(max-width: 900px) 92vw, 860px")}</div></div>''' for i, (k, name, u, scr, ph, p) in enumerate(LAYERS))
+    return f'''<section class="h2-sec ly" aria-labelledby="h2-lh" data-lys><div class="ly-g">
+<div class="ly-l"><h2 id="h2-lh">Arrow is built <span>in three layers.</span></h2>
+<p class="ly-lede">Arrow is your EMR, your revenue cycle and your patient CRM, built on one record. A visit goes from the first phone call to the signed note to the paid claim without anyone copying it from one system into another.</p>
+<ol class="ly-list">{items}</ol></div>
+<div class="ly-r">{shots}</div></div></section>'''
 
 
 def rows_list(groups, cls=""):
