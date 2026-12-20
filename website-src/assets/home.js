@@ -23,23 +23,44 @@
 /* Dec 20: the three layers (home2.layers). Tap a layer to open it; otherwise the next one opens every few seconds while the
    section is on screen. Auto-advance stops for good once someone picks a layer, and never runs with reduced motion. */
 (function(){
+  /* Dec 20 (later), Yaniv: "it should also work with scroll". The scroll position now picks the layer.
+     pin: on screens tall enough to hold the whole section, it pins under the menu and the three layers take turns
+     as you scroll through it. stack: elsewhere every layer stays open in the list and the app image sticks under
+     the menu while the layers scroll past it. Clicking or tapping a layer scrolls to it. */
   var s=document.querySelector('[data-lys]'); if(!s) return;
-  var items=[].slice.call(s.querySelectorAll('.ly-i')), shots=[].slice.call(s.querySelectorAll('.ly-s')), cur=0, timer=null, T=7000, seen=false, stopped=false;
+  var items=[].slice.call(s.querySelectorAll('.ly-i')), shots=[].slice.call(s.querySelectorAll('.ly-s')), r=s.querySelector('.ly-r'), n=items.length, cur=-1, mode='', raf=0;
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function navH(){var nv=document.querySelector('.nav');if(!nv)return 0;var b=nv.getBoundingClientRect();return b.top<=1&&b.bottom>0?Math.round(b.bottom):0;}
   function show(i){
-    cur=i;
-    items.forEach(function(li,k){var on=k===i,b=li.querySelector('.ly-b'),d=li.querySelector('.ly-d');li.classList.toggle('on',on);b.setAttribute('aria-expanded',on?'true':'false');d.hidden=!on;
-      if(on){li.style.animation='none';void li.offsetWidth;li.style.animation='';}});
+    if(i===cur)return; cur=i;
+    items.forEach(function(li,k){var on=k===i,b=li.querySelector('.ly-b'),d=li.querySelector('.ly-d');li.classList.toggle('on',on);
+      if(mode==='stack'){b.setAttribute('aria-expanded','true');d.hidden=false;}else{b.setAttribute('aria-expanded',on?'true':'false');d.hidden=!on;}});
     shots.forEach(function(el,k){el.classList.toggle('on',k===i);if(k===i)el.removeAttribute('aria-hidden');else el.setAttribute('aria-hidden','true');});
   }
-  function stop(){stopped=true;s.removeAttribute('data-auto');clearInterval(timer);timer=null;}
-  function tick(){show((cur+1)%items.length);}
-  function run(){if(stopped||timer||!seen)return;s.setAttribute('data-auto','');s.style.setProperty('--ly-t',T+'ms');show(cur);timer=setInterval(tick,T);}
-  function pause(){clearInterval(timer);timer=null;s.removeAttribute('data-auto');}
-  items.forEach(function(li,k){li.querySelector('.ly-b').addEventListener('click',function(){stop();show(k);});});
-  s.addEventListener('focusin',function(e){if(e.target.closest('.ly-b'))stop();});
-  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if(reduce||!('IntersectionObserver' in window))return;
-  new IntersectionObserver(function(es){es.forEach(function(e){seen=e.isIntersecting;if(seen)run();else pause();});},{threshold:.35}).observe(s);
+  function setMode(){
+    var top=navH()||64; s.style.setProperty('--ly-top',top+'px');
+    var m=(innerWidth>900&&innerHeight>=720)?'pin':'stack';
+    if(m!==mode){mode=m;s.setAttribute('data-mode',m);var c=cur<0?0:cur;cur=-1;show(c);}
+  }
+  function run(){return s.offsetHeight-innerHeight;}
+  function update(){
+    raf=0; var rc=s.getBoundingClientRect();
+    if(mode==='pin'){var p=Math.min(1,Math.max(0,-rc.top/Math.max(1,run())));var f=p*n,i=Math.min(n-1,Math.floor(f));
+      s.style.setProperty('--ly-p',Math.min(1,f-i).toFixed(3));show(i);return;}
+    var line=r.getBoundingClientRect().bottom+(innerHeight-r.getBoundingClientRect().bottom)*.35, i=0;
+    items.forEach(function(li,k){if(li.getBoundingClientRect().top<=line)i=k;});show(i);
+  }
+  function onScroll(){if(!raf)raf=requestAnimationFrame(update);}
+  function go(k){
+    var y;
+    if(mode==='pin'){y=scrollY+s.getBoundingClientRect().top+(k+.5)/n*run();}
+    else{y=scrollY+items[k].getBoundingClientRect().top-r.getBoundingClientRect().bottom-8;if(k===0)y=Math.min(y,scrollY+s.getBoundingClientRect().top);}
+    scrollTo({top:Math.max(0,y),behavior:reduce?'auto':'smooth'});show(k);
+  }
+  items.forEach(function(li,k){li.querySelector('.ly-b').addEventListener('click',function(){go(k);});});
+  setMode();update();
+  addEventListener('scroll',onScroll,{passive:true});
+  addEventListener('resize',function(){setMode();onScroll();});
 })();
 
 /* Dec 20: feature tabs (home2.tabs). Click or tap a feature; arrow keys move between them, as tabs do. */
