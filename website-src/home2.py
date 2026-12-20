@@ -63,8 +63,8 @@ def layers():
     items = "".join(f'''<li class="ly-i{" on" if i == 0 else ""}"><h3><button type="button" class="ly-b" id="ly-b{i}" aria-expanded="{"true" if i == 0 else "false"}" aria-controls="ly-p{i}" data-i="{i}"><b>{E(k)}</b><span>{E(name)}</span></button></h3>
 <div class="ly-d" id="ly-p{i}" role="region" aria-labelledby="ly-b{i}"{"" if i == 0 else " hidden"}><p>{E(p)}</p><a class="h2-more" href="{u}">See the {E(k)}{ARROW}</a></div></li>''' for i, (k, name, u, scr, ph, p) in enumerate(LAYERS))
     shots = "".join(f'''<div class="ly-s{" on" if i == 0 else ""}" data-i="{i}"{"" if i == 0 else " aria-hidden=\"true\""}>{land(ph, "(max-width: 900px) 100vw, 900px")}<div class="h2-win ly-win">{screen_img(scr, "web", "(max-width: 900px) 92vw, 860px")}</div></div>''' for i, (k, name, u, scr, ph, p) in enumerate(LAYERS))
-    return f'''<section class="h2-sec ly" aria-labelledby="h2-lh" data-lys><div class="ly-g">
-<div class="ly-l"><h2 id="h2-lh">Arrow is built <span>in three layers.</span></h2>
+    return f'''<section class="h2-sec ly" aria-labelledby="ly-h" data-lys><div class="ly-g">
+<div class="ly-l"><h2 id="ly-h">Arrow is built <span>in three layers.</span></h2>
 <p class="ly-lede">Arrow is your EMR, your revenue cycle and your patient CRM, built on one record. A visit goes from the first phone call to the signed note to the paid claim without anyone copying it from one system into another.</p>
 <ol class="ly-list">{items}</ol></div>
 <div class="ly-r">{shots}</div></div></section>'''
@@ -108,3 +108,54 @@ def practices_list(n_spec):
 <p>Each specialty starts with its own templates, codes and visit types, so you don't build them from scratch.</p></div>
 {rows_list(groups)}
 <p class="h2-all"><a href="/specialties">See all {n_spec} specialties{ARROW}</a></p></div></section>'''
+
+
+# Dec 20, Yaniv ("then I want this section after the 3", ona.health's "Everything you need to grow your practice"):
+# a list of features on the left; the picked one shows its heading, a short paragraph and its real app screen on the
+# right. Text comes from features.GROUPS and features.MENU, so it stays true to what's in the app.
+# (feature id in features.GROUPS, heading, screen, photo)
+TABS = [
+    ("scribe", "The note is drafted while you talk with the patient", "visit", "bloom"),
+    ("chart", "One chart with the whole patient on it", "patient", "clouds"),
+    ("ai-receptionist", "An AI receptionist that answers every call", "calls", "meadow"),
+    ("inbox", "Calls, texts and email in one thread per patient", "inbox", "ridge"),
+    ("scheduling", "Online booking that only offers open slots", "schedule", "bluff"),
+    ("e-prescribing", "Prescriptions and refills from the note", "pharmacy", "bloom"),
+    ("video-visits", "Video visits with the chart beside the call", "video", "clouds"),
+    ("payments", "Copays, cards on file and payment links", "members", "meadow"),
+    ("claims", "Claims built from the signed note", "rcm", "ridge"),
+]
+TAB_EXTRA = {"e-prescribing": " Sending through the Surescripts network is coming soon."}
+
+
+def tabs():
+    import features as F
+    by = {fid: (name, desc, icon) for g in F.GROUPS for fid, name, desc, icon, _u in g[5]}
+    btns, panes = "", ""
+    for i, (fid, h, scr, ph) in enumerate(TABS):
+        name, desc, icon = by[fid]
+        on = i == 0
+        btns += (f'<li><button type="button" role="tab" class="ftb-t{" on" if on else ""}" id="ftb-t{i}" aria-selected="{"true" if on else "false"}" '
+                 f'aria-controls="ftb-p{i}" tabindex="{0 if on else -1}">{F._svg(icon, 20)}<span><b>{E(name)}</b><small>{E(F.MENU[fid])}</small></span></button></li>')
+        panes += (f'<div class="ftb-p" role="tabpanel" id="ftb-p{i}" aria-labelledby="ftb-t{i}"{"" if on else " hidden"}>'
+                  f'<h3>{E(h)}</h3><p>{E(desc + TAB_EXTRA.get(fid, ""))}</p>'
+                  f'<div class="ftb-shot">{land(ph, "(max-width: 900px) 100vw, 860px")}<div class="h2-win ftb-win">{screen_img(scr, "web", "(max-width: 900px) 92vw, 800px")}</div></div></div>')
+    return f'''<section class="h2-sec ftb" aria-labelledby="ftb-h" data-ftb><div class="h2-w">
+<h2 id="ftb-h" class="ftb-h">Everything you need <span>to run your practice.</span></h2>
+<div class="ftb-g"><ul class="ftb-l" role="tablist" aria-label="Arrow features">{btns}</ul><div class="ftb-r">{panes}</div></div></div></section>'''
+
+
+def full_list():
+    """Dec 20, Yaniv ("I like the full list", ona.health's "The full platform"): every feature in features.GROUPS,
+    by where it sits in the practice's day, in two columns. Each row links to its place on /features."""
+    import features as F
+    def col(g):
+        gid, gname, _lead, _a, _b, items = g
+        rows = "".join(f'<li><a href="/features#{fid}">{F._svg(icon, 19)}<b>{E(name)}</b><span>{E(F.MENU.get(fid, ""))}</span>{OUT}</a></li>' for fid, name, _d, icon, _u in items)
+        return f'<div class="fl-g"><p class="fl-gh"><span>{E(gname)}</span><span>{len(items):02d}</span></p><ul>{rows}</ul></div>'
+    groups = F.GROUPS
+    left = "".join(col(g) for g in groups[0::2]); right = "".join(col(g) for g in groups[1::2])
+    return f'''<section class="h2-sec fl" aria-labelledby="fl-h"><div class="h2-w">
+<div class="fl-head"><div><p class="h2-kick">The full platform</p><h2 id="fl-h">All {F.COUNT} features run in one app, with one login.</h2></div>
+<a class="h2-b h2-go1 fl-cta" href="/demo">Book a demo{ARROW}</a></div>
+<div class="fl-cols"><div>{left}</div><div>{right}</div></div></div></section>'''
