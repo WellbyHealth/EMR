@@ -2087,3 +2087,37 @@ pre.edi { max-height: 180px; overflow: auto; font-size: 12px; background: var(--
 }
 /* Dec 20: patient names and payer names stay on one line in the Revenue table. */
 .rcm-q .t td:nth-child(2), .rcm-q .t td:nth-child(3) { white-space: nowrap }
+/* Dec 20 (Yaniv: "demo is overstimulating"): the calm Inbox. Two-line rows, one segmented control, view options
+   behind one button, a plain facts list beside the conversation, and red kept for urgent and overdue only. */
+.inbox-top { padding-bottom: 12px }
+.thr { padding: 12px 18px }
+.thr .n { display: inline-flex; align-items: center; gap: 6px }
+.thr .s { margin-top: 3px; color: var(--mute) }
+.thr .s .ico { vertical-align: -1px; opacity: .7 }
+.thr.unread .s { color: var(--ink2) }
+.thr .urg-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--bad); flex: none }
+.thr.urgent, .thr.urgent.on { box-shadow: none }
+.thr.on, .thr.urgent.on { box-shadow: inset 2px 0 0 var(--act) }
+.thr .late { color: var(--bad) }
+.list-filters { padding: 14px 16px 12px }
+.view-menu { position: relative }
+.view-menu summary { list-style: none; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 10px; color: var(--mute); cursor: pointer }
+.view-menu summary::-webkit-details-marker { display: none }
+.view-menu summary:hover, .view-menu[open] summary { background: var(--paper2, rgba(0,0,0,.05)); color: var(--ink) }
+.view-pop { position: absolute; right: 0; top: 42px; z-index: 5; width: 240px; padding: 14px; background: var(--white, #fff); border-radius: 14px; box-shadow: 0 0 0 1px var(--line), 0 12px 32px rgba(14,26,47,.14) }
+.view-pop label { display: grid; gap: 4px }
+.conv-head { padding: 14px 22px; background: transparent }
+.assign-q { border: 0; background: none; color: inherit; font: inherit; padding: 0 2px; cursor: pointer; text-decoration: underline dotted; text-underline-offset: 3px }
+.triage { background: var(--paper2, #F5F4F2); color: var(--ink2) }
+.triage .ico { color: var(--bad) }
+.ctx dl.facts { display: grid; grid-template-columns: auto 1fr; gap: 10px 16px; margin: 0 }
+.ctx dl.facts dt { color: var(--mute) }
+.ctx dl.facts dd { margin: 0; text-align: right }
+.ctx ul.plain { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; color: var(--ink2) }
+.composer .tpl-pick { border: 0; background-color: transparent; color: var(--mute); max-width: 180px; padding-left: 4px }
+.composer .tpl-pick:hover { color: var(--ink) }
+.assign-q { appearance: none; -webkit-appearance: none; background-image: none; width: auto }
+.view-menu summary { width: auto; height: 36px; padding: 0 10px; display: inline-flex; gap: 4px; align-items: center; font-size: var(--fs-base) }
+.ctx dl.facts { margin-top: 16px }
+.list-filters .seg { flex: 0 1 auto; min-width: 0; overflow: visible }
+.list-filters .seg button { padding-left: 10px; padding-right: 10px }
