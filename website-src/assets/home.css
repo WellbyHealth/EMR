@@ -566,3 +566,6 @@ body.home.over-hero .hdr.scrolled:not(.mopen)::after{display:none}
   .ftb-win{height:auto;border-radius:10px;overflow:hidden;box-shadow:0 18px 40px -18px rgba(14,26,47,.35)}
   .ftb-win img{height:auto;object-fit:contain}
 }
+/* Dec 20 (Yaniv picked #1B2E52): the header Book a demo on the home page uses the button navy once it turns solid */
+body.home .hdr .btn-cta{background:#1B2E52!important;border-color:#1B2E52!important}
+body.home .hdr .btn-cta:hover{background:#243A63!important;border-color:#243A63!important}

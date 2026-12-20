@@ -6592,3 +6592,16 @@ html.vha .vh-p{display:block}
   .hdr .mega.nv .nv-c{align-items:stretch!important;text-align:left!important}
   .hdr .mega.nv .nv-a .nv-x b{margin:0!important}
 }
+/* Dec 20 (Yaniv: "add specialty search"): the search box sits above the nine practice types on desktop, and
+   matches show in the same three-column layout with a search icon tile. */
+@media (min-width:740px){
+  .hdr .nv-sol .nv-s{display:flex!important;max-width:420px;margin:0 0 16px}
+  .hdr .nv-sol .nv-9.nv-r:not([hidden]){display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 32px;margin:0}
+  .hdr .nv-sol .nv-r .nv-t[hidden],.hdr .nv-sol .nv-9[hidden]{display:none!important}
+  .hdr .nv-sol .nv-r .nv-i svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}
+  .hdr .nv-sol .nv-r .nv-t.on{background:#F5F4F2!important}
+  .hdr .nv-sol .nv-0:not([hidden]){display:block!important;margin:8px 0;font:400 14px/20px var(--sys);color:rgba(14,26,47,.6)}
+}
+/* Dec 20: the floating phone Book a demo pill uses the button navy #1B2E52 too */
+@media (max-width:739px){html body .mcta .btn{background:rgba(27,46,82,.94)!important}html body .mcta .btn:hover{background:#243A63!important}}
+@media (max-width:739px) and (prefers-reduced-transparency:reduce){html body .mcta .btn{background:#1B2E52!important}}
