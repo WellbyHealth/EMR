@@ -144,10 +144,17 @@ function Claims() {
         <Kpi label="Clean claim rate" value={`${clean}%`} delta={denials.length === 1 ? "1 denial, fix ready" : denials.length ? `${denials.length} denials, each with a fix` : "No denials"} up={clean > 90} trend={trendTo("ccr", clean, 2, 8, 0, 0.9).map((v) => Math.min(100, v))} trendTone="ok" />
       </div>
       <div className="row sb wrap" style={{ marginBottom: 10 }}>
+        <div className="row" style={{ gap: 8 }}>
         <div className="seg wrapping" aria-label="Show claims">
-          {([["work", "Needs work"], ["dx", "Diagnosis"], ["denied", "Denied"], ["prior-auth", "Prior auth"], ["eligibility", "Eligibility"], ["ready", "Ready"], ["submitted", "Submitted"], ["paid", "Paid"], ["all", "All"]] as const).map(([k, l]) => (
+          {([["work", "Needs work"], ["ready", "Ready"], ["submitted", "Submitted"], ["paid", "Paid"], ["all", "All"]] as const).map(([k, l]) => (
             <button key={k} className={filter === k ? "on" : ""} aria-pressed={filter === k} onClick={() => { setFilter(k); setView("queue"); }}>{l}</button>
           ))}
+        </div>
+        {/* Dec 20 (calm plan): the narrower work queues sit in one quiet menu instead of four more tabs. */}
+        <select className="more-pick" aria-label="More filters" value={["dx", "denied", "prior-auth", "eligibility"].includes(filter) ? filter : ""} onChange={(e) => { if (e.target.value) { setFilter(e.target.value as typeof filter); setView("queue"); } }}>
+          <option value="">More filters</option>
+          <option value="dx">Diagnosis</option><option value="denied">Denied</option><option value="prior-auth">Prior auth</option><option value="eligibility">Eligibility</option>
+        </select>
         </div>
         <div className="seg" aria-label="Layout">
           <button className={view === "queue" ? "on" : ""} aria-pressed={view === "queue"} onClick={() => setView("queue")}>Table</button>

@@ -98,7 +98,7 @@ export function Kpi({ label, value, delta, up, tone, icon, trend, bars, trendTon
   return (
     <div className={`card kpi ${trend ? "has-trend" : ""}`}>
       <span className="l row" style={{ gap: 8 }}>{tone && <span className={`tico t-${tone}`} aria-hidden="true"><Icon name={icon ?? "dollar"} size={14} /></span>}{label}</span>
-      {trend && trend.length > 1 ? <span className="kpi-vr"><span className="v">{value}</span>{bars ? <SparkBars pts={trend} w={88} h={30} tone={trendTone} /> : <Sparkline pts={trend} w={92} h={30} tone={trendTone} />}</span> : <span className="v">{value}</span>}
+      {trend && trend.length > 1 ? <span className="kpi-vr"><span className="v">{value}</span>{bars ? <SparkBars pts={trend} w={88} h={30} tone={trendTone} /> : <Sparkline pts={trend} w={92} h={30} tone={trendTone === "bad" ? "bad" : "mute"} />}</span> : <span className="v">{value}</span>}
       {delta && <span className={`d ${up === undefined ? "muted" : up ? "up" : "down"}`}>{delta}</span>}
     </div>
   );

@@ -2129,3 +2129,12 @@ pre.edi { max-height: 180px; overflow: auto; font-size: 12px; background: var(--
 .stage-row > div { display: grid; gap: 2px }
 .stage-row dt { font-size: var(--fs-xs); color: var(--mute) }
 .stage-row dd { margin: 0; font-size: 22px; font-weight: 600; font-variant-numeric: tabular-nums }
+/* Dec 20 (calm plan): Revenue. Status is a word, not a pill; the denial reason reads in ink; KPI trends are grey. */
+.rcm-q .t .pill { background: none; box-shadow: none; padding: 0; color: var(--ink2); font-weight: 500 }
+.rcm-q .t .pill.bad { color: var(--bad) }
+.rcm-q .t td .down { color: var(--ink); font-weight: 600; display: block }
+.more-pick { border: 0; background-color: transparent; color: var(--mute); font: inherit; min-height: 36px; padding: 0 22px 0 8px; cursor: pointer }
+.more-pick:hover { color: var(--ink) }
+/* Dec 20 (calm plan): Cases. An open OR block is a short grey line, not a repeated illustration. */
+.or-open .or-open-art { display: none }
+.or-open { padding: 16px 0 }
