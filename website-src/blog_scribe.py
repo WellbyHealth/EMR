@@ -3,7 +3,7 @@ Same shape as blog.POSTS. Opens with a short answer and ends with an FAQ block (
 Yaniv, Dec 17: Arrow's scribe does what other AI scribes do and also uses live payer data. Keep product claims to what the
 surgery site says is live (surgery-src/homepage.py SCRIBE_STEPS, surgery-src/tour.py): the scribe reads the patient's plan and
 the auth, checks the note, texts the clinician a question, and the claim is built from the signed note. Claims are built and
-checked in Arrow today, and the clearinghouse connection that submits them is coming soon. No competitor is named, and no
+checked in Arrow today, and they go to payers through Stedi's clearinghouse. No competitor is named, and no
 stats or customer quotes. CPT descriptors: 29880 is medial AND lateral meniscectomy, 29881 is medial OR lateral."""
 
 POSTS = [
@@ -55,7 +55,7 @@ body="""
 <p>Without that question, the gap usually turns up weeks later, as a coder query, a denial or an underpaid claim.</p>
 
 <h2>Why it helps that Arrow is also the biller</h2>
-<p>Arrow does the billing for your practice or surgery center, in place of an outside billing company. That means the payer rules the scribe checks are the same rules the claim is checked against, and the note, the auth and the claim sit on one patient record instead of three systems. Arrow codes from the signed note, and nothing is billed that the note doesn't support. Claims are built and checked in Arrow today, and the clearinghouse connection that submits them is coming soon.</p>
+<p>Arrow does the billing for your practice or surgery center, in place of an outside billing company. That means the payer rules the scribe checks are the same rules the claim is checked against, and the note, the auth and the claim sit on one patient record instead of three systems. Arrow codes from the signed note, and nothing is billed that the note doesn't support. Claims are built and checked in Arrow today, and they go to payers through Stedi's clearinghouse.</p>
 
 <h2>What stays with the clinician</h2>
 <ul>
@@ -79,7 +79,7 @@ body="""
 <div class="faq">
 <details><summary>What is a payer-aware AI scribe?</summary><p>It is an AI scribe that checks the draft note against the patient's insurance plan while it writes: the prior authorization on file, the documentation the payer's medical policy asks for, and the codes the plan covers. When the note leaves out something the claim depends on, it asks the clinician before the note is signed.</p></details>
 <details><summary>Does the clinician have to use a new app to answer the scribe's questions?</summary><p>No. In Arrow, each question arrives as a text on the clinician's phone, and the answer goes into the note for them to review and sign.</p></details>
-<details><summary>Is the payer-aware scribe available now?</summary><p>Yes, it is live in Arrow. Claims are built and checked in Arrow today, and the clearinghouse connection that submits them is coming soon.</p></details>
+<details><summary>Is the payer-aware scribe available now?</summary><p>Yes, it is live in Arrow. Claims are built and checked in Arrow today, and they go to payers through Stedi's clearinghouse.</p></details>
 <details><summary>What is the difference between CPT 29880 and 29881?</summary><p>Both are knee arthroscopy codes for meniscectomy. 29881 is used when the medial or the lateral meniscus is treated, and 29880 when both are. The op note needs to say which, or the code can't be supported.</p></details>
 </div>
 """),

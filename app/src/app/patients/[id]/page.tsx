@@ -11,7 +11,7 @@ import { Avatar, AiChip, CHANNEL_ICON, ChannelPill, EmptyState, StatusPill, chan
 import { isToday } from "@/lib/format";
 import { Icon } from "@/components/Icon";
 import { HlText, TH, TIco } from "@/components/Tone";
-import { AllergyRail, DirectiveChips, DirectivesCard, MedRail, PreventionRail, ProblemRail } from "@/components/ChartData";
+import { AllergyRail, CodeStatusFact, DirectivesCard, MedRail, PreventionRail, ProblemRail } from "@/components/ChartData";
 import { NoteMeta } from "@/components/NoteMeta";
 import { PatientCare, PatientImaging, PatientLabs, PatientReferrals } from "@/components/PatientCare";
 import { ChartOverview } from "@/components/ChartOverview";
@@ -155,24 +155,20 @@ export default function PatientPage({ params }: { params: Promise<{ id: string }
           <Avatar name={p.name} patient={p} size="lg" />
           <div className="pt-who">
             <h1>{p.name}</h1>
-            <div className="pt-demo">{p.pet ? `${p.pet.species} · ${p.pet.breed} · ${p.age}y · ${p.pet.weightLb} lb · Owner ${p.pet.owner}` : `${p.age}${p.sex} · ${p.phone}`}</div>
-          </div>
-          <div className="pt-chips">
-            {p.allergies.length > 0
-              ? <span className="pill bad" role="note"><Icon name="alert" size={12} /> Allergies: {p.allergies.join(", ")}</span>
-              : <span className="small muted">No known allergies</span>}
-            <DirectiveChips p={p} />
-            <span className="small muted pt-plan">{p.membership ?? <PayerMark payer={p.payer} size={12} />}</span>
-            {p.tags.map((t) => <span key={t} className="pill notec"><Icon name="tag" size={12} /> {t}</span>)}
-            {!p.consentMarketing && <span className="pill warn"><Icon name="send" size={12} /> No marketing consent</span>}
-            {p.consentMarketing && !!p.optOuts?.length && <span className="pill warn"><Icon name="send" size={12} /> Opted out of {p.optOuts.map((c) => (c === "sms" ? "texts" : c)).join(" and ")}</span>}
+            <div className="pt-demo">{p.pet ? `${p.pet.species} · ${p.pet.breed} · ${p.age}y · ${p.pet.weightLb} lb · Owner ${p.pet.owner}` : `${p.age} · ${p.sex === "F" ? "Female" : p.sex === "M" ? "Male" : p.sex} · ${p.phone}`}</div>
           </div>
         </div>
+        {/* Dec 20 (Yaniv: "simple overview of the patient … not everything centered and crisp"): one quiet row of facts
+            in the same type and colour, instead of coloured pills. Allergies stay first so they are read first. */}
         <dl className="pt-facts">
+          <div><dt>Allergies</dt><dd className={p.allergies.length ? "alert" : undefined}>{p.allergies.length ? p.allergies.join(", ") : "None known"}</dd></div>
+          <CodeStatusFact p={p} />
+          <div><dt>{p.membership ? "Plan" : "Insurance"}</dt><dd>{p.membership ?? p.payer}</dd></div>
           <div><dt>Next visit</dt><dd>{upcoming[0] ? `${date(upcoming[0].start, { weekday: "short", month: "short", day: "numeric" })}, ${time(upcoming[0].start)}` : "Not booked"}</dd></div>
           <div><dt>Last visit</dt><dd>{p.lastVisit ? ago(p.lastVisit) : "New"}</dd></div>
-          <div><dt>Balance</dt><dd className={p.balance > 0 ? "due" : undefined}>{money(p.balance, true)}{p.balance > 0 && <> <button className="linkish" onClick={textToPay}>Text-to-pay</button> · <button className="linkish" onClick={collect}>Charge card</button></>}</dd></div>
-          {p.memberId && <div><dt>Member ID</dt><dd className="mono">{p.memberId}</dd></div>}
+          <div><dt>Balance</dt><dd>{money(p.balance, true)}{p.balance > 0 && <span className="pt-bal-acts"><button className="linkish" onClick={textToPay}>Text-to-pay</button> · <button className="linkish" onClick={collect}>Charge card</button></span>}</dd></div>
+          {!p.consentMarketing && <div><dt>Marketing</dt><dd>No consent</dd></div>}
+          {p.consentMarketing && !!p.optOuts?.length && <div><dt>Marketing</dt><dd>Opted out of {p.optOuts.map((c) => (c === "sms" ? "texts" : c)).join(" and ")}</dd></div>}
         </dl>
         <div className="pt-act">
           {todayVisit && <Link className="btn cta" href={`/visit/${todayVisit.id}`}><Icon name="mic" /> Start visit, {time(todayVisit.start)}</Link>}

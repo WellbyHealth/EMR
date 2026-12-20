@@ -283,7 +283,7 @@ OPEN_ROWS = [("Ambient AI scribe", "Part of the chart", "spark", "c-blue", "on")
              ("Patient portal and payments", "Messages, forms, card on file", "person", "c-blue", "on"),
              ("Telehealth video", "From the schedule", "cal", "c-blue", "on"),
              ("Quest and Labcorp", "Lab orders and results", "flask", "c-ink", "planned"),
-             ("Clearinghouse", "Claims, eligibility, remittances", "shield", "c-ink", "planned"),
+             ("Clearinghouse", "Claims, eligibility, remittances through Stedi", "shield", "c-ink", "live"),
              ("QuickBooks and Xero", "Journal entries", "bank", "c-ink", "planned"),
              ("Booking API for AI assistants", "Patients’ own assistants book a visit", "send", "c-blue", "api")]
 

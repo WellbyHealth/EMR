@@ -24,7 +24,7 @@ const shots = {
   // Dec 20 (Yaniv: "this needs to be the simple overview of the patient, name as the header, below age, etc. and then vitals"):
   // the home page's EMR layer. The same patient's chart with the suggestion and summary cards set aside, so the header,
   // vitals, diagnoses and medications read first.
-  overview:['/', async p => { await openVisit(p); await p.getByText(/'s chart/).first().click(); await p.waitForURL(/patients/); await p.waitForTimeout(1500); await p.evaluate(() => { document.querySelectorAll('.ov-sugg, #ov-summary').forEach(e => e.style.display = 'none'); window.scrollTo(0, 0); }); await p.waitForTimeout(400); }],
+  overview:['/patients/pt5', async p => { await p.waitForTimeout(1500); await p.evaluate(() => { document.querySelectorAll('.ov-sugg, #ov-summary').forEach(e => e.style.display = 'none'); window.scrollTo(0, 0); }); await p.waitForTimeout(400); }],
   surgery:['/surgery?specialty=surgery-center', async p => { await p.waitForTimeout(1200); }],
   portal:['/portal', async p => { await p.waitForTimeout(600); }],
   intake:['/portal', async p => { const b = p.getByRole('button',{name:'Complete intake'}).first(); if (await b.count()) { await b.click(); await p.waitForTimeout(900); const t = p.locator('textarea').first(); if (await t.count()) await t.fill('Refill on metformin, and my feet have been tingling at night.'); const c = p.getByRole('checkbox').last(); if (await c.count()) await c.check(); await p.waitForTimeout(300); } }],

@@ -333,6 +333,8 @@ export function generate(specialty: SpecialtyId): PracticeData {
     hero.problems = cfg.diagnoses.filter((d) => HERO[specialty].test(d.label)).slice(0, 3);
     hero.meds = medsFor(hero.problems, cfg.meds, () => 0.9);
     if (specialty === "surgery-center") hero.meds = ["Meloxicam 15 mg daily (stopped 7 days before surgery)", ...hero.meds.filter((m) => !/meloxicam/i.test(m))];
+    // Dec 20 (Yaniv: "put her on Cigna"): the hero at the surgery center is on a commercial plan, so the site shots show Cigna.
+    if (specialty === "surgery-center") { hero.payer = "Cigna Open Access"; hero.memberId = `CIG${hero.memberId.replace(/^\D+/, "") || "416450243"}`; }
     if (specialty === "primary-care") hero.meds = hero.meds.map((m) => (/metformin/i.test(m) ? "Metformin 500 mg BID" : m));
     if (hero.status === "new") { hero.status = "active"; hero.tags = hero.tags.filter((t) => t !== "New"); }
     if (!hero.lastVisit) hero.lastVisit = daysAgo(92);

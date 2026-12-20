@@ -133,7 +133,7 @@ MENU = {
  "payments": "Copays, cards on file, Tap to Pay",
  "memberships": "Monthly plans and prepaid packages",
  "coding": "Codes suggested from the signed note",
- "claims": "Scrubbed before sending, ERAs coming soon",
+ "claims": "Scrubbed, sent through Stedi, ERAs posted",
  "denials": "Sorted by reason, appeals drafted",
  "prior-auth": "Flagged and tracked until sent",
  "superbills": "Receipts for out-of-network patients",

@@ -6,7 +6,7 @@ Rules for this file (false comparative claims are a legal risk, so the site must
   When their pages don't describe something, the cell says "Not listed", never a cross.
 - A cross for a competitor only where their own page shows it (for example, no published price).
 - The Arrow column is Arrow as it is today, from compare.A and the Features page. What isn't connected yet
-  (clearinghouse, Surescripts, labs, video) has its own rows, marked "Not yet", and every page lists where the
+  (labs, video) has its own rows, marked "Not yet", and every page lists where the
   competitor is ahead. No ratings, quotes, logos or customer numbers for Arrow that we can't back up.
 Called from more.build() with build.py's globals. Older /compare URLs redirect here (vercel.json).
 """
@@ -51,7 +51,7 @@ dict(slug="epic", name="Epic", group="medical", checked=CHECKED,
   ahead=["Epic is the most widely used EHR among large health systems, so records move easily between Epic organizations.",
          "Epic AI Charting drafts the note and queues orders, and Art, Penny and Emmie add AI for clinicians, billing and patients.",
          "MyChart, the patient app, with Emmie handling scheduling, bills and payment plans by chat and text.",
-         "Garden Plot bundles partners such as Availity, Change Healthcare and Surescripts for claims and prescribing. Arrow isn't connected to a clearinghouse or Surescripts yet.",
+         "Garden Plot bundles partners such as Availity, Change Healthcare and Surescripts for claims and prescribing. Arrow sends claims through Stedi and prescriptions through DoseSpot.",
          "Deep hospital, lab and specialty content built over decades."],
   sources=[("Epic: Garden Plot launch", "https://epic.com/epic/post/epic-launches-garden-plot-a-shared-environment-where-independent-medical-groups-can-grow"),
            ("Epic: AI Charting rollout", "https://www.epic.com/epic/post/epic-ai-charting-rolls-out-alongside-an-expanding-set-of-built-in-ai-capabilities/")],
@@ -79,14 +79,14 @@ dict(slug="practice-fusion", name="Practice Fusion", group="medical", checked=CH
   lead="Practice Fusion, a Veradigm company, is a cloud EHR for small practices at a published $199 per provider a month on an annual commitment, with e-prescribing and lab connections. Arrow is a newer, AI-first platform with an ambient scribe, an AI receptionist and the business side included.",
   card="A cloud EHR at $199 per provider, from Veradigm.",
   pitch="Practice Fusion is a charting tool. Arrow runs the whole practice, with an AI scribe and an AI receptionist, with the scribe and front desk tools on one record.",
-  them_if=["You want a familiar EHR with live e-prescribing, EPCS and lab connections today.",
+  them_if=["You want a familiar EHR with lab connections today.",
            "You only need charting and prescribing, not the front desk or the back office.",
            "You're happy with an annual commitment."],
   us_if=["You want an ambient AI scribe drafting every note, included in the price.",
          "You want the phone, texts, payments and memberships on the same record as the chart.",
          "You want the phone, payments and the back office on the same record as the chart, with the AI scribe included, and are comfortable with a newer product."],
   ahead=["Practice Fusion has been used by small practices for years. Arrow is newer.",
-         "EPCS is included in the provider license. Arrow isn't on Surescripts yet and has no EPCS.",
+         "EPCS is included in the provider license. Arrow includes EPCS through DoseSpot.",
          "Access to hundreds of lab and imaging centers. Arrow has no lab interfaces yet.",
          "Three signing staff licenses and unlimited non-signing staff come with each provider license.",
          "Billing services and billing software are available now."],
@@ -123,8 +123,8 @@ BY = {c["slug"]: c for c in ALL}
 EDGE = [("scribe", "Ambient AI scribe"), ("phone", "AI receptionist on your phone line"),
         ("inbox", "Calls, texts and voicemail in one inbox per patient"), ("pay", "Patient payments"), ("members", "Memberships and packages"),
         ("dispense", "Supplements sold from the chart"), ("money", "Bills and card spend next to revenue"), ("ask", "Ask questions across the chart and the money"),
-        ("migrate", "Free data migration")]
-GAPS = [("claims", "Live claims through a clearinghouse"), ("erx", "E-prescribing on Surescripts, with EPCS"), ("labs", "Lab interfaces"), ("video", "Video visits")]
+        ("migrate", "Free data migration"), ("claims", "Claims through a clearinghouse"), ("erx", "E-prescribing, with EPCS")]
+GAPS = [("labs", "Lab interfaces"), ("video", "Video visits")]
 
 # Y yes · A costs extra · P partly · N no (only when their own page shows it) · X not yet (Arrow) · missing key = not listed
 ARROW = dict(
@@ -133,7 +133,7 @@ ARROW = dict(
  members=("Y", "Monthly plans and prepaid packages"), dispense=("P", "Protocols, checkout and autoship. Orders simulated until a fulfillment partner is live"),
  money=("Y", "Vendor bills, approvals and card spend. Bank feeds not live yet"), ask=("Y", "Ask Anna, from your own records"),
  migrate=("Y", "Our team moves your charts, patients and balances"),
- claims=("X", "Built in, but not connected to a clearinghouse yet"), erx=("X", "Built in with safety checks. Not on Surescripts yet, no EPCS"),
+ claims=("Y", "Sent through Stedi's clearinghouse"), erx=("Y", "Through DoseSpot, with EPCS"),
  labs=("X", "Quest and Labcorp are planned"), video=("P", "Video room with the chart and scribe beside the call. Live two-way video service not connected yet"))
 
 M = {
@@ -258,7 +258,7 @@ def build(g):
 <div class="vx-ahead"><h3>Where {n} is ahead today</h3><ul>{"".join(f"<li>{E(x)}</li>" for x in c["ahead"])}</ul></div></section>'''
 
         faq = [
-            (f"Is {BRAND} a good {c['name']} alternative?", f"For many independent practices, yes. {BRAND} gives you one record for the chart, the AI scribe, the phone and inbox, payments and the back office. It's live and HIPAA compliant, but a clearinghouse, lab interfaces and the Surescripts network aren't connected yet. If " + c["them_if"][0][0].lower() + c["them_if"][0][1:].rstrip(".") + f", {c['name']} is the safer choice today."),
+            (f"Is {BRAND} a good {c['name']} alternative?", f"For many independent practices, yes. {BRAND} gives you one record for the chart, the AI scribe, the phone and inbox, payments and the back office. It's live and HIPAA compliant, but lab interfaces aren't connected yet. If " + c["them_if"][0][0].lower() + c["them_if"][0][1:].rstrip(".") + f", {c['name']} is the safer choice today."),
             (f"How does {BRAND} pricing compare with {c['name']}?", c["price_q"]),
             (f"Does {BRAND} have an AI receptionist?", "Yes. Anna answers your practice line day and night, books and moves visits on the live calendar, and routes urgent symptoms to a nurse. Calls are filed under the patient with a summary. Anna is an optional add-on billed by usage."),
             (f"Can {BRAND} move my data from {c['name']}?", "Yes, and it's free. Our team exports your patients, charts, documents, balances and appointments, maps them and imports them, then trains each role before go-live. We agree the date with you on a walkthrough."),

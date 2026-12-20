@@ -1,6 +1,6 @@
 {
 "/": [
-"9d8c96845638a220",
+"fc27f5fb541a4d92",
 "2026-12-20"
 ],
 "/ai-scribe": [
@@ -16,7 +16,7 @@
 "2026-12-12"
 ],
 "/blog/ai-native-ehr-pricing-models-explained": [
-"ff41d23328bb22a4",
+"33166a7a74f62a45",
 "2026-12-20"
 ],
 "/blog/ai-receptionist-for-medical-practices-what-it-handles": [
@@ -52,7 +52,7 @@
 "2026-12-14"
 ],
 "/blog/ehr-included-features-vs-paid-add-ons": [
-"6b7b39aa69a25585",
+"12d9e5301108735a",
 "2026-12-20"
 ],
 "/blog/ehr-migration-checklist-group-practices": [
@@ -100,8 +100,8 @@
 "2026-12-14"
 ],
 "/blog/payer-aware-ai-scribe": [
-"5c3c6d2025925f86",
-"2026-12-17"
+"f02973549df5d251",
+"2026-12-20"
 ],
 "/blog/practice-ai-last-mile-not-the-model": [
 "485175332a979565",
@@ -220,19 +220,19 @@
 "2026-12-18"
 ],
 "/features": [
-"88ade7b59c5fa853",
-"2026-12-19"
+"29d98515bf9defd1",
+"2026-12-20"
 ],
 "/features/physician-payouts": [
 "417f1d72b1beae17",
 "2026-12-19"
 ],
 "/integrations": [
-"41c6cf60d008969e",
-"2026-12-19"
+"c5b3b490fa3ce098",
+"2026-12-20"
 ],
 "/platform": [
-"4ea9401c9e77947b",
+"cbfefe9857accd0c",
 "2026-12-20"
 ],
 "/platform/ai-assistant": [
@@ -248,7 +248,7 @@
 "2026-12-20"
 ],
 "/platform/dispensing": [
-"c427a5c97c1f9fcd",
+"488a0b8b71d6a53a",
 "2026-12-20"
 ],
 "/platform/ehr": [
@@ -264,7 +264,7 @@
 "2026-12-20"
 ],
 "/platform/rcm": [
-"b50ccb932f0f905b",
+"e1218ac4e6cceb44",
 "2026-12-20"
 ],
 "/pricing": [
@@ -288,8 +288,8 @@
 "2026-12-18"
 ],
 "/specialties": [
-"fe110072034eba88",
-"2026-12-18"
+"acdebbe0cdc198f9",
+"2026-12-20"
 ],
 "/specialties/acupuncture": [
 "2a6a484ab2eb3381",
@@ -300,7 +300,7 @@
 "2026-12-20"
 ],
 "/specialties/asc": [
-"964266d06b7b4f16",
+"f25c7a9c0c9cfa39",
 "2026-12-20"
 ],
 "/specialties/behavioral-health": [
@@ -400,7 +400,7 @@
 "2026-12-20"
 ],
 "/specialties/pain-management": [
-"f45f1ac91cf51f11",
+"ed7809e3fbbfd205",
 "2026-12-20"
 ],
 "/specialties/pediatrics": [
@@ -468,59 +468,59 @@
 "2026-12-14"
 ],
 "/versus": [
-"a6890e01800d107e",
+"8738153f0f087283",
 "2026-12-20"
 ],
 "/versus/athenahealth": [
-"6556ceae8259aa89",
+"33c0d34482b387c7",
 "2026-12-20"
 ],
 "/versus/drchrono": [
-"719b2fab7450e3e7",
+"2580237530091079",
 "2026-12-20"
 ],
 "/versus/eclinicalworks": [
-"5615d2cd96bb34c4",
+"0d54746c03dcab96",
 "2026-12-20"
 ],
 "/versus/elation": [
-"f87a9b44bf8e76fb",
+"1b67c7d31866c34a",
 "2026-12-20"
 ],
 "/versus/epic": [
-"78edb1b49bd2cde3",
+"51a2468946cee236",
 "2026-12-20"
 ],
 "/versus/jane": [
-"4035829365f679f3",
+"96d9be39e362f7df",
 "2026-12-20"
 ],
 "/versus/modmed": [
-"e88cbeab24fe83fa",
+"5473e740c39b3083",
 "2026-12-20"
 ],
 "/versus/nextgen": [
-"abde61ba6c9e3163",
+"4f984c07729d42ba",
 "2026-12-20"
 ],
 "/versus/practice-better": [
-"f941f0fad5ab1857",
+"5d8788b3e7bd7bf3",
 "2026-12-20"
 ],
 "/versus/practice-fusion": [
-"589a651f40c1dd01",
+"99ceaddd80d1782c",
 "2026-12-20"
 ],
 "/versus/simplepractice": [
-"af61a69ef207ff76",
+"ad13108bc68e92f5",
 "2026-12-20"
 ],
 "/versus/sis": [
-"38415ef721c10b21",
+"27f90698cb062eef",
 "2026-12-20"
 ],
 "/versus/tebra": [
-"203943c5c05408ee",
+"3f2452ce058ccf14",
 "2026-12-20"
 ]
 }

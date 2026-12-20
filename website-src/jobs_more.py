@@ -575,7 +575,7 @@ JOBS["urology"] = dict(practice="Harbor Urology", kind="Urology", land=1, jobs=[
 
 JOBS["pain-management"] = dict(practice="Ridgeline Pain Center", kind="Pain management", land=2, jobs=[
     job("EPCS with the PDMP checked first.", "rx",
-        "Before a controlled substance goes out, Arrow pulls the state PDMP report into the chart, with fills from other prescribers and the morphine equivalent dose. You review it, then sign with two-factor EPCS. EPCS and the PDMP connection are coming soon.",
+        "Before a controlled substance goes out, Arrow pulls the state PDMP report into the chart, with fills from other prescribers and the morphine equivalent dose. You review it, then sign with two-factor EPCS. EPCS runs through DoseSpot, and the PDMP connection is coming soon.",
         "An EPCS prescription in Arrow with the PDMP report and morphine equivalent dose shown before signing",
         nav="rx", crumb="Terrence Park", title="Prescription", sub="Oxycodone 5 mg", tags=[("PDMP checked", "ok"), ("EPCS", "info")],
         main=[("rows", "PDMP, pulled today", "", [("Other prescribers, 12 mo", "0"), ("Pharmacies", "1"), ("Last fill", "Nov 10, #60"), ("MME", "30 mg/day")])],

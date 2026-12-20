@@ -198,6 +198,14 @@ export function DirectiveChips({ p }: { p: Patient }) {
   </>;
 }
 
+/** Code status as one fact in the patient header (advance directives live in the Directives card). */
+export function CodeStatusFact({ p }: { p: Patient }) {
+  const { specialty } = useStore();
+  if (!tracksDirectives(specialty)) return null;
+  const d = chartFor(p, specialty).directives;
+  return <div><dt>Code status</dt><dd>{d.codeStatus === "Not discussed" ? "Not discussed" : d.codeStatus}</dd></div>;
+}
+
 const CONSENT_KIND: [ConsentRecord["kind"], string][] = [["procedure", "Procedure consent"], ["refusal", "Informed refusal"], ["ama", "Leaving against medical advice"], ["telehealth", "Telehealth consent"], ["release", "Release of records"]];
 
 /** Code status, advance directive, healthcare proxy, and every consent or refusal, dated and signed. */

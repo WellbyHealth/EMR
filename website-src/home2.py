@@ -128,7 +128,7 @@ TABS = [
     ("payments", "Copays, cards on file and payment links", "members", "meadow"),
     ("claims", "Claims built from the signed note", "rcm", "ridge"),
 ]
-TAB_EXTRA = {"e-prescribing": " Sending through the Surescripts network is coming soon."}
+TAB_EXTRA = {"e-prescribing": " Prescriptions go out through DoseSpot, including controlled substances."}
 
 
 def tabs():
@@ -188,6 +188,7 @@ def full_list():
 # some are live, and links to /integrations, where each one's status is listed.
 # (name, file under /img, width, height, display height in px)
 RIBBON = [
+    ("DoseSpot", "", 0, 0, 0), ("Stedi", "", 0, 0, 0),
     ("Stripe", "integrations/stripe.svg", 468, 222.5, 34), ("Zocdoc", "integrations/zocdoc.svg", 195.3, 75, 30),
     ("Gusto", "partners/gusto.svg", 333.8, 127, 26), ("Quest Diagnostics", "integrations/quest.png", 206, 67, 30),
     ("Labcorp", "integrations/labcorp.svg", 196, 52, 22), ("Surescripts", "integrations/surescripts.svg", 182, 48, 22),
@@ -202,8 +203,9 @@ RIBBON = [
 def ribbon():
     def row(hidden):
         # Each logo is drawn in Arrow navy through its own shape (a CSS mask), so the ribbon keeps to the three brand colours.
-        lis = "".join(f'<li><i style="--m:url(/img/{src}?v=20261209b);width:{round(h * w / hh)}px;height:{h}px"{"" if hidden else f' role="img" aria-label="{E(n)}"'}></i></li>'
-                      for n, src, w, hh, h in RIBBON)
+        # Partners with no logo file yet (DoseSpot, Stedi) show their name in navy until one is added to /img.
+        lis = "".join((f'<li><i style="--m:url(/img/{src}?v=20261209b);width:{round(h * w / hh)}px;height:{h}px"{"" if hidden else f' role="img" aria-label="{E(n)}"'}></i></li>'
+                       if src else f'<li><em>{E(n)}</em></li>') for n, src, w, hh, h in RIBBON)
         return f'<ul class="rb-row"{" aria-hidden=\"true\"" if hidden else " aria-label=\"Tools Arrow connects to or plans to connect to\""}>{lis}</ul>'
     return f'''<section class="rb" aria-labelledby="rb-h"><div class="h2-w"><p class="rb-h" id="rb-h">Arrow connects to the tools your practice already uses. Some of these connections are live and others are still in testing or planned. <a href="/integrations">View integrations{ARROW}</a></p></div>
 <div class="rb-track"><div class="rb-move">{row(False)}{row(True)}</div></div></section>'''
