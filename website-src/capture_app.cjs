@@ -29,10 +29,17 @@ const shots = {
   portal:['/portal', async p => { await p.waitForTimeout(600); }],
   intake:['/portal', async p => { const b = p.getByRole('button',{name:'Complete intake'}).first(); if (await b.count()) { await b.click(); await p.waitForTimeout(900); const t = p.locator('textarea').first(); if (await t.count()) await t.fill('Refill on metformin, and my feet have been tingling at night.'); const c = p.getByRole('checkbox').last(); if (await c.count()) await c.check(); await p.waitForTimeout(300); } }],
   // the Inbox's Calls & voicemail tab with the urgent call open (the AI receptionist page)
-  calls:['/inbox', async p => { const t = p.getByText('Calls & voicemail', {exact:true}).first(); if (await t.count()) { await t.click(); await p.waitForTimeout(700); } if (p.viewportSize().width < 500) return; const u = p.getByText(/urgent/i).first(); if (await u.count()) { await u.click().catch(()=>{}); await p.waitForTimeout(700); } }],
+  // Dec 20 (Yaniv: no symptom triage for the AI receptionist): the Calls tab with the new patient call Anna answered and booked.
+  calls:['/inbox', async p => { const t = p.getByText('Calls & voicemail', {exact:true}).first(); if (await t.count()) { await t.click(); await p.waitForTimeout(700); } await calm(p); if (p.viewportSize().width < 500) return; await openThread(p, /booked a new patient visit/); }],
+  // The CRM layer: every channel in one list, with the receptionist's booked call open.
+  crm:['/inbox', async p => { await calm(p); await openThread(p, /booked a new patient visit/); }],
+  // The One inbox tab: a patient's portal message about booking the other knee.
+  thread:['/inbox', async p => { await calm(p); await openThread(p, /book the left one/); }],
+  // Ambient scribe, recording: the visit a few seconds in, the scribe listening (red) and the note filling in.
+  rec:['/', async p => { await openVisit(p); await p.getByRole('button',{name:/^Start/}).first().click(); await p.waitForTimeout(7000); }],
   care:['/care'],
   imaging:['/results?tab=imaging', async p => { const r = p.locator('.res-row.abn'); await ((await r.count()) ? r.first() : p.getByText(/DEXA bone density/).first()).click(); await p.waitForTimeout(700); }],
-  video:['/portal', async p => { const a = p.locator('a[href^="/video/"]').first(); const h = (await a.count()) ? (await a.getAttribute('href')).split('?')[0] : null; if (h) { await p.goto(B + h, {waitUntil:'networkidle'}); await p.waitForTimeout(5200); const c = p.getByRole('button',{name:'Turn camera off'}); if (await c.count()) await c.click(); await p.waitForTimeout(300); } }],
+  video:['/', async p => { const h = await openVisit(p); if (h) { await p.goto(B + h.replace('/visit/', '/video/') + '?specialty=' + (SPEC || 'surgery-center'), {waitUntil:'networkidle'}); await p.waitForTimeout(5200); const c = p.getByRole('button',{name:'Turn camera off'}); if (await c.count()) await c.click(); await p.waitForTimeout(300); } }],
   team:['/team?tab=pay'],
   inventory:['/inventory'],
   referrals:['/referrals', async p => { await p.locator('.res-row').first().click(); await p.waitForTimeout(700); }],
@@ -78,6 +85,25 @@ async function openPatient(p, tab, sel, want) {
   for (const h of hrefs.slice(0, 40)) if (await go(h)) return h;
   return null;
 }
+// Dec 20: sort the inbox newest first, so a calm thread leads rather than the urgent call.
+async function calm(p) { const s = p.locator('select', { has: p.locator('option', { hasText: 'Newest' }) }).first(); if (await s.count()) { await s.selectOption({ label: 'Newest' }); await p.waitForTimeout(500); } }
+async function openThread(p, re) { const t = p.locator('.thr', { hasText: re }).first(); if (await t.count()) { await t.click(); await p.waitForTimeout(800); } }
+// Dec 20 (Yaniv: "for each feature the dashboard should be highlighting what that feature is ... just create a border"):
+// with HL=1, each home tab's screen gets a navy outline around the part the tab is about, and is saved as <screen>_hl.
+const HL = {
+  rec: '.note-panel', overview: '.pt-head', calls: '.col.conv', thread: '.col.conv', pharmacy: '.card.pad0.tw', members: '.card.pad0.tw',
+  schedule: { text: /^\+ ?Open 10:45/ }, rcm: { board: 'Ready to submit' }, video: { at: [1080, 200], inset: 1 },
+};
+const highlight = (p, h) => p.evaluate(h => {
+  let e = null;
+  if (typeof h === 'string') e = document.querySelector(h);
+  else if (h.text) { const re = new RegExp(h.text[0], h.text[1]); e = [...document.querySelectorAll('main *')].filter(x => re.test(x.textContent.trim()) && x.children.length < 3).pop(); }
+  else if (h.board) { e = [...document.querySelectorAll('main *')].find(x => x.children.length < 3 && x.textContent.trim().startsWith(h.board)); while (e && e.getBoundingClientRect().width < 900) e = e.parentElement; }
+  else if (h.at) { e = document.elementFromPoint(h.at[0], h.at[1]); while (e && e.parentElement && e.parentElement.getBoundingClientRect().width < 420) e = e.parentElement; }
+  if (!e) return false;
+  e.style.outline = '2px solid #0E1A2F'; e.style.outlineOffset = h.inset || e.getBoundingClientRect().right > innerWidth - 8 ? '-10px' : '4px'; e.style.borderRadius = e.style.borderRadius || '12px'; e.style.boxShadow = '0 0 0 8px rgba(14,26,47,.06)';
+  return true;
+}, typeof h === 'string' ? h : !h.text ? h : { text: [h.text.source, h.text.flags] });
 // Capture mode: the site says Arrow is live, so hide the prototype's demo labels (the Demo pill, "Demo AI" tags, the sample-data footer).
 const hideDemo = p => p.evaluate(() => {
   document.querySelectorAll('.pv-bar, .pv-note, .demo-pill, .side .foot > span[title^="Prototype"], .side .foot > a[href="/settings"]').forEach(e => e.style.display = 'none');
@@ -106,7 +132,8 @@ const only = process.argv[2] && process.argv[2] !== 'all' ? process.argv[2].spli
       // The app now opens on the surgery center, so name the practice type every time: site shots stay on primary care unless SPEC says otherwise.
       const spec = name==='surgery' || path.includes('specialty=') ? '' : (path.includes('?')?'&':'?')+'specialty='+(SPEC||'surgery-center');  // Dec 18 (Yaniv: retake every screenshot): unnamed site shots come from the Riverbend ortho ASC demo
       try { await p.goto(B+path+spec,{waitUntil:'networkidle'}); await p.waitForTimeout(800); if (act) await act(p); await hideDemo(p);
-        await p.screenshot({path:`${OUT}/${name}${SPEC?'--'+SPEC:''}${DARK?'~dark':''}-${k}.png`}); } catch(e){ console.log('err',name,k,e.message.slice(0,120)); }
+        const hl = process.env.HL && HL[name]; if (hl && !(await highlight(p, hl))) console.log('no highlight', name);
+        await p.screenshot({path:`${OUT}/${name}${hl?'_hl':''}${SPEC?'--'+SPEC:''}${DARK?'~dark':''}-${k}.png`}); } catch(e){ console.log('err',name,k,e.message.slice(0,120)); }
     }
     await ctx.close();
   }

@@ -17,7 +17,7 @@ export interface SpecialtyConfig {
   products: { name: string; category: string; price: number }[];
   rx: { drug: string; sig: string; qty: string }[];
   vendors: { vendor: string; category: string; amount: number }[];
-  inbound: { channel: Exclude<Channel, "note">; subject: string; body: string; priority?: "high" }[];
+  inbound: { channel: Exclude<Channel, "note">; subject: string; body: string; priority?: "high"; minsAgo?: number; reply?: string }[];
   transcript: string[];
   segments: { name: string; goal: string; message: string }[];
   species?: { species: string; breeds: string[] }[];
@@ -498,6 +498,9 @@ export const SPECIALTIES: Record<SpecialtyId, SpecialtyConfig> = {
       { channel: "chat", subject: "Blood thinner", body: "I take Eliquis. When do I stop it before my knee replacement?" },
       { channel: "portal", subject: "Forms question", body: "I started the check-in forms but I don't know the exact doses of my pills. Can I bring the bottles instead?" },
       { channel: "email", subject: "Two bills", body: "I got a bill from the surgery center and another one from the surgeon. Is that right?" },
+      // Dec 20 (Yaniv: no symptom triage for the AI receptionist): a plain call the receptionist answered and booked.
+      { channel: "call", subject: "New patient visit booked", body: "Hi, my doctor referred me for knee pain. Can I see someone next week?", minsAgo: 6,
+        reply: "Anna booked a new patient visit with Dr. Paul Okonjo on Tuesday at 10:30 AM, checked the insurance on file and texted the check-in forms." },
     ],
     transcript: [
       "Nurse: Good morning. Can you tell me your full name, date of birth, and which side we're doing today?",

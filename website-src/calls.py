@@ -396,7 +396,7 @@ BAT = '<svg viewBox="0 0 27 13" aria-hidden="true"><rect x=".5" y=".5" width="23
 # Dec 10, Yaniv ("a bit too busy"): the home page shows one iPhone with a switcher for its four calls, one short line
 # in place of the numbered steps, the languages as one link, and one button. The AI receptionist page keeps the row.
 SHORT = {"New patient booking": "New patient", "Thyroid refill": "Refill", "Dental cleaning moved": "Reschedule", "Booking with a deposit": "Deposit"}
-LEDE = "She picks up nights, weekends and lunch hours, books the visit while the caller is still on the line, and puts a summary of each call on the patient's chart."
+LEDE = "She answers after hours and at lunch, books the visit during the call, and adds a call summary to the chart."
 
 def strip(eyebrow="AI receptionist", h2="Anna answers the calls your front desk can't get to.", mute="", link=("Meet the AI receptionist", "/platform/ai-receptionist"), sid="calls", pick=None, lang=False, one=False):
     """All thirteen sample calls on a row of iPhones that slides sideways as the page scrolls (site.js pins it).
@@ -538,7 +538,7 @@ def page_body(screen, land, ctaband):
 <section class="sx-hero rx-hero"><div class="sx-hc">
 <p class="sx-eye"><a href="/platform">Platform</a><span>/</span><a href="/platform/crm">Patient CRM</a><span>/</span>AI receptionist</p>
 <h1 class="sx-h1">An AI receptionist that books the visit before the caller hangs up.</h1>
-<p class="sx-sub">Anna, Arrow's voice agent, answers your practice line around the clock, books and moves visits on your live schedule, explains a bill from the payer's ERA, sends urgent symptoms to nursing and files every call in the inbox.</p>
+<p class="sx-sub">Anna answers your practice line day and night, books visits on your live schedule, explains bills and files every call in the inbox.</p>
 <p class="sx-btns"><a class="lbtn" href="/demo">Book a demo{ARROW}</a><a class="sx-ghost" href="#calls">Hear a sample call</a></p>{__import__("adlp").proof(("Answers on your own practice number", "Books into your live schedule", "Speaks more than 90 languages"))}</div>
 <div class="sx-stage sx-photo">{land("bluff", eager=True)}{screen("calls", "(max-width: 900px) 94vw, 1100px", "win")}</div>
 </section>

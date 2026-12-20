@@ -49,7 +49,7 @@ LAYERS = [
     ("RCM", "Revenue cycle management", "/platform/rcm", "rcm", "meadow",
      "When you sign the note, the claim is already built. Arrow checks eligibility and coding before it goes out, posts the "
      "payment when it comes back, and drafts a fix for every denial."),
-    ("CRM", "Patient relationships", "/platform/crm", "inbox", "clouds",
+    ("CRM", "Patient relationships", "/platform/crm", "crm", "clouds",
      "Calls, texts, email and portal messages arrive in one inbox. The AI receptionist answers the phone, books into your "
      "schedule, and sends recalls and review requests after the visit."),
 ]
@@ -68,7 +68,7 @@ def layers():
     shots = "".join(f'''<div class="ly-s{" on" if i == 0 else ""}" data-i="{i}"{"" if i == 0 else " aria-hidden=\"true\""}>{land(ph, "(max-width: 900px) 100vw, 900px")}<div class="h2-win ly-win">{screen_img(scr, "web", "(max-width: 900px) 92vw, 860px")}</div></div>''' for i, (k, name, u, scr, ph, p) in enumerate(LAYERS))
     return f'''<section class="h2-sec ly" aria-labelledby="ly-h" data-lys><div class="ly-g">
 <div class="ly-l"><h2 id="ly-h">Arrow is built <span>in three layers.</span></h2>
-<p class="ly-lede">Arrow is your EMR, your revenue cycle and your patient CRM, built on one record. A visit goes from the first phone call to the signed note to the paid claim without anyone copying it from one system into another.</p>
+<p class="ly-lede">Your EMR, revenue cycle and patient CRM share one record, so a visit goes from the first call to the paid claim without anyone retyping it.</p>
 <ol class="ly-list">{items}</ol></div>
 <div class="ly-r">{shots}</div></div></section>'''
 
@@ -118,15 +118,15 @@ def practices_list(n_spec):
 # right. Text comes from features.GROUPS and features.MENU, so it stays true to what's in the app.
 # (feature id in features.GROUPS, heading, screen, photo)
 TABS = [
-    ("scribe", "The note is drafted while you talk with the patient", "visit", "bloom"),
-    ("chart", "One chart with the whole patient on it", "patient", "clouds"),
-    ("ai-receptionist", "An AI receptionist that answers every call", "calls", "meadow"),
-    ("inbox", "Calls, texts and email in one thread per patient", "inbox", "ridge"),
-    ("scheduling", "Online booking that only offers open slots", "schedule", "bluff"),
-    ("e-prescribing", "Prescriptions and refills from the note", "pharmacy", "bloom"),
-    ("video-visits", "Video visits with the chart beside the call", "video", "clouds"),
-    ("payments", "Copays, cards on file and payment links", "members", "meadow"),
-    ("claims", "Claims built from the signed note", "rcm", "ridge"),
+    ("scribe", "The note is drafted while you talk with the patient", "rec_hl", "bloom"),
+    ("chart", "One chart with the whole patient on it", "overview_hl", "clouds"),
+    ("ai-receptionist", "An AI receptionist that answers every call", "calls_hl", "meadow"),
+    ("inbox", "Calls, texts and email in one thread per patient", "thread_hl", "ridge"),
+    ("scheduling", "Online booking that only offers open slots", "schedule_hl", "bluff"),
+    ("e-prescribing", "Prescriptions and refills from the note", "pharmacy_hl", "bloom"),
+    ("video-visits", "Video visits with the chart beside the call", "video_hl", "clouds"),
+    ("payments", "Copays, cards on file and payment links", "members_hl", "meadow"),
+    ("claims", "Claims built from the signed note", "rcm_hl", "ridge"),
 ]
 TAB_EXTRA = {"e-prescribing": " Prescriptions go out through DoseSpot, including controlled substances."}
 
@@ -207,5 +207,5 @@ def ribbon():
         lis = "".join((f'<li><i style="--m:url(/img/{src}?v=20261209b);width:{round(h * w / hh)}px;height:{h}px"{"" if hidden else f' role="img" aria-label="{E(n)}"'}></i></li>'
                        if src else f'<li><em>{E(n)}</em></li>') for n, src, w, hh, h in RIBBON)
         return f'<ul class="rb-row"{" aria-hidden=\"true\"" if hidden else " aria-label=\"Tools Arrow connects to or plans to connect to\""}>{lis}</ul>'
-    return f'''<section class="rb" aria-labelledby="rb-h"><div class="h2-w"><p class="rb-h" id="rb-h">Arrow connects to the tools your practice already uses. Some of these connections are live and others are still in testing or planned. <a href="/integrations">View integrations{ARROW}</a></p></div>
+    return f'''<section class="rb" aria-labelledby="rb-h"><div class="h2-w"><p class="rb-h" id="rb-h">Arrow connects to the tools your practice already uses. <a href="/integrations">View integrations{ARROW}</a></p></div>
 <div class="rb-track"><div class="rb-move">{row(False)}{row(True)}</div></div></section>'''

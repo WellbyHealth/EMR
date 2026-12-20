@@ -1,6 +1,6 @@
 {
 "/": [
-"fc27f5fb541a4d92",
+"1de8d7ad208148e5",
 "2026-12-20"
 ],
 "/ai-scribe": [
@@ -240,11 +240,11 @@
 "2026-12-20"
 ],
 "/platform/ai-receptionist": [
-"166ad8fb22cd29a0",
+"aeb39986c73b1903",
 "2026-12-20"
 ],
 "/platform/crm": [
-"cffd6058b7bd351e",
+"db2087f613bdd839",
 "2026-12-20"
 ],
 "/platform/dispensing": [
@@ -264,7 +264,7 @@
 "2026-12-20"
 ],
 "/platform/rcm": [
-"e1218ac4e6cceb44",
+"aef16266c54ee3a0",
 "2026-12-20"
 ],
 "/pricing": [
@@ -284,8 +284,8 @@
 "2026-12-19"
 ],
 "/security": [
-"7726761aa3ae3846",
-"2026-12-18"
+"c158e8a32505fd95",
+"2026-12-20"
 ],
 "/specialties": [
 "acdebbe0cdc198f9",
@@ -300,7 +300,7 @@
 "2026-12-20"
 ],
 "/specialties/asc": [
-"f25c7a9c0c9cfa39",
+"42dd3766efb2c43c",
 "2026-12-20"
 ],
 "/specialties/behavioral-health": [
