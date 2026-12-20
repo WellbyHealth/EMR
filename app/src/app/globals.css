@@ -2103,12 +2103,12 @@ pre.edi { max-height: 180px; overflow: auto; font-size: 12px; background: var(--
 .view-menu { position: relative }
 .view-menu summary { list-style: none; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 10px; color: var(--mute); cursor: pointer }
 .view-menu summary::-webkit-details-marker { display: none }
-.view-menu summary:hover, .view-menu[open] summary { background: var(--paper2, rgba(0,0,0,.05)); color: var(--ink) }
-.view-pop { position: absolute; right: 0; top: 42px; z-index: 5; width: 240px; padding: 14px; background: var(--white, #fff); border-radius: 14px; box-shadow: 0 0 0 1px var(--line), 0 12px 32px rgba(14,26,47,.14) }
+.view-menu summary:hover, .view-menu[open] summary { background: var(--sand); color: var(--ink) }
+.view-pop { position: absolute; right: 0; top: 42px; z-index: 5; width: 240px; padding: 14px; background: var(--white); border-radius: 14px; box-shadow: 0 0 0 1px var(--line), 0 12px 32px rgba(14,26,47,.14) }
 .view-pop label { display: grid; gap: 4px }
 .conv-head { padding: 14px 22px; background: transparent }
 .assign-q { border: 0; background: none; color: inherit; font: inherit; padding: 0 2px; cursor: pointer; text-decoration: underline dotted; text-underline-offset: 3px }
-.triage { background: var(--paper2, #F5F4F2); color: var(--ink2) }
+.triage { background: var(--sand); color: var(--ink2) }
 .triage .ico { color: var(--bad) }
 .ctx dl.facts { display: grid; grid-template-columns: auto 1fr; gap: 10px 16px; margin: 0 }
 .ctx dl.facts dt { color: var(--mute) }
@@ -2142,3 +2142,4 @@ pre.edi { max-height: 180px; overflow: auto; font-size: 12px; background: var(--
 .pt-tags { display: block; font-size: var(--fs-xs); color: var(--mute); margin-top: 2px }
 .t .payer-mark img, .t .payer-mark svg { filter: grayscale(1); opacity: .75 }
 .ai-tag { background: none !important; color: var(--mute) !important; box-shadow: none !important; padding-left: 0 }
+.thr .dot-new { background: var(--ink) }
