@@ -188,10 +188,11 @@ def full_list():
 # some are live, and links to /integrations, where each one's status is listed.
 # (name, file under /img, width, height, display height in px)
 RIBBON = [
-    ("DoseSpot", "", 0, 0, 0), ("Stedi", "", 0, 0, 0),
-    ("Stripe", "integrations/stripe.svg", 468, 222.5, 34), ("Zocdoc", "integrations/zocdoc.svg", 195.3, 75, 30),
-    ("Gusto", "partners/gusto.svg", 333.8, 127, 26), ("Quest Diagnostics", "integrations/quest.png", 206, 67, 30),
-    ("Labcorp", "integrations/labcorp.svg", 196, 52, 22), ("Surescripts", "integrations/surescripts.svg", 182, 48, 22), ("Fullscript", "", 0, 0, 0), ("OpenEvidence", "", 0, 0, 0),
+    # Dec 20 (Yaniv: "start with medical integrations and scroll through them before all the other vendors").
+    ("DoseSpot", "", 0, 0, 0), ("Surescripts", "integrations/surescripts.svg", 182, 48, 22), ("Stedi", "", 0, 0, 0),
+    ("Quest Diagnostics", "integrations/quest.png", 206, 67, 30), ("Labcorp", "integrations/labcorp.svg", 196, 52, 22),
+    ("Zocdoc", "integrations/zocdoc.svg", 195.3, 75, 30), ("Fullscript", "", 0, 0, 0), ("OpenEvidence", "", 0, 0, 0),
+    ("Stripe", "integrations/stripe.svg", 468, 222.5, 34), ("Gusto", "partners/gusto.svg", 333.8, 127, 26),
     ("Ramp", "partners/ramp.svg", 113, 30, 24), ("Brex", "partners/brex.svg", 114, 30, 24),
     ("QuickBooks", "integrations/quickbooks.svg", 162, 31, 23),
     ("Xero", "integrations/xero.svg", 210, 60, 22), ("Google Calendar", "integrations/google.svg", 139.9, 44, 22),
