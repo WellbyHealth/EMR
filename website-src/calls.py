@@ -526,7 +526,7 @@ def page_body(screen, land, ctaband):
                   f'<div class="rx-tx"><p class="rx-n">{i + 1:02d}</p><h3>{E(h)}</h3><p>{E(d)}</p><ul>{lis}</ul></div></article>')
     faq = [
         ("Is the AI receptionist answering real calls today?", "Yes. Arrow's voice agent answers your practice number on a real phone line. The sample calls on this page are scripted, with fictional patients, so you can hear how it works."),
-        ("What does it cost?", "Voice AI is billed by usage. The voice agent uses credits, billed by usage on top of the $199 per clinician a month. The text and chat agents are included."),
+        ("What does it cost?", "Voice AI is billed by usage, in credits, separately from the Arrow plan. The text and chat agents are included."),
         ("Does it give medical advice?", "No. When a caller describes a symptom, the voice agent routes the call to nursing as an urgent conversation and tells callers with severe symptoms to call 911. It books, moves visits and takes messages; clinical decisions stay with your team."),
         ("Can Anna answer questions about a bill?", "Yes. When a patient calls about a balance, Anna reads the payer's ERA on the visit and explains what was billed, what the plan allowed and paid, and what the patient owes, then texts a secure link to pay. Anything she can't answer goes to your billing team in the inbox."),
         ("Where do the calls end up?", "In the Arrow inbox, under Calls and voicemail, threaded on the patient's timeline next to their texts, emails and visits, with a summary and the transcript."),
@@ -542,7 +542,7 @@ def page_body(screen, land, ctaband):
 <p class="sx-btns"><a class="lbtn" href="/demo">Book a demo{ARROW}</a><a class="sx-ghost" href="#calls">Hear a sample call</a></p>{__import__("adlp").proof(("Answers on your own practice number", "Books into your live schedule", "Speaks more than 90 languages"))}</div>
 <div class="sx-stage sx-photo">{land("bluff", eager=True)}{screen("calls", "(max-width: 900px) 94vw, 1100px", "win")}</div>
 </section>
-{strip("Sample calls", "Listen to eleven calls Anna answered", "after the office had closed.", ("See pricing", "/pricing"), pick=RX_PICK)}
+{strip("Sample calls", "Listen to eleven calls Anna answered", "after the office had closed.", ("Book a demo", "/demo"), pick=RX_PICK)}
 <section class="sx-sec rx-sec"><div class="sx-head"><h2>What it does</h2><p>Everything here is in the Arrow app today, on your own phone line.</p></div>
 <div class="rx-grid">{feats}</div></section>
 {__import__("adlp").cta_row("Hear Anna answer a call for your practice", "In a 30-minute walkthrough we set Anna up with your hours and visit types, call her, and watch the visit land on the schedule.", "receptionist_after_features")}

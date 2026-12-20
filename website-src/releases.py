@@ -22,7 +22,7 @@ RELEASES = [
     ("2026-12-03", "New", "Surgery center workflows: case board, chart prep, preference cards, implant log, op note to facility claim, family board", 51),
     ("2026-12-03", "Improved", "Charts that draw in, working-to-done cards and live voice bars", 46),
     ("2026-12-03", "Fixed", "Security and accounting claims on the site now match what the app does", 45),
-    ("2026-12-03", "Improved", "Pricing at $149 per practitioner, with an honest FAQ", 44),
+    ("2026-12-03", "Improved", "A pricing page with an honest FAQ", 44),
     ("2026-12-03", "Improved", "More colour and clearer icons across the app", 34),
     ("2026-12-03", "New", "Reminder builder and booking by provider", 27),
     ("2026-12-03", "New", "Inbox tabs and reply templates", 27),

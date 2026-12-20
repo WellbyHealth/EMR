@@ -22,7 +22,7 @@ NEW = [
 dict(slug="eclinicalworks", name="eClinicalWorks", group="medical", checked=CHECKED,
   lead="eClinicalWorks is one of the largest ambulatory EHR vendors, with published per-provider prices, the Sunoh.ai scribe sold separately and the healow patient apps. Arrow is a newer, AI-first platform with the scribe included and the business side of the practice built in.",
   card="A large ambulatory EHR with published per-provider prices.",
-  pitch="eClinicalWorks starts at $499 a provider for the EHR, and the AI scribe is extra. Arrow is $199 a clinician with the scribe included.",
+  pitch="eClinicalWorks starts at $499 a provider for the EHR, and the AI scribe is extra. Arrow includes the scribe.",
   them_if=["You need live claims, labs and e-prescribing on a long-established EHR today.",
            "You want to outsource billing to a service priced on collections.",
            "You want 24/7 phone support and a large vendor behind the product."],
@@ -36,12 +36,12 @@ dict(slug="eclinicalworks", name="eClinicalWorks", group="medical", checked=CHEC
          "healow Genie, an AI contact center that answers patient calls around the clock."],
   sources=[("eClinicalWorks pricing", "https://www.eclinicalworks.com/products-services/pricing/"), ("eClinicalWorks home page", "https://www.eclinicalworks.com/"),
            ("Sunoh.ai on eClinicalWorks", "https://www.eclinicalworks.com/sunoh-ai-medical-scribe-technology-for-clinical-documentation/")],
-  price_q="eClinicalWorks publishes $499 a month per provider for the EHR and $599 with practice management, and RCM as a service at 2.9% of collections. Its Sunoh.ai scribe is listed separately at $199 per user a month on a limited-time offer, and it says additional charges may apply. Arrow is $199 per clinician a month with the AI scribe included, revenue cycle management as an optional add-on and voice AI billed by usage."),
+  price_q="eClinicalWorks publishes $499 a month per provider for the EHR and $599 with practice management, and RCM as a service at 2.9% of collections. Its Sunoh.ai scribe is listed separately at $149 per user a month on a limited-time offer, and it says additional charges may apply. Arrow includes the AI scribe in its plan, and we share pricing on a short demo."),
 
 dict(slug="epic", name="Epic", group="medical", checked=CHECKED,
-  lead="Epic is the EHR most large health systems run. Independent practices usually reach it through a hospital's Community Connect program or Epic's Garden Plot hosting for larger groups. Arrow is built for independent practices of any size, with a published price.",
+  lead="Epic is the EHR most large health systems run. Independent practices usually reach it through a hospital's Community Connect program or Epic's Garden Plot hosting for larger groups. Arrow is built for independent practices of any size.",
   card="The health-system EHR, reached through a hospital or Garden Plot.",
-  pitch="Epic is built for health systems. Arrow is built for the independent practice, with a price on its website and free data migration.",
+  pitch="Epic is built for health systems. Arrow is built for the independent practice, with free data migration.",
   them_if=["You're affiliated with a health system that offers Epic through Community Connect.",
            "You need to share one record with a hospital and its referring network.",
            "You're a large group that can take on an Epic implementation."],
@@ -55,16 +55,16 @@ dict(slug="epic", name="Epic", group="medical", checked=CHECKED,
          "Deep hospital, lab and specialty content built over decades."],
   sources=[("Epic: Garden Plot launch", "https://epic.com/epic/post/epic-launches-garden-plot-a-shared-environment-where-independent-medical-groups-can-grow"),
            ("Epic: AI Charting rollout", "https://www.epic.com/epic/post/epic-ai-charting-rolls-out-alongside-an-expanding-set-of-built-in-ai-capabilities/")],
-  price_q="Epic doesn't publish prices. When it launched Garden Plot in 2022, Epic said it was for groups with more than 40 providers; smaller practices usually get Epic through a hospital's Community Connect program, on that hospital's terms. Arrow is $199 per clinician a month for the platform, with revenue cycle management as an optional add-on and voice AI billed by usage."),
+  price_q="Epic doesn't publish prices. When it launched Garden Plot in 2022, Epic said it was for groups with more than 40 providers; smaller practices usually get Epic through a hospital's Community Connect program, on that hospital's terms. Arrow includes the AI scribe in its plan, and we share pricing on a short demo."),
 
 dict(slug="nextgen", name="NextGen", group="medical", checked=CHECKED,
-  lead="NextGen Office is NextGen Healthcare's cloud EHR and practice management system for independent practices with fewer than 10 providers, with ambient AI notes and optional billing services. Arrow is a newer, AI-first platform that adds the phone, payments and the business side, at a published price.",
+  lead="NextGen Office is NextGen Healthcare's cloud EHR and practice management system for independent practices with fewer than 10 providers, with ambient AI notes and optional billing services. Arrow is a newer, AI-first platform that adds the phone, payments and the business side.",
   card="Cloud EHR and practice management for small practices.",
-  pitch="NextGen Office gives small practices an EHR and billing. Arrow adds an AI receptionist, one inbox and the back office, at a price you can see today.",
+  pitch="NextGen Office gives small practices an EHR and billing. Arrow adds an AI receptionist, one inbox and the back office.",
   them_if=["You want a long-established, ONC-certified EHR with live claims, labs and e-prescribing now.",
            "You'd like a billing services team to run your revenue cycle.",
            "You need telehealth visits in the patient portal today."],
-  us_if=["You want a published price per practitioner, with the AI scribe included.",
+  us_if=["You want the AI scribe included, with no per-note fees.",
          "You want an AI receptionist answering your practice line day and night.",
          "You want bills, card spend and the owner view on the same record, and are comfortable with a newer product."],
   ahead=["NextGen has a long track record with independent practices. Arrow is newer.",
@@ -73,7 +73,7 @@ dict(slug="nextgen", name="NextGen", group="medical", checked=CHECKED,
          "Telehealth visits through the patient portal. Arrow's video visits aren't on a live two-way video service yet.",
          "NextGen says training and support come with no hidden charges."],
   sources=[("NextGen Office", "https://www.nextgen.com/products-and-services/nextgen-office"), ("NextGen Office Clinical AI", "https://www.nextgen.com/solutions/provider-experience/office-ambient-assist")],
-  price_q="NextGen doesn't publish prices for NextGen Office; its page offers a demo and an ROI calculator. Arrow is $199 per clinician a month for the platform, with revenue cycle management as an optional add-on and voice AI billed by usage."),
+  price_q="NextGen doesn't publish prices for NextGen Office; its page offers a demo and an ROI calculator. Arrow includes the AI scribe in its plan, and we share pricing on a short demo."),
 
 dict(slug="practice-fusion", name="Practice Fusion", group="medical", checked=CHECKED,
   lead="Practice Fusion, a Veradigm company, is a cloud EHR for small practices at a published $199 per provider a month on an annual commitment, with e-prescribing and lab connections. Arrow is a newer, AI-first platform with an ambient scribe, an AI receptionist and the business side included.",
@@ -84,24 +84,24 @@ dict(slug="practice-fusion", name="Practice Fusion", group="medical", checked=CH
            "You're happy with an annual commitment."],
   us_if=["You want an ambient AI scribe drafting every note, included in the price.",
          "You want the phone, texts, payments and memberships on the same record as the chart.",
-         "You want the whole practice for $199 a month per clinician, the same price Practice Fusion charges for charting alone, and are comfortable with a newer product."],
+         "You want the phone, payments and the back office on the same record as the chart, with the AI scribe included, and are comfortable with a newer product."],
   ahead=["Practice Fusion has been used by small practices for years. Arrow is newer.",
          "EPCS is included in the provider license. Arrow isn't on Surescripts yet and has no EPCS.",
          "Access to hundreds of lab and imaging centers. Arrow has no lab interfaces yet.",
          "Three signing staff licenses and unlimited non-signing staff come with each provider license.",
          "Billing services and billing software are available now."],
   sources=[("Practice Fusion pricing", "https://www.practicefusion.com/pricing/"), ("Practice Fusion home page", "https://www.practicefusion.com/")],
-  price_q="Practice Fusion publishes $199 a month per provider with an annual commitment, including three signing staff and unlimited non-signing staff. Billing services are priced separately. Arrow is $199 per clinician a month with the AI scribe included, staff who don't sign notes not charged, revenue cycle management as an optional add-on and voice AI billed by usage."),
+  price_q="Practice Fusion publishes $199 a month per provider with an annual commitment, including three signing staff and unlimited non-signing staff. Billing services are priced separately. Arrow includes the AI scribe in its plan, and we share pricing on a short demo."),
 ]
 
 PITCH = {
- "modmed": "ModMed built an EHR for each specialty. Arrow runs the whole practice, from the phone line to the bank account, at a price you can see before the demo.",
- "athenahealth": "athenahealth takes a percentage of your collections. Arrow is a flat $199 a clinician, with the AI scribe included.",
- "tebra": "Tebra sells bundles you get a quote for. Arrow is one plan, one price, with the scribe, the inbox and the back office included.",
- "drchrono": "DrChrono sells its scribe as an add-on on most plans. Arrow includes it, with one published price.",
- "elation": "Elation is built for primary care. Arrow runs any practice, front desk to back office, at a price on our website.",
+ "modmed": "ModMed built an EHR for each specialty. Arrow runs the whole practice, from the phone line to the bank account.",
+ "athenahealth": "athenahealth takes a percentage of your collections. Arrow doesn't, and the AI scribe is included.",
+ "tebra": "Tebra sells bundles you get a quote for. Arrow is one plan, with the scribe, the inbox and the back office included.",
+ "drchrono": "DrChrono sells its scribe as an add-on on most plans. Arrow includes it in the plan.",
+ "elation": "Elation is built for primary care. Arrow runs any practice, front desk to back office.",
  "jane": "Jane is built around booking. Arrow puts the phone, the chart, payments and the back office on one record.",
- "simplepractice": "SimplePractice charges extra for notes, claims and prescribing. Arrow includes the scribe and e-prescribing in one price.",
+ "simplepractice": "SimplePractice charges extra for notes, claims and prescribing. Arrow includes the scribe and e-prescribing in its plan.",
  "practice-better": "Practice Better is built for programs and coaching. Arrow is built for medical and hybrid practices.",
  "ona": "Ona and Arrow both put the practice on one record. Arrow adds the money: bills, card spend and an assistant across the chart and the books.",
  "sis": "SIS runs the surgery center. Arrow runs the clinic and the surgery center on one record.",
@@ -120,7 +120,7 @@ BY = {c["slug"]: c for c in ALL}
 
 # ------------------------------------------------------------------ the at-a-glance table
 # (key, label). The first block is where Arrow leads; the second is where Arrow isn't there yet.
-EDGE = [("price", "Price published on the website"), ("scribe", "Ambient AI scribe"), ("phone", "AI receptionist on your phone line"),
+EDGE = [("scribe", "Ambient AI scribe"), ("phone", "AI receptionist on your phone line"),
         ("inbox", "Calls, texts and voicemail in one inbox per patient"), ("pay", "Patient payments"), ("members", "Memberships and packages"),
         ("dispense", "Supplements sold from the chart"), ("money", "Bills and card spend next to revenue"), ("ask", "Ask questions across the chart and the money"),
         ("migrate", "Free data migration")]
@@ -128,7 +128,7 @@ GAPS = [("claims", "Live claims through a clearinghouse"), ("erx", "E-prescribin
 
 # Y yes · A costs extra · P partly · N no (only when their own page shows it) · X not yet (Arrow) · missing key = not listed
 ARROW = dict(
- price=("Y", "$199 per clinician a month"), scribe=("Y", "Included in the $199"), phone=("Y", "Anna answers day and night. Billed by usage"),
+ price=("Y", "Shared on a demo"), scribe=("Y", "Included in the plan"), phone=("Y", "Anna answers day and night. Billed by usage"),
  inbox=("Y", "Calls, texts, voicemail and secure messages"), pay=("Y", "Tap to Pay on iPhone, cards on file, text-to-pay links"),
  members=("Y", "Monthly plans and prepaid packages"), dispense=("P", "Protocols, checkout and autoship. Orders simulated until a fulfillment partner is live"),
  money=("Y", "Vendor bills, approvals and card spend. Bank feeds not live yet"), ask=("Y", "Ask Anna, from your own records"),
@@ -204,12 +204,10 @@ def build(g):
 
     # ---------------------------------------------------------------- one page per competitor
     REASONS = [
-        ("price", "One price, on the website", "pricing",
-         lambda c: f"{BRAND} is $199 per clinician a month, and staff who don't sign notes aren't charged. Billing is an optional add-on and Anna is billed by usage. No percentage of your collections, no bundles to decode."),
         ("phone", "Anna answers the phone at 2 a.m.", "calls",
          lambda c: "Anna, Arrow's AI receptionist, answers your practice line day and night, books and moves visits on the live calendar and sends urgent symptoms to a nurse. Every call lands in the patient's inbox with a summary."),
         ("scribe", "The scribe is part of the chart, not another bill", "visit",
-         lambda c: "The ambient scribe listens with the patient's consent, drafts the note in your template, suggests codes and queues orders, and the clinician reviews and signs it. It's included in the $199."),
+         lambda c: "The ambient scribe listens with the patient's consent, drafts the note in your template, suggests codes and queues orders, and the clinician reviews and signs it. It's included in the plan, with no per-note fees."),
         ("money", "Payments and the practice finances live next to the chart", "owner",
          lambda c: "Payments with Tap to Pay on iPhone, memberships, vendor bills, card spend and the owner view sit next to the chart. Ask Anna who owes over $200 and has a visit next week, and get the answer from your own records."),
     ]
@@ -224,8 +222,8 @@ def build(g):
         hero = f'''<section class="vx-hero"><div class="vx-hw">
 <div class="vx-hl"><p class="sx-eye"><a href="/versus">Versus</a><span>/</span>{BRAND} vs {n}</p>
 <h1 class="vx-h1">{BRAND} vs {n}</h1><p class="vx-pitch">{E(c["pitch"])}</p>{btns()}</div>
-<div class="vx-card" aria-label="Price at a glance"><div class="vx-side us"><p class="vx-who"><img src="/assets/mark-a.svg" width="28" height="28" alt="">{BRAND}</p>
-<p class="vx-big">$199<small>per clinician a month</small></p><ul><li>{chk}AI scribe included</li><li>{chk}Staff who don't sign notes are free</li><li>{chk}Free data migration</li></ul></div>
+<div class="vx-card" aria-label="At a glance"><div class="vx-side us"><p class="vx-who"><img src="/assets/mark-a.svg" width="28" height="28" alt="">{BRAND}</p>
+<p class="vx-big">One plan<small>pricing shared on a demo</small></p><ul><li>{chk}AI scribe included</li><li>{chk}Staff who don't sign notes are free</li><li>{chk}Free data migration</li></ul></div>
 <span class="vx-vs" aria-hidden="true">vs</span>
 <div class="vx-side"><p class="vx-who"><span class="vx-av" aria-hidden="true">{E(c["name"][0])}</span>{n}</p>
 <p class="vx-big vx-them">{E(them[1])}</p><p class="vx-cap">From {n}'s own public pages, checked {c["checked"]}.</p></div></div>
@@ -260,7 +258,7 @@ def build(g):
 <div class="vx-ahead"><h3>Where {n} is ahead today</h3><ul>{"".join(f"<li>{E(x)}</li>" for x in c["ahead"])}</ul></div></section>'''
 
         faq = [
-            (f"Is {BRAND} a good {c['name']} alternative?", f"For many independent practices, yes. {BRAND} gives you one record and one published price for the chart, the AI scribe, the phone and inbox, payments and the back office. It's live and HIPAA compliant, but a clearinghouse, lab interfaces and the Surescripts network aren't connected yet. If " + c["them_if"][0][0].lower() + c["them_if"][0][1:].rstrip(".") + f", {c['name']} is the safer choice today."),
+            (f"Is {BRAND} a good {c['name']} alternative?", f"For many independent practices, yes. {BRAND} gives you one record for the chart, the AI scribe, the phone and inbox, payments and the back office. It's live and HIPAA compliant, but a clearinghouse, lab interfaces and the Surescripts network aren't connected yet. If " + c["them_if"][0][0].lower() + c["them_if"][0][1:].rstrip(".") + f", {c['name']} is the safer choice today."),
             (f"How does {BRAND} pricing compare with {c['name']}?", c["price_q"]),
             (f"Does {BRAND} have an AI receptionist?", "Yes. Anna answers your practice line day and night, books and moves visits on the live calendar, and routes urgent symptoms to a nurse. Calls are filed under the patient with a summary. Anna is an optional add-on billed by usage."),
             (f"Can {BRAND} move my data from {c['name']}?", "Yes, and it's free. Our team exports your patients, charts, documents, balances and appointments, maps them and imports them, then trains each role before go-live. We agree the date with you on a walkthrough."),
@@ -271,13 +269,13 @@ def build(g):
         body = hero + reasons + table + fit + f'''
 <section class="vx-sec vx-faq"><div class="vx-head"><h2>{BRAND} vs {n}: questions</h2></div><div class="faq">{faqh}</div></section>
 <section class="vx-sec vx-more"><h2>More comparisons</h2><div class="chips">{others}<a class="chip" href="/replace-your-stack">{BRAND} vs separate tools</a><a class="chip more" href="/versus">All comparisons</a></div></section>
-<section class="vx-sec vx-more"><h2>Planning a switch from {n}</h2><div class="chips"><a class="chip" href="/switch">How switching to {BRAND} works</a><a class="chip" href="/blog/switching-ehr-data-migration-plan">EHR data migration plan</a><a class="chip" href="/blog/ehr-migration-checklist-group-practices">Migration checklist for groups</a><a class="chip" href="/blog/questions-to-ask-before-signing-an-ehr-contract">Questions to ask before you sign</a><a class="chip" href="/pricing">Pricing</a></div></section>
+<section class="vx-sec vx-more"><h2>Planning a switch from {n}</h2><div class="chips"><a class="chip" href="/switch">How switching to {BRAND} works</a><a class="chip" href="/blog/switching-ehr-data-migration-plan">EHR data migration plan</a><a class="chip" href="/blog/ehr-migration-checklist-group-practices">Migration checklist for groups</a><a class="chip" href="/blog/questions-to-ask-before-signing-an-ehr-contract">Questions to ask before you sign</a></div></section>
 {ctaband(f"Make the switch from {c['name']}.", art="compare")}'''
         devices.PRACTICE[0] = None
         title = f"{BRAND} vs {c['name']}: the {c['name']} alternative"
         if len(title) > 60: title = f"{BRAND} vs {c['name']} | {BRAND}"
         page(f"/versus/{s}", title, body,
-             f"{BRAND} vs {c['name']}: price, AI scribe, AI receptionist, payments and billing side by side, from {c['name']}'s own pages. Plus where {c['name']} is ahead today.",
+             f"{BRAND} vs {c['name']}: AI scribe, AI receptionist, payments and billing side by side, from {c['name']}'s own pages. Plus where {c['name']} is ahead today.",
              crumbs=[("Versus", "/versus"), (f"vs {c['name']}", f"/versus/{s}")], priority=0.7)
 
     # ---------------------------------------------------------------- index
@@ -286,12 +284,12 @@ def build(g):
         ps, pn = cell(c["slug"], "price")
         cards += (f'<a class="vx-ic" href="/versus/{c["slug"]}"><p class="vx-who"><span class="vx-av" aria-hidden="true">{E(c["name"][0])}</span>{BRAND} vs {E(c["name"])}</p>'
                   f'<p>{E(c["card"])}</p><p class="vx-ip"><span>Their price</span><b>{E(pn)}</b></p><span class="vx-go">Compare{lp.ARROW}</span></a>')
-    keys = [("price", "Price"), ("scribe", "AI scribe"), ("phone", "AI receptionist"), ("money", "Bills and spend"), ("claims", "Live claims")]
+    keys = [("scribe", "AI scribe"), ("phone", "AI receptionist"), ("money", "Bills and spend"), ("claims", "Live claims")]
     head = "".join(f'<div>{E(l)}</div>' for _, l in keys)
     mrows = f'<div class="vx-mr us"><div class="vx-tl">{BRAND}</div>' + "".join(f'<div>{mark(*ARROW[k])}</div>' for k, _ in keys) + "</div>"
     mrows += "".join(f'<div class="vx-mr"><div class="vx-tl"><a href="/versus/{c["slug"]}">{E(c["name"])}</a></div>' + "".join(f'<div>{mark(*cell(c["slug"], k))}</div>' for k, _ in keys) + "</div>" for c in ALL)
     body = f'''<section class="vx-hero vx-hero-i"><div class="sx-hc"><p class="sx-eye">Versus</p><h1 class="vx-h1">{BRAND} vs the EMR you're using now</h1>
-<p class="vx-pitch c">One record for the chart, the phone, payments and the back office, with the AI scribe included and a price on the website: $199 per clinician a month.</p>{btns()}{__import__("adlp").proof()}</div><div class="sx-stage sx-photo">{g["land"]("clouds", eager=True)}{g["screen"]("today", "(max-width: 900px) 94vw, 1100px", "win")}</div></section>
+<p class="vx-pitch c">One record for the chart, the phone, payments and the back office, with the AI scribe included and your data moved over for free.</p>{btns()}{__import__("adlp").proof()}</div><div class="sx-stage sx-photo">{g["land"]("clouds", eager=True)}{g["screen"]("today", "(max-width: 900px) 94vw, 1100px", "win")}</div></section>
 <section class="vx-sec"><div class="vx-head"><h2>Pick the system you're comparing</h2><p>Each page puts {BRAND} next to one competitor, from that competitor's own public pages, and says where they're ahead today.</p></div>
 <div class="vx-grid">{cards}<a class="vx-ic" href="/replace-your-stack"><p class="vx-who"><span class="vx-av" aria-hidden="true">+</span>{BRAND} vs separate tools</p><p>The 15+ tools most practices run today, and what changes on one platform.</p><p class="vx-ip"><span>Their price</span><b>One bill per tool</b></p><span class="vx-go">See the stack{lp.ARROW}</span></a></div></section>
 {__import__("adlp").cta_row("See Arrow next to the system you use today", "Bring a typical day from your current EHR. On a 30-minute walkthrough we run the same day in Arrow and plan your free data move.", "versus_after_cards")}
