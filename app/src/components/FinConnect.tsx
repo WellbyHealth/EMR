@@ -19,7 +19,13 @@ type Live = Record<"gusto" | "ramp" | "brex", { live: boolean; reason: string }>
 
 export function useFinStatus() {
   const [s, setS] = useState<Live | null>(null);
-  useEffect(() => { fetch("/api/finance").then((r) => r.json()).then(setS).catch(() => setS(null)); }, []);
+  // The demo host answers every server call with { ok: false }, so anything without all three providers counts as
+  // "nothing live" instead of crashing the screens that read s.gusto.
+  useEffect(() => {
+    const off = { live: false, reason: "sample" };
+    const ok = (v: unknown): v is Live => !!v && typeof v === "object" && ["gusto", "ramp", "brex"].every((k) => typeof (v as Record<string, { live?: unknown }>)[k]?.live === "boolean");
+    fetch("/api/finance").then((r) => r.json()).then((v) => setS(ok(v) ? v : { gusto: off, ramp: off, brex: off })).catch(() => setS({ gusto: off, ramp: off, brex: off }));
+  }, []);
   return s;
 }
 
