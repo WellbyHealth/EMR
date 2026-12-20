@@ -41,3 +41,15 @@
   if(reduce||!('IntersectionObserver' in window))return;
   new IntersectionObserver(function(es){es.forEach(function(e){seen=e.isIntersecting;if(seen)run();else pause();});},{threshold:.35}).observe(s);
 })();
+
+/* Dec 20: feature tabs (home2.tabs). Click or tap a feature; arrow keys move between them, as tabs do. */
+(function(){
+  var s=document.querySelector('[data-ftb]'); if(!s) return;
+  var ts=[].slice.call(s.querySelectorAll('.ftb-t')), ps=[].slice.call(s.querySelectorAll('.ftb-p'));
+  function pick(i,focus){ts.forEach(function(t,k){var on=k===i;t.classList.toggle('on',on);t.setAttribute('aria-selected',on?'true':'false');t.tabIndex=on?0:-1;ps[k].hidden=!on;});
+    if(focus)ts[i].focus();
+    if(window.matchMedia('(max-width:900px)').matches)ts[i].scrollIntoView({block:'nearest',inline:'nearest',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});}
+  ts.forEach(function(t,k){t.addEventListener('click',function(){pick(k);});
+    t.addEventListener('keydown',function(e){var d={ArrowDown:1,ArrowRight:1,ArrowUp:-1,ArrowLeft:-1}[e.key];if(e.key==='Home')d=-k;if(e.key==='End')d=ts.length-1-k;
+      if(d===undefined)return;e.preventDefault();pick((k+d+ts.length)%ts.length,true);});});
+})();
