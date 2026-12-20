@@ -113,7 +113,7 @@ SITES = [
         ],
         why="Podiatrists keep people walking, then lose hours to payer portals, eligibility checks and denials over a missing modifier. We're building Arrow so the coverage check, the note, the codes and the claim live in one place.",
         faq=[
-            ("Does Arrow check eligibility?", "The coverage check is built in: before each visit and when a new card is scanned at check-in, so a lapsed plan shows up on the claims board before the claim goes out. Live checks with payers start with the clearinghouse connection, which is coming soon."),
+            ("Does Arrow check eligibility?", "The coverage check is built in: before each visit and when a new card is scanned at check-in, so a lapsed plan shows up on the claims board before the claim goes out. The check runs live with the payer through Stedi, our clearinghouse."),
             ("Does Arrow handle routine foot care rules?", "Yes. When the note documents class findings, nail and callus care is coded with the Q modifier. If a claim is denied anyway, the fix is drafted for your team to send."),
             ("Can we chart injections and nail procedures?", "Yes. Procedures are placed on a top and sole view of both feet, with the drug, dose and lot at each point. Completing one takes the product out of inventory."),
         ],

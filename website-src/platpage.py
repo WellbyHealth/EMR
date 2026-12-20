@@ -57,7 +57,7 @@ AI = [
 # don't have yet (no src) show their name in text until one is added to /img. Status for every one of them is on
 # /integrations: some are live, some in testing and the rest planned.
 WHEEL = [("Zocdoc", "/img/integrations/zocdoc.svg"), ("OpenEvidence", ""),
-         ("Gusto", "/img/partners/gusto.svg"), ("Fullscript", ""),
+         ("Gusto", "/img/partners/gusto.svg"), ("DoseSpot", ""), ("Fullscript", ""),
          ("Stripe", "/img/integrations/stripe.svg"), ("Photon Health", ""),
          ("Quest Diagnostics", "/img/integrations/quest.png"), ("Stedi", ""),
          ("Labcorp", "/img/integrations/labcorp.svg"), ("Chase", ""),

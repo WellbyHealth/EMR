@@ -87,7 +87,7 @@ def feature_index(cls="fx"):
 # Short name, full name and what the layer concretely does, for the stacked layers section.
 LAYER_DESC = {
     "ehr": ("EHR", "Electronic health record", "The ambient scribe records the visit with consent, drafts the note in your template and suggests billing codes for the clinician to confirm. Nothing it adds is filed until a clinician signs, and signing sends the charges to billing."),
-    "rcm": ("RCM", "Revenue cycle management", "Codes come from the signed note, claims are scrubbed and tracked in one queue, and each denial arrives with an appeal drafted. Live eligibility checks, claim submission and ERA posting through a clearinghouse are coming soon."),
+    "rcm": ("RCM", "Revenue cycle management", "Codes come from the signed note, claims are scrubbed and tracked in one queue, and each denial arrives with an appeal drafted. Eligibility checks, claim submission and ERA posting run through Stedi's clearinghouse."),
     "crm": ("CRM", "Patient relationship management", "Every call, form, chat and ad inquiry becomes a lead that Arrow answers in a minute. Campaigns work it by text and email until it books, one click makes it a patient, and you see the revenue each campaign brings in."),
     "dispensing": ("Rx", "Prescribing and dispensing", "Prescriptions, supplement protocols and retail products go out from the chart. The patient pays from a link, the order ships to their door, and refills run on a schedule."),
     "finance": ("Finance", "Practice finance", "Payroll from your payroll provider, card spend, vendor bills and purchase orders sit beside visits and payments. Bills are approved and paid in the same place, so the owner sees margins without a spreadsheet."),

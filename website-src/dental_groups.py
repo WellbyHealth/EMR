@@ -7,7 +7,7 @@ Honesty rules for this page (keep them when editing):
 - "Available now" lists only what the Arrow app does today: the voice agent answers, books, moves and routes calls and
   files them in the inbox; the ambient scribe drafts notes that a clinician signs; text-to-pay balances; the owner view
   with each location side by side; vendor bills read, matched to purchase orders and approved in Finance.
-- Eligibility, claims and the clearinghouse are built into Arrow but not yet connected to a real clearinghouse (see the
+- Eligibility and claims run through Stedi's clearinghouse (see the
   home FAQ "What doesn't Arrow do yet?"), payment plans are "coming soon" (payments.py), and Arrow does not connect to
   ortho or dental practice systems (Ortho2, Dentrix and others) yet. Those sit under "Being built with pilot groups".
   Don't name a practice system as supported until a connection exists.
