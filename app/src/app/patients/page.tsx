@@ -37,7 +37,6 @@ export default function Patients() {
       </button>
     </th>
   );
-  const tags = (p: Patient) => <>{p.tags.map((t) => <span key={t} className={`pill ${t === "VIP" ? "plum" : t === "New" ? "peri" : t === "Member" ? "teal" : ""}`}>{t}</span>)}{p.status === "lapsed" && <span className="pill warn">Lapsed</span>}</>;
   const empty = (
     <EmptyState icon="patients" art={q ? "search" : undefined} title={q ? `No ${word.toLowerCase()} match “${q}”${f !== "all" ? " in this view" : ""}` : `No ${word.toLowerCase()} in this view yet`}
       action={(q || f !== "all") ? <button type="button" className="btn sm" onClick={() => { setQ(""); setF("all"); }}>Clear filters</button> : undefined} />
@@ -63,7 +62,7 @@ export default function Patients() {
                 <div className="row sb"><span className="b">{p.name}</span>{p.balance > 0 && <span className="down b small">{money(p.balance)} due</span>}</div>
                 <div className="tiny muted">{p.pet ? `${p.pet.species} · Owner ${p.pet.owner}` : `${p.age} ${p.sex}`} · {p.membership ?? p.payer}</div>
                 <div className="tiny muted">Next: {n ? date(n.start, { weekday: "short", month: "short", day: "numeric" }) : "not booked"} · Last: {p.lastVisit ? date(p.lastVisit, { month: "short", day: "numeric", year: "numeric" }) : "never"}</div>
-                {(p.tags.length > 0 || p.status === "lapsed") && <div className="row wrap" style={{ gap: 4, marginTop: 4 }}>{tags(p)}</div>}
+                {(p.tags.length > 0 || p.status === "lapsed") && <span className="pt-tags">{[...p.tags, ...(p.status === "lapsed" ? ["Lapsed"] : [])].join(" · ")}</span>}
               </div>
             </Link>
           );
@@ -92,7 +91,7 @@ export default function Patients() {
                       <Avatar name={p.name} patient={p} />
                       <div>
                         <Link className="b ul" href={`/patients/${p.id}`} onClick={(e) => e.stopPropagation()}>{p.name}</Link>
-                        <div className="row wrap" style={{ gap: 4 }}>{tags(p)}</div>
+                        {(p.tags.length > 0 || p.status === "lapsed") && <span className="pt-tags">{[...p.tags, ...(p.status === "lapsed" ? ["Lapsed"] : [])].join(" · ")}</span>}
                       </div>
                     </div>
                   </td>

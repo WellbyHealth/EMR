@@ -237,59 +237,39 @@ export default function Inbox() {
       <div className="inbox-top">
         <div className="row sb inbox-title">
           <h1>Inbox</h1>
-          <span className="muted small">{data.threads.filter((t) => t.status === "open").length} open across every channel</span>
-        </div>
-        <div className="chbar" role="tablist" aria-label="Channel">
-          {CHANNEL_TABS.filter(([k]) => k === "all" || k === "sms" || k === "whatsapp" || k === "email" || k === "phone" || k === "portal" || k === chTab || data.threads.some((t) => inTab(threadChannel(t), k))).map(([k, label, icon]) => {
-            const n = perChannel(k);
-            const unread = n.filter((t) => t.unread).length;
-            return (
-              <button key={k} role="tab" aria-selected={chTab === k} className={chTab === k ? "on" : ""} onClick={() => setChTab(k)}
-                aria-label={`${label}, ${n.length} open${unread ? `, ${unread} unread` : ""}`}>
-                <Icon name={icon} />
-                <span>{label}</span>
-                <span className={`cnt ${unread ? "new" : ""}`}>{n.length}</span>
-              </button>
-            );
-          })}
         </div>
       </div>
     <div className={`inbox ${th ? "has-sel" : ""}`}>
       <div className="col list-col">
         <div className="list-filters">
-          <div className="row sb" style={{ marginBottom: 8, gap: 8 }}>
-            <div className="seg kind-seg" role="tablist" aria-label="Conversations">
-              <button role="tab" aria-selected={kind === "patients"} className={kind === "patients" ? "on" : ""} onClick={() => setKind("patients")}>{data.kind === "vet" ? "Clients" : "Patients"}</button>
-              <button role="tab" aria-selected={kind === "internal"} className={kind === "internal" ? "on" : ""} onClick={() => setKind("internal")}>Internal</button>
+          <label className="search-in" style={{ margin: "0 0 10px" }}><Icon name="search" size={15} /><input className="in" placeholder="Search" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Search conversations" /></label>
+          <div className="row sb" style={{ gap: 8 }}>
+            <div className="seg" aria-label="Show">
+              {([["open", "Open"], ["unread", "Unread"], ["mine", "Mine"], ["done", "Done"]] as [Filter, string][]).map(([k, l]) => (
+                <button key={k} className={filter === k ? "on" : ""} aria-pressed={filter === k} onClick={() => setFilter(k)}>{l}</button>
+              ))}
             </div>
-            <select className="in sort-pick" value={sort} onChange={(e) => setSort(e.target.value as typeof sort)} aria-label="Sort"><option value="priority">Urgent first</option><option value="waiting">Longest waiting</option><option value="newest">Newest</option></select>
+            <details className="view-menu">
+              <summary>View <Icon name="chevron" size={12} /></summary>
+              <div className="view-pop stack s8">
+                <label className="tiny muted">Conversations<select className="in" value={kind} onChange={(e) => setKind(e.target.value as typeof kind)}><option value="patients">{data.kind === "vet" ? "Clients" : "Patients"}</option><option value="internal">Internal</option></select></label>
+                <label className="tiny muted">Channel<select className="in" value={chTab} onChange={(e) => setChTab(e.target.value as ChannelTab)}>{CHANNEL_TABS.map(([k, label]) => <option key={k} value={k}>{label}</option>)}</select></label>
+                <label className="tiny muted">Sort<select className="in" value={sort} onChange={(e) => setSort(e.target.value as typeof sort)}><option value="priority">Urgent first</option><option value="waiting">Longest waiting</option><option value="newest">Newest</option></select></label>
+                <label className="tiny muted">I&apos;m working as<select className="in" value={me} onChange={(e) => { setMe(e.target.value); setFilter("mine"); }}>{team.map((a) => <option key={a}>{a}</option>)}</select></label>
+              </div>
+            </details>
           </div>
-          <label className="search-in" style={{ margin: "0 0 8px" }}><Icon name="search" size={15} /><input className="in" placeholder="Search name or message" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Search conversations" /></label>
-          <div className="seg" aria-label="Show">
-            {([["open", "Open"], ["unread", `Unread ${counts.unread}`], ["high", `Urgent ${counts.high}`], ["mine", "Mine"], ["done", "Done"]] as [Filter, string][]).map(([k, l]) => (
-              <button key={k} className={filter === k ? "on" : ""} aria-pressed={filter === k} onClick={() => setFilter(k)}>{l}</button>
-            ))}
-          </div>
-          <label className="row tiny muted me-pick">I&apos;m working as <select className="in" value={me} onChange={(e) => { setMe(e.target.value); setFilter("mine"); }}>{team.map((a) => <option key={a}>{a}</option>)}</select></label>
         </div>
         {list.map((t) => {
           const lm = last(t);
           const [il] = intent(t);
           return (
             <button key={t.id} data-thr={t.id} className={`thr ${t.id === sel ? "on" : ""} ${t.unread ? "unread" : ""} ${t.priority === "high" ? "urgent" : ""}`} aria-current={t.id === sel ? "true" : undefined} onClick={() => { autoSel.current = null; if (t.id === sel && t.unread) update((d) => { d.threads.find((x) => x.id === t.id)!.unread = false; }); setSel(t.id); }}>
-              {/* Three quiet lines: who and when, what it is about, the last words. Color only for urgent or overdue. */}
               <div className="row sb">
-                <span className="n">{pt(t.patientId).pet?.owner ?? pt(t.patientId).name}</span>
-                <span className="tiny muted nowrap">{lm ? ago(lm.at) : ""}</span>
+                <span className="n">{pt(t.patientId).pet?.owner ?? pt(t.patientId).name}{t.priority === "high" && <span className="urg-dot" aria-label="Urgent" />}</span>
+                <span className={`tiny nowrap ${t.status === "open" && waiting(t) > target(t) ? "late" : "muted"}`} title={t.status === "open" && waiting(t) > target(t) ? `Waiting ${dur(waiting(t))}, over the ${dur(target(t))} target` : undefined}>{lm ? ago(lm.at) : ""}</span>
               </div>
-              <div className="thr-meta tiny">
-                <Icon name={CHANNEL_ICON[threadChannel(t)]} size={12} />
-                <span>{channelLabel(threadChannel(t))}</span>
-                <span>{il}</span>
-                {t.priority === "high" ? <span className="urg"><Icon name="alert" size={12} /> Urgent</span> : <span>{t.assignee}</span>}
-                {t.status === "open" && waiting(t) > target(t) && <span className="late">{dur(waiting(t))}, over {dur(target(t))}</span>}
-              </div>
-              <div className="s">{t.unread && <span className="dot-new" aria-label="Unread" />}{lm ? lm.body : t.subject}</div>
+              <div className="s">{t.unread && <span className="dot-new" aria-label="Unread" />}<Icon name={CHANNEL_ICON[threadChannel(t)]} size={12} /> {lm ? lm.body : t.subject}</div>
             </button>
           );
         })}
@@ -309,15 +289,12 @@ export default function Inbox() {
               <div className="row">
                 <button className="btn ghost sm menu-btn" onClick={() => setSel(null)} aria-label="Back to conversations"><Icon name="back" /></button>
                 <div>
-                  <div className="b row" style={{ gap: 8 }}>{th.subject} {th.priority === "high" && <span className="pill bad"><Icon name="alert" size={12} /> Urgent</span>}</div>
-                  <div className="tiny muted"><Link href={`/patients/${p.id}`} className="ul">{p.pet ? `${p.pet.owner} · ${p.name}` : p.name}</Link> · via {channelLabel(origin)} · assigned to {th.assignee}</div>
+                  <div className="b">{th.subject}</div>
+                  <div className="tiny muted"><Link href={`/patients/${p.id}`} className="ul">{p.pet ? `${p.pet.owner} · ${p.name}` : p.name}</Link> · {channelLabel(origin)} · <select className="assign-q" value={th.assignee} onChange={(e) => assign(e.target.value)} aria-label="Assigned to">{team.map((a) => <option key={a}>{a}</option>)}</select></div>
                 </div>
               </div>
               <div className="row">
-                <select className="in assign" value={th.assignee} onChange={(e) => assign(e.target.value)} aria-label="Assign">
-                  {team.map((a) => <option key={a}>{a}</option>)}
-                </select>
-                <button className="btn sm" onClick={logCall}><Icon name="phone" /> Call</button>
+                <button className="btn sm ghost" onClick={logCall} aria-label="Call"><Icon name="phone" /></button>
                 {th.status === "open" ? <button className="btn sm ink" onClick={() => setStatus("done")}><Icon name="check" /> Done</button> : <button className="btn sm" onClick={() => setStatus("open")}>Reopen</button>}
               </div>
             </div>
@@ -346,10 +323,10 @@ export default function Inbox() {
                 </div>
                 <div className="row">
                   <select className="in tpl-pick" value="" onChange={(e) => { const t = templatesFor(ch, data.kind)[Number(e.target.value)]; if (t) setBody(t.body.replaceAll("{first}", p.pet ? p.pet.owner.split(" ")[0] : p.firstName).replaceAll("{practice}", data.practice).replaceAll("{link}", shortLink("book", p.id, specialty))); }} aria-label="Insert a template">
-                    <option value="">Templates</option>
+                    <option value="">Insert template</option>
                     {templatesFor(ch, data.kind).map((t, i) => <option key={t.name} value={i}>{t.name}</option>)}
                   </select>
-                  <LiveTag live={live} /><button className="btn sm peri" onClick={draft} disabled={drafting}>{drafting ? <span className="dots">Drafting</span> : "Draft reply"}</button>
+                  <LiveTag live={live} /><button className="btn sm ghost" onClick={draft} disabled={drafting}><Icon name="spark" size={14} /> {drafting ? <span className="dots">Drafting</span> : "Draft with Anna"}</button>
                 </div>
               </div>
               <textarea className="in" aria-label={ch === "note" ? "Internal note" : `Reply by ${channelLabel(ch).toLowerCase()}`} placeholder={ch === "note" ? "Internal note, only your team sees this" : `Reply by ${channelLabel(ch).toLowerCase()}…`} value={body} onChange={(e) => { setBody(e.target.value); }} style={ch === "note" ? { background: "var(--warn2)" } : undefined}
@@ -374,20 +351,19 @@ export default function Inbox() {
         {p && (
           <div style={{ padding: 18 }} className="stack s16">
             <div className="row"><Avatar name={p.name} patient={p} size="lg" /><div><div className="b">{p.name}</div><div className="tiny muted">{p.pet ? `${p.pet.breed} · Owner ${p.pet.owner}` : `${p.age}${p.sex} · ${p.phone}`}</div></div></div>
-            <div className="list small">
-              <div className="irow"><TIco tone="med" icon="shield" size={12} /><span className="muted grow">Plan</span><span>{p.membership ?? <PayerMark payer={p.payer} />}</span></div>
-              <div className="irow"><TIco tone="warn" icon="today" size={12} /><span className="muted grow">Next visit</span><span className={next ? "hv-t b" : ""}>{next ? `${date(next.start)} ${time(next.start)}` : "None"}</span></div>
-              <div className="irow"><TIco tone="note" icon="clock" size={12} /><span className="muted grow">Last visit</span><span>{p.lastVisit ? ago(p.lastVisit) : "New"}</span></div>
-              <div className="irow"><TIco tone={p.balance ? "cond" : "ok"} icon="card" size={12} /><span className="muted grow">Balance</span><span className={p.balance ? "down b" : ""}>{money(p.balance, true)}</span></div>
-              <div className="irow"><TIco tone="bill" icon="dollar" size={12} /><span className="muted grow">Lifetime value</span><span className="hv-t b">{money(p.ltv)}</span></div>
-            </div>
+            <dl className="facts small">
+              <dt>Plan</dt><dd>{p.membership ?? <PayerMark payer={p.payer} />}</dd>
+              <dt>Next visit</dt><dd>{next ? `${date(next.start)} ${time(next.start)}` : "None"}</dd>
+              <dt>Last visit</dt><dd>{p.lastVisit ? ago(p.lastVisit) : "New"}</dd>
+              <dt>Balance</dt><dd className={p.balance ? "down" : ""}>{money(p.balance, true)}</dd>
+            </dl>
             <div className="row wrap" style={{ gap: 8 }}>
               <Link className="btn" href={`/schedule?book=${p.id}`}><Icon name="plus" /> Book visit</Link>
               <Link className="btn" href={`/patients/${p.id}`}>Open chart</Link>
             </div>
             <div>
-              <TH tone="cond">Problems</TH>
-              <div className="row wrap" style={{ gap: 4, marginTop: 6 }}>{p.problems.map((x) => <span key={x.code} className="pill cond">{x.label}</span>)}{!p.problems.length && <span className="small muted">None recorded</span>}</div>
+              <div className="tiny muted" style={{ marginBottom: 6 }}>Problems</div>
+              <ul className="plain small">{p.problems.map((x) => <li key={x.code}>{x.label}</li>)}{!p.problems.length && <li className="muted">None recorded</li>}</ul>
             </div>
           </div>
         )}
