@@ -142,3 +142,7 @@ html body .po-close .po-ring{margin:calc(var(--d) / -2) 0 0 calc(var(--d) / -2)!
 html body .po-close .po-ring li{margin:0!important;padding:0!important}
 html body .po-close .po-ring li::before,html body .po-close .po-ring li::marker{content:none!important}
 html body .po-close h2,html body .po-close p{max-width:none}
+.po-wheel:hover .po-ring,.po-wheel:hover .po-ring span,.po-wheel:hover .po-ring .po-plus{animation-play-state:running}
+.po-ring{will-change:transform;-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.po-rw{transform:translateZ(0)}
+@media (prefers-reduced-motion:reduce){.po-ring{animation:po-spin 480s linear infinite}}

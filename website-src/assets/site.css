@@ -6687,3 +6687,10 @@ html body .hdr .nv-sol .nv-9:not(.nv-r)::before{content:none!important}
   html body .hdr.mopen .nv-sol .nv-ce{margin:6px 0 6px;padding:0;border:0;color:rgba(255,255,255,.55)!important;font:500 13px/18px var(--sys)}
   html body .hdr.mopen .nv-sol .nv-9:not(.nv-r){grid-template-columns:1fr!important;gap:18px!important}
 }
+/* Dec 20 (Yaniv, "fix this" on the AI EHR page): the scribe demo's paper band runs the full width, starts a clear gap
+   below the hero photo, and its heading and window line up with the photo's edges. */
+.ac.sd{max-width:none;margin-top:clamp(48px,6vw,96px)}
+.ac.sd>.ac-head,.ac.sd>.ac-stage{max-width:1180px;margin-left:auto;margin-right:auto}
+.ac.sd>.ac-head{padding:0}
+@media (max-width:900px){.ac.sd{padding-left:44px;padding-right:44px}}
+@media (max-width:600px){.ac.sd{padding-left:32px;padding-right:32px}}

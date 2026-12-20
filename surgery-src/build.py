@@ -38,6 +38,7 @@ IMG = os.path.join(MAIN, "img", "app")
 def shot(name, kind, sizes, alt_key, eager=False):
     """An app screen by its exact file base (e.g. surgery--surgery-center), as captured from the app's sample data."""
     w, h, ws = KIND[kind]
+    w, h = devices.SIZE.get((name, kind), (w, h))
     fk = devices.FILE_KIND.get(kind, kind)
     ws = [x for x in ws if os.path.exists(os.path.join(IMG, f"{name}-{fk}-{x}.webp"))]
     assert ws, f"missing screen {name}-{fk}"

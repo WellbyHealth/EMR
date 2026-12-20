@@ -40,9 +40,13 @@ def section():
     data = json.dumps([[w, t, n, _audio(k)] for k, (w, t, n) in enumerate(VISIT)], separators=(",", ":")).replace("</", "<\\/")
     voiced = any(_audio(k) for k in range(len(VISIT)))
     bars = "".join(f'<i style="--h:{h}"></i>' for h in (6, 12, 18, 10, 24, 15, 28, 18, 11, 22, 30, 15, 9, 20, 26, 13, 8, 17, 12, 21))
-    secs = "".join(f'<div class="sd-s" data-s="{i}"><p class="sd-h"><b>{k}</b>{E(n)}</p><ul><li class="sd-sk"></li><li class="sd-sk s2"></li></ul></div>'
+    # Dec 20 (Yaniv, "fix this"): before play, the note shows the finished draft instead of empty placeholder bars.
+    # Pressing play clears it and the visit writes it again line by line.
+    done = [[t for w, _, n in VISIT for (sx, t) in n if sx == i] for i in range(len(SECTIONS))]
+    secs = "".join(f'<div class="sd-s" data-s="{i}"><p class="sd-h"><b>{k}</b>{E(n)}</p><ul>{"".join(f"<li>{E(t)}</li>" for t in done[i])}</ul></div>'
                    for i, (k, n) in enumerate(SECTIONS))
-    return f'''<section class="ac sd" id="scribe" data-sd>
+    tail = "".join(f'<li class="{"a" if w == "d" else "p"}">{E(t)}</li>' for w, t, _ in VISIT[-5:])
+    return f'''<section class="ac sd signed" id="scribe" data-sd>
 <div class="ac-head"><div><h2>Talk to your patient, <span class="mute">and Arrow drafts the note for you to sign.</span></h2></div>
 <div class="ac-cta"><a class="fb fb-blue" href="/demo">Book a demo{ARROW}</a><a class="fb fb-white" href="/try">Try the demo</a></div></div>
 <div class="ac-stage"><div class="ac-win">
@@ -51,12 +55,12 @@ def section():
 <div class="sd-room">
 <div class="ac-who"><span class="sd-rec" aria-hidden="true"></span><div><b>Follow-up visit</b><small>Dr. Lee · Exam room 2 · <span data-tm>0:00</span></small></div><span class="ac-pill" data-pill>Ready</span></div>
 <div class="ac-wave" aria-hidden="true">{bars}</div>
-<ol class="ac-tx sd-tx" aria-live="polite"><li class="ac-hint">Press play to hear a two-minute visit, shortened.</li></ol>
+<ol class="ac-tx sd-tx" aria-live="polite">{tail}</ol>
 <div class="ac-ctl"><button type="button" class="ac-play" aria-label="Play visit"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="pl" d="M8 5.5v13l10.5-6.5z"/><path class="ps" d="M8.5 6v12M15.5 6v12"/></svg><span>Play visit</span></button>
 <button type="button" class="ac-snd" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path class="on" d="M15.5 9a4 4 0 010 6M18 6.5a7.5 7.5 0 010 11"/><path class="off" d="M16 9.5l5 5M21 9.5l-5 5"/></svg><span>Sound on</span></button>
 <button type="button" class="ac-rs" aria-label="Start over"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12a7 7 0 1 0 2.1-5M5 4.5V8h3.5"/></svg></button></div>
 </div>
-<div class="sd-note"><div class="sd-nh"><div><p class="ac-k">Progress note</p><b>Hypertension follow-up</b></div><span class="sd-st" data-ns>Waiting for the visit</span></div>
+<div class="sd-note"><div class="sd-nh"><div><p class="ac-k">Progress note</p><b>Hypertension follow-up</b></div><span class="sd-st" data-ns>Draft ready</span></div>
 <div class="sd-body">{secs}</div>
 <div class="sd-sign"><span>Draft ready for Dr. Lee to review and sign.</span><i>Sign</i></div></div>
 </div></div></div>

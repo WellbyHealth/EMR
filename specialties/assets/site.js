@@ -1061,9 +1061,15 @@ function arrowWatch(a, from, live, giveUp){
   function reset(){
     stopAudio(); clearInterval(st.tick); st.i = 0; st.sec = 0; st.state = 'ready';
     tx.innerHTML = '<li class="ac-hint">Press play to hear a two-minute visit, shortened.</li>';
-    secs.forEach(function(s){ s.classList.remove('on'); s.querySelector('ul').innerHTML = '<li class="sd-sk"></li><li class="sd-sk s2"></li>'; });
-    root.classList.remove('signed'); ns.textContent = 'Waiting for the visit'; q('[data-tm]').textContent = '0:00';
+    // the note at rest shows the finished draft (as the page is built); play clears it and writes it again
+    secs.forEach(function(s){ s.classList.remove('on'); s.querySelector('ul').innerHTML = ''; });
+    LINES.forEach(function(l){ l[2].forEach(function(x){ var li = document.createElement('li'); li.textContent = x[1]; secs[x[0]].querySelector('ul').appendChild(li); }); });
+    root.classList.add('signed'); ns.textContent = 'Draft ready'; q('[data-tm]').textContent = '0:00';
     label();
+  }
+  function clearNote(){
+    secs.forEach(function(s){ s.querySelector('ul').innerHTML = '<li class="sd-sk"></li><li class="sd-sk s2"></li>'; });
+    root.classList.remove('signed'); ns.textContent = 'Listening';
   }
   function write(n){
     var tok = st.token;
@@ -1111,6 +1117,7 @@ function arrowWatch(a, from, live, giveUp){
   function play(){
     if (st.state === 'live') { st.state = 'paused'; stopAudio(); label(); return; }
     if (st.state === 'ended') reset();
+    if (st.state === 'ready') clearNote();
     if (st.state === 'paused') { st.i = Math.max(0, st.i - 1); if (tx.lastChild) tx.removeChild(tx.lastChild); var redo = LINES[st.i][2]; redo.forEach(function(x){ var ul = secs[x[0]].querySelector('ul'); [].slice.call(ul.children).forEach(function(e){ if (e.textContent === x[1]) e.remove(); }); }); }
     if (synth) synth.cancel();
     arrowSound(); document.dispatchEvent(new CustomEvent('arrow:play', { detail: root })); // only one sample plays at a time

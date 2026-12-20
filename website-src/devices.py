@@ -11,12 +11,15 @@ from html import escape as E
 # capture viewport and the widths written to /img/app/<name>-<kind>-<w>.webp
 # composited image size and the widths written to /img/app/<name>-<kind>-<w>.webp
 # Bump when the app screens are recaptured: images are cached for a week, so new captures need new URLs.
-SHOTS_V = "20261219b"
+SHOTS_V = "20261220a"
 KIND = {"d": (3664, 2245, (1600, 960)), "t": (2936, 2249, (1200, 720)), "m": (1318, 2717, (900, 600, 390)),
         "i": (4718, 3976, (1400, 900)), "s": (5357, 4115, (1400, 900)),
         "web": (3024, 1912, (2400, 1600, 960)), "mob": (1206, 2436, (900, 600, 390)),
         "mh": (1318, 2717, (1318, 900, 600))}  # iPhone at full size for retina (home tour screens only); files are <name>-m-<w>
 FILE_KIND = {"mh": "m"}
+# Dec 20 (Yaniv, "fix this" on the AI EHR hero): the visit capture ran its panels off the bottom mid-line, so the
+# web files are cut at the blank row under "Nothing flagged" (y 1334 of 1517 at 2400w). Re-crop after a recapture.
+SIZE = {("visit", "web"): (3024, 1681)}
 DEVICE = {"d": "MacBook Pro", "t": "iPad Pro", "m": "iPhone", "mh": "iPhone", "i": "iMac", "s": "Studio Display"}
 
 ALT = {
@@ -71,6 +74,7 @@ _IMG = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "website",
 
 def screen_img(name, kind, sizes, eager=False):
     w, h, ws = KIND[kind]
+    w, h = SIZE.get((name, kind), (w, h))
     base = name
     if PRACTICE[0] and os.path.exists(os.path.join(_IMG, f"{name}--{PRACTICE[0]}-{kind}-{ws[0]}.webp")):
         name = f"{name}--{PRACTICE[0]}"
