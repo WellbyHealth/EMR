@@ -539,33 +539,8 @@ body.home.over-hero .hdr.scrolled:not(.mopen)::after{display:none}
 @media (max-width:1100px){.fl-cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:640px){.fl-cols{grid-template-columns:minmax(0,1fr)}}
 
-/* Dec 20 (later), Yaniv on the feature tabs: "doesn't fit together". On wider screens the picked feature's heading,
-   line and screen fill exactly the height of the list beside it, so both columns start and end together. */
-@media (min-width:901px){
-  .ftb-g{align-items:stretch}
-  .ftb-r{display:flex;min-height:0}
-  .ftb-p:not([hidden]){display:flex;flex-direction:column;flex:1;min-width:0}
-  .ftb-p h3{font-size:clamp(22px,1.8vw,28px);padding-top:14px}
-  .ftb-p>p{font-size:16px;margin-top:8px}
-  .ftb-shot{flex:1;aspect-ratio:auto;min-height:0;margin-top:22px}
-  .ftb-win{height:100%;overflow:hidden}
-}
 .rb-row em{font-style:normal;font-size:21px;font-weight:600;letter-spacing:-.02em;color:#0E1A2F;opacity:.55;white-space:nowrap}
 
-/* Dec 20 (Yaniv: "fix"): the tab list and its screen fit one laptop screen together. The app window is shown
-   whole (never cropped) on the photo, sized so the panel's height follows the viewport, and the list stretches
-   to the same height. */
-@media (min-width:901px){
-  .ftb-g{margin-top:clamp(28px,3vw,44px);align-items:stretch}
-  .ftb-l{display:flex;flex-direction:column}
-  .ftb-l li{flex:1;display:flex}
-  .ftb-t{padding:11px 8px 11px 16px;align-items:center}
-  .ftb-t.on{align-items:flex-start;padding-top:14px;padding-bottom:14px}
-  .ftb-p h3{padding-top:0}
-  .ftb-shot{flex:none;aspect-ratio:auto;padding:clamp(20px,2.2vw,32px);width:100%;max-width:calc((100svh - 330px) * 1.582 + 64px);box-sizing:border-box}
-  .ftb-win{height:auto;border-radius:10px;overflow:hidden;box-shadow:0 18px 40px -18px rgba(14,26,47,.35)}
-  .ftb-win img{height:auto;object-fit:contain}
-}
 /* Dec 20 (Yaniv picked #1B2E52): the header Book a demo on the home page uses the button navy once it turns solid */
 body.home .hdr .btn-cta{background:#1B2E52!important;border-color:#1B2E52!important}
 body.home .hdr .btn-cta:hover{background:#243A63!important;border-color:#243A63!important}
@@ -586,12 +561,6 @@ body.home .hdr .btn-cta:hover{background:#243A63!important;border-color:#243A63!
   .ly-win{height:auto;border-radius:10px;box-shadow:0 18px 40px -18px rgba(14,26,47,.35)}
   .ly-win img{width:100%}
 }
-/* Short laptop screens (Safari with its toolbars on a 14-inch MacBook): a slightly smaller screen keeps the whole
-   feature tabs section, heading to last tab, inside one screen. */
-@media (min-width:901px) and (max-height:860px){
-  .ftb-shot{max-width:calc((100svh - 410px) * 1.582 + 64px)}
-}
-
 /* Dec 20 (Yaniv: "This is broken", iPhone): at 900px and below the three layers are a plain list. Each layer shows
    its own app window, whole, on its photo above its text, and nothing sticks under the menu. */
 .ly-m{display:none}
@@ -615,4 +584,25 @@ body.home .hdr .btn-cta:hover{background:#243A63!important;border-color:#243A63!
 @media (min-width:600px) and (max-width:900px){
   .ly-m{padding:28px}
   .ly-mw{border-radius:10px}
+}
+
+/* Dec 20 (Yaniv: "why is this header and image and list on the left still not properly designed and aligned"):
+   on wider screens the heading, the list and the app window share one grid. The window starts at the list's top
+   line and the list stretches to the window's height, so both columns start and end together. The picked feature's
+   description sits in the list, so nothing stands above the window, and the window is sized to the viewport so
+   the heading, list and window fit on one laptop screen. */
+@media (min-width:901px){
+  .ftb.h2-sec{padding-top:clamp(64px,6vw,88px);padding-bottom:clamp(64px,6vw,88px)}
+  .ftb-g{grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:clamp(32px,4vw,56px);margin-top:clamp(28px,3vw,40px);align-items:stretch}
+  .ftb-l{display:flex;flex-direction:column}
+  .ftb-l li{flex:1;display:flex}
+  .ftb-t{padding:10px 8px 10px 16px;align-items:center}
+  .ftb-t.on{align-items:flex-start;padding:14px 8px 14px 16px}
+  .ftb-t.on small{display:block}
+  .ftb-r{display:flex;min-width:0}
+  .ftb-p:not([hidden]){position:relative;display:flex;flex:1;min-width:0}
+  .ftb-p>h3,.ftb-p>p{position:absolute!important;width:1px;height:1px;margin:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .ftb-shot{flex:1;margin:0;aspect-ratio:auto;padding:clamp(24px,2.6vw,36px);display:flex;align-items:center;justify-content:center;border-radius:18px;box-sizing:border-box}
+  .ftb-win{width:100%;max-width:calc((100svh - 330px) * 1.582);height:auto;border-radius:10px;overflow:hidden;box-shadow:0 18px 40px -18px rgba(14,26,47,.35)}
+  .ftb-win img{height:auto;object-fit:contain}
 }

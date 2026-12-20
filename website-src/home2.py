@@ -141,7 +141,7 @@ def tabs():
         name, desc, icon = by[fid]
         on = i == 0
         btns += (f'<li><button type="button" role="tab" class="ftb-t{" on" if on else ""}" id="ftb-t{i}" aria-selected="{"true" if on else "false"}" '
-                 f'aria-controls="ftb-p{i}" tabindex="{0 if on else -1}">{F._svg(icon, 20)}<span><b>{E(name)}</b><small>{E(F.MENU[fid])}</small></span></button></li>')
+                 f'aria-controls="ftb-p{i}" tabindex="{0 if on else -1}">{F._svg(icon, 20)}<span><b>{E(name)}</b><small>{E(desc + TAB_EXTRA.get(fid, ""))}</small></span></button></li>')
         panes += (f'<div class="ftb-p" role="tabpanel" id="ftb-p{i}" aria-labelledby="ftb-t{i}"{"" if on else " hidden"}>'
                   f'<h3>{E(h)}</h3><p>{E(desc + TAB_EXTRA.get(fid, ""))}</p>'
                   f'<div class="ftb-shot">{land(ph, "(max-width: 900px) 100vw, 860px")}<div class="h2-win ftb-win">{screen_img(scr, "web", "(max-width: 900px) 92vw, 800px")}</div></div></div>')
