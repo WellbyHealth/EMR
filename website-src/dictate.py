@@ -48,7 +48,7 @@ def section():
     tail = "".join(f'<li class="{"a" if w == "d" else "p"}">{E(t)}</li>' for w, t, _ in VISIT[-5:])
     return f'''<section class="ac sd signed" id="scribe" data-sd>
 <div class="ac-head"><div><h2>Talk to your patient, <span class="mute">and Arrow drafts the note for you to sign.</span></h2></div>
-<div class="ac-cta"><a class="fb fb-blue" href="/demo">Book a demo{ARROW}</a><a class="fb fb-white" href="/try">Try the demo</a></div></div>
+<div class="ac-cta"><a class="fb fb-blue" href="/demo">Book a demo{ARROW}</a></div></div>
 <div class="ac-stage"><div class="ac-win">
 <div class="ac-bar"><i></i><i></i><i></i><span>Arrow · Visit · Rafael Nakamura</span></div>
 <div class="sd-grid">

@@ -337,8 +337,8 @@ def page(head, header, footer, scripts, modal, ARROW):
     steps = "".join(f'<li><button type="button" data-go="{k}"><span>{i + 1}</span>{E(t)}</button></li>' for i, (k, _, t, _, _) in enumerate(STEPS))
     hero = (f'<section class="tr-hero"><div class="tr-w"><p class="sg-eye">Arrow for Surgery</p>'
             f'<h1>Watch Arrow run a day at a surgery center, inside the EMR the center already uses.</h1>'
-            f'<p class="tr-lead">One sample surgery center, from the afternoon before a full day in four ORs to the claim and the owner\'s numbers. The center keeps SIS, and Arrow does the work around it. Watch the video, which runs just over a minute, or click through it yourself below.</p>'
-            f'<p class="tr-btns"><a class="fb fb-blue" href="#film" data-play-film>Play the video{ARROW}</a><a class="fb fb-white" href="#try">Try the demo{ARROW}</a></p></div></section>')
+            f'<p class="tr-lead">One sample surgery center, from the afternoon before a full day in four ORs to the claim and the owner\'s numbers. The center keeps SIS, and Arrow does the work around it. The video runs just over a minute.</p>'
+            f'<p class="tr-btns"><a class="fb fb-blue" href="#film" data-play-film>Play the video{ARROW}</a><a class="fb fb-white" href="/demo">Book a demo{ARROW}</a></p></div></section>')
     film = (f'<section class="tr-film" id="film"><div class="tr-w"><div class="tr-v"><video controls playsinline preload="none" width="1920" height="1080" '
             f'poster="/img/video/surgery-asc-poster.webp?v={FILM_V}" aria-label="Arrow for Surgery: a day at a surgery center, with Arrow working inside the center\'s EMR. Narrated, with captions.">'
             f'<source src="/img/video/surgery-asc-1080.mp4?v={FILM_V}" type="video/mp4" media="(min-width: 700px)"><source src="/img/video/surgery-asc-720.mp4?v={FILM_V}" type="video/mp4">'
@@ -353,7 +353,7 @@ def page(head, header, footer, scripts, modal, ARROW):
             "You can start with one piece, like case readiness or the phones, at one location", "Nothing is billed that the signed note doesn't support"]
     close = (f'<section class="sg sg-band"><div class="sg-w sg-split"><div class="sg-h"><h2>What you saw runs on your current systems. <span>You don\'t switch EMRs to use it.</span></h2>'
              f'<p class="sg-cta"><a class="fb fb-blue" href="/demo">Book a demo{ARROW}</a></p></div><ul class="sg-list">' + "".join(f"<li>{CHK}<span>{E(x)}</span></li>" for x in keep) + '</ul></div></section>')
-    desc = "A narrated video and a click-through demo of Arrow for Surgery at a sample surgery center: case readiness, Anna's pre-op call, the op note, coding, a denial and the owner view, all inside the center's existing EMR."
+    desc = "A narrated video of Arrow for Surgery at a sample surgery center: case readiness, Anna's pre-op call, the op note, coding, a denial and the owner view, all inside the center's existing EMR."
     steps_js = json.dumps([dict(k=k, kick=a, title=t, text=p, hint=h) for k, a, t, p, h in STEPS])
     return (head("See Arrow at a surgery center | Arrow for Surgery", desc, "/tour").replace("</head>", f'<link rel="stylesheet" href="/assets/tour.css?v={FILM_V}"></head>')
             + '<body class="sg-site tr-page">' + header + f'<main id="content">{hero}{film}{demo}{close}</main>' + footer

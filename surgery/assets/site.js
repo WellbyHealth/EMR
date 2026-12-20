@@ -1060,7 +1060,7 @@ function arrowWatch(a, from, live, giveUp){
   function stopAudio(){ st.token++; clearTimeout(st.timer); if (synth) synth.cancel(); if (st.audio) { st.audio.pause(); st.audio = null; } root.classList.remove('talk', 'who-a', 'who-p'); }
   function reset(){
     stopAudio(); clearInterval(st.tick); st.i = 0; st.sec = 0; st.state = 'ready';
-    tx.innerHTML = '<li class="ac-hint">Press play to hear a two-minute visit, shortened.</li>';
+    tx.innerHTML = ''; LINES.slice(-5).forEach(function(l){ var li = document.createElement('li'); li.className = l[0] === 'd' ? 'a' : 'p'; li.textContent = l[1]; tx.appendChild(li); });
     // the note at rest shows the finished draft (as the page is built); play clears it and writes it again
     secs.forEach(function(s){ s.classList.remove('on'); s.querySelector('ul').innerHTML = ''; });
     LINES.forEach(function(l){ l[2].forEach(function(x){ var li = document.createElement('li'); li.textContent = x[1]; secs[x[0]].querySelector('ul').appendChild(li); }); });
@@ -1068,6 +1068,7 @@ function arrowWatch(a, from, live, giveUp){
     label();
   }
   function clearNote(){
+    tx.innerHTML = '';
     secs.forEach(function(s){ s.querySelector('ul').innerHTML = '<li class="sd-sk"></li><li class="sd-sk s2"></li>'; });
     root.classList.remove('signed'); ns.textContent = 'Listening';
   }
