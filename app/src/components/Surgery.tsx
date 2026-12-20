@@ -36,9 +36,9 @@ export function SurgeryToday() {
   return (
     <div className="card">
       <div className="ch"><TH tone="info" icon="joint" as="h2">Surgery day</TH><Link href="/surgery" className="btn sm">Case board</Link></div>
-      <div className="row wrap" style={{ gap: 8 }}>
-        {cells.map(([l, n, ic, cls]) => <span key={l} className={`pill ${cls}`}><Icon name={ic} size={12} /> {l}: <b>{n}</b></span>)}
-      </div>
+      <dl className="stage-row">
+        {cells.map(([l, n]) => <div key={l}><dt>{l}</dt><dd>{n}</dd></div>)}
+      </dl>
       <div className="row wrap small" style={{ gap: 16, marginTop: 10 }}>
         <Link href="/surgery?tab=prep" className="ul">{notReady ? `${notReady} of tomorrow's ${tomorrow.length} cases are missing paperwork` : tomorrow.length ? `All ${tomorrow.length} of tomorrow's charts are ready` : "No cases booked tomorrow"}</Link>
         {toSign > 0 && <span>{toSign} op note{toSign > 1 ? "s" : ""} waiting for a signature before billing</span>}

@@ -64,7 +64,7 @@ export function BriefingCard({ role = "owner" }: { role?: TodayRole }) {
   return (
     <div className="card brief ai-edge">
       <div className="ch">
-        <div className="row"><h2 className="brief-t">Needs you</h2><span className="ai-chip">Ranked by Anna</span>{b && <LiveTag live={b.live} />}</div>
+        <div className="row"><h2 className="brief-t">Needs you</h2>{b && <LiveTag live={b.live} />}</div>
         <button className="btn sm ghost" onClick={run} disabled={busy}>{busy ? <span className="dots">Refreshing</span> : "Refresh"}</button>
       </div>
       {!b ? (

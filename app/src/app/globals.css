@@ -2121,3 +2121,11 @@ pre.edi { max-height: 180px; overflow: auto; font-size: 12px; background: var(--
 .ctx dl.facts { margin-top: 16px }
 .list-filters .seg { flex: 0 1 auto; min-width: 0; overflow: visible }
 .list-filters .seg button { padding-left: 10px; padding-right: 10px }
+/* Dec 20 (calm plan, rule 4): icons beside headings, KPIs and fact rows sit on no colored tile. Red stays for alerts. */
+.tico, h2.th .tico, .kpi .tico, .irow .tico { background: transparent !important; box-shadow: none !important; color: var(--mute); width: auto; min-width: 18px }
+.tico.t-alert { color: var(--bad) }
+.kpi .spk-bars rect { fill: var(--line2) } .kpi .spk-bars rect.on { fill: var(--mute) }
+.stage-row { display: flex; flex-wrap: wrap; gap: 8px 32px; margin: 4px 0 0 }
+.stage-row > div { display: grid; gap: 2px }
+.stage-row dt { font-size: var(--fs-xs); color: var(--mute) }
+.stage-row dd { margin: 0; font-size: 22px; font-weight: 600; font-variant-numeric: tabular-nums }

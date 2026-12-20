@@ -17,7 +17,7 @@ import { checkIn, checkedInText, copayDue, undoCheckIn } from "@/lib/workflow";
 import { RoomingDrawer } from "@/components/RoomingDrawer";
 
 export default function Today() {
-  const { data, specialty, update, ask, toast } = useStore();
+  const { data, specialty, update, toast } = useStore();
   const router = useRouter();
   const [showDone, setShowDone] = useState(false);
   const [rooming, setRooming] = useState<Appointment | null>(null);
@@ -110,7 +110,6 @@ export default function Today() {
           {next && (role === "clinician" || role === "front") && (caseHref(next)
             ? <Link className="btn cta" href={caseHref(next)!}><Icon name="joint" /> {next.status === "scheduled" ? "Next case" : "Open case"}: {pt(next.patientId).name.split(" ")[0]}</Link>
             : <Link className="btn cta" href={`/visit/${next.id}`}><Icon name="mic" /> {next.status === "in-room" ? "Start visit" : "Next visit"}: {pt(next.patientId).name.split(" ")[0]}</Link>)}
-          <button className="btn" onClick={() => ask("Give me a quick briefing for today: schedule, anything urgent, and money.")}>Ask Anna</button>
         </div>
       </div>
 
