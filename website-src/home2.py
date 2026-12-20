@@ -43,7 +43,7 @@ def hero(h1, sub, eyebrow):
 
 
 LAYERS = [
-    ("EMR", "Electronic medical record", "/platform/ehr", "visit", "bloom",
+    ("EMR", "Electronic medical record", "/platform/ehr", "overview", "bloom",
      "Each patient has one chart with their history, medications, labs and visits. The AI scribe drafts the note while you "
      "talk and suggests the codes, and nothing is filed until you confirm it."),
     ("RCM", "Revenue cycle management", "/platform/rcm", "rcm", "meadow",
@@ -148,35 +148,39 @@ def tabs():
 <div class="ftb-g"><ul class="ftb-l" role="tablist" aria-label="Arrow features">{btns}</ul><div class="ftb-r">{panes}</div></div></div></section>'''
 
 
-# The five features each group shows on the home page, most used first (feature ids in features.GROUPS).
-FL_TOP = {
-    "front-desk": ["ai-receptionist", "inbox", "scheduling", "intake", "eligibility"],
-    "clinical": ["scribe", "chart", "templates", "e-prescribing", "labs"],
-    "engagement": ["patient-links", "care-plans", "recalls", "drafted-replies", "ccm"],
-    "revenue": ["payments", "claims", "denials", "coding", "memberships"],
-    "operations": ["briefing", "tasks", "reports", "inventory", "team"],
-}
+# Dec 20 (later), Yaniv: "make this 6 sections". The home page splits "In the exam room" in two so the list sits in an
+# even grid. (title, group on /features for See all, feature ids in that order, the five shown first)
+FL_GROUPS = [
+    ("Before the visit", "front-desk", None, ["ai-receptionist", "inbox", "scheduling", "intake", "eligibility"]),
+    ("In the exam room", "clinical", ["scribe", "chart", "templates", "rooming", "problem-list", "med-rec", "code-status",
+                                      "signed-notes", "video-visits", "ask-anna"], ["scribe", "chart", "templates", "video-visits", "ask-anna"]),
+    ("Orders and procedures", "clinical", ["e-prescribing", "labs", "imaging", "referrals", "procedures", "surgery"],
+     ["e-prescribing", "labs", "imaging", "referrals", "procedures"]),
+    ("Between visits", "engagement", None, ["patient-links", "care-plans", "recalls", "drafted-replies", "ccm"]),
+    ("Getting paid", "revenue", None, ["payments", "claims", "denials", "coding", "memberships"]),
+    ("Running the practice", "operations", None, ["briefing", "tasks", "reports", "inventory", "team"]),
+]
 
 
 def full_list():
-    """Dec 20, Yaniv ("I like the full list", ona.health's "The full platform"): features.GROUPS by where each sits in
-    the practice's day, in two columns. Each row links to its place on /features.
-    Dec 20 (later), Yaniv: "Maybe only first most important 5 of each then see all". Each group shows the five in
-    FL_TOP and ends with a link to the whole group on /features."""
+    """Dec 20, Yaniv ("I like the full list", ona.health's "The full platform"): every feature by where it sits in the
+    practice's day. Each row links to its place on /features.
+    Dec 20 (later), Yaniv: "Maybe only first most important 5 of each then see all", then "make this 6 sections".
+    Six groups in a grid, five features each, and a See all link to the group on /features."""
     import features as F
-    def col(g):
-        gid, gname, _lead, _a, _b, items = g
-        by = {it[0]: it for it in items}
-        top = [by[k] for k in FL_TOP.get(gid, []) if k in by] or list(items[:5])
-        rows = "".join(f'<li><a href="/features#{fid}">{F._svg(icon, 19)}<b>{E(name)}</b><span>{E(F.MENU.get(fid, ""))}</span>{OUT}</a></li>' for fid, name, _d, icon, _u in top)
-        more = f'<a class="fl-more" href="/features#{gid}" aria-label="See all {len(items)} features in {E(gname)}">See all {len(items)}{ARROW}</a>' if len(items) > len(top) else ""
-        return f'<div class="fl-g"><p class="fl-gh"><span>{E(gname)}</span><span>{len(items):02d}</span></p><ul>{rows}</ul>{more}</div>'
-    groups = F.GROUPS
-    left = "".join(col(g) for g in groups[0::2]); right = "".join(col(g) for g in groups[1::2])
+    by = {it[0]: it for g in F.GROUPS for it in g[-1]}
+    gall = {g[0]: [it[0] for it in g[-1]] for g in F.GROUPS}
+    def cell(title, gid, ids, top):
+        ids = ids or gall[gid]
+        rows = "".join(f'<li><a href="/features#{fid}">{F._svg(by[fid][3], 19)}<span><b>{E(by[fid][1])}</b><small>{E(F.MENU.get(fid, ""))}</small></span>{OUT}</a></li>' for fid in top)
+        more = f'<a class="fl-more h2-more" href="/features#{gid}" aria-label="See all {len(ids)} features in {E(title)}">See all {len(ids)}{ARROW}</a>' if len(ids) > len(top) else ""
+        return f'<div class="fl-g"><p class="fl-gh"><span>{E(title)}</span><span>{len(ids):02d}</span></p><ul>{rows}</ul>{more}</div>'
+    assert sum(len(ids or gall[gid]) for _t, gid, ids, _p in FL_GROUPS) == F.COUNT, "every feature belongs to one home group"
+    cells = "".join(cell(*g) for g in FL_GROUPS)
     return f'''<section class="h2-sec fl" aria-labelledby="fl-h"><div class="h2-w">
 <div class="fl-head"><div><p class="h2-kick">The full platform</p><h2 id="fl-h">All {F.COUNT} features run in one app, with one login.</h2></div>
 <a class="h2-b h2-go1 fl-cta" href="/demo">Book a demo{ARROW}</a></div>
-<div class="fl-cols"><div>{left}</div><div>{right}</div></div></div></section>'''
+<div class="fl-cols">{cells}</div></div></section>'''
 
 
 # Dec 20, Yaniv: "put a ribbon on the home page of all the integrations". The partner logos we have files for, the
@@ -188,7 +192,7 @@ RIBBON = [
     ("Gusto", "partners/gusto.svg", 333.8, 127, 26), ("Quest Diagnostics", "integrations/quest.png", 206, 67, 30),
     ("Labcorp", "integrations/labcorp.svg", 196, 52, 22), ("Surescripts", "integrations/surescripts.svg", 182, 48, 22),
     ("Ramp", "partners/ramp.svg", 113, 30, 24), ("Brex", "partners/brex.svg", 114, 30, 24),
-    ("American Express", "partners/amex.svg", 1, 1, 34), ("QuickBooks", "integrations/quickbooks.svg", 162, 31, 23),
+    ("QuickBooks", "integrations/quickbooks.svg", 162, 31, 23),
     ("Xero", "integrations/xero.svg", 210, 60, 22), ("Google Calendar", "integrations/google.svg", 139.9, 44, 22),
     ("Microsoft 365", "integrations/microsoft.svg", 604, 129, 19), ("ADP", "integrations/adp.svg", 248.3, 112.8, 26),
     ("Rippling", "integrations/rippling.svg", 772.2, 110, 17), ("Paychex", "integrations/paychex.svg", 646.8, 104, 17),
@@ -197,8 +201,9 @@ RIBBON = [
 
 def ribbon():
     def row(hidden):
-        lis = "".join(f'<li><img src="/img/{src}?v=20261209b" width="{round(h * w / hh)}" height="{h}" alt="{"" if hidden else E(n)}" loading="lazy" decoding="async"></li>'
+        # Each logo is drawn in Arrow navy through its own shape (a CSS mask), so the ribbon keeps to the three brand colours.
+        lis = "".join(f'<li><i style="--m:url(/img/{src}?v=20261209b);width:{round(h * w / hh)}px;height:{h}px"{"" if hidden else f' role="img" aria-label="{E(n)}"'}></i></li>'
                       for n, src, w, hh, h in RIBBON)
         return f'<ul class="rb-row"{" aria-hidden=\"true\"" if hidden else " aria-label=\"Tools Arrow connects to or plans to connect to\""}>{lis}</ul>'
-    return f'''<section class="rb" aria-labelledby="rb-h"><div class="h2-w"><p class="rb-h" id="rb-h">Arrow connects to the tools your practice already uses. Some of these connections are live and others are in testing or planned. <a href="/integrations">See where each one stands{ARROW}</a></p></div>
+    return f'''<section class="rb" aria-labelledby="rb-h"><div class="h2-w"><p class="rb-h" id="rb-h">Arrow connects to the tools your practice already uses. Some of these connections are live and others are still in testing or planned. <a href="/integrations">View integrations{ARROW}</a></p></div>
 <div class="rb-track"><div class="rb-move">{row(False)}{row(True)}</div></div></section>'''
