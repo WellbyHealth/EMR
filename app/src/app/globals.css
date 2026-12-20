@@ -2077,3 +2077,6 @@ pre.edi { max-height: 180px; overflow: auto; font-size: 12px; background: var(--
 .btn.cta:hover, .btn.ink:hover, .top .btn.peri:hover { background: #22324F; box-shadow: 0 0 0 1px #22324F, 0 4px 10px rgba(14,26,47, .22) }
 .pill.dark { background: #0E1A2F; color: #fff }
 .side:not(.open) .nav a .badge { background: #0E1A2F }
+/* Dec 20 (Yaniv picked #1B2E52): filled buttons use a slightly bluer navy, because #0E1A2F reads as black. */
+.btn.cta, .hero .btn.cta, .btn.ink, .top .btn.peri { background: #1B2E52; box-shadow: 0 0 0 1px #1B2E52, 0 1px 2px rgba(14,26,47, .2) }
+.btn.cta:hover, .btn.ink:hover, .top .btn.peri:hover { background: #243A63; box-shadow: 0 0 0 1px #243A63, 0 4px 10px rgba(14,26,47, .22) }

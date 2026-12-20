@@ -134,18 +134,26 @@ def header():
             ("Ortho and dental groups", "/dental-groups", "team", "Several sites on one record."),
             ("Surgery centers", "/specialties/asc", "or", "Cases, the OR schedule and billing.")]
     tiles = "".join(f'<a class="nv-t" href="{u}"><i class="nv-i">{features._svg(ic, 18)}</i><span class="nv-x"><b>{E(n)}</b><span>{E(d)}</span></span></a>' for n, u, ic, d in nine)
-    every = "".join(f'<a class="nv-t" href="/specialties/{x["slug"]}" data-q="{E((x["name"] + " " + x["slug"].replace("-", " ")).lower())}" hidden>{E(x["name"])}</a>'
-                    for x in sorted(SPECIALTIES, key=lambda x: x["name"]))
     glass = '<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14"/></svg>'
+    every = "".join(f'<a class="nv-t" href="/specialties/{x["slug"]}" data-q="{E((x["name"] + " " + x["slug"].replace("-", " ")).lower())}" hidden><i class="nv-i">{glass}</i><span class="nv-x"><b>{E(x["name"])}</b></span></a>'
+                    for x in sorted(SPECIALTIES, key=lambda x: x["name"]))
     sol = (f'<div class="mega nv nv-sol" id="m-sol" role="region" aria-label="Solutions"><div class="nv-p" data-nvs>'
            f'<label class="nv-s">{glass}<input type="search" placeholder="Search {len(SPECIALTIES)} specialties" aria-label="Search specialties" autocomplete="off" enterkeyhint="go"></label>'
            f'<div class="nv-9">{tiles}</div><div class="nv-9 nv-r" hidden>{every}</div>'
            f'<p class="nv-0" hidden>No specialty matches that search.</p>'
            f'<p class="nv-f"><a href="/specialties">All {len(SPECIALTIES)} specialties{arrow}</a></p></div></div>')
+    # Dec 20 (Yaniv: "i like what you did with the menu, make same for resources"): Resources gets the same
+    # icon tile, name and one plain line per item, in three groups.
     res = menu("m-res", "Resources", [
-        ("Learn", [("Blog", "", "/blog"), ("Arrow vs others", "", "/versus"), ("Release notes", "", "/releases")]),
-        ("Company", [("About Arrow", "", "/company"), ("Security and HIPAA", "", "/security"), ("Integrations", "", "/integrations"), ("Contact sales", "", "/demo")])],
-        [("Try the interactive demo", "/try")])
+        ("Learn", [("Blog", "Guides for running a practice.", "/blog", "journal"),
+                   ("Arrow vs others", "How Arrow compares to other EMRs.", "/versus", "split"),
+                   ("Release notes", "What is new in Arrow.", "/releases", "spark")]),
+        ("Trust", [("Security and HIPAA", "HIPAA compliant, with a BAA.", "/security", "lock"),
+                   ("Integrations", "The tools Arrow connects to.", "/integrations", "sync"),
+                   ("Documentation standards", "The rules the AI scribe follows.", "/documentation-standards", "template")]),
+        ("Company", [("About Arrow", "Who we are and how to reach us.", "/company", "team"),
+                     ("Contact sales", "Talk to us about your practice.", "/demo", "chat")])],
+        [("Try the interactive demo", "/try")], cls=" nv-list")
     btn = lambda mid, t: f'<button type="button" data-mega="{mid}" aria-expanded="false" aria-controls="{mid}">{t}</button>'
     return f'''<header class="hdr"><div class="wrap">
 <a class="logo" href="/" aria-label="{BRAND} home">{logo_html()}<span class="sr">{BRAND}</span></a>

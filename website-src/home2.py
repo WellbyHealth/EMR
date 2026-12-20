@@ -189,9 +189,11 @@ def full_list():
 # (name, file under /img, width, height, display height in px)
 RIBBON = [
     # Dec 20 (Yaniv: "start with medical integrations and scroll through them before all the other vendors").
-    ("DoseSpot", "", 0, 0, 0), ("Surescripts", "integrations/surescripts.svg", 182, 48, 22), ("Stedi", "", 0, 0, 0),
+    # Dec 20 (Yaniv: "if you don't have logo put them off home page for now"): DoseSpot, Stedi, Fullscript and
+    # OpenEvidence come back once real logo files are in /img.
+    ("Surescripts", "integrations/surescripts.svg", 182, 48, 22),
     ("Quest Diagnostics", "integrations/quest.png", 206, 67, 30), ("Labcorp", "integrations/labcorp.svg", 196, 52, 22),
-    ("Zocdoc", "integrations/zocdoc.svg", 195.3, 75, 30), ("Fullscript", "", 0, 0, 0), ("OpenEvidence", "", 0, 0, 0),
+    ("Zocdoc", "integrations/zocdoc.svg", 195.3, 75, 30), 
     ("Stripe", "integrations/stripe.svg", 468, 222.5, 34), ("Gusto", "partners/gusto.svg", 333.8, 127, 26),
     ("Ramp", "partners/ramp.svg", 113, 30, 24), ("Brex", "partners/brex.svg", 114, 30, 24),
     ("QuickBooks", "integrations/quickbooks.svg", 162, 31, 23),
