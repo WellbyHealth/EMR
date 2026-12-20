@@ -403,7 +403,7 @@ export default function Visit({ params }: { params: Promise<{ id: string }> }) {
             </p>
           </div>
           <div className="row wrap ws-actions">
-            <span className={`pill ${pendingCosign ? "warn" : locked ? "ok" : phase === "listening" ? "bad" : "dark"}`}>{phaseLabel}</span>
+            <span className={`pill ${pendingCosign ? "warn" : locked ? "ok" : phase === "listening" ? "bad rec-pill" : "dark"}`}>{phaseLabel}</span>
             <LiveTag live={live} />
             <Link className="btn sm" href={`/inbox?p=${p.id}`}><Icon name="send" size={15} /> Message</Link>
             {!locked ? <button className="btn sm" onClick={saveDraft}>Save and exit</button> : <Link className="btn sm ink" href="/">Next patient</Link>}

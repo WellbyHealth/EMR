@@ -462,3 +462,14 @@ body.home.over-hero .hdr.scrolled:not(.mopen)::after{display:none}
 .ftb-win{height:100%;overflow:hidden}
 }
 .rb-row em{font-style:normal;font-size:21px;font-weight:600;letter-spacing:-.02em;color:#0E1A2F;opacity:.55;white-space:nowrap}
+@media (min-width:901px){
+.ftb-g{margin-top:clamp(28px,3vw,44px);align-items:stretch}
+.ftb-l{display:flex;flex-direction:column}
+.ftb-l li{flex:1;display:flex}
+.ftb-t{padding:11px 8px 11px 16px;align-items:center}
+.ftb-t.on{align-items:flex-start;padding-top:14px;padding-bottom:14px}
+.ftb-p h3{padding-top:0}
+.ftb-shot{flex:none;aspect-ratio:auto;padding:clamp(20px,2.2vw,32px);width:100%;max-width:calc((100svh - 330px) * 1.582 + 64px);box-sizing:border-box}
+.ftb-win{height:auto;border-radius:10px;overflow:hidden;box-shadow:0 18px 40px -18px rgba(14,26,47,.35)}
+.ftb-win img{height:auto;object-fit:contain}
+}
