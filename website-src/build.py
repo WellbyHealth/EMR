@@ -137,7 +137,7 @@ def header():
            f'<p class="nv-0" hidden>No specialty matches that search.</p>'
            f'<p class="nv-f"><a href="/specialties">All {len(SPECIALTIES)} specialties{arrow}</a></p></div></div>')
     res = menu("m-res", "Resources", [
-        ("Learn", [("Blog", "", "/blog"), ("Arrow vs others", "", "/versus"), ("ROI calculator", "", "/roi"), ("Release notes", "", "/releases")]),
+        ("Learn", [("Blog", "", "/blog"), ("Arrow vs others", "", "/versus"), ("Release notes", "", "/releases")]),
         ("Company", [("About Arrow", "", "/company"), ("Security and HIPAA", "", "/security"), ("Integrations", "", "/integrations"), ("Contact sales", "", "/demo")])],
         [("Try the interactive demo", "/try")])
     btn = lambda mid, t: f'<button type="button" data-mega="{mid}" aria-expanded="false" aria-controls="{mid}">{t}</button>'
@@ -146,7 +146,6 @@ def header():
 <nav class="nav" aria-label="Main">
 {btn("m-prod", "Product")}
 {btn("m-sol", "Solutions")}
-<a href="/pricing">Pricing</a>
 {btn("m-res", "Resources")}
 </nav>
 <div class="hdr-cta"><a class="signin" href="/trial">Log in</a><a class="btn btn-cta" href="/demo">Book a demo<svg class="ar" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 3.8 12.7 8l-4.2 4.2"/></svg></a></div>
@@ -162,8 +161,8 @@ def footer():
 <div class="stack"><a class="logo" href="/" aria-label="{BRAND} home">{logo_html()}<span class="sr">{BRAND}</span></a><p class="ftr-tag">{POSITIONING}. Charting, patient messages and billing all run in the same app.</p></div>
 <div><h2 class="fh">Platform</h2><ul>{plat}<li><a href="/features">All features</a></li></ul></div>
 <div><h2 class="fh">Solutions</h2><ul>{sp}<li><a href="/dental-groups">Ortho and dental groups</a></li><li><a href="/specialties">All {len(SPECIALTIES)} specialties</a></li></ul></div>
-<div><h2 class="fh">Resources</h2><ul><li><a href="/blog">Blog</a></li><li><a href="/versus">Arrow vs others</a></li><li><a href="/roi">ROI calculator</a></li><li><a href="/try">Interactive demo</a></li><li><a href="/releases">Release notes</a></li></ul></div>
-<div><h2 class="fh">Contact</h2><ul><li><a href="/demo">Book a demo</a></li><li><a href="/pricing">Pricing</a></li><li><a href="/company">About and contact</a></li><li><a href="/security">Security and HIPAA</a></li><li><a href="/documentation-standards">Documentation standards</a></li></ul></div>
+<div><h2 class="fh">Resources</h2><ul><li><a href="/blog">Blog</a></li><li><a href="/versus">Arrow vs others</a></li><li><a href="/try">Interactive demo</a></li><li><a href="/releases">Release notes</a></li></ul></div>
+<div><h2 class="fh">Contact</h2><ul><li><a href="/demo">Book a demo</a></li><li><a href="/company">About and contact</a></li><li><a href="/security">Security and HIPAA</a></li><li><a href="/documentation-standards">Documentation standards</a></li></ul></div>
 <div class="legal"><span>© 2026 {BRAND}. Product screens show sample data. <a href="/privacy">Privacy</a>&ensp;<a href="/terms">Terms</a></span><span>HIPAA compliant, with a BAA for every practice</span></div>
 </div><div class="ftr-word" aria-hidden="true">{logo_html()}</div></footer>'''
 
@@ -199,10 +198,11 @@ def app_ld(name, desc, path, features=None, sub="Medical practice management and
     """SoftwareApplication for a product page: what it is, who sells it, and the list price."""
     d = {"@context": "https://schema.org", "@type": "SoftwareApplication", "name": name, "applicationCategory": "BusinessApplication",
          "applicationSubCategory": sub, "operatingSystem": "Web, iOS, Android", "url": SITE + (path if path != "/" else "/"), "description": desc,
-         "publisher": {"@id": SITE + "/#org"}, "provider": {"@id": SITE + "/#org"}, "audience": {"@type": "BusinessAudience", "audienceType": "Independent medical practices"},
-         "offers": {"@type": "Offer", "price": str(PRICE), "priceCurrency": "USD", "url": SITE + "/pricing",
-                    "description": f"${PRICE} per clinician, per month. Free data migration and onboarding.",
-                    "priceSpecification": {"@type": "UnitPriceSpecification", "price": str(PRICE), "priceCurrency": "USD", "unitText": "per clinician per month"}}}
+         "publisher": {"@id": SITE + "/#org"}, "provider": {"@id": SITE + "/#org"}, "audience": {"@type": "BusinessAudience", "audienceType": "Independent medical practices"}}
+    if SHOW_PRICING:
+        d["offers"] = {"@type": "Offer", "price": str(PRICE), "priceCurrency": "USD", "url": SITE + "/pricing",
+                       "description": f"${PRICE} per clinician, per month. Free data migration and onboarding.",
+                       "priceSpecification": {"@type": "UnitPriceSpecification", "price": str(PRICE), "priceCurrency": "USD", "unitText": "per clinician per month"}}
     if features: d["featureList"] = features
     return d
 
@@ -492,8 +492,8 @@ TOOLS = ["EHR", "AI scribe", "Billing", "Clearinghouse", "Patient CRM", "Texting
 HOME_FAQ = [
     (f"What is {BRAND}?", f"{BRAND} is the AI operating system for medical practices. It runs the whole practice on one patient record: the EHR with an ambient AI scribe, billing and claims, a patient CRM with a unified inbox, e-prescribing and dispensing, practice finances, and AI agents that answer and book. It replaces the outdated EHR and the billing, phone, scheduling and messaging tools bolted onto it with one platform."),
     (f"Who is {BRAND} for?", f"Independent practices, from a solo clinician to multi-location groups such as orthodontic and dental groups, across {len(SPECIALTIES)} specialties. It works for insurance-based practices, cash-pay clinics and hybrids, with memberships, packages and retail alongside claims."),
-    (f"How much does {BRAND} cost?", "$199 per clinician, per month, for the platform, the same price for a solo practice or a multi-site group, with custom Enterprise pricing for large organizations. Billing and revenue cycle management is an optional add-on, and voice AI is billed by usage in credits. Data migration and onboarding are free."),
-    (f"Do I pay extra for the AI?", "Only for voice AI, which is billed by usage in credits. The ambient scribe, AI coding suggestions, the assistant and the text and chat agents are part of the $199."),
+    (f"How much does {BRAND} cost?", "We share pricing on a short demo, based on your practice. Data migration and onboarding are free, billing and revenue cycle management is an optional add-on, and voice AI is billed by usage."),
+    (f"Do I pay extra for the AI?", "Only for voice AI, which is billed by usage in credits. The ambient scribe, AI coding suggestions, the assistant and the text and chat agents are part of the plan."),
     (f"How hard is it to switch?", "We do the work. Our team exports your patients, charts, documents, balances and appointments from your current systems, imports them, and trains each role before go-live. We agree a go-live date with you on your walkthrough, based on how much data you have and how many tools you're replacing."),
     (f"Is {BRAND} HIPAA compliant?", "Yes. Arrow is live and HIPAA compliant. We sign a Business Associate Agreement with every practice, and every workspace gets encrypted HIPAA-eligible hosting, role-based access with audit logs, and two-step sign-in."),
     (f"Does the AI make clinical decisions?", "No. The scribe drafts notes, suggests codes and queues orders, and a clinician reviews and signs everything. AI drafts are never sent or filed without a person's approval."),
@@ -534,7 +534,7 @@ def home():
     layers_html = stack(h2, lead, ["ehr", "rcm", "crm"], "stk-home stk-scroll", clean=True)
     # Dec 17: the hero panel and the pricing calculator have their own small stylesheet and script (home.css, home.js)
     body = (f'<link rel="stylesheet" href="/assets/home.css?v={V("home.css")}">'
-            + lp.home(pgrid, mess(screen), len(SPECIALTIES), home_faq(), layers_html, home_calc())
+            + lp.home(pgrid, mess(screen), len(SPECIALTIES), home_faq(), layers_html, home_calc() if SHOW_PRICING else "")
             + f'<script src="/assets/home.js?v={V("home.js")}" defer></script>')
     soft = app_ld(BRAND, TAGLINE, "/", [c["name"] for c in CATEGORIES] + ["Ambient AI scribe", "AI receptionist", "Agentic scheduling", "Patient payments", "Free data migration"])
     site_ld = {"@context": "https://schema.org", "@type": "WebSite", "@id": SITE + "/#website", "name": SITE_NAME, "alternateName": [BRAND, "runonarrow.com"], "url": SITE + "/", "inLanguage": "en-US", "description": POSITIONING, "publisher": {"@id": SITE + "/#org"}}
@@ -853,7 +853,7 @@ def specialty(s):
         hero = (f'<section class="sx-hero sx-split"><div class="sx-hc">'
                 f'<p class="sx-eye"><a href="/specialties">Specialties</a><span>/</span>{E(s["group"])}</p>'
                 f'<h1 class="sx-h1">{" ".join(f'<span class="sx-l">{E(x)}</span>' for x in a["h1"].split(". ") if x).replace("</span> <span", ".</span> <span")}</h1><p class="sx-sub">{E(a["sub"])}</p>'
-                f'<p class="sx-btns"><a class="lbtn" href="/demo?specialty={s["slug"]}">Book a demo{lp.ARROW}</a><a class="sx-ghost" href="/pricing">See pricing</a></p></div>'
+                f'<p class="sx-btns"><a class="lbtn" href="/demo?specialty={s["slug"]}">Book a demo{lp.ARROW}</a></p></div>'
                 f'{art}</section>')
     else:
         hero = f'''<section class="sx-hero"><div class="sx-hc">
@@ -925,6 +925,9 @@ def trial_page():
 </div></div></section>'''
     page("/trial", f"Start a 14-day free trial | {BRAND}", body, "Try the AI operating system for medical practices free for 14 days. Self-serve, with sample patients pre-loaded so you can explore every feature.", crumbs=[("Free trial", "/trial")], priority=0.8)
 
+# Dec 20, Yaniv: "take pricing off our site for now". Set SHOW_PRICING back to True (and revert the copy
+# edits in that change) to bring back /pricing, /roi, the home calculator, the nav and footer links and the offers markup.
+SHOW_PRICING = False
 PRICE = 199
 CHK = lp.si("check", "ok")
 INCLUDED = [("AI EHR and ambient scribe", "pen", "note", "Notes drafted while you talk. You review and sign."),
@@ -1436,14 +1439,14 @@ def llms_txt():
     def links(paths): return "".join(f"- [{PAGE_META[p][0]}]({SITE}{p}): {PAGE_META[p][1]}\n" for p in paths if p in PAGE_META)
     under = lambda pre: [p for p, _, _ in PAGES if p.startswith(pre + "/")]
     facts = "".join(f"- **{q}** {strip(a)}\n" for q, a in HOME_FAQ)
-    core = ["/platform", "/pricing", "/switch", "/security", "/documentation-standards", "/integrations", "/roi", "/replace-your-stack", "/company", "/demo", "/releases"]
+    core = ["/platform", "/switch", "/security", "/documentation-standards", "/integrations", "/replace-your-stack", "/company", "/demo", "/releases"]
     txt = (f"# {BRAND}\n\n> {POSITIONING}. {TAGLINE.split('. ', 1)[1] if '. ' in TAGLINE else ''}\n\n"
            f"{BRAND} (formerly ARIYA) is the AI operating system for independent medical practices: an AI-native EHR with an ambient AI scribe, billing and revenue cycle, "
            f"a patient CRM with a unified inbox and AI receptionist, e-prescribing and dispensing, patient payments, practice finances and an AI assistant, all on one patient record. "
            f"It replaces the outdated EHR and the billing, phone, scheduling and messaging tools bolted onto it with one platform. "
            f"It serves {len(SPECIALTIES)} specialties, from solo clinicians to multi-location groups, insurance-based and cash-pay. "
-           f"It costs ${PRICE} per clinician per month, with free data migration and onboarding.\n\n"
-           f"## Key facts\n\n{facts}\n## Product\n\n{links(under('/platform'))}\n## Pricing, switching and trust\n\n{links(core)}\n"
+           f"Data migration and onboarding are free.\n\n"
+           f"## Key facts\n\n{facts}\n## Product\n\n{links(under('/platform'))}\n## Switching and trust\n\n{links(core)}\n"
            f"## Specialties\n\n{links(['/specialties'] + under('/specialties'))}\n## Comparisons\n\n{links(['/versus'] + under('/versus'))}\n"
            f"{AGENT_BOOKING}\n"
            f"## Guides\n\n{links(['/blog'] + under('/blog'))}\n## Optional\n\n- [Blog RSS feed]({SITE}/blog/rss.xml)\n- [Sitemap]({SITE}/sitemap.xml)\n")
@@ -1475,7 +1478,7 @@ def main():
     open(os.path.join(OUT, "assets", "arrow-mask.svg"), "w").write(brand.MASK_SVG)
     open(os.path.join(OUT, "assets", "mark-a.svg"), "w").write(brand.A_SVG)
     open(os.path.join(OUT, "assets", "logo.svg"), "w").write(LOGO_SVG)
-    home(); platform_index(); features_page(); specialties_index(); demo_page(); demo_request_page(); pricing_page(); switch_page(); company_page(); try_page()
+    home(); platform_index(); features_page(); specialties_index(); demo_page(); demo_request_page(); (pricing_page() if SHOW_PRICING else None); switch_page(); company_page(); try_page()
     legal("/privacy", "Privacy policy"); legal("/terms", "Terms of service"); releases_page()
     for c in CATEGORIES: category(c)
     receptionist_page(); payments_page(); payouts_page(); dental_groups_page(); adlp.scribe_page(globals())

@@ -172,7 +172,7 @@ BUILT_FOR = [
     ("primary-care", "Primary care", "Notes drafted for review, recalls that book themselves, and claims built from the signed visit.", "/specialties/primary-care"),
     ("orthopedics", "Specialty clinics", "Referrals, prior auth and imaging orders in one place, with templates for over 40 specialties.", "/specialties"),
     ("dental", "Dental", "Recalls, treatment plans and patient balances on the same record as the schedule and the phones.", "/specialties/dental"),
-    ("internal-medicine", "Multi-location groups", "Every site in one suite: switch locations or see them all at once, on one shared patient record.", "/pricing"),
+    ("internal-medicine", "Multi-location groups", "Every site in one suite: switch locations or see them all at once, on one shared patient record.", "/platform"),
 ]
 
 
@@ -467,7 +467,7 @@ PT_SUB = "One AI-native platform in place of your outdated EHR and everything bo
 
 
 
-def platform_hero(sections=None, with_film=False, with_phone=False, sub=None, see_pricing=True, solo=False):
+def platform_hero(sections=None, with_film=False, with_phone=False, sub=None, see_pricing=False, solo=False):
     sections = sections or PT_HOME
     h1, _ = HZ_HEAD
     flat = [(si, name, line, scr) for si, (_, _, items) in enumerate(sections) for name, line, scr in items]

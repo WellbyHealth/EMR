@@ -272,9 +272,9 @@ def oldway(mess_html=None):
 <div class="vc-c vc-new"><p class="vc-k">With Arrow</p><p class="vc-t">One system with one login and one bill</p>
 <div class="vc-ar"><span class="vc-mk">{icon_svg("vc-a-mk")}</span><p><b>Arrow</b><span>Replaces all twelve, with one patient record</span></p></div>
 <ul class="vc-pts">{pts}</ul>
-<dl class="vc-sum"><div><dt>Software</dt><dd>$199<small>/clinician/mo</small></dd></div><div><dt>Revenue cycle</dt><dd>Run in Arrow</dd></div></dl></div>
+<dl class="vc-sum"><div><dt>Software</dt><dd>One plan<small> with the scribe included</small></dd></div><div><dt>Revenue cycle</dt><dd>Run in Arrow</dd></div></dl></div>
 </div>
-<p class="vd-note">Typical monthly costs for a small practice, from our <a href="/roi">ROI calculator</a>. Outside billing services usually take 4 to 10% of collections. Arrow is $199 per clinician, per month, and its revenue cycle service is an add-on, <a href="/pricing">priced on request</a>.</p>
+<p class="vd-note">Typical monthly costs for a small practice. Outside billing services usually take 4 to 10% of collections. Arrow's revenue cycle service is an optional add-on.</p>
 </div></div></section>'''
 
 # the "but open" beat: an integrations panel whose switches turn on one by one, ending on the API row.
@@ -310,7 +310,7 @@ TYPES = [("Primary care", "Chronic care visits, refills and care gaps on one cha
          ("Surgery centers", "Case board, chart prep and a facility claim from the signed op note.", "/specialties/asc", "surgery"),
          ("Dermatology", "Procedures, photos and biopsy results in one place.", "/specialties/dermatology", "chart"),
          ("Med spa", "Packages, memberships and products from the chart.", "/specialties/med-spa", "pharmacy"),
-         ("Multi-site groups", "Every location in one suite, with revenue and schedules side by side.", "/pricing", "owner")]
+         ("Multi-site groups", "Every location in one suite, with revenue and schedules side by side.", "/platform", "owner")]
 
 ARROW = '<svg class="ar" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 4l4 4-4 4"/></svg>'
 

@@ -162,7 +162,7 @@ body=f"""
 </ul>
 
 <h2>How Arrow approaches it</h2>
-<p>The ambient scribe is built into the Arrow EHR and included in the $199 per clinician price. It drafts the note in your specialty template, suggests codes and queues orders, and nothing is filed until the clinician reviews and signs. Because the note sits on the same record as the claim and the patient's messages, the signed note flows straight to billing. Read our <a href="/blog/ai-scribe-rollout-plan-for-clinicians">rollout plan for clinicians</a>, or see the <a href="/platform/ehr">Arrow EHR</a>.</p>
+<p>The ambient scribe is built into the Arrow EHR and included in the plan. It drafts the note in your specialty template, suggests codes and queues orders, and nothing is filed until the clinician reviews and signs. Because the note sits on the same record as the claim and the patient's messages, the signed note flows straight to billing. Read our <a href="/blog/ai-scribe-rollout-plan-for-clinicians">rollout plan for clinicians</a>, or see the <a href="/platform/ehr">Arrow EHR</a>.</p>
 
 <h2>Frequently asked questions</h2>
 <div class="faq">
@@ -378,7 +378,7 @@ body="""
 <p>Cuts that make patients wait longer on the phone, push clinicians into more admin work, or delay claims tend to cost more than they save. Look for work to remove before people to remove.</p>
 
 <h2>How Arrow helps</h2>
-<p>Arrow puts the EHR and scribe, scheduling, patient messaging, billing and practice finances on one record, which replaces a stack of separate subscriptions and the re-keying between them. Bills, cards and spend sit next to collections, so owners can see overhead by category and provider in one place and ask Anna questions such as "what did we spend on software this year?" See <a href="/platform/finance">Arrow's finance tools</a> or estimate savings with the <a href="/roi">ROI calculator</a>.</p>
+<p>Arrow puts the EHR and scribe, scheduling, patient messaging, billing and practice finances on one record, which replaces a stack of separate subscriptions and the re-keying between them. Bills, cards and spend sit next to collections, so owners can see overhead by category and provider in one place and ask Anna questions such as "what did we spend on software this year?" See <a href="/platform/finance">Arrow's finance tools</a>.</p>
 
 <h2>Frequently asked questions</h2>
 <div class="faq">

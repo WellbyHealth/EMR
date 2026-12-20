@@ -186,7 +186,7 @@ def page_body(land, ctaband, css_link):
 <section class="sx-sec" id="pilot"><div class="sx-head"><h2>Start with a few locations</h2><p>A rollout that can't put the rest of the group at risk, and a price that doesn't climb with every location you add.</p></div>
 <div class="dg-pilot"><ol class="dg-steps">{steps}</ol>
 <div class="dg-price"><p class="sx-eye">Priced for groups</p><h3>One price for the group</h3><ul class="pc-inc">{price}</ul>
-<p class="sx-btns"><a class="lbtn" href="/demo?specialty=dental">Talk about a pilot{ARROW}</a><a class="sx-ghost" href="/pricing">See pricing</a></p></div></div></section>
+<p class="sx-btns"><a class="lbtn" href="/demo?specialty=dental">Talk about a pilot{ARROW}</a></p></div></div></section>
 <section class="sx-sec sx-faq"><h2>Questions from group operators</h2><div class="faq">{faq}</div></section>
 <section class="sx-sec"><div class="sx-head"><h2>More for dental practices</h2></div><div class="chips"><a class="chip" href="/specialties/dental">Dental and orthodontic practices</a><a class="chip" href="/specialties/pediatrics">Pediatrics</a><a class="chip" href="/platform/ai-receptionist">AI receptionist</a><a class="chip" href="/platform/ehr">AI scribe</a><a class="chip" href="/platform/rcm">Billing and claims</a><a class="chip" href="/platform/finance">Finance and purchasing</a></div></section>
 {ctaband("See Arrow at a few of your locations.", art="specialties")}'''

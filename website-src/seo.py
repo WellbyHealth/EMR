@@ -163,7 +163,7 @@ def page_faq(brand, price):
             (f"Does the AI in {brand} make clinical decisions?",
              f"No. {brand}'s AI drafts notes, orders, codes and messages, and handles admin such as booking. Clinicians confirm each item and nothing is filed until they sign."),
             (f"How much does {brand} cost?",
-             f"{p} for the platform, with free data migration and onboarding. Billing and revenue cycle management is an optional add-on and voice AI is billed by usage."),
+             "We share pricing on a short demo, based on your practice. Data migration and onboarding are free, billing and revenue cycle management is an optional add-on, and voice AI is billed by usage."),
         ],
         "/features": [
             (f"What features does {brand} have?",
@@ -183,7 +183,7 @@ def page_faq(brand, price):
         ],
         "/versus": [
             (f"How is {brand} different from other EHRs?",
-             f"{brand} keeps the chart, the phone, patient payments and the back office on one patient record, includes the AI scribe and publishes its price: {p}."),
+             f"{brand} keeps the chart, the phone, patient payments and the back office on one patient record, includes the AI scribe and moves your data over for free."),
             (f"Where are other EHRs ahead of {brand}?",
              f"{brand} isn't connected to a clearinghouse, lab interfaces or the Surescripts network yet, and established vendors have longer track records. Each comparison page lists where that competitor is ahead today."),
             (f"Where do the competitor details on these pages come from?",
