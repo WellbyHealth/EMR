@@ -49,7 +49,7 @@
         f.outerHTML = `<p><b>Thanks, ${esc(data.name || 'there')}!</b> <a href="https://calendar.app.google/VtLWgHyG8BKoxRLBA" target="_blank" rel="noopener">Pick a time on our calendar</a>, and Google Calendar sends you the invite.</p>`;
       } catch { f.querySelector('button').disabled = false; add('bot', 'Something went wrong sending that. You can also book on the <a href="/demo">demo page</a>.'); }
     });
-    setQuick(['What does it replace?', 'Try the demo']);
+    setQuick(['What does it replace?', 'Book a demo']);
   };
 
   const score = (q, keys) => keys.reduce((s, k) => s + (q.includes(k) ? k.length : 0), 0);
@@ -60,8 +60,7 @@
     await new Promise(r => setTimeout(r, 350));
     t.remove();
     const s = q.toLowerCase();
-    if (/\b(book|schedule|demo|walkthrough|talk|sales|call me)\b/.test(s) && !/(schedul(ing|er) (feature|agent)|book(ing)? (api|agent))/.test(s)) { if (/demo/.test(s) && /try|play|interactive|self/.test(s)) { add('bot', 'You can click through a working demo practice right now, no sign-up needed.' + links([['Open the interactive demo', '/try']])); return; } return leadForm(); }
-    if (/^(try the demo|interactive demo)$/.test(s)) { add('bot', 'Here you go: a working demo practice with sample patients.' + links([['Open the interactive demo', '/try']])); return; }
+    if (/\b(book|schedule|demo|walkthrough|talk|sales|call me)\b/.test(s) && !/(schedul(ing|er) (feature|agent)|book(ing)? (api|agent))/.test(s)) { return leadForm(); }
     const sp = KB.spec.map(x => [score(s, x.k), x]).sort((a, b) => b[0] - a[0])[0];
     const best = KB.kb.map(x => [score(s, x.k), x]).sort((a, b) => b[0] - a[0])[0];
     if (sp && sp[0] >= 5 && (!best || sp[0] >= best[0])) { add('bot', `Yes, Arrow supports ${esc(sp[1].n.toLowerCase())}. ${esc(sp[1].h)}` + links([[sp[1].n, sp[1].u], ['Book a demo', '/demo']])); setQuick(['Book a demo', 'How much does it cost?']); return; }

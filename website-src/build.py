@@ -134,7 +134,7 @@ def header():
         ("Revenue", [("Revenue cycle", "Claims, denials and ERAs.", "/platform/rcm", "claims"),
                      ("Payments", "Copays and cards on file.", "/platform/payments", "pay"),
                      ("Finance", "Bills, spend and reports.", "/platform/finance", "bank")])],
-        [(f"All {features.COUNT} features", "/features"), ("Try the demo", "/try")], cls=" nv-list")
+        [(f"All {features.COUNT} features", "/features"), ("Book a demo", "/demo")], cls=" nv-list")
     # Dec 18, Yaniv: "turn this into simple 3x3 with search bar". Nine common practice types as tiles, and a search
     # box that filters every specialty (site.js, [data-nvs]). Typing hides the tiles and lists the matches instead.
     # Dec 20 (Yaniv: "this menu is no good"): each practice type gets an icon and one plain line, laid out like Product.
@@ -175,7 +175,7 @@ def header():
                    ("Documentation standards", "The rules the AI scribe follows.", "/documentation-standards", "template")]),
         ("Company", [("About Arrow", "Who we are and how to reach us.", "/company", "team"),
                      ("Contact sales", "Talk to us about your practice.", "/demo", "chat")])],
-        [("Try the interactive demo", "/try")], cls=" nv-list")
+        [("Book a demo", "/demo")], cls=" nv-list")
     btn = lambda mid, t: f'<button type="button" data-mega="{mid}" aria-expanded="false" aria-controls="{mid}">{t}</button>'
     return f'''<header class="hdr"><div class="wrap">
 <a class="logo" href="/" aria-label="{BRAND} home">{logo_html()}<span class="sr">{BRAND}</span></a>
@@ -197,7 +197,7 @@ def footer():
 <div class="stack"><a class="logo" href="/" aria-label="{BRAND} home">{logo_html()}<span class="sr">{BRAND}</span></a><p class="ftr-tag">{POSITIONING}. Charting, patient messages and billing all run in the same app.</p></div>
 <div><h2 class="fh">Platform</h2><ul>{plat}<li><a href="/features">All features</a></li></ul></div>
 <div><h2 class="fh">Solutions</h2><ul>{sp}<li><a href="/dental-groups">Ortho and dental groups</a></li><li><a href="/specialties">All {len(SPECIALTIES)} specialties</a></li></ul></div>
-<div><h2 class="fh">Resources</h2><ul><li><a href="/blog">Blog</a></li><li><a href="/versus">Arrow vs others</a></li><li><a href="/try">Interactive demo</a></li><li><a href="/releases">Release notes</a></li></ul></div>
+<div><h2 class="fh">Resources</h2><ul><li><a href="/blog">Blog</a></li><li><a href="/versus">Arrow vs others</a></li><li><a href="/releases">Release notes</a></li></ul></div>
 <div><h2 class="fh">Contact</h2><ul><li><a href="/demo">Book a demo</a></li><li><a href="/company">About and contact</a></li><li><a href="/security">Security and HIPAA</a></li><li><a href="/documentation-standards">Documentation standards</a></li></ul></div>
 <div class="legal"><span>© 2026 {BRAND}. Product screens show sample data. <a href="/privacy">Privacy</a>&ensp;<a href="/terms">Terms</a></span><span>HIPAA compliant, with a BAA for every practice</span></div>
 </div><div class="ftr-word" aria-hidden="true">{logo_html()}</div></footer>'''
@@ -928,7 +928,7 @@ def specialty(s):
 {hero}
 {spec_jobs(s)}
 <section class="sx-sec sx-row sx-wf"><div><h2>{E(s.get("how") or "What Arrow does for your team each day")}</h2><ul class="sx-list">{wf}<li>{lp.si("dollar", "ok")}<span><b>Getting paid:</b> {money}</span></li></ul>
-<p class="sx-more"><a href="/try">Try the {E(s.get("low") or s["name"].lower())} demo{lp.ARROW}</a></p></div>
+<p class="sx-more"><a href="/demo?specialty={s["slug"]}">Book a {E(s.get("low") or s["name"].lower())} demo{lp.ARROW}</a></p></div>
 <div class="sx-tint">{player([("scribe","Your " + note + " note draft, ready to review"),("timeline","Every visit, message and payment in one timeline"),("claims" if not s["cash"] else "payment","Getting paid, automatically"),("assistant","Ask Anna about your practice")], s["name"] + " walkthrough", slug=s["slug"])}</div></section>
 {payouts_band(s["slug"])}{groups_band(s["slug"])}{rm}{spec_call(s["slug"])}{frontdesk(s["slug"]) if s["slug"] != "veterinary" else ""}
 <section class="sx-sec"><div class="sx-head"><h2>Guides for {E(s["name"].lower() if s["slug"]!="ent" else s["name"])} practices</h2></div><div class="pgrid">{"".join(post_card(p) for p in spec_posts(s))}</div></section>
@@ -957,7 +957,6 @@ def demo_page():
     body = f'''<section class="phead formpage demopage"><div class="wrap demo-wrap">
 <div class="demo-intro"><h1 class="form-h1">Book a live walkthrough</h1><p class="lead">30 minutes with a product expert, on your own workflows. Click an open time, tell us about your practice, and you're booked.</p></div>
 {book_inline()}
-<p class="muted demo-alt">Prefer to explore alone? <a href="/try">Try the interactive demo</a>.</p>
 </div></section>'''
     page("/demo", f"Book a demo | {BRAND}", body, "Book a 30-minute live walkthrough of Arrow on your own workflows, and plan your free data migration with a product expert.", ld=[reserve_action_ld(SITE)], crumbs=[("Book a demo", "/demo")], priority=0.9)
 
@@ -1142,7 +1141,7 @@ STORY = [
     ("What we built", "So we built one system where every part of the practice uses the same patient record.",
      "<strong>We rebuilt the EHR from the ground up as an AI-native system.</strong> Then we put the patient CRM, the revenue cycle, prescribing and the practice finances on the same record. A patient's first call, the visit note, the claim and the final payment are one connected history, with nothing copied between systems."),
     ("Where it's going", "We want every practice to spend less of its day on admin.",
-     "<strong>Arrow is live and HIPAA compliant, with a signed BAA for every practice.</strong> We ship what practices ask for, and we're only getting started. <a href=\"/try\">Click through the app</a> or <a href=\"/demo\">book a walkthrough</a>.<span class=\"st-sign\">The Arrow team</span>"),
+     "<strong>Arrow is live and HIPAA compliant, with a signed BAA for every practice.</strong> We ship what practices ask for, and we're only getting started. <a href=\"/demo\">Book a walkthrough</a> to see it on your own workflows.<span class=\"st-sign\">The Arrow team</span>"),
 ]
 ARROW_MARK = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 18 18h-4.2L10 9.6 6.2 18H2z"/></svg>'
 PHONE = '<path d="M5 1.8h2l1 3-1.5 1a7.5 7.5 0 0 0 3.7 3.7l1-1.5 3 1v2A1.7 1.7 0 0 1 12.4 13 10.5 10.5 0 0 1 3 3.6 1.7 1.7 0 0 1 5 1.8z"/>'
@@ -1281,16 +1280,9 @@ APP_DEMO_URL = os.environ.get("APP_DEMO_URL", "https://demo.runonarrow.com/").st
 APP_SIGNIN_URL = os.environ.get("APP_SIGNIN_URL", "https://app.runonarrow.com/signin").strip()  # where the header's "Log in" goes
 
 def try_page():
-    if APP_DEMO_URL:  # old /try links hand off to the live demo app
-        u = E(APP_DEMO_URL)
-        body = f'''<section class="band"><div class="wrap center" style="max-width:640px"><h1 style="font-size:40px">Opening the {BRAND} demo</h1><p class="lead" style="margin-top:14px">The {BRAND} app, running a demo practice with sample patients.</p><p style="margin-top:22px"><a class="btn btn-cta" href="{u}">Open the demo</a></p></div></section>
-<script>location.replace({json.dumps(APP_DEMO_URL)})</script>'''
-        return page("/try", f"Interactive demo | {BRAND}", body, "Open the Arrow AI demo app with fictional sample patients and click through the chart, inbox, billing and schedule.", noindex=True)
-    body = f'''<section style="background:var(--cream);padding:28px 0 12px"><div class="wrap" style="display:flex;flex-wrap:wrap;gap:16px;align-items:end;justify-content:space-between"><div><h1 style="font-size:clamp(30px,4vw,44px)">Try {BRAND} yourself</h1><p class="muted" style="margin-top:8px">A working demo practice with sample patients. Click anything.</p></div>
-<div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><label class="small" for="dspec">Practice type</label><select id="dspec" class="btn btn-ghost" style="padding:0 16px"></select><button type="button" class="btn btn-ghost" id="tourbtn">Take the tour</button><a class="btn btn-cta" href="/demo">Book a demo</a></div></div></section>
-<section style="background:var(--cream);padding:8px 0 56px"><div class="wrap"><div id="app" class="app"><div class="formcard center" style="padding:60px 20px"><h3>The interactive demo is being built</h3><p class="muted" style="margin-top:10px">Check back shortly, or book a live walkthrough.</p></div></div><p class="note">Demo with sample data. Nothing you do here is saved or sent.</p></div></section>
-<link rel="stylesheet" href="/assets/demo.css?v={V('demo.css')}"><script src="/assets/demo.js?v={V('demo.js')}" defer></script>'''
-    page("/try", f"Interactive demo: try the practice platform | {BRAND}", body, "Click through a working demo practice with sample patients: AI scribe, claims, unified inbox, dispensing, bills and the AI assistant. No sign-up needed.", crumbs=[("Interactive demo", "/try")], priority=0.9)
+    # Dec 20, Yaniv: "don't show our demo anywhere, make it all book a demo". Old /try links go to the booking page.
+    body = '<section class="band"><div class="wrap center" style="max-width:640px"><h1 style="font-size:40px">Book a demo</h1><p style="margin-top:22px"><a class="btn btn-cta" href="/demo">Book a demo</a></p></div></section><script>location.replace("/demo")</script>'
+    return page("/try", f"Book a demo | {BRAND}", body, "Book a 30-minute live walkthrough of Arrow on your own workflows.", noindex=True)
 
 # ------------------------------------------------------------------ blog
 def _d(iso): return datetime.date.fromisoformat(iso).strftime("%B %-d, %Y")

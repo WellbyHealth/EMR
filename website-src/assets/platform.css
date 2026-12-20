@@ -172,3 +172,12 @@ html body .po-close .po-ring{margin:calc(var(--d) / -2) 0 0 calc(var(--d) / -2)!
 html body .po-close .po-ring li{margin:0!important;padding:0!important}
 html body .po-close .po-ring li::before,html body .po-close .po-ring li::marker{content:none!important}
 html body .po-close h2,html body .po-close p{max-width:none}
+
+/* Dec 20 (Yaniv, "the integrations wheel just freezes", Safari on a Mac): hovering anywhere in the wide wheel section
+   paused it, so a resting pointer froze it; now only keyboard focus on the + tile pauses it. Safari can also stop
+   repainting a turning layer under a CSS mask, so the ring gets its own compositing layer. With Reduce Motion on,
+   the ring still turns, at a quarter of the speed, instead of stopping dead. */
+.po-wheel:hover .po-ring,.po-wheel:hover .po-ring span,.po-wheel:hover .po-ring .po-plus{animation-play-state:running}
+.po-ring{will-change:transform;-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.po-rw{transform:translateZ(0)}
+@media (prefers-reduced-motion:reduce){html body .po-ring{animation:po-spin 480s linear infinite!important}}

@@ -198,7 +198,7 @@ body=f"""
 <p>A cockpit needs live data from the chart, the schedule, the billing system and the bank, in one place. Most practices have those in four systems and a spreadsheet, so the only way to see them together is to export and combine them by hand, which is exactly why the review happens once a month. The fix isn't a better reporting tool on top. It's having the work happen in one system to begin with.</p>
 
 <h2>How Arrow approaches it</h2>
-<p>Arrow's owner view is built on the same record as the chart, the schedule, the inbox and billing. Each morning, Anna, Arrow's AI assistant, prepares a briefing with today's schedule, gaps to fill, balances to collect and claims at risk. Owners can see a live P&L, revenue by provider and location, approve bills and track spend against budgets. And they can ask plain-language questions across patients, the schedule, claims, payments and spend, then turn the answer into a task list or a batch of reminders. See <a href="/platform/finance">operations and finance</a>, or <a href="/try">open the owner view in the demo</a>.</p>
+<p>Arrow's owner view is built on the same record as the chart, the schedule, the inbox and billing. Each morning, Anna, Arrow's AI assistant, prepares a briefing with today's schedule, gaps to fill, balances to collect and claims at risk. Owners can see a live P&L, revenue by provider and location, approve bills and track spend against budgets. And they can ask plain-language questions across patients, the schedule, claims, payments and spend, then turn the answer into a task list or a batch of reminders. See <a href="/platform/finance">operations and finance</a>, or <a href="/demo">book a demo</a> to see the owner view on your own numbers.</p>
 <p>This post is part of a series on McKinsey's AI operating system idea for medical practices. Start with <a href="/blog/what-an-ai-operating-system-means-for-a-medical-clinic">what an AI operating system means for a medical practice</a>.</p>
 
 <h2>Frequently asked questions</h2>
@@ -464,7 +464,7 @@ body="""
 
 <h2>The practices that pull ahead</h2>
 <p>AI models will keep getting better, and they'll be available to everyone. That makes the model the least defensible part of any practice's technology. The practices that pull ahead will be the ones whose AI is wired into the chart, the schedule and the revenue cycle, and whose teams were brought along properly when it arrived.</p>
-<p>If you want to see what that looks like on your own workflows, <a href="/try">try the interactive demo</a> or <a href="/demo">book a 30-minute walkthrough</a>, and we'll show you how we'd move your practice over.</p>
+<p>If you want to see what that looks like on your own workflows, <a href="/demo">book a 30-minute walkthrough</a>, and we'll show you how we'd move your practice over.</p>
 """),
 
 dict(
@@ -518,7 +518,7 @@ body="""
 </ul>
 
 <h2>How to start</h2>
-<p>Write down every tool, who uses it, what it costs and which other tools it exchanges data with. That one page usually makes the consolidation case on its own. If you want to see what a single platform looks like on your own workflows, <a href="/try">try the interactive demo</a> or <a href="/demo">book a live walkthrough</a>.</p>
+<p>Write down every tool, who uses it, what it costs and which other tools it exchanges data with. That one page usually makes the consolidation case on its own. If you want to see what a single platform looks like on your own workflows, <a href="/demo">book a live walkthrough</a>.</p>
 """),
 
 dict(
@@ -567,7 +567,7 @@ body="""
 </ul>
 
 <h2>See it in practice</h2>
-<p>Arrow's ambient scribe writes directly into the chart, suggests codes and passes them to the claim. You can <a href="/try">record a sample visit in the interactive demo</a>, or read more about the <a href="/platform/ehr">AI EHR</a>.</p>
+<p>Arrow's ambient scribe writes directly into the chart, suggests codes and passes them to the claim. Read more about the <a href="/platform/ehr">AI EHR</a>, or <a href="/demo">book a demo</a> to see the scribe on one of your own visit types.</p>
 <p class="small muted">This article is general information, not legal advice. Confirm recording-consent and privacy requirements for your state with qualified counsel.</p>
 """),
 
@@ -623,7 +623,7 @@ body="""
 </ul>
 
 <h2>Where software helps most</h2>
-<p>Denials often happen at the hand-offs between systems: from scheduling to eligibility, from note to claim, from remittance to patient statement. When charting and billing live in the same platform, codes flow from the signed note into a scrubbed claim, and denials come back with the note attached and a draft appeal ready to review. See how this works in <a href="/platform/rcm">Arrow's revenue cycle</a>, or <a href="/try">open the claims screen in the demo</a>.</p>
+<p>Denials often happen at the hand-offs between systems: from scheduling to eligibility, from note to claim, from remittance to patient statement. When charting and billing live in the same platform, codes flow from the signed note into a scrubbed claim, and denials come back with the note attached and a draft appeal ready to review. See how this works in <a href="/platform/rcm">Arrow's revenue cycle</a>, or <a href="/demo">book a demo</a>.</p>
 """),
 
 dict(
@@ -787,7 +787,7 @@ body="""
 </ol>
 
 <h2>How to get started</h2>
-<p>Start with after-hours calls and simple visit types, review transcripts weekly, and expand the agent's permissions as confidence grows. Read more about <a href="/platform/ai-assistant">Arrow's AI assistant and agentic scheduling</a>, or <a href="/try">see an AI-booked schedule in the demo</a>.</p>
+<p>Start with after-hours calls and simple visit types, review transcripts weekly, and expand the agent's permissions as confidence grows. Read more about <a href="/platform/ai-assistant">Arrow's AI assistant and agentic scheduling</a>, or <a href="/demo">book a demo</a>.</p>
 """),
 
 dict(
@@ -839,7 +839,7 @@ body="""
 </ul>
 
 <h2>Put every message in one place</h2>
-<p>Compliance gets much easier when texts, calls, secure messages and campaigns live on one patient timeline with consent tracked automatically. See how <a href="/platform/crm">Arrow's patient CRM</a> handles unified messaging and compliant campaigns, or <a href="/try">try the inbox in the demo</a>.</p>
+<p>Compliance gets much easier when texts, calls, secure messages and campaigns live on one patient timeline with consent tracked automatically. See how <a href="/platform/crm">Arrow's patient CRM</a> handles unified messaging and compliant campaigns, or <a href="/demo">book a demo</a>.</p>
 <p class="small muted">This article is general information, not legal advice. Consult qualified counsel about HIPAA, TCPA and state rules for your campaigns.</p>
 """),
 dict(
@@ -901,7 +901,7 @@ body="""
 </ul>
 
 <h2>See it in practice</h2>
-<p>Arrow AI's ambient scribe drafts the note inside the chart and suggests codes that carry through to the claim after the clinician confirms them. <a href="/try">Record a sample visit in the interactive demo</a> or read about the <a href="/platform/ehr">AI EHR</a>.</p>
+<p>Arrow AI's ambient scribe drafts the note inside the chart and suggests codes that carry through to the claim after the clinician confirms them. Read about the <a href="/platform/ehr">AI EHR</a>, or <a href="/demo">book a demo</a>.</p>
 <p class="small muted">This article is general information, not legal advice. Confirm recording-consent requirements for your state with qualified counsel.</p>
 """),
 
@@ -960,7 +960,7 @@ body="""
 </ul>
 
 <h2>Make appeals part of the workflow</h2>
-<p>Appeals are easier when the note, the authorization and the claim already live in one place. In Arrow AI, denials are sorted by reason and come back with the note attached and a drafted appeal for your biller to review and edit. See the <a href="/platform/rcm">revenue cycle</a> or <a href="/try">open the claims screen in the demo</a>.</p>
+<p>Appeals are easier when the note, the authorization and the claim already live in one place. In Arrow AI, denials are sorted by reason and come back with the note attached and a drafted appeal for your biller to review and edit. See the <a href="/platform/rcm">revenue cycle</a>, or <a href="/demo">book a demo</a>.</p>
 <p class="small muted">This article is general information, not legal, coding or billing advice. Check each payer's manual for its appeal process and deadlines.</p>
 """),
 
@@ -1070,7 +1070,7 @@ body="""
 <p>A written no-show policy sets expectations. Apply it fairly, follow up after every missed visit with an easy way to rebook, and reserve stricter steps for repeated patterns. Patients who feel welcomed back usually come back.</p>
 
 <h2>Put it on autopilot</h2>
-<p>Arrow AI sends automatic reminders, keeps waitlists, and its voice and chat agents book, move and fill appointments around the clock, with every message on the same patient timeline. See the <a href="/platform/crm">patient CRM</a> and <a href="/platform/ai-assistant">AI assistant</a>, or <a href="/try">try the schedule in the demo</a>.</p>
+<p>Arrow AI sends automatic reminders, keeps waitlists, and its voice and chat agents book, move and fill appointments around the clock, with every message on the same patient timeline. See the <a href="/platform/crm">patient CRM</a> and <a href="/platform/ai-assistant">AI assistant</a>, or <a href="/demo">book a demo</a>.</p>
 """),
 
 dict(
@@ -1240,7 +1240,7 @@ body="""
 </ol>
 
 <h2>Stop building it by hand</h2>
-<p>When charting, billing, messaging and spending live in one system, the dashboard builds itself. Arrow AI shows a live P&L, revenue by provider and location, and its AI assistant answers plain-language questions across patients, schedule, claims, payments and spend, like "which visit types had the most denials last month?" See <a href="/platform/finance">operations and finance</a> or <a href="/try">open the owner view in the demo</a>.</p>
+<p>When charting, billing, messaging and spending live in one system, the dashboard builds itself. Arrow AI shows a live P&L, revenue by provider and location, and its AI assistant answers plain-language questions across patients, schedule, claims, payments and spend, like "which visit types had the most denials last month?" See <a href="/platform/finance">operations and finance</a>, or <a href="/demo">book a demo</a>.</p>
 """),
 ]
 

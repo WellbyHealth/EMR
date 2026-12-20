@@ -38,6 +38,7 @@ IMG = os.path.join(MAIN, "img", "app")
 
 def has(name, kind="web"):
     w, h, ws = KIND[kind]
+    w, h = devices.SIZE.get((name, kind), (w, h))
     fk = devices.FILE_KIND.get(kind, kind)
     return any(os.path.exists(os.path.join(IMG, f"{name}-{fk}-{x}.webp")) for x in ws)
 
@@ -45,6 +46,7 @@ def has(name, kind="web"):
 def shot(name, kind, sizes, alt, eager=False):
     """An app screen by its exact file base (e.g. tooth--dental), as captured from the app's sample practice."""
     w, h, ws = KIND[kind]
+    w, h = devices.SIZE.get((name, kind), (w, h))
     fk = devices.FILE_KIND.get(kind, kind)
     ws = [x for x in ws if os.path.exists(os.path.join(IMG, f"{name}-{fk}-{x}.webp"))]
     assert ws, f"missing screen {name}-{fk}"

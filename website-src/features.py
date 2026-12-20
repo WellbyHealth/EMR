@@ -202,6 +202,6 @@ def page_body(dev, land, ctaband, lp):
     return f'''<section class="sx-hero ft-hero"><div class="sx-hc"><p class="sx-eye">Features</p>
 <h1 class="sx-h1">Everything Arrow does, on one patient record</h1>
 <p class="sx-sub">{COUNT} features across the front desk, the exam room, billing and the back office. Every screen on this page is the Arrow app.</p>
-<p class="sx-btns"><a class="lbtn" href="/demo">Book a demo{lp.ARROW}</a><a class="sx-ghost" href="/try">Try the interactive demo</a></p></div>
+<p class="sx-btns"><a class="lbtn" href="/demo">Book a demo{lp.ARROW}</a></p></div>
 <nav class="ft-jump" aria-label="Feature groups">{jump}</nav></section>
 {secs}{ctaband(art="platform")}'''

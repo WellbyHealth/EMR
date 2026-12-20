@@ -2,6 +2,7 @@
   "cleanUrls": true,
   "trailingSlash": false,
   "redirects": [
+    { "source": "/try", "destination": "/demo", "permanent": false },
     { "source": "/trial", "destination": "/demo", "permanent": false },
     { "source": "/pricing", "destination": "/demo", "permanent": false },
     { "source": "/roi", "destination": "/demo", "permanent": false },

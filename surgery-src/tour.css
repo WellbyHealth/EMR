@@ -355,3 +355,7 @@ html.film .tv-cap{display:block;position:absolute;left:50%;bottom:22px;transform
 @media (min-width:701px){.tr-demo .tv{height:760px}.tr-g{grid-template-columns:270px minmax(0,1fr)}}
 @media (min-width:1001px){.tr-demo .tr-w{max-width:1360px}}
 @container tv (max-width:760px){.cl-ph{min-height:360px}}
+
+/* Dec 20, Yaniv: "don't show our demo anywhere, make it all book a demo". The click-through stays in the page only as
+   the film's source (/tour?film); visitors see the video and Book a demo. */
+html:not(.film) .tr-demo{display:none}

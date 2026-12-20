@@ -1659,7 +1659,7 @@ A cockpit needs live data from the chart, the schedule, the billing system and t
 
 ## How Arrow approaches it
 
-Arrow's owner view is built on the same record as the chart, the schedule, the inbox and billing. Each morning, Anna, Arrow's AI assistant, prepares a briefing with today's schedule, gaps to fill, balances to collect and claims at risk. Owners can see a live P&L, revenue by provider and location, approve bills and track spend against budgets. And they can ask plain-language questions across patients, the schedule, claims, payments and spend, then turn the answer into a task list or a batch of reminders. See operations and finance, or open the owner view in the demo.
+Arrow's owner view is built on the same record as the chart, the schedule, the inbox and billing. Each morning, Anna, Arrow's AI assistant, prepares a briefing with today's schedule, gaps to fill, balances to collect and claims at risk. Owners can see a live P&L, revenue by provider and location, approve bills and track spend against budgets. And they can ask plain-language questions across patients, the schedule, claims, payments and spend, then turn the answer into a task list or a batch of reminders. See operations and finance, or book a demo to see the owner view on your own numbers.
 
 This post is part of a series on McKinsey's AI operating system idea for medical practices. Start with what an AI operating system means for a medical practice.
 
@@ -2039,7 +2039,7 @@ On a single platform, the same visit plays out differently. The note is drafted 
 
 AI models will keep getting better, and they'll be available to everyone. That makes the model the least defensible part of any practice's technology. The practices that pull ahead will be the ones whose AI is wired into the chart, the schedule and the revenue cycle, and whose teams were brought along properly when it arrived.
 
-If you want to see what that looks like on your own workflows, try the interactive demo or book a 30-minute walkthrough, and we'll show you how we'd move your practice over.
+If you want to see what that looks like on your own workflows, book a 30-minute walkthrough, and we'll show you how we'd move your practice over.
 
 ## Frequently asked questions
 
@@ -2123,7 +2123,7 @@ Many vendors call themselves all-in-one when they've bundled separate products b
 
 ## How to start
 
-Write down every tool, who uses it, what it costs and which other tools it exchanges data with. That one page usually makes the consolidation case on its own. If you want to see what a single platform looks like on your own workflows, try the interactive demo or book a live walkthrough.
+Write down every tool, who uses it, what it costs and which other tools it exchanges data with. That one page usually makes the consolidation case on its own. If you want to see what a single platform looks like on your own workflows, book a live walkthrough.
 
 ## Frequently asked questions
 
@@ -2203,7 +2203,7 @@ Scribes are priced per provider per month, per visit, or bundled into an EHR. Co
 
 ## See it in practice
 
-Arrow's ambient scribe writes directly into the chart, suggests codes and passes them to the claim. You can record a sample visit in the interactive demo, or read more about the AI EHR.
+Arrow's ambient scribe writes directly into the chart, suggests codes and passes them to the claim. Read more about the AI EHR, or book a demo to see the scribe on one of your own visit types.
 
 This article is general information, not legal advice. Confirm recording-consent and privacy requirements for your state with qualified counsel.
 
@@ -2283,7 +2283,7 @@ A large share of denials trace back to registration and eligibility, not coding.
 
 ## Where software helps most
 
-Denials often happen at the hand-offs between systems: from scheduling to eligibility, from note to claim, from remittance to patient statement. When charting and billing live in the same platform, codes flow from the signed note into a scrubbed claim, and denials come back with the note attached and a draft appeal ready to review. See how this works in Arrow's revenue cycle, or open the claims screen in the demo.
+Denials often happen at the hand-offs between systems: from scheduling to eligibility, from note to claim, from remittance to patient statement. When charting and billing live in the same platform, codes flow from the signed note into a scrubbed claim, and denials come back with the note attached and a draft appeal ready to review. See how this works in Arrow's revenue cycle, or book a demo.
 
 ## Frequently asked questions
 
@@ -2517,7 +2517,7 @@ Good scheduling depends on rules your front desk carries in their heads. An agen
 
 ## How to get started
 
-Start with after-hours calls and simple visit types, review transcripts weekly, and expand the agent's permissions as confidence grows. Read more about Arrow's AI assistant and agentic scheduling, or see an AI-booked schedule in the demo.
+Start with after-hours calls and simple visit types, review transcripts weekly, and expand the agent's permissions as confidence grows. Read more about Arrow's AI assistant and agentic scheduling, or book a demo.
 
 ## Frequently asked questions
 
@@ -2597,7 +2597,7 @@ A friendly text with a secure link gets balances paid faster than a paper statem
 
 ## Put every message in one place
 
-Compliance gets much easier when texts, calls, secure messages and campaigns live on one patient timeline with consent tracked automatically. See how Arrow's patient CRM handles unified messaging and compliant campaigns, or try the inbox in the demo.
+Compliance gets much easier when texts, calls, secure messages and campaigns live on one patient timeline with consent tracked automatically. See how Arrow's patient CRM handles unified messaging and compliant campaigns, or book a demo.
 
 This article is general information, not legal advice. Consult qualified counsel about HIPAA, TCPA and state rules for your campaigns.
 
@@ -2687,7 +2687,7 @@ If the numbers and the feedback are good, roll out to the next group with your p
 
 ## See it in practice
 
-Arrow AI's ambient scribe drafts the note inside the chart and suggests codes that carry through to the claim after the clinician confirms them. Record a sample visit in the interactive demo or read about the AI EHR.
+Arrow AI's ambient scribe drafts the note inside the chart and suggests codes that carry through to the claim after the clinician confirms them. Read about the AI EHR, or book a demo.
 
 This article is general information, not legal advice. Confirm recording-consent requirements for your state with qualified counsel.
 
@@ -2773,7 +2773,7 @@ Avoid generic letters. A reviewer who sees their own policy language matched to 
 
 ## Make appeals part of the workflow
 
-Appeals are easier when the note, the authorization and the claim already live in one place. In Arrow AI, denials are sorted by reason and come back with the note attached and a drafted appeal for your biller to review and edit. See the revenue cycle or open the claims screen in the demo.
+Appeals are easier when the note, the authorization and the claim already live in one place. In Arrow AI, denials are sorted by reason and come back with the note attached and a drafted appeal for your biller to review and edit. See the revenue cycle, or book a demo.
 
 This article is general information, not legal, coding or billing advice. Check each payer's manual for its appeal process and deadlines.
 
@@ -2931,7 +2931,7 @@ A written no-show policy sets expectations. Apply it fairly, follow up after eve
 
 ## Put it on autopilot
 
-Arrow AI sends automatic reminders, keeps waitlists, and its voice and chat agents book, move and fill appointments around the clock, with every message on the same patient timeline. See the patient CRM and AI assistant, or try the schedule in the demo.
+Arrow AI sends automatic reminders, keeps waitlists, and its voice and chat agents book, move and fill appointments around the clock, with every message on the same patient timeline. See the patient CRM and AI assistant, or book a demo.
 
 ## Frequently asked questions
 
@@ -3183,7 +3183,7 @@ Collections divided by visits, and by provider. For cash-pay clinics, include me
 
 ## Stop building it by hand
 
-When charting, billing, messaging and spending live in one system, the dashboard builds itself. Arrow AI shows a live P&L, revenue by provider and location, and its AI assistant answers plain-language questions across patients, schedule, claims, payments and spend, like "which visit types had the most denials last month?" See operations and finance or open the owner view in the demo.
+When charting, billing, messaging and spending live in one system, the dashboard builds itself. Arrow AI shows a live P&L, revenue by provider and location, and its AI assistant answers plain-language questions across patients, schedule, claims, payments and spend, like "which visit types had the most denials last month?" See operations and finance, or book a demo.
 
 ## Frequently asked questions
 
