@@ -2066,3 +2066,14 @@ pre.edi { max-height: 180px; overflow: auto; font-size: 12px; background: var(--
 /* Dec 20 (Yaniv: "the scribe should be red, like recording on"): while it listens, the waveform is red too. */
 .recbar.on .wave i { background: var(--bad); opacity: .85 }
 .recbar.on .small.b { color: var(--bad) }
+/* Dec 20 (Yaniv: "the scribe should be red, like recording on"): a solid red Recording pill with a white dot. */
+.pill.rec-pill { background: var(--bad); color: #fff; font-weight: 600; gap: 6px }
+.pill.rec-pill::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #fff; animation: pulse 1.4s infinite }
+@media (prefers-reduced-motion: reduce) { .pill.rec-pill::before { animation: none } }
+.recbar.on { border-width: 1.5px }
+/* Dec 20 (Yaniv: "buttons should be our navy blue not black"): every filled button, dark pill and count badge
+   uses Arrow navy #0E1A2F, never the near-black #1A2035. */
+.btn.cta, .hero .btn.cta, .btn.ink, .top .btn.peri { background: #0E1A2F; color: #fff; box-shadow: 0 0 0 1px #0E1A2F, 0 1px 2px rgba(14,26,47, .2) }
+.btn.cta:hover, .btn.ink:hover, .top .btn.peri:hover { background: #22324F; box-shadow: 0 0 0 1px #22324F, 0 4px 10px rgba(14,26,47, .22) }
+.pill.dark { background: #0E1A2F; color: #fff }
+.side:not(.open) .nav a .badge { background: #0E1A2F }

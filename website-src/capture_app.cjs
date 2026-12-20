@@ -101,7 +101,7 @@ const highlight = (p, h) => p.evaluate(h => {
   else if (h.board) { e = [...document.querySelectorAll('main *')].find(x => x.children.length < 3 && x.textContent.trim().startsWith(h.board)); while (e && e.getBoundingClientRect().width < 900) e = e.parentElement; }
   else if (h.at) { e = document.elementFromPoint(h.at[0], h.at[1]); while (e && e.parentElement && e.parentElement.getBoundingClientRect().width < 420) e = e.parentElement; }
   if (!e) return false;
-  e.style.outline = '2px solid #0E1A2F'; e.style.outlineOffset = h.inset || e.getBoundingClientRect().right > innerWidth - 8 ? '-10px' : '4px'; e.style.borderRadius = e.style.borderRadius || '12px'; e.style.boxShadow = '0 0 0 8px rgba(14,26,47,.06)';
+  e.style.outline = '5px solid #0E1A2F'; e.style.outlineOffset = h.inset || e.getBoundingClientRect().right > innerWidth - 8 ? '-12px' : '6px'; e.style.borderRadius = e.style.borderRadius || '12px'; e.style.boxShadow = '0 0 0 14px rgba(14,26,47,.08)';
   return true;
 }, typeof h === 'string' ? h : !h.text ? h : { text: [h.text.source, h.text.flags] });
 // Capture mode: the site says Arrow is live, so hide the prototype's demo labels (the Demo pill, "Demo AI" tags, the sample-data footer).
