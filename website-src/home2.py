@@ -62,8 +62,10 @@ def layers():
     one, and not at all with reduced motion. Without script the first layer stays open and the others still open on tap.
     Dec 20 (later), Yaniv: "it should also work with scroll". home.js now drives the layers from the scroll position:
     on wider screens the section pins while you scroll through the three layers, and on phones the app image stays at
-    the top while the layers scroll past it. Tapping a layer scrolls to it."""
-    items = "".join(f'''<li class="ly-i{" on" if i == 0 else ""}"><h3><button type="button" class="ly-b" id="ly-b{i}" aria-expanded="{"true" if i == 0 else "false"}" aria-controls="ly-p{i}" data-i="{i}"><b>{E(k)}</b><span>{E(name)}</span></button></h3>
+    the top while the layers scroll past it. Tapping a layer scrolls to it.
+    Dec 20 (Yaniv: "This is broken", iPhone screenshot): the image held under the menu covered the layer headings on
+    phones. At 900px and below (list mode) nothing sticks: each layer shows its own app window above its text."""
+    items = "".join(f'''<li class="ly-i{" on" if i == 0 else ""}"><div class="ly-m">{land(ph, "92vw")}<div class="h2-win ly-mw">{screen_img(scr, "web", "92vw")}</div></div><h3><button type="button" class="ly-b" id="ly-b{i}" aria-expanded="{"true" if i == 0 else "false"}" aria-controls="ly-p{i}" data-i="{i}"><b>{E(k)}</b><span>{E(name)}</span></button></h3>
 <div class="ly-d" id="ly-p{i}" role="region" aria-labelledby="ly-b{i}"{"" if i == 0 else " hidden"}><p>{E(p)}</p><a class="h2-more" href="{u}">See the {E(k)}{ARROW}</a></div></li>''' for i, (k, name, u, scr, ph, p) in enumerate(LAYERS))
     shots = "".join(f'''<div class="ly-s{" on" if i == 0 else ""}" data-i="{i}"{"" if i == 0 else " aria-hidden=\"true\""}>{land(ph, "(max-width: 900px) 100vw, 900px")}<div class="h2-win ly-win">{screen_img(scr, "web", "(max-width: 900px) 92vw, 860px")}</div></div>''' for i, (k, name, u, scr, ph, p) in enumerate(LAYERS))
     return f'''<section class="h2-sec ly" aria-labelledby="ly-h" data-lys><div class="ly-g">
