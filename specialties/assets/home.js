@@ -19,3 +19,25 @@
 (function(){var hb=document.querySelector('.hb'),hdr=document.querySelector('.hdr');if(!hb||!hdr)return;
   var t=0;function f(){t=0;var b=hb.getBoundingClientRect().bottom;document.body.classList.toggle('over-hero',b>hdr.offsetHeight)}
   addEventListener('scroll',function(){if(!t)t=requestAnimationFrame(f)},{passive:true});addEventListener('resize',f);f()})();
+
+/* Dec 20: the three layers (home2.layers). Tap a layer to open it; otherwise the next one opens every few seconds while the
+   section is on screen. Auto-advance stops for good once someone picks a layer, and never runs with reduced motion. */
+(function(){
+  var s=document.querySelector('[data-lys]'); if(!s) return;
+  var items=[].slice.call(s.querySelectorAll('.ly-i')), shots=[].slice.call(s.querySelectorAll('.ly-s')), cur=0, timer=null, T=7000, seen=false, stopped=false;
+  function show(i){
+    cur=i;
+    items.forEach(function(li,k){var on=k===i,b=li.querySelector('.ly-b'),d=li.querySelector('.ly-d');li.classList.toggle('on',on);b.setAttribute('aria-expanded',on?'true':'false');d.hidden=!on;
+      if(on){li.style.animation='none';void li.offsetWidth;li.style.animation='';}});
+    shots.forEach(function(el,k){el.classList.toggle('on',k===i);if(k===i)el.removeAttribute('aria-hidden');else el.setAttribute('aria-hidden','true');});
+  }
+  function stop(){stopped=true;s.removeAttribute('data-auto');clearInterval(timer);timer=null;}
+  function tick(){show((cur+1)%items.length);}
+  function run(){if(stopped||timer||!seen)return;s.setAttribute('data-auto','');s.style.setProperty('--ly-t',T+'ms');show(cur);timer=setInterval(tick,T);}
+  function pause(){clearInterval(timer);timer=null;s.removeAttribute('data-auto');}
+  items.forEach(function(li,k){li.querySelector('.ly-b').addEventListener('click',function(){stop();show(k);});});
+  s.addEventListener('focusin',function(e){if(e.target.closest('.ly-b'))stop();});
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduce||!('IntersectionObserver' in window))return;
+  new IntersectionObserver(function(es){es.forEach(function(e){seen=e.isIntersecting;if(seen)run();else pause();});},{threshold:.35}).observe(s);
+})();
