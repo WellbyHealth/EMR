@@ -2138,3 +2138,7 @@ pre.edi { max-height: 180px; overflow: auto; font-size: 12px; background: var(--
 /* Dec 20 (calm plan): Cases. An open OR block is a short grey line, not a repeated illustration. */
 .or-open .or-open-art { display: none }
 .or-open { padding: 16px 0 }
+/* Dec 20 (calm plan): Patients. Tags read as one grey line, payer logos sit in grey inside tables, AI labels are quiet. */
+.pt-tags { display: block; font-size: var(--fs-xs); color: var(--mute); margin-top: 2px }
+.t .payer-mark img, .t .payer-mark svg { filter: grayscale(1); opacity: .75 }
+.ai-tag { background: none !important; color: var(--mute) !important; box-shadow: none !important; padding-left: 0 }
