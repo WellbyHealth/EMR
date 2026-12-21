@@ -51,8 +51,8 @@ const shots = {
     await p.goto(B + '/?specialty=primary-care', { waitUntil: 'networkidle' });
     await p.locator('a[href^="/visit/"]').first().click(); await p.waitForURL(/visit/); await p.waitForTimeout(1500);
     // the visit runs to its scheduled end; the clinician confirms two minutes later and signs two after that
-    const endAt = await p.evaluate(() => document.body.innerText.match(/Dec (\d+), \d{1,2}:\d{2} [AP]M to (\d{1,2}:\d{2} [AP]M)/).slice(1));
-    const end = new Date(`Dec ${endAt[0]}, 2026 ${endAt[1]}`); const plus = m => new Date(+end + m * 6e4);
+    const endAt = await p.evaluate(() => document.body.innerText.match(/\d{1,2}:\d{2} [AP]M to (\d{1,2}:\d{2} [AP]M)/)[1]);
+    const end = new Date(`Dec 3, 2026 ${endAt}`); const plus = m => new Date(+end + m * 6e4);
     await p.clock.setFixedTime(end);
     await p.getByRole('button', { name: /^Start/ }).first().click(); await p.waitForTimeout(11000);
     await p.getByRole('button', { name: /Finish/ }).first().click(); await p.waitForTimeout(7000);
@@ -64,14 +64,14 @@ const shots = {
     await p.getByRole('button', { name: /Sign and send orders/ }).click(); await p.waitForTimeout(2500);
     const v = await p.evaluate(() => {
       const t = document.body.innerText;
-      const head = document.querySelector('h1')?.innerText.split(':')[0].trim();
-      const when = t.match(/Dec \d+, (\d{1,2}:\d{2} [AP]M) to (\d{1,2}:\d{2} [AP]M)/);
+      const head = [...document.querySelectorAll('.pt-head dt')].find(x => /visit$/.test(x.innerText))?.nextElementSibling.firstChild.textContent;
+      const when = t.match(/(\d{1,2}:\d{2} [AP]M) to (\d{1,2}:\d{2} [AP]M)/);
       const signed = t.match(/Electronically signed by (.+?) on .+? at (\d{1,2}:\d{2} [AP]M)/);
       const total = (t.match(/\n\$(\d+)\n/) || t.match(/\$(\d+)/))[1];
       const out = [...document.querySelectorAll('li')].map(l => l.innerText.trim()).filter(x => /^(CBC|TSH|Vitamin B12|Metformin.*)$/.test(x));
-      const name = (t.match(/\n([A-Z][a-z]+ [A-Z][a-z]+)\s+\d+[MF]/) || [])[1];
+      const name = document.querySelector('.pt-head h1')?.innerText.trim();
       // the patient's photo sits beside their name in the visit header
-      const img = [...document.querySelectorAll('main img')].find(i => i.closest('*:has(> img)')?.parentElement?.innerText.includes(name));
+      const img = document.querySelector('.pt-head img');
       return { head, end: when?.[2], start: when?.[1], by: signed?.[1], at: signed?.[2], total, out, avatar: img?.src, name };
     });
     const mins = (a, b) => { const m = s => { const [, h, mm, ap] = s.match(/(\d+):(\d+) ([AP])/); return (h % 12 + (ap === 'P' ? 12 : 0)) * 60 + +mm; }; return m(b) - m(a); };

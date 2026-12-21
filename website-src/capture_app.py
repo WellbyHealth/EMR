@@ -116,6 +116,7 @@ for f in sorted(sys.argv[1:] or glob.glob("/tmp/ariya-cap/*.png")):  # pass PNGs
         for ow in FLAT[kind][1]:
             raw.resize((ow, round(raw.size[1] * ow / raw.size[0])), Image.LANCZOS).save(
                 os.path.join(OUT, f"{name}-{FLAT[kind][0]}-{ow}.webp"), "WEBP", quality=88, method=6)
+    if kind == "d": continue  # the sites show the desktop screen on its own, without a MacBook around it
     if "--" in name and kind not in ("d", "m"): continue  # per-practice captures: flat, plus MacBook and iPhone for the specialty pages
     shot = raw.convert("RGBA").resize((w, h - bh), Image.LANCZOS)
     screen = Image.new("RGBA", bezel.size, (0, 0, 0, 0))

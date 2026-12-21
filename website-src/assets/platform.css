@@ -225,3 +225,54 @@ html body .po .rw-c h2,html body .rw-c h2{font:600 clamp(32px,3.6vw,52px)/1.06 v
   .rw-lab{font-size:20px;margin-top:20px}
 }
 @media (prefers-reduced-motion:reduce){html body .rw-rot,html body .rw-rot li{transition:none}.rw-lab span{animation:none;opacity:1;filter:none}}
+
+/* Dec 21 (Yaniv, Rogo's phone screens): the gray panel with one enlarged piece of Arrow, used by the home page's three
+   layers and the first Platform rows on phones. --fc is the visible card's width over its height, set per card so the
+   crop falls between two of its rows. */
+.fcard{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;aspect-ratio:8/9;border-radius:6px;background:linear-gradient(#F5F4F2 78%,#ECEAE6);overflow:hidden}
+.fcard .fc-pill{display:inline-flex;align-items:center;gap:8px;margin:0;height:34px;padding:0 14px;border-radius:999px;background:#fff;box-shadow:0 4px 14px rgba(14,26,47,.08),0 0 0 1px rgba(14,26,47,.05);font:500 14px/1 var(--sys);color:#0E1A2F}
+.fcard .fc-pill svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.fcard .fc-win{width:80%;aspect-ratio:var(--fc,1.17);border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 16px 40px rgba(14,26,47,.14),0 0 0 1px rgba(14,26,47,.06)}
+.fcard img{display:block;width:100%;height:auto}
+.po-br{display:none}
+@media (max-width:739px){
+  /* hero: centered, with the app window at a readable size, held at its top left and running off the panel */
+  .po-hero{text-align:center;padding:72px 24px 64px}
+  .po-eye{margin-bottom:24px!important}
+  html body .po .po-h1{font-size:min(11.2vw,48px);line-height:1.05;margin:0 auto 24px;text-wrap:balance}
+  .po-sub{font-size:18px;margin:0 auto 24px!important}
+  .po-panel{margin:0 24px;border-radius:6px;padding:36px 0 0 36px;height:88vw;max-height:440px;box-sizing:border-box;background-size:100% 100%,100% 100%,12px 12px}
+  .po-pin{max-width:none;width:760px;margin:0}
+  .po-pin>*{width:100%!important;max-width:none!important;max-height:none!important;border-radius:12px 0 0 0!important}
+  .po-pin .dsk-bar{display:none}
+  /* sections: centered headings, square gray panels */
+  .po-os{padding:104px 24px 24px}
+  html body .po .po-h2{text-align:center;margin:0 auto 56px;font-size:min(10vw,40px);line-height:1.08}
+  .po-row,.po-flip{gap:24px;margin-bottom:72px}
+  .po-card{aspect-ratio:8/9}
+  html body .po .po-txt h3{font-size:24px;line-height:1.2;letter-spacing:-.025em;margin-bottom:8px}
+  .po-txt p{font-size:17px;line-height:1.5;margin-bottom:12px!important}
+  .po-sec,.po-ai{padding-left:24px;padding-right:24px}
+  /* wheel: only the company name under the ring */
+  .rw-note-m{display:none}
+  .rw-c{width:calc(var(--R) * 1.45)}
+  html body .po .rw-c h2,html body .rw-c h2{font-size:clamp(17px,5.4vw,26px)}
+  /* closing line: the round arrow sits inside the second line */
+  .po-end{padding:120px 24px}
+  .po-endl{display:block;font-size:min(9.6vw,44px);line-height:1.18}
+  .po-br{display:inline}
+  .po-endl i{height:1.05em;vertical-align:middle;position:relative;top:-.06em;margin:0 .06em}
+  .po-end.in .po-endl i{width:1.05em;margin:0 .18em}
+}
+/* phones: the app crops on the Platform rows are half again as large, so their text can be read */
+@media (max-width:739px){
+  .po-card .po-crop{left:var(--pl);width:calc(var(--pz) * 100%);top:12%;transform:translate(calc(var(--px) * -100%),calc(var(--y,0) * -100%))}
+  .po-card .po-focus{inset:10% 10% auto}
+}
+@media (max-width:739px){
+  .po-sec{background:#1B2E52;padding-top:88px;padding-bottom:88px;text-align:center}
+  html body .po .po-sec h2{margin-left:auto;margin-right:auto;font-size:min(10vw,40px)}
+  .po-sec p{font-size:17px;margin-left:auto;margin-right:auto}
+  .po-sec ul{margin-top:16px}
+  .po-sub{text-wrap:balance}
+}

@@ -2140,7 +2140,14 @@ pre.edi { max-height: 180px; overflow: auto; font-size: 12px; background: var(--
 .pt-head.visit { position: static }
 .pt-head.visit .pt-act { align-items: center }
 .pt-sub { display: block; margin-top: 2px; font-size: var(--fs-sm); font-weight: 400; color: var(--mute) }
-@media (max-width: 700px) { .pt-head.visit .pt-facts > .wide { display: none } }
+/* On a phone the note comes first: fewer facts, and the buttons on one row. */
+@media (max-width: 700px) {
+  .pt-head.visit .pt-facts > .wide, .pt-head.visit .pt-act > .pill + .pill { display: none }
+  .pt-head.visit { padding: 16px; gap: 12px }
+  .pt-head.visit .pt-facts { gap: 8px 16px; padding-top: 12px }
+  .pt-head.visit .pt-act { flex-wrap: nowrap }
+  .pt-head.visit .pt-act .btn { padding-inline: 12px; white-space: nowrap }
+}
 /* A clinician's video visit sits inside the app, with the menu still beside it. */
 .vv.in { position: relative; inset: auto; height: calc(100dvh - var(--top)) }
 .vv-face .av, .vv-me .av { width: 100%; height: 100%; font-size: inherit; background: none !important; color: inherit !important }

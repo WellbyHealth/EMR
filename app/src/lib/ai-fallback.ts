@@ -141,15 +141,15 @@ const CANNED: { key: string; note: { sections: { title: string; body: string }[]
     key: "tretinoin",
     note: {
       sections: [
-        { title: "Subjective", body: "Acne follow-up on nightly tretinoin and gentle cleanser. Forehead breakouts much improved. Reports dry, flaky cheeks. Jawline papules flare with menstrual cycle." },
+        { title: "Subjective", body: "Acne follow-up on nightly tretinoin and gentle cleanser. Forehead breakouts much improved. Reports dry, flaky cheeks. Jawline papules flare with stress." },
         { title: "Objective", body: "Few inflammatory papules along the jawline. Mild xerosis and fine scale on bilateral cheeks. No nodules or scarring." },
-        { title: "Assessment", body: "1. Acne vulgaris (L70.0), improving, with likely hormonal component.\n2. Irritant dermatitis from retinoid." },
-        { title: "Plan", body: "Reduce tretinoin to every other night; apply ceramide moisturizer beforehand. Consider spironolactone 50 mg if jawline acne persists. Moisturizer added to order. Follow up in 8 weeks." },
+        { title: "Assessment", body: "1. Acne vulgaris (L70.0), improving; residual jawline papules, worse with stress.\n2. Irritant dermatitis from retinoid." },
+        { title: "Plan", body: "Reduce tretinoin to every other night; apply ceramide moisturizer beforehand. Consider a short course of oral doxycycline if jawline acne persists at two months. Moisturizer added to order. Follow up in 8 weeks." },
       ],
       codes: ["99213", "L70.0", "L24.9"],
       orders: ["Ceramide moisturizer"],
       followUp: "8 weeks",
-      patientSummary: "Your skin is responding well. Use tretinoin every other night and put the ceramide moisturizer on first to calm the dryness. If the jawline breakouts continue, we can talk about adding spironolactone. See you in 8 weeks.",
+      patientSummary: "Your skin is responding well. Use tretinoin every other night and put the ceramide moisturizer on first to calm the dryness. If the jawline breakouts continue, we can add a short course of an oral antibiotic. See you in 8 weeks.",
     },
   },
   {
@@ -194,7 +194,7 @@ const CANNED: { key: string; note: { sections: { title: string; body: string }[]
       codes: ["Exam", "Ear cytology", "Rabies vaccine", "DHPP vaccine"],
       orders: ["Ear cytology", "Otomax otic", "Rabies", "DHPP"],
       followUp: "2 weeks, ear recheck",
-      patientSummary: "Biscuit has an ear infection in both ears. Use the ear drops twice a day for 10 days. He also got his rabies and DHPP shots today. Try cutting his food by about 10% to help with weight. We'll recheck his ears in 2 weeks.",
+      patientSummary: "Your dog has an ear infection in both ears. Use the ear drops twice a day for 10 days. He also got his rabies and DHPP shots today. Try cutting his food by about 10% to help with weight. We'll recheck his ears in 2 weeks.",
     },
   },
 ];
