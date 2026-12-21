@@ -5,6 +5,11 @@ import cards
 
 OCR_REVIEWS = "https://www.hhs.gov/about/news/2022/12/14/hhs-civil-rights-office-enters-settlement-with-dental-practice-over-disclosures-of-patients-protected-health-information.html"
 CMS_ENROLL = "https://www.cms.gov/medicare/enrollment-renewal/providers-suppliers"
+# Credentialing post sources (checked Dec 21, 2026)
+CMS_REVAL = "https://www.cms.gov/medicare/enrollment-renewal/providers-suppliers/revalidations"
+ECFR_RETRO = "https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-B/part-424/subpart-P/section-424.521"
+NCQA_RECRED = "https://www.ncqa.org/blog/ncqas-credentialing-standards-ensure-safety-and-integrity-of-practitioner-networks/"
+CAQH_120 = "https://health.maryland.gov/pophealth/Documents/Local%20Health%20Department%20Billing%20Manual/LHD%20Billing%20Manual%20V32/Section%20VII%20Cred%20and%20Contract/CAQH%20Proview%20PR%20QuickRef.v2.pdf"  # CAQH ProView quick reference
 CMS_SIG = "https://www.cms.gov/mln905364-complying-with-medicare-signature-requirements"
 # Stripe, "Healthcare payment processing systems: Features, tools, and payment methods to offer" (July 24, 2025), cited by the payments post.
 STRIPE_HC = "https://stripe.com/resources/more/healthcare-payment-processing-systems"
@@ -394,20 +399,22 @@ slug="provider-credentialing-timeline-new-providers",
 title="Credentialing a new provider: a timeline so they can bill from day one",
 seo_title="Provider credentialing timeline: how to get a new provider billing",
 desc="A month-by-month credentialing and payer enrollment plan for a new hire, the documents to gather, and how to avoid weeks of visits you can't bill.",
-date="2026-12-09", updated="2026-12-09", tag="Revenue cycle", minutes=8,
+date="2026-12-09", updated="2026-12-21", tag="Revenue cycle", minutes=8,
 related=["rcm", "finance"],
+keep_reading=["verify-insurance-eligibility-before-the-visit", "reduce-claim-denials-checklist", "reduce-days-in-accounts-receivable"],
 body=f"""
-<p>You've hired a new clinician, their schedule is open, and patients are booking. Then the first claims come back denied because the provider isn't enrolled with the payer yet. Credentialing is slow, paper-heavy and easy to start too late. Planned well, it runs in the background while the new hire is still finishing their notice period.</p>
+<p>You've hired a new clinician, their schedule is open, and patients are booking. Then the first claims come back unpaid because the provider isn't enrolled with the payer yet. Credentialing is slow, paper-heavy and easy to start too late. If you plan it well, most of it happens while the new hire is still finishing their notice period.</p>
 
 <h2>The short answer</h2>
-<p>Start credentialing and payer enrollment three to four months before the provider's first day, sooner if they're new to the state. Gather documents first, update their CAQH profile, submit Medicare enrollment through PECOS and commercial applications in parallel, and track every application weekly. Don't schedule insured patients with the new provider until each payer confirms an effective date.</p>
+<p>Start credentialing and payer enrollment three to four months before the provider's first day, and earlier if they still need a license in your state. Gather documents first, update and attest their CAQH profile, submit Medicare enrollment through PECOS and commercial applications at the same time, and follow up on every application weekly. Only book insured patients with the new provider once that payer has confirmed an effective date.</p>
 
 <h2>Credentialing versus enrollment</h2>
-<p><b>Credentialing</b> verifies the provider's qualifications: license, education, training, board certification, work history and malpractice history. <b>Payer enrollment</b> adds them to each insurer's network and links them to your practice's tax ID so you can bill under their name. Both have to be finished before claims will pay.</p>
+<p><b>Credentialing</b> verifies the provider's qualifications: license, education, training, board certification, work history and malpractice history. <b>Payer enrollment</b> adds them to each insurer's network and links them to your practice's tax ID so you can bill under their name. Both have to be finished before that payer's claims will pay.</p>
 
 <h2>Documents to gather first</h2>
 <ul>
-<li>State medical license, and DEA registration where applicable.</li>
+<li>State license for every state where they'll see patients.</li>
+<li>DEA registration for your state, and a state controlled substance registration where your state requires one.</li>
 <li>Individual NPI, and the practice's group NPI and tax ID.</li>
 <li>Board certification, diplomas and training certificates.</li>
 <li>Malpractice insurance certificate and claims history.</li>
@@ -417,32 +424,33 @@ body=f"""
 
 <h2>A working timeline</h2>
 <h3>Four months out</h3>
-<p>Confirm which payers you'll enroll the provider with. Collect the documents. Make sure state licensing is complete or in progress, since nothing else moves without it.</p>
+<p>Confirm which payers you'll enroll the provider with. Collect the documents. Make sure state licensing is complete or in progress, since no payer application can be approved without it.</p>
 <h3>Three to four months out</h3>
-<p>Create or update the provider's CAQH profile and attest it, then authorize your practice to view it. Submit Medicare enrollment through <a href="{CMS_ENROLL}" rel="noopener">PECOS</a>, and Medicaid if you accept it. Submit commercial applications at the same time, not one after another.</p>
+<p>Create or update the provider's CAQH profile, attest it, and give your practice access to it. Submit Medicare enrollment through <a href="{CMS_ENROLL}" rel="noopener">PECOS</a>, including the reassignment that lets your group bill for the provider's services, and Medicaid if you accept it. Submit commercial applications at the same time, not one after another.</p>
 <h3>Two to three months out</h3>
-<p>Follow up with each payer every week and log the reference number, the person you spoke with and the next step. Missing-information requests are the most common cause of delay; answer them the same day.</p>
+<p>Follow up with each payer every week and log the reference number, the person you spoke with and the next step. Requests for missing information are a common cause of delay, so answer them the same day.</p>
 <h3>One month out</h3>
-<p>Confirm effective dates as they come in. Load the provider into your billing system with each payer's enrollment status. Decide how you'll handle payers that aren't done yet.</p>
+<p>Confirm effective dates as they come in. Load the provider into your billing system with each payer's enrollment status. Decide how you'll handle payers that haven't finished yet.</p>
 <h3>First day</h3>
-<p>Schedule patients only with payers that have confirmed an effective date, plus self-pay patients. Revisit the list weekly as more payers come through.</p>
+<p>Book the new provider only with patients whose payer has confirmed an effective date, plus self-pay patients. Check the list weekly as more payers come through.</p>
 
 <h2>Avoiding unbillable weeks</h2>
 <ul>
-<li><b>Start before the offer letter is signed,</b> if the candidate agrees, by collecting documents early.</li>
-<li><b>Check payer rules on retroactive billing.</b> Some allow claims back to the application date or effective date, others don't. Don't assume.</li>
+<li><b>Start the day the offer is signed.</b> Ask the new hire for documents and CAQH access right away, even if they are still finishing a notice period.</li>
+<li><b>Know the backdating rules.</b> Medicare lets physicians and other practitioners bill for services up to 30 days before their effective date when circumstances prevented earlier enrollment, or up to 90 days when a presidentially declared disaster prevented it (<a href="{ECFR_RETRO}" rel="noopener">42 CFR 424.521</a>). Commercial payers set their own rules, and many don't pay for any visit before the effective date, so check each contract.</li>
 <li><b>Block scheduling by payer.</b> The front desk should not be able to book a patient with a plan the provider isn't enrolled in yet.</li>
-<li><b>Track recredentialing dates.</b> Most payers recredential every few years, and CAQH needs regular re-attestation. A lapse can stop payments.</li>
+<li><b>Track recredentialing dates.</b> Payers that follow <a href="{NCQA_RECRED}" rel="noopener">NCQA standards</a> recredential every three years, Medicare asks most providers to <a href="{CMS_REVAL}" rel="noopener">revalidate every five years</a>, and CAQH profiles need <a href="{CAQH_120}" rel="noopener">re-attestation every 120 days</a> in most states. A lapse in any of them can stop payments.</li>
 </ul>
 
 <h2>How Arrow helps</h2>
-<p>Credentialing itself happens with the payers, but a lot of the pain is downstream: visits booked with plans that aren't active yet, and denials nobody connects back to enrollment. In Arrow, the schedule, the visit and the claim share one record, so denials for a new provider show up together by payer and reason instead of scattered across portals, and the owner can ask Anna which payers are still denying a provider's claims. See <a href="/platform/rcm">Arrow's revenue cycle</a>.</p>
+<p>Arrow doesn't file credentialing or enrollment applications. That work happens with each payer, either by your team or by a credentialing service. A lot of the cost shows up afterwards, though, as visits booked with plans that aren't active yet and denials that nobody traces back to enrollment. In Arrow, the schedule, the visit and the claim share one record, so denials for a new provider show up together by payer and reason instead of scattered across portals, and the owner can ask Anna which payers are still denying that provider's claims. See <a href="/platform/rcm">Arrow's revenue cycle</a>.</p>
 
 <h2>Frequently asked questions</h2>
 <div class="faq">
-<details><summary>How long does provider credentialing take?</summary><p>It commonly takes about 90 to 120 days for commercial payers, and can take longer depending on the payer, the state and how complete the application is. Starting three to four months before the provider's first day is a safe plan.</p></details>
+<details><summary>How long does provider credentialing take?</summary><p>Commercial payers commonly take 90 to 120 days, and some take longer depending on the payer, the state and how complete the application is. Starting three to four months before the provider's first day gives most applications time to finish.</p></details>
 <details><summary>What is the difference between credentialing and payer enrollment?</summary><p>Credentialing verifies a provider's qualifications and history. Payer enrollment adds the provider to an insurer's network and links them to the practice so claims can be billed under their name.</p></details>
-<details><summary>Can a new provider see patients before credentialing is complete?</summary><p>They can see self-pay patients and patients whose plans have already confirmed enrollment. Rules on billing retroactively vary by payer, so confirm before scheduling insured patients.</p></details>
+<details><summary>Can a new provider see patients before credentialing is complete?</summary><p>They can see self-pay patients and patients whose plans have already confirmed enrollment. Medicare allows billing up to 30 days before the effective date in some cases, while commercial payers each set their own rules, so confirm before booking insured patients.</p></details>
+<details><summary>How often does a provider have to be recredentialed?</summary><p>Most commercial payers recredential every three years, following NCQA standards. Medicare revalidation is generally every five years, and the CAQH profile has to be re-attested every 120 days in most states (every 180 days in Illinois).</p></details>
 <details><summary>What is CAQH and why does it matter?</summary><p>CAQH ProView is a shared database of provider credentialing information that many commercial payers use. Keeping the profile complete, attested and shared with your practice speeds up most applications.</p></details>
 </div>
 """),
