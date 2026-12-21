@@ -84,34 +84,43 @@ def icon(slug):
     return f"/img/integrations/icons/{slug}.webp"
 
 def wheel(dialog=True):
-    n = len(WHEEL)
-    def tile(nm, dom):
-        return f'<img src="{icon(dom)}" alt="{E(nm)}" width="64" height="64" loading="lazy" decoding="async">'
-    # Dec 19, Yaniv: "i like that plus in the wheel" (the dashed + tile from the /integrations Ask us banner). One more
-    # place on the ring is a dashed + tile that opens the Request an integration form (askus.py).
-    n += 1
-    # Dec 21, Yaniv ("make it same order on our website", the investor deck's integrations slide): the + sits at three
-    # o'clock, the clinical connections run counterclockwise from it across the top, and the business tools run
-    # clockwise from it into the fade at the bottom. Spacing stays even (360/n degrees).
-    step, by = 360 / n, dict(WHEEL)
-    angle = {nm: 90 - (i + 1) * step for i, nm in enumerate(WHEEL_MEDICAL)}
-    angle.update({nm: 90 + (i + 1) * step for i, nm in enumerate(WHEEL_BUSINESS)})
-    assert sorted(angle) == sorted(by), "WHEEL_MEDICAL + WHEEL_BUSINESS must list every WHEEL entry once"
-    plus = (f'<li style="--a:90.00deg"><button class="po-plus" type="button" data-ib-open aria-haspopup="dialog" '
-            f'aria-label="Request an integration"><b></b></button></li>')
-    tiles = "".join(f'<li style="--a:{angle[nm] % 360:.2f}deg" data-n="{E(nm)}"><span>{tile(nm, by[nm])}</span></li>'
-                    for nm in WHEEL_MEDICAL + WHEEL_BUSINESS) + plus
-    return (f'<section class="po-wheel" aria-labelledby="po-wh"><div class="po-rw"><ul class="po-ring" aria-label="Tools Arrow connects to or plans to connect to">{tiles}</ul></div><p class="po-lab" aria-hidden="true"></p>'
-            f'<div class="po-wc"><h2 id="po-wh">Arrow connects to the tools your practice already uses</h2>'
-            f'<p>Some of these connections are live, some are in testing and others are planned. The integrations page shows where each one stands.</p>'
-            f'{go("View integrations", "/integrations")}</div>'
-            # the tile nearest three o'clock gets its name written beside it, as the ring turns
-            '<script>(function(){var w=document.querySelector(".po-wheel");if(!w)return;var r=w.querySelector(".po-ring"),l=w.querySelector(".po-lab"),'
-            'li=[].slice.call(r.querySelectorAll("li[data-n]")),n=r.querySelectorAll("li").length,cur="";'
-            'function ang(){var m=getComputedStyle(r).transform;if(!m||m==="none")return 0;var v=m.slice(7,-1).split(",");return Math.atan2(+v[1],+v[0])*180/Math.PI}'
-            'function tick(){var a=ang(),best=null,bd=999;li.forEach(function(e){var d=((parseFloat(e.style.getPropertyValue("--a"))+a-90)%360+540)%360-180;d=Math.abs(d);if(d<bd){bd=d;best=e}});'
-            'var t=best&&bd<360/n/2?best.getAttribute("data-n"):"";if(t!==cur){cur=t;l.textContent=t;l.classList.toggle("on",!!t)}}'
-            'setInterval(tick,200);tick()})();</script></section>' + (askus.dialog() if dialog else ""))
+    """Dec 21 (Yaniv: "want it to look exactly like Rogo just different order"): Rogo's integration wheel, measured on
+    rogo.com/platform. Square app-icon tiles sit evenly around a ring with the heading inside it. The tile at the seat
+    (three o'clock on desktop, six o'clock below 1024px) stands upright and every other tile leans with the ring. Every
+    2.6 seconds the ring steps one tile clockwise, and the name of the tile reaching the seat is written in beside it a
+    letter at a time. The tile that just passed the seat drops to faint and brightens again on its way round, so the
+    ring fades out below the seat. Order (the investor deck's slide): the + at the seat, the clinical connections
+    counterclockwise from it across the top, the business tools clockwise from it into the fade."""
+    by = dict(WHEEL)
+    assert sorted(WHEEL_MEDICAL + WHEEL_BUSINESS) == sorted(by), "WHEEL_MEDICAL + WHEEL_BUSINESS must list every WHEEL entry once"
+    n = len(WHEEL) + 1
+    order = ["+"] + WHEEL_MEDICAL + list(reversed(WHEEL_BUSINESS))  # k = 0 at the seat, counting counterclockwise
+    def li(k, nm):
+        if nm == "+":
+            return (f'<li style="--k:{k}" data-n="Request an integration"><button class="rw-plus" type="button" data-ib-open '
+                    f'aria-haspopup="dialog" aria-label="Request an integration"><b></b></button></li>')
+        return (f'<li style="--k:{k}" data-n="{E(nm)}"><img src="{icon(by[nm])}" alt="{E(nm)}" width="64" height="64" '
+                f'loading="lazy" decoding="async"></li>')
+    tiles = "".join(li(k, nm) for k, nm in enumerate(order))
+    return (f'<section class="po-wheel rw" aria-labelledby="po-wh"><div class="rw-g"><div class="rw-ring" style="--n:{n}">'
+            f'<ul class="rw-rot" aria-label="Tools Arrow connects to or plans to connect to">{tiles}</ul>'
+            f'<div class="po-wc rw-c"><h2 id="po-wh">Arrow connects to the tools your practice already uses</h2>'
+            f'<p class="rw-note">DoseSpot, Stedi, Quest and Labcorp are live in Arrow today. The integrations page shows where every other connection stands.</p>'
+            f'{go("View integrations", "/integrations")}</div></div>'
+            f'<p class="rw-lab" aria-hidden="true"></p></div>'
+            f'<p class="rw-note rw-note-m">DoseSpot, Stedi, Quest and Labcorp are live in Arrow today. The integrations page shows where every other connection stands.</p>'
+            '<script>(function(){var w=document.querySelector(".rw");if(!w)return;var rot=w.querySelector(".rw-rot"),lab=w.querySelector(".rw-lab"),'
+            'li=[].slice.call(rot.children),n=li.length,step=360/n,t=0,vis=false,hold=false,'
+            'still=window.matchMedia("(prefers-reduced-motion: reduce)");'
+            'function op(p){return p<=1?1:1-(p-1)*(0.95/(n-2))}'
+            'function name(){var e=li[((t%n)+n)%n],s=e.getAttribute("data-n");lab.textContent="";'
+            's.split("").forEach(function(c,i){var x=document.createElement("span");x.textContent=c;x.style.animationDelay=(i*35)+"ms";lab.appendChild(x)})}'
+            'function draw(){rot.style.transform="rotate("+(t*step)+"deg)";li.forEach(function(e,k){e.style.opacity=op(((k-t)%n+n)%n)});name()}'
+            'w.addEventListener("pointerenter",function(){hold=true});w.addEventListener("pointerleave",function(){hold=false});'
+            'w.addEventListener("focusin",function(){hold=true});w.addEventListener("focusout",function(){hold=false});'
+            'if("IntersectionObserver"in window)new IntersectionObserver(function(x){vis=x[0].isIntersecting}).observe(w);else vis=true;'
+            'draw();setInterval(function(){if(vis&&!hold&&!still.matches&&!document.hidden){t++;draw()}},2600)})();</script></section>'
+            + (askus.dialog() if dialog else ""))
 
 def closer_inner(dialog=True):
     """The integrations wheel and the big "Run your practice on Arrow" link that end /platform."""
