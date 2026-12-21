@@ -29,7 +29,7 @@ body=f"""
 <li><b>It isn't a dashboard.</b> McKinsey is direct about this: an AI operating system "is not an executive dashboard, which reports on what has happened." It works more like a cockpit, where leaders make decisions and act.</li>
 <li><b>People decide, the system executes within guardrails.</b> In McKinsey's example, leaders agree on rules for a decision, and the system records those decisions as guardrails that later work has to respect.</li>
 <li><b>Fewer systems, not more.</b> McKinsey warns that if every function or use case gets its own stack, it becomes difficult to provide an integrated view.</li>
-<li><b>It gets better as it grows.</b> Each new area brought onto the system can reuse what's already there, which is why McKinsey reports time to value falling as the system extends to new domains.</li>
+<li><b>It gets better as it grows.</b> Each new area brought onto the system can reuse what's already there, which is why McKinsey reports time to ROI falling by half as the system extends to new domains.</li>
 </ul>
 
 <h2>Why the idea fits a clinic</h2>
@@ -95,8 +95,8 @@ body=f"""
 <p>AI tool sprawl is what happens when every job in a practice gets its own AI product. Each tool only sees its own slice of the patient, so staff spend their time copying between them and nobody gets a complete picture. One system with a shared patient record lets the AI see the whole picture and finish the work, instead of handing it off to the next tool.</p>
 
 <h2>McKinsey's warning about sprawl</h2>
-<p>In <a href="{MCK}" rel="noopener">The AI operating system: A new way for CEOs to run the enterprise</a>, McKinsey points out that AI adoption is outpacing AI value: in its 2026 State of AI survey, 40 percent of respondents at large companies report scaling AI agents, yet only 6 percent say AI generates at least 5 percent of EBIT. Part of the reason, the authors argue, is fragmentation. If each function has its own AI operating system, or each use case its own stack, it becomes difficult to provide an integrated view of the business. Their advice to large companies is to keep the number of such systems to a small handful.</p>
-<p>A clinic doesn't need a handful. It needs one.</p>
+<p>In <a href="{MCK}" rel="noopener">The AI operating system: A new way for CEOs to run the enterprise</a>, McKinsey points out that AI adoption is outpacing AI value: in its 2026 State of AI survey, 40 percent of respondents at large companies report scaling AI agents, yet only 6 percent say AI generates at least 5 percent of EBIT. Part of the reason, the authors argue, is fragmentation. If each function has its own AI operating system, or each use case its own stack, it becomes difficult to provide an integrated view of the business. Their advice to large companies is to plan for one to three such systems.</p>
+<p>A clinic doesn't need three. It needs one.</p>
 
 <h2>What sprawl costs a practice</h2>
 <h3>Every handoff is manual</h3>
@@ -140,7 +140,7 @@ body=f"""
 <details><summary>What is AI tool sprawl in a medical practice?</summary><p>It is when a practice buys a separate AI product for each job, such as charting, phones, coding and texting. Each tool only sees part of the patient, so staff copy information between them and the practice has no single view.</p></details>
 <details><summary>Why not just integrate the AI tools we already have?</summary><p>Integrations copy data between systems, and the copies drift apart. They also leave the practice's rules split across tools. A single system with one patient record avoids both problems.</p></details>
 <details><summary>Does one system mean giving up best-in-class features?</summary><p>Not necessarily. Compare features side by side, but also count the time spent at the handoffs between tools. A connected scribe, phone agent and billing system often save more time than slightly better separate ones.</p></details>
-<details><summary>How many AI tools should a small practice have?</summary><p>Ideally one platform whose AI can see the chart, schedule, messages and billing together. McKinsey advises even large companies to keep the number of AI operating systems to a small handful.</p></details>
+<details><summary>How many AI tools should a small practice have?</summary><p>Ideally one platform whose AI can see the chart, schedule, messages and billing together. McKinsey advises even large companies to plan for no more than one to three AI operating systems.</p></details>
 </div>
 """),
 
@@ -471,7 +471,7 @@ dict(
 slug="how-many-software-tools-does-a-medical-practice-need",
 title="How many software tools does a medical practice really need?",
 seo_title="How many software tools does a medical practice need?",
-desc="Most practices run 10 to 20 separate tools for charting, billing, messaging and finance. Here's what that sprawl really costs, and how to decide what to consolidate.",
+desc="Many practices run ten or more separate tools for charting, billing, messaging and finance. Here's what that sprawl really costs, and how to decide what to consolidate.",
 date="2026-11-04", updated="2026-12-02", tag="Practice operations", image="manager", minutes=7,
 related=["ehr", "finance", "ai-assistant"],
 body="""
@@ -538,7 +538,7 @@ body="""
 <h3>1. Where does the note end up?</h3>
 <p>A standalone scribe produces text that someone pastes into the EHR. A scribe built into the EHR writes directly into the chart, links to problems, medications and orders, and passes codes to billing. The second approach removes a copy-paste step from every visit.</p>
 <h3>2. How well does it handle my specialty?</h3>
-<p>A primary care follow-up, a dermatology procedure, a therapy session and a veterinary exam produce very different notes. Ask for specialty templates, and test the scribe on realistic visits from your own practice during the trial.</p>
+<p>A primary care follow-up, a dermatology procedure, a therapy session and a veterinary exam produce very different notes. Ask for specialty templates, and test the scribe on realistic visits from your own practice during the pilot.</p>
 <h3>3. What does the clinician review look like?</h3>
 <p>Every AI-drafted note must be reviewed by the clinician before signing. Look for an interface that makes review fast: clear sections, the ability to jump to the part of the transcript behind a sentence, and easy edits.</p>
 <h3>4. How is patient consent handled?</h3>
@@ -550,7 +550,7 @@ body="""
 <h3>7. How is it priced?</h3>
 <p>Scribes are priced per provider per month, per visit, or bundled into an EHR. Compare total cost, including the EHR you'd still pay for if the scribe is separate.</p>
 
-<h2>Running a fair trial</h2>
+<h2>Running a fair pilot</h2>
 <ul>
 <li>Pick two or three clinicians with different visit types.</li>
 <li>Run the scribe for at least two weeks so the novelty wears off.</li>
@@ -1016,7 +1016,7 @@ body="""
 </ol>
 
 <h2>What the new federal rules change</h2>
-<p>The CMS Interoperability and Prior Authorization Final Rule (CMS-0057-F) applies to Medicare Advantage plans, Medicaid and CHIP programs and plans on the federal exchanges. Starting in 2026, those payers must generally decide urgent requests within 72 hours and standard requests within seven calendar days, and give a specific reason when they deny. Electronic prior authorization APIs follow in 2027. Commercial employer plans aren't covered by this rule, and some states have their own prior authorization laws, so check what applies to each payer you work with.</p>
+<p>The CMS Interoperability and Prior Authorization Final Rule (CMS-0057-F) applies to Medicare Advantage plans, Medicaid and CHIP programs and plans on the federal exchanges. Since January 2026, those payers have generally had to decide urgent requests within 72 hours and standard requests within seven calendar days, and give a specific reason when they deny. Electronic prior authorization APIs are due in January 2027. Commercial employer plans aren't covered by this rule, and some states have their own prior authorization laws, so check what applies to each payer you work with.</p>
 
 <h2>Give it an owner</h2>
 <p>Prior auth works best when one person owns the queue, with a backup. Clinicians document and order, the owner submits and follows up, and the front desk knows not to schedule until there's an approval. Arrow AI drafts prior auth requests from the chart, so the clinical details payers ask for come straight from the note. See the <a href="/platform/rcm">revenue cycle</a> and <a href="/platform/ehr">AI EHR</a>.</p>

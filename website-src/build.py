@@ -10,6 +10,19 @@ from gtag import GTAG
 from brand import logo_html, icon_svg, draw_icon, draw_word, FAVICON_SVG, LOGO_SVG, word_svg
 from blog import POSTS
 import seo as _seo; _seo.add_post_faqs(POSTS)  # answer-first FAQs on the older guides
+# Dec 21 (Yaniv: "make sure they're perfect"): read times come from the text, at 230 words a minute, so a 600-word guide no longer says 8 min
+for _p in POSTS: _p["minutes"] = max(2, round(len(re.sub(r"<[^>]+>", " ", _p["body"]).split()) / 230))
+# Hand-picked Keep reading rows where the automatic match drifted off topic
+KEEP_READING = {
+    "verify-insurance-eligibility-before-the-visit": ["reduce-claim-denials-checklist", "prior-authorization-workflow-small-practice", "collect-patient-balances-without-awkward-conversations"],
+    "collect-patient-balances-without-awkward-conversations": ["healthcare-payment-processing-inside-the-emr", "verify-insurance-eligibility-before-the-visit", "reduce-days-in-accounts-receivable"],
+    "healthcare-payment-processing-inside-the-emr": ["collect-patient-balances-without-awkward-conversations", "reduce-days-in-accounts-receivable", "cash-pay-clinic-memberships-packages-dispensing"],
+    "payer-aware-ai-scribe": ["ambient-ai-scribe-buyers-guide", "reduce-claim-denials-checklist", "ai-scribe-vs-human-medical-scribe"],
+    "global-surgery-period-modifiers-guide": ["operative-note-documentation-checklist", "wiser-medicare-prior-authorization-surgical-practices", "ambulatory-surgery-center-operating-metrics"],
+    "operative-note-documentation-checklist": ["global-surgery-period-modifiers-guide", "payer-aware-ai-scribe", "wiser-medicare-prior-authorization-surgical-practices"],
+    "wiser-medicare-prior-authorization-surgical-practices": ["prior-authorization-workflow-small-practice", "global-surgery-period-modifiers-guide", "operative-note-documentation-checklist"],
+    "ambulatory-surgery-center-operating-metrics": ["global-surgery-period-modifiers-guide", "wiser-medicare-prior-authorization-surgical-practices", "practice-owner-monthly-dashboard-kpis"],
+}
 import blog_art
 import more
 from showcase import showcase, feature_index, stack, layers
@@ -243,7 +256,7 @@ def app_ld(name, desc, path, features=None, sub="Medical practice management and
     return d
 
 # Share cards show the Today screen; these pages show their own screen instead (file in /img/app, before -2400.webp).
-OG_SHOT = {"/platform/ai-receptionist": "calls-web", "/blog/provider-credentialing-timeline-new-providers": "rcm-web"}
+OG_SHOT = {"/platform/ai-receptionist": "calls-web"}
 # Home share card (Dec 9, Yaniv: "update this with latest design language from hero"): the hero's headline, the EMR + RCM + CRM
 # chips and the patient chart the module tour opens on, on white. Title and description follow the hero too.
 OG_HOME = {"headline": "One unified platform for your entire practice", "sub": POSITIONING, "trio": ["EMR", "RCM", "CRM"], "shot": "chart-web",
@@ -347,7 +360,8 @@ def og_card(path, headline, kicker):
     im.paste(Image.new("RGB", (W, H), (236, 241, 255)), (0, 0), glow.filter(ImageFilter.GaussianBlur(120 * S)))
     d = ImageDraw.Draw(im)
     # The Arrow app itself in a plain window, sidebar and all, running off the card's right and bottom edges.
-    shot = os.path.join(OUT, "img", "app", OG_SHOT.get(path, "today-web") + "-2400.webp")
+    og_shot = OG_SHOT.get(path) or (POST_ART.get(path[6:], ("", "today"))[1] + "-web" if path.startswith("/blog/") else "today-web")  # a post's share card shows the same screen as its hero
+    shot = os.path.join(OUT, "img", "app", og_shot + "-2400.webp")
     if os.path.exists(shot):
         app = Image.open(shot).convert("RGB"); k = app.width / 1600
         app = app.crop((0, 0, round(1010 * k), round(830 * k)))
@@ -1367,8 +1381,9 @@ def blog_post(p):
     words = len(re.sub(r"<[^>]+>", " ", p["body"]).split())
     i0 = POSTS.index(p); n = len(POSTS)
     rel_posts = sorted((q for q in POSTS if q is not p), key=lambda q: (-len(set(q["related"]) & set(p["related"])), -(q["tag"] == p["tag"]), (POSTS.index(q) - i0) % n))[:3]
-    if p.get("keep_reading"):  # hand-picked follow-ups where the automatic match drifts off topic
-        rel_posts = [next(q for q in POSTS if q["slug"] == k) for k in p["keep_reading"]]
+    kr = p.get("keep_reading") or KEEP_READING.get(p["slug"])
+    if kr:  # hand-picked follow-ups where the automatic match drifts off topic
+        rel_posts = [next(q for q in POSTS if q["slug"] == k) for k in kr]
     prods = "".join(f'<a class="chip" href="/platform/{k}">{E(CAT[k]["name"])}</a>' for k in p["related"])
     hero = f"{SITE}/og/blog-{p['slug']}.png"
     body = f'''<article class="post"><header class="post-head"><div class="wrap narrow"><div class="crumbs"><a href="/">Home</a> / <a href="/blog">Blog</a> / {E(p["tag"])}</div><span class="ptag">{E(p["tag"])}</span><h1>{E(p["title"])}</h1><p class="lead">{E(p["desc"])}</p>

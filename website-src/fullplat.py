@@ -89,7 +89,7 @@ TOOLS = {
   ("Memberships and packages", "Recurring plans billed every month.", "repeat", "/platform/payments", False),
   ("Superbills", "Itemized receipts for out-of-network patients.", "superbill", "/platform/rcm", False),
   ("Payment plans", "A large balance split into scheduled payments.", "split", "/platform/payments", True),
-  ("Tap to Pay", "Contactless cards, phones and watches, on any iPhone or Android phone.", "tap", "/platform/payments", False),
+  ("Tap to Pay", "Contactless cards, phones and watches, on a supported iPhone or Android phone.", "tap", "/platform/payments", False),
  ],
  "ops": [
   ("Ask Anna", "Ask about patients and money, then let Anna act.", "ask", "/platform/ai-assistant", False),

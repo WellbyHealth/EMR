@@ -1429,7 +1429,7 @@ A few other points from the article are worth knowing:
 
 - Fewer systems, not more. McKinsey warns that if every function or use case gets its own stack, it becomes difficult to provide an integrated view.
 
-- It gets better as it grows. Each new area brought onto the system can reuse what's already there, which is why McKinsey reports time to value falling as the system extends to new domains.
+- It gets better as it grows. Each new area brought onto the system can reuse what's already there, which is why McKinsey reports time to ROI falling by half as the system extends to new domains.
 
 ## Why the idea fits a clinic
 
@@ -1517,9 +1517,9 @@ AI tool sprawl is what happens when every job in a practice gets its own AI prod
 
 ## McKinsey's warning about sprawl
 
-In The AI operating system: A new way for CEOs to run the enterprise, McKinsey points out that AI adoption is outpacing AI value: in its 2026 State of AI survey, 40 percent of respondents at large companies report scaling AI agents, yet only 6 percent say AI generates at least 5 percent of EBIT. Part of the reason, the authors argue, is fragmentation. If each function has its own AI operating system, or each use case its own stack, it becomes difficult to provide an integrated view of the business. Their advice to large companies is to keep the number of such systems to a small handful.
+In The AI operating system: A new way for CEOs to run the enterprise, McKinsey points out that AI adoption is outpacing AI value: in its 2026 State of AI survey, 40 percent of respondents at large companies report scaling AI agents, yet only 6 percent say AI generates at least 5 percent of EBIT. Part of the reason, the authors argue, is fragmentation. If each function has its own AI operating system, or each use case its own stack, it becomes difficult to provide an integrated view of the business. Their advice to large companies is to plan for one to three such systems.
 
-A clinic doesn't need a handful. It needs one.
+A clinic doesn't need three. It needs one.
 
 ## What sprawl costs a practice
 
@@ -1585,7 +1585,7 @@ Arrow is one system in place of the EHR, AI scribe, phone system, scheduling, bi
 
 **Does one system mean giving up best-in-class features?** Not necessarily. Compare features side by side, but also count the time spent at the handoffs between tools. A connected scribe, phone agent and billing system often save more time than slightly better separate ones.
 
-**How many AI tools should a small practice have?** Ideally one platform whose AI can see the chart, schedule, messages and billing together. McKinsey advises even large companies to keep the number of AI operating systems to a small handful.
+**How many AI tools should a small practice have?** Ideally one platform whose AI can see the chart, schedule, messages and billing together. McKinsey advises even large companies to plan for no more than one to three AI operating systems.
 
 ---
 
@@ -2055,7 +2055,7 @@ If you want to see what that looks like on your own workflows, book a 30-minute 
 
 URL: https://runonarrow.com/blog/how-many-software-tools-does-a-medical-practice-need
 
-Most practices run 10 to 20 separate tools for charting, billing, messaging and finance. Here's what that sprawl really costs, and how to decide what to consolidate.
+Many practices run ten or more separate tools for charting, billing, messaging and finance. Here's what that sprawl really costs, and how to decide what to consolidate.
 
 Published 2026-11-04, updated 2026-12-09. By the Arrow AI team.
 
@@ -2159,7 +2159,7 @@ A standalone scribe produces text that someone pastes into the EHR. A scribe bui
 
 ### 2. How well does it handle my specialty?
 
-A primary care follow-up, a dermatology procedure, a therapy session and a veterinary exam produce very different notes. Ask for specialty templates, and test the scribe on realistic visits from your own practice during the trial.
+A primary care follow-up, a dermatology procedure, a therapy session and a veterinary exam produce very different notes. Ask for specialty templates, and test the scribe on realistic visits from your own practice during the pilot.
 
 ### 3. What does the clinician review look like?
 
@@ -2181,7 +2181,7 @@ Code suggestions from the note can improve accuracy and reduce denials, but only
 
 Scribes are priced per provider per month, per visit, or bundled into an EHR. Compare total cost, including the EHR you'd still pay for if the scribe is separate.
 
-## Running a fair trial
+## Running a fair pilot
 
 - Pick two or three clinicians with different visit types.
 
@@ -2215,7 +2215,7 @@ This article is general information, not legal advice. Confirm recording-consent
 
 **Do patients have to consent to an AI scribe?** Practices should get consent before recording, and some states require every person in the room to agree. Document consent each time and confirm your state's rules with counsel.
 
-**How should a practice trial an AI scribe?** Run it with two or three clinicians with different visit types for at least two weeks, and measure time from visit end to signed note, after-hours charting, edits per note and whether consent was captured every time.
+**How should a practice pilot an AI scribe?** Run it with two or three clinicians with different visit types for at least two weeks, and measure time from visit end to signed note, after-hours charting, edits per note and whether consent was captured every time.
 
 ---
 
@@ -2855,7 +2855,7 @@ Check pending requests daily, and set a reminder before approvals expire so ongo
 
 ## What the new federal rules change
 
-The CMS Interoperability and Prior Authorization Final Rule (CMS-0057-F) applies to Medicare Advantage plans, Medicaid and CHIP programs and plans on the federal exchanges. Starting in 2026, those payers must generally decide urgent requests within 72 hours and standard requests within seven calendar days, and give a specific reason when they deny. Electronic prior authorization APIs follow in 2027. Commercial employer plans aren't covered by this rule, and some states have their own prior authorization laws, so check what applies to each payer you work with.
+The CMS Interoperability and Prior Authorization Final Rule (CMS-0057-F) applies to Medicare Advantage plans, Medicaid and CHIP programs and plans on the federal exchanges. Since January 2026, those payers have generally had to decide urgent requests within 72 hours and standard requests within seven calendar days, and give a specific reason when they deny. Electronic prior authorization APIs are due in January 2027. Commercial employer plans aren't covered by this rule, and some states have their own prior authorization laws, so check what applies to each payer you work with.
 
 ## Give it an owner
 
@@ -2867,7 +2867,7 @@ This article is general information, not legal or billing advice. Rules and paye
 
 **How can a small practice manage prior authorizations?** Keep a list of what each top payer requires authorization for, catch requests when the order is placed, build each request from the chart, track every request in one queue with expiration dates, and give the queue one owner.
 
-**What does the CMS prior authorization rule require?** The CMS Interoperability and Prior Authorization Final Rule (CMS-0057-F) requires Medicare Advantage, Medicaid, CHIP and federal exchange plans to generally decide urgent requests within 72 hours and standard requests within seven calendar days starting in 2026, and to give a specific denial reason.
+**What does the CMS prior authorization rule require?** The CMS Interoperability and Prior Authorization Final Rule (CMS-0057-F) requires Medicare Advantage, Medicaid, CHIP and federal exchange plans to generally decide urgent requests within 72 hours and standard requests within seven calendar days, and to give a specific denial reason. The decision deadlines took effect in January 2026.
 
 **What should I do when a prior authorization is denied?** Read the reason, request a peer-to-peer review for clinical decisions, resubmit with missing documentation or appeal within the payer's deadline, and tell the patient their options.
 
@@ -3269,7 +3269,7 @@ When the payment posts to the visit, those problems disappear. The copay is righ
 
 ## How Arrow handles it
 
-Arrow's patient payments are built into the chart and powered by Stripe. The front desk collects the copay at check-in from benefits checked that morning, takes a card, phone or watch with Tap to Pay on any iPhone or Android phone, and keeps a card on file with the patient's consent. Balances go out as secure Stripe payment links, and Anna, Arrow's AI receptionist, can text a patient a link during a call when they ask about a bill. Memberships, packages, superbills and checkout links run in the same place, and every payment posts to the visit it pays for.
+Arrow's patient payments are built into the chart and powered by Stripe. The front desk collects the copay at check-in from benefits checked that morning, takes a card, phone or watch with Tap to Pay on a supported iPhone or Android phone, and keeps a card on file with the patient's consent. Balances go out as secure Stripe payment links, and Anna, Arrow's AI receptionist, can text a patient a link during a call when they ask about a bill. Memberships, packages, superbills and checkout links run in the same place, and every payment posts to the visit it pays for.
 
 Card numbers go straight to Stripe and never touch Arrow's servers. See Arrow patient payments for exactly what's available today.
 
@@ -4147,7 +4147,7 @@ Sending prescriptions electronically is often priced per prescribing clinician, 
 
 ### The AI scribe
 
-Ambient AI scribes became a standard expectation in 2026, but many systems still sell them as a separate subscription per clinician, or include a capped number of notes and charge beyond it. Ask whether the scribe price covers every visit type, every clinician and every note, or only some of them.
+Ambient AI scribes are now a common expectation, but many systems still sell them as a separate subscription per clinician, or include a capped number of notes and charge beyond it. Ask whether the scribe price covers every visit type, every clinician and every note, or only some of them.
 
 ### Text messages and reminders
 

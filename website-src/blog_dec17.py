@@ -29,7 +29,7 @@ body="""
 <h3>E-prescribing and controlled substances</h3>
 <p>Sending prescriptions electronically is often priced per prescribing clinician, per month, and prescribing controlled substances (EPCS) can be a second charge on top, sometimes with a setup fee and an identity-proofing step for each prescriber. A practice with several prescribers can pay more for e-prescribing than it expected to pay for the whole EHR.</p>
 <h3>The AI scribe</h3>
-<p>Ambient AI scribes became a standard expectation in 2026, but many systems still sell them as a separate subscription per clinician, or include a capped number of notes and charge beyond it. Ask whether the scribe price covers every visit type, every clinician and every note, or only some of them.</p>
+<p>Ambient AI scribes are now a common expectation, but many systems still sell them as a separate subscription per clinician, or include a capped number of notes and charge beyond it. Ask whether the scribe price covers every visit type, every clinician and every note, or only some of them.</p>
 <h3>Text messages and reminders</h3>
 <p>Appointment reminders and two-way texting are frequently metered: a monthly allowance by plan tier, then a charge per message or per batch. Reminders, recalls and reactivation campaigns can add up quickly in a busy practice, which is exactly when the meter matters.</p>
 <h3>Claims and the clearinghouse</h3>
