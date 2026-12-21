@@ -44,7 +44,7 @@ SEAT = [
 ]
 
 STEPS = [
-    ("Tell us about the practice", "Email us the practice's name and a contact before it signs. It's registered to you for 12 months, and we confirm within two business days. A practice that's already talking to Arrow can't be registered twice."),
+    ("Email us the practice first", "Send us the practice's name and a contact before you introduce it. Within two business days we confirm, in good faith, whether it's eligible. A practice that's already an Arrow lead or customer doesn't qualify. Once confirmed, it's registered to you for 12 months."),
     ("We do the demo and the switch", "We walk the practice through Arrow, move its data and train its staff at no cost. You can join any of those calls."),
     ("Your team works in Arrow", "Your billers get free Billing seats in the practice and keep working its claims, now in Arrow."),
     ("You're paid every month", "Your fee starts with the practice's first paid month and runs for 12 months."),
@@ -55,6 +55,8 @@ FAQ = [
      f"${SEAT_PRICE} per clinician a month for charting with the AI scribe, scheduling, the patient CRM and e-prescribing. Data migration and onboarding are free. Arrow RCM is a separate, optional service, and practices that keep their own biller don't buy it."),
     ("Do I have to send a minimum number of practices?",
      "No. There's no minimum and no annual quota. One practice is enough to join."),
+    ("What if Arrow is already talking to a practice?",
+     "Then it doesn't count as your referral. Email us each practice before you introduce it, and we confirm in good faith, within two business days, whether it's already an Arrow lead or customer. Only practices we confirm as eligible earn the fee."),
     ("Can I try Arrow with one client first?",
      "Yes. Start with one practice as a pilot, with no commitment from you or the practice, and judge Arrow on its results before you refer anyone else."),
     ("What if a practice I referred leaves Arrow?",
@@ -79,7 +81,7 @@ def term_sheet():
         ("Go-live bonus", f"${BONUS} per practice after 60 days live"),
         ("Fee basis", "The subscription actually paid, after discounts and refunds"),
         ("Payouts", "Monthly by ACH, by the 15th, with no minimum"),
-        ("Registration", "Email us before the practice signs. It's yours for 12 months."),
+        ("Registration", "Email us the practice first. We confirm in good faith that it's eligible, and it's yours for 12 months. Practices already in our pipeline don't qualify."),
         ("Your billers", "Free Billing seats in every practice you work with"),
         ("Pilot", "Start with one practice, with no commitment"),
     ]
@@ -88,7 +90,7 @@ def term_sheet():
 
 def example():
     c, mo, yr = _example()
-    rows = [(f"Practice pays ({c} × ${SEAT_PRICE})", f"${c * SEAT_PRICE:,} / mo"), (f"Your {RATE}%", f"${mo:,.2f} / mo"),
+    rows = [(f"Practice pays ({c} × ${SEAT_PRICE}/mo/clinician)", f"${c * SEAT_PRICE:,} / mo"), (f"Your {RATE}%", f"${mo:,.2f} / mo"),
             ("12 months of fees", f"${yr:,.0f}"), ("Go-live bonus", f"${BONUS}")]
     body = "".join(f"<tr><td>{E(a)}</td><td>{E(b)}</td></tr>" for a, b in rows)
     return (f'<div class="pa-ex"><p class="pa-ex-h">Example: one {c}-clinician practice</p><table><tbody>{body}'
@@ -116,9 +118,9 @@ def build(g):
 </div><div class="sx-stage sx-photo">{land("meadow", eager=True)}{screen("rcm", "(max-width: 900px) 94vw, 1100px", "win")}</div></section>
 
 <section class="sx-sec pa-kpis" aria-label="Program at a glance">
+<div class="pa-k"><b>${BONUS}</b><span>bonus once a practice is live 60 days</span></div>
 <div class="pa-k"><b>{RATE}%</b><span>of each practice's subscription, double the standard {STANDARD}%</span></div>
 <div class="pa-k"><b>12 months</b><span>of fees for every practice you refer</span></div>
-<div class="pa-k"><b>${BONUS}</b><span>bonus once a practice is live 60 days</span></div>
 </section>
 
 <section class="sx-sec" id="terms"><div class="sx-head"><h2>The term sheet</h2><p>Everything a partner agrees to, on one page. The signed partner agreement puts it in writing.</p></div>
