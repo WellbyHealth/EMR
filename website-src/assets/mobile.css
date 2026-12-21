@@ -90,4 +90,13 @@ body.mob-typing .chat-fab{transform:translateY(140%);opacity:0;pointer-events:no
   .hdr:not(.mopen) .burger{margin-left:0}
 }
 /* the smallest iPhones (320pt wide) keep the logo whole with a shorter label */
-@media (max-width:360px){.hdr:not(.mopen) .hdr-cta .btn-cta{flex:none;padding:0 16px;font-size:0}.hdr:not(.mopen) .hdr-cta .btn-cta::after{content:"Demo";font-size:15px}.hdr .wrap{gap:12px}}
+/* Dec 21, Yaniv ("fix this on mobile", a phone replay of /platform/ehr): on phones under 375pt the "Demo" label was
+   added after the full "Book a demo" text instead of replacing it, so the header ran wider than the screen and the
+   page could scroll sideways. Small phones now keep "Book a demo" whole, with a slightly smaller logo, label and gaps. */
+@media (max-width:374px){
+  html body .hdr:not(.mopen) .wrap{gap:8px!important;padding-left:16px!important;padding-right:12px!important}
+  html body .hdr:not(.mopen) .logo svg{width:76px!important;height:auto!important}
+  html body .hdr:not(.mopen) .hdr-cta{margin-left:auto!important;min-width:0}
+  html body .hdr:not(.mopen) .hdr-cta .btn-cta{flex:none;padding:0 4px 0 12px!important;font-size:14px!important;gap:4px}
+  html body .hdr:not(.mopen) .hdr-cta .btn-cta::after{content:none!important}
+}
