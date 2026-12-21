@@ -520,7 +520,7 @@ def platform_hero(sections=None, with_film=False, with_phone=False, sub=None, se
 # single patient chart screen sits under the buttons and fades into the page. Computers go straight on to the next section.
 HB_HEAD = "Built for Healthcare"  # Dec 19, Yaniv: "make the care italics"
 # Dec 19 (later), Yaniv: "Arrow is the EMR that lets doctors practice medicine" ... "Like they always imagined".
-HB_SUB = "Arrow is the EMR that lets doctors practice medicine like they always imagined."
+HB_SUB = "Arrow is the EMR that lets doctors practice medicine how they always imagined."
 
 
 def built_hero():
