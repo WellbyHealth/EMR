@@ -11,7 +11,7 @@ from html import escape as E
 # capture viewport and the widths written to /img/app/<name>-<kind>-<w>.webp
 # composited image size and the widths written to /img/app/<name>-<kind>-<w>.webp
 # Bump when the app screens are recaptured: images are cached for a week, so new captures need new URLs.
-SHOTS_V = "20261221b"
+SHOTS_V = "20261221c"
 KIND = {"d": (3664, 2245, (1600, 960)), "t": (2936, 2249, (1200, 720)), "m": (1318, 2717, (900, 600, 390)),
         "i": (4718, 3976, (1400, 900)), "s": (5357, 4115, (1400, 900)),
         "web": (3024, 1912, (2400, 1600, 960)), "mob": (1206, 2436, (900, 600, 390)),
@@ -64,6 +64,7 @@ ALT = {
     "lpay": "a payment link opened from a text: the balance due and one button to pay, with nothing to download",
     "lbook": "a booking link opened from a text: pick a visit type, a provider, then a day and time",
     "careplan": "a care plan link opened on the phone, with goals, targets and the patient's own steps to check off",
+    "payments": "the payments screen with copays, how each was paid, and balances still owed",
     "members": "the payments screen with memberships, packages and each member's next charge",
 }
 

@@ -595,7 +595,11 @@ body.home .hdr .btn-cta:hover{background:#243A63!important;border-color:#243A63!
   .ftb.h2-sec{padding-top:clamp(64px,6vw,88px);padding-bottom:clamp(64px,6vw,88px)}
   .ftb-g{grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:clamp(32px,4vw,56px);margin-top:clamp(28px,3vw,40px);align-items:stretch}
   .ftb-l{display:flex;flex-direction:column}
-  .ftb-l li{flex:1;display:flex}
+  /* Dec 21 (Yaniv: "make sure things here are in line and the same as you click down"): the list always has room for the
+     longest description, and only the open row takes up the slack, so the photo and the app window never move or resize. */
+  .ftb-l{min-height:var(--ftb-lh,0)}
+  .ftb-l li{flex:none;display:flex;min-height:53px}
+  .ftb-l li:has(.on){flex:1 0 auto}
   .ftb-t{padding:10px 8px 10px 16px;align-items:center}
   .ftb-t.on{align-items:flex-start;padding:14px 8px 14px 16px}
   .ftb-t.on small{display:block}

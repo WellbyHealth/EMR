@@ -70,6 +70,12 @@
   function pick(i,focus){ts.forEach(function(t,k){var on=k===i;t.classList.toggle('on',on);t.setAttribute('aria-selected',on?'true':'false');t.tabIndex=on?0:-1;ps[k].hidden=!on;});
     if(focus)ts[i].focus();
     if(window.matchMedia('(max-width:900px)').matches)ts[i].scrollIntoView({block:'nearest',inline:'nearest',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});}
+  /* The list keeps room for its longest description, so the photo beside it stays the same size on every feature. */
+  function room(){var l=s.querySelector('.ftb-l'),cur=ts.findIndex(function(t){return t.classList.contains('on');}),h=0;
+    l.style.removeProperty('--ftb-lh');if(!matchMedia('(min-width:901px)').matches)return;
+    l.style.alignSelf='start';ts.forEach(function(_,i){ts.forEach(function(t,k){t.classList.toggle('on',k===i);});h=Math.max(h,l.offsetHeight);});
+    ts.forEach(function(t,k){t.classList.toggle('on',k===cur);});l.style.alignSelf='';l.style.setProperty('--ftb-lh',h+'px');}
+  room();addEventListener('resize',room);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(room);
   ts.forEach(function(t,k){t.addEventListener('click',function(){pick(k);});
     t.addEventListener('keydown',function(e){var d={ArrowDown:1,ArrowRight:1,ArrowUp:-1,ArrowLeft:-1}[e.key];if(e.key==='Home')d=-k;if(e.key==='End')d=ts.length-1-k;
       if(d===undefined)return;e.preventDefault();pick((k+d+ts.length)%ts.length,true);});});

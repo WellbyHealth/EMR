@@ -127,7 +127,7 @@ TABS = [
     ("scheduling", "Online booking that only offers open slots", "schedule_hl", "bluff"),
     ("e-prescribing", "Prescriptions and refills from the note", "pharmacy_hl", "bloom"),
     ("video-visits", "Video visits with the chart beside the call", "video_hl", "clouds"),
-    ("payments", "Copays, cards on file and payment links", "members_hl", "meadow"),
+    ("payments", "Copays, cards on file and payment links", "payments_hl", "meadow"),
     ("claims", "Claims built from the signed note", "rcm_hl", "ridge"),
 ]
 TAB_EXTRA = {"e-prescribing": " Prescriptions go out through DoseSpot, including controlled substances."}
