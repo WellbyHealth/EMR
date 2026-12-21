@@ -30,7 +30,7 @@ const shots = {
   intake:['/portal', async p => { const b = p.getByRole('button',{name:'Complete intake'}).first(); if (await b.count()) { await b.click(); await p.waitForTimeout(900); const t = p.locator('textarea').first(); if (await t.count()) await t.fill('Refill on metformin, and my feet have been tingling at night.'); const c = p.getByRole('checkbox').last(); if (await c.count()) await c.check(); await p.waitForTimeout(300); } }],
   // the Inbox's Calls & voicemail tab with the urgent call open (the AI receptionist page)
   // Dec 20 (Yaniv: no symptom triage for the AI receptionist): the Calls tab with the new patient call Anna answered and booked.
-  calls:['/inbox', async p => { const t = p.getByText('Calls & voicemail', {exact:true}).first(); if (await t.count()) { await t.click(); await p.waitForTimeout(700); } await calm(p); if (p.viewportSize().width < 500) return; await openThread(p, /booked a new patient visit/); }],
+  calls:['/inbox', async p => { await pickOpt(p, 'Calls & voicemail'); await calm(p); if (p.viewportSize().width < 500) return; await openThread(p, /booked a new patient visit/); }],
   // The CRM layer: every channel in one list, with the receptionist's booked call open.
   crm:['/inbox', async p => { await calm(p); await openThread(p, /booked a new patient visit/); }],
   // The One inbox tab: a patient's portal message about booking the other knee.
@@ -86,10 +86,12 @@ async function openPatient(p, tab, sel, want) {
   return null;
 }
 // Dec 20: sort the inbox newest first, so a calm thread leads rather than the urgent call.
-async function calm(p) { const s = p.locator('select', { has: p.locator('option', { hasText: 'Newest' }) }).first(); if (await s.count()) { await s.selectOption({ label: 'Newest' }); await p.waitForTimeout(500); } }
+// Dec 21: the inbox's channel and sort pickers now sit in a View menu, so set the selects directly.
+async function pickOpt(p, label) { await p.evaluate(label => { for (const s of document.querySelectorAll('select')) { const o = [...s.options].find(o => o.text.trim() === label); if (o) { const set = Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, 'value').set; set.call(s, o.value); s.dispatchEvent(new Event('change', { bubbles: true })); return; } } }, label); await p.waitForTimeout(600); }
+async function calm(p) { await pickOpt(p, 'Newest'); }
 async function openThread(p, re) { const t = p.locator('.thr', { hasText: re }).first(); if (await t.count()) { await t.click(); await p.waitForTimeout(800); } }
 // Dec 20 (Yaniv: "for each feature the dashboard should be highlighting what that feature is ... just create a border"):
-// with HL=1, each home tab's screen gets a navy outline around the part the tab is about, and is saved as <screen>_hl.
+// with HL=1, each home tab's screen gets a ring around the part the tab is about, and is saved as <screen>_hl.
 const HL = {
   rec: '.note-panel', overview: '.pt-head', calls: '.col.conv', thread: '.col.conv', pharmacy: '.card.pad0.tw', members: '.card.pad0.tw',
   schedule: { text: /^\+ ?Open 10:45/ }, rcm: { board: 'Ready to submit' }, video: { at: [1080, 200], inset: 1 },
@@ -101,7 +103,14 @@ const highlight = (p, h) => p.evaluate(h => {
   else if (h.board) { e = [...document.querySelectorAll('main *')].find(x => x.children.length < 3 && x.textContent.trim().startsWith(h.board)); while (e && e.getBoundingClientRect().width < 900) e = e.parentElement; }
   else if (h.at) { e = document.elementFromPoint(h.at[0], h.at[1]); while (e && e.parentElement && e.parentElement.getBoundingClientRect().width < 420) e = e.parentElement; }
   if (!e) return false;
-  e.style.outline = '5px solid #0E1A2F'; e.style.outlineOffset = h.inset || e.getBoundingClientRect().right > innerWidth - 8 ? '-12px' : '6px'; e.style.borderRadius = e.style.borderRadius || '12px'; e.style.boxShadow = '0 0 0 14px rgba(14,26,47,.08)';
+  // Dec 21 (Yaniv: "the ring around each of the features on the home page", with the Buy Me a Coffee rainbow border):
+  // a rainbow ring drawn as an overlay, since an outline can't take a gradient.
+  const r = e.getBoundingClientRect(), off = h.inset || r.right > innerWidth - 8 ? -12 : 6, bw = 5, ring = document.createElement('div');
+  Object.assign(ring.style, { position: 'fixed', left: (r.left - off - bw) + 'px', top: (r.top - off - bw) + 'px', width: (r.width + 2 * (off + bw)) + 'px', height: (r.height + 2 * (off + bw)) + 'px',
+    boxSizing: 'border-box', border: bw + 'px solid transparent', borderRadius: (12 + Math.max(off, 0) + bw) + 'px', pointerEvents: 'none', zIndex: 2147483647,
+    background: 'linear-gradient(90deg,#ff0000,#ff7f00,#ffff00,#00ff00,#0000ff,#4b0082,#8f00ff) border-box',
+    webkitMask: 'linear-gradient(#000 0 0) padding-box, linear-gradient(#000 0 0)', webkitMaskComposite: 'xor', mask: 'linear-gradient(#000 0 0) padding-box exclude, linear-gradient(#000 0 0)' });
+  document.body.appendChild(ring);
   return true;
 }, typeof h === 'string' ? h : !h.text ? h : { text: [h.text.source, h.text.flags] });
 // Capture mode: the site says Arrow is live, so hide the prototype's demo labels (the Demo pill, "Demo AI" tags, the sample-data footer).

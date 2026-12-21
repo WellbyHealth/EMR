@@ -137,7 +137,7 @@ def body():
 <h1 class="po-h1">Built for the real work of running a practice</h1>
 <p class="po-sub">Arrow is one system for the chart, billing, phones, patient messages and the books, with AI handling the admin around each visit.</p>
 {go("Book a demo", "/demo")}</section>
-<div class="po-panel"><div class="po-pin">{desk("owner", "(max-width: 739px) 92vw, (max-width: 1200px) 86vw, 1120px", "The owner view in Arrow, showing revenue, net margin, cash on hand and collections per day for the last 30 days", eager=True)}</div></div>
+<div class="po-panel"><div class="po-pin">{desk("rec_hl", "(max-width: 739px) 92vw, (max-width: 1200px) 86vw, 1120px", "Renata Rossi's visit, with her name, allergies and insurance at the top and the AI scribe recording and writing the visit note", eager=True)}</div></div>
 <section class="po-os"><h2 class="po-h2">The operating system for medical practices</h2>{rows}</section>
 <section class="po-sec"><div class="po-si"><div><h2>Security built for patient data</h2>
 <p>Arrow is HIPAA compliant, and we sign a Business Associate Agreement with every practice. Each workspace has encrypted hosting, role-based access, an audit log and two-step sign-in.</p>
