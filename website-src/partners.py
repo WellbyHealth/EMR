@@ -15,8 +15,6 @@ MAIL = "team@runonarrow.com"
 RATE = 25          # percent of the practice's monthly Arrow software subscription
 BONUS = 500        # one-time, per practice, after its first 60 days live
 SEAT_PRICE = 249   # per clinician per month, as quoted to billing partners in December
-RCM_SHARE = 10     # percent of Arrow RCM fees, if a partner hands a practice's billing to Arrow
-RCM_MONTHS = 24
 
 
 def _tag():
@@ -54,8 +52,8 @@ PROTECT = [
      "We tell the practice that its billing stays with you, and we let you know about the question within one business day, so you hear it from us first."),
     ("We won't take over a referred practice's billing without your written okay.",
      "That holds even if the practice asks us directly. The practice is always free to choose its biller, but we won't be the ones to move it."),
-    ("If you choose to hand a practice's billing to us, you keep earning.",
-     f"Sometimes a partner wants to pass on a client, for example when they're at capacity. If you agree in writing, you earn {RCM_SHARE}% of Arrow's billing fees for that practice for {RCM_MONTHS} months, on top of your referral fee."),
+    ("If you want to hand a client's billing to us, we agree the terms with you first.",
+     "Sometimes a partner wants to pass on a client, for example when they're at capacity. Any compensation for that practice is agreed with you in writing, case by case."),
     ("Your access stays in place.",
      "The practice owns its data, as its HIPAA agreement requires, and its owner decides who has access. Arrow never removes your team's seats on its own, and we tell you before any change the owner asks for."),
     ("Credentialing stays with you.",
@@ -88,7 +86,7 @@ FAQ = [
     ("What if a practice I referred leaves Arrow?",
      "Your fee for that practice stops with its last paid month. Fees already paid aren't taken back."),
     ("What if I stop being the practice's biller?",
-     "Your referral fee continues for as long as the practice pays for Arrow. The client protections apply while you're the practice's biller."),
+     "Your referral fee continues for as long as the practice pays for Arrow. The client protections apply for as long as you're the practice's biller."),
     ("Can my team use one login across all my clients?",
      "Not yet. Today your billers get a Billing seat in each practice. A single partner login that switches between client practices is coming soon."),
     ("How is the fee calculated?",
@@ -140,6 +138,6 @@ def build(g):
 <section class="sx-sec sx-faq" id="faq"><h2>Partner questions</h2><div class="faq">{faq}</div></section>
 
 <section class="sx-sec pa-close"><div class="pa-cta"><h2>Want to try Arrow with one of your clients first?</h2><p>Write to us with a practice in mind. We'll set up a billing-focused walkthrough for you, then a pilot with that practice at no cost.</p><a class="lbtn" href="{mail}">Email {MAIL}{lp.ARROW}</a></div>
-<p class="pa-fine">These terms are a summary. The signed partner agreement governs. Fees are paid on Arrow software subscriptions only, never on patient volume, claims or collections, except for the optional billing revenue share described above, which is agreed in writing for each practice.</p></section>'''
+<p class="pa-fine">These terms are a summary. The signed partner agreement governs. Fees are paid on Arrow software subscriptions only,, never on patient volume, claims or collections.</p></section>'''
     page(PATH, f"Partner program for billing companies | {BRAND}", body,
          "Billing companies earn a share of each referred practice's Arrow subscription every month it stays, and keep their clients.", noindex=True)
