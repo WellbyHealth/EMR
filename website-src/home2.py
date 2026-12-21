@@ -229,6 +229,9 @@ AI_NATIVE = [
     ("claim", "Claims sent and denials worked by AI agents",
      "Arrow builds the claim from the signed note, scrubs it and sends it through Stedi. When a denial comes back, it "
      "sorts it by reason and drafts the appeal, and the IDR desk prepares out-of-network disputes.", "/platform/rcm"),
+    ("chat", "Patients' own AI assistants can book visits with you",
+     "Assistants such as ChatGPT, Gemini and Siri can find open times and book through Arrow's booking API, within "
+     "your rules for visit types, deposits and new-patient intake. Arrow's own agents book by phone and text too.", "/platform/ai-receptionist"),
     ("split", "New connections added in weeks",
      "Claims run through Stedi, prescriptions through DoseSpot and lab orders to Quest and Labcorp, all over their "
      "APIs, so each new connection is a short project for our team.", "/integrations"),
