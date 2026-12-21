@@ -37,7 +37,7 @@ Arrow AI (formerly ARIYA) is the AI operating system for independent medical pra
 - [Replace 15+ practice tools with one platform](https://runonarrow.com/replace-your-stack): See the 15+ tools a typical medical practice runs, from the EHR and clearinghouse to texting, dispensing and bill pay, and how Arrow replaces them with one platform.
 - [About Arrow AI, the AI operating system for practices](https://runonarrow.com/company): Why we're building Arrow: we started with the EHR, rebuilt it AI-native, and put the CRM, revenue cycle and practice finances on the same record.
 - [Book a demo](https://runonarrow.com/demo): Book a 30-minute live walkthrough of Arrow on your own workflows, and plan your free data migration with a product expert.
-- [Release notes](https://runonarrow.com/releases): What changed in Arrow, newest first. 60 releases since December 2; the notable ones are listed here.
+- [Release notes](https://runonarrow.com/releases): What changed in the Arrow app, newest first. We shipped 116 updates to the app between December 3 and December 21, and the notable ones are listed here.
 
 ## Specialties
 

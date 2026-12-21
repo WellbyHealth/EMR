@@ -8,6 +8,17 @@ import datetime, json, os
 
 # (date, tag, title, PR number)
 RELEASES = [
+    ("2026-12-20", "Improved", "Labels under every icon in the app's side rail, and calmer front desk screens", 457),
+    ("2026-12-20", "Improved", "E-prescribing through DoseSpot and claims through Stedi shown as live, and a cleaner patient overview", 456),
+    ("2026-12-18", "New", "Today by role: surgeons, front desk, billing and owners each get their own to-dos and numbers", 0),
+    ("2026-12-18", "New", "An Anna page that shows what the receptionist, scribe, dictation and billing agents did", 0),
+    ("2026-12-17", "Improved", "Coding review and the IDR desk work on iPhone, with larger tap targets throughout", 357),
+    ("2026-12-17", "Improved", "App navigation grouped into clear categories", 369),
+    ("2026-12-16", "New", "Coding review before claims go out, and an IDR desk that prepares out-of-network disputes", 352),
+    ("2026-12-15", "New", "Eligibility checked before every visit, diagnosis specificity checked on every claim, and copays collected up front", 343),
+    ("2026-12-15", "New", "Practice sign-in and sign-up", 340),
+    ("2026-12-11", "New", "Procedure charting on anatomy maps, and a tooth chart for dental practices", 293),
+    ("2026-12-11", "Improved", "Tables and charts in place of long text on the visit, inbox, chart and billing screens", 294),
     ("2026-12-10", "New", "Patient charts open on an overview: summary and next steps, vitals with trends, coded diagnoses, and suggestions to confirm", 262),
     ("2026-12-10", "Improved", "Today opens on your own patients, with everyone's a tap away", 258),
     ("2026-12-10", "Improved", "Signing a note takes you straight to whatever is still open", 258),
@@ -34,6 +45,32 @@ RELEASES = [
 
 _HERE = os.path.dirname(os.path.abspath(__file__))
 
+def app_stats():
+    """Counts from app_updates.json: every pull request merged into main that changed the app's code (app/, not
+    images), with its merge time. Refresh with:  python3 website-src/releases.py sync"""
+    rows = json.load(open(os.path.join(_HERE, "app_updates.json")))
+    t = sorted(datetime.datetime.fromisoformat(r["merged_at"]) for r in rows)
+    first, last = t[0].date(), t[-1].date()
+    return {"count": len(t), "since": first, "until": last, "span": (last - first).days + 1,
+            "ship_days": len({x.date() for x in t})}
+
+def sync():
+    """Rewrite app_updates.json from git history (needs a full clone: git fetch --unshallow origin main)."""
+    import subprocess, re
+    root = os.path.dirname(_HERE)
+    log = subprocess.run(["git", "log", "origin/main", "--format=%H|%cI|%s", "--", "app"], cwd=root, capture_output=True, text=True).stdout
+    out = []
+    for line in log.splitlines():
+        h, when, subj = line.split("|", 2)
+        m = re.search(r"\(#(\d+)\)$", subj)
+        if not m: continue
+        files = subprocess.run(["git", "show", "--name-only", "--format=", h, "--", "app"], cwd=root, capture_output=True, text=True).stdout.split()
+        if any(not re.search(r"\.(png|jpe?g|webp|gif|svg|mp4|ico)$", f) for f in files):
+            out.append({"pr": int(m.group(1)), "merged_at": when})
+    out.sort(key=lambda r: r["merged_at"])
+    json.dump(out, open(os.path.join(_HERE, "app_updates.json"), "w"), indent=0)
+    print(len(out), "app updates")
+
 def stats():
     """Counts from merged.json: number of releases, first day, and average time between them."""
     rows = json.load(open(os.path.join(_HERE, "merged.json")))
@@ -42,3 +79,7 @@ def stats():
     hours = gap.total_seconds() / 3600
     return {"count": len(t), "since": t[0].date(), "gap": (f"{hours:.1f}", "hours") if hours >= 1.5 else (f"{round(gap.total_seconds() / 60)}", "minutes"),
             "days": (t[-1].date() - t[0].date()).days + 1}
+
+if __name__ == "__main__":
+    import sys
+    if sys.argv[1:] == ["sync"]: sync()

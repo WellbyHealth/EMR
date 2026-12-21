@@ -535,7 +535,7 @@ def home(pgrid, mess_html, n_spec, faq_html="", stack_html="", calc_html=""):
     # Dec 19, Yaniv: no carousel and no zoom. The hero is hp.built_hero (Rogo's layout on off-white), then the page goes
     # straight on to the EMR, RCM and CRM sections.
     return (hp.built_hero() + home2.ribbon() + home2.layers() + home2.tabs() + home2.full_list()
-            + calls(pick=HOME_PICK, lang=True, one=True) + home2.practices_list(n_spec) + calc_html
+            + calls(pick=HOME_PICK, lang=True, one=True) + home2.practices_list(n_spec) + home2.ai_native() + calc_html
             + (faq(faq_html) if faq_html else "") + hp.founder_band() + close(a="santamonica", quiet_trial=True))
 
 # Home "feature by feature": one feature from each product, each swapping in the real app screen for it.

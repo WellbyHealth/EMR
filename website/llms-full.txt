@@ -129,7 +129,7 @@ Why we're building Arrow: we started with the EHR, rebuilt it AI-native, and put
 
 URL: https://runonarrow.com/releases
 
-What changed in Arrow, newest first. 60 releases since December 2; the notable ones are listed here.
+What changed in the Arrow app, newest first. We shipped 116 updates to the app between December 3 and December 21, and the notable ones are listed here.
 
 ---
 
