@@ -2052,6 +2052,8 @@ pre.edi { max-height: 180px; overflow: auto; font-size: 12px; background: var(--
 .ov-vn { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap }
 .pt-facts .pt-bal-acts { display: block; margin-top: 2px; font-size: var(--fs-sm); font-weight: 400; color: var(--mute) }
 @media (min-width: 640px) { .ov-vitals li { grid-template-columns: minmax(96px, 1fr) minmax(96px, .9fr) minmax(max-content, 1fr) 72px; gap: 14px } .ov-spark { width: 72px } }
+/* Two vitals per row from 1100px: tighter columns so a long status ("Overweight") and its trend line stay inside the card. */
+@media (min-width: 1100px) { .ov-vitals li { grid-template-columns: minmax(72px, 1fr) minmax(72px, .9fr) max-content 56px; gap: 10px } .ov-spark { width: 56px } }
 .ov-vv { flex-wrap: nowrap; white-space: nowrap }
 /* Dec 20 (Yaniv: "should have some description of what each header is"): the icon rail shows each module's name
    under its icon, the way iPadOS tab bars and the Mac sidebar do, and the counts sit as small pills on the icon. */
