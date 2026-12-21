@@ -3,7 +3,7 @@ reference). One promise in the hero with one app window, then the three layers o
 short paragraph and a picture each, then plain grouped lists of the rest of the product and the practices it serves.
 Arrow's own words and brand; the copy follows docs/copy-style.md."""
 import html
-from devices import screen_img, land
+from devices import screen_img, land, hl_ring
 
 E = html.escape
 ARROW = '<svg class="ar" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 4l4 4-4 4"/></svg>'
@@ -133,6 +133,10 @@ TABS = [
 TAB_EXTRA = {"e-prescribing": " Prescriptions go out through DoseSpot, including controlled substances."}
 
 
+def hl_fit(scr):
+    r = hl_ring(scr)
+    return f'<span class="hl-fit">{r}</span>' if r else ""
+
 def tabs():
     import features as F
     by = {fid: (name, desc, icon) for g in F.GROUPS for fid, name, desc, icon, _u in g[5]}
@@ -144,7 +148,7 @@ def tabs():
                  f'aria-controls="ftb-p{i}" tabindex="{0 if on else -1}">{F._svg(icon, 20)}<span><b>{E(name)}</b><small>{E(desc + TAB_EXTRA.get(fid, ""))}</small></span></button></li>')
         panes += (f'<div class="ftb-p" role="tabpanel" id="ftb-p{i}" aria-labelledby="ftb-t{i}"{"" if on else " hidden"}>'
                   f'<h3>{E(h)}</h3><p>{E(desc + TAB_EXTRA.get(fid, ""))}</p>'
-                  f'<div class="ftb-shot">{land(ph, "(max-width: 900px) 100vw, 860px")}<div class="h2-win ftb-win">{screen_img(scr, "web", "(max-width: 900px) 92vw, 800px")}</div></div></div>')
+                  f'<div class="ftb-shot">{land(ph, "(max-width: 900px) 100vw, 860px")}<div class="h2-win ftb-win">{screen_img(scr, "web", "(max-width: 900px) 92vw, 800px")}{hl_fit(scr)}</div></div></div>')
     return f'''<section class="h2-sec ftb" aria-labelledby="ftb-h" data-ftb><div class="h2-w">
 <h2 id="ftb-h" class="ftb-h">Everything you need <span>to run your practice.</span></h2>
 <div class="ftb-g"><ul class="ftb-l" role="tablist" aria-label="Arrow features">{btns}</ul><div class="ftb-r">{panes}</div></div></div></section>'''
