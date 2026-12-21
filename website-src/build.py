@@ -1545,6 +1545,7 @@ def main():
         specialty(s)
     devices.PRACTICE[0] = None
     more.build(globals())
+    import partners; partners.build(globals())  # private draft: noindex and not linked anywhere
     blog_index()
     for p in POSTS: blog_post(p)
     open(os.path.join(OUT, "assets", "chat-kb.json"), "w").write(json.dumps(more.chat_kb(BRAND, CATEGORIES, SPECIALTIES, POSTS), separators=(",", ":")))
