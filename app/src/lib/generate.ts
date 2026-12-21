@@ -446,7 +446,7 @@ export function generate(specialty: SpecialtyId): PracticeData {
     msgs.push({ id: id("m"), dir: "in", channel: m.channel, author: isVet ? pt.pet!.owner : pt.name, body: m.body, at });
     if (m.reply) msgs.push({ id: id("m"), dir: "out", channel: m.channel, author: "Anna", body: m.reply, at: new Date(Date.parse(at) + 3 * 60000).toISOString(), ai: true });
     threads.push({
-      id: id("th"), patientId: pt.id, subject: m.subject, messages: msgs, unread: (i < 4 || !!m.priority) && !m.reply, status: "open",
+      id: id("th"), patientId: pt.id, subject: m.subject, messages: msgs, unread: (i < 4 || !!m.priority) && !m.reply && !m.read, status: "open",
       // Route by what the message needs: billing to billing, symptoms and refills to nursing, results to the ordering provider.
       assignee: /bill|superbill|claim/i.test(m.subject) ? "Billing" : m.priority || /refill|prior auth/i.test(m.subject + m.body) ? "Nursing" : /result|biopsy/i.test(m.subject) ? cfg.providers[0].name : "Front desk",
       priority: m.priority ?? "normal",
@@ -565,6 +565,16 @@ export function generate(specialty: SpecialtyId): PracticeData {
       if (!src) break;
       payments.push({ ...src, id: id("pay"), patientId: patients[int(0, patients.length - 1)].id, at: daysAgo(dAgo, int(8, 17)), kind: src.method === "Insurance (ERA)" ? "ERA batch (earlier claims)" : src.kind });
     }
+  }
+  // At an insured practice the plan pays for the visit and the patient pays the copay, so split each billed visit in two.
+  // Done after the draws above, so the rest of the sample data doesn't shift.
+  if (insured) {
+    const billed = new Map(cfg.visitTypes.filter((v) => v.codes[0] !== "Self-pay").map((v) => [v.name, v]));
+    payments.filter((p) => billed.has(p.kind) && p.amount > 60).forEach((p, i) => {
+      const copay = [20, 25, 30, 40, 50][i % 5];
+      payments.push({ ...p, id: id("pay"), amount: copay, kind: "Copay" });
+      Object.assign(p, { amount: p.amount - copay, method: "Insurance (ERA)", kind: "ERA batch" });
+    });
   }
   if (cfg.memberships.length) {
     patients.filter((p) => p.membership).forEach((p, i) => {

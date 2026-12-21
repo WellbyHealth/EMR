@@ -11,6 +11,7 @@ import { Avatar, AiChip, CHANNEL_ICON, ChannelPill, EmptyState, StatusPill, chan
 import { isToday } from "@/lib/format";
 import { Icon } from "@/components/Icon";
 import { HlText, TH, TIco } from "@/components/Tone";
+import { PatientIdentity } from "@/components/PatientIdentity";
 import { AllergyRail, CodeStatusFact, DirectivesCard, MedRail, PreventionRail, ProblemRail } from "@/components/ChartData";
 import { NoteMeta } from "@/components/NoteMeta";
 import { PatientCare, PatientImaging, PatientLabs, PatientReferrals } from "@/components/PatientCare";
@@ -151,20 +152,14 @@ export default function PatientPage({ params }: { params: Promise<{ id: string }
     <div className="page stack s16" ref={pageRef}>
       <Link href="/patients" className="crumb"><Icon name="back" size={16} /> {cfg.kind === "vet" ? "Patients" : cfg.patientWord === "client" ? "Clients" : "Patients"}</Link>
       <header className="pt-head" aria-label="Patient">
-        <div className="pt-id">
-          <Avatar name={p.name} patient={p} size="lg" />
-          <div className="pt-who">
-            <h1>{p.name}</h1>
-            <div className="pt-demo">{p.pet ? `${p.pet.species} · ${p.pet.breed} · ${p.age}y · ${p.pet.weightLb} lb · Owner ${p.pet.owner}` : `${p.age} · ${p.sex === "F" ? "Female" : p.sex === "M" ? "Male" : p.sex} · ${p.phone}`}</div>
-          </div>
-        </div>
+        <PatientIdentity p={p} />
         {/* Dec 20 (Yaniv: "simple overview of the patient … not everything centered and crisp"): one quiet row of facts
             in the same type and colour, instead of coloured pills. Allergies stay first so they are read first. */}
         <dl className="pt-facts">
           <div><dt>Allergies</dt><dd className={p.allergies.length ? "alert" : undefined}>{p.allergies.length ? p.allergies.join(", ") : "None known"}</dd></div>
           <CodeStatusFact p={p} />
           <div><dt>{p.membership ? "Plan" : "Insurance"}</dt><dd>{p.membership ?? p.payer}</dd></div>
-          <div><dt>Next visit</dt><dd>{upcoming[0] ? `${date(upcoming[0].start, { weekday: "short", month: "short", day: "numeric" })}, ${time(upcoming[0].start)}` : "Not booked"}</dd></div>
+          <div><dt>Next visit</dt><dd>{todayVisit ? `Today, ${time(todayVisit.start)}` : upcoming[0] ? `${date(upcoming[0].start, { weekday: "short", month: "short", day: "numeric" })}, ${time(upcoming[0].start)}` : "Not booked"}</dd></div>
           <div><dt>Last visit</dt><dd>{p.lastVisit ? ago(p.lastVisit) : "New"}</dd></div>
           <div><dt>Balance</dt><dd>{money(p.balance, true)}{p.balance > 0 && <span className="pt-bal-acts"><button className="linkish" onClick={textToPay}>Text-to-pay</button> · <button className="linkish" onClick={collect}>Charge card</button></span>}</dd></div>
           {!p.consentMarketing && <div><dt>Marketing</dt><dd>No consent</dd></div>}

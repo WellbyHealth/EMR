@@ -14,13 +14,14 @@ import { charges as deriveCharges, observations, risks as deriveRisks } from "@/
 import type { ScribeResult } from "@/lib/ai-types";
 import type { Claim, LabOrder, PracticeData, VisitNote } from "@/lib/types";
 import { attestations, awaitingCosign, traineeLine } from "@/lib/cosign";
-import { Avatar, ClinicianAvatar, EmptyState, LiveTag, StatusPill } from "@/components/ui";
+import { EmptyState, LiveTag, StatusPill } from "@/components/ui";
 import { Icon } from "@/components/Icon";
 import { HlText, TH, TIco } from "@/components/Tone";
 import { Wave } from "@/components/Wave";
 import { reducedMotion, useStagger } from "@/lib/motion";
 import { RoomingDrawer } from "@/components/RoomingDrawer";
-import { DirectiveChips, MedRecDrawer } from "@/components/ChartData";
+import { PatientIdentity } from "@/components/PatientIdentity";
+import { CodeStatusFact, MedRecDrawer } from "@/components/ChartData";
 import { Sparkline, trendTo } from "@/components/charts";
 import type { Obs } from "@/lib/visitInsights";
 import { chartFor, ensureChart, loadedWords, neutralize, recAge } from "@/lib/chart";
@@ -388,39 +389,24 @@ export default function Visit({ params }: { params: Promise<{ id: string }> }) {
     <div className="page ws-page">
       <Link href={`/patients/${p.id}`} className="crumb"><Icon name="back" size={16} /> {p.name}&apos;s chart</Link>
 
-      {/* Visit header: what, when, who, where, and the two ways out. */}
-      <header className="card ws-head">
-        <div className="ws-top">
-          <div className="ws-title">
-            {/* Dec 21 (Yaniv: "the name of the patient should be top left, not the full description"): the patient comes
-                first; the visit type sits on the line under it, and the reason stays in the Today card below. */}
-            <h1 className="ws-pt"><Avatar name={p.name} patient={p} /><span>{p.name} <span className="muted ws-age">{isVet ? `${p.pet!.species}, ${p.pet!.breed}, ${p.age}y, ${p.pet!.weightLb} lb` : `${p.age}${p.sex}`}</span></span></h1>
-            {/* One quiet line, like a spec sheet: when, who, where, what it bills. Only the status keeps a pill. */}
-            <p className="ws-meta">
-              <span className="b">{appt.type}</span>
-              <span>{date(appt.start, { weekday: "short", month: "short", day: "numeric" })}, {time(appt.start)} to {time(end)}</span>
-              <span className="row" style={{ gap: 6 }}><ClinicianAvatar name={prov.name} color={prov.color} size="sm" /> {prov.name}</span>
-              {appt.room && <span>{appt.room}</span>}
-              <span>{data.kind === "insurance" ? "Est. " : ""}{money(vt.price)}</span>
-              <StatusPill s={appt.status} />
-            </p>
-          </div>
-          <div className="row wrap ws-actions">
-            <span className={`pill ${pendingCosign ? "warn" : locked ? "ok" : phase === "listening" ? "bad rec-pill" : "dark"}`}>{phaseLabel}</span>
-            <LiveTag live={live} />
-            <Link className="btn sm" href={`/inbox?p=${p.id}`}><Icon name="send" size={15} /> Message</Link>
-            {!locked ? <button className="btn sm" onClick={saveDraft}>Save and exit</button> : <Link className="btn sm ink" href="/">Next patient</Link>}
-          </div>
-        </div>
-        {/* Patient strip */}
-        <div className="ws-strip">
-          {/* Only what needs attention gets color: allergies and a balance owed. The rest is plain text. */}
-          {p.allergies.length ? p.allergies.map((a) => <span key={a} className="pill bad"><Icon name="alert" size={13} /> {a}</span>) : <span className="small muted">No known allergies</span>}
-          <DirectiveChips p={p} />
-          <span className="grow" />
-          <span className="small muted ws-contact">{isVet ? `Owner ${p.pet!.owner} · ` : ""}{p.phone}</span>
-          {p.balance > 0 && <span className="pill bad"><Icon name="card" size={13} /> Owes {money(p.balance, true)}</span>}
-          <span className="small muted ws-plan">{p.membership ?? <PayerMark payer={p.payer} size={12} />}</span>
+      {/* Dec 21 (Yaniv: "make sure things here are in line and the same as you click down"): the visit opens on the same
+          header as the chart: photo and name, then the same row of facts, with this visit's details in the last three. */}
+      <header className="pt-head visit" aria-label="Visit">
+        <PatientIdentity p={p} />
+        <dl className="pt-facts">
+          <div><dt>Allergies</dt><dd className={p.allergies.length ? "alert" : undefined}>{p.allergies.length ? p.allergies.join(", ") : "None known"}</dd></div>
+          <CodeStatusFact p={p} />
+          <div className="wide"><dt>{p.membership ? "Plan" : "Insurance"}</dt><dd>{p.membership ?? p.payer}</dd></div>
+          <div><dt>{new Date(appt.start).toDateString() === new Date().toDateString() ? "Today's visit" : date(appt.start, { weekday: "short", month: "short", day: "numeric" })}</dt><dd>{appt.type}<span className="pt-sub">{time(appt.start)} to {time(end)}{appt.room ? ` · ${appt.room}` : ""}</span></dd></div>
+          <div className="wide"><dt>Clinician</dt><dd>{prov.name}<span className="pt-sub">{data.kind === "insurance" ? "Est. " : ""}{money(vt.price)}</span></dd></div>
+          <div><dt>Balance</dt><dd>{money(p.balance, true)}</dd></div>
+        </dl>
+        <div className="pt-act">
+          <span className={`pill ${pendingCosign ? "warn" : locked ? "ok" : phase === "listening" ? "bad rec-pill" : "dark"}`}>{phaseLabel}</span>
+          <StatusPill s={appt.status} />
+          <LiveTag live={live} />
+          <Link className="btn" href={`/inbox?p=${p.id}`}><Icon name="send" /> Message</Link>
+          {!locked ? <button className="btn" onClick={saveDraft}>Save and exit</button> : <Link className="btn ink" href="/">Next patient</Link>}
         </div>
       </header>
 

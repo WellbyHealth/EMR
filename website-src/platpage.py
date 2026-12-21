@@ -72,10 +72,12 @@ WHEEL = [("Zocdoc", "zocdoc"), ("OpenEvidence", "openevidence"),
          ("Brex", "brex"), ("Microsoft", "microsoft"),
          ("American Express", "american-express"), ("ADP", "adp"),
          ("Rippling", "rippling"), ("Paychex", "paychex")]
-WHEEL_MEDICAL = ["Zocdoc", "OpenEvidence", "DoseSpot", "Fullscript", "Photon Health", "Surescripts",
-                 "Quest Diagnostics", "Labcorp", "Stedi"]
-WHEEL_BUSINESS = ["Gusto", "Stripe", "Chase", "Intuit QuickBooks", "Ramp", "Xero", "Google", "Brex", "Microsoft",
-                  "American Express", "ADP", "Rippling", "Paychex"]
+# Dec 21 (Yaniv: "on the wheel are they not using the real colors of the companies?"): each tile is the company's own app
+# icon in its own colors, and the order follows the colors around the ring, as on rogo.com: yellow, green, teal, blue,
+# navy, indigo, black, red, orange.
+WHEEL_ORDER = ["Zocdoc", "Ramp", "Fullscript", "Quest Diagnostics", "Stedi", "Labcorp", "Surescripts", "DoseSpot", "Paychex",
+               "Chase", "American Express", "Google", "Intuit QuickBooks", "Stripe", "Xero", "Photon Health", "Brex", "Microsoft",
+               "ADP", "Gusto", "OpenEvidence", "Rippling"]
 # Dec 20 (Yaniv: "use the same exact integration wheel aesthetic as rogo"): square tiles that turn with the ring, a soft
 # fade on the lower right, and the name of the tile passing three o'clock written beside it. Each tile is the partner's
 # app icon, fetched once from Brandfetch (Yaniv approved the credits) and kept in /img/integrations/icons as 128px WebP,
@@ -83,36 +85,23 @@ WHEEL_BUSINESS = ["Gusto", "Stripe", "Chase", "Intuit QuickBooks", "Ramp", "Xero
 def icon(slug):
     return f"/img/integrations/icons/{slug}.webp"
 
-# Dec 21 (Yaniv: "color coordinated is kind of nice, maybe let's do that too"): on the wheel each logo is a white glyph
-# (img/integrations/glyphs, cut from the app icon) on a tile whose color flows around the ring through Arrow's blues,
-# from navy to Arrow blue to sky, then slate, periwinkle and indigo, and back to navy.
-WHEEL_STOPS = ["#1B2E52", "#2F5FD0", "#4C8FE0", "#4A9CC4", "#5C7FA8", "#6B7196", "#7478C8", "#5149B0", "#2D3F8F", "#1B2E52"]
-
-def wheel_color(k, n):
-    t = (k / max(n - 1, 1)) * (len(WHEEL_STOPS) - 1)
-    i = min(int(t), len(WHEEL_STOPS) - 2)
-    f = t - i
-    c0, c1 = (tuple(int(c[j:j + 2], 16) for j in (1, 3, 5)) for c in (WHEEL_STOPS[i], WHEEL_STOPS[i + 1]))
-    return "#" + "".join(f"{round(a + (b - a) * f):02X}" for a, b in zip(c0, c1))
-
 def wheel(dialog=True):
     """Dec 21 (Yaniv: "want it to look exactly like Rogo just different order"): Rogo's integration wheel, measured on
     rogo.com/platform. Square app-icon tiles sit evenly around a ring with the heading inside it. The tile at the seat
     (three o'clock on desktop, six o'clock below 1024px) stands upright and every other tile leans with the ring. Every
     3 seconds the ring steps one tile clockwise, and the name of the tile reaching the seat is written in beside it a
     letter at a time. The tile that just passed the seat drops to faint and brightens again on its way round, so the
-    ring fades out below the seat. Order (the investor deck's slide): the + at the seat, the clinical connections
-    counterclockwise from it across the top, the business tools clockwise from it into the fade."""
+    ring fades out below the seat. The + starts at the seat and WHEEL_ORDER runs counterclockwise from it."""
     by = dict(WHEEL)
-    assert sorted(WHEEL_MEDICAL + WHEEL_BUSINESS) == sorted(by), "WHEEL_MEDICAL + WHEEL_BUSINESS must list every WHEEL entry once"
+    assert sorted(WHEEL_ORDER) == sorted(by), "WHEEL_ORDER must list every WHEEL entry once"
     n = len(WHEEL) + 1
-    order = ["+"] + WHEEL_MEDICAL + list(reversed(WHEEL_BUSINESS))  # k = 0 at the seat, counting counterclockwise
+    order = ["+"] + WHEEL_ORDER  # k = 0 at the seat, counting counterclockwise
     def li(k, nm):
         if nm == "+":
             return (f'<li style="--k:{k}" data-n="Request an integration"><button class="rw-plus" type="button" data-ib-open '
                     f'aria-haspopup="dialog" aria-label="Request an integration"><b></b></button></li>')
-        return (f'<li style="--k:{k}" data-n="{E(nm)}"><img src="/img/integrations/glyphs/{by[nm]}.webp" alt="{E(nm)}" width="64" height="64" '
-                f'style="background-color:{wheel_color(k - 1, n - 1)}" loading="lazy" decoding="async"></li>')
+        return (f'<li style="--k:{k}" data-n="{E(nm)}"><img src="{icon(by[nm])}" alt="{E(nm)}" width="64" height="64" '
+                f'loading="lazy" decoding="async"></li>')
     tiles = "".join(li(k, nm) for k, nm in enumerate(order))
     return (f'<section class="po-wheel rw" aria-labelledby="po-wh"><div class="rw-g"><div class="rw-ring" style="--n:{n}">'
             f'<ul class="rw-rot" aria-label="Tools Arrow connects to">{tiles}</ul>'

@@ -187,16 +187,6 @@ export function PreventionRail({ p }: { p: Patient }) {
 
 const CODE_PILL: Record<CodeStatus, string> = { "Full code": "ok", DNR: "bad", "DNR/DNI": "bad", "Not discussed": "warn" };
 
-/** Code status sits next to the allergy chip in the header, where anyone covering will look. */
-export function DirectiveChips({ p }: { p: Patient }) {
-  const { specialty } = useStore();
-  if (!tracksDirectives(specialty)) return null;
-  const d = chartFor(p, specialty).directives;
-  return <>
-    <span className={`pill ${CODE_PILL[d.codeStatus]}`} title="Code status"><Icon name="heart" size={12} /> {d.codeStatus === "Not discussed" ? "Code status not discussed" : d.codeStatus}</span>
-  </>;
-}
-
 /** Code status as one fact in the patient header (advance directives live in the Directives card). */
 export function CodeStatusFact({ p }: { p: Patient }) {
   const { specialty } = useStore();

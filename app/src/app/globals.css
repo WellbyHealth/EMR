@@ -845,23 +845,11 @@ fieldset legend { padding: 0; margin-bottom: 6px }
 .msgs > * { flex-shrink: 0 }
 
 /* ===== VISIT WORKSPACE ===== */
-.ws-page { display: flex; flex-direction: column; gap: 14px; max-width: 1680px }
+.ws-page { display: flex; flex-direction: column; gap: 16px; max-width: 1680px }
 .chip { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line); background: var(--white); font-size: var(--fs-base); line-height: 1.3; white-space: nowrap }
 .chip.ok { background: var(--ok2); border-color: transparent; color: var(--ok) }
 .chip .dot { width: 8px; height: 8px; border-radius: 50% }
-.ws-head { padding: 18px 22px; display: flex; flex-direction: column; gap: 14px }
-.ws-top { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; align-items: flex-start }
-.ws-title h1 { font-size: var(--fs-xl); line-height: 1.25; margin-bottom: 8px }
-.ws-pt { display: flex; align-items: center; gap: 12px } .ws-pt .ws-age { font-size: var(--fs-base); font-weight: 400 } .ws-meta > .b { color: var(--ink, inherit); font-weight: 600 }
-/* Meta reads as one quiet line with thin dividers, not a row of pills. */
-.ws-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 0; margin: 0; color: var(--mute); font-size: var(--fs-base) }
-.ws-meta > * + *::before { content: ""; display: inline-block; width: 1px; height: 12px; background: var(--line2, var(--line)); margin: 0 12px; vertical-align: -1px }
-.ws-meta > .pill { margin-left: 12px } .ws-meta > .pill::before { display: none }
-.ws-actions { gap: 8px }
-.ws-strip { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; padding-top: 14px; border-top: 1px solid var(--line) }
-.ws-strip .ws-plan { display: inline-flex; align-items: center }
 .ws-who { gap: 10px; margin-right: 6px }
-.ws-strip .pill .ico { vertical-align: -2px }
 .ws { display: grid; grid-template-columns: 270px minmax(0, 1fr) minmax(360px, 420px); gap: 14px; align-items: start }
 .ws-card { padding: 16px 18px }
 .ws-card h2 { font-size: var(--fs-md); margin-bottom: 10px }
@@ -926,7 +914,7 @@ fieldset legend { padding: 0; margin-bottom: 6px }
   .note-panel { position: static; top: auto; max-height: none }
   .sum-grid, .confirm-grid { grid-template-columns: 1fr }
 }
-@media (max-width: 640px) { .ws-left { grid-template-columns: 1fr } .ws-title h1 { font-size: var(--fs-lg) } .ws-contact { display: none } }
+@media (max-width: 640px) { .ws-left { grid-template-columns: 1fr } }
 .kind-seg button { min-width: 84px }
 .sort-pick, .tpl-pick { width: auto; min-height: 34px; padding: 4px 8px; font-size: var(--fs-base) }
 .send-group { display: inline-flex; align-items: stretch; gap: 0 }
@@ -1964,7 +1952,6 @@ pre.edi { max-height: 180px; overflow: auto; font-size: 12px; background: var(--
 .thr-meta .urg { color: var(--bad); font-weight: 600; display: inline-flex; align-items: center; gap: 3px }
 .thr-meta .late { color: var(--bad) }
 /* On narrow screens the meta line wraps, so drop the dividers rather than leave one dangling at a line start. */
-@media (max-width: 760px) { .ws-meta { gap: 4px 14px } .ws-meta > * + *::before { display: none } .ws-meta > .pill { margin-left: 0 } }
 /* Phones: the claims table becomes cards, so the next step wraps in full instead of clamping over the age row */
 @media (max-width: 640px) { .rcm-q .t td:nth-child(5) { max-width: none } .rcm-q .t td:nth-child(5) > span { display: block; -webkit-line-clamp: unset; overflow: visible } }
 
@@ -2148,3 +2135,13 @@ pre.edi { max-height: 180px; overflow: auto; font-size: 12px; background: var(--
 .t .payer-mark img, .t .payer-mark svg { filter: grayscale(1); opacity: .75 }
 .ai-tag { background: none !important; color: var(--mute) !important; box-shadow: none !important; padding-left: 0 }
 .thr .dot-new { background: var(--ink) }
+
+/* The visit uses the chart's header (.pt-head), so the name, facts and actions stay put from one to the other. */
+.pt-head.visit { position: static }
+.pt-head.visit .pt-act { align-items: center }
+.pt-sub { display: block; margin-top: 2px; font-size: var(--fs-sm); font-weight: 400; color: var(--mute) }
+@media (max-width: 700px) { .pt-head.visit .pt-facts > .wide { display: none } }
+/* A clinician's video visit sits inside the app, with the menu still beside it. */
+.vv.in { position: relative; inset: auto; height: calc(100dvh - var(--top)) }
+.vv-face .av, .vv-me .av { width: 100%; height: 100%; font-size: inherit; background: none !important; color: inherit !important }
+@media (max-width: 760px) { .vv.in { height: calc(100dvh - var(--top) - 84px) } }

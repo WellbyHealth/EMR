@@ -153,30 +153,31 @@ def header():
     # Dec 20 (Yaniv: "this menu is no good"): each practice type gets an icon and one plain line, laid out like Product.
     # Dec 20 (Yaniv: "we should still organize these in 3 categories"): the same practice types in three titled
     # columns, grouped like the home page's practice list. The search still filters every specialty.
+    # Dec 21 (Yaniv: "should be 3x3 and then the search bar (bottom left) and see all specialties (bottom right)";
+    # "headers should be universal in formatting in the menu"): three practice types per column, column headers styled
+    # like Product's and Resources' (nv-e), and the search box and the link to every specialty in the footer row.
     cats = [("Conventional care", [
                 ("Primary care", "/specialties/primary-care", "vitals", "Chronic care, refills and recalls."),
                 ("Pediatrics", "/specialties/pediatrics", "newpt", "Well-child visits and parent messages."),
-                ("Behavioral health", "/specialties/behavioral-health", "chat", "Session notes and video visits."),
                 ("Dermatology", "/specialties/dermatology", "sun", "Body maps, photos and biopsies.")]),
             ("Integrative and cash-pay", [
                 ("Functional medicine", "/specialties/functional-medicine", "leaf", "Labs, protocols and memberships."),
                 ("Concierge and DPC", "/specialties/concierge-dpc", "member", "Memberships and direct messages."),
-                ("Med spa", "/specialties/med-spa", "star", "Treatments and memberships."),
-                ("Weight loss", "/specialties/weight-loss", "report", "Programs, refills and check-ins.")]),
+                ("Med spa", "/specialties/med-spa", "star", "Treatments and memberships.")]),
             ("Groups and surgery", [
                 ("Ortho and dental groups", "/dental-groups", "team", "Several sites on one record."),
                 ("Surgery centers", "/specialties/asc", "or", "Cases, the OR schedule and billing."),
                 ("Urgent care", "/specialties/urgent-care", "caretime", "Walk-ins, wait times and visit notes.")])]
     tile = lambda n, u, ic, d: f'<a class="nv-t" href="{u}"><i class="nv-i">{features._svg(ic, 18)}</i><span class="nv-x"><b>{E(n)}</b><span>{E(d)}</span></span></a>'
-    tiles = "".join(f'<div class="nv-cat"><p class="nv-ce">{E(h)}</p>{"".join(tile(*r) for r in rows)}</div>' for h, rows in cats)
+    tiles = "".join(f'<div class="nv-cat"><p class="nv-e nv-ce">{E(h)}</p>{"".join(tile(*r) for r in rows)}</div>' for h, rows in cats)
     glass = '<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14"/></svg>'
     every = "".join(f'<a class="nv-t" href="/specialties/{x["slug"]}" data-q="{E((x["name"] + " " + x["slug"].replace("-", " ")).lower())}" hidden><i class="nv-i">{glass}</i><span class="nv-x"><b>{E(x["name"])}</b></span></a>'
                     for x in sorted(SPECIALTIES, key=lambda x: x["name"]))
     sol = (f'<div class="mega nv nv-sol" id="m-sol" role="region" aria-label="Solutions"><div class="nv-p" data-nvs>'
-           f'<label class="nv-s">{glass}<input type="search" placeholder="Search {len(SPECIALTIES)} specialties" aria-label="Search specialties" autocomplete="off" enterkeyhint="go"></label>'
            f'<div class="nv-9">{tiles}</div><div class="nv-9 nv-r" hidden>{every}</div>'
            f'<p class="nv-0" hidden>No specialty matches that search.</p>'
-           f'<p class="nv-f"><a href="/specialties">All {len(SPECIALTIES)} specialties{arrow}</a></p></div></div>')
+           f'<div class="nv-f nv-sf"><label class="nv-s">{glass}<input type="search" placeholder="Search {len(SPECIALTIES)} specialties" aria-label="Search specialties" autocomplete="off" enterkeyhint="go"></label>'
+           f'<a href="/specialties">All {len(SPECIALTIES)} specialties{arrow}</a></div></div></div>')
     # Dec 20 (Yaniv: "i like what you did with the menu, make same for resources"): Resources gets the same
     # icon tile, name and one plain line per item, in three groups.
     res = menu("m-res", "Resources", [

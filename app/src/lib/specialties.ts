@@ -17,7 +17,7 @@ export interface SpecialtyConfig {
   products: { name: string; category: string; price: number }[];
   rx: { drug: string; sig: string; qty: string }[];
   vendors: { vendor: string; category: string; amount: number }[];
-  inbound: { channel: Exclude<Channel, "note">; subject: string; body: string; priority?: "high"; minsAgo?: number; reply?: string }[];
+  inbound: { channel: Exclude<Channel, "note">; subject: string; body: string; priority?: "high"; minsAgo?: number; reply?: string; read?: boolean }[];
   transcript: string[];
   segments: { name: string; goal: string; message: string }[];
   species?: { species: string; breeds: string[] }[];
@@ -493,7 +493,7 @@ export const SPECIALTIES: Record<SpecialtyId, SpecialtyConfig> = {
     inbound: [
       { channel: "call", subject: "Calf pain after knee replacement", body: "Patient who had a knee replacement two days ago called: the calf on the operated leg is swollen and sore tonight, and it hurts more when walking. Asked for a call back from the surgeon.", priority: "high" },
       { channel: "sms", subject: "Arrival time", body: "What time should I get there Thursday? And can my son wait with me?" },
-      { channel: "portal", subject: "Second knee date", body: "My right knee is doing great! When can we book the left one?" },
+      { channel: "portal", subject: "Second knee date", body: "My right knee is doing great! When can we book the left one?", read: true },
       { channel: "voicemail", subject: "Ride home", body: "Hi, my ride for Tuesday cancelled. Can I take a cab home after the scope or do I need someone with me?" },
       { channel: "chat", subject: "Blood thinner", body: "I take Eliquis. When do I stop it before my knee replacement?" },
       { channel: "portal", subject: "Forms question", body: "I started the check-in forms but I don't know the exact doses of my pills. Can I bring the bottles instead?" },

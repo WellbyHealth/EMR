@@ -39,7 +39,10 @@ const shots = {
   rec:['/', async p => { await openVisit(p); await p.getByRole('button',{name:/^Start/}).first().click(); await p.waitForTimeout(7000); }],
   care:['/care'],
   imaging:['/results?tab=imaging', async p => { const r = p.locator('.res-row.abn'); await ((await r.count()) ? r.first() : p.getByText(/DEXA bone density/).first()).click(); await p.waitForTimeout(700); }],
-  video:['/', async p => { const h = await openVisit(p); if (h) { await p.goto(B + h.replace('/visit/', '/video/') + '?specialty=' + (SPEC || 'surgery-center'), {waitUntil:'networkidle'}); await p.waitForTimeout(5200); const c = p.getByRole('button',{name:'Turn camera off'}); if (await c.count()) await c.click(); await p.waitForTimeout(300); } }],
+  // The surgery center's video visit is the pre-op call, so it opens the first case booked for a later day. The name of
+  // the patient on the call, the menu and the counts match the other screens.
+  video:['/', async p => { const later = SPEC && SPEC !== 'surgery-center' ? null : await p.evaluate(() => { const k = Object.keys(localStorage).find(k => /:surgery-center$/.test(k)); if (!k) return null; const d = JSON.parse(localStorage.getItem(k)).data; const end = new Date(); end.setHours(23, 59, 59); const a = d.appointments.filter(a => new Date(a.start) > end && a.status === 'scheduled').sort((x, y) => x.start.localeCompare(y.start)).find(a => { const p = d.patients.find(p => p.id === a.patientId); return /arthroscopy/.test(a.type) && p.age < 70 && p.problems.some(x => /^S83\.2/.test(x.code)); }); return a && '/visit/' + a.id; }); const h = later || await openVisit(p); if (h) { await p.goto(B + h.replace('/visit/', '/video/') + '?specialty=' + (SPEC || 'surgery-center'), {waitUntil:'networkidle'}); await p.waitForTimeout(5200); const c = p.getByRole('button',{name:'Turn camera off'}); if (await c.count()) await c.click(); await p.waitForTimeout(300); } }],
+  payments:['/payments'],
   team:['/team?tab=pay'],
   inventory:['/inventory'],
   referrals:['/referrals', async p => { await p.locator('.res-row').first().click(); await p.waitForTimeout(700); }],
@@ -141,6 +144,8 @@ const only = process.argv[2] && process.argv[2] !== 'all' ? process.argv[2].spli
     for (const [name,[path,act]] of Object.entries(shots)) {
       if (only && !only.includes(name)) continue;
       if (SKIP.includes(name)) continue;
+      // Every shot starts from the untouched sample practice, so the counts beside the menu match from screen to screen.
+      if (p.url().startsWith('http')) await p.evaluate(() => localStorage.clear()).catch(() => {});
       if (name==='surgery') await p.clock.setFixedTime(new Date('2026-12-03T10:20:00'));
       // The app now opens on the surgery center, so name the practice type every time: site shots stay on primary care unless SPEC says otherwise.
       const spec = name==='surgery' || path.includes('specialty=') ? '' : (path.includes('?')?'&':'?')+'specialty='+(SPEC||'surgery-center');  // Dec 18 (Yaniv: retake every screenshot): unnamed site shots come from the Riverbend ortho ASC demo
