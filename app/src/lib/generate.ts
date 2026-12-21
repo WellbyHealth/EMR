@@ -338,6 +338,12 @@ export function generate(specialty: SpecialtyId): PracticeData {
     if (specialty === "primary-care") hero.meds = hero.meds.map((m) => (/metformin/i.test(m) ? "Metformin 500 mg BID" : m));
     if (hero.status === "new") { hero.status = "active"; hero.tags = hero.tags.filter((t) => t !== "New"); }
     if (!hero.lastVisit) hero.lastVisit = daysAgo(92);
+    // Dec 21 (Yaniv: "make sure the conversations make sense"): when the sample visit recording says a blood pressure,
+    // the hero's chart shows the same reading, so the chart and the conversation agree.
+    // The vet sample recording is about a 62 lb dog with itchy ears who is due for rabies and DHPP.
+    if (specialty === "veterinary" && hero.pet) { hero.pet = { ...hero.pet, species: "Dog", breed: "Labrador", weightLb: 62 }; hero.age = 6; hero.vitals[0].value = "62 lb"; }
+    const bp = cfg.transcript.join(" ").match(/(\d{2,3}) over (\d{2,3})/);
+    if (bp) { const v = hero.vitals.find((x) => x.label === "BP"); if (v) v.value = `${bp[1]}/${bp[2]}`; }
     for (const n of hero.notes) {
       n.sections = n.sections.map((x) => /assess/i.test(x.title) ? { ...x, body: hero.problems.map((d) => `${d.label} (${d.code})`).join("; ") } : /subjective|history/i.test(x.title) ? { ...x, body: `Seen for ${n.visitType.toLowerCase()}. ${hero.problems[0]?.label ?? "No new concerns"}, stable.` } : x);
       n.codes = [...n.codes.filter((c) => !/^[A-Z]\d/.test(c)), ...hero.problems.slice(0, 1).map((d) => d.code)];
@@ -351,7 +357,9 @@ export function generate(specialty: SpecialtyId): PracticeData {
     if (a.status === "in-room" || a.status === "done") {
       a.rooming = {
         at: new Date(new Date(a.start).getTime() - 6 * 60000).toISOString(), by: isVet ? "Tech (front team)" : "MA (front team)",
-        chiefComplaint: p.problems[0] ? `Follow-up on ${p.problems[0].label.toLowerCase()}` : a.type,
+        // Dec 21 (Yaniv): a plain reason, not the full billing description of the diagnosis. A surgery day is about the
+        // procedure and a wellness exam is about the exam, so only a follow-up names the diagnosis.
+        chiefComplaint: /follow/i.test(a.type) && p.problems[0] ? `Follow-up on ${plainDx(p.problems[0].label)}` : a.type,
         vitals: p.vitals.filter((v) => v.value), medsReviewed: true, allergiesReviewed: true,
       };
     }
@@ -672,4 +680,11 @@ function procedureDx(procedure: string, problems: string[]): string[] {
   const primary = problems.find((c) => codes.includes(c)) ?? codes[0];
   const second = problems.find((c) => /^E11|^I10/.test(c));
   return second ? [primary, second] : [primary];
+}
+
+/** A diagnosis label as a person would say it: the coding qualifiers ("initial encounter", "current injury",
+ *  "without complications") are dropped and the first letter is lowercased. */
+export function plainDx(label: string): string {
+  const t = label.split(/,\s*/).filter((x) => !/encounter|current injury|without complications|unspecified/i.test(x)).join(", ");
+  return (t || label).replace(/^Other /, "").replace(/^\w/, (c) => c.toLowerCase());
 }

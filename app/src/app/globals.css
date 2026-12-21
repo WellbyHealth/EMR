@@ -852,6 +852,7 @@ fieldset legend { padding: 0; margin-bottom: 6px }
 .ws-head { padding: 18px 22px; display: flex; flex-direction: column; gap: 14px }
 .ws-top { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; align-items: flex-start }
 .ws-title h1 { font-size: var(--fs-xl); line-height: 1.25; margin-bottom: 8px }
+.ws-pt { display: flex; align-items: center; gap: 12px } .ws-pt .ws-age { font-size: var(--fs-base); font-weight: 400 } .ws-meta > .b { color: var(--ink, inherit); font-weight: 600 }
 /* Meta reads as one quiet line with thin dividers, not a row of pills. */
 .ws-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 0; margin: 0; color: var(--mute); font-size: var(--fs-base) }
 .ws-meta > * + *::before { content: ""; display: inline-block; width: 1px; height: 12px; background: var(--line2, var(--line)); margin: 0 12px; vertical-align: -1px }
@@ -2118,6 +2119,8 @@ pre.edi { max-height: 180px; overflow: auto; font-size: 12px; background: var(--
 .ctx ul.plain { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; color: var(--ink2) }
 .composer .tpl-pick { border: 0; background-color: transparent; color: var(--mute); max-width: 180px; padding-left: 4px }
 .composer .tpl-pick:hover { color: var(--ink) }
+.composer .tpl-pick { field-sizing: content; min-width: 0; padding-right: 26px; background-position: right 6px center }
+.composer .row.sb > .row { gap: 4px; flex-wrap: nowrap }
 .assign-q { appearance: none; -webkit-appearance: none; background-image: none; width: auto }
 .view-menu summary { width: auto; height: 36px; padding: 0 10px; display: inline-flex; gap: 4px; align-items: center; font-size: var(--fs-base) }
 .ctx dl.facts { margin-top: 16px }

@@ -221,7 +221,9 @@ def ribbon():
 <div class="rb-track"><div class="rb-move">{row(False)}{row(True)}</div></div></section>'''
 
 
-# Dec 21, Yaniv (notes for the deck and site): show that Arrow is AI-native, iterates fast and does with AI agents
+# Dec 21 (later), Yaniv: "dont say it's built ai-native ... point is just look how quickly we heard your feedback and
+# iterate". The section now leads with how fast Arrow ships what practices ask for. Earlier note: show that Arrow
+# iterates fast and does with AI agents
 # the claim work that athenahealth and ModMed staff with people. Every figure comes from git history
 # (releases.app_stats: merged pull requests that changed the app's code) and every timeline line from
 # releases.RELEASES, so nothing here is invented. Arrow's own layout: stats and a dated timeline on the left, what
@@ -253,8 +255,8 @@ def ai_native():
                    for k, h, p, u in AI_NATIVE)
     since = st["since"].strftime("%B %-d")
     return f'''<section class="h2-sec an" aria-labelledby="an-h"><div class="h2-w">
-<div class="h2-head h2-head-l"><p class="h2-kick">Built AI-native</p><h2 id="an-h">Arrow was built around AI from the start, <span>so what you ask for ships in days.</span></h2>
-<p>athenahealth and ModMed sell billing as a service run by their own staff. In Arrow, AI agents do the routine claim work and your team reviews it.</p></div>
+<div class="h2-head h2-head-l"><p class="h2-kick">How we build</p><h2 id="an-h">Tell us what your practice needs, <span>and we&rsquo;ll usually ship it within days.</span></h2>
+<p>We update Arrow almost every day. The numbers and dates below come straight from our release history.</p></div>
 <div class="an-g"><div class="an-l">
 <div class="an-st"><p><b>{st["count"]}</b><span>updates to the Arrow app since {since}</span></p><p><b>{st["ship_days"]} of {st["span"]}</b><span>days with at least one update</span></p></div>
 <div class="an-tl"><p class="an-tlh">Recent changes in the app</p><ol>{tl}</ol><a class="h2-more" href="/releases">All release notes{ARROW}</a></div>
