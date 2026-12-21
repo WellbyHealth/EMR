@@ -79,7 +79,7 @@ def term_sheet():
         ("Referral fee", f"{RATE}% of the practice's Arrow subscription, double the standard {STANDARD}% rate"),
         ("Fee term", "The first 12 paid months, for every practice you refer"),
         ("Go-live bonus", f"${BONUS} per practice after 60 days live"),
-        ("Fee basis", "The subscription actually paid, after discounts and refunds. On the annual plan ($199 a month), that's 20% of $199 a month."),
+        ("Fee basis", "The subscription actually paid, after discounts and refunds."),
         ("Payouts", "Monthly by ACH, by the 15th, with no minimum"),
         ("Registration", "Email us the practice first. We confirm in good faith that it's eligible, and it's yours for 12 months. Practices already in our pipeline don't qualify."),
         ("Your billers", "Free Billing seats in every practice you work with"),
