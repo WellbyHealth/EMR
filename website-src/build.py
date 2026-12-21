@@ -243,7 +243,7 @@ def app_ld(name, desc, path, features=None, sub="Medical practice management and
     return d
 
 # Share cards show the Today screen; these pages show their own screen instead (file in /img/app, before -2400.webp).
-OG_SHOT = {"/platform/ai-receptionist": "calls-web"}
+OG_SHOT = {"/platform/ai-receptionist": "calls-web", "/blog/provider-credentialing-timeline-new-providers": "rcm-web"}
 # Home share card (Dec 9, Yaniv: "update this with latest design language from hero"): the hero's headline, the EMR + RCM + CRM
 # chips and the patient chart the module tour opens on, on white. Title and description follow the hero too.
 OG_HOME = {"headline": "One unified platform for your entire practice", "sub": POSITIONING, "trio": ["EMR", "RCM", "CRM"], "shot": "chart-web",
@@ -394,7 +394,8 @@ def og_card(path, headline, kicker):
             d.text((x + 13 * S, y + 7 * S), c, font=cf, fill=INK); x += w + 8 * S
     d.text((72 * S, 560 * S), SITE.split("//")[-1], font=ImageFont.truetype(FM, 22 * S), fill=MUTE)
     im.resize((W // S, H // S), Image.LANCZOS).save(fp, optimize=True)
-    return f"{SITE}/og/{name}.png?v=5"
+    import hashlib  # the version follows the card's pixels, so a changed card gets fetched again by iMessage, Slack and X
+    return f"{SITE}/og/{name}.png?v={hashlib.md5(open(fp, 'rb').read()).hexdigest()[:8]}"
 
 # Dec 18, Yaniv: "on all landing pages reduce to one CTA, book a demo". The ad landing pages keep every
 # Book a demo button and lose the second choice next to it (free trial, try the demo, see pricing, ROI).
@@ -1301,7 +1302,7 @@ POST_ART = {"how-many-software-tools-does-a-medical-practice-need": ("bigsur", "
             "verify-insurance-eligibility-before-the-visit": ("meadow", "schedule"), "reduce-days-in-accounts-receivable": ("ridge", "rcm"),
             "ai-scribe-vs-human-medical-scribe": ("bloom", "visit"), "ai-receptionist-for-medical-practices-what-it-handles": ("bluff", "calls"),
             "missed-calls-medical-practice-cost": ("clouds", "inbox"), "get-more-google-reviews-medical-practice-hipaa": ("meadow", "crm"),
-            "medical-practice-overhead-benchmarks-where-to-cut": ("ridge", "finance"), "healthcare-payment-processing-inside-the-emr": ("meadow", "rcm"), "provider-credentialing-timeline-new-providers": ("clouds", "today"),
+            "medical-practice-overhead-benchmarks-where-to-cut": ("ridge", "finance"), "healthcare-payment-processing-inside-the-emr": ("meadow", "rcm"), "provider-credentialing-timeline-new-providers": ("clouds", "rcm"),
             "global-surgery-period-modifiers-guide": ("ridge", "rcm"), "operative-note-documentation-checklist": ("meadow", "visit"),
             "wiser-medicare-prior-authorization-surgical-practices": ("clouds", "rcm"), "ambulatory-surgery-center-operating-metrics": ("bluff", "owner"),
             "ehr-included-features-vs-paid-add-ons": ("tahoe", "finance"), "ai-native-ehr-pricing-models-explained": ("cypress", "ask")}
@@ -1366,6 +1367,8 @@ def blog_post(p):
     words = len(re.sub(r"<[^>]+>", " ", p["body"]).split())
     i0 = POSTS.index(p); n = len(POSTS)
     rel_posts = sorted((q for q in POSTS if q is not p), key=lambda q: (-len(set(q["related"]) & set(p["related"])), -(q["tag"] == p["tag"]), (POSTS.index(q) - i0) % n))[:3]
+    if p.get("keep_reading"):  # hand-picked follow-ups where the automatic match drifts off topic
+        rel_posts = [next(q for q in POSTS if q["slug"] == k) for k in p["keep_reading"]]
     prods = "".join(f'<a class="chip" href="/platform/{k}">{E(CAT[k]["name"])}</a>' for k in p["related"])
     hero = f"{SITE}/og/blog-{p['slug']}.png"
     body = f'''<article class="post"><header class="post-head"><div class="wrap narrow"><div class="crumbs"><a href="/">Home</a> / <a href="/blog">Blog</a> / {E(p["tag"])}</div><span class="ptag">{E(p["tag"])}</span><h1>{E(p["title"])}</h1><p class="lead">{E(p["desc"])}</p>

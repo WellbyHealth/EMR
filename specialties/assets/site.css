@@ -5854,3 +5854,5 @@ html body .hdr.mopen .nv-sol .nv-9:not(.nv-r){grid-template-columns:1fr!importan
 .ac.sd>.ac-head{padding:0}
 @media (max-width:900px){.ac.sd{padding-left:44px;padding-right:44px}}
 @media (max-width:600px){.ac.sd{padding-left:32px;padding-right:32px}}
+.wrap.post-grid{padding-top:56px;padding-bottom:80px}
+@media(max-width:900px){.wrap.post-grid{padding-top:28px}}

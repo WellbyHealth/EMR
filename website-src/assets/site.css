@@ -6694,3 +6694,7 @@ html body .hdr .nv-sol .nv-9:not(.nv-r)::before{content:none!important}
 .ac.sd>.ac-head{padding:0}
 @media (max-width:900px){.ac.sd{padding-left:44px;padding-right:44px}}
 @media (max-width:600px){.ac.sd{padding-left:32px;padding-right:32px}}
+
+/* Dec 21: the later .wrap padding reset was zeroing the post grid's top padding, so the table of contents and the first paragraph sat flush against the hero picture */
+.wrap.post-grid{padding-top:56px;padding-bottom:80px}
+@media(max-width:900px){.wrap.post-grid{padding-top:28px}}
