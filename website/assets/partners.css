@@ -37,3 +37,4 @@
 .pa-fine{margin:24px 0 0;max-width:860px;font-size:13px;line-height:1.55;color:#666B7E}
 @media (max-width:900px){.pa-cards{grid-template-columns:repeat(2,minmax(0,1fr))}.pa-steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:760px){.pa-row{grid-template-columns:minmax(0,1fr);gap:8px}.pa-protect,.pa-cards,.pa-steps{grid-template-columns:minmax(0,1fr)}.pa-cta{padding:28px 22px}.pa-facts li{min-width:0;flex:1 1 100%}.pa-close{padding-bottom:72px}}
+.pa-intro{display:inline-block;margin:-8px 0 18px;padding:6px 14px;border-radius:999px;background:#fff;border:1px solid var(--ariya-line);font-size:14px;color:#0E1A2F}

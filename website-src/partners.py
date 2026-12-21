@@ -14,6 +14,7 @@ MAIL = "team@runonarrow.com"
 # Proposed terms. Every number here is a draft for Yaniv to confirm.
 RATE = 20          # percent of the practice's monthly Arrow software subscription
 BONUS = 500        # one-time, per practice, after its first 60 days live
+DEADLINE = "March 31, 2027"  # founding partner terms: partners who sign by this date
 SEAT_PRICE = 249   # per clinician per month, as quoted to billing partners in December
 
 
@@ -31,9 +32,9 @@ def terms():
     c, mo, yr = _example()
     rows = [
         ("Referral fee", f"{RATE}% of what the practice pays for Arrow, every month",
-         f"A {c}-clinician practice on Arrow at ${SEAT_PRICE} per clinician a month pays ${c * SEAT_PRICE:,}. Your share is ${mo:,.2f} a month, or ${yr:,.0f} a year."),
-        ("How long it's paid", "For as long as the practice pays for Arrow",
-         "There is no 12-month or 24-month cutoff. If the practice is still on Arrow in five years, you're still being paid for it."),
+         f"A {c}-clinician practice on Arrow at ${SEAT_PRICE} per clinician a month pays ${c * SEAT_PRICE:,}. Your share is ${mo:,.2f} a month, or ${yr:,.0f} over the first 12 months."),
+        ("How long it's paid", "The practice's first 12 paid months on Arrow",
+         "The 12 months start with the practice's first paid month. Each practice you refer earns its own 12 months, so a practice you refer in 2028 is paid through 2029."),
         ("Go-live bonus", f"${BONUS} per practice, once",
          "Paid after the practice has been live on Arrow for 60 days."),
         ("When you're paid", "Monthly, by the 15th, by ACH",
@@ -73,7 +74,7 @@ STEPS = [
     ("Tell us about the practice", "Email us the practice's name and a contact before it signs. It's registered to you for 12 months, and we confirm within two business days. A practice that's already talking to Arrow can't be registered twice."),
     ("We do the demo and the switch", "We walk the practice through Arrow, move its data and train its staff at no cost. You can join any of those calls."),
     ("Your team works in Arrow", "Your billers get free Billing seats in the practice and keep working its claims, now in Arrow."),
-    ("You're paid every month", "Your fee starts with the practice's first paid month and continues for as long as it stays on Arrow."),
+    ("You're paid every month", "Your fee starts with the practice's first paid month and runs for 12 months."),
 ]
 
 FAQ = [
@@ -86,7 +87,9 @@ FAQ = [
     ("What if a practice I referred leaves Arrow?",
      "Your fee for that practice stops with its last paid month. Fees already paid aren't taken back."),
     ("What if I stop being the practice's biller?",
-     "Your referral fee continues for as long as the practice pays for Arrow. The client protections apply for as long as you're the practice's biller."),
+     "Your referral fee still runs its 12 months. The client protections apply for as long as you're the practice's biller, including after the fee ends."),
+    ("Who gets the founding partner terms?",
+     f"Billing companies that sign the partner agreement by {DEADLINE}. Their terms then apply to every practice they refer, including practices referred after that date."),
     ("Can my team use one login across all my clients?",
      "Not yet. Today your billers get a Billing seat in each practice. A single partner login that switches between client practices is coming soon."),
     ("How is the fee calculated?",
@@ -114,16 +117,17 @@ def build(g):
     body = f'''<link rel="stylesheet" href="/assets/partners.css?v={V("partners.css")}"><!-- po-close: not added on the partner page -->
 <section class="sx-hero sx-hero-solo pa-hero"><div class="sx-hc">
 {banner}
-<p class="sx-eye">Partner program for billing companies</p>
-<h1 class="sx-h1">Refer practices to Arrow, keep them as your clients, and get paid every month they stay.</h1>
-<p class="sx-sub">Arrow is an AI-first EHR for independent practices. Billing companies who bring their clients to Arrow earn {RATE}% of each practice's subscription for as long as it stays, and keep the billing work.</p>
+<p class="sx-eye">Founding partner program for billing companies</p>
+<p class="pa-intro">Founding partner terms for billing companies that join by {DEADLINE}.</p>
+<h1 class="sx-h1">Refer practices to Arrow, keep them as your clients, and get paid for each one.</h1>
+<p class="sx-sub">Arrow is an AI-first EHR for independent practices. Billing companies who bring their clients to Arrow earn {RATE}% of each practice's subscription for its first 12 months, plus ${BONUS} when it goes live, and keep the billing work.</p>
 <p class="sx-btns"><a class="lbtn" href="{mail}">Become a partner{lp.ARROW}</a></p>
-<ul class="pa-facts"><li><b>{RATE}%</b><span>of the subscription, monthly{_tag()}</span></li><li><b>No end date</b><span>paid while the practice stays{_tag()}</span></li><li><b>Free seats</b><span>for your billers in every practice</span></li></ul>
+<ul class="pa-facts"><li><b>{RATE}%</b><span>of the subscription, monthly{_tag()}</span></li><li><b>12 months</b><span>per referred practice{_tag()}</span></li><li><b>Free seats</b><span>for your billers in every practice</span></li></ul>
 </div></section>
 
 <section class="sx-sec" id="terms"><div class="sx-head"><h2>The terms</h2><p>These are the answers to the three questions billers ask first: how much, for how long, and what happens to the client.</p></div>
 {terms()}
-<p class="pa-note">Example: a {c}-clinician practice earns you ${mo:,.2f} a month, ${yr:,.0f} a year, plus the ${BONUS} go-live bonus in its first year.</p>
+<p class="pa-note">Example: a {c}-clinician practice earns you ${mo:,.2f} a month for 12 months, ${yr:,.0f} in all, plus the ${BONUS} go-live bonus, for ${yr + BONUS:,.0f}.</p>
 </section>
 
 <section class="sx-sec" id="protection"><div class="sx-head"><h2>Practices you refer stay your clients.</h2><p>Arrow also offers billing to practices that don't have a biller. Here is how we keep that from ever competing with you.</p></div>
