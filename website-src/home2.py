@@ -215,3 +215,40 @@ def ribbon():
         return f'<ul class="rb-row"{" aria-hidden=\"true\"" if hidden else " aria-label=\"Tools Arrow connects to or plans to connect to\""}>{lis}</ul>'
     return f'''<section class="rb" aria-labelledby="rb-h"><div class="h2-w"><p class="rb-h" id="rb-h">Arrow connects to the tools your practice already uses. <a href="/integrations">View integrations{ARROW}</a></p></div>
 <div class="rb-track"><div class="rb-move">{row(False)}{row(True)}</div></div></section>'''
+
+
+# Dec 21, Yaniv (notes for the deck and site): show that Arrow is AI-native, iterates fast and does with AI agents
+# the claim work that athenahealth and ModMed staff with people. Every figure comes from git history
+# (releases.app_stats: merged pull requests that changed the app's code) and every timeline line from
+# releases.RELEASES, so nothing here is invented. Arrow's own layout: stats and a dated timeline on the left, what
+# AI-native means for a practice on the right.
+AI_NATIVE = [
+    ("note", "Codes checked against the patient's plan while the note is drafted",
+     "The scribe reads the patient's insurance plan and the payer's rules as it writes, and asks the clinician about "
+     "anything the claim will need before the note is signed.", "/blog/payer-aware-ai-scribe"),
+    ("claim", "Claims sent and denials worked by AI agents",
+     "Arrow builds the claim from the signed note, scrubs it and sends it through Stedi. When a denial comes back, it "
+     "sorts it by reason and drafts the appeal, and the IDR desk prepares out-of-network disputes.", "/platform/rcm"),
+    ("split", "New connections added in weeks",
+     "Claims run through Stedi, prescriptions through DoseSpot and lab orders to Quest and Labcorp, all over their "
+     "APIs, so each new connection is a short project for our team.", "/integrations"),
+    ("spark", "Nothing to install, and every update reaches you the day it ships",
+     "Arrow runs in the cloud on HIPAA-eligible hosting, with a BAA signed for every practice.", "/security"),
+]
+
+def ai_native():
+    import datetime
+    from releases import RELEASES, app_stats
+    st = app_stats()
+    d = lambda s: datetime.date.fromisoformat(s).strftime("%b %-d")
+    tl = "".join(f'<li><time datetime="{day}">{d(day)}</time><p>{E(t)}</p></li>' for day, _g, t, _n in RELEASES[:6])
+    rows = "".join(f'<li><a class="an-i" href="{u}">{ico(k)}<span><b>{E(h)}</b><span>{E(p)}</span></span></a></li>'
+                   for k, h, p, u in AI_NATIVE)
+    since = st["since"].strftime("%B %-d")
+    return f'''<section class="h2-sec an" aria-labelledby="an-h"><div class="h2-w">
+<div class="h2-head h2-head-l"><p class="h2-kick">Built AI-native</p><h2 id="an-h">Arrow was built around AI from the start, <span>so what you ask for ships in days.</span></h2>
+<p>athenahealth and ModMed sell billing as a service run by their own staff. In Arrow, AI agents do the routine claim work and your team reviews it.</p></div>
+<div class="an-g"><div class="an-l">
+<div class="an-st"><p><b>{st["count"]}</b><span>updates to the Arrow app since {since}</span></p><p><b>{st["ship_days"]} of {st["span"]}</b><span>days with at least one update</span></p></div>
+<div class="an-tl"><p class="an-tlh">Recent changes in the app</p><ol>{tl}</ol><a class="h2-more" href="/releases">All release notes{ARROW}</a></div>
+</div><ul class="an-list">{rows}</ul></div></div></section>'''

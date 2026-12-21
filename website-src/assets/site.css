@@ -2579,7 +2579,7 @@ body.is-dark .lp-why::before{opacity:1}
 .sx-ghost{font-size:15px;font-weight:500;color:#0E1A2F;text-decoration:none;border-bottom:1px solid rgba(28,37,54,.25);padding-bottom:2px}.sx-ghost:hover{color:var(--ariya-action);border-color:currentColor}
 .sx-stage{position:relative;max-width:1180px;margin:64px auto 0;padding:56px 64px 0;border-radius:18px 18px 0 0;background:radial-gradient(rgba(14,26,47,.16) 1px,transparent 1.2px) 0 0/22px 22px,linear-gradient(180deg,var(--ariya-tint),#fff 92%);-webkit-mask-image:linear-gradient(#000 75%,transparent);mask-image:linear-gradient(#000 75%,transparent)}
 .sx-stage .shot{border-radius:10px 10px 0 0;overflow:hidden;box-shadow:0 0 0 1px rgba(28,37,54,.08),0 30px 80px -20px rgba(28,37,54,.28)}.sx-stage .shot img{display:block;width:100%;height:auto}
-.sx-sec{max-width:1280px;margin:0 auto;padding:120px 64px 0}
+.sx-sec{max-width:1328px;margin:0 auto;padding:120px 64px 0}
 .sx-head{display:flex;justify-content:space-between;align-items:flex-end;gap:48px;margin:0 0 40px}
 .sx-head h2{margin:0;max-width:640px;font-size:44px;line-height:1.12;letter-spacing:-.03em;font-weight:600;color:#0E1A2F}
 .sx-head p{margin:0;max-width:420px;font-size:17px;line-height:1.55;color:#4A5068}
@@ -5573,7 +5573,7 @@ img.acc-mark{background:none;padding:0;object-fit:cover}
 .vh .vj-earl[hidden]{display:none}
 .vd-g h4{letter-spacing:.03em}.vd-g h4 span{white-space:nowrap}
 /* The AI receptionist panel lines up with the hero's app window (same 1480px stage and side margins). */
-@media (min-width:901px){.cs{padding-left:0;padding-right:0}.cs-pin{max-width:1480px;margin:0 auto;padding-left:clamp(24px,4vw,64px)!important;padding-right:clamp(24px,4vw,64px)!important;box-sizing:border-box}}
+@media (min-width:901px){.cs{padding-left:0;padding-right:0}.cs-pin{max-width:calc(1200px + 2*clamp(24px,4vw,64px));margin:0 auto;padding-left:clamp(24px,4vw,64px)!important;padding-right:clamp(24px,4vw,64px)!important;box-sizing:border-box}}
 /* Dec 9 (night), Yaniv: the vendors section "should fit into one window". Tighter head gap, a stats column sized to
    the tiles (no empty space under them), smaller stat figures, and even section padding. */
 .lp-vs{padding:clamp(56px,6vw,96px) 0}
@@ -6698,3 +6698,15 @@ html body .hdr .nv-sol .nv-9:not(.nv-r)::before{content:none!important}
 /* Dec 21: the later .wrap padding reset was zeroing the post grid's top padding, so the table of contents and the first paragraph sat flush against the hero picture */
 .wrap.post-grid{padding-top:56px;padding-bottom:80px}
 @media(max-width:900px){.wrap.post-grid{padding-top:28px}}
+
+/* Dec 21, Yaniv: "not same width across the website". Every section's content lines up on one 1200px column
+   (the homepage's h2-w). Containers that carry their own side padding get 1200px plus that padding. */
+.wrap{max-width:1240px}
+.vx-sec{max-width:1264px}
+.hdr .wrap{max-width:1280px}
+.lp-vs,.vh{--hq-max:calc(1200px + 2*var(--hq-pad))}
+.ac{max-width:1264px}
+.po-sec .po-si{max-width:1200px}
+@media(min-width:901px){.ac-head{padding:0}}
+.vx-hw,.ac>.ac-head{max-width:1200px}
+.sx-hero.sx-split{max-width:1280px}

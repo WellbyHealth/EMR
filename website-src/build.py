@@ -1282,11 +1282,12 @@ def legal(path, title):
     page(path, f"{title} | {BRAND}", body, f"{BRAND} {title.lower()}: {lead[0].lower() + lead[1:]}", noindex=True)
 
 def releases_page():
-    from releases import RELEASES, stats
+    from releases import RELEASES, stats, app_stats
     st = stats(); days = {}
     for d, g, t, n in RELEASES: days.setdefault(d, []).append((g, t))
     out = "".join(f'<h2>{datetime.date.fromisoformat(d).strftime("%B %-d, %Y")}</h2><ul>' + "".join(f'<li><span class="sh-tag sh-{g.lower()}">{g}</span>{E(t)}</li>' for g, t in items) + "</ul>" for d, items in days.items())
-    lead = f"What changed in Arrow, newest first. {st['count']} releases since {st['since'].strftime('%B %-d')}; the notable ones are listed here."
+    ap = app_stats()
+    lead = f"What changed in the Arrow app, newest first. We shipped {ap['count']} updates to the app between {ap['since'].strftime('%B %-d')} and {ap['until'].strftime('%B %-d')}, and the notable ones are listed here."
     body = f'''<section class="sx-hero sx-hero-solo"><div class="sx-hc"><p class="sx-eye">Release notes</p><h1 class="sx-h1">What we shipped</h1><p class="sx-sub">{E(lead)}</p></div></section>
 <section class="rel">{out}<p class="note" style="margin-top:40px">Have a request? <a href="mailto:team@runonarrow.com?subject=Feature%20request">Tell us what's missing</a>.</p></section>'''
     page("/releases", f"Release notes | {BRAND}", body, lead, crumbs=[("Release notes", "/releases")], priority=0.5)

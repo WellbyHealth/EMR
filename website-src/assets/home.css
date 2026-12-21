@@ -398,8 +398,8 @@ body.home.over-hero .hdr.scrolled:not(.mopen)::after{display:none}
 /* Dec 20: the three layers as one list beside one app window (ona.health's "One stack, three layers").
    Dec 20 (later), Yaniv: "not working well together / too big". Smaller type, and the window panel runs the full
    height of the text column so the two sides line up top and bottom. */
-.ly{padding:clamp(64px,8vw,112px) 0 clamp(64px,8vw,112px) 24px;overflow:hidden;background:#fff}
-.ly-g{max-width:1440px;margin:0 auto;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(40px,5vw,72px);align-items:stretch;padding-left:max(0px,calc((100vw - 1200px)/2 - 24px))}
+.ly{padding:clamp(64px,8vw,112px) 24px;overflow:hidden;background:#fff}
+.ly-g{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(40px,5vw,72px);align-items:stretch}
 .ly-l{padding:4px 0}
 .ly-l h2{margin:0;font-size:clamp(34px,3.3vw,50px)!important;font-weight:600!important;letter-spacing:-.035em!important;line-height:1.04!important;color:#0E1A2F}
 .ly-l h2 span{display:block;color:rgba(14,26,47,.42)}
@@ -419,7 +419,7 @@ body.home.over-hero .hdr.scrolled:not(.mopen)::after{display:none}
 .ly-d{padding:0 0 20px}
 .ly-d p{margin:0;font-size:16px;line-height:1.6;color:rgba(14,26,47,0.75);text-wrap:pretty}
 .ly-d .h2-more{margin-top:10px}
-.ly-r{position:relative;min-height:480px;border-radius:20px 0 0 20px;overflow:hidden;background:#F5F4F2}
+.ly-r{position:relative;min-height:480px;border-radius:20px;overflow:hidden;background:#F5F4F2}
 .ly-s{position:absolute;inset:0;padding:clamp(28px,3vw,44px) 0 0 clamp(28px,3vw,44px);opacity:0;transition:opacity .5s ease;pointer-events:none}
 .ly-s.on{opacity:1;pointer-events:auto}
 .ly-s .ph-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -613,3 +613,31 @@ body.home .hdr .btn-cta:hover{background:#243A63!important;border-color:#243A63!
   body.home.over-hero .hdr:not(.scrolled):not(.mopen):not(:has(.mega.nv.open)){background:#0E1A2F!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
   body.home.over-hero .hdr:not(.scrolled):not(.mopen)::after{display:none}
 }
+
+/* AI-native section (home2.ai_native), Dec 21 */
+.an{background:#F5F4F2}
+.an .h2-head h2 span{color:rgba(14,26,47,.42)}
+.an-g{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(40px,5vw,72px);margin-top:clamp(40px,5vw,64px);align-items:start}
+.an-st{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.an-st p{margin:0;padding:22px 22px 20px;background:#fff;border-radius:18px;box-shadow:0 0 0 1px rgba(14,26,47,.06)}
+.an-st b{display:block;font-size:clamp(36px,3.4vw,48px);font-weight:600;letter-spacing:-.04em;line-height:1;color:#0E1A2F}
+.an-st span{display:block;margin-top:10px;font-size:15px;line-height:1.4;color:rgba(14,26,47,.7)}
+.an-tl{margin-top:16px;padding:24px 24px 12px;background:#fff;border-radius:18px;box-shadow:0 0 0 1px rgba(14,26,47,.06)}
+.an-tlh{margin:0 0 14px;font-size:15px;font-weight:600;color:#0E1A2F}
+.an-tl ol{list-style:none;margin:0;padding:0;position:relative}
+.an-tl ol::before{content:"";position:absolute;left:5px;top:8px;bottom:8px;width:1px;background:rgba(14,26,47,.14)}
+.an-tl li{position:relative;display:grid;grid-template-columns:58px minmax(0,1fr);gap:12px;padding:0 0 14px 24px}
+.an-tl li::before{content:"";position:absolute;left:1px;top:6px;width:9px;height:9px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 2px #1B2E52}
+.an-tl li:first-child::before{background:#1B2E52}
+.an-tl time{font-size:14px;color:rgba(14,26,47,.55);font-variant-numeric:tabular-nums;padding-top:1px}
+.an-tl li p{margin:0;font-size:15px;line-height:1.45;color:#0E1A2F}
+.an-list{list-style:none;margin:0;padding:0;border-top:1px solid rgba(14,26,47,.1)}
+.an-list li{border-bottom:1px solid rgba(14,26,47,.1)}
+.an-i{display:grid;grid-template-columns:28px minmax(0,1fr);gap:16px;padding:26px 0;min-height:44px;color:inherit;text-decoration:none}
+.an-i .h2-ic{width:22px;height:22px;margin-top:3px;fill:none;stroke:#1B2E52;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.an-i b{display:block;font-size:clamp(19px,1.6vw,22px);font-weight:600;letter-spacing:-.02em;line-height:1.25;color:#0E1A2F}
+.an-i>span>span{display:block;margin-top:8px;font-size:16px;line-height:1.6;color:rgba(14,26,47,.75);text-wrap:pretty}
+.an-i:hover b{text-decoration:underline;text-underline-offset:3px}
+.an-i:focus-visible{outline:2px solid #0E1A2F;outline-offset:4px;border-radius:6px}
+@media (max-width:900px){.an-g{grid-template-columns:minmax(0,1fr)}.an-list{order:-1}}
+@media (max-width:420px){.an-st b{font-size:32px}.an-tl li{grid-template-columns:minmax(0,1fr);gap:2px}}
