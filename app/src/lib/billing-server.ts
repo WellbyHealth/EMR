@@ -3,14 +3,14 @@ import Stripe from "stripe";
 
 // Arrow's own subscription billing: what a practice pays Arrow. (Patient payments are separate, see stripe-server.ts.)
 //
-// Plan: $199 per clinician per month, 14-day free trial. RCM is billed separately at 5% of collections (not shown on the marketing site yet).
+// Plan: $249 per clinician per month, 14-day free trial. RCM is billed separately at 5% of collections (not shown on the marketing site yet).
 //
 // Keys come only from env vars (STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET). Test keys work out of the box.
 // A live key is used only when ARROW_BILLING_LIVE=true is also set, so switching to live is a deliberate step.
 
 export const PLAN = {
   name: "Arrow",
-  perPractitioner: 199,
+  perPractitioner: 249,
   trialDays: 14,
   lookupKey: "arrow_practitioner_monthly",
   maxSeats: 200,
@@ -47,7 +47,7 @@ export function billingStripe(): Stripe | null {
   return client;
 }
 
-/** The $199/clinician/month price. Found by lookup key, or created once on first use so no dashboard setup is needed. */
+/** The $249/clinician/month price. Found by lookup key, or created once on first use so no dashboard setup is needed. */
 let priceId: string | null = null;
 export async function planPrice(s: Stripe): Promise<string> {
   if (process.env.STRIPE_PRICE_ID) return process.env.STRIPE_PRICE_ID;
@@ -55,7 +55,7 @@ export async function planPrice(s: Stripe): Promise<string> {
   const found = await s.prices.list({ lookup_keys: [PLAN.lookupKey], active: true, limit: 1 });
   const existing = found.data[0];
   if (existing && existing.unit_amount === PLAN.perPractitioner * 100) return (priceId = existing.id);
-  // A price under the lookup key at an older amount (e.g. $149 or $249) is replaced: a new price is created on the same product
+  // A price under the lookup key at an older amount (e.g. $149 or $199) is replaced: a new price is created on the same product
   // and the lookup key moves to it, so new signups pay the current price. Stripe prices can't change, so the old one
   // stays active and existing subscriptions keep paying what they signed up at until someone moves them on purpose.
   const product = typeof existing?.product === "string" ? existing.product

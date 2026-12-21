@@ -124,7 +124,7 @@ def build(g):
 <div class="formcard"><h3>1. Your practice</h3><div class="fgrid" style="margin-top:18px">
 <div class="field"><label for="r-prov">Providers</label><input id="r-prov" type="number" min="1" value="3"></div>
 <div class="field"><label for="r-staff">Admin and front-desk staff</label><input id="r-staff" type="number" min="0" value="3"></div>
-<div class="field full"><label for="r-plan">{BRAND} price per clinician, per month</label><input id="r-plan" type="number" value="199" readonly></div></div></div>
+<div class="field full"><label for="r-plan">{BRAND} price per clinician, per month</label><input id="r-plan" type="number" value="249" readonly></div></div></div>
 <div class="formcard"><h3>2. Tools you'd replace</h3><p class="muted small" style="margin-top:6px">Typical costs are filled in. Edit them to match your bills, and untick anything you'd keep.</p><div class="roi-tools">{tools}</div></div>
 <div class="formcard"><h3>3. Time</h3><div class="fgrid" style="margin-top:18px">
 <div class="field"><label for="r-chart">After-hours charting per provider (hours/week)</label><input id="r-chart" type="number" min="0" step="0.5" value="4"></div>

@@ -990,7 +990,7 @@ def trial_page():
 # Dec 20, Yaniv: "take pricing off our site for now". Set SHOW_PRICING back to True (and revert the copy
 # edits in that change) to bring back /pricing, /roi, the home calculator, the nav and footer links and the offers markup.
 SHOW_PRICING = False
-PRICE = 199
+PRICE = 249
 CHK = lp.si("check", "ok")
 INCLUDED = [("AI EHR and ambient scribe", "pen", "note", "Notes drafted while you talk. You review and sign."),
             ("Patient CRM and inbox", "msg", "info", "Calls, texts and secure messages in one inbox, per patient."),
