@@ -515,6 +515,28 @@ def _img(name, w, alt, sizes):
         pass
     return f'<img src="/img/app/{name}-{w}.webp" srcset="{srcset}" sizes="{sizes}"{dim} alt="Arrow showing {E(alt)}" loading="lazy" decoding="async">'
 
+def rules_section():
+    """Under the hero: Anna is flexible in the conversation and exact in the workflow behind it."""
+    tick = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 8.4l2.6 2.6L12 5.4"/></svg>'
+    say = [("p", "Oh, my insurance changed. I'm on Medicare now."),
+           ("a", "Thanks for telling me. I'll update that and check your coverage."),
+           ("p", "Also, where do I park?")]
+    steps = ["Caller matched to the patient's chart", "New insurance saved and coverage checked",
+             "Visit type and provider confirmed for the new plan", "Call summary filed in the inbox"]
+    bub = "".join(f'<p class="rr-b rr-{w}">{E(t)}</p>' for w, t in say)
+    wave = "".join(f'<i style="--h:{h}"></i>' for h in (10, 22, 30, 18, 26, 34, 20, 28, 14, 24, 8))
+    lis = "".join(f"<li>{tick}{E(t)}</li>" for t in steps)
+    return f"""<section class="sx-sec rr-sec" aria-labelledby="rr-h"><div class="sx-head"><h2 id="rr-h">Anna talks with callers naturally and follows your practice's rules on every call.</h2>
+<p>Callers change their minds, mention new insurance and ask side questions. Anna keeps the conversation going while each change runs through the same checks your front desk would make.</p></div>
+<div class="rr-panel" role="img" aria-label="A caller tells Anna their insurance changed to Medicare and asks where to park. Behind the call, Arrow matches the caller to the chart, saves the new insurance and checks coverage, confirms the visit type and provider for the new plan, and files the call summary in the inbox.">
+<div class="rr-col"><p class="rr-k"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3c4.4 0 7.5 2.8 7.5 6.3S14.4 15.6 10 15.6c-.9 0-1.8-.1-2.6-.4L3.5 17l1.2-3.3C3.3 12.6 2.5 11 2.5 9.3 2.5 5.8 5.6 3 10 3z"/></svg>In the conversation</p>
+<div class="rr-chat">{bub}<div class="rr-wave" aria-hidden="true">{wave}</div></div></div>
+<div class="rr-col"><p class="rr-k"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 6l-4 4 4 4M13 6l4 4-4 4"/></svg>In the workflow</p>
+<div class="rr-wf"><span class="rr-link" aria-hidden="true"></span><ul class="rr-list">{lis}</ul>
+<p class="rr-foot"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2h5l3 3v9H4zM9 2v3h3"/></svg>Your practice's rules apply on every call</p></div></div>
+</div></section>"""
+
+
 def page_body(screen, land, ctaband):
     import langs
     chk = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg>'
@@ -542,6 +564,7 @@ def page_body(screen, land, ctaband):
 <p class="sx-btns"><a class="lbtn" href="/demo">Book a demo{ARROW}</a><a class="sx-ghost" href="#calls">Hear a sample call</a></p>{__import__("adlp").proof(("Answers on your own practice number", "Books into your live schedule", "Speaks more than 90 languages"))}</div>
 <div class="sx-stage sx-photo">{land("bluff", eager=True)}{screen("calls", "(max-width: 900px) 94vw, 1100px", "win")}</div>
 </section>
+{rules_section()}
 {strip("Sample calls", "Listen to eleven calls Anna answered", "after the office had closed.", ("Book a demo", "/demo"), pick=RX_PICK)}
 <section class="sx-sec rx-sec"><div class="sx-head"><h2>What it does</h2><p>Everything here is in the Arrow app today, on your own phone line.</p></div>
 <div class="rx-grid">{feats}</div></section>

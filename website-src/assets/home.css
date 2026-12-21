@@ -641,3 +641,9 @@ body.home .hdr .btn-cta:hover{background:#243A63!important;border-color:#243A63!
 .an-i:focus-visible{outline:2px solid #0E1A2F;outline-offset:4px;border-radius:6px}
 @media (max-width:900px){.an-g{grid-template-columns:minmax(0,1fr)}.an-list{order:-1}}
 @media (max-width:420px){.an-st b{font-size:32px}.an-tl li{grid-template-columns:minmax(0,1fr);gap:2px}}
+/* Dec 21: on phones the feature tour shows the whole app window, so the rainbow ring around each feature stays in view */
+@media (max-width:599px){
+  .ftb-shot{margin-right:0;padding:20px;border-radius:16px;aspect-ratio:auto}
+  .ftb-win{height:auto;border-radius:10px;overflow:hidden;box-shadow:0 18px 40px -18px rgba(14,26,47,.35)}
+  .ftb-win img{height:auto;object-fit:contain}
+}
