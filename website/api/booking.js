@@ -19,6 +19,10 @@ import { toLightfield, leadRows } from './lead.js';
 import { emailLead } from './_mail.js';
 
 const EMAIL = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
+// Days with no demos, first and last day included, in BOOK_TZ. Meetings already on the calendar are not touched.
+const CLOSED = [
+  ['2026-12-21', '2026-12-27'], // Christmas week
+];
 const num = (v, d) => (Number.isFinite(+v) && String(v).trim() !== '' ? +v : d);
 
 export function rules(env = process.env) {
@@ -60,6 +64,8 @@ export function candidates(r, now = Date.now()) {
     const day = new Date(Date.UTC(first.y, first.m, first.d + i));
     const dow = day.getUTCDay();
     if (dow < r.dow[0] || dow > r.dow[1]) continue;
+    const date = day.toISOString().slice(0, 10);
+    if (CLOSED.some(([from, to]) => date >= from && date <= to)) continue;
     for (let m = r.open; m + r.length <= r.close; m += r.step) {
       const start = zoned(day.getUTCFullYear(), day.getUTCMonth(), day.getUTCDate(), m, r.tz);
       if (start < now + r.notice * 60000) continue;
