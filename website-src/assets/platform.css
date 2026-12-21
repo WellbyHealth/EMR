@@ -16,16 +16,17 @@
 html body .po .po-h1{font:600 clamp(44px,7.4vw,104px)/1 var(--sys);letter-spacing:-.045em;max-width:12.5em;margin:0 auto 28px;text-wrap:balance}
 .po-sub{font:400 clamp(17px,1.5vw,20px)/1.5 var(--sys);color:var(--g);max-width:36em;margin:0 auto 30px!important;text-wrap:pretty}
 
-/* 2. the app on the navy panel. Dec 19, Yaniv: "Make sure that graphic is always the same high quality one from home page":
-   the exact home hero background (soft top-left light, navy deepening to the bottom, small 16px diamonds; 14px on phones). */
-.po-panel{margin:0 clamp(0px,2.6vw,40px);border-radius:clamp(0px,1.4vw,20px);padding:clamp(40px,6vw,96px) clamp(16px,6vw,96px) 0;overflow:hidden;
-  background-color:#0E1A2F;background-image:
-  radial-gradient(120% 90% at 12% -10%,rgba(255,255,255,.11),rgba(255,255,255,0) 55%),
-  linear-gradient(to bottom,rgba(6,12,24,0) 35%,rgba(6,12,24,.55) 100%),
-  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16'%3E%3Cpath d='M8 1.2 14.8 8 8 14.8 1.2 8z' fill='%23fff' fill-opacity='.028'/%3E%3Cpath d='M1.6 8 8 1.6 14.4 8' fill='none' stroke='%23fff' stroke-opacity='.05' stroke-width='.8'/%3E%3Cpath d='M1.6 8 8 14.4 14.4 8' fill='none' stroke='%23000' stroke-opacity='.18' stroke-width='.8'/%3E%3C/svg%3E");
+/* 2. the app on a blue houndstooth panel. Dec 21, Yaniv: "our platform page should look just like this, down to
+   harringbone blue background like theirs": a deep Arrow blue with a quiet houndstooth weave (16px, 12px on phones), the
+   soft top-left light and darker bottom kept from before, and the app window set in a wide translucent frame. */
+.po-panel{margin:0 clamp(0px,2.6vw,40px);border-radius:clamp(0px,1.4vw,20px);padding:clamp(48px,6vw,104px) clamp(20px,7vw,120px) 0;overflow:hidden;
+  background-color:#15294D;background-image:
+  radial-gradient(120% 90% at 12% -10%,rgba(255,255,255,.10),rgba(255,255,255,0) 55%),
+  linear-gradient(to bottom,rgba(6,12,24,0) 30%,rgba(6,12,24,.45) 100%),
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 8 8'%3E%3Cpath d='M0 0h4v4H0zM4 0h2L4 2zM8 0v2L6 4H4zM0 4h2L0 6zM4 4v2L2 8H0z' fill='%234F72BC' fill-opacity='.2'/%3E%3C/svg%3E");
   background-size:100% 100%,100% 100%,16px 16px;background-repeat:no-repeat,no-repeat,repeat}
 .po-pin{max-width:1120px;margin:0 auto;transform:translateY(1px)}
-.po-pin>*{margin:0!important;box-shadow:0 30px 80px rgba(0,0,0,.35)}
+.po-pin>*{margin:0!important;border-radius:14px 14px 0 0;box-shadow:0 0 0 clamp(6px,1.1vw,16px) rgba(214,226,255,.2),0 30px 80px rgba(0,0,0,.35)}
 .po-pin img{display:block;width:100%;height:auto}
 
 /* 3. the operating system: alternating product rows */
@@ -96,7 +97,7 @@ html body .po .po-wc h2{font:600 clamp(30px,4vw,54px)/1.06 var(--sys);letter-spa
   .po-hero{text-align:left;padding:48px 20px 36px}
   html body .po .po-h1{font-size:min(13vw,56px);margin:0 0 20px;letter-spacing:-.04em}
   .po-sub{margin:0 0 22px!important}
-  .po-panel{margin:0;border-radius:0;padding:32px 20px 0;background-size:100% 100%,100% 100%,14px 14px}
+  .po-panel{margin:0;border-radius:0;padding:32px 20px 0;background-size:100% 100%,100% 100%,12px 12px}
   .po-os{padding:72px 20px 24px}
   html body .po .po-h2{text-align:left;margin:0 0 48px;font-size:min(10vw,40px)}
   .po-row,.po-flip{grid-template-columns:1fr;gap:24px;margin-bottom:64px}
@@ -190,9 +191,9 @@ html body .po-wheel.rw{height:auto;overflow:visible;display:block;padding:clamp(
 .rw-ring{--R:330px;--t:64px;--seat:90deg;--step:calc(360deg / var(--n));grid-column:2;position:relative;width:calc(var(--R) * 2 + var(--t) * 1.4143);aspect-ratio:1;overflow:clip}
 html body .rw-rot{position:absolute;inset:0;margin:0!important;padding:0!important;list-style:none!important;transition:transform 1.1s cubic-bezier(.65,0,.35,1)}
 html body .rw-rot li{position:absolute;left:50%;top:50%;width:var(--t);height:var(--t);margin:calc(var(--t) / -2) 0 0 calc(var(--t) / -2)!important;padding:0!important;
-  transform:rotate(calc(var(--seat) - var(--k) * var(--step))) translateY(calc(var(--R) * -1)) rotate(calc(var(--seat) * -1)) rotate(calc(var(--k) * var(--step) - var(--rot,0deg)));transition:opacity 1.1s ease,transform 1.1s cubic-bezier(.65,0,.35,1)}
-/* Dec 21 (Yaniv: "this needs to have the same motion as Rogo"): each tile turns back by the ring's own angle, so the
-   logos stay upright while the ring carries them round. --rot is the ring's angle, set by the script. */
+  transform:rotate(calc(var(--seat) - var(--k) * var(--step))) translateY(calc(var(--R) * -1)) rotate(calc(var(--seat) * -1));transition:opacity 1.1s ease}
+/* Dec 21 (Yaniv: "this needs to have the same motion as Rogo", "rotates every 3 seconds"): as on rogo.com the tiles
+   are fixed to the ring and lean with it, and the ring keeps turning while the pointer is over it. */
 html body .rw-rot li::before,html body .rw-rot li::marker{content:none!important}
 .rw-rot img{display:block;width:100%;height:100%;border-radius:4px;object-fit:cover}
 .rw-plus{display:grid;place-items:center;width:100%;height:100%;padding:0;border:1.5px dashed rgba(14,26,47,.38);border-radius:4px;background:#fff;cursor:pointer}

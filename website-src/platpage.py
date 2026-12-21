@@ -83,11 +83,23 @@ WHEEL_BUSINESS = ["Gusto", "Stripe", "Chase", "Intuit QuickBooks", "Ramp", "Xero
 def icon(slug):
     return f"/img/integrations/icons/{slug}.webp"
 
+# Dec 21 (Yaniv: "color coordinated is kind of nice, maybe let's do that too"): on the wheel each logo is a white glyph
+# (img/integrations/glyphs, cut from the app icon) on a tile whose color flows around the ring through Arrow's blues,
+# from navy to Arrow blue to sky, then slate, periwinkle and indigo, and back to navy.
+WHEEL_STOPS = ["#1B2E52", "#2F5FD0", "#4C8FE0", "#4A9CC4", "#5C7FA8", "#6B7196", "#7478C8", "#5149B0", "#2D3F8F", "#1B2E52"]
+
+def wheel_color(k, n):
+    t = (k / max(n - 1, 1)) * (len(WHEEL_STOPS) - 1)
+    i = min(int(t), len(WHEEL_STOPS) - 2)
+    f = t - i
+    c0, c1 = (tuple(int(c[j:j + 2], 16) for j in (1, 3, 5)) for c in (WHEEL_STOPS[i], WHEEL_STOPS[i + 1]))
+    return "#" + "".join(f"{round(a + (b - a) * f):02X}" for a, b in zip(c0, c1))
+
 def wheel(dialog=True):
     """Dec 21 (Yaniv: "want it to look exactly like Rogo just different order"): Rogo's integration wheel, measured on
     rogo.com/platform. Square app-icon tiles sit evenly around a ring with the heading inside it. The tile at the seat
     (three o'clock on desktop, six o'clock below 1024px) stands upright and every other tile leans with the ring. Every
-    2.6 seconds the ring steps one tile clockwise, and the name of the tile reaching the seat is written in beside it a
+    3 seconds the ring steps one tile clockwise, and the name of the tile reaching the seat is written in beside it a
     letter at a time. The tile that just passed the seat drops to faint and brightens again on its way round, so the
     ring fades out below the seat. Order (the investor deck's slide): the + at the seat, the clinical connections
     counterclockwise from it across the top, the business tools clockwise from it into the fade."""
@@ -99,11 +111,11 @@ def wheel(dialog=True):
         if nm == "+":
             return (f'<li style="--k:{k}" data-n="Request an integration"><button class="rw-plus" type="button" data-ib-open '
                     f'aria-haspopup="dialog" aria-label="Request an integration"><b></b></button></li>')
-        return (f'<li style="--k:{k}" data-n="{E(nm)}"><img src="{icon(by[nm])}" alt="{E(nm)}" width="64" height="64" '
-                f'loading="lazy" decoding="async"></li>')
+        return (f'<li style="--k:{k}" data-n="{E(nm)}"><img src="/img/integrations/glyphs/{by[nm]}.webp" alt="{E(nm)}" width="64" height="64" '
+                f'style="background-color:{wheel_color(k - 1, n - 1)}" loading="lazy" decoding="async"></li>')
     tiles = "".join(li(k, nm) for k, nm in enumerate(order))
     return (f'<section class="po-wheel rw" aria-labelledby="po-wh"><div class="rw-g"><div class="rw-ring" style="--n:{n}">'
-            f'<ul class="rw-rot" aria-label="Tools Arrow connects to or plans to connect to">{tiles}</ul>'
+            f'<ul class="rw-rot" aria-label="Tools Arrow connects to">{tiles}</ul>'
             f'<div class="po-wc rw-c"><h2 id="po-wh">Arrow connects to the tools your practice already uses</h2>'
             f'<p class="rw-note">The integrations page lists every tool Arrow connects to.</p>'
             f'{go("View integrations", "/integrations")}</div></div>'
@@ -115,11 +127,11 @@ def wheel(dialog=True):
             'function op(p){return p<=1?1:1-(p-1)*(0.95/(n-2))}'
             'function name(){var e=li[((t%n)+n)%n],s=e.getAttribute("data-n");lab.textContent="";'
             's.split("").forEach(function(c,i){var x=document.createElement("span");x.textContent=c;x.style.animationDelay=(i*35)+"ms";lab.appendChild(x)})}'
-            'function draw(){rot.style.transform="rotate("+(t*step)+"deg)";rot.style.setProperty("--rot",(t*step)+"deg");li.forEach(function(e,k){e.style.opacity=op(((k-t)%n+n)%n)});name()}'
-            'w.addEventListener("pointerenter",function(){hold=true});w.addEventListener("pointerleave",function(){hold=false});'
+            'function draw(){rot.style.transform="rotate("+(t*step)+"deg)";li.forEach(function(e,k){e.style.opacity=op(((k-t)%n+n)%n)});name()}'
+            ''
             'w.addEventListener("focusin",function(){hold=true});w.addEventListener("focusout",function(){hold=false});'
             'if("IntersectionObserver"in window)new IntersectionObserver(function(x){vis=x[0].isIntersecting}).observe(w);else vis=true;'
-            'draw();setInterval(function(){if(vis&&!hold&&!still.matches&&!document.hidden){t++;draw()}},2600)})();</script></section>'
+            'draw();setInterval(function(){if(vis&&!hold&&!still.matches&&!document.hidden){t++;draw()}},3000)})();</script></section>'
             + (askus.dialog() if dialog else ""))
 
 def closer_inner(dialog=True):
