@@ -12,7 +12,7 @@ PATH = "/partners"
 MAIL = "team@runonarrow.com"
 
 # Proposed terms. Every number here is a draft for Yaniv to confirm.
-RATE = 25          # percent of the practice's monthly Arrow software subscription
+RATE = 20          # percent of the practice's monthly Arrow software subscription
 BONUS = 500        # one-time, per practice, after its first 60 days live
 SEAT_PRICE = 249   # per clinician per month, as quoted to billing partners in December
 
