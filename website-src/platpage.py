@@ -72,6 +72,10 @@ WHEEL = [("Zocdoc", "zocdoc"), ("OpenEvidence", "openevidence"),
          ("Brex", "brex"), ("Microsoft", "microsoft"),
          ("American Express", "american-express"), ("ADP", "adp"),
          ("Rippling", "rippling"), ("Paychex", "paychex")]
+WHEEL_MEDICAL = ["Zocdoc", "OpenEvidence", "DoseSpot", "Fullscript", "Photon Health", "Surescripts",
+                 "Quest Diagnostics", "Labcorp", "Stedi"]
+WHEEL_BUSINESS = ["Gusto", "Stripe", "Chase", "Intuit QuickBooks", "Ramp", "Xero", "Google", "Brex", "Microsoft",
+                  "American Express", "ADP", "Rippling", "Paychex"]
 # Dec 20 (Yaniv: "use the same exact integration wheel aesthetic as rogo"): square tiles that turn with the ring, a soft
 # fade on the lower right, and the name of the tile passing three o'clock written beside it. Each tile is the partner's
 # app icon, fetched once from Brandfetch (Yaniv approved the credits) and kept in /img/integrations/icons as 128px WebP,
@@ -86,9 +90,17 @@ def wheel(dialog=True):
     # Dec 19, Yaniv: "i like that plus in the wheel" (the dashed + tile from the /integrations Ask us banner). One more
     # place on the ring is a dashed + tile that opens the Request an integration form (askus.py).
     n += 1
-    plus = (f'<li style="--a:{(n - 1) * 360 / n:.2f}deg"><button class="po-plus" type="button" data-ib-open aria-haspopup="dialog" '
+    # Dec 21, Yaniv ("make it same order on our website", the investor deck's integrations slide): the + sits at three
+    # o'clock, the clinical connections run counterclockwise from it across the top, and the business tools run
+    # clockwise from it into the fade at the bottom. Spacing stays even (360/n degrees).
+    step, by = 360 / n, dict(WHEEL)
+    angle = {nm: 90 - (i + 1) * step for i, nm in enumerate(WHEEL_MEDICAL)}
+    angle.update({nm: 90 + (i + 1) * step for i, nm in enumerate(WHEEL_BUSINESS)})
+    assert sorted(angle) == sorted(by), "WHEEL_MEDICAL + WHEEL_BUSINESS must list every WHEEL entry once"
+    plus = (f'<li style="--a:90.00deg"><button class="po-plus" type="button" data-ib-open aria-haspopup="dialog" '
             f'aria-label="Request an integration"><b></b></button></li>')
-    tiles = "".join(f'<li style="--a:{i * 360 / n:.2f}deg" data-n="{E(nm)}"><span>{tile(nm, dom)}</span></li>' for i, (nm, dom) in enumerate(WHEEL)) + plus
+    tiles = "".join(f'<li style="--a:{angle[nm] % 360:.2f}deg" data-n="{E(nm)}"><span>{tile(nm, by[nm])}</span></li>'
+                    for nm in WHEEL_MEDICAL + WHEEL_BUSINESS) + plus
     return (f'<section class="po-wheel" aria-labelledby="po-wh"><div class="po-rw"><ul class="po-ring" aria-label="Tools Arrow connects to or plans to connect to">{tiles}</ul></div><p class="po-lab" aria-hidden="true"></p>'
             f'<div class="po-wc"><h2 id="po-wh">Arrow connects to the tools your practice already uses</h2>'
             f'<p>Some of these connections are live, some are in testing and others are planned. The integrations page shows where each one stands.</p>'
