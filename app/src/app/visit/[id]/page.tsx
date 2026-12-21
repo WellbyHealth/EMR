@@ -397,7 +397,7 @@ export default function Visit({ params }: { params: Promise<{ id: string }> }) {
           <div><dt>Allergies</dt><dd className={p.allergies.length ? "alert" : undefined}>{p.allergies.length ? p.allergies.join(", ") : "None known"}</dd></div>
           <CodeStatusFact p={p} />
           <div className="wide"><dt>{p.membership ? "Plan" : "Insurance"}</dt><dd>{p.membership ?? p.payer}</dd></div>
-          <div><dt>{new Date(appt.start).toDateString() === new Date().toDateString() ? "Today's visit" : date(appt.start, { weekday: "short", month: "short", day: "numeric" })}</dt><dd>{appt.type}<span className="pt-sub">{time(appt.start)} to {time(end)}{appt.room ? ` · ${appt.room}` : ""}</span></dd></div>
+          <div><dt>{new Date(appt.start).toDateString() === new Date().toDateString() ? "Today's visit" : date(appt.start, { weekday: "short", month: "short", day: "numeric" })}</dt><dd>{appt.type}<span className="pt-sub">{time(appt.start)} to {time(end)}{appt.room && <> · <span className="nowrap">{appt.room}</span></>}</span></dd></div>
           <div className="wide"><dt>Clinician</dt><dd>{prov.name}<span className="pt-sub">{data.kind === "insurance" ? "Est. " : ""}{money(vt.price)}</span></dd></div>
           <div><dt>Balance</dt><dd>{money(p.balance, true)}</dd></div>
         </dl>

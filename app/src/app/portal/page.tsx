@@ -314,7 +314,7 @@ function Pay({ patient, stripe }: { patient: Patient; stripe: StripeStatus | nul
   useEffect(() => { setAmount(patient.balance ? patient.balance.toFixed(2) : ""); setCard(false); setErr(""); }, [patient.id, patient.balance]);
   const amt = Number(amount);
   const valid = Number.isFinite(amt) && amt >= 0.5 && amt <= 10000;
-  const history = data.payments.filter((x) => x.patientId === patient.id).slice(0, 8);
+  const history = data.payments.filter((x) => x.patientId === patient.id && x.method !== "Insurance (ERA)").slice(0, 8);
 
   async function pay() {
     if (!valid) return;

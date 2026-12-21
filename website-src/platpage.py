@@ -11,11 +11,13 @@ ARW = ('<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path
 def go(label, href, cls=""):
     return f'<a class="po-go {cls}" href="{href}">{E(label)}<i>{ARW}</i></a>'
 
-def shot(name, alt, x=0.0, y=0.0, z=1.8, l=12):
-    """A crop of a real Arrow screen, peeking in from the card's lower right like Rogo's product vignettes."""
+def shot(name, alt, x=0.0, y=0.0, z=1.8, l=12, phone=None):
+    """A crop of a real Arrow screen, peeking in from the card's lower right like Rogo's product vignettes. phone is the (x, z, left) used at phone width,
+    where the crop is larger and starts past the app's sidebar so its text can be read."""
+    px, pz, pl = phone or (x, z, l)
     return (f'<img class="po-crop" src="/img/app/{name}-web-1600.webp?v={SHOTS_V}" srcset="/img/app/{name}-web-960.webp?v={SHOTS_V} 960w, '
             f'/img/app/{name}-web-1600.webp?v={SHOTS_V} 1600w, /img/app/{name}-web-2400.webp?v={SHOTS_V} 2400w" '
-            f'sizes="(max-width: 739px) 180vw, 1100px" width="1600" height="1012" style="--x:{x};--y:{y};--z:{z};--l:{l}%" alt="Arrow: {E(alt)}" loading="lazy" decoding="async">')
+            f'sizes="(max-width: 739px) 180vw, 1100px" width="1600" height="1012" style="--x:{x};--y:{y};--z:{z};--l:{l}%;--px:{px};--pz:{pz};--pl:{pl}%" alt="Arrow: {E(alt)}" loading="lazy" decoding="async">')
 
 # Dec 20 (Yaniv: "this should be the phone"): the AI receptionist row shows Anna on a call on an iPhone, captured from
 # the live call player on /platform/ai-receptionist, instead of a crop of the inbox.
@@ -34,13 +36,13 @@ ROWS = [
     ("AI receptionist", "Anna answers your practice line day and night, books and moves visits on the live schedule and sends urgent calls to your team.",
      "/platform/ai-receptionist", lambda: phone()),
     ("Prescribing and dispensing", "Prescriptions, supplement protocols and product orders go out from the chart, and the patient checks out in the same visit.",
-     "/platform/dispensing", lambda: shot("pharmacy", "the pharmacy screen, with prescriptions and dispensing orders", .05, .09, 1.8)),
+     "/platform/dispensing", lambda: shot("pharmacy", "the pharmacy screen, with prescriptions and dispensing orders", .05, .09, 1.8, phone=(.179, 2.8, 9))),
     ("Patient payments", "Copays at check-in, cards on file, payment links and memberships are all posted to the visit they belong to.",
      "/platform/payments", lambda: shot("lpay", "the patient payment page, with the balance due and the payment history", .325, .02, 2.4, 10)),
     ("Finance", "Vendor bills, approvals, purchasing and inventory sit next to your revenue, so you can see what the practice earns and spends in one place.",
-     "/platform/finance", lambda: shot("finance", "the finance screen, with cash on hand, the next payroll and bank accounts", .05, .09, 1.8)),
+     "/platform/finance", lambda: shot("finance", "the finance screen, with cash on hand, the next payroll and bank accounts", .05, .09, 1.8, phone=(.179, 2.8, 9))),
     ("Ask Anna", "Ask a question about a patient, the schedule or the money in plain words, and Anna answers from your practice's own records.",
-     "/platform/ai-assistant", lambda: shot("ask", "Ask Anna answering which claims were denied and how to fix them", .595, 0, 2.0, 9)),
+     "/platform/ai-assistant", lambda: shot("ask", "Ask Anna answering which claims were denied and how to fix them", .595, 0, 2.0, 9, phone=(.66, 2.5, 9))),
 ]
 
 SEC = [
@@ -125,7 +127,7 @@ def wheel(dialog=True):
 
 def closer_inner(dialog=True):
     """The integrations wheel and the big "Run your practice on Arrow" link that end /platform."""
-    return (wheel(dialog) + f'<section class="po-end"><a href="/demo" class="po-endl"><span>Run your practice</span><i aria-hidden="true">{ARW}</i><span>on Arrow</span></a></section>'
+    return (wheel(dialog) + f'<section class="po-end"><a href="/demo" class="po-endl"><span>Run your <br class="po-br">practice</span><i aria-hidden="true">{ARW}</i><span>on Arrow</span></a></section>'
             '<script>(function(){var e=document.querySelector(".po-end");if(!e)return;if(!("IntersectionObserver"in window)){e.classList.add("in");return}var o=new IntersectionObserver(function(x){x.forEach(function(i){if(i.isIntersecting){e.classList.add("in");o.disconnect()}})},{threshold:.6});o.observe(e)})();</script>')
 
 # Dec 20 (Yaniv: "put this before every q&a on all pages"): every other page with a questions section gets the same

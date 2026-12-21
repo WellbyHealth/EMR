@@ -93,12 +93,20 @@ const alertBox = (form, text) => { let p = form.querySelector('.form-err'); if (
     i.addEventListener('keydown', e => { if (e.key === 'Enter') { const a = all.find(x => !x.hidden); if (a) { e.preventDefault(); location.href = a.href; } } });
   });
   document.addEventListener('click', closeAll);
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeAll(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeAll(); if (hdr && hdr.classList.contains('mopen')) { closeMenu(); burger.focus(); } } });
   const burger = document.querySelector('.burger');
   // on small screens each mega menu sits inline under its button; on desktop it floats from the header
   const mq = matchMedia('(max-width:739px)');
   const place = () => btns.forEach(b => { const m = document.getElementById(b.dataset.mega); if (mq.matches) b.after(m); else hdr.appendChild(m); });
   const closeMenu = () => { hdr.classList.remove('mopen'); document.body.classList.remove('menu-open'); if (burger) burger.setAttribute('aria-expanded', 'false'); closeAll(); };
+  // phones: Log in and Book a demo sit at the end of the open menu, and a tap on the dimmed page closes it
+  const nav = hdr && hdr.querySelector('.nav'), cta = hdr && hdr.querySelector('.hdr-cta');
+  if (nav && cta) {
+    const end = document.createElement('div'); end.className = 'nav-end';
+    cta.querySelectorAll('a').forEach(a => end.appendChild(a.cloneNode(true)));
+    nav.appendChild(end);
+    hdr.addEventListener('click', e => { if (e.target === hdr && hdr.classList.contains('mopen')) closeMenu(); });
+  }
   if (hdr) { place(); mq.addEventListener('change', () => { place(); closeMenu(); }); }
   if (burger) burger.addEventListener('click', e => {
     e.stopPropagation();
