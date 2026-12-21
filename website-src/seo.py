@@ -50,7 +50,7 @@ POST_FAQ = {
          "Where the note ends up, how well it handles your specialty, what clinician review looks like, how consent is captured, how long audio and transcripts are kept and whether they train models, whether codes flow to billing, and the total price."),
         ("Do patients have to consent to an AI scribe?",
          "Practices should get consent before recording, and some states require every person in the room to agree. Document consent each time and confirm your state's rules with counsel."),
-        ("How should a practice trial an AI scribe?",
+        ("How should a practice pilot an AI scribe?",
          "Run it with two or three clinicians with different visit types for at least two weeks, and measure time from visit end to signed note, after-hours charting, edits per note and whether consent was captured every time."),
     ],
     "reduce-claim-denials-checklist": [
@@ -113,7 +113,7 @@ POST_FAQ = {
         ("How can a small practice manage prior authorizations?",
          "Keep a list of what each top payer requires authorization for, catch requests when the order is placed, build each request from the chart, track every request in one queue with expiration dates, and give the queue one owner."),
         ("What does the CMS prior authorization rule require?",
-         "The CMS Interoperability and Prior Authorization Final Rule (CMS-0057-F) requires Medicare Advantage, Medicaid, CHIP and federal exchange plans to generally decide urgent requests within 72 hours and standard requests within seven calendar days starting in 2026, and to give a specific denial reason."),
+         "The CMS Interoperability and Prior Authorization Final Rule (CMS-0057-F) requires Medicare Advantage, Medicaid, CHIP and federal exchange plans to generally decide urgent requests within 72 hours and standard requests within seven calendar days, and to give a specific denial reason. The decision deadlines took effect in January 2026."),
         ("What should I do when a prior authorization is denied?",
          "Read the reason, request a peer-to-peer review for clinical decisions, resubmit with missing documentation or appeal within the payer's deadline, and tell the patient their options."),
     ],
