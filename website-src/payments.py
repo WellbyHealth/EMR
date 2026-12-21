@@ -17,7 +17,6 @@ import cards
 
 ARROW = '<svg class="ar" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 4l4 4-4 4"/></svg>'
 CHK = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg>'
-STRIPE = '<img class="pw-stripe" src="/assets/powered-by-stripe.svg" width="150" height="34" alt="Powered by Stripe">'
 
 # (title, what it does, icon, status) status: app = in the app today, soon = coming soon
 FEATURES = [
@@ -79,9 +78,8 @@ def page_body(screen, land, ctaband):
 <p class="sx-eye"><a href="/platform">Platform</a><span>/</span><a href="/platform/rcm">Revenue cycle</a><span>/</span>Patient payments</p>
 <h1 class="sx-h1">Modern patient payments, built into the chart.</h1>
 <p class="sx-sub">Collect copays at check-in, keep cards on file, send payment links and run memberships. Every payment posts to the visit it pays for.</p>
-<p class="pw-by">{STRIPE}</p>
 <p class="sx-btns"><a class="lbtn" href="/demo">Book a demo{ARROW}</a><a class="sx-ghost" href="#features">See what's included</a></p></div>
-<div class="sx-stage sx-photo pw-stage">{land("meadow", eager=True)}{screen("chart", "(max-width: 900px) 94vw, 1100px", "win")}{checkin_card()}</div>
+<div class="sx-stage sx-photo pw-stage">{land("meadow", eager=True)}{screen("members", "(max-width: 900px) 94vw, 1100px", "win")}{checkin_card()}</div>
 </section>
 {tap.section()}
 <section class="sx-sec pw-sec pl-sec" aria-labelledby="pl-h"><div class="pl-copy"><p class="sx-eye">Patient links</p>
@@ -94,7 +92,7 @@ def page_body(screen, land, ctaband):
 <section class="sx-sec pw-sec" id="features"><div class="sx-head"><h2>Everything you need to get paid by patients.</h2><p>Items marked in the app work in Arrow today with sample data. Items marked coming soon aren't available yet.</p></div>
 <div class="pw-grid">{feats}</div></section>
 <section class="sx-sec pw-sec"><div class="pw-trust"><div><h2>Payments run on Stripe</h2>
-<p>Arrow runs payments on Stripe, the same infrastructure behind many of the world's largest online businesses. Arrow's own subscription billing already runs live on Stripe.</p>{STRIPE}{cards.row("Accepts every major card", "paycards-dark")}</div>
+<p>Arrow runs payments on Stripe, the same infrastructure behind many of the world's largest online businesses. Arrow's own subscription billing already runs live on Stripe.</p>{cards.row("Accepts every major card", "paycards-dark")}</div>
 <ul>{trust}</ul></div></section>
 <section class="sx-sec sx-faq"><h2>Patient payment questions</h2><div class="faq">{faq}</div></section>
 {ctaband("Collect copays and balances without a second system.", art="platform")}'''
