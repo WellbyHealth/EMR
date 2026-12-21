@@ -172,6 +172,27 @@ def duo(name, kind, sizes, alt, eager=False, phone=False):
     return (f'<picture>{dark}<img src="/img/app/{name}-{fk}-{ws[0]}.webp?v={SHOTS_V}" srcset="{src(name)}" sizes="{sizes}" '
             f'width="{w}" height="{h}" alt="Arrow{dev}: {E(alt)}" {load} decoding="async"></picture>')
 
+_HL = None
+def hl_ring(name):
+    """Dec 21 (Yaniv: "maybe make it a fine blue line that has a light go around it", "that suits our color schema"):
+    the feature each _hl screen is about gets a thin blue outline with a soft light that travels around it. The capture
+    itself is clean; the outline sits on top, placed from the rectangle capture_app.cjs saved in hl_rects.json
+    (fractions of the 1272x804 capture). A box that runs past the bottom of the screen stays open at the bottom."""
+    global _HL
+    if _HL is None:
+        import json
+        f = os.path.join(os.path.dirname(os.path.abspath(__file__)), "hl_rects.json")
+        _HL = json.load(open(f)) if os.path.exists(f) else {}
+    r = _HL.get(name.split("--")[0])
+    if not r:
+        return ""
+    x, y, w, h = r["x"], r["y"], r["w"], r["h"]
+    open_b = y + h > 0.985
+    if open_b:
+        h = 1.04 - y
+    return (f'<span class="hl-ring{" hl-open" if open_b else ""}" aria-hidden="true" '
+            f'style="left:{x*100:.2f}%;top:{y*100:.2f}%;width:{w*100:.2f}%;height:{h*100:.2f}%"></span>')
+
 def desk(name, sizes="(max-width: 900px) 92vw, 760px", alt=None, eager=False, cls=""):
     """Dec 12 (Yaniv: "avoid macbooks mostly for now when just sharing screenshots, and use desktop instead"): the Arrow
     desktop screen in a plain light app window, no Apple device around it. The window is the screen capture itself
@@ -199,4 +220,6 @@ def desk(name, sizes="(max-width: 900px) 92vw, 760px", alt=None, eager=False, cl
     load = 'fetchpriority="high"' if eager else 'loading="lazy"'
     return (f'<div class="dsk{" dsk-dk" if dark else ""} {cls}"><span class="dsk-bar" aria-hidden="true"><i></i><i></i><i></i></span>'
             f'<picture>{s}<img src="/img/app/{name}-web-1600.webp?v={SHOTS_V}" srcset="{src(name, "web")}" sizes="{sizes}" '
-            f'width="{w}" height="{h}" alt="Arrow: {E(alt)}" {load} decoding="async"></picture></div>')
+            f'width="{w}" height="{h}" alt="Arrow: {E(alt)}" {load} decoding="async"></picture>'
+            + (f'<span class="hl-fit{" hl-nomob" if has_shot(name, "mob") else ""}">{ring}</span>' if (ring := hl_ring(base)) else "")
+            + '</div>')

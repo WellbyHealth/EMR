@@ -103,14 +103,11 @@ const highlight = (p, h) => p.evaluate(h => {
   else if (h.board) { e = [...document.querySelectorAll('main *')].find(x => x.children.length < 3 && x.textContent.trim().startsWith(h.board)); while (e && e.getBoundingClientRect().width < 900) e = e.parentElement; }
   else if (h.at) { e = document.elementFromPoint(h.at[0], h.at[1]); while (e && e.parentElement && e.parentElement.getBoundingClientRect().width < 420) e = e.parentElement; }
   if (!e) return false;
-  // Dec 21 (Yaniv: "the ring around each of the features on the home page", with the Buy Me a Coffee rainbow border):
-  // a rainbow ring drawn as an overlay, since an outline can't take a gradient.
-  const r = e.getBoundingClientRect(), off = h.inset || r.right > innerWidth - 8 ? -12 : 6, bw = 5, ring = document.createElement('div');
-  Object.assign(ring.style, { position: 'fixed', left: (r.left - off - bw) + 'px', top: (r.top - off - bw) + 'px', width: (r.width + 2 * (off + bw)) + 'px', height: (r.height + 2 * (off + bw)) + 'px',
-    boxSizing: 'border-box', border: bw + 'px solid transparent', borderRadius: (12 + Math.max(off, 0) + bw) + 'px', pointerEvents: 'none', zIndex: 2147483647,
-    background: 'linear-gradient(90deg,#ff0000,#ff7f00,#ffff00,#00ff00,#0000ff,#4b0082,#8f00ff) border-box',
-    webkitMask: 'linear-gradient(#000 0 0) padding-box, linear-gradient(#000 0 0)', webkitMaskComposite: 'xor', mask: 'linear-gradient(#000 0 0) padding-box exclude, linear-gradient(#000 0 0)' });
-  document.body.appendChild(ring);
+  // Dec 21 (Yaniv: "make it a fine blue line that has a light go around it"): nothing is drawn into the capture. The
+  // highlighted box is written to hl.json as fractions of the screen, and the website draws the line and its moving
+  // light over the picture (devices.hl_ring), so the light can travel and the line stays crisp at any size.
+  const r = e.getBoundingClientRect(), off = h.inset || r.right > innerWidth - 8 ? -12 : 6;
+  window.__hl = { x: (r.left - off) / innerWidth, y: (r.top - off) / innerHeight, w: (r.width + 2 * off) / innerWidth, h: (r.height + 2 * off) / innerHeight };
   return true;
 }, typeof h === 'string' ? h : !h.text ? h : { text: [h.text.source, h.text.flags] });
 // Capture mode: the site says Arrow is live, so hide the prototype's demo labels (the Demo pill, "Demo AI" tags, the sample-data footer).
@@ -142,6 +139,7 @@ const only = process.argv[2] && process.argv[2] !== 'all' ? process.argv[2].spli
       const spec = name==='surgery' || path.includes('specialty=') ? '' : (path.includes('?')?'&':'?')+'specialty='+(SPEC||'surgery-center');  // Dec 18 (Yaniv: retake every screenshot): unnamed site shots come from the Riverbend ortho ASC demo
       try { await p.goto(B+path+spec,{waitUntil:'networkidle'}); await p.waitForTimeout(800); if (act) await act(p); await hideDemo(p);
         const hl = process.env.HL && HL[name]; if (hl && !(await highlight(p, hl))) console.log('no highlight', name);
+        if (hl) { const f = `${OUT}/hl.json`, all = require('fs').existsSync(f) ? JSON.parse(require('fs').readFileSync(f)) : {}; all[name + '_hl'] = await p.evaluate(() => window.__hl); require('fs').writeFileSync(f, JSON.stringify(all, null, 1)); }
         await p.screenshot({path:`${OUT}/${name}${hl?'_hl':''}${SPEC?'--'+SPEC:''}${DARK?'~dark':''}-${k}.png`}); } catch(e){ console.log('err',name,k,e.message.slice(0,120)); }
     }
     await ctx.close();

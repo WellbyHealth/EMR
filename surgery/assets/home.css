@@ -542,3 +542,4 @@ body.home.over-hero .hdr:not(.scrolled):not(.mopen)::after{display:none}
 .ftb-win{height:auto;border-radius:10px;overflow:hidden;box-shadow:0 18px 40px -18px rgba(14,26,47,.35)}
 .ftb-win img{height:auto;object-fit:contain}
 }
+.ftb-win{position:relative}
