@@ -11,7 +11,7 @@ from html import escape as E
 # capture viewport and the widths written to /img/app/<name>-<kind>-<w>.webp
 # composited image size and the widths written to /img/app/<name>-<kind>-<w>.webp
 # Bump when the app screens are recaptured: images are cached for a week, so new captures need new URLs.
-SHOTS_V = "20261220a"
+SHOTS_V = "20261221b"
 KIND = {"d": (3664, 2245, (1600, 960)), "t": (2936, 2249, (1200, 720)), "m": (1318, 2717, (900, 600, 390)),
         "i": (4718, 3976, (1400, 900)), "s": (5357, 4115, (1400, 900)),
         "web": (3024, 1912, (2400, 1600, 960)), "mob": (1206, 2436, (900, 600, 390)),
@@ -174,10 +174,11 @@ def duo(name, kind, sizes, alt, eager=False, phone=False):
 
 _HL = None
 def hl_ring(name):
-    """Dec 21 (Yaniv: "maybe make it a fine blue line that has a light go around it", "that suits our color schema"):
-    the feature each _hl screen is about gets a thin blue outline with a soft light that travels around it. The capture
-    itself is clean; the outline sits on top, placed from the rectangle capture_app.cjs saved in hl_rects.json
-    (fractions of the 1272x804 capture). A box that runs past the bottom of the screen stays open at the bottom."""
+    """Dec 21 (Yaniv: "maybe make it a fine blue line that has a light go around it"; then "should only be one element,
+    and should feel embedded into the site / picture not put on top"): the blue line is the card's own border, drawn by
+    the app in the capture (capture_app.cjs). This adds only the light that runs along that border: a band placed on
+    the card's exact edge with the card's own corner radius, from hl_rects.json (fractions of the 1272px capture).
+    A card that runs past the bottom of the screen stays open at the bottom."""
     global _HL
     if _HL is None:
         import json
@@ -191,7 +192,7 @@ def hl_ring(name):
     if open_b:
         h = 1.04 - y
     return (f'<span class="hl-ring{" hl-open" if open_b else ""}" aria-hidden="true" '
-            f'style="left:{x*100:.2f}%;top:{y*100:.2f}%;width:{w*100:.2f}%;height:{h*100:.2f}%"></span>')
+            f'style="left:{x*100:.3f}%;top:{y*100:.3f}%;width:{w*100:.3f}%;height:{h*100:.3f}%;--hl-r:{r.get("r", 0)*100:.3f}cqw"></span>')
 
 def desk(name, sizes="(max-width: 900px) 92vw, 760px", alt=None, eager=False, cls=""):
     """Dec 12 (Yaniv: "avoid macbooks mostly for now when just sharing screenshots, and use desktop instead"): the Arrow

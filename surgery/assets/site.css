@@ -5884,17 +5884,14 @@ html body .hdr.mopen .nv-sol .nv-9:not(.nv-r){grid-template-columns:1fr!importan
 .rr-foot svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linejoin:round}
 @media(max-width:900px){.rr-panel{grid-template-columns:1fr;gap:40px;padding:40px 20px 48px;border-radius:20px}.rr-wf{margin-top:0}.rr-link{display:none}.rr-chat{padding:24px 20px}.rr-b{font-size:16px}.rr-list{padding:4px 18px}.rr-list li{font-size:16px}}
 @property --hl-a{syntax:"<angle>";inherits:false;initial-value:0deg}
-.hl-fit{position:absolute;left:0;top:0;width:100%;aspect-ratio:2400/1517;pointer-events:none;z-index:1}
+.hl-fit{position:absolute;left:0;top:0;width:100%;aspect-ratio:2400/1517;pointer-events:none;z-index:1;container-type:inline-size}
 .dsk>.hl-fit{top:auto;bottom:0}
-.hl-ring{position:absolute;box-sizing:border-box;border-radius:10px;border:1.5px solid rgba(47,95,208,.7);
-box-shadow:0 0 0 4px rgba(47,95,208,.10),0 0 18px rgba(47,95,208,.18)}
-.hl-ring::after{content:"";position:absolute;inset:-3px;border-radius:12px;padding:3px;
-background:conic-gradient(from var(--hl-a),transparent 0deg,transparent 285deg,rgba(79,139,255,.85) 335deg,#fff 354deg,transparent 360deg);
+.hl-ring{position:absolute;box-sizing:border-box}
+.hl-ring::after{content:"";position:absolute;--hl-w:max(1.5px,.16cqw);inset:calc(var(--hl-w) * -.5);border-radius:calc(var(--hl-r) + var(--hl-w) * .5);padding:var(--hl-w);
+background:conic-gradient(from var(--hl-a),transparent 0deg,transparent 300deg,rgba(140,180,255,.7) 336deg,#fff 356deg,transparent 360deg);
 -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;
-mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);
-filter:drop-shadow(0 0 3px rgba(79,139,255,1)) drop-shadow(0 0 8px rgba(79,139,255,.6));animation:hl-spin 4.5s linear infinite}
-.hl-open{border-bottom:0;border-bottom-left-radius:0;border-bottom-right-radius:0}
+mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);animation:hl-spin 5s linear infinite}
 .hl-open::after{border-bottom-left-radius:0;border-bottom-right-radius:0}
 @keyframes hl-spin{to{--hl-a:360deg}}
-@media (prefers-reduced-motion:reduce){.hl-ring::after{animation:none;opacity:0}}
+@media (prefers-reduced-motion:reduce){.hl-ring{display:none}}
 @media (max-width:600px){.hl-nomob{display:none}}

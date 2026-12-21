@@ -392,9 +392,12 @@ export default function Visit({ params }: { params: Promise<{ id: string }> }) {
       <header className="card ws-head">
         <div className="ws-top">
           <div className="ws-title">
-            <h1>{appt.type}{reason ? <span className="muted">: {reason}</span> : null}</h1>
+            {/* Dec 21 (Yaniv: "the name of the patient should be top left, not the full description"): the patient comes
+                first; the visit type sits on the line under it, and the reason stays in the Today card below. */}
+            <h1 className="ws-pt"><Avatar name={p.name} patient={p} /><span>{p.name} <span className="muted ws-age">{isVet ? `${p.pet!.species}, ${p.pet!.breed}, ${p.age}y, ${p.pet!.weightLb} lb` : `${p.age}${p.sex}`}</span></span></h1>
             {/* One quiet line, like a spec sheet: when, who, where, what it bills. Only the status keeps a pill. */}
             <p className="ws-meta">
+              <span className="b">{appt.type}</span>
               <span>{date(appt.start, { weekday: "short", month: "short", day: "numeric" })}, {time(appt.start)} to {time(end)}</span>
               <span className="row" style={{ gap: 6 }}><ClinicianAvatar name={prov.name} color={prov.color} size="sm" /> {prov.name}</span>
               {appt.room && <span>{appt.room}</span>}
@@ -411,7 +414,6 @@ export default function Visit({ params }: { params: Promise<{ id: string }> }) {
         </div>
         {/* Patient strip */}
         <div className="ws-strip">
-          <span className="row ws-who"><Avatar name={p.name} patient={p} /><span><span className="b">{p.name}</span> <span className="muted small">{isVet ? `${p.pet!.species}, ${p.pet!.breed}, ${p.age}y, ${p.pet!.weightLb} lb` : `${p.age}${p.sex}`}</span></span></span>
           {/* Only what needs attention gets color: allergies and a balance owed. The rest is plain text. */}
           {p.allergies.length ? p.allergies.map((a) => <span key={a} className="pill bad"><Icon name="alert" size={13} /> {a}</span>) : <span className="small muted">No known allergies</span>}
           <DirectiveChips p={p} />

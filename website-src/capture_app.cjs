@@ -93,9 +93,12 @@ async function openThread(p, re) { const t = p.locator('.thr', { hasText: re }).
 // Dec 20 (Yaniv: "for each feature the dashboard should be highlighting what that feature is ... just create a border"):
 // with HL=1, each home tab's screen gets a ring around the part the tab is about, and is saved as <screen>_hl.
 const HL = {
-  rec: '.note-panel', overview: '.pt-head', calls: '.col.conv', thread: '.col.conv', pharmacy: '.card.pad0.tw', members: '.card.pad0.tw',
-  schedule: { text: /^\+ ?Open 10:45/ }, rcm: { board: 'Ready to submit' }, video: { at: [1080, 200], inset: 1 },
+  rec: '.note-panel', overview: '.pt-head', calls: '.col.conv', thread: '.col.conv',
+  schedule: { text: /^\+ ?Open 10:45/ },
 };
+// Dec 21 (Yaniv: "if the feature is the entire screenshot like this it doesn't make sense"): only a screen where the
+// feature is one part of it gets a highlight. Video visits, claims, prescriptions and memberships fill their whole
+// screen, so they have no entry here.
 const highlight = (p, h) => p.evaluate(h => {
   let e = null;
   if (typeof h === 'string') e = document.querySelector(h);
@@ -106,8 +109,12 @@ const highlight = (p, h) => p.evaluate(h => {
   // Dec 21 (Yaniv: "make it a fine blue line that has a light go around it"): nothing is drawn into the capture. The
   // highlighted box is written to hl.json as fractions of the screen, and the website draws the line and its moving
   // light over the picture (devices.hl_ring), so the light can travel and the line stays crisp at any size.
-  const r = e.getBoundingClientRect(), off = h.inset || r.right > innerWidth - 8 ? -12 : 6;
-  window.__hl = { x: (r.left - off) / innerWidth, y: (r.top - off) / innerHeight, w: (r.width + 2 * off) / innerWidth, h: (r.height + 2 * off) / innerHeight };
+  // Dec 21 (Yaniv: "should feel embedded into the site / picture not put on top"): the element's own edge and corner
+  // radius, so the site can draw the highlight exactly on the card's border.
+  const r = e.getBoundingClientRect(), rad = parseFloat(getComputedStyle(e).borderTopLeftRadius) || 0;
+  window.__hl = { x: r.left / innerWidth, y: r.top / innerHeight, w: r.width / innerWidth, h: r.height / innerHeight, r: rad / innerWidth };
+  // The blue line is the card's own border, drawn by the app in the capture; the site adds only the light that runs along it.
+  e.style.outline = '2px solid #3D6BD6'; e.style.outlineOffset = '-1px';
   return true;
 }, typeof h === 'string' ? h : !h.text ? h : { text: [h.text.source, h.text.flags] });
 // Capture mode: the site says Arrow is live, so hide the prototype's demo labels (the Demo pill, "Demo AI" tags, the sample-data footer).
