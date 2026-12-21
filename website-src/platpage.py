@@ -102,8 +102,8 @@ def wheel(dialog=True):
             'setInterval(tick,200);tick()})();</script></section>' + (askus.dialog() if dialog else ""))
 
 def closer_inner(dialog=True):
-    """The integrations wheel and the big "Run your practice with Arrow" link that end /platform."""
-    return (wheel(dialog) + f'<section class="po-end"><a href="/demo" class="po-endl"><span>Run your practice</span><i aria-hidden="true">{ARW}</i><span>with Arrow</span></a></section>'
+    """The integrations wheel and the big "Run your practice on Arrow" link that end /platform."""
+    return (wheel(dialog) + f'<section class="po-end"><a href="/demo" class="po-endl"><span>Run your practice</span><i aria-hidden="true">{ARW}</i><span>on Arrow</span></a></section>'
             '<script>(function(){var e=document.querySelector(".po-end");if(!e)return;if(!("IntersectionObserver"in window)){e.classList.add("in");return}var o=new IntersectionObserver(function(x){x.forEach(function(i){if(i.isIntersecting){e.classList.add("in");o.disconnect()}})},{threshold:.6});o.observe(e)})();</script>')
 
 # Dec 20 (Yaniv: "put this before every q&a on all pages"): every other page with a questions section gets the same

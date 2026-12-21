@@ -425,7 +425,7 @@ def is_landing(path):
 FAQ_AT = re.compile(r'<h2 id="frequently-asked-questions"|class="faq[" ]')
 def add_closer(path, body):
     """Dec 20 (Yaniv: "put this before every q&a on all pages"): the /platform integrations wheel and the big "Run your
-    practice with Arrow" link go right above each page's questions. Blog posts get it as a full-width band above
+    practice on Arrow" link go right above each page's questions. Blog posts get it as a full-width band above
     their FAQ heading; other pages above the section that holds the questions."""
     if path == "/platform" or "po-close" in body: return body
     m = FAQ_AT.search(body)
