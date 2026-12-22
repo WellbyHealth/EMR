@@ -86,7 +86,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
   const sections: Section[] = [
     sec({ href: "/", label: "Today", icon: "today" }, []),
     data.asc
-      ? sec({ href: "/surgery", label: "Cases", icon: "joint", badge: notesToSign || undefined }, [{ href: "/surgery", label: "Cases", icon: "joint" }, { href: "/schedule", label: "Calendar", icon: "schedule" }])
+      ? sec({ href: "/surgery", label: "Cases", icon: data.specialty === "eye-care" ? "eye" : "joint", badge: notesToSign || undefined }, [{ href: "/surgery", label: "Cases", icon: data.specialty === "eye-care" ? "eye" : "joint" }, { href: "/schedule", label: "Calendar", icon: "schedule" }])
       : sec({ href: "/schedule", label: "Schedule", icon: "schedule" }, []),
     sec({ href: "/patients", label: patientsLabel, icon: "patients" }, [
       { href: "/patients", label: patientsLabel, icon: "patients" },

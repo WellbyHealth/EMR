@@ -1,6 +1,6 @@
 import { sampleFeed } from "./bankfeed";
 import { NAMES, PET_NAMES, SPECIALTIES } from "./specialties";
-import { buildAsc } from "./asc";
+import { buildAsc, caseDx, isClinicVisit } from "./asc";
 import { buildPayouts } from "./payouts";
 import { buildIdr } from "./idr";
 import { signatureName } from "./format";
@@ -8,7 +8,7 @@ import { traineeLine } from "./cosign";
 import { addExtras } from "./extras";
 import type {
   Appointment, BankAccount, Bill, BookingSource, Campaign, Claim, ClaimStatus, DispenseOrder, Message, Patient,
-  LabOrder, LabResultLine, Payment, PracticeData, Prescription, Product, SpecialtyId, SpendTxn, Task, Thread, VisitNote,
+  LabOrder, LabResultLine, Payment, PracticeData, Prescription, Product, SpecialtyId, SpendTxn, SurgCase, Task, Thread, VisitNote,
 } from "./types";
 
 
@@ -56,6 +56,13 @@ const LAB_SEEDS: Record<SpecialtyId, LabSeed[]> = {
     { test: "Basic metabolic panel", lines: [L("Glucose", "142 mg/dL", "70-99", "H"), L("Potassium", "4.1 mmol/L", "3.5-5.1"), L("Creatinine", "0.98 mg/dL", "0.6-1.2")] },
     { test: "CBC", lines: [L("Hemoglobin", "13.6 g/dL", "12.0-16.0"), L("Platelets", "248 K/uL", "150-400")] },
     { test: "Hemoglobin A1c", lines: [] },
+  ],
+  "eye-care": [
+    { test: "Hemoglobin A1c (pre-op)", lines: [L("A1c", "7.2 %", "4.0-5.6", "H")] },
+    { test: "Basic metabolic panel", lines: [L("Glucose", "142 mg/dL", "70-99", "H"), L("Potassium", "4.1 mmol/L", "3.5-5.1"), L("Creatinine", "0.98 mg/dL", "0.6-1.2")] },
+    { test: "Pre-op ECG", lines: [L("Rhythm", "Sinus rhythm, 72 bpm", "Normal"), L("QTc", "438 ms", "<450")] },
+    { test: "PT/INR", lines: [L("INR", "1.1", "0.8-1.2")] },
+    { test: "CBC", lines: [] },
   ],
   "spine-ortho": [
     { test: "Pre-op CBC", lines: [L("Hemoglobin", "13.8 g/dL", "12.0-16.0"), L("Platelets", "242 K/uL", "150-400")] },
@@ -156,10 +163,11 @@ export function generate(specialty: SpecialtyId): PracticeData {
   // that doctor's slot (now "Harper" in the surname list) so the sample patient panel, and every screen built on it, stays the same.
   if (specialty === "primary-care") usedNames.add("Harper");
   // A surgery center sees far more people, mostly once or twice.
-  const asc = specialty === "surgery-center";
+  const eye = specialty === "eye-care";
+  const asc = specialty === "surgery-center" || eye;
   const bigPanel = asc || specialty === "spine-ortho";
   const usedFull = new Set<string>();
-  for (let i = 0; i < (asc ? 220 : bigPanel ? 140 : 36); i++) {
+  for (let i = 0; i < (eye ? 460 : asc ? 220 : bigPanel ? 140 : 36); i++) {
     const sex: "F" | "M" = cfg.id === "med-spa" ? (r() < 0.85 ? "F" : "M") : r() < 0.55 ? "F" : "M";
     let first = "", last = "", full = "";
     do {
@@ -172,12 +180,13 @@ export function generate(specialty: SpecialtyId): PracticeData {
     const sp = cfg.species ? pick(cfg.species) : undefined;
     const petName = isVet ? PET_NAMES[i % PET_NAMES.length] : "";
     const name = isVet ? `${petName} ${last}` : full;
-    const age = isVet ? int(1, 14) : cfg.id === "med-spa" ? int(26, 62) : asc ? int(24, 84) : bigPanel ? int(28, 82) : int(19, 81);
+    let age = isVet ? int(1, 14) : cfg.id === "med-spa" ? int(26, 62) : eye ? int(52, 86) : asc ? int(24, 84) : bigPanel ? int(28, 82) : int(19, 81);
     const nProb = int(1, 3);
     const problems = [...cfg.diagnoses].sort(() => r() - 0.5).slice(0, nProb);
     const status: Patient["status"] = i < 4 ? "new" : r() < 0.2 ? "lapsed" : "active";
     const lastVisitDays = status === "new" ? undefined : status === "lapsed" ? int(190, 420) : int(5, 160);
     const payer = pick(cfg.payers);
+    if (eye && /medicare|humana gold/i.test(payer) && age < 65) age += 14;
     const membership = cfg.memberships.length && r() < 0.45 ? pick(cfg.memberships) : undefined;
     const ltv = Math.round((status === "new" ? 0 : int(400, 9000)) / 10) * 10;
     patients.push({
@@ -272,7 +281,7 @@ export function generate(specialty: SpecialtyId): PracticeData {
       while (t < end) {
         const vt = pick(vts);
         const fill = d < 0 ? 0.62 : d === 0 ? 0.6 : Math.max(0.2, 0.55 - d * 0.03);
-        if (r() < fill && t + vt.minutes <= end) {
+        if (r() < (eye ? fill * 0.75 : fill) && t + vt.minutes <= end) {
           const pt = pick(patients);
           const startD = new Date(date.getTime() + t * 60000);
           let status: Appointment["status"] = "scheduled";
@@ -284,7 +293,7 @@ export function generate(specialty: SpecialtyId): PracticeData {
           }
           appointments.push({
             id: id("ap"), patientId: pt.id, providerId: prov.id, start: startD.toISOString(), minutes: vt.minutes, type: vt.name,
-            status, source: asc ? ascSource(r()) : r() < 0.45 ? "Front desk" : pick(sources), room: asc ? ({ p1: "OR 1", p2: "OR 2", p3: "Procedure 1" } as Record<string, string>)[prov.id] : pick(rooms),
+            status, source: asc ? ascSource(r()) : r() < 0.45 ? "Front desk" : pick(sources), room: asc ? ({ p1: "OR 1", p2: "OR 2", p3: "Procedure 1", p4: "Exam 1" } as Record<string, string>)[prov.id] : pick(rooms),
           });
           t += vt.minutes;
         } else {
@@ -298,17 +307,18 @@ export function generate(specialty: SpecialtyId): PracticeData {
   const todays = appointments.filter((a) => startOfDay(new Date(a.start)).getTime() === today.getTime());
   // The next visit up is the one the sample scribe recording is about, so give it the patient whose chart matches.
   const upcomingToday = todays.filter((a) => a.status === "scheduled" || a.status === "checked-in" || a.status === "in-room").sort((a, b) => a.start.localeCompare(b.start));
-  if (specialty === "surgery-center") {
-    // The hero is the next knee arthroscopy in Dr. Kessler's room; the sample pre-op recording is about this patient.
-    const h = upcomingToday.find((a) => a.providerId === "p1") ?? upcomingToday.find((a) => a.providerId !== "p3");
-    if (h) { upcomingToday.splice(upcomingToday.indexOf(h), 1); upcomingToday.unshift(h); h.type = "Knee arthroscopy with meniscectomy"; h.minutes = 45; }
+  if (asc) {
+    // The hero is the next knee arthroscopy (or cataract surgery) in the first surgeon's room; the sample pre-op recording is about this patient.
+    const h = upcomingToday.find((a) => a.providerId === "p1") ?? upcomingToday.find((a) => a.providerId === "p2");
+    if (h) { upcomingToday.splice(upcomingToday.indexOf(h), 1); upcomingToday.unshift(h); h.type = eye ? "Cataract surgery" : "Knee arthroscopy with meniscectomy"; h.minutes = eye ? 20 : 45; }
   } else {
     // The hero visit is on the signed-in clinician's own schedule, so it is the one Today puts first under Mine.
     const h = upcomingToday.find((a) => a.providerId === cfg.providers[0].id);
     if (h) { upcomingToday.splice(upcomingToday.indexOf(h), 1); upcomingToday.unshift(h); }
   }
-  if (upcomingToday[0]) { upcomingToday[0].patientId = "pt5"; if (specialty !== "surgery-center") upcomingToday[0].type = cfg.visitTypes[cfg.kind === "insurance" ? 1 : 0].name; }
-  if (asc) {
+  if (upcomingToday[0]) { upcomingToday[0].patientId = "pt5"; if (!asc) upcomingToday[0].type = cfg.visitTypes[cfg.kind === "insurance" ? 1 : 0].name; }
+  const eyeSides = eye ? assignEyePatients(patients, appointments, upcomingToday[0]) : undefined;
+  if (asc && !eye) {
     // One case per patient per day; a second knee replacement or carpal tunnel release comes a few weeks after the first, on the other side.
     const pool = patients.filter((p) => p.id !== "pt5");
     const last = new Map<string, { at: number; n: number }>();
@@ -327,7 +337,7 @@ export function generate(specialty: SpecialtyId): PracticeData {
   }
   if (upcomingToday[1] && !asc) upcomingToday[1].patientId = "pt1";
   if (upcomingToday[2] && !asc) { upcomingToday[2].patientId = "pt6"; upcomingToday[2].source = "Partner AI assistant"; }
-  const HERO: Record<SpecialtyId, RegExp> = { "primary-care": /diabetes|hypertension/i, dermatology: /acne|rosacea/i, "med-spa": /glabellar|photodamage/i, "functional-medicine": /iron|vitamin d|fatigue/i, veterinary: /otitis|atopic/i, "surgery-center": /medial meniscus, current injury, right|diabetes|hypertension/i, "spine-ortho": /stenosis|hypertension/i, dental: /caries|periodontitis/i, podiatry: /diabetes|ulcer|vascular/i };
+  const HERO: Record<SpecialtyId, RegExp> = { "primary-care": /diabetes|hypertension/i, dermatology: /acne|rosacea/i, "med-spa": /glabellar|photodamage/i, "functional-medicine": /iron|vitamin d|fatigue/i, veterinary: /otitis|atopic/i, "surgery-center": /medial meniscus, current injury, right|diabetes|hypertension/i, "eye-care": /nuclear cataract, right|diabetes|hypertension/i, "spine-ortho": /stenosis|hypertension/i, dental: /caries|periodontitis/i, podiatry: /diabetes|ulcer|vascular/i };
   const hero = patients.find((x) => x.id === "pt5");
   if (hero) {
     hero.problems = cfg.diagnoses.filter((d) => HERO[specialty].test(d.label)).slice(0, 3);
@@ -335,6 +345,11 @@ export function generate(specialty: SpecialtyId): PracticeData {
     if (specialty === "surgery-center") hero.meds = ["Meloxicam 15 mg daily (stopped 7 days before surgery)", ...hero.meds.filter((m) => !/meloxicam/i.test(m))];
     // Dec 20 (Yaniv: "put her on Cigna"): the hero at the surgery center is on a commercial plan, so the site shots show Cigna.
     if (specialty === "surgery-center") { hero.payer = "Cigna Open Access"; hero.memberId = `CIG${hero.memberId.replace(/^\D+/, "") || "416450243"}`; }
+    if (eye) {
+      hero.meds = ["Moxifloxacin 0.5% drops, right eye TID (started 3 days before surgery)", ...hero.meds.filter((m) => /metformin|lisinopril/i.test(m))];
+      hero.payer = "Medicare Part B"; hero.memberId = `MED${hero.memberId.replace(/^\D+/, "")}`;
+      hero.age = 71;
+    }
     if (specialty === "primary-care") hero.meds = hero.meds.map((m) => (/metformin/i.test(m) ? "Metformin 500 mg BID" : m));
     if (hero.status === "new") { hero.status = "active"; hero.tags = hero.tags.filter((t) => t !== "New"); }
     if (!hero.lastVisit) hero.lastVisit = daysAgo(92);
@@ -344,11 +359,18 @@ export function generate(specialty: SpecialtyId): PracticeData {
     if (specialty === "veterinary" && hero.pet) { hero.pet = { ...hero.pet, species: "Dog", breed: "Labrador", weightLb: 62 }; hero.age = 6; hero.vitals[0].value = "62 lb"; }
     const bp = cfg.transcript.join(" ").match(/(\d{2,3}) over (\d{2,3})/);
     if (bp) { const v = hero.vitals.find((x) => x.label === "BP"); if (v) v.value = `${bp[1]}/${bp[2]}`; }
+    // The earlier visit on the eye center chart is the exam that found the cataract.
+    if (eye) for (const n of hero.notes) {
+      n.visitType = "Cataract evaluation"; n.codes = ["92004", "92136"];
+      n.sections = n.sections.map((x) => /plan/i.test(x.title) ? { ...x, body: "Went over cataract surgery and lens options. Measured the right eye for a toric lens. Surgery to be booked." } : x);
+    }
     for (const n of hero.notes) {
       n.sections = n.sections.map((x) => /assess/i.test(x.title) ? { ...x, body: hero.problems.map((d) => `${d.label} (${d.code})`).join("; ") } : /subjective|history/i.test(x.title) ? { ...x, body: `Seen for ${n.visitType.toLowerCase()}. ${hero.problems[0]?.label ?? "No new concerns"}, stable.` } : x);
       n.codes = [...n.codes.filter((c) => !/^[A-Z]\d/.test(c)), ...hero.problems.slice(0, 1).map((d) => d.code)];
     }
   }
+
+  if (eyeSides) alignEyeCharts(patients, appointments, eyeSides, cfg.diagnoses, (pr) => medsFor(pr, cfg.meds, () => 0.9));
 
   // Rooming and check-in for visits already under way today, and one note left to sign.
   for (const a of todays) {
@@ -421,7 +443,7 @@ export function generate(specialty: SpecialtyId): PracticeData {
   const team = ["Front desk", "Billing", "Nursing", cfg.providers[0].name];
   // A message about a recent surgery comes from someone who actually had one: the most recent finished surgery before today.
   const usedPostOp = new Set<string>();
-  const recentSurgery = () => [...appointments].filter((a) => a.status === "done" && +new Date(a.start) < startOfDay(today).getTime() && /surgery|excision|blepharoplasty/i.test(a.type) && !usedPostOp.has(a.patientId))
+  const recentSurgery = () => [...appointments].filter((a) => a.status === "done" && +new Date(a.start) < startOfDay(today).getTime() && (eye ? /cataract surgery/i : /surgery|excision|blepharoplasty/i).test(a.type) && !usedPostOp.has(a.patientId))
     .sort((a, b) => b.start.localeCompare(a.start))[0];
   cfg.inbound.forEach((m, i) => {
     let pt = patients[(i * 5 + 2) % patients.length];
@@ -433,6 +455,21 @@ export function generate(specialty: SpecialtyId): PracticeData {
     const at = new Date(Date.now() - (m.minsAgo ?? i * 47 + 12) * 60000).toISOString();
     // The second knee: the visit the conversation books is on the calendar, and the chart shows the knee still to be done.
     let say = (x: string) => x;
+    if (/second eye date/i.test(m.subject)) {
+      // The first eye was a month ago and healed; the visit the conversation books is on the calendar for the other eye.
+      const d = new Date(today.getTime() + 13 * DAY + 7.5 * 3600000);
+      while (d.getDay() === 0 || d.getDay() === 6) d.setDate(d.getDate() + 1);
+      say = (x) => x.replaceAll("{secondEye}", d.toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" }));
+      const vt = cfg.visitTypes[0], prov = cfg.providers[0];
+      for (let k = appointments.length - 1; k >= 0; k--) if (appointments[k].patientId === pt.id) appointments.splice(k, 1);
+      const second = { id: id("ap"), patientId: pt.id, providerId: prov.id, start: d.toISOString(), minutes: vt.minutes, type: vt.name, status: "scheduled" as const, source: "Patient portal" as const, room: "OR 1" };
+      appointments.push(second);
+      eyeSides!.set(second.id, "Left");
+      pt.problems = cfg.diagnoses.filter((x) => x.code === "H25.12");
+      pt.lastVisit = daysAgo(28);
+      if (pt.status !== "active") { pt.status = "active"; pt.tags = pt.tags.filter((t) => t !== "New" && t !== "Lapsed"); }
+    }
+    if (/blood thinner/i.test(m.subject) && eye && !pt.meds.some((x) => /apixaban/i.test(x))) pt.meds = [...pt.meds, "Apixaban 5 mg BID"];
     if (/second knee date/i.test(m.subject)) {
       const d = new Date(today.getTime() + 42 * DAY + 7.5 * 3600000);
       while (d.getDay() !== 4) d.setDate(d.getDate() + 1);
@@ -457,18 +494,21 @@ export function generate(specialty: SpecialtyId): PracticeData {
     if (i === 1 && !m.then) msgs.push({ id: id("m"), dir: "internal", channel: "note", author: team[0], body: "Checked the schedule, Tue 3:15 or Wed 10:00 are open.", at: daysAgo(0, 8, 2) });
     // A visit Anna booked reads the same in the conversation and beside it: it is the patient's own next visit.
     if ([m.reply, ...(m.then ?? []).map((x) => x[1])].some((x) => x?.includes("{bookedAt}"))) {
+      // At the eye center the call books a clinic evaluation, so clear any surgery the sample schedule gave this patient.
+      if (eye) for (let k = appointments.length - 1; k >= 0; k--) if (appointments[k].patientId === pt.id) appointments.splice(k, 1);
       let next = appointments.filter((a) => a.patientId === pt.id && a.status === "scheduled" && Date.parse(a.start) > today.getTime() + DAY).sort((a, b) => a.start.localeCompare(b.start))[0];
       if (!next) {
         const d = new Date(today.getTime() + 5 * DAY + 10.5 * 3600000);
         if (d.getDay() === 0 || d.getDay() === 6) d.setDate(d.getDate() + 2);
-        const vt = cfg.visitTypes[0], prov = cfg.providers[0];
-        next = { id: id("ap"), patientId: pt.id, providerId: prov.id, start: d.toISOString(), minutes: vt.minutes, type: vt.name, status: "scheduled", source: "Arrow chat agent", room: pick(rooms) };
+        const vt = eye ? cfg.visitTypes.find((v) => v.name === "Cataract evaluation")! : cfg.visitTypes[0], prov = eye ? cfg.providers[3] : cfg.providers[0];
+        if (eye) { const t0 = +d, t1 = t0 + vt.minutes * 60000; for (let k = appointments.length - 1; k >= 0; k--) { const a = appointments[k], s = Date.parse(a.start); if (a.providerId === prov.id && s < t1 && s + a.minutes * 60000 > t0) appointments.splice(k, 1); } }
+        next = { id: id("ap"), patientId: pt.id, providerId: prov.id, start: d.toISOString(), minutes: vt.minutes, type: vt.name, status: "scheduled", source: eye ? "Arrow voice agent" : "Arrow chat agent", room: eye ? "Exam 1" : pick(rooms) };
         appointments.push(next);
       }
       const d = new Date(next.start), prov = cfg.providers.find((x) => x.id === next.providerId) ?? cfg.providers[0];
       const on = d.toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" }) + " at " + d.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" });
       say = (x) => x.replaceAll("{bookedWith}", prov.name).replaceAll("{bookedAt}", on);
-      if (/^new patient/i.test(m.subject)) { pt.lastVisit = undefined; pt.balance = 0; }
+      if (/^new patient/i.test(m.subject)) { pt.lastVisit = undefined; pt.balance = 0; if (eye) { pt.notes = []; pt.status = "new"; pt.problems = cfg.diagnoses.filter((x) => x.code === "H25.11"); pt.meds = []; } }
     }
     if (pt.pet) { const f = say, pet = pt.name.split(" ")[0]; say = (x) => f(x).replaceAll("{pet}", pet); }
     msgs.push({ id: id("m"), dir: "in", channel: m.channel, author: isVet ? pt.pet!.owner : pt.name, body: say(m.body), at });
@@ -510,7 +550,7 @@ export function generate(specialty: SpecialtyId): PracticeData {
     const codes = c.codes;
     const emPlusProc = codes.some((x) => /^99\d{3}$/.test(x)) && codes.some((x) => /^\d{5}$/.test(x) && !/^99/.test(x));
     const footCare = codes.some((x) => /^1172[01]$|^1105[567]$/.test(x));
-    const options = asc ? ["CO-11", "CO-197"] : footCare ? ["CO-4", "CO-27"] : emPlusProc ? ["CO-16", "CO-22"] : /^Medicare/.test(c.payer) ? ["CO-22", "CO-27"] : ["CO-27", "CO-22"];  // Medicare is often secondary; commercial plans change
+    const options = eye ? (/^Medicare/.test(c.payer) ? ["CO-11", "CO-22"] : ["CO-197", "CO-11"]) : asc ? ["CO-11", "CO-197"] : footCare ? ["CO-4", "CO-27"] : emPlusProc ? ["CO-16", "CO-22"] : /^Medicare/.test(c.payer) ? ["CO-22", "CO-27"] : ["CO-27", "CO-22"];  // Medicare is often secondary; commercial plans change
     const code = options.find((x) => !deniedReasons.slice(0, n).some((y) => y.startsWith(x + ":"))) ?? options[0];
     c.denialReason = DENIAL_REASON[code];
     // Medicare denies CO-22 when another plan pays first (an employer plan, for example), so say that plainly
@@ -541,7 +581,7 @@ export function generate(specialty: SpecialtyId): PracticeData {
       const copay = pick([0, 20, 30, 40]);
       const denials = ["CO-16: Missing modifier 25", "CO-197: Prior authorization required", "CO-50: Not medically necessary", "CO-22: Coordination of benefits", "CO-29: Timely filing"];
       const c: Claim = {
-        id: `CLM-${2400 + i}`, patientId: pt.id, payer: pt.payer, dos: a.start, codes: vt.codes, icd: asc ? procedureDx(a.type, pt.problems.map((d) => d.code)) : pt.problems.slice(0, 2).map((d) => d.code),
+        id: `CLM-${2400 + i}`, patientId: pt.id, payer: pt.payer, dos: a.start, codes: vt.codes, icd: eyeSides ? eyeDx(a, eyeSides, pt) : asc ? procedureDx(a.type, pt.problems.map((d) => d.code)) : pt.problems.slice(0, 2).map((d) => d.code),
         billed, allowed: status === "paid" ? allowed : 0, paid: status === "paid" ? allowed - copay : 0, patientResp: copay, status,
         history: [{ at: a.start, text: "Encounter signed, charges captured" }],
       };
@@ -630,6 +670,13 @@ export function generate(specialty: SpecialtyId): PracticeData {
     const rx = pick(cfg.rx);
     prescriptions.push({ id: id("rx"), patientId: pt.id, drug: rx.drug, sig: rx.sig, qty: rx.qty, refills: int(0, 3), pharmacy: isVet ? "In-house pharmacy" : pick(["CVS #4410, Main St", "Walgreens #1182", "Costco Pharmacy", "Mail order (Amazon Pharmacy)"]), status: i < 1 ? "draft" : i < 5 ? "sent" : "filled", at: daysAgo(i, 11) });
   }
+  // Drops at the eye center follow the chart: pressure drops for glaucoma, and the usual three after surgery for everyone else.
+  if (eye) prescriptions.forEach((x, i) => {
+    const pt = patients.find((q) => q.id === x.patientId)!;
+    const rx = pt.problems.some((q) => /glaucoma/i.test(q.label)) ? cfg.rx[3] : cfg.rx[i % 3];
+    Object.assign(x, { drug: rx.drug, qty: rx.qty, sig: pt.id === "pt5" ? "1 drop in the right eye 4 times a day for 1 week after surgery, then taper" : rx.sig });
+    if (pt.id === "pt5") x.drug = cfg.rx[0].drug;
+  });
   for (let i = 0; i < 10; i++) {
     const pt = patients[(i * 4 + 2) % patients.length];
     const items = [...products].sort(() => r() - 0.5).slice(0, int(1, 3)).map((p) => ({ productId: p.id, qty: 1 }));
@@ -661,10 +708,14 @@ export function generate(specialty: SpecialtyId): PracticeData {
   // Dec 18: an ASC's case volume dwarfs the vendor list above, so the owner view showed a 98% margin (97% for the spine group). Real surgery
   // centers keep roughly 25 to 35 cents of each dollar. Add the month's case costs (implants and supplies, the OR team,
   // anesthesia, facility and the surgeons' share) sized to what the center actually collected, landing near 30%.
-  if (specialty === "surgery-center" || specialty === "spine-ortho") {
+  if (asc || specialty === "spine-ortho") {
     const rent = cfg.vendors.find((v) => /rent/i.test(v.category))?.vendor ?? "Medical office landlord";
     const month = payments.filter((p) => today.getTime() - new Date(p.at).getTime() <= 30 * DAY).reduce((s, p) => s + p.amount, 0);
-    const costs: [string, string, number][] = [
+    const costs: [string, string, number][] = eye ? [
+      ["Alcon Vision", "Intraocular lenses", 0.13], ["Johnson & Johnson Vision", "Viscoelastic and phaco supplies", 0.05], ["Medline", "Drapes and custom packs", 0.04],
+      ["Payroll (Gusto)", "Payroll", 0.25], ["Summit Anesthesia Partners", "Anesthesia services", 0.06],
+      ["Physician partners", "Surgeon distributions", 0.13], [rent, "Rent and facility", 0.04],
+    ] : [
       ["Stryker", "Joint implants", 0.16], ["Arthrex", "Arthroscopy implants and shavers", 0.06], ["Medline", "Drapes and custom packs", 0.04],
       ["Payroll (Gusto)", "Payroll", 0.22], ["Summit Anesthesia Partners", "Anesthesia services", 0.07],
       ["Physician partners", "Surgeon distributions", 0.12], [rent, "Rent and facility", 0.03],
@@ -697,10 +748,86 @@ export function generate(specialty: SpecialtyId): PracticeData {
     specialty, practice: cfg.practice, kind: cfg.kind, providers: cfg.providers, visitTypes: cfg.visitTypes, products, patients, appointments,
     threads, claims, payments, campaigns, prescriptions, labs, orders, bills, accounts, spend, tasks, activity,
   };
-  if (specialty === "surgery-center") out.asc = buildAsc(out, r);
+  if (asc) out.asc = buildAsc(out, r, eyeSides);
   if (specialty === "spine-ortho") { out.payouts = buildPayouts(out); out.idr = buildIdr(out); }
   out.bankTxns = sampleFeed(out);
   return addExtras(out);
+}
+
+// ---------- eye center: who is on which day, and which eye
+
+const hash = (s: string) => [...s].reduce((h, c) => (Math.imul(h, 31) + c.charCodeAt(0)) >>> 0, 7);
+type EyeSide = SurgCase["side"];
+
+/**
+ * Gives each visit at the eye center a patient whose history makes sense: a cataract evaluation comes before surgery,
+ * the second eye follows the first by at least two weeks, glaucoma checks follow a laser, and nobody has two visits in a day.
+ * Returns the eye for every visit, so charts, cases and claims all name the same one.
+ */
+function assignEyePatients(patients: Patient[], appointments: Appointment[], hero?: Appointment): Map<string, EyeSide> {
+  const sides = new Map<string, EyeSide>();
+  const pool = patients.filter((p) => p.id !== "pt5");
+  const seen = new Map<string, { at: number; type: string; side: EyeSide }[]>();
+  const cataract = (t: string) => /cataract surgery/i.test(t);
+  const open = (h: { at: number; type: string }[]) => h.length === 0;
+  let next = 0;
+  for (const a of [...appointments].sort((x, y) => x.start.localeCompare(y.start))) {
+    if (a === hero) { a.patientId = "pt5"; sides.set(a.id, "Right"); continue; }
+    const t = +new Date(a.start);
+    const past = (p: Patient) => seen.get(p.id) ?? [];
+    // A patient already in the building's calendar who is due for exactly this visit.
+    const due = hash(a.id) % 5 < 3 ? pool.find((p) => {
+      const h = past(p), l = h[h.length - 1];
+      if (!l) return false;
+      const gap = (t - l.at) / DAY;
+      if (cataract(a.type)) return /evaluation/i.test(l.type) ? gap >= 7 : cataract(l.type) && gap >= 14 && h.filter((x) => cataract(x.type)).length < 2;
+      return /glaucoma/i.test(a.type) && /SLT/.test(l.type) && gap >= 7;
+    }) : undefined;
+    let p = due;
+    for (let i = 0; !p && i < pool.length; i++) { const c = pool[next++ % pool.length]; if (open(past(c))) p = c; }
+    // Nobody left without a visit this month: leave the slot open rather than give someone a visit that makes no sense.
+    if (!p) { appointments.splice(appointments.indexOf(a), 1); continue; }
+    a.patientId = p.id;
+    const h = past(p);
+    const first = h.find((x) => cataract(x.type));
+    const side: EyeSide = /SLT|blepharoplasty|glaucoma/i.test(a.type) ? "Both"
+      : cataract(a.type) && first ? (first.side === "Right" ? "Left" : "Right")
+      : h.find((x) => /evaluation/i.test(x.type))?.side ?? (hash(p.id + p.name) % 9 < 5 ? "Right" : "Left");
+    sides.set(a.id, side);
+    seen.set(p.id, [...h, { at: t, type: a.type, side }]);
+  }
+  return sides;
+}
+
+/** Diagnosis codes for an eye center visit, on the eye it is for. */
+const eyeCodes = (type: string, side: EyeSide) => caseDx({ procedure: isClinicVisit(type) ? (/glaucoma/i.test(type) ? "SLT" : "Cataract surgery") : type, side }).code.split(", ");
+function eyeDx(a: Appointment, sides: Map<string, EyeSide>, p: Patient): string[] {
+  const second = p.problems.find((x) => /^E11|^I10/.test(x.code));
+  return [...eyeCodes(a.type, sides.get(a.id) ?? "Right"), ...(second ? [second.code] : [])];
+}
+
+/** The problem list and medicines follow the visits: someone booked for cataract surgery on the left eye has that cataract on the chart. */
+function alignEyeCharts(patients: Patient[], appointments: Appointment[], sides: Map<string, EyeSide>, dx: { code: string; label: string }[], meds: (problems: Patient["problems"]) => string[]) {
+  const byPatient = new Map<string, Appointment[]>();
+  for (const a of appointments) byPatient.set(a.patientId, [...(byPatient.get(a.patientId) ?? []), a]);
+  for (const p of patients) {
+    const visits = byPatient.get(p.id);
+    if (!visits || p.id === "pt5") continue;
+    const codes = [...new Set(visits.sort((x, y) => x.start.localeCompare(y.start)).flatMap((a) => eyeCodes(a.type, sides.get(a.id) ?? "Right")))];
+    p.problems = [...codes.map((c) => dx.find((x) => x.code === c)!), ...p.problems.filter((x) => /^E11|^I10/.test(x.code))];
+    p.meds = meds(p.problems);
+    for (const n of p.notes) {
+      // The older visit on the chart is the referral exam that found the problem.
+      const glaucoma = codes.includes("H40.1131");
+      n.visitType = glaucoma ? "Glaucoma follow-up" : "Cataract evaluation";
+      n.sections = [
+        { title: "Subjective", body: `Seen for an eye exam. ${p.problems[0].label}.` },
+        { title: "Assessment", body: p.problems.map((d) => `${d.label} (${d.code})`).join("; ") },
+        { title: "Plan", body: "Reviewed the findings and options. Will return to go over next steps." },
+      ];
+      n.codes = [glaucoma ? "92012" : "92004", p.problems[0].code];
+    }
+  }
 }
 
 /** Surgery-center bookings: mostly the surgeon's office and the patient portal, some by the AI agents (one draw, so the rest of the sample data stays put). */

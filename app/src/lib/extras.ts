@@ -58,6 +58,11 @@ const IMAGING: Record<string, { study: string; reason: string; facility: string;
     { study: "MRI, left forefoot without contrast", reason: "3rd interspace pain, suspected Morton's neuroma", facility: "Westside Imaging", report: "8 mm dumbbell-shaped mass in the 3rd intermetatarsal space.", impression: "Consistent with Morton's neuroma.", abnormal: true },
     { study: "Arterial Doppler with ABI, both legs", reason: "Faint pedal pulses with a diabetic foot ulcer", facility: "Mercy Vascular Lab" },
   ],
+  "eye-care": [
+    { study: "Optical biometry (IOLMaster), right eye", reason: "Lens choice before cataract surgery", facility: "Clearsight Eye Center", report: "Axial length 23.62 mm. K1 43.25 D, K2 44.75 D at 92 degrees. Corneal astigmatism 1.50 D.", impression: "Toric lens suggested, T3, +21.0 D, for a plano target." },
+    { study: "OCT, optic nerve, both eyes", reason: "Primary open-angle glaucoma, yearly check", facility: "Clearsight Eye Center", report: "Average nerve fiber layer 78 microns right, 82 microns left. Thinning in the lower quadrant of the right eye.", impression: "Mild glaucoma damage in the right eye, unchanged from last year.", abnormal: true },
+    { study: "Visual field test (24-2), both eyes", reason: "Primary open-angle glaucoma", facility: "Clearsight Eye Center" },
+  ],
   "surgery-center": [
     { study: "X-ray, right knee, standing, 3 views", reason: "Templating before total knee replacement", facility: "Riverbend Orthopedic Surgery Center", report: "Bone-on-bone medial joint space with osteophytes. Varus alignment 7 degrees.", impression: "Severe medial compartment osteoarthritis. Templated for a size 5 femur and size 4 tibia.", abnormal: true },
     { study: "MRI, right shoulder without contrast", reason: "Weakness and night pain after a fall", facility: "Lenox Imaging", report: "Full-thickness supraspinatus tear, 2.4 cm, retracted to the humeral head. No muscle atrophy.", impression: "Repairable full-thickness rotator cuff tear.", abnormal: true },
@@ -71,6 +76,7 @@ const STOCK: Record<string, [string, string, string, number, number, string][]> 
   "med-spa": [["Botox 100 units", "Neurotoxins", "units", 6.1, 300, "Allergan"], ["Dysport 300 units", "Neurotoxins", "units", 1.9, 600, "Galderma"], ["Juvederm Ultra XC", "Fillers", "syringe", 285, 6, "Allergan"], ["Restylane Lyft", "Fillers", "syringe", 270, 6, "Galderma"], ["Semaglutide 2.5 mg/mL", "GLP-1", "mL", 38, 10, "Empower Pharmacy"]],
   "functional-medicine": [["Vitamin B12 (cyanocobalamin) 1000 mcg/mL", "Injectables", "mL", 1.8, 30, "Empower Pharmacy"], ["NAD+ 500 mg", "IV", "vial", 64, 8, "Olympia Pharmacy"], ["Myers' cocktail kit", "IV", "kit", 28, 10, "Olympia Pharmacy"], ["Glutathione 200 mg/mL", "Injectables", "mL", 5, 20, "Empower Pharmacy"]],
   veterinary: [["Rabies vaccine (1 year)", "Vaccines", "dose", 3.2, 30, "Covetrus"], ["DHPP vaccine", "Vaccines", "dose", 4.1, 30, "Covetrus"], ["Cerenia 10 mg/mL", "Injectables", "mL", 7.5, 20, "Zoetis"], ["Convenia", "Injectables", "mL", 22, 10, "Zoetis"]],
+  "eye-care": [["Phaco pack", "OR supplies", "kit", 95, 30, "Alcon"], ["Viscoelastic (Healon)", "OR supplies", "syringe", 42, 30, "Johnson & Johnson Vision"], ["Trypan blue", "OR supplies", "syringe", 38, 10, "Dutch Ophthalmic"], ["Moxifloxacin, intracameral", "Injectables", "vial", 12, 30, "ImprimisRx"], ["Balanced salt solution, 500 mL", "OR supplies", "bottle", 11, 40, "Alcon"]],
   "surgery-center": [["Knee arthroscopy pack", "OR supplies", "kit", 96, 15, "Medline"], ["Shaver blade", "OR supplies", "each", 165, 20, "Arthrex"], ["Bone cement, 40 g", "OR supplies", "bag", 82, 24, "Stryker"], ["Ropivacaine 0.5%", "Injectables", "vial", 9, 30, "McKesson"], ["Cefazolin 2 g", "Injectables", "vial", 6, 40, "McKesson"]],
   podiatry: [["Dexamethasone sodium phosphate 4 mg/mL", "Injectables", "mL", 1.2, 30, "Henry Schein"], ["Lidocaine 1%", "Injectables", "mL", 0.4, 100, "McKesson"], ["Silver alginate dressing 4x4", "Wound care", "each", 6.5, 40, "Smith+Nephew"], ["Felt offloading pads", "Wound care", "sheet", 4.2, 20, "Hapad"], ["Sterile nail nippers, single use", "Supplies", "each", 3.8, 50, "Henry Schein"]],
 };
@@ -82,6 +88,7 @@ const SITES: Record<string, [string, string][]> = {
   "med-spa": [["Uptown", "Dallas, TX"], ["Plano", "Plano, TX"]],
   "functional-medicine": [["Boulder", "Boulder, CO"], ["Denver", "Denver, CO"]],
   veterinary: [["Oak Street", "Sacramento, CA"], ["Midtown", "Sacramento, CA"]],
+  "eye-care": [["Surgery center", "Raleigh, NC"], ["Eye clinic", "Raleigh, NC"]],
   "surgery-center": [["Riverbend ASC", "Columbus, OH"], ["Eastside Sports Clinic", "Columbus, OH"]],
   "spine-ortho": [["Midtown", "New York, NY"], ["Great Neck", "Great Neck, NY"]],
   podiatry: [["Westside", "Phoenix, AZ"], ["Scottsdale", "Scottsdale, AZ"]],
@@ -92,7 +99,8 @@ export function addLocations(d: PracticeData): PracticeData {
   const sites = SITES[d.specialty] ?? [["Main", ""], ["Second site", ""]];
   d.locations = sites.map(([name, city], i) => ({ id: `loc${i + 1}`, name, city }));
   // The first clinician (the owner) and every other one after them anchor the main site; the rest work at the second.
-  d.providers.forEach((p, i) => { p.locationId = d.locations![i % 2 === 0 ? 0 : 1].id; });
+  // At the eye center every surgeon operates at the surgery center and the optometrist runs the clinic.
+  d.providers.forEach((p, i) => { p.locationId = d.locations![d.specialty === "eye-care" ? (/^OD/.test(p.role) ? 1 : 0) : i % 2 === 0 ? 0 : 1].id; });
   return d;
 }
 
@@ -117,7 +125,8 @@ export function addExtras(d: PracticeData): PracticeData {
     d.appointments.forEach((a) => { if (/telehealth|video/i.test(a.type)) a.video = true; });
     const later = d.appointments.filter((a) => a.status === "scheduled" && new Date(a.start).getTime() > Date.now() && new Date(a.start).toDateString() === new Date().toDateString());
     // Never a surgery: a surgery center has no visit type that can happen over video.
-    const v = later.find((a) => /follow|check|consult|recheck|post/i.test(a.type)) ?? (d.asc ? undefined : later[0]);
+    // An eye check needs the slit lamp, so it is never a video visit either.
+    const v = d.specialty === "eye-care" ? undefined : later.find((a) => /follow|check|consult|recheck|post/i.test(a.type)) ?? (d.asc ? undefined : later[0]);
     if (v) v.video = true;
   }
 
@@ -125,7 +134,8 @@ export function addExtras(d: PracticeData): PracticeData {
 
   if (!d.imaging) {
     d.imaging = (IMAGING[d.specialty] ?? []).map((s, i): ImagingOrder => {
-      const p = pts[(i * 3 + 2) % pts.length];
+      // The eye studies go to patients who have that problem: the biometry to the cataract patient up next, the glaucoma tests to glaucoma patients.
+      const p = (d.specialty === "eye-care" ? (i === 0 ? pts.find((x) => x.id === "pt5") : pts.filter((x) => x.problems.some((c) => /glaucoma/i.test(c.label)))[i]) : undefined) ?? pts[(i * 3 + 2) % pts.length];
       const done = !!s.report;
       return {
         id: `IMG-${410 + i}`, patientId: p.id, providerId: d.providers[i % d.providers.length].id, study: s.study, reason: s.reason, facility: s.facility,
@@ -138,7 +148,7 @@ export function addExtras(d: PracticeData): PracticeData {
   // Care plans for patients with chronic problems.
   if (!d.carePlans) {
     // The patient with today's video visit comes first, so the patient app preview shows the whole flow.
-    const chronic = [...pts.filter((p) => p.id === videoPt && p.problems.length > 0), ...pts.filter((p) => p.id !== videoPt && p.problems.length > 0)].slice(0, isVet ? 2 : 4);
+    const chronic = [...pts.filter((p) => p.id === videoPt && p.problems.length > 0), ...pts.filter((p) => p.id !== videoPt && (d.specialty === "eye-care" ? p.problems.some((x) => /^E11|^I10/.test(x.code)) : p.problems.length > 0))].slice(0, isVet ? 2 : 4);
     d.carePlans = chronic.map((p, i): CarePlan => {
       const cond = p.problems.slice(0, 2).map((x) => x.label);
       const dm = p.problems.some((c) => /diabet/i.test(c.label));
@@ -164,7 +174,7 @@ export function addExtras(d: PracticeData): PracticeData {
 
   // Chronic care management: insurance practices only (CCM is a Medicare and payer program).
   if (!d.ccm) {
-    if (d.kind === "insurance" && d.specialty !== "surgery-center") {
+    if (d.kind === "insurance" && d.specialty !== "surgery-center" && d.specialty !== "eye-care") {
       const enrolled = pts.filter((p) => p.problems.length >= 1).slice(0, 7);
       d.ccm = enrolled.map((p, i): CcmEnrollment => ({ patientId: p.id, consentAt: at(40 + i * 11, 10), consentBy: i % 2 ? "Verbal, by phone" : "Signed in the patient app", program: p.problems.length >= 2 || i < 5 ? "CCM" : "PCM" }));
       const staff = ["Devon Shaw, MA", "Nurse Alicia Gomez", prov.name];
@@ -227,8 +237,11 @@ export function addExtras(d: PracticeData): PracticeData {
   if (!d.faxes) {
     const spine = d.specialty === "spine-ortho";
     const pod = d.specialty === "podiatry";
+    const eye = d.specialty === "eye-care";
     const docs = isVet
       ? [["Riverside Animal ER", "Emergency visit summary"], ["IDEXX Reference Labs", "Lab report"], ["Pawsome Boarding", "Vaccine record request"]]
+      : eye
+      ? [["Dr. Anita Rao, Optometry", "Referral letter"], ["Retina Associates", "Consult note"], ["Humana Gold", "Prior authorization decision"], ["Dr. Robert Hale, Family Medicine", "History and physical"], ["UnitedHealthcare", "Records request"]]
       : pod
       ? [["Dr. Robert Hale, Family Medicine", "Referral letter"], ["Westside Imaging", "Imaging report"], ["Humana Gold", "Prior authorization decision"], ["Dr. Robert Hale, Family Medicine", "Diabetic shoe certification"], ["UnitedHealthcare", "Records request"]]
       : spine
@@ -239,7 +252,11 @@ export function addExtras(d: PracticeData): PracticeData {
       return {
         id: `FX-${720 + i}`, from, fromNumber: `(555) ${int(200, 899)}-${int(1000, 9999)}`, pages: int(1, 9), receivedAt: iso(Math.min(new Date(at(i < 3 ? 0 : 1, 8 + i * 2, 15)).getTime(), Date.now() - (3 - Math.min(i, 2)) * 40 * 60000)),
         docType, patientId: i === docs.length - 1 && !isVet ? undefined : p.id, status: i < 3 ? "new" : "filed", dir: "in",
-        summary: pod && docType === "Referral letter" ? "Diabetic patient with a new ulcer under the right great toe. Asking for wound care and a diabetic foot exam."
+        summary: eye && docType === "Referral letter" ? "Cataract in the right eye, best corrected vision 20/70 with glare at night. Asking for a cataract surgery evaluation."
+          : eye && docType === "Consult note" ? "Retina exam before cataract surgery. No diabetic retinopathy, maculas flat in both eyes. Clear to proceed."
+          : eye && docType === "Prior authorization decision" ? "Upper eyelid blepharoplasty (15823), both eyes, approved. Valid for 90 days."
+          : eye && docType === "History and physical" ? "Pre-op exam for cataract surgery. Blood pressure and diabetes controlled. Cleared for surgery with monitored anesthesia care."
+          : pod && docType === "Referral letter" ? "Diabetic patient with a new ulcer under the right great toe. Asking for wound care and a diabetic foot exam."
           : pod && docType === "Imaging report" ? "Right foot X-ray: no cortical erosion or periosteal reaction. Soft tissue swelling under the 1st MTP joint."
           : pod && docType === "Prior authorization decision" ? "Custom molded orthotics (L3000) approved, one pair. Valid for 90 days."
           : docType === "Diabetic shoe certification" ? "Signed certifying statement for therapeutic shoes and inserts (A5500, A5512). Diabetes with peripheral neuropathy and callus formation."
@@ -261,6 +278,7 @@ export function addExtras(d: PracticeData): PracticeData {
   if (!d.referrals) {
     const outTo = isVet
       ? [["Animal Specialty Center", "Cardiology"], ["Veterinary Dermatology Clinic", "Dermatology"]]
+      : d.specialty === "eye-care" ? [["Retina Associates", "Retina"], ["Eastside Cornea Specialists", "Cornea"]]
       : d.specialty === "surgery-center" ? [["Hudson Physical Therapy", "Physical therapy"]]
       : d.specialty === "podiatry" ? [["Westside Imaging", "MRI"], ["Mercy Vascular Surgery", "Vascular surgery"], ["Desert Physical Therapy", "Physical therapy"]]
       : d.specialty === "spine-ortho" ? [["Lenox Hill Radiology", "MRI"], ["Manhattan Pain Management", "Pain management"], ["Hudson Physical Therapy", "Physical therapy"], ["Midtown Neurology", "EMG and nerve study"]]
@@ -274,11 +292,11 @@ export function addExtras(d: PracticeData): PracticeData {
         if (st !== "draft") hist.push({ at: at(14 - i * 3, 11, 20), text: `Sent by fax to ${party} with the last note, problem list and medicines` });
         if (st === "scheduled" || st === "seen") hist.push({ at: at(9 - i, 9), text: `${party} booked the visit` });
         if (st === "seen") hist.push({ at: at(2, 16), text: "Consult note received and filed to the chart" });
-        return { id: `REF-${530 + i}`, patientId: p.id, dir: "out", party, specialty, reason: d.specialty === "podiatry" ? (specialty === "MRI" ? "Left forefoot pain, rule out Morton's neuroma" : specialty === "Vascular surgery" ? "ABI 0.82 with a nonhealing diabetic foot ulcer" : "Plantar fasciitis, 8 weeks, stretching and gait training") : specialty === "MRI" ? "Lumbar MRI before surgical consult" : specialty === "Pain management" ? "L4-5 epidural steroid injection" : specialty === "EMG and nerve study" ? "Right leg numbness, rule out radiculopathy" : specialty === "Physical therapy" && d.specialty === "spine-ortho" ? "Post-op rehab after L4-5 microdiscectomy" : specialty === "Physical therapy" && d.specialty === "surgery-center" ? "Post-op rehab after right knee arthroscopy" : specialty === "Cardiology" ? "Palpitations and abnormal ECG" : specialty === "Endocrinology" ? "A1c above goal on two medicines" : specialty === "Physical therapy" ? "Low back pain, 6 weeks" : `Evaluation by ${specialty.toLowerCase()}`, status: st, at: hist[0].at, via: "fax", urgency: i === 0 ? "urgent" : "routine", history: hist };
+        return { id: `REF-${530 + i}`, patientId: p.id, dir: "out", party, specialty, reason: d.specialty === "eye-care" ? (specialty === "Retina" ? "Retina check before cataract surgery" : "Corneal swelling, left eye, before cataract surgery") : d.specialty === "podiatry" ? (specialty === "MRI" ? "Left forefoot pain, rule out Morton's neuroma" : specialty === "Vascular surgery" ? "ABI 0.82 with a nonhealing diabetic foot ulcer" : "Plantar fasciitis, 8 weeks, stretching and gait training") : specialty === "MRI" ? "Lumbar MRI before surgical consult" : specialty === "Pain management" ? "L4-5 epidural steroid injection" : specialty === "EMG and nerve study" ? "Right leg numbness, rule out radiculopathy" : specialty === "Physical therapy" && d.specialty === "spine-ortho" ? "Post-op rehab after L4-5 microdiscectomy" : specialty === "Physical therapy" && d.specialty === "surgery-center" ? "Post-op rehab after right knee arthroscopy" : specialty === "Cardiology" ? "Palpitations and abnormal ECG" : specialty === "Endocrinology" ? "A1c above goal on two medicines" : specialty === "Physical therapy" ? "Low back pain, 6 weeks" : `Evaluation by ${specialty.toLowerCase()}`, status: st, at: hist[0].at, via: "fax", urgency: i === 0 ? "urgent" : "routine", history: hist };
       }),
       ...[0, 1].map((i): Referral => {
         const p = pts[(i * 6 + 7) % pts.length];
-        return { id: `REF-${560 + i}`, patientId: p.id, dir: "in", party: i ? (d.specialty === "spine-ortho" || d.specialty === "surgery-center" ? "Midtown Urgent Care" : d.specialty === "podiatry" ? "Desert Urgent Care" : "Maple Urgent Care") : "Dr. Robert Hale, Family Medicine", specialty: d.specialty === "surgery-center" ? "Orthopedic surgery" : d.specialty === "podiatry" ? (i ? "Ingrown toenail" : "Diabetic foot ulcer") : d.specialty === "spine-ortho" ? (i ? "Orthopedic consult" : "Spine surgery consult") : "New patient", reason: d.specialty === "podiatry" ? (i ? "Infected ingrown toenail, started on cephalexin" : "New ulcer under the right great toe, A1c 8.1") : d.specialty === "surgery-center" ? (i ? "Knee injury at work, MRI shows meniscus tear" : "Right knee osteoarthritis, failed injections, ready for replacement") : d.specialty === "spine-ortho" ? (i ? "Knee injury at work, MRI shows meniscus tear" : "Lumbar stenosis, failed 6 weeks of PT") : i ? "Follow-up after urgent care visit" : "Establish care, moving to the area", status: i ? "booked" : "received", at: at(i + 1, 10), via: "fax", urgency: "routine", history: [{ at: at(i + 1, 10), text: "Referral received by fax and matched to the patient" }, ...(i ? [{ at: at(0, 9), text: "Visit booked" }] : [])] };
+        return { id: `REF-${560 + i}`, patientId: p.id, dir: "in", party: d.specialty === "eye-care" ? (i ? "Dr. Marcus Bell, Optometry" : "Dr. Anita Rao, Optometry") : i ? (d.specialty === "spine-ortho" || d.specialty === "surgery-center" ? "Midtown Urgent Care" : d.specialty === "podiatry" ? "Desert Urgent Care" : "Maple Urgent Care") : "Dr. Robert Hale, Family Medicine", specialty: d.specialty === "eye-care" ? (i ? "Glaucoma evaluation" : "Cataract evaluation") : d.specialty === "surgery-center" ? "Orthopedic surgery" : d.specialty === "podiatry" ? (i ? "Ingrown toenail" : "Diabetic foot ulcer") : d.specialty === "spine-ortho" ? (i ? "Orthopedic consult" : "Spine surgery consult") : "New patient", reason: d.specialty === "eye-care" ? (i ? "Eye pressure 27 in both eyes, family history of glaucoma" : "Cataract, right eye, 20/70 with glare at night") : d.specialty === "podiatry" ? (i ? "Infected ingrown toenail, started on cephalexin" : "New ulcer under the right great toe, A1c 8.1") : d.specialty === "surgery-center" ? (i ? "Knee injury at work, MRI shows meniscus tear" : "Right knee osteoarthritis, failed injections, ready for replacement") : d.specialty === "spine-ortho" ? (i ? "Knee injury at work, MRI shows meniscus tear" : "Lumbar stenosis, failed 6 weeks of PT") : i ? "Follow-up after urgent care visit" : "Establish care, moving to the area", status: i ? "booked" : "received", at: at(i + 1, 10), via: "fax", urgency: "routine", history: [{ at: at(i + 1, 10), text: "Referral received by fax and matched to the patient" }, ...(i ? [{ at: at(0, 9), text: "Visit booked" }] : [])] };
       }),
     ];
   }

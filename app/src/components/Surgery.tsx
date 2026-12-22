@@ -35,7 +35,7 @@ export function SurgeryToday() {
   ];
   return (
     <div className="card">
-      <div className="ch"><TH tone="info" icon="joint" as="h2">Surgery day</TH><Link href="/surgery" className="btn sm">Case board</Link></div>
+      <div className="ch"><TH tone="info" icon={data.specialty === "eye-care" ? "eye" : "joint"} as="h2">Surgery day</TH><Link href="/surgery" className="btn sm">Case board</Link></div>
       <dl className="stage-row">
         {cells.map(([l, n]) => <div key={l}><dt>{l}</dt><dd>{n}</dd></div>)}
       </dl>

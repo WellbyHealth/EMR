@@ -50,9 +50,12 @@ const CLINICIAN_FACES = new Set([
   "sarah-lee", "robert-milstone", "jess-moreno", "elena-ortiz", "james-whitfield", "kara-benson", "kayla-brooks", "priya-nair", "mia-torres",
   "anjali-shah", "ben-lund", "talia-green", "carmen-reyes", "will-archer", "jamie-lin", "miriam-kessler", "paul-okonjo", "iris-albers",
 ]);
+// The eye practice's clinicians reuse portraits from the same generated set.
+const FACE_FILE: Record<string, string> = { "nadia-rahman": "anjali-shah", "thomas-keller": "james-whitfield", "lucia-marin": "carmen-reyes", "evan-brandt": "will-archer" };
 export function clinicianPhoto(name: string): string | null {
   const slug = name.replace(/^(Dr\.?|Coach)\s+/i, "").toLowerCase().replace(/[^a-z]+/g, "-").replace(/^-|-$/g, "");
-  return CLINICIAN_FACES.has(slug) ? `/clinicians/${slug}.webp` : null;
+  const file = FACE_FILE[slug] ?? slug;
+  return CLINICIAN_FACES.has(file) ? `/clinicians/${file}.webp` : null;
 }
 /** Initials for a clinician, ignoring the title ("Dr. Sarah Lee" → "SL"). */
 export const clinicianInitials = (name: string) => initials(name.replace(/^(Dr\.?|Coach)\s+/i, ""));
