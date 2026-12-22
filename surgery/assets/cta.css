@@ -44,11 +44,10 @@ html:root body .fl .go.go.fl-cta{flex:none}
 html:root body .sg-hdr.hdr.hdr:not(.mopen) .hdr-cta .btn-cta.btn-cta{font-size:0!important;gap:0;padding:0 14px!important}
 html:root body .sg-hdr.hdr.hdr:not(.mopen) .hdr-cta .btn-cta.btn-cta::after{content:"Demo"!important;font:500 14px/18px var(--sys,Inter,system-ui,sans-serif);letter-spacing:-.01em}
 }
-html:root body.home main .hb.hb.hb{background:#0E1A2F!important}
-html:root body.home main .hb.hb.hb::before,html:root body.home main .hb.hb.hb::after{display:none!important}
 html:root body main .po-sec.po-sec{background:#0E1A2F}
 html:root body main :is(.navy-page,.navy-band){background:#0E1A2F;color:#fff}
 html:root body main .navy-page>:is(.sx-hero,.band){background:none!important;border:0!important}
+html:root body main .navy-page>.sx-hero{background:radial-gradient(75% 120% at 50% 70%,rgba(6,12,24,0) 40%,rgba(6,12,24,.6) 100%)!important}
 html:root body main .navy-page :is(h1,h2,h3),html:root body main .navy-band h2{color:#fff!important}
 html:root body main .navy-page :is(p,.sx-sub),html:root body main .navy-band :is(p,dt){color:rgba(255,255,255,.72)!important}
 html:root body main .navy-page .sx-eye,html:root body main .navy-page .sx-eye *{color:rgba(255,255,255,.72)!important}
@@ -70,7 +69,6 @@ html:root body:has(.navy-page) .hdr.hdr.hdr.nav-dark:not(.mopen) .hdr-cta .btn-c
 html:root body:has(.navy-page) .hdr.nav-dark:not(.mopen) .burger span::before,html:root body:has(.navy-page) .hdr.nav-dark:not(.mopen) .burger span::after{background:#fff!important}
 html:root body:has(.navy-page) .abar{background:#fff;border-bottom-color:rgba(14,26,47,.08);color:#0E1A2F}
 html:root body:has(.navy-page) .abar :is(a,button,b){color:#0E1A2F}
-html:root body .bk .bk-side{background:#0E1A2F}
 html:root body main .navy-page .wcard .check{filter:grayscale(1) brightness(2.2)}
 html:root body main .dg-price .sx-eye.sx-eye{color:rgba(255,255,255,.72)!important}
 @media (max-width:739px){html:root body:not(.home) main .hb .hq-side .hq-cat{display:block;text-align:center!important}}
