@@ -44,8 +44,6 @@ html:root body .fl .go.go.fl-cta{flex:none}
 html:root body .sg-hdr.hdr.hdr:not(.mopen) .hdr-cta .btn-cta.btn-cta{font-size:0!important;gap:0;padding:0 14px!important}
 html:root body .sg-hdr.hdr.hdr:not(.mopen) .hdr-cta .btn-cta.btn-cta::after{content:"Demo"!important;font:500 14px/18px var(--sys,Inter,system-ui,sans-serif);letter-spacing:-.01em}
 }
-html:root body.home main .hb.hb.hb{background:#0E1A2F!important}
-html:root body.home main .hb.hb.hb::before,html:root body.home main .hb.hb.hb::after{display:none!important}
 html:root body main .po-sec.po-sec{background:#0E1A2F}
 html:root body main :is(.navy-page,.navy-band){background:#0E1A2F;color:#fff}
 html:root body main .navy-page>:is(.sx-hero,.band){background:none!important;border:0!important}

@@ -62,10 +62,8 @@ html:root body .fl .go.go.fl-cta{flex:none}
 
 /* ------------------------------------------------------------------ solid navy (Dec 22, Yaniv: "where they use solid green
    we should use solid blue"). The areas Rogo fills with flat green are flat #0E1A2F here: the bar above the header, the
-   phone menu, the home hero, the security band, all of /security with its header, and the contact band on /company. The
-   weave stays only behind app screens. */
-html:root body.home main .hb.hb.hb{background:#0E1A2F!important}
-html:root body.home main .hb.hb.hb::before,html:root body.home main .hb.hb.hb::after{display:none!important}
+   phone menu, the security band, all of /security with its header, and the contact band on /company. The
+   weave stays behind app screens and on the home hero (Yaniv, Dec 22: "what happened to the pattern on the home page"). */
 html:root body main .po-sec.po-sec{background:#0E1A2F}
 html:root body main :is(.navy-page,.navy-band){background:#0E1A2F;color:#fff}
 html:root body main .navy-page>:is(.sx-hero,.band){background:none!important;border:0!important}
