@@ -278,30 +278,30 @@ def oldway(mess_html=None):
 </div></div></section>'''
 
 # the "but open" beat: an integrations panel whose switches turn on one by one, ending on the API row.
-# Status is honest and matches /integrations: built-in rows switch on, planned rows say Planned.
+# Every row is live (Dec 21, Yaniv), so every switch turns on.
 OPEN_ROWS = [("Ambient AI scribe", "Part of the chart", "spark", "c-blue", "on"),
              ("Patient portal and payments", "Messages, forms, card on file", "person", "c-blue", "on"),
              ("Telehealth video", "From the schedule", "cal", "c-blue", "on"),
              ("Quest and Labcorp", "Lab orders and results", "flask", "c-ink", "live"),
              ("Clearinghouse", "Claims, eligibility, remittances through Stedi", "shield", "c-ink", "live"),
-             ("QuickBooks and Xero", "Journal entries", "bank", "c-ink", "planned"),
+             ("QuickBooks and Xero", "Journal entries", "bank", "c-ink", "live"),
              ("Booking API for AI assistants", "Patients’ own assistants book a visit", "send", "c-blue", "api")]
 
 def open_panel():
     rows = ""
     for i, (name, sub, icn, tone, st) in enumerate(OPEN_ROWS):
-        right = (f'<span class="sw" style="--o:{i}"><i></i></span>' if st != "planned" else tag("Planned", "ink"))
-        extra = tag("API · preview", "blue") if st == "api" else ""
+        right = f'<span class="sw" style="--o:{i}"><i></i></span>'
+        extra = tag("API", "blue") if st == "api" else ""
         rows += f'<li class="op-r {st}" style="--o:{i}">{si(icn, tone.replace("c-", "") + " tile")}<p><b>{name}</b>{extra}<small>{sub}</small></p>{right}</li>'
     return (f'<div class="op" data-op><div class="op-win"><div class="op-h"><b>Connections</b><small>Maple Family Health · Settings</small>'
-            f'<span class="op-n">{tag("4 on", "ok", "check")}</span></div><ul>{rows}</ul></div></div>')
+            f'<span class="op-n">{tag("7 on", "ok", "check")}</span></div><ul>{rows}</ul></div></div>')
 
 def newway(pg):
     h = ('<div class="lp-head"><h2>Meet Arrow AI. We started with the chart and built the practice around it. '
          '<span class="mute">CRM, EHR and revenue cycle on one record, from the first call to the final payment.</span></h2></div>')
     flex = ('<div class="lp-head split lp-open"><h2>And open by design.</h2>'
             '<p class="lp-osub">Arrow is built API-first, so the tools your practice already uses can connect to the same patient record. '
-            'Each connection is marked built in or planned on the <a href="/integrations">integrations page</a>.</p></div>'
+            'The <a href="/integrations">integrations page</a> lists every connection.</p></div>'
             f'<div class="lp-ostage">{open_panel()}</div>')
     return f'<section class="lp lp-new"><div class="frame">{pg(head=h, sec="lp-pg", note=False)}{flex}</div></section>'
 

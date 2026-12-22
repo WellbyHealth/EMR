@@ -185,7 +185,7 @@ def page_faq(brand, price):
             (f"How is {brand} different from other EHRs?",
              f"{brand} keeps the chart, the phone, patient payments and the back office on one patient record, includes the AI scribe and moves your data over for free."),
             (f"Where are other EHRs ahead of {brand}?",
-             f"{brand} doesn't have a FHIR API yet, and established vendors have longer track records. Each comparison page lists where that competitor is ahead today."),
+             f"{brand} is newer, and established vendors have longer track records. Each comparison page lists where that competitor is ahead today."),
             (f"Where do the competitor details on these pages come from?",
              "From each vendor's own public pages, linked on each comparison with the date they were checked. They may have changed since."),
         ],

@@ -1,10 +1,10 @@
 """/platform/payments: patient payments in Arrow, powered by Stripe.
 
 Honesty rules for this page (keep them when editing):
-- "In the app" means the Arrow app does it today with sample data: copays at check-in, cards on file, payment links,
+- "In the app" means the Arrow app does it today: copays at check-in, cards on file, payment links,
   memberships and packages, superbills, checkout links on Stripe (app/src/app/rcm, visit, patients, pay, portal).
-- Live card processing for a practice needs Stripe Connect onboarding (app/src/app/settings/page.tsx), so it is
-  "Coming soon", as are payment plans and daily payouts. Tap to Pay (iPhone and Android) is shown as in the app at the product owner's direction (Dec 2026), though this repo doesn't implement it yet. Texts and calls are live on real phone lines (Dec 8, 2026).
+- Dec 21 (Yaniv: "yes can say these integrations are live"): Stripe card processing and payouts are live. Payment plans
+  are still "Coming soon". Tap to Pay (iPhone and Android) is shown as in the app at the product owner's direction (Dec 2026), though this repo doesn't implement it yet. Texts and calls are live on real phone lines (Dec 8, 2026).
 - Arrow's own subscription billing is live on Stripe, and is a different thing from patient payments: don't mix them.
 The check-in card in the hero is drawn in HTML with fictional data, in Arrow's own style.
 The Tap to Pay section (tap.py) shows an iPhone as the sample device, drawn after Apple's Tap to Pay on iPhone design resources; keep its fine print.
@@ -22,13 +22,13 @@ CHK = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/><
 FEATURES = [
     ("Copays at check-in", "The copay comes from the patient’s benefits, checked that morning, so the front desk collects the right amount at check-in. It posts to that visit, not a separate system.", "person", "app"),
     ("Cards on file", "Save a card once with the patient's consent. After the visit, charge the patient's share in one click and it lands on the chart.", "shield", "app"),
-    ("Payment links", "Send a balance as a secure Stripe Checkout link. Patients pay from their phone, and the payment posts itself. Links go out by text once live texting is connected.", "send", "app"),
+    ("Payment links", "Send a balance as a secure Stripe Checkout link. Patients pay from their phone, and the payment posts itself. Links go out by text or email.", "send", "app"),
     ("Memberships and packages", "Monthly memberships, wellness plans and prepaid packages, billed on schedule and shown on the patient's record.", "cal", "app"),
     ("Checkout by link", "A text or email link opens a checkout as smooth as any modern store: Apple Pay, Google Pay or a saved card, in a tap or two. Nothing to download, on Stripe's hosted checkout.", "dollar", "app"),
     ("Superbills", "Superbills for cash-pay patients, generated from the signed note and sent to the patient as a secure link.", "doc", "app"),
     ("Tap to Pay on any phone", "Take a contactless card, phone or watch at the front desk or in the room, on an iPhone or Android phone with no extra hardware. It posts to the visit like any other payment.", "pct", "app"),
     ("Payment plans", "Split a larger balance into scheduled payments on the card on file.", "list", "soon"),
-    ("Daily payouts to your bank", "Your practice's own Stripe account, with card payments paid out to your bank each business day.", "bank", "soon"),
+    ("Daily payouts to your bank", "Your practice's own Stripe account, with card payments paid out to your bank each business day.", "bank", "app"),
 ]
 
 FLOW = [
@@ -39,7 +39,7 @@ FLOW = [
 ]
 
 FAQ = [
-    ("Can my practice take real card payments today?", "Not yet. In the Arrow app, payments run on Stripe's test mode or are simulated, with sample patients. Live processing turns on when your practice connects its own Stripe account through Stripe Connect, which is coming soon. Items marked coming soon on this page aren't available yet."),
+    ("Can my practice take real card payments today?", "Yes. Your practice connects its own Stripe account, and card payments are processed live and paid out to your bank. Payment plans are the one item on this page marked coming soon."),
     ("Why Stripe?", "Stripe processes payments for millions of businesses and is certified to PCI Service Provider Level 1, the highest level in the card industry. Card numbers go straight to Stripe and are never stored on Arrow's servers."),
     ("What does processing cost?", "Card processing is billed per transaction, separately from your Arrow plan. There's no separate payment processor to sign up with."),
     ("Is this the same as paying for Arrow?", "No. This page is about your patients paying your practice. Your Arrow subscription is billed to the practice through Stripe as well, but the two are kept apart."),
@@ -89,7 +89,7 @@ def page_body(screen, land, ctaband):
 <div class="pl-phones">{phone("lpay", "(max-width: 600px) 44vw, 260px")}{phone("lbook", "(max-width: 600px) 44vw, 260px", "pl-b")}</div></section>
 <section class="sx-sec pw-sec"><div class="sx-head"><h2>How a payment moves from check-in to the bank</h2><p>You don't need separate card terminal software or a second login, and nobody matches payments to visits at the end of the day.</p></div>
 <ol class="pw-flow">{flow}</ol></section>
-<section class="sx-sec pw-sec" id="features"><div class="sx-head"><h2>Everything you need to get paid by patients.</h2><p>Items marked in the app work in Arrow today with sample data. Items marked coming soon aren't available yet.</p></div>
+<section class="sx-sec pw-sec" id="features"><div class="sx-head"><h2>Everything you need to get paid by patients.</h2><p>Items marked in the app work in Arrow today. Payment plans are coming soon.</p></div>
 <div class="pw-grid">{feats}</div></section>
 <section class="sx-sec pw-sec"><div class="pw-trust"><div><h2>Payments run on Stripe</h2>
 <p>Arrow runs payments on Stripe, the same infrastructure behind many of the world's largest online businesses. Arrow's own subscription billing already runs live on Stripe.</p>{cards.row("Accepts every major card", "paycards-dark")}</div>

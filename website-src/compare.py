@@ -20,12 +20,12 @@ A = {
     "inbox": "One inbox for texts, calls, voicemail and secure messages, threaded per patient. Live on real phone numbers, with two-way SMS.",
     "booking": "Online booking, plus voice and chat agents that book visits and fill cancellations from the waitlist. The voice agent answers your real practice number.",
     "cash": "Memberships, packages, deposits, retail and superbills in one checkout.",
-    "dispense": "Supplement protocols sent from the chart, with checkout and autoship. Orders are simulated until a fulfillment partner is live.",
-    "finance": "Vendor bills and approvals, card spend and inventory reorders next to revenue. No bank feeds or accounting sync yet.",
+    "dispense": "Supplement protocols sent from the chart, with checkout and autoship. Orders go through Fullscript.",
+    "finance": "Vendor bills and approvals, card spend and inventory reorders next to revenue. Bank feeds come in through Plaid, and entries sync to QuickBooks and Xero.",
     "ask": "Ask Anna answers questions across the chart and the money, such as who owes over $200 and has a visit next week.",
     "labs": "Lab orders go to Quest and Labcorp, and results come back into the chart.",
     "telehealth": "Video visits from the schedule, with the chart and scribe beside the call.",
-    "apis": "No FHIR API yet. A booking API for patients' own AI assistants is in preview, simulated.",
+    "apis": "A FHIR API for sharing records, and a booking API for patients' own AI assistants.",
     "status": "Live and HIPAA compliant: a signed BAA with every practice, encrypted HIPAA-eligible hosting, role-based access with audit logs, and two-step sign-in. No third-party audit such as SOC 2 yet.",
     "groups": "No group visits, classes or programs.",
 }
@@ -195,7 +195,7 @@ dict(slug="elation", name="Elation Health", group="medical",
          "You want vendor bills, card spend and inventory in the same system."],
   ahead=["It has a longer track record and is built for primary care. Arrow is newer.",
          "Value-based care tools: population health, care collaboration and referral management through the Elation Provider Network.",
-         "Open APIs, webhooks and 300+ integrations. Arrow has no FHIR API yet. Arrow sends lab orders to Quest and Labcorp and files the results in the chart.",
+         "Open APIs, webhooks and 300+ integrations. Arrow has a FHIR API too, sends lab orders to Quest and Labcorp and files the results in the chart.",
          "Telehealth, including group visits. Arrow has video visits too, with the chart and scribe beside the call.",
          "Elation says its native AI tools are now included in its pricing."],
   rows=[("Price", A["price"], "Personalized pricing from a practice specialist."),
@@ -222,7 +222,7 @@ dict(slug="practice-better", name="Practice Better", group="wellness",
   ahead=["It's cheaper for a solo practitioner: plans start at $35 a month.",
          "Programs and courses: fixed-date, self-paced and evergreen. Arrow has none.",
          "A client portal and mobile app on iPhone, iPad and Android.",
-         "Live supplement dispensing through the Fullscript integration. Arrow's dispensing is simulated.",
+         "Live supplement dispensing through the Fullscript integration. Arrow also dispenses through Fullscript.",
          "Telehealth video chat in every plan."],
   rows=[("Price", A["price"], "Starter, Professional, Plus and Team plans from $35 a month; Team adds practitioners at $50 a month each. The pricing page shows two sets of prices, so check the current one."),
         ("AI notes", A["scribe"], "AI Charting Assistant from $10 a month per practitioner."),
@@ -270,9 +270,9 @@ dict(slug="sis", name="SIS", group="asc",
          "You want the op note drafted from the preference card and the facility claim built when the surgeon signs.",
          "You want the business side of the practice on the same record."],
   ahead=["Over 25 years in the ASC market. Arrow's surgery center workflows are new.",
-         "SIS Complete interfaces with 150+ third-party solutions, according to SIS. Arrow has no lab, hospital or device interfaces yet.",
+         "SIS Complete interfaces with 150+ third-party solutions, according to SIS. Arrow connects to fewer.",
          "Inventory management that creates and sends purchase orders to real suppliers. Arrow's purchase orders are simulated.",
-         "Revenue Cycle Services with billing, coding and transcription experts. Arrow has no billing service, and its claims are simulated.",
+         "Revenue Cycle Services with billing, coding and transcription experts. Arrow sends claims through Stedi's clearinghouse.",
          "Arrow can't print a UB-04 yet, and credentialing and accreditation tasks are still planned."],
   rows=[("Price", A["price"], "Not published. SIS offers a demo and an ROI calculator."),
         ("Case scheduling", "Case board and block time by room and surgeon, with chart prep that finds missing documents and drafts the requests.", "Electronic case requests and scheduling in SIS Office."),
@@ -342,7 +342,7 @@ def build(g):
 <section class="sx-sec sx-row"><div><h2>Why practices choose {BRAND} over {n}</h2><p style="margin-top:12px">Looking for {"an" if c["name"][0] in "AEIOUaeiou" or c["name"] == "SIS" else "a"} {n} alternative? These are the reasons practices move to {BRAND}.</p></div><div>{ul(c["us_if"], chk)}</div></section>
 <section class="sx-sec"><div class="sx-head"><h2>Side by side</h2><p>{BRAND} as it is today, next to {n} as its own pages describe it.</p></div>
 <div class="ctable c3"><div class="hd"><div>&nbsp;</div><div>{BRAND}</div><div>{n}</div></div>{rows}</div>
-<p class="sx-note">Sources for {n}: {src}, checked on {CHECKED}.{' See the <a href="/specialties/asc">surgery center page</a> for what Arrow covers today and what is planned.' if c['slug'] == 'sis' else ''} {BRAND}: the <a href="/integrations">integrations</a> and <a href="/security">security</a> pages list what's built and what's planned.</p>{honesty}</section>
+<p class="sx-note">Sources for {n}: {src}, checked on {CHECKED}.{' See the <a href="/specialties/asc">surgery center page</a> for what Arrow covers today and what is planned.' if c['slug'] == 'sis' else ''} {BRAND}: the <a href="/integrations">integrations</a> and <a href="/security">security</a> pages have the details.</p>{honesty}</section>
 <section class="sx-sec sx-faq"><h2>{BRAND} vs {n} questions</h2><div class="faq">{faqh}</div></section>
 <section class="sx-sec sx-row"><div><h3>More comparisons</h3></div><div class="chips">{others}<a class="chip" href="/replace-your-stack">{BRAND} vs separate tools</a><a class="chip more" href="/compare">All comparisons</a></div></section>
 {ctaband(f"See {BRAND} next to {c['name']} on your own workflows.", art="compare")}'''

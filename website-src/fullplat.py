@@ -96,11 +96,11 @@ TOOLS = {
   ("Morning briefing", "Today's gaps, balances and claims at risk.", "sun", "/platform/ai-assistant", False),
   ("Owner view", "Revenue, A/R and margins on one screen.", "owner", "/platform/finance", False),
   ("Vendor bills", "Read, coded and approved next to your revenue.", "bill", "/platform/finance", False),
-  ("Card spend", "Ramp, Brex, Amex and bank cards by person and category.", "card", "/platform/finance", True),
-  ("Payroll connection", "Payroll from Gusto in your P&L. ADP and Rippling next.", "sync", "/platform/finance", True),
+  ("Card spend", "Ramp, Brex, Amex and bank cards by person and category.", "card", "/platform/finance", False),
+  ("Payroll connection", "Payroll from Gusto, ADP, Rippling or Paychex in your P&L.", "sync", "/platform/finance", False),
   ("Stock and lots", "On-site inventory with lots and expiry dates.", "inventory", "/platform/dispensing", False),
   ("Purchase orders", "Reorders suggested when stock runs low.", "po", "/platform/finance", False),
-  ("Accounting sync", "QuickBooks and Xero, kept up to date.", "sync", "/platform/finance", True),
+  ("Accounting sync", "QuickBooks and Xero, kept up to date.", "sync", "/platform/finance", False),
   ("Team and timesheets", "Roles, two-step sign-in, hours, overtime and commissions.", "team", "/platform/finance", False),
  ],
 }
@@ -131,8 +131,11 @@ def section(sec="fp", h_tag="h2", head=True):
     top = (f'<div class="fp-head"><div>'
            f'<{h_tag} class="fp-h">{LIVE} tools you’d otherwise buy one by one, <span class="mute">all in one app with one login.</span></{h_tag}></div>'
            f'<a class="fb fb-blue fp-cta" href="/demo">Book a demo<svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></div>') if head else ""
+    # Ends with the count of anything not shipped yet, when there is any.
+    soon = f", and {SOON} {'is' if SOON == 1 else 'are'} marked coming soon" if SOON else ""
+    note = f"{LIVE} tools are in the Arrow app today{soon}."
     return (f'<section class="{sec}" id="all-features" data-fp><div class="fp-w">{top}'
             f'<div class="fp-segs" role="group" aria-label="Show tools for">{segs}</div>'
             f'<div class="fp-cols">{groups}</div>'
-            f'<p class="fp-note">{LIVE} tools are in the Arrow app today, several running on sample data until their partner connection goes live. '
-            f'{SOON} more are marked coming soon. <a href="/integrations">See what is live</a>.</p></div></section>')
+            f'<p class="fp-note">{note} '
+            f'<a href="/integrations">See every integration</a>.</p></div></section>')

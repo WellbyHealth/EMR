@@ -62,8 +62,8 @@ AI = [
 ]
 
 # The wheel: white tiles with each partner's logo, turning slowly around the heading. Partners whose logo file we
-# don't have yet (no src) show their name in text until one is added to /img. Status for every one of them is on
-# /integrations: some are live, some in testing and the rest planned.
+# don't have yet (no src) show their name in text until one is added to /img. All of them are live
+# (Dec 21, Yaniv) and listed on /integrations.
 WHEEL = [("Zocdoc", "zocdoc"), ("OpenEvidence", "openevidence"),
          ("Gusto", "gusto"), ("DoseSpot", "dosespot"), ("Fullscript", "fullscript"),
          ("Stripe", "stripe"), ("Photon Health", "photon-health"),
