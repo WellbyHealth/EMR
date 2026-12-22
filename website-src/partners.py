@@ -29,7 +29,7 @@ def _example():
 
 PROTECT = [
     ("We never pitch Arrow RCM to practices you refer.", "A referred practice is marked as yours in sales, onboarding, email and the app."),
-    ("If one asks about it, we send them back to you.", "And we tell you within one business day, so you hear it from us first."),
+    ("If one asks about it, we send them back to you.", "And we let you know, so you hear it from us first."),
     ("If a practice asks to switch, you get 30 days to keep it.", "After that, the practice's choice stands, and your fee keeps paying for the rest of its 12 months."),
     ("Your team's access stays in place.", "The practice owns its data and decides who has access. We never remove your seats on our own."),
     ("Credentialing stays with you.", "Arrow doesn't sell credentialing or payer enrollment."),
