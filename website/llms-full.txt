@@ -10,7 +10,7 @@ This file collects every page's summary and questions, and the full text of ever
 
 URL: https://runonarrow.com/
 
-Replace your outdated EHR and the billing, phone and texting tools bolted onto it with one AI-native platform. AI agents code visits and scrub claims.
+Replace your outdated EHR and the billing, phone and texting tools bolted onto it with one platform. AI agents code visits and scrub claims.
 
 
 **What is Arrow AI?** Arrow AI is the AI operating system for medical practices. It runs the whole practice on one patient record: the EHR with an ambient AI scribe, billing and claims, a patient CRM with a unified inbox, e-prescribing and dispensing, practice finances, and AI agents that answer and book. It replaces the outdated EHR and the billing, phone, scheduling and messaging tools bolted onto it with one platform.
@@ -57,7 +57,7 @@ URL: https://runonarrow.com/features
 Every Arrow feature in one list: AI receptionist, inbox, scheduling, intake, ambient scribe, e-prescribing, labs, imaging, video visits, referrals and faxes, care plans and CCM, secure patient links, claims, payments, memberships, inventory, team and payroll, and practice finance.
 
 
-**What features does Arrow AI have?** Arrow AI has 51 features across five stages of the practice day: before the visit, in the exam room, between visits, getting paid and running the practice, all on one patient record.
+**What features does Arrow AI have?** Arrow AI has 53 features across five stages of the practice day: before the visit, in the exam room, between visits, getting paid and running the practice, all on one patient record.
 
 **Which note formats does Arrow AI support?** SOAP, APSO, annual physical, procedure, phone, telehealth, BIRP, DAP and SBAR. Clinicians can switch formats on a draft and the content follows.
 
@@ -121,7 +121,7 @@ Switching EHRs is free with Arrow. We migrate your patients, charts, documents, 
 
 URL: https://runonarrow.com/company
 
-Why we're building Arrow: we started with the EHR, rebuilt it AI-native, and put the CRM, revenue cycle and practice finances on the same record.
+Why we're building Arrow: we started with the EHR, rebuilt it, and put the CRM, revenue cycle and practice finances on the same record.
 
 ---
 
@@ -137,7 +137,7 @@ What changed in the Arrow app, newest first. We shipped 116 updates to the app b
 
 URL: https://runonarrow.com/platform/ehr
 
-An AI-native EHR with a built-in ambient scribe, specialty templates, e-prescribing, labs and orders, all on one patient record with billing and messaging.
+An EHR with a built-in ambient scribe, specialty templates, e-prescribing, labs and orders, all on one patient record with billing and messaging.
 
 
 **What is an ambient AI scribe?** An ambient scribe listens to the visit, with the patient's consent, and drafts a structured note in your template. In Arrow it also suggests codes and queues orders, and the clinician reviews and signs everything.

@@ -219,7 +219,7 @@ html body .po .rw-c h2,html body .rw-c h2{font-size:clamp(17px,5.4vw,26px)}
 .po-card .po-focus{inset:10% 10% auto}
 }
 @media (max-width:739px){
-.po-sec{background:#1B2E52;padding-top:88px;padding-bottom:88px;text-align:center}
+.po-sec{background:var(--n);padding-top:88px;padding-bottom:88px;text-align:center}
 html body .po .po-sec h2{margin-left:auto;margin-right:auto;font-size:min(10vw,40px)}
 .po-sec p{font-size:17px;margin-left:auto;margin-right:auto}
 .po-sec ul{margin-top:16px}

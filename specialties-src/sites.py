@@ -18,13 +18,13 @@ SITES = [
     dict(
         slug="podiatry", sub="podiatry", label="Podiatry", app="podiatry", call=None, demo_spec="podiatry",
         photo="podiatry", photo_x="50%", photo_alt="A podiatrist examining a patient's bare foot on a padded exam chair",
-        tagline="The AI-native operating system for podiatry practices.",
-        desc="The AI-native operating system for podiatry: the EHR and scribe, eligibility checks, coding, claims and denials, foot charting, wound care and the front desk on one platform, in place of your outdated EHR and everything bolted onto it. Stay independent.",
+        tagline="The AI operating system for podiatry practices.",
+        desc="The AI operating system for podiatry: the EHR and scribe, eligibility checks, coding, claims and denials, foot charting, wound care and the front desk on one platform, in place of your outdated EHR and everything bolted onto it. Stay independent.",
         own="claims",
-        h1='The AI-native operating system<br class="hq-br"> for podiatry practices',
+        h1='The AI operating system<br class="hq-br"> for podiatry practices',
         trio=["Wound care", "Nail care"],
         lead="Arrow checks coverage before the visit and builds the claim from your note.",
-        para="One platform for the clinic and the billing: the EHR and scribe, coverage checks, coding, claims and denials, foot charting and the front desk, built AI-first. You stay independent, with no network to join.",
+        para="One platform for the clinic and the billing: the EHR and scribe, coverage checks, coding, claims and denials, foot charting and the front desk. You stay independent, with no network to join.",
         modules=[
             ("Before the visit", [
                 ("Faxes and referrals", "Referral letters and diabetic shoe certifications matched to the right patient for staff to file.", "referrals", "the fax inbox with a referral letter for a diabetic foot ulcer matched to a patient"),
@@ -125,15 +125,15 @@ SITES = [
 dict(
     slug="primary-care", sub="primarycare", label="Primary Care", app="primary-care", call="primary-care", demo_spec="primary-care",
     photo="primary-care", photo_x="30%", photo_alt="A family doctor listening to a patient's lungs in a bright exam room",
-    tagline="The AI-native operating system for primary care practices.",
-    desc=("The AI-native operating system for primary care: EHR and ambient scribe, scheduling, claims and collections, "
+    tagline="The AI operating system for primary care practices.",
+    desc=("The AI operating system for primary care: EHR and ambient scribe, scheduling, claims and collections, "
           "chronic care management and an AI front desk on one platform, in place of your outdated EHR and everything bolted onto it. Stay independent."),
     own="patients",
-    h1='The AI-native operating system<br class="hq-br"> for primary care',
+    h1='The AI operating system<br class="hq-br"> for primary care',
     trio=("Family medicine", "Internal medicine"),
     lead="Arrow drafts the note, sends the claim and handles the follow-up calls, so clinicians can see a full panel and still go home on time.",
     para=("One platform for the whole practice: the EHR and ambient scribe, scheduling, billing and collections, "
-         "chronic care management and the front desk, built AI-first. You stay independent, with no network to join."),
+         "chronic care management and the front desk. You stay independent, with no network to join."),
     modules=[
         ("Before the visit", [
             ("Scheduling", "Staff, Anna and online booking fill one calendar for every clinician.", "schedule", "the day by clinician, with visits booked by staff, the voice agent and online"),
@@ -218,15 +218,15 @@ dict(
 dict(
     slug="dental", sub="dental", label="Dental", app="dental", call="dental", demo_spec="dental",
     photo="dental", photo_x="62%", photo_alt="A dentist and an assistant treating a patient in a calm, bright operatory",
-    tagline="The AI-native operating system for dental and orthodontic practices.",
-    desc=("The AI-native operating system for dental and orthodontic practices: the tooth chart, scheduling by operatory, "
+    tagline="The AI operating system for dental and orthodontic practices.",
+    desc=("The AI operating system for dental and orthodontic practices: the tooth chart, scheduling by operatory, "
           "treatment plans priced against the patient's plan, insurance claims, recalls and an AI front desk on one platform."),
     own="schedule",
-    h1='The AI-native operating system<br class="hq-br"> for dental practices',
+    h1='The AI operating system<br class="hq-br"> for dental practices',
     trio=("General", "Ortho"),
     lead="Arrow answers the phone, fills the schedule and prices each treatment plan with the patient's insurance before they say yes.",
     para=("One platform for the whole office: the tooth chart and notes, scheduling by provider, insurance and patient balances, "
-         "recalls and the front desk, built AI-first. You stay independent, with no DSO to join."),
+         "recalls and the front desk. You stay independent, with no DSO to join."),
     modules=[
         ("Front desk", [
             ("Scheduling", "Dentists and hygienists side by side, booked by staff, Anna or the patient.", "schedule", "the day by dentist, orthodontist and hygienist, with cleanings, fillings and ortho adjustments"),
@@ -311,15 +311,15 @@ dict(
 dict(
     slug="orthopedics", sub="ortho", label="Orthopedics", app="spine-ortho", call="orthopedics", demo_spec="orthopedics",
     photo="orthopedics", photo_x="40%", photo_alt="An orthopedic surgeon examining a patient's knee in a bright exam room",
-    tagline="The AI-native operating system for orthopedic and spine practices.",
-    desc=("The AI-native operating system for orthopedic and spine practices: the EHR and scribe, referrals and faxes, prior auths, "
+    tagline="The AI operating system for orthopedic and spine practices.",
+    desc=("The AI operating system for orthopedic and spine practices: the EHR and scribe, referrals and faxes, prior auths, "
           "injections, claims and surgeon payouts on one platform, in place of your outdated EHR and everything bolted onto it. Stay independent."),
     own="cases",
-    h1='The AI-native operating system<br class="hq-br"> for orthopedic practices',
+    h1='The AI operating system<br class="hq-br"> for orthopedic practices',
     trio=("Joints", "Spine"),
     lead="Arrow files the referral fax, tracks the prior auth, bills the case and works out each surgeon's pay.",
     para=("One platform for the clinic and the cases: the EHR and scribe, referrals, prior auths, billing and collections, "
-         "the front desk and physician payouts, built AI-first. You stay independent, with no network to join."),
+         "the front desk and physician payouts. You stay independent, with no network to join."),
     modules=[
         ("Before the visit", [
             ("Faxes and referrals", "MRI reports and referral letters matched to the right patient for staff to file.", "referrals", "the fax inbox with a lumbar MRI report matched to a patient"),
@@ -404,15 +404,15 @@ dict(
 dict(
     slug="dermatology", sub="derm", label="Dermatology", app="dermatology", call="dermatology", demo_spec="dermatology",
     photo="dermatology", photo_x="62%", photo_alt="A dermatologist examining a spot on a patient's forearm",
-    tagline="The AI-native operating system for dermatology practices.",
-    desc=("The AI-native operating system for dermatology: medical and cosmetic visits on one schedule, the body and face map, "
+    tagline="The AI operating system for dermatology practices.",
+    desc=("The AI operating system for dermatology: medical and cosmetic visits on one schedule, the body and face map, "
           "pathology tracked to the lesion, claims and cash-pay on one bill, and an AI front desk."),
     own="clinic",
-    h1='The AI-native operating system<br class="hq-br"> for dermatology',
+    h1='The AI operating system<br class="hq-br"> for dermatology',
     trio=("Medical", "Cosmetic"),
     lead="Run medical and cosmetic dermatology on one schedule, with one bill for the patient.",
     para=("One platform for the whole practice: charting on the face and body map, pathology, scheduling, insurance and cash-pay billing, "
-         "and the front desk, built AI-first. You stay independent, with no private equity roll-up to join."),
+         "and the front desk. You stay independent, with no private equity roll-up to join."),
     modules=[
         ("Before the visit", [
             ("Scheduling", "Skin checks, biopsies and cosmetic consults on one calendar.", "schedule", "the day by dermatologist, Mohs surgeon and PA, with acne follow-ups, biopsies and cosmetic consults"),
@@ -497,15 +497,15 @@ dict(
 dict(
     slug="med-spa", sub="medspa", label="Med Spas", app="med-spa", call="med-spa", demo_spec="med-spa", insurance=False,
     photo="med-spa", photo_x="35%", photo_alt="An aesthetic nurse preparing a treatment for a client resting on a treatment chair",
-    tagline="The AI-native operating system for med spas and aesthetic practices.",
-    desc=("The AI-native operating system for med spas: injections charted on the face map, product by lot, before and after photos, "
+    tagline="The AI operating system for med spas and aesthetic practices.",
+    desc=("The AI operating system for med spas: injections charted on the face map, product by lot, before and after photos, "
           "memberships and packages, deposits and an AI front desk that books around the clock."),
     own="books",
-    h1='The AI-native operating system<br class="hq-br"> for med spas',
+    h1='The AI operating system<br class="hq-br"> for med spas',
     trio=("Injectables", "Aesthetics"),
     lead="Arrow books your clients, charts the units for each treatment and runs your memberships.",
     para=("One platform for the whole spa: booking, the face map, inventory by lot, memberships, payments and the front desk, "
-         "built AI-first, with a medical director's sign-off built in."),
+         "with a medical director's sign-off built in."),
     modules=[
         ("Booking", [
             ("Scheduling", "Injectors and estheticians side by side, booked by staff, Anna or online.", "schedule", "the day by injector, medical director and esthetician"),
@@ -590,15 +590,15 @@ dict(
 dict(
     slug="functional-medicine", sub="functional", label="Functional Medicine", app="functional-medicine", call="functional-medicine", demo_spec="functional-medicine", insurance=False,
     photo="functional-medicine", photo_x="35%", photo_alt="A functional medicine doctor talking through a plan with a patient at a wooden table",
-    tagline="The AI-native operating system for functional and integrative medicine.",
-    desc=("The AI-native operating system for functional and integrative medicine: lab panels trended before every visit, protocols, "
+    tagline="The AI operating system for functional and integrative medicine.",
+    desc=("The AI operating system for functional and integrative medicine: lab panels trended before every visit, protocols, "
           "a supplement dispensary, memberships and superbills on one platform."),
     own="members",
-    h1='The AI-native operating system<br class="hq-br"> for functional medicine',
+    h1='The AI operating system<br class="hq-br"> for functional medicine',
     trio=("Memberships", "Labs"),
     lead="Arrow trends each lab panel, keeps protocols on track and runs your memberships.",
     para=("One platform for the whole practice: the chart and scribe, lab panels, protocols and the dispensary, memberships, "
-         "superbills and the front desk, built AI-first."),
+         "superbills and the front desk."),
     modules=[
         ("Before the visit", [
             ("Scheduling", "Doctors, NDs and health coaches on one calendar.", "schedule", "the day with an MD, an ND and a health coach, with consults and membership check-ins"),
@@ -683,15 +683,15 @@ dict(
 dict(
     slug="veterinary", sub="vet", label="Veterinary", app="veterinary", call=None, demo_spec="veterinary", insurance=False, lower=False,
     photo="veterinary", photo_x="45%", photo_alt="A veterinarian listening to a golden retriever's heart while its owner kneels beside it",
-    tagline="The AI-native operating system for veterinary clinics.",
-    desc=("The AI-native operating system for veterinary clinics: every pet's chart, exam notes drafted from the visit, wellness plans, "
+    tagline="The AI operating system for veterinary clinics.",
+    desc=("The AI operating system for veterinary clinics: every pet's chart, exam notes drafted from the visit, wellness plans, "
           "reminders, payments and an AI front desk that answers owners' calls."),
     own="clinic",
-    h1='The AI-native operating system<br class="hq-br"> for veterinary clinics',
+    h1='The AI operating system<br class="hq-br"> for veterinary clinics',
     trio=("Dogs", "Cats"),
     lead="Arrow answers the phones, drafts the exam notes and makes sure each visit is invoiced.",
     para=("One platform for the whole clinic: every pet's chart, the exam note, scheduling, wellness plans, payments, reminders "
-         "and the front desk, built AI-first. You stay independent, with no corporate group to join."),
+         "and the front desk. You stay independent, with no corporate group to join."),
     modules=[
         ("Before the visit", [
             ("Scheduling", "Vets, surgery and techs on one calendar, booked by staff, Anna or online.", "schedule", "the day by veterinarian and technician, with wellness exams, vaccines and surgery consults"),
@@ -776,15 +776,15 @@ dict(
 dict(
     slug="ophthalmology", sub="eye", label="Eye Care", app="surgery-center", call=None, demo_spec="ophthalmology",
     photo="ophthalmology", photo_x="60%", photo_alt="An ophthalmologist examining a patient at the slit lamp",
-    tagline="The AI-native operating system for ophthalmology practices and eye surgery centers.",
-    desc=("The AI-native operating system for ophthalmology and eye surgery centers: cataract days by surgeon, the case board, "
+    tagline="The AI operating system for ophthalmology practices and eye surgery centers.",
+    desc=("The AI operating system for ophthalmology and eye surgery centers: cataract days by surgeon, the case board, "
           "post-op calls, claims and an AI front desk on one platform."),
     own="surgery days",
-    h1='The AI-native operating system<br class="hq-br"> for eye care',
+    h1='The AI operating system<br class="hq-br"> for eye care',
     trio=("Clinic", "Surgery center"),
     lead="Arrow keeps cataract days full, answers post-op calls at night and checks each claim before it goes out.",
     para=("One platform for the eye clinic and the surgery center: the chart, cataract and glaucoma days, the case board, billing and collections, "
-         "and the front desk, built AI-first. You stay independent, with no network to join."),
+         "and the front desk. You stay independent, with no network to join."),
     modules=[
         ("Before surgery", [
             ("Scheduling", "Cataract, glaucoma and laser days by surgeon, on one calendar.", "schedule", "the day by surgeon with cataract surgery, YAG and SLT"),
