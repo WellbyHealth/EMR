@@ -488,3 +488,4 @@ html:root body.home .sg-hdr.hdr.hdr.hdr:not(.mopen) .burger span,html:root body.
   html body.sg-site main .hq-h1 br,html body .sg-site main .hq-h1 br{display:none!important}
   .sg-site main .hq-h1{font-size:33px!important;text-wrap:balance}
 }
+@media (max-width:700px){.sg-site main .sg-h :is(ul,ol) li{text-align:left}}
