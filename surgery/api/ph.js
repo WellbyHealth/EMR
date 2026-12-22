@@ -12,6 +12,10 @@
 // The old /ingest rewrites stay in vercel.json for pages that still have the previous script cached.
 // Optional: POSTHOG_UI_HOST (default https://us.posthog.com) if the PostHog project is ever moved to the EU region.
 //
+// Heatmaps: PostHog only keeps clicks from the page addresses listed in its settings (Settings > Heatmaps > Heatmap
+// capture URLs) and compares the whole address, so a visit from an ad (/replace-your-stack?utm_source=meta) would not
+// count. HEATMAP_URLS files each page's clicks under its plain address, without the query string or #section.
+//
 // The same script also loads the Meta Pixel when META_PIXEL_ID is set (the dataset ID from Meta Events Manager >
 // Data sources > Arrow website). It sends PageView on every page, ViewContent on the demo, pricing, platform and
 // specialty pages, and Lead when a demo is booked or requested (arrowMeta in site.js and book.js). Visitors with Do Not
@@ -35,6 +39,10 @@ else if(f==='1'||/(^|;\\s*)arw_internal=1(;|$)/.test(d.cookie)){on=true;d.cookie
 if(f!==null&&history.replaceState){q.delete('internal');var s=q.toString();history.replaceState(history.state,'',l.pathname+(s?'?'+s:'')+l.hash);}
 if(!site||navigator.webdriver||/headless|bot\\b|bot\\/|crawl|spider|slurp|lighthouse|pagespeed|playwright|puppeteer|phantom|selenium|screenshot|vercel/i.test(ua))on=true;
 }catch(e){}window.__arwInternal=on;if(on){window.__phq=null;window.__fbqq=null;}})();`;
+
+// PostHog before_send hook: on heatmap events only, drops ?query and #hash from the page addresses and joins the points of
+// addresses that become the same. PostHog checks its page list after this runs. Every other event passes through unchanged.
+const HEATMAP_URLS = `function(e){try{var d=e&&e.event==='$$heatmap'&&e.properties&&e.properties.$heatmap_data;if(d){var o={};Object.keys(d).forEach(function(u){var k=u.split(/[?#]/)[0];o[k]=(o[k]||[]).concat(d[u])});e.properties.$heatmap_data=o}}catch(x){}return e}`;
 
 // Meta Pixel base code (Meta's standard loader), then queued events from site.js (window.arrowMeta).
 const META = id => `!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
@@ -62,7 +70,7 @@ export default function handler(req, res) {
       respect_dnt: true,
     };
     // Functions can't go through JSON, so they are added to the config as code.
-    const fns = `,prepare_external_dependency_script:function(s){s.src=s.src.replace('/posthog-recorder.js','/rec.js').replace('/web-vitals-with-attribution.js','/wva.js').replace('/web-vitals.js','/wv.js');return s},`
+    const fns = `,before_send:${HEATMAP_URLS},prepare_external_dependency_script:function(s){s.src=s.src.replace('/posthog-recorder.js','/rec.js').replace('/web-vitals-with-attribution.js','/wva.js').replace('/web-vitals.js','/wv.js');return s},`
       + `loaded:function(ph){var v=ph.analyticsDefaultEndpoint;try{Object.defineProperty(ph,'analyticsDefaultEndpoint',{configurable:true,get:function(){return v},set:function(x){v=x==='/i/v0/e/'?'/ev/':x}});ph.analyticsDefaultEndpoint=v}catch(e){}}}`;
     // Events the site sent before this script loaded (window.arrowTrack in site.js) are sent once PostHog is ready.
     parts.push(`${STUB}
