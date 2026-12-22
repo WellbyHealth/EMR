@@ -26,7 +26,7 @@ import devices
 from devices import KIND, ALT, SHOTS_V, land
 from brand import logo_html, word_svg
 from book import book_modal
-import calls, lp
+import calls, cta, lp
 from sites import SITES, DOMAIN
 
 E = html.escape
@@ -244,7 +244,7 @@ def footer(S):
 </div></footer>'''
 
 def head(S, title, desc, path):
-    css = "".join(f'<link rel="stylesheet" href="/assets/{c}?v={V("assets/" + c)}">' for c in ("tokens.css", "site.css", "system.css", "book.css", "mobile.css", "surgery.css", "specialty.css"))
+    css = "".join(f'<link rel="stylesheet" href="/assets/{c}?v={V("assets/" + c)}">' for c in ("tokens.css", "site.css", "system.css", "book.css", "mobile.css", "surgery.css", "specialty.css", "cta.css"))
     url = site_url(S)
     og = f'/og/{S["slug"]}.png'
     ogm = (f'<meta property="og:image" content="{url}{og}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:image" content="{url}{og}">'
@@ -273,7 +273,7 @@ def write(path, html_):
     os.makedirs(os.path.dirname(fp), exist_ok=True)
     # links into the main site's pages go to runonarrow.com
     html_ = re.sub(r'href="(/(?!assets/|img/|demo"|")[^"]*)"', lambda m: f'href="{MAIN_URL}{m.group(1)}"', html_)
-    open(fp, "w").write(html_)
+    open(fp, "w").write(cta.apply(html_))
 
 def title(S):
     return f"Arrow for {S['label']} | {S['tagline'].rstrip('.')}"

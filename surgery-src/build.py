@@ -15,6 +15,7 @@ OUT = os.path.join(ROOT, "surgery")
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(ROOT, "website-src"))
 
+import cta
 import devices
 from devices import KIND, ALT, SHOTS_V, land
 from brand import logo_html, word_svg
@@ -145,7 +146,7 @@ def coordination():
 <p class="sg-lead">Arrow replaces the spreadsheet with a work queue sorted by day of surgery and urgency, so your team always knows what needs attention right now. For every case it shows:</p>
 <ul>{gaps}</ul>
 <p class="sg-ask">AI agents do as much of the follow-up as they can. We'd love to learn how your team manages it today.</p>
-<p class="sg-cta"><a class="fb fb-white" href="/demo">Talk to us{ARROW}</a></p></div></div></div></section>'''
+<p class="sg-cta"><a class="fb pt-go" href="/demo">Talk to us{ARROW}</a></p></div></div></div></section>'''
 
 
 # ------------------------------------------------------------------ IDR and coding review
@@ -575,7 +576,7 @@ DESC = ("Arrow is the AI operating system for surgical practices and surgery cen
         "you already use, does the billing in place of an outside billing company, and handles the phones, case readiness, op notes, IDR and physician payouts.")
 
 def head(title, desc, path):
-    css = "".join(f'<link rel="stylesheet" href="/assets/{c}?v={V("assets/" + c)}">' for c in ("tokens.css", "site.css", "system.css", "book.css", "mobile.css", "surgery.css"))
+    css = "".join(f'<link rel="stylesheet" href="/assets/{c}?v={V("assets/" + c)}">' for c in ("tokens.css", "site.css", "system.css", "book.css", "mobile.css", "surgery.css", "cta.css"))
     return f'''<!DOCTYPE html><html lang="en"><head>{GTAG}<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><script>/Mac|iPhone|iPad|iPod/.test(navigator.platform)||(document.documentElement.classList.add('nf'),document.documentElement.style.setProperty('--apl','Inter'))</script>
 <title>{E(title)}</title><meta name="description" content="{E(desc)}"><meta name="robots" content="noindex,follow"><link rel="canonical" href="{SITE}{path}">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Arrow for Surgery"><meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta property="og:url" content="{SITE}{path}"><meta property="og:image" content="{SITE}/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{SITE}/og.png">
@@ -625,7 +626,7 @@ def write(path, html_):
     os.makedirs(os.path.dirname(fp), exist_ok=True)
     # links into the main site's pages (privacy, terms, the AI receptionist page) go to runonarrow.com
     html_ = re.sub(r'href="(/(?!assets/|img/|demo"|tour"|#|")[^"]*)"', lambda m: f'href="{MAIN_URL}{m.group(1)}"', html_)
-    open(fp, "w").write(html_)
+    open(fp, "w").write(cta.apply(html_))
 
 def dt(*parts):
     """Sections shown from 701px up only. Phones get phone.py's short blocks instead (Dec 18 mobile review)."""

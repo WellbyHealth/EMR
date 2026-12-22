@@ -463,3 +463,9 @@
 
 /* Dec 18, Yaniv: "make it a nucleus". The label sits just under the glowing cluster in the middle of the loop, without the pill. */
 .sg-site .xr-e{padding:0;background:none;box-shadow:none;color:#1A2035;font-size:15px;font-weight:600;letter-spacing:.01em}
+
+/* Dec 22: home.css turns the header white-on-navy over the main site's hero. The hero here is light, so the header keeps
+   dark text on white at every width (it had been white text on a light page). */
+html:root body.home .sg-hdr.hdr.hdr.hdr:not(.mopen){background:rgba(255,255,255,.92)!important}
+html:root body.home .sg-hdr.hdr.hdr.hdr:not(.mopen) :is(.nav>a,.nav>button,.signin,.logo){color:#0E1A2F!important}
+html:root body.home .sg-hdr.hdr.hdr.hdr:not(.mopen) .burger span,html:root body.home .sg-hdr.hdr.hdr.hdr:not(.mopen) .burger span::before,html:root body.home .sg-hdr.hdr.hdr.hdr:not(.mopen) .burger span::after{background:#0E1A2F!important}
