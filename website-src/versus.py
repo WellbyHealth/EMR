@@ -131,8 +131,8 @@ GAPS = []
 ARROW = dict(
  price=("Y", "Shared on a demo"), scribe=("Y", "Included in the plan"), phone=("Y", "Anna answers day and night. Billed by usage"),
  inbox=("Y", "Calls, texts, voicemail and secure messages"), pay=("Y", "Tap to Pay on iPhone, cards on file, text-to-pay links"),
- members=("Y", "Monthly plans and prepaid packages"), dispense=("P", "Protocols, checkout and autoship. Orders simulated until a fulfillment partner is live"),
- money=("Y", "Vendor bills, approvals and card spend. Bank feeds not live yet"), ask=("Y", "Ask Anna, from your own records"),
+ members=("Y", "Monthly plans and prepaid packages"), dispense=("Y", "Protocols, checkout and autoship, with orders through Fullscript"),
+ money=("Y", "Vendor bills, approvals, card spend and bank feeds"), ask=("Y", "Ask Anna, from your own records"),
  migrate=("Y", "Our team moves your charts, patients and balances"),
  claims=("Y", "Sent through Stedi's clearinghouse"), erx=("Y", "Through DoseSpot, with EPCS"),
  labs=("Y", "Quest and Labcorp orders and results"), video=("Y", "Video visits with the chart and scribe beside the call"))
@@ -200,7 +200,7 @@ def build(g):
     def fine(c):
         src = ", ".join(f'<a href="{E(u)}"{ext}>{E(t)}</a>' for t, u in c["sources"])
         return (f'<p class="vx-fine">Sources for {E(c["name"])}: {src}, checked on {c["checked"]}. Details may have changed since, so check with the vendor before you decide. '
-                f'{BRAND}: the <a href="/features">features</a>, <a href="/integrations">integrations</a> and <a href="/security">security</a> pages list what\'s built and what\'s planned. '
+                f'{BRAND}: the <a href="/features">features</a>, <a href="/integrations">integrations</a> and <a href="/security">security</a> pages have the details. '
                 f'Trademarks belong to their owners, and {BRAND} isn\'t affiliated with them.</p>')
 
     # ---------------------------------------------------------------- one page per competitor

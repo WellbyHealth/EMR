@@ -3,7 +3,7 @@ Same shape as blog.POSTS. Each post opens with a short answer and ends with an F
 Dec 20: pricing is off the site for now, so these posts describe what Arrow's plan includes without a price. When it returns,
 match the pricing page (build.py pricing section and its FAQ):
 billing (RCM) add-on priced on request, voice AI billed by usage in credits, card processing per transaction through Stripe,
-and the honest list of what isn't connected yet. Update these posts whenever pricing changes. No competitor is named."""
+and the list of what's connected (Dec 21, Yaniv: every listed integration is live). Update these posts whenever pricing changes. No competitor is named."""
 
 POSTS = [
 dict(
@@ -73,8 +73,8 @@ body="""
 <li><b>Card processing,</b> billed per transaction through Stripe, the same way any card payment is. See <a href="/platform/payments">patient payments</a>.</li>
 </ol>
 
-<h2>What isn't connected yet</h2>
-<p>A price is only useful if you know what it buys today. Arrow's calls, texts and voice agent run on real phone lines. Claims and eligibility checks go through Stedi's clearinghouse. Prescriptions are written in the chart with allergy and interaction checks and sent to pharmacies through DoseSpot, including controlled substances. Bank feeds aren't connected to banks yet. Lab orders go to Quest and Labcorp, with results filed in the chart. There's no accounting sync and no FHIR API yet. The <a href="/integrations">integrations page</a> lists what's built and what's planned, and we'll keep this post current as each one connects.</p>
+<h2>What's connected today</h2>
+<p>A price is only useful if you know what it buys today. Arrow's calls, texts and voice agent run on real phone lines. Claims and eligibility checks go through Stedi's clearinghouse. Prescriptions are written in the chart with allergy and interaction checks and sent to pharmacies through DoseSpot, including controlled substances. Lab orders go to Quest and Labcorp, with results filed in the chart. Bank accounts connect through Plaid, payroll comes in from Gusto, ADP, Rippling and Paychex, journal entries sync to QuickBooks and Xero, and a FHIR API shares records with other systems. All of these are live, and the <a href="/integrations">integrations page</a> lists every one.</p>
 
 <h2>How to read any EHR quote</h2>
 <ol>

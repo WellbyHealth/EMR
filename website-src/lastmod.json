@@ -1,6 +1,6 @@
 {
 "/": [
-"fd500695ca2bc8e3",
+"04122d255497b088",
 "2026-12-22"
 ],
 "/ai-scribe": [
@@ -52,8 +52,8 @@
 "2026-12-14"
 ],
 "/blog/ehr-included-features-vs-paid-add-ons": [
-"90bd8edd16990fa2",
-"2026-12-21"
+"5a19346b0c313175",
+"2026-12-22"
 ],
 "/blog/ehr-migration-checklist-group-practices": [
 "5d85ffcb763768c9",
@@ -228,8 +228,8 @@
 "2026-12-22"
 ],
 "/integrations": [
-"d1b9558381325dcc",
-"2026-12-20"
+"f02ebbac83387e00",
+"2026-12-22"
 ],
 "/platform": [
 "ffe5cdacb398baa8",
@@ -248,19 +248,19 @@
 "2026-12-22"
 ],
 "/platform/dispensing": [
-"5828e76e37fa7756",
+"08e111fb7708bc8c",
 "2026-12-22"
 ],
 "/platform/ehr": [
-"ba5daaf37c4dff8e",
+"2fc92dc105afcc82",
 "2026-12-22"
 ],
 "/platform/finance": [
-"ee722f8244a29c78",
+"52b0c2ba57dac500",
 "2026-12-22"
 ],
 "/platform/payments": [
-"f18d1f97ca17a66f",
+"c7d7264b4c681248",
 "2026-12-22"
 ],
 "/platform/rcm": [
@@ -300,7 +300,7 @@
 "2026-12-22"
 ],
 "/specialties/asc": [
-"29b6cee71974a5db",
+"8d03fae072cdec40",
 "2026-12-22"
 ],
 "/specialties/behavioral-health": [
@@ -468,59 +468,59 @@
 "2026-12-14"
 ],
 "/versus": [
-"d5d10961ddabaa15",
+"28e2173536675a33",
 "2026-12-22"
 ],
 "/versus/athenahealth": [
-"a71586aef0a32e21",
+"f80b1af9e9974875",
 "2026-12-22"
 ],
 "/versus/drchrono": [
-"7a3030de461ffc22",
+"752ac3a8b6a8d3ed",
 "2026-12-22"
 ],
 "/versus/eclinicalworks": [
-"57c232bd1ffe75ab",
+"5b5234b5bb4fb8f9",
 "2026-12-22"
 ],
 "/versus/elation": [
-"49043048b8d0c15a",
+"ebc263c116c0a5df",
 "2026-12-22"
 ],
 "/versus/epic": [
-"589f7ffe67e462da",
+"0b2f61312d4395aa",
 "2026-12-22"
 ],
 "/versus/jane": [
-"bbbf0cfc05cce659",
+"fbeb5820d9470811",
 "2026-12-22"
 ],
 "/versus/modmed": [
-"9e89a52f83db30cd",
+"2b3c530529f9793d",
 "2026-12-22"
 ],
 "/versus/nextgen": [
-"daed004a1eec2461",
+"5e3ca12478a2cade",
 "2026-12-22"
 ],
 "/versus/practice-better": [
-"7b76cba0936d6f50",
+"9f05dc900fcd1c38",
 "2026-12-22"
 ],
 "/versus/practice-fusion": [
-"89d5d87f0082fca8",
+"3eed55d79d0d3fda",
 "2026-12-22"
 ],
 "/versus/simplepractice": [
-"b95983fd0a2008bb",
+"6d16b75045a7e451",
 "2026-12-22"
 ],
 "/versus/sis": [
-"601c3513232e1215",
+"64fa4a715951da60",
 "2026-12-22"
 ],
 "/versus/tebra": [
-"246a776b89628140",
+"2d418fdee2907636",
 "2026-12-22"
 ]
 }
