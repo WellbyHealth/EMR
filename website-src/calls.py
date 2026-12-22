@@ -491,6 +491,13 @@ FEATS = [
      "era"),
 ]
 
+def _week():
+    """Phones only: the Voice agent card's own numbers at a size you can read (the picture is 900px wide)."""
+    rows = (("Calls answered this week", 148), ("Booked or rescheduled", 61), ("Routed to staff", 19))
+    return ('<div class="rx-ui rx-era rx-week" aria-hidden="true"><div class="rx-eh"><b>Voice agent</b><span>This week</span></div>'
+            + "".join(f'<div class="rx-er"><span>{a}</span><b>{n}</b></div>' for a, n in rows) + "</div>")
+
+
 def _era_art():
     """Product visual for 'Explains the bill': the ERA on the visit, and the link on the caller's phone. Sample data."""
     rows = "".join(f'<div class="rx-er{" " + c if c else ""}"><span>{E(k)}</span><b>{E(v)}</b></div>' for k, v, c in [
@@ -544,7 +551,7 @@ def page_body(screen, land, ctaband):
     for i, (h, d, pts, imgs) in enumerate(FEATS):
         shots = _era_art() if imgs == "era" else "".join(f'<div class="rx-ui rx-ui{k}">{_img(n, w, a, "(max-width: 900px) 86vw, 560px")}</div>' for k, (n, w, a) in enumerate(imgs))
         lis = "".join(f"<li>{chk}{E(x)}</li>" for x in pts)
-        feats += (f'<article class="rx-f{" rx-wide" if i in (0, 3) else ""}"><div class="rx-art">{shots}</div>'
+        feats += (f'<article class="rx-f{" rx-wide" if i in (0, 3) else ""}"><div class="rx-art">{shots}{_week() if i == 0 else ""}</div>'
                   f'<div class="rx-tx"><p class="rx-n">{i + 1:02d}</p><h3>{E(h)}</h3><p>{E(d)}</p><ul>{lis}</ul></div></article>')
     faq = [
         ("Is the AI receptionist answering real calls today?", "Yes. Arrow's voice agent answers your practice number on a real phone line. The sample calls on this page are scripted, with fictional patients, so you can hear how it works."),

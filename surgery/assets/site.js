@@ -274,7 +274,7 @@ const alertBox = (form, text) => { let p = form.querySelector('.form-err'); if (
     const darks = [...document.querySelectorAll('[data-nav-dark]')]; let q = 0;
     const f = () => { q = 0; h.classList.toggle('scrolled', scrollY > 8);
       const nb = h.getBoundingClientRect().bottom - 1;
-      h.classList.toggle('nav-dark', document.body.classList.contains('is-dark') || darks.some(d => { const r = d.getBoundingClientRect(); return r.top <= nb && nb < r.bottom; })); };
+      h.classList.toggle('nav-dark', document.body.classList.contains('is-dark') || darks.some(d => { const r = d.getBoundingClientRect(); return r.top <= nb + 3 && nb < r.bottom; })); };
     f(); addEventListener('scroll', () => { if (!q) q = requestAnimationFrame(f); }, { passive: true });
   }
   document.querySelectorAll('[data-rail]').forEach(w => {
@@ -989,7 +989,7 @@ function arrowWatch(a, from, live, giveUp){
   var max = 0, pinned = false, raf = 0;
   function hdr(){ var h = document.querySelector('.hdr'); return h ? h.getBoundingClientRect().height : 72; }
   function measure(){
-    pinned = !rm.matches && window.innerHeight >= 700; // short screens (small or landscape phones) get the swipeable row
+    pinned = !rm.matches && window.innerHeight >= 700 && window.innerWidth >= 740; // phones and short screens get the swipeable row
     root.classList.toggle('pin', pinned);
     if (!pinned) { root.style.height = ''; track.style.transform = ''; return; }
     root.style.setProperty('--hdr', hdr() + 'px');
@@ -1686,4 +1686,23 @@ function arrowWatch(a, from, live, giveUp){
   const set = () => { const h = bar.isConnected ? Math.max(0, Math.round(bar.getBoundingClientRect().bottom)) : 0; root.style.setProperty('--abar', h + 'px'); };
   bar.querySelector('.abar-x').addEventListener('click', () => { try { localStorage.setItem('arrow_abar', 'closed'); } catch {} bar.remove(); set(); });
   set(); addEventListener('scroll', set, { passive: true }); addEventListener('resize', set);
+})();
+
+/* Phones: a long list of rows shows its first four, or six feature names, with a button that opens the rest. */
+(function(){
+  if (!window.matchMedia('(max-width:739px)').matches) return;
+  function trim(box, items, keep){
+    if (items.length < keep + 2) return;
+    items.slice(keep).forEach(function(n){ n.classList.add('trim-x'); });
+    box.classList.add('trim');
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'trim-b'; b.textContent = 'Show all ' + items.length;
+    b.addEventListener('click', function(){ box.classList.remove('trim'); items[keep].tabIndex = -1; items[keep].focus({ preventScroll: true }); b.remove(); });
+    box.after(b);
+  }
+  document.querySelectorAll('main .sx-grid:not(.pgrid)').forEach(function(g){ trim(g, [].slice.call(g.querySelectorAll(':scope > div.sx-g')), 4); });
+  document.querySelectorAll('main .pw-grid').forEach(function(g){ trim(g, [].slice.call(g.children), 4); });
+  document.querySelectorAll('main .ex-i').forEach(function(i){
+    var l = i.closest('ul,ol'); if (l.dataset.trim) return; l.dataset.trim = '1';
+    trim(l, [].slice.call(l.children), 6);
+  });
 })();

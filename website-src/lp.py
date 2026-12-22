@@ -528,14 +528,16 @@ def home(pgrid, mess_html, n_spec, faq_html="", stack_html="", calc_html=""):
     # plain grouped lists of the rest of the platform and of the practices it serves, pricing, questions and the close.
     # The pinned scroll tour, the chart/claim/conversation stack, the feature grid, the old-way comparison and Emily's
     # day leave the home page; each still lives on its own page.
-    import home2, features
+    import home2, features, platpage
     h1, _ = hp.HZ_HEAD
     sub = ("Arrow answers your phones, drafts your notes and sends your claims from one patient record, so your team "
            "stops typing the same visit into five systems.")
+    # Dec 22: the solid navy security band from /platform, just above the integrations wheel, as on Rogo's home page
+    security = f'<div class="po">{platpage.secure()}</div>'
     # Dec 19, Yaniv: no carousel and no zoom. The hero is hp.built_hero (Rogo's layout on off-white), then the page goes
     # straight on to the EMR, RCM and CRM sections.
     return (hp.built_hero() + home2.ribbon() + home2.layers() + home2.tabs() + home2.full_list()
-            + calls(pick=HOME_PICK, lang=True, one=True) + home2.practices_list(n_spec) + home2.ai_native() + calc_html
+            + calls(pick=HOME_PICK, lang=True, one=True) + home2.practices_list(n_spec) + home2.ai_native() + security + calc_html
             + (faq(faq_html) if faq_html else "") + hp.founder_band() + close(a="santamonica", quiet_trial=True))
 
 # Home "feature by feature": one feature from each product, each swapping in the real app screen for it.
