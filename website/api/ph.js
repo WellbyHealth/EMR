@@ -64,7 +64,8 @@ export default function handler(req, res) {
       api_host: '/arw',
       ui_host: ui,
       defaults: '2025-05-24',            // pageviews and pageleaves on every page, including history changes
-      person_profiles: 'identified_only',
+      person_profiles: 'always',        // a profile for every visitor, so recordings can be labelled with city and state
+                                        // (PostHog's "Visitor location" transformation sets it; shown by Person display name)
       autocapture: true,                // clicks on links and buttons; never the text typed into fields
       session_recording: { maskAllInputs: true },
       respect_dnt: true,
