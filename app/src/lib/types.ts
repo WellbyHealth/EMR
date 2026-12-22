@@ -1,4 +1,4 @@
-export type SpecialtyId = "primary-care" | "dermatology" | "med-spa" | "functional-medicine" | "veterinary" | "surgery-center" | "spine-ortho" | "dental" | "podiatry";
+export type SpecialtyId = "primary-care" | "dermatology" | "med-spa" | "functional-medicine" | "veterinary" | "surgery-center" | "eye-care" | "spine-ortho" | "dental" | "podiatry";
 export type PracticeKind = "insurance" | "cash" | "vet";
 
 export type Channel = "sms" | "whatsapp" | "email" | "call" | "voicemail" | "portal" | "chat" | "instagram" | "note";
@@ -592,12 +592,12 @@ export interface SurgCase {
   minutes: number;
   stage: CaseStage;
   times: Partial<Record<CaseStage, string>>;
-  anesthesia: "General" | "General with nerve block" | "Spinal with nerve block" | "Local with MAC";
+  anesthesia: "General" | "General with nerve block" | "Spinal with nerve block" | "Local with MAC" | "MAC" | "Topical";
   anesthetist: string;
   docs: CaseDoc[];
   /** Four digits shown on the family board instead of a name. */
   code: string;
-  /** Second-side cases (the other knee, the other hand) reuse the first side's questionnaire and paperwork. */
+  /** Second-side cases (the other knee, hand or eye) reuse the first side's questionnaire and paperwork. */
   firstSideOn?: string;
   /** Implant planned from imaging and templating, for joint replacement and repair cases. */
   plannedImplant?: { model: string; size: string };

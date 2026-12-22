@@ -25,7 +25,7 @@ APP = {
     "naturopathy": ("functional-medicine", "pharmacy", "supplement protocols and dispensary orders"),
     "veterinary": ("veterinary", "pets", "the patient list with each pet's portrait, species, owner and next visit"),
     "asc": ("surgery-center", "surgery", "the surgery case board with rooms, surgeons and each case's stage"),
-    "ophthalmology": ("surgery-center", "schedule", "the eye surgery center's day by surgeon, with cataract cases"),
+    "ophthalmology": ("eye-care", "schedule", "the eye surgery center's day by surgeon, with cataract cases"),
     "orthopedics": ("spine-ortho", "auths", "prior authorizations for scheduled spine and joint surgeries"),
     "pain-management": ("spine-ortho", "procback", "lumbar facet injections planned on the back map, with the dose at each level"),
     "dental": ("dental", "tooth", "the tooth chart with decay, fillings and crowns, and the treatment plan priced against the patient's dental plan"),

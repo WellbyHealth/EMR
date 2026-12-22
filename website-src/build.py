@@ -1417,7 +1417,7 @@ def not_found():
 PRACTICE_TYPE = {"dermatology": "dermatology", "plastic-surgery": "dermatology",
                  "med-spa": "med-spa", "iv-therapy": "med-spa", "hormone-longevity": "med-spa", "weight-loss": "med-spa",
                  "functional-medicine": "functional-medicine", "naturopathy": "functional-medicine", "acupuncture": "functional-medicine", "nutrition": "functional-medicine",
-                 "veterinary": "veterinary", "asc": "surgery-center"}
+                 "veterinary": "veterinary", "asc": "surgery-center", "ophthalmology": "eye-care"}
 
 def icons():
     """Tab and home-screen icons (Dec 10): the A keeps its real 734:700 ratio, centred in a square with even air.

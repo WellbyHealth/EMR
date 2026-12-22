@@ -11,7 +11,7 @@ from html import escape as E
 # capture viewport and the widths written to /img/app/<name>-<kind>-<w>.webp
 # composited image size and the widths written to /img/app/<name>-<kind>-<w>.webp
 # Bump when the app screens are recaptured: images are cached for a week, so new captures need new URLs.
-SHOTS_V = "20261222a"
+SHOTS_V = "20261222b"
 KIND = {"d": (3664, 2245, (1600, 960)), "t": (2936, 2249, (1200, 720)), "m": (1318, 2717, (900, 600, 390)),
         "i": (4718, 3976, (1400, 900)), "s": (5357, 4115, (1400, 900)),
         "web": (3024, 1912, (2400, 1600, 960)), "mob": (1206, 2436, (900, 600, 390)),
@@ -148,7 +148,7 @@ def land(name, sizes="(max-width: 900px) 100vw, 1200px", eager=False):
     return (f'<img class="ph-bg" src="/img/land/{name}-960.webp" srcset="/img/land/{name}-960.webp 960w, /img/land/{name}-1800.webp 1800w{big}" '
             f'sizes="{sizes}" width="1800" height="1237" alt="" {load} decoding="async">')
 
-def has_shot(name, kind="d"):
+def has_shot(name, kind="web"):
     """True when capture_app.py has written this capture (e.g. tooth--dental) for this kind."""
     fk = FILE_KIND.get(kind, kind)
     return os.path.exists(os.path.join(_IMG, f"{name}-{fk}-{KIND[kind][2][0]}.webp"))

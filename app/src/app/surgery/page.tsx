@@ -7,7 +7,7 @@ import { useStore } from "@/lib/store";
 import { SPECIALTIES } from "@/lib/specialties";
 import { useQuery } from "@/lib/useQuery";
 import { date, money, time, uid } from "@/lib/format";
-import { blankDocs, cardFor, caseCost, freeSlot, isActive, missingDocs, needsImplant, siteLabel } from "@/lib/asc";
+import { blankDocs, cardFor, caseCost, freeSlot, isActive, lensTag, missingDocs, needsImplant, secondLabel, siteLabel } from "@/lib/asc";
 import type { CaseDoc, PracticeData, SurgCase } from "@/lib/types";
 import { ClinicianAvatar, EmptyState, Kpi, Modal, PageHead } from "@/components/ui";
 import { Icon } from "@/components/Icon";
@@ -66,13 +66,13 @@ export default function Surgery() {
       </PageHead>
 
       <div className="grid g3">
-        <Kpi tone="info" icon="joint" label="Cases today" value={String(todays.length)} delta={`${todays.filter((c) => c.stage === "discharged").length} done, ${todays.filter((c) => c.stage === "booked").length} still to come`} />
+        <Kpi tone="info" icon={data.specialty === "eye-care" ? "eye" : "joint"} label="Cases today" value={String(todays.length)} delta={`${todays.filter((c) => c.stage === "discharged").length} done, ${todays.filter((c) => c.stage === "booked").length} still to come`} />
         <Kpi tone={ready === next3.length ? "ok" : "alert"} icon="claim" label="Charts ready, next 3 days" value={`${ready} of ${next3.length}`} delta={`${next3.length - ready} cases missing paperwork`} up={ready === next3.length} />
         <Kpi tone="note" icon="note" label="Op notes to sign" value={String(toSign.length)} delta="Signed notes go straight to billing" />
       </div>
 
       <div className="seg" role="tablist" aria-label="Surgery views">
-        {([["board", "Case board"], ["prep", "Chart prep"], ["cards", "Preference cards"], ["implants", "Implants"]] as [Tab, string][]).map(([k, l]) => (
+        {([["board", "Case board"], ["prep", "Chart prep"], ["cards", "Preference cards"], ["implants", data.specialty === "eye-care" ? "Lenses" : "Implants"]] as [Tab, string][]).map(([k, l]) => (
           <button key={k} role="tab" aria-selected={tab === k} className={tab === k ? "on" : ""} onClick={() => setTab(k)}>{l}</button>
         ))}
       </div>
@@ -132,7 +132,8 @@ function Board() {
                         <div className="row wrap" style={{ gap: 6 }}>
                           {c.stage === "booked" && (miss ? <span className="pill bad"><Icon name="alert" size={12} /> {miss} missing</span> : <span className="pill ok"><Icon name="check" size={12} /> Chart ready</span>)}
                           {c.stage === "booked" && (() => { const e = data.eligibility?.find((x) => x.apptId === c.apptId); const st = e ? eligState(e) : null; return st === "blocked" ? <span className="pill bad"><Icon name="alert" size={12} /> Coverage problem</span> : st === "action" ? <span className="pill warn"><Icon name="dollar" size={12} /> {openFlags(e!)[0]?.code === "estimate" ? "Estimate to send" : "Coverage to review"}</span> : null; })()}
-                          {c.firstSideOn && <span className="pill lab"><Icon name="check" size={12} /> Second side</span>}
+                          {lensTag(c) && <span className="pill peri"><Icon name="eye" size={12} /> {lensTag(c)}</span>}
+                          {c.firstSideOn && <span className="pill lab"><Icon name="check" size={12} /> {secondLabel(c.procedure)}</span>}
                           {(c.stage === "pacu" || c.stage === "discharged") && !c.opNote?.signedAt && <span className="pill notec"><Icon name="note" size={12} /> Note to sign</span>}
                         </div>
                       </Link>
@@ -161,7 +162,7 @@ function Prep() {
       for (const c of d.asc!.cases) for (const doc of c.docs) {
         if (doc.status !== "missing" || !upcoming.some((u) => u.id === c.id)) continue;
         doc.status = "requested"; doc.at = new Date().toISOString();
-        doc.note = doc.key === "hp" ? "Records request faxed to the referring office" : doc.key === "consent" ? "Consent added to the pre-op visit list" : doc.key === "imaging" ? "Imaging and implant plan requested from the surgeon's clinic" : "Portal reminder sent";
+        doc.note = doc.key === "hp" ? "Records request faxed to the referring office" : doc.key === "consent" ? "Consent added to the pre-op visit list" : doc.key === "imaging" ? `${doc.label} requested from the surgeon's clinic` : "Portal reminder sent";
       }
     });
     toast(`Arrow sent ${gaps.length} requests (simulated). Texts only ask patients to finish forms in the portal; nothing clinical goes by text.`);
@@ -202,7 +203,7 @@ function Prep() {
                     <div className="tiny muted">{time(c.start)} · {c.procedure}, {siteLabel(c)} · {sname(c.surgeonId)} · {c.room}</div>
                     <div className="row wrap" style={{ gap: 6, marginTop: 6 }}>
                       {c.docs.map((d) => <DocChip key={d.key} d={d} />)}
-                      {c.firstSideOn && <span className="pill lab" title="Answers carried over from the first side; a nurse confirms changes by phone"><Icon name="check" size={12} /> Second side, forms reused</span>}
+                      {c.firstSideOn && <span className="pill lab" title="Answers carried over from the first surgery; a nurse confirms changes by phone"><Icon name="check" size={12} /> {secondLabel(c.procedure)}, forms reused</span>}
                     </div>
                   </div>
                   {open.length > 0 && <button className="btn sm" onClick={() => receive(c.id, open[0].key)}>Mark {open[0].label.toLowerCase()} received</button>}
@@ -221,8 +222,8 @@ function Cards() {
   const asc = data.asc!;
   return (
     <div className="stack s16">
-      <p className="small muted">A preference card rides along with every case it matches: the op note template, supplies, implant and drugs. Costs are sample numbers so you can see the margin on each case.</p>
-      {data.providers.map((s) => (
+      <p className="small muted">A preference card rides along with every case it matches: the op note template, supplies, {data.specialty === "eye-care" ? "lens" : "implant"} and drugs. Costs are sample numbers so you can see the margin on each case.</p>
+      {data.providers.filter((s) => asc.cards.some((c) => c.surgeonId === s.id)).map((s) => (
         <div key={s.id} className="stack s12">
           <h2 className="sec-h row" style={{ gap: 10 }}><ClinicianAvatar name={s.name} color={s.color} />{s.name}</h2>
           <div className="grid g2">
@@ -236,12 +237,12 @@ function Cards() {
                     <thead><tr><th scope="col">Supply</th><th scope="col" className="r">Qty</th><th scope="col" className="r">Cost</th></tr></thead>
                     <tbody>
                       {card.supplies.map((x) => <tr key={x.item}><td>{x.item}</td><td className="r">{x.qty}</td><td className="r">{money(x.qty * x.unit)}</td></tr>)}
-                      {card.implant && <tr><td>{card.implant.item} <span className="tiny muted">(default implant)</span></td><td className="r">1</td><td className="r">{money(card.implant.unit)}</td></tr>}
+                      {card.implant && <tr><td>{card.implant.item} <span className="tiny muted">(default {data.specialty === "eye-care" ? "lens" : "implant"})</span></td><td className="r">1</td><td className="r">{money(card.implant.unit)}</td></tr>}
                     </tbody>
                   </table>
                   <div className="tiny"><b>Drugs:</b> {card.drugs.join(", ")}</div>
                   <div className="cost-row">
-                    <div><span className="tiny muted">Supplies and implant</span><b>{money(cost.supplies + cost.implant)}</b></div>
+                    <div><span className="tiny muted">Supplies and {data.specialty === "eye-care" ? "lens" : "implant"}</span><b>{money(cost.supplies + cost.implant)}</b></div>
                     <div><span className="tiny muted">Room time</span><b>{money(cost.room)}</b></div>
                     <div><span className="tiny muted">Sample payment</span><b>{money(card.pays)}</b></div>
                     <div><span className="tiny muted">Margin per case</span><b className={cost.margin > 0 ? "ok-t" : "bad-t"}>{money(cost.margin)}</b></div>
@@ -265,14 +266,14 @@ function Implants() {
   const reorder = () => {
     update((d) => {
       const amount = low.reduce((s, i) => s + (i.par * 2 - i.onHand) * i.unit, 0);
-      d.bills.unshift({ id: `PO-${1300 + d.bills.length}`, vendor: "Stryker", category: "Joint implants", amount, due: new Date(Date.now() + 14 * DAY).toISOString(), status: "needs approval", memo: `Restock to twice par: ${low.map((i) => i.item).join(", ")}`, poMatch: true });
+      d.bills.unshift({ id: `PO-${1300 + d.bills.length}`, vendor: data.specialty === "eye-care" ? "Alcon Vision" : "Stryker", category: data.specialty === "eye-care" ? "Intraocular lenses" : "Joint implants", amount, due: new Date(Date.now() + 14 * DAY).toISOString(), status: "needs approval", memo: `Restock to twice par: ${low.map((i) => i.item).join(", ")}`, poMatch: true });
     });
     toast("Purchase order drafted. It's waiting for approval in Finance.");
   };
   return (
     <div className="grid g2">
       <div className="card">
-        <div className="ch"><TH tone="med" icon="box" as="h2">Implants and devices on the shelf</TH>{low.length > 0 && <button className="btn sm ink" onClick={reorder}>Draft reorder ({low.length})</button>}</div>
+        <div className="ch"><TH tone="med" icon="box" as="h2">{data.specialty === "eye-care" ? "Lenses and devices on the shelf" : "Implants and devices on the shelf"}</TH>{low.length > 0 && <button className="btn sm ink" onClick={reorder}>Draft reorder ({low.length})</button>}</div>
         <table className="t resp">
           <thead><tr><th scope="col">Item</th><th scope="col" className="r">On hand</th><th scope="col" className="r">Par</th><th scope="col">Next expiry</th><th scope="col" className="r">Unit cost</th></tr></thead>
           <tbody>
@@ -286,7 +287,7 @@ function Implants() {
         </table>
       </div>
       <div className="card">
-        <div className="ch"><TH tone="lab" icon="scan" as="h2">Implant log</TH><span className="tiny muted">Lot and serial, scanned in the OR</span></div>
+        <div className="ch"><TH tone="lab" icon="scan" as="h2">{data.specialty === "eye-care" ? "Lens log" : "Implant log"}</TH><span className="tiny muted">Lot and serial, scanned in the OR</span></div>
         <div className="list">
           {logged.map((c) => (
             <Link key={c.id} href={`/surgery/${c.id}`} className="row sb">
@@ -331,7 +332,7 @@ function BookCase({ onClose }: { onClose: () => void }) {
       d.asc!.cases.push({
         id: caseId, apptId, patientId, surgeonId: sid, procedure: proc, cpt: card.cpt, side, room, start: slot.toISOString(), minutes: card.minutes,
         stage: "booked", times: {}, anesthesia: card.anesthesia, anesthetist: "Dana Whitcomb, CRNA", docs: blankDocs(proc), code: String(1000 + Math.floor(Math.random() * 9000)),
-        plannedImplant: needsImplant(proc) ? { model: card.implant?.item ?? "Implant", size: "Pending templating" } : undefined,
+        plannedImplant: needsImplant(proc) ? { model: card.implant?.item ?? "Implant", size: data.specialty === "eye-care" ? "Power pending biometry" : "Pending templating" } : undefined,
       });
     });
     onClose();

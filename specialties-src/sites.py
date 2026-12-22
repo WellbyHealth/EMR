@@ -774,7 +774,7 @@ dict(
 
 # ================================================================== eye care
 dict(
-    slug="ophthalmology", sub="eye", label="Eye Care", app="surgery-center", call=None, demo_spec="ophthalmology",
+    slug="ophthalmology", sub="eye", label="Eye Care", app="eye-care", call=None, demo_spec="ophthalmology",
     photo="ophthalmology", photo_x="60%", photo_alt="An ophthalmologist examining a patient at the slit lamp",
     tagline="The AI operating system for ophthalmology practices and eye surgery centers.",
     desc=("The AI operating system for ophthalmology and eye surgery centers: cataract days by surgeon, the case board, "
@@ -793,13 +793,13 @@ dict(
         ]),
         ("The patient", [
             ("Patient chart", "Cataract history, drops and the plan on one record.", "chart", "a cataract patient's chart with post-op drops to confirm"),
-            ("Post-op inbox", "Calls and texts after surgery, with pain and blurred vision sent to a nurse first.", "inbox", "the inbox with an urgent post-op pain call routed to nursing"),
-            ("Visit notes", "The scribe drafts the note while you talk with the patient, and you review and sign it.", "visit", "a visit note drafted by the scribe, beside the readings and charges to confirm"),
+            ("Post-op inbox", "Calls and texts after surgery, with pain and blurred vision sent to a nurse first.", "inbox", "the inbox with an urgent post-op pain call at the top and a second eye booked by message"),
+            ("Visit notes", "The scribe drafts the note while you talk with the patient, and you review and sign it.", "visit", "a cataract visit note drafted by the scribe, beside the blood pressure and surgery charge to confirm"),
         ]),
         ("Getting paid", [
             ("Claims", "Medicare and commercial claims checked before they go out, with a fix for every denial.", "rcm", "eye surgery claims with Medicare Part B and a denial with its fix"),
             ("Growth", "Follow-up and second-eye campaigns that show the visits they booked.", "crm", "campaigns with the visits they booked"),
-            ("Inventory", "Phaco packs, viscoelastic and intracameral drugs by lot.", "inventory", "surgery center inventory by lot"),
+            ("Inventory", "Phaco packs, viscoelastic and intracameral drugs by lot.", "inventory", "eye surgery inventory by lot, with phaco packs, viscoelastic and trypan blue"),
         ]),
     ],
     buyers_h=("For an eye clinic with a surgery center.", "The exam, the surgery and the post-op call share one chart."),

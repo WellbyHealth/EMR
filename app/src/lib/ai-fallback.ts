@@ -26,7 +26,7 @@ export function fallback(req: AiRequest): { text?: string; json?: unknown } {
           sections,
           codes: req.specialty === "podiatry" ? ["99213-25", "11042", "11721-Q8"] : req.suggestedCodes,
           orders: req.specialty === "podiatry" ? ["Wound culture, right hallux", "X-ray, right foot, 3 views"] : has("cbc") ? ["CBC", "TSH", "Vitamin B12"] : has("ferritin") ? ["Ferritin (8 wk)", "25-OH Vitamin D (8 wk)"] : has("cytology") ? ["Ear cytology", "Rabies vaccine", "DHPP vaccine"] : [],
-          followUp: req.specialty === "podiatry" ? "1 week" : has("three months") ? "3 months" : has("eight weeks") ? "8 weeks" : "2 weeks",
+          followUp: req.specialty === "podiatry" ? "1 week" : req.specialty === "eye-care" ? "1 day" : has("three months") ? "3 months" : has("eight weeks") ? "8 weeks" : "2 weeks",
           patientSummary: "Thanks for coming in today. Your visit summary and next steps are in your portal, and we'll send a reminder before your follow-up.",
         },
       };
@@ -214,6 +214,21 @@ const CANNED: { key: string; note: { sections: { title: string; body: string }[]
       orders: [],
       followUp: "2 weeks",
       patientSummary: "Today Dr. Kessler will trim the torn part of the cartilage cushion in your right knee. You can put your full weight on the leg the same day, and physical therapy starts next week. We'll see you in 2 weeks to check how you're healing.",
+    },
+  },
+  {
+    key: "toric lens we chose together",
+    note: {
+      sections: [
+        { title: "Subjective", body: "Here for cataract surgery on the right eye. Glare from headlights makes night driving hard. No medication changes. Started antibiotic drops three days ago and held metformin this morning. Last ate at dinner; sips of water at 6 AM." },
+        { title: "Objective", body: "Name and date of birth match the wristband. Mark placed above the right eye by the surgeon. Dilating drops given. BP 138/84. Glucose 131." },
+        { title: "Assessment", body: "1. Age-related nuclear cataract, right eye (H25.11).\n2. Type 2 diabetes (E11.9), glucose acceptable for surgery." },
+        { title: "Plan", body: "Cataract surgery with a toric lens, right eye, today. Discussed that most patients see well at a distance without glasses and may want readers for small print. Post-op check tomorrow." },
+      ],
+      codes: ["66984-RT", "H25.11", "E11.9"],
+      orders: [],
+      followUp: "Tomorrow, post-op check",
+      patientSummary: "Your cataract surgery on the right eye is today, with the toric lens you and Dr. Rahman chose. You may want readers for small print afterward. We'll check your eye tomorrow, and you can text us with any questions before then.",
     },
   },
   {

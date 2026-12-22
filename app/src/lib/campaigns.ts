@@ -20,6 +20,7 @@ const PLAYBOOK: Record<SpecialtyId, { recall: { service: string; days: number; v
   "functional-medicine": { recall: { service: "3-month check-in", days: 90, visit: 1 }, launch: { service: "IV nutrient therapy", visit: 4 }, seasonal: { name: "New year reset", line: "Start the year with a lab review. Book a time", visit: 1 } },
   veterinary: { recall: { service: "yearly wellness exam and vaccines", days: 330, visit: 0 }, launch: { service: "dental cleanings with digital X-rays", visit: 3 }, seasonal: { name: "Flea and tick season", line: "Flea and tick season is here. Book a quick visit for {pet}", visit: 1 } },
   "surgery-center": { recall: { service: "follow-up visit", days: 180, visit: 2 }, launch: { service: "outpatient joint replacement", visit: 3 }, seasonal: { name: "Use your benefits before year end", line: "If you've met your deductible, now is a good time to schedule. Pick a date", visit: 2 } },
+  "eye-care": { recall: { service: "yearly eye exam", days: 330, visit: 6 }, launch: { service: "laser trabeculoplasty (SLT)", visit: 3 }, seasonal: { name: "Use your benefits before year end", line: "If you've met your deductible, now is a good time to schedule. Pick a date", visit: 6 } },
   "spine-ortho": { recall: { service: "6-month spine check", days: 180, visit: 1 }, launch: { service: "same-week injection visits", visit: 3 }, seasonal: { name: "Use your benefits before year end", line: "If you've met your deductible, now is a good time to schedule. Pick a date", visit: 0 } },
   podiatry: { recall: { service: "routine foot care visit", days: 61, visit: 2 }, launch: { service: "same-day ingrown nail visits", visit: 5 }, seasonal: { name: "Sandal season", line: "Sandal season is almost here. Book a nail and heel check", visit: 2 } },
   dental: { recall: { service: "six-month cleaning and exam", days: 180, visit: 0 }, launch: { service: "clear aligner consults", visit: 6 }, seasonal: { name: "Use your dental benefits before they reset", line: "Your dental benefits reset January 1. Book your visit", visit: 2 } },
@@ -175,7 +176,8 @@ export function bookingVisit(d: PracticeData, c: Campaign) {
   const pb = playbook(d);
   const t = c.type ?? "custom";
   const i = t === "recall" ? pb.recall.visit : t === "launch" ? pb.launch.visit : t === "seasonal" ? pb.seasonal.visit : 0;
-  const v = d.visitTypes[Math.min(i, d.visitTypes.length - 1)];
+  // The second-eye list books the surgery itself, not another yearly exam.
+  const v = /second eye/i.test(c.name) ? d.visitTypes[0] : d.visitTypes[Math.min(i, d.visitTypes.length - 1)];
   const price = v.price || Math.round(d.visitTypes.reduce((s, x) => s + x.price, 0) / d.visitTypes.length);
   return { name: v.name, price };
 }
@@ -241,7 +243,7 @@ export function addCampaignData(d: PracticeData) {
     if (c.status === "sent" && !c.recipients) {
       const pool = (segs.find((s) => s.key === (c.type === "recall" ? "due" : "lapsed"))?.members(d) ?? pts).filter((p) => p.consentMarketing);
       const consented = pts.filter((p) => p.consentMarketing);
-      const list = pool.length >= 6 ? pool : consented.filter((_, k) => k % 2 === 0);
+      const list = /second eye/i.test(c.name) ? consented.filter((_, k) => k % 5 === 0) : pool.length >= 6 ? pool : consented.filter((_, k) => k % 2 === 0);
       const res = simulateSend(d, { ...c, id: `seed${i}` }, list, new Date(Date.now() - 16 * DAY - 3 * 3600000));
       Object.assign(c, res, { audience: list.length, sendAt: res.sentAt, simulated: true });
     }

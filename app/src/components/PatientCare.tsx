@@ -99,7 +99,7 @@ export function PatientCare({ p }: { p: Patient }) {
         )}
       </div>
 
-      {data.kind === "insurance" && data.specialty !== "surgery-center" && (
+      {data.kind === "insurance" && data.specialty !== "surgery-center" && data.specialty !== "eye-care" && (
         <div className="card">
           <div className="ch"><TH as="h2" tone="info" icon="clock">Chronic care management</TH>{enrolled && <Link className="btn sm" href="/care">All enrolled</Link>}</div>
           {enrolled ? (
