@@ -28,6 +28,12 @@
 //   - a browser that has opened any page with ?internal=1. That sets the arw_internal cookie on .runonarrow.com,
 //     which covers runonarrow.com, surgery.runonarrow.com and the app, and renews it on every visit.
 //     ?internal=0 clears it. The app (app/src/instrumentation-client.ts) reads the same cookie.
+//
+// Email link scanners (SCANNER below): Microsoft's Safe Links and similar services open the links in an email in a real
+// browser, so they look like Chrome on Windows and used to show up as visits, recordings and demo calendar views. Their
+// page area is exactly as big as the screen, which a normal window never is because of the tabs, address bar and taskbar.
+// PostHog and the Pixel wait on a browser that matches, and start if someone types on the page. That covers a person who
+// browses in full screen (F11): they are counted from the moment they type, for example in the demo form.
 
 const STUB = `!function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagPayload isFeatureEnabled reloadFeatureFlags onFeatureFlags onSessionId identify setPersonProperties group resetGroups reset get_distinct_id get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording captureException get_property getSessionProperty createPersonProfile opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing debug".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);`;
 
@@ -39,6 +45,18 @@ else if(f==='1'||/(^|;\\s*)arw_internal=1(;|$)/.test(d.cookie)){on=true;d.cookie
 if(f!==null&&history.replaceState){q.delete('internal');var s=q.toString();history.replaceState(history.state,'',l.pathname+(s?'?'+s:'')+l.hash);}
 if(!site||navigator.webdriver||/headless|bot\\b|bot\\/|crawl|spider|slurp|lighthouse|pagespeed|playwright|puppeteer|phantom|selenium|screenshot|vercel/i.test(ua))on=true;
 }catch(e){}window.__arwInternal=on;if(on){window.__phq=null;window.__fbqq=null;}})();`;
+
+// Decides whether this browser looks like an email link scanner. In PostHog, Dec 15 to 22, 2026, these visits had one of two
+// profiles, both on Windows with no referring page:
+//   - Chrome, 1920x1080 page and screen, Los Angeles time zone (Microsoft: Boydton, Des Moines, San Jose, Chennai);
+//   - "Edge 12.246", a 2015 browser version, with the page as big as the screen (Council Bluffs).
+// A maximized window on a 1920x1080 screen has a shorter page, so it does not match. Current Edge and Outlook don't either.
+const SCANNER = `(function(){var on=false;try{var s=screen,ua=navigator.userAgent||'',tz='';
+try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){}
+if(/Windows NT/.test(ua)&&!document.referrer&&innerWidth===s.width&&innerHeight===s.height)
+on=/Edge\\/12\\.246/.test(ua)||(/Chrome\\//.test(ua)&&!/Edg/.test(ua)&&s.width===1920&&s.height===1080&&tz==='America/Los_Angeles');
+if(on&&sessionStorage.getItem('arw_typed')==='1')on=false;
+}catch(e){}window.__arwScanner=on;})();`;
 
 // PostHog before_send hook: on heatmap events only, drops ?query and #hash from the page addresses and joins the points of
 // addresses that become the same. PostHog checks its page list after this runs. Every other event passes through unchanged.
@@ -85,5 +103,15 @@ posthog.init(${JSON.stringify(key)},${JSON.stringify(cfg).slice(0, -1)}${fns});
   }
   // Browsers keep it an hour; Vercel's edge keeps it a day and refreshes it in the background.
   res.setHeader('Cache-Control', 'public, max-age=3600, s-maxage=86400, stale-while-revalidate=604800');
-  return res.status(200).send(`${INTERNAL}\nif(!window.__arwInternal){\n${parts.join('\n')}\n}`);
+  return res.status(200).send(`${INTERNAL}
+${SCANNER}
+(function(){var started=false;
+function start(){if(started)return;started=true;
+${parts.join('\n')}
+}
+if(window.__arwInternal)return;
+if(!window.__arwScanner)return start();
+addEventListener('keydown',function typed(e){if(!e.isTrusted)return;removeEventListener('keydown',typed,true);
+try{sessionStorage.setItem('arw_typed','1')}catch(x){}start();},true);
+})();`);
 }
