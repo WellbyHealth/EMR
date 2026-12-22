@@ -63,7 +63,7 @@ h3, h4, .sec-h, .wq-h { font-weight: 600 }
 .nav a { border-radius: var(--r-md); color: var(--hig-ink); font-weight: 400 }
 .nav a:hover { background: var(--fill-4); color: var(--hig-ink) }
 .nav a.on { background: var(--fill-2); color: var(--hig-ink); font-weight: 600; box-shadow: none }
-.nav a .ico { color: var(--hig-tint); opacity: 1 }
+.nav a .ico { color: var(--tint-t); opacity: 1 }
 .nav .badge, .nav a .badge { background: transparent; color: var(--hig-mute); font-weight: 400; font-variant-numeric: tabular-nums }
 .nav a.on .badge { color: var(--hig-ink) }
 .spec, .nav .ask-row { background: var(--fill-4); box-shadow: none }
@@ -75,7 +75,7 @@ h3, h4, .sec-h, .wq-h { font-weight: 600 }
 .top .search input { background: transparent; border: 0; box-shadow: none; border-radius: 999px }
 @media (max-width: 760px) {
   .tabbar { background: var(--mat-bar); -webkit-backdrop-filter: blur(20px) saturate(180%); backdrop-filter: blur(20px) saturate(180%); border-top: 0; box-shadow: inset 0 .5px 0 var(--sep-strong) }
-  .tabbar .on, .tabbar .on .ti { color: var(--hig-tint); background: transparent }
+  .tabbar .on, .tabbar .on .ti { color: var(--tint-t); background: transparent }
 }
 .scribe-bar { background: var(--mat-thick); border-radius: 999px; box-shadow: var(--hig-float) }
 
@@ -89,7 +89,7 @@ h3, h4, .sec-h, .wq-h { font-weight: 600 }
 .btn.cta:hover, .top .btn.peri:hover { background: var(--hig-fill-tint-2); box-shadow: none }
 .btn.ink { background: var(--hig-ink); color: var(--bg-card); box-shadow: none; font-weight: 600 }
 .btn.ink:hover { background: var(--hig-ink2); box-shadow: none }
-.btn.peri { background: var(--hig-tint-soft); color: var(--hig-tint); border: 0 }
+.btn.peri { background: var(--hig-tint-soft); color: var(--tint-t); border: 0 }
 .btn.ink:disabled, .btn.cta:disabled, .btn:disabled { background: var(--fill-3); color: var(--hig-mute); opacity: 1 }
 @media (prefers-reduced-motion: no-preference) {
   .btn, .seg button, .nav a { transition: background-color .2s var(--ease-ios), color .2s var(--ease-ios), transform .2s var(--ease-spring) }
@@ -247,7 +247,7 @@ td > .btn + .btn, p > .btn + .btn { margin-inline-start: 4px } /* plus the space
 .pt-nav h2 { margin: 10px 10px 4px; font: 600 var(--fs-xs)/1 var(--sys); color: var(--hig-mute); letter-spacing: 0 }
 .pt-nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 1px }
 .pt-nav button { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 32px; padding: 6px 10px; border: 0; border-radius: var(--r-md); background: none; color: var(--hig-ink); font: 400 var(--fs-base)/1.2 var(--sys); text-align: left; cursor: pointer }
-.pt-nav button .ico { color: var(--hig-tint); flex: none }
+.pt-nav button .ico { color: var(--tint-t); flex: none }
 .pt-nav button:hover { background: var(--fill-4) }
 .pt-nav button.on { background: var(--fill-2); font-weight: 600 }
 .pt-nav button:focus-visible { outline: 2px solid var(--hig-tint); outline-offset: -2px }

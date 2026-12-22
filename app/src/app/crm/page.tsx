@@ -90,7 +90,7 @@ export default function Crm() {
               { label: "Delivered", value: t.del, note: pct(t.del), color: "var(--ariya-pastel-blue)" },
               { label: "Opened", value: t.op, note: pct(t.op), color: "var(--ariya-pastel-lavender)" },
               { label: "Tapped the link", value: t.cl, note: pct(t.cl), color: "var(--ariya-pastel-lavender)" },
-              { label: "Booked a visit", value: t.bk, note: pct(t.bk), color: "var(--ariya-blue)" },
+              { label: "Booked a visit", value: t.bk, note: pct(t.bk), color: "var(--tint-t)" },
             ]} />;
           })()}
         </div>

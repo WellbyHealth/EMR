@@ -794,7 +794,7 @@ dict(
         ("The patient", [
             ("Patient chart", "Cataract history, drops and the plan on one record.", "chart", "a cataract patient's chart with post-op drops to confirm"),
             ("Post-op inbox", "Calls and texts after surgery, with pain and blurred vision sent to a nurse first.", "inbox", "the inbox with an urgent post-op pain call routed to nursing"),
-            ("Injection charting", "Intravitreal and eyelid injections placed on the eye, with the drug, dose and lot.", "procivt", "bevacizumab charted in both eyes at the inferotemporal pars plana, with the syringes from inventory"),
+            ("Visit notes", "The scribe drafts the note while you talk with the patient, and you review and sign it.", "visit", "a visit note drafted by the scribe, beside the readings and charges to confirm"),
         ]),
         ("Getting paid", [
             ("Claims", "Medicare and commercial claims checked before they go out, with a fix for every denial.", "rcm", "eye surgery claims with Medicare Part B and a denial with its fix"),

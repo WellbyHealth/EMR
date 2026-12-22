@@ -28,7 +28,7 @@
      as you scroll through it. stack: elsewhere every layer stays open in the list and the app image sticks under
      the menu while the layers scroll past it. Clicking or tapping a layer scrolls to it. */
   var s=document.querySelector('[data-lys]'); if(!s) return;
-  var items=[].slice.call(s.querySelectorAll('.ly-i')), shots=[].slice.call(s.querySelectorAll('.ly-s')), r=s.querySelector('.ly-r'), n=items.length, cur=-1, mode='', raf=0;
+  var items=[].slice.call(s.querySelectorAll('.ly-i')), shots=[].slice.call(s.querySelectorAll('.ly-s')), r=s.querySelector('.ly-r'), n=items.length, cur=-1, mode='', raf=0, lt=0;
   var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
   function navH(){var nv=document.querySelector('.nav');if(!nv)return 0;var b=nv.getBoundingClientRect();return b.top<=1&&b.bottom>0?Math.round(b.bottom):0;}
   function show(i){
@@ -39,12 +39,12 @@
   }
   function setMode(){
     var top=navH()||64; s.style.setProperty('--ly-top',top+'px');
-    var m=innerWidth<=900?'list':(innerHeight>=720?'pin':'stack');
+    var m=innerWidth<=900?'list':(innerHeight>=640?'pin':'stack');
     if(m!==mode){mode=m;s.setAttribute('data-mode',m);var c=cur<0?0:cur;cur=-1;show(c);}
   }
   function run(){return s.offsetHeight-innerHeight;}
   function update(){
-    raf=0; if(mode==='list')return; var rc=s.getBoundingClientRect();
+    raf=0; if(mode==='list')return; var nh=navH();if(nh&&nh!==lt){lt=nh;s.style.setProperty('--ly-top',nh+'px');} var rc=s.getBoundingClientRect();
     if(mode==='pin'){var p=Math.min(1,Math.max(0,-rc.top/Math.max(1,run())));var f=p*n,i=Math.min(n-1,Math.floor(f));
       s.style.setProperty('--ly-p',Math.min(1,f-i).toFixed(3));show(i);return;}
     var line=r.getBoundingClientRect().bottom+(innerHeight-r.getBoundingClientRect().bottom)*.35, i=0;

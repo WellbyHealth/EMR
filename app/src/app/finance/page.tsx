@@ -148,7 +148,7 @@ export default function Finance() {
       <div className="grid g2">
         <div className="card">
           <div className="ch"><h2>Cash flow at the bank</h2><span className="tiny muted">Money in and out by week, transfers left out</span></div>
-          <Columns label="Bank money in and out by week" series={[{ name: "In", color: "var(--ariya-blue)" }, { name: "Out", color: "var(--ariya-pastel-peach)" }]} data={flow.map((w) => ({ label: w.label, values: [w.inn, w.out] }))} height={190} />
+          <Columns label="Bank money in and out by week" series={[{ name: "In", color: "var(--tint-t)" }, { name: "Out", color: "var(--ariya-pastel-peach)" }]} data={flow.map((w) => ({ label: w.label, values: [w.inn, w.out] }))} height={190} />
           <div className="cols-x net-row">{flow.map((w) => <span key={w.label} className={w.inn - w.out >= 0 ? "up" : "down"}>{w.inn - w.out >= 0 ? "+" : "−"}{money(Math.abs(w.inn - w.out))}</span>)}</div>
         </div>
         <ReconSummary recon={recon} onReview={() => { setTab("bank"); setFeedFilter("review"); requestAnimationFrame(() => document.getElementById("bank-feed")?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" })); }} />

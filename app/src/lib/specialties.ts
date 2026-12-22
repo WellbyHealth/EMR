@@ -17,7 +17,7 @@ export interface SpecialtyConfig {
   products: { name: string; category: string; price: number }[];
   rx: { drug: string; sig: string; qty: string }[];
   vendors: { vendor: string; category: string; amount: number }[];
-  inbound: { channel: Exclude<Channel, "note">; subject: string; body: string; priority?: "high"; minsAgo?: number; reply?: string; read?: boolean }[];
+  inbound: { channel: Exclude<Channel, "note">; subject: string; body: string; priority?: "high"; minsAgo?: number; reply?: string; read?: boolean; then?: [who: "patient" | "anna", text: string][] }[];
   transcript: string[];
   segments: { name: string; goal: string; message: string }[];
   species?: { species: string; breeds: string[] }[];
@@ -92,7 +92,9 @@ export const SPECIALTIES: Record<SpecialtyId, SpecialtyConfig> = {
       { vendor: "Stericycle", category: "Medical waste", amount: 189 },
     ],
     inbound: [
-      { channel: "whatsapp", subject: "Travel visit", body: "Hola! I'm traveling in three weeks and need to book a travel visit before I go. Do you have anything next week?" },
+      { channel: "whatsapp", subject: "Travel visit", body: "Hi! I'm traveling next month and need to book a travel visit before I go. Do you have anything soon?", minsAgo: 14,
+        reply: "We'd be happy to see you before your trip. {bookedWith} has {bookedAt} open. Does that work for you?",
+        then: [["patient", "Perfect, thank you!"], ["anna", "You're booked for {bookedAt}. Please bring your vaccine record and a list of the places you're visiting."]] },
       { channel: "chat", subject: "New patient question", body: "Are you accepting new patients? I just moved here and have Blue Cross PPO." },
       { channel: "portal", subject: "Lab results", body: "Hi, are my lab results back yet? I did the blood draw on Monday." },
       { channel: "voicemail", subject: "Reschedule", body: "Hi, I'm calling to move my Thursday appointment, something came up at work. Any afternoon next week works. Thanks." },
@@ -178,6 +180,9 @@ export const SPECIALTIES: Record<SpecialtyId, SpecialtyConfig> = {
       { channel: "voicemail", subject: "Prior auth", body: "Calling about my Dupixent, the pharmacy says it needs a prior authorization from your office." },
       { channel: "email", subject: "Botox pricing", body: "What's the price for Botox for forehead lines? Do you have any openings this month?" },
       { channel: "sms", subject: "Running late", body: "Running 10 minutes late for my 2:30, sorry!" },
+      { channel: "sms", subject: "Yearly skin check", body: "Hi, I'm due for my yearly skin check. Do you have anything soon?", minsAgo: 14,
+        reply: "Yes, thanks for keeping up with it! {bookedWith} has {bookedAt} open. Does that work for you?",
+        then: [["patient", "That works great, thank you."], ["anna", "You're booked for {bookedAt}. We'll text you a reminder the day before."]] },
     ],
     transcript: [
       "Doctor: How is the skin responding to the tretinoin?",
@@ -253,7 +258,9 @@ export const SPECIALTIES: Record<SpecialtyId, SpecialtyConfig> = {
       { channel: "chat", subject: "Booking via website chat", body: "Hi! Do you have anything Saturday for a HydraFacial? First time." },
       { channel: "portal", subject: "Bruising", body: "I have a small bruise near my lip from Tuesday's filler. Is that normal? It's not painful.", priority: "high" },
       { channel: "voicemail", subject: "Gift card", body: "Hi, I want to buy a $300 gift card for my sister's birthday. Can I do that over the phone?" },
-      { channel: "sms", subject: "Package session", body: "When can I book my 2nd microneedling session?" },
+      { channel: "sms", subject: "Package session", body: "When can I book my 2nd microneedling session?", minsAgo: 14,
+        reply: "We space them about four weeks apart, so you can book it now. {bookedWith} has {bookedAt} open. Would you like it?",
+        then: [["patient", "Yes please!"], ["anna", "You're booked for {bookedAt}. Your package covers it, so there's nothing to pay that day."]] },
     ],
     transcript: [
       "Injector: Same areas as last time, forehead and crow's feet?",
@@ -324,7 +331,9 @@ export const SPECIALTIES: Record<SpecialtyId, SpecialtyConfig> = {
       { vendor: "Empower Pharmacy", category: "IV supplies", amount: 1890 },
     ],
     inbound: [
-      { channel: "whatsapp", subject: "Move my visit", body: "I'm in Lisbon for two weeks. Can we move my follow-up to a video visit on the 18th instead?" },
+      { channel: "whatsapp", subject: "Move to video", body: "I'll be working from home for a while. Can we make my next follow-up a video visit?", minsAgo: 14,
+        reply: "Of course. I've changed {bookedAt} with {bookedWith} to a video visit. Is that time still good for you?",
+        then: [["patient", "Yes, that's perfect. Thank you!"], ["anna", "You're all set for {bookedAt}. The video link is in your portal, and we'll text it to you that morning."]] },
       { channel: "chat", subject: "Hormone testing", body: "Do you offer a DUTCH hormone test? Is it covered by membership?" },
       { channel: "portal", subject: "Supplement question", body: "Should I take the iron with or without food? It's upsetting my stomach a bit." },
       { channel: "email", subject: "Superbill for insurance", body: "Can you send me a superbill for my last two visits? I want to submit to my insurance for out-of-network reimbursement." },
@@ -400,13 +409,16 @@ export const SPECIALTIES: Record<SpecialtyId, SpecialtyConfig> = {
       { vendor: "MedVet Specialty", category: "Referrals", amount: 860 },
     ],
     inbound: [
-      { channel: "call", subject: "Limping", body: "Owner called: limping on the back left leg since this morning, still eating. Asking whether she needs to come in today.", priority: "high" },
+      { channel: "call", subject: "Limping", body: "Owner called: {pet} has been limping on the back left leg since this morning and is still eating. Asking whether to come in today.", priority: "high" },
       { channel: "chat", subject: "Puppy vaccines", body: "Just adopted a 9 week old puppy! What vaccines does she need and do you have a puppy package?" },
-      { channel: "portal", subject: "Post-op question", body: "Biscuit is licking his stitches a lot tonight. Should I put the cone back on?", priority: "high" },
-      { channel: "voicemail", subject: "Boarding vaccines", body: "Hi, we're boarding Luna next month and the kennel needs proof of vaccines. Can you email the records?" },
-      { channel: "portal", subject: "Food recommendation", body: "Max has gained some weight. Is there a food you recommend for weight loss?" },
-      { channel: "email", subject: "Insurance claim form", body: "Can you fill out the Trupanion claim form for Pepper's visit last week?" },
-      { channel: "portal", subject: "Refill", body: "Need a refill on Apoquel for Charlie please." },
+      { channel: "portal", subject: "Post-op question", body: "{pet} is licking the stitches a lot tonight. Should I put the cone back on?", priority: "high" },
+      { channel: "voicemail", subject: "Boarding vaccines", body: "Hi, we're boarding {pet} next month and the kennel needs proof of vaccines. Can you email the records?" },
+      { channel: "portal", subject: "Food recommendation", body: "{pet} has gained some weight. Is there a food you recommend for weight loss?" },
+      { channel: "email", subject: "Insurance claim form", body: "Can you fill out the Trupanion claim form for {pet}'s visit last week?" },
+      { channel: "portal", subject: "Refill", body: "Need a refill on Apoquel for {pet} please." },
+      { channel: "sms", subject: "Vaccines due", body: "Hi! {pet} is due for shots. Can we come in soon?", minsAgo: 14,
+        reply: "We'd love to see {pet}. {bookedWith} has {bookedAt} open. Does that work for you?",
+        then: [["patient", "That's perfect, thanks!"], ["anna", "You're booked for {bookedAt}. Please bring {pet} on a leash or in a carrier."]] },
     ],
     transcript: [
       "Vet: How has he been eating and drinking?",
@@ -493,25 +505,31 @@ export const SPECIALTIES: Record<SpecialtyId, SpecialtyConfig> = {
     inbound: [
       { channel: "call", subject: "Calf pain after knee replacement", body: "Patient who had a knee replacement two days ago called: the calf on the operated leg is swollen and sore tonight, and it hurts more when walking. Asked for a call back from the surgeon.", priority: "high" },
       { channel: "sms", subject: "Arrival time", body: "What time should I get there Thursday? And can my son wait with me?" },
-      { channel: "portal", subject: "Second knee date", body: "My right knee is doing great! When can we book the left one?", read: true },
+      { channel: "portal", subject: "Second knee date", body: "My right knee is doing great! When can we book the left one?", read: true, minsAgo: 38,
+        // Dec 22 (Yaniv: "the text in the photo should show a complete short convo"): question, offer, answer and booking.
+        // {secondKnee} is the date of the visit generate.ts books for this patient.
+        reply: "I'm so glad to hear that! Dr. Okonjo has cleared you for the left knee. {secondKnee} at 7:30 AM is open. Does that work for you?",
+        then: [["patient", "Yes, that's perfect. Thank you!"], ["anna", "You're booked for {secondKnee} at 7:30 AM with Dr. Okonjo. We'll call you the week before to go over your medications."]] },
       { channel: "voicemail", subject: "Ride home", body: "Hi, my ride for Tuesday cancelled. Can I take a cab home after the scope or do I need someone with me?" },
       { channel: "chat", subject: "Blood thinner", body: "I take Eliquis. When do I stop it before my knee replacement?" },
       { channel: "portal", subject: "Forms question", body: "I started the check-in forms but I don't know the exact doses of my pills. Can I bring the bottles instead?" },
       { channel: "email", subject: "Two bills", body: "I got a bill from the surgery center and another one from the surgeon. Is that right?" },
       // Dec 20 (Yaniv: no symptom triage for the AI receptionist): a plain call the receptionist answered and booked.
       { channel: "call", subject: "New patient visit booked", body: "Hi, my doctor referred me for knee pain. Can I see someone next week?", minsAgo: 6,
-        reply: "Anna booked a new patient visit with Dr. Paul Okonjo on Tuesday at 10:30 AM, checked the insurance on file and texted the check-in forms." },
+        reply: "Anna booked a new patient visit with {bookedWith} on {bookedAt}, checked the insurance on file and texted the check-in forms." },
     ],
     transcript: [
-      "Nurse: Good morning. Your name and date of birth match your wristband. Which knee are we doing today?",
-      "Patient: The right one. Dr. Kessler already put her initials on it.",
-      "Nurse: I see the mark. Any changes to your medications since your pre-op call?",
-      "Patient: I stopped the meloxicam a week ago like you said. I still take the metformin in the morning.",
-      "Nurse: Anything to eat or drink after midnight?",
-      "Patient: Just a sip of water with my pills at six.",
-      "Doctor: Morning. The MRI shows a tear in the back of the inner meniscus, and it's catching when you twist. I'll trim the torn part and look at the cartilage while I'm in there.",
-      "Patient: Can I walk on it after?",
-      "Doctor: Yes, you can put full weight on it the same day, and physical therapy starts next week. Your blood pressure is 138 over 84 and your sugar this morning was 131, so we're fine to go ahead. I'll see you in the operating room.",
+      // Dec 22 (Yaniv: "feels odd that the patient and nurse are frustrated with each other"): warm and unhurried.
+      "Nurse: Good morning, it's so nice to see you. Your name and birthday match your wristband. Which knee are we doing today?",
+      "Patient: Good morning! It's the right one. Dr. Kessler just came by and put her initials on it.",
+      "Nurse: Perfect, I can see them. Have any of your medications changed since we talked on the phone?",
+      "Patient: I stopped the meloxicam a week ago and skipped my metformin this morning, just like you told me.",
+      "Nurse: Thank you, that makes it easy for us. When did you last have something to eat or drink?",
+      "Patient: Dinner last night, and a little water when I woke up at six.",
+      "Nurse: That's just right. You're all set, and Dr. Kessler is here to go over everything with you.",
+      "Doctor: Good morning! Your MRI shows a tear in the back of the inner meniscus, which is why the knee catches when you twist. I'll trim the torn part and check the cartilage while I'm there.",
+      "Patient: That's a relief to hear. Will I be able to walk on it afterward?",
+      "Doctor: Yes, you can put your full weight on it today, and physical therapy starts next week. Your blood pressure is 138 over 84 and your sugar was 131 this morning, so we're ready to go. We'll take good care of you.",
     ],
     segments: [
       { name: "Second side not yet booked", goal: "Book the second knee or hand", message: "Hi {first}, you can now pick a date for your next surgery at Riverbend Orthopedic Surgery Center. Choose a time here: {link}" },
@@ -591,6 +609,9 @@ export const SPECIALTIES: Record<SpecialtyId, SpecialtyConfig> = {
       { channel: "email", subject: "EOB question", body: "I got an EOB from UnitedHealthcare that says they paid you $4,100 and I owe $0. Is that right? It mentions something about a dispute." },
       { channel: "voicemail", subject: "PT referral", body: "Hi, I need the physical therapy referral sent over to Peak PT before my first session Thursday." },
       { channel: "chat", subject: "Blood thinner", body: "I take Eliquis. When do I stop it before my spine surgery?" },
+      { channel: "sms", subject: "Follow-up visit", body: "Hi, I'd like to set up my next follow-up. What do you have open?", minsAgo: 14,
+        reply: "Happy to help. {bookedWith} has {bookedAt} open. Does that work for you?",
+        then: [["patient", "Yes, thank you!"], ["anna", "You're booked for {bookedAt}. If you had imaging done somewhere else, please bring the disc."]] },
     ],
     transcript: [
       "Doctor: How's the leg pain since the injection?",
@@ -642,7 +663,7 @@ export const SPECIALTIES: Record<SpecialtyId, SpecialtyConfig> = {
       { code: "K02.62", label: "Dental caries on smooth surface penetrating into dentin" },
       { code: "K05.311", label: "Chronic periodontitis, localized, slight" },
       { code: "K04.01", label: "Reversible pulpitis" },
-      { code: "K08.111", label: "Complete loss of teeth due to trauma, class I" },
+      { code: "K05.10", label: "Chronic gingivitis, plaque induced" },
       { code: "M26.212", label: "Malocclusion, Angle's class II" },
       { code: "K03.6", label: "Deposits (accretions) on teeth" },
     ],
@@ -669,7 +690,9 @@ export const SPECIALTIES: Record<SpecialtyId, SpecialtyConfig> = {
     ],
     inbound: [
       { channel: "call", subject: "Broken tooth", body: "Bit down on something and a back tooth cracked, it's sharp and hurts with cold. Can I get in today?", priority: "high" },
-      { channel: "sms", subject: "Cleaning reschedule", body: "Can I move my cleaning on Thursday to next week? Same time if possible." },
+      { channel: "sms", subject: "Cleaning reschedule", body: "Can I move my cleaning on Thursday to another day?", minsAgo: 14,
+        reply: "Of course. {bookedWith} has {bookedAt} open. Does that work for you?",
+        then: [["patient", "That's great, thanks."], ["anna", "You're booked for {bookedAt}. We'll text you a reminder the day before."]] },
       { channel: "portal", subject: "Crown estimate", body: "How much will I owe for the crown on my upper left after Delta pays its part?" },
       { channel: "voicemail", subject: "Ortho question", body: "Hi, my daughter's bracket came loose on the bottom. Does she need to come in before her next adjustment?" },
       { channel: "email", subject: "X-rays for new dentist", body: "Please send my last bitewings and panoramic X-ray to my new dentist in Denver." },
@@ -750,7 +773,9 @@ export const SPECIALTIES: Record<SpecialtyId, SpecialtyConfig> = {
       { channel: "portal", subject: "Diabetic shoes", body: "Medicare says I can get diabetic shoes once a year. Does my primary doctor need to sign something first?" },
       { channel: "sms", subject: "Toe after nail procedure", body: "Is it normal for my toe to drain a little clear fluid 3 days after the ingrown nail procedure?" },
       { channel: "email", subject: "Bill for nail care", body: "I got a bill for my nail trimming visit and my plan says it isn't covered. I thought Medicare paid for it because I'm diabetic?" },
-      { channel: "voicemail", subject: "Orthotics ready?", body: "Hi, just checking if my custom orthotics came back from the lab yet." },
+      { channel: "sms", subject: "Orthotics are in", body: "Hi, just checking if my custom orthotics came back from the lab yet.", minsAgo: 14,
+        reply: "Yes, they came in this morning! {bookedWith} has {bookedAt} open for your fitting. Does that work for you?",
+        then: [["patient", "Wonderful, yes please."], ["anna", "You're booked for {bookedAt}. Please bring the shoes you wear most."]] },
       { channel: "chat", subject: "Heel pain", body: "Sharp heel pain first thing in the morning for about a month. Do I need a referral to see you?" },
     ],
     transcript: [
@@ -762,7 +787,7 @@ export const SPECIALTIES: Record<SpecialtyId, SpecialtyConfig> = {
       "Patient: Will that hurt?",
       "Doctor: You likely won't feel much. Then the boot goes on for every step, at home too. Your last A1c was 8.1, so I'll send a note to Dr. Hale about your sugars.",
       "Patient: Okay. And my toenails are getting thick again.",
-      "Doctor: We'll trim those today as well. With your diabetes and neuropathy, Medicare covers that, and we'll take care of the paperwork.",
+      "Doctor: We'll trim those today as well. With your diabetes and neuropathy, your plan covers that, and we'll take care of the paperwork.",
     ],
     segments: [
       { name: "Diabetic foot exam due", goal: "Book yearly diabetic foot exams", message: "Hi {first}, it's time for your yearly diabetic foot exam at Stride Podiatry. Pick a time here: {link}" },

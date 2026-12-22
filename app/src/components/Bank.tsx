@@ -132,7 +132,7 @@ export function ReconSummary({ recon, onReview }: { recon: Map<string, Recon>; o
       <div className="ch"><h2>Reconciliation</h2><span className="tiny muted">Bank lines tied to Arrow records, 30 days</span></div>
       <div className="kpi" style={{ margin: "4px 0 12px" }}><span className="v">{pct}%</span><span className="l">{vals.length} bank lines checked</span></div>
       <StackBar label="Bank lines by status" fmt={(v) => String(v)} parts={[
-        { label: "Matched", value: matched, color: "var(--ariya-blue)" },
+        { label: "Matched", value: matched, color: "var(--tint-t)" },
         { label: "Coded", value: coded, color: "var(--ariya-pastel-lavender)" },
         { label: "Needs review", value: review, color: "var(--ariya-pastel-peach)" },
       ]} />

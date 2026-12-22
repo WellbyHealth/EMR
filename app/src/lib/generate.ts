@@ -431,6 +431,18 @@ export function generate(specialty: SpecialtyId): PracticeData {
       if (who) { pt = who; usedPostOp.add(who.id); }
     }
     const at = new Date(Date.now() - (m.minsAgo ?? i * 47 + 12) * 60000).toISOString();
+    // The second knee: the visit the conversation books is on the calendar, and the chart shows the knee still to be done.
+    let say = (x: string) => x;
+    if (/second knee date/i.test(m.subject)) {
+      const d = new Date(today.getTime() + 42 * DAY + 7.5 * 3600000);
+      while (d.getDay() !== 4) d.setDate(d.getDate() + 1);
+      say = (x) => x.replaceAll("{secondKnee}", d.toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" }));
+      const vt = cfg.visitTypes.find((v) => v.name === "Total knee replacement"), prov = cfg.providers.find((x) => /Okonjo/.test(x.name));
+      if (vt && prov) appointments.push({ id: id("ap"), patientId: pt.id, providerId: prov.id, start: d.toISOString(), minutes: vt.minutes, type: vt.name, status: "scheduled", source: "Patient portal", room: "OR 2" });
+      pt.problems = cfg.diagnoses.filter((x) => x.code === "M17.12");
+      pt.lastVisit = daysAgo(49);
+      if (pt.status === "new") { pt.status = "active"; pt.tags = pt.tags.filter((t) => t !== "New"); }
+    }
     const msgs: Message[] = [];
     // A refill request is for a drug the patient actually takes.
     if (/refill/i.test(m.subject + m.body)) {
@@ -442,9 +454,26 @@ export function generate(specialty: SpecialtyId): PracticeData {
       msgs.push({ id: id("m"), dir: "out", channel: "sms", author: "Arrow", body: `Reminder: your visit at ${cfg.practice} is coming up. Reply YES to confirm or call us to reschedule.`, at: daysAgo(6, 9), ai: true });
       msgs.push({ id: id("m"), dir: "in", channel: "sms", author: pt.name, body: "Yes, see you then.", at: daysAgo(6, 9, 4) });
     }
-    if (i === 1) msgs.push({ id: id("m"), dir: "internal", channel: "note", author: team[0], body: "Checked the schedule, Tue 3:15 or Wed 10:00 are open.", at: daysAgo(0, 8, 2) });
-    msgs.push({ id: id("m"), dir: "in", channel: m.channel, author: isVet ? pt.pet!.owner : pt.name, body: m.body, at });
-    if (m.reply) msgs.push({ id: id("m"), dir: "out", channel: m.channel, author: "Anna", body: m.reply, at: new Date(Date.parse(at) + 3 * 60000).toISOString(), ai: true });
+    if (i === 1 && !m.then) msgs.push({ id: id("m"), dir: "internal", channel: "note", author: team[0], body: "Checked the schedule, Tue 3:15 or Wed 10:00 are open.", at: daysAgo(0, 8, 2) });
+    // A visit Anna booked reads the same in the conversation and beside it: it is the patient's own next visit.
+    if ([m.reply, ...(m.then ?? []).map((x) => x[1])].some((x) => x?.includes("{bookedAt}"))) {
+      let next = appointments.filter((a) => a.patientId === pt.id && a.status === "scheduled" && Date.parse(a.start) > today.getTime() + DAY).sort((a, b) => a.start.localeCompare(b.start))[0];
+      if (!next) {
+        const d = new Date(today.getTime() + 5 * DAY + 10.5 * 3600000);
+        if (d.getDay() === 0 || d.getDay() === 6) d.setDate(d.getDate() + 2);
+        const vt = cfg.visitTypes[0], prov = cfg.providers[0];
+        next = { id: id("ap"), patientId: pt.id, providerId: prov.id, start: d.toISOString(), minutes: vt.minutes, type: vt.name, status: "scheduled", source: "Arrow chat agent", room: pick(rooms) };
+        appointments.push(next);
+      }
+      const d = new Date(next.start), prov = cfg.providers.find((x) => x.id === next.providerId) ?? cfg.providers[0];
+      const on = d.toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" }) + " at " + d.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" });
+      say = (x) => x.replaceAll("{bookedWith}", prov.name).replaceAll("{bookedAt}", on);
+      if (/^new patient/i.test(m.subject)) { pt.lastVisit = undefined; pt.balance = 0; }
+    }
+    if (pt.pet) { const f = say, pet = pt.name.split(" ")[0]; say = (x) => f(x).replaceAll("{pet}", pet); }
+    msgs.push({ id: id("m"), dir: "in", channel: m.channel, author: isVet ? pt.pet!.owner : pt.name, body: say(m.body), at });
+    if (m.reply) msgs.push({ id: id("m"), dir: "out", channel: m.channel, author: "Anna", body: say(m.reply), at: new Date(Date.parse(at) + 3 * 60000).toISOString(), ai: true });
+    m.then?.forEach(([who, text], k) => msgs.push({ id: id("m"), dir: who === "anna" ? "out" : "in", channel: m.channel, author: who === "anna" ? "Anna" : isVet ? pt.pet!.owner : pt.name, body: say(text), at: new Date(Date.parse(at) + (8 + k * 2) * 60000).toISOString(), ...(who === "anna" ? { ai: true } : {}) }));
     threads.push({
       id: id("th"), patientId: pt.id, subject: m.subject, messages: msgs, unread: (i < 4 || !!m.priority) && !m.reply && !m.read, status: "open",
       // Route by what the message needs: billing to billing, symptoms and refills to nursing, results to the ordering provider.

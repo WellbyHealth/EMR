@@ -11,7 +11,7 @@ from html import escape as E
 # capture viewport and the widths written to /img/app/<name>-<kind>-<w>.webp
 # composited image size and the widths written to /img/app/<name>-<kind>-<w>.webp
 # Bump when the app screens are recaptured: images are cached for a week, so new captures need new URLs.
-SHOTS_V = "20261221d"
+SHOTS_V = "20261222a"
 KIND = {"d": (3664, 2245, (1600, 960)), "t": (2936, 2249, (1200, 720)), "m": (1318, 2717, (900, 600, 390)),
         "i": (4718, 3976, (1400, 900)), "s": (5357, 4115, (1400, 900)),
         "web": (3024, 1912, (2400, 1600, 960)), "mob": (1206, 2436, (900, 600, 390)),
@@ -19,7 +19,7 @@ KIND = {"d": (3664, 2245, (1600, 960)), "t": (2936, 2249, (1200, 720)), "m": (13
 FILE_KIND = {"mh": "m"}
 # Dec 20 (Yaniv, "fix this" on the AI EHR hero): the visit capture ran its panels off the bottom mid-line, so the
 # web files are cut at the blank row under "Nothing flagged" (y 1334 of 1517 at 2400w). Re-crop after a recapture.
-SIZE = {("visit", "web"): (3024, 1681)}
+SIZE = {("overview_l", "web"): (1100, 820), ("rcm_l", "web"): (1100, 820), ("crm_l", "web"): (1100, 820)}
 DEVICE = {"d": "MacBook Pro", "t": "iPad Pro", "m": "iPhone", "mh": "iPhone", "i": "iMac", "s": "Studio Display"}
 
 ALT = {
@@ -83,7 +83,7 @@ def screen_img(name, kind, sizes, eager=False):
     srcset = ", ".join(f"/img/app/{name}-{fk}-{x}.webp?v={SHOTS_V} {x}w" for x in ws)
     load = 'fetchpriority="high"' if eager else 'loading="lazy"'
     return (f'<img src="/img/app/{name}-{fk}-{ws[0]}.webp?v={SHOTS_V}" srcset="{srcset}" sizes="{sizes}" '
-            f'width="{w}" height="{h}" alt="Arrow{" on " + DEVICE[kind] if kind in DEVICE else ""}: {E(ALT[base.removesuffix("_hl")])}" {load} decoding="async">')
+            f'width="{w}" height="{h}" alt="Arrow{" on " + DEVICE[kind] if kind in DEVICE else ""}: {E(ALT[base.removesuffix("_hl").removesuffix("_l")])}" {load} decoding="async">')
 
 def laptop(name, sizes="(max-width: 900px) 92vw, 760px", cls="", eager=False):
     return f'<div class="dv dv-lap {cls}">{screen_img(name, "d", sizes, eager)}</div>'
@@ -192,8 +192,30 @@ def hl_ring(name):
     open_b = y + h > 0.985
     if open_b:
         h = 1.04 - y
+    # the light covers the border at 160px a second on the 1272 x 804 screen, whatever the size of the card
+    t = 2 * (w * 1272 + h * 804) / 160
+    size = min(14, h * 804 / 1272 * 100 * 1.4)
     return (f'<span class="hl-ring{" hl-open" if open_b else ""}" aria-hidden="true" '
-            f'style="left:{x*100:.3f}%;top:{y*100:.3f}%;width:{w*100:.3f}%;height:{h*100:.3f}%;--hl-r:{r.get("r", 0)*100:.3f}cqw"></span>')
+            f'style="left:{x*100:.3f}%;top:{y*100:.3f}%;width:calc({w*100:.3f}% + var(--hl-w));height:calc({h*100:.3f}% + var(--hl-w));--hl-r:{r.get("r", 0)*100:.3f}cqw;--hl-t:{t:.1f}s;--hl-s:{size:.1f}cqw"></span>')
+
+_LIVE = None
+def live_bars(key):
+    """Dec 22 (Yaniv: "can you add animation to the scribe red bars"): the recorder's red bars and clock, drawn over the
+    scribe picture in the exact spot the app shows them (live_rects.json, written by capture_app.cjs, which leaves both
+    out of the picture). site.js runs the clock; with reduced motion the bars and the clock hold still."""
+    global _LIVE
+    if _LIVE is None:
+        import json
+        f = os.path.join(os.path.dirname(os.path.abspath(__file__)), "live_rects.json")
+        _LIVE = json.load(open(f)) if os.path.exists(f) else {}
+    r = _LIVE.get(key)
+    if not r:
+        return ""
+    w, t = r["wave"], r["time"]
+    n = r["n"]
+    bars = "".join(f'<i style="--h:{0.35 + 0.65 * abs(((i * 37) % 19) / 19 - .15):.2f};--t:{0.72 + ((i * 7) % 5) * .13:.2f}s;--d:-{((i * 53) % 17) / 10:.1f}s"></i>' for i in range(n))
+    return (f'<span class="lv" aria-hidden="true" style="left:{w["x"]*100:.3f}%;top:{w["y"]*100:.3f}%;width:{w["w"]*100:.3f}%;height:{w["h"]*100:.3f}%">{bars}</span>'
+            f'<span class="lv-t" aria-hidden="true" data-lv style="left:{t["x"]*100:.3f}%;top:{t["y"]*100:.3f}%;height:{t["h"]*100:.3f}%;font-size:{r["fs"]*100:.3f}cqw">1:24</span>')
 
 def desk(name, sizes="(max-width: 900px) 92vw, 760px", alt=None, eager=False, cls=""):
     """Dec 12 (Yaniv: "avoid macbooks mostly for now when just sharing screenshots, and use desktop instead"): the Arrow
@@ -223,5 +245,5 @@ def desk(name, sizes="(max-width: 900px) 92vw, 760px", alt=None, eager=False, cl
     return (f'<div class="dsk{" dsk-dk" if dark else ""} {cls}"><span class="dsk-bar" aria-hidden="true"><i></i><i></i><i></i></span>'
             f'<picture>{s}<img src="/img/app/{name}-web-1600.webp?v={SHOTS_V}" srcset="{src(name, "web")}" sizes="{sizes}" '
             f'width="{w}" height="{h}" alt="Arrow: {E(alt)}" {load} decoding="async"></picture>'
-            + (f'<span class="hl-fit{" hl-nomob" if has_shot(name, "mob") else ""}">{ring}</span>' if (ring := hl_ring(base)) else "")
+            + (f'<span class="hl-fit{" hl-nomob" if has_shot(name, "mob") else ""}">{ring}</span>' if (ring := hl_ring(base) + live_bars(base + "-h")) else "")
             + '</div>')

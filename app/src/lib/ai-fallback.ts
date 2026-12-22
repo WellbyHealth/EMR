@@ -6,7 +6,10 @@ export function fallback(req: AiRequest): { text?: string; json?: unknown } {
     case "scribe": {
       const t = req.transcript.join(" ").toLowerCase();
       const canned = CANNED.find((c) => t.includes(c.key));
-      if (canned) return { json: JSON.parse(JSON.stringify(canned.note).replaceAll("Biscuit", req.patient.split(" ")[0])) };
+      if (canned) {
+        const note = JSON.parse(JSON.stringify(canned.note).replaceAll("Biscuit", req.patient.split(" ")[0]));
+        return { json: { ...note, codes: note.codes.length ? note.codes : req.suggestedCodes } };
+      }
       const has = (w: string) => new RegExp(`\\b${w}`).test(t);  // word start, so "year" or "clear" don't count as "ear"
       const isVet = req.kind === "vet";
       const isCash = req.kind === "cash";
@@ -161,7 +164,7 @@ const CANNED: { key: string; note: { sections: { title: string; body: string }[]
         { title: "Consent and safety", body: "Consent signed. Before photos captured. No new medications, anticoagulants, or recent illness." },
         { title: "Plan", body: "Membership credit applied, no charge today. Two-week check for touch-up." },
       ],
-      codes: ["Neurotoxin 54 units", "Lot A4821", "Membership credit"],
+      codes: ["Neurotoxin 54 units"],
       orders: [],
       followUp: "2 weeks",
       patientSummary: "Today we treated your forehead, frown lines, and crow's feet with 54 units, keeping the forehead lighter this time. Avoid lying down or rubbing the area for 4 hours. Your membership covered today. See you in 2 weeks for a quick check.",
@@ -176,7 +179,7 @@ const CANNED: { key: string; note: { sections: { title: string; body: string }[]
         { title: "Assessment", body: "1. Iron deficiency without anemia (E61.1).\n2. Vitamin D insufficiency (E55.9).\n3. IBS symptoms (K58.9), improving on elimination diet." },
         { title: "Plan", body: "Iron bisglycinate 25 mg every other day. Vitamin D3 5,000 IU daily. Begin dairy reintroduction next week, one food at a time. Protocol sent to phone with home delivery. Recheck ferritin and vitamin D in 8 weeks. Superbill issued." },
       ],
-      codes: ["Superbill 99214", "E61.1", "E55.9", "K58.9"],
+      codes: ["99214", "E61.1", "E55.9", "K58.9"],
       orders: ["Ferritin (8 weeks)", "25-OH Vitamin D (8 weeks)", "Iron bisglycinate", "Vitamin D3 5,000 IU"],
       followUp: "8 weeks, with labs",
       patientSummary: "Your low energy is likely from low iron and vitamin D. Your supplement protocol is on its way to your door. Start reintroducing dairy next week, one food at a time, and we'll recheck labs in 8 weeks. Your superbill is in your portal.",
@@ -195,6 +198,67 @@ const CANNED: { key: string; note: { sections: { title: string; body: string }[]
       orders: ["Ear cytology", "Otomax otic", "Rabies", "DHPP"],
       followUp: "2 weeks, ear recheck",
       patientSummary: "Your dog has an ear infection in both ears. Use the ear drops twice a day for 10 days. He also got his rabies and DHPP shots today. Try cutting his food by about 10% to help with weight. We'll recheck his ears in 2 weeks.",
+    },
+  },
+  {
+    // The surgery center's pre-op visit. No codes of its own: they come from the procedure that's booked.
+    key: "back of the inner meniscus",
+    note: {
+      sections: [
+        { title: "Subjective", body: "Here for right knee arthroscopy. The knee catches with twisting. Stopped meloxicam 7 days ago and held metformin this morning as instructed. Last meal was dinner yesterday, with a small amount of water at 6 AM." },
+        { title: "Objective", body: "Name and date of birth match the wristband. Right knee marked with the surgeon's initials. BP 138/84. Glucose 131. MRI shows a tear of the posterior horn of the medial meniscus." },
+        { title: "Assessment", body: "1. Tear of medial meniscus, right knee (S83.241A).\n2. Type 2 diabetes (E11.9), glucose acceptable for surgery." },
+        { title: "Plan", body: "Right knee arthroscopy with partial medial meniscectomy today. Inspect the cartilage during the procedure. Full weight bearing the same day. Physical therapy starts next week." },
+      ],
+      codes: [],
+      orders: [],
+      followUp: "2 weeks",
+      patientSummary: "Today Dr. Kessler will trim the torn part of the cartilage cushion in your right knee. You can put your full weight on the leg the same day, and physical therapy starts next week. We'll see you in 2 weeks to check how you're healing.",
+    },
+  },
+  {
+    key: "stenosis we saw on your mri",
+    note: {
+      sections: [
+        { title: "Subjective", body: "Leg pain improved for about 3 weeks after the injection, then returned. Legs go numb after about one block of walking. Denies weakness and bladder changes. Six months of physical therapy and two injections without lasting relief." },
+        { title: "Objective", body: "BP 138/84. Full strength in both legs. Reflexes symmetric. Straight leg raise negative. MRI shows stenosis at L4-5 without instability." },
+        { title: "Assessment", body: "1. Lumbar spinal stenosis with neurogenic claudication (M48.062), not improved with conservative care.\n2. Essential hypertension (I10)." },
+        { title: "Plan", body: "Discussed lumbar decompression at L4-5. Fusion is not needed because there is no slip. Same-day discharge expected. Benefits check and a written estimate before scheduling." },
+      ],
+      codes: [],
+      orders: [],
+      followUp: "2 weeks",
+      patientSummary: "Your leg symptoms come from narrowing in your lower back at L4-5. Since therapy and injections haven't lasted, we talked about a surgery that opens up the space around the nerves. Most people go home the same day. We'll check your insurance and send you a written estimate before anything is booked.",
+    },
+  },
+  {
+    key: "decay between 30 and 31",
+    note: {
+      sections: [
+        { title: "Subjective", body: "Cold sensitivity on the lower right. No other sore spots since the last cleaning." },
+        { title: "Objective", body: "Probing depths mostly 2 to 3 mm, 4 mm on the distal of #30 with light bleeding. Bitewings show decay between #30 and #31, into the dentin on #30. Existing filling on #19 is cracked." },
+        { title: "Assessment", body: "1. Dental caries into dentin, #30 (K02.52).\n2. Cracked restoration, #19." },
+        { title: "Plan", body: "Two-surface filling on #30 first, since it is the symptomatic tooth. Crown on #19, because the filling is too large to replace. Price both against the Delta plan and review the patient's share before booking." },
+      ],
+      codes: [],
+      orders: [],
+      followUp: "2 weeks",
+      patientSummary: "You have a cavity on a lower right tooth, which is why cold drinks bother it, and a cracked filling on the lower left. We'll fix the cavity first with a filling, then place a crown on the other tooth. The front desk will show you your share of the cost before we book.",
+    },
+  },
+  {
+    key: "monofilament at 6 of 10",
+    note: {
+      sections: [
+        { title: "Subjective", body: "Follow-up for right plantar hallux ulcer. Less drainage since last week. Wears the boot except around the house. Reports little feeling in the foot. Toenails thick again." },
+        { title: "Objective", body: "Right plantar hallux ulcer 1.2 x 0.9 x 0.3 cm, fat layer exposed, does not probe to bone, no spreading redness. Monofilament absent at 6 of 10 sites on both feet. Dorsalis pedis pulses faint. Toenails thickened." },
+        { title: "Assessment", body: "1. Type 2 diabetes with polyneuropathy (E11.42) and foot ulcer.\n2. Chronic ulcer of right foot with fat layer exposed (L97.512).\n3. Thickened toenails, both feet." },
+        { title: "Plan", body: "Debrided callus and nonviable tissue today. Nails trimmed. Boot for every step, including at home. Letter to Dr. Hale about blood sugar, last A1c 8.1%. Recheck in 1 week." },
+      ],
+      codes: ["99213-25", "11042", "11721-Q8"],
+      orders: [],
+      followUp: "1 week",
+      patientSummary: "The spot under your right big toe is draining less. We cleaned it and trimmed your nails today. Please wear the boot for every step, even at home. Call us right away if you see redness, more drainage or a fever. We'll see you in 1 week.",
     },
   },
 ];

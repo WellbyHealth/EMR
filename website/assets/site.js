@@ -1706,3 +1706,10 @@ function arrowWatch(a, from, live, giveUp){
     trim(l, [].slice.call(l.children), 6);
   });
 })();
+
+/* Dec 22: the clock on the scribe picture ticks while it is on screen (devices.live_bars). */
+(function(){
+  var c=document.querySelectorAll('[data-lv]');if(!c.length||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var t0=Date.now();setInterval(function(){if(document.hidden)return;var s=84+Math.floor((Date.now()-t0)/1000)%516,x=Math.floor(s/60)+':'+('0'+s%60).slice(-2);
+    c.forEach(function(e){e.textContent=x;});},1000);
+})();

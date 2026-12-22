@@ -85,7 +85,7 @@ def layers():
     phones. At 900px and below (list mode) nothing sticks: each layer shows its own app window above its text."""
     items = "".join(f'''<li class="ly-i{" on" if i == 0 else ""}">{dash_card(k, scr)}<h3><button type="button" class="ly-b" id="ly-b{i}" aria-expanded="{"true" if i == 0 else "false"}" aria-controls="ly-p{i}" data-i="{i}"><b>{E(k)}</b><span>{E(name)}</span></button></h3>
 <div class="ly-d" id="ly-p{i}" role="region" aria-labelledby="ly-b{i}"{"" if i == 0 else " hidden"}><p class="ly-pd">{E(p)}</p><p class="ly-pm">{E(PHONE_LAYERS[k][2])}</p><a class="h2-more" href="{u}">See the {E(k)}{ARROW}</a></div></li>''' for i, (k, name, u, scr, ph, p) in enumerate(LAYERS))
-    shots = "".join(f'''<div class="ly-s{" on" if i == 0 else ""}" data-i="{i}"{"" if i == 0 else " aria-hidden=\"true\""}>{land(ph, "(max-width: 900px) 100vw, 900px")}<div class="h2-win ly-win">{screen_img(scr, "web", "(max-width: 900px) 92vw, 860px")}</div></div>''' for i, (k, name, u, scr, ph, p) in enumerate(LAYERS))
+    shots = "".join(f'''<div class="ly-s{" on" if i == 0 else ""}" data-i="{i}"{"" if i == 0 else " aria-hidden=\"true\""}>{land(ph, "(max-width: 900px) 100vw, 900px")}<div class="h2-win ly-win">{screen_img(scr + "_l", "web", "(max-width: 900px) 92vw, 720px")}</div></div>''' for i, (k, name, u, scr, ph, p) in enumerate(LAYERS))
     return f'''<section class="h2-sec ly" aria-labelledby="ly-h" data-lys><div class="ly-g">
 <div class="ly-l"><h2 id="ly-h">Arrow is built <span>in three layers.</span></h2>
 <p class="ly-lede">Your EMR, revenue cycle and patient CRM share one record, so a visit goes from the first call to the paid claim without anyone retyping it.</p>
@@ -152,15 +152,17 @@ TAB_EXTRA = {"e-prescribing": " Prescriptions go out through DoseSpot, including
 
 
 def hl_fit(scr):
-    r = hl_ring(scr)
+    from devices import live_bars
+    r = hl_ring(scr) + live_bars(scr + "-h")
     return f'<span class="hl-fit">{r}</span>' if r else ""
 
 def phone_screen(scr):
     """Dec 21: on phones a feature shows the app's own phone screen, large enough to read, instead of the desktop one."""
-    from devices import ALT, SHOTS_V
+    from devices import ALT, SHOTS_V, live_bars
     n = scr.replace("_hl", "")
     return (f'<div class="ftb-ph"><img src="/img/app/{n}-mob-600.webp?v={SHOTS_V}" srcset="/img/app/{n}-mob-600.webp?v={SHOTS_V} 600w, /img/app/{n}-mob-900.webp?v={SHOTS_V} 900w" '
-            f'sizes="76vw" width="900" height="1957" alt="Arrow on a phone: {E(ALT[n])}" loading="lazy" decoding="async"></div>')
+            f'sizes="76vw" width="900" height="1957" alt="Arrow on a phone: {E(ALT[n])}" loading="lazy" decoding="async">'
+            + (f'<span class="lv-fit">{b}</span>' if (b := live_bars(n + "-m")) else "") + '</div>')
 
 def tabs():
     import features as F

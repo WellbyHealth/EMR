@@ -450,16 +450,17 @@ export default function Visit({ params }: { params: Promise<{ id: string }> }) {
           </section>
         </aside>
 
-        {/* Center: tabs */}
-        <div className="ws-center stack s16">
-          <div className="tabs ws-tabs" role="tablist" aria-label="Visit">
-            {([["summary", "Summary"], ...(note && !saved ? [["confirm", "To confirm"]] : []), ["orders", "Orders & Rx"], ["results", "Results"], ["billing", "Plan & billing"]] as [Tab, string][]).map(([k, l]) => (
-              <button key={k} role="tab" aria-selected={tab === k} className={tab === k ? "on" : ""} onClick={() => setTab(k)}>
-                {l}{k === "confirm" && toConfirm > 0 && <span className="tab-n">{toConfirm}</span>}{k === "results" && labs.some((x) => x.status === "resulted") && <span className="tab-n">{labs.filter((x) => x.status === "resulted").length}</span>}{k === "billing" && blockers.length > 0 && note && !locked && <span className="tab-n">{blockers.length}</span>}
-              </button>
-            ))}
-          </div>
+        {/* The tabs sit across the grid, so the cards under them all start on one line. */}
+        <div className="tabs ws-tabs" role="tablist" aria-label="Visit">
+          {([["summary", "Summary"], ...(note && !saved ? [["confirm", "To confirm"]] : []), ["orders", "Orders & Rx"], ["results", "Results"], ["billing", "Plan & billing"]] as [Tab, string][]).map(([k, l]) => (
+            <button key={k} role="tab" aria-selected={tab === k} className={tab === k ? "on" : ""} onClick={() => setTab(k)}>
+              {l}{k === "confirm" && toConfirm > 0 && <span className="tab-n">{toConfirm}</span>}{k === "results" && labs.some((x) => x.status === "resulted") && <span className="tab-n">{labs.filter((x) => x.status === "resulted").length}</span>}{k === "billing" && blockers.length > 0 && note && !locked && <span className="tab-n">{blockers.length}</span>}
+            </button>
+          ))}
+        </div>
 
+        {/* Center: the open tab */}
+        <div className="ws-center stack s16">
           {tab === "summary" && <>
             <section className="card ws-card summary-card" aria-label="Patient summary">
               <div className="ch"><TH as="h2" tone="info" icon="layers">Patient summary</TH><span className="tiny muted">From the chart{p.lastVisit ? `, last visit ${date(p.lastVisit)}` : ""}</span></div>
@@ -555,8 +556,8 @@ export default function Visit({ params }: { params: Promise<{ id: string }> }) {
                         const off = chargeOff.includes(c.key);
                         return (
                           <tr key={c.key} className={off ? "off" : ""}>
-                            <td><code>{c.code.split(" ")[0]}</code></td>
-                            <td><span className="small">{c.label === c.code ? c.code.split(" ").slice(1).join(" ") || c.code : c.label}</span>{c.trigger && <span className="trig" title={c.trigger}>&ldquo;{c.trigger}&rdquo;</span>}</td>
+                            {/^[A-Z]?\d/.test(c.code) && <td><code>{c.code.split(" ")[0]}</code></td>}
+                            <td colSpan={/^[A-Z]?\d/.test(c.code) ? 1 : 2}><span className="small">{c.label}</span>{c.trigger && <span className="trig" title={c.trigger}>&ldquo;{c.trigger}&rdquo;</span>}</td>
                             <td className="num v">{feeFor(c.code, vt.price) ? money(feeFor(c.code, vt.price)!) : "—"}</td>
                             <td className="act"><button type="button" aria-label={off ? `Add ${c.code.split(" ")[0]} back` : `Remove ${c.code.split(" ")[0]}`} title={off ? "Add back" : "Remove"} disabled={locked} onClick={() => setChargeOff((x) => (x.includes(c.key) ? x.filter((y) => y !== c.key) : [...x, c.key]))}>{off ? <Icon name="plus" size={14} /> : "×"}</button></td>
                           </tr>
@@ -810,8 +811,10 @@ function Status({ left, working }: { left: number; working?: boolean }) {
 }
 
 // Sample fee schedule for the charge table: common CPT codes at typical commercial rates; the visit code uses the visit's price.
-const FEES: Record<string, number> = { "36415": 12, "80053": 28, "80061": 32, "82043": 18, "82570": 14, "83036": 24, "84443": 38, "85025": 18, "82607": 36, "93000": 42, "90471": 28, "90686": 42, "G0439": 175, "99396": 245, "99397": 260, "11042": 128, "11721": 52, "11055": 48 };
+const FEES: Record<string, number> = { "36415": 12, "80053": 28, "80061": 32, "82043": 18, "82570": 14, "83036": 24, "84443": 38, "85025": 18, "82607": 36, "93000": 42, "90471": 28, "90686": 42, "G0439": 175, "99396": 245, "99397": 260, D0150: 110, D0120: 60, D0210: 200, D0274: 75, D1110: 120, "29881": 6800, "29888": 14500, "29827": 13800, "27447": 38000, "27130": 39500, "64721": 3200, "26055": 2400, "11042": 128, "11721": 52, "11055": 48 };
 function feeFor(code: string, visitPrice: number): number | null {
+  if (/^(Neurotoxin|Exam)\b/.test(code)) return visitPrice;
+  if (/vaccine|cytology/i.test(code)) return { "Ear cytology": 46, "Rabies vaccine": 32, "DHPP vaccine": 38 }[code] ?? null;
   const c = code.split(" ")[0].replace(/-(Q[789]|59|XS)$/, "");
   if (/^992\d\d/.test(c)) return visitPrice;
   return FEES[c] ?? null;

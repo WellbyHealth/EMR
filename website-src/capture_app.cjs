@@ -9,15 +9,15 @@ const SKIP = (process.env.SKIP || '').split(',');  // screens to leave out, e.g.
 const SPEC = process.env.SPEC || '';
 const DARK = !!process.env.DARK;  // dark mode captures are named <screen>--<type>~dark  // practice type to capture (e.g. dermatology); its files are named <screen>--<type>
 require('fs').mkdirSync(OUT, { recursive: true });
-const sizes = {d:[1512,956,3], t:[1376,1008,3], m:[402,812,3], i:[1600,874,2.8], s:[1600,874,3.2], h:[1272,804,3.8]};  // h: the home module tour. Dec 11 (Yaniv: "super busy"): just under 1280px the app folds its sidebar to icons and drops the inbox's third panel, so each screen reads calmer and larger. Same 2400:1517 shape as before  // device screen minus the menu or status bar capture_app.py draws
+const sizes = {d:[1512,956,3], t:[1376,1008,3], m:[402,812,3], i:[1600,874,2.8], s:[1600,874,3.2], h:[1272,804,3.8], l:[1100,820,3]};  // l: the three layers on the home page, near-square so the whole window fits its panel (saved as <screen>_l). h: the home module tour. Dec 11 (Yaniv: "super busy"): just under 1280px the app folds its sidebar to icons and drops the inbox's third panel, so each screen reads calmer and larger. Same 2400:1517 shape as before  // device screen minus the menu or status bar capture_app.py draws
 const shots = {
-  today:['/'], chart:['/patients/pt11', async p => { await p.waitForTimeout(600); const r = p.getByRole('button',{name:'Review'}).first(); if (await r.count()) { await r.click(); await p.waitForTimeout(700); } }], schedule:['/schedule'], inbox:['/inbox', async p => { const sp = p.locator('select.sort-pick').first(); if (await sp.count()) { await sp.selectOption('newest'); await p.waitForTimeout(400); } if (p.viewportSize().width < 500) return; const t = p.locator('text=Tamara Diaz').first(); if (await t.count()) { await t.scrollIntoViewIfNeeded(); }; const t2 = (await t.count()) ? t : p.locator('text=Josephine Rossi').first(); if (await t2.count()) { await t2.click(); await p.waitForTimeout(700); await p.evaluate(()=>document.querySelectorAll('*').forEach(e=>{if(e.scrollTop)e.scrollTop=0})); } }], rcm:['/rcm', async p => { if (p.viewportSize().width < 500) return; const b = p.getByRole('button',{name:'Board',exact:true}).first(); if (await b.count()) { await b.click(); await p.waitForTimeout(700); } }],  /* Dec 18: the claims board reads at a glance; the table wraps at this width */ crm:['/crm?tab=campaigns'], leads:['/crm', async p => { if (p.viewportSize().width >= 500) return; await p.evaluate(() => { const c = document.querySelector('.lead-ch'); const m = c && c.closest('main, .main, .content') ; c && c.scrollIntoView({block:'start'}); document.querySelectorAll('*').forEach(e => { if (e.scrollTop) e.scrollTop -= 27; }); window.scrollBy(0, -27); }); await p.waitForTimeout(500); }], campaign:['/crm?tab=campaigns', async p => { const r = p.locator('tr.click', { hasText: /Sent / }).first(); if (await r.count()) { await r.click(); await p.waitForTimeout(800); } }],
-  pharmacy:['/pharmacy'], results:['/results'], reminders:['/schedule?tab=reminders'], book:['/portal?tab=book'], finance:['/finance', async p => { await p.evaluate(()=>document.querySelector('.cols-x')?.scrollIntoView({block:'center'})); await p.waitForTimeout(1800); await p.evaluate(()=>window.scrollTo(0,0)); await p.waitForTimeout(400); }], owner:['/owner', async p => { await p.mouse.wheel(0, 400); await p.waitForTimeout(3200); await p.evaluate(()=>window.scrollTo(0,0)); await p.waitForTimeout(300); }],
+  today:['/'], chart:['/patients/pt11', async p => { await p.waitForTimeout(600); const r = p.getByRole('button',{name:'Review'}).first(); if (await r.count()) { await r.click(); await p.waitForTimeout(700); } if (p.viewportSize().width < 500) { await p.evaluate(() => { const n = document.querySelector('.pt-nav'); if (n) window.scrollTo(0, window.scrollY + n.getBoundingClientRect().top - 72); }); await p.waitForTimeout(400); } }], schedule:['/schedule'], inbox:['/inbox', async p => { const sp = p.locator('select.sort-pick').first(); if (await sp.count()) { await sp.selectOption('newest'); await p.waitForTimeout(400); } if (p.viewportSize().width < 500) return; await openThread(p, /You're (booked|all set) for/); await p.evaluate(()=>document.querySelectorAll('*').forEach(e=>{if(e.scrollTop)e.scrollTop=0})); }], rcm:['/rcm', async p => { if (p.viewportSize().width < 500) return; const b = p.getByRole('button',{name:'Board',exact:true}).first(); if (await b.count()) { await b.click(); await p.waitForTimeout(700); } }],  /* Dec 18: the claims board reads at a glance; the table wraps at this width */ crm:['/crm?tab=campaigns'], leads:['/crm', async p => { if (p.viewportSize().width >= 500) return; await p.evaluate(() => { const c = document.querySelector('.lead-ch'); const m = c && c.closest('main, .main, .content') ; c && c.scrollIntoView({block:'start'}); document.querySelectorAll('*').forEach(e => { if (e.scrollTop) e.scrollTop -= 27; }); window.scrollBy(0, -27); }); await p.waitForTimeout(500); }], campaign:['/crm?tab=campaigns', async p => { const r = p.locator('tr.click', { hasText: /Sent / }).first(); if (await r.count()) { await r.click(); await p.waitForTimeout(800); } }],
+  pharmacy:['/pharmacy'], results:['/results'], reminders:['/schedule?tab=reminders'], book:['/portal?tab=book', async p => { const t = p.locator('.slots button').nth(1); if (await t.count()) { await t.click(); await p.waitForTimeout(500); } }], finance:['/finance', async p => { await p.evaluate(()=>document.querySelector('.cols-x')?.scrollIntoView({block:'center'})); await p.waitForTimeout(1800); await p.evaluate(()=>window.scrollTo(0,0)); await p.waitForTimeout(400); }], owner:['/owner', async p => { await p.mouse.wheel(0, 400); await p.waitForTimeout(3200); await p.evaluate(()=>window.scrollTo(0,0)); await p.waitForTimeout(300); }],
   visit:['/', async p => { await openVisit(p); await p.getByRole('button',{name:/^Start/}).first().click(); await p.waitForTimeout(11000); await p.getByRole('button',{name:/Finish/}).first().click(); await p.waitForTimeout(7000); await p.evaluate(()=>window.scrollTo(0,0)); }],
   ask:['/', async p => { await p.keyboard.press('Control+j'); await p.waitForTimeout(600); await p.getByRole('button',{name:'Which claims were denied and how do we fix them?'}).click(); await p.waitForTimeout(6000); }],
   // Dec 10 (Yaniv: "most likely to have phone in exam room"): the exam room on the iPhone for /features. The scribe
   // listening mid-visit, then what it drafted waiting to be confirmed. Captured on the phone layout only (kind m).
-  scribe:['/', async p => { await openVisit(p); await p.getByRole('button',{name:/^Start/}).first().click(); await p.waitForTimeout(9500); await p.getByText('Visit note', {exact:true}).first().evaluate(h => { const c = h.closest('.card, section, .pcard') || h; window.scrollTo(0, window.scrollY + c.getBoundingClientRect().top - 76); }); await p.waitForTimeout(500); }],
+  scribe:['/', async p => { await openVisit(p); await p.getByRole('button',{name:/^Start/}).first().click(); await p.waitForTimeout(9500); await p.evaluate(() => { const seg = document.querySelector('.recbar + .seg'); if (seg) seg.style.display = 'none'; }); await p.getByText('Visit note', {exact:true}).first().evaluate(h => { const c = h.closest('.card, section, .pcard') || h; window.scrollTo(0, window.scrollY + c.getBoundingClientRect().top - 76); }); await p.waitForTimeout(500); }],
   confirm:['/', async p => { await openVisit(p); await p.getByRole('button',{name:/^Start/}).first().click(); await p.waitForTimeout(11000); await p.getByRole('button',{name:/Finish/}).first().click(); await p.waitForTimeout(7000); await p.getByText('From the visit, to confirm').first().evaluate(h => { const c = h.closest('.card, section, .pcard') || h; window.scrollTo(0, window.scrollY + c.getBoundingClientRect().top - 76); }); await p.waitForTimeout(500); }],
   // Dec 9: the hero walkthrough opens on the visit's patient (Rafael Nakamura): reach the chart from the same visit.
   patient:['/', async p => { await openVisit(p); await p.getByText(/'s chart/).first().click(); await p.waitForURL(/patients/); await p.waitForTimeout(1500); }],
@@ -27,16 +27,16 @@ const shots = {
   overview:['/patients/pt5', async p => { await p.waitForTimeout(1500); await p.evaluate(() => { document.querySelectorAll('.ov-sugg, #ov-summary').forEach(e => e.style.display = 'none'); window.scrollTo(0, 0); }); await p.waitForTimeout(400); }],
   surgery:['/surgery?specialty=surgery-center', async p => { await p.waitForTimeout(1200); }],
   portal:['/portal', async p => { await p.waitForTimeout(600); }],
-  intake:['/portal', async p => { const b = p.getByRole('button',{name:'Complete intake'}).first(); if (await b.count()) { await b.click(); await p.waitForTimeout(900); const t = p.locator('textarea').first(); if (await t.count()) await t.fill('Refill on metformin, and my feet have been tingling at night.'); const c = p.getByRole('checkbox').last(); if (await c.count()) await c.check(); await p.waitForTimeout(300); } }],
+  intake:['/portal', async p => { const b = p.getByRole('button',{name:'Complete intake'}).first(); if (await b.count()) { await b.click(); await p.waitForTimeout(900); const t = p.locator('textarea').first(); if (await t.count()) await t.fill('My hand still goes numb at night. No new medicines and no new allergies.'); const c = p.getByRole('checkbox').last(); if (await c.count()) await c.check(); await p.waitForTimeout(300); } }],
   // the Inbox's Calls & voicemail tab with the urgent call open (the AI receptionist page)
   // Dec 20 (Yaniv: no symptom triage for the AI receptionist): the Calls tab with the new patient call Anna answered and booked.
-  calls:['/inbox', async p => { await pickOpt(p, 'Calls & voicemail'); await calm(p); if (p.viewportSize().width < 500) return; await openThread(p, /booked a new patient visit/); }],
+  calls:['/inbox', async p => { await p.getByRole('tab', {name:/^Calls & voicemail/}).click(); await p.waitForTimeout(400); await calm(p); if (p.viewportSize().width < 500) return; await openThread(p, /booked a new patient visit/); }],
   // The CRM layer: every channel in one list, with the receptionist's booked call open.
-  crm:['/inbox', async p => { await calm(p); await openThread(p, /booked a new patient visit/); }],
+  crm:[SPEC ? '/crm?tab=campaigns' : '/inbox', async p => { if (SPEC) return; await calm(p); await openThread(p, /booked a new patient visit/); }],
   // The One inbox tab: a patient's portal message about booking the other knee.
-  thread:['/inbox', async p => { await calm(p); await openThread(p, /book the left one/); }],
+  thread:['/inbox', async p => { await calm(p); await openThread(p, /booked for Thursday/); }],
   // Ambient scribe, recording: the visit a few seconds in, the scribe listening (red) and the note filling in.
-  rec:['/', async p => { await openVisit(p); await p.getByRole('button',{name:/^Start/}).first().click(); await p.waitForTimeout(7000); }],
+  rec:['/', async p => { await openVisit(p); await p.getByRole('button',{name:/^Start/}).first().click(); await p.waitForFunction(() => document.querySelectorAll('.transcript .tline').length >= 7, null, {timeout:20000}); await liveClock(p); }],
   care:['/care'],
   imaging:['/results?tab=imaging', async p => { const r = p.locator('.res-row.abn'); await ((await r.count()) ? r.first() : p.getByText(/DEXA bone density/).first()).click(); await p.waitForTimeout(700); }],
   // The surgery center's video visit is the pre-op call, so it opens the first case booked for a later day. The name of
@@ -49,24 +49,23 @@ const shots = {
   journal:['/portal', async p => { const b = p.getByRole('button',{name:'Add entry'}).first(); if (await b.count()) { await b.scrollIntoViewIfNeeded(); await b.click(); await p.waitForTimeout(700); } }],
   careplan:['/portal', async p => { const c = p.getByText(/care plan$/).first(); if (await c.count()) { await c.scrollIntoViewIfNeeded(); await p.evaluate(() => { const e = [...document.querySelectorAll('.pcard .b')].find(x => /care plan$/.test(x.textContent)); const s = e && e.closest('.ph-body, main'); if (e) e.closest('.pcard').scrollIntoView({block:'start'}); }); await p.waitForTimeout(300); } }],
   // Patient links (Dec 9): what a texted link opens on the phone. No tab bar, no app to install.
-  lpay:['/pay/pt10.pc'], lbook:['/book/pt10.pc'],
+  lpay:['/pay/pt10.pc'], lbook:['/book/pt10.pc', async p => { const t = p.locator('.slots button').nth(1); if (await t.count()) { await t.click(); await p.waitForTimeout(500); } }],
   // Physician payouts (Dec 10): the spine and ortho group's month close, a statement with one line's audit trail open, and how a case's money divides.
   payouts:['/payouts?specialty=spine-ortho', async p => { await p.waitForTimeout(600); }],
-  paystmt:['/payouts?specialty=spine-ortho&tab=statements', async p => { await p.waitForTimeout(500); if (p.viewportSize().width < 500) return; const r = p.locator('tr.sub').first(); if (await r.count()) { await r.click(); await p.waitForTimeout(700); } }],
-  paysplit:['/payouts?specialty=spine-ortho&tab=contracts', async p => { await p.waitForTimeout(500); }],
+  paystmt:['/payouts?specialty=spine-ortho&tab=statements', async p => { await p.waitForTimeout(500); const r = p.locator('tr.sub').first(); if (await r.count()) { await r.click(); await p.waitForTimeout(700); } }],
+  paysplit:['/payouts?specialty=spine-ortho&tab=contracts', async p => { await p.waitForTimeout(500); if (p.viewportSize().width < 500) await p.evaluate(() => { const t = document.querySelector('main table'); const c = t && (t.closest('.card') || t); if (c) scrollTo(0, scrollY + c.getBoundingClientRect().top - 76); }); await p.waitForTimeout(300); }],
   // IDR and coding review (Dec 16, from Krystal's out-of-network workflow): the dispute desk, one dispute in its filing window, and the op note review.
   idr:['/idr?specialty=spine-ortho', async p => { await p.waitForTimeout(700); }],
-  idrcase:['/idr?specialty=spine-ortho', async p => { await p.waitForTimeout(600); if (p.viewportSize().width < 500) return; const r = p.locator('tbody tr.click', { hasText: 'File now' }).first(); if (await r.count()) { await r.click(); await p.waitForTimeout(800); } }],
+  idrcase:['/idr?specialty=spine-ortho', async p => { await p.waitForTimeout(600); const r = p.locator('tbody tr.click', { hasText: 'File now' }).first(); if (await r.count()) { await r.click(); await p.waitForTimeout(800); } }],
   optimize:['/optimize?specialty=spine-ortho', async p => { await p.waitForTimeout(600); }],
   // Specialty pages (Dec 11): each specialty's own screen from its sample practice. Run with SPEC=<practice type>, and DARK=1 for dark mode.
   tooth:['/patients', async p => { const h = await openPatient(p, 'teeth', '.dt-arches'); if (h) await p.evaluate(m => { const e = m && document.querySelector('.dt-tools, .dt-arches'); window.scrollTo(0, e ? window.scrollY + e.getBoundingClientRect().top - 120 : 0); }, p.viewportSize().width < 500); await p.waitForTimeout(400); }],  // iPhone: start at the chart, under the patient header
-  procmap:['/patients', async p => { await openPatient(p, 'procedures', '.an-sheet'); await p.evaluate(() => { const e = document.querySelector('.an-sheet'); if (e) window.scrollTo(0, window.scrollY + e.getBoundingClientRect().top - 175); }); await p.waitForTimeout(400); }],
+  procmap:['/patients', async p => { await openPatient(p, 'procedures', '.an-sheet'); await p.evaluate(() => { const e = document.querySelector('.an-sheet'); if (e) window.scrollTo(0, window.scrollY + e.getBoundingClientRect().top - (innerWidth < 500 ? 72 : 175)); }); await p.waitForTimeout(400); }],
   compare:['/patients', async p => { await openPatient(p, 'procedures', '.an-li'); const li = p.locator('.an-li', {hasText:/forehead/i}); if (await li.count()) { await li.first().click(); await p.waitForTimeout(700); } const s = p.getByRole('button', {name:'Slider'}); if (await s.count()) { await s.first().click(); await p.waitForTimeout(500); } await p.evaluate(() => { const e = [...document.querySelectorAll('.an-sh')].find(x => /Before and after/.test(x.textContent)); if (e) window.scrollTo(0, window.scrollY + e.getBoundingClientRect().top - 220); }); await p.waitForTimeout(400); }],
-  procback:['/patients', async p => { await openPatient(p, 'procedures', '.an-sheet', /facet/i); await p.evaluate(() => { const e = document.querySelector('.an-sheet'); if (e) window.scrollTo(0, window.scrollY + e.getBoundingClientRect().top - 175); }); await p.waitForTimeout(400); }],
+  procback:['/patients', async p => { await openPatient(p, 'procedures', '.an-sheet', /facet/i); await p.evaluate(() => { const e = document.querySelector('.an-sheet'); if (e) window.scrollTo(0, window.scrollY + e.getBoundingClientRect().top - (innerWidth < 500 ? 72 : 175)); }); await p.waitForTimeout(400); }],
   // Podiatry: the nail procedure on the top-of-foot map.
-  procnail:['/patients', async p => { await openPatient(p, 'procedures', '.an-sheet', /nail avulsion/i); await p.evaluate(() => { const e = document.querySelector('.an-sheet'); if (e) window.scrollTo(0, window.scrollY + e.getBoundingClientRect().top - 175); }); await p.waitForTimeout(400); }],
-  procvax:['/patients', async p => { await openPatient(p, 'procedures', '.an-sheet', /Vaccines, cat/i); await p.evaluate(() => { const e = document.querySelector('.an-sheet'); if (e) window.scrollTo(0, window.scrollY + e.getBoundingClientRect().top - 175); }); await p.waitForTimeout(400); }],
-  procivt:['/patients', async p => { await openPatient(p, 'procedures', '.an-sheet', /bevacizumab/i); await p.evaluate(() => { const e = document.querySelector('.an-sheet'); if (e) window.scrollTo(0, window.scrollY + e.getBoundingClientRect().top - 175); }); await p.waitForTimeout(400); }],
+  procnail:['/patients', async p => { await openPatient(p, 'procedures', '.an-sheet', /nail avulsion/i); await p.evaluate(() => { const e = document.querySelector('.an-sheet'); if (e) window.scrollTo(0, window.scrollY + e.getBoundingClientRect().top - (innerWidth < 500 ? 72 : 175)); }); await p.waitForTimeout(400); }],
+  procvax:['/patients', async p => { await openPatient(p, 'procedures', '.an-sheet', /Vaccines, cat/i); await p.evaluate(() => { const e = document.querySelector('.an-sheet'); if (e) window.scrollTo(0, window.scrollY + e.getBoundingClientRect().top - (innerWidth < 500 ? 72 : 175)); }); await p.waitForTimeout(400); }],
   labreview:['/results', async p => { const b = p.getByRole('button', {name:'Review'}).first(); if (await b.count()) { await b.click(); await p.waitForTimeout(900); } }],
   pets:['/patients'],
   auths:['/rcm', async p => { const b = p.getByRole('button', {name:/^Prior auth$/}).first(); if (await b.count()) { await b.click(); await p.waitForTimeout(600); if (p.viewportSize().width < 500) { await p.evaluate(() => { const e = [...document.querySelectorAll('button')].find(x => x.textContent.trim() === 'All'); if (e) window.scrollTo(0, window.scrollY + e.getBoundingClientRect().top - 190); }); await p.waitForTimeout(400); } } }],  // iPhone: start at the claim summary cards and filters
@@ -95,6 +94,31 @@ async function calm(p) { await pickOpt(p, 'Newest'); }
 async function openThread(p, re) { const t = p.locator('.thr', { hasText: re }).first(); if (await t.count()) { await t.click(); await p.waitForTimeout(800); } }
 // Dec 20 (Yaniv: "for each feature the dashboard should be highlighting what that feature is ... just create a border"):
 // with HL=1, each home tab's screen gets a ring around the part the tab is about, and is saved as <screen>_hl.
+// Dec 22 (Yaniv: "add animation to the scribe red bars"): the site moves the red bars and runs the clock over the
+// picture, so the capture leaves both out and live.json records where they go, as fractions of the screen.
+async function liveClock(p) {
+  // The practice tools under the recorder are for trying the scribe out, so the picture leaves them out. The page sits
+  // with the patient's name (or, on a phone, the recorder) at the top, and the conversation ends on a whole line.
+  await p.evaluate(() => {
+    const seg = document.querySelector('.recbar + .seg'); if (seg) seg.style.display = 'none';
+    const top = innerWidth < 500 ? document.querySelector('.note-panel') : document.querySelector('.pt-head, .ws-page .card');
+    document.querySelectorAll('.ws-page > a, .ws-page > .row > a').forEach(e => { if (/chart$/.test(e.textContent.trim())) e.style.visibility = 'hidden'; });
+    if (top) scrollTo(0, scrollY + top.getBoundingClientRect().top - 76);
+    const tr = document.querySelector('.transcript'); tr.scrollTop = 0; tr.style.maxHeight = 'none';
+    const end = innerHeight - (innerWidth < 500 ? 84 : 20); let past = false;
+    tr.querySelectorAll('.tline').forEach(e => { if (e.getBoundingClientRect().bottom > end) past = true; if (past) e.style.display = 'none'; });
+    new MutationObserver(m => m.forEach(x => x.addedNodes.forEach(n => { if (n.style) n.style.display = 'none'; }))).observe(tr, { childList: true });
+  });
+  await p.evaluate(() => {
+    const box = document.querySelector('.recbar.on'), w = box.querySelector('.wave'), t = box.querySelector('.nowrap');
+    const f = r => ({ x: r.left / innerWidth, y: r.top / innerHeight, w: r.width / innerWidth, h: r.height / innerHeight });
+    t.textContent = '1:24';
+    const cs = getComputedStyle(t), g = document.createRange(); g.selectNodeContents(t);
+    const r = w.getBoundingClientRect(), a = [...w.children].map(e => { const c = getComputedStyle(e); return { l: e.offsetLeft - w.offsetLeft, w: e.offsetWidth, h: e.offsetHeight, c: c.backgroundColor }; });
+    window.__live = { wave: f(r), n: a.length, bar: a[0].w / r.width, tall: a[0].h / r.height, color: a[0].c, time: f(g.getBoundingClientRect()), fs: parseFloat(cs.fontSize) / innerWidth, dot: f(box.querySelector('.rec').getBoundingClientRect()) };
+    w.style.visibility = 'hidden'; t.style.color = 'transparent';
+  });
+}
 const HL = {
   rec: '.note-panel', overview: '.pt-head', calls: '.col.conv', thread: '.col.conv',
   schedule: { text: /^\+ ?Open 10:45/ },
@@ -125,13 +149,15 @@ const hideDemo = p => p.evaluate(() => {
   document.querySelectorAll('.pv-bar, .pv-note, .demo-pill, .side .foot > span[title^="Prototype"], .side .foot > a[href="/settings"]').forEach(e => e.style.display = 'none');
   document.querySelectorAll('.pill').forEach(e => { if (/^(Demo AI|Sample answer|Sample|Sample data)$/.test(e.textContent.trim())) e.style.display = 'none'; });
   document.querySelectorAll('.tiny.muted').forEach(e => { if (/^Sample accounts\./.test(e.textContent.trim())) e.style.visibility = 'hidden'; if (/^Sample results\./.test(e.textContent.trim())) e.style.display = 'none'; });
+  document.querySelectorAll('.tiny, .small, .muted').forEach(e => { if (/^(Sample data|Preview only)\b/.test(e.textContent.trim())) e.style.display = 'none'; });
+  document.querySelectorAll('button').forEach(e => { if (/^Simulate /.test(e.textContent.trim())) e.style.display = 'none'; });
   document.querySelectorAll('p, .tiny, .small').forEach(e => { if (/^Simulated checkout\./.test(e.textContent.trim())) e.style.display = 'none'; });
 });
 const only = process.argv[2] && process.argv[2] !== 'all' ? process.argv[2].split(',') : null, kinds = process.argv[3];  // one screen or a comma list
 (async () => {
   const b = await chromium.launch();
   for (const [k,[w,h,s]] of Object.entries(sizes)) {
-    if (kinds && !kinds.includes(k)) continue;
+    if (kinds ? !kinds.includes(k) : k === 'l') continue;
     const ctx = await b.newContext({ viewport:{width:w,height:h}, deviceScaleFactor:s, hasTouch: k==='m', isMobile: k==='m', colorScheme: DARK ? 'dark' : 'light' });
     // Draw the app in SF Pro, as a Mac or iPhone shows it (needs SF Pro installed where this runs; SF=0 turns it off).
     if (process.env.SF !== '0') await ctx.addInitScript(() => document.addEventListener('DOMContentLoaded', () => {
@@ -152,7 +178,8 @@ const only = process.argv[2] && process.argv[2] !== 'all' ? process.argv[2].spli
       try { await p.goto(B+path+spec,{waitUntil:'networkidle'}); await p.waitForTimeout(800); if (act) await act(p); await hideDemo(p);
         const hl = process.env.HL && HL[name]; if (hl && !(await highlight(p, hl))) console.log('no highlight', name);
         if (hl) { const f = `${OUT}/hl.json`, all = require('fs').existsSync(f) ? JSON.parse(require('fs').readFileSync(f)) : {}; all[name + '_hl'] = await p.evaluate(() => window.__hl); require('fs').writeFileSync(f, JSON.stringify(all, null, 1)); }
-        await p.screenshot({path:`${OUT}/${name}${hl?'_hl':''}${SPEC?'--'+SPEC:''}${DARK?'~dark':''}-${k}.png`}); } catch(e){ console.log('err',name,k,e.message.slice(0,120)); }
+        { const lv = await p.evaluate(() => window.__live); if (lv) { const f = `${OUT}/live.json`, all = require('fs').existsSync(f) ? JSON.parse(require('fs').readFileSync(f)) : {}; all[`${name}${hl?'_hl':''}-${k}`] = lv; require('fs').writeFileSync(f, JSON.stringify(all, null, 1)); await p.evaluate(() => { window.__live = null; }); } }
+        await p.screenshot({path:`${OUT}/${name}${hl?'_hl':''}${SPEC?'--'+SPEC:''}${DARK?'~dark':''}${k==='l'?'_l-h':'-'+k}.png`}); } catch(e){ console.log('err',name,k,e.message.slice(0,120)); }
     }
     await ctx.close();
   }
