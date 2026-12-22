@@ -69,7 +69,7 @@ def content_date(path, body, floor):
     LASTMOD[path] = [h, d]
     return d
 CAT_SEO = {
-    "ehr": ("AI EHR with ambient AI scribe", "An AI-native EHR with a built-in ambient scribe, specialty templates, e-prescribing, labs and orders, all on one patient record with billing and messaging."),
+    "ehr": ("AI EHR with ambient AI scribe", "An EHR with a built-in ambient scribe, specialty templates, e-prescribing, labs and orders, all on one patient record with billing and messaging."),
     "rcm": ("Medical billing and revenue cycle software", "Revenue cycle management built into the EHR: eligibility, AI coding, claim scrubbing, denial management, patient payments and online payments."),
     "crm": ("Patient CRM: leads, campaigns and revenue", "A HIPAA-aware patient CRM that answers every lead in a minute, works it with text and email campaigns until it books, and turns it into a patient in one step, with bookings and revenue per campaign. Plus a unified inbox for texts, calls and secure messages."),
     "dispensing": ("E-prescribing and supplement dispensing", "E-prescribing plus an integrated supplement and product dispensary with protocols, auto-ship and patient checkout, sent straight from the chart."),
@@ -462,6 +462,7 @@ def page(path, title, body, desc=SUBHEAD, ld=None, crumbs=None, image=None, og_t
         if nxt and nxt.group(1) == "3":
             body = body[:nxt.start()] + '<h2 class="sr">Overview</h2>' + body[nxt.start():]
     headline = " ".join(html.unescape(re.sub(r"</span>|<br\s*/?>", " ", re.sub(r"<(?!/span|br)[^>]+>", "", h1.group(1)))).split()).replace(" .", ".").replace(" ,", ",") if h1 else title.split(" | ")[0]
+    if len(headline) > 44: body = body.replace('<h1 class="sx-h1">', '<h1 class="sx-h1 long">', 1)  # smaller on phones, see mobile.css
     kicker = crumbs[0][0] if crumbs else ("" if path == "/" else "")
     image = og_card(path, headline, kicker) if not noindex else SITE + "/assets/og.png"
     og_t, og_d = (OG_HOME["title"], OG_HOME["desc"]) if path == "/" else (title, desc)  # share previews follow the hero
@@ -616,7 +617,7 @@ def home():
             + f'<script src="/assets/home.js?v={V("home.js")}" defer></script>')
     soft = app_ld(BRAND, TAGLINE, "/", [c["name"] for c in CATEGORIES] + ["Ambient AI scribe", "AI receptionist", "Agentic scheduling", "Patient payments", "Free data migration"])
     site_ld = {"@context": "https://schema.org", "@type": "WebSite", "@id": SITE + "/#website", "name": SITE_NAME, "alternateName": [BRAND, "runonarrow.com"], "url": SITE + "/", "inLanguage": "en-US", "description": POSITIONING, "publisher": {"@id": SITE + "/#org"}}
-    page("/", f"{BRAND} | {POSITIONING}", body, "Replace your outdated EHR and the billing, phone and texting tools bolted onto it with one AI-native platform. AI agents code visits and scrub claims.", ld=[ORG_LD, site_ld, soft], priority=1.0)
+    page("/", f"{BRAND} | {POSITIONING}", body, "Replace your outdated EHR and the billing, phone and texting tools bolted onto it with one platform. AI agents code visits and scrub claims.", ld=[ORG_LD, site_ld, soft], priority=1.0)
 
 CAT_FAQ = {
     "ehr": [("What is an ambient AI scribe?", "An ambient scribe listens to the visit, with the patient's consent, and drafts a structured note in your template. In Arrow it also suggests codes and queues orders, and the clinician reviews and signs everything."),
@@ -1155,7 +1156,7 @@ STORY = [
     ("What we believe", "Clinicians should spend their hours on patients, not paperwork.",
      "<strong>AI should carry the admin and leave the medicine to you.</strong> The scribe drafts, the agents prepare, and a person on your team reviews and signs. Arrow does the busywork in the open, so you can see every step and change any of it."),
     ("What we built", "So we built one system where every part of the practice uses the same patient record.",
-     "<strong>We rebuilt the EHR from the ground up as an AI-native system.</strong> Then we put the patient CRM, the revenue cycle, prescribing and the practice finances on the same record. A patient's first call, the visit note, the claim and the final payment are one connected history, with nothing copied between systems."),
+     "<strong>We rebuilt the EHR from the ground up.</strong> Then we put the patient CRM, the revenue cycle, prescribing and the practice finances on the same record. A patient's first call, the visit note, the claim and the final payment are one connected history, with nothing copied between systems."),
     ("Where it's going", "We want every practice to spend less of its day on admin.",
      "<strong>Arrow is live and HIPAA compliant, with a signed BAA for every practice.</strong> We ship what practices ask for, and we're only getting started. <a href=\"/demo\">Book a walkthrough</a> to see it on your own workflows.<span class=\"st-sign\">The Arrow team</span>"),
 ]
@@ -1243,7 +1244,7 @@ def company_page():
 {story()}
 <section class="sx-sec"><div class="rps rps3">
 <div class="rp co-p">{lp.si("doc", "note tile")}<b>One record for all of it</b><span>When the note, the messages and the payments sit on one record, nobody retypes them.</span></div>
-<div class="rp co-p">{lp.si("spark", "blue tile")}<b>AI-native, not AI added on</b><span>The scribe and agents take the admin. A person reviews and signs.</span></div>
+<div class="rp co-p">{lp.si("spark", "blue tile")}<b>AI that does the admin</b><span>The scribe and agents take the admin. A person reviews and signs.</span></div>
 <div class="rp co-p">{lp.si("person", "ok tile")}<b>Every kind of practice</b><span>From primary care and dental to surgery centers, med spas and veterinary clinics.</span></div>
 </div></section>
 {founder}
@@ -1251,7 +1252,7 @@ def company_page():
 <dl class="co-dl"><dt>Email</dt><dd>{mail}</dd>{addr}<dt>Demo</dt><dd><a href="/demo">Book a walkthrough</a></dd></dl></section>
 {ctaband(art="company")}'''
     about = {"@context": "https://schema.org", "@type": "AboutPage", "url": SITE + "/company", "name": f"About {BRAND}", "about": {"@id": SITE + "/#org"}, "mainEntity": {"@id": SITE + "/#org"}}
-    page("/company", f"About {BRAND}, the AI operating system for practices", body, ld=[ORG_LD, about], desc= "Why we're building Arrow: we started with the EHR, rebuilt it AI-native, and put the CRM, revenue cycle and practice finances on the same record.", crumbs=[("Company", "/company")], priority=0.5)
+    page("/company", f"About {BRAND}, the AI operating system for practices", body, ld=[ORG_LD, about], desc= "Why we're building Arrow: we started with the EHR, rebuilt it, and put the CRM, revenue cycle and practice finances on the same record.", crumbs=[("Company", "/company")], priority=0.5)
 
 LEGAL = {
     "Privacy policy": ("How this website handles the details you send us.", [
@@ -1515,7 +1516,7 @@ def llms_txt():
     facts = "".join(f"- **{q}** {strip(a)}\n" for q, a in HOME_FAQ)
     core = ["/platform", "/switch", "/security", "/documentation-standards", "/integrations", "/replace-your-stack", "/company", "/demo", "/releases"]
     txt = (f"# {BRAND}\n\n> {POSITIONING}. {TAGLINE.split('. ', 1)[1] if '. ' in TAGLINE else ''}\n\n"
-           f"{BRAND} (formerly ARIYA) is the AI operating system for independent medical practices: an AI-native EHR with an ambient AI scribe, billing and revenue cycle, "
+           f"{BRAND} (formerly ARIYA) is the AI operating system for independent medical practices: an EHR with an ambient AI scribe, billing and revenue cycle, "
            f"a patient CRM with a unified inbox and AI receptionist, e-prescribing and dispensing, patient payments, practice finances and an AI assistant, all on one patient record. "
            f"It replaces the outdated EHR and the billing, phone, scheduling and messaging tools bolted onto it with one platform. "
            f"It serves {len(SPECIALTIES)} specialties, from solo clinicians to multi-location groups, insurance-based and cash-pay. "

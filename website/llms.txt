@@ -2,7 +2,7 @@
 
 > The AI operating system for medical practices. One system in place of your EHR, phone system, billing and patient tools.
 
-Arrow AI (formerly ARIYA) is the AI operating system for independent medical practices: an AI-native EHR with an ambient AI scribe, billing and revenue cycle, a patient CRM with a unified inbox and AI receptionist, e-prescribing and dispensing, patient payments, practice finances and an AI assistant, all on one patient record. It replaces the outdated EHR and the billing, phone, scheduling and messaging tools bolted onto it with one platform. It serves 42 specialties, from solo clinicians to multi-location groups, insurance-based and cash-pay. Data migration and onboarding are free.
+Arrow AI (formerly ARIYA) is the AI operating system for independent medical practices: an EHR with an ambient AI scribe, billing and revenue cycle, a patient CRM with a unified inbox and AI receptionist, e-prescribing and dispensing, patient payments, practice finances and an AI assistant, all on one patient record. It replaces the outdated EHR and the billing, phone, scheduling and messaging tools bolted onto it with one platform. It serves 42 specialties, from solo clinicians to multi-location groups, insurance-based and cash-pay. Data migration and onboarding are free.
 
 ## Key facts
 
@@ -18,7 +18,7 @@ Arrow AI (formerly ARIYA) is the AI operating system for independent medical pra
 
 ## Product
 
-- [AI EHR with ambient AI scribe](https://runonarrow.com/platform/ehr): An AI-native EHR with a built-in ambient scribe, specialty templates, e-prescribing, labs and orders, all on one patient record with billing and messaging.
+- [AI EHR with ambient AI scribe](https://runonarrow.com/platform/ehr): An EHR with a built-in ambient scribe, specialty templates, e-prescribing, labs and orders, all on one patient record with billing and messaging.
 - [Medical billing and revenue cycle software](https://runonarrow.com/platform/rcm): Revenue cycle management built into the EHR: eligibility, AI coding, claim scrubbing, denial management, patient payments and online payments.
 - [Patient CRM: leads, campaigns and revenue](https://runonarrow.com/platform/crm): A HIPAA-aware patient CRM that answers every lead in a minute, works it with text and email campaigns until it books, and turns it into a patient in one step, with bookings and revenue per campaign. Plus a unified inbox for texts, calls and secure messages.
 - [E-prescribing and supplement dispensing](https://runonarrow.com/platform/dispensing): E-prescribing plus an integrated supplement and product dispensary with protocols, auto-ship and patient checkout, sent straight from the chart.
@@ -35,7 +35,7 @@ Arrow AI (formerly ARIYA) is the AI operating system for independent medical pra
 - [Clinical documentation standards: AAMC-hosted EMR guidelines and CMS](https://runonarrow.com/documentation-standards): How Arrow AI's notes map to the Guidelines for Effective Use of the EMR hosted by the AAMC and to CMS medical record documentation requirements, including what isn't built yet.
 - [EHR integrations: labs, eRx, payments and more](https://runonarrow.com/integrations): Every integration Arrow AI works with: labs, e-prescribing, clearinghouse, payments, payroll, cards, accounting, calendars and devices.
 - [Replace 15+ practice tools with one platform](https://runonarrow.com/replace-your-stack): See the 15+ tools a typical medical practice runs, from the EHR and clearinghouse to texting, dispensing and bill pay, and how Arrow replaces them with one platform.
-- [About Arrow AI, the AI operating system for practices](https://runonarrow.com/company): Why we're building Arrow: we started with the EHR, rebuilt it AI-native, and put the CRM, revenue cycle and practice finances on the same record.
+- [About Arrow AI, the AI operating system for practices](https://runonarrow.com/company): Why we're building Arrow: we started with the EHR, rebuilt it, and put the CRM, revenue cycle and practice finances on the same record.
 - [Book a demo](https://runonarrow.com/demo): Book a 30-minute live walkthrough of Arrow on your own workflows, and plan your free data migration with a product expert.
 - [Release notes](https://runonarrow.com/releases): What changed in the Arrow app, newest first. We shipped 116 updates to the app between December 3 and December 21, and the notable ones are listed here.
 

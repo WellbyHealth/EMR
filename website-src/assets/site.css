@@ -6808,6 +6808,8 @@ html body .hdr .mega.nv.nv-sol .nv-9[hidden]:not(.nv-r){display:none!important}
     background:transparent;color:#fff;font:500 17px/1 var(--sys);text-decoration:none;box-shadow:none}
   html body .hdr.hdr.mopen.mopen .nav-end a.btn-cta{background:#fff!important;border-color:#fff!important;color:#0E1A2F!important}
   html body .hdr.mopen .nav-end .ar{display:none!important}
+  html body .hdr.mopen .nav-end{flex-wrap:wrap}
+  html body .hdr.mopen .nav-end .nav-ask{flex:1 0 100%;height:48px;padding:0;border:0;background:none;color:rgba(255,255,255,.86);font:400 17px/1 var(--sys);cursor:pointer}
   html body:has(.hdr.mopen) .abar{display:flex}
   html body:has(.hdr.mopen) .mcta{display:none!important}
 }

@@ -669,8 +669,7 @@ body.home .hdr .btn-cta:hover{background:#243A63!important;border-color:#243A63!
 .ftb-ph,.fl-g .fl-row{display:none}
 @media (max-width:739px){
   /* the hero and the header above it in the menu's blue, the same lightness as Rogo's green */
-  .hb{background-color:#1B2E52!important}
-  html body.home .hdr.hdr:not(.scrolled):not(.mopen),html body.home.over-hero .hdr.hdr.hdr:not(.mopen):not(:has(.mega.nv.open)){background:#1B2E52!important}
+  html body.home .hdr.hdr:not(.scrolled):not(.mopen),html body.home.over-hero .hdr.hdr.hdr:not(.mopen):not(:has(.mega.nv.open)){background:#0E1A2F!important}
   html body.home .h2-sec,html body.home .h2-sec.ftb{padding-top:88px!important;padding-bottom:88px!important}
   .ftb{background:#fff}
   html body.home .h2-sec h2{font-size:min(9.4vw,38px)!important;line-height:1.1!important;text-align:center;margin-left:auto!important;margin-right:auto!important;text-wrap:balance}

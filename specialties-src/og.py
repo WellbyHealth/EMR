@@ -56,7 +56,7 @@ def card(S_):
     d.line((300 * S, 58 * S, 300 * S, 88 * S), fill=RULE, width=S)
     d.text((316 * S, 73 * S), f'for {S_["label"]}', font=ff, fill=MUTE, anchor="lm")
     # the headline, broken where the hero breaks it, then shrunk to fit the left column
-    h1 = re.sub(r"<br[^>]*>", "\n", S_["h1"]).replace("The AI-native operating system\n", "The AI-native\noperating system\n")
+    h1 = re.sub(r"<br[^>]*>", "\n", S_["h1"])
     lines = [l.strip() for l in h1.split("\n") if l.strip()]
     size = 60
     while True:

@@ -167,7 +167,7 @@ def page_faq(brand, price):
         ],
         "/features": [
             (f"What features does {brand} have?",
-             f"{brand} has 51 features across five stages of the practice day: before the visit, in the exam room, between visits, getting paid and running the practice, all on one patient record."),
+             f"{brand} has 53 features across five stages of the practice day: before the visit, in the exam room, between visits, getting paid and running the practice, all on one patient record."),
             (f"Which note formats does {brand} support?",
              "SOAP, APSO, annual physical, procedure, phone, telehealth, BIRP, DAP and SBAR. Clinicians can switch formats on a draft and the content follows."),
             (f"Are the screens on the features page the real {brand} app?",

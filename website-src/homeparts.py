@@ -119,7 +119,7 @@ HZ_LEAD = "Admin work, handled end to end."
 # Dec 12, Yaniv: new eyebrow and headline. Dec 15, Yaniv (full-stack messaging): the line under it names the outdated EHR
 # with tools bolted on, and says Arrow replaces the whole stack.
 HZ_FOR = "The AI operating system for healthcare and dental practices"
-HZ_HEAD = ("Take care of your patients, and let Arrow handle the rest", "Most practices run an outdated EHR with billing, phones, scheduling and texting bolted on around it. Arrow replaces that whole stack with one AI-native platform, where AI agents code the visit, scrub the claim and draft the fix for every denial.")
+HZ_HEAD = ("Take care of your patients, and let Arrow handle the rest", "Most practices run an outdated EHR with billing, phones, scheduling and texting bolted on around it. Arrow replaces that whole stack with one platform, where AI agents code the visit, scrub the claim and draft the fix for every denial.")
 
 
 # Dec 9 (evening), Yaniv: "modernize this section too". The hub list sits left like the hero's module tour (icon, name,
@@ -463,7 +463,7 @@ PT_FILM_PHONE = [(0, "patient"), (6, "inbox"), (12, "today"), (16, "visit"), (24
 
 # Dec 14, Yaniv: "too much text in that subheader". One short line under the headline.
 # Dec 15, Yaniv (full-stack messaging): the short line names the stack it replaces.
-PT_SUB = "One AI-native platform in place of your outdated EHR and everything bolted onto it."
+PT_SUB = "One platform in place of your outdated EHR and everything bolted onto it."
 
 
 

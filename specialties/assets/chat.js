@@ -12,6 +12,13 @@
 <form class="chat-f"><input name="q" autocomplete="off" placeholder="Ask about features, pricing, switching…" aria-label="Your question"><button type="submit">Send</button></form>
 <div class="chat-note">Please don't share patient information here.</div>`;
   document.body.append(fab, box);
+  // Phones have no floating button: Ask Anna is a line at the end of the open menu instead (hidden bubble: mobile.css).
+  const menuEnd = document.querySelector('.nav-end');
+  if (menuEnd) {
+    const ask = document.createElement('button'); ask.type = 'button'; ask.className = 'nav-ask'; ask.textContent = 'Ask Anna a question';
+    ask.addEventListener('click', () => { const b = document.querySelector('.burger'); if (b && b.getAttribute('aria-expanded') === 'true') b.click(); fab.click(); });
+    menuEnd.append(ask);
+  }
   // On phones the round button would sit on top of the page's first call-to-action buttons, so it tucks away while they are on screen.
   const firstCta = document.querySelector('main .btn-row');
   if (firstCta && 'IntersectionObserver' in window) {
