@@ -301,7 +301,7 @@ def section(eyebrow="AI receptionist", h2="Anna answers the calls your front des
     voiced = any(c["mix"] for c in json.loads(data))
     return f'''<section class="ac{" ac-mini" if mini else ""}" id="{sid}" data-ac>
 <div class="ac-head"><div><h2>{E(h2)}{(' <span class="mute">' + E(mute) + '</span>') if mute else ""}</h2></div>
-<div class="ac-cta"><span class="ac-meta">Voice AI billed by usage</span><a class="fb fb-blue" href="/demo">Book a demo{ARROW}</a><a class="fb fb-white" href="{link[1]}">{E(link[0])}</a></div></div>
+<div class="ac-cta"><span class="ac-meta">Voice AI billed by usage</span><a class="fb fb-blue" href="/demo">Book a demo{ARROW}</a>{"" if link[1] == "/demo" else f'<a class="fb fb-white" href="{link[1]}">{E(link[0])}</a>'}</div></div>
 <div class="ac-stage"><div class="ac-grid">
 {lst}
 <div class="ac-phone"><div class="ac-scr">
@@ -448,7 +448,7 @@ def strip(eyebrow="AI receptionist", h2="Anna answers the calls your front desk 
     return (f'<section class="cs" id="{sid}" data-cs><div class="cs-pin"><div class="cs-panel">{land("clouds")}'
             f'<div class="cs-side"><h2>{E(h2)}{(' <span class="mute">' + E(mute) + '</span>') if mute else ""}</h2>'
             f'<p class="cs-k cs-kk">How a call goes</p><ol class="cs-steps">{steps}</ol>{__import__("langs").mention() if lang else ""}'
-            f'<div class="cs-cta"><a class="fb fb-blue" href="/demo">Book a demo{ARROW}</a><a class="fb fb-white" href="{link[1]}">{E(link[0])}</a></div></div>'
+            f'<div class="cs-cta"><a class="fb fb-blue" href="/demo">Book a demo{ARROW}</a>{"" if link[1] == "/demo" else f'<a class="fb fb-white" href="{link[1]}">{E(link[0])}</a>'}</div></div>'
             f'<div class="cs-vp"><ol class="cs-track" aria-label="{len(calls)} calls Anna answered after hours">{cards}</ol></div>'
             f'<div class="cs-nav"><button type="button" class="cs-prev" aria-label="Previous call"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 4L6 8l4 4"/></svg></button>'
             f'<button type="button" class="cs-next" aria-label="Next call"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 4l4 4-4 4"/></svg></button></div>'

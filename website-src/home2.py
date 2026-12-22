@@ -55,26 +55,22 @@ LAYERS = [
 ]
 
 
-# Dec 21 (Yaniv, Rogo's phone home page: "home page can use that for EMR CRM rcm section"): on phones each layer is a
-# soft gray panel with one enlarged piece of Arrow in it, then its name and one short sentence.
-# key: (focus card, pill label, icon, how much of the card shows, phone sentence)
+# Dec 22 (Yaniv: "Our EMR rcm CRM was better with this dashboards"): on phones each layer shows its real desktop dashboard
+# on the navy panel, cropped past the app's sidebar and running off the right edge so the names and numbers can be read.
+# key: (left and top of the crop, as shares of the screen, phone sentence)
 PHONE_LAYERS = {
-    "EMR": ("ehr", "AI scribe", "mic", 1.17,
-            "The AI scribe drafts the note and codes while you talk, and nothing is filed until you confirm it."),
-    "RCM": ("rcm", "Claims", "claim", 1.285,
-            "Arrow builds the claim from the signed note, posts the payment, and drafts a fix for every denial."),
-    "CRM": ("crm", "Patient inbox", "chat", 1.173,
-            "The AI receptionist answers the phone, and every call, text and email arrives in one inbox."),
+    "EMR": (.157, .118, "The AI scribe drafts the note and codes while you talk, and nothing is filed until you confirm it."),
+    "RCM": (.155, .068, "Arrow builds the claim from the signed note, posts the payment, and drafts a fix for every denial."),
+    "CRM": (.146, .066, "The AI receptionist answers the phone, and every call, text and email arrives in one inbox."),
 }
 
 
-def focus_card(key, label, icon, ratio):
-    """A gray panel holding a pill label and the top of one focus card, cropped between two of its rows."""
-    from devices import FOCUS_ALT, SHOTS_V
-    src = f"/img/app/focus-{key}-m"
-    return (f'<div class="fcard"><p class="fc-pill">{ico(icon)}{E(label)}</p>'
-            f'<div class="fc-win" style="--fc:{ratio}"><img src="{src}-720.webp?v={SHOTS_V}" srcset="{src}-720.webp?v={SHOTS_V} 720w, {src}-1080.webp?v={SHOTS_V} 1080w" '
-            f'sizes="(max-width: 600px) 78vw, 340px" width="1080" height="1280" alt="Arrow: {E(FOCUS_ALT[key])}" loading="lazy" decoding="async"></div></div>')
+def dash_card(k, scr):
+    from devices import ALT, SHOTS_V
+    x, y, _ = PHONE_LAYERS[k]
+    src = f"/img/app/{scr}-web"
+    return (f'<div class="dcard"><div class="dc-win" style="--x:{x};--y:{y}"><img src="{src}-1600.webp?v={SHOTS_V}" srcset="{src}-1600.webp?v={SHOTS_V} 1600w, {src}-2400.webp?v={SHOTS_V} 2400w" '
+            f'sizes="1010px" width="1600" height="1012" alt="Arrow: {E(ALT[scr])}" loading="lazy" decoding="async"></div></div>')
 
 
 def layers():
@@ -87,8 +83,8 @@ def layers():
     the top while the layers scroll past it. Tapping a layer scrolls to it.
     Dec 20 (Yaniv: "This is broken", iPhone screenshot): the image held under the menu covered the layer headings on
     phones. At 900px and below (list mode) nothing sticks: each layer shows its own app window above its text."""
-    items = "".join(f'''<li class="ly-i{" on" if i == 0 else ""}">{focus_card(*PHONE_LAYERS[k][:4])}<h3><button type="button" class="ly-b" id="ly-b{i}" aria-expanded="{"true" if i == 0 else "false"}" aria-controls="ly-p{i}" data-i="{i}"><b>{E(k)}</b><span>{E(name)}</span></button></h3>
-<div class="ly-d" id="ly-p{i}" role="region" aria-labelledby="ly-b{i}"{"" if i == 0 else " hidden"}><p class="ly-pd">{E(p)}</p><p class="ly-pm">{E(PHONE_LAYERS[k][4])}</p><a class="h2-more" href="{u}">See the {E(k)}{ARROW}</a></div></li>''' for i, (k, name, u, scr, ph, p) in enumerate(LAYERS))
+    items = "".join(f'''<li class="ly-i{" on" if i == 0 else ""}">{dash_card(k, scr)}<h3><button type="button" class="ly-b" id="ly-b{i}" aria-expanded="{"true" if i == 0 else "false"}" aria-controls="ly-p{i}" data-i="{i}"><b>{E(k)}</b><span>{E(name)}</span></button></h3>
+<div class="ly-d" id="ly-p{i}" role="region" aria-labelledby="ly-b{i}"{"" if i == 0 else " hidden"}><p class="ly-pd">{E(p)}</p><p class="ly-pm">{E(PHONE_LAYERS[k][2])}</p><a class="h2-more" href="{u}">See the {E(k)}{ARROW}</a></div></li>''' for i, (k, name, u, scr, ph, p) in enumerate(LAYERS))
     shots = "".join(f'''<div class="ly-s{" on" if i == 0 else ""}" data-i="{i}"{"" if i == 0 else " aria-hidden=\"true\""}>{land(ph, "(max-width: 900px) 100vw, 900px")}<div class="h2-win ly-win">{screen_img(scr, "web", "(max-width: 900px) 92vw, 860px")}</div></div>''' for i, (k, name, u, scr, ph, p) in enumerate(LAYERS))
     return f'''<section class="h2-sec ly" aria-labelledby="ly-h" data-lys><div class="ly-g">
 <div class="ly-l"><h2 id="ly-h">Arrow is built <span>in three layers.</span></h2>
@@ -201,15 +197,17 @@ def full_list():
     """Dec 20, Yaniv ("I like the full list", ona.health's "The full platform"): every feature by where it sits in the
     practice's day. Each row links to its place on /features.
     Dec 20 (later), Yaniv: "Maybe only first most important 5 of each then see all", then "make this 6 sections".
-    Six groups in a grid, five features each, and a See all link to the group on /features."""
+    Six groups in a grid, five features each, and a See all link to the group on /features.
+    Dec 22, Yaniv ("our feature set too"): phones list every feature in each group, one row each (.fl-x are the ones past
+    the first five)."""
     import features as F
     by = {it[0]: it for g in F.GROUPS for it in g[-1]}
     gall = {g[0]: [it[0] for it in g[-1]] for g in F.GROUPS}
     def cell(title, gid, ids, top):
         ids = ids or gall[gid]
-        rows = "".join(f'<li><a href="/features#{fid}">{F._svg(by[fid][3], 19)}<span><b>{E(by[fid][1])}</b><small>{E(F.MENU.get(fid, ""))}</small></span>{OUT}</a></li>' for fid in top)
+        rows = "".join(f'<li{"" if fid in top else ' class="fl-x"'}><a href="/features#{fid}">{F._svg(by[fid][3], 19)}<span><b>{E(by[fid][1])}</b><small>{E(F.MENU.get(fid, ""))}</small></span>{OUT}</a></li>' for fid in [*top, *[i for i in ids if i not in top]])
         more = f'<a class="fl-more h2-more" href="/features#{gid}" aria-label="See all {len(ids)} features in {E(title)}">See all {len(ids)}{ARROW}</a>' if len(ids) > len(top) else ""
-        return f'<div class="fl-g"><a class="fl-row" href="/features#{gid}"><b>{E(title)}</b><span>{len(ids)} features</span>{ARROW}</a><p class="fl-gh"><span>{E(title)}</span><span>{len(ids):02d}</span></p><ul>{rows}</ul>{more}</div>'
+        return f'<div class="fl-g"><p class="fl-gh"><span>{E(title)}</span><span>{len(ids):02d}</span></p><ul>{rows}</ul>{more}</div>'
     assert sum(len(ids or gall[gid]) for _t, gid, ids, _p in FL_GROUPS) == F.COUNT, "every feature belongs to one home group"
     cells = "".join(cell(*g) for g in FL_GROUPS)
     return f'''<section class="h2-sec fl" aria-labelledby="fl-h"><div class="h2-w">

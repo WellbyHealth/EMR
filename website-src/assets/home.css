@@ -666,7 +666,7 @@ body.home .hdr .btn-cta:hover{background:#243A63!important;border-color:#243A63!
 
 /* Dec 21 (Yaniv: "Feels like nothing looks good on mobile vs our site"): the home page's own phone layout. One idea per
    screen, 24px sides, 88px between sections, pictures cropped to a readable size, and the long lists folded into links. */
-.ftb-ph,.fl-g .fl-row{display:none}
+.ftb-ph,.fl-g .fl-x,.dcard{display:none}
 @media (max-width:739px){
   /* the hero and the header above it in the menu's blue, the same lightness as Rogo's green */
   html body.home .hdr.hdr:not(.scrolled):not(.mopen),html body.home.over-hero .hdr.hdr.hdr:not(.mopen):not(:has(.mega.nv.open)){background:#0E1A2F!important}
@@ -687,14 +687,19 @@ body.home .hdr .btn-cta:hover{background:#243A63!important;border-color:#243A63!
   .ftb-ph img{display:block;width:100%;height:auto;border-radius:26px;box-shadow:0 16px 40px rgba(14,26,47,.14),0 0 0 1px rgba(14,26,47,.08)}
   .ftb-p h3{font-size:24px;line-height:1.2}
   .ftb-p>p{margin-top:8px;font-size:17px;line-height:1.5}
-  /* the full platform: six rows that open the group on /features */
-  .fl-cta{display:none!important}
-  .fl-cols{margin-top:40px;gap:0;border-top:1px solid rgba(14,26,47,.1)}
-  .fl-g .fl-gh,.fl-g ul,.fl-g .fl-more{display:none}
-  html body .fl-g .fl-row{display:flex;align-items:center;gap:12px;min-height:65px;margin:0;padding:0;border-radius:0;border-bottom:1px solid rgba(14,26,47,.1)}
-  .fl-g .fl-row b{flex:1;font-size:20px;font-weight:500;letter-spacing:-.015em}
-  .fl-g .fl-row span{flex:none;font-size:15px}
-  .fl-g .fl-row svg{flex:none;width:14px;height:14px;fill:none;stroke:rgba(14,26,47,.5);stroke-width:1.6}
+  /* the full platform: every feature, by group, one row each */
+  html body .fl .fl-cta{display:none!important}
+  .fl-cols{margin-top:40px;display:grid;grid-template-columns:minmax(0,1fr);gap:44px}
+  .fl-g{border:0!important;padding:0!important}
+  .fl-g .fl-gh{display:flex;justify-content:space-between;margin:0;padding:0 0 12px;font:500 15px/20px var(--sys)!important;letter-spacing:0!important;text-transform:none!important;color:rgba(14,26,47,.6)!important}
+  .fl-g ul{display:block;margin:0;border-bottom:1px solid rgba(14,26,47,.1)}
+  .fl-g li,.fl-g li.fl-x{display:block;border-top:1px solid rgba(14,26,47,.1)}
+  html body .fl-g li a{display:flex;align-items:center;gap:14px;min-height:52px;margin:0;padding:0;border:0;border-radius:0}
+  .fl-g li a b{font-size:17px;font-weight:500;letter-spacing:-.015em}
+  .fl-g li a small{display:none}
+  .fl-g li a>span{flex:1}
+  .fl-g li a .h2-go{opacity:.5}
+  html body .fl .fl-g .fl-more{display:none!important}
   /* how we build: the two numbers, then five one-line reasons */
   .an-tl,.an-i>span>span{display:none}
   .an-g{margin-top:36px;gap:32px}
@@ -702,4 +707,12 @@ body.home .hdr .btn-cta:hover{background:#243A63!important;border-color:#243A63!
   .an-i{padding:18px 0;gap:12px;align-items:center}
   .an-i b{font-size:18px}
   .an-st p{border-radius:6px;box-shadow:none}
+}
+
+/* Dec 22: the three layers on phones, each with its dashboard on the navy panel */
+@media (max-width:739px){
+  .ly .dcard{display:block;position:relative;height:320px;border-radius:6px;overflow:hidden;background:radial-gradient(120% 90% at 12% -10%,rgba(255,255,255,.10),rgba(255,255,255,0) 55%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 8 8'%3E%3Cpath d='M0 0h4v4H0zM4 0h2L4 2zM8 0v2L6 4H4zM0 4h2L0 6zM4 4v2L2 8H0z' fill='%23FFFFFF' fill-opacity='.045'/%3E%3C/svg%3E") #0E1A2F}
+  .dc-win{--w:1010px;position:absolute;left:24px;top:28px;right:0;bottom:0;overflow:hidden;border-radius:12px 0 0 0;background:#fff;box-shadow:0 0 0 6px rgba(214,226,255,.16)}
+  .dc-win img{position:absolute;left:calc(var(--w)*var(--x)*-1);top:calc(var(--w)*var(--y)*-.6325);width:var(--w);max-width:none;height:auto}
 }

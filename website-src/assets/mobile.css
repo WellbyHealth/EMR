@@ -255,7 +255,7 @@ body.mob-typing .chat-fab{transform:translateY(140%);opacity:0;pointer-events:no
   html body main .sx-rmc li{align-items:flex-start!important}
   html body main .sx-rmc li .si{background:none!important;color:rgba(14,26,47,.6)!important}
   html body main .dg-price{background:#0E1A2F!important;border-radius:6px!important;margin-top:40px}
-  html body main .dg-price .lbtn{background:#fff!important;color:#0E1A2F!important}
+
   html body main .rps3{display:grid!important;gap:0!important;border-bottom:1px solid rgba(14,26,47,.1)}
   html body main .rp.co-p{border:0!important;border-top:1px solid rgba(14,26,47,.1)!important;border-radius:0!important;background:none!important;padding:24px 0!important}
   html body main .rp.co-p b{font:600 20px/1.25 var(--sys)!important;letter-spacing:-.02em!important}

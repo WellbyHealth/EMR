@@ -159,7 +159,7 @@ def oldway():
 <div class="sg-vs"><div class="sg-old"><p class="sg-k">Today</p><ul>{old}</ul></div>
 <div class="sg-new"><p class="sg-k">With Arrow</p><p class="sg-lead">Your EMR stays the record. Arrow does the work around it and writes it back.</p><ul class="sg-list">{new}</ul>
 <p class="sg-ask">It also covers the work most groups still keep in spreadsheets: IDR deadlines and surgeon pay. If you decide to replace your EMR later, Arrow has a full EHR too.</p>
-<p class="sg-cta"><a class="fb fb-white" href="/demo">Book a demo{ARROW}</a></p></div></div></div></section>'''
+<p class="sg-cta"><a class="fb pt-go" href="/demo">Book a demo{ARROW}</a></p></div></div></div></section>'''
 
 
 # ------------------------------------------------------------------ one case (homeparts.shared_day, for surgery)

@@ -1,0 +1,61 @@
+/* One button style for every page (Dec 22, Yaniv: "our pills and arrows should be just like theirs"). Sizes, spacing, the
+   arrow and the motion are measured from rogo.com; the colors are Arrow's. cta.py writes the markup. */
+:root{--go-n:#0E1A2F;--go-ease:cubic-bezier(.16,1,.3,1)}
+html body a.go.go,html body button.go.go{display:inline-flex!important;flex:none;align-items:center;justify-content:center;gap:8px;width:auto;min-width:0;max-width:none;height:44px;min-height:44px;margin:0;padding:0;border:0;border-radius:0;
+  background:none;box-shadow:none;color:var(--go-n);font:500 16px/20.8px var(--sys,Inter,system-ui,sans-serif);letter-spacing:-.02em;white-space:nowrap;text-decoration:none;cursor:pointer;transition:color .2s cubic-bezier(.09,.45,.24,1);touch-action:manipulation}
+html body .go.go .go-a{flex:none;box-sizing:border-box;display:block;width:28px;height:28px;padding:6px;margin:0;border-radius:50%;background:rgba(14,26,47,.06);fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:square;stroke-linejoin:miter;transition:translate .4s var(--go-ease),background-color .4s var(--go-ease)}
+html body .go.go .go-a path,html body .ar path{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:square;stroke-linejoin:miter}
+html body .go.go:hover .go-a{translate:4px 0;background:rgba(14,26,47,.1)}
+html body .go.go:focus-visible{outline:2px solid var(--go-n);outline-offset:4px;border-radius:8px}
+
+/* quieter links: gray text and a bare arrow */
+html body a.go.go.go-2,html body button.go.go.go-2{color:rgba(14,26,47,.64)}
+html body .go.go.go-2 .go-a,html body .go.go.go-2:hover .go-a{width:16px;height:16px;padding:0;border-radius:0;background:none}
+html body .go.go.go-2:hover{color:var(--go-n)}
+
+/* on navy */
+html body .go.go.go-inv{color:#fff}
+html body .go.go.go-inv .go-a{background:rgba(255,255,255,.12)}
+html body .go.go.go-inv:hover .go-a{background:rgba(255,255,255,.2)}
+html body .go.go.go-inv:focus-visible,html body .go.go.go-glass:focus-visible{outline-color:#fff}
+
+/* the frosted pill: 42px tall, a 24px circle 8px from the edge */
+html body a.go.go.go-glass,html body button.go.go.go-glass{height:42px;min-height:42px;padding:0 8px 0 20px;border-radius:999px;background:rgba(255,255,255,.1);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);color:#fff;font-weight:400;line-height:20px;letter-spacing:-.01em;position:relative}
+html body .go.go.go-glass::before{content:"";position:absolute;inset:-4px 0}
+html body .go.go.go-glass .go-a,html body .go.go.go-glass:hover .go-a{width:24px;height:24px;padding:5.5px;translate:none;background:rgba(255,255,255,.15)}
+html body a.go.go.go-glass:hover,html body button.go.go.go-glass:hover{background:rgba(255,255,255,.15)}
+html body .go.go.go-glass:hover .go-a{background:rgba(255,255,255,.22)}
+
+/* the header: a small solid pill, white over the navy hero and navy everywhere else */
+html:root body .hdr.hdr:not(.mopen) .hdr-cta .btn-cta.btn-cta{position:relative;display:inline-flex!important;align-items:center;height:32px!important;min-height:32px!important;padding:0 16px!important;border:0!important;border-radius:999px!important;gap:6px;
+  background:var(--go-n)!important;color:#fff!important;font:500 14px/18px var(--sys,Inter,system-ui,sans-serif)!important;letter-spacing:-.01em!important;box-shadow:none!important;opacity:1!important;-webkit-backdrop-filter:none;backdrop-filter:none}
+html:root body .hdr.hdr:not(.mopen) .hdr-cta .btn-cta.btn-cta::before{content:"";position:absolute;inset:-6px 0}
+html:root body .hdr.hdr:not(.mopen) .hdr-cta .btn-cta.btn-cta:hover{background:#1B2E52!important}
+html:root body .hdr.hdr:not(.mopen) .hdr-cta .btn-cta.btn-cta .ar{display:none!important}
+html:root body.home .hdr.hdr.hdr:not(.scrolled):not(.mopen):not(.sg-hdr) .hdr-cta .btn-cta.btn-cta,
+html:root body.home.over-hero .hdr.hdr.hdr:not(.mopen):not(:has(.mega.nv.open)) .hdr-cta .btn-cta.btn-cta{background:#fff!important;color:var(--go-n)!important}
+html:root body.home .hdr.hdr.hdr:not(.scrolled):not(.mopen):not(.sg-hdr) .hdr-cta .btn-cta.btn-cta:hover,
+html:root body.home.over-hero .hdr.hdr.hdr:not(.mopen):not(:has(.mega.nv.open)) .hdr-cta .btn-cta.btn-cta:hover{background:#F5F4F2!important}
+/* phones: over the navy hero the header button is the frosted pill */
+@media (max-width:739px){
+  html:root body.home .hdr.hdr.hdr:not(.scrolled):not(.mopen):not(.sg-hdr) .hdr-cta .btn-cta.btn-cta,
+  html:root body.home.over-hero .hdr.hdr.hdr:not(.mopen):not(:has(.mega.nv.open)) .hdr-cta .btn-cta.btn-cta{height:36px!important;min-height:36px!important;padding:0 6px 0 14px!important;background:rgba(255,255,255,.1)!important;color:#fff!important;font-weight:400!important}
+  html:root body.home .hdr.hdr.hdr:not(.scrolled):not(.mopen):not(.sg-hdr) .hdr-cta .btn-cta.btn-cta .ar,
+  html:root body.home.over-hero .hdr.hdr.hdr:not(.mopen):not(:has(.mega.nv.open)) .hdr-cta .btn-cta.btn-cta .ar{display:block!important;box-sizing:border-box!important;width:24px!important;height:24px!important;padding:5.5px!important;border-radius:50%;background:rgba(255,255,255,.15)!important}
+}
+@media (max-width:359px){html:root body .hdr.hdr.hdr:not(.mopen) .hdr-cta .btn-cta.btn-cta .ar{display:none!important}
+  html:root body .hdr.hdr.hdr:not(.mopen) .hdr-cta .btn-cta.btn-cta{padding:0 14px!important}}
+
+/* arrows inside cards and rows */
+html body .ar{stroke-linecap:square;stroke-linejoin:miter;stroke-width:2;width:16px;height:16px}
+/* two buttons side by side */
+html body :is(.sx-btns,.vx-btns,.lc-btns,.ac-cta,.cs-cta,.hq-btn,.btn-row):has(>.go){gap:4px 28px}
+@media (prefers-reduced-motion:reduce){html body .go.go,html body .go.go .go-a{transition:none}html body .go.go:hover .go-a{translate:none}}
+@media (prefers-reduced-transparency:reduce){html body .go.go.go-glass{background:#26314A;-webkit-backdrop-filter:none;backdrop-filter:none}}
+html:root body .fl .go.go.fl-cta{flex:none}
+@media (max-width:739px){html:root body .fl .go.go.fl-cta{display:none!important}}
+/* surgery and specialty sites: the logo is wider, so under 440px the header button reads "Demo" */
+@media (max-width:440px){
+  html:root body .sg-hdr.hdr.hdr:not(.mopen) .hdr-cta .btn-cta.btn-cta{font-size:0!important;gap:0;padding:0 14px!important}
+  html:root body .sg-hdr.hdr.hdr:not(.mopen) .hdr-cta .btn-cta.btn-cta::after{content:"Demo"!important;font:500 14px/18px var(--sys,Inter,system-ui,sans-serif);letter-spacing:-.01em}
+}
