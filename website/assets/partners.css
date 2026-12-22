@@ -18,6 +18,7 @@
 .pa-ex .pa-tot td{border-bottom:none;padding-top:16px;font-size:20px;font-weight:500;color:#0E1A2F}
 .pa-split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:64px;align-items:start}
 .pa-split-r{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center}
+.pa-for{margin:0 0 10px;font-size:15px;color:#666B7E}
 .pa-h2{margin:0 0 16px;font-size:clamp(28px,2.6vw,38px);line-height:1.15;letter-spacing:-.025em;font-weight:400;color:#0E1A2F}
 .pa-p{margin:0;font-size:17px;line-height:1.55;color:#4A5068;max-width:460px}
 .pa-checks{margin:0;padding:0;list-style:none;border-top:1px solid var(--ariya-line)}

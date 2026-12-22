@@ -1,4 +1,4 @@
-/* /partners: founding partner program for billing companies (private preview, noindex). */
+/* /partners: founding partner program (private preview, noindex). */
 .pa-preview{display:table;margin:0 auto 20px;padding:6px 14px;border-radius:999px;background:#FDF5D2;border:1px solid #EAD9A0;color:#5C3D06;font-size:13px}
 .pa-hero .sx-h1{max-width:920px}
 .pa-hero .sx-sub{max-width:640px}
@@ -22,6 +22,7 @@
 /* split rows */
 .pa-split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:64px;align-items:start}
 .pa-split-r{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center}
+.pa-for{margin:0 0 10px;font-size:15px;color:#666B7E}
 .pa-h2{margin:0 0 16px;font-size:clamp(28px,2.6vw,38px);line-height:1.15;letter-spacing:-.025em;font-weight:400;color:#0E1A2F}
 .pa-p{margin:0;font-size:17px;line-height:1.55;color:#4A5068;max-width:460px}
 .pa-checks{margin:0;padding:0;list-style:none;border-top:1px solid var(--ariya-line)}
