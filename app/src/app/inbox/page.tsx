@@ -235,8 +235,20 @@ export default function Inbox() {
   return (
     <div className={`inbox-page ${th ? "has-sel" : ""}`}>
       <div className="inbox-top">
-        <div className="row sb inbox-title">
-          <h1>Inbox</h1>
+        <h1 className="sr">Inbox</h1>
+        <div className="chbar" role="tablist" aria-label="Channel">
+          {CHANNEL_TABS.filter(([k]) => !["chat", "instagram"].includes(k) || k === chTab || data.threads.some((t) => inTab(threadChannel(t), k))).map(([k, label, icon]) => {
+            const n = perChannel(k);
+            const unread = n.filter((t) => t.unread).length;
+            return (
+              <button key={k} role="tab" aria-selected={chTab === k} className={chTab === k ? "on" : ""} onClick={() => setChTab(k)}
+                aria-label={`${label}, ${n.length} open${unread ? `, ${unread} unread` : ""}`}>
+                <Icon name={icon} />
+                <span>{label}</span>
+                <span className={`cnt ${unread ? "new" : ""}`}>{n.length}</span>
+              </button>
+            );
+          })}
         </div>
       </div>
     <div className={`inbox ${th ? "has-sel" : ""}`}>
@@ -253,7 +265,6 @@ export default function Inbox() {
               <summary>View <Icon name="chevron" size={12} /></summary>
               <div className="view-pop stack s8">
                 <label className="tiny muted">Conversations<select className="in" value={kind} onChange={(e) => setKind(e.target.value as typeof kind)}><option value="patients">{data.kind === "vet" ? "Clients" : "Patients"}</option><option value="internal">Internal</option></select></label>
-                <label className="tiny muted">Channel<select className="in" value={chTab} onChange={(e) => setChTab(e.target.value as ChannelTab)}>{CHANNEL_TABS.map(([k, label]) => <option key={k} value={k}>{label}</option>)}</select></label>
                 <label className="tiny muted">Sort<select className="in" value={sort} onChange={(e) => setSort(e.target.value as typeof sort)}><option value="priority">Urgent first</option><option value="waiting">Longest waiting</option><option value="newest">Newest</option></select></label>
                 <label className="tiny muted">I&apos;m working as<select className="in" value={me} onChange={(e) => { setMe(e.target.value); setFilter("mine"); }}>{team.map((a) => <option key={a}>{a}</option>)}</select></label>
               </div>
@@ -332,7 +343,7 @@ export default function Inbox() {
               <textarea className="in" aria-label={ch === "note" ? "Internal note" : `Reply by ${channelLabel(ch).toLowerCase()}`} placeholder={ch === "note" ? "Internal note, only your team sees this" : `Reply by ${channelLabel(ch).toLowerCase()}…`} value={body} onChange={(e) => { setBody(e.target.value); }} style={ch === "note" ? { background: "var(--warn2)" } : undefined}
                 onKeyDown={(e) => { if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) send(); }} />
               <div className="row sb" style={{ marginTop: 8, gap: 10 }}>
-                <span className="tiny muted">{aiDrafted ? "Draft, review before sending" : ch === "note" ? "Only your team sees internal notes" : <>To {contact}{ch === "whatsapp" ? " (opted in)" : ""}{ch === "sms" || ch === "whatsapp" || ch === "email" ? ". Scheduling only, health details go in the portal" : ""} <span className="kbd">⌘↵</span></>}</span>
+                <span className="tiny muted send-hint">{aiDrafted ? "Draft, review before sending" : ch === "note" ? "Only your team sees internal notes" : <>To {contact}{ch === "whatsapp" ? " (opted in)" : ""}{ch === "sms" || ch === "whatsapp" || ch === "email" ? ". Scheduling only, health details go in the portal" : ""} <span className="kbd">⌘↵</span></>}</span>
                 <div className="send-group">
                   {ch !== "note" && (
                     <label className="send-ch"><Icon name={CHANNEL_ICON[ch]} size={14} /><span className="sr">Send by</span>

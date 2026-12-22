@@ -167,7 +167,7 @@ function Claims() {
         <div className="rcm-viz">
         <section className="card" aria-labelledby="rcm-wk-h">
           <div className="ch"><h2 id="rcm-wk-h" className="h3">Insurance paid per week</h2><span className="tiny muted">Last 8 weeks</span></div>
-          <Columns data={weekly} series={[{ name: "Paid", color: "var(--ariya-blue)" }]} fmt={(v) => (v >= 1000 ? `$${(v / 1000).toFixed(1)}k` : money(v))} height={104} label="Insurance paid per week, last 8 weeks" />
+          <Columns data={weekly} series={[{ name: "Paid", color: "var(--tint-t)" }]} fmt={(v) => (v >= 1000 ? `$${(v / 1000).toFixed(1)}k` : money(v))} height={104} label="Insurance paid per week, last 8 weeks" />
         </section>
         <section className="card" aria-labelledby="rcm-st-h">
           <div className="ch"><h2 id="rcm-st-h" className="h3">Claims by status</h2><span className="tiny muted">{data.claims.length} claims</span></div>

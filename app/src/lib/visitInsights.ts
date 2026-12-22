@@ -18,6 +18,7 @@ const OBS: { re: RegExp; label: string; unit?: string; fmt?: (m: RegExpMatchArra
   { re: /\b(\d+(?:\.\d)?)\s*lb\b/i, label: "Weight", unit: "lb" },
   { re: /\btemp(?:erature)?\s*(\d{2,3}(?:\.\d)?)/i, label: "Temperature", unit: "°F" },
   { re: /\bHR\s*(\d{2,3})|heart rate (?:is |of )?(\d{2,3})/i, label: "Heart rate", unit: "bpm", fmt: (m) => m[1] ?? m[2] },
+  { re: /\btotal (\d{1,3}) units\b/i, label: "Neurotoxin dose", unit: "units" },
   { re: /(?<![\d,])([1-9]\d?) units\b/i, label: "Neurotoxin dose", unit: "units" },
 ];
 
@@ -50,16 +51,29 @@ export function risks(specialty: SpecialtyId, note: ScribeResult, transcript: st
 const PROC_CODE: Record<string, [label: string, trigger: RegExp]> = {
   "11042": ["Debridement, subcutaneous tissue, first 20 sq cm", /clean out|debride/i],
   "11721": ["Nail debridement, 6 or more nails (Q8: class findings in the note)", /toenails|trim/i],
+  "29881": ["Knee arthroscopy with meniscectomy", /trim the torn/i],
+  "29888": ["ACL reconstruction", /\bacl\b|ligament/i],
+  "29827": ["Arthroscopic rotator cuff repair", /rotator|cuff/i],
+  "27447": ["Total knee replacement", /replac/i],
+  "27130": ["Total hip replacement", /replac/i],
+  "64721": ["Carpal tunnel release", /carpal|numb/i],
+  "26055": ["Trigger finger release", /trigger/i],
+  "D0150": ["Comprehensive exam, new patient", /sensitivity|probing/i],
+  "D0120": ["Periodic exam", /sensitivity|probing/i],
+  "D0210": ["Full mouth X-rays", /bitewings/i],
+  "D0274": ["Bitewing X-rays, 4 films", /bitewings/i],
+  "D1110": ["Adult cleaning", /cleaning/i],
   "11055": ["Paring of a corn or callus, single lesion", /callus|corn/i],
 };
 
 export function charges(kind: PracticeKind, note: ScribeResult, transcript: string[], fallbackCodes: string[]): Charge[] {
   const lines = transcript.map((l) => l.replace(/^[^:]+:\s*/, ""));
-  const find = (re: RegExp) => lines.find((l) => re.test(l)) ?? "";
+  // The sentence that set the charge off, not the whole turn it was said in.
+  const find = (re: RegExp) => { const l = lines.find((x) => re.test(x)) ?? ""; return l.match(/[^.?!]+(?:\.(?=\d)[^.?!]*)*[.?!]*/g)?.map((x) => x.trim()).find((x) => re.test(x)) ?? l; };
   const codes = note.codes.length ? note.codes : fallbackCodes;
   const out: Charge[] = [];
   for (const c of codes) {
-    if (kind === "insurance" && /^[A-Z]\d/.test(c)) continue; // diagnoses aren't charges
+    if (/^[A-Z]\d\d(\.|$)/.test(c) || (kind === "insurance" && /^[A-Z]\d/.test(c) && !/^D\d{4}$/.test(c))) continue; // diagnoses aren't charges
     let label = c, trig = "";
     if (/^99\d{3}/.test(c)) { label = /^9920[1-5]/.test(c) ? "Office visit, new patient" : /^993(8|9)\d/.test(c) ? "Preventive visit" : "Office visit, established patient"; trig = find(/how have you|what brings|since we|follow up/i) || lines[0] || ""; }
     else if (/vaccine/i.test(c)) { label = c; trig = find(/vaccine|booster/i); }

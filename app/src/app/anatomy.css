@@ -29,10 +29,10 @@
 /* map tabs: a quiet capsule row with a count, then Add map and Patient photo */
 .an-maps, .an-maptabs { display: flex; align-items: center; gap: 6px; flex-wrap: wrap }
 .an-maps [role=tab] { border: 0; background: var(--fill-4); color: var(--hig-ink); border-radius: 999px; padding: 6px 12px; font-weight: 500; min-height: var(--ctl-h-sm) }
-.an-maps [role=tab].on { background: var(--hig-tint-soft); color: var(--hig-tint); font-weight: 600 }
-.an-maps [role=tab].on .tab-n { color: var(--hig-tint); background: transparent }
-.an-addmap { border: 0; background: transparent; color: var(--hig-tint); font-weight: 500; min-height: var(--ctl-h-sm); padding: 0 6px; cursor: pointer }
-.an-file { position: relative; overflow: hidden; cursor: pointer; color: var(--hig-tint) }
+.an-maps [role=tab].on { background: var(--hig-tint-soft); color: var(--tint-t); font-weight: 600 }
+.an-maps [role=tab].on .tab-n { color: var(--tint-t); background: transparent }
+.an-addmap { border: 0; background: transparent; color: var(--tint-t); font-weight: 500; min-height: var(--ctl-h-sm); padding: 0 6px; cursor: pointer }
+.an-file { position: relative; overflow: hidden; cursor: pointer; color: var(--tint-t) }
 .btn.an-file:not(.ghost) { color: inherit }
 .an-file input { position: absolute; inset: 0; opacity: 0; cursor: pointer; font-size: 0 }
 .an-file:focus-within { outline: 2px solid var(--act); outline-offset: 2px }

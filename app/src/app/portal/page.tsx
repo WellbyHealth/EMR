@@ -255,9 +255,11 @@ function Book({ patient, onDone }: { patient: Patient; onDone: () => void }) {
           </div>
         </>
       )}
-      <div className="ph-sticky">
-        <button className="btn cta" style={{ width: "100%" }} disabled={!slot} onClick={confirm}>{slot ? `Book ${time(slot.start)}, ${date(slot.start, { weekday: "short", month: "short", day: "numeric" })}` : "Pick a time"}</button>
-      </div>
+      {slot && (
+        <div className="ph-sticky">
+          <button className="btn cta" style={{ width: "100%" }} onClick={confirm}>{`Book ${time(slot.start)}, ${date(slot.start, { weekday: "short", month: "short", day: "numeric" })}`}</button>
+        </div>
+      )}
     </div>
   );
 }

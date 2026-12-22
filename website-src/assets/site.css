@@ -3695,8 +3695,8 @@ html{-webkit-tap-highlight-color:transparent}
 .js .ft .ch-bars i{min-height:8px}
 /* Large displays (iMac 24, Studio Display): scale the whole layout up so the content column and type
    keep the proportions they have on a MacBook Pro instead of floating small in wide margins. */
-@media (min-width:1920px){html{zoom:1.15}}
-@media (min-width:2400px){html{zoom:1.3}}
+@media (min-width:1920px){html{zoom:1.15;--z:1.15}}
+@media (min-width:2400px){html{zoom:1.3;--z:1.3}}
 /* Platform filter on phones: show that the row scrolls instead of clipping the last segment. */
 @media (max-width:760px){
   .fp-segs{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent);padding-right:36px;scroll-padding-right:36px}
@@ -6734,16 +6734,19 @@ html body .hdr .nv-sol .nv-9:not(.nv-r)::before{content:none!important}
    the blue line is the highlighted card's own border, drawn by the app inside the screenshot. The site adds only a short
    light that runs along that same border: a 2px band on the card's exact edge, with the card's corner radius (in cqw of
    the picture, so it scales with it), and nothing else on top. */
-@property --hl-a{syntax:"<angle>";inherits:false;initial-value:0deg}
 .hl-fit{position:absolute;left:0;top:0;width:100%;aspect-ratio:2400/1517;pointer-events:none;z-index:1;container-type:inline-size}
 .dsk>.hl-fit{top:auto;bottom:0}
-.hl-ring{position:absolute;box-sizing:border-box}
-.hl-ring::after{content:"";position:absolute;--hl-w:max(1.5px,.16cqw);inset:calc(var(--hl-w) * -.5);border-radius:calc(var(--hl-r) + var(--hl-w) * .5);padding:var(--hl-w);
-  background:conic-gradient(from var(--hl-a),transparent 0deg,transparent 300deg,rgba(140,180,255,.7) 336deg,#fff 356deg,transparent 360deg);
+/* Dec 22 (Yaniv: "moves around a bit too fast"): the light travels the border at one steady speed on every picture, about
+   half the old one. Turning a gradient made it race along the long edges of wide cards. devices.hl_ring sets --hl-t from
+   the length of the border. */
+.hl-ring{--hl-w:max(1.5px,.16cqw);position:absolute;box-sizing:border-box;padding:var(--hl-w);margin:calc(var(--hl-w) * -.5) 0 0 calc(var(--hl-w) * -.5);border-radius:calc(var(--hl-r) + var(--hl-w) * .5);
   -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;
-  mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);animation:hl-spin 5s linear infinite}
-.hl-open::after{border-bottom-left-radius:0;border-bottom-right-radius:0}
-@keyframes hl-spin{to{--hl-a:360deg}}
+  mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);overflow:hidden}
+.hl-ring::after{content:"";position:absolute;left:0;top:0;width:var(--hl-s);height:var(--hl-s);border-radius:50%;opacity:0;
+  background:radial-gradient(closest-side,#fff 0,#fff 16%,rgba(140,180,255,.75) 48%,rgba(140,180,255,0) 100%)}
+@supports (offset-path:inset(0 round 4px)){.hl-ring::after{opacity:1;offset-path:inset(0 round var(--hl-r));offset-rotate:0deg;animation:hl-run var(--hl-t) linear infinite}}
+.hl-open{border-bottom-left-radius:0;border-bottom-right-radius:0}
+@keyframes hl-run{from{offset-distance:0%}to{offset-distance:100%}}
 @media (prefers-reduced-motion:reduce){.hl-ring{display:none}}
 @media (max-width:600px){.hl-nomob{display:none}}
 
@@ -6842,3 +6845,10 @@ html body .hdr .mega.nv.nv-sol .nv-9[hidden]:not(.nv-r){display:none!important}
 @media (max-width:739px){
   html body .lp-faq h2,html body .sx-faq h2{text-align:center;margin-left:auto!important;margin-right:auto!important}
 }
+
+/* Dec 22: the recorder's red bars and clock, moving over the scribe picture (devices.live_bars). */
+.lv{position:absolute;display:flex;align-items:center;justify-content:space-between}
+.lv i{display:block;width:2.9%;min-width:1px;height:100%;border-radius:99px;background:#A8321F;transform:scaleY(var(--h));animation:lv var(--t) ease-in-out var(--d) infinite alternate}
+@keyframes lv{from{transform:scaleY(.16)}45%{transform:scaleY(calc(var(--h) * .55))}to{transform:scaleY(var(--h))}}
+.lv-t{position:absolute;display:flex;align-items:center;font-weight:600;letter-spacing:-.01em;line-height:1;color:#0E1A2F;font-variant-numeric:tabular-nums;white-space:nowrap}
+@media (prefers-reduced-motion:reduce){.lv i{animation:none}}

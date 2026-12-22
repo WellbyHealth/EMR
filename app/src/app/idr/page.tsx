@@ -191,19 +191,19 @@ function DisputeDrawer({ d, surgeon, onClose }: { d: Dispute; surgeon: string; o
           <h4 style={{ marginBottom: 6 }}>Lines in this dispute</h4>
           <p className="tiny muted" style={{ margin: "0 0 6px" }}>Each CPT line is its own IDR case. The offer asks for the full charge, up to the area 80th percentile.</p>
           <div className="tw">
-            <table className="t dense">
+            <table className="t dense resp">
               <thead><tr><th>CPT</th><th className="right">Billed</th><th className="right">Paid</th><th className="right">80th pct</th><th className="right">Offer</th></tr></thead>
               <tbody>
                 {rec.lines.map((l) => (
                   <tr key={l.lineId}>
                     <td><span className="mono">{l.cpt}{l.mod ? `-${l.mod}` : ""}</span><div className="tiny muted">{l.desc}</div></td>
-                    <td className="right">{money(l.billed)}{l.low && <div className="tiny down">Below area median</div>}</td>
-                    <td className="right">{money(l.paid)}</td>
-                    <td className="right muted">{l.p80 ? money(l.p80) : "-"}</td>
-                    <td className="right b">{money(l.offer)}</td>
+                    <td className="right" data-label="Billed">{money(l.billed)}{l.low && <div className="tiny down">Below area median</div>}</td>
+                    <td className="right" data-label="Paid">{money(l.paid)}</td>
+                    <td className="right muted" data-label="80th pct">{l.p80 ? money(l.p80) : "-"}</td>
+                    <td className="right b" data-label="Offer">{money(l.offer)}</td>
                   </tr>
                 ))}
-                <tr><td className="b">Total</td><td className="right b">{money(billedOf(d))}</td><td className="right b">{money(paidOf(d))}</td><td /><td className="right b">{money(rec.total)}</td></tr>
+                <tr><td className="b">Total</td><td className="right b" data-label="Billed">{money(billedOf(d))}</td><td className="right b" data-label="Paid">{money(paidOf(d))}</td><td /><td className="right b" data-label="Offer">{money(rec.total)}</td></tr>
               </tbody>
             </table>
           </div>

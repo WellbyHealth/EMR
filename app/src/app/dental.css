@@ -15,7 +15,7 @@
 .dt-t svg:focus-visible { outline: 2px solid var(--hig-tint); outline-offset: 2px }
 .dt-t.on { background: var(--hig-tint-soft) }
 .dt-n { font-size: 11px; font-weight: 500; color: var(--hig-mute); font-variant-numeric: tabular-nums }
-.dt-t.on .dt-n { color: var(--hig-tint); font-weight: 700 }
+.dt-t.on .dt-n { color: var(--tint-t); font-weight: 700 }
 .dt-s { fill: var(--dt-surf); stroke: var(--dt-edge); stroke-width: 1; transition: fill .15s }
 .dt-s:hover { fill: var(--fill-4) }
 .dt-s.filling { fill: var(--dt-fill) }
@@ -56,7 +56,7 @@
 .dt-tbl tr.dt-ph th { background: var(--fill-4); color: var(--hig-ink); font-weight: 600; padding-top: 8px; padding-bottom: 8px }
 .dt-tbl tr.dt-ph th .btn { min-height: 28px }
 .dt-tbl tfoot th { color: var(--hig-ink); font-weight: 700; border-bottom: 0; border-top: 1px solid var(--line) }
-.dt-link { background: none; border: 0; padding: 0; color: var(--hig-tint); font-weight: 600; cursor: pointer; min-height: 32px }
+.dt-link { background: none; border: 0; padding: 0; color: var(--tint-t); font-weight: 600; cursor: pointer; min-height: 32px }
 .dt-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 20px 18px; flex-wrap: wrap; border-top: .5px solid var(--sep) }
 .dt-foot p { margin: 0; max-width: 56ch }
 

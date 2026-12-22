@@ -511,8 +511,9 @@ def _era_art():
 
 
 def _img(name, w, alt, sizes):
+    from devices import SHOTS_V
     ws = [w, 600 if w == 900 else 700]
-    srcset = ", ".join(f"/img/app/{name}-{x}.webp {x}w" for x in ws)
+    srcset = ", ".join(f"/img/app/{name}-{x}.webp?v={SHOTS_V} {x}w" for x in ws)
     dim = ""
     try:  # intrinsic size, so the page doesn't shift while screenshots load
         from PIL import Image
@@ -520,7 +521,7 @@ def _img(name, w, alt, sizes):
         dim = f' width="{iw}" height="{ih}"'
     except Exception:
         pass
-    return f'<img src="/img/app/{name}-{w}.webp" srcset="{srcset}" sizes="{sizes}"{dim} alt="Arrow showing {E(alt)}" loading="lazy" decoding="async">'
+    return f'<img src="/img/app/{name}-{w}.webp?v={SHOTS_V}" srcset="{srcset}" sizes="{sizes}"{dim} alt="Arrow showing {E(alt)}" loading="lazy" decoding="async">'
 
 def rules_section():
     """Under the hero: Anna is flexible in the conversation and exact in the workflow behind it."""
