@@ -716,3 +716,10 @@ body.home .hdr .btn-cta:hover{background:#243A63!important;border-color:#243A63!
   .dc-win{--w:1010px;position:absolute;left:24px;top:28px;right:0;bottom:0;overflow:hidden;border-radius:12px 0 0 0;background:#fff;box-shadow:0 0 0 6px rgba(214,226,255,.16)}
   .dc-win img{position:absolute;left:calc(var(--w)*var(--x)*-1);top:calc(var(--w)*var(--y)*-.6325);width:var(--w);max-width:none;height:auto}
 }
+/* the layer names read EMR, RCM and CRM with the full name beside them, as on wider screens */
+@media (max-width:739px){
+  html body .ly .ly-i .ly-b.ly-b{display:flex!important;align-items:baseline;flex-wrap:wrap;gap:4px 10px}
+  html body .ly .ly-i .ly-b.ly-b b{display:block!important;font-size:24px;line-height:1.2;color:#0E1A2F}
+  html body .ly .ly-i .ly-b.ly-b span{font-size:16px!important;line-height:1.3;font-weight:400!important;letter-spacing:-.01em;color:rgba(14,26,47,.62)!important}
+  html body .fl .fl-g li a>span b{color:#0E1A2F}
+}
