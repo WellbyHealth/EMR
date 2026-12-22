@@ -275,3 +275,46 @@ body.mob-typing .chat-fab{transform:translateY(140%);opacity:0;pointer-events:no
   html body main .hb .hq-side{display:block!important}
   html body main .hb .hq-side *{text-align:center!important}
 }
+
+/* Shorter product pages on phones: long rows show the first four with a button for the rest (site.js adds .trim), guides
+   and the receptionist's skills are rows you swipe, and the sample calls swipe instead of pinning the page. */
+@media (max-width:739px){
+  html body main :is(.sx-g,.step,.dg-steps li){padding-top:20px!important;padding-bottom:20px!important}
+  html body main .trim.trim>.trim-x.trim-x.trim-x{display:none!important}
+  html body main .trim-b{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:52px;margin:0;padding:0;border:0;background:none;color:#0E1A2F;font:500 16px/1 var(--sys);letter-spacing:-.02em;cursor:pointer}
+  html body main .trim-b::after{content:"";width:7px;height:7px;border:solid currentColor;border-width:0 1.6px 1.6px 0;transform:translateY(-2px) rotate(45deg)}
+  html body main .trim-b:focus-visible{outline:2px solid #0E1A2F;outline-offset:-2px;border-radius:8px}
+  html body main .sx-sec>.pgrid,html body main .rx-grid{display:grid!important;grid-template-columns:none!important;grid-auto-flow:column;grid-auto-columns:84%!important;gap:12px!important;margin-inline:-24px!important;padding:2px 24px 16px!important;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-inline:24px;scrollbar-width:none}
+  html body main .sx-sec>.pgrid{grid-auto-columns:78%!important;gap:16px!important}
+  html body main :is(.sx-sec>.pgrid,.rx-grid)::-webkit-scrollbar{display:none}
+  html body main :is(.sx-sec>.pgrid,.rx-grid)>*{scroll-snap-align:start;min-width:0}
+  html body main .rx-grid .rx-f{display:flex!important;flex-direction:column;justify-content:flex-start;align-items:stretch;grid-column:auto!important;grid-row:1!important;padding:0!important;border-radius:16px!important;box-shadow:none!important;background:#F5F4F2!important}
+  html body main .rx-grid .rx-art{display:block!important;flex:none;border-radius:0!important;aspect-ratio:auto!important;height:300px;min-height:0!important;padding:24px 0 0 24px!important;align-items:flex-start!important;justify-content:flex-start!important;background:#0E1A2F!important}
+  html body main .rx-grid .rx-ui{flex:none;width:540px!important;max-width:none!important;margin:0!important;align-self:flex-start!important;border-radius:12px 0 0 0}
+  html body main .rx-grid .rx-ui.rx-era{width:calc(100% - 24px)!important;border-radius:12px}
+  html body main .rx-grid .rx-ui1:not(.rx-say),html body main .rx-grid .rx-ui.rx-say{display:none}
+  html body main .rx-grid .rx-tx{padding:24px 20px!important}
+  html body main .cs:not(.pin) .cs-panel{min-height:0}
+  html body main .cs:not(.pin) .cs-vp{padding:20px 0 24px}
+  html body main .cs:not(.pin) .cs-c{scroll-snap-align:center;scroll-margin:0}
+  html body main .cs:not(.pin) .cs-nav{display:none}
+}
+.rx-week{display:none}
+@media (max-width:739px){
+  html body main .rx-grid .rx-art:has(.rx-week)>.rx-ui:not(.rx-week){display:none!important}
+  html body main .rx-grid .rx-week{display:block;margin-top:24px!important}
+  html body main .rx-week .rx-er{padding:14px 0;font-size:16px}
+  /* the payments page: plain rows like every other page, and air under its headings */
+  html body main :is(.pw-grid,.pw-flow){display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:0!important;border-bottom:1px solid rgba(14,26,47,.1)}
+  html body main :is(.pw-f,.pw-flow li){display:grid!important;grid-template-columns:36px minmax(0,1fr)!important;column-gap:16px!important;row-gap:4px!important;padding:20px 0!important;border:0!important;border-top:1px solid rgba(14,26,47,.1)!important;border-radius:0!important;background:none!important}
+  html body main :is(.pw-f,.pw-flow li)>*{grid-column:2!important;margin:0!important}
+  html body main :is(.pw-f,.pw-flow li)>.si{grid-column:1!important;grid-row:1/span 4!important;align-self:start;width:36px!important;height:36px!important;border-radius:8px!important;background:#F5F4F2!important;color:#0E1A2F!important;box-shadow:none!important}
+  html body main .pw-f.trim-x{display:none!important}
+  html body main .pw-grid:not(.trim)>.pw-f.trim-x{display:grid!important}
+  html body main .pw-f h3,html body main .pw-flow li b{font:600 20px/1.25 var(--sys)!important;letter-spacing:-.02em!important}
+  html body main .pw-f p,html body main .pw-flow li span{font:400 16px/1.5 var(--sys)!important;color:rgba(14,26,47,.72)!important}
+  html body main .pl-copy :is(h2,.sx-eye){text-align:center}
+  html body main .pl-copy h2,html body main .pw-trust h2{margin-bottom:16px!important}
+  html body main .pl-copy>p:not(.sx-eye){text-align:center;margin-bottom:24px!important}
+  html body main .pw-trust p{margin-bottom:22px!important}
+}

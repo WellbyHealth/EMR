@@ -469,3 +469,22 @@
 html:root body.home .sg-hdr.hdr.hdr.hdr:not(.mopen){background:rgba(255,255,255,.92)!important}
 html:root body.home .sg-hdr.hdr.hdr.hdr:not(.mopen) :is(.nav>a,.nav>button,.signin,.logo){color:#0E1A2F!important}
 html:root body.home .sg-hdr.hdr.hdr.hdr:not(.mopen) .burger span,html:root body.home .sg-hdr.hdr.hdr.hdr:not(.mopen) .burger span::before,html:root body.home .sg-hdr.hdr.hdr.hdr:not(.mopen) .burger span::after{background:#0E1A2F!important}
+
+/* Phones, Dec 22: section headings match the main site (centered, sentence-case label), the hero ends under the wave, and
+   cards are as tall as what is in them. */
+@media (max-width:700px){
+  .sg-site main .sg-h{text-align:center;margin-inline:auto}
+  .sg-site main .sg-h h2,.sg-site main .stk-l>h2{font-size:32px;line-height:1.12;letter-spacing:-.035em;text-wrap:balance}
+  .sg-site main .stk-l>:is(h2,.stk-lead){text-align:center;margin-inline:auto}
+  .sg-site main .sg-eye,.sg-site main .sg-mt-k,.sg-site main .sg-mt-g{font-size:15px;letter-spacing:-.01em;text-transform:none;font-weight:500;color:rgba(14,26,47,.62)}
+  .sg-site main .hq-stage:not(:has(.hm-v)){display:none}
+  .sg-site main .sg-l{min-height:0}
+  .sg-site main .sg-l:not(:has(.sg-lp)){padding-bottom:4px}
+  .sg-site main .pt[data-pt] .xh{height:auto!important;padding-bottom:0}
+  .sg-site main .pt[data-pt] .xh .xh-w{flex:none;height:190px;min-height:0}
+  .sg-site main .pt[data-pt],.sg-site main .pt[data-pt] .pt-pin{min-height:0!important}
+}
+@media (max-width:700px){
+  html body.sg-site main .hq-h1 br,html body .sg-site main .hq-h1 br{display:none!important}
+  .sg-site main .hq-h1{font-size:33px!important;text-wrap:balance}
+}

@@ -447,6 +447,8 @@ def add_closer(path, body):
             '<script>(function(){var e=document.querySelector(".po-bleed");if(!e)return;function f(){e.style.marginLeft="0";'
             'var w=document.documentElement.clientWidth;e.style.width=w+"px";e.style.marginLeft=(-e.getBoundingClientRect().left)+"px"}'
             'f();addEventListener("resize",f)})();</script>')
+    early = body.find('<div class="po">')  # the home page's security band needs platform.css before the wheel does
+    if 0 <= early < at: return body[:early] + css + body[early:at] + block + body[at:]
     return body[:at] + css + block + body[at:]
 
 def page(path, title, body, desc=SUBHEAD, ld=None, crumbs=None, image=None, og_type="website", noindex=False, priority=0.6, lastmod=TODAY, content=None):
@@ -1249,7 +1251,7 @@ def company_page():
 <div class="rp co-p">{lp.si("person", "ok tile")}<b>Every kind of practice</b><span>From primary care and dental to surgery centers, med spas and veterinary clinics.</span></div>
 </div></section>
 {founder}
-<section class="sx-sec co-c" id="contact"><div class="sx-head"><h2>Get in touch</h2><p>Sales, support, partnerships and security reports all go to one inbox.</p></div>
+<section class="sx-sec co-c navy-band" id="contact"><div class="sx-head"><h2>Get in touch</h2><p>Sales, support, partnerships and security reports all go to one inbox.</p></div>
 <dl class="co-dl"><dt>Email</dt><dd>{mail}</dd>{addr}<dt>Demo</dt><dd><a href="/demo">Book a walkthrough</a></dd></dl></section>
 {ctaband(art="company")}'''
     about = {"@context": "https://schema.org", "@type": "AboutPage", "url": SITE + "/company", "name": f"About {BRAND}", "about": {"@id": SITE + "/#org"}, "mainEntity": {"@id": SITE + "/#org"}}

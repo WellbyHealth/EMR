@@ -20,7 +20,7 @@ html body .go.go.go-glass:hover .go-a{background:rgba(255,255,255,.22)}
 html:root body .hdr.hdr:not(.mopen) .hdr-cta .btn-cta.btn-cta{position:relative;display:inline-flex!important;align-items:center;height:32px!important;min-height:32px!important;padding:0 16px!important;border:0!important;border-radius:999px!important;gap:6px;
 background:var(--go-n)!important;color:#fff!important;font:500 14px/18px var(--sys,Inter,system-ui,sans-serif)!important;letter-spacing:-.01em!important;box-shadow:none!important;opacity:1!important;-webkit-backdrop-filter:none;backdrop-filter:none}
 html:root body .hdr.hdr:not(.mopen) .hdr-cta .btn-cta.btn-cta::before{content:"";position:absolute;inset:-6px 0}
-html:root body .hdr.hdr:not(.mopen) .hdr-cta .btn-cta.btn-cta:hover{background:#1B2E52!important}
+html:root body .hdr.hdr:not(.mopen) .hdr-cta .btn-cta.btn-cta:hover{background:#243A63!important}
 html:root body .hdr.hdr:not(.mopen) .hdr-cta .btn-cta.btn-cta .ar{display:none!important}
 html:root body.home .hdr.hdr.hdr:not(.scrolled):not(.mopen):not(.sg-hdr) .hdr-cta .btn-cta.btn-cta,
 html:root body.home.over-hero .hdr.hdr.hdr:not(.mopen):not(:has(.mega.nv.open)) .hdr-cta .btn-cta.btn-cta{background:#fff!important;color:var(--go-n)!important}
@@ -44,3 +44,31 @@ html:root body .fl .go.go.fl-cta{flex:none}
 html:root body .sg-hdr.hdr.hdr:not(.mopen) .hdr-cta .btn-cta.btn-cta{font-size:0!important;gap:0;padding:0 14px!important}
 html:root body .sg-hdr.hdr.hdr:not(.mopen) .hdr-cta .btn-cta.btn-cta::after{content:"Demo"!important;font:500 14px/18px var(--sys,Inter,system-ui,sans-serif);letter-spacing:-.01em}
 }
+html:root body main .hb.hb.hb{background:#0E1A2F!important}
+html:root body main .hb.hb.hb::before,html:root body main .hb.hb.hb::after{display:none!important}
+html:root body main .po-sec.po-sec{background:#0E1A2F}
+html:root body main :is(.navy-page,.navy-band){background:#0E1A2F;color:#fff}
+html:root body main .navy-page>:is(.sx-hero,.band){background:none!important;border:0!important}
+html:root body main .navy-page :is(h1,h2,h3),html:root body main .navy-band h2{color:#fff!important}
+html:root body main .navy-page :is(p,.sx-sub),html:root body main .navy-band :is(p,dt){color:rgba(255,255,255,.72)!important}
+html:root body main .navy-page .sx-eye,html:root body main .navy-page .sx-eye *{color:rgba(255,255,255,.72)!important}
+html:root body main .navy-page p a,html:root body main .navy-band a{color:#fff!important;text-decoration:underline;text-decoration-color:rgba(255,255,255,.4);text-underline-offset:3px}
+html:root body main .navy-page .wcard{background:rgba(255,255,255,.05)!important;box-shadow:none!important;border:0!important}
+html:root body main .navy-page .wcard .check{color:#fff;background:rgba(255,255,255,.12)!important}
+html:root body main .navy-page :is(.lead){max-width:44em}
+html:root body main .navy-band{box-sizing:border-box;width:100%;max-width:none;margin:0;padding:clamp(80px,9vw,128px) 24px!important;text-align:center}
+html:root body main .navy-band .sx-head{margin-inline:auto;text-align:center}
+html:root body main .navy-band .co-dl{margin:0 auto;text-align:left}
+@media (max-width:739px){
+html:root body main .navy-page .grid.g2{border-color:rgba(255,255,255,.16)!important}
+html:root body main .navy-page .wcard{background:none!important;border-top:1px solid rgba(255,255,255,.16)!important}
+html:root body main .navy-band .co-dl{text-align:center}
+}
+html:root body:has(.navy-page) .hdr.hdr.nav-dark:not(.mopen){background:#0E1A2F!important;border-color:transparent!important;margin-bottom:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html:root body:has(.navy-page) .hdr.hdr.nav-dark:not(.mopen):not(:has(.mega.nv.open)) :is(.logo,.signin,.nav>a,.nav>button){color:#fff!important}
+html:root body:has(.navy-page) .hdr.hdr.hdr.nav-dark:not(.mopen) .hdr-cta .btn-cta.btn-cta{background:#fff!important;color:#0E1A2F!important}
+html:root body:has(.navy-page) .hdr.nav-dark:not(.mopen) .burger span::before,html:root body:has(.navy-page) .hdr.nav-dark:not(.mopen) .burger span::after{background:#fff!important}
+html:root body:has(.navy-page) .abar{background:#fff;border-bottom-color:rgba(14,26,47,.08);color:#0E1A2F}
+html:root body:has(.navy-page) .abar :is(a,button,b){color:#0E1A2F}
+html:root body .bk .bk-side{background:#0E1A2F}
+html:root body main .navy-page .wcard .check{filter:grayscale(1) brightness(2.2)}

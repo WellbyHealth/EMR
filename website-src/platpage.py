@@ -137,12 +137,18 @@ def closer(dialog=True):
 
 # Dec 20 (Yaniv: "the first dashboard of the product page should be the patient home dashboard with the scribe and their
 # name at the top"): the hero shows Renata Rossi's visit with the scribe recording, instead of the owner's dashboard.
+def secure():
+    """The solid navy security band, on /platform and the home page (Yaniv: "where they use solid green we should use solid blue")."""
+    sec = "".join(f'<li><svg viewBox="0 0 32 32" aria-hidden="true">{ic}</svg><span>{E(t)}</span></li>' for t, ic in SEC)
+    return f'''<section class="po-sec"><div class="po-si"><div><h2>Security built for patient data</h2>
+<p>Arrow is HIPAA compliant, and we sign a Business Associate Agreement with every practice. Each workspace has encrypted hosting, role-based access, an audit log and two-step sign-in.</p>
+{go("How we protect patient data", "/security", "po-inv")}</div><ul>{sec}</ul></div></section>'''
+
 def body():
     rows = "".join(
         f'<article class="po-row{" po-flip" if i % 2 else ""}"><div class="po-card">{vis()}</div>'
         f'<div class="po-txt"><h3>{E(t)}</h3><p>{E(d)}</p>{go("Learn more", href, "po-sm")}</div></article>'
         for i, (t, d, href, vis) in enumerate(ROWS))
-    sec = "".join(f'<li><svg viewBox="0 0 32 32" aria-hidden="true">{ic}</svg><span>{E(t)}</span></li>' for t, ic in SEC)
     ai = "".join(f'<li><svg viewBox="0 0 32 32" aria-hidden="true">{ic}</svg><h3>{E(t)}</h3><p>{E(d)}</p></li>' for t, d, ic in AI)
     return f'''<div class="po">
 <section class="po-hero"><p class="po-eye">Platform overview</p>
@@ -151,9 +157,7 @@ def body():
 {go("Book a demo", "/demo")}</section>
 <div class="po-panel"><div class="po-pin">{desk("rec_hl", "(max-width: 739px) 92vw, (max-width: 1200px) 86vw, 1120px", "Renata Rossi's visit, with her name, allergies and insurance at the top and the AI scribe recording and writing the visit note", eager=True)}</div></div>
 <section class="po-os"><h2 class="po-h2">The operating system for medical practices</h2>{rows}</section>
-<section class="po-sec"><div class="po-si"><div><h2>Security built for patient data</h2>
-<p>Arrow is HIPAA compliant, and we sign a Business Associate Agreement with every practice. Each workspace has encrypted hosting, role-based access, an audit log and two-step sign-in.</p>
-{go("How we protect patient data", "/security", "po-inv")}</div><ul>{sec}</ul></div></section>
+{secure()}
 <section class="po-ai"><h2 class="po-h2">AI built around how your practice works</h2><ul>{ai}</ul></section>
 {closer_inner()}
 </div>'''

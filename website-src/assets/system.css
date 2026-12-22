@@ -186,8 +186,8 @@ main h2 .mute,body>section h2 .mute{color:inherit!important;opacity:1!important}
 .ds-src h3 a{margin-block:-8px}
 .vx-mr .vx-tl a{min-width:44px}
 .roi-adv summary{padding:10px 0;margin:-10px 0}
-/* Dec 20 (Yaniv picked #1B2E52): filled buttons use a slightly bluer navy, because #0E1A2F reads as black on
+/* Dec 20 (Dec 22: back to the signature navy): filled buttons use a slightly bluer navy, because #0E1A2F reads as black on
    screen. Text, icons and the rest of the palette stay #0E1A2F. */
-:root{--btn-navy:#1B2E52;--btn-navy-hover:#243A63}
+:root{--btn-navy:#0E1A2F;--btn-navy-hover:#243A63}
 .btn-cta,.hdr-cta .btn-cta,.mcta .btn-cta,.fb-blue,.fb-dark,.lbtn,body.home .hdr .btn-cta,body.home .hdr:has(.mega.nv.open) .btn-cta{background:var(--btn-navy)!important;border-color:var(--btn-navy)!important;color:#fff!important}
 .btn-cta:hover,.hdr-cta .btn-cta:hover,.mcta .btn-cta:hover,.fb-blue:hover,.fb-dark:hover,.lbtn:hover,body.home .hdr .btn-cta:hover{background:var(--btn-navy-hover)!important;border-color:var(--btn-navy-hover)!important;opacity:1}
