@@ -215,7 +215,7 @@ function CheckDrawer({ c, onClose }: { c: EligCheck; onClose: () => void }) {
               <span className="tiny muted">From the payer&apos;s reply: {c.copay ? `${money(c.copay)} copay` : ""}{c.copay && c.coinsurance ? ", " : ""}{c.coinsurance ? `${Math.round(c.coinsurance * 100)}% coinsurance` : ""}{c.deductible.total > c.deductible.met ? `, ${money(c.deductible.total - c.deductible.met)} deductible left` : ""}. Collect it now so nobody chases a balance after the visit.</span>
               <div className="row wrap" style={{ gap: 8 }}>
                 <button className="btn sm cta" onClick={() => collect("text")}>{collectState(c) === "requested" ? "Text the pay link again" : "Text estimate and pay link"}</button>
-                <button className="btn sm" onClick={() => collect("card")}>Charge card on file</button>
+                {p.card ? <button className="btn sm" onClick={() => collect("card")}>Charge card on file</button> : <span className="tiny muted">No card on file</span>}
               </div>
             </>}
           </div>

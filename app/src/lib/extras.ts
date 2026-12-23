@@ -11,6 +11,7 @@ import { addFinanceConnections } from "./finconnect";
 import { addProcedures } from "./procedures";
 import { addEligibility } from "./eligibility";
 import { addDxHolds } from "./specificity";
+import { addFrontDesk } from "./frontdesk";
 
 const DAY = 86400000;
 
@@ -348,6 +349,7 @@ export function addExtras(d: PracticeData): PracticeData {
   addProcedures(d);
   addDxHolds(d);
   addEligibility(d);
+  addFrontDesk(d);
   return d;
 }
 

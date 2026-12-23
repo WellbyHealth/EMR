@@ -1,0 +1,47 @@
+/* Front desk tab on Schedule: the day as a worklist. */
+.fd .wq-i { flex: 1 1 170px }
+.fd .wq-i.on { box-shadow: 0 0 0 2px var(--tint-t) }
+.fd .wq-n { flex: none }
+.fd-bar { margin-bottom: 12px; gap: 10px }
+.fd-bar .seg button .muted { color: var(--hig-ink2); opacity: 1; font-variant-numeric: tabular-nums }
+.fd-table { position: relative }
+.fd-time { font-variant-numeric: tabular-nums }
+.fd-who { gap: 10px; align-items: center; flex-wrap: nowrap; min-width: 190px }
+.fd-name { color: var(--ink); text-decoration: none; text-align: left; padding: 0 }
+.fd-name:hover { text-decoration: underline }
+.fd-memo { display: flex; gap: 5px; align-items: flex-start; color: var(--ink2); margin-top: 2px }
+.fd-memo .ico { flex: none; margin-top: 2px }
+.fd-table .t th, .fd-table .t td { padding-inline: 8px }
+.fd-table .t th:first-child, .fd-table .t td:first-child { padding-left: 16px }
+/* The next step stays in view when the table is wider than the window. */
+.fd-table .t .fd-act { position: sticky; right: 0; background: var(--bg-card); padding-right: 14px }
+.fd-table .t tr:hover td.fd-act { background: var(--bg-card) }
+/* Finished checks stay quiet so the ones that need someone stand out. Every state has a word and an icon, not only a color. */
+.fd-c { display: inline-flex; align-items: center; gap: 5px; font-size: var(--fs-sm); color: var(--mute); font-variant-numeric: tabular-nums }
+.fd-c .ico { flex: none }
+.fd-c.ok .ico { color: var(--ok) }
+.fd-c.warn { color: var(--warn); font-weight: 600 }
+.fd-c.bad { color: var(--bad); font-weight: 600 }
+.fd-checks { display: flex; flex-direction: column }
+.fd-check { padding: 12px 0; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 6px }
+.fd-check:last-child { border-bottom: 1px solid var(--line) }
+.fd-check h3 { font-size: var(--fs-base); margin: 0 }
+.fd-acts { gap: 8px; margin-top: 2px }
+.fd-asks { max-height: 46vh; overflow: auto }
+.fd-cards { display: none }
+/* Phones and upright tablets: one card per visit that only lists what is still needed. */
+@media (max-width: 1023px) {
+  .fd-table { display: none }
+  .fd-cards { display: block }
+  .fd-card { padding: 14px 16px; border-bottom: 1px solid var(--line); display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 12px; align-items: center }
+  .fd-card:last-child { border-bottom: 0 }
+  .fd-open { display: flex; align-items: center; gap: 12px; min-height: 44px; min-width: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer }
+  .fd-open .grow { min-width: 0 }
+  .fd-card > .btn { grid-column: 2; grid-row: 1 }
+  .fd-tags, .fd-card > .fd-memo { grid-column: 1 / -1; gap: 6px; margin: 0 }
+}
+@media (max-width: 760px) { .fd-bar .btn.cta { width: 100% } .fd .wq-i { flex: none } }
+@media (max-width: 430px) { .date-jump .ico { display: none } }
+/* A laptop window drops the patient app column (it stays in the visit panel) so balances are never cut off. */
+@media (max-width: 1400px) { .fd-table .k-app { display: none } }
+.fd > .card { overflow: hidden }

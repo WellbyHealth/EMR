@@ -324,7 +324,7 @@ export default function Visit({ params }: { params: Promise<{ id: string }> }) {
         });
       } else {
         const amt = pt.membership ? 0 : vt.price;
-        if (amt) recordPayment(d, { patientId: pt.id, amount: amt, at: now, method: "Card on file", kind: appt!.type });
+        if (amt) recordPayment(d, { patientId: pt.id, amount: amt, at: now, method: pt.card ? "Card on file" : "Tap to pay", kind: appt!.type });
       }
       if (rx) d.prescriptions.unshift({ id: uid("rx"), patientId: pt.id, drug: rx.drug, sig: rx.sig, qty: rx.qty, refills: 1, pharmacy: d.kind === "vet" ? "In-house pharmacy" : "CVS #4410, Main St", status: "sent", at: now });
       labsOut.forEach((test, i) => d.labs.unshift({ id: `LAB-${4200 + d.labs.length + i}`, patientId: pt.id, providerId: appt!.providerId, test, orderedAt: now, status: "ordered" }));
@@ -425,7 +425,7 @@ export default function Visit({ params }: { params: Promise<{ id: string }> }) {
                 <div className="span2"><dt><Icon name="email" size={13} />Email</dt><dd>{p.email}</dd></div>
               </>}
               <div><dt><Icon name="shield" size={13} />{cfg.kind === "insurance" ? "Insurance" : isVet ? "Pet insurance" : "Plan"}</dt><dd>{p.membership ?? <PayerMark payer={p.payer} />}</dd></div>
-              {p.memberId ? <div><dt><Icon name="tag" size={13} />Member ID</dt><dd>{p.memberId}</dd></div> : <div><dt><Icon name="card" size={13} />Card on file</dt><dd>··4242</dd></div>}
+              {p.memberId ? <div><dt><Icon name="tag" size={13} />Member ID</dt><dd>{p.memberId}</dd></div> : <div><dt><Icon name="card" size={13} />Card on file</dt><dd>{p.card ? `··${p.card.last4}` : "None"}</dd></div>}
               <div><dt><Icon name="user" size={13} />{isVet ? "Primary vet" : "Primary care"}</dt><dd>{data.providers[0].name}</dd></div>
               <div><dt><Icon name="store" size={13} />Pharmacy</dt><dd>{isVet ? "In-house" : <BrandName name="CVS #4410, Main St" size={16} />}</dd></div>
               <div><dt><Icon name="send" size={13} />Marketing</dt><dd>{p.consentMarketing ? "Opted in" : "Opted out"}</dd></div>

@@ -9,6 +9,7 @@ import "./anatomy.css";
 import "./dental.css";
 import "./art.css";
 import "./phone.css";
+import "./frontdesk.css";
 import { StoreProvider } from "@/lib/store";
 import { Shell } from "@/components/Shell";
 

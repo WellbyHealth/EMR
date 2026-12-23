@@ -14,7 +14,8 @@ import { Avatar, ClinicianAvatar, Drawer, LiveTag, Modal, PageHead, StatusPill }
 import { Icon } from "@/components/Icon";
 import { RoomingDrawer } from "@/components/RoomingDrawer";
 import { Reminders } from "@/components/Reminders";
-import { checkIn, checkedInText, copayDue, undoCheckIn } from "@/lib/workflow";
+import { checkIn, checkedInText, copayAtCheckIn, undoCheckIn } from "@/lib/workflow";
+import { FrontDesk } from "@/components/FrontDesk";
 import { CallConsole } from "@/components/CallConsole";
 import { LiveAnna } from "@/components/LiveAnna";
 
@@ -28,9 +29,9 @@ export default function Schedule() {
   const here = new Set(provs.map((p) => p.id));
   const siteName = site === "all" ? "" : data.locations?.find((l) => l.id === site)?.name ?? "";
   const bookFor = useQuery("book");
-  const [tab, setTab] = useState<"calendar" | "agents" | "reminders">("calendar");
+  const [tab, setTab] = useState<"calendar" | "desk" | "agents" | "reminders">("calendar");
   const qTab = useQuery("tab");
-  useEffect(() => { if (qTab === "reminders" || qTab === "agents") setTab(qTab); }, [qTab]);
+  useEffect(() => { if (qTab === "desk" || qTab === "reminders" || qTab === "agents") setTab(qTab); }, [qTab]);
   const [day, setDay] = useState(() => { const d = new Date(); d.setHours(0, 0, 0, 0); return d; });
   const [sel, setSel] = useState<Appointment | null>(null);
   const [roomingFor, setRoomingFor] = useState<Appointment | null>(null);
@@ -61,11 +62,11 @@ export default function Schedule() {
   return (
     <div className="page">
       <PageHead title="Schedule" sub="Your staff, your AI voice and chat agents, and outside AI assistants all book into the same calendar.">
-        <div className="seg"><button className={tab === "calendar" ? "on" : ""} onClick={() => setTab("calendar")}>Calendar</button><button className={tab === "agents" ? "on" : ""} onClick={() => setTab("agents")}>Booking agents</button><button className={tab === "reminders" ? "on" : ""} onClick={() => setTab("reminders")}>Reminders</button></div>
+        <div className="seg"><button className={tab === "calendar" ? "on" : ""} onClick={() => setTab("calendar")}>Calendar</button><button className={tab === "desk" ? "on" : ""} onClick={() => setTab("desk")}>Front desk</button><button className={tab === "agents" ? "on" : ""} onClick={() => setTab("agents")}>Booking agents</button><button className={tab === "reminders" ? "on" : ""} onClick={() => setTab("reminders")}>Reminders</button></div>
         <button className="btn cta" onClick={() => setBook({ patientId: "" })}><Icon name="plus" /> Book visit</button>
       </PageHead>
 
-      {tab === "calendar" && (
+      {(tab === "calendar" || tab === "desk") && (
         <>
           <div className="row sb wrap" style={{ marginBottom: 12 }}>
             <div className="row">
@@ -79,14 +80,15 @@ export default function Schedule() {
                   onChange={(e) => { if (!e.target.value) return; const [y, m, dd] = e.target.value.split("-").map(Number); setDay(new Date(y, m - 1, dd)); }} />
               </label>
             </div>
-            <div className="row wrap small muted cal-legend">
+            {tab === "calendar" && <div className="row wrap small muted cal-legend">
               <span>{siteName && <>{siteName} · </>}{appts.length} booked · {slots.length} open 30-min slots</span>
               <span className="lg-i"><i style={{ background: "var(--cream)" }} />Upcoming</span>
               <span className="lg-i"><i style={{ background: "var(--paper)", boxShadow: "inset 0 0 0 1px var(--line2)" }} />Done</span>
               <span className="lg-i"><i style={{ background: "var(--bad2)" }} />No-show</span>
-            </div>
+            </div>}
           </div>
-          <div className="cal" tabIndex={0} role="region" aria-label="Day schedule by provider" style={{ ["--cols" as string]: provs.length }}>
+          {tab === "desk" && <FrontDesk appts={appts} day={day} onRoom={setRoomingFor} onNextDay={() => shift(1)} />}
+          {tab === "calendar" && <div className="cal" tabIndex={0} role="region" aria-label="Day schedule by provider" style={{ ["--cols" as string]: provs.length }}>
             <div className="hd" style={{ borderLeft: 0 }} />
             {provs.map((p) => <div key={p.id} className="hd hd-prov"><ClinicianAvatar name={p.name} color={p.color} /><span><span className="d-block">{p.name}</span><span className="tiny muted d-block" style={{ fontWeight: 400 }}>{p.role}</span></span></div>)}
             <div className="hrs" style={{ height: px((END - START) * PX) }}>
@@ -108,7 +110,7 @@ export default function Schedule() {
                 {isTodayView && nowM > START && nowM < END && <div className="now" style={{ top: px((nowM - START) * PX) }} />}
               </div>
             ))}
-          </div>
+          </div>}
         </>
       )}
 
@@ -138,7 +140,7 @@ export default function Schedule() {
               })()}
             </div>
             <div className="row wrap">
-              {sel.status === "scheduled" && <button className="btn" onClick={() => { const id = sel.id; const due = copayDue(data, id); update((d) => { checkIn(d, id); }); setSel({ ...sel, status: "checked-in" }); toast(checkedInText(pt(sel.patientId).name, due), { label: "Undo", run: () => { update((d) => undoCheckIn(d, id)); setSel((s) => (s && s.id === id ? { ...s, status: "scheduled" } : s)); } }); }}>Check in</button>}
+              {sel.status === "scheduled" && <button className="btn" onClick={() => { const id = sel.id; const due = copayAtCheckIn(data, id); update((d) => { checkIn(d, id); }); setSel({ ...sel, status: "checked-in" }); toast(checkedInText(pt(sel.patientId).name, due), { label: "Undo", run: () => { update((d) => undoCheckIn(d, id)); setSel((s) => (s && s.id === id ? { ...s, status: "scheduled" } : s)); } }); }}>Check in</button>}
               {sel.status === "checked-in" && <button className="btn" onClick={() => { setRoomingFor(sel); setSel(null); }}>Room patient</button>}
               {(sel.status === "in-room" || sel.status === "checked-in" || sel.status === "scheduled") && (sel.video ? <Link className="btn cta" href={`/video/${sel.id}`}><Icon name="video" /> Start video visit</Link> : <Link className="btn cta" href={`/visit/${sel.id}`}><Icon name="mic" /> Start visit</Link>)}
               {sel.status === "scheduled" && <button className="btn" onClick={() => { setStatus(sel, "no-show"); toast("Marked no-show. Arrow will text a reschedule link."); }}>No-show</button>}
