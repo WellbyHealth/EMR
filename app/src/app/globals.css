@@ -2221,3 +2221,34 @@ input[type="file"]::file-selector-button { font: inherit; font-weight: 600; marg
   mark.hv { color: inherit }
 }
 @media (max-width: 760px) { .date-jump { margin-left: 0 } .date-jump h2 { white-space: nowrap; font-size: 15px } }
+
+/* ---------- Send records: the staff drawer and the patient's page ---------- */
+.sr-set { border: 0; margin: 0; padding: 0; min-width: 0 }
+.sr-set legend, .sr-set h3 { font-size: var(--fs-sm); font-weight: 600; padding: 0; margin: 0 0 4px }
+.sr-row { display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 6px 0; border-bottom: 1px solid var(--line); cursor: pointer }
+.sr-row .tiny, .sr-past .tiny { display: block }
+.sr-row input, .sr-risk input { flex: none; width: 18px; height: 18px }
+.sr-set .sr-row + p { margin-top: 8px }
+.sr-risk { display: flex; gap: 10px; align-items: flex-start; margin-top: 10px; cursor: pointer }
+.sr-mail { white-space: pre-wrap; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; margin: 0 0 6px }
+.sr-past { list-style: none; margin: 0; padding: 0 }
+.sr-past li { display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 6px 0; border-bottom: 1px solid var(--line); overflow-wrap: anywhere }
+.rec-gate { justify-content: center; padding: 24px 16px }
+.rec-gate .card { width: 100%; max-width: 420px; padding: 28px 24px }
+.rec-gate h1 { font-size: 26px; letter-spacing: -0.02em; margin: 0 }
+.rec-gate .stack > .btn.big { width: 100%; margin: 12px 0 0; min-height: 48px; justify-content: center }
+.rec-gate #rec-err { margin: 0 } .rec-gate #rec-err:empty { display: none }
+.rec-code { font-size: 24px; letter-spacing: .3em; text-align: center; min-height: 52px; font-variant-numeric: tabular-nums }
+.recs-page { margin: 0 auto; max-width: 900px; padding: 24px 16px }
+.rec-bar { gap: 10px; margin-bottom: 14px } .rec-bar .btn { min-height: 44px }
+.rec-item + .rec-item { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--line) }
+.rec-item h3 { font-size: 15px; margin: 0 0 2px }
+.recs-page .doc .rec-text { white-space: pre-wrap; overflow-wrap: anywhere }
+.rec-kv { display: contents }
+@media print {
+  .recs-page { --mute: #555; --line: #ccc; --ink: #000; padding: 0; max-width: none }
+  .recs-page .doc :is(h1, h2, h3, p, dt, dd, td, th, div, footer) { color: #000 } .recs-page .doc :is(.muted, dt, th) { color: #555 }
+  .idr-pack.recs-page .rec-long { break-inside: auto } .recs-page h2, .recs-page h3 { break-after: avoid } .recs-page tr { break-inside: avoid }
+}
+/* The amber note's brown text is unreadable on dark amber, so dark mode uses the light amber. */
+@media (prefers-color-scheme: dark) { .note-warn { color: var(--warn) } }
