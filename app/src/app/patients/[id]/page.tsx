@@ -15,6 +15,7 @@ import { PatientIdentity } from "@/components/PatientIdentity";
 import { AllergyRail, CodeStatusFact, DirectivesCard, MedRail, PreventionRail, ProblemRail } from "@/components/ChartData";
 import { NoteMeta } from "@/components/NoteMeta";
 import { PatientCare, PatientImaging, PatientLabs, PatientReferrals } from "@/components/PatientCare";
+import { SendRecords } from "@/components/SendRecords";
 import { ChartOverview } from "@/components/ChartOverview";
 import { PayerMark } from "@/components/PayerMark";
 import { BrandIcon, BrandName } from "@/components/BrandIcon";
@@ -58,6 +59,7 @@ export default function PatientPage({ params }: { params: Promise<{ id: string }
   });
   const [openNote, setOpenNote] = useState<string | null>(null);
   const [addText, setAddText] = useState("");
+  const [records, setRecords] = useState(false);
   const p = data.patients.find((x) => x.id === id);
   if (!p) return <div className="page"><EmptyState icon="patients" art="search" title="We couldn't find that record" hint="It may belong to another practice type, or the sample data was reset." action={<Link href="/patients" className="btn sm">Back to the list</Link>} /></div>;
 
@@ -169,10 +171,13 @@ export default function PatientPage({ params }: { params: Promise<{ id: string }
           {todayVisit && <Link className="btn cta" href={`/visit/${todayVisit.id}`}><Icon name="mic" /> Start visit, {time(todayVisit.start)}</Link>}
           <Link className="btn" href={`/inbox?p=${p.id}`}><Icon name="send" /> Message</Link>
           <Link className="btn" href={`/schedule?book=${p.id}`}><Icon name="plus" /> Book</Link>
+          <button className="btn" onClick={() => setRecords(true)}><Icon name="note" /> Send records</button>
           <button className="btn" onClick={async () => { const url = shortLink("p", p.id, specialty); try { await navigator.clipboard.writeText(url); toast("Patient app link copied"); } catch { toast(url); } }} aria-label="Copy patient app link" title="Copy patient app link"><Icon name="phoneapp" /></button>
           <button className="btn peri" onClick={() => ask(`Summarize everything about ${p.name}: clinical, messages, billing, and what we should do next.`)}><Icon name="ask" /> Summarize</button>
         </div>
       </header>
+
+      {records && <SendRecords p={p} onClose={() => setRecords(false)} />}
 
       <div className="pt-body">
       <div className="pt-side">

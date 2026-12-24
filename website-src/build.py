@@ -665,12 +665,19 @@ CAT_SPECS = {"ehr": ["primary-care", "internal-medicine", "pediatrics", "behavio
 CAT_PAINT = {'ehr': 'feat-sky', 'rcm': 'feat-sunset', 'crm': 'feat-valley', 'dispensing': 'card-olive', 'finance': 'feat-valley', 'ai-assistant': 'feat-sky'}
 
 # product screen for each feature in the explorer, in the order of CATEGORIES[...]["features"]
-FEAT_SHOT = {"ehr": ["visit", "chart", "results", "reminders", "book", "book"],
-             "rcm": ["schedule", "schedule", "inbox", "rcm", "rcm", "optimize", "rcm", "rcm", "rcm", "rcm", "idr", "rcm", "inbox", "calls", "owner", "payouts"],
-             "crm": ["leads", "calls", "leads", "campaign", "crm", "inbox"],
-             "dispensing": ["pharmacy", "pharmacy", "pharmacy", "chart", "pharmacy", "pharmacy"],
-             "finance": ["finance", "finance", "finance", "finance", "finance", "finance", "owner"],
-             "ai-assistant": ["ask", "schedule", "ask", "today", "ask", "owner", "owner"]}
+# Dec 24 (Yaniv: "each of the graphics should be related to the feature"): every feature has its own close-up of the app,
+# taken by capture_feat.cjs. A feature with no screen in the app yet is None and is listed under the explorer instead.
+FEAT_SHOT = {"ehr": ["scribe", "noteform", "labs", "sched", "links", "intake"],
+             "rcm": ["elig", "eligplan", "estimate", "coding", "dxcheck", "opcase", "claims", "clean", "denial", "underpaid", "idrcase", "oon", "pay", "billcall", "balances", "payout"],
+             "crm": ["leadlist", "leadone", "leadcamp", "newcamp", "camp", "inbox"],
+             "dispensing": ["rx", "recommend", "store", "protocol", "refill", "rxsafe"],
+             "finance": [None, "purchasing", "bills", "bank", "payroll", "spend", "pnl"],
+             "ai-assistant": ["askq", "agents", "askact", "briefing", "autom", "roles", "log"]}
+
+def feature_explorer(slug, name, feats):
+    rows = list(zip(feats, FEAT_SHOT[slug], strict=True))
+    more = "".join(f'<p class="ex-more"><b>{E(n)}.</b> {E(d)}</p>' for (n, d), s in rows if not s)
+    return fs.explorer([(E(n), E(d), "ft-" + s) for (n, d), s in rows if s], screen, name + " features") + more
 
 # app screens per platform page: (laptop, phone)
 CAT_SHOT = {"ehr": ("visit", "chart"), "rcm": ("rcm", "rcm"), "crm": ("leads", "crm"), "dispensing": ("pharmacy", "pharmacy"),
@@ -719,7 +726,7 @@ def category(c):
 <p class="sx-btns"><a class="lbtn" href="/demo">Book a demo{lp.ARROW}</a><a class="sx-ghost" href="/trial">Start 14-day free trial</a></p>{adlp.proof()}</div>
 <div class="sx-stage sx-photo">{land(CAT_PHOTO[slug], eager=True)}{screen(CAT_SHOT[slug][0], "(max-width: 900px) 94vw, 1100px", "win")}</div></section>
 {scribe_demo() if slug == "ehr" else ""}{__import__("charting").section() if slug == "ehr" else ""}{cat_story(c)}{adlp.cta_row(*CAT_ROWS[slug][0], where=slug + "_after_story") if slug in CAT_ROWS else ""}<section class="sx-sec"><div class="sx-head"><h2>{E(name)}, feature by feature</h2><p>{E(rest) if rest else "Pick a feature to see it in the app."}</p></div>
-<div class="sx-tint">{fs.explorer([(E(n), E(d), FEAT_SHOT[slug][k]) for k, (n, d) in enumerate(c["features"])], screen, name + " features")}</div></section>
+<div class="sx-tint">{feature_explorer(slug, name, c["features"])}</div></section>
 {adlp.cta_row(*CAT_ROWS[slug][1], where=slug + "_after_features") if slug in CAT_ROWS else ""}<section class="sx-sec"><div class="sx-head"><h2>On the same patient record</h2><p>{E(name)} shares one chart with the rest of Arrow, so nothing is typed twice.</p></div>
 <div class="sx-grid">{others}</div></section>
 {cat_guides(slug)}<section class="sx-sec sx-faq"><h2>{E(name)} questions</h2><div class="faq">{faq}</div></section>
@@ -1309,22 +1316,22 @@ def try_page():
 def _d(iso): return datetime.date.fromisoformat(iso).strftime("%B %-d, %Y")
 # One image style: a FLORA painting as the backdrop, with a real Arrow screen floating on it.
 POST_ART = {"how-many-software-tools-does-a-medical-practice-need": ("bigsur", "owner"), "ambient-ai-scribe-buyers-guide": ("redwoods", "visit"), "payer-aware-ai-scribe": ("hills", "visit"),
-            "reduce-claim-denials-checklist": ("napa", "rcm"), "switching-ehr-data-migration-plan": ("tahoe", "today"),
-            "cash-pay-clinic-memberships-packages-dispensing": ("poppies", "pharmacy"), "agentic-scheduling-ai-agents-book-appointments": ("cypress", "schedule"),
-            "hipaa-compliant-patient-texting-reactivation": ("yosemite", "inbox"),
+            "reduce-claim-denials-checklist": ("napa", "ft-clean"), "switching-ehr-data-migration-plan": ("tahoe", "today"),
+            "cash-pay-clinic-memberships-packages-dispensing": ("poppies", "members"), "agentic-scheduling-ai-agents-book-appointments": ("cypress", "ft-agents"),
+            "hipaa-compliant-patient-texting-reactivation": ("yosemite", "ft-askact"),
             "practice-ai-last-mile-not-the-model": ("ridge", "ask"), "ehr-migration-checklist-group-practices": ("clouds", "schedule"),
-            "ai-scribe-rollout-plan-for-clinicians": ("meadow", "visit"), "how-to-write-a-claim-denial-appeal": ("bluff", "rcm"),
-            "prior-authorization-workflow-small-practice": ("clouds", "chart"), "reduce-patient-no-shows-playbook": ("bloom", "reminders"),
-            "questions-to-ask-before-signing-an-ehr-contract": ("ridge", "today"), "collect-patient-balances-without-awkward-conversations": ("meadow", "finance"),
+            "ai-scribe-rollout-plan-for-clinicians": ("meadow", "visit"), "how-to-write-a-claim-denial-appeal": ("bluff", "ft-denial"),
+            "prior-authorization-workflow-small-practice": ("clouds", "auths--spine-ortho"), "reduce-patient-no-shows-playbook": ("bloom", "reminders"),
+            "questions-to-ask-before-signing-an-ehr-contract": ("ridge", "today"), "collect-patient-balances-without-awkward-conversations": ("meadow", "ft-balances"),
             "practice-owner-monthly-dashboard-kpis": ("bluff", "owner"),
             "what-an-ai-operating-system-means-for-a-medical-clinic": ("ridge", "today"), "one-ai-system-vs-ai-tool-sprawl-medical-practice": ("clouds", "ask"),
             "practice-owner-cockpit-not-dashboard": ("meadow", "owner"), "clinicians-decide-ai-agents-execute-guardrails": ("bloom", "visit"),
-            "verify-insurance-eligibility-before-the-visit": ("meadow", "schedule"), "reduce-days-in-accounts-receivable": ("ridge", "rcm"),
+            "verify-insurance-eligibility-before-the-visit": ("meadow", "ft-elig"), "reduce-days-in-accounts-receivable": ("ridge", "ft-clean"),
             "ai-scribe-vs-human-medical-scribe": ("bloom", "visit"), "ai-receptionist-for-medical-practices-what-it-handles": ("bluff", "calls"),
-            "missed-calls-medical-practice-cost": ("clouds", "inbox"), "get-more-google-reviews-medical-practice-hipaa": ("meadow", "crm"),
-            "medical-practice-overhead-benchmarks-where-to-cut": ("ridge", "finance"), "healthcare-payment-processing-inside-the-emr": ("meadow", "rcm"), "provider-credentialing-timeline-new-providers": ("clouds", "rcm"),
-            "global-surgery-period-modifiers-guide": ("ridge", "rcm"), "operative-note-documentation-checklist": ("meadow", "visit"),
-            "wiser-medicare-prior-authorization-surgical-practices": ("clouds", "rcm"), "ambulatory-surgery-center-operating-metrics": ("bluff", "owner"),
+            "missed-calls-medical-practice-cost": ("clouds", "calls"), "get-more-google-reviews-medical-practice-hipaa": ("meadow", "ft-newcamp"),
+            "medical-practice-overhead-benchmarks-where-to-cut": ("ridge", "finance"), "healthcare-payment-processing-inside-the-emr": ("meadow", "payments"), "provider-credentialing-timeline-new-providers": ("clouds", "rcm"),
+            "global-surgery-period-modifiers-guide": ("ridge", "ft-coding"), "operative-note-documentation-checklist": ("meadow", "visit"),
+            "wiser-medicare-prior-authorization-surgical-practices": ("clouds", "auths--spine-ortho"), "ambulatory-surgery-center-operating-metrics": ("bluff", "owner"),
             "ehr-included-features-vs-paid-add-ons": ("tahoe", "finance"), "ai-native-ehr-pricing-models-explained": ("cypress", "ask")}
 def painted(name, shot, sizes="(max-width: 900px) 92vw, 600px", eager=False):
     from devices import LANDS

@@ -240,7 +240,9 @@ def build(g):
                          '<dl><dt>3 clinicians × $199</dt><dd>$597</dd><dt>2 front desk staff</dt><dd>$0</dd><dt>Ambient AI scribe</dt><dd>Included</dd><dt>Data migration</dt><dd>$0</dd>'
                          '<dt>Billing add-on</dt><dd>Optional</dd><dt>Anna, AI receptionist</dt><dd>By usage</dd></dl><p class="vx-pt"><span>Platform total</span><b>$597</b></p></div>')
             elif key == "phone":
-                media = f'<div class="vx-phones">{phone("inbox", "(max-width: 600px) 46vw, 250px")}{phone("book", "(max-width: 600px) 46vw, 250px")}</div>'
+                pr, devices.PRACTICE[0] = devices.PRACTICE[0], "surgery-center" if s == "sis" else None  # the call Anna booked is in the default sample practice
+                media = f'<div class="vx-phones">{phone("callconv", "(max-width: 600px) 46vw, 250px")}{phone("book", "(max-width: 600px) 46vw, 250px")}</div>'
+                devices.PRACTICE[0] = pr
             else:
                 media = desk(shot, "(max-width: 900px) 92vw, 640px")  # Dec 12: plain window, no MacBook
             rs += (f'<div class="vx-r{" flip" if k % 2 else ""}"><div class="vx-rt"><p class="vx-num">0{k+1}</p><h3>{E(h)}</h3><p>{E(txt(c))}</p>{vs}</div>'

@@ -63,7 +63,7 @@ SITES = [
         ],
         leaks_h=("Podiatry is paid visit by visit,", "and a lot of it gets lost in payer portals."),
         leaks=[
-            ("Eligibility checked by hand, payer by payer.", "Arrow checks coverage before each visit and reads new insurance cards at check-in, so a lapsed plan is caught before the claim, not after.", "rcm", "a coverage check running on a new insurance card"),
+            ("Eligibility checked by hand, payer by payer.", "Arrow checks coverage before each visit and reads new insurance cards at check-in, so a lapsed plan is caught before the claim, not after.", "elig", "the week's visits checked with each payer, with four that would have been denied"),
             ("Codes keyed in from memory.", "The scribe drafts the ICD-10 and CPT codes from the visit, with modifiers like 25 and Q8 when the note supports them. You confirm each line.", "visit", "debridement, nail care and the visit coded from what was said"),
             ("Routine foot care denied for a missing modifier.", "Class findings come from the note, so nail and callus care goes out with the Q modifier it needs.", "", ""),
             ("A login for every payer portal.", "Claims, their status and denials are tracked on one board, instead of across payer portals and spreadsheets.", "", ""),

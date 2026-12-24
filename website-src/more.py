@@ -159,23 +159,38 @@ def build(g):
          "Products, stock, vendor bills and card spend sit next to the revenue that pays for them, and you can ask Anna about any of it."),
     ]
     assert sorted(t for _, _, ts, _ in RS_GROUPS for t in ts) == sorted(n for n, _, _, _ in STACK)
-    groups = "".join(f'''<li class="rsg-r"><div class="rsg-k"><b>{E(lbl)}</b><a href="/platform/{k}">See {E(lbl)}{g["lp"].ARROW}</a></div>
-<div class="rsg-was"><p class="rsg-t">Replaces</p><ul>{"".join(f'<li>{E(t)}</li>' for t in ts)}</ul></div>
-<p class="rsg-now"><span class="rsg-t">In {BRAND}</span>{E(line)}</p></li>''' for lbl, k, ts, line in RS_GROUPS)
+    # Dec 24 (Yaniv: "it should have the faded horizontal screen of the dashboard, and show in the EMR, CRM, RCM flow we have
+    # on the home page and the integration wheel etc."): the hero sits over a wide Today dashboard on the navy panel that
+    # fades out at the bottom, the home page's three layers carry the tools each one replaces, the back-office tools follow
+    # as one row, and the integrations wheel comes right after, since it answers "what about the tools we want to keep?".
+    adlp, V = g["adlp"], g["V"]
+    import home2, platpage
+    from devices import screen_img
+    by = {lbl: (k, ts, line) for lbl, k, ts, line in RS_GROUPS}
+    k, ts, line = by["Ops & Finance"]
+    ops = f'''<li class="rsg-r"><div class="rsg-k"><b>Ops &amp; Finance</b><a href="/platform/{k}">See Ops &amp; Finance{g["lp"].ARROW}</a></div>
+<div class="rsg-was"><p class="rsg-t">Replaces</p><ul>{"".join(f"<li>{E(t)}</li>" for t in ts)}</ul></div>
+<p class="rsg-now"><span class="rsg-t">In {BRAND}</span>{E(line)}</p></li>'''
+    dash = (f'<div class="po-panel rs-panel"><div class="rs-fade"><div class="rs-win">{screen_img("today", "web", "(max-width: 739px) 940px, (max-width: 1300px) 88vw, 1160px", eager=True)}</div></div></div>')
+    css = "".join(f'<link rel="stylesheet" href="/assets/{c}?v={V(c)}">' for c in ("home.css", "platform.css", "askus.css"))
+    cards = lambda xs: "".join(f'<div class="wcard"><span class="ico">{i+1}</span><h3 class="h4">{E(t)}</h3><p>{E(d)}</p></div>' for i, (t, d) in enumerate(xs))
     # Dec 17 (ad landing pages): the "All-in-one practice software" ads (searches like "medical practice management software"
     # and "ehr and billing software") land here, so the headline names that, and a real screen shows the one system.
-    adlp = g["adlp"]
-    body = head(f"Practice management software with your EHR, billing and front desk in one system", f"Most practices run {len(STACK)-2} or more separate tools, each with its own login, its own copy of the patient and its own bill. {BRAND} replaces them with one system and one patient record.", [("Replace your stack", "/replace-your-stack")],
+    body = css + head(f"Practice management software with your EHR, billing and front desk in one system", f"Most practices run {len(STACK)-2} or more separate tools, each with its own login, its own copy of the patient and its own bill. {BRAND} replaces them with one system and one patient record.", [("Replace your stack", "/replace-your-stack")],
                 '<div class="btn-row"><a class="btn btn-cta" href="/demo">Book a demo</a></div>' + adlp.proof()).replace(
-                '</div></section>', f'</div><div class="sx-stage sx-photo">{g["land"]("bigsur", eager=True)}{g["screen"]("owner", "(max-width: 900px) 94vw, 1100px", "win")}</div></section>', 1).replace(
-                'sx-hero sx-hero-solo', 'sx-hero', 1) + f'''
-<section class="band"><div class="wrap rsg"><div class="shead"><h2>{len(STACK)} tools become four parts of one platform</h2><p class="lead">Here is what a typical practice pays for today, grouped by the job it does, and the part of {BRAND} that takes over each job.</p></div>
-<ol class="rsg-l">{groups}</ol></div></section>
+                '</div></section>', f'</div>{dash}</section>', 1).replace(
+                'sx-hero sx-hero-solo', 'sx-hero rs-hero', 1) + home2.layers(
+                f'{len(STACK)} separate tools <span>become one system.</span>',
+                "Your EMR, revenue cycle and patient CRM share one patient record in Arrow. Each part below lists the tools it takes over.",
+                {x: by[x][1] for x in ("EMR", "RCM", "CRM")}) + f'''
+<section class="band rs-ops"><div class="wrap rsg"><ol class="rsg-l">{ops}</ol></div></section>
 {adlp.cta_row("See your own tools mapped onto Arrow", "Bring the list of what you pay for today. On a 30-minute walkthrough we show what Arrow replaces and what the move takes.", "stack_after_map")}
-<section class="band"><div class="wrap"><div class="shead"><h2>The cost you don't see on the invoices</h2><p class="lead">A revenue cycle leader at a multi-location group we spoke with counts five vendors behind a single claim: the EHR, an eligibility tool, a scribe, a coding service and an AI add-on. Together they cost hundreds of thousands of dollars a year, plus hours every week on calls with those vendors. Their verdict was that one system would be worth it even at a higher price.</p></div>
-<div class="grid g3">{"".join(f'<div class="wcard"><span class="ico">{i+1}</span><h3 class="h4">{E(t)}</h3><p>{E(d)}</p></div>' for i, (t, d) in enumerate([("A contract per tool", "Each vendor has its own renewal, its own BAA and its own price increase to negotiate."), ("Hours on vendor calls", "When a claim breaks between two tools, your team calls both, and each points at the other."), ("Work that falls between tools", "The eligibility tool knows the plan changed, the EHR doesn't, and the claim denies a month later.")]))}</div></div></section>
-<section class="band cream"><div class="wrap"><div class="shead"><h2>Why one record matters more than one invoice</h2><p class="lead">Bundling separate products behind one bill doesn't remove the re-keying. These are the three things to test in any demo of a combined system.</p></div>
-<div class="grid g3">{"".join(f'<div class="wcard"><span class="ico">{i+1}</span><h3 class="h4">{E(t)}</h3><p>{E(d)}</p></div>' for i, (t, d) in enumerate([("Codes flow from note to claim", "When you sign the note, the claim is already built. Nobody copies codes from one system into another."), ("One timeline per patient", "Visits, texts, calls, payments and orders for a patient all appear in one place."), ("One login for the whole team", "Everyone signs in once, with roles and a single audit log.")]))}</div></div></section>{ctaband("See your whole practice run on one system.")}'''
+<div class="po po-close">{platpage.wheel(True)}</div>
+<section class="band cream"><div class="wrap"><div class="shead"><h2>The cost you don't see on the invoices</h2><p class="lead">A revenue cycle leader at a multi-location group we spoke with counts five vendors behind a single claim: the EHR, an eligibility tool, a scribe, a coding service and an AI add-on. Together they cost hundreds of thousands of dollars a year, plus hours every week on calls with those vendors. Their verdict was that one system would be worth it even at a higher price.</p></div>
+<div class="grid g3">{cards([("A contract per tool", "Each vendor has its own renewal, its own BAA and its own price increase to negotiate."), ("Hours on vendor calls", "When a claim breaks between two tools, your team calls both, and each points at the other."), ("Work that falls between tools", "The eligibility tool knows the plan changed, the EHR doesn't, and the claim denies a month later.")])}</div></div></section>
+<section class="band"><div class="wrap"><div class="shead"><h2>Why one record matters more than one invoice</h2><p class="lead">Bundling separate products behind one bill doesn't remove the re-keying. These are the three things to test in any demo of a combined system.</p></div>
+<div class="grid g3">{cards([("Codes flow from note to claim", "When you sign the note, the claim is already built. Nobody copies codes from one system into another."), ("One timeline per patient", "Visits, texts, calls, payments and orders for a patient all appear in one place."), ("One login for the whole team", "Everyone signs in once, with roles and a single audit log.")])}</div></div></section>
+<div class="po">{platpage.secure()}</div>{ctaband("See your whole practice run on one system.")}<script src="/assets/home.js?v={V("home.js")}" defer></script>'''
     page("/replace-your-stack", f"Replace 15+ practice tools with one platform | {BRAND}", body, "See the 15+ tools a typical medical practice runs, from the EHR and clearinghouse to texting, dispensing and bill pay, and how Arrow replaces them with one platform.", crumbs=[("Replace your stack", "/replace-your-stack")], priority=0.8)
 
     # ---------------- comparisons (compare.py)
@@ -241,7 +256,7 @@ def build(g):
     # ---------------- customers (sample, noindex)
     st = ""
     for s in STORIES:
-        st += f'''<article class="story"><div class="story-img">{g["painted"]({"functional-medicine": "card-olive", "med-spa": "feat-sunset", "primary-care": "feat-sky"}.get(s["slug"], "feat-valley"), {"functional-medicine": "pharmacy", "med-spa": "schedule", "primary-care": "visit"}.get(s["slug"], "today"))}</div><div class="story-body"><span class="ptag">Sample story · illustrative</span><h2>{E(s["practice"])}</h2>
+        st += f'''<article class="story"><div class="story-img">{g["painted"]({"functional-medicine": "card-olive", "med-spa": "feat-sunset", "primary-care": "feat-sky"}.get(s["slug"], "feat-valley"), {"functional-medicine": "pharmacy--functional-medicine", "med-spa": "schedule--med-spa", "primary-care": "visit--primary-care"}.get(s["slug"], "today"))}</div><div class="story-body"><span class="ptag">Sample story · illustrative</span><h2>{E(s["practice"])}</h2>
 <div class="grid g2" style="margin-top:20px"><div><h3 class="h4">Before</h3><ul>{"".join(f"<li>{E(x)}</li>" for x in s["before"])}</ul></div><div><h3 class="h4">With {BRAND}</h3><ul>{"".join(f"<li>{E(x)}</li>" for x in s["after"])}</ul></div></div>
 <blockquote>“{E(s["quote"])}”<cite>{E(s["who"])}</cite></blockquote></div></article>'''
     body = head("How practices run on one roof", f"These are illustrative sample stories that show how {BRAND} is designed to work. They are composites, not real customers, and include no real results.", [("Customers", "/customers")]) + f'<section class="band"><div class="wrap stories">{st}</div></section>{ctaband("Be one of our first practices.", "Book a live walkthrough on your own workflows.")}'

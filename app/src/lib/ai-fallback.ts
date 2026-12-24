@@ -72,12 +72,13 @@ const SHORT_FIX: Record<string, [string, string]> = {
   "CO-29": ["filed late", "Proof found, appeal drafted."],
   "CO-197": ["no prior auth", "Send retro auth with the note."],
   "CO-16": ["missing modifier 25", "Fixed, ready to resubmit."],
+  "CO-16 (M76)": ["diagnosis not specific enough", "Recoded, ready to resubmit."],
   "CO-27": ["coverage ended", "New plan found, rebill."],
   "CO-11": ["diagnosis not linked", "Linked, ready to resubmit."],
 };
 function claimsAnswer(claims: string): string {
   if (!claims) return "";
-  const denied = claims.split("\n").map((l) => l.match(/^- Denied \S+ (.+?) \$([\d,.]+): (CO-\d+)/)).filter((m): m is RegExpMatchArray => !!m)
+  const denied = claims.split("\n").map((l) => l.match(/^- Denied \S+ (.+?) \$([\d,.]+): (CO-\d+(?: \(M76\))?)/)).filter((m): m is RegExpMatchArray => !!m)
     .map((m) => ({ name: m[1].split(" ").slice(0, 2).join(" "), amt: Number(m[2].replace(/,/g, "")), code: m[3] }));
   if (!denied.length) return "No denied claims right now.";
   const total = denied.reduce((a, d) => a + d.amt, 0);

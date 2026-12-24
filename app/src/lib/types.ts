@@ -486,6 +486,8 @@ export interface PracticeData {
   dental?: Record<string, import("./dental").DentalChart>;
   faxes?: Fax[];
   referrals?: Referral[];
+  /** Copies of records sent to patients who asked for them (see records.ts). */
+  recordShares?: import("./records").RecordShare[];
   team?: StaffMember[];
   timesheets?: TimeEntry[];
   audit?: AuditEvent[];

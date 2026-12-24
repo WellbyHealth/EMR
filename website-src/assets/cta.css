@@ -95,3 +95,5 @@ html:root body:has(.navy-page) .abar :is(a,button,b){color:#0E1A2F}
 html:root body main .navy-page .wcard .check{filter:grayscale(1) brightness(2.2)}
 html:root body main .dg-price .sx-eye.sx-eye{color:rgba(255,255,255,.72)!important}
 @media (max-width:739px){html:root body:not(.home) main .hb .hq-side .hq-cat{display:block;text-align:center!important}}
+/* A long text link wraps on phones instead of running past the edge. */
+@media (max-width:600px){html body a.go.go.go-2{max-width:100%;white-space:normal!important;height:auto;text-align:left;justify-content:flex-start}}

@@ -73,7 +73,7 @@ def dash_card(k, scr):
             f'sizes="1010px" width="1600" height="1012" alt="Arrow: {E(ALT[scr])}" loading="lazy" decoding="async"></div></div>')
 
 
-def layers():
+def layers(h2=None, lede=None, was=None):
     """Dec 20, Yaniv ("go back to this three layered stack", ona.health's "One stack, three layers" as the reference):
     the heading and the three layers sit on the left as a list, one open at a time, and the open layer's app window
     sits on its photo on the right. home.js ([data-lys]) moves to the next layer every few seconds until someone picks
@@ -82,13 +82,18 @@ def layers():
     on wider screens the section pins while you scroll through the three layers, and on phones the app image stays at
     the top while the layers scroll past it. Tapping a layer scrolls to it.
     Dec 20 (Yaniv: "This is broken", iPhone screenshot): the image held under the menu covered the layer headings on
-    phones. At 900px and below (list mode) nothing sticks: each layer shows its own app window above its text."""
+    phones. At 900px and below (list mode) nothing sticks: each layer shows its own app window above its text.
+    Dec 24 (Yaniv: /replace-your-stack should "show in the EMR, CRM, RCM flow we have on the home page"): that page passes
+    its own heading and line, and was = {layer: [tools it replaces]}, shown struck out under the layer's paragraph."""
+    h2 = h2 or "Arrow is built <span>in three layers.</span>"
+    lede = lede or "Your EMR, revenue cycle and patient CRM share one record, so a visit goes from the first call to the paid claim without anyone retyping it."
+    gone = lambda k: f'<div class="rsg-was ly-was"><p class="rsg-t">Replaces</p><ul>{"".join(f"<li>{E(t)}</li>" for t in was[k])}</ul></div>' if was else ""
     items = "".join(f'''<li class="ly-i{" on" if i == 0 else ""}">{dash_card(k, scr)}<h3><button type="button" class="ly-b" id="ly-b{i}" aria-expanded="{"true" if i == 0 else "false"}" aria-controls="ly-p{i}" data-i="{i}"><b>{E(k)}</b><span>{E(name)}</span></button></h3>
-<div class="ly-d" id="ly-p{i}" role="region" aria-labelledby="ly-b{i}"{"" if i == 0 else " hidden"}><p class="ly-pd">{E(p)}</p><p class="ly-pm">{E(PHONE_LAYERS[k][2])}</p><a class="h2-more" href="{u}">See the {E(k)}{ARROW}</a></div></li>''' for i, (k, name, u, scr, ph, p) in enumerate(LAYERS))
+<div class="ly-d" id="ly-p{i}" role="region" aria-labelledby="ly-b{i}"{"" if i == 0 else " hidden"}><p class="ly-pd">{E(p)}</p><p class="ly-pm">{E(PHONE_LAYERS[k][2])}</p>{gone(k)}<a class="h2-more" href="{u}">See the {E(k)}{ARROW}</a></div></li>''' for i, (k, name, u, scr, ph, p) in enumerate(LAYERS))
     shots = "".join(f'''<div class="ly-s{" on" if i == 0 else ""}" data-i="{i}"{"" if i == 0 else " aria-hidden=\"true\""}>{land(ph, "(max-width: 900px) 100vw, 900px")}<div class="h2-win ly-win">{screen_img(scr + "_l", "web", "(max-width: 900px) 92vw, 720px")}</div></div>''' for i, (k, name, u, scr, ph, p) in enumerate(LAYERS))
     return f'''<section class="h2-sec ly" aria-labelledby="ly-h" data-lys><div class="ly-g">
-<div class="ly-l"><h2 id="ly-h">Arrow is built <span>in three layers.</span></h2>
-<p class="ly-lede">Your EMR, revenue cycle and patient CRM share one record, so a visit goes from the first call to the paid claim without anyone retyping it.</p>
+<div class="ly-l"><h2 id="ly-h">{h2}</h2>
+<p class="ly-lede">{E(lede)}</p>
 <ol class="ly-list">{items}</ol></div>
 <div class="ly-r">{shots}</div></div></section>'''
 
