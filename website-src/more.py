@@ -256,7 +256,7 @@ def build(g):
     # ---------------- customers (sample, noindex)
     st = ""
     for s in STORIES:
-        st += f'''<article class="story"><div class="story-img">{g["painted"]({"functional-medicine": "card-olive", "med-spa": "feat-sunset", "primary-care": "feat-sky"}.get(s["slug"], "feat-valley"), {"functional-medicine": "pharmacy", "med-spa": "schedule", "primary-care": "visit"}.get(s["slug"], "today"))}</div><div class="story-body"><span class="ptag">Sample story · illustrative</span><h2>{E(s["practice"])}</h2>
+        st += f'''<article class="story"><div class="story-img">{g["painted"]({"functional-medicine": "card-olive", "med-spa": "feat-sunset", "primary-care": "feat-sky"}.get(s["slug"], "feat-valley"), {"functional-medicine": "pharmacy--functional-medicine", "med-spa": "schedule--med-spa", "primary-care": "visit--primary-care"}.get(s["slug"], "today"))}</div><div class="story-body"><span class="ptag">Sample story · illustrative</span><h2>{E(s["practice"])}</h2>
 <div class="grid g2" style="margin-top:20px"><div><h3 class="h4">Before</h3><ul>{"".join(f"<li>{E(x)}</li>" for x in s["before"])}</ul></div><div><h3 class="h4">With {BRAND}</h3><ul>{"".join(f"<li>{E(x)}</li>" for x in s["after"])}</ul></div></div>
 <blockquote>“{E(s["quote"])}”<cite>{E(s["who"])}</cite></blockquote></div></article>'''
     body = head("How practices run on one roof", f"These are illustrative sample stories that show how {BRAND} is designed to work. They are composites, not real customers, and include no real results.", [("Customers", "/customers")]) + f'<section class="band"><div class="wrap stories">{st}</div></section>{ctaband("Be one of our first practices.", "Book a live walkthrough on your own workflows.")}'

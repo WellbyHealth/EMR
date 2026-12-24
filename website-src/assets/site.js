@@ -523,7 +523,7 @@ document.querySelectorAll('[data-agents]').forEach(el => {
 
 // Why: live product visuals (study P4-B). Pill → S-curve beam (.55s) → card opens → working → done → rows rise.
 (() => {
-  const stages = [...document.querySelectorAll('[data-lv]')];
+  const stages = [...document.querySelectorAll('[data-lv]')].filter(s => s.querySelector('.lv-p'));
   if (!stages.length) return;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const NS = 'http://www.w3.org/2000/svg', EZ = 'cubic-bezier(.45,0,.55,1)';

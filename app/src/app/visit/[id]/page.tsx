@@ -43,6 +43,8 @@ const FORMAT: Record<Template, string> = { soap: "SOAP", apso: "APSO", physical:
 const fromFormat = (f?: string): Template => (Object.entries(FORMAT).find(([, v]) => v === f)?.[0] as Template) ?? "soap";
 
 /** Orders given during the visit (vaccines, injections) go in the note; everything else goes out to a lab. */
+/** A medicine, supplement or cream in the note's orders: the patient takes it home, so it never goes to the lab. */
+const takeHome = (o: string) => !/vaccine|injection|units|administered/i.test(o) && /\b(mg|mcg|IU)\b|bisglycinate|moisturizer|\botic\b/i.test(o);
 const inVisit = (o: string) => /vaccine|injection|units|administered|cytology|given today/i.test(o);
 const VITAL_SHORT: Record<string, string> = { "Blood pressure": "BP", "Heart rate": "HR", Temperature: "Temp" };
 
@@ -289,7 +291,7 @@ export default function Visit({ params }: { params: Promise<{ id: string }> }) {
     if (!note) return;
     if (!canSign) { goToBlocker(); return; }
     const now = new Date().toISOString();
-    const labsOut = allOrders.filter((o) => !inVisit(o));
+    const labsOut = allOrders.filter((o) => !inVisit(o) && !takeHome(o));
     update((d) => {
       const pt = d.patients.find((x) => x.id === p!.id)!;
       const rec = noteRecord(true);
@@ -610,10 +612,10 @@ export default function Visit({ params }: { params: Promise<{ id: string }> }) {
                   {chk && chk.interactions.length > 0 && <label className="row small ack"><input type="checkbox" checked={ack} onChange={() => setAck(!ack)} /> I&apos;ve reviewed the interaction and want to prescribe</label>}
                 </fieldset>
                 <fieldset className="stack" disabled={locked}>
-                  <legend><TH tone="lab">Labs and in-visit orders</TH></legend>
+                  <legend><TH tone="lab">Labs and visit orders</TH></legend>
                   {(note?.orders ?? []).length === 0 && riskOrders.length === 0 && <p className="small muted">None yet</p>}
                   {(note?.orders ?? []).map((o) => (
-                    <label key={o} className="row small"><input type="checkbox" checked={labPick.includes(o)} onChange={() => setLabPick((x) => (x.includes(o) ? x.filter((y) => y !== o) : [...x, o]))} /> {o} <span className={`pill ${inVisit(o) ? "ok" : "lab"}`}>{inVisit(o) ? <><Icon name="syringe" size={12} /> Given today</> : <><Icon name="lab" size={12} /> To lab</>}</span></label>
+                    <label key={o} className="row small"><input type="checkbox" checked={labPick.includes(o)} onChange={() => setLabPick((x) => (x.includes(o) ? x.filter((y) => y !== o) : [...x, o]))} /> {o} <span className={`pill ${inVisit(o) ? "ok" : takeHome(o) ? "" : "lab"}`}>{inVisit(o) ? <><Icon name="syringe" size={12} /> Given today</> : takeHome(o) ? <><Icon name="pill" size={12} /> To take home</> : <><Icon name="lab" size={12} /> To lab</>}</span></label>
                   ))}
                   {riskOrders.filter((o) => !(note?.orders ?? []).includes(o)).map((o) => <div key={o} className="row small"><Icon name="check" size={14} /> {o} <span className="tiny muted">added from a flag</span></div>)}
                   <h4 className="th" style={{ marginTop: 12 }}><TIco tone="bill" icon="box" size={12} /> {isVet ? "Home care to recommend" : "Products to recommend"}</h4>

@@ -11,7 +11,7 @@ from html import escape as E
 # capture viewport and the widths written to /img/app/<name>-<kind>-<w>.webp
 # composited image size and the widths written to /img/app/<name>-<kind>-<w>.webp
 # Bump when the app screens are recaptured: images are cached for a week, so new captures need new URLs.
-SHOTS_V = "20261222b"
+SHOTS_V = "20261224b"
 KIND = {"d": (3664, 2245, (1600, 960)), "t": (2936, 2249, (1200, 720)), "m": (1318, 2717, (900, 600, 390)),
         "i": (4718, 3976, (1400, 900)), "s": (5357, 4115, (1400, 900)),
         "web": (3024, 1912, (2400, 1600, 960)), "mob": (1206, 2436, (900, 600, 390)),
@@ -32,6 +32,8 @@ ALT = {
     "visit": "the visit workspace with the drafted note and the items the scribe found, each waiting to be confirmed",
     "schedule": "the provider schedule with visits booked by staff and AI agents",
     "calls": "the inbox's Calls and voicemail tab with a new patient call the AI receptionist answered and booked",
+    "callconv": "a call the AI receptionist answered, with the new patient visit it booked, the insurance check and the check-in forms it texted",
+    "elig": "the week's visits checked with each payer, with the ones that would be denied listed first",
     "crm": "the unified inbox with every channel in one list and a new patient call the AI receptionist booked",
     "thread": "the unified inbox with a patient's portal message about booking her next surgery",
     "rec": "a visit with the scribe recording, the transcript filling in beside the items it found",
@@ -65,8 +67,60 @@ ALT = {
     "lbook": "a booking link opened from a text: pick a visit type, a provider, then a day and time",
     "careplan": "a care plan link opened on the phone, with goals, targets and the patient's own steps to check off",
     "payments": "the payments screen with copays, how each was paid, and balances still owed",
+    "auths": "the claims queue filtered to prior authorizations, with the request for each drafted from the chart",
     "members": "the payments screen with memberships, packages and each member's next charge",
 }
+
+# Feature close-ups (capture_feat.cjs), one per feature on the platform pages.
+ALT.update({"ft-" + k: v for k, v in {
+    "elig": "the week's visits checked with each payer, with the share that are clear, what would have been denied and each patient's coverage",
+    "eligplan": "an eligibility check that found a Medicare Advantage plan replaced original Medicare, with a button to bill the new plan instead",
+    "estimate": "a patient's $3,790 share worked out from the payer's reply, with the pay link texted and the plan's part shown",
+    "coding": "a visit's diagnosis and procedure codes with the code check flagging a missing side modifier",
+    "dxcheck": "a claim held for an unspecified knee diagnosis, with the specific code the note supports and a button to use it",
+    "opcase": "op notes read against the claims, one with a code that was documented but not billed and one with a higher code the note supports",
+    "claims": "the claims list with each payer, status, next step, age and amount billed",
+    "clean": "a 94% clean claim rate beside collections and open A/R, with the reasons claims were denied",
+    "denial": "an appeal letter drafted for a denied claim, ready to submit",
+    "underpaid": "nine Aetna claims paid below the billed level, found in the month's revenue change, with a link to the claims",
+    "idrcase": "an out-of-network dispute with its filing deadline and each CPT line's billed, paid and offer amounts",
+    "oon": "an eligibility check showing a plan with no out-of-network benefits, with a button to send a self-pay quote",
+    "pay": "copays taken by Tap to Pay, text link, HSA card and card on file",
+    "billcall": "a call about a bill: Anna explains what the plan was billed, allowed and paid, and the patient pays the rest from a texted link",
+    "balances": "patients with balances due, each with a button to text a payment link",
+    "payout": "physician payouts for the month, split into surgery, anesthesia and facility fee, with each physician's payout",
+    "scribe": "the note the scribe drafted, beside the items waiting for the clinician to confirm",
+    "noteform": "a visit with the patient's allergies, code status, coded conditions and medicines, and the note template picker",
+    "labs": "a result opened for review, with abnormal findings highlighted and the next step to choose",
+    "sched": "the day's schedule by provider with open slots",
+    "links": "the page a patient opens from a text link, with the next visit, the balance and buttons to book, message or pay",
+    "intake": "an intake form opened from a link: reason for the visit, medicines, insurance card and consent",
+    "leadlist": "every new inquiry with its source, status, follow-up and campaign",
+    "leadone": "a lead from Instagram that Arrow answered a minute later with open times",
+    "leadcamp": "always-on lead campaigns with the visits and revenue each one booked",
+    "newcamp": "a new campaign with its channels, who will get it, who is left out for consent, and a preview of the text",
+    "camp": "a sent campaign with delivered, opened, taps, opt-outs, visits booked and revenue",
+    "inbox": "the inbox with a patient's portal conversation about booking the next surgery",
+    "rx": "prescriptions with directions, quantity, refills, pharmacy and status",
+    "recommend": "supplements picked from the catalog for a patient, with monthly autoship offered",
+    "store": "the practice's product orders, autoship subscribers and catalog with prices and stock",
+    "protocol": "a visit's orders with labs, supplements to recommend and the plan in the note",
+    "refill": "a refill request with the active medicine, last visit and interaction checks passed, ready to send",
+    "rxsafe": "a new prescription with allergy, interaction and formulary checks passed before it is sent",
+    "purchasing": "reorder suggestions by stock level, with a button to create a purchase order",
+    "bills": "vendor bills matched to orders, with the ones waiting for approval",
+    "bank": "the bank feed with each deposit matched to the payout, remit or bill behind it",
+    "payroll": "payroll runs read from Gusto, with wages, employer taxes and benefits",
+    "spend": "card spend with merchant, category, cardholder and receipt",
+    "pnl": "a profit and loss with payroll split into wages, taxes and benefits, and spending by category",
+    "askq": "Ask Anna listing the denied claims, the reason for each and the fix",
+    "agents": "Anna on a call booking a new patient while the caller confirms the visit on their phone",
+    "askact": "a win-back campaign started for patients who haven't visited in six months",
+    "briefing": "the morning briefing with notes to sign, results to review and denied claims to fix",
+    "autom": "an appointment reminder sequence with each step switched on or off and a preview of the texts",
+    "roles": "what each role can open, sign, prescribe and manage, with the sign-in rules",
+    "log": "the activity log with who opened, signed, sent or changed what, and when",
+}.items()})
 
 # Practice type of the page being built (set by build.py for specialty pages). When the app was captured in that
 # type (files named <screen>--<type>-<kind>-<w>.webp), those screens are used, so the sidebar and sample patients fit.
@@ -83,7 +137,7 @@ def screen_img(name, kind, sizes, eager=False):
     srcset = ", ".join(f"/img/app/{name}-{fk}-{x}.webp?v={SHOTS_V} {x}w" for x in ws)
     load = 'fetchpriority="high"' if eager else 'loading="lazy"'
     return (f'<img src="/img/app/{name}-{fk}-{ws[0]}.webp?v={SHOTS_V}" srcset="{srcset}" sizes="{sizes}" '
-            f'width="{w}" height="{h}" alt="Arrow{" on " + DEVICE[kind] if kind in DEVICE else ""}: {E(ALT[base.removesuffix("_hl").removesuffix("_l")])}" {load} decoding="async">')
+            f'width="{w}" height="{h}" alt="Arrow{" on " + DEVICE[kind] if kind in DEVICE else ""}: {E(ALT[base.split("--")[0].removesuffix("_hl").removesuffix("_l")])}" {load} decoding="async">')
 
 def laptop(name, sizes="(max-width: 900px) 92vw, 760px", cls="", eager=False):
     return f'<div class="dv dv-lap {cls}">{screen_img(name, "d", sizes, eager)}</div>'

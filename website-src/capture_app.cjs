@@ -34,6 +34,9 @@ const shots = {
   // The CRM layer: every channel in one list, with the receptionist's booked call open.
   crm:[SPEC ? '/crm?tab=campaigns' : '/inbox', async p => { if (SPEC) return; await calm(p); await openThread(p, /booked a new patient visit/); }],
   // The One inbox tab: a patient's portal message about booking the other knee.
+  // The call Anna answered and booked, opened: the versus pages show it beside "Anna answers the phone at 2 a.m."
+  callconv:['/inbox', async p => { await p.getByRole('tab', {name:/^Calls & voicemail/}).click(); await p.waitForTimeout(400); await calm(p); await openThread(p, /booked a new pa/); }],
+  elig:['/eligibility'],
   thread:['/inbox', async p => { await calm(p); await openThread(p, /booked for Thursday/); }],
   // Ambient scribe, recording: the visit a few seconds in, the scribe listening (red) and the note filling in.
   rec:['/', async p => { await openVisit(p); await p.getByRole('button',{name:/^Start/}).first().click(); await p.waitForFunction(() => document.querySelectorAll('.transcript .tline').length >= 7, null, {timeout:20000}); await liveClock(p); }],
