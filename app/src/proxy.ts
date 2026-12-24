@@ -6,8 +6,8 @@ import { SESSION_COOKIE, readSession } from "@/lib/auth-server";
 //    the website links to. No sign-in there, and no server feature that touches a real account: only the AI
 //    assistant (sample data, rate-limited) reaches the server. Sign-in and sign-up send people to the real app.
 // 2. Everywhere else, ARROW_REQUIRE_SIGNIN=true locks the staff app behind sign-in. Patient-facing links (portal,
-//    booking, payment, intake, messages, video) and sign-in itself stay reachable.
-const PUBLIC = /^\/(signin|signup|portal|book|tracker|pay\/|intake\/|msg\/|p\/|c\/|video\/|api\/auth|api\/billing\/webhook|manifest|opengraph-image|icons\/|welcome\/|favicon)/;
+//    booking, payment, intake, messages, records, video) and sign-in itself stay reachable.
+const PUBLIC = /^\/(signin|signup|portal|book|tracker|pay\/|intake\/|msg\/|records\/|p\/|c\/|video\/|api\/auth|api\/billing\/webhook|manifest|opengraph-image|icons\/|welcome\/|favicon)/;
 const DEMO_API_OPEN = /^\/api\/ai(\/|$)/;
 const DEMO_TO_APP = /^\/(signin|signup|onboarding)(\/|$)/;
 const DEMO_OFF = "Not available in the demo. Sign up to run Arrow for your own practice.";

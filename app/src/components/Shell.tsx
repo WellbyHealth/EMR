@@ -148,7 +148,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
   useEffect(() => { setWs(false); }, [path]);
 
   // The patient app and onboarding are full-screen experiences without the staff navigation.
-  const bare = /^\/(portal|signin|signup|onboarding|book|tracker|pay\/|intake\/|msg\/|p\/|c\/)/.test(path) || (path.startsWith("/video/") && as === "patient");
+  const bare = /^\/(portal|signin|signup|onboarding|book|tracker|pay\/|intake\/|msg\/|records\/|p\/|c\/)/.test(path) || (path.startsWith("/video/") && as === "patient");
 
   if (bare) {
     return (
