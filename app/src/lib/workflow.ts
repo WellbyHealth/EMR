@@ -17,35 +17,52 @@ function stageCase(d: PracticeData, apptId: string, from: CaseStage[], to: CaseS
   c.times = to === "booked" ? {} : { ...c.times, [to]: new Date().toISOString() };
 }
 
-/** The copay check-in will take: insurance visits only. Surgery centers settle the patient's share before the day of surgery. */
+/** The copay due for a visit: insurance visits only, from the payer's reply when there is one. Surgery centers settle the
+ *  patient's share before the day of surgery. */
 export function copayDue(d: PracticeData, apptId: string): number {
   const a = d.appointments.find((x) => x.id === apptId);
   const p = a && d.patients.find((x) => x.id === a.patientId);
-  return a && p && d.kind === "insurance" && !d.asc && !a.copay && !/self-pay/i.test(p.payer) ? COPAY : 0;
+  if (!a || !p || d.kind !== "insurance" || d.asc || a.copay || /self-pay/i.test(p.payer)) return 0;
+  const c = d.eligibility?.find((x) => x.apptId === apptId);
+  return !c ? COPAY : c.collect?.paidAt ? 0 : Math.min(c.copay, c.estimate.patient);
+}
+
+/** What check-in charges: the copay, when there is a saved card to charge. Without one, the desk takes it in person. */
+export function copayAtCheckIn(d: PracticeData, apptId: string) {
+  const a = d.appointments.find((x) => x.id === apptId);
+  const due = copayDue(d, apptId);
+  const card = !!d.patients.find((x) => x.id === a?.patientId)?.card;
+  return { charged: card ? due : 0, owed: card ? 0 : due };
 }
 
 /** Check-in: insurance practices take the copay here, not after the visit. Returns the copay taken, if any. */
 export function checkIn(d: PracticeData, apptId: string): number {
   const a = d.appointments.find((x) => x.id === apptId)!;
   a.status = "checked-in";
+  a.checkedInAt = new Date().toISOString();
   stageCase(d, apptId, ["booked"], "pre-op");
-  const due = copayDue(d, apptId);
+  const due = copayAtCheckIn(d, apptId).charged;
   if (due) {
     a.copay = due;
-    recordPayment(d, { patientId: a.patientId, amount: due, at: new Date().toISOString(), method: "Card on file", kind: "Copay (check-in)" });
+    const at = new Date().toISOString();
+    const c = d.eligibility?.find((x) => x.apptId === apptId);
+    if (c) c.collect = { ...c.collect, paidAt: at, paid: due, method: "Card on file" };
+    recordPayment(d, { patientId: a.patientId, amount: due, at, method: "Card on file", kind: "Copay (check-in)" });
     return due;
   }
   return 0;
 }
 
 /** What the front desk sees after a check-in. */
-export function checkedInText(name: string, copay: number) {
-  return copay ? `${name} checked in. $${copay} copay charged to the card on file.` : `${name} checked in`;
+export function checkedInText(name: string, { charged, owed }: { charged: number; owed: number }) {
+  return charged ? `${name} checked in. $${charged} copay charged to the card on file.` : owed ? `${name} checked in. No card on file, so take the $${owed} copay at the desk.` : `${name} checked in`;
 }
 
 /** Undo a check-in. The copay stays on the ledger; a refund is a billing step. */
 export function undoCheckIn(d: PracticeData, apptId: string) {
-  d.appointments.find((x) => x.id === apptId)!.status = "scheduled";
+  const a = d.appointments.find((x) => x.id === apptId)!;
+  a.status = "scheduled";
+  a.checkedInAt = undefined;
   stageCase(d, apptId, ["pre-op"], "booked");
 }
 

@@ -163,7 +163,7 @@ export default function PatientPage({ params }: { params: Promise<{ id: string }
           <div><dt>{p.membership ? "Plan" : "Insurance"}</dt><dd>{p.membership ?? p.payer}</dd></div>
           <div><dt>Next visit</dt><dd>{todayVisit ? `Today, ${time(todayVisit.start)}` : upcoming[0] ? `${date(upcoming[0].start, { weekday: "short", month: "short", day: "numeric" })}, ${time(upcoming[0].start)}` : "Not booked"}</dd></div>
           <div><dt>Last visit</dt><dd>{p.lastVisit ? ago(p.lastVisit) : "New"}</dd></div>
-          <div><dt>Balance</dt><dd>{money(p.balance, true)}{p.balance > 0 && <span className="pt-bal-acts"><button className="linkish" onClick={textToPay}>Text-to-pay</button> · <button className="linkish" onClick={collect}>Charge card</button></span>}</dd></div>
+          <div><dt>Balance</dt><dd>{money(p.balance, true)}{p.balance > 0 && <span className="pt-bal-acts"><button className="linkish" onClick={textToPay}>Text-to-pay</button>{p.card && <> · <button className="linkish" onClick={collect}>Charge card</button></>}</span>}</dd></div>
           {!p.consentMarketing && <div><dt>Marketing</dt><dd>No consent</dd></div>}
           {p.consentMarketing && !!p.optOuts?.length && <div><dt>Marketing</dt><dd>Opted out of {p.optOuts.map((c) => (c === "sms" ? "texts" : c)).join(" and ")}</dd></div>}
         </dl>
@@ -318,7 +318,7 @@ export default function PatientPage({ params }: { params: Promise<{ id: string }
 
       {tab === "billing" && (
         <div className="stack s16">
-          <p className="small muted">Lifetime value {money(p.ltv)} across {appts.filter((a) => a.status === "done").length} visits · card on file ··4242</p>
+          <p className="small muted">Lifetime value {money(p.ltv)} across {appts.filter((a) => a.status === "done").length} visits · {p.card ? `${p.card.brand} on file ··${p.card.last4}` : "no card on file"}</p>
           {claims.length > 0 && (
             <div className="card pad0 tw" tabIndex={0} role="region" aria-label="Claims">
               <div className="ch" style={{ padding: "16px 18px 0" }}><TH as="h2" tone="bill" icon="claim">Claims</TH></div>

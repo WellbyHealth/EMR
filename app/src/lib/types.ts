@@ -128,6 +128,12 @@ export interface Patient {
   consentMarketing: boolean;
   /** Channels this person opted out of (replied STOP, clicked unsubscribe). Marketing never goes to them there. */
   optOuts?: Channel[];
+  /** The card saved for copays and balances, if there is one. */
+  card?: { brand: string; last4: string };
+  /** When the patient was last asked to add a card. */
+  cardAskedAt?: string;
+  /** Whether they use the patient app. Missing means they were never invited. */
+  app?: "active" | "invited";
   /** Structured chart: problem status, allergy reactions, med rec, immunizations, directives, consents. See chart.ts. */
   chart?: import("./chart").ChartRecord;
 }
@@ -148,8 +154,15 @@ export interface Appointment {
   intake?: { at: string; reason: string; medsConfirmed: boolean; consent: boolean; insuranceCard: boolean };
   /** Filled by the MA when the patient is roomed. */
   rooming?: Rooming;
-  /** Copay taken at check-in (insurance practices). */
+  /** Copay taken for this visit (insurance practices). */
   copay?: number;
+  /** The patient confirmed they are coming. */
+  confirmedAt?: string;
+  checkedInAt?: string;
+  /** When the forms link last went to the patient. */
+  formsSentAt?: string;
+  /** A front desk note about this visit, such as "needs a wheelchair". */
+  memo?: string;
   /** A video visit: the clinician starts it from the schedule and the patient joins from a link. */
   video?: boolean;
 }
@@ -485,6 +498,8 @@ export interface PracticeData {
   leadSequences?: LeadSequence[];
   /** Pre-visit eligibility and benefits checks (270/271) for upcoming visits and cases (see eligibility.ts). */
   eligibility?: import("./eligibility").EligCheck[];
+  /** Set once cards, confirmations and forms have been filled in for the front desk (see frontdesk.ts). */
+  deskReady?: boolean;
   /** Set once sample claims have been through the diagnosis specificity scrub (see specificity.ts). */
   dxScrubbed?: boolean;
 }

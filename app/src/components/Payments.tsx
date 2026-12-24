@@ -21,6 +21,7 @@ export function Payments() {
   const members = data.patients.filter((p) => p.membership);
   const mrr = members.reduce((s, p) => s + Number((p.membership!.match(/\$(\d+)/) || [0, 0])[1]), 0);
   const owed = data.patients.filter((p) => p.balance > 0);
+  const chargeable = owed.filter((p) => p.card);
   const superbill = data.specialty === "functional-medicine";
 
   function textPay(id: string) {
@@ -32,18 +33,18 @@ export function Payments() {
   }
   function collectAll() {
     update((d) => {
-      d.patients.filter((p) => p.balance > 0).forEach((p) => {
+      d.patients.filter((p) => p.balance > 0 && p.card).forEach((p) => {
         recordPayment(d, { patientId: p.id, amount: p.balance, method: "Card on file", kind: "Balance" });
       });
     });
-    toast("Charged all cards on file (simulated)");
+    toast(`Charged ${chargeable.length} card${chargeable.length === 1 ? "" : "s"} on file (simulated)`);
   }
 
   return (
     <div className="page">
       <PageHead title="Payments" sub={members.length ? "Card on file, tap to pay, text-to-pay, memberships, and packages, all reconciled to the chart." : "Copays, cards on file, tap to pay and text-to-pay, all reconciled to the chart."}>
         {superbill && <button className="btn" onClick={() => toast("Superbills generated for 12 visits and sent to patient portals (simulated)")}>Generate superbills</button>}
-        <button className="btn cta" onClick={collectAll} disabled={!owed.length}>Collect all balances ({owed.length})</button>
+        <button className="btn cta" onClick={collectAll} disabled={!chargeable.length}>Charge cards on file ({chargeable.length})</button>
       </PageHead>
       <div className={`grid ${members.length ? "g4" : "g3"}`} style={{ marginBottom: 16 }}>
         <Kpi label="Collected, 30 days" value={money(total30)} delta={`${p30.length} payments`} up />

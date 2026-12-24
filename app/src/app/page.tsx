@@ -13,7 +13,7 @@ import { TH, TIco } from "@/components/Tone";
 import { trendTo } from "@/components/charts";
 import { SurgeryToday } from "@/components/Surgery";
 import { BriefingCard, type TodayRole } from "@/components/BriefingCard";
-import { checkIn, checkedInText, copayDue, undoCheckIn } from "@/lib/workflow";
+import { checkIn, checkedInText, copayAtCheckIn, undoCheckIn } from "@/lib/workflow";
 import { RoomingDrawer } from "@/components/RoomingDrawer";
 
 export default function Today() {
@@ -65,7 +65,7 @@ export default function Today() {
   const members = data.patients.filter((p) => p.membership);
   const advance = (a: Appointment) => {
     if (a.status === "checked-in") { const href = caseHref(a); if (href) { router.push(href); return; } setRooming(a); return; }
-    const due = copayDue(data, a.id);
+    const due = copayAtCheckIn(data, a.id);
     update((d) => { checkIn(d, a.id); });
     toast(checkedInText(pt(a.patientId).name, due), { label: "Undo", run: () => update((d) => undoCheckIn(d, a.id)) });
   };
@@ -150,7 +150,7 @@ export default function Today() {
         <div className="card today-sched">
           <div className="ch">
             <TH as="h2" tone="warn" icon="today">Today&apos;s schedule</TH>
-            <Link href="/schedule" className="btn sm">Full calendar</Link>
+            {role === "front" ? <Link href="/schedule?tab=desk" className="btn sm">Front desk view</Link> : <Link href="/schedule" className="btn sm">Full calendar</Link>}
           </div>
           {multi && role === "clinician" && today.length > 0 && (
             <div className="seg today-whose" role="group" aria-label="Whose schedule">
