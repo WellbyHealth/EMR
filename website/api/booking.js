@@ -21,7 +21,7 @@ import { emailLead } from './_mail.js';
 const EMAIL = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
 // Days with no demos, first and last day included, in BOOK_TZ. Meetings already on the calendar are not touched.
 const CLOSED = [
-  ['2026-12-21', '2026-12-27'], // Christmas week
+  ['2026-12-21', '2027-01-05'], // Christmas through Tuesday after New Year's
 ];
 const num = (v, d) => (Number.isFinite(+v) && String(v).trim() !== '' ? +v : d);
 
