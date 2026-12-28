@@ -484,7 +484,7 @@ body="""
 <li><b>Clinical:</b> EHR, a separate dictation or AI scribe tool, e-prescribing, lab and imaging interfaces, patient intake forms.</li>
 <li><b>Revenue:</b> practice management and scheduling, eligibility checks, clearinghouse, a billing company portal, a patient payments tool.</li>
 <li><b>Patient engagement:</b> two-way texting, phone and voicemail, reviews, email marketing, an online booking page, a patient portal.</li>
-<li><b>Products:</b> a supplement dispensary or retail storefront, inventory spreadsheets.</li>
+<li><b>Products:</b> a supplement store or retail storefront, inventory spreadsheets.</li>
 <li><b>Business:</b> accounting, bill pay, cards and expense tracking, payroll, banking, reporting.</li>
 </ul>
 

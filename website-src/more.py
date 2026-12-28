@@ -23,7 +23,7 @@ STACK = [
     ("Intake forms", "New-patient paperwork and consents", "crm", 60),
     ("Reviews and email marketing", "Recalls, campaigns and review requests", "crm", 150),
     ("E-prescribing add-on", "eRx and controlled substances", "dispensing", 60),
-    ("Supplement dispensary", "A separate store for supplements and products", "dispensing", 0),
+    ("Supplement store", "A separate store for supplements and products", "dispensing", 0),
     ("Bill pay and AP", "Paying vendors and approving bills", "finance", 50),
     ("Cards and expenses", "Corporate cards and receipt tracking", "finance", 0),
     ("Inventory spreadsheets", "Supplies and product stock", "finance", 0),
@@ -37,7 +37,7 @@ INTEGRATIONS = [
     ("Built into Arrow", "live", [
         ("Ambient AI scribe", "Part of the EHR. No separate tool."), 
         ("Patient links", "Booking, intake, payments and notes by text or email."), ("Online and AI booking", "Booking page, voice and chat agents."), ("Zocdoc and booking marketplaces", "Marketplace bookings land on your Arrow calendar."),
-        ("Supplement dispensary", "Protocols, checkout and auto-ship."), ("Payments and payment links", "Cards on file, links and Tap to Pay on any phone."), ("Reviews and reputation", "Review requests after the visit, with your rating tracked."),
+        ("Supplement store", "Protocols, checkout and auto-ship."), ("Payments and payment links", "Cards on file, links and Tap to Pay on any phone."), ("Reviews and reputation", "Review requests after the visit, with your rating tracked."),
         ("Bill pay and approvals", "Vendor bills read, coded and approved, with purchase orders."), ("Booking API for AI assistants", "Authenticated booking for patients' own AI assistants.")]),
     ("Labs and diagnostics", "live", [("Quest Diagnostics", "Orders and results"), ("Labcorp", "Orders and results"), ("Specialty labs", "Functional and specialty panels"), ("Imaging centers", "Orders and reports")]),
     ("Prescribing and pharmacy", "live", [("DoseSpot", "E-prescribing, refills and controlled substances through the Surescripts network"), ("Surescripts network", "eRx, refills and medication history, through DoseSpot"), ("EPCS", "Electronic prescribing of controlled substances, through DoseSpot"), ("Compounding pharmacies", "Orders and status"), ("Photon Health", "E-prescribing network"), ("Fullscript", "Supplement and product orders")]),
@@ -155,7 +155,7 @@ def build(g):
          "The claim is built from the signed note, checked before it goes out, and tracked to payment. Arrow drafts a fix for every denial."),
         ("CRM", "crm", ["Texting and two-way SMS", "Phone and voicemail", "Online booking", "Intake forms", "Reviews and email marketing"],
          "Calls, texts and email arrive in one inbox. The AI receptionist answers the phone and books into the same schedule your staff use."),
-        ("Ops & Finance", "finance", ["Supplement dispensary", "Bill pay and AP", "Cards and expenses", "Inventory spreadsheets", "Reporting and spreadsheets"],
+        ("Ops & Finance", "finance", ["Supplement store", "Bill pay and AP", "Cards and expenses", "Inventory spreadsheets", "Reporting and spreadsheets"],
          "Products, stock, vendor bills and card spend sit next to the revenue that pays for them, and you can ask Anna about any of it."),
     ]
     assert sorted(t for _, _, ts, _ in RS_GROUPS for t in ts) == sorted(n for n, _, _, _ in STACK)

@@ -143,7 +143,7 @@ def header():
         ("Front desk", [("AI receptionist", "Answers calls and books visits.", "/platform/ai-receptionist", "phone"),
                         ("Patient CRM", "Texts, recalls and campaigns.", "/platform/crm", "sms")]),
         ("Clinical", [("AI EHR", "The note drafted in the room.", "/platform/ehr", "scribe"),
-                      ("Prescribing", "Prescribe and dispense.", "/platform/dispensing", "erx"),
+                      ("Orders and supplements", "Send orders from the chart.", "/platform/dispensing", "erx"),
                       ("Ask Anna", "Ask your practice anything.", "/platform/ai-assistant", "ask")]),
         ("Revenue", [("Revenue cycle", "Claims, denials and ERAs.", "/platform/rcm", "claims"),
                      ("Payments", "Copays and cards on file.", "/platform/payments", "pay"),
@@ -158,7 +158,7 @@ def header():
     # "headers should be universal in formatting in the menu"): three practice types per column, column headers styled
     # like Product's and Resources' (nv-e), and the search box and the link to every specialty in the footer row.
     cats = [("Conventional care", [
-                ("Primary care", "/specialties/primary-care", "vitals", "Chronic care, refills and recalls."),
+                ("Primary care", "/specialties/primary-care", "vitals", "Chronic care, annual visits and recalls."),
                 ("Pediatrics", "/specialties/pediatrics", "newpt", "Well-child visits and parent messages."),
                 ("Dermatology", "/specialties/dermatology", "sun", "Body maps, photos and biopsies.")]),
             ("Integrative and cash-pay", [
@@ -204,7 +204,7 @@ def header():
 </div>{prod}{sol}{res}</header>'''
 
 def footer():
-    plat = "".join(f'<li><a href="/platform/{c["slug"]}">{E(c["name"])}</a></li>' for c in CATEGORIES)
+    plat = "".join(f'<li><a href="/platform/{c["slug"]}">{E(c.get("link", c["name"]))}</a></li>' for c in CATEGORIES)
     # Dec 8 design pass: about 20 links instead of 35; everything else stays one click away in the menus
     top = ["primary-care", "dental", "dermatology", "med-spa"]
     sp = "".join(f'<li><a href="/specialties/{s}">{E(next(x["name"] for x in SPECIALTIES if x["slug"] == s))}</a></li>' for s in top)
@@ -569,7 +569,7 @@ def spec_tiles(items):
 
 GROUP_ART = {"Primary care": "meadow", "Specialty medicine": "bluff", "Surgical and procedural": "ridge", "Cash-pay and wellness": "bloom", "Allied and other": "clouds"}
 
-TOOLS = ["EHR", "AI scribe", "Billing", "Clearinghouse", "Patient CRM", "Texting", "Phones and voicemail", "Fax", "Patient portal", "Online booking", "E-prescribing", "Supplement dispensary", "Bill pay", "Procurement", "Business banking", "Reporting"]
+TOOLS = ["EHR", "AI scribe", "Billing", "Clearinghouse", "Patient CRM", "Texting", "Phones and voicemail", "Fax", "Patient portal", "Online booking", "E-prescribing", "Supplement store", "Bill pay", "Procurement", "Business banking", "Reporting"]
 
 HOME_FAQ = [
     (f"What is {BRAND}?", f"{BRAND} is the AI operating system for medical practices. It runs the whole practice on one patient record: the EHR with an ambient AI scribe, billing and claims, a patient CRM with a unified inbox, e-prescribing and dispensing, practice finances, and AI agents that answer and book. It replaces the outdated EHR and the billing, phone, scheduling and messaging tools bolted onto it with one platform."),
@@ -714,7 +714,7 @@ def category(c):
     ic, tn = CAT_ICON[slug]
     others = "".join(
         f'<a class="sx-g" href="/platform/{o["slug"]}">{lp.si(CAT_ICON[o["slug"]][0], CAT_ICON[o["slug"]][1] + " tile")}'
-        f'<b>{E(o["name"])}</b><span>{E(o["short"])}</span><em>Learn more{lp.ARROW}</em></a>'
+        f'<b>{E(o.get("link", o["name"]))}</b><span>{E(o.get("link_short", o["short"]))}</span><em>Learn more{lp.ARROW}</em></a>'
         for o in CATEGORIES if o is not c)
     specs = "".join(f'<a class="chip" href="/specialties/{k}">{E(next(x["name"] for x in SPECIALTIES if x["slug"] == k))}</a>' for k in CAT_SPECS[slug])
     faq = "".join(f"<details><summary>{E(q)}</summary><p>{E(a)}</p></details>" for q, a in CAT_FAQ[slug])

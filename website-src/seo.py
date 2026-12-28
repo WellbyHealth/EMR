@@ -211,7 +211,7 @@ def page_faq(brand, price):
         ],
         "/replace-your-stack": [
             (f"What tools can {brand} replace?",
-             "Up to 17 common tools: the EHR, AI scribe, practice management, clearinghouse, billing portal, patient payments, texting, phones, online booking, intake forms, reviews and email marketing, e-prescribing, a supplement dispensary, bill pay, cards, inventory spreadsheets and reporting."),
+             "Up to 17 common tools: the EHR, AI scribe, practice management, clearinghouse, billing portal, patient payments, texting, phones, online booking, intake forms, reviews and email marketing, e-prescribing, a supplement store, bill pay, cards, inventory spreadsheets and reporting."),
             (f"Why does one patient record matter more than one invoice?",
              "Because separate products sold as a bundle still need data re-keyed between them. With one record, codes flow from the note to the claim and every text, call and payment lands on one patient timeline."),
         ],

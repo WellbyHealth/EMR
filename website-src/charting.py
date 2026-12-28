@@ -8,7 +8,7 @@ CARDS = [
      "ICD-10 and SNOMED CT codes, onset date, active or chronic. When a medicine points to a diagnosis that isn't listed, Arrow suggests it for you to confirm."),
     ("alert", "bill", "Allergies with the reaction",
      "Penicillin with hives is not penicillin with anaphylaxis. The reaction and severity are on the chart and in the prescribing check."),
-    ("pill", "med", "Med rec in one tap per drug",
+    ("pill", "med", "Med rec in one tap per medication",
      "Taking, dose changed or stopped, including over-the-counter drugs and supplements. The chart shows when the list was last reconciled, and by whom."),
     ("shield", "ok", "Prevention due, overdue first",
      "Screenings by age and condition, and the vaccine history, in primary care, functional medicine and veterinary practices."),

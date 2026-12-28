@@ -129,6 +129,9 @@ CATEGORIES = [
     },
     {
         "slug": "dispensing", "name": "Prescribing and dispensing", "short": "Prescribe and dispense in one click",
+        # Other pages link here with these words. Google Ads reads "prescribe and dispense" on a landing page as
+        # selling prescription drugs and disapproves the ad, so the menu, footer and cards stay neutral.
+        "link": "Orders and supplements", "link_short": "Send orders and supplement plans from the chart",
         "menu": "E-prescribing, supplements, storefront, refills",
         "lead": "Send prescriptions, recommend supplements and sell products from the same screen as the note. Patients order in one tap, and refills run themselves.",
         "problem": "Prescribing lives in one tool, supplements in another and retail in a third, so revenue and adherence leak between them.",

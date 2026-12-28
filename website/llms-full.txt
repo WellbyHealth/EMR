@@ -1081,7 +1081,7 @@ URL: https://runonarrow.com/replace-your-stack
 See the 15+ tools a typical medical practice runs, from the EHR and clearinghouse to texting, dispensing and bill pay, and how Arrow replaces them with one platform.
 
 
-**What tools can Arrow AI replace?** Up to 17 common tools: the EHR, AI scribe, practice management, clearinghouse, billing portal, patient payments, texting, phones, online booking, intake forms, reviews and email marketing, e-prescribing, a supplement dispensary, bill pay, cards, inventory spreadsheets and reporting.
+**What tools can Arrow AI replace?** Up to 17 common tools: the EHR, AI scribe, practice management, clearinghouse, billing portal, patient payments, texting, phones, online booking, intake forms, reviews and email marketing, e-prescribing, a supplement store, bill pay, cards, inventory spreadsheets and reporting.
 
 **Why does one patient record matter more than one invoice?** Because separate products sold as a bundle still need data re-keyed between them. With one record, codes flow from the note to the claim and every text, call and payment lands on one patient timeline.
 
@@ -2073,7 +2073,7 @@ Most stacks grow in the same order. Clinical software comes first, then billing,
 
 - Patient engagement: two-way texting, phone and voicemail, reviews, email marketing, an online booking page, a patient portal.
 
-- Products: a supplement dispensary or retail storefront, inventory spreadsheets.
+- Products: a supplement store or retail storefront, inventory spreadsheets.
 
 - Business: accounting, bill pay, cards and expense tracking, payroll, banking, reporting.
 

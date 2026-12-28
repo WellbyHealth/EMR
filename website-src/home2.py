@@ -110,7 +110,7 @@ def platform_list(count):
     groups = [
         ("Front desk", [("AI receptionist", "/platform/ai-receptionist", "phone"), ("Patient inbox and CRM", "/platform/crm", "chat")]),
         ("Clinical", [("Charting and the EMR", "/platform/ehr", "note"), ("AI scribe", "/ai-scribe", "mic"),
-                      ("Prescribing and dispensing", "/platform/dispensing", "rx"), ("Ask Anna", "/platform/ai-assistant", "spark")]),
+                      ("Orders and supplements", "/platform/dispensing", "rx"), ("Ask Anna", "/platform/ai-assistant", "spark")]),
         ("Revenue and the business", [("Claims and denials", "/platform/rcm", "claim"), ("Payments", "/platform/payments", "card"),
                                       ("Finance", "/platform/finance", "chart"), ("Physician payouts", "/features/physician-payouts", "split")]),
     ]
