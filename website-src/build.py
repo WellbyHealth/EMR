@@ -73,7 +73,7 @@ CAT_SEO = {
     "ehr": ("AI EHR with ambient AI scribe", "An EHR with a built-in ambient scribe, specialty templates, e-prescribing, labs and orders, all on one patient record with billing and messaging."),
     "rcm": ("Medical billing and revenue cycle software", "Revenue cycle management built into the EHR: eligibility, AI coding, claim scrubbing, denial management, patient payments and online payments."),
     "crm": ("Patient CRM: leads, campaigns and revenue", "A HIPAA-aware patient CRM that answers every lead in a minute, works it with text and email campaigns until it books, and turns it into a patient in one step, with bookings and revenue per campaign. Plus a unified inbox for texts, calls and secure messages."),
-    "dispensing": ("E-prescribing and supplement dispensing", "E-prescribing plus an integrated supplement and product dispensary with protocols, auto-ship and patient checkout, sent straight from the chart."),
+    "dispensing": ("E-prescribing and supplements", "E-prescribing to the patient's pharmacy, plus a supplement and product store with protocols, auto-ship and patient checkout, sent straight from the chart."),
     "finance": ("Practice finance, AP and spend management", "Run the business side of your practice: vendor bills and AP, cards, banking, purchasing and reporting next to clinical and revenue data."),
     "ai-assistant": ("AI assistant and agentic scheduling", "An AI assistant that answers questions across the chart and the money, plus voice and chat agents that book, move and fill appointments around the clock."),
 }
@@ -143,7 +143,7 @@ def header():
         ("Front desk", [("AI receptionist", "Answers calls and books visits.", "/platform/ai-receptionist", "phone"),
                         ("Patient CRM", "Texts, recalls and campaigns.", "/platform/crm", "sms")]),
         ("Clinical", [("AI EHR", "The note drafted in the room.", "/platform/ehr", "scribe"),
-                      ("Orders and supplements", "Send orders from the chart.", "/platform/dispensing", "erx"),
+                      ("E-prescribing", "Sent to the patient's pharmacy.", "/platform/dispensing", "erx"),
                       ("Ask Anna", "Ask your practice anything.", "/platform/ai-assistant", "ask")]),
         ("Revenue", [("Revenue cycle", "Claims, denials and ERAs.", "/platform/rcm", "claims"),
                      ("Payments", "Copays and cards on file.", "/platform/payments", "pay"),
@@ -204,7 +204,7 @@ def header():
 </div>{prod}{sol}{res}</header>'''
 
 def footer():
-    plat = "".join(f'<li><a href="/platform/{c["slug"]}">{E(c.get("link", c["name"]))}</a></li>' for c in CATEGORIES)
+    plat = "".join(f'<li><a href="/platform/{c["slug"]}">{E(c["name"])}</a></li>' for c in CATEGORIES)
     # Dec 8 design pass: about 20 links instead of 35; everything else stays one click away in the menus
     top = ["primary-care", "dental", "dermatology", "med-spa"]
     sp = "".join(f'<li><a href="/specialties/{s}">{E(next(x["name"] for x in SPECIALTIES if x["slug"] == s))}</a></li>' for s in top)
@@ -242,7 +242,7 @@ ORG_LD = {"@context": "https://schema.org", "@type": "Organization", "@id": SITE
           "logo": SITE + "/assets/logo.png", "description": TAGLINE, "slogan": POSITIONING, "email": "team@runonarrow.com",
           "contactPoint": {"@type": "ContactPoint", "contactType": "sales", "email": "team@runonarrow.com", "url": SITE + "/demo", "availableLanguage": "English"},
           "knowsAbout": ["Electronic health records", "Ambient AI scribe", "AI receptionist", "Medical billing and revenue cycle management",
-                         "Patient CRM and texting", "E-prescribing and dispensing", "Medical practice management", "HIPAA compliance"]}
+                         "Patient CRM and texting", "E-prescribing and supplements", "Medical practice management", "HIPAA compliance"]}
 PAGE_META = {}  # path -> (title, description), for llms.txt
 
 def app_ld(name, desc, path, features=None, sub="Medical practice management and EHR software"):
@@ -572,7 +572,7 @@ GROUP_ART = {"Primary care": "meadow", "Specialty medicine": "bluff", "Surgical 
 TOOLS = ["EHR", "AI scribe", "Billing", "Clearinghouse", "Patient CRM", "Texting", "Phones and voicemail", "Fax", "Patient portal", "Online booking", "E-prescribing", "Supplement store", "Bill pay", "Procurement", "Business banking", "Reporting"]
 
 HOME_FAQ = [
-    (f"What is {BRAND}?", f"{BRAND} is the AI operating system for medical practices. It runs the whole practice on one patient record: the EHR with an ambient AI scribe, billing and claims, a patient CRM with a unified inbox, e-prescribing and dispensing, practice finances, and AI agents that answer and book. It replaces the outdated EHR and the billing, phone, scheduling and messaging tools bolted onto it with one platform."),
+    (f"What is {BRAND}?", f"{BRAND} is the AI operating system for medical practices. It runs the whole practice on one patient record: the EHR with an ambient AI scribe, billing and claims, a patient CRM with a unified inbox, e-prescribing and supplements, practice finances, and AI agents that answer and book. It replaces the outdated EHR and the billing, phone, scheduling and messaging tools bolted onto it with one platform."),
     (f"Who is {BRAND} for?", f"Independent practices, from a solo clinician to multi-location groups such as orthodontic and dental groups, across {len(SPECIALTIES)} specialties. It works for insurance-based practices, cash-pay clinics and hybrids, with memberships, packages and retail alongside claims."),
     (f"How much does {BRAND} cost?", "We share pricing on a short demo, based on your practice. Data migration and onboarding are free, billing and revenue cycle management is an optional add-on, and voice AI is billed by usage."),
     (f"Do I pay extra for the AI?", "Only for voice AI, which is billed by usage in credits. The ambient scribe, AI coding suggestions, the assistant and the text and chat agents are part of the plan."),
@@ -645,6 +645,7 @@ CAT_FAQ = {
             ("Are patient texts and campaigns HIPAA-aware?", "Only patients with marketing consent are included. Every text ends with Reply STOP and every email has an unsubscribe link, and opt-outs apply right away. Texts go out between 8 AM and 9 PM, nobody gets more than one campaign every 14 days, and messages are checked for diagnoses and health details before sending. A BAA is signed with every workspace.")],
     "dispensing": [("Can I sell supplements from the chart?", "Yes. Recommend products or saved protocols from the visit, and the patient checks out from a secure link with auto-ship for refills."),
             ("Does Arrow support e-prescribing?", "Yes. You prescribe from the chart with allergy and interaction checks, and prescriptions reach pharmacies on the Surescripts network through DoseSpot, including controlled substances."),
+            ("Does Arrow sell or dispense prescription drugs?", "No. Arrow is software for medical practices. The doctor writes the prescription, Arrow sends it through DoseSpot, and the patient's pharmacy fills it."),
             ("Are prescriptions checked before they are sent?", "Yes. Allergy and interaction checks run on every prescription before it leaves the practice, and an allergy conflict stops it from being sent.")],
     "finance": [("Does Arrow replace my accounting software?", "No. Arrow handles bills, approvals, card spend and reporting next to your clinical and revenue data. Journal entries sync to QuickBooks or Xero, so your accountant keeps working where they do now."),
             ("Does Arrow run payroll?", "No. Keep running payroll in your provider. Arrow reads each payroll run, with wages, employer taxes and benefits, into your P&L and cash forecast. It connects to Gusto, ADP, Rippling and Paychex."),
@@ -714,7 +715,7 @@ def category(c):
     ic, tn = CAT_ICON[slug]
     others = "".join(
         f'<a class="sx-g" href="/platform/{o["slug"]}">{lp.si(CAT_ICON[o["slug"]][0], CAT_ICON[o["slug"]][1] + " tile")}'
-        f'<b>{E(o.get("link", o["name"]))}</b><span>{E(o.get("link_short", o["short"]))}</span><em>Learn more{lp.ARROW}</em></a>'
+        f'<b>{E(o["name"])}</b><span>{E(o["short"])}</span><em>Learn more{lp.ARROW}</em></a>'
         for o in CATEGORIES if o is not c)
     specs = "".join(f'<a class="chip" href="/specialties/{k}">{E(next(x["name"] for x in SPECIALTIES if x["slug"] == k))}</a>' for k in CAT_SPECS[slug])
     faq = "".join(f"<details><summary>{E(q)}</summary><p>{E(a)}</p></details>" for q, a in CAT_FAQ[slug])
@@ -827,7 +828,7 @@ def platform_index():
     # Dec 19 (Yaniv): Rogo's platform page flow, in Arrow's sans and the three brand colours (platpage.py, platform.css).
     import platpage
     body = f'<link rel="stylesheet" href="/assets/platform.css?v={V("platform.css")}"><link rel="stylesheet" href="/assets/askus.css?v={V("askus.css")}">' + platpage.body()
-    page("/platform", f"Medical practice software platform | {BRAND}", body, "Arrow is one system for the chart, billing, phones, patient messages and the books of a medical practice: an AI EHR and scribe, revenue cycle, patient CRM, AI receptionist, prescribing and dispensing, payments, finance and an AI assistant.",
+    page("/platform", f"Medical practice software platform | {BRAND}", body, "Arrow is one system for the chart, billing, phones, patient messages and the books of a medical practice: an AI EHR and scribe, revenue cycle, patient CRM, AI receptionist, e-prescribing and supplements, payments, finance and an AI assistant.",
          ld=[app_ld(BRAND, TAGLINE, "/platform", [c["name"] for c in CATEGORIES])], crumbs=[("Platform", "/platform")], priority=0.9)
 
 def spec_posts(s):
@@ -1021,7 +1022,7 @@ CHK = lp.si("check", "ok")
 INCLUDED = [("AI EHR and ambient scribe", "pen", "note", "Notes drafted while you talk. You review and sign."),
             ("Patient CRM and inbox", "msg", "info", "Calls, texts and secure messages in one inbox, per patient."),
             ("Patient links and online booking", "person", "blue", "Patients book, pay and fill in intake from a text. No app to download."),
-            ("Prescribing and dispensing", "pill", "med", "Prescribe from the chart and dispense from the same record."),
+            ("E-prescribing and supplements", "pill", "med", "Send prescriptions to the pharmacy and supplement plans to the patient."),
             ("Finance", "bank", "ok", "Payroll, card spend and vendor bills next to every visit."),
             ("AI assistant and chat agents", "spark", "blue", "Text and chat agents answer and book. You approve what they draft.")]
 REPLACES = [("EHR and scribe", "pen", "note"), ("Billing and clearinghouse", "dollar", "bill"), ("Texting and phones", "msg", "info"), ("Online booking", "cal", "blue"),
@@ -1064,7 +1065,7 @@ def home_calc():
            f'<button type="button" data-k="n" data-d="1" aria-label="One more clinician">{plus}</button></div></div>')
     # Dec 18, Yaniv: "looks a bit too big" and "make a plan to improve the aesthetics of this section". Smaller header,
     # two top-aligned cards of equal width, a list of what every clinician gets, a quieter receipt, no second button.
-    inc = "".join(f'<li>{CHK}{t}</li>' for t in ["EHR and AI scribe", "Patient CRM and booking", "Prescribing and dispensing",
+    inc = "".join(f'<li>{CHK}{t}</li>' for t in ["EHR and AI scribe", "Patient CRM and booking", "E-prescribing and supplements",
                                                  "Claims and payments", "Finance and reporting", "Free data migration"])
     return f'''<section class="hpc" id="pricing" aria-labelledby="hpc-h" data-hpc data-price="{PRICE}"><div class="hpc-in">
 <div class="hpc-head"><p class="hpc-eye">Pricing</p><h2 id="hpc-h">Pay for the clinicians <span>you have.</span></h2>
@@ -1527,7 +1528,7 @@ def llms_txt():
     core = ["/platform", "/switch", "/security", "/documentation-standards", "/integrations", "/replace-your-stack", "/company", "/demo", "/releases"]
     txt = (f"# {BRAND}\n\n> {POSITIONING}. {TAGLINE.split('. ', 1)[1] if '. ' in TAGLINE else ''}\n\n"
            f"{BRAND} (formerly ARIYA) is the AI operating system for independent medical practices: an EHR with an ambient AI scribe, billing and revenue cycle, "
-           f"a patient CRM with a unified inbox and AI receptionist, e-prescribing and dispensing, patient payments, practice finances and an AI assistant, all on one patient record. "
+           f"a patient CRM with a unified inbox and AI receptionist, e-prescribing and supplements, patient payments, practice finances and an AI assistant, all on one patient record. "
            f"It replaces the outdated EHR and the billing, phone, scheduling and messaging tools bolted onto it with one platform. "
            f"It serves {len(SPECIALTIES)} specialties, from solo clinicians to multi-location groups, insurance-based and cash-pay. "
            f"Data migration and onboarding are free.\n\n"

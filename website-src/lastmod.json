@@ -1,7 +1,7 @@
 {
 "/": [
-"d4e926070274d9c1",
-"2026-12-24"
+"ad950fcd16a97d84",
+"2026-12-28"
 ],
 "/ai-scribe": [
 "7557a1213be100e7",
@@ -16,8 +16,8 @@
 "2026-12-20"
 ],
 "/blog/ai-native-ehr-pricing-models-explained": [
-"33166a7a74f62a45",
-"2026-12-20"
+"166146af0fce8d06",
+"2026-12-28"
 ],
 "/blog/ai-receptionist-for-medical-practices-what-it-handles": [
 "7f78da2c50b4d3f0",
@@ -40,8 +40,8 @@
 "2026-12-14"
 ],
 "/blog/cash-pay-clinic-memberships-packages-dispensing": [
-"e6f64784fa34ebd2",
-"2026-12-09"
+"5884ba69f6313f9c",
+"2026-12-28"
 ],
 "/blog/clinicians-decide-ai-agents-execute-guardrails": [
 "49889101118bf9ae",
@@ -232,11 +232,11 @@
 "2026-12-28"
 ],
 "/platform": [
-"82bc65b2aeb095c8",
-"2026-12-24"
+"315a37fa05b4f09b",
+"2026-12-28"
 ],
 "/platform/ai-assistant": [
-"95eeb326d9bcc93f",
+"f75bcf1dfac37eea",
 "2026-12-28"
 ],
 "/platform/ai-receptionist": [
@@ -244,19 +244,19 @@
 "2026-12-24"
 ],
 "/platform/crm": [
-"146f80ddf6e33b78",
+"eb4906f85d6ab347",
 "2026-12-28"
 ],
 "/platform/dispensing": [
-"bb0c9e3b8f19d956",
-"2026-12-24"
+"dc24b97f2414ab48",
+"2026-12-28"
 ],
 "/platform/ehr": [
-"e617c1a2ba51ad21",
+"09f98cc2c22b3dea",
 "2026-12-28"
 ],
 "/platform/finance": [
-"73eb8d6bd53e0f20",
+"6c6a09deaf9fa080",
 "2026-12-28"
 ],
 "/platform/payments": [
@@ -264,7 +264,7 @@
 "2026-12-24"
 ],
 "/platform/rcm": [
-"9dfd797612d048fc",
+"1d7bd6ac6ba7d06e",
 "2026-12-28"
 ],
 "/pricing": [

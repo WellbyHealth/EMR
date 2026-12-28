@@ -35,7 +35,7 @@ ROWS = [
      "/platform/crm", lambda: focus("crm", "(max-width: 739px) 80vw, 460px", "po-focus")),
     ("AI receptionist", "Anna answers your practice line day and night, books and moves visits on the live schedule and sends urgent calls to your team.",
      "/platform/ai-receptionist", lambda: phone()),
-    ("Prescribing and dispensing", "Prescriptions, supplement protocols and product orders go out from the chart, and the patient checks out in the same visit.",
+    ("E-prescribing and supplements", "Prescriptions, supplement protocols and product orders go out from the chart, and the patient checks out in the same visit.",
      "/platform/dispensing", lambda: shot("pharmacy", "the pharmacy screen, with prescriptions and dispensing orders", .05, .09, 1.8, phone=(.179, 2.8, 9))),
     ("Patient payments", "Copays at check-in, cards on file, payment links and memberships are all posted to the visit they belong to.",
      "/platform/payments", lambda: shot("lpay", "the patient payment page, with the balance due and the payment history", .325, .02, 2.4, 10)),

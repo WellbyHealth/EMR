@@ -110,7 +110,7 @@ def platform_list(count):
     groups = [
         ("Front desk", [("AI receptionist", "/platform/ai-receptionist", "phone"), ("Patient inbox and CRM", "/platform/crm", "chat")]),
         ("Clinical", [("Charting and the EMR", "/platform/ehr", "note"), ("AI scribe", "/ai-scribe", "mic"),
-                      ("Orders and supplements", "/platform/dispensing", "rx"), ("Ask Anna", "/platform/ai-assistant", "spark")]),
+                      ("E-prescribing and supplements", "/platform/dispensing", "rx"), ("Ask Anna", "/platform/ai-assistant", "spark")]),
         ("Revenue and the business", [("Claims and denials", "/platform/rcm", "claim"), ("Payments", "/platform/payments", "card"),
                                       ("Finance", "/platform/finance", "chart"), ("Physician payouts", "/features/physician-payouts", "split")]),
     ]
@@ -153,7 +153,7 @@ TABS = [
     ("payments", "Copays, cards on file and payment links", "payments_hl", "meadow"),
     ("claims", "Claims built from the signed note", "rcm_hl", "ridge"),
 ]
-TAB_EXTRA = {"e-prescribing": " Prescriptions go out through DoseSpot, including controlled substances."}
+TAB_EXTRA = {"e-prescribing": " Arrow sends the prescription through DoseSpot, and the patient's pharmacy fills it."}
 
 
 def hl_fit(scr):

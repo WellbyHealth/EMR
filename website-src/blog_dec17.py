@@ -142,7 +142,7 @@ body="""
 <h2>How Arrow's plan works</h2>
 <p>We share Arrow's pricing on a short demo, based on your practice. The plan has three extras, and we name them up front so the quote and the total stay close together.</p>
 <ul>
-<li><b>The plan includes</b> the EHR and ambient scribe, AI coding suggestions, the Ask Anna assistant, the text and chat agents, the patient CRM and texting, online booking and patient links, video visits, prescribing and dispensing, and finance.</li>
+<li><b>The plan includes</b> the EHR and ambient scribe, AI coding suggestions, the Ask Anna assistant, the text and chat agents, the patient CRM and texting, online booking and patient links, video visits, e-prescribing and supplements, and finance.</li>
 <li><b>Data migration, onboarding and training are free,</b> every workspace gets a signed BAA, and there is no setup fee.</li>
 <li><b>Three things are billed separately:</b> the billing and revenue cycle add-on (priced on request), voice AI that answers and places calls (billed by usage in credits), and card processing (per transaction through Stripe).</li>
 
