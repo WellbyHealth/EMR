@@ -8,15 +8,18 @@
 //   GOOGLE_IMPERSONATE           the Workspace user the account acts as (owner of that calendar). Google only lets a
 //                                service account add guests and Meet links through domain-wide delegation, so the key
 //                                needs it, with the scope https://www.googleapis.com/auth/calendar
+//                                (add https://www.googleapis.com/auth/gmail.send for the "Demo booked" email below)
 // Booking rules, all optional (defaults match the current Google appointment schedule):
 //   BOOK_TZ America/New_York · BOOK_HOURS 9:00-17:45 (first start, last end) · BOOK_DAYS_OF_WEEK 1-5 (Mon-Fri)
 //   BOOK_LENGTH 30 (minutes) · BOOK_STEP 45 (minutes between starts) · BOOK_NOTICE 120 (minutes) · BOOK_DAYS 14
 // Without them, GET answers { enabled: false } and the site keeps showing Google's booking page.
-// A booked demo also goes to Lightfield and team@ (lead.js, _mail.js), and the visitor gets Arrow's confirmation email.
+// A booked demo also goes to Lightfield (lead.js). With SMTP_USER and SMTP_PASS set, team@ gets the lead and the visitor gets
+// Arrow's confirmation (_mail.js). Without them, the same service account emails the booking to the team through the Gmail API,
+// and the visitor just gets Google's invite. The team address is LEAD_EMAIL_TO, or team@runonarrow.com.
 
 import crypto from 'node:crypto';
 import { toLightfield, leadRows } from './lead.js';
-import { emailLead } from './_mail.js';
+import { emailLead, message, addr, clean, TEAM } from './_mail.js';
 
 const EMAIL = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
 // Days with no demos, first and last day included, in BOOK_TZ. Meetings already on the calendar are not touched.
@@ -78,21 +81,23 @@ export const free = (slots, busy) => slots.filter(s => !busy.some(b => s.start <
 
 // --- Google ---
 const b64u = b => Buffer.from(b).toString('base64').replace(/=+$/, '').replace(/\+/g, '-').replace(/\//g, '_');
-let cached = { token: '', exp: 0 };
-async function token(env = process.env) {
-  if (cached.token && cached.exp > Date.now() + 60000) return cached.token;
+const CAL_SCOPE = 'https://www.googleapis.com/auth/calendar', MAIL_SCOPE = 'https://www.googleapis.com/auth/gmail.send';
+const cached = {}; // scope → { token, exp }; asked for separately, so a missing mail scope can never break booking
+async function token(env = process.env, scope = CAL_SCOPE) {
+  const have = cached[scope];
+  if (have && have.exp > Date.now() + 60000) return have.token;
   const key = JSON.parse(env.GOOGLE_SERVICE_ACCOUNT_JSON);
   const now = Math.floor(Date.now() / 1000);
   const head = b64u(JSON.stringify({ alg: 'RS256', typ: 'JWT' }));
-  const claim = b64u(JSON.stringify({ iss: key.client_email, sub: env.GOOGLE_IMPERSONATE, scope: 'https://www.googleapis.com/auth/calendar',
+  const claim = b64u(JSON.stringify({ iss: key.client_email, sub: env.GOOGLE_IMPERSONATE, scope,
     aud: 'https://oauth2.googleapis.com/token', iat: now, exp: now + 3600 }));
   const sig = b64u(crypto.createSign('RSA-SHA256').update(`${head}.${claim}`).sign(key.private_key));
-  const r = await fetch('https://oauth2.googleapis.com/token', { method: 'POST', headers: { 'content-type': 'application/x-www-form-urlencoded' },
+  const r = await fetch('https://oauth2.googleapis.com/token', { method: 'POST', signal: AbortSignal.timeout(8000), headers: { 'content-type': 'application/x-www-form-urlencoded' },
     body: new URLSearchParams({ grant_type: 'urn:ietf:params:oauth:grant-type:jwt-bearer', assertion: `${head}.${claim}.${sig}` }) });
   const j = await r.json().catch(() => ({}));
   if (!r.ok || !j.access_token) throw new Error(`Google token ${r.status}: ${JSON.stringify(j).slice(0, 200)}`);
-  cached = { token: j.access_token, exp: Date.now() + (j.expires_in || 3600) * 1000 };
-  return cached.token;
+  cached[scope] = { token: j.access_token, exp: Date.now() + (j.expires_in || 3600) * 1000 };
+  return j.access_token;
 }
 async function g(path, body, env = process.env) {
   const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), 8000);
@@ -119,6 +124,27 @@ export async function openSlots(env = process.env, now = Date.now()) {
 }
 
 const fmt = (ms, tz, o) => new Intl.DateTimeFormat('en-US', { timeZone: tz, ...o }).format(new Date(ms));
+
+// The "Demo booked" email to the team, sent as GOOGLE_IMPERSONATE. The time is in BOOK_TZ, with the visitor's own time after it.
+export function bookedEmail(lead, slot, tz, env = process.env) {
+  const day = fmt(slot.start, tz, { weekday: 'long', month: 'long', day: 'numeric' });
+  const time = fmt(slot.start, tz, { hour: 'numeric', minute: '2-digit', timeZoneName: 'short' });
+  const theirs = `${lead.day} at ${lead.time} (${lead.tz})`;
+  const rows = [['When', `${day} at ${time}`], ['Their time', lead.tz !== tz && theirs], ['Google Meet', lead.meet], ['Name', lead.name], ['Email', lead.email],
+    ['Phone', lead.phone], ['Practice', lead.practice], ['Specialty', lead.specialty], ['Systems today', lead.current], ['Heard about us', lead.source],
+    ['Guests', (lead.guests || []).join(', ')], ['Notes', lead.message], ['Came from', lead.utm_source || lead.referrer]].filter(([, v]) => v);
+  const text = rows.map(([k, v]) => `${k}: ${String(v).replace(/[\r\n]+/g, ' ')}`).join('\n')
+    + '\n\nGoogle Calendar has sent them the invite. Reply to this email to write to them directly.\n';
+  return message({ from: addr('Arrow website', env.GOOGLE_IMPERSONATE), to: `<${TEAM()}>`, replyTo: addr(clean(lead.name), lead.email),
+    subject: `Demo booked: ${clean(lead.name)}${lead.practice ? ' (' + clean(lead.practice) + ')' : ''}, ${day} at ${time}`, text });
+}
+async function emailBooked(raw, env = process.env) {
+  const r = await fetch('https://gmail.googleapis.com/gmail/v1/users/me/messages/send', { method: 'POST', signal: AbortSignal.timeout(8000),
+    headers: { authorization: `Bearer ${await token(env, MAIL_SCOPE)}`, 'content-type': 'application/json' }, body: JSON.stringify({ raw: b64u(raw) }) });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(`Gmail ${r.status}: ${JSON.stringify(j).slice(0, 300)}`);
+  return j.id;
+}
 
 export default async function handler(req, res) {
   res.setHeader('cache-control', 'no-store');
@@ -184,6 +210,9 @@ export default async function handler(req, res) {
   if (process.env.SMTP_USER && process.env.SMTP_PASS) {
     const { kind, rows } = leadRows(lead);
     jobs.push(emailLead(lead, kind, rows).then(x => console.log('BOOKING_EMAILS', JSON.stringify(x)), e => console.error('BOOKING_NOT_EMAILED', String(e && e.message || e))));
+  } else {
+    jobs.push((async () => emailBooked(bookedEmail({ ...lead, meet, guests, message }, slot, r.tz)))()
+      .then(id => console.log('BOOKING_EMAILED_TEAM', id), e => console.error('BOOKING_NOT_EMAILED', String(e && e.message || e))));
   }
   if (process.env.LIGHTFIELD_API_KEY) jobs.push(toLightfield(lead).then(x => console.log('BOOKING_IN_LIGHTFIELD', JSON.stringify(x)), e => console.error('BOOKING_NOT_IN_LIGHTFIELD', String(e && e.message || e))));
   await Promise.all(jobs);
