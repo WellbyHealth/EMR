@@ -23,7 +23,7 @@ STACK = [
     ("Intake forms", "New-patient paperwork and consents", "crm", 60),
     ("Reviews and email marketing", "Recalls, campaigns and review requests", "crm", 150),
     ("E-prescribing add-on", "eRx and controlled substances", "dispensing", 60),
-    ("Supplement dispensary", "A separate store for supplements and products", "dispensing", 0),
+    ("Supplement store", "A separate store for supplements and products", "dispensing", 0),
     ("Bill pay and AP", "Paying vendors and approving bills", "finance", 50),
     ("Cards and expenses", "Corporate cards and receipt tracking", "finance", 0),
     ("Inventory spreadsheets", "Supplies and product stock", "finance", 0),
@@ -37,7 +37,7 @@ INTEGRATIONS = [
     ("Built into Arrow", "live", [
         ("Ambient AI scribe", "Part of the EHR. No separate tool."), 
         ("Patient links", "Booking, intake, payments and notes by text or email."), ("Online and AI booking", "Booking page, voice and chat agents."), ("Zocdoc and booking marketplaces", "Marketplace bookings land on your Arrow calendar."),
-        ("Supplement dispensary", "Protocols, checkout and auto-ship."), ("Payments and payment links", "Cards on file, links and Tap to Pay on any phone."), ("Reviews and reputation", "Review requests after the visit, with your rating tracked."),
+        ("Supplement store", "Protocols, checkout and auto-ship."), ("Payments and payment links", "Cards on file, links and Tap to Pay on any phone."), ("Reviews and reputation", "Review requests after the visit, with your rating tracked."),
         ("Bill pay and approvals", "Vendor bills read, coded and approved, with purchase orders."), ("Booking API for AI assistants", "Authenticated booking for patients' own AI assistants.")]),
     ("Labs and diagnostics", "live", [("Quest Diagnostics", "Orders and results"), ("Labcorp", "Orders and results"), ("Specialty labs", "Functional and specialty panels"), ("Imaging centers", "Orders and reports")]),
     ("Prescribing and pharmacy", "live", [("DoseSpot", "E-prescribing, refills and controlled substances through the Surescripts network"), ("Surescripts network", "eRx, refills and medication history, through DoseSpot"), ("EPCS", "Electronic prescribing of controlled substances, through DoseSpot"), ("Compounding pharmacies", "Orders and status"), ("Photon Health", "E-prescribing network"), ("Fullscript", "Supplement and product orders")]),
@@ -155,7 +155,7 @@ def build(g):
          "The claim is built from the signed note, checked before it goes out, and tracked to payment. Arrow drafts a fix for every denial."),
         ("CRM", "crm", ["Texting and two-way SMS", "Phone and voicemail", "Online booking", "Intake forms", "Reviews and email marketing"],
          "Calls, texts and email arrive in one inbox. The AI receptionist answers the phone and books into the same schedule your staff use."),
-        ("Ops & Finance", "finance", ["Supplement dispensary", "Bill pay and AP", "Cards and expenses", "Inventory spreadsheets", "Reporting and spreadsheets"],
+        ("Ops & Finance", "finance", ["Supplement store", "Bill pay and AP", "Cards and expenses", "Inventory spreadsheets", "Reporting and spreadsheets"],
          "Products, stock, vendor bills and card spend sit next to the revenue that pays for them, and you can ask Anna about any of it."),
     ]
     assert sorted(t for _, _, ts, _ in RS_GROUPS for t in ts) == sorted(n for n, _, _, _ in STACK)
@@ -285,8 +285,8 @@ def chat_kb(BRAND, CATEGORIES, SPECIALTIES, POSTS):
         (["scribe", "ambient", "note", "charting", "documentation", "dictation"], "The ambient AI scribe listens to the visit with consent, drafts the note in your specialty's format, suggests codes and queues orders. The clinician reviews and signs, and codes flow into the claim.", [("AI EHR", "/platform/ehr"), ("Scribe buyer's guide", "/blog/ambient-ai-scribe-buyers-guide")]),
         (["billing", "claim", "denial", "rcm", "insurance", "coding", "clearinghouse", "eligibility"], "Revenue cycle is built in: eligibility checks, AI-suggested codes from the note, claim scrubbing, denial management with draft appeals, and online payments for patient balances.", [("Revenue cycle", "/platform/rcm"), ("Denials checklist", "/blog/reduce-claim-denials-checklist")]),
         (["text", "sms", "inbox", "message", "crm", "marketing", "campaign", "reactivat", "recall", "voicemail"], "Every text, call, voicemail and secure message lands in one inbox, threaded per patient. You can run text and email campaigns for recalls, win-backs, new services and review requests, with consent and opt-outs enforced and the visits each campaign booked.", [("Patient CRM", "/platform/crm")]),
-        (["supplement", "fullscript", "dispens", "protocol", "retail", "product"], "You can send supplement protocols straight from the chart. Patients check out and can get auto-ship, all on the same record. No separate store needed.", [("Prescribing and dispensing", "/platform/dispensing")]),
-        (["prescri", "erx", "e-prescrib", "pharmacy", "refill"], "E-prescribing is part of the platform, alongside dispensing, so refills and protocols live on the patient record.", [("Prescribing and dispensing", "/platform/dispensing")]),
+        (["supplement", "fullscript", "dispens", "protocol", "retail", "product"], "You can send supplement protocols straight from the chart. Patients check out and can get auto-ship, all on the same record. No separate store needed.", [("E-prescribing and supplements", "/platform/dispensing")]),
+        (["prescri", "erx", "e-prescrib", "pharmacy", "refill"], "E-prescribing is part of the platform. The doctor sends the prescription through DoseSpot and the patient's pharmacy fills it.", [("E-prescribing and supplements", "/platform/dispensing")]),
         (["finance", "vendor", "bill pay", "ap", "accounts payable", "card", "expense", "budget", "inventory", "bank", "payroll", "gusto", "adp", "rippling", "ramp", "brex", "amex"], "The business side runs in the same place: bank accounts, vendor bills and approvals, card spend and inventory, next to your revenue. Payroll from Gusto, ADP, Rippling or Paychex and card spend from Ramp, Brex, Amex and bank cards feed the P&L.", [("Finance", "/platform/finance")]),
         (["schedul", "book", "appointment", "agent", "receptionist", "phone", "voice", "no-show", "waitlist"], "Agentic scheduling: voice and chat agents answer calls and texts around the clock and book, move or fill visits from the waitlist. Patients' own AI assistants can book through a secure API.", [("AI assistant", "/platform/ai-assistant"), ("Agentic scheduling guide", "/blog/agentic-scheduling-ai-agents-book-appointments")]),
         (["assistant", "ask ariya", "ask anna", "anna", "question", "report", "analytics", "dashboard"], "Ask Anna answers questions across the chart and the money, like who owes over $200 and has a visit next week, and can act on the answer.", [("AI assistant", "/platform/ai-assistant")]),

@@ -484,7 +484,7 @@ body="""
 <li><b>Clinical:</b> EHR, a separate dictation or AI scribe tool, e-prescribing, lab and imaging interfaces, patient intake forms.</li>
 <li><b>Revenue:</b> practice management and scheduling, eligibility checks, clearinghouse, a billing company portal, a patient payments tool.</li>
 <li><b>Patient engagement:</b> two-way texting, phone and voicemail, reviews, email marketing, an online booking page, a patient portal.</li>
-<li><b>Products:</b> a supplement dispensary or retail storefront, inventory spreadsheets.</li>
+<li><b>Products:</b> a supplement store or retail storefront, inventory spreadsheets.</li>
 <li><b>Business:</b> accounting, bill pay, cards and expense tracking, payroll, banking, reporting.</li>
 </ul>
 
@@ -737,7 +737,7 @@ body="""
 <p>Many cash-pay patients still have insurance. A superbill, an itemized receipt with codes, lets them seek out-of-network reimbursement on their own. Generating it automatically from the visit saves the front desk time and patients appreciate it.</p>
 
 <h2>One checkout for everything</h2>
-<p>The admin burden of cash-pay revenue comes from running memberships, packages, retail and deposits in separate tools. When they share one patient record and one checkout, patients pay once, staff see one balance, and reporting shows true revenue per patient. See how <a href="/specialties/med-spa">Arrow works for med spas</a> and <a href="/specialties/functional-medicine">functional medicine</a>, or explore <a href="/platform/dispensing">prescribing and dispensing</a>.</p>
+<p>The admin burden of cash-pay revenue comes from running memberships, packages, retail and deposits in separate tools. When they share one patient record and one checkout, patients pay once, staff see one balance, and reporting shows true revenue per patient. See how <a href="/specialties/med-spa">Arrow works for med spas</a> and <a href="/specialties/functional-medicine">functional medicine</a>, or explore <a href="/platform/dispensing">e-prescribing and supplements</a>.</p>
 <p class="small muted">This article is general information, not legal or tax advice.</p>
 """),
 

@@ -128,16 +128,18 @@ CATEGORIES = [
         ],
     },
     {
-        "slug": "dispensing", "name": "Prescribing and dispensing", "short": "Prescribe and dispense in one click",
+        "slug": "dispensing", "name": "E-prescribing and supplements", "short": "Send prescriptions to the pharmacy from the chart",
+        # Google Ads disapproved our ads as "Prescription drug sale" when this read "Prescribe and dispense".
+        # Arrow sends prescriptions through DoseSpot and sells no drugs, so pair "dispense" only with supplements.
         "menu": "E-prescribing, supplements, storefront, refills",
-        "lead": "Send prescriptions, recommend supplements and sell products from the same screen as the note. Patients order in one tap, and refills run themselves.",
+        "lead": "Send prescriptions, recommend supplements and sell retail products from the same screen as the note. The pharmacy fills the prescription, and patients order supplements from a link.",
         "problem": "Prescribing lives in one tool, supplements in another and retail in a third, so revenue and adherence leak between them.",
         "features": [
             ("E-prescribing", "Write prescriptions in the chart with allergy and drug interaction checks. Prescriptions go to pharmacies through DoseSpot, including controlled substances (EPCS)."),
             ("Supplement dispensing", "Recommend from a catalog of professional-grade brands, shipped direct to the patient."),
             ("Practice storefront", "Your own branded online store for supplements, skincare and products."),
             ("Protocols", "Save the protocols you use most and send them in one click."),
-            ("Refills and auto-ship", "Patients set auto-ship; refill requests arrive as one-tap approvals."),
+            ("Refills and auto-ship", "Patients set supplements to auto-ship, and prescription refill requests reach the doctor for approval."),
             ("Safety checks", "Allergy and interaction checks run before a prescription leaves the practice."),
         ],
         "screen": "dispense",

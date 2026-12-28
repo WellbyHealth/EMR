@@ -64,7 +64,7 @@ LAYERS = [
     ("ehr", "AI EHR", "Charting and the scribe", "The scribe listens to the visit and drafts the note in your template. Diagnoses, orders and codes it suggests wait for a clinician to confirm before anything is filed."),
     ("rcm", "Revenue cycle", "Claims and payments", "Coverage is checked when the visit is booked. The claim is built from the signed note, checked before it leaves, and a denial comes back with the fix drafted."),
     ("crm", "Patient CRM", "Leads and campaigns", "Every inquiry becomes a lead that Arrow answers in a minute. Campaigns work leads by text and email until they book, and show the revenue each one brought in."),
-    ("dispensing", "Prescribing and dispensing", "eRx and dispensary", "Prescriptions, supplement protocols and retail products go out from the chart. Patients pay from a link, and refills ship on a schedule."),
+    ("dispensing", "E-prescribing and supplements", "eRx and supplements", "Prescriptions, supplement protocols and retail products go out from the chart. The pharmacy fills the prescription, and supplement reorders ship on a schedule."),
     ("finance", "Finance", "Payroll, cards and bills", "Payroll, card spend, vendor bills and purchase orders sit beside visits and payments, so the owner sees margins without a spreadsheet."),
     ("ai-assistant", "AI assistant", "Ask and act", "Ask a question across charts and money and get an answer with sources. Then let Anna book the visit, send the link or follow up on the balance."),
 ]
@@ -89,7 +89,7 @@ LAYER_DESC = {
     "ehr": ("EHR", "Electronic health record", "The ambient scribe records the visit with consent, drafts the note in your template and suggests billing codes for the clinician to confirm. Nothing it adds is filed until a clinician signs, and signing sends the charges to billing."),
     "rcm": ("RCM", "Revenue cycle management", "Codes come from the signed note, claims are scrubbed and tracked in one queue, and each denial arrives with an appeal drafted. Eligibility checks, claim submission and ERA posting run through Stedi's clearinghouse."),
     "crm": ("CRM", "Patient relationship management", "Every call, form, chat and ad inquiry becomes a lead that Arrow answers in a minute. Campaigns work it by text and email until it books, one click makes it a patient, and you see the revenue each campaign brings in."),
-    "dispensing": ("Rx", "Prescribing and dispensing", "Prescriptions, supplement protocols and retail products go out from the chart. The patient pays from a link, the order ships to their door, and refills run on a schedule."),
+    "dispensing": ("Rx", "E-prescribing and supplements", "Prescriptions, supplement protocols and retail products go out from the chart. The pharmacy fills the prescription. Patients pay for supplements from a link, and reorders ship on a schedule."),
     "finance": ("Finance", "Practice finance", "Payroll from your payroll provider, card spend, vendor bills and purchase orders sit beside visits and payments. Bills are approved and paid in the same place, so the owner sees margins without a spreadsheet."),
     "ai-assistant": ("AI", "Ask Anna", "Ask a question across charts, claims and money and get an answer with its sources. Then let Anna book the visit, send the payment link or follow up on the balance."),
 }
@@ -100,7 +100,7 @@ def layers(h2, lead, keys=None, cls="", photos=False, focus=False):
     out = ""
     for i, (slug, name, sub, para) in enumerate(rows):
         ab, full, desc = LAYER_DESC[slug]
-        more = {"ehr": "See the EHR", "rcm": "See billing and RCM", "crm": "See the patient CRM", "dispensing": "See prescribing and dispensing",
+        more = {"ehr": "See the EHR", "rcm": "See billing and RCM", "crm": "See the patient CRM", "dispensing": "See e-prescribing and supplements",
                 "finance": "See finance", "ai-assistant": "See the AI assistant"}[slug]
         out += (f'<article class="lyr-i" id="layer-{slug}"><div class="lyr-t"><h3><b>{ab}</b><span>{full}</span></h3><p>{desc}</p>'
                 f'<a href="/platform/{slug}">{more}<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 4l4 4-4 4"/></svg></a></div>'

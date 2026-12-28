@@ -13,7 +13,7 @@ URL: https://runonarrow.com/
 Replace your outdated EHR and the billing, phone and texting tools bolted onto it with one platform. AI agents code visits and scrub claims.
 
 
-**What is Arrow AI?** Arrow AI is the AI operating system for medical practices. It runs the whole practice on one patient record: the EHR with an ambient AI scribe, billing and claims, a patient CRM with a unified inbox, e-prescribing and dispensing, practice finances, and AI agents that answer and book. It replaces the outdated EHR and the billing, phone, scheduling and messaging tools bolted onto it with one platform.
+**What is Arrow AI?** Arrow AI is the AI operating system for medical practices. It runs the whole practice on one patient record: the EHR with an ambient AI scribe, billing and claims, a patient CRM with a unified inbox, e-prescribing and supplements, practice finances, and AI agents that answer and book. It replaces the outdated EHR and the billing, phone, scheduling and messaging tools bolted onto it with one platform.
 
 **Who is Arrow AI for?** Independent practices, from a solo clinician to multi-location groups such as orthodontic and dental groups, across 42 specialties. It works for insurance-based practices, cash-pay clinics and hybrids, with memberships, packages and retail alongside claims.
 
@@ -37,7 +37,7 @@ Replace your outdated EHR and the billing, phone and texting tools bolted onto i
 
 URL: https://runonarrow.com/platform
 
-Arrow is one system for the chart, billing, phones, patient messages and the books of a medical practice: an AI EHR and scribe, revenue cycle, patient CRM, AI receptionist, prescribing and dispensing, payments, finance and an AI assistant.
+Arrow is one system for the chart, billing, phones, patient messages and the books of a medical practice: an AI EHR and scribe, revenue cycle, patient CRM, AI receptionist, e-prescribing and supplements, payments, finance and an AI assistant.
 
 
 **What is included in the Arrow AI platform?** Arrow AI includes six hubs on one patient record: a clinical hub with the ambient scribe and e-prescribing, a front desk hub with the AI receptionist, booking and texts, a marketing hub, a billing hub, a CFO hub for payments and cash, and an owner hub with the owner view and Ask Anna.
@@ -200,16 +200,18 @@ A HIPAA-aware patient CRM that answers every lead in a minute, works it with tex
 
 ---
 
-## E-prescribing and supplement dispensing
+## E-prescribing and supplements
 
 URL: https://runonarrow.com/platform/dispensing
 
-E-prescribing plus an integrated supplement and product dispensary with protocols, auto-ship and patient checkout, sent straight from the chart.
+E-prescribing to the patient's pharmacy, plus a supplement and product store with protocols, auto-ship and patient checkout, sent straight from the chart.
 
 
 **Can I sell supplements from the chart?** Yes. Recommend products or saved protocols from the visit, and the patient checks out from a secure link with auto-ship for refills.
 
 **Does Arrow support e-prescribing?** Yes. You prescribe from the chart with allergy and interaction checks, and prescriptions reach pharmacies on the Surescripts network through DoseSpot, including controlled substances.
+
+**Does Arrow sell or dispense prescription drugs?** No. Arrow is software for medical practices. The doctor writes the prescription, Arrow sends it through DoseSpot, and the patient's pharmacy fills it.
 
 **Are prescriptions checked before they are sent?** Yes. Allergy and interaction checks run on every prescription before it leaves the practice, and an allergy conflict stops it from being sent.
 
@@ -1081,7 +1083,7 @@ URL: https://runonarrow.com/replace-your-stack
 See the 15+ tools a typical medical practice runs, from the EHR and clearinghouse to texting, dispensing and bill pay, and how Arrow replaces them with one platform.
 
 
-**What tools can Arrow AI replace?** Up to 17 common tools: the EHR, AI scribe, practice management, clearinghouse, billing portal, patient payments, texting, phones, online booking, intake forms, reviews and email marketing, e-prescribing, a supplement dispensary, bill pay, cards, inventory spreadsheets and reporting.
+**What tools can Arrow AI replace?** Up to 17 common tools: the EHR, AI scribe, practice management, clearinghouse, billing portal, patient payments, texting, phones, online booking, intake forms, reviews and email marketing, e-prescribing, a supplement store, bill pay, cards, inventory spreadsheets and reporting.
 
 **Why does one patient record matter more than one invoice?** Because separate products sold as a bundle still need data re-keyed between them. With one record, codes flow from the note to the claim and every text, call and payment lands on one patient timeline.
 
@@ -2073,7 +2075,7 @@ Most stacks grow in the same order. Clinical software comes first, then billing,
 
 - Patient engagement: two-way texting, phone and voicemail, reviews, email marketing, an online booking page, a patient portal.
 
-- Products: a supplement dispensary or retail storefront, inventory spreadsheets.
+- Products: a supplement store or retail storefront, inventory spreadsheets.
 
 - Business: accounting, bill pay, cards and expense tracking, payroll, banking, reporting.
 
@@ -2445,7 +2447,7 @@ Many cash-pay patients still have insurance. A superbill, an itemized receipt wi
 
 ## One checkout for everything
 
-The admin burden of cash-pay revenue comes from running memberships, packages, retail and deposits in separate tools. When they share one patient record and one checkout, patients pay once, staff see one balance, and reporting shows true revenue per patient. See how Arrow works for med spas and functional medicine, or explore prescribing and dispensing.
+The admin burden of cash-pay revenue comes from running memberships, packages, retail and deposits in separate tools. When they share one patient record and one checkout, patients pay once, staff see one balance, and reporting shows true revenue per patient. See how Arrow works for med spas and functional medicine, or explore e-prescribing and supplements.
 
 This article is general information, not legal or tax advice.
 
@@ -4300,7 +4302,7 @@ Good, better and best plans with features unlocked at each tier, plus usage char
 
 We share Arrow's pricing on a short demo, based on your practice. The plan has three extras, and we name them up front so the quote and the total stay close together.
 
-- The plan includes the EHR and ambient scribe, AI coding suggestions, the Ask Anna assistant, the text and chat agents, the patient CRM and texting, online booking and patient links, video visits, prescribing and dispensing, and finance.
+- The plan includes the EHR and ambient scribe, AI coding suggestions, the Ask Anna assistant, the text and chat agents, the patient CRM and texting, online booking and patient links, video visits, e-prescribing and supplements, and finance.
 
 - Data migration, onboarding and training are free, every workspace gets a signed BAA, and there is no setup fee.
 

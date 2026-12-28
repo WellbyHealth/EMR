@@ -118,7 +118,7 @@
     step();
   };
   // tour
-  const TOUR = [['today', 'Your day, under one roof', 'Schedule, collections and an AI briefing. Some visits were booked overnight by AI agents.'], ['scribe', 'The scribe writes the note', 'Press Record visit and watch the note and codes appear.'], ['claims', 'Claims from the note', 'Fix a claim or send an AI appeal in one click.'], ['inbox', 'One inbox', 'Every text, call and portal message, threaded per patient. Try AI draft.'], ['dispense', 'Prescribe and dispense', 'Send a supplement protocol. The patient checks out by text.'], ['spend', 'Run the business', 'Approve vendor bills from the same platform.'], ['ask', 'Ask Anna anything', 'One AI that sees the chart and the money.']];
+  const TOUR = [['today', 'Your day, under one roof', 'Schedule, collections and an AI briefing. Some visits were booked overnight by AI agents.'], ['scribe', 'The scribe writes the note', 'Press Record visit and watch the note and codes appear.'], ['claims', 'Claims from the note', 'Fix a claim or send an AI appeal in one click.'], ['inbox', 'One inbox', 'Every text, call and portal message, threaded per patient. Try AI draft.'], ['dispense', 'E-prescribing and supplements', 'Send a supplement protocol. The patient checks out by text.'], ['spend', 'Run the business', 'Approve vendor bills from the same platform.'], ['ask', 'Ask Anna anything', 'One AI that sees the chart and the money.']];
   let tk = -1, tip = null;
   const tour = k => {
     tk = k; if (tip) tip.remove(); app.querySelectorAll('.glow').forEach(x => x.classList.remove('glow'));

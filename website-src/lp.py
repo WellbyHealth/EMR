@@ -545,7 +545,7 @@ TOUR = [("Ambient AI scribe", "Listens with consent and drafts the note in your 
         ("Scheduling and online booking", "Provider calendars, rooms, waitlists and online booking, with reminders that go out on their own.", "schedule"),
         ("Patient inbox", "Texts, email, calls, voicemail and secure messages on one timeline per patient, with replies drafted for you.", "inbox"),
         ("Claims and billing", "Codes flow from the signed note into a scrubbed claim, tracked on one board from prior auth to paid.", "rcm"),
-        ("Prescribing and dispensing", "Send prescriptions from the note with interaction checks, and dispense supplements from the chart.", "pharmacy"),
+        ("E-prescribing and supplements", "Send prescriptions from the note with interaction checks, and recommend supplements from the chart.", "pharmacy"),
         ("Ask Anna", "Ask a plain-language question across patients, claims and payments, then turn the answer into a task.", "ask"),
         ("Owner view", "Revenue, margin and payer mix next to every visit, so a payer paying less shows up the week it starts.", "owner")]
 
