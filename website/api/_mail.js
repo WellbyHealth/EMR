@@ -11,7 +11,7 @@ import tls from 'node:tls';
 const SITE = 'https://runonarrow.com';
 // Arrow's Google Calendar booking page (same as CAL_LINK in website-src/book.py)
 export const CAL_LINK = 'https://calendar.app.google/VtLWgHyG8BKoxRLBA';
-const TEAM = () => process.env.LEAD_EMAIL_TO || 'team@runonarrow.com';
+export const TEAM = () => process.env.LEAD_EMAIL_TO || 'team@runonarrow.com';
 
 function smtpSend({ user, pass, from, to, raw }) {
   return new Promise((resolve, reject) => {
@@ -46,13 +46,13 @@ function smtpSend({ user, pass, from, to, raw }) {
 }
 
 const enc = s => `=?UTF-8?B?${Buffer.from(s).toString('base64')}?=`;
-const clean = s => String(s || '').replace(/[\r\n<>"]+/g, ' ').trim();
+export const clean = s => String(s || '').replace(/[\r\n<>"]+/g, ' ').trim();
 const b64 = s => Buffer.from(s).toString('base64').replace(/.{76}/g, '$&\n');
 const esc = s => String(s || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const addr = (name, email) => `${name ? enc(name) + ' ' : ''}<${clean(email)}>`;
+export const addr = (name, email) => `${name ? enc(name) + ' ' : ''}<${clean(email)}>`;
 
 // a text and an HTML version in one message
-function message({ from, to, replyTo, subject, text, html }) {
+export function message({ from, to, replyTo, subject, text, html }) {
   const boundary = 'arrow-' + Math.random().toString(36).slice(2);
   return [
     `From: ${from}`, `To: ${to}`, ...(replyTo ? [`Reply-To: ${replyTo}`] : []),
