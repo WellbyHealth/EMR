@@ -956,7 +956,7 @@ def specialty(s):
 {spec_jobs(s)}
 <section class="sx-sec sx-row sx-wf"><div><h2>{E(s.get("how") or "What Arrow does for your team each day")}</h2><ul class="sx-list">{wf}<li>{lp.si("dollar", "ok")}<span><b>Getting paid:</b> {money}</span></li></ul>
 <p class="sx-more"><a href="/demo?specialty={s["slug"]}">Book a {E(s.get("low") or s["name"].lower())} demo{lp.ARROW}</a></p></div>
-<div class="sx-tint">{player([("scribe","Your " + note + " note draft, ready to review"),("timeline","Every visit, message and payment in one timeline"),("claims" if not s["cash"] else "payment","Getting paid, automatically"),("assistant","Ask Anna about your practice")], s["name"] + " walkthrough", slug=s["slug"])}</div></section>
+<div class="sx-tint">{player([("scribe","Your " + note + " note draft, ready to review"),("timeline","Every visit, message and payment in one timeline"),("claims" if not s["cash"] else "payment","Getting paid, automatically"),("assistant","Ask Anna about your practice")], s["name"] + " product screens", slug=s["slug"])}</div></section>
 {payouts_band(s["slug"])}{groups_band(s["slug"])}{rm}{spec_call(s["slug"])}{frontdesk(s["slug"]) if s["slug"] != "veterinary" else ""}
 <section class="sx-sec"><div class="sx-head"><h2>Guides for {E(s["name"].lower() if s["slug"]!="ent" else s["name"])} practices</h2></div><div class="pgrid">{"".join(post_card(p) for p in spec_posts(s))}</div></section>
 <section class="sx-sec sx-faq"><h2>{E(s["name"])} software FAQ</h2><div class="faq">{spec_faq(s)}</div></section>
