@@ -58,7 +58,7 @@ export default function VideoVisit({ params }: { params: Promise<{ id: string }>
   const initials = other.replace(/^Dr\.?\s+/, "").split(" ").map((w) => w[0]).slice(0, 2).join("");
   function end() {
     stream.current?.getTracks().forEach((t) => t.stop());
-    if (patientView) { router.push("/portal"); return; }
+    if (patientView) { router.push(`/portal?p=${p!.id}`); return; }
     update((d) => logAudit(d, "Ended video visit", `${p!.name}, ${Math.max(1, Math.round(secs / 60))} min`));
     router.push(`/visit/${a!.id}`);
   }
