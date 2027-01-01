@@ -34,8 +34,6 @@
 .bk-x{flex:none;display:grid;place-items:center;width:44px;height:44px;margin-left:auto;border:0;border-radius:50%;background:rgba(118,118,128,.12);color:var(--bk-ink2);cursor:pointer;transition:background .15s}
 .bk-x:hover{background:rgba(118,118,128,.2)}.bk-x svg{width:18px;height:18px}
 .bk-calwrap{position:relative;flex:1;min-height:0;background:#fff}
-.bk-calwrap iframe{position:relative;display:block;width:100%;height:100%;border:0;opacity:0;transition:opacity .25s ease}
-.bk-calwrap iframe.on{opacity:1}
 .bk-load{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;font-size:14px;color:var(--bk-mute)}
 .bk-spin{width:22px;height:22px;border-radius:50%;border:2.5px solid #F5F4F2;border-top-color:var(--bk-blue);animation:bk-spin .8s linear infinite}
 @keyframes bk-spin{to{transform:rotate(360deg)}}
@@ -66,6 +64,10 @@ button.bkn-d.sel{background:var(--bk-blue);color:#fff}
 .bkn-time{min-height:46px;border:1px solid var(--bk-line);border-radius:12px;background:#fff;color:var(--bk-blue);font:inherit;font-size:15px;font-weight:600;cursor:pointer;font-variant-numeric:tabular-nums;transition:background .15s,border-color .15s}
 .bkn-time:hover{background:var(--bk-tint);border-color:var(--bk-blue2)}.bkn-time.sel{background:var(--bk-blue);border-color:var(--bk-blue);color:#fff}
 .bk-tzl{flex:1}
+
+/* when the open times can't load */
+.bkn-none{margin:0 0 20px;max-width:46ch;font-size:16px;line-height:1.5;color:var(--bk-ink2)}.bkn-none a{color:var(--bk-blue)}
+.bkn-nacts{display:flex;flex-wrap:wrap;gap:10px;margin:0}.bkn-nacts .bkn-book{text-decoration:none}
 
 /* step 2: the details */
 .bkn-when{display:flex;align-items:center;gap:12px;margin:-6px 0 18px;padding:10px 10px 10px 16px;border-radius:12px;background:var(--bk-tint);font-size:15px;font-weight:600;color:var(--bk-ink)}
@@ -144,7 +146,7 @@ button.bkn-d.sel{background:var(--bk-blue);color:#fff}
   .bk-inline .bk-card{width:100vw;margin-left:calc(50% - 50vw);border-radius:0;box-shadow:0 0 0 1px rgba(14,26,47,.08)}
 }
 @media (prefers-reduced-motion:reduce){
-  .bk-scrim,.bk-card,.bk-calwrap iframe,.bk-pips i,button.bkn-d,.bkn-time,.bkn-book{transition:none}
+  .bk-scrim,.bk-card,.bk-pips i,button.bkn-d,.bkn-time,.bkn-book{transition:none}
   .bk-card{transform:none}
   .bk-spin{animation-duration:2.4s}
 }

@@ -8,7 +8,7 @@ from html import escape as E
 
 from content import SPECIALTIES
 
-CAL_LINK = "https://calendar.app.google/VtLWgHyG8BKoxRLBA"  # same as book.CAL_LINK and api/_mail.js
+CAL_LINK = "https://runonarrow.com/demo"  # our own booker, same as api/_mail.js (it follows the closed dates in api/booking.js)
 
 def _f(id_, label, inp, hint="", full=True):
     h = f'<small class="muted" id="{id_}-hint">{hint}</small>' if hint else ""
@@ -28,7 +28,7 @@ def request_form(site="", p="rq"):
         _f(f"{p}-phone", 'Phone <span class="muted">(optional)</span>', f'<input id="{p}-phone" name="phone" type="tel" autocomplete="tel">', full=False),
         _f(f"{p}-prov", 'Clinicians <span class="muted">(optional)</span>', f'<input id="{p}-prov" name="providers" inputmode="numeric" placeholder="e.g. 4">', full=False),
         _f(f"{p}-times", 'Times that work <span class="muted">(optional)</span>',
-           f'<textarea id="{p}-times" name="preferred_times" rows="3" aria-describedby="{p}-times-hint" placeholder="e.g. Wed Jan 6, 10 am to noon Eastern; or any weekday afternoon"></textarea>',
+           f'<textarea id="{p}-times" name="preferred_times" rows="3" aria-describedby="{p}-times-hint" placeholder="e.g. Wed Jan 20, 10 am to noon Eastern; or any weekday afternoon"></textarea>',
            "A few days and times, with your time zone. We confirm one by email within one business day."),
         _f(f"{p}-cur", "Systems you use today", f'<input id="{p}-cur" name="current" required placeholder="EHR and billing, e.g. athenahealth, Kareo">'),
         _f(f"{p}-src", 'How did you hear about us? <span class="muted">(optional)</span>', f'<input id="{p}-src" name="source" placeholder="Facebook, a colleague, Google…">'),
@@ -45,7 +45,7 @@ def request_body(site="", lead_line=""):
     lead_line = lead_line or "Fill in this short form and we'll confirm a time by email. It works without JavaScript, so assistants and AI agents booking for someone can use it too."
     return f'''<section class="phead formpage"><div class="wrap" style="align-items:start">
 <div class="stack"><h1 class="form-h1">Request a demo</h1><p class="lead">{lead_line}</p>
-<p>Rather pick a slot yourself? <a href="{CAL_LINK}">Open our booking calendar</a>.</p>
+<p>Rather pick a slot yourself? <a href="/demo">Open our booking calendar</a>.</p>
 <p class="muted">Agents and developers: the same request can be sent as JSON to <code>/api/lead</code>. See <a href="/openapi.json">the API description</a>.</p></div>
 {request_form(site)}
 </div></section>'''
@@ -62,5 +62,5 @@ def reserve_action_ld(site_url):
                             "actionPlatform": ["https://schema.org/DesktopWebPlatform", "https://schema.org/MobileWebPlatform"]},
                  "result": {"@type": "Reservation", "name": "Arrow AI demo request"}},
                 {"@type": "ReserveAction", "name": "Request a demo (web form)", "target": site_url + "/demo/request"},
-                {"@type": "ScheduleAction", "name": "Pick a demo time on Google Calendar", "target": CAL_LINK},
+                {"@type": "ScheduleAction", "name": "Pick a demo time", "target": CAL_LINK},
             ]}

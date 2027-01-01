@@ -9,8 +9,8 @@ import tls from 'node:tls';
 //   LEAD_EMAIL_TO  optional, defaults to team@runonarrow.com
 // Mail goes out through Google, so the domain's SPF (include:_spf.google.com) already covers it.
 const SITE = 'https://runonarrow.com';
-// Arrow's Google Calendar booking page (same as CAL_LINK in website-src/book.py)
-export const CAL_LINK = 'https://calendar.app.google/VtLWgHyG8BKoxRLBA';
+// Arrow's own booking page (same as CAL_LINK in website-src/request_form.py). It follows the closed dates in booking.js.
+export const CAL_LINK = 'https://runonarrow.com/demo';
 export const TEAM = () => process.env.LEAD_EMAIL_TO || 'team@runonarrow.com';
 
 function smtpSend({ user, pass, from, to, raw }) {
@@ -130,7 +130,7 @@ export function confirmationCopy(lead) {
   return {
     subject: 'We got your request for an Arrow walkthrough',
     eyebrow: 'Request received', title: "Let's find a time.",
-    lead: `Hi ${first}, thanks for asking about Arrow. Pick a time on our calendar and Google Calendar will send you the invite with the video link.`,
+    lead: `Hi ${first}, thanks for asking about Arrow. Pick a time on our calendar and we'll email you the invite with the video link.`,
     steps: ['A 30-minute walkthrough of Arrow, built around your practice.', 'Nothing to install or prepare.'],
     after: "Questions first? Just reply to this email.", cta: { label: 'Pick a time', href: CAL_LINK },
   };
