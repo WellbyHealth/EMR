@@ -1,16 +1,15 @@
 """Book-a-demo booker: one small window, Arrow's brand panel beside the open times, visible right away.
 Every "Book a demo" link opens it as a dialog; the /demo page shows the same window inline (assets/book.js wires
-both). The visitor clicks a time and Google's own short form asks for name and email, then sends the invite and the
-Meet link; Google Calendar notifies the team of every booking."""
+both). The visitor picks a time from /api/booking, which decides what is open, and adds their details in the same window.
+If the times can't load, the window offers the request form and the team's email instead. Nothing here links to Google's
+own appointment page, because that page ignores the closed dates set in website/api/booking.js."""
 import html
 from brand import word_svg
 
 E = lambda s: html.escape(str(s), quote=True)
 
-# Arrow's Google Calendar appointment schedule ("Arrow AI Demo"). CAL_LINK is the short link
-# Google gives out; CAL_EMBED is the same page in its embeddable form.
-CAL_LINK = "https://calendar.app.google/VtLWgHyG8BKoxRLBA"
-CAL_EMBED = "https://calendar.google.com/calendar/appointments/schedules/AcZssZ1bKcvzU-IDw3U2bSGVfmYVwTJ6Uqs2Bhsy63B7Vd07FcaljEO0Wm08CAhrK_Xu6022HJoJqRb5?gv=true"
+# The plain request form (request_form.py). Absolute, because the surgery and specialty sites use this booker too.
+FORM_LINK = "https://runonarrow.com/demo/request"
 
 def _icon(d):
     return f'<svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="{d}" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'
@@ -30,8 +29,8 @@ CHECKS = _icon("M5 10.5l3 3 7-7")
 WHY = ("A live walkthrough on your own workflows", "Your data migrated for you, free", "Live on your date, with training for every role")
 
 def booker(p="bk", inline=False):
-    """One small window: Arrow's brand panel, then the booking steps (Arrow's picker on /api/booking, or Google's
-    booking page until that is switched on). p prefixes the ids so the /demo page and the dialog can share a page."""
+    """One small window: Arrow's brand panel, then the booking steps (Arrow's picker on
+    /api/booking, or the request form when it can't load). p prefixes the ids so the /demo page and the dialog can share a page."""
     close = "" if inline else f'<button type="button" class="bk-x" data-bk-close aria-label="Close">{CLOSE}</button>'
     why = "".join(f"<li>{CHECKS}{E(w)}</li>" for w in WHY)
     return f'''<div class="bk-card">
@@ -40,8 +39,8 @@ def booker(p="bk", inline=False):
 <ul class="bk-meta" id="{p}-desc"><li>{CLOCK}30 min</li><li>{VIDEO}Google Meet</li><li class="bk-tzw">{GLOBE}<span data-bk-tz>Your local time</span></li></ul>
 <ul class="bk-why">{why}</ul></aside>
 <section class="bk-main"><div class="bk-top"><p class="bk-steps" data-bk-steps hidden><span class="bk-pips" aria-hidden="true"><i></i><i></i></span><span data-bk-stepl>Step 1 of 2</span></p>{close}</div>
-<div class="bk-calwrap"><div class="bkn" data-bk-native hidden></div><div class="bk-load" data-bk-load aria-hidden="true"><span class="bk-spin"></span>Loading open times\u2026</div><iframe data-bk-cal data-src="{CAL_EMBED}" title="Open demo times, by Google Calendar" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
-<div class="bk-foot" data-bk-alt><p class="bk-calalt">Pick a time, then add a few details about your practice. Calendar not loading? <a href="{CAL_LINK}" target="_blank" rel="noopener">Open it in a new tab</a>.</p></div></section>
+<div class="bk-calwrap"><div class="bkn" data-bk-native hidden></div><div class="bk-load" data-bk-load aria-hidden="true"><span class="bk-spin"></span>Loading open times\u2026</div></div>
+<div class="bk-foot" data-bk-alt><p class="bk-calalt">Pick a time, then add a few details about your practice. Calendar not loading? <a href="{FORM_LINK}">Request a demo with a short form</a>.</p></div></section>
 </div>'''
 
 def book_modal():

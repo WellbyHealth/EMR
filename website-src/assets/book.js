@@ -1,9 +1,9 @@
-// Book-a-demo booker (book.py markup): one small window with Arrow's Google Calendar booking page, live from the
-// first moment. Every link to /demo opens it as a dialog; the /demo page shows the same window inline. The calendar
-// starts loading as soon as a pointer or focus reaches a "Book a demo" link, so the open times are there on open.
-// When /api/booking is switched on (Google service account set in Vercel), Arrow's own picker replaces Google's page:
-// days, open times in the visitor's time zone, then name and email and Book, all in this window. Otherwise the visitor
-// clicks a time on Google's page and Google's short form takes name and email. Either way Google sends the invite.
+// Book-a-demo booker (book.py markup): one small window with Arrow's open demo times. Every link to /demo opens it as a
+// dialog; the /demo page shows the same window inline. The times start loading as soon as a pointer or focus reaches a
+// "Book a demo" link, so they are there on open. /api/booking gives the open times; the visitor picks a day and time in
+// their own time zone, adds name and email, and books, all in this window. Google sends the invite. If the times can't
+// load, the window offers Try again, the request form and the team's email. It never sends anyone to Google's own
+// appointment page, which ignores the closed dates in api/booking.js.
 (() => {
   const EMAIL = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
@@ -19,7 +19,7 @@
   };
 
   // Open times from /api/booking (Arrow's own picker, Google Calendar behind it). Fetched once per page, early.
-  // { enabled:false } or no answer within 6 s → Google's booking page in the frame, as before.
+  // { enabled:false } or no answer within 6 s → the window offers the request form instead (unavailable()).
   let slotsP;
   const getSlots = () => slotsP || (slotsP = Promise.race([
     fetch('/api/booking', { headers: { accept: 'application/json' } }).then(r => r.ok ? r.json() : { enabled: false }),
@@ -50,23 +50,22 @@
   const CHECK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
   // wires one booker (the dialog's or the /demo page's); returns what the dialog code needs
+  const FORM = 'https://runonarrow.com/demo/request';
   function wire(el, where) {
-    const cal = el.querySelector('[data-bk-cal]');
     const load = el.querySelector('[data-bk-load]');
     const nat = el.querySelector('[data-bk-native]');
     const alt = el.querySelector('[data-bk-alt]');
     const pre = { spec: '', slot: '', email: '' };
     el.querySelectorAll('[data-bk-tz]').forEach(n => { n.textContent = tzLabel(); });
-    cal.addEventListener('load', () => {
-      if (!cal.src) return;
-      load.hidden = true; cal.classList.add('on');
-      if (!cal.dataset.shown) { cal.dataset.shown = '1'; track('demo_calendar_shown', { form: where, picker: 'google' }); }
-    });
-    // clicking into Google's frame moves focus into it: count it as the visitor engaging with the times
-    window.addEventListener('blur', () => { setTimeout(() => {
-      if (document.activeElement === cal && !cal.dataset.used) { cal.dataset.used = '1'; track('demo_calendar_used', { form: where }); }
-    }, 0); });
-    const google = () => { if (!cal.src) cal.src = cal.dataset.src; };
+    // no open times to show (the API is down, slow or empty): say so, and give the visitor another way to reach us
+    const unavailable = () => {
+      load.hidden = true; nat.hidden = false;
+      track('demo_calendar_failed', { form: where });
+      nat.innerHTML = `<h3 class="bkn-h" tabindex="-1">We couldn\u2019t load our open times</h3>
+<p class="bkn-none">You can send us a few times that suit you with our short form, and we\u2019ll confirm one by email within one business day. You can also write to <a href="mailto:team@runonarrow.com">team@runonarrow.com</a>.</p>
+<p class="bkn-nacts"><a class="bkn-book" href="${FORM}">Request a demo</a><button type="button" class="bkn-backb" data-retry>Try again</button></p>`;
+      alt.innerHTML = '';
+    };
 
     // --- Arrow's picker: step 1 pick a time (month calendar + that day's times), step 2 a short details form ---
     const steps = el.querySelector('[data-bk-steps]'), stepl = el.querySelector('[data-bk-stepl]');
@@ -90,7 +89,7 @@
       const keys = [...byDay.keys()].sort();
       st = { byDay, keys, day: keys[0], month: keys[0].slice(0, 7), pick: null, f: st ? st.f : recall(), guests: st ? st.guests : false, more: st ? st.more : false };
       if (pre.slot) { const k = keys.find(k => byDay.get(k).some(s => s.start === pre.slot)); if (k) { st.day = k; st.month = k.slice(0, 7); st.pick = byDay.get(k).find(s => s.start === pre.slot); } }
-      load.hidden = true; cal.remove(); nat.hidden = false;
+      load.hidden = true; nat.hidden = false;
       track('demo_calendar_shown', { form: where, picker: 'arrow', slots: d.slots.length });
       st.pick ? details() : pickTime();
     }
@@ -161,6 +160,7 @@
     }
     const save = () => { const f = nat.querySelector('form'); if (f) st.f = Object.fromEntries(new FormData(f).entries()); };
     nat.addEventListener('click', e => {
+      if (e.target.closest('[data-retry]')) { nat.hidden = true; load.hidden = false; slotsP = null; started = false; loadCal(); return; }
       const mo = e.target.closest('[data-month]');
       if (mo) { const months = [...new Set(st.keys.map(k => k.slice(0, 7)))]; st.month = months[months.indexOf(st.month) + +mo.dataset.month] || st.month;
         st.day = st.keys.find(k => k.startsWith(st.month)) || st.day; pickTime(); nat.querySelector(`[data-month="${mo.dataset.month}"]`).focus(); return; }
@@ -216,13 +216,13 @@
       }
       if (r.error === 'email') return say('Enter a valid email, like name@practice.com.', 'email');
       say('We couldn\u2019t book that just now. Try again in a moment.');
-      foot(`<p class="bkn-legal">Still stuck? <a href="${esc(cal.dataset.src.replace('?gv=true', ''))}" target="_blank" rel="noopener">Book on Google\u2019s page instead</a>.</p><span class="bkn-acts"><button type="button" class="bkn-backb" data-back>Back</button><button type="submit" form="${el.id || where}-f" class="bkn-book">Book demo<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 4l4 4-4 4"/></svg></button></span>`);
+      foot(`<p class="bkn-legal">Still stuck? <a href="${FORM}">Request a time with our short form</a>.</p><span class="bkn-acts"><button type="button" class="bkn-backb" data-back>Back</button><button type="submit" form="${el.id || where}-f" class="bkn-book">Book demo<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 4l4 4-4 4"/></svg></button></span>`);
     });
 
     let started = false;
     const loadCal = () => {
       if (started) return; started = true;
-      getSlots().then(d => (d && d.enabled && d.slots && d.slots.length ? native(d) : google()));
+      getSlots().then(d => (d && d.enabled && d.slots && d.slots.length ? native(d) : unavailable()));
     };
     function preset(params) {
       pre.spec = (params.get('specialty') || '').replace(/[^a-z-]/g, '');
@@ -272,7 +272,7 @@
     root.addEventListener('click', e => { if (e.target.closest('[data-bk-close]')) close(); });
     root.addEventListener('keydown', onKey);
   }
-  const focusables = () => [...root.querySelectorAll('a[href],button,input,select,textarea,iframe,[tabindex]:not([tabindex="-1"])')]
+  const focusables = () => [...root.querySelectorAll('a[href],button,input,select,textarea,[tabindex]:not([tabindex="-1"])')]
     .filter(n => !n.disabled && n.tabIndex >= 0 && !n.classList.contains('hp') && n.offsetParent !== null);
   function onKey(e) {
     if (e.key === 'Escape') { e.preventDefault(); close(); return; }
@@ -311,7 +311,7 @@
     if (opener && opener.focus) opener.focus({ preventScroll: true });
   }
 
-  // warm up: build the dialog and start loading Google's page when a pointer or focus reaches a /demo link,
+  // warm up: build the dialog and start loading the open times when a pointer or focus reaches a /demo link,
   // so the open times are already there when the dialog opens
   const isDemo = a => { try { const u = new URL(a.href, location.href); return u.origin === location.origin && u.pathname.replace(/\/$/, '') === '/demo'; } catch { return false; } };
   const warm = e => {
