@@ -51,7 +51,7 @@
   "rewrites": [
     {
       "source": "/api/booking",
-      "destination": "https://www.runonarrow.com/api/booking"
+      "destination": "https://runonarrow.com/api/booking"
     },
     {
       "source": "/",

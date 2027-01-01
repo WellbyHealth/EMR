@@ -315,7 +315,7 @@ def index():
 
 def vercel_json():
     # open demo times and bookings come from the main site's booker, so every site follows the same closed days
-    rewrites = [{"source": "/api/booking", "destination": "https://www.runonarrow.com/api/booking"}]
+    rewrites = [{"source": "/api/booking", "destination": "https://runonarrow.com/api/booking"}]
     for S in SITES:
         for host in (f"{S['sub']}.{DOMAIN}",):
             hv = [{"type": "host", "value": host}]
