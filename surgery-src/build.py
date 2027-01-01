@@ -662,6 +662,12 @@ if(row&&num){var cs=row.children,raf=0;row.addEventListener('scroll',function(){
 var w=cs[0].getBoundingClientRect().width||1,i=Math.round(row.scrollLeft/(w+12));num.textContent=Math.max(1,Math.min(cs.length,i+1));});},{passive:true});}
 })();</script>"""
 
+# Jan 1, Yaniv: "only give option to book a demo, not view a demo on our website". /tour (the surgery center film and its
+# click-through) is no longer published: vercel.json sends it to /demo. ARROW_FILM=1 builds it for film_tour.cjs only;
+# don't publish that build.
+FILMING = os.environ.get("ARROW_FILM") == "1"
+
+
 def tour_page():
     """/tour: the surgery center film and click-through demo (tour.py). The header's section links point back to the home page."""
     hdr = header().replace('href="#', 'href="/#')
@@ -683,7 +689,7 @@ def demo():
 
 def copy_used():
     """Copy the main site's files that the pages reference, and nothing else."""
-    for p in ("index.html", "demo/index.html", "tour/index.html"):
+    for p in ("index.html", "demo/index.html") + (("tour/index.html",) if FILMING else ()):
         doc = open(os.path.join(OUT, p)).read()
         refs = set(re.findall(r'(?:src|href|srcset|poster)="([^"]+)"', doc))
         refs |= set(u for s in re.findall(r'srcset="([^"]+)"', doc) for u in re.findall(r"(/[^\s,]+)", s))
@@ -722,10 +728,10 @@ def main():
         assert old in b, old
         b = b.replace(old, new)
     open(bj, "w").write(b)
-    for f in ("tour.css", "tour.js"):
+    for f in ("tour.css", "tour.js") if FILMING else ():
         shutil.copy2(os.path.join(HERE, f), os.path.join(OUT, "assets", f))
     # the surgery center film and its call audio (tour.py); made by film_tour.cjs and kept in surgery-src/media/
-    for d, sub in (("video", "img/video"), ("audio", "audio/tour")):
+    for d, sub in (("video", "img/video"), ("audio", "audio/tour")) if FILMING else ():
         src = os.path.join(HERE, "media", d)
         if os.path.isdir(src):
             os.makedirs(os.path.join(OUT, sub), exist_ok=True)
@@ -741,12 +747,13 @@ def main():
     shutil.copy2(os.path.join(HERE, "vercel.json"), os.path.join(OUT, "vercel.json"))
     write("/", home())
     write("/demo", demo())
-    write("/tour", tour_page())
-    os.makedirs(os.path.join(OUT, "img", "video"), exist_ok=True)
-    open(os.path.join(OUT, "img", "video", "surgery-asc.vtt"), "w").write(tour.vtt())
-    for p in ("index.html", "demo/index.html", "tour/index.html"):  # no link may lead to a page this site doesn't have
+    if FILMING:
+        write("/tour", tour_page())
+        os.makedirs(os.path.join(OUT, "img", "video"), exist_ok=True)
+        open(os.path.join(OUT, "img", "video", "surgery-asc.vtt"), "w").write(tour.vtt())
+    for p in ("index.html", "demo/index.html") + (("tour/index.html",) if FILMING else ()):  # no link may lead to a page this site doesn't have
         for u in re.findall(r'href="(/[^"#?]*)', open(os.path.join(OUT, p)).read()):
-            assert u in ("/", "/demo", "/tour") or u.startswith(("/assets/", "/img/")), f"{p}: link to {u}"
+            assert u in ("/", "/demo") + (("/tour",) if FILMING else ()) or u.startswith(("/assets/", "/img/")), f"{p}: link to {u}"
     copy_used()
     n = sum(len(fs) for _, _, fs in os.walk(OUT))
     print(f"surgery site: {n} files in {OUT}")
