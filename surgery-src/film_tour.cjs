@@ -1,4 +1,4 @@
-// Films /tour?film into the frames of the surgery center video (tour.py). Serve surgery/ on :8811, then run four workers:
+// Films /tour?film into the frames of the surgery center video (tour.py). Build with ARROW_FILM=1 python3 surgery-src/build.py, serve surgery/ on :8811, then run four workers:
 //   for i in 0 1 2 3; do node surgery-src/film_tour.cjs $i 4 & done
 // and encode frames/%05d.jpg at 30 fps with the voice mix (see tour.py for the voice timings).
 const { chromium } = require('playwright');

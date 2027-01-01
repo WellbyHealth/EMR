@@ -38,7 +38,7 @@ export default function SignIn() {
           <BrandLogo size={30} />
           <form onSubmit={submit} className="stack" aria-busy={busy}>
             <h1>Sign in to Arrow</h1>
-            {off && <p className="small muted" role="status">Sign-in isn&apos;t switched on yet. You can still open the demo below.</p>}
+            {off && <p className="small muted" role="status">Sign-in isn&apos;t switched on yet.</p>}
             <label className="stack tiny">Work email<input className="in" type="email" autoComplete="username" required value={email} onChange={(e) => setEmail(e.target.value)} disabled={off} /></label>
             <label className="stack tiny">Password<input className="in" type="password" autoComplete="current-password" required value={pw} onChange={(e) => setPw(e.target.value)} disabled={off} /></label>
             {err && <p className="small" role="alert" style={{ color: "var(--bad)" }}>{err}</p>}
