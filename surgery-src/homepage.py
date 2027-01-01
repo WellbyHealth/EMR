@@ -7,7 +7,7 @@ comparison (lp.oldway) and the one-patient journey (homeparts.shared_day). The m
 site's, so site.js and home.css drive them unchanged. The pricing calculator is left out: surgery pricing is quoted on
 the demo.
 
-Dec 18: no video on the home page for now (see TOUR). The surgery center film still lives at /tour (tour.py), unlinked."""
+Dec 18: no video on the home page for now (see TOUR). Jan 1: the surgery center film and its /tour page are no longer published (build.py FILMING)."""
 import html, os
 import pgrid as pg
 
@@ -32,7 +32,7 @@ HERO_TRUST = ["HIPAA compliant", "Works inside your EMR", "Every surgical specia
 # Dec 18, Yaniv: "Get rid of the videos for now ... go back to scroll down and into the platform, but don't give me all
 # overwhelming screens ... just make it the home page EMR + RCM + CRM for now then let people keep scrolling into the
 # website." So the window has no film: it rises out of the hero and steps through three screens, one per part of the
-# platform, then fades out as the "Your EMR" section comes up. The /tour page and its film stay built but unlinked.
+# platform, then fades out as the "Your EMR" section comes up. The /tour page and its film are not published.
 TOUR = [
     ("EMR", [("Op notes", "The note drafts from the preference card and the case, inside your EMR. The surgeon confirms and signs.", "visit--{SC}", "visit")]),
     ("RCM", [("Claims", "Facility and professional claims built from the signed note, with a fix drafted for each denial.", "rcm--{SC}", "rcm")]),

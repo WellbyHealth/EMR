@@ -514,11 +514,11 @@ def offers():
 PLAYER_SHOT = {"schedule": "schedule", "scribe": "visit", "claims": "rcm", "inbox": "inbox", "dispense": "pharmacy", "spend": "finance",
                "assistant": "ask", "timeline": "chart", "payment": "owner"}
 
-def player(scenes, label="Product walkthrough", real=False, device=False, slug=None):
+def player(scenes, label="Product screens", real=False, device=False, slug=None):
     if real:
         kind = "d" if device else "web"
         sc = "".join(f'<div class="scene" data-cap="{E(cap)}">{screen_img(PLAYER_SHOT[k], kind, "(max-width: 900px) 90vw, 900px")}</div>' for k, cap in scenes)
-        return f'''<div class="player real{" dev" if device else ""}" aria-label="{E(label)}"><div class="screen">{sc}</div><div class="pbar"><button type="button" aria-label="Play walkthrough"></button><span class="pcap"></span><span class="ptrack"><i></i></span></div></div>'''
+        return f'''<div class="player real{" dev" if device else ""}" aria-label="{E(label)}"><div class="screen">{sc}</div><div class="pbar"><button type="button" aria-label="Play slides"></button><span class="pcap"></span><span class="ptrack"><i></i></span></div></div>'''
     def scr(k):
         if slug == "dental" and k == "timeline":
             return ui.timeline(name="Priya Mehta", meta="34 · Harbor Dental · Anya, hygienist", visit="Cleaning and exam", codes="D0120, D1110, D0274", dental=True)
@@ -529,7 +529,7 @@ def player(scenes, label="Product walkthrough", real=False, device=False, slug=N
             return ui.scribe([f'"{E(x)}"' for x in ln], [(E(a), E(b)) for a, b in nt], [E(x) for x in pl])
         return ui.SCREENS[k]()
     sc = "".join(f'<div class="scene" data-cap="{E(cap)}">{scr(k)}</div>' for k, cap in scenes)
-    return f'''<div class="player" aria-label="{E(label)}"><div class="screen">{sc}</div><div class="pbar"><button type="button" aria-label="Play walkthrough"></button><span class="pcap"></span><span class="ptrack"><i></i></span></div></div>'''
+    return f'''<div class="player" aria-label="{E(label)}"><div class="screen">{sc}</div><div class="pbar"><button type="button" aria-label="Play slides"></button><span class="pcap"></span><span class="ptrack"><i></i></span></div></div>'''
 
 # Closing-band paintings by section (Dec 8, Yaniv: "use them all in different places").
 # Home: Big Sur. Platform: Yosemite. Specialties: wine country. Blog: Judean Hills. Compare: Carmel coast. Everything else: Sea of Galilee.
@@ -956,7 +956,7 @@ def specialty(s):
 {spec_jobs(s)}
 <section class="sx-sec sx-row sx-wf"><div><h2>{E(s.get("how") or "What Arrow does for your team each day")}</h2><ul class="sx-list">{wf}<li>{lp.si("dollar", "ok")}<span><b>Getting paid:</b> {money}</span></li></ul>
 <p class="sx-more"><a href="/demo?specialty={s["slug"]}">Book a {E(s.get("low") or s["name"].lower())} demo{lp.ARROW}</a></p></div>
-<div class="sx-tint">{player([("scribe","Your " + note + " note draft, ready to review"),("timeline","Every visit, message and payment in one timeline"),("claims" if not s["cash"] else "payment","Getting paid, automatically"),("assistant","Ask Anna about your practice")], s["name"] + " walkthrough", slug=s["slug"])}</div></section>
+<div class="sx-tint">{player([("scribe","Your " + note + " note draft, ready to review"),("timeline","Every visit, message and payment in one timeline"),("claims" if not s["cash"] else "payment","Getting paid, automatically"),("assistant","Ask Anna about your practice")], s["name"] + " product screens", slug=s["slug"])}</div></section>
 {payouts_band(s["slug"])}{groups_band(s["slug"])}{rm}{spec_call(s["slug"])}{frontdesk(s["slug"]) if s["slug"] != "veterinary" else ""}
 <section class="sx-sec"><div class="sx-head"><h2>Guides for {E(s["name"].lower() if s["slug"]!="ent" else s["name"])} practices</h2></div><div class="pgrid">{"".join(post_card(p) for p in spec_posts(s))}</div></section>
 <section class="sx-sec sx-faq"><h2>{E(s["name"])} software FAQ</h2><div class="faq">{spec_faq(s)}</div></section>

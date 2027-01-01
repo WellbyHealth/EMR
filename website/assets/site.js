@@ -117,14 +117,14 @@ const alertBox = (form, text) => { let p = form.querySelector('.form-err'); if (
   });
   if (hdr) hdr.querySelectorAll('.nav a, .hdr-cta a').forEach(a => a.addEventListener('click', closeMenu));
 
-  // walkthrough players
+  // product screen slides
   document.querySelectorAll('.player').forEach(p => {
     const scenes = [...p.querySelectorAll('.scene')], cap = p.querySelector('.pcap'), bar = p.querySelector('.ptrack i'), btn = p.querySelector('.pbar button');
     let i = 0, t = 0, timer = null; const dur = 4200, step = 60;
     const show = k => { scenes.forEach((s, j) => s.classList.toggle('on', j === k)); cap.textContent = scenes[k].dataset.cap; };
     const tick = () => { t += step; bar.style.width = ((i + t / dur) / scenes.length * 100) + '%'; if (t >= dur) { t = 0; i = (i + 1) % scenes.length; show(i); } };
-    const play = () => { timer = setInterval(tick, step); btn.classList.add('playing'); btn.setAttribute('aria-label', 'Pause walkthrough'); };
-    const pause = () => { clearInterval(timer); timer = null; btn.classList.remove('playing'); btn.setAttribute('aria-label', 'Play walkthrough'); };
+    const play = () => { timer = setInterval(tick, step); btn.classList.add('playing'); btn.setAttribute('aria-label', 'Pause slides'); };
+    const pause = () => { clearInterval(timer); timer = null; btn.classList.remove('playing'); btn.setAttribute('aria-label', 'Play slides'); };
     btn.addEventListener('click', () => timer ? pause() : play());
     show(0);
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;

@@ -333,10 +333,6 @@ def film_call():
     return out
 
 
-# The Play the video button (tour.js does this in the filming build).
-PLAY_JS = """<script>document.querySelector('[data-play-film]').addEventListener('click',function(){var v=document.querySelector('#film video');setTimeout(function(){v.play()},350)})</script>"""
-
-
 def page(head, header, footer, scripts, modal, ARROW):
     steps = "".join(f'<li><button type="button" data-go="{k}"><span>{i + 1}</span>{E(t)}</button></li>' for i, (k, _, t, _, _) in enumerate(STEPS))
     hero = (f'<section class="tr-hero"><div class="tr-w"><p class="sg-eye">Arrow for Surgery</p>'
@@ -353,10 +349,6 @@ def page(head, header, footer, scripts, modal, ARROW):
             f'<div class="tr-txt" aria-live="polite"><p class="tr-k"></p><h3></h3><p class="tr-p"></p></div>'
             f'<div class="tr-foot"><button type="button" class="tr-hint" aria-live="polite" hidden></button><div class="tr-nav"><button type="button" class="tr-b" data-prev>Back</button><button type="button" class="tr-b" data-replay>Replay</button><button type="button" class="tr-b tr-next" data-next>Next{ARROW}</button></div></div></aside>'
             f'<div class="tr-stage">{stage()}</div></div></div></section>')
-    # Jan 1, Yaniv: "no live demo (so AI etc.) doesn't pick it up". The click-through is only the film's source now, so it
-    # is left out of the published page: ARROW_FILM=1 builds it back in for film_tour.cjs (don't publish that build).
-    filming = os.environ.get("ARROW_FILM") == "1"
-    if not filming: demo = ""
     keep = ["Your EMR stays the record, and Arrow writes its work back into it", "We sign a BAA before any patient data is shared",
             "You can start with one piece, like case readiness or the phones, at one location", "Nothing is billed that the signed note doesn't support"]
     close = (f'<section class="sg sg-band"><div class="sg-w sg-split"><div class="sg-h"><h2>What you saw runs on your current systems. <span>You don\'t switch EMRs to use it.</span></h2>'
@@ -365,7 +357,7 @@ def page(head, header, footer, scripts, modal, ARROW):
     steps_js = json.dumps([dict(k=k, kick=a, title=t, text=p, hint=h) for k, a, t, p, h in STEPS])
     return (head("See Arrow at a surgery center | Arrow for Surgery", desc, "/tour").replace("</head>", f'<link rel="stylesheet" href="/assets/tour.css?v={FILM_V}"></head>')
             + '<body class="sg-site tr-page">' + header + f'<main id="content">{hero}{film}{demo}{close}</main>' + footer
-            + (f'<script>window.TOUR={data_js()};window.TOUR.steps={steps_js}</script><script src="/assets/tour.js?v={FILM_V}" defer></script>' if filming else PLAY_JS)
+            + f'<script>window.TOUR={data_js()};window.TOUR.steps={steps_js}</script><script src="/assets/tour.js?v={FILM_V}" defer></script>'
             + scripts + modal + "</body></html>")
 
 
