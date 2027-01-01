@@ -3,6 +3,7 @@
   "trailingSlash": false,
   "ignoreCommand": "[ \"$VERCEL_ENV\" != preview ] || [ -n \"$VERCEL_GIT_PULL_REQUEST_ID\" ] || exit 0; git diff --quiet \"$VERCEL_GIT_PREVIOUS_SHA\" HEAD -- . || exit 1",
   "rewrites": [
+    {"source": "/api/booking", "destination": "https://runonarrow.com/api/booking"},
     {"source": "/arw/static/:v/rec.js", "destination": "https://us-assets.i.posthog.com/static/:v/posthog-recorder.js"},
     {"source": "/arw/static/:v/wva.js", "destination": "https://us-assets.i.posthog.com/static/:v/web-vitals-with-attribution.js"},
     {"source": "/arw/static/:v/wv.js", "destination": "https://us-assets.i.posthog.com/static/:v/web-vitals.js"},
