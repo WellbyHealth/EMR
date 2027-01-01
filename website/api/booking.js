@@ -12,6 +12,7 @@
 // Booking rules, all optional (defaults match the current Google appointment schedule):
 //   BOOK_TZ America/New_York · BOOK_HOURS 9:00-17:45 (first start, last end) · BOOK_DAYS_OF_WEEK 1-5 (Mon-Fri)
 //   BOOK_LENGTH 30 (minutes) · BOOK_STEP 45 (minutes between starts) · BOOK_NOTICE 120 (minutes) · BOOK_DAYS 14
+//   During a closure (CLOSED below), BOOK_DAYS counts from the first day after it, so there are always times to offer.
 // Without them, GET answers { enabled: false } and the site keeps showing Google's booking page.
 // A booked demo also goes to Lightfield (lead.js). With SMTP_USER and SMTP_PASS set, team@ gets the lead and the visitor gets
 // Arrow's confirmation (_mail.js). Without them, the same service account emails the booking to the team through the Gmail API,
@@ -24,7 +25,7 @@ import { emailLead, message, addr, clean, TEAM } from './_mail.js';
 const EMAIL = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
 // Days with no demos, first and last day included, in BOOK_TZ. Meetings already on the calendar are not touched.
 const CLOSED = [
-  ['2026-12-21', '2027-01-05'], // Christmas through Tuesday after New Year's
+  ['2026-12-21', '2027-01-14'], // Christmas through Thursday, Jan 14: demos start again Friday, Jan 15
 ];
 const num = (v, d) => (Number.isFinite(+v) && String(v).trim() !== '' ? +v : d);
 
@@ -63,6 +64,9 @@ function wallDate(ms, tz) {
 export function candidates(r, now = Date.now()) {
   const out = [];
   const first = wallDate(now, r.tz);
+  const today = new Date(Date.UTC(first.y, first.m, first.d)).toISOString().slice(0, 10);
+  const closure = CLOSED.find(([from, to]) => today >= from && today <= to);
+  if (closure) { const [y, m, d] = closure[1].split('-').map(Number); Object.assign(first, { y, m: m - 1, d: d + 1 }); }
   for (let i = 0; i <= r.days; i++) {
     const day = new Date(Date.UTC(first.y, first.m, first.d + i));
     const dow = day.getUTCDay();
