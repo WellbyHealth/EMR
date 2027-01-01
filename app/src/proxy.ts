@@ -3,7 +3,7 @@ import { SESSION_COOKIE, readSession } from "@/lib/auth-server";
 
 // Two jobs:
 // 1. Demo hosts (ARROW_DEMO_HOSTS, comma-separated, e.g. "demo.runonarrow.com") serve the open sample-data demo
-//    the website links to. No sign-in there, and no server feature that touches a real account: only the AI
+//    for sales calls; the website does not link to it. No sign-in there, and no server feature that touches a real account: only the AI
 //    assistant (sample data, rate-limited) reaches the server. Sign-in and sign-up send people to the real app.
 // 2. Everywhere else, ARROW_REQUIRE_SIGNIN=true locks the staff app behind sign-in. Patient-facing links (portal,
 //    booking, payment, intake, messages, records, video) and sign-in itself stay reachable.

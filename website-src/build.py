@@ -497,10 +497,9 @@ def page(path, title, body, desc=SUBHEAD, ld=None, crumbs=None, image=None, og_t
     fp = os.path.join(OUT, path.strip("/"), "index.html") if path != "/" else os.path.join(OUT, "index.html")
     if path == "/404": fp = os.path.join(OUT, "404.html")
     os.makedirs(os.path.dirname(fp), exist_ok=True)
-    if APP_DEMO_URL:  # demo CTAs link straight into the real app
-        doc = doc.replace('href="/try"', f'href="{E(APP_DEMO_URL)}"')
-        # "Log in" opens the app's sign-in screen, never the app itself: the demo CTAs are the way in without signing in.
-        doc = doc.replace('<a class="signin" href="/trial">', f'<a class="signin" href="{E(APP_SIGNIN_URL)}">')
+    doc = doc.replace('href="/try"', 'href="/demo"')  # the sample app is never linked from the site (Yaniv, Dec 20 and Jan 1)
+    # "Log in" opens the app's sign-in screen.
+    doc = doc.replace('<a class="signin" href="/trial">', f'<a class="signin" href="{E(APP_SIGNIN_URL)}">')
     open(fp, "w").write(cta.apply(doc))
     if not noindex:
         PAGES.append((path, mod, priority))
@@ -1305,7 +1304,6 @@ def releases_page():
 <section class="rel">{out}<p class="note" style="margin-top:40px">Have a request? <a href="mailto:team@runonarrow.com?subject=Feature%20request">Tell us what's missing</a>.</p></section>'''
     page("/releases", f"Release notes | {BRAND}", body, lead, crumbs=[("Release notes", "/releases")], priority=0.5)
 
-APP_DEMO_URL = os.environ.get("APP_DEMO_URL", "https://demo.runonarrow.com/").strip()  # open sample-data demo of the real app (no sign-in)
 APP_SIGNIN_URL = os.environ.get("APP_SIGNIN_URL", "https://app.runonarrow.com/signin").strip()  # where the header's "Log in" goes
 
 def try_page():
